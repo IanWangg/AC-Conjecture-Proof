@@ -4,7 +4,7 @@
 
 The ordinary AC triviality of AK(3) and both the ordinary and stable Andrews–Curtis conjectures remain unresolved in this repository. No novelty or priority claim is made for the partial results.
 
-Research paused after [Round 21](research/round-21.md). The round reports record the finite bounds, replayable paths and open cases at that checkpoint.
+The latest completed round is [Round 22](research/round-22.md). The round reports record the finite bounds, replayable paths and open cases at each checkpoint.
 
 The five research tracks seek an ordinary AC trivialization of AK(3), a proof of Stable AC, a proof of ordinary AC, a counterexample to ordinary AC, and a counterexample to Stable AC. The marked AK(3) presentation is
 
@@ -35,9 +35,13 @@ The initial investigation began on 2026-11-02 and involved twenty-six research a
 | [19](research/round-19.md) | 2026-11-19 | Three-product exclusion at all nine energy-17 minima, eight four-conjugation schedules, and the last double-interval stable cut |
 | [20](research/round-20.md) | 2026-11-19 | Nine strict minimum entries, all fixed-donor directions closed, at least five ordinary conjugations, and a stable donor-free release |
 | [21](research/round-21.md) | 2026-11-19 | Four-product exclusion at all nine minima, exact ordinary entries to twenty stable projections, and a single remaining normalized four-active block |
+| [22](research/round-22.md) | 2026-12-01 | Six ordinary conjugations, five and six products at the cap-33 waypoints, sixth-power Wirtinger exclusion, and the closed two-padding stable branch |
 
 ## Current strongest checked results
 
+- **At least six single-generator conjugations in any ordinary AK(3) trivialization.** All 396 five-conjugation schedules fail two successive parity splits of the source rows. [Census and proof](research/round-22-ac-disproof.md).
+- **Six products at eight energy-17 minima, five at all higher waypoints.** Eight of the nine cap-33 energy-17 minima need at least six ordinary products to expose a primitive row, and all 75 energy-19 and energy-20 pairs need at least five. Two ABAB equations on minimum 7 remain open. [Product bounds](research/round-22-ak3.md).
+- **Four original-letter conjugations for stable AK(3).** Every normalized free stable trivialization needs at least four, at any auxiliary rank. At stable budget 20 the two-padding branch is closed. [Stable proof and cuts](research/round-22-stable-disproof.md).
 - **Ordinary AK(3) cyclic peak at least 32.** The full cap-31 component has 254,220,523 signed orbits and passes independent closure, connectivity and primitive tests. A new primitive-free waypoint has exact entry peak 32. [Independent audit](research/round-10-independent-closures.md), [cap-32 waypoint](research/round-10-ak3.md).
 - **Independently verified ordinary cyclic peak bound 33.** The complete cap-32 component contains 539,705,143 signed orbits, including 285,484,620 new additions. Independent boundary, closure, connectivity and primitive checks all agree. Strict routes of 687 and 1,037 moves reach two energy-20 pairs of sharp ordinary entry peak 32. [Independent verification](research/round-14-independent-cyclic32.md), [first route](research/round-11-cyclic32.md), [second route](research/round-12-primitive-step.md).
 - **Generated ordinary cyclic peak bound 34.** The cap-33 expansion closes with 1,858,329,806 signed orbits. An independent primitive scan excludes primitive coordinates throughout the new catalogue. The independent full closure audit is incomplete. Strict ordinary paths reach all nine new energy-17 marked pairs at their sharp entry peak 33. [Complete generation](research/round-18-cyclic33.md), [nine strict entries](research/round-20-c33-minima.md).
