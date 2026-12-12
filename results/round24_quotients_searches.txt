@@ -1,0 +1,129 @@
+# Round 24, quotients track: cyclic-product searches in Q_n = <x,y | [x,y]^n> (exact Dehn reduction).
+# Engines: experiments/round24_quotients_search.cpp (reference, "qsearch") and
+#          experiments/round24_quotients_fast.cpp (same state space and move order, "qfast";
+#          identical state counts and identical paths checked on n = 2..7).
+# A state is an unordered pair of canonical cyclic words; "cap" bounds the total cyclic length of
+# stored states; a HIT is a new state with a primitive coordinate (then AC-trivial in F, Lemma 0.3).
+# "exhausted=1" means the cap-bounded forward set was completely enumerated without a HIT.
+# This is a finite search: a NOHIT is NOT evidence of obstruction.
+# n = 40 exceeds every possible run length at these caps, so "n=40" is the search in F itself.
+
+## AK(3) = (xxxYYYY, xyxYXY)
+qsearch 2 16   HIT   n=2 cap=16 states=2 steps=1
+qsearch 3 16   HIT   n=3 cap=16 states=87 steps=6
+qsearch 4 22   HIT   n=4 cap=22 states=6908 steps=6
+qsearch 5 22   HIT   n=5 cap=22 states=68521 steps=12
+qsearch 6 20   HIT   n=6 cap=20 states=39159 steps=23
+qsearch 7 20   NOHIT n=7 cap=20 states=39840 exhausted=1 time=11.4
+qsearch 7 22   NOHIT n=7 cap=22 states=260664 exhausted=1 time=81.7
+qsearch 7 24   NOHIT n=7 cap=24 states=1610188 exhausted=1 time=998.6
+qsearch 8 20   NOHIT n=8 cap=20 states=39840 exhausted=1 time=14.3
+qsearch 8 22   NOHIT n=8 cap=22 states=257488 exhausted=1 time=102.3
+qsearch 12 20  NOHIT n=12 cap=20 states=39840 exhausted=1 time=11.8
+qsearch 12 22  NOHIT n=12 cap=22 states=257488 exhausted=1 time=85.7
+qsearch 40 22  NOHIT n=40 cap=22 states=257488 exhausted=1      (F itself; equals research-n's Fwd(AK3,22) = 257,488)
+RUNSTAT=15 qsearch 40 24  NOHIT n=40 cap=24 states=1580780 exhausted=1 time=662.2
+               (F itself; no stored state has an (xyXY)- or (yxYX)-periodic cyclic run of length >= 15)
+## C3 = (xxyXy, xyyyyyxYY), C4 = (xxxxyXy, xyyyxYY), P2 = (XyyxYYY, XXXYxxY): qfast n cap s0 s1
+qfast C3 HIT n=2 cap=18 states=61 steps=2 time=0.0
+qfast C3 HIT n=3 cap=18 states=668 steps=5 time=0.0
+qfast C3 NOHIT n=4 cap=18 states=594 exhausted=1 time=0.1
+qfast C3 HIT n=4 cap=20 states=5385 steps=9 time=0.5
+qfast C3 NOHIT n=5 cap=18 states=285 exhausted=1 time=0.0
+qfast C3 HIT n=5 cap=20 states=6574 steps=19 time=0.8
+qfast C3 NOHIT n=6 cap=18 states=285 exhausted=1 time=0.0
+qfast C3 NOHIT n=6 cap=20 states=19038 exhausted=1 time=2.4
+qfast C3 NOHIT n=6 cap=22 states=128806 exhausted=1 time=19.8
+qfast C4 HIT n=2 cap=18 states=38 steps=2 time=0.0
+qfast C4 HIT n=3 cap=18 states=65 steps=4 time=0.0
+qfast C4 NOHIT n=4 cap=18 states=30 exhausted=1 time=0.0
+qfast C4 NOHIT n=4 cap=20 states=276 exhausted=1 time=0.0
+qfast C4 HIT n=4 cap=22 states=5630 steps=8 time=0.5
+qfast C4 NOHIT n=5 cap=18 states=30 exhausted=1 time=0.0
+qfast C4 NOHIT n=5 cap=20 states=223 exhausted=1 time=0.0
+qfast C4 NOHIT n=5 cap=22 states=1268 exhausted=1 time=0.3
+qfast C4 NOHIT n=6 cap=18 states=30 exhausted=1 time=0.0
+qfast C4 NOHIT n=6 cap=20 states=223 exhausted=1 time=0.0
+qfast C4 NOHIT n=6 cap=22 states=1244 exhausted=1 time=0.3
+qfast P2 HIT n=2 cap=18 states=594 steps=5 time=0.0
+qfast P2 NOHIT n=3 cap=18 states=49 exhausted=1 time=0.0
+qfast P2 HIT n=3 cap=20 states=764 steps=18 time=0.1
+qfast P2 NOHIT n=4 cap=18 states=49 exhausted=1 time=0.0
+qfast P2 HIT n=4 cap=20 states=1573 steps=42 time=0.1
+qfast P2 NOHIT n=5 cap=18 states=49 exhausted=1 time=0.0
+qfast P2 NOHIT n=5 cap=20 states=521 exhausted=1 time=0.1
+qfast P2 NOHIT n=5 cap=22 states=11924 exhausted=1 time=2.1
+qfast P2 NOHIT n=6 cap=18 states=49 exhausted=1 time=0.0
+qfast P2 NOHIT n=6 cap=20 states=521 exhausted=1 time=0.1
+qfast P2 NOHIT n=6 cap=22 states=6372 exhausted=1 time=1.1
+## frontier classes, larger caps (qfast n cap s0 s1)
+qfast C4 NOHIT n=5 cap=24 states=7922 exhausted=1 time=2.1
+qfast C4 HIT n=5 cap=26 states=43498 steps=11 time=14.0
+qfast C4 NOHIT n=6 cap=24 states=7009 exhausted=1 time=2.1
+qfast C4 NOHIT n=6 cap=26 states=43932 exhausted=1 time=14.0
+qfast C4 HIT n=6 cap=28 states=235864 steps=15 time=95.5
+qfast P2 HIT n=5 cap=24 states=88477 steps=41 time=30.7
+qfast P2 NOHIT n=6 cap=24 states=174864 exhausted=1 time=47.5
+qfast P2 HIT n=6 cap=26 states=110307 steps=20 time=40.8
+qfast C3 HIT n=6 cap=24 states=190402 steps=13 time=51.5
+## one-relator groups with torsion <x,y | R^m>: qgen R m cap (start AK(3); hit = primitive coordinate and |det| = 1)
+qgen braid^2 NOHIT m=2 cap=16 states=40 exhausted=1 time=0.0
+qgen braid^2 HIT m=2 cap=18 states=640 steps=8 time=0.2
+qgen braid^3 NOHIT m=3 cap=16 states=40 exhausted=1 time=0.1
+qgen braid^3 HIT m=3 cap=18 states=2423 steps=11 time=0.4
+qgen braid^4 NOHIT m=4 cap=16 states=40 exhausted=1 time=0.1
+qgen braid^4 NOHIT m=4 cap=18 states=2128 exhausted=1 time=0.8
+qgen braid^4 HIT m=4 cap=20 states=37627 steps=12 time=6.1
+qgen braid^5 NOHIT m=5 cap=16 states=40 exhausted=1 time=0.0
+qgen braid^5 NOHIT m=5 cap=18 states=2128 exhausted=1 time=0.5
+qgen braid^5 NOHIT m=5 cap=20 states=39840 exhausted=1 time=13.9
+qgen braid^5 HIT m=5 cap=22 states=103209 steps=13 time=33.6
+qgen braid^6 R=xyxYXY NOHIT m=6 cap=20 states=39840 exhausted=1 time=12.5
+qgen braid^6 R=xyxYXY NOHIT m=6 cap=22 states=257488 exhausted=1 time=129.0
+qgen braid^6 R=xyxYXY cap=24: no result, killed by the 900 s timeout (search not completed)
+qgen torus^2 R=xxxYYYY HIT m=2 cap=16 states=62 steps=9 time=0.0
+qgen torus^3 R=xxxYYYY NOHIT m=3 cap=16 states=40 exhausted=1 time=0.0
+qgen torus^3 R=xxxYYYY HIT m=3 cap=18 states=76956 steps=17 time=2.8
+qgen torus^4 R=xxxYYYY NOHIT m=4 cap=16 states=40 exhausted=1 time=0.0
+qgen torus^4 R=xxxYYYY NOHIT m=4 cap=18 states=2128 exhausted=1 time=0.4
+qgen torus^4 R=xxxYYYY NOHIT m=4 cap=20 states=39840 exhausted=1 time=10.7
+qgen torus^4 R=xxxYYYY HIT m=4 cap=22 states=168294 steps=20 time=48.9
+## frontier class P1 = C6 (qfast n cap XyyxYYY XXXYxxy; timeout 600 s per run)
+qfast P1 NOHIT n=6 cap=18 states=99 exhausted=1 time=0.0
+qfast P1 NOHIT n=6 cap=20 states=945 exhausted=1 time=0.3
+qfast P1 NOHIT n=6 cap=22 states=21900 exhausted=1 time=7.4
+qfast P1 NOHIT n=6 cap=24 states=140972 exhausted=1 time=53.4
+qfast P1 HIT n=6 cap=26 states=578810 steps=43 time=225.3
+qfast P1 NOHIT n=5 cap=18 states=99 exhausted=1 time=0.1
+qfast P1 NOHIT n=5 cap=20 states=945 exhausted=1 time=0.4
+qfast P1 NOHIT n=5 cap=22 states=43620 exhausted=1 time=9.0
+qfast P1 HIT n=5 cap=24 states=107570 steps=43 time=27.0
+qfast P1 NOHIT n=4 cap=18 states=99 exhausted=1 time=0.1
+qfast P1 HIT n=4 cap=20 states=1365 steps=41 time=0.4
+qfast P1 NOHIT n=3 cap=18 states=99 exhausted=1 time=0.1
+qfast P1 HIT n=3 cap=20 states=953 steps=38 time=0.4
+qfast P1 HIT n=2 cap=18 states=977 steps=6 time=0.1
+## C4 in Q_7 (qfast 7 cap xxxxyXy xyyyxYY; timeout 900 s per run)
+qfast C4 NOHIT n=7 cap=26 states=38562 exhausted=1 time=14.8
+qfast C4 NOHIT n=7 cap=28 states=217812 exhausted=1 time=102.3
+qgen bs^2 R=YxxxyXXXX HIT m=2 cap=16 states=30 steps=5 time=0.0
+qgen bs^3 R=YxxxyXXXX NOHIT m=3 cap=16 states=40 exhausted=1 time=0.0
+qgen bs^3 R=YxxxyXXXX NOHIT m=3 cap=18 states=2128 exhausted=1 time=0.4
+qgen bs^3 R=YxxxyXXXX HIT m=3 cap=20 states=163635 steps=29 time=15.5
+qgen braid^7 R=xyxYXY NOHIT m=7 cap=20 states=39840 exhausted=1 time=1.0
+qgen braid^7 R=xyxYXY NOHIT m=7 cap=22 states=257488 exhausted=1 time=41.8
+qgen braid^7 R=xyxYXY cap=24: stopped by me at 23:10 UTC after ~6 min to free CPU (search not completed)
+## AK(3) in Q_7 at cap 26 (qfast 7 26 xxxYYYY xyxYXY 16; one core; started 22:14 UTC)
+qfast HIT n=7 cap=26 states=9459967 steps=26 time=2853.7
+   (stderr progress: depth 25 states 9399046 time 2830.2 before the hit at depth 26; certificate certificates/round24_quotients_ak3_Q7.json)
+## C4 in Q_7, continued
+qfast C4 HIT n=7 cap=30 states=1214900 steps=11 time=530.5
+## C3 and P2 in Q_7 (qfast 7 cap s0 s1; timeout 420 s per run)
+qfast C3 NOHIT n=7 cap=22 states=127850 exhausted=1 time=19.6
+qfast C3 NOHIT n=7 cap=24 states=939986 exhausted=1 time=169.5
+qfast C3 n=7 cap=26 no result (420 s timeout)
+qfast C3 n=7 cap=28 not run (loop stopped by me at 23:15 UTC)
+qfast P2 NOHIT n=7 cap=22 states=6372 exhausted=1 time=1.0
+qfast P2 NOHIT n=7 cap=24 states=174512 exhausted=1 time=35.9
+qfast P2 n=7 cap=26 no result (420 s timeout)
+## end of round-24 quotients searches (all jobs of this track stopped by 23:19 UTC)

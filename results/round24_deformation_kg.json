@@ -1,0 +1,221 @@
+{
+ "seed": 24,
+ "groups": {
+  "SL(2,3) natural (F_3)": 24,
+  "A5 (perm matrices)": 60,
+  "S4 (perm matrices)": 24
+ },
+ "order_dependence": {
+  "trivial / SL(2,3) natural (F_3) / 12 orders": {
+   "reading": 1,
+   "random_orders_tried": 12,
+   "H=#Hom(pi,G)": 1,
+   "random_orders_value_counts": {
+    "1": 12
+   }
+  },
+  "trivial / A5 (perm matrices) / 12 orders": {
+   "reading": 1,
+   "random_orders_tried": 12,
+   "H=#Hom(pi,G)": 1,
+   "random_orders_value_counts": {
+    "1": 12
+   }
+  },
+  "AK(2) / SL(2,3) natural (F_3) / 12 orders": {
+   "reading": 1,
+   "random_orders_tried": 12,
+   "H=#Hom(pi,G)": 1,
+   "random_orders_value_counts": {
+    "1": 12
+   }
+  },
+  "AK(2) / A5 (perm matrices) / 12 orders": {
+   "reading": 1,
+   "random_orders_tried": 12,
+   "H=#Hom(pi,G)": 1,
+   "random_orders_value_counts": {
+    "1": 12
+   }
+  },
+  "AK(3) / SL(2,3) natural (F_3) / 12 orders": {
+   "reading": 1,
+   "random_orders_tried": 12,
+   "H=#Hom(pi,G)": 1,
+   "random_orders_value_counts": {
+    "1": 12
+   }
+  },
+  "AK(3) / A5 (perm matrices) / 12 orders": {
+   "reading": 1,
+   "random_orders_tried": 12,
+   "H=#Hom(pi,G)": 1,
+   "random_orders_value_counts": {
+    "1": 12
+   }
+  },
+  "AK(3) / A5 (perm matrices) / 100 orders": {
+   "reading": 1,
+   "random_orders_tried": 100,
+   "H=#Hom(pi,G)": 1,
+   "random_orders_value_counts": {
+    "1": 100
+   }
+  },
+  "Q8 / A5 (perm matrices) / 40 orders": {
+   "reading": 256,
+   "random_orders_tried": 40,
+   "H=#Hom(pi,G)": 76,
+   "random_orders_value_counts": {
+    "76": 2,
+    "256": 38
+   }
+  }
+ },
+ "reading_order_moves": [
+  {
+   "start": "Q8",
+   "presentation": [
+    "xyxY",
+    "yxyX"
+   ],
+   "K_read": {
+    "group": "SL(2,3) natural (F_3)",
+    "base": 4,
+    "r0 -> r0 r1": 4,
+    "r0 -> r0 x r1 X": 4,
+    "swap relators": 4,
+    "H = #Hom(pi,G) before / after r0 -> r0 r1 (invariant)": [
+     28,
+     28
+    ]
+   }
+  },
+  {
+   "start": "2T",
+   "presentation": [
+    "xyxyXXX",
+    "xxxYYY"
+   ],
+   "K_read": {
+    "group": "SL(2,3) natural (F_3)",
+    "base": 9,
+    "r0 -> r0 r1": 9,
+    "r0 -> r0 x r1 X": 9,
+    "swap relators": 9,
+    "H = #Hom(pi,G) before / after r0 -> r0 r1 (invariant)": [
+     33,
+     33
+    ]
+   }
+  },
+  {
+   "start": "Z/3*Z/3 <x,y|x^3,y^3>",
+   "presentation": [
+    "xxx",
+    "yyy"
+   ],
+   "K_read": {
+    "group": "SL(2,3) natural (F_3)",
+    "base": 81,
+    "r0 -> r0 r1": 81,
+    "r0 -> r0 x r1 X": 81,
+    "swap relators": 81,
+    "H = #Hom(pi,G) before / after r0 -> r0 r1 (invariant)": [
+     81,
+     81
+    ]
+   }
+  },
+  {
+   "start": "<x,y|x^2 y^3, x^3 y^5> (trivial group)",
+   "presentation": [
+    "xxyyy",
+    "xxxyyyyy"
+   ],
+   "K_read": {
+    "group": "SL(2,3) natural (F_3)",
+    "base": 1,
+    "r0 -> r0 r1": 1,
+    "r0 -> r0 x r1 X": 1,
+    "swap relators": 1,
+    "H = #Hom(pi,G) before / after r0 -> r0 r1 (invariant)": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "start": "<x,y|xyyxY, yyy>",
+   "presentation": [
+    "xyyxY",
+    "yyy"
+   ],
+   "K_read": {
+    "group": "S4 (perm matrices)",
+    "base": 18,
+    "r0 -> r0 r1": 90,
+    "r0 -> r0 x r1 X": 90,
+    "swap relators": 18,
+    "H = #Hom(pi,G) before / after r0 -> r0 r1 (invariant)": [
+     90,
+     90
+    ]
+   }
+  },
+  {
+   "start": "<x,y|yXXXYX, xYYYYx>",
+   "presentation": [
+    "yXXXYX",
+    "xYYYYx"
+   ],
+   "K_read": {
+    "group": "S4 (perm matrices)",
+    "base": 160,
+    "r0 -> r0 r1": 112,
+    "r0 -> r0 x r1 X": 112,
+    "swap relators": 160,
+    "H = #Hom(pi,G) before / after r0 -> r0 r1 (invariant)": [
+     64,
+     64
+    ]
+   }
+  },
+  {
+   "start": "<x,y|xyxYX, xx>",
+   "presentation": [
+    "xyxYX",
+    "xx"
+   ],
+   "K_read": {
+    "group": "S4 (perm matrices)",
+    "base": 24,
+    "r0 -> r0 r1": 96,
+    "r0 -> r0 x r1 X": 96,
+    "swap relators": 24,
+    "H = #Hom(pi,G) before / after r0 -> r0 r1 (invariant)": [
+     24,
+     24
+    ]
+   }
+  },
+  {
+   "start": "<x,y|XX, YXXXYY>",
+   "presentation": [
+    "XX",
+    "YXXXYY"
+   ],
+   "K_read": {
+    "group": "S4 (perm matrices)",
+    "base": 90,
+    "r0 -> r0 r1": 18,
+    "r0 -> r0 x r1 X": 18,
+    "swap relators": 90,
+    "H = #Hom(pi,G) before / after r0 -> r0 r1 (invariant)": [
+     18,
+     18
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "agreement": {
+  "lisitsa": [
+   true,
+   true,
+   true
+  ],
+  "shehper_end": true,
+  "shehper_moves": true
+ },
+ "implementation_A": {
+  "implementation": "A (integer words, stack reduction)",
+  "json": [
+   {
+    "end": "(2, ((1, 1, 1, -2, -2, -2, -2), (1, 2, 1, -2, -1, -2)))",
+    "file": "certificates/round24_literature_P_to_AK3_ordinary.json",
+    "max_rank": 2,
+    "moves": 53,
+    "peak_total_length": 25
+   }
+  ],
+  "lisitsa": [
+   {
+    "end": "aaaBBBB,abaBAB",
+    "file": "AK3-stable.proof-1-S1.txt",
+    "moves": 252,
+    "peak_total_length": 29,
+    "source_typos_resolved_by_recorded_state": [],
+    "start": "ABaBAbaBBabAb,BAbbABabaBBa"
+   },
+   {
+    "end": "aaaBBBB,abaBAB",
+    "file": "AK3-stable.proof-1-S2.txt",
+    "moves": 160,
+    "peak_total_length": 29,
+    "source_typos_resolved_by_recorded_state": [
+     {
+      "conjugator_used": "aBAbA",
+      "move": 81,
+      "pattern": "CONJ ABAbAXaBabA"
+     }
+    ],
+    "start": "ABaBAbaBBabAb,BAbbABabaBBa"
+   },
+   {
+    "end": "aaaBBBB,abaBAB",
+    "file": "AK3-stable.proof-2-S5.txt",
+    "moves": 109,
+    "peak_total_length": 25,
+    "source_typos_resolved_by_recorded_state": [],
+    "start": "ABaBAbaBBabAb,BAbbABabaBBa"
+   }
+  ],
+  "selftest_passed": 7,
+  "shehper": {
+   "end": "aaaBBBB,abaBAB",
+   "end_is_AK3_exactly": true,
+   "moves": 53,
+   "peak_total_length": 25,
+   "start": "ABaBAbaBBabAb,BAbbABabaBBa"
+  },
+  "shehper_trace_sha256": "37d8893e12241ec8577d94937ecb69479eadda76d0daeaa9054850d34c63c280"
+ },
+ "implementation_B": {
+  "implementation": "B (string words, scanning reduction, regex parsing)",
+  "lisitsa": [
+   {
+    "end": "aaaBBBB,abaBAB",
+    "end_is_AK3": true,
+    "file": "AK3-stable.proof-1-S1.txt",
+    "inconsistent_conjugation_patterns_resolved_by_recorded_state": [],
+    "moves": 252
+   },
+   {
+    "end": "aaaBBBB,abaBAB",
+    "end_is_AK3": true,
+    "file": "AK3-stable.proof-1-S2.txt",
+    "inconsistent_conjugation_patterns_resolved_by_recorded_state": [
+     "CONJ ABAbAXaBabA"
+    ],
+    "moves": 160
+   },
+   {
+    "end": "aaaBBBB,abaBAB",
+    "end_is_AK3": true,
+    "file": "AK3-stable.proof-2-S5.txt",
+    "inconsistent_conjugation_patterns_resolved_by_recorded_state": [],
+    "moves": 109
+   }
+  ],
+  "shehper": {
+   "end": "aaaBBBB,abaBAB",
+   "end_is_AK3": true,
+   "moves": 53,
+   "peak_total_length": 25
+  }
+ },
+ "inputs": {
+  "lisitsa_zenodo_record": "https://zenodo.org/records/14567743 (doi:10.5281/zenodo.14567743, v1.0, CC-BY-4.0); copy in certificates/round24_literature_lisitsa_zenodo14567743.tar.gz",
+  "sha256": {
+   "AK3-stable.proof-1-S1.txt": "5f4c442905c7e9af19f4533745b54152bd5a1ac98b5c23edb015ff97b1b03eb0",
+   "AK3-stable.proof-1-S2.txt": "93d3d964652f6f066826513f72923a8704fd6275e4899a63dd1c5fa46194a6b5",
+   "AK3-stable.proof-2-S5.txt": "91f2cbe917026beeffc8a69d3d68a4fda55776556009f1996358131ad80793ab"
+  },
+  "shehper_h_sequence": "arXiv:2408.15332v2, Appendix F (53 h-moves); identical list in v1 Section 3"
+ }
+}

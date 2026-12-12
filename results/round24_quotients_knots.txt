@@ -1,0 +1,18 @@
+# python3 experiments/round24_quotients_knots.py  (round 24, quotients track)
+bases (u,v): [('x', 'y'), ('y', 'x'), ('xy', 'y'), ('x', 'yx'), ('xY', 'y'), ('x', 'yX')]
+4_1 = K(5/3): relator abABaBAbaB (w = bABa)
+   BS  y^-1x^3yx^-4   cokernel orders: [1, 1, 2, 1, None, 1]
+   torus x^3y^-4      cokernel orders: [1, 1, 672, 5, 108, 192]
+   torus x^2y^-3      cokernel orders: [1, 1, 1, 4, 24, 2]
+   braid xyxYXY       cokernel orders: [None, None, 1, 1, 1, 1]
+   torus x^2y^-7      cokernel orders: [5, 5, 1008, 12, 7, 2]
+5_2 = K(7/3): relator abaBAbaBABabAB (w = baBAba)
+   BS  y^-1x^3yx^-4   cokernel orders: [1, 1, 14, 1, None, 1]
+   torus x^3y^-4      cokernel orders: [1, 1, 2640, 1680, None, 1008]
+   torus x^2y^-3      cokernel orders: [1, 1, 1, 4, 3, 2]
+   braid xyxYXY       cokernel orders: [None, None, 120, 120, 1, 1]
+   torus x^2y^-7      cokernel orders: [5, 5, 1008, 84, None, 14]
+
+# second implementation: PYTHONPATH=<sympy dir> python3 experiments/round24_quotients_sympycheck.py knots  (sympy 1.14)
+4_1 cokernel of y^-1x^3yx^-4 under the meridian pair: order 1
+5_2 cokernel of y^-1x^3yx^-4 under the meridian pair: order 1
