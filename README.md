@@ -4,7 +4,7 @@
 
 The ordinary AC triviality of AK(3) and both the ordinary and stable Andrews–Curtis conjectures remain unresolved in this repository. No novelty or priority claim is made for the partial results.
 
-The latest completed round is [Round 22](research/round-22.md). The round reports record the finite bounds, replayable paths and open cases at each checkpoint.
+The latest completed round is [Round 23](research/round-23.md). From Round 24 on, all five tracks aim at a **disproof** of the ordinary or stable conjecture; see the [Round 24 plan](research/round-24-plan.md). The round reports record the finite bounds, replayable paths and open cases at each checkpoint.
 
 The five research tracks seek an ordinary AC trivialization of AK(3), a proof of Stable AC, a proof of ordinary AC, a counterexample to ordinary AC, and a counterexample to Stable AC. The marked AK(3) presentation is
 
@@ -36,6 +36,7 @@ The initial investigation began on 2026-11-02 and involved twenty-six research a
 | [20](research/round-20.md) | 2026-11-19 | Nine strict minimum entries, all fixed-donor directions closed, at least five ordinary conjugations, and a stable donor-free release |
 | [21](research/round-21.md) | 2026-11-19 | Four-product exclusion at all nine minima, exact ordinary entries to twenty stable projections, and a single remaining normalized four-active block |
 | [22](research/round-22.md) | 2026-12-01 | Six ordinary conjugations, five and six products at the cap-33 waypoints, sixth-power Wirtinger exclusion, and the closed two-padding stable branch |
+| [23](research/round-23.md) | 2026-12-02 | Nine ordinary conjugations, six products at all nine energy-17 minima, the empty conjugated-overlap Wirtinger branch, and a 94-million-pair search (no stable-disproof report) |
 
 ## Current strongest checked results
 
