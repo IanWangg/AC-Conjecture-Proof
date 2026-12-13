@@ -1,0 +1,49 @@
+# Round 34 levels: coordinate route screens (experiments/round34_levels_coordscreen.py, Felsch enumerator experiments/round33_levels_felsch.cpp)
+# input: 12256 Alexander-filtered coordinate classes 'u v' of AK(3)'s cap-24 component (experiments/round32_levels_alexfilter.py)
+# only decided lines are listed; UNDECIDED = coset cap reached; a SUMMARY line closes each screen
+
+## probe: L24_53, first 40 coordinates, cap 1e5, m = 2 and m = 3 (separate runs)
+2 yxYxyXYXX yxYYXyyxyXYX INDEX 1  (defs 97286, maxlive 97274, coincidences 97285, table check OK)
+2 XyxyXYxYY XyxxYXXyXYxY INDEX 1  (defs 98867, maxlive 98859, coincidences 98866, table check OK)
+m 2 {'UND': 38, 'CYC': 2} time 5.243494272232056
+m 3 {'UND': 40} time 4.587942361831665
+
+## L24_53, m = 3, |u| <= 13 (508 coordinates), cap 1e6
+# coordinate cokernels <x,y | u, R^m>, R = XXYxyXyxYxyXYYXyxyXYxyxY, m [3], caps [1000000], |u| <= 13
+# SUMMARY m=3:UNDECIDED=508
+
+## L20_5, cascade m = 2 (cap 3e5) -> m = 4 (cap 2e6), |u| <= 12 (168 coordinates)
+# coordinate cokernels <x,y | u, R^m>, R = XXYYxyyxYXXyxYYXyxxy, m [2, 4], caps [300000, 2000000], |u| <= 12
+yXYYXyxyxx YXyxxyXYXXyxx m=2 d=x CYCLIC | INDEX 1  (defs 104391, maxlive 104358, coincidences 104390, table check OK)
+XyxxyXYXYY xyXYYXyxyyXYY m=2 d=x CYCLIC | INDEX 1  (defs 131892, maxlive 131849, coincidences 131891, table check OK)
+# SUMMARY m=2:CYCLIC=2 m=2:UNDECIDED=166 m=4:UNDECIDED=2
+
+## L22_3, cascade m = 2 (cap 3e5) -> m = 4 (cap 2e6), |u| <= 12 (168 coordinates)
+# coordinate cokernels <x,y | u, R^m>, R = XXXYYxyXyxxxYXXYXyxxxy, m [2, 4], caps [300000, 2000000], |u| <= 12
+# SUMMARY m=2:UNDECIDED=168
+
+## L22_4, cascade m = 2 (cap 3e5) -> m = 4 (cap 2e6), |u| <= 12 (168 coordinates)
+# coordinate cokernels <x,y | u, R^m>, R = XXXYYxyxyxYXXYXyyxxYxy, m [2, 4], caps [300000, 2000000], |u| <= 12
+xyxyxYXyXYY XyXyxxxyXYXY m=2 d=y CYCLIC | INDEX 1  (defs 67202, maxlive 33588, coincidences 67201, table check OK)
+# SUMMARY m=2:CYCLIC=1 m=2:UNDECIDED=167 m=4:UNDECIDED=1
+
+## L22_5, cascade m = 2 (cap 3e5) -> m = 4 (cap 2e6), |u| <= 12 (168 coordinates)
+# coordinate cokernels <x,y | u, R^m>, R = XXXYYxyyxxYXXYXyyxYxxy, m [2, 4], caps [300000, 2000000], |u| <= 12
+# SUMMARY m=2:UNDECIDED=168
+
+## L24_6, cascade m = 2 (cap 3e5) -> m = 4 (cap 2e6), |u| <= 12 (168 coordinates)
+# coordinate cokernels <x,y | u, R^m>, R = XXXYYxxxyXYXXyyxxxYYXyxy, m [2, 4], caps [300000, 2000000], |u| <= 12
+# SUMMARY m=2:UNDECIDED=168
+
+## L24_14, cascade m = 2 (cap 3e5) -> m = 4 (cap 2e6), |u| <= 12 (168 coordinates)
+# coordinate cokernels <x,y | u, R^m>, R = XXXYYxyyxxYXXXyxYYXyxxxy, m [2, 4], caps [300000, 2000000], |u| <= 12
+# SUMMARY m=2:UNDECIDED=168
+
+## L24_53, cascade m = 2 (cap 3e5) -> m = 4 (cap 2e6), |u| <= 12 (168 coordinates)
+# coordinate cokernels <x,y | u, R^m>, R = XXYxyXyxYxyXYYXyxyXYxyxY, m [2, 4], caps [300000, 2000000], |u| <= 12
+yXYXyxYxx yXYYxyyXyxYx m=2 d=y CYCLIC | INDEX 1  (defs 115394, maxlive 115382, coincidences 115393, table check OK)
+yxYxyXYXX yxYYXyyxyXYX m=2 d=y CYCLIC | INDEX 1  (defs 97286, maxlive 97274, coincidences 97285, table check OK)
+XYxYXyxyy XYxxyXXYXyxy m=2 d=x CYCLIC | INDEX 1  (defs 102075, maxlive 102050, coincidences 102074, table check OK)
+XyxyXYxYY XyxxYXXyXYxY m=2 d=x CYCLIC | INDEX 1  (defs 98867, maxlive 98859, coincidences 98866, table check OK)
+yXYYXyxyxx YXyxxyXYXXyxx m=2 d=x CYCLIC | INDEX 1  (defs 201912, maxlive 201874, coincidences 201911, table check OK)
+# SUMMARY m=2:CYCLIC=5 m=2:UNDECIDED=163 m=4:UNDECIDED=5
