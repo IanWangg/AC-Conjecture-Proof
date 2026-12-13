@@ -1,0 +1,11 @@
+< "bt_ring.sing";
+< "bt_ideal.sing";
+LIB "primdec.lib";
+option(redSB);
+list mp = minAssGTZ(I);
+int k; int j;
+link l = ":w primes_Q.txt";
+for (k=1;k<=size(mp);k++){ ideal G = std(mp[k]); write(l, "PRIME " + string(k)); for (j=1;j<=size(G);j++){ write(l, string(G[j])); } kill G; }
+close(l);
+"primes", size(mp);
+quit;

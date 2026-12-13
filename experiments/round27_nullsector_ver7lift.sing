@@ -1,0 +1,18 @@
+// Round 27 nullsector: Groebner basis over Q of the triv3 chart (+-+) at w(0) = 1, for the
+// Ver7 lift test (experiments/round27_nullsector_ver7lift.py).  Run it in the directory that
+// contains triv3_pmp_w1xx_Q.sing, produced by
+//   python3 -B experiments/round26_nilpotent_gen.py triv3 +-+ triv3_pmp_w1xx_Q.sing --char 0 --wvals 1,x,x --polys core
+// Output: gb_pmp_Q.txt, one element per line as "<leadcoef> ; <poly>" (terms in decreasing order).
+< "triv3_pmp_w1xx_Q.sing";
+option(redSB);
+option(redTail);
+int t0 = timer;
+ideal G = slimgb(I);
+attrib(G, "isSB", 1);
+int i;
+for (i = 1; i <= ncols(G); i++)
+{
+  write(":a gb_pmp_Q.txt", string(leadcoef(G[i])) + " ; " + string(G[i]));
+}
+"GB size", size(G), "dim", dim(G), "seconds", timer - t0;
+quit;

@@ -1,0 +1,98 @@
+# Round 27 nullsector, Proposition 3.2' (Ver7 and Fib5 do not lift).  Generated 2026-12-13.
+## three labels, chart t = (+,-,+), w(0) = 1, first implementation: Singular slimgb over Q: 'GB size 503 dim 2 seconds 35'
+// King ideal CRT component: colourset triv3, t-signs +-+, weights 1,x,x, rule none, first implementation
+generators (2337) not vanishing at Ver7(sgn=1,e2=1,e3=1): 0
+generators (2337) not vanishing at Ver7(sgn=-1,e2=1,e3=1): 0
+generators (2337) not vanishing at Ver7(sgn=1,e2=-1,e3=1): 0
+generators (2337) not vanishing at Ver7(sgn=1,e2=1,e3=-1): 0
+generators (2337) not vanishing at Ver7(sgn=1,e2=-1,e3=-1): 0
+generators (2337) not vanishing at RepS3_3(sgn=1,gauge=1): 0
+generators (2337) not vanishing at RepS3_3(sgn=-1,gauge=1): 0
+generators (2337) not vanishing at RepS3_3(sgn=1,gauge=-1): 0
+negative control (Ver7(sgn=1,e2=1,e3=1) with W0 negated): 6 generators do not vanish
+Groebner basis over Q: 503 elements, max terms 11
+elements whose primitive leading coefficient is divisible by 3: 0 (the monic basis is 3-integral)
+elements whose primitive leading coefficient is divisible by 7: 0 (the monic basis is 7-integral)
+Ver7(sgn=1,e2=1,e3=1) over F_7^2: 75 of 503 Groebner elements do not vanish; shortest: W36
+Ver7(sgn=-1,e2=1,e3=1) over F_7^2: 75 of 503 Groebner elements do not vanish; shortest: W36
+Ver7(sgn=1,e2=-1,e3=1) over F_7^2: 75 of 503 Groebner elements do not vanish; shortest: W36
+Ver7(sgn=1,e2=1,e3=-1) over F_7^2: 75 of 503 Groebner elements do not vanish; shortest: W36
+Ver7(sgn=1,e2=-1,e3=-1) over F_7^2: 75 of 503 Groebner elements do not vanish; shortest: W36
+RepS3_3(sgn=1,gauge=1) over F_3^2: 0 of 503 Groebner elements do not vanish
+RepS3_3(sgn=-1,gauge=1) over F_3^2: 0 of 503 Groebner elements do not vanish
+RepS3_3(sgn=1,gauge=-1) over F_3^2: 0 of 503 Groebner elements do not vanish
+RESULT: Ver7 not a specialisation of a characteristic-0 solution; control liftable
+
+## three labels, second implementation (round26_nilpotent_gen.py --second): 'GB size 503 dim 2 seconds 31'
+// King ideal CRT component: colourset triv3, t-signs +-+, weights 1,x,x, rule none, second implementation
+generators (2337) not vanishing at Ver7(sgn=1,e2=1,e3=1): 0
+generators (2337) not vanishing at Ver7(sgn=-1,e2=1,e3=1): 0
+generators (2337) not vanishing at Ver7(sgn=1,e2=-1,e3=1): 0
+generators (2337) not vanishing at Ver7(sgn=1,e2=1,e3=-1): 0
+generators (2337) not vanishing at Ver7(sgn=1,e2=-1,e3=-1): 0
+generators (2337) not vanishing at RepS3_3(sgn=1,gauge=1): 0
+generators (2337) not vanishing at RepS3_3(sgn=-1,gauge=1): 0
+generators (2337) not vanishing at RepS3_3(sgn=1,gauge=-1): 0
+negative control (Ver7(sgn=1,e2=1,e3=1) with W0 negated): 6 generators do not vanish
+Groebner basis over Q: 503 elements, max terms 11
+elements whose primitive leading coefficient is divisible by 3: 0 (the monic basis is 3-integral)
+elements whose primitive leading coefficient is divisible by 7: 0 (the monic basis is 7-integral)
+Ver7(sgn=1,e2=1,e3=1) over F_7^2: 75 of 503 Groebner elements do not vanish; shortest: W36
+Ver7(sgn=-1,e2=1,e3=1) over F_7^2: 75 of 503 Groebner elements do not vanish; shortest: W36
+Ver7(sgn=1,e2=-1,e3=1) over F_7^2: 75 of 503 Groebner elements do not vanish; shortest: W36
+Ver7(sgn=1,e2=1,e3=-1) over F_7^2: 75 of 503 Groebner elements do not vanish; shortest: W36
+Ver7(sgn=1,e2=-1,e3=-1) over F_7^2: 75 of 503 Groebner elements do not vanish; shortest: W36
+RepS3_3(sgn=1,gauge=1) over F_3^2: 0 of 503 Groebner elements do not vanish
+RepS3_3(sgn=-1,gauge=1) over F_3^2: 0 of 503 Groebner elements do not vanish
+RepS3_3(sgn=1,gauge=-1) over F_3^2: 0 of 503 Groebner elements do not vanish
+RESULT: Ver7 not a specialisation of a characteristic-0 solution; control liftable
+
+## two labels, chart t = (+,-), w(0) = 1: 'GB size 16 dim 1'
+// King ideal CRT component: colourset triv2, t-signs +-, weights 1,x, rule none, first implementation
+generators (121) not vanishing at Fib5(w1=3,sgn=1): 0
+generators (121) not vanishing at Fib5(w1=3,sgn=-1): 0
+negative control (Fib5(w1=3,sgn=1) with W0 negated): 4 generators do not vanish
+Groebner basis over Q: 16 elements, max terms 2
+elements whose primitive leading coefficient is divisible by 5: 0 (the monic basis is 5-integral)
+Fib5(w1=3,sgn=1) over F_5^2: 6 of 16 Groebner elements do not vanish; shortest: W10
+Fib5(w1=3,sgn=-1) over F_5^2: 6 of 16 Groebner elements do not vanish; shortest: W10
+RESULT: Fib5 not a specialisation of a characteristic-0 solution
+
+## two labels: exact verification of the lift() certificates for V011111 (= W9) and V111111 (= W10)
+// King ideal CRT component: colourset triv2, t-signs +-, weights 1,x, rule none, first implementation
+cert2_1.txt: target W9 = sum of 15 multiples of generators: VERIFIED; common denominator 30 (primes [2, 3, 5])
+cert2_2.txt: target W10 = sum of 15 multiples of generators: VERIFIED; common denominator 10 (primes [2, 5])
+ALL CERTIFICATES VERIFIED
+
+## parity structure (experiments/round27_nullsector_parity.py)
+triv3 (t-signs +-+): 66 classes, 48 odd, 29 single-variable basis elements; single = odd: False; single within odd: True; classes with a triad (a,a,a), t(a) = -1: 10, all forced: True
+triv2 (t-signs +-): 11 classes, 8 odd, 8 single-variable basis elements; single = odd: True; single within odd: True; classes with a triad (a,a,a), t(a) = -1: 4, all forced: True
+PARITY: every forced single variable is an odd class, and every class with a triad (a,a,a), t(a) = -1, is forced
+
+## nilpotency of the odd classes modulo the three-label Q-ideal (experiments/round27_nullsector_parity_nilp.sing, _nilp2.sing)
+W1: no power <= 8 in I
+W7: no power <= 8 in I
+W8: no power <= 8 in I
+W11: no power <= 8 in I
+W13: no power <= 8 in I
+W19: no power <= 8 in I
+W28: no power <= 8 in I
+W30: no power <= 8 in I
+W32: no power <= 8 in I
+W38: no power <= 8 in I
+W41: no power <= 8 in I
+W43: no power <= 8 in I
+W45: no power <= 8 in I
+W46: no power <= 8 in I
+W47: no power <= 8 in I
+W49: no power <= 8 in I
+W53: no power <= 8 in I
+W63: no power <= 8 in I
+W64: no power <= 8 in I
+odd classes not nilpotent mod I (up to power 8): 19
+odd classes W with W*w1*w2 not nilpotent mod I (up to power 8): 19
+
+## Rabinowitsch tests (Singular -q experiments/round27_nullsector_rabin.sing): W1 = V000001, W38 = V011120, W63 = V122221
+@@W1*w1*w2 in the radical (1 in I + (1 - y*W1*w1*w2)): 0, GB size 72, dim 0
+@@W38*w1*w2 in the radical (1 in I + (1 - y*W38*w1*w2)): 0, GB size 80, dim 1
+@@W63*w1*w2 in the radical (1 in I + (1 - y*W63*w1*w2)): 0, GB size 72, dim 0

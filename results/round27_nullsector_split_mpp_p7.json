@@ -1,0 +1,309 @@
+{
+ "chart": "triv3 (-++) at w(0)=1 over F_7 (t-signs -++, weights 1,x,x)",
+ "method": "CRT splitting tree (experiments/round26_nilpotent_split.py, Round 26 Lemma S) + leaf check (experiments/round27_nullsector_leafcheck.py)",
+ "commands": [
+  "python3 -B experiments/round26_nilpotent_gen.py --char 7 --wvals 1,x,x -- triv3 -++ triv3_mpp_w1xx_p7.sing   (as run by round27_nullsector_fpcharts.py)",
+  "python3 -B experiments/round26_nilpotent_split.py triv3_mpp_w1xx_p7.sing split_mpp_p7 --fulltime 120 --unitime 300 --memkb 2900000",
+  "python3 -B experiments/round27_nullsector_leafcheck.py triv3_mpp_w1xx_p7.sing split_mpp_p7 --json leaf_mpp_p7.json"
+ ],
+ "tree": {
+  "component": "/tmp/claude-0/s/481689775154/scratchpad/nullsector/fp/triv3_mpp_w1xx_p7.sing",
+  "nodes": [
+   {
+    "tag": "r",
+    "subs": [],
+    "extra": [],
+    "depth": 0,
+    "split": {
+     "variable": "W14",
+     "factors": [
+      [
+       "W14",
+       1
+      ],
+      [
+       "W14-3",
+       1
+      ],
+      [
+       "W14-1",
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "tag": "r.W140",
+    "subs": [
+     [
+      "W14",
+      "-(0)/(1)"
+     ]
+    ],
+    "extra": [],
+    "depth": 1,
+    "leaf": {
+     "leaf_file": "/tmp/claude-0/s/481689775154/scratchpad/nullsector/fp/split_mpp_p7/leaf_r.W140.txt",
+     "gb_size": 590,
+     "dim": 2,
+     "seconds": 86
+    }
+   },
+   {
+    "tag": "r.W141",
+    "subs": [
+     [
+      "W14",
+      "-(-3)/(1)"
+     ]
+    ],
+    "extra": [],
+    "depth": 1,
+    "split": {
+     "variable": "W38",
+     "factors": [
+      [
+       "W38",
+       1
+      ],
+      [
+       "W38+1",
+       1
+      ],
+      [
+       "W38+3",
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "tag": "r.W141.W380",
+    "subs": [
+     [
+      "W14",
+      "-(-3)/(1)"
+     ],
+     [
+      "W38",
+      "-(0)/(1)"
+     ]
+    ],
+    "extra": [],
+    "depth": 2,
+    "leaf": {
+     "leaf_file": "/tmp/claude-0/s/481689775154/scratchpad/nullsector/fp/split_mpp_p7/leaf_r.W141.W380.txt",
+     "gb_size": 1,
+     "dim": -1,
+     "seconds": 7
+    }
+   },
+   {
+    "tag": "r.W141.W381",
+    "subs": [
+     [
+      "W14",
+      "-(-3)/(1)"
+     ],
+     [
+      "W38",
+      "-(1)/(1)"
+     ]
+    ],
+    "extra": [],
+    "depth": 2,
+    "leaf": {
+     "leaf_file": "/tmp/claude-0/s/481689775154/scratchpad/nullsector/fp/split_mpp_p7/leaf_r.W141.W381.txt",
+     "gb_size": 1,
+     "dim": -1,
+     "seconds": 7
+    }
+   },
+   {
+    "tag": "r.W141.W382",
+    "subs": [
+     [
+      "W14",
+      "-(-3)/(1)"
+     ],
+     [
+      "W38",
+      "-(3)/(1)"
+     ]
+    ],
+    "extra": [],
+    "depth": 2,
+    "leaf": {
+     "leaf_file": "/tmp/claude-0/s/481689775154/scratchpad/nullsector/fp/split_mpp_p7/leaf_r.W141.W382.txt",
+     "gb_size": 1,
+     "dim": -1,
+     "seconds": 8
+    }
+   },
+   {
+    "tag": "r.W142",
+    "subs": [
+     [
+      "W14",
+      "-(-1)/(1)"
+     ]
+    ],
+    "extra": [],
+    "depth": 1,
+    "split": {
+     "variable": "W55",
+     "factors": [
+      [
+       "W55",
+       1
+      ],
+      [
+       "W55-2",
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "tag": "r.W142.W550",
+    "subs": [
+     [
+      "W14",
+      "-(-1)/(1)"
+     ],
+     [
+      "W55",
+      "-(0)/(1)"
+     ]
+    ],
+    "extra": [],
+    "depth": 2,
+    "leaf": {
+     "leaf_file": "/tmp/claude-0/s/481689775154/scratchpad/nullsector/fp/split_mpp_p7/leaf_r.W142.W550.txt",
+     "gb_size": 71,
+     "dim": 0,
+     "seconds": 13
+    }
+   },
+   {
+    "tag": "r.W142.W551",
+    "subs": [
+     [
+      "W14",
+      "-(-1)/(1)"
+     ],
+     [
+      "W55",
+      "-(-2)/(1)"
+     ]
+    ],
+    "extra": [],
+    "depth": 2,
+    "leaf": {
+     "leaf_file": "/tmp/claude-0/s/481689775154/scratchpad/nullsector/fp/split_mpp_p7/leaf_r.W142.W551.txt",
+     "gb_size": 71,
+     "dim": 0,
+     "seconds": 14
+    }
+   }
+  ],
+  "seconds": 560
+ },
+ "leafcheck": {
+  "component": "/tmp/claude-0/s/481689775154/scratchpad/nullsector/fp/triv3_mpp_w1xx_p7.sing",
+  "unresolved": [],
+  "leaves": [
+   {
+    "tag": "r.W140",
+    "gb_size": 590,
+    "dim": 2,
+    "nonzero_diffs": [
+     "TV_C2_H1_2_tw0",
+     "TV_C2_H1_2_tw1",
+     "TV_C2_H1_2x2_tw0",
+     "TV_C2_H1_3_tw0",
+     "TV_C2_H1_3_tw1",
+     "TV_C1_H1_3_tw2",
+     "TV_C1_H1_4_tw0",
+     "TV_C2_H1_4_tw1",
+     "TV_C2_H1_4_tw2",
+     "TV_C1_H1_5_tw0",
+     "TV_C2_H1_5_tw2",
+     "TV_C2_H1_5_tw3",
+     "TV_C2_H1_6_tw1",
+     "TV_C2_H1_7_tw0",
+     "TV_C2_H1_7_tw3",
+     "TV_C2_H1_8_tw0",
+     "TV_L72_King",
+     "TV_L83_King"
+    ],
+    "noncontrol_nonzero": []
+   },
+   {
+    "tag": "r.W141.W380",
+    "gb_size": 1,
+    "dim": -1,
+    "unit": true
+   },
+   {
+    "tag": "r.W141.W381",
+    "gb_size": 1,
+    "dim": -1,
+    "unit": true
+   },
+   {
+    "tag": "r.W141.W382",
+    "gb_size": 1,
+    "dim": -1,
+    "unit": true
+   },
+   {
+    "tag": "r.W142.W550",
+    "gb_size": 71,
+    "dim": 0,
+    "nonzero_diffs": [
+     "TV_C2_H1_2_tw0",
+     "TV_C2_H1_2_tw1",
+     "TV_C2_H1_2x2_tw0",
+     "TV_C2_H1_3_tw0",
+     "TV_C2_H1_3_tw1",
+     "TV_C1_H1_3_tw2",
+     "TV_C1_H1_4_tw0",
+     "TV_C2_H1_4_tw1",
+     "TV_C2_H1_4_tw2",
+     "TV_C1_H1_5_tw0",
+     "TV_C2_H1_5_tw2",
+     "TV_C2_H1_5_tw3",
+     "TV_C2_H1_7_tw0",
+     "TV_C2_H1_7_tw3",
+     "TV_L72_King"
+    ],
+    "noncontrol_nonzero": []
+   },
+   {
+    "tag": "r.W142.W551",
+    "gb_size": 71,
+    "dim": 0,
+    "nonzero_diffs": [
+     "TV_C2_H1_2_tw0",
+     "TV_C2_H1_2_tw1",
+     "TV_C2_H1_2x2_tw0",
+     "TV_C2_H1_3_tw0",
+     "TV_C2_H1_3_tw1",
+     "TV_C1_H1_3_tw2",
+     "TV_C1_H1_4_tw0",
+     "TV_C2_H1_4_tw1",
+     "TV_C2_H1_4_tw2",
+     "TV_C1_H1_5_tw0",
+     "TV_C2_H1_5_tw2",
+     "TV_C2_H1_5_tw3",
+     "TV_C2_H1_7_tw0",
+     "TV_C2_H1_7_tw3",
+     "TV_L72_King"
+    ],
+    "noncontrol_nonzero": []
+   }
+  ],
+  "complete_and_clean": true
+ }
+}
