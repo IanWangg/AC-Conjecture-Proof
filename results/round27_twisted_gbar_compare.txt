@@ -1,0 +1,35 @@
+# Round 27 twisted: exact chi-lifts (r27gbar --exactlift, Theorem 4.6) vs slope-engine partner lists
+# produced by experiments/round27_twisted_gbar_compare.py; runtimes of the r27gbar runs (wall seconds):
+#   u18a H=100 rc=0 wall=10.359942166
+#   u17 H=100 rc=0 wall=12.955998806
+#   ak3 H=30 rc=0 wall=.705684971
+#   c3 H=20 rc=0 wall=3.970069759
+#   r325 H=200 rc=0 wall=37.233308076
+#   c4 H=50 rc=0 wall=107.548405842
+#   done
+## u18a: python3 -B experiments/round27_twisted_gbar_compare.py results/round27_twisted_slopes_u18a_H2000.txt results/round27_twisted_gbar_u18a_H100.txt --maxheight 2000
+# compare results/round27_twisted_slopes_u18a_H2000.txt vs results/round27_twisted_gbar_u18a_H100.txt: exact-lift classes 4, engine classes 4, lifted-not-in-engine (<= H) 0, beyond H 0, engine-not-lifted 0
+## u17: python3 -B experiments/round27_twisted_gbar_compare.py results/round27_twisted_slopes_u17_H2000.txt results/round27_twisted_gbar_u17_H100.txt --maxheight 2000
+# compare results/round27_twisted_slopes_u17_H2000.txt vs results/round27_twisted_gbar_u17_H100.txt: exact-lift classes 6, engine classes 6, lifted-not-in-engine (<= H) 0, beyond H 0, engine-not-lifted 0
+## r325: python3 -B experiments/round27_twisted_gbar_compare.py results/round27_twisted_slopes_r325_H2000.txt results/round27_twisted_gbar_r325_H200.txt --maxheight 2000
+# compare results/round27_twisted_slopes_r325_H2000.txt vs results/round27_twisted_gbar_r325_H200.txt: exact-lift classes 0, engine classes 0, lifted-not-in-engine (<= H) 0, beyond H 0, engine-not-lifted 0
+## c4: python3 -B experiments/round27_twisted_gbar_compare.py results/round27_twisted_slopes_c4_H2000.txt results/round27_twisted_gbar_c4_H50.txt --maxheight 2000
+# compare results/round27_twisted_slopes_c4_H2000.txt vs results/round27_twisted_gbar_c4_H50.txt: exact-lift classes 19, engine classes 19, lifted-not-in-engine (<= H) 0, beyond H 0, engine-not-lifted 0
+## ak3: python3 -B experiments/round27_twisted_gbar_compare.py results/round27_twisted_slopes_ak3_H60.txt results/round27_twisted_gbar_ak3_H30.txt --maxheight 60
+# compare results/round27_twisted_slopes_ak3_H60.txt vs results/round27_twisted_gbar_ak3_H30.txt: exact-lift classes 9, engine classes 9, lifted-not-in-engine (<= H) 0, beyond H 0, engine-not-lifted 0
+## c3: python3 -B experiments/round27_twisted_gbar_compare.py results/round27_twisted_slopes_c3_H40.txt results/round27_twisted_gbar_c3_H20.txt --maxheight 40
+# compare results/round27_twisted_slopes_c3_H40.txt vs results/round27_twisted_gbar_c3_H20.txt: exact-lift classes 40, engine classes 40, lifted-not-in-engine (<= H) 0, beyond H 0, engine-not-lifted 0
+## U18a ball lift: r27gbar --families u18a.fam --H 30 --ref "1,-1,0,-1;-1,0,-3,1" --lift 3000
+  LIFTSUMMARY u18a_f0_T2_5: lifted partner slopes 2, of height > H 0, outside ref 0
+  LIFTSUMMARY u18a_f1_T2_9: lifted partner slopes 2, of height > H 0, outside ref 0
+## second batch (wall seconds):
+#   u18a H=300 rc=0 wall=166.886365104
+#   r325 H=500 rc=0 wall=379.317584890
+#   c4 H=100 rc=0 wall=336.358020203
+#   done
+## u18a: python3 -B experiments/round27_twisted_gbar_compare.py results/round27_twisted_slopes_u18a_H2000.txt results/round27_twisted_gbar_u18a_H300.txt --maxheight 2000
+# compare results/round27_twisted_slopes_u18a_H2000.txt vs results/round27_twisted_gbar_u18a_H300.txt: exact-lift classes 4, engine classes 4, lifted-not-in-engine (<= H) 0, beyond H 0, engine-not-lifted 0
+## r325: python3 -B experiments/round27_twisted_gbar_compare.py results/round27_twisted_slopes_r325_H2000.txt results/round27_twisted_gbar_r325_H500.txt --maxheight 2000
+# compare results/round27_twisted_slopes_r325_H2000.txt vs results/round27_twisted_gbar_r325_H500.txt: exact-lift classes 0, engine classes 0, lifted-not-in-engine (<= H) 0, beyond H 0, engine-not-lifted 0
+## c4: python3 -B experiments/round27_twisted_gbar_compare.py results/round27_twisted_slopes_c4_H2000.txt results/round27_twisted_gbar_c4_H100.txt --maxheight 2000
+# compare results/round27_twisted_slopes_c4_H2000.txt vs results/round27_twisted_gbar_c4_H100.txt: exact-lift classes 19, engine classes 19, lifted-not-in-engine (<= H) 0, beyond H 0, engine-not-lifted 0

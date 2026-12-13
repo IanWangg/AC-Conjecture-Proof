@@ -1,0 +1,25 @@
+# Round 27 twisted: second-implementation comparisons (experiments/round27_twisted_check.py compare)
+# C4: C++ slope engine H=300 (results/round27_twisted_slopes_c4_H300.txt) vs Python slopes H=8 and Python enum L=40
+# compare c4_H300.out vs py_c4_slopes.out (PYSLOPE): 17 slope classes agree, 0 mismatches
+# compare c4_H300.out vs py_c4_enum40.out (ENUM): 15 slope classes agree, 0 mismatches
+# C4 python runtimes:
+slopes rc=0 wall=3.687666287
+compare-slopes rc=0
+enum rc=0 wall=19.438162242
+compare-enum rc=0
+done
+# U17: C++ slope engine H=25 (results/round27_twisted_slopes_u17_H25.txt) vs Python slopes H=25 and Python enum L=66
+# compare cpp_u17_H25.out vs py_u17_slopes.out (PYSLOPE): 6 slope classes agree, 0 mismatches
+# compare cpp_u17_H25.out vs py_u17_enum66.out (ENUM): 5 slope classes agree, 0 mismatches
+# tsearch vs slope engine H=2000, L=500:
+# compare /home/user/ac-conjecture-proof/results/round27_twisted_slopes_u17_H2000.txt vs /home/user/ac-conjecture-proof/results/round27_twisted_tsearch_u17_L500.txt (ENUM): 6 slope classes agree, 0 mismatches
+# compare /home/user/ac-conjecture-proof/results/round27_twisted_slopes_u18a_H2000.txt vs /home/user/ac-conjecture-proof/results/round27_twisted_tsearch_u18a_L500.txt (ENUM): 4 slope classes agree, 0 mismatches
+# compare /home/user/ac-conjecture-proof/results/round27_twisted_slopes_r325_H2000.txt vs /home/user/ac-conjecture-proof/results/round27_twisted_tsearch_r325_L500.txt (PYSLOPE): 0 slope classes agree, 0 mismatches
+# compare /home/user/ac-conjecture-proof/results/round27_twisted_slopes_c4_H2000.txt vs /home/user/ac-conjecture-proof/results/round27_twisted_tsearch_c4_L500.txt (ENUM): 19 slope classes agree, 0 mismatches
+# tsearch vs slope engine, L=300:
+# compare /home/user/ac-conjecture-proof/results/round27_twisted_slopes_u17_H2000.txt vs /home/user/ac-conjecture-proof/results/round27_twisted_tsearch_u17_L300.txt (ENUM): 6 slope classes agree, 0 mismatches
+# compare /home/user/ac-conjecture-proof/results/round27_twisted_slopes_u18a_H2000.txt vs /home/user/ac-conjecture-proof/results/round27_twisted_tsearch_u18a_L300.txt (ENUM): 4 slope classes agree, 0 mismatches
+# compare /home/user/ac-conjecture-proof/results/round27_twisted_slopes_r325_H2000.txt vs /home/user/ac-conjecture-proof/results/round27_twisted_tsearch_r325_L300.txt (PYSLOPE): 0 slope classes agree, 0 mismatches
+# compare /home/user/ac-conjecture-proof/results/round27_twisted_slopes_c4_H2000.txt vs /home/user/ac-conjecture-proof/results/round27_twisted_tsearch_c4_L300.txt (ENUM): 19 slope classes agree, 0 mismatches
+# compare /home/user/ac-conjecture-proof/results/round27_twisted_slopes_ak3_H60.txt vs /home/user/ac-conjecture-proof/results/round27_twisted_tsearch_ak3_L300.txt (ENUM): 9 slope classes agree, 0 mismatches
+# compare /home/user/ac-conjecture-proof/results/round27_twisted_slopes_c3_H40.txt vs /home/user/ac-conjecture-proof/results/round27_twisted_tsearch_c3_L300.txt (ENUM): 40 slope classes agree, 0 mismatches

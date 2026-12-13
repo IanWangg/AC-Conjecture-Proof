@@ -1,0 +1,40 @@
+# Round 27 verlinde -- implementation 2 (independent check)
+
+## 1. Group algebras: brute-force Hom counts vs Z_{kG} (implementation 1)
+  kS3 (Vec, mod 1000003): |G| = 6; Hom counts AK2=1, AK3=1, AK3_r1inv=1, C4=1, P1=1, P2=1, Q8=10, R325=1, SL23=3, SL25=1, U17=1, U18a=1, U18b=1, Z2=4, Z2*Z3=12, Z3=3, Z5=1, Z^2=18, braid33=6, free_x=6, std=1, u066=1, u102=1
+  brute-force #Hom(pi_1(P), G)                               vs impl.1 [kS3 (Vec, mod 1000003)]: AGREE on all 23
+  kA4 (Vec, mod 1000003): |G| = 12; Hom counts AK2=1, AK3=1, AK3_r1inv=1, C4=1, P1=1, P2=1, Q8=16, R325=1, SL23=33, SL25=1, U17=1, U18a=1, U18b=1, Z2=4, Z2*Z3=36, Z3=9, Z5=1, Z^2=48, braid33=36, free_x=12, std=1, u066=1, u102=1
+  brute-force #Hom(pi_1(P), G)                               vs impl.1 [kA4 (Vec, mod 1000003)]: AGREE on all 23
+  kSL(2,3) (Vec, mod 1000003): |G| = 24; Hom counts AK2=1, AK3=1, AK3_r1inv=1, C4=1, P1=1, P2=1, Q8=28, R325=1, SL23=33, SL25=1, U17=1, U18a=1, U18b=1, Z2=2, Z2*Z3=18, Z3=9, Z5=1, Z^2=168, braid33=72, free_x=24, std=1, u066=1, u102=1
+  brute-force #Hom(pi_1(P), G)                               vs impl.1 [kSL(2,3) (Vec, mod 1000003)]: AGREE on all 23
+
+## 2. Ver_p Hopf algebras, big lifts, trace-criterion integrals, O-side evaluation
+  p=5: S^3(J_3) dim 10, rank t^{p-1} = 2 -> projective
+  p=5: S^4(J_3) dim 15, rank t^{p-1} = 3 -> projective
+  S(L_3) in Ver_5: big lift dim 10, dim End_{Z/p}(H) = 26, (0.3s)
+    values: AK2=1, AK3=1, AK3_r1inv=1, C4=1, P1=1, P2=1, Q8=1, R325=1, SL23=4, SL25=1, U17=1, U18a=1, U18b=1, Z2=4, Z2*Z3=1, Z3=4, Z5=0, Z^2=0, braid33=0, free_x=0, std=1, u066=1, u102=1
+  O-side big lift                                            vs impl.1 [S(L_3) in Ver_5]: AGREE on all 23
+    Cor. A' prediction det(E)^2: matches all
+  U(sl(L_2)) = U(L_3) in Ver_5: big lift dim 10, dim End_{Z/p}(H) = 26, (0.4s)
+    values: AK2=1, AK3=1, AK3_r1inv=1, C4=1, P1=1, P2=1, Q8=1, R325=1, SL23=4, SL25=1, U17=1, U18a=1, U18b=1, Z2=4, Z2*Z3=1, Z3=4, Z5=0, Z^2=0, braid33=0, free_x=0, std=1, u066=1, u102=1
+  O-side big lift                                            vs impl.1 [U(sl(L_2)) = U(L_3) in Ver_5]: AGREE on all 23
+    Cor. A' prediction det(E)^2: matches all
+  p=7: S^5(J_3) dim 21, rank t^{p-1} = 3 -> projective
+  S(L_3) in Ver_7: big lift dim 35, dim End_{Z/p}(H) = 203, (39.8s)
+    values: AK2=1, AK3=1, AK3_r1inv=1, C4=1, P1=1, P2=1, Q8=4, R325=1, SL23=4, SL25=1, U17=1, U18a=1, U18b=1, Z2=2, Z2*Z3=1, Z3=4, Z5=2, Z^2=0, braid33=0, free_x=0, std=1, u066=1, u102=1
+  O-side big lift                                            vs impl.1 [S(L_3) in Ver_7]: AGREE on all 23
+    Cor. A' prediction det(E)^4: matches all
+  U(sl(L_2)) = U(L_3) in Ver_7: big lift dim 35, dim End_{Z/p}(H) = 203, (31.5s)
+    values: AK2=1, AK3=1, AK3_r1inv=1, C4=1, P1=1, P2=1, Q8=4, R325=1, SL23=4, SL25=1, U17=1, U18a=1, U18b=1, Z2=2, Z2*Z3=1, Z3=4, Z5=2, Z^2=0, braid33=0, free_x=0, std=1, u066=1, u102=1
+  O-side big lift                                            vs impl.1 [U(sl(L_2)) = U(L_3) in Ver_7]: AGREE on all 23
+    Cor. A' prediction det(E)^4: matches all
+
+## 3. Twisted Fox-determinant predictions (Corollary A'') vs implementation 1
+  S(L_3) # k[Z/2] in Ver_5: sum over Hom(pi_1, Z/2) of det(Fox^sign)^2: AK2=1, AK3=1, AK3_r1inv=1, C4=1, P1=1, P2=1, Q8=1, R325=1, SL23=4, SL25=1, U17=1, U18a=1, U18b=1, Z2=4, Z2*Z3=1, Z3=4, Z5=0, Z^2=0, braid33=0, free_x=0, std=1, u066=1, u102=1
+  twisted Fox prediction                                     vs impl.1 [S(L_3) # k[Z/2] in Ver_5]: AGREE on all 23
+  S(L_3) # k[Z/2] in Ver_7: sum over Hom(pi_1, Z/2) of det(Fox^sign)^4: AK2=1, AK3=1, AK3_r1inv=1, C4=1, P1=1, P2=1, Q8=4, R325=1, SL23=4, SL25=1, U17=1, U18a=1, U18b=1, Z2=2, Z2*Z3=1, Z3=4, Z5=2, Z^2=0, braid33=0, free_x=0, std=1, u066=1, u102=1
+  twisted Fox prediction                                     vs impl.1 [S(L_3) # k[Z/2] in Ver_7]: AGREE on all 23
+  Lambda(L_4 (x) k^2) # k[Z/3] in Ver_5 (supergroup): sum over Hom(pi_1, Z/3) of det(Fox^rho) (2n x 2n): AK2=1, AK3=1, AK3_r1inv=1, C4=1, P1=1, P2=1, Q8=1, R325=1, SL23=4, SL25=1, U17=1, U18a=1, U18b=1, Z2=4, Z2*Z3=1, Z3=4, Z5=0, Z^2=0, braid33=0, free_x=0, std=1, u066=1, u102=1
+  twisted Fox prediction                                     vs impl.1 [Lambda(L_4 (x) k^2) # k[Z/3] in Ver_5 (supergroup)]: AGREE on all 23
+
+# summary: 230 of 230 compared values agree; total time 72.3s

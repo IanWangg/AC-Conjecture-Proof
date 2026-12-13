@@ -1,0 +1,16 @@
+# nice -n 10 lake env lean ACResearch/Round27/TwistedSlopes.lean   (run in lean/; 2026-12-13)
+'ACResearch.Round27.TwistedSlopes.twist_torus' depends on axioms: [propext, Quot.sound]
+'ACResearch.Round27.TwistedSlopes.twist_hidden_mem_stab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round27.TwistedSlopes.matOf_twist_hidden' depends on axioms: [propext, Quot.sound]
+'ACResearch.Round27.TwistedSlopes.matOf_twist_hidden_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round27.TwistedSlopes.chi_twist' depends on axioms: [propext, Quot.sound]
+rc=0 wall=4.235729695 s
+# nice -n 10 lake env lean ACResearch/Round27/TwistedChiLift.lean   (run in lean/; 2026-12-13)
+'Round27.TwistedChiLift.chi_congr' depends on axioms: [propext, Quot.sound]
+'Round27.TwistedChiLift.prim_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round27.TwistedChiLift.step4_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round27.TwistedChiLift.boundary_only_P3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round27.TwistedChiLift.caseb_P3' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 wall=7.655886615 s
+# grep -n 'sorry\|native_decide' on both files: TwistedSlopes.lean line 31 (docstring sentence) only; TwistedChiLift.lean no match
+0
