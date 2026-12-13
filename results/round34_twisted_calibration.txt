@@ -1,0 +1,424 @@
+# Round 34 twisted: calibration and soundness tests (computed). Inputs: results/round34_twisted_controls.txt (prefix CTRL_*), results/round34_twisted_tamper.txt.
+#
+# === A. Exact check of Proposition 1 on the 22 conjugacies with explicit conjugator k (results/round33_collins_positive.txt) ===
+# python3 experiments/round34_twisted_checkstar.py   (columns: W u t rank |k| eq kappa (*) cocycle)
+XXXXXYxxxxyy xxxxxyXXXXYYY XYXyyXyyXyy rank 5 |k| 77 True True True True
+XXXXXyxxxxYY xxxxxyXXXXYxyyy XyXYYXYYXYY rank 5 |k| 77 True True True True
+XXXXYxxxxYXyyy xxxxxyXXXXYYY XYXyyXyyXyy rank 4 |k| 140 True True True True
+XXXXYxxxyy xxxxyXXXYYY XYXyyXyyXyy rank 4 |k| 52 True True True True
+XXXXyxxxYY xxxxyXXXYxyyy XyXYYXYYXYY rank 4 |k| 52 True True True True
+XXXYxxxYXyyy xxxxyXXXYYY XYXyyXyyXyy rank 3 |k| 55 True True True True
+XXXYxxyy xxxyXXYYY XYXyyXyyXyy rank 3 |k| 32 True True True True
+XXXYxxyyy xxxyXXYY XYXyyyXyyy rank 5 |k| 48 True True True True
+xxxxxyXXXXYY xxxxxyxYYYXXXXY xyxYYxYYxYY rank 5 |k| 8 True True True True
+xxxxxyXXXXYYY xxxxxyxYYYXXXXXy xyxYYYxYYY rank 9 |k| 1 True True True True
+xxxxxyxYYYXXXXXy xxxxxyXXXXYYY xyxYYxYYxYY rank 7 |k| 42 True True True True
+xxxxyXXXYY XXXXYxxxyyy xyxYYxYYxYY rank 4 |k| 63 True True True True
+xxxxyXXXYY XXXXyxxxYXyyy xyxYYxYYxYY rank 4 |k| 63 True True True True
+xxxxyXXXYY YYYYxyXXXyxxx xyxYYxYYxYY rank 4 |k| 111 True True True True
+xxxxyXXXYY xxxxyxYYYXXXY xyxYYxYYxYY rank 4 |k| 6 True True True True
+xxxxyXXXYYY xxxxyxYYYXXXXy xyxYYYxYYY rank 7 |k| 1 True True True True
+xxxxyxYYYXXXXy xxxxyXXXYYY xyxYYxYYxYY rank 6 |k| 33 True True True True
+xxxyXXXyxYYY XXXXYxxxyyy xyxYYxYYxYY rank 3 |k| 114 True True True True
+xxxyXXYY XXXYxxyyy xyxYYxYYxYY rank 3 |k| 38 True True True True
+xxxyXXYYY XXXYxxyy xyxYYYxYYY rank 5 |k| 60 True True True True
+xxxyXXYYY YYYxyXXyxx xyxYYYxYYY rank 5 |k| 60 True True True True
+yyyyXYYYxx xxxxyXYYYXyyy yXyxxyxxyxx rank 4 |k| 50 True True True True
+# checked 22 conjugacies
+# A summary: 22 of 22 satisfy all four identities exactly
+#
+# === B. 46 fibred true conjugacies (round-32-conj 4.3 (A)); scan 13 64 2,3,5,7 (full system) ===
+METANOSEP XXXXXYxxxxyy xxxxxyXXXXYYY XYXyyXyyXyy 28
+METANOSEP XXXXXYxxxxyy xxxxyXXXXyxYYYY XYXyyXyyXyy 28
+METANOSEP XXXXXYxxxxyyy xxxxxyXXXXYY XYXyyyXyyy 28
+METANOSEP XXXXXYxxxxyyy xxxxyXXXXyxYYY XYXyyyXyyy 28
+METANOSEP XXXXXyxxxxYXyyy xxxxxyXXXXYY XyyyXyyyXY 48
+METANOSEP XXXXXyxxxxYY xxxxxyXXXXYxyyy XyXYYXYYXYY 28
+METANOSEP XXXXYxxxxYXyyy xxxxxyXXXXYYY XYXyyXyyXyy 32
+METANOSEP XXXXYxxxxYXyyyy xxxxxyXXXXYY XYXyyyXyyy 64
+METANOSEP XXXXYxxxyy xxxxyXXXYYY XYXyyXyyXyy 24
+METANOSEP XXXXYxxxyyy xxxxyXXXYY XYXyyyXyyy 16
+METANOSEP XXXXYxxxyyy xxxyXXXyxYYY XYXyyyXyyy 16
+METANOSEP XXXXyxxxYXyyy xxxxyXXXYY XyyyXyyyXY 12
+METANOSEP XXXXyxxxYY xxxxyXXXYxyyy XyXYYXYYXYY 24
+METANOSEP XXXYxxxYXyyy xxxxyXXXYYY XYXyyXyyXyy 32
+METANOSEP XXXYxxyy xxxyXXYYY XYXyyXyyXyy 44
+METANOSEP XXXYxxyyy xxxyXXYY XYXyyyXyyy 28
+METANOSEP YYYYxyXXXyxxx xxxxyXXXYY YYYxYYYxyx 24
+METANOSEP xxxxxyXXXXYY XXXXXYxxxxyyy xyxYYxYYxYY 28
+METANOSEP xxxxxyXXXXYY XXXXXyxxxxYXyyy xyxYYxYYxYY 28
+METANOSEP xxxxxyXXXXYY XXXXYxxxxYXyyyy xyxYYxYYxYY 28
+METANOSEP xxxxxyXXXXYY xxxxxyxYYYXXXXY xyxYYxYYxYY 28
+METANOSEP xxxxxyXXXXYYY XXXXXYxxxxyy xyxYYYxYYY 28
+METANOSEP xxxxxyXXXXYYY XXXXYxxxxYXyyy xyxYYYxYYY 28
+METANOSEP xxxxxyXXXXYYY xxxxxyxYYYXXXXXy xyxYYYxYYY 28
+METANOSEP xxxxxyXXXXYxyyy XXXXXyxxxxYY xyyyxyyyxY 48
+METANOSEP xxxxxyxYYYXXXXXy xxxxxyXXXXYYY xyxYYxYYxYY 48
+METANOSEP xxxxxyxYYYXXXXY xxxxxyXXXXYY xyxYYYxYYY 20
+METANOSEP xxxxyXXXXyxYYY XXXXXYxxxxyyy xyxYYxYYxYY 32
+METANOSEP xxxxyXXXXyxYYYY XXXXXYxxxxyy xyxYYYxYYY 64
+METANOSEP xxxxyXXXYY XXXXYxxxyyy xyxYYxYYxYY 24
+METANOSEP xxxxyXXXYY XXXXyxxxYXyyy xyxYYxYYxYY 24
+METANOSEP xxxxyXXXYY YYYYxyXXXyxxx xyxYYxYYxYY 24
+METANOSEP xxxxyXXXYY xxxxyxYYYXXXY xyxYYxYYxYY 24
+METANOSEP xxxxyXXXYYY XXXXYxxxyy xyxYYYxYYY 16
+METANOSEP xxxxyXXXYYY XXXYxxxYXyyy xyxYYYxYYY 16
+METANOSEP xxxxyXXXYYY xxxxyxYYYXXXXy xyxYYYxYYY 16
+METANOSEP xxxxyXXXYxyyy XXXXyxxxYY xyyyxyyyxY 12
+METANOSEP xxxxyXYYYXyyy yyyyXYYYxx xxxyxxxyXy 24
+METANOSEP xxxxyxYYYXXXXy xxxxyXXXYYY xyxYYxYYxYY 40
+METANOSEP xxxxyxYYYXXXY xxxxyXXXYY xyxYYYxYYY 52
+METANOSEP xxxyXXXyxYYY XXXXYxxxyyy xyxYYxYYxYY 32
+METANOSEP xxxyXXYY XXXYxxyyy xyxYYxYYxYY 44
+METANOSEP xxxyXXYYY XXXYxxyy xyxYYYxYYY 28
+METANOSEP xxxyXXYYY YYYxyXXyxx xyxYYYxYYY 28
+METANOSEP yyyXYYxxx xxxyXYYXyy yXyxxxyxxx 28
+METANOSEP yyyyXYYYxx xxxxyXYYYXyyy yXyxxyxxyxx 24
+# B summary (full): METASEP 0, METANOSEP 46
+# === B'. same, scan2 (Lemma 2 reduced solver) ===
+METANOSEP XXXXXYxxxxyy xxxxxyXXXXYYY XYXyyXyyXyy 28
+METANOSEP XXXXXYxxxxyy xxxxyXXXXyxYYYY XYXyyXyyXyy 28
+METANOSEP XXXXXYxxxxyyy xxxxxyXXXXYY XYXyyyXyyy 28
+METANOSEP XXXXXYxxxxyyy xxxxyXXXXyxYYY XYXyyyXyyy 28
+METANOSEP XXXXXyxxxxYXyyy xxxxxyXXXXYY XyyyXyyyXY 48
+METANOSEP XXXXXyxxxxYY xxxxxyXXXXYxyyy XyXYYXYYXYY 28
+METANOSEP XXXXYxxxxYXyyy xxxxxyXXXXYYY XYXyyXyyXyy 32
+METANOSEP XXXXYxxxxYXyyyy xxxxxyXXXXYY XYXyyyXyyy 64
+METANOSEP XXXXYxxxyy xxxxyXXXYYY XYXyyXyyXyy 24
+METANOSEP XXXXYxxxyyy xxxxyXXXYY XYXyyyXyyy 16
+METANOSEP XXXXYxxxyyy xxxyXXXyxYYY XYXyyyXyyy 16
+METANOSEP XXXXyxxxYXyyy xxxxyXXXYY XyyyXyyyXY 12
+METANOSEP XXXXyxxxYY xxxxyXXXYxyyy XyXYYXYYXYY 24
+METANOSEP XXXYxxxYXyyy xxxxyXXXYYY XYXyyXyyXyy 32
+METANOSEP XXXYxxyy xxxyXXYYY XYXyyXyyXyy 44
+METANOSEP XXXYxxyyy xxxyXXYY XYXyyyXyyy 28
+METANOSEP YYYYxyXXXyxxx xxxxyXXXYY YYYxYYYxyx 24
+METANOSEP xxxxxyXXXXYY XXXXXYxxxxyyy xyxYYxYYxYY 28
+METANOSEP xxxxxyXXXXYY XXXXXyxxxxYXyyy xyxYYxYYxYY 28
+METANOSEP xxxxxyXXXXYY XXXXYxxxxYXyyyy xyxYYxYYxYY 28
+METANOSEP xxxxxyXXXXYY xxxxxyxYYYXXXXY xyxYYxYYxYY 28
+METANOSEP xxxxxyXXXXYYY XXXXXYxxxxyy xyxYYYxYYY 28
+METANOSEP xxxxxyXXXXYYY XXXXYxxxxYXyyy xyxYYYxYYY 28
+METANOSEP xxxxxyXXXXYYY xxxxxyxYYYXXXXXy xyxYYYxYYY 28
+METANOSEP xxxxxyXXXXYxyyy XXXXXyxxxxYY xyyyxyyyxY 48
+METANOSEP xxxxxyxYYYXXXXXy xxxxxyXXXXYYY xyxYYxYYxYY 48
+METANOSEP xxxxxyxYYYXXXXY xxxxxyXXXXYY xyxYYYxYYY 20
+METANOSEP xxxxyXXXXyxYYY XXXXXYxxxxyyy xyxYYxYYxYY 32
+METANOSEP xxxxyXXXXyxYYYY XXXXXYxxxxyy xyxYYYxYYY 64
+METANOSEP xxxxyXXXYY XXXXYxxxyyy xyxYYxYYxYY 24
+METANOSEP xxxxyXXXYY XXXXyxxxYXyyy xyxYYxYYxYY 24
+METANOSEP xxxxyXXXYY YYYYxyXXXyxxx xyxYYxYYxYY 24
+METANOSEP xxxxyXXXYY xxxxyxYYYXXXY xyxYYxYYxYY 24
+METANOSEP xxxxyXXXYYY XXXXYxxxyy xyxYYYxYYY 16
+METANOSEP xxxxyXXXYYY XXXYxxxYXyyy xyxYYYxYYY 16
+METANOSEP xxxxyXXXYYY xxxxyxYYYXXXXy xyxYYYxYYY 16
+METANOSEP xxxxyXXXYxyyy XXXXyxxxYY xyyyxyyyxY 12
+METANOSEP xxxxyXYYYXyyy yyyyXYYYxx xxxyxxxyXy 24
+METANOSEP xxxxyxYYYXXXXy xxxxyXXXYYY xyxYYxYYxYY 40
+METANOSEP xxxxyxYYYXXXY xxxxyXXXYY xyxYYYxYYY 52
+METANOSEP xxxyXXXyxYYY XXXXYxxxyyy xyxYYxYYxYY 32
+METANOSEP xxxyXXYY XXXYxxyyy xyxYYxYYxYY 44
+METANOSEP xxxyXXYYY XXXYxxyy xyxYYYxYYY 28
+METANOSEP xxxyXXYYY YYYxyXXyxx xyxYYYxYYY 28
+METANOSEP yyyXYYxxx xxxyXYYXyy yXyxxxyxxx 28
+METANOSEP yyyyXYYYxx xxxxyXYYYXyyy yXyxxyxxyxx 24
+# B' summary (reduced): METASEP 0, METANOSEP 46
+#
+# === C. 6 negative controls (round-32-conj 4.3 (B)); scan 13 64 2,3,5,7 ===
+METASEP XXXXYYYYxxxyyy XXXXYxxxY XYYYYXyyy q=2 f=1,1,0,1 ell=2 P=0,1,1,1,0,0;1,1,1,0,0,1;1,1,0,0,1,0
+METASEP XXXXYYYxxxyyyy XXXXyxxxy XYYYXyyyy q=2 f=1,1,0,1 ell=2 P=0,1,1,1,0,0;1,1,1,0,0,1;1,1,0,0,1,0
+METASEP XXXXyyyxxxYYYY XXXXYxxxY XYYYYXyyy q=2 f=1,1,0,1 ell=2 P=0,1,1,1,0,0;1,1,1,0,0,1;1,1,0,0,1,0
+METASEP XXXXyyyyxxxYYY XXXXyxxxy XYYYXyyyy q=2 f=1,1,0,1 ell=2 P=0,1,1,1,0,0;1,1,1,0,0,1;1,1,0,0,1,0
+METASEP XXXYYxxyyyxxYY XXyXXyXXyxy XYXyyXyyXyy q=2 f=1,1,0,1 ell=3 P=0,1,1,1,0,0;1,1,1,0,0,1;1,1,0,0,1,0
+METASEP XXXyyxxYYYxxyy XXYXXYXXYxY XYYXYYXYYXy q=2 f=1,1,0,1 ell=3 P=0,1,1,1,0,0;1,1,1,0,0,1;1,1,0,0,1,0
+# C summary: METASEP 6 of 6
+#
+# === D. 232 random true conjugates g u^{+-1} g^-1 (CTRL_random); scan 13 64 2,3,5,7 ===
+METANOSEP xxxxxxxyXXXXXYxyy xyxyxyxyxY yxyxyxYxyx 24
+METANOSEP xxxxxxxyXXXXXYxyy xyxyxyxyxY YXyXYXYXYX 24
+METANOSEP xxxxxxyXXXXXYxxyy xyxyxyxyxY yxyxyxyxYx 20
+METANOSEP xxxxxxyXXXXXYxxyy xyxyxyxyxY yXYXYXYXYX 20
+METANOSEP xxxxxyXXXXXyyXXXY xyxYxYxYxY xyxYxYxYxY 12
+METANOSEP xxxxxyXXXXXyyXXXY xyxYxYxYxY XyXyXyXYXy 12
+METANOSEP xxxxxxxxyXXXXXYYY xyxYxYxYxY xYxyxYxYxY 12
+METANOSEP xxxxxxxxyXXXXXYYY xyxYxYxYxY yXyXyXyXYX 12
+METANOSEP xxxxyXXYYXXXXYYXXYxyy xyxyxyxyxY xyxyxyxYxy 32
+METANOSEP xxxxyXXYYXXXXYYXXYxyy xyxyxyxyxY yXYXYXYXYX 32
+METANOSEP xxxxxxyXYYXXXXyxxYY xyxYxYxYxY YxyxYxYxYx 16
+METANOSEP xxxxxxyXYYXXXXyxxYY xyxYxYxYxY yXyXyXyXYX 16
+METANOSEP xxxxxxxxyxYxxxxxxYY xxxxxxxYxxxxxxxYxxxxxxxYxyxY xxxxxxxYxxxxxxxYxxxxxxxYxyxY 16
+METANOSEP xxxxxxxxyxYxxxxxxYY xxxxxxxYxxxxxxxYxxxxxxxYxyxY yXYXyXXXXXXXyXXXXXXXyXXXXXXX 16
+METANOSEP xxxxyXXYYXXXYYXXXYxyy xyxyxyxyxY Yxyxyxyxyx 24
+METANOSEP xxxxyXXYYXXXYYXXXYxyy xyxyxyxyxY XYXYXYXYXy 24
+METANOSEP xxxxyXYYXXXXYYXXXYxyy xyxyxyxyxY xyxyxyxyxY 32
+METANOSEP xxxxyXYYXXXXYYXXXYxyy xyxyxyxyxY YXYXYXYXyX 32
+METANOSEP xxxxxyXXYYXXXyxxxYY xyxYxYxYxY yxYxYxYxYx 20
+METANOSEP xxxxxyXXYYXXXyxxxYY xyxYxYxYxY XyXyXyXyXY 20
+METANOSEP xxxxyXXXYYXXyxxxxYY xyxYxYxYxY xyxYxYxYxY 16
+METANOSEP xxxxyXXXYYXXyxxxxYY xyxYxYxYxY yXyXyXyXYX 16
+METANOSEP xxxxxyXXXYYXXyxxxYY xyxYxYxYxY xyxYxYxYxY 28
+METANOSEP xxxxxyXXXYYXXyxxxYY xyxYxYxYxY yXyXyXyXYX 28
+METANOSEP xxxxxxxxyXXyxxxyy xxxyxxxyxxyxxyxxyxxyxxy xxxyxxxyxxyxxyxxyxxyxxy 12
+METANOSEP xxxxxxxxyXXyxxxyy xxxyxxxyxxyxxyxxyxxyxxy YXXYXXYXXYXXYXXYXXXYXXX 12
+METANOSEP xxxxxxxxyXXXXXyyy xyxyxyxyxyyy yxyxyxyyyxyx 16
+METANOSEP xxxxxxxxyXXXXXyyy xyxyxyxyxyyy XYXYYYXYXYXY 16
+METANOSEP xxxxxxxxxyXXXyxyy xxyxxyxxyxxyxxyxyxy xyxxyxxyxxyxxyxyxyx 16
+METANOSEP xxxxxxxxxyXXXyxyy xxyxxyxxyxxyxxyxyxy YXYXYXXYXXYXXYXXYXX 16
+METANOSEP xxxxxxxxxxyXyxxyy xxxyxxxyxxxyxxxyxxxyxxyxxy yxxxyxxxyxxxyxxxyxxxyxxyxx 20
+METANOSEP xxxxxxxxxxyXyxxyy xxxyxxxyxxxyxxxyxxxyxxyxxy XYXXYXXXYXXXYXXXYXXXYXXXYX 20
+METANOSEP xxxxxxyXXXXYxyy xyxyxyxyxY yxyxyxyxYx 16
+METANOSEP xxxxxxyXXXXYxyy xyxyxyxyxY YXyXYXYXYX 16
+METANOSEP xxxxxyXXXXYxxyy xyxyxyxyxY Yxyxyxyxyx 20
+METANOSEP xxxxxyXXXXYxxyy xyxyxyxyxY XYXYXYXYXy 20
+METANOSEP xxxxxxxyXXXyyXY xyxyxyxyxY xyxyxyxyxY 20
+METANOSEP xxxxxxxyXXXyyXY xyxyxyxyxY YXYXYXYXyX 20
+METANOTFIB xxxxyXXYYXXyxxxyy xyxyxyxyxY Yxyxyxyxyx None
+METANOTFIB xxxxyXXYYXXyxxxyy xyxyxyxyxY XyXYXYXYXY None
+METANOSEP xxxyXXXyyXyyXXXYxYY xyxYxYxYxY xyxYxYxYxY 24
+METANOSEP xxxyXXXyyXyyXXXYxYY xyxYxYxYxY yXyXyXyXYX 24
+METANOSEP xxxxxxyXXXYYXyxYY xyxYxYxYxY xYxYxYxYxy 24
+METANOSEP xxxxxxyXXXYYXyxYY xyxYxYxYxY yXyXyXyXYX 24
+METANOSEP xxxyXXYYXXYYXYYXXyxyy xyxyxyxyxY yxyxyxyxYx 28
+METANOSEP xxxyXXYYXXYYXYYXXyxyy xyxyxyxyxY YXYXYXYXyX 28
+METANOSEP xxyXXyyXXyxYYxxYYxxYY xyxYxYxYxY yxYxYxYxYx 28
+METANOSEP xxyXXyyXXyxYYxxYYxxYY xyxYxYxYxY yXyXyXyXYX 28
+METANOSEP xxxxyXyxxxYXXYxYY xxYxxYxxYxyxY xxYxxYxxYxyxY 16
+METANOSEP xxxxyXyxxxYXXYxYY xxYxxYxxYxyxY XyXYXyXXyXXyX 16
+METANOSEP xxxxxxxyXXXXyyy xyxyxyxyxyyy yxyxyxyxyxyy 24
+METANOSEP xxxxxxxyXXXXyyy xyxyxyxyxyyy YXYYYXYXYXYX 24
+METANOSEP xxxxyXXXyyXXXyyXY xYxYxYxYxYYY YxYxYxYxYYYx 8
+METANOSEP xxxxyXXXyyXXXyyXY xYxYxYxYxYYY yyXyXyXyXyXy 8
+METANOSEP xxxxyXXYYXXYYXYYXXy xyxyxyxyxyyy yxyxyxyxyyyx 12
+METANOSEP xxxxyXXYYXXYYXYYXXy xyxyxyxyxyyy YYXYXYXYXYXY 12
+METANOSEP xxxxxyxYXXXXYYY xxxxxxYXXXXXY YxxxxxxYXXXXX 8
+METANOSEP xxxxxyxYXXXXYYY xxxxxxYXXXXXY xxxxxyXXXXXXy 8
+METANOSEP xxxxxyXXXYYxxxxYXy xxxxxxxxxxYxY xYxxxxxxxxxxY 24
+METANOSEP xxxxxyXXXYYxxxxYXy xxxxxxxxxxYxY yXyXXXXXXXXXX 24
+METANOSEP xxxxyxyyxxxYYXXXXYY xxxxxxxxYXY xxxxxxxxYXY 40
+METANOSEP xxxxyxyyxxxYYXXXXYY xxxxxxxxYXY yxyXXXXXXXX 40
+METANOSEP xxxyxyXXXyyyxYxxxYYY xxxxxxxxxyy xxxxxxxxxyy 52
+METANOSEP xxxyxyXXXyyyxYxxxYYY xxxxxxxxxyy YYXXXXXXXXX 52
+METANOSEP xxxyxYXXXYYYxyxxxyyy xxxxxxxxxyy xxxxxxxxxyy 44
+METANOSEP xxxyxYXXXYYYxyxxxyyy xxxxxxxxxyy XYYXXXXXXXX 44
+METANOSEP xxxyxYXXyyXYxyxxxYYY xxxxxxxxxYY xxxxxxxxxYY 44
+METANOSEP xxxyxYXXyyXYxyxxxYYY xxxxxxxxxYY yyXXXXXXXXX 44
+METANOSEP xxyxxyxYXYxYxYxYXyy xxxxxxxxxxYxY xxxxxxxxxxYxY 52
+METANOSEP xxyxxyxYXYxYxYxYXyy xxxxxxxxxxYxY yXyXXXXXXXXXX 52
+METANOSEP xxyxyXyxYxxYYxYXYxy xxxxxxxxxxYxY YxxxxxxxxxxYx 52
+METANOSEP xxyxyXyxYxxYYxYXYxy xxxxxxxxxxYxY yXyXXXXXXXXXX 52
+METANOSEP xxxxyXXyxyy xyxyxyxyxyyy yxyxyxyxyxyy 32
+METANOSEP xxxxyXXyxyy xyxyxyxyxyyy XYYYXYXYXYXY 32
+METANOSEP xxyXXyxYYxxYY xyxYxYxYxY yxYxYxYxYx 32
+METANOSEP xxyXXyxYYxxYY xyxYxYxYxY yXyXyXYXyX 32
+METANOSEP xxxxyXyxxyy xxyxxyxyxyxyxyxy xxyxxyxyxyxyxyxy 16
+METANOSEP xxxxyXyxxyy xxyxxyxyxyxyxyxy YXYXYXYXYXYXXYXX 16
+METANOSEP xxyXXyxYYXyxxyy xyxyxyxyXy xyxyxyxyXy 28
+METANOSEP xxyXXyxYYXyxxyy xyxyxyxyXy YxYXYXYXYX 28
+METANOSEP xxxxyxxyyXYYXyy xxxyxyxyxyxy xxxyxyxyxyxy 16
+METANOSEP xxxxyxxyyXYYXyy xxxyxyxyxyxy XYXYXYXYXYXX 16
+METANOSEP xxxxxyXXyyy xyxyxyxyxyyy xyxyxyxyxyyy 20
+METANOSEP xxxxxyXXyyy xyxyxyxyxyyy XYYYXYXYXYXY 20
+METANOSEP xxxxyyxYYXyXYY xxxxxxYxY xxxxYxYxx 16
+METANOSEP xxxxyyxYYXyXYY xxxxxxYxY XyXXXXXXy 16
+METANOSEP xxxyXXXyyxyxxYY xyxyxyxyxY Yxyxyxyxyx 12
+METANOSEP xxxyXXXyyxyxxYY xyxyxyxyxY XYXYXYXYXy 12
+METANOTFIB xxxxxyXYxyxyyXY xxyxxyxxyxYxy yxxyxxyxxyxYx None
+METANOTFIB xxxxxyXYxyxyyXY xxyxxyxxyxYxy YXyXYXXYXXYXX None
+METANOSEP xxxxxyxYxxxYY xxxxYxxxxYxxxxYxyxY xxxYxxxxYxxxxYxyxYx 24
+METANOSEP xxxxxyxYxxxYY xxxxYxxxxYxxxxYxyxY XyXYXyXXXXyXXXXyXXX 24
+METANOSEP xxxyxxyxYYYXXYY xxxYxYxYxYxY xxxYxYxYxYxY 12
+METANOSEP xxxyxxyxYYYXXYY xxxYxYxYxYxY yXyXyXyXyXXX 12
+METANOSEP xxxyyxxxYYXXYYY xxxYxYxYxYxY xxxYxYxYxYxY 24
+METANOSEP xxxyyxxxYYXXYYY xxxYxYxYxYxY yXyXyXyXyXXX 24
+METANOSEP xxxyxYxyxYY xxxxxYxxxxxYxxxxxYxyxY xxxYxxxxxYxxxxxYxyxYxx 36
+METANOSEP xxxyxYxyxYY xxxxxYxxxxxYxxxxxYxyxY YXyXXXXXyXXXXXyXXXXXyX 36
+METANOSEP xxxxxxxxxyxxyyy xxxyxxxyxxxyxxxyxxxyxxyxxy xxxyxxxyxxxyxxxyxxxyxxyxxy 20
+METANOSEP xxxxxxxxxyxxyyy xxxyxxxyxxxyxxxyxxxyxxyxxy XXYXXYXXXYXXXYXXXYXXXYXXXY 20
+METANOSEP xxxyxxyyyxxyxYY xxxyxxxyxxxyxxxyxy xxxyxxxyxxxyxxxyxy 28
+METANOSEP xxxyxxyyyxxyxYY xxxyxxxyxxxyxxxyxy XXXYXYXXXYXXXYXXXY 28
+METANOSEP xxxyyxxyyxxyxYY xxxyxxxyxxxyxxxyxy xyxxxyxxxyxxxyxxxy 24
+METANOSEP xxxyyxxyyxxyxYY xxxyxxxyxxxyxxxyxy XYXXXYXXXYXXXYXXXY 24
+METANOSEP xxxyxxxYxyxYY xxxxxxxxxxxYxxxxY xxxxxxxxxxxYxxxxY 32
+METANOSEP xxxyxxxYxyxYY xxxxxxxxxxxYxxxxY XXyXXXXyXXXXXXXXX 32
+METANOSEP xxxxyXyxxxYXXYxYY yXyXyXyxYxYxYxYXyxYxYx yXyXyXyxYxYxYxYXyxYxYx 16
+METANOSEP xxxxyXyxxxYXXYxYY yXyXyXyxYxYxYxYXyxYxYx YxYXyXyXYxyXyXyXyXYxYx 16
+METANOSEP xxxxxxyXXXXYxyy yxxyxxyxxyxxxxyxxyxxyXYXXYXXYXXXXYX yxxyxxyxxyxxxxyxxyxxyXYXXYXXYXXXXYX 16
+METANOSEP xxxxxxyXXXXYxyy yxxyxxyxxyxxxxyxxyxxyXYXXYXXYXXXXYX xyxxxxyxxyxxyxYXXYXXYXXXXYXXYXXYXXY 16
+METANOSEP xxxxxxyXXXYYXyxYY YYYXyyyyxYYXyyX YYYXyyyyxYYXyyX 24
+METANOSEP xxxxxxyXXXYYXyxYY YYYXyyyyxYYXyyX xYYxyyXYYYYxyyy 24
+METANOSEP xxxxxyXXXXYxxyy YXXYXXYXXYXXYXXYXyxxyxxyxxxxyXY XYXXYXXYXXYXXYXyxxyxxyxxxxyXYYX 20
+METANOSEP xxxxxyXXXXYxxyy YXXYXXYXXYXXYXXYXyxxyxxyxxxxyXY yxYXXXXYXXYXXYxyxxyxxyxxyxxyxxy 20
+METANOSEP xxxxyXyxxxYXXYxYY yyxYYXyyXYYxyxYYx yyxYYXyyXYYxyxYYx 16
+METANOSEP xxxxyXyxxxYXXYxYY yyxYYXyyXYYxyxYYx XyyXYXyyxYYxyyXYY 16
+METANOTFIB xxxxyXXYYXXyxxxyy yxxyxxyxxyxYxyxxyxxyXYXXYXy yxxyxxyxxyxYxyxxyxxyXYXXYXy None
+METANOTFIB xxxxyXXYYXXyxxxyy yxxyxxyxxyxYxyxxyxxyXYXXYXy xyxxyxYXXYXXYXyXYXXYXXYXXYY None
+METANOSEP xxxxxxxyXXXXyyyy xyyyyXXyyyxYYYxxY YxyyyyXXyyyxYYYxx 16
+METANOSEP xxxxxxxyXXXXyyyy xyyyyXXyyyxYYYxxY XyXXyyyXYYYxxYYYY 16
+METANOSEP xxxxyXyxxxYXXYxYY xYxYxYxYxYxYxyXyXyXyxxxxY xYxYxYxYxYxYxyXyXyXyxxxxY 16
+METANOSEP xxxxyXyxxxYXXYxYY xYxYxYxYxYxYxyXyXyXyxxxxY yXXXXYxYxYxYXyXyXyXyXyXyX 16
+METANOSEP xxxxyXyxxxYXXYxYY yyyyxyxyyyXYYYYXYXYYX XyyyyxyxyyyXYYYYXYXYY 16
+METANOSEP xxxxyXyxxxYXXYxYY yyyyxyxyyyXYYYYXYXYYX xyyxyxyyyyxYYYXYXYYYY 16
+METANOSEP xxxxyXyxxxYXXYxYY yXXyXXyXXyxYxyXXyXXyXYxxYXyXXXX XXyXXyXXyXXyxYxyXXyXXyXYxxYXyXX 16
+METANOSEP xxxxyXyxxxYXXYxYY yXXyXXyXXyxYxyXXyXXyXYxxYXyXXXX xxxYxyXXyxYxxYxxYXyXYxxYxxYxxYx 16
+METANOSEP xxxxxxxyXXXXyyy YYYYxxYYYXyyyXXyX YYYYxxYYYXyyyXXyX 24
+METANOSEP xxxxxxxyXXXXyyy YYYYxxYYYXyyyXXyX yxYxxYYYxyyyXXyyy 24
+METANOSEP xxxxyXyxxxYXXYxYY yXyXyXyXyXyXyXYxYxYxYXXX yXyXyXyXyXyXyXYxYxYxYXXX 16
+METANOSEP xxxxyXyxxxYXXYxYY yXyXyXyXyXyXyXYxYxYxYXXX xxyXyXyXyxYxYxYxYxYxYxYx 16
+METANOSEP xxxxxxxyXXXXyyyy YYYYxxYYYXyyyXXyX YYYYxxYYYXyyyXXyX 16
+METANOSEP xxxxxxxyXXXXyyyy YYYYxxYYYXyyyXXyX xYxxYYYxyyyXXyyyy 16
+METANOSEP xxxxyXyxxxYXXYxYY yXyXyXyXyXyXyXYxYxYxYXXXX XyXyXyXyXyXyXYxYxYxYXXXXy 16
+METANOSEP xxxxyXyxxxYXXYxYY yXyXyXyXyXyXyXYxYxYxYXXXX xxxxyXyXyXyxYxYxYxYxYxYxY 16
+METANOSEP xxxxyXyxxxYXXYxYY xYYYYXYXYYYxyyyyxyxyy yyxYYYYXYXYYYxyyyyxyx 16
+METANOSEP xxxxyXyxxxYXXYxYY xYYYYXYXYYYxyyyyxyxyy YYXYXYYYYXyyyxyxyyyyX 16
+METANOSEP xxxxyXyxxxYXXYxYY xxYxxYxxYXyXYxxYxxYxyXXyxYxxxxY xYxxYxxYXyXYxxYxxYxyXXyxYxxxxYx 16
+METANOSEP xxxxyXyxxxYXXYxYY xxYxxYxxYXyXYxxYxxYxyXXyxYxxxxY XyXXXXyXYxxYXyXXyXXyxYxyXXyXXyX 16
+METANOSEP xxxxyXXYYXXYYXYYXXy YYYYYxyyyyyyxyyxyyx xYYYYYxyyyyyyxyyxyy 12
+METANOSEP xxxxyXXYYXXYYXYYXXy YYYYYxyyyyyyxyyxyyx XYYXYYXYYYYYYXyyyyy 12
+METANOSEP xxxxxxxyXXXXyyy yxxyxxyxxyXYXXYYXXYYYXXYX XyxxyxxyxxyXYXXYYXXYYYXXY 24
+METANOSEP xxxxxxxyXXXXyyy yxxyxxyxxyXYXXYYXXYYYXXYX YxyxxyyyxxyyxxyxYXXYXXYXX 24
+METANOSEP xxxxxxxyXXXXyyy YYYYYxyyyyyyxyyxyyx yxYYYYYxyyyyyyxyyxy 24
+METANOSEP xxxxxxxyXXXXyyy YYYYYxyyyyyyxyyxyyx XYYXYYXYYYYYYXyyyyy 24
+METANOSEP xxxxxxxyXXXXyyy yxxyxxyxxyxxyxxyxxyXYXXYXXYXXYXXX XyxxyxxyxxyxxyxxyxxyXYXXYXXYXXYXX 24
+METANOSEP xxxxxxxyXXXXyyy yxxyxxyxxyxxyxxyxxyXYXXYXXYXXYXXX xxxyxxyxxyxxyxYXXYXXYXXYXXYXXYXXY 24
+METANOSEP xxxxyXyxxxYXXYxYY XYXYXYXYxyxYxyxyxYxyxy XYXYXYXYxyxYxyxyxYxyxy 16
+METANOSEP xxxxyXyxxxYXXYxYY XYXYXYXYxyxYxyxyxYxyxy YXyXYXYXyXYXyxyxyxyxYX 16
+METANOSEP xxxxyXXyyXXXyyXXY yXyXyXyXYxYXyXyXyxYxyXyy yXyXyXyXYxYXyXyXyxYxyXyy 16
+METANOSEP xxxxyXXyyXXXyyXXY yXyXyXyXYxYXyXyXyxYxyXyy YYYxYXyXYxYxYxyXyxYxYxYx 16
+METANOSEP xxxxyXyxxxYXXYxYY xyxyxyxYXYXyXYXyXyXYXY xyxyxyxYXYXyXYXyXyXYXY 16
+METANOSEP xxxxyXyxxxYXXYxYY xyxyxyxYXYXyXYXyXyXYXY xyxYxYxyxYxyxyXYXYXYXy 16
+METANOSEP xxxxyXXYYXXYYXYYXXy xyxyxyxYXYxyxyxyXYXyxyyy xyxyxyxYXYxyxyxyXYXyxyyy 12
+METANOSEP xxxxyXXYYXXYYXYYXXy xyxyxyxYXYxyxyxyXYXyxyyy YYYXYxyxYXYXYXyxyXYXYXYX 12
+METANOSEP xxxxxxyXXXXXYxxyy YYYYYYXyyyyyxYXyX YXyyyyyxYXyXYYYYY 20
+METANOSEP xxxxxxyXXXXXYxxyy YYYYYYXyyyyyxYXyX yxYxyXYYYYYxyyyyy 20
+METANOSEP xxxxxxxyXXXXXYxyy XYXYXYXYXYXYXyxyxyxyxyxYXYXX XYXYXYXYXYXYXyxyxyxyxyxYXYXX 24
+METANOSEP xxxxxxxyXXXXXYxyy XYXYXYXYXYXYXyxyxyxyxyxYXYXX xxyxyXYXYXYXYXYxyxyxyxyxyxyx 24
+METANOSEP xxxxxyXXYYXXXyxxxYY yyyyyxYYYYxyxYYYX XyyyyyxYYYYxyxYYY 20
+METANOSEP xxxxxyXXYYXXXyxxxYY yyyyyxYYYYxyxYYYX xyyyXYXyyyyXYYYYY 20
+METANOSEP xxxxxyXXXXXyyXXXY yXyXyXyXyxYxYXYxYxYxyXyXyXXX XXXyXyXyXyXyxYxYXYxYxYxyXyXy 12
+METANOSEP xxxxxyXXXXXyyXXXY yXyXyXyXyxYxYXYxYxYxyXyXyXXX xYxYxYXyXyXyxyXyXYxYxYxYxYxx 12
+METANOSEP xxxxxxxxxyXXXyxyy yyyyyyyyxyXYYXYYYYYYYYX yyyyyyyyxyXYYXYYYYYYYYX 16
+METANOSEP xxxxxxxxxyXXXyxyy yyyyyyyyxyXYYXYYYYYYYYX xyyyyyyyyxyyxYXYYYYYYYY 16
+METANOSEP xxxxxxxxyxYxxxxxxYY yXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyxYxxxxxxxxYxxxxxxxxYxyXXXXXX XXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyxYxxxxxxxxYxxxxxxxxYxyXXXX 16
+METANOSEP xxxxxxxxyxYxxxxxxYY yXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyxYxxxxxxxxYxxxxxxxxYxyXXXXXX YxxxxxxYXyXXXXXXXXyXXXXXXXXyXYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxx 16
+METANOSEP xxxxxxxxxyXXXyxyy yyyyyyyyXyxYxYYYYYYYx yyyyyyyyXyxYxYYYYYYYx 16
+METANOSEP xxxxxxxxxyXXXyxyy yyyyyyyyXyxYxYYYYYYYx yyyyyyyXyXYxYYYYYYYYX 16
+METANOSEP xxxxxxxxyxYxxxxxxYY xxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxyXXXXXXXyXXXXXXXyxYxx xxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxyXXXXXXXyXXXXXXXyxYxxx 16
+METANOSEP xxxxxxxxyxYxxxxxxYY xxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxyXXXXXXXyXXXXXXXyxYxx XXyXYxxxxxxxYxxxxxxxYXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXX 16
+METANOSEP xxxxxxxxyXXyxxxyy yyyyyyyyXyxYxYYYYYYYx yyyyyyyyXyxYxYYYYYYYx 12
+METANOSEP xxxxxxxxyXXyxxxyy yyyyyyyyXyxYxYYYYYYYx XyyyyyyyXyXYxYYYYYYYY 12
+METANOSEP xxxxxxxxyxYxxxxxxYY xxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxyXXXXXXXyxYxxxxxxxYxxxxxxxYxx xxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxyXXXXXXXyxYxxxxxxxYxxxxxxxYxx 16
+METANOSEP xxxxxxxxyxYxxxxxxYY xxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxyXXXXXXXyxYxxxxxxxYxxxxxxxYxx XXyXXXXXXXyXXXXXXXyXYxxxxxxxYXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXX 16
+METANOSEP xxxxxxxxxyXXXyxyy YYYYYYYYxYXyXyyyyyyyX YYYYYYYYxYXyXyyyyyyyX 16
+METANOSEP xxxxxxxxxyXXXyxyy YYYYYYYYxYXyXyyyyyyyX xYYYYYYYxYxyXyyyyyyyy 16
+METANOSEP xxxxxxxxyxYxxxxxxYY yXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXYxxxxxxxYxxxxxxxYXyXXXXXXXXX XXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXYxxxxxxxYxxxxxxxYXyXXXXXXXXXy 16
+METANOSEP xxxxxxxxyxYxxxxxxYY yXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXYxxxxxxxYxxxxxxxYXyXXXXXXXXX xxxxxxxxxYxyXXXXXXXyXXXXXXXyxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxY 16
+METANOSEP xxxxxyXXXXXyyXXXY yyyyyyyyXyxYYxYYYYYYYYx yyyyyyyyXyxYYxYYYYYYYYx 12
+METANOSEP xxxxxyXXXXXyyXXXY yyyyyyyyXyxYYxYYYYYYYYx XyyyyyyyyXyyXYxYYYYYYYY 12
+METANOSEP xxxxxxxxyxYxxxxxxYY YxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXyXXXXXXXXyXXXXXXXXyX XyXYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXyXXXXXXXXyXXXXXXX 16
+METANOSEP xxxxxxxxyxYxxxxxxYY YxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXyXXXXXXXXyXXXXXXXXyX XyxYxxxxxxxxYxxxxxxxxYxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXX 16
+METANOSEP xxxxxyXXXXXyyXXXY YYYYYYYYxYXyyXyyyyyyyyX YYYYYYYYxYXyyXyyyyyyyyX 12
+METANOSEP xxxxxyXXXXXyyXXXY YYYYYYYYxYXyyXyyyyyyyyX xYYYYYYYYxYYxyXyyyyyyyy 12
+METANOSEP xxxxxxxxyxYxxxxxxYY yXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxYxxxxxxxxYxxxxxxxxYx yXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxYxxxxxxxxYxxxxxxxxYx 16
+METANOSEP xxxxxxxxyxYxxxxxxYY yXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxYxxxxxxxxYxxxxxxxxYx xxYXyXXXXXXXXyXXXXXXXXyXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxx 16
+METANOSEP xxxxxxxxxyXXXyxyy YYYYYYYYXYxyyxyyyyyyyyx YYYYYYYYXYxyyxyyyyyyyyx 16
+METANOSEP xxxxxxxxxyXXXyxyy YYYYYYYYXYxyyxyyyyyyyyx yXYYYYYYYYXYYXyxyyyyyyy 16
+METANOSEP xxxxxxxxyxYxxxxxxYY xxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYXyXXXXXXXXyXXXXXXXXyXY xxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYXyXXXXXXXXyXXXXXXXXyXYx 16
+METANOSEP xxxxxxxxyxYxxxxxxYY xxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYXyXXXXXXXXyXXXXXXXXyXY yxYxxxxxxxxYxxxxxxxxYxyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXX 16
+METANOSEP xxxxxyXXXXXyyXXXY YYYYYYYYxyyyyxxyx YYYYYxyyyyxxyxYYY 12
+METANOSEP xxxxxyXXXXXyyXXXY YYYYYYYYxyyyyxxyx XYXXYYYYXyyyyyyyy 12
+METANOSEP xxxxxxxxxyXXXyxyy yxyxyxyxyXYXYXYXYXYXXXYXYXYx yxyxyxyxyXYXYXYXYXYXXXYXYXYx 16
+METANOSEP xxxxxxxxxyXXXyxyy yxyxyxyxyXYXYXYXYXYXXXYXYXYx XyxyxyxxxyxyxyxyxyxYXYXYXYXY 16
+METANOSEP xxxxxxxxxyxxyyy xYxYxYxyXyXyxy xYxYxYxyXyXyxy 20
+METANOSEP xxxxxxxxxyxxyyy xYxYxYxyXyXyxy XYxYxYXyXyXyXY 20
+METANOSEP xxxxyXXyxyy xyxyxyxyxyxyxyxyxyyxyxyyyy yyyxyxyxyxyxyxyxyxyxyyxyxy 32
+METANOSEP xxxxyXXyxyy xyxyxyxyxyxyxyxyxyyxyxyyyy YYYXYXYYXYXYXYXYXYXYXYXYXY 32
+METANOSEP xxxxyXXyxyy YYxyyyyxyxyyx YYxyyyyxyxyyx 32
+METANOSEP xxxxyXXyxyy YYxyyyyxyxyyx XYYXYXYYYYXyy 32
+METANOSEP xxxxyXXyxyy yxxyxxyxxyXYXXYXy yxxyxxyxxyXYXXYXy 32
+METANOSEP xxxxyXXyxyy yxxyxxyxxyXYXXYXy xyxxyxYXXYXXYXXYY 32
+METANOSEP xxxxyXXyxyy xxyxxyxxyXYXXYXyy yxxyxxyxxyXYXXYXy 32
+METANOSEP xxxxyXXyxyy xxyxxyxxyXYXXYXyy YYxyxxyxYXXYXXYXX 32
+METANOSEP xxxxxxxxxyxxyyy XyXyXyXYxYxYXY yXyXyXYxYxYXYX 20
+METANOSEP xxxxxxxxxyxxyyy XyXyXyXYxYxYXY xyXyXyxYxYxYxy 20
+METANOSEP xxxxyXXyxyy YXYXYXYXYXYXYXYXYXYYXYXYYY YYXYXYXYXYXYXYXYXYXYYXYXYY 32
+METANOSEP xxxxyXXyxyy YXYXYXYXYXYXYXYXYXYYXYXYYY yyyxyxyyxyxyxyxyxyxyxyxyxy 32
+METANOSEP xxxxyXXyxyy YXXYXXYXXYxyxxyxY YYXXYXXYXXYxyxxyx 32
+METANOSEP xxxxyXXyxyy YXXYXXYXXYxyxxyxY xxyyXYXXYXyxxyxxy 32
+METANOSEP xxxxyXXyxyy yyXYYYYXYXYYX yXYYYYXYXYYXy 32
+METANOSEP xxxxyXXyxyy yyXYYYYXYXYYX yyxyxyyyyxYYx 32
+METANOSEP xxxyyxxxYYXXYYY XXYxxxxYxYxxY XYxxxxYxYxxYX 24
+METANOSEP xxxyyxxxYYXXYYY XXYxxxxYxYxxY yXyXXXXyxxyXX 24
+METANOSEP xxxxyXXyxyy xyXXXYXXYXXXyxxyxxxxyxxyx XXYXXYXXXyxxyxxxxyxxyxxyX 32
+METANOSEP xxxxyXXyxyy xyXXXYXXYXXXyxxyxxxxyxxyx XYXXYXXXXYXXYxxxyxxyxxxYX 32
+METANOSEP xxxxyXXyxyy XYXXYXyxxyxxyyxxy xxyXYXXYXyxxyxxyy 32
+METANOSEP xxxxyXXyxyy XYXXYXyxxyxxyyxxy YXXYYXXYXXYxyxxyx 32
+METANOSEP xxxxyXyxxyy XYXXYXyxxyxxyxxyxyxyxxy yXYXXYXyxxyxxyxxyxyxyxx 16
+METANOSEP xxxxyXyxxyy XYXXYXyxxyxxyxxyxyxyxxy XYXYXYXXYXXYXXYxyxxyxYX 16
+METANOSEP xxxxxyXXyyy XYXXYXyxxyxxyyxxy yXYXXYXyxxyxxyyxx 20
+METANOSEP xxxxxyXXyyy XYXXYXyxxyxxyyxxy XXYYXXYXXYxyxxyxY 20
+METANOSEP xxxxyXyxxyy XYXXYXXYXyxxyxxyxxyxyxxyxyxxy XYXXYXXYXyxxyxxyxxyxyxxyxyxxy 16
+METANOSEP xxxxyXyxxyy XYXXYXXYXyxxyxxyxxyxyxxyxyxxy YXXYXYXXYXYXXYXXYXXYxyxxyxxyx 16
+METANOSEP xxxxyXXyxyy yyyyyXYYXYYYYXYYYYX yyyyXYYXYYYYXYYYYXy 32
+METANOSEP xxxxyXXyxyy yyyyyXYYXYYYYXYYYYX YYxyyyyxyyyyxyyxYYY 32
+METANOSEP xxxxxxxxxyxxyyy XXYXXXXYXXXXYXXXXYxyxxxxyxY XYXXXXYXXXXYxyxxxxyxYXXYXXX 20
+METANOSEP xxxxxxxxxyxxyyy XXYXXXXYXXXXYXXXXYxyxxxxyxY yXYXXXXYXyxxxxyxxxxyxxxxyxx 20
+METANOSEP xxxxyXXyxyy YYYYYxyyxyyyyxyyyyx YYYYYxyyxyyyyxyyyyx 32
+METANOSEP xxxxyXXyxyy YYYYYxyyxyyyyxyyyyx XYYYYXYYYYXYYXyyyyy 32
+METANOSEP xxxxxxxxxyxxyyy yxxxxyxxxxyxxxxyXYXXXXYXyxx xxxyxxxxyxxxxyXYXXXXYXyxxyx 20
+METANOSEP xxxxxxxxxyxxyyy yxxxxyxxxxyxxxxyXYXXXXYXyxx XXYxyxxxxyxYXXXXYXXXXYXXXXY 20
+# D summary: METASEP 0, METANOSEP 226, METANOTFIB 6
+#
+# === E. 48 random true conjugates on the ascending relators (CTRL_asc); asc 13 64 2,3,5,7 ===
+METANOSEP xxxxyXXYYXXyxxxyy xyxyxyxyxY xyxyxyxyxY 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyxyxyxyxY yXYXYXYXYX 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyxyxyxyxY xyxyxyxyxY 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyxyxyxyxY XYXYXYXYXy 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyxyxyxyxyXYYXYXYXYXYYXy yxyxyxyxyXYYXYXYXYXYYXyx 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyxyxyxyxyXYYXYXYXYXYYXy yxyxyxyxyyxYXYXYXYXYXYxy 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyxyxyxyxyXYYXYXYXYXYYXy xyxyxyxyxyXYYXYXYXYXYYXy 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyxyxyxyxyXYYXYXYXYXYYXy xyyxyxyxyxyyxYXYXYXYXYXY 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyxyxyxyxY yxyxyxyxYx 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyxyxyxyxY YXyXYXYXYX 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyxyxyxyxY yxyxyxYxyx 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyxyxyxyxY yXYXYXYXYX 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyyyyxYYY xYYYxyyyy 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyyyyxYYY yXYYYYXyy 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyyyyxYYY xyyyyxYYY 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyyyyxYYY yyyXYYYYX 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyxyxyxyxY xyxyxyxyxY 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyxyxyxyxY yXYXYXYXYX 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyxyxyxyxY yxyxyxYxyx 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyxyxyxyxY yXYXYXYXYX 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xxxyxxxyxxxyXYXXXYXXXYXy xxxyxxxyxxxyXYXXXYXXXYXy 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xxxyxxxyxxxyXYXXXYXXXYXy YxyxxxyxxxyxYXXXYXXXYXXX 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xxxyxxxyxxxyXYXXXYXXXYXy xxyxxxyxxxyXYXXXYXXXYXyx 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xxxyxxxyxxxyXYXXXYXXXYXy YxyxxxyxxxyxYXXXYXXXYXXX 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyxyxyxyxY yxyxyxyxYx 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyxyxyxyxY yXYXYXYXYX 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyxyxyxyxY xyxyxyxyxY 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyxyxyxyxY XYXYXYXYXy 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyyyyyyyyyxYYYYYYYY xyyyyyyyyyxYYYYYYYY 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyyyyyyyyyxYYYYYYYY yyyyyyyXYYYYYYYYYXy 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyyyyyyyyyxYYYYYYYY yyyyyyyyyxYYYYYYYYx 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyyyyyyyyyxYYYYYYYY yyyyyyyXYYYYYYYYYXy 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP yxYYXYXyxYXXXXX xxyxxyxxyxYxy xxyxxyxxyxYxy 24 orig=xxxxxyXYxyxyyXY
+METANOSEP yxYYXYXyxYXXXXX xxyxxyxxyxYxy yXYXXYXXYXXYX 24 orig=xxxxxyXYxyxyyXY
+METANOSEP yxYYXYXyxYXXXXX xxyxxyxxyxYxy xxyxxyxxyxYxy 24 orig=xxxxxyXYxyxyyXY
+METANOSEP yxYYXYXyxYXXXXX xxyxxyxxyxYxy YXyXYXXYXXYXX 24 orig=xxxxxyXYxyxyyXY
+METANOSEP yxYYXYXyxYXXXXX xxxyxxyxxxyXYXXYXXYXy xxxyxxyxxxyXYXXYXXYXy 24 orig=xxxxxyXYxyxyyXY
+METANOSEP yxYYXYXyxYXXXXX xxxyxxyxxxyXYXXYXXYXy YxyxxyxxyxYXXXYXXYXXX 24 orig=xxxxxyXYxyxyyXY
+METANOSEP yxYYXYXyxYXXXXX xxxyxxyxxxyXYXXYXXYXy xxyxxyxxxyXYXXYXXYXyx 24 orig=xxxxxyXYxyxyyXY
+METANOSEP yxYYXYXyxYXXXXX xxxyxxyxxxyXYXXYXXYXy YxyxxyxxyxYXXXYXXYXXX 24 orig=xxxxxyXYxyxyyXY
+METANOSEP xxxxyXXYYXXyxxxyy yxxyxxyxxyxYxyxxyxxyXYXXYXy yxxyxxyxxyxYxyxxyxxyXYXXYXy 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy yxxyxxyxxyxYxyxxyxxyXYXXYXy xyxxyxYXXYXXYXyXYXXYXXYXXYY 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy yxxyxxyxxyxYxyxxyxxyXYXXYXy yxxyxxyxxyxYxyxxyxxyXYXXYXy 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy yxxyxxyxxyxYxyxxyxxyXYXXYXy YxyxxyxYXXYXXYXyXYXXYXXYXXY 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyxyxyxyxY xyxyxyxyxY 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyxyxyxyxY XyXYXYXYXY 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyxyxyxyxY yxyxyxyxYx 20 orig=xxxxyXXYYXXyxxxyy
+METANOSEP xxxxyXXYYXXyxxxyy xyxyxyxyxY yXYXYXYXYX 20 orig=xxxxyXXYYXXyxxxyy
+# wall seconds 9
+# E summary: METASEP 0, METANOSEP 48
+#
+# === F. Tampered certificates (results/round34_twisted_tamper.txt): see results/round34_twisted_checks.txt section T ===
+# F summary: Python checker (mode both) valid 0/304 (fibred), 0/144 (ascending); GAP checker valid 0/304, 0/144.
