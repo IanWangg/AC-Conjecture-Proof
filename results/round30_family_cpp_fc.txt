@@ -1,0 +1,344 @@
+# Round 30 family: C++ second check on the source families A_c, B_c of F_c, c = 3, 5, 6, 8 (depth 0, ref d6)
+# H = 2:400,3..7:400,8..19:60
+# round29_bridges_mslopes H=2:400,3:400,4:400,5:400,6:400,7:400,8:60,9:60,10:60,11:60,12:60,13:60,14:60,15:60,16:60,17:60,18:60,19:60 ref=d6 |ref|=12 depth=0 maxfam=100 verify=1500
+FAMILY F3_A T(2,5) depth 0 parent - chi0=1 |cbar|=14 key 5,2,2,-1,1,1,1,1,4,1,4,1,4,1,4,1,4,1 frame [[1,-1],[0,1]] rep xyxyxyxyxYXYXY
+  [m=2] SLOPE u=(1,1) eps=+1 N=1 hyperbolic Rstd=[[-2,3],[-1,2]] Rsrc=[[1,0],[1,-1]] [in ref] solutions: s=4(n=-7) s=-3(n=7)
+    WORD s=4 n=-7 |w|=14 key ok type (7,2) VERIFIED w=YXYXYxyxyxyxyx
+    new-family candidate F3_A>m2(1,1)s4 T(2,7) |rep|=19 frame [[0,1],[-1,4]] (depth limit, not explored)
+  FRAMECMP F3_A>m2(1,1)s4 = F3_B : [[1,0],[1,-1]] [in ref]
+    WORD s=-3 n=7 |w|=14 key ok type (7,2) VERIFIED w=xyxyxyxyxYXYXY
+    new-family candidate F3_A>m2(1,1)s-3 T(2,7) |rep|=16 frame [[0,1],[1,-3]] (depth limit, not explored)
+  FRAMECMP F3_A>m2(1,1)s-3 = F3_B : [[1,0],[0,1]] [in ref]
+  [m=2] SLOPE u=(4,1) eps=+1 N=-1 hyperbolic Rstd=[[3,-8],[1,-3]] Rsrc=[[2,-3],[1,-2]] [in ref] solutions: s=3(n=-7) s=-4(n=7)
+    WORD s=3 n=-7 |w|=29 key ok type (7,2) VERIFIED w=YXXXXYXXXXYXXXXYxyxxxxyxxxxyx
+    new-family candidate F3_A>m2(4,1)s3 T(2,7) |rep|=16 frame [[-3,10],[-1,3]] (depth limit, not explored)
+  FRAMECMP F3_A>m2(4,1)s3 = F3_B : [[1,-3],[0,-1]] [in ref]
+    WORD s=-4 n=7 |w|=29 key ok type (7,2) VERIFIED w=xyxxxxyxxxxyxYXXXXYXXXXYXXXXY
+    new-family candidate F3_A>m2(4,1)s-4 T(2,7) |rep|=19 frame [[3,-11],[1,-4]] (depth limit, not explored)
+  FRAMECMP F3_A>m2(4,1)s-4 = F3_B : [[2,-3],[1,-1]] [in ref]
+  summary F3_A m=2 H=400: slopes 913, admissible 1072 (elliptic 2, hyperbolic 1070), undecided 0, max window 8, partner slopes 2, outside ref 0, primitive 0, new families 0, time 0.3s
+  summary F3_A m=3 H=400: slopes 1160, admissible 1400 (elliptic 6, hyperbolic 1394), undecided 0, max window 7, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.2s
+  summary F3_A m=4 H=400: slopes 917, admissible 1075 (elliptic 0, hyperbolic 1075), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.3s
+  summary F3_A m=5 H=400: slopes 1401, admissible 1640 (elliptic 6, hyperbolic 1634), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.5s
+  summary F3_A m=6 H=400: slopes 617, admissible 775 (elliptic 0, hyperbolic 775), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.4s
+  [m=7] SLOPE u=(2,3) eps=+1 N=-2 hyperbolic solutions: s=0(n=-2)
+    s=0 n=-2: T(2,7) word (covered by the m=2 search at its own twist slope)
+  [m=7] SLOPE u=(5,4) eps=+1 N=-5 hyperbolic solutions: s=-1(n=2)
+    s=-1 n=2: T(2,7) word (covered by the m=2 search at its own twist slope)
+  [m=7] SLOPE u=(13,3) eps=+1 N=-5 hyperbolic solutions: s=-1(n=2)
+    s=-1 n=2: T(2,7) word (covered by the m=2 search at its own twist slope)
+  [m=7] SLOPE u=(15,4) eps=+1 N=-2 hyperbolic solutions: s=0(n=-2)
+    s=0 n=-2: T(2,7) word (covered by the m=2 search at its own twist slope)
+  summary F3_A m=7 H=400: slopes 1502, admissible 1742 (elliptic 10, hyperbolic 1732), undecided 0, max window 6, partner slopes 4, outside ref 0, primitive 0, new families 0, time 1.2s
+  summary F3_A m=8 H=60: slopes 98, admissible 121 (elliptic 4, hyperbolic 117), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F3_A m=9 H=60: slopes 126, admissible 161 (elliptic 4, hyperbolic 157), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F3_A m=10 H=60: slopes 85, admissible 107 (elliptic 0, hyperbolic 107), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F3_A m=11 H=60: slopes 179, admissible 214 (elliptic 8, hyperbolic 206), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F3_A m=12 H=60: slopes 74, admissible 97 (elliptic 4, hyperbolic 93), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F3_A m=13 H=60: slopes 192, admissible 228 (elliptic 16, hyperbolic 212), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F3_A m=14 H=60: slopes 104, admissible 126 (elliptic 0, hyperbolic 126), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F3_A m=15 H=60: slopes 123, admissible 158 (elliptic 8, hyperbolic 150), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F3_A m=16 H=60: slopes 122, admissible 144 (elliptic 0, hyperbolic 144), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F3_A m=17 H=60: slopes 215, admissible 251 (elliptic 16, hyperbolic 235), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F3_A m=18 H=60: slopes 84, admissible 107 (elliptic 4, hyperbolic 103), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F3_A m=19 H=60: slopes 221, admissible 256 (elliptic 10, hyperbolic 246), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.1s
+FAMILY F3_B T(2,7) depth 0 parent - chi0=1 |cbar|=10 key 7,2,2,-1,4,1,4,1,4,1,6,1,6,1 frame [[0,1],[1,-3]] rep xxxyxxxyxxxyxxxyxYXX
+  [m=2] SLOPE u=(3,1) eps=+1 N=3 hyperbolic Rstd=[[-10,33],[-3,10]] Rsrc=[[1,-3],[0,-1]] [in ref] solutions: s=4(n=-5) s=-1(n=5)
+    WORD s=4 n=-5 |w|=16 key ok type (5,2) VERIFIED w=Yxyxxxyxxxyxxxyx
+    new-family candidate F3_B>m2(3,1)s4 T(2,5) |rep|=29 frame [[-1,4],[0,1]] (depth limit, not explored)
+  FRAMECMP F3_B>m2(3,1)s4 = F3_A : [[1,-3],[0,-1]] [in ref]
+    WORD s=-1 n=5 |w|=16 key ok type (5,2) VERIFIED w=xyxxxyxxxyxxxyxY
+    new-family candidate F3_B>m2(3,1)s-1 T(2,5) |rep|=14 frame [[1,-1],[0,1]] (depth limit, not explored)
+  FRAMECMP F3_B>m2(3,1)s-1 = F3_A : [[1,0],[0,1]] [in ref]
+  [m=2] SLOPE u=(4,1) eps=+1 N=-3 hyperbolic Rstd=[[11,-40],[3,-11]] Rsrc=[[2,-3],[1,-2]] [in ref] solutions: s=1(n=-5) s=-4(n=5)
+    WORD s=1 n=-5 |w|=19 key ok type (5,2) VERIFIED w=YXXXXYXXXXYXXXXYxyx
+    new-family candidate F3_B>m2(4,1)s1 T(2,5) |rep|=14 frame [[-1,1],[-1,2]] (depth limit, not explored)
+  FRAMECMP F3_B>m2(4,1)s1 = F3_A : [[1,0],[1,-1]] [in ref]
+    WORD s=-4 n=5 |w|=19 key ok type (5,2) VERIFIED w=xyxYXXXXYXXXXYXXXXY
+    new-family candidate F3_B>m2(4,1)s-4 T(2,5) |rep|=29 frame [[1,-4],[1,-3]] (depth limit, not explored)
+  FRAMECMP F3_B>m2(4,1)s-4 = F3_A : [[1,-3],[1,-2]] [in ref]
+  summary F3_B m=2 H=400: slopes 611, admissible 723 (elliptic 0, hyperbolic 723), undecided 0, max window 8, partner slopes 2, outside ref 0, primitive 0, new families 0, time 0.1s
+  summary F3_B m=3 H=400: slopes 771, admissible 942 (elliptic 4, hyperbolic 938), undecided 0, max window 7, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.2s
+  summary F3_B m=4 H=400: slopes 613, admissible 726 (elliptic 2, hyperbolic 724), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.2s
+  [m=5] SLOPE u=(2,1) eps=+1 N=3 hyperbolic solutions: s=1(n=-2)
+    s=1 n=-2: T(2,5) word (covered by the m=2 search at its own twist slope)
+  [m=5] SLOPE u=(5,1) eps=+1 N=-3 hyperbolic solutions: s=-1(n=2)
+    s=-1 n=2: T(2,5) word (covered by the m=2 search at its own twist slope)
+  [m=5] SLOPE u=(13,4) eps=+1 N=-3 hyperbolic solutions: s=-1(n=2)
+    s=-1 n=2: T(2,5) word (covered by the m=2 search at its own twist slope)
+  [m=5] SLOPE u=(15,4) eps=+1 N=-2 hyperbolic solutions: s=0(n=-2)
+    s=0 n=-2: T(2,5) word (covered by the m=2 search at its own twist slope)
+  summary F3_B m=5 H=400: slopes 936, admissible 1106 (elliptic 4, hyperbolic 1102), undecided 0, max window 6, partner slopes 4, outside ref 0, primitive 0, new families 0, time 0.4s
+  summary F3_B m=6 H=400: slopes 414, admissible 526 (elliptic 0, hyperbolic 526), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.2s
+  summary F3_B m=7 H=400: slopes 994, admissible 1164 (elliptic 6, hyperbolic 1158), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.5s
+  summary F3_B m=8 H=60: slopes 70, admissible 86 (elliptic 0, hyperbolic 86), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F3_B m=9 H=60: slopes 92, admissible 118 (elliptic 4, hyperbolic 114), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F3_B m=10 H=60: slopes 66, admissible 83 (elliptic 4, hyperbolic 79), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F3_B m=11 H=60: slopes 133, admissible 160 (elliptic 8, hyperbolic 152), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F3_B m=12 H=60: slopes 57, admissible 73 (elliptic 0, hyperbolic 73), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F3_B m=13 H=60: slopes 142, admissible 168 (elliptic 4, hyperbolic 164), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F3_B m=14 H=60: slopes 76, admissible 92 (elliptic 0, hyperbolic 92), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F3_B m=15 H=60: slopes 88, admissible 114 (elliptic 4, hyperbolic 110), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F3_B m=16 H=60: slopes 90, admissible 106 (elliptic 0, hyperbolic 106), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F3_B m=17 H=60: slopes 153, admissible 180 (elliptic 12, hyperbolic 168), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F3_B m=18 H=60: slopes 60, admissible 77 (elliptic 4, hyperbolic 73), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F3_B m=19 H=60: slopes 160, admissible 186 (elliptic 8, hyperbolic 178), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+FAMILY F5_A T(2,5) depth 0 parent - chi0=1 |cbar|=22 key 5,2,2,-1,1,1,1,1,1,1,1,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1 frame [[1,-1],[0,1]] rep xyxyxyxyxyxyxYXYXYXYXY
+  [m=2] SLOPE u=(1,1) eps=+1 N=1 hyperbolic Rstd=[[-2,3],[-1,2]] Rsrc=[[1,0],[1,-1]] [in ref] solutions: s=6(n=-11) s=-5(n=11)
+    WORD s=6 n=-11 |w|=22 key ok type (11,2) VERIFIED w=YXYXYXYXYxyxyxyxyxyxyx
+    new-family candidate F5_A>m2(1,1)s6 T(2,11) |rep|=25 frame [[0,1],[-1,6]] (depth limit, not explored)
+  FRAMECMP F5_A>m2(1,1)s6 = F5_B : [[1,0],[1,-1]] [in ref]
+    WORD s=-5 n=11 |w|=22 key ok type (11,2) VERIFIED w=xyxyxyxyxyxyxYXYXYXYXY
+    new-family candidate F5_A>m2(1,1)s-5 T(2,11) |rep|=22 frame [[0,1],[1,-5]] (depth limit, not explored)
+  FRAMECMP F5_A>m2(1,1)s-5 = F5_B : [[1,0],[0,1]] [in ref]
+  [m=2] SLOPE u=(4,1) eps=+1 N=-1 hyperbolic Rstd=[[3,-8],[1,-3]] Rsrc=[[2,-3],[1,-2]] [in ref] solutions: s=5(n=-11) s=-6(n=11)
+    WORD s=5 n=-11 |w|=49 key ok type (11,2) VERIFIED w=YXXXXYXXXXYXXXXYXXXXYXXXXYxyxxxxyxxxxyxxxxyxxxxyx
+    new-family candidate F5_A>m2(4,1)s5 T(2,11) |rep|=22 frame [[-3,16],[-1,5]] (depth limit, not explored)
+  FRAMECMP F5_A>m2(4,1)s5 = F5_B : [[1,-3],[0,-1]] [in ref]
+    WORD s=-6 n=11 |w|=49 key ok type (11,2) VERIFIED w=xyxxxxyxxxxyxxxxyxxxxyxYXXXXYXXXXYXXXXYXXXXYXXXXY
+    new-family candidate F5_A>m2(4,1)s-6 T(2,11) |rep|=25 frame [[3,-17],[1,-6]] (depth limit, not explored)
+  FRAMECMP F5_A>m2(4,1)s-6 = F5_B : [[2,-3],[1,-1]] [in ref]
+  summary F5_A m=2 H=400: slopes 913, admissible 1072 (elliptic 2, hyperbolic 1070), undecided 0, max window 9, partner slopes 2, outside ref 0, primitive 0, new families 0, time 0.2s
+  summary F5_A m=3 H=400: slopes 1160, admissible 1400 (elliptic 6, hyperbolic 1394), undecided 0, max window 7, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.3s
+  summary F5_A m=4 H=400: slopes 917, admissible 1075 (elliptic 0, hyperbolic 1075), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.3s
+  summary F5_A m=5 H=400: slopes 1401, admissible 1640 (elliptic 6, hyperbolic 1634), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.7s
+  summary F5_A m=6 H=400: slopes 617, admissible 775 (elliptic 0, hyperbolic 775), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.4s
+  summary F5_A m=7 H=400: slopes 1502, admissible 1742 (elliptic 10, hyperbolic 1732), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 1.0s
+  summary F5_A m=8 H=60: slopes 98, admissible 121 (elliptic 4, hyperbolic 117), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F5_A m=9 H=60: slopes 126, admissible 161 (elliptic 4, hyperbolic 157), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F5_A m=10 H=60: slopes 85, admissible 107 (elliptic 0, hyperbolic 107), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  [m=11] SLOPE u=(4,5) eps=+1 N=-2 hyperbolic solutions: s=0(n=-2)
+    s=0 n=-2: T(2,11) word (covered by the m=2 search at its own twist slope)
+  [m=11] SLOPE u=(7,6) eps=+1 N=-9 hyperbolic solutions: s=-1(n=2)
+    s=-1 n=2: T(2,11) word (covered by the m=2 search at its own twist slope)
+  [m=11] SLOPE u=(21,5) eps=+1 N=-9 hyperbolic solutions: s=-1(n=2)
+    s=-1 n=2: T(2,11) word (covered by the m=2 search at its own twist slope)
+  [m=11] SLOPE u=(23,6) eps=+1 N=-2 hyperbolic solutions: s=0(n=-2)
+    s=0 n=-2: T(2,11) word (covered by the m=2 search at its own twist slope)
+  summary F5_A m=11 H=60: slopes 179, admissible 214 (elliptic 8, hyperbolic 206), undecided 0, max window 6, partner slopes 4, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F5_A m=12 H=60: slopes 74, admissible 97 (elliptic 4, hyperbolic 93), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F5_A m=13 H=60: slopes 192, admissible 228 (elliptic 16, hyperbolic 212), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F5_A m=14 H=60: slopes 104, admissible 126 (elliptic 0, hyperbolic 126), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F5_A m=15 H=60: slopes 123, admissible 158 (elliptic 8, hyperbolic 150), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F5_A m=16 H=60: slopes 122, admissible 144 (elliptic 0, hyperbolic 144), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F5_A m=17 H=60: slopes 215, admissible 251 (elliptic 16, hyperbolic 235), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F5_A m=18 H=60: slopes 84, admissible 107 (elliptic 4, hyperbolic 103), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F5_A m=19 H=60: slopes 221, admissible 256 (elliptic 10, hyperbolic 246), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.1s
+FAMILY F5_B T(2,11) depth 0 parent - chi0=1 |cbar|=10 key 11,2,2,-1,6,1,6,1,6,1,10,1,10,1 frame [[0,1],[1,-5]] rep xxxxxyxxxxxyxxxxxyxxxxxyxYXXXX
+  [m=2] SLOPE u=(5,1) eps=+1 N=3 hyperbolic Rstd=[[-16,85],[-3,16]] Rsrc=[[1,-3],[0,-1]] [in ref] solutions: s=4(n=-5) s=-1(n=5)
+    WORD s=4 n=-5 |w|=22 key ok type (5,2) VERIFIED w=Yxyxxxxxyxxxxxyxxxxxyx
+    new-family candidate F5_B>m2(5,1)s4 T(2,5) |rep|=49 frame [[-1,4],[0,1]] (depth limit, not explored)
+  FRAMECMP F5_B>m2(5,1)s4 = F5_A : [[1,-3],[0,-1]] [in ref]
+    WORD s=-1 n=5 |w|=22 key ok type (5,2) VERIFIED w=xyxxxxxyxxxxxyxxxxxyxY
+    new-family candidate F5_B>m2(5,1)s-1 T(2,5) |rep|=22 frame [[1,-1],[0,1]] (depth limit, not explored)
+  FRAMECMP F5_B>m2(5,1)s-1 = F5_A : [[1,0],[0,1]] [in ref]
+  [m=2] SLOPE u=(6,1) eps=+1 N=-3 hyperbolic Rstd=[[17,-96],[3,-17]] Rsrc=[[2,-3],[1,-2]] [in ref] solutions: s=1(n=-5) s=-4(n=5)
+    WORD s=1 n=-5 |w|=25 key ok type (5,2) VERIFIED w=YXXXXXXYXXXXXXYXXXXXXYxyx
+    new-family candidate F5_B>m2(6,1)s1 T(2,5) |rep|=22 frame [[-1,1],[-1,2]] (depth limit, not explored)
+  FRAMECMP F5_B>m2(6,1)s1 = F5_A : [[1,0],[1,-1]] [in ref]
+    WORD s=-4 n=5 |w|=25 key ok type (5,2) VERIFIED w=xyxYXXXXXXYXXXXXXYXXXXXXY
+    new-family candidate F5_B>m2(6,1)s-4 T(2,5) |rep|=49 frame [[1,-4],[1,-3]] (depth limit, not explored)
+  FRAMECMP F5_B>m2(6,1)s-4 = F5_A : [[1,-3],[1,-2]] [in ref]
+  summary F5_B m=2 H=400: slopes 356, admissible 426 (elliptic 0, hyperbolic 426), undecided 0, max window 8, partner slopes 2, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F5_B m=3 H=400: slopes 447, admissible 555 (elliptic 2, hyperbolic 553), undecided 0, max window 7, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.1s
+  summary F5_B m=4 H=400: slopes 357, admissible 427 (elliptic 0, hyperbolic 427), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.1s
+  [m=5] SLOPE u=(4,1) eps=+1 N=3 hyperbolic solutions: s=1(n=-2)
+    s=1 n=-2: T(2,5) word (covered by the m=2 search at its own twist slope)
+  [m=5] SLOPE u=(7,1) eps=+1 N=-3 hyperbolic solutions: s=-1(n=2)
+    s=-1 n=2: T(2,5) word (covered by the m=2 search at its own twist slope)
+  [m=5] SLOPE u=(21,4) eps=+1 N=-3 hyperbolic solutions: s=-1(n=2)
+    s=-1 n=2: T(2,5) word (covered by the m=2 search at its own twist slope)
+  [m=5] SLOPE u=(23,4) eps=+1 N=-2 hyperbolic solutions: s=0(n=-2)
+    s=0 n=-2: T(2,5) word (covered by the m=2 search at its own twist slope)
+  summary F5_B m=5 H=400: slopes 538, admissible 647 (elliptic 4, hyperbolic 643), undecided 0, max window 6, partner slopes 4, outside ref 0, primitive 0, new families 0, time 0.1s
+  summary F5_B m=6 H=400: slopes 238, admissible 309 (elliptic 2, hyperbolic 307), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.1s
+  summary F5_B m=7 H=400: slopes 578, admissible 686 (elliptic 2, hyperbolic 684), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.2s
+  summary F5_B m=8 H=60: slopes 49, admissible 58 (elliptic 0, hyperbolic 58), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F5_B m=9 H=60: slopes 61, admissible 76 (elliptic 4, hyperbolic 72), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F5_B m=10 H=60: slopes 42, admissible 51 (elliptic 0, hyperbolic 51), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F5_B m=11 H=60: slopes 86, admissible 101 (elliptic 6, hyperbolic 95), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F5_B m=12 H=60: slopes 38, admissible 47 (elliptic 0, hyperbolic 47), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F5_B m=13 H=60: slopes 93, admissible 108 (elliptic 4, hyperbolic 104), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F5_B m=14 H=60: slopes 47, admissible 56 (elliptic 0, hyperbolic 56), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F5_B m=15 H=60: slopes 59, admissible 74 (elliptic 2, hyperbolic 72), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F5_B m=16 H=60: slopes 54, admissible 64 (elliptic 4, hyperbolic 60), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F5_B m=17 H=60: slopes 100, admissible 116 (elliptic 6, hyperbolic 110), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F5_B m=18 H=60: slopes 40, admissible 49 (elliptic 0, hyperbolic 49), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F5_B m=19 H=60: slopes 101, admissible 116 (elliptic 4, hyperbolic 112), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+FAMILY F6_A T(2,5) depth 0 parent - chi0=1 |cbar|=26 key 5,2,2,-1,1,1,1,1,1,1,1,1,1,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1 frame [[1,-1],[0,1]] rep xyxyxyxyxyxyxyxYXYXYXYXYXY
+  [m=2] SLOPE u=(1,1) eps=+1 N=1 hyperbolic Rstd=[[-2,3],[-1,2]] Rsrc=[[1,0],[1,-1]] [in ref] solutions: s=7(n=-13) s=-6(n=13)
+    WORD s=7 n=-13 |w|=26 key ok type (13,2) VERIFIED w=YXYXYXYXYXYxyxyxyxyxyxyxyx
+    new-family candidate F6_A>m2(1,1)s7 T(2,13) |rep|=28 frame [[0,1],[-1,7]] (depth limit, not explored)
+  FRAMECMP F6_A>m2(1,1)s7 = F6_B : [[1,0],[1,-1]] [in ref]
+    WORD s=-6 n=13 |w|=26 key ok type (13,2) VERIFIED w=xyxyxyxyxyxyxyxYXYXYXYXYXY
+    new-family candidate F6_A>m2(1,1)s-6 T(2,13) |rep|=25 frame [[0,1],[1,-6]] (depth limit, not explored)
+  FRAMECMP F6_A>m2(1,1)s-6 = F6_B : [[1,0],[0,1]] [in ref]
+  [m=2] SLOPE u=(4,1) eps=+1 N=-1 hyperbolic Rstd=[[3,-8],[1,-3]] Rsrc=[[2,-3],[1,-2]] [in ref] solutions: s=6(n=-13) s=-7(n=13)
+    WORD s=6 n=-13 |w|=59 key ok type (13,2) VERIFIED w=YXXXXYXXXXYXXXXYXXXXYXXXXYXXXXYxyxxxxyxxxxyxxxxyxxxxyxxxxyx
+    new-family candidate F6_A>m2(4,1)s6 T(2,13) |rep|=25 frame [[-3,19],[-1,6]] (depth limit, not explored)
+  FRAMECMP F6_A>m2(4,1)s6 = F6_B : [[1,-3],[0,-1]] [in ref]
+    WORD s=-7 n=13 |w|=59 key ok type (13,2) VERIFIED w=xyxxxxyxxxxyxxxxyxxxxyxxxxyxYXXXXYXXXXYXXXXYXXXXYXXXXYXXXXY
+    new-family candidate F6_A>m2(4,1)s-7 T(2,13) |rep|=28 frame [[3,-20],[1,-7]] (depth limit, not explored)
+  FRAMECMP F6_A>m2(4,1)s-7 = F6_B : [[2,-3],[1,-1]] [in ref]
+  summary F6_A m=2 H=400: slopes 913, admissible 1072 (elliptic 2, hyperbolic 1070), undecided 0, max window 10, partner slopes 2, outside ref 0, primitive 0, new families 0, time 0.1s
+  summary F6_A m=3 H=400: slopes 1160, admissible 1400 (elliptic 6, hyperbolic 1394), undecided 0, max window 7, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.3s
+  summary F6_A m=4 H=400: slopes 917, admissible 1075 (elliptic 0, hyperbolic 1075), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.3s
+  summary F6_A m=5 H=400: slopes 1401, admissible 1640 (elliptic 6, hyperbolic 1634), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.7s
+  summary F6_A m=6 H=400: slopes 617, admissible 775 (elliptic 0, hyperbolic 775), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.4s
+  summary F6_A m=7 H=400: slopes 1502, admissible 1742 (elliptic 10, hyperbolic 1732), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 1.2s
+  summary F6_A m=8 H=60: slopes 98, admissible 121 (elliptic 4, hyperbolic 117), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F6_A m=9 H=60: slopes 126, admissible 161 (elliptic 4, hyperbolic 157), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F6_A m=10 H=60: slopes 85, admissible 107 (elliptic 0, hyperbolic 107), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F6_A m=11 H=60: slopes 179, admissible 214 (elliptic 8, hyperbolic 206), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F6_A m=12 H=60: slopes 74, admissible 97 (elliptic 4, hyperbolic 93), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  [m=13] SLOPE u=(5,6) eps=+1 N=-2 hyperbolic solutions: s=0(n=-2)
+    s=0 n=-2: T(2,13) word (covered by the m=2 search at its own twist slope)
+  [m=13] SLOPE u=(8,7) eps=+1 N=-11 hyperbolic solutions: s=-1(n=2)
+    s=-1 n=2: T(2,13) word (covered by the m=2 search at its own twist slope)
+  [m=13] SLOPE u=(25,6) eps=+1 N=-11 hyperbolic solutions: s=-1(n=2)
+    s=-1 n=2: T(2,13) word (covered by the m=2 search at its own twist slope)
+  [m=13] SLOPE u=(27,7) eps=+1 N=-2 hyperbolic solutions: s=0(n=-2)
+    s=0 n=-2: T(2,13) word (covered by the m=2 search at its own twist slope)
+  summary F6_A m=13 H=60: slopes 192, admissible 228 (elliptic 16, hyperbolic 212), undecided 0, max window 6, partner slopes 4, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F6_A m=14 H=60: slopes 104, admissible 126 (elliptic 0, hyperbolic 126), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F6_A m=15 H=60: slopes 123, admissible 158 (elliptic 8, hyperbolic 150), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F6_A m=16 H=60: slopes 122, admissible 144 (elliptic 0, hyperbolic 144), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F6_A m=17 H=60: slopes 215, admissible 251 (elliptic 16, hyperbolic 235), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F6_A m=18 H=60: slopes 84, admissible 107 (elliptic 4, hyperbolic 103), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F6_A m=19 H=60: slopes 221, admissible 256 (elliptic 10, hyperbolic 246), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+FAMILY F6_B T(2,13) depth 0 parent - chi0=1 |cbar|=10 key 13,2,2,-1,7,1,7,1,7,1,12,1,12,1 frame [[0,1],[1,-6]] rep xxxxxxyxxxxxxyxxxxxxyxxxxxxyxYXXXXX
+  [m=2] SLOPE u=(6,1) eps=+1 N=3 hyperbolic Rstd=[[-19,120],[-3,19]] Rsrc=[[1,-3],[0,-1]] [in ref] solutions: s=4(n=-5) s=-1(n=5)
+    WORD s=4 n=-5 |w|=25 key ok type (5,2) VERIFIED w=Yxyxxxxxxyxxxxxxyxxxxxxyx
+    new-family candidate F6_B>m2(6,1)s4 T(2,5) |rep|=59 frame [[-1,4],[0,1]] (depth limit, not explored)
+  FRAMECMP F6_B>m2(6,1)s4 = F6_A : [[1,-3],[0,-1]] [in ref]
+    WORD s=-1 n=5 |w|=25 key ok type (5,2) VERIFIED w=xyxxxxxxyxxxxxxyxxxxxxyxY
+    new-family candidate F6_B>m2(6,1)s-1 T(2,5) |rep|=26 frame [[1,-1],[0,1]] (depth limit, not explored)
+  FRAMECMP F6_B>m2(6,1)s-1 = F6_A : [[1,0],[0,1]] [in ref]
+  [m=2] SLOPE u=(7,1) eps=+1 N=-3 hyperbolic Rstd=[[20,-133],[3,-20]] Rsrc=[[2,-3],[1,-2]] [in ref] solutions: s=1(n=-5) s=-4(n=5)
+    WORD s=1 n=-5 |w|=28 key ok type (5,2) VERIFIED w=YXXXXXXXYXXXXXXXYXXXXXXXYxyx
+    new-family candidate F6_B>m2(7,1)s1 T(2,5) |rep|=26 frame [[-1,1],[-1,2]] (depth limit, not explored)
+  FRAMECMP F6_B>m2(7,1)s1 = F6_A : [[1,0],[1,-1]] [in ref]
+    WORD s=-4 n=5 |w|=28 key ok type (5,2) VERIFIED w=xyxYXXXXXXXYXXXXXXXYXXXXXXXY
+    new-family candidate F6_B>m2(7,1)s-4 T(2,5) |rep|=59 frame [[1,-4],[1,-3]] (depth limit, not explored)
+  FRAMECMP F6_B>m2(7,1)s-4 = F6_A : [[1,-3],[1,-2]] [in ref]
+  summary F6_B m=2 H=400: slopes 294, admissible 354 (elliptic 0, hyperbolic 354), undecided 0, max window 8, partner slopes 2, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F6_B m=3 H=400: slopes 364, admissible 456 (elliptic 2, hyperbolic 454), undecided 0, max window 7, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F6_B m=4 H=400: slopes 291, admissible 351 (elliptic 0, hyperbolic 351), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.1s
+  [m=5] SLOPE u=(5,1) eps=+1 N=3 hyperbolic solutions: s=1(n=-2)
+    s=1 n=-2: T(2,5) word (covered by the m=2 search at its own twist slope)
+  [m=5] SLOPE u=(8,1) eps=+1 N=-3 hyperbolic solutions: s=-1(n=2)
+    s=-1 n=2: T(2,5) word (covered by the m=2 search at its own twist slope)
+  [m=5] SLOPE u=(25,4) eps=+1 N=-3 hyperbolic solutions: s=-1(n=2)
+    s=-1 n=2: T(2,5) word (covered by the m=2 search at its own twist slope)
+  [m=5] SLOPE u=(27,4) eps=+1 N=-2 hyperbolic solutions: s=0(n=-2)
+    s=0 n=-2: T(2,5) word (covered by the m=2 search at its own twist slope)
+  summary F6_B m=5 H=400: slopes 440, admissible 532 (elliptic 2, hyperbolic 530), undecided 0, max window 6, partner slopes 4, outside ref 0, primitive 0, new families 0, time 0.1s
+  summary F6_B m=6 H=400: slopes 195, admissible 256 (elliptic 2, hyperbolic 254), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.1s
+  summary F6_B m=7 H=400: slopes 470, admissible 563 (elliptic 4, hyperbolic 559), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.1s
+  summary F6_B m=8 H=60: slopes 42, admissible 50 (elliptic 0, hyperbolic 50), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F6_B m=9 H=60: slopes 53, admissible 67 (elliptic 2, hyperbolic 65), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F6_B m=10 H=60: slopes 37, admissible 45 (elliptic 0, hyperbolic 45), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F6_B m=11 H=60: slopes 77, admissible 91 (elliptic 4, hyperbolic 87), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F6_B m=12 H=60: slopes 30, admissible 38 (elliptic 0, hyperbolic 38), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F6_B m=13 H=60: slopes 80, admissible 94 (elliptic 6, hyperbolic 88), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F6_B m=14 H=60: slopes 41, admissible 49 (elliptic 0, hyperbolic 49), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F6_B m=15 H=60: slopes 46, admissible 60 (elliptic 4, hyperbolic 56), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F6_B m=16 H=60: slopes 48, admissible 56 (elliptic 0, hyperbolic 56), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F6_B m=17 H=60: slopes 85, admissible 99 (elliptic 2, hyperbolic 97), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F6_B m=18 H=60: slopes 35, admissible 43 (elliptic 0, hyperbolic 43), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F6_B m=19 H=60: slopes 87, admissible 102 (elliptic 6, hyperbolic 96), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+FAMILY F8_A T(2,5) depth 0 parent - chi0=1 |cbar|=34 key 5,2,2,-1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1 frame [[1,-1],[0,1]] rep xyxyxyxyxyxyxyxyxyxYXYXYXYXYXYXYXY
+  [m=2] SLOPE u=(1,1) eps=+1 N=1 hyperbolic Rstd=[[-2,3],[-1,2]] Rsrc=[[1,0],[1,-1]] [in ref] solutions: s=9(n=-17) s=-8(n=17)
+    WORD s=9 n=-17 |w|=34 key ok type (17,2) VERIFIED w=YXYXYXYXYXYXYXYxyxyxyxyxyxyxyxyxyx
+    new-family candidate F8_A>m2(1,1)s9 T(2,17) |rep|=34 frame [[0,1],[-1,9]] (depth limit, not explored)
+  FRAMECMP F8_A>m2(1,1)s9 = F8_B : [[1,0],[1,-1]] [in ref]
+    WORD s=-8 n=17 |w|=34 key ok type (17,2) VERIFIED w=xyxyxyxyxyxyxyxyxyxYXYXYXYXYXYXYXY
+    new-family candidate F8_A>m2(1,1)s-8 T(2,17) |rep|=31 frame [[0,1],[1,-8]] (depth limit, not explored)
+  FRAMECMP F8_A>m2(1,1)s-8 = F8_B : [[1,0],[0,1]] [in ref]
+  [m=2] SLOPE u=(4,1) eps=+1 N=-1 hyperbolic Rstd=[[3,-8],[1,-3]] Rsrc=[[2,-3],[1,-2]] [in ref] solutions: s=8(n=-17) s=-9(n=17)
+    WORD s=8 n=-17 |w|=79 key ok type (17,2) VERIFIED w=YXXXXYXXXXYXXXXYXXXXYXXXXYXXXXYXXXXYXXXXYxyxxxxyxxxxyxxxxyxxxxyxxxxyxxxxyxxxxyx
+    new-family candidate F8_A>m2(4,1)s8 T(2,17) |rep|=31 frame [[-3,25],[-1,8]] (depth limit, not explored)
+  FRAMECMP F8_A>m2(4,1)s8 = F8_B : [[1,-3],[0,-1]] [in ref]
+    WORD s=-9 n=17 |w|=79 key ok type (17,2) VERIFIED w=xyxxxxyxxxxyxxxxyxxxxyxxxxyxxxxyxxxxyxYXXXXYXXXXYXXXXYXXXXYXXXXYXXXXYXXXXYXXXXY
+    new-family candidate F8_A>m2(4,1)s-9 T(2,17) |rep|=34 frame [[3,-26],[1,-9]] (depth limit, not explored)
+  FRAMECMP F8_A>m2(4,1)s-9 = F8_B : [[2,-3],[1,-1]] [in ref]
+  summary F8_A m=2 H=400: slopes 913, admissible 1072 (elliptic 2, hyperbolic 1070), undecided 0, max window 12, partner slopes 2, outside ref 0, primitive 0, new families 0, time 0.1s
+  summary F8_A m=3 H=400: slopes 1160, admissible 1400 (elliptic 6, hyperbolic 1394), undecided 0, max window 7, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.2s
+  summary F8_A m=4 H=400: slopes 917, admissible 1075 (elliptic 0, hyperbolic 1075), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.4s
+  summary F8_A m=5 H=400: slopes 1401, admissible 1640 (elliptic 6, hyperbolic 1634), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.4s
+  summary F8_A m=6 H=400: slopes 617, admissible 775 (elliptic 0, hyperbolic 775), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.3s
+  summary F8_A m=7 H=400: slopes 1502, admissible 1742 (elliptic 10, hyperbolic 1732), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 1.1s
+  summary F8_A m=8 H=60: slopes 98, admissible 121 (elliptic 4, hyperbolic 117), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_A m=9 H=60: slopes 126, admissible 161 (elliptic 4, hyperbolic 157), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_A m=10 H=60: slopes 85, admissible 107 (elliptic 0, hyperbolic 107), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_A m=11 H=60: slopes 179, admissible 214 (elliptic 8, hyperbolic 206), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_A m=12 H=60: slopes 74, admissible 97 (elliptic 4, hyperbolic 93), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_A m=13 H=60: slopes 192, admissible 228 (elliptic 16, hyperbolic 212), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_A m=14 H=60: slopes 104, admissible 126 (elliptic 0, hyperbolic 126), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_A m=15 H=60: slopes 123, admissible 158 (elliptic 8, hyperbolic 150), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_A m=16 H=60: slopes 122, admissible 144 (elliptic 0, hyperbolic 144), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  [m=17] SLOPE u=(7,8) eps=+1 N=-2 hyperbolic solutions: s=0(n=-2)
+    s=0 n=-2: T(2,17) word (covered by the m=2 search at its own twist slope)
+  [m=17] SLOPE u=(10,9) eps=+1 N=-15 hyperbolic solutions: s=-1(n=2)
+    s=-1 n=2: T(2,17) word (covered by the m=2 search at its own twist slope)
+  [m=17] SLOPE u=(33,8) eps=+1 N=-15 hyperbolic solutions: s=-1(n=2)
+    s=-1 n=2: T(2,17) word (covered by the m=2 search at its own twist slope)
+  [m=17] SLOPE u=(35,9) eps=+1 N=-2 hyperbolic solutions: s=0(n=-2)
+    s=0 n=-2: T(2,17) word (covered by the m=2 search at its own twist slope)
+  summary F8_A m=17 H=60: slopes 215, admissible 251 (elliptic 16, hyperbolic 235), undecided 0, max window 6, partner slopes 4, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_A m=18 H=60: slopes 84, admissible 107 (elliptic 4, hyperbolic 103), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_A m=19 H=60: slopes 221, admissible 256 (elliptic 10, hyperbolic 246), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+FAMILY F8_B T(2,17) depth 0 parent - chi0=1 |cbar|=10 key 17,2,2,-1,9,1,9,1,9,1,16,1,16,1 frame [[0,1],[1,-8]] rep xxxxxxxxyxxxxxxxxyxxxxxxxxyxxxxxxxxyxYXXXXXXX
+  [m=2] SLOPE u=(8,1) eps=+1 N=3 hyperbolic Rstd=[[-25,208],[-3,25]] Rsrc=[[1,-3],[0,-1]] [in ref] solutions: s=4(n=-5) s=-1(n=5)
+    WORD s=4 n=-5 |w|=31 key ok type (5,2) VERIFIED w=Yxyxxxxxxxxyxxxxxxxxyxxxxxxxxyx
+    new-family candidate F8_B>m2(8,1)s4 T(2,5) |rep|=79 frame [[-1,4],[0,1]] (depth limit, not explored)
+  FRAMECMP F8_B>m2(8,1)s4 = F8_A : [[1,-3],[0,-1]] [in ref]
+    WORD s=-1 n=5 |w|=31 key ok type (5,2) VERIFIED w=xyxxxxxxxxyxxxxxxxxyxxxxxxxxyxY
+    new-family candidate F8_B>m2(8,1)s-1 T(2,5) |rep|=34 frame [[1,-1],[0,1]] (depth limit, not explored)
+  FRAMECMP F8_B>m2(8,1)s-1 = F8_A : [[1,0],[0,1]] [in ref]
+  [m=2] SLOPE u=(9,1) eps=+1 N=-3 hyperbolic Rstd=[[26,-225],[3,-26]] Rsrc=[[2,-3],[1,-2]] [in ref] solutions: s=1(n=-5) s=-4(n=5)
+    WORD s=1 n=-5 |w|=34 key ok type (5,2) VERIFIED w=YXXXXXXXXXYXXXXXXXXXYXXXXXXXXXYxyx
+    new-family candidate F8_B>m2(9,1)s1 T(2,5) |rep|=34 frame [[-1,1],[-1,2]] (depth limit, not explored)
+  FRAMECMP F8_B>m2(9,1)s1 = F8_A : [[1,0],[1,-1]] [in ref]
+    WORD s=-4 n=5 |w|=34 key ok type (5,2) VERIFIED w=xyxYXXXXXXXXXYXXXXXXXXXYXXXXXXXXXY
+    new-family candidate F8_B>m2(9,1)s-4 T(2,5) |rep|=79 frame [[1,-4],[1,-3]] (depth limit, not explored)
+  FRAMECMP F8_B>m2(9,1)s-4 = F8_A : [[1,-3],[1,-2]] [in ref]
+  summary F8_B m=2 H=400: slopes 208, admissible 254 (elliptic 0, hyperbolic 254), undecided 0, max window 8, partner slopes 2, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_B m=3 H=400: slopes 263, admissible 333 (elliptic 2, hyperbolic 331), undecided 0, max window 7, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_B m=4 H=400: slopes 210, admissible 256 (elliptic 0, hyperbolic 256), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  [m=5] SLOPE u=(7,1) eps=+1 N=3 hyperbolic solutions: s=1(n=-2)
+    s=1 n=-2: T(2,5) word (covered by the m=2 search at its own twist slope)
+  [m=5] SLOPE u=(10,1) eps=+1 N=-3 hyperbolic solutions: s=-1(n=2)
+    s=-1 n=2: T(2,5) word (covered by the m=2 search at its own twist slope)
+  [m=5] SLOPE u=(33,4) eps=+1 N=-3 hyperbolic solutions: s=-1(n=2)
+    s=-1 n=2: T(2,5) word (covered by the m=2 search at its own twist slope)
+  [m=5] SLOPE u=(35,4) eps=+1 N=-2 hyperbolic solutions: s=0(n=-2)
+    s=0 n=-2: T(2,5) word (covered by the m=2 search at its own twist slope)
+  summary F8_B m=5 H=400: slopes 319, admissible 389 (elliptic 2, hyperbolic 387), undecided 0, max window 6, partner slopes 4, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_B m=6 H=400: slopes 146, admissible 192 (elliptic 0, hyperbolic 192), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_B m=7 H=400: slopes 340, admissible 410 (elliptic 2, hyperbolic 408), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_B m=8 H=60: slopes 32, admissible 39 (elliptic 2, hyperbolic 37), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_B m=9 H=60: slopes 41, admissible 52 (elliptic 4, hyperbolic 48), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_B m=10 H=60: slopes 28, admissible 34 (elliptic 0, hyperbolic 34), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_B m=11 H=60: slopes 58, admissible 68 (elliptic 2, hyperbolic 66), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_B m=12 H=60: slopes 24, admissible 30 (elliptic 0, hyperbolic 30), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_B m=13 H=60: slopes 61, admissible 71 (elliptic 2, hyperbolic 69), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_B m=14 H=60: slopes 35, admissible 41 (elliptic 0, hyperbolic 41), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_B m=15 H=60: slopes 38, admissible 48 (elliptic 4, hyperbolic 44), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_B m=16 H=60: slopes 39, admissible 45 (elliptic 0, hyperbolic 45), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_B m=17 H=60: slopes 64, admissible 74 (elliptic 6, hyperbolic 68), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_B m=18 H=60: slopes 27, admissible 33 (elliptic 0, hyperbolic 33), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+  summary F8_B m=19 H=60: slopes 66, admissible 76 (elliptic 4, hyperbolic 72), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.0s
+TOTAL families-explored 8 partner-slopes 48 outside-ref 0 primitive 0 new-families 0 verified 32 verify-failures 0
+ESCAPES 0
+
+######## comparison with the exact Python enumerator
+F3_A: AGREE 0 (m, slope) pairs []
+F3_B: AGREE 0 (m, slope) pairs []
+F5_A: AGREE 0 (m, slope) pairs []
+F5_B: AGREE 0 (m, slope) pairs []
+F6_A: AGREE 0 (m, slope) pairs []
+F6_B: AGREE 0 (m, slope) pairs []
+F8_A: AGREE 0 (m, slope) pairs []
+F8_B: AGREE 0 (m, slope) pairs []
+families agreeing 8, disagreeing 0

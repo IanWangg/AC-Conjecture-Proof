@@ -1,0 +1,248 @@
+# Round 30 family: validation of cusp-class lifting (experiments/round30_family_tmsol.py) against the fixed C++ engine (R29 output results/round29_bridges_o4_ms29.txt.gz)
+# reproduce: python3 -B experiments/round30_family_tmsol.py o4/NAME.fam --check > py_NAME.txt ; python3 -B experiments/round30_family_cmp.py py_NAME.txt results/round29_bridges_o4_ms29.txt.gz --prefix NAME_
+# (o4/NAME.fam = the NAME block of results/round29_bridges_order4_families.txt)
+
+######## E65: comparison
+E65_f0_T2_3: AGREE 2 (m, slope) pairs [(4, (4, 3)), (4, (5, 3))]
+E65_f13_T4_23: AGREE 1 (m, slope) pairs [(3, (1, 0))]
+E65_f14_T4_33: AGREE 1 (m, slope) pairs [(3, (1, 0))]
+E65_f15_T4_51: AGREE 1 (m, slope) pairs [(3, (1, 0))]
+E65_f16_T4_61: AGREE 1 (m, slope) pairs [(3, (1, 0))]
+E65_f17_T4_27: AGREE 1 (m, slope) pairs [(3, (1, 0))]
+E65_f18_T4_37: AGREE 1 (m, slope) pairs [(3, (1, 0))]
+E65_f19_T4_59: AGREE 1 (m, slope) pairs [(3, (1, 0))]
+E65_f1_T4_5: AGREE 2 (m, slope) pairs [(3, (1, 0)), (3, (1, 4))]
+E65_f2_T3_7: AGREE 1 (m, slope) pairs [(4, (1, 0))]
+E65_f3_T3_8: AGREE 1 (m, slope) pairs [(4, (1, 0))]
+E65_f5_T3_22: AGREE 1 (m, slope) pairs [(4, (1, 0))]
+E65_f6_T3_23: AGREE 1 (m, slope) pairs [(4, (1, 0))]
+E65_f7_T3_37: AGREE 1 (m, slope) pairs [(4, (1, 0))]
+E65_f8_T3_38: AGREE 1 (m, slope) pairs [(4, (1, 0))]
+families agreeing 15, disagreeing 0
+
+######## E203: comparison
+E203_f0_T2_7: AGREE 7 (m, slope) pairs [(3, (1, 1)), (3, (6, 1)), (7, (1, -2)), (7, (1, 0)), (7, (1, 2)), (7, (13, 2)), (7, (15, 2))]
+E203_f1_T3_7: AGREE 0 (m, slope) pairs []
+E203_f2_T7_10: AGREE 0 (m, slope) pairs []
+E203_f3_T7_18: AGREE 0 (m, slope) pairs []
+E203_f4_T7_31: AGREE 0 (m, slope) pairs []
+families agreeing 5, disagreeing 0
+
+######## E289: comparison
+E289_f0_T2_7: AGREE 3 (m, slope) pairs [(5, (1, 0)), (5, (1, 2)), (5, (13, 2))]
+E289_f1_T5_8: AGREE 0 (m, slope) pairs []
+E289_f21_T5_37: AGREE 0 (m, slope) pairs []
+E289_f22_T5_53: AGREE 0 (m, slope) pairs []
+E289_f2_T5_13: AGREE 0 (m, slope) pairs []
+E289_f3_T5_27: AGREE 0 (m, slope) pairs []
+E289_f4_T5_43: AGREE 0 (m, slope) pairs []
+E289_f5_T5_62: AGREE 0 (m, slope) pairs []
+E289_f6_T2_9: AGREE 1 (m, slope) pairs [(5, (1, 0))]
+families agreeing 9, disagreeing 0
+
+######## E65: full Python output
+FAMILY E65_f0_T2_3 T(2,3) L=26 chi0=-1 frame=(1, -1, 0, -1) rep=xYxyxyxyxxyxyxyxxyxyxyxxyxyxy m=3..14 (F), 3..15 (cusps)
+  FSOL m=3 u=(1,-1) n=-4 s=-5 v=(-16, 19) chi=-89 allowed=[1] lifts=[]
+  FSOL m=3 u=(1,-1) n=4 s=3 v=(16, -13) chi=71 allowed=[-1] lifts=[]
+  FSOL m=5 u=(1,-1) n=-4 s=3 v=(16, -11) chi=65 allowed=[-1] lifts=[((1, 1), -1), ((2, 1), -1)]
+  FSOL m=5 u=(1,-1) n=4 s=-5 v=(-16, 21) chi=-95 allowed=[1] lifts=[((1, 1), 1), ((2, 1), 1)]
+  FSOL m=3 u=(1,1) n=-4 s=-5 v=(-16, -19) chi=25 allowed=[1] lifts=[]
+  FSOL m=3 u=(1,1) n=4 s=3 v=(16, 13) chi=-7 allowed=[-1] lifts=[]
+  FSOL m=5 u=(1,1) n=-4 s=3 v=(16, 11) chi=-1 allowed=[-1] lifts=[((1, 1), -1), ((2, 1), -1)]
+  FSOL m=5 u=(1,1) n=4 s=-5 v=(-16, -21) chi=31 allowed=[1] lifts=[((1, 1), 1), ((2, 1), 1)]
+  FSOL m=4 u=(4,-3) n=-3 s=-1 v=(-16, 13) chi=-71 allowed=[1] lifts=[]
+  FSOL m=4 u=(4,-3) n=5 s=-1 v=(16, -11) chi=65 allowed=[-1] lifts=[((4, 3), -1), ((5, 3), -1)]
+  FSOL m=4 u=(4,3) n=-3 s=-1 v=(-16, -13) chi=7 allowed=[1] lifts=[]
+  FSOL m=4 u=(4,3) n=5 s=-1 v=(16, 11) chi=-1 allowed=[-1] lifts=[((4, 3), -1), ((5, 3), -1)]
+  PARTNER m=4 slope (4, 3) kind=F n=5 type T(4,5)
+  PARTNER m=4 slope (5, 3) kind=F n=5 type T(4,5)
+  PARTNER m=5 slope (1, 1) kind=F n=-4 type T(4,5)
+  PARTNER m=5 slope (1, 1) kind=F n=4 type T(4,5)
+  PARTNER m=5 slope (2, 1) kind=F n=-4 type T(4,5)
+  PARTNER m=5 slope (2, 1) kind=F n=4 type T(4,5)
+  summary E65_f0_T2_3: Zbar-solutions m>=3,|n|>=3: 12 in F, 0 cusp classes; partner slopes (m, slope): 4; max slope height 5; lift checks ok 12 failed 0
+FAMILY E65_f1_T4_5 T(4,5) L=6 chi0=-1 frame=(1, 0, -3, 1) rep=xyyyxYXY m=3..4 (F), 3..5 (cusps)
+  CUSP m=3 u=(1, 0) A0=1 s0=4 (mod 5) allowed=[1]
+    CUSPLIFT t=1 v=(14, 3) -> slope (1, 4) chi=1 M=((1, -5), (4, -19)) progression n = 2 mod 15 (e.g. [-13, 17, -28, 32])
+    CUSPLIFT t=2 v=(19, 3) -> slope (1, 0) chi=1 M=((1, -5), (0, 1)) progression n = 7 mod 15 (e.g. [7, -8, 22, -23])
+  PARTNER m=3 slope (1, 0) kind=cusp progression n = 7 mod 15
+  PARTNER m=3 slope (1, 4) kind=cusp progression n = 2 mod 15
+  summary E65_f1_T4_5: Zbar-solutions m>=3,|n|>=3: 0 in F, 1 cusp classes; partner slopes (m, slope): 2; max slope height 4; lift checks ok 2 failed 0
+FAMILY E65_f2_T3_7 T(3,7) L=8 chi0=-1 frame=(1, -1, -3, 4) rep=xxxxxyxyxyxyx m=3..5 (F), 3..6 (cusps)
+  FSOL m=5 u=(1,1) n=4 s=0 v=(9, 4) chi=-1 allowed=[-1] lifts=[((1, 1), -1)]
+  CUSP m=4 u=(1, 0) A0=6 s0=1 (mod 7) allowed=[-1]
+    CUSPLIFT t=0 v=(9, 4) -> slope (1, 0) chi=-1 M=((1, 0), (0, 1)) progression n = 5 mod 28 (e.g. [5, -23, 33, -51])
+  PARTNER m=4 slope (1, 0) kind=cusp progression n = 5 mod 28
+  PARTNER m=5 slope (1, 1) kind=F n=4 type T(4,5)
+  summary E65_f2_T3_7: Zbar-solutions m>=3,|n|>=3: 1 in F, 1 cusp classes; partner slopes (m, slope): 2; max slope height 1; lift checks ok 2 failed 0
+FAMILY E65_f3_T3_8 T(3,8) L=8 chi0=-1 frame=(1, -4, -3, 11) rep=xYXXXXYXXXXYXXXXY m=3..5 (F), 3..6 (cusps)
+  FSOL m=3 u=(4,-1) n=-4 s=0 v=(-13, 4) chi=-71 allowed=[1] lifts=[]
+  FSOL m=5 u=(4,-1) n=4 s=0 v=(21, -4) chi=95 allowed=[-1] lifts=[((4, 1), -1)]
+  FSOL m=3 u=(4,1) n=4 s=0 v=(19, 4) chi=25 allowed=[1] lifts=[]
+  FSOL m=5 u=(4,1) n=-4 s=0 v=(-11, -4) chi=-1 allowed=[-1] lifts=[((4, 1), -1)]
+  CUSP m=4 u=(1, 0) A0=7 s0=4 (mod 8) allowed=[1]
+    CUSPLIFT t=3 v=(43, 4) -> slope (1, 0) chi=1 M=((1, -8), (0, 1)) progression n = 27 mod 32 (e.g. [-5, 27, -37, 59])
+  PARTNER m=4 slope (1, 0) kind=cusp progression n = 27 mod 32
+  PARTNER m=5 slope (4, 1) kind=F n=-4 type T(4,5)
+  PARTNER m=5 slope (4, 1) kind=F n=4 type T(4,5)
+  summary E65_f3_T3_8: Zbar-solutions m>=3,|n|>=3: 4 in F, 1 cusp classes; partner slopes (m, slope): 2; max slope height 4; lift checks ok 3 failed 0
+FAMILY E65_f5_T3_22 T(3,22) L=8 chi0=-1 frame=(1, -6, -3, 19) rep=xxxxxyxxxxxxyxxxxxxyxxxxxxyxxxxxx m=3..5 (F), 3..6 (cusps)
+  FSOL m=5 u=(6,1) n=4 s=0 v=(29, 4) chi=-1 allowed=[-1] lifts=[((6, 1), -1)]
+  CUSP m=4 u=(1, 0) A0=11 s0=6 (mod 22) allowed=[-1]
+    CUSPLIFT t=0 v=(29, 4) -> slope (1, 0) chi=-1 M=((1, 0), (0, 1)) progression n = 5 mod 88 (e.g. [5, -83, 93, -171])
+  PARTNER m=4 slope (1, 0) kind=cusp progression n = 5 mod 88
+  PARTNER m=5 slope (6, 1) kind=F n=4 type T(4,5)
+  summary E65_f5_T3_22: Zbar-solutions m>=3,|n|>=3: 1 in F, 1 cusp classes; partner slopes (m, slope): 2; max slope height 6; lift checks ok 2 failed 0
+FAMILY E65_f6_T3_23 T(3,23) L=8 chi0=-1 frame=(1, -9, -3, 26) rep=YXXXXXXXXXYXXXXXXXXXYXXXXXXXXXYXXXX m=3..5 (F), 3..6 (cusps)
+  FSOL m=5 u=(9,1) n=-4 s=0 v=(-31, -4) chi=-1 allowed=[-1] lifts=[((9, 1), -1)]
+  CUSP m=4 u=(1, 0) A0=4 s0=9 (mod 23) allowed=[1]
+    CUSPLIFT t=0 v=(31, 4) -> slope (1, 0) chi=1 M=((1, 0), (0, 1)) progression n = 87 mod 92 (e.g. [-5, 87, -97, 179])
+  PARTNER m=4 slope (1, 0) kind=cusp progression n = 87 mod 92
+  PARTNER m=5 slope (9, 1) kind=F n=-4 type T(4,5)
+  summary E65_f6_T3_23: Zbar-solutions m>=3,|n|>=3: 1 in F, 1 cusp classes; partner slopes (m, slope): 2; max slope height 9; lift checks ok 2 failed 0
+FAMILY E65_f7_T3_37 T(3,37) L=8 chi0=-1 frame=(1, -11, -3, 34) rep=xxxxxyxxxxxxxxxxxyxxxxxxxxxxxyxxxxxxxxxxxyxxxxxxxxxxx m=3..5 (F), 3..6 (cusps)
+  FSOL m=5 u=(11,1) n=4 s=0 v=(49, 4) chi=-1 allowed=[-1] lifts=[((11, 1), -1)]
+  CUSP m=4 u=(1, 0) A0=16 s0=11 (mod 37) allowed=[-1]
+    CUSPLIFT t=0 v=(49, 4) -> slope (1, 0) chi=-1 M=((1, 0), (0, 1)) progression n = 5 mod 148 (e.g. [5, -143, 153, -291])
+  PARTNER m=4 slope (1, 0) kind=cusp progression n = 5 mod 148
+  PARTNER m=5 slope (11, 1) kind=F n=4 type T(4,5)
+  summary E65_f7_T3_37: Zbar-solutions m>=3,|n|>=3: 1 in F, 1 cusp classes; partner slopes (m, slope): 2; max slope height 11; lift checks ok 2 failed 0
+FAMILY E65_f8_T3_38 T(3,38) L=8 chi0=-1 frame=(1, -14, -3, 41) rep=YXXXXXXXXXXXXXXYXXXXXXXXXXXXXXYXXXXXXXXXXXXXXYXXXXXXXXX m=3..5 (F), 3..6 (cusps)
+  FSOL m=5 u=(14,1) n=-4 s=0 v=(-51, -4) chi=-1 allowed=[-1] lifts=[((14, 1), -1)]
+  CUSP m=4 u=(1, 0) A0=9 s0=14 (mod 38) allowed=[1]
+    CUSPLIFT t=0 v=(51, 4) -> slope (1, 0) chi=1 M=((1, 0), (0, 1)) progression n = 147 mod 152 (e.g. [-5, 147, -157, 299])
+  PARTNER m=4 slope (1, 0) kind=cusp progression n = 147 mod 152
+  PARTNER m=5 slope (14, 1) kind=F n=-4 type T(4,5)
+  summary E65_f8_T3_38: Zbar-solutions m>=3,|n|>=3: 1 in F, 1 cusp classes; partner slopes (m, slope): 2; max slope height 14; lift checks ok 2 failed 0
+FAMILY E65_f13_T4_23 T(4,23) L=6 chi0=1 frame=(1, -7, -3, 20) rep=YXXXXXXXXYXXXXXXXXYX m=3..4 (F), 3..5 (cusps)
+  CUSP m=3 u=(1, 0) A0=1 s0=8 (mod 23) allowed=[-1]
+    CUSPLIFT t=0 v=(17, 3) -> slope (1, 0) chi=-1 M=((1, 0), (0, 1)) progression n = 62 mod 69 (e.g. [-7, 62, -76, 131])
+  PARTNER m=3 slope (1, 0) kind=cusp progression n = 62 mod 69
+  summary E65_f13_T4_23: Zbar-solutions m>=3,|n|>=3: 0 in F, 1 cusp classes; partner slopes (m, slope): 1; max slope height 1; lift checks ok 1 failed 0
+FAMILY E65_f14_T4_33 T(4,33) L=6 chi0=1 frame=(1, -7, -3, 22) rep=xxxxxxxyxxxxxxyxxxxxxyxxxxxx m=3..4 (F), 3..5 (cusps)
+  CUSP m=3 u=(1, 0) A0=13 s0=6 (mod 33) allowed=[1]
+    CUSPLIFT t=0 v=(25, 3) -> slope (1, 0) chi=1 M=((1, 0), (0, 1)) progression n = 7 mod 99 (e.g. [7, -92, 106, -191])
+  PARTNER m=3 slope (1, 0) kind=cusp progression n = 7 mod 99
+  summary E65_f14_T4_33: Zbar-solutions m>=3,|n|>=3: 0 in F, 1 cusp classes; partner slopes (m, slope): 1; max slope height 1; lift checks ok 1 failed 0
+FAMILY E65_f15_T4_51 T(4,51) L=6 chi0=1 frame=(1, -14, -3, 41) rep=YXXXXXXXXXXXXXXXYXXXXXXXXXXXXXXXYXXXXXXXX m=3..4 (F), 3..5 (cusps)
+  CUSP m=3 u=(1, 0) A0=8 s0=15 (mod 51) allowed=[-1]
+    CUSPLIFT t=0 v=(38, 3) -> slope (1, 0) chi=-1 M=((1, 0), (0, 1)) progression n = 146 mod 153 (e.g. [-7, 146, -160, 299])
+  PARTNER m=3 slope (1, 0) kind=cusp progression n = 146 mod 153
+  summary E65_f15_T4_51: Zbar-solutions m>=3,|n|>=3: 0 in F, 1 cusp classes; partner slopes (m, slope): 1; max slope height 1; lift checks ok 1 failed 0
+FAMILY E65_f16_T4_61 T(4,61) L=6 chi0=1 frame=(1, -14, -3, 43) rep=xxxxxxxyxxxxxxxxxxxxxyxxxxxxxxxxxxxyxxxxxxxxxxxxx m=3..4 (F), 3..5 (cusps)
+  CUSP m=3 u=(1, 0) A0=20 s0=13 (mod 61) allowed=[1]
+    CUSPLIFT t=0 v=(46, 3) -> slope (1, 0) chi=1 M=((1, 0), (0, 1)) progression n = 7 mod 183 (e.g. [7, -176, 190, -359])
+  PARTNER m=3 slope (1, 0) kind=cusp progression n = 7 mod 183
+  summary E65_f16_T4_61: Zbar-solutions m>=3,|n|>=3: 0 in F, 1 cusp classes; partner slopes (m, slope): 1; max slope height 1; lift checks ok 1 failed 0
+FAMILY E65_f17_T4_27 T(4,27) L=6 chi0=-1 frame=(1, -8, -3, 23) rep=xxxxxxxxyxxxxyxxxxyxxxx m=3..4 (F), 3..5 (cusps)
+  CUSP m=3 u=(1, 0) A0=12 s0=4 (mod 27) allowed=[-1]
+    CUSPLIFT t=0 v=(20, 3) -> slope (1, 0) chi=-1 M=((1, 0), (0, 1)) progression n = 8 mod 81 (e.g. [8, -73, 89, -154])
+  PARTNER m=3 slope (1, 0) kind=cusp progression n = 8 mod 81
+  summary E65_f17_T4_27: Zbar-solutions m>=3,|n|>=3: 0 in F, 1 cusp classes; partner slopes (m, slope): 1; max slope height 1; lift checks ok 1 failed 0
+FAMILY E65_f18_T4_37 T(4,37) L=6 chi0=-1 frame=(1, -8, -3, 25) rep=YXXXXXXXXXXXXYXXXXXXXXXXXXYXXXX m=3..4 (F), 3..5 (cusps)
+  CUSP m=3 u=(1, 0) A0=4 s0=12 (mod 37) allowed=[1]
+    CUSPLIFT t=0 v=(28, 3) -> slope (1, 0) chi=1 M=((1, 0), (0, 1)) progression n = 103 mod 111 (e.g. [-8, 103, -119, 214])
+  PARTNER m=3 slope (1, 0) kind=cusp progression n = 103 mod 111
+  summary E65_f18_T4_37: Zbar-solutions m>=3,|n|>=3: 0 in F, 1 cusp classes; partner slopes (m, slope): 1; max slope height 1; lift checks ok 1 failed 0
+FAMILY E65_f19_T4_59 T(4,59) L=6 chi0=-1 frame=(1, -16, -3, 47) rep=xxxxxxxxyxxxxxxxxxxxxyxxxxxxxxxxxxyxxxxxxxxxxxx m=3..4 (F), 3..5 (cusps)
+  CUSP m=3 u=(1, 0) A0=20 s0=12 (mod 59) allowed=[-1]
+    CUSPLIFT t=0 v=(44, 3) -> slope (1, 0) chi=-1 M=((1, 0), (0, 1)) progression n = 8 mod 177 (e.g. [8, -169, 185, -346])
+  PARTNER m=3 slope (1, 0) kind=cusp progression n = 8 mod 177
+  summary E65_f19_T4_59: Zbar-solutions m>=3,|n|>=3: 0 in F, 1 cusp classes; partner slopes (m, slope): 1; max slope height 1; lift checks ok 1 failed 0
+TOTAL F-solutions 21 cusp classes 14 partner slopes 25 lift checks 34 failures 0
+
+######## E203: full Python output
+FAMILY E203_f0_T2_7 T(2,7) L=14 chi0=1 frame=(1, -1, 0, -1) rep=xYXYYXYxyxyxyxyxy m=3..8 (F), 3..9 (cusps)
+  FSOL m=3 u=(1,-1) n=-7 s=0 v=(-4, 7) chi=-57 allowed=[-1] lifts=[((6, 1), -1), ((1, 1), -1)]
+  FSOL m=3 u=(1,-1) n=7 s=-2 v=(4, -1) chi=15 allowed=[1] lifts=[((6, 1), 1), ((1, 1), 1)]
+  FSOL m=4 u=(1,-1) n=-7 s=-2 v=(-11, 15) chi=-127 allowed=[-1] lifts=[]
+  FSOL m=4 u=(1,-1) n=7 s=0 v=(11, -7) chi=71 allowed=[1] lifts=[]
+  FSOL m=3 u=(1,1) n=-7 s=0 v=(-4, -7) chi=41 allowed=[-1] lifts=[((6, 1), -1), ((1, 1), -1)]
+  FSOL m=3 u=(1,1) n=7 s=-2 v=(4, 1) chi=1 allowed=[1] lifts=[((6, 1), 1), ((1, 1), 1)]
+  FSOL m=4 u=(1,1) n=-7 s=-2 v=(-11, -15) chi=83 allowed=[-1] lifts=[]
+  FSOL m=4 u=(1,1) n=7 s=0 v=(11, 7) chi=-27 allowed=[1] lifts=[]
+  CUSP m=7 u=(1, 0) A0=2 s0=6 (mod 7) allowed=[-1]
+    CUSPLIFT t=1 v=(45, 7) -> slope (13, 2) chi=-1 M=((-13, 84), (-2, 13)) progression n = 3 mod 49 (e.g. [3, -46, 52, -95])
+    CUSPLIFT t=1 v=(45, 7) -> slope (1, 2) chi=-1 M=((1, -7), (2, -13)) progression n = 3 mod 49 (e.g. [3, -46, 52, -95])
+    CUSPLIFT t=2 v=(52, 7) -> slope (1, -2) chi=-1 M=((1, -7), (-2, 15)) progression n = 10 mod 49 (e.g. [10, -39, 59, -88])
+    CUSPLIFT t=2 v=(52, 7) -> slope (15, 2) chi=-1 M=((15, -112), (2, -15)) progression n = 10 mod 49 (e.g. [10, -39, 59, -88])
+    CUSPLIFT t=5 v=(73, 7) -> slope (1, 0) chi=-1 M=((1, -7), (0, 1)) progression n = 31 mod 49 (e.g. [-18, 31, -67, 80])
+    CUSPLIFT t=5 v=(73, 7) -> slope (1, 0) chi=-1 M=((1, -14), (0, -1)) progression n = 31 mod 49 (e.g. [-18, 31, -67, 80])
+  CUSP m=7 u=(1, 0) A0=5 s0=1 (mod 7) allowed=[1]
+    CUSPLIFT t=2 v=(25, 7) -> slope (1, 0) chi=1 M=((1, -7), (0, -1)) progression n = 18 mod 49 (e.g. [18, -31, 67, -80])
+    CUSPLIFT t=2 v=(25, 7) -> slope (1, 0) chi=1 M=((1, 0), (0, 1)) progression n = 18 mod 49 (e.g. [18, -31, 67, -80])
+    CUSPLIFT t=5 v=(46, 7) -> slope (1, -2) chi=1 M=((1, -7), (-2, 13)) progression n = 39 mod 49 (e.g. [-10, 39, -59, 88])
+    CUSPLIFT t=5 v=(46, 7) -> slope (15, 2) chi=1 M=((15, -98), (2, -13)) progression n = 39 mod 49 (e.g. [-10, 39, -59, 88])
+    CUSPLIFT t=6 v=(53, 7) -> slope (13, 2) chi=1 M=((-13, 98), (-2, 15)) progression n = 46 mod 49 (e.g. [-3, 46, -52, 95])
+    CUSPLIFT t=6 v=(53, 7) -> slope (1, 2) chi=1 M=((1, -7), (2, -15)) progression n = 46 mod 49 (e.g. [-3, 46, -52, 95])
+  PARTNER m=3 slope (1, 1) kind=F n=-7 type T(3,7)
+  PARTNER m=3 slope (1, 1) kind=F n=7 type T(3,7)
+  PARTNER m=3 slope (6, 1) kind=F n=-7 type T(3,7)
+  PARTNER m=3 slope (6, 1) kind=F n=7 type T(3,7)
+  PARTNER m=7 slope (1, -2) kind=cusp progression n = 10 mod 49
+  PARTNER m=7 slope (1, -2) kind=cusp progression n = 39 mod 49
+  PARTNER m=7 slope (1, 0) kind=cusp progression n = 18 mod 49
+  PARTNER m=7 slope (1, 0) kind=cusp progression n = 31 mod 49
+  PARTNER m=7 slope (1, 2) kind=cusp progression n = 3 mod 49
+  PARTNER m=7 slope (1, 2) kind=cusp progression n = 46 mod 49
+  PARTNER m=7 slope (13, 2) kind=cusp progression n = 3 mod 49
+  PARTNER m=7 slope (13, 2) kind=cusp progression n = 46 mod 49
+  PARTNER m=7 slope (15, 2) kind=cusp progression n = 10 mod 49
+  PARTNER m=7 slope (15, 2) kind=cusp progression n = 39 mod 49
+  summary E203_f0_T2_7: Zbar-solutions m>=3,|n|>=3: 8 in F, 2 cusp classes; partner slopes (m, slope): 7; max slope height 15
+FAMILY E203_f1_T3_7 T(3,7) L=14 chi0=1 frame=(0, 1, -1, 2) rep=yxxyxxyxxyxxyxxyxYx m=3..8 (F), 3..9 (cusps)
+  summary E203_f1_T3_7: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0
+FAMILY E203_f2_T7_10 T(7,10) L=32 chi0=1 frame=(3, -4, 2, -3) rep=xyxyxxyxyxxyxyxxyxyxxyxyxxyxyxxyxyxyxyx m=3..17 (F), 3..18 (cusps)
+  summary E203_f2_T7_10: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0
+FAMILY E203_f3_T7_18 T(7,18) L=4 chi0=-1 frame=(1, 0, 0, -1) rep=xxxxxxyXy m=3..3 (F), 3..4 (cusps)
+  summary E203_f3_T7_18: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0
+FAMILY E203_f4_T7_31 T(7,31) L=4 chi0=1 frame=(1, -2, 0, -1) rep=xxxxxxxyxyx m=3..3 (F), 3..4 (cusps)
+  summary E203_f4_T7_31: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0
+TOTAL F-solutions 8 cusp classes 2 partner slopes 7
+
+######## E289: full Python output
+FAMILY E289_f0_T2_7 T(2,7) L=10 chi0=1 frame=(1, -2, 0, -1) rep=xxxxxxxxxxyxxyxxyxxyxxy m=3..6 (F), 3..7 (cusps)
+  FSOL m=6 u=(2,-1) n=-5 s=0 v=(-4, 5) chi=-43 allowed=[-1] lifts=[]
+  FSOL m=6 u=(2,1) n=-5 s=0 v=(-4, -5) chi=27 allowed=[-1] lifts=[]
+  CUSP m=5 u=(1, 0) A0=3 s0=2 (mod 7) allowed=[1]
+    CUSPLIFT t=1 v=(18, 5) -> slope (1, 0) chi=1 M=((1, -7), (0, -1)) progression n = 8 mod 35 (e.g. [8, -27, 43, -62])
+    CUSPLIFT t=1 v=(18, 5) -> slope (1, 0) chi=1 M=((1, 0), (0, 1)) progression n = 8 mod 35 (e.g. [8, -27, 43, -62])
+    CUSPLIFT t=3 v=(32, 5) -> slope (1, 2) chi=1 M=((1, -7), (2, -13)) progression n = 22 mod 35 (e.g. [-13, 22, -48, 57])
+    CUSPLIFT t=3 v=(32, 5) -> slope (13, 2) chi=1 M=((-13, 84), (-2, 13)) progression n = 22 mod 35 (e.g. [-13, 22, -48, 57])
+  CUSP m=5 u=(1, 0) A0=4 s0=5 (mod 7) allowed=[-1]
+    CUSPLIFT t=2 v=(38, 5) -> slope (1, 2) chi=-1 M=((1, -7), (2, -15)) progression n = 13 mod 35 (e.g. [13, -22, 48, -57])
+    CUSPLIFT t=2 v=(38, 5) -> slope (13, 2) chi=-1 M=((-13, 98), (-2, 15)) progression n = 13 mod 35 (e.g. [13, -22, 48, -57])
+    CUSPLIFT t=4 v=(52, 5) -> slope (1, 0) chi=-1 M=((1, -7), (0, 1)) progression n = 27 mod 35 (e.g. [-8, 27, -43, 62])
+    CUSPLIFT t=4 v=(52, 5) -> slope (1, 0) chi=-1 M=((1, -14), (0, -1)) progression n = 27 mod 35 (e.g. [-8, 27, -43, 62])
+  PARTNER m=5 slope (1, 0) kind=cusp progression n = 27 mod 35
+  PARTNER m=5 slope (1, 0) kind=cusp progression n = 8 mod 35
+  PARTNER m=5 slope (1, 2) kind=cusp progression n = 13 mod 35
+  PARTNER m=5 slope (1, 2) kind=cusp progression n = 22 mod 35
+  PARTNER m=5 slope (13, 2) kind=cusp progression n = 13 mod 35
+  PARTNER m=5 slope (13, 2) kind=cusp progression n = 22 mod 35
+  summary E289_f0_T2_7: Zbar-solutions m>=3,|n|>=3: 2 in F, 2 cusp classes; partner slopes (m, slope): 3; max slope height 13; lift checks ok 8 failed 0
+FAMILY E289_f1_T5_8 T(5,8) L=4 chi0=-1 frame=(1, 0, 0, -1) rep=xxxxxyXXy m=3..3 (F), 3..4 (cusps)
+  summary E289_f1_T5_8: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+FAMILY E289_f2_T5_13 T(5,13) L=24 chi0=-1 frame=(-3, 8, -2, 5) rep=xxxyxxyxxxyxxyxxxyxxyxxxyxxyxxxyxxyxxxyxxyx m=3..13 (F), 3..14 (cusps)
+  summary E289_f2_T5_13: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+FAMILY E289_f3_T5_27 T(5,27) L=4 chi0=1 frame=(1, -4, 0, -1) rep=xxxxxxxyxxyxx m=3..3 (F), 3..4 (cusps)
+  summary E289_f3_T5_27: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+FAMILY E289_f4_T5_43 T(5,43) L=4 chi0=-1 frame=(1, -7, 0, -1) rep=xxxxxxxyxxxxxyxxxxx m=3..3 (F), 3..4 (cusps)
+  summary E289_f4_T5_43: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+FAMILY E289_f5_T5_62 T(5,62) L=4 chi0=1 frame=(1, -11, 0, -1) rep=xxxxxxxyxxxxxxxxxyxxxxxxxxx m=3..3 (F), 3..4 (cusps)
+  summary E289_f5_T5_62: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+FAMILY E289_f6_T2_9 T(2,9) L=10 chi0=1 frame=(1, -3, 0, -1) rep=xxxxxxxxyxxxyxxxyxxxyxxxyxxx m=3..6 (F), 3..7 (cusps)
+  CUSP m=5 u=(1, 0) A0=2 s0=3 (mod 9) allowed=[1]
+    CUSPLIFT t=1 v=(23, 5) -> slope (1, 0) chi=1 M=((1, -9), (0, -1)) progression n = 8 mod 45 (e.g. [8, -37, 53, -82])
+    CUSPLIFT t=1 v=(23, 5) -> slope (1, 0) chi=1 M=((1, 0), (0, 1)) progression n = 8 mod 45 (e.g. [8, -37, 53, -82])
+  CUSP m=5 u=(1, 0) A0=7 s0=6 (mod 9) allowed=[-1]
+    CUSPLIFT t=4 v=(67, 5) -> slope (1, 0) chi=-1 M=((1, -9), (0, 1)) progression n = 37 mod 45 (e.g. [-8, 37, -53, 82])
+    CUSPLIFT t=4 v=(67, 5) -> slope (1, 0) chi=-1 M=((1, -18), (0, -1)) progression n = 37 mod 45 (e.g. [-8, 37, -53, 82])
+  PARTNER m=5 slope (1, 0) kind=cusp progression n = 37 mod 45
+  PARTNER m=5 slope (1, 0) kind=cusp progression n = 8 mod 45
+  summary E289_f6_T2_9: Zbar-solutions m>=3,|n|>=3: 0 in F, 2 cusp classes; partner slopes (m, slope): 1; max slope height 1; lift checks ok 4 failed 0
+FAMILY E289_f21_T5_37 T(5,37) L=4 chi0=1 frame=(1, -6, 0, -1) rep=xxxxxxxxxyxxxyxxx m=3..3 (F), 3..4 (cusps)
+  summary E289_f21_T5_37: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+FAMILY E289_f22_T5_53 T(5,53) L=4 chi0=-1 frame=(1, -9, 0, -1) rep=xxxxxxxxxyxxxxxxyxxxxxx m=3..3 (F), 3..4 (cusps)
+  summary E289_f22_T5_53: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+TOTAL F-solutions 2 cusp classes 4 partner slopes 4 lift checks 12 failures 0
