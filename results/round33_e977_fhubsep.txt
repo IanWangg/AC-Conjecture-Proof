@@ -1,0 +1,76 @@
+# Round 33 e977: F-family hub states (x^6yxy, x^4 y^(m+1) X Y^m), m = 3 (F3 = R107), 5 (V20b = F5), 6 (V22 = F6)
+# command: gap -q -o 2g experiments/round33_e977_quotsep.g < /dev/null
+V20b-hub A5: epis 0 separating 0
+V20b-hub PSL(2,7): epis 0 separating 0
+V20b-hub A6: epis 0 separating 0
+V20b-hub PSL(2,8): epis 0 separating 0
+V20b-hub: SEPARATED by PSL(2,11) (2 epis); orders u,v: 3 11
+   images of a,b: [ ( 2, 8, 3, 6, 7)( 4,12, 9,11, 5), 
+  ( 1, 9, 5,12,10, 3, 6, 4,11, 7, 2) ]
+V20b-hub PSL(2,11): epis 2 separating 1
+F3-hub A5: epis 0 separating 0
+F3-hub PSL(2,7): epis 0 separating 0
+F3-hub A6: epis 0 separating 0
+F3-hub PSL(2,8): epis 0 separating 0
+F3-hub PSL(2,11): epis 0 separating 0
+F3-hub PSL(2,13): epis 0 separating 0
+F3-hub PSL(2,17): epis 0 separating 0
+F3-hub: SEPARATED by A7 (2 epis); orders u,v: 3 7
+   images of a,b: [ (3,7,4,5,6), (1,2,3,4,5,6,7) ]
+F3-hub A7: epis 2 separating 1
+V22-hub A5: epis 0 separating 0
+V22-hub PSL(2,7): epis 0 separating 0
+V22-hub A6: epis 0 separating 0
+V22-hub PSL(2,8): epis 0 separating 0
+V22-hub PSL(2,11): epis 0 separating 0
+V22-hub PSL(2,13): epis 0 separating 0
+V22-hub PSL(2,17): epis 0 separating 0
+V22-hub A7: epis 0 separating 0
+V22-hub PSL(2,19): epis 0 separating 0
+V22-hub PSL(2,16): epis 0 separating 0
+V22-hub PSL(2,23): epis 0 separating 0
+V22-hub: SEPARATED by PSL(2,25) (3 epis); orders u,v: 13 13
+   images of a,b: 
+[ ( 2,18,23,13, 8)( 3, 9,22,10,21)( 4,15,14,26, 7)( 5,11,20,12,19)
+    ( 6,17,16,24,25), ( 1,17, 8,23,26,22, 5,11, 7,10,25,16, 2)( 3,15, 6, 9,13,
+     19,21,12,14,20,24, 4,18) ]
+V22-hub PSL(2,25): epis 3 separating 3
+# independent check: python3 experiments/round33_e977_permcheck.py
+V20b-hub: |<a,b>| = 660, H(a,b) = 1: True, ord u = 3, ord v = 11, |class(u)| = 110, v or v^-1 conjugate to u: False  => separated: True
+F3-hub: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 70, v or v^-1 conjugate to u: False  => separated: True
+V22-hub: |<a,b>| = 7800, H(a,b) = 1: True, ord u = 13, ord v = 13, |class(u)| = 600, v or v^-1 conjugate to u: False  => separated: True
+
+# SL(2,p) trace searches (python3 experiments/round33_e977_sl2sep.py H u v PRIMES [--proj]); lines with separating=0 omitted in the first block
+## xxxxyyyyyyXYYYYY xxxxxxyxy yyxxxxx
+p=11 |SL2|=1320 classes=15 homs(X up to conj)=55 separating=20 first=((0, 1, 10, 4), (0, 3, 7, 2), 1, 9)
+  CHECK H(X,Y)=I ok; tr u=1 tr v=9  => u not conjugate to v^(+-1) in G_H
+## xxxxyyyyyyXYYYYY xxxxxxyxy YYYYxyyyyyx
+p=11 |SL2|=1320 classes=15 homs(X up to conj)=55 separating=20 first=((0, 1, 10, 4), (0, 3, 7, 2), 1, 9)
+  CHECK H(X,Y)=I ok; tr u=1 tr v=9  => u not conjugate to v^(+-1) in G_H
+## xxxxyyyyyyXYYYYY xxxxxxyxy YYYYYYYXyyyyyyX
+p=11 |SL2|=1320 classes=15 homs(X up to conj)=55 separating=20 first=((0, 1, 10, 4), (0, 3, 7, 2), 1, 9)
+  CHECK H(X,Y)=I ok; tr u=1 tr v=9  => u not conjugate to v^(+-1) in G_H
+## xxxxyyyyyyyXYYYYYY xxxxxxyxy yyxxxxx
+## xxxxyyyyyyyXYYYYYY xxxxxxyxy YYYYYxyyyyyyx
+## xxxxyyyyyyyXYYYYYY xxxxxxyxy YYYYYYYYXyyyyyyyX
+# V22 hub, SL(2,p), p = 19..31:
+p=19 |SL2|=6840 classes=23 homs(X up to conj)=23 separating=0 first=None
+p=23 |SL2|=12144 classes=27 homs(X up to conj)=27 separating=0 first=None
+p=29 |SL2|=24360 classes=33 homs(X up to conj)=33 separating=0 first=None
+p=31 |SL2|=29760 classes=35 homs(X up to conj)=35 separating=0 first=None
+# V22 hub, with projective representations (--proj), p <= 23:
+p=5 |SL2|=120 classes=9 homs(X up to conj)=18 separating=0 first=None
+p=7 |SL2|=336 classes=11 homs(X up to conj)=22 separating=0 first=None
+p=11 |SL2|=1320 classes=15 homs(X up to conj)=30 separating=0 first=None
+p=13 |SL2|=2184 classes=17 homs(X up to conj)=34 separating=0 first=None
+p=17 |SL2|=4896 classes=21 homs(X up to conj)=106 separating=0 first=None
+p=19 |SL2|=6840 classes=23 homs(X up to conj)=46 separating=0 first=None
+p=23 |SL2|=12144 classes=27 homs(X up to conj)=54 separating=0 first=None
+# F3 hub, with projective representations (--proj), p <= 23:
+p=5 |SL2|=120 classes=9 homs(X up to conj)=18 separating=0 first=None
+p=7 |SL2|=336 classes=11 homs(X up to conj)=22 separating=0 first=None
+p=11 |SL2|=1320 classes=15 homs(X up to conj)=30 separating=0 first=None
+p=13 |SL2|=2184 classes=17 homs(X up to conj)=34 separating=0 first=None
+p=17 |SL2|=4896 classes=21 homs(X up to conj)=42 separating=0 first=None
+p=19 |SL2|=6840 classes=23 homs(X up to conj)=46 separating=0 first=None
+p=23 |SL2|=12144 classes=27 homs(X up to conj)=142 separating=0 first=None

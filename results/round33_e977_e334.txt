@@ -1,0 +1,108 @@
+# Round 33 e977 Q4: E334 escape 2 (h2 = [[-7,-6],[13,11]], hyperbolic)
+# python3 experiments/round33_e977_runs.py certificates/round28_finiteness_e334_escape_2.json
+certificate certificates/round28_finiteness_e334_escape_2.json moves 215 h = [[-7, -6], [13, 11]]
+run states   4- 12 frozen[0] T(3,4)   C0   rep XXXXYYY              |w|=  9  partner T(5,8)(13) -> other 13(13)  Alex None
+run states  12- 20 frozen[1] other 13 C1   rep XXXXXXXYXYYYY        |w|= 13  partner T(3,4)(9) -> other 9(13)  Alex (1, -1, 0, 1, -1, 1, -1, 0, 1, -1, 1, 0, -1, 1, -1, 1, 0, -1, 1, 0, 0, 0, -1, 1)
+run states  20- 29 frozen[0] other 9  C2   rep XXXYXYxYY            |w|= 13  partner other 13(13) -> other 14(15)  Alex (1, 0, -1, 0, 1, 0, -1, 1)
+run states  29- 33 frozen[1] other 14 C3   rep XXXXXXYYxxYYxY       |w|= 15  partner other 9(13) -> other 15(18)  Alex (1, -1, 0, 0, 0, 1, -1, 0, 1, -1, 1, 0, -1, 1, -1, 1, 0, -1, 1, -1, 1, 0, -1, 1)
+run states  33- 37 frozen[0] other 15 C4   rep XXXXXYYxyyxYYxY      |w|= 18  partner other 14(15) -> other 7(11)  Alex (1, -1, 1, -1, 0, 0, 1, -1, 1, 0, -1, 1)
+run states  37- 49 frozen[1] other 7  C5   rep XXYXXyy              |w|= 11  partner other 15(18) -> other 12(15)  Alex (1, 0, -1, 0, 1)
+run states  49- 52 frozen[0] other 12 C6   rep XXXXYXYYxxYY         |w|= 15  partner other 7(11) -> other 13(18)  Alex (1, -1, 1, 0, -1, 1, -1, 1, 0, -1, 1, -1, 1, 0, -1, 1)
+run states  52- 57 frozen[1] other 13 C7   rep XXXYXYYxyyxYY        |w|= 18  partner other 12(15) -> other 12(17)  Alex (1, -1, 1, -1, 0, 0, 1)
+run states  57- 62 frozen[0] other 12 C8   rep XXYXXyxxYxyy         |w|= 17  partner other 13(18) -> other 15(27)  Alex (1, 0, -2, 1, 1)
+run states  62- 69 frozen[1] other 15 C9   rep XXXYYxyxyXyyxxY      |w|= 27  partner other 12(17) -> other 14(23)  Alex (1, -1, -3, 2)
+run states  69- 73 frozen[0] other 14 C10  rep XXYXyyxxYYxyxy       |w|= 23  partner other 15(27) -> other 15(24)  Alex (1, 1, -2, -1, 2)
+run states  73- 76 frozen[1] other 15 C11  rep XXYXYXyXyxxYxyy      |w|= 24  partner other 14(23) -> other 32(51)  Alex (1, 0, 0, -1, 0, 0, 1)
+run states  76- 79 frozen[0] other 32 C12  rep XXYXYXyXyxxYXYxYxyyXXYXyXyxxYxyy |w|= 51  partner other 15(24) -> other 17(27)  Alex (1, -2, 1, 0, -2, 1, 0, 1, 0, -1)
+run states  79- 85 frozen[1] other 17 C13  rep XXYXyXyxxYXYxYxyy    |w|= 27  partner other 32(51) -> other 15(24)  Alex (2, -4, 0, 1)
+run states  85- 92 frozen[0] other 15 C11  rep XXYXYXyXyxxYxyy      |w|= 24  partner other 17(27) -> other 14(19)  Alex (1, 0, 0, -1, 0, 0, 1)
+run states  92- 98 frozen[1] other 14 C14  rep XXYXyyxYxYxyxy       |w|= 19  partner other 15(24) -> other 13(17)  Alex (1, 0, -1, -1, 2)
+run states  98-104 frozen[0] other 13 C15  rep XXXXYYXYxxxYY        |w|= 17  partner other 14(19) -> other 12(20)  Alex (1, -1, 1, -1, 0, 1, -1, 1, -1, 0, 1, -1, 1, -1, 0, 1)
+run states 104-109 frozen[1] other 12 C16  rep XXYXyyXXYxxY         |w|= 20  partner other 13(17) -> other 11(15)  Alex (1, 0, 0, 0, -1, 0, 1)
+run states 109-122 frozen[0] other 11 C17  rep XXXYYxyyxYY          |w|= 15  partner other 12(20) -> other 8(20)  Alex (1, 0, -1, 0, 1)
+run states 122-126 frozen[1] other 8  C18  rep XXXYXXyy             |w|= 20  partner other 11(15) -> other 13(23)  Alex (1, 0, -1, 0, 0, 1)
+run states 126-133 frozen[0] other 13 C19  rep XXXXXYxxyyxxY        |w|= 23  partner other 8(20) -> other 7(33)  Alex (2, -5, 2)
+run states 133-166 frozen[1] other 7  C5   rep XXYXXyy              |w|= 33  partner other 13(23) -> other 15(109)  Alex (1, 0, -1, 0, 1)
+run states 166-172 frozen[0] other 15 C4   rep XXXXXYYxyyxYYxY      |w|=109  partner other 7(33) -> other 14(132)  Alex (1, -1, 0, 1, -1, 1, 0, 0, -1, 1, -1, 1)
+run states 172-179 frozen[1] other 14 C3   rep XXXXXXYYxxYYxY       |w|=132  partner other 15(109) -> other 9(73)  Alex (1, -1, 0, 1, -1, 1, -1, 0, 1, -1, 1, -1, 0, 1, -1, 1, 0, -1, 1, 0, 0, 0, -1, 1)
+run states 179-192 frozen[0] other 9  C2   rep XXXYXYxYY            |w|= 73  partner other 14(132) -> other 13(132)  Alex (1, 0, -1, 0, 1, 0, -1, 1)
+run states 192-203 frozen[1] other 13 C1   rep XXXXXXXYXYYYY        |w|=132  partner other 9(73) -> T(3,4)(67)  Alex (1, -1, 0, 1, -1, 1, -1, 0, 1, -1, 1, 0, -1, 1, -1, 1, 0, -1, 1, 0, 0, 0, -1, 1)
+run states 203-215 frozen[0] T(3,4)   C0   rep XXXXYYY              |w|= 67  partner other 13(132) -> T(5,8)(166)  Alex None
+classes: {'XXXXYYY': 'C0', 'XXXXXXXYXYYYY': 'C1', 'XXXYXYxYY': 'C2', 'XXXXXXYYxxYYxY': 'C3', 'XXXXXYYxyyxYYxY': 'C4', 'XXYXXyy': 'C5', 'XXXXYXYYxxYY': 'C6', 'XXXYXYYxyyxYY': 'C7', 'XXYXXyxxYxyy': 'C8'
+# python3 experiments/round33_e977_hubnorm.py certificates/round28_finiteness_e334_escape_2.json xxyxxYY 0 216   (o7 = x^2yx^2y^-2 = H(2,2,2))
+hub xxyxxYY |level| = 4 Sym matrices: [((-1, 0), (0, -1)), ((1, 0), (0, 1))] 
+run 37-49 frozen[1] |w|=11 normaliser matrix ((1, 2), (-1, -1))
+   state  37 partner |23| XXXXyxxYxxYxxYxxYxxYxyy  [other 15]
+   state  38 partner |22| XXXyXXyXXyXXyXXyXXYxxY  [other 12]
+   state  39 partner |22| XXXyXXyXXyXXyXXyXXYxxY  [other 12]
+   state  40 partner |22| XXXyXXyXXyXXyXXyXXYxxY  [other 12]
+   state  41 partner |22| XXXyXXyXXyXXyXXyXXYxxY  [other 12]
+   state  42 partner |21| XXXXyxxYxxYxxYxxYxxxy  [other 13]
+   state  43 partner |21| XXXXyxxYxxYxxYxxYxxxy  [other 13]
+   state  44 partner |21| XXXXyxxYxxYxxYxxYxxxy  [other 13]
+   state  45 partner |21| XXXXyxxYxxYxxYxxYxxxy  [other 13]
+   state  46 partner |22| XXXyXXyXXyXXyXXYxxYXXy  [other 12]
+   state  47 partner |22| XXXyXXyXXyXXyXXYxxYXXy  [other 12]
+   state  48 partner |22| XXXyXXyXXyXXyXXYxxYXXy  [other 12]
+   state  49 partner |22| XXXyXXyXXyXXyXXYxxYXXy  [other 12]
+run 133-166 frozen[1] |w|=33 normaliser matrix ((15, 8), (-2, -1))
+   state 133 partner |19| XXXXXXXXyxxYxxxYxxy  [other 13]
+   state 134 partner |20| XXXXXXyxxYxxxYxxYxxy  [other 13]
+   state 135 partner |20| XXXXXXyxxYxxxYxxYxxy  [other 13]
+   state 136 partner |20| XXXXXXyxxYxxxYxxYxxy  [other 13]
+   state 137 partner |20| XXXXXXyxxYxxxYxxYxxy  [other 13]
+   state 138 partner |20| XXXXXXyxxYxxxYxxYxxy  [other 13]
+   state 139 partner |21| XXXXyxxYxxxYxxYxxYxxy  [other 13]
+   state 140 partner |21| XXXXyxxYxxxYxxYxxYxxy  [other 13]
+   state 141 partner |21| XXXXyxxYxxxYxxYxxYxxy  [other 13]
+   state 142 partner |21| XXXXyxxYxxxYxxYxxYxxy  [other 13]
+   state 143 partner |22| XXXyXXYxxYXXyXXyXXyXXy  [other 12]
+   state 144 partner |22| XXXyXXYxxYXXyXXyXXyXXy  [other 12]
+   state 145 partner |22| XXXyXXYxxYXXyXXyXXyXXy  [other 12]
+   state 146 partner |22| XXXyXXYxxYXXyXXyXXyXXy  [other 12]
+   state 147 partner |22| XXXyXXYxxYXXyXXyXXyXXy  [other 12]
+   state 148 partner |22| XXXyXXYxxYXXyXXyXXyXXy  [other 12]
+   state 149 partner |21| XXXXyxxxYxxYxxYxxYxxy  [other 13]
+   state 150 partner |21| XXXXyxxxYxxYxxYxxYxxy  [other 13]
+   state 151 partner |21| XXXXyxxxYxxYxxYxxYxxy  [other 13]
+   state 152 partner |21| XXXXyxxxYxxYxxYxxYxxy  [other 13]
+   state 153 partner |21| XXXXyxxxYxxYxxYxxYxxy  [other 13]
+   state 154 partner |21| XXXXyxxxYxxYxxYxxYxxy  [other 13]
+   state 155 partner |22| XXXYxxYXXyXXyXXyXXyXXy  [other 12]
+   state 156 partner |22| XXXYxxYXXyXXyXXyXXyXXy  [other 12]
+   state 157 partner |22| XXXYxxYXXyXXyXXyXXyXXy  [other 12]
+   state 158 partner |22| XXXYxxYXXyXXyXXyXXyXXy  [other 12]
+   state 159 partner |22| XXXYxxYXXyXXyXXyXXyXXy  [other 12]
+   state 160 partner |22| XXXYxxYXXyXXyXXyXXyXXy  [other 12]
+   state 161 partner |23| XXXXyyxYxxYxxYxxYxxYxxy  [other 15]
+   state 162 partner |23| XXXXyyxYxxYxxYxxYxxYxxy  [other 15]
+   state 163 partner |23| XXXXyyxYxxYxxYxxYxxYxxy  [other 15]
+   state 164 partner |23| XXXXyyxYxxYxxYxxYxxYxxy  [other 15]
+   state 165 partner |23| XXXXyyxYxxYxxYxxYxxYxxy  [other 15]
+   state 166 partner |23| XXXXyyxYxxYxxYxxYxxYxxy  [other 15]
+# python3 experiments/round33_e977_hubnorm.py certificates/round28_finiteness_e334_escape_2.json xxxyxxYY 0 216   (o8 = x^3yx^2y^-2 = H(3,2,2))
+hub xxxyxxYY |level| = 8 Sym matrices: [((1, 0), (0, 1))] 
+run 122-126 frozen[1] |w|=20 normaliser matrix ((-5, -2), (2, 1))
+   state 122 partner |17| XXXXyxxYxxYxxYxxy  [other 11]
+   state 123 partner |17| XXXXXXXyxxYxxYxxy  [other 13]
+   state 124 partner |17| XXXXXXXyxxYxxYxxy  [other 13]
+   state 125 partner |17| XXXXXXXyxxYxxYxxy  [other 13]
+   state 126 partner |17| XXXXXXXyxxYxxYxxy  [other 13]
+# Lemma-S partners: python3 experiments/round33_e977_partners.py xxyxxYY ; ... xxxyxxYY
+2 2 2 11 t xxxxxxxxxxxYXXY T(2,13) t' xxxxxxxxxxxxxYYY T(3,13)
+2 2 2 9 t xxxxxxxxxYXXY T(2,11) t' xxxxxxxxxxxYYY T(3,11)
+-2 -2 2 -9 t XXXXXXXXXyxxy T(2,11) t' XXXXXXXXXXXyyy T(3,11)
+-2 -2 2 -11 t XXXXXXXXXXXyxxy T(2,13) t' XXXXXXXXXXXXXyyy T(3,13)
+3 2 2 13 t xxxxxxxxxxxxxYXXY T(2,15) t' xxxxxxxxxxxxxxxxYYY T(3,16)
+3 2 2 11 t xxxxxxxxxxxYXXY T(2,13) t' xxxxxxxxxxxxxxYYY T(3,14)
+-2 -3 2 -12 t XXXXXXXXXXXXyxxxy T(2,15) t' XXXXXXXXXXXXXXyyy T(3,14)
+-2 -3 2 -14 t XXXXXXXXXXXXXXyxxxy T(2,17) t' XXXXXXXXXXXXXXXXyyy T(3,16)
+-3 -2 2 -11 t xxxxxxxxxxxYXXY T(2,13) t' xxxxxxxxxxxxxxYYY T(3,14)
+-3 -2 2 -13 t xxxxxxxxxxxxxYXXY T(2,15) t' xxxxxxxxxxxxxxxxYYY T(3,16)
+2 3 2 14 t XXXXXXXXXXXXXXyxxxy T(2,17) t' XXXXXXXXXXXXXXXXyyy T(3,16)
+2 3 2 12 t XXXXXXXXXXXXyxxxy T(2,15) t' XXXXXXXXXXXXXXyyy T(3,14)
+# frozen BFS: timeout 600 python3 experiments/round33_e977_frozenbfs.py xxyxxYY 25 XXXXyxxYxxYxxYxxYxxxy XXXXyxxYxxxYxxYxxYxxy xxxxxxxxxxxYXXY xxxxxxxxxYXXY -> killed by the 600 s timeout before completing a round (undecided)
+# product search: no (k,l), |k|,|l| <= 40, with h2 = +-R7(k)R8(l) or +-R8(l)R7(k), R7(k) = N^-1 [[1,k],[0,-1]] N (N = N1 or N2), R8(l) = N8^-1 [[1,l],[0,-1]] N8 (python3 experiments/round33_e977_e334prod.py 40)
+N2^-1 N1 = ((7, 6), (-13, -11))   (h2 = ((-7, -6), (13, 11)) )
+o7 reflections transported by N1: solutions of h2 = +-R7(k)R8(l) or +-R8(l)R7(k), |k|,|l| <= 40: []
+o7 reflections transported by N2: solutions of h2 = +-R7(k)R8(l) or +-R8(l)R7(k), |k|,|l| <= 40: []

@@ -1,0 +1,28 @@
+# Round 33 e977: V20b hub state (x^6yxy, x^4Y^5Xy^6) versus its Lemma-S partners
+# hub word in R30 seed coordinates H = xxxxYYYYYXyyyyyy, partner u = xxxxxxyxy (= x^5 (xy)^2, a T(2,5) relator)
+# command: python3 experiments/round33_e977_partners.py xxxxYYYYYXyyyyyy
+-5 6 4 7 t yyyyyyyxYYYYYYx T(2,13) t' yyxxxxx T(2,5)
+-6 5 4 4 t yyyyXYYYYYX T(2,9) t' YYXXXXX T(2,5)
+5 -6 4 -7 t yyyyyyyxYYYYYYx T(2,13) t' yyxxxxx T(2,5)
+6 -5 4 -4 t yyyyXYYYYYX T(2,9) t' YYXXXXX T(2,5)
+# frozen BFS (partner cap 25): python3 experiments/round33_e977_frozenbfs.py xxxxYYYYYXyyyyyy 25 xxxxxxyxy yyxxxxx yyyyyyyxYYYYYYx yyyyXYYYYYX
+round 5: 681 states, frontier 1
+round 6: 682 states, frontier 1
+round 7: 682 states, frontier 0
+components of the inputs: [[0], [1, 2, 3]]
+# SL(2,p) trace separation: python3 experiments/round33_e977_sl2sep.py xxxxYYYYYXyyyyyy xxxxxxyxy yyxxxxx 3 5 7 11 13
+p=3 |SL2|=24 classes=7 homs(X up to conj)=7 separating=0 first=None
+p=5 |SL2|=120 classes=9 homs(X up to conj)=9 separating=0 first=None
+p=7 |SL2|=336 classes=11 homs(X up to conj)=23 separating=0 first=None
+p=11 |SL2|=1320 classes=15 homs(X up to conj)=55 separating=20 first=((0, 1, 10, 4), (0, 3, 7, 2), 1, 9)
+  CHECK H(X,Y)=I ok; tr u=1 tr v=9  => u not conjugate to v^(+-1) in G_H
+p=13 |SL2|=2184 classes=17 homs(X up to conj)=41 separating=0 first=None
+# independent check in GAP: gap -q experiments/round33_e977_sl2check.g < /dev/null
+det Z(11)^0 Z(11)^0
+H(A,B)=I: true
+xxxxxxyxy trace 1 order 6
+yyxxxxx trace 9 order 22
+yyyyyyyxYYYYYYx trace 9 order 22
+yyyyXYYYYYX trace 9 order 22
+|<A,B>| = 1320
+# permutation search (S_n, n<=7, no separation found): python3 experiments/round33_e977_permsep.py xxxxYYYYYXyyyyyy xxxxxxyxy yyxxxxx 7

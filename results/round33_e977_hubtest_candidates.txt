@@ -1,0 +1,215 @@
+# Round 33 e977: key test H (reflection import through Lemma-S substitution hubs) on the closed teleport components of the candidates
+# driver: for each candidate, python3 experiments/round33_e977_hubtest.py CKPT LMAX REF --maxstates 3000 (torus hub relators skipped: covered by the R30 Theorem-T teleport)
+# B=/tmp/claude-0/s/481689775154/scratchpad/bridgelemma (R30 teleport closures), F=/tmp/claude-0/s/481689775154/scratchpad/family31 (R31 family closures); torus hub relators skipped (R30 Theorem-T teleport covers torus families)
+run u18a_c30 $B/u18a_c30_teleF.ckpt 30 "1,-1,0,-1;-1,0,-3,1"
+run v20a_c32 $B/v20a_c32_teleF.ckpt 32 "1,1,0,-1;-1,0,3,1;-1,0,0,-1"
+run v20b_c30 $F/q5/f5_c30_tele.ckpt 30 "1,-3,0,-1;-1,0,-1,1;-1,0,0,-1"
+run v20c_c28 $B/v20c_c28_tele.ckpt 28 "1,1,0,-1;-1,0,3,1;-1,0,0,-1"
+run v22_c28 $B/v22_c28_tele.ckpt 28 "1,3,0,-1;-1,0,1,1;-1,0,0,-1"
+run f3_c28 $F/q1/f3_c28_tele.ckpt 28 "1,-3,0,-1;-1,0,-1,1;-1,0,0,-1"
+=== u18a_c30
+# hub test /tmp/claude-0/s/481689775154/scratchpad/bridgelemma/u18a_c30_teleF.ckpt lmax 30 ref 1,-1,0,-1;-1,0,-3,1 |D with -I| = 12 slack 4
+# hub classes met (class rep: occurrences, first canonical length):
+#   XXXXXXXXYYYxyy : 4, first at 27
+# hub relator occurrences 4; unimodular T(2,.) substitution partners 0: rho_U in D 0, outside D 0 (BFS-tested), in the family 0 -> rho outside D realised: 0
+=== v20a_c32
+# hub test /tmp/claude-0/s/481689775154/scratchpad/bridgelemma/v20a_c32_teleF.ckpt lmax 32 ref 1,1,0,-1;-1,0,3,1;-1,0,0,-1 |D with -I| = 12 slack 4
+# hub classes met (class rep: occurrences, first canonical length):
+#   XXXXXXXXYYYYxyyy : 1, first at 31
+# hub relator occurrences 1; unimodular T(2,.) substitution partners 0: rho_U in D 0, outside D 0 (BFS-tested), in the family 0 -> rho outside D realised: 0
+=== v20b_c30
+# hub test /tmp/claude-0/s/481689775154/scratchpad/family31/q5/f5_c30_tele.ckpt lmax 30 ref 1,-3,0,-1;-1,0,-1,1;-1,0,0,-1 |D with -I| = 12 slack 4
+orbit 1529 len 25 (xxxxxxyxy, xxxxyyyyyyXYYYYY) hub[1] (A,B,e)=(6,-5,4) a=-4 t=YYYYxyyyyyx T(2,9) t'=yyxxxxx T(2,5) rho_U=((1, 0), (-1, -1)) OUTSIDE D; t in Fam(H,[c]): False (3 states, partner cap 15)
+orbit 1529 len 25 (xxxxxxyxy, xxxxyyyyyyXYYYYY) hub[1] (A,B,e)=(5,-6,4) a=-7 t=YYYYYYYXyyyyyyX T(2,13) t'=YYXXXXX T(2,5) rho_U=((1, 0), (-1, -1)) OUTSIDE D; t in Fam(H,[c]): False (30 states, partner cap 19)
+# hub classes met (class rep: occurrences, first canonical length):
+#   XXXXXXXYYYYxxxxY : 2, first at 23
+#   XXXXXXXYYYxxxxy : 1, first at 24
+#   XXXXXXXYYYYYYxxxxy : 1, first at 25
+#   XXXXXXYYYYxxxxxy : 1, first at 25
+#   XXXXXXXYYYxxxxY : 1, first at 26
+#   XXXXXXXXXYYYYYYYYxyyy : 1, first at 28
+#   XXXXXXXYYYYYxxxxy : 1, first at 29
+#   XXXXXXXXXYYYYXyyyyyyy : 1, first at 30
+# hub relator occurrences 9; unimodular T(2,.) substitution partners 16: rho_U in D 12, outside D 4 (BFS-tested), in the family 0 -> rho outside D realised: 0
+=== v20c_c28
+# hub test /tmp/claude-0/s/481689775154/scratchpad/bridgelemma/v20c_c28_tele.ckpt lmax 28 ref 1,1,0,-1;-1,0,3,1;-1,0,0,-1 |D with -I| = 12 slack 4
+# hub classes met (class rep: occurrences, first canonical length):
+# hub relator occurrences 0; unimodular T(2,.) substitution partners 0: rho_U in D 0, outside D 0 (BFS-tested), in the family 0 -> rho outside D realised: 0
+=== v22_c28
+# hub test /tmp/claude-0/s/481689775154/scratchpad/bridgelemma/v22_c28_tele.ckpt lmax 28 ref 1,3,0,-1;-1,0,1,1;-1,0,0,-1 |D with -I| = 12 slack 4
+orbit 1038 len 27 (xxxxxxyxy, xxxxyyyyyyyXYYYYYY) hub[1] (A,B,e)=(7,-6,4) a=-5 t=YYYYYxyyyyyyx T(2,11) t'=yyxxxxx T(2,5) rho_U=((1, 0), (1, -1)) OUTSIDE D; t in Fam(H,[c]): False (3 states, partner cap 17)
+orbit 1038 len 27 (xxxxxxyxy, xxxxyyyyyyyXYYYYYY) hub[1] (A,B,e)=(6,-7,4) a=-8 t=YYYYYYYYXyyyyyyyX T(2,15) t'=YYXXXXX T(2,5) rho_U=((1, 0), (1, -1)) OUTSIDE D; t in Fam(H,[c]): False (32 states, partner cap 21)
+# hub classes met (class rep: occurrences, first canonical length):
+#   XXXXXXXXYYYYxxxxxY : 1, first at 25
+#   XXXXXXXXYYYxxxxxy : 1, first at 26
+#   XXXXXXXXYYYYYYxxxxxy : 1, first at 27
+#   XXXXXXXYYYYxxxxxxy : 1, first at 27
+#   XXXXXXXXYYYxxxxxY : 1, first at 28
+# hub relator occurrences 5; unimodular T(2,.) substitution partners 12: rho_U in D 8, outside D 4 (BFS-tested), in the family 0 -> rho outside D realised: 0
+=== f3_c28
+# hub test /tmp/claude-0/s/481689775154/scratchpad/family31/q1/f3_c28_tele.ckpt lmax 28 ref 1,-3,0,-1;-1,0,-1,1;-1,0,0,-1 |D with -I| = 12 slack 4
+orbit 30504 len 23 (xxxyXXXyxyy, xxxxYXXXyyyy) hub[1] (A,B,e)=(4,-3,4) a=-2 t=XXyxxxy T(2,5) t'=xxyyyyy T(2,5) rho_U=((4, -15), (1, -4)) OUTSIDE D; t in Fam(H,[c]): False (23 states, partner cap 15)
+orbit 30504 len 23 (xxxyXXXyxyy, xxxxYXXXyyyy) hub[1] (A,B,e)=(3,-4,4) a=-5 t=XXXXXYxxxxY T(2,9) t'=XXYYYYY T(2,5) rho_U=((4, -15), (1, -4)) OUTSIDE D; t in Fam(H,[c]): False (16 states, partner cap 15)
+orbit 30571 len 21 (xxxxxxyxy, xxxxyyyyXYYY) hub[1] (A,B,e)=(4,-3,4) a=-2 t=YYxyyyx T(2,5) t'=yyxxxxx T(2,5) rho_U=((4, -15), (1, -4)) OUTSIDE D; t in Fam(H,[c]): False (10 states, partner cap 13)
+orbit 30571 len 21 (xxxxxxyxy, xxxxyyyyXYYY) hub[1] (A,B,e)=(3,-4,4) a=-5 t=YYYYYXyyyyX T(2,9) t'=YYXXXXX T(2,5) rho_U=((4, -15), (1, -4)) OUTSIDE D; t in Fam(H,[c]): False (26 states, partner cap 15)
+orbit 30624 len 25 (xxxxyXXXYYYY, xxxxyXXXXyXyy) hub[0] (A,B,e)=(4,-3,4) a=-2 t=XXYxxxY T(2,5) t'=xxYYYYY T(2,5) rho_U=((4, -15), (1, -4)) OUTSIDE D; t in Fam(H,[c]): False (49 states, partner cap 17)
+orbit 30624 len 25 (xxxxyXXXYYYY, xxxxyXXXXyXyy) hub[0] (A,B,e)=(3,-4,4) a=-5 t=XXXXXyxxxxy T(2,9) t'=XXyyyyy T(2,5) rho_U=((4, -15), (1, -4)) OUTSIDE D; t in Fam(H,[c]): False (34 states, partner cap 17)
+orbit 30627 len 27 (xxxxyXXXYYYY, xxxxyXXXYXyXyyy) hub[0] (A,B,e)=(4,-3,4) a=-2 t=XXYxxxY T(2,5) t'=xxYYYYY T(2,5) rho_U=((4, -15), (1, -4)) OUTSIDE D; t in Fam(H,[c]): False (148 states, partner cap 19)
+orbit 30627 len 27 (xxxxyXXXYYYY, xxxxyXXXYXyXyyy) hub[0] (A,B,e)=(3,-4,4) a=-5 t=XXXXXyxxxxy T(2,9) t'=XXyyyyy T(2,5) rho_U=((4, -15), (1, -4)) OUTSIDE D; t in Fam(H,[c]): False (186 states, partner cap 19)
+orbit 30628 len 25 (xxxxyXXXYYYY, xxxxyXXXyXyXy) hub[0] (A,B,e)=(4,-3,4) a=-2 t=XXYxxxY T(2,5) t'=xxYYYYY T(2,5) rho_U=((4, -15), (1, -4)) OUTSIDE D; t in Fam(H,[c]): False (49 states, partner cap 17)
+orbit 30628 len 25 (xxxxyXXXYYYY, xxxxyXXXyXyXy) hub[0] (A,B,e)=(3,-4,4) a=-5 t=XXXXXyxxxxy T(2,9) t'=XXyyyyy T(2,5) rho_U=((4, -15), (1, -4)) OUTSIDE D; t in Fam(H,[c]): False (34 states, partner cap 17)
+orbit 30629 len 27 (xxxxyXXXYYYY, xxxxyXXXyyyXyXY) hub[0] (A,B,e)=(4,-3,4) a=-2 t=XXYxxxY T(2,5) t'=xxYYYYY T(2,5) rho_U=((4, -15), (1, -4)) OUTSIDE D; t in Fam(H,[c]): False (148 states, partner cap 19)
+orbit 30629 len 27 (xxxxyXXXYYYY, xxxxyXXXyyyXyXY) hub[0] (A,B,e)=(3,-4,4) a=-5 t=XXXXXyxxxxy T(2,9) t'=XXyyyyy T(2,5) rho_U=((4, -15), (1, -4)) OUTSIDE D; t in Fam(H,[c]): False (186 states, partner cap 19)
+orbit 31163 len 25 (xxxxyXXXYYYY, xxxyxyXXXYYXy) hub[0] (A,B,e)=(4,-3,4) a=-2 t=XXYxxxY T(2,5) t'=xxYYYYY T(2,5) rho_U=((4, -15), (1, -4)) OUTSIDE D; t in Fam(H,[c]): False (49 states, partner cap 17)
+orbit 31163 len 25 (xxxxyXXXYYYY, xxxyxyXXXYYXy) hub[0] (A,B,e)=(3,-4,4) a=-5 t=XXXXXyxxxxy T(2,9) t'=XXyyyyy T(2,5) rho_U=((4, -15), (1, -4)) OUTSIDE D; t in Fam(H,[c]): False (34 states, partner cap 17)
+orbit 31165 len 27 (xxxxyXXXYYYY, xxxxyyXXXyyXYYY) hub[0] (A,B,e)=(4,-3,4) a=-2 t=XXYxxxY T(2,5) t'=xxYYYYY T(2,5) rho_U=((4, -15), (1, -4)) OUTSIDE D; t in Fam(H,[c]): False (148 states, partner cap 19)
+orbit 31165 len 27 (xxxxyXXXYYYY, xxxxyyXXXyyXYYY) hub[0] (A,B,e)=(3,-4,4) a=-5 t=XXXXXyxxxxy T(2,9) t'=XXyyyyy T(2,5) rho_U=((4, -15), (1, -4)) OUTSIDE D; t in Fam(H,[c]): False (186 states, partner cap 19)
+orbit 31378 len 27 (xxxxyXXyXyXXy, xxxxyXXYYYYYXy) hub[0] (A,B,e)=(2,2,-6) a=1 t=yXYxxYX T(2,3) rho_U=((-1, 9), (0, 1)) OUTSIDE D; t in Fam(H,[c]): False (37 states, partner cap 18)
+orbit 31400 len 22 (xxxxxxyxy, xyxyyxYYYYxyy) hub[1] (A,B,e)=(2,2,-6) a=1 t=xyXYYXy T(2,3) rho_U=((-1, 9), (0, 1)) OUTSIDE D; t in Fam(H,[c]): False (2 states, partner cap 13)
+orbit 71842 len 27 (xxxxyXXXYYYY, xxxxyxyXXXXyXYY) hub[0] (A,B,e)=(4,-3,4) a=-2 t=XXYxxxY T(2,5) t'=xxYYYYY T(2,5) rho_U=((4, -15), (1, -4)) OUTSIDE D; t in Fam(H,[c]): False (148 states, partner cap 19)
+orbit 71842 len 27 (xxxxyXXXYYYY, xxxxyxyXXXXyXYY) hub[0] (A,B,e)=(3,-4,4) a=-5 t=XXXXXyxxxxy T(2,9) t'=XXyyyyy T(2,5) rho_U=((4, -15), (1, -4)) OUTSIDE D; t in Fam(H,[c]): False (186 states, partner cap 19)
+orbit 71843 len 27 (xxxxyXXXYYYY, xxxxyyXXXYYYXyy) hub[0] (A,B,e)=(4,-3,4) a=-2 t=XXYxxxY T(2,5) t'=xxYYYYY T(2,5) rho_U=((4, -15), (1, -4)) OUTSIDE D; t in Fam(H,[c]): False (148 states, partner cap 19)
+orbit 71843 len 27 (xxxxyXXXYYYY, xxxxyyXXXYYYXyy) hub[0] (A,B,e)=(3,-4,4) a=-5 t=XXXXXyxxxxy T(2,9) t'=XXyyyyy T(2,5) rho_U=((4, -15), (1, -4)) OUTSIDE D; t in Fam(H,[c]): False (186 states, partner cap 19)
+orbit 120228 len 27 (xxxxyXXXYYYY, xxxxyxyXXXYXyXY) hub[0] (A,B,e)=(4,-3,4) a=-2 t=XXYxxxY T(2,5) t'=xxYYYYY T(2,5) rho_U=((4, -15), (1, -4)) OUTSIDE D; t in Fam(H,[c]): False (148 states, partner cap 19)
+orbit 120228 len 27 (xxxxyXXXYYYY, xxxxyxyXXXYXyXY) hub[0] (A,B,e)=(3,-4,4) a=-5 t=XXXXXyxxxxy T(2,9) t'=XXyyyyy T(2,5) rho_U=((4, -15), (1, -4)) OUTSIDE D; t in Fam(H,[c]): False (186 states, partner cap 19)
+# hub classes met (class rep: occurrences, first canonical length):
+#   XXXXXYYYYxxY : 18, first at 21
+#   XXXXYYYYxxxy : 11, first at 23
+#   XXXXXXXXXYYYYYYxy : 1, first at 24
+#   XXXXXXXXYXXXYYYYYY : 1, first at 25
+#   XXXXXYYYxxY : 3, first at 25
+#   XXXXXYYYYYxxy : 1, first at 25
+#   XXXXXXXXXYYXyyyyy : 1, first at 26
+#   XXXXXXXXXYXXYYY : 1, first at 26
+#   XXXXXXYYYYxYYYY : 2, first at 27
+#   XXXXXYYYxxy : 13, first at 27
+#   XXXXXXYYYYYxyy : 4, first at 27
+#   XXXXXXYYXYY : 2, first at 27
+#   XXXXXXXXYYYYxxxxxxy : 1, first at 28
+#   XXXXXXXXXXXYYYYYxyy : 1, first at 28
+# hub relator occurrences 60; unimodular T(2,.) substitution partners 150: rho_U in D 102, outside D 48 (BFS-tested), in the family 0 -> rho outside D realised: 0
+
+=== every outside-D (H, c, t) triple separated by a finite quotient: gap -q -o 2g -c 'CASEFILE := "allcases.g";' experiments/round33_e977_quotsep.g
+CASES := [
+  ["v20b_c30-o1529-len25", "xxxxyyyyyyXYYYYY", "xxxxxxyxy", "YYYYxyyyyyx"],
+  ["v20b_c30-o1529-len25", "xxxxyyyyyyXYYYYY", "xxxxxxyxy", "YYYYYYYXyyyyyyX"],
+  ["v22_c28-o1038-len27", "xxxxyyyyyyyXYYYYYY", "xxxxxxyxy", "YYYYYxyyyyyyx"],
+  ["v22_c28-o1038-len27", "xxxxyyyyyyyXYYYYYY", "xxxxxxyxy", "YYYYYYYYXyyyyyyyX"],
+  ["f3_c28-o30504-len23", "xxxxYXXXyyyy", "xxxyXXXyxyy", "XXyxxxy"],
+  ["f3_c28-o30504-len23", "xxxxYXXXyyyy", "xxxyXXXyxyy", "XXXXXYxxxxY"],
+  ["f3_c28-o30571-len21", "xxxxyyyyXYYY", "xxxxxxyxy", "YYxyyyx"],
+  ["f3_c28-o30571-len21", "xxxxyyyyXYYY", "xxxxxxyxy", "YYYYYXyyyyX"],
+  ["f3_c28-o30624-len25", "xxxxyXXXYYYY", "xxxxyXXXXyXyy", "XXYxxxY"],
+  ["f3_c28-o30624-len25", "xxxxyXXXYYYY", "xxxxyXXXXyXyy", "XXXXXyxxxxy"],
+  ["f3_c28-o30627-len27", "xxxxyXXXYYYY", "xxxxyXXXYXyXyyy", "XXYxxxY"],
+  ["f3_c28-o30627-len27", "xxxxyXXXYYYY", "xxxxyXXXYXyXyyy", "XXXXXyxxxxy"],
+  ["f3_c28-o30628-len25", "xxxxyXXXYYYY", "xxxxyXXXyXyXy", "XXYxxxY"],
+  ["f3_c28-o30628-len25", "xxxxyXXXYYYY", "xxxxyXXXyXyXy", "XXXXXyxxxxy"],
+  ["f3_c28-o30629-len27", "xxxxyXXXYYYY", "xxxxyXXXyyyXyXY", "XXYxxxY"],
+  ["f3_c28-o30629-len27", "xxxxyXXXYYYY", "xxxxyXXXyyyXyXY", "XXXXXyxxxxy"],
+  ["f3_c28-o31163-len25", "xxxxyXXXYYYY", "xxxyxyXXXYYXy", "XXYxxxY"],
+  ["f3_c28-o31163-len25", "xxxxyXXXYYYY", "xxxyxyXXXYYXy", "XXXXXyxxxxy"],
+  ["f3_c28-o31165-len27", "xxxxyXXXYYYY", "xxxxyyXXXyyXYYY", "XXYxxxY"],
+  ["f3_c28-o31165-len27", "xxxxyXXXYYYY", "xxxxyyXXXyyXYYY", "XXXXXyxxxxy"],
+  ["f3_c28-o31378-len27", "xxxxyXXyXyXXy", "xxxxyXXYYYYYXy", "yXYxxYX"],
+  ["f3_c28-o31400-len22", "xyxyyxYYYYxyy", "xxxxxxyxy", "xyXYYXy"],
+  ["f3_c28-o71842-len27", "xxxxyXXXYYYY", "xxxxyxyXXXXyXYY", "XXYxxxY"],
+  ["f3_c28-o71842-len27", "xxxxyXXXYYYY", "xxxxyxyXXXXyXYY", "XXXXXyxxxxy"],
+  ["f3_c28-o71843-len27", "xxxxyXXXYYYY", "xxxxyyXXXYYYXyy", "XXYxxxY"],
+  ["f3_c28-o71843-len27", "xxxxyXXXYYYY", "xxxxyyXXXYYYXyy", "XXXXXyxxxxy"],
+  ["f3_c28-o120228-len27", "xxxxyXXXYYYY", "xxxxyxyXXXYXyXY", "XXYxxxY"],
+  ["f3_c28-o120228-len27", "xxxxyXXXYYYY", "xxxxyxyXXXYXyXY", "XXXXXyxxxxy"]
+];;
+v20b_c30-o1529-len25: SEPARATED by PSL(2,11) (2 epis); orders u,v: 3 11
+   images of a,b: [ ( 2, 8, 3, 6, 7)( 4,12, 9,11, 5), 
+  ( 1, 9, 5,12,10, 3, 6, 4,11, 7, 2) ]
+v20b_c30-o1529-len25: SEPARATED by PSL(2,11) (2 epis); orders u,v: 3 11
+   images of a,b: [ ( 2, 8, 3, 6, 7)( 4,12, 9,11, 5), 
+  ( 1, 9, 5,12,10, 3, 6, 4,11, 7, 2) ]
+v22_c28-o1038-len27: SEPARATED by PSL(2,25) (3 epis); orders u,v: 13 13
+   images of a,b: 
+[ ( 2,18,23,13, 8)( 3, 9,22,10,21)( 4,15,14,26, 7)( 5,11,20,12,19)
+    ( 6,17,16,24,25), ( 1,17, 8,23,26,22, 5,11, 7,10,25,16, 2)( 3,15, 6, 9,13,
+     19,21,12,14,20,24, 4,18) ]
+v22_c28-o1038-len27: SEPARATED by PSL(2,25) (3 epis); orders u,v: 13 13
+   images of a,b: 
+[ ( 2,18,23,13, 8)( 3, 9,22,10,21)( 4,15,14,26, 7)( 5,11,20,12,19)
+    ( 6,17,16,24,25), ( 1,17, 8,23,26,22, 5,11, 7,10,25,16, 2)( 3,15, 6, 9,13,
+     19,21,12,14,20,24, 4,18) ]
+f3_c28-o30504-len23: SEPARATED by A7 (2 epis); orders u,v: 3 7
+   images of a,b: [ (1,2,3,5,7,6,4), (1,2,3,4,5) ]
+f3_c28-o30504-len23: SEPARATED by A7 (2 epis); orders u,v: 3 7
+   images of a,b: [ (1,2,3,5,7,6,4), (1,2,3,4,5) ]
+f3_c28-o30571-len21: SEPARATED by A7 (2 epis); orders u,v: 3 7
+   images of a,b: [ (3,7,4,5,6), (1,2,3,4,5,6,7) ]
+f3_c28-o30571-len21: SEPARATED by A7 (2 epis); orders u,v: 3 7
+   images of a,b: [ (3,7,4,5,6), (1,2,3,4,5,6,7) ]
+f3_c28-o30624-len25: SEPARATED by A7 (2 epis); orders u,v: 3 7
+   images of a,b: [ (1,4,7,6,5,3,2), (1,2,3,4,5) ]
+f3_c28-o30624-len25: SEPARATED by A7 (2 epis); orders u,v: 3 7
+   images of a,b: [ (1,4,7,6,5,3,2), (1,2,3,4,5) ]
+f3_c28-o30627-len27: SEPARATED by A7 (2 epis); orders u,v: 3 7
+   images of a,b: [ (1,4,7,6,5,3,2), (1,2,3,4,5) ]
+f3_c28-o30627-len27: SEPARATED by A7 (2 epis); orders u,v: 3 7
+   images of a,b: [ (1,4,7,6,5,3,2), (1,2,3,4,5) ]
+f3_c28-o30628-len25: SEPARATED by A7 (2 epis); orders u,v: 3 7
+   images of a,b: [ (1,4,7,6,5,3,2), (1,2,3,4,5) ]
+f3_c28-o30628-len25: SEPARATED by A7 (2 epis); orders u,v: 3 7
+   images of a,b: [ (1,4,7,6,5,3,2), (1,2,3,4,5) ]
+f3_c28-o30629-len27: SEPARATED by A7 (2 epis); orders u,v: 3 7
+   images of a,b: [ (1,4,7,6,5,3,2), (1,2,3,4,5) ]
+f3_c28-o30629-len27: SEPARATED by A7 (2 epis); orders u,v: 3 7
+   images of a,b: [ (1,4,7,6,5,3,2), (1,2,3,4,5) ]
+f3_c28-o31163-len25: SEPARATED by A7 (2 epis); orders u,v: 3 7
+   images of a,b: [ (1,4,7,6,5,3,2), (1,2,3,4,5) ]
+f3_c28-o31163-len25: SEPARATED by A7 (2 epis); orders u,v: 3 7
+   images of a,b: [ (1,4,7,6,5,3,2), (1,2,3,4,5) ]
+f3_c28-o31165-len27: SEPARATED by A7 (2 epis); orders u,v: 3 7
+   images of a,b: [ (1,4,7,6,5,3,2), (1,2,3,4,5) ]
+f3_c28-o31165-len27: SEPARATED by A7 (2 epis); orders u,v: 3 7
+   images of a,b: [ (1,4,7,6,5,3,2), (1,2,3,4,5) ]
+f3_c28-o31378-len27: SEPARATED by A5 (2 epis); orders u,v: 5 5
+   images of a,b: [ (1,2,3,4,5), (1,2)(3,4) ]
+f3_c28-o31400-len22: SEPARATED by A5 (2 epis); orders u,v: 5 5
+   images of a,b: [ (2,3)(4,5), (1,2,3,4,5) ]
+f3_c28-o71842-len27: SEPARATED by A7 (2 epis); orders u,v: 3 7
+   images of a,b: [ (1,4,7,6,5,3,2), (1,2,3,4,5) ]
+f3_c28-o71842-len27: SEPARATED by A7 (2 epis); orders u,v: 3 7
+   images of a,b: [ (1,4,7,6,5,3,2), (1,2,3,4,5) ]
+f3_c28-o71843-len27: SEPARATED by A7 (2 epis); orders u,v: 3 7
+   images of a,b: [ (1,4,7,6,5,3,2), (1,2,3,4,5) ]
+f3_c28-o71843-len27: SEPARATED by A7 (2 epis); orders u,v: 3 7
+   images of a,b: [ (1,4,7,6,5,3,2), (1,2,3,4,5) ]
+f3_c28-o120228-len27: SEPARATED by A7 (2 epis); orders u,v: 3 7
+   images of a,b: [ (1,4,7,6,5,3,2), (1,2,3,4,5) ]
+f3_c28-o120228-len27: SEPARATED by A7 (2 epis); orders u,v: 3 7
+   images of a,b: [ (1,4,7,6,5,3,2), (1,2,3,4,5) ]
+=== independent check: python3 experiments/round33_e977_permcheck.py quotsep_all.txt allcases.g
+v20b_c30-o1529-len25: |<a,b>| = 660, H(a,b) = 1: True, ord u = 3, ord v = 11, |class(u)| = 110, v or v^-1 conjugate to u: False  => separated: True
+v20b_c30-o1529-len25: |<a,b>| = 660, H(a,b) = 1: True, ord u = 3, ord v = 11, |class(u)| = 110, v or v^-1 conjugate to u: False  => separated: True
+v22_c28-o1038-len27: |<a,b>| = 7800, H(a,b) = 1: True, ord u = 13, ord v = 13, |class(u)| = 600, v or v^-1 conjugate to u: False  => separated: True
+v22_c28-o1038-len27: |<a,b>| = 7800, H(a,b) = 1: True, ord u = 13, ord v = 13, |class(u)| = 600, v or v^-1 conjugate to u: False  => separated: True
+f3_c28-o30504-len23: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 70, v or v^-1 conjugate to u: False  => separated: True
+f3_c28-o30504-len23: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 70, v or v^-1 conjugate to u: False  => separated: True
+f3_c28-o30571-len21: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 70, v or v^-1 conjugate to u: False  => separated: True
+f3_c28-o30571-len21: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 70, v or v^-1 conjugate to u: False  => separated: True
+f3_c28-o30624-len25: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 70, v or v^-1 conjugate to u: False  => separated: True
+f3_c28-o30624-len25: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 70, v or v^-1 conjugate to u: False  => separated: True
+f3_c28-o30627-len27: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 70, v or v^-1 conjugate to u: False  => separated: True
+f3_c28-o30627-len27: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 70, v or v^-1 conjugate to u: False  => separated: True
+f3_c28-o30628-len25: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 70, v or v^-1 conjugate to u: False  => separated: True
+f3_c28-o30628-len25: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 70, v or v^-1 conjugate to u: False  => separated: True
+f3_c28-o30629-len27: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 70, v or v^-1 conjugate to u: False  => separated: True
+f3_c28-o30629-len27: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 70, v or v^-1 conjugate to u: False  => separated: True
+f3_c28-o31163-len25: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 70, v or v^-1 conjugate to u: False  => separated: True
+f3_c28-o31163-len25: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 70, v or v^-1 conjugate to u: False  => separated: True
+f3_c28-o31165-len27: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 70, v or v^-1 conjugate to u: False  => separated: True
+f3_c28-o31165-len27: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 70, v or v^-1 conjugate to u: False  => separated: True
+f3_c28-o31378-len27: |<a,b>| = 60, H(a,b) = 1: True, ord u = 5, ord v = 5, |class(u)| = 12, v or v^-1 conjugate to u: False  => separated: True
+f3_c28-o31400-len22: |<a,b>| = 60, H(a,b) = 1: True, ord u = 5, ord v = 5, |class(u)| = 12, v or v^-1 conjugate to u: False  => separated: True
+f3_c28-o71842-len27: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 70, v or v^-1 conjugate to u: False  => separated: True
+f3_c28-o71842-len27: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 70, v or v^-1 conjugate to u: False  => separated: True
+f3_c28-o71843-len27: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 70, v or v^-1 conjugate to u: False  => separated: True
+f3_c28-o71843-len27: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 70, v or v^-1 conjugate to u: False  => separated: True
+f3_c28-o120228-len27: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 70, v or v^-1 conjugate to u: False  => separated: True
+f3_c28-o120228-len27: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 70, v or v^-1 conjugate to u: False  => separated: True

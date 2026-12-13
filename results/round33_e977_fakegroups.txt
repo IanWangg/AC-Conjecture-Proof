@@ -1,0 +1,26 @@
+# Round 33 e977 Q2: are the R32 fake-torus neighbours (results/round32_mech2_fakeadj.txt lines 104-107) torus knot groups?
+# (1) GAP: gap -q -o 2g experiments/round33_e977_fakegroups.g < /dev/null  (low-index profile to index 7, epimorphism counts onto 10 simple groups [A5, PSL(2,7), A6, PSL(2,8), PSL(2,11), PSL(2,13), PSL(2,17), A7, PSL(2,19), PSL(2,23)])
+TORUS T(2,11) epis [ 0, 0, 0, 0, 5, 0, 0, 0, 0, 55 ] profile size 7
+V20b-f1 XXXXYxxyyxxYYxYYxxy vs T(2,11): profile size 7 equal true; epis 
+[ 0, 0, 0, 0, 0, 0, 1, 0, 0, 0 ] equal false
+V20b-f2 XXXYYXXYxxyyxxYXXYY vs T(2,11): profile size 10 equal false; epis 
+[ 0, 0, 0, 0, 0, 5, 15, 2, 5, 0 ] equal false
+   first profile difference: [ [ 7, [ 0, 0, 2 ] ], [ 7, [ 0, 0, 3 ] ] ] / [  ]
+TORUS T(3,7) epis [ 0, 6, 0, 8, 0, 39, 0, 36, 0, 0 ] profile size 57
+U18a-g1 XXXXXYXYXyyXYYxxxxyyxYY vs T(3,7): profile size 9 equal false; epis 
+[ 0, 0, 0, 0, 0, 0, 0, 0, 1, 0 ] equal false
+   first profile difference: [ [ 7, [ 0, 0, 0 ] ], [ 7, [ 0, 7, 16 ] ] ] / 
+[ [ 7, [ 0, 0, 0, 0, 0 ] ], [ 7, [ 0, 0, 0, 3, 3, 3 ] ] ]
+U18a-g2 XXXXYYxYXyyyyXYYYxyyxYY vs T(3,7): profile size 11 equal false; epis 
+[ 0, 0, 0, 0, 0, 1, 0, 0, 1, 1 ] equal false
+   first profile difference: [ [ 6, [ 0, 0 ] ], [ 6, [ 0, 17 ] ], 
+  [ 7, [ 0, 2, 7 ] ] ] / 
+[ [ 7, [ 0, 0, 0, 0, 0 ] ], [ 7, [ 0, 0, 0, 3, 3, 3 ] ] ]
+TORUS T(2,5) epis [ 2, 0, 2, 0, 6, 0, 0, 2, 12, 0 ] profile size 30
+E72-o9 (control, known T(2,5)) XXXYYXXYY vs T(2,5): profile size 
+30 equal true; epis [ 2, 0, 2, 0, 6, 0, 0, 2, 12, 0 ] equal true
+# (2) independent: |Hom(G, SL(2,p))|: python3 experiments/round33_e977_homcount.py 5,7,11,13 xxYYYYYYYYYYY XXXXYxxyyxxYYxYYxxy XXXYYXXYxxyyxxYXXYY xxxYYYYYYY XXXXXYXYXyyXYYxxxxyyxYY XXXXYYxYXyyyyXYYYxyyxYY xxYYYYY XXXYYXXYY
+p=5 xxYYYYYYYYYYY:120  XXXXYxxyyxxYYxYYxxy:120  XXXYYXXYxxyyxxYXXYY:120  xxxYYYYYYY:120  XXXXXYXYXyyXYYxxxxyyxYY:120  XXXXYYxYXyyyyXYYYxyyxYY:120  xxYYYYY:840  XXXYYXXYY:840
+p=7 xxYYYYYYYYYYY:336  XXXXYxxyyxxYYxYYxxy:336  XXXYYXXYxxyyxxYXXYY:336  xxxYYYYYYY:5712  XXXXXYXYXyyXYYxxxxyyxYY:1680  XXXXYYxYXyyyyXYYYxyyxYY:1680  xxYYYYY:336  XXXYYXXYY:336
+p=11 xxYYYYYYYYYYY:14520  XXXXYxxyyxxYYxYYxxy:1320  XXXYYXXYxxyyxxYXXYY:1320  xxxYYYYYYY:1320  XXXXXYXYXyyXYYxxxxyyxYY:1320  XXXXYYxYXyyyyXYYYxyyxYY:1320  xxYYYYY:30360  XXXYYXXYY:30360
+p=13 xxYYYYYYYYYYY:2184  XXXXYxxyyxxYYxYYxxy:2184  XXXYYXXYxxyyxxYXXYY:24024  xxxYYYYYYY:172536  XXXXXYXYXyyXYYxxxxyyxYY:2184  XXXXYYxYXyyyyXYYYxyyxYY:6552  xxYYYYY:2184  XXXYYXXYY:2184

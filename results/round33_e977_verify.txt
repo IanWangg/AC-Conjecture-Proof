@@ -1,0 +1,28 @@
+=== certificates/round33_e977_refl_t21.json
+# python3 experiments/round24_coordinator_acverify.py certificates/round33_e977_refl_t21.json
+ ],
+ "moves": 285,
+ "peak_total_length": 1005,
+ "generators": "xy"
+}
+# python3 experiments/round24_coordinator_chirality_replay.py certificates/round33_e977_refl_t21_elem.json
+OK  round33_e977_refl_t21_elem.json moves 9324 matrix [[13, 24], [-7, -13]] 
+failures: 0 of 1
+=== certificates/round33_e977_refl_t23.json
+# python3 experiments/round24_coordinator_acverify.py certificates/round33_e977_refl_t23.json
+ ],
+ "moves": 289,
+ "peak_total_length": 1017,
+ "generators": "xy"
+}
+# python3 experiments/round24_coordinator_chirality_replay.py certificates/round33_e977_refl_t23_elem.json
+OK  round33_e977_refl_t23_elem.json moves 9615 matrix [[13, 24], [-7, -13]] 
+failures: 0 of 1
+# acverify: both certificates report "ok": true (full JSON output abbreviated above)
+# GAP hidden-reflection check (Round 32 script): python3 experiments/round32_mech2_reflverify.py certificates/round33_e977_refl_t21.json 105 1 gap ; ... refl_t23.json 106 0 gap
+  certificate h = [[13, 24], [-7, -13]]
+  GAP: RESULT true true true [ [ 13, 24 ], [ -7, -13 ] ]
+  psi automorphism / psi(x^n y^2)~t / rho(t)~t: ['true', 'true', 'true']  matrix of rho = [[13, 24], [-7, -13]] = +h
+  certificate h = [[13, 24], [-7, -13]]
+  GAP: RESULT true true true [ [ 13, 24 ], [ -7, -13 ] ]
+  psi automorphism / psi(x^n y^2)~t / rho(t)~t: ['true', 'true', 'true']  matrix of rho = [[13, 24], [-7, -13]] = +h
