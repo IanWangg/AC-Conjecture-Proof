@@ -1,0 +1,36 @@
+ "generators": "xy"
+}
+OK  round28_towers_ak3_L20_5_m2.json <x,y | (XXYYxyyxYXXyxYYXyxxy)^2>: 130 moves, final ['x', 'y']
+OK  round28_towers_ak3_L22_2_m2.json <x,y | (XXXYYxxyyxYXYXXyyxxYxy)^2>: 165 moves, final ['x', 'y']
+OK  round28_towers_ak3_L22_5_m2.json <x,y | (XXXYYxyyxxYXXYXyyxYxxy)^2>: 155 moves, final ['x', 'y']
+failures: 0 of 3
+certificates/round28_towers_ak3_L20_5_m2.json OK replay reaches target {'INV': 34, 'RMUL': 35, 'CONJ': 60, 'QSUB': 1, 'qsub_single_relator': 1, 'raw_peak_total_length': 37, 'final': ['x', 'y']}
+certificates/round28_towers_ak3_L22_2_m2.json OK replay reaches target {'INV': 32, 'RMUL': 43, 'CONJ': 89, 'QSUB': 1, 'qsub_single_relator': 1, 'raw_peak_total_length': 55, 'final': ['x', 'y']}
+certificates/round28_towers_ak3_L22_5_m2.json OK replay reaches target {'INV': 36, 'RMUL': 41, 'CONJ': 77, 'QSUB': 1, 'qsub_single_relator': 1, 'raw_peak_total_length': 53, 'final': ['x', 'y']}
+certificates/round28_towers_ak3_L20_5_m2.json OK 130 moves, 1 QSUB accepted
+certificates/round28_towers_ak3_L22_2_m2.json OK 165 moves, 1 QSUB accepted
+certificates/round28_towers_ak3_L22_5_m2.json OK 155 moves, 1 QSUB accepted
+
+== Round 28 towers: flip-search closures L22_3, L22_4 (appended 10:59)
+-- round24_coordinator_quotient_replay.py certificates/round28_towers_ak3_L22_3_m2.json
+OK  round28_towers_ak3_L22_3_m2.json <x,y | (XXXYYxyXyxxxYXXYXyxxxy)^2>: 266 moves, final ['x', 'y']
+failures: 0 of 1
+-- round24_quotients_verify.py certificates/round28_towers_ak3_L22_3_m2.json
+certificates/round28_towers_ak3_L22_3_m2.json OK replay reaches target {'INV': 32, 'RMUL': 49, 'CONJ': 184, 'QSUB': 1, 'qsub_single_relator': 1, 'raw_peak_total_length': 79, 'final': ['x', 'y']}
+-- round24_quotients_replay3.py certificates/round28_towers_ak3_L22_3_m2.json
+certificates/round28_towers_ak3_L22_3_m2.json OK 266 moves, 1 QSUB accepted
+-- round24_coordinator_quotient_replay.py certificates/round28_towers_ak3_L22_4_m2.json
+OK  round28_towers_ak3_L22_4_m2.json <x,y | (XXXYYxyxyxYXXYXyyxxYxy)^2>: 310 moves, final ['x', 'y']
+failures: 0 of 1
+-- round24_quotients_verify.py certificates/round28_towers_ak3_L22_4_m2.json
+certificates/round28_towers_ak3_L22_4_m2.json OK replay reaches target {'INV': 34, 'RMUL': 57, 'CONJ': 218, 'QSUB': 1, 'qsub_single_relator': 1, 'raw_peak_total_length': 55, 'final': ['x', 'y']}
+-- round24_quotients_replay3.py certificates/round28_towers_ak3_L22_4_m2.json
+certificates/round28_towers_ak3_L22_4_m2.json OK 310 moves, 1 QSUB accepted
+-- round24_coordinator_acverify.py certificates/round28_towers_ak3_L22_3_flipA.json
+ok True final ['yxxxYXXXYxyxxyXXXYxYXYXy', 'xYXYXyx'] peak 79
+-- round24_coordinator_acverify.py certificates/round28_towers_L22_3_flipB.json
+ok True final ['X', 'Y'] peak 34
+-- round24_coordinator_acverify.py certificates/round28_towers_ak3_L22_4_flipA.json
+ok True final ['XYXyyxxYxyXXXYYxyxy', 'XYYxyxy'] peak 55
+-- round24_coordinator_acverify.py certificates/round28_towers_L22_4_flipB.json
+ok True final ['Y', 'X'] peak 37
