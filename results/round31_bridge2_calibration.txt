@@ -1,0 +1,96 @@
+# Round 31 bridge2: family-length-2 test, calibration on G_3 = E59, G_4 = E120, G_5 = E209 (computed)
+## E59 (G_3): ./fl2 --ref '1,1,0,-1;-1,0,0,-1' --wl 12 --ulen 12 --nmax 6 --primes 5,7,11,13 --show 0 --decide 20 --budget 100000 e59_f0_c20.seeds e59_f1_c20.seeds
+# round31_bridge2_fl2 wl<=12 ulen<=12 nmax=6 |ref|=4 files: seeds/e59_f0_c20.seeds seeds/e59_f1_c20.seeds
+# seeds 120, torus partners (junctions) skipped 14, partners with WL > 12 skipped 54; classes 11 (with nontrivial stabiliser 1), torus partners (closed) 12
+# classes by WL: 8:1 9:1 10:1 11:4 12:4
+# non-abelian homomorphism classes: S_n transitive (n = 3..6) and irreducible SL(2,p) (p in { 5 7 11 13 }): 4353
+# homomorphisms killing the class representative: total 188 (average 17.1 per class)
+# classes by number of non-abelian homomorphisms killing W (50 = 50 or more): 0:2 1:2 9:1 14:1 15:1 19:1 25:1 28:1 50:1
+CAND c 7 d 10 Kc 14 Kd 9 Wd xxxyXXYYY u YYYxyXXyxx t1 xyxYYYxYYY F1 1,0,-4,-1 Wc xxxyXYYXyy t2 xxyxxyxxyXy F2 1,-2,-1,3 muA 0,1,-1,0 h 1,1,-1,-2 alpha 4 6 VERIFIED moves 4+3 PATH1 xyxYYYxYYY xxxxyXXYYxYYYxYYY xxxYxyXXYYxYYY xxxYYxyXXYY xxYXyyyXXY PATH2 xxxyXXYYY xxxyXXYxxYYYxyXXY xxxYYxYYxyXXY xyxYYxYYxYY AT2 YYxYYxYYxyx
+CAND c 9 d 10 Kc 15 Kd 9 Wd xxxyXXYYY u XXXYxxyy t1 xyxYYYxYYY F1 1,0,-4,-1 Wc xxxyXXYY t2 xyxYYxYYxYY F2 2,1,-3,-1 muA -1,0,0,-1 h 1,1,-1,-2 alpha 5 6 VERIFIED moves 2+3 PATH1 xyxYYYxYYY xxxYXXyxYYY xxxYYXXy PATH2 xxxyXXYYY xxxYYxyXXYY xxxYYxYYxyXXY xyxYYxYYxYY AT2 XYXyyXyyXyy
+CAND c 10 d 7 Kc 9 Kd 14 Wd xxxyXYYXyy u yyyXYYxxx t1 xxyxxyxxyXy F1 1,-2,-1,3 Wc xxxyXXYYY t2 xyxYYYxYYY F2 1,0,-4,-1 muA 0,-1,1,0 h 2,1,-1,-1 alpha 4 5 VERIFIED moves 3+4 PATH1 xxyxxyxxyXy xxxyxxyXyXYYxyy xxxyXyXYYxxyy xxxyyyXYY PATH2 xxxyXYYXyy xxyXYYxxyyy xxxyyyyXYYxxyyyxYY xxxyxxxyyyyXYYxxy xxxyxxxyXy AT2 yXyxxxyxxx
+CAND c 10 d 9 Kc 9 Kd 15 Wd xxxyXXYY u XXXYxxyyy t1 xyxYYxYYxYY F1 2,1,-3,-1 Wc xxxyXXYYY t2 xyxYYYxYYY F2 1,0,-4,-1 muA -1,0,0,-1 h 2,1,-1,-1 alpha 5 6 VERIFIED moves 3+2 PATH1 xyxYYxYYxYY xxxYXXyxYYxYY xxxYYXXyxYY xxxYYYXXy PATH2 xxxyXXYY xxxyxYYYXXY xyxYYYxYYY AT2 XYXyyyXyyy
+# orbit elements 252 (classes truncated at --maxorbit: 0); unimodular (u, W_d) pairs 744; pass C1' 420; pass C1'+C2' 224; chains with h in D 44 (class pairs 17); CANDIDATES (h outside D) 306; time 8.0s
+# decision (frozen search, |s| <= 20, budget 100000 per side): half1 connected 15, half2 connected 26, VERIFIED chains 4, undecided 302
+# VERIFIED chains with h = 1,1,-1,-2 : 2
+# VERIFIED chains with h = 2,1,-1,-1 : 2
+## independent re-check: python3 experiments/round31_bridge2_check.py chains
+OK   Wd xxxyXXYYY u YYYxyXXyxx h 1,1,-1,-2 path lengths 4+3
+OK   Wd xxxyXXYYY u XXXYxxyy h 1,1,-1,-2 path lengths 2+3
+OK   Wd xxxyXYYXyy u yyyXYYxxx h 2,1,-1,-1 path lengths 3+4
+OK   Wd xxxyXXYY u XXXYxxyyy h 2,1,-1,-1 path lengths 3+2
+verified chains: 4 re-checked, 0 failed
+## E120 (G_4): ./fl2 --ref '0,1,1,0;-1,0,0,-1' --wl 14 --ulen 16 --nmax 6 --primes 5,7,11,13,17,19 --lis e120_w14.lis --show 0 --decide 22 --budget 50000 e120_f0_c25.seeds e120_f1_c25.seeds
+# round31_bridge2_fl2 wl<=14 ulen<=16 nmax=6 |ref|=4 files: seeds/e120_f0_c25.seeds seeds/e120_f1_c25.seeds
+# seeds 512, torus partners (junctions) skipped 14, partners with WL > 14 skipped 316; classes 27 (with nontrivial stabiliser 5), torus partners (closed) 30
+# classes by WL: 10:1 11:1 12:3 13:13 14:9
+# read 1013 non-abelian low-index representations for 27 classes from e120_w14.lis
+# non-abelian homomorphism classes: S_n transitive (n = 3..6) and irreducible SL(2,p) (p in { 5 7 11 13 17 19 }): 16486
+# homomorphisms killing the class representative: total 2713 (average 100.5 per class)
+# classes by number of non-abelian homomorphisms killing W (50 = 50 or more): 22:1 23:1 29:2 30:1 40:1 41:1 43:2 46:1 48:1 50:16
+CAND c 6 d 9 Kc 78 Kd 29 Wd xxxxyXXXYYY u XXXYxxxYXyyy t1 xyxYYYxYYY F1 1,0,-3,-1 Wc xxxyXXXyxYYY t2 xyxYYxYYxYY F2 2,1,-1,0 muA -1,0,0,-1 h 0,1,1,-1 alpha 5 6 VERIFIED moves 4+3 PATH1 xyxYYYxYYY xxxxxyXXXYYxYYYxYYY xxxxYxyXXXYYxYYY xxxxYYxyXXXYY xxxYXyyyXXXY PATH2 xxxxyXXXYYY xxxYXYXyyyXXXyy xxxYXyyXYXyyyXXXy xyxYYxYYxYY AT2 XYXyyXyyXyy
+CAND c 9 d 18 Kc 29 Kd 43 Wd xxxxyxYYYXXXXy u xxxxyXXXYYY t1 xyxYYxYYxYY F1 2,1,-1,0 Wc xxxxyXXXYYY t2 xyxYYYxYYY F2 1,0,-3,-1 muA 1,0,0,1 h 1,1,1,0 alpha VERIFIED moves 3+4 PATH1 xyxYYxYYxYY xxxxyxyxYYxYYYXXXXY xxxxyxyxYYYXXXXYY xxxxyXXXYYY PATH2 xxxxyxYYYXXXXy xxxxyxYYXXXYY xxxxyXXYYYxxxxYXXXYY xxxxyXXYYYxYYYxYY xyxYYYxYYY AT2 xyxYYYxYYY
+CAND c 9 d 6 Kc 29 Kd 78 Wd xxxyXXXyxYYY u XXXXYxxxyyy t1 xyxYYxYYxYY F1 2,1,-1,0 Wc xxxxyXXXYYY t2 xyxYYYxYYY F2 1,0,-3,-1 muA -1,0,0,-1 h 1,1,1,0 alpha 5 6 VERIFIED moves 3+4 PATH1 xyxYYxYYxYY xxxyXXXyyyXYXyyXY xxxxYYXXXyxYY xxxxYYYXXXy PATH2 xxxyXXXyxYYY xxxyyyyXXXYYY xxxyyyXYYYYXXXyy xxxyyyXyyyXYYYYXXXy xyxYYYxYYY AT2 XYXyyyXyyy
+CAND c 9 d 12 Kc 29 Kd 22 Wd xxxxyXXXYY u XXXXYxxxyyy t1 xyxYYxYYxYY F1 2,1,-1,0 Wc xxxxyXXXYYY t2 xyxYYYxYYY F2 1,0,-3,-1 muA -1,0,0,-1 h 1,1,1,0 alpha 5 6 VERIFIED moves 3+2 PATH1 xyxYYxYYxYY xxxxYXXXyxYYxYY xxxxYYXXXyxYY xxxxYYYXXXy PATH2 xxxxyXXXYY xxxxyxYYYXXXY xyxYYYxYYY AT2 XYXyyyXyyy
+CAND c 10 d 12 Kc 57 Kd 22 Wd xxxxyXXXYY u YYYYxyXXXyxxx t1 xyxYYxYYxYY F1 2,1,-1,0 Wc xxxxyXYYYXyyy t2 xxxyxxxyXy F2 0,1,1,-3 muA 0,1,-1,0 h 1,1,1,0 alpha 4 6 VERIFIED moves 5+2 PATH1 xyxYYxYYxYY xxxxxyXXXYxYYxYYxYY xxxxYxyXXXYxYYxYY xxxxYYxyXXXYxYY xxxxYYYxyXXXY xxxYXyyyyXXXY PATH2 xxxxyXXXYY xxxxYYYxyXXXY xyxYYYxYYY AT2 YYYxYYYxyx
+CAND c 12 d 14 Kc 22 Kd 260 Wd xxxxyxYYYXXXY u xxxxyXXXYY t1 xyxYYYxYYY F1 1,0,-3,-1 Wc xxxxyXXXYY t2 xyxYYxYYxYY F2 2,1,-1,0 muA 1,0,0,1 h 0,1,1,-1 alpha VERIFIED moves 2+4 PATH1 xyxYYYxYYY xxxxYYYXXXy xxxxyXXXYY PATH2 xxxxyxYYYXXXY xxxxyxYXXXYYxxxxYXXXY xxxxyxYXXXYYxYYxY xxxxyXXYYxYYxYYxY xyxYYxYYxYY AT2 xyxYYxYYxYY
+CAND c 12 d 15 Kc 22 Kd 46 Wd xxxxyXXXYxyyy u XXXXyxxxYY t1 xyyyxyyyxY F1 1,0,-3,1 Wc xxxxyXXXYY t2 xyxYYxYYxYY F2 2,1,-1,0 muA -1,0,0,1 h 0,1,1,-1 alpha 5 VERIFIED moves 2+4 PATH1 xyyyxyyyxY xxxyXXXYYYYXy xxxxyyXXXY PATH2 xxxxyXXXYxyyy xxxxYXXXyyy xxxxyyxYXXXyy xxxxyyxyyxYXXXy xyyxyyxyyxY AT2 XyXYYXYYXYY
+CAND c 12 d 10 Kc 22 Kd 57 Wd xxxxyXYYYXyyy u yyyyXYYYxx t1 xxxyxxxyXy F1 0,1,1,-3 Wc xxxxyXXXYY t2 xyxYYxYYxYY F2 2,1,-1,0 muA 0,-1,1,0 h 0,1,1,-1 alpha 4 5 VERIFIED moves 2+5 PATH1 xxxyxxxyXy xxxyXYYYxyyyy xxyyyyXYYY PATH2 xxxxyXYYYXyyy xxxyXYYYxyyyy xxyXYYYxyxxyyyy xxyxxyyyyxyXYYYxy xxyxxyxxyyyyyXYYYxy xxyxxyxxyXy AT2 yXyxxyxxyxx
+CAND c 12 d 9 Kc 22 Kd 29 Wd xxxxyXXXYYY u XXXXYxxxyy t1 xyxYYYxYYY F1 1,0,-3,-1 Wc xxxxyXXXYY t2 xyxYYxYYxYY F2 2,1,-1,0 muA -1,0,0,-1 h 0,1,1,-1 alpha 5 6 VERIFIED moves 2+3 PATH1 xyxYYYxYYY xxxxYXXXyxYYY xxxxYYXXXy PATH2 xxxxyXXXYYY xxxxYYxyXXXYY xxxxYYxYYxyXXXY xyxYYxYYxYY AT2 XYXyyXyyXyy
+CAND c 14 d 12 Kc 260 Kd 22 Wd xxxxyXXXYY u xxxxyxYYYXXXY t1 xyxYYxYYxYY F1 2,1,-1,0 Wc xxxxyxYYYXXXY t2 xyxYYYxYYY F2 1,0,-3,-1 muA 1,0,0,1 h 1,1,1,0 alpha VERIFIED moves 4+2 PATH1 xyxYYxYYxYY xxxxyXXYYxYYxYYxY xxxxyxYXXXYYxYYxY xxxxyxYXXXYYxxxxYXXXY xxxxyxYYYXXXY PATH2 xxxxyXXXYY xxxxyxYYYYXXXXy xyxYYYxYYY AT2 xyxYYYxYYY
+CAND c 15 d 12 Kc 46 Kd 22 Wd xxxxyXXXYY u XXXXyxxxYXyyy t1 xyxYYxYYxYY F1 2,1,-1,0 Wc xxxxyXXXYxyyy t2 xyyyxyyyxY F2 1,0,-3,1 muA -1,0,0,1 h 1,1,1,0 alpha 5 VERIFIED moves 4+2 PATH1 xyxYYxYYxYY xxxxxyXXXYxYYxYYxYY xxxxYxyXXXYxYYxYY xxxxYYxyXXXYxYY xxxxYYYxyXXXY PATH2 xxxxyXXXYY xxxxYYYXXXy xyxYYYxYYY AT2 XyyyXyyyXY
+CAND c 18 d 9 Kc 43 Kd 29 Wd xxxxyXXXYYY u xxxxyxYYYXXXXy t1 xyxYYYxYYY F1 1,0,-3,-1 Wc xxxxyxYYYXXXXy t2 xyxYYxYYxYY F2 2,1,-1,0 muA 1,0,0,1 h 0,1,1,-1 alpha VERIFIED moves 4+3 PATH1 xyxYYYxYYY xxxxyXXYYYxYYYxYY xxxxyXXYYYxxxxYXXXYY xxxxyxYYXXXYY xxxxyxYYYXXXXy PATH2 xxxxyXXXYYY xxxxyxyxYYYXXXXYY xxxxyxyxYYxYYYXXXXY xyxYYxYYxYY AT2 xyxYYxYYxYY
+# orbit elements 694 (classes truncated at --maxorbit: 0); unimodular (u, W_d) pairs 4468; pass C1' 125; pass C1'+C2' 47; chains with h in D 35 (class pairs 23); CANDIDATES (h outside D) 34; time 0.7s
+# decision (frozen search, |s| <= 22, budget 50000 per side): half1 connected 18, half2 connected 22, VERIFIED chains 12, undecided 22
+# VERIFIED chains with h = 0,1,1,-1 : 6
+# VERIFIED chains with h = 1,1,1,0 : 6
+OK   Wd xxxxyXXXYYY u XXXYxxxYXyyy h 0,1,1,-1 path lengths 4+3
+OK   Wd xxxxyxYYYXXXXy u xxxxyXXXYYY h 1,1,1,0 path lengths 3+4
+OK   Wd xxxyXXXyxYYY u XXXXYxxxyyy h 1,1,1,0 path lengths 3+4
+OK   Wd xxxxyXXXYY u XXXXYxxxyyy h 1,1,1,0 path lengths 3+2
+OK   Wd xxxxyXXXYY u YYYYxyXXXyxxx h 1,1,1,0 path lengths 5+2
+OK   Wd xxxxyxYYYXXXY u xxxxyXXXYY h 0,1,1,-1 path lengths 2+4
+OK   Wd xxxxyXXXYxyyy u XXXXyxxxYY h 0,1,1,-1 path lengths 2+4
+OK   Wd xxxxyXYYYXyyy u yyyyXYYYxx h 0,1,1,-1 path lengths 2+5
+OK   Wd xxxxyXXXYYY u XXXXYxxxyy h 0,1,1,-1 path lengths 2+3
+OK   Wd xxxxyXXXYY u xxxxyxYYYXXXY h 1,1,1,0 path lengths 4+2
+OK   Wd xxxxyXXXYY u XXXXyxxxYXyyy h 1,1,1,0 path lengths 4+2
+OK   Wd xxxxyXXXYYY u xxxxyxYYYXXXXy h 0,1,1,-1 path lengths 4+3
+verified chains: 12 re-checked, 0 failed
+## G_5 = E209: famenum --fam 4,3,yXyXyXyXyxYxYxYxYx,0,1,-1,-1 --cap 27 ; famenum --fam 9,2,XXXXXYXXXXXYXXXXXYXXXXYXXXXYXXXXYXXXXY,-1,4,0,1 --cap 27
+## ./fl2 --ref '-1,-1,0,1;-1,0,0,-1;1,0,0,1;1,1,0,-1' --wl 16 --ulen 17 --nmax 6 --primes 5,7,11,13,17,19 --show 0 --decide 24 --budget 50000 g5_f0_c27.seeds g5_f1_c27.seeds
+# round31_bridge2_fl2 wl<=16 ulen<=17 nmax=6 |ref|=4 files: g5_f0_c27.seeds g5_f1_c27.seeds
+# seeds 350, torus partners (junctions) skipped 14, partners with WL > 16 skipped 166; classes 32 (with nontrivial stabiliser 4), torus partners (closed) 33
+# classes by WL: 12:1 13:1 14:4 15:16 16:10
+# non-abelian homomorphism classes: S_n transitive (n = 3..6) and irreducible SL(2,p) (p in { 5 7 11 13 17 19 }): 15473
+# homomorphisms killing the class representative: total 2487 (average 77.7 per class)
+# classes by number of non-abelian homomorphisms killing W (50 = 50 or more): 0:1 8:2 13:1 16:2 50:26
+CAND c 5 d 22 Kc 50 Kd 107 Wd xxxxxyxYYYXXXXXy u xxxxxyXXXXYYY t1 xyxYYxYYxYY F1 2,1,-3,-1 Wc xxxxxyXXXXYYY t2 xyxYYYxYYY F2 1,0,-4,-1 muA 1,0,0,1 h 2,1,-1,-1 alpha VERIFIED moves 3+4 PATH1 xyxYYxYYxYY xxxxxyxyxYYxYYYXXXXXY xxxxxyxyxYYYXXXXXYY xxxxxyXXXXYYY PATH2 xxxxxyxYYYXXXXXy xxxxxyxYYXXXXYY xxxxxyXXXYYYxxxxxYXXXXYY xxxxxyXXXYYYxYYYxYY xyxYYYxYYY AT2 xyxYYYxYYY
+CAND c 5 d 16 Kc 50 Kd 51 Wd xxxxxyXXXXYY u XXXXXYxxxxyyy t1 xyxYYxYYxYY F1 2,1,-3,-1 Wc xxxxxyXXXXYYY t2 xyxYYYxYYY F2 1,0,-4,-1 muA -1,0,0,-1 h 2,1,-1,-1 alpha 5 6 VERIFIED moves 3+2 PATH1 xyxYYxYYxYY xxxxxYXXXXyxYYxYY xxxxxYYXXXXyxYY xxxxxYYYXXXXy PATH2 xxxxxyXXXXYY xxxxxyxYYYXXXXY xyxYYYxYYY AT2 XYXyyyXyyy
+CAND c 5 d 17 Kc 50 Kd 73 Wd xxxxyXXXXyxYYY u XXXXXYxxxxyyy t1 xyxYYxYYxYY F1 2,1,-3,-1 Wc xxxxxyXXXXYYY t2 xyxYYYxYYY F2 1,0,-4,-1 muA -1,0,0,-1 h 2,1,-1,-1 alpha 5 6 VERIFIED moves 3+4 PATH1 xyxYYxYYxYY xxxxyXXXXyyyXYXyyXY xxxxxYYXXXXyxYY xxxxxYYYXXXXy PATH2 xxxxyXXXXyxYYY xxxxyyyyXXXXYYY xxxxxyXXXXYY xxxxxYYYxyXXXXY xyxYYYxYYY AT2 XYXyyyXyyy
+CAND c 6 d 16 Kc 77 Kd 51 Wd xxxxxyXXXXYY u XXXXYxxxxYXyyyy t1 xyxYYxYYxYY F1 2,1,-3,-1 Wc xxxxyXXXXyxYYYY t2 xyxYYYxYYY F2 1,0,-4,-1 muA -1,0,0,-1 h 2,1,-1,-1 alpha 5 6 VERIFIED moves 5+2 PATH1 xyxYYxYYxYY xxxxyXXXXYYYXyyXyyXyy xxxxyyXXXXYYYXyyXyy xxxxyyyXXXXYYYXyy xxxxyyyyXXXXYYY xxxxYXyyyyXXXXY PATH2 xxxxxyXXXXYY xxxxxYYYxyXXXXY xyxYYYxYYY AT2 XYXyyyXyyy
+CAND c 10 d 16 Kc 13 Kd 51 Wd xxxxxyXXXXYY u xxxxxyxYYYXXXXY t1 xyxYYxYYxYY F1 2,1,-3,-1 Wc xxxxxyxYYYXXXXY t2 xyxYYYxYYY F2 1,0,-4,-1 muA 1,0,0,1 h 2,1,-1,-1 alpha VERIFIED moves 4+2 PATH1 xyxYYxYYxYY xxxxxYXXXXyxYYxYY xxxxxYYXXXXyxYY xxxxxyXXXYYxxxxxYYXXXXY xxxxxyxYYYXXXXY PATH2 xxxxxyXXXXYY xxxxxyxYYYYXXXXXy xyxYYYxYYY AT2 xyxYYYxYYY
+CAND c 11 d 16 Kc 187 Kd 51 Wd xxxxxyXXXXYY u XXXXXyxxxxYXyyy t1 xyxYYxYYxYY F1 2,1,-3,-1 Wc xxxxxyXXXXYxyyy t2 xyyyxyyyxY F2 1,0,-4,1 muA -1,0,0,1 h 2,1,-1,-1 alpha 5 VERIFIED moves 4+2 PATH1 xyxYYxYYxYY xxxxxxyXXXXYxYYxYYxYY xxxxxYxyXXXXYxYYxYY xxxxxYYxyXXXXYxYY xxxxxYYYxyXXXXY PATH2 xxxxxyXXXXYY xxxxxYYYXXXXy xyxYYYxYYY AT2 XyyyXyyyXY
+CAND c 16 d 10 Kc 51 Kd 13 Wd xxxxxyxYYYXXXXY u xxxxxyXXXXYY t1 xyxYYYxYYY F1 1,0,-4,-1 Wc xxxxxyXXXXYY t2 xyxYYxYYxYY F2 2,1,-3,-1 muA 1,0,0,1 h 1,1,-1,-2 alpha VERIFIED moves 2+4 PATH1 xyxYYYxYYY xxxxxYYYXXXXy xxxxxyXXXXYY PATH2 xxxxxyxYYYXXXXY xxxxxyXXXYYxxxxxYYXXXXY xxxxxYYXXXXyxYY xxxxxYXXXXyxYYxYY xyxYYxYYxYY AT2 xyxYYxYYxYY
+CAND c 16 d 11 Kc 51 Kd 187 Wd xxxxxyXXXXYxyyy u XXXXXyxxxxYY t1 xyyyxyyyxY F1 1,0,-4,1 Wc xxxxxyXXXXYY t2 xyxYYxYYxYY F2 2,1,-3,-1 muA -1,0,0,1 h 1,1,-1,-2 alpha 5 VERIFIED moves 2+4 PATH1 xyyyxyyyxY xxxxyXXXXYYYYXy xxxxxyyXXXXY PATH2 xxxxxyXXXXYxyyy xxxxxYXXXXyyy xxxxxyyxYXXXXyy xxxxxyyxyyxYXXXXy xyyxyyxyyxY AT2 XyXYYXYYXYY
+CAND c 16 d 5 Kc 51 Kd 50 Wd xxxxxyXXXXYYY u XXXXXYxxxxyy t1 xyxYYYxYYY F1 1,0,-4,-1 Wc xxxxxyXXXXYY t2 xyxYYxYYxYY F2 2,1,-3,-1 muA -1,0,0,-1 h 1,1,-1,-2 alpha 5 6 VERIFIED moves 2+3 PATH1 xyxYYYxYYY xxxxxYXXXXyxYYY xxxxxYYXXXXy PATH2 xxxxxyXXXXYYY xxxxxYYxyXXXXYY xxxxxYYxYYxyXXXXY xyxYYxYYxYY AT2 XYXyyXyyXyy
+CAND c 16 d 6 Kc 51 Kd 77 Wd xxxxyXXXXyxYYYY u XXXXXYxxxxyy t1 xyxYYYxYYY F1 1,0,-4,-1 Wc xxxxxyXXXXYY t2 xyxYYxYYxYY F2 2,1,-3,-1 muA -1,0,0,-1 h 1,1,-1,-2 alpha 5 6 VERIFIED moves 2+5 PATH1 xyxYYYxYYY xxxxxYXXXXyxYYY xxxxxYYXXXXy PATH2 xxxxyXXXXyxYYYY xxxxyyyXXXXYYYY xxxxxyXXXXYYY xxxxxYYxyXXXXYY xxxxxYYxYYxyXXXXY xyxYYxYYxYY AT2 XYXyyXyyXyy
+CAND c 17 d 5 Kc 73 Kd 50 Wd xxxxxyXXXXYYY u XXXXYxxxxYXyyy t1 xyxYYYxYYY F1 1,0,-4,-1 Wc xxxxyXXXXyxYYY t2 xyxYYxYYxYY F2 2,1,-3,-1 muA -1,0,0,-1 h 1,1,-1,-2 alpha 5 6 VERIFIED moves 4+3 PATH1 xyxYYYxYYY xxxxyXXXXYYYYXyyyXyyy xxxxyyXXXXYYYYXyyy xxxxyyyXXXXYYYY xxxxYXyyyXXXXY PATH2 xxxxxyXXXXYYY xxxxYXYXyyyXXXXyy xxxxYXyyXYXyyyXXXXy xyxYYxYYxYY AT2 XYXyyXyyXyy
+CAND c 22 d 5 Kc 107 Kd 50 Wd xxxxxyXXXXYYY u xxxxxyxYYYXXXXXy t1 xyxYYYxYYY F1 1,0,-4,-1 Wc xxxxxyxYYYXXXXXy t2 xyxYYxYYxYY F2 2,1,-3,-1 muA 1,0,0,1 h 1,1,-1,-2 alpha VERIFIED moves 4+3 PATH1 xyxYYYxYYY xxxxxyXXXYYYxYYYxYY xxxxxyXXXYYYxxxxxYXXXXYY xxxxxyxYYXXXXYY xxxxxyxYYYXXXXXy PATH2 xxxxxyXXXXYYY xxxxxyxyxYYYXXXXXYY xxxxxyxyxYYxYYYXXXXXY xyxYYxYYxYY AT2 xyxYYxYYxYY
+# orbit elements 604 (classes truncated at --maxorbit: 0); unimodular (u, W_d) pairs 4965; pass C1' 747; pass C1'+C2' 254; chains with h in D 84 (class pairs 33); CANDIDATES (h outside D) 276; time 7.0s
+# decision (frozen search, |s| <= 24, budget 50000 per side): half1 connected 25, half2 connected 38, VERIFIED chains 12, undecided 264
+# VERIFIED chains with h = 1,1,-1,-2 : 6
+# VERIFIED chains with h = 2,1,-1,-1 : 6
+OK   Wd xxxxxyxYYYXXXXXy u xxxxxyXXXXYYY h 2,1,-1,-1 path lengths 3+4
+OK   Wd xxxxxyXXXXYY u XXXXXYxxxxyyy h 2,1,-1,-1 path lengths 3+2
+OK   Wd xxxxyXXXXyxYYY u XXXXXYxxxxyyy h 2,1,-1,-1 path lengths 3+4
+OK   Wd xxxxxyXXXXYY u XXXXYxxxxYXyyyy h 2,1,-1,-1 path lengths 5+2
+OK   Wd xxxxxyXXXXYY u xxxxxyxYYYXXXXY h 2,1,-1,-1 path lengths 4+2
+OK   Wd xxxxxyXXXXYY u XXXXXyxxxxYXyyy h 2,1,-1,-1 path lengths 4+2
+OK   Wd xxxxxyxYYYXXXXY u xxxxxyXXXXYY h 1,1,-1,-2 path lengths 2+4
+OK   Wd xxxxxyXXXXYxyyy u XXXXXyxxxxYY h 1,1,-1,-2 path lengths 2+4
+OK   Wd xxxxxyXXXXYYY u XXXXXYxxxxyy h 1,1,-1,-2 path lengths 2+3
+OK   Wd xxxxyXXXXyxYYYY u XXXXXYxxxxyy h 1,1,-1,-2 path lengths 2+5
+OK   Wd xxxxxyXXXXYYY u XXXXYxxxxYXyyy h 1,1,-1,-2 path lengths 4+3
+OK   Wd xxxxxyXXXXYYY u xxxxxyxYYYXXXXXy h 1,1,-1,-2 path lengths 4+3
+verified chains: 12 re-checked, 0 failed

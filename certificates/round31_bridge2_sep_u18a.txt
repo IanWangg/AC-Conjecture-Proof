@@ -1,0 +1,536 @@
+# Round 31 bridge2: separating representations for U18a family-length-2 candidates (proved per line; re-check: python3 experiments/round31_bridge2_check.py sep FILE)
+# Line format: SEP W u t n X Y : X, Y are images of x, y in S_n (0-based images of points 0..n-1, letters act left to right),
+# W(X,Y) = 1 and u(X,Y), t(X,Y) have different cycle types, so u is not conjugate to t^{+-1} in <x,y | W> (Lemma D(a): the frozen half fails).
+# Part 1: the 4 candidates of the run wl<=16, ulen<=16 (all refuted).
+SEP xxxyxYXXXyxYY xxxyxYXXXyxYXY xxxxxxYXXXY 13 1 3 0 5 10 4 2 9 12 11 8 6 7 0 4 7 9 11 1 8 10 2 3 6 5 12
+SEP xxxyxYXXXyxYY xxxyxYXXXyxYxY xxxxxxYXXXY 13 1 3 0 5 10 4 2 9 12 11 8 6 7 0 4 7 9 11 1 8 10 2 3 6 5 12
+SEP xxxyxYXXXyxYY yyyxyXYYYxyXYX xxxxxxYXXXY 13 1 3 0 8 7 2 9 12 6 4 11 5 10 0 4 6 9 1 7 12 2 10 8 3 11 5
+SEP xxxyxxxYxyXXXYY yyyxyXYYYxyXYYX xxxxxxxxYXY 12 0 3 4 8 1 9 2 10 7 11 5 6 1 5 0 4 3 8 9 2 10 7 11 6
+# Part 2: first halves (W_d frozen: u vs t1) of the candidates of the run wl<=18, ulen<=24; GAP low-index search index <= 11,
+# stopped after 551 of 1348 first halves (31 of 86 frozen relators): 526 separated (listed), 25 not separated at index <= 11 (listed in results/round31_bridge2_u18a.txt).
+SEP xxxxxxxxyyXYYY xYYYYXYXyyxyyXYXYXyxyxy xxxxxxxxxxxxYxxxY 11 1 3 0 6 10 8 2 9 7 4 5 0 4 7 9 10 1 5 6 2 8 3
+SEP xxxxxxxxyyXYYY yyyyxyxYYXYYxyxyxYXYXYX xxxxxxxxxxxxYxxxY 11 1 3 0 6 10 8 2 9 7 4 5 0 4 7 9 10 1 5 6 2 8 3
+SEP xxxxxxyXXXYYYXyyXy XXXXXYXYYXYXYxxxyxyxyxy xxxxxxyXXXy 11 1 4 0 8 7 10 2 9 5 3 6 1 5 6 0 8 4 10 2 9 7 3
+SEP xxxxxxyXXXYYYXyyXy XXXXXYXYYXYXYxxxyxyxyxy xyyyxYY 11 1 4 0 8 7 10 2 9 5 3 6 1 5 6 0 8 4 10 2 9 7 3
+SEP xxxxxxyXXXYYYXyyXy XYXYXXyxyxyxYXXYXYXYYYY xxxxxxyXXXy 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy XYXYXXyxyxyxYXXYXYXYYYY xyyyxYY 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy XYXYXYXYXYXYxyXYXYXYxyy xxxxxxyXXXy 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy XYXYXYXYXYXYxyXYXYXYxyy xyyyxYY 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy XYXYXYYXYXYXyyxyxYXYxyy xxxxxxyXXXy 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy XYXYXYYXYXYXyyxyxYXYxyy xyyyxYY 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy XYXYYXYYXYxYXXXyXYY xxxxxxyXXXy 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy XYXYYXYYXYxYXXXyXYY xyyyxYY 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy XyXyXyXyXyXXYxYYYYYYYxY xxxxxxyXXXy 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy XyXyXyXyXyXXYxYYYYYYYxY xyyyxYY 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy YXYXYXYXYXYxyXYXYXYxyXX xxxxxxyXXXy 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy YXYXYXYXYXYxyXYXYXYxyXX xyyyxYY 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy YXYXYXYxxyxyyxyxxxxyXXX xxxxxxyXXXy 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy YXYXYXYxxyxyyxyxxxxyXXX xyyyxYY 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy YYYxyyyxyxyxxyXyxyx xxxxxxyXXXy 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy YYYxyyyxyxyxxyXyxyx xyyyxYY 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy xYxYxYxYXYxxyXyXXyXXXXY xxxxxxyXXXy 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy xYxYxYxYXYxxyXyXXyXXXXY xyyyxYY 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy xYxYxYxYxYxxyXyyyyyyyXy xxxxxxyXXXy 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy xYxYxYxYxYxxyXyyyyyyyXy xyyyxYY 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy xYxYxYxxyXyXXyXyxxyXXXY xxxxxxyXXXy 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy xYxYxYxxyXyXXyXyxxyXXXY xyyyxYY 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy xYxYxyXXYXYXXYXYXXY xxxxxxyXXXy 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy xYxYxyXXYXYXXYXYXXY xyyyxYY 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy xyxyxYXYXyyxYXYXYXyxYXY xxxxxxyXXXy 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy xyxyxYXYXyyxYXYXYXyxYXY xyyyxYY 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy xyxyxxYXYXYXyxxyxyxyyyy xxxxxxyXXXy 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy xyxyxxYXYXYXyxxyxyxyyyy xyyyxYY 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy xyxyxyxyXXYXYYXYXXXXYxx xxxxxxyXXXy 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy xyxyxyxyXXYXYYXYXXXXYxx xyyyxYY 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy xyxyxyxyxyxyXYxyxyxyXYY xxxxxxyXXXy 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy xyxyxyxyxyxyXYxyxyxyXYY xyyyxYY 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy xyxyxyxyxyxyXYxyxyxyXYx xxxxxxyXXXy 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy xyxyxyxyxyxyXYxyxyxyXYx xyyyxYY 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy xyxyyxyyxyXyxxxYxyy xxxxxxyXXXy 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy xyxyyxyyxyXyxxxYxyy xyyyxYY 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy yXyXyXyXXYxYxxYxYXXYxxx xxxxxxyXXXy 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy yXyXyXyXXYxYxxYxYXXYxxx xyyyxYY 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy yyyXYYYXYXYXXYxYXYX xxxxxxyXXXy 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYYXyyXy yyyXYYYXYXYXXYxYXYX xyyyxYY 11 0 3 6 8 1 5 10 2 7 4 9 1 5 0 9 6 2 8 3 4 10 7
+SEP xxxxxxyXXXYYxxxyXY XXXXXXYXyXYxyXXXyXXyXXy xxxxxxxxxxYxY 9 0 3 1 6 2 7 5 8 4 1 3 0 7 8 2 5 6 4
+SEP xxxxxxyXXXYYxxxyXY XXXXXXYxYXXXyxyxxxy xxxxxxxxxxYxY 9 0 3 1 6 2 7 5 8 4 1 3 0 7 8 2 5 6 4
+SEP xxxxxxyXXXYYxxxyXY XXXXXXYxyXXXYxyxxxy xxxxxxxxxxYxY 9 0 3 1 6 2 7 5 8 4 1 3 0 7 8 2 5 6 4
+SEP xxxxxxyXXXYYxxxyXY XXXXXyxxxYxYXXXyxyX xxxxxxxxxxYxY 10 0 2 4 1 6 3 8 5 7 9 1 3 0 2 5 4 7 9 6 8
+SEP xxxxxxyXXXYYxxxyXY XXXXXyxxxYxYxxyXyxY xxxxxxxxxxYxY 9 0 3 1 6 2 7 5 8 4 1 3 0 7 8 2 5 6 4
+SEP xxxxxxyXXXYYxxxyXY XXXXXyxxxxxyxyxxYXYXY xxxxxxxxxxYxY 9 0 3 1 6 2 7 5 8 4 1 3 0 7 8 2 5 6 4
+SEP xxxxxxyXXXYYxxxyXY XXYxxyXyXYxyyxYxY xxxxxxxxxxYxY 9 0 3 1 6 2 7 5 8 4 1 3 0 7 8 2 5 6 4
+SEP xxxxxxyXXXYYxxxyXY XYXYXYXYYxyxyyxyxYYxyyy xxxxxxxxxxYxY 11 1 3 0 6 2 8 5 4 10 7 9 2 0 5 4 1 9 3 10 7 8 6
+SEP xxxxxxyXXXYYxxxyXY XyxxYXXYXyxYXYxyxxy xxxxxxxxxxYxY 9 0 3 1 6 2 7 5 8 4 1 3 0 7 8 2 5 6 4
+SEP xxxxxxyXXXYYxxxyXY YYYYYYxyXYYYxyXyyyyyyyX xxxxxxxxxxYxY 9 0 3 1 6 2 7 5 8 4 1 3 0 7 8 2 5 6 4
+SEP xxxxxxyXXXYYxxxyXY xYXXyxxyxYXyxyXYXXY xxxxxxxxxxYxY 9 0 3 1 6 2 7 5 8 4 1 3 0 7 8 2 5 6 4
+SEP xxxxxxyXXXYYxxxyXY xYYYYYYXyxYYYXyxyyyyyyy xxxxxxxxxxYxY 9 0 3 1 6 2 7 5 8 4 1 3 0 7 8 2 5 6 4
+SEP xxxxxxyXXXYYxxxyXY xxxxxYXXXyXyXXYxYXy xxxxxxxxxxYxY 9 0 3 1 6 2 7 5 8 4 1 3 0 7 8 2 5 6 4
+SEP xxxxxxyXXXYYxxxyXY xxxxxYXXXyXyxxxYXYx xxxxxxxxxxYxY 9 0 3 1 6 2 7 5 8 4 1 3 0 7 8 2 5 6 4
+SEP xxxxxxyXXXYYxxxyXY xxxxxxyXYxxxyXYXXXY xxxxxxxxxxYxY 9 0 3 1 6 2 7 5 8 4 1 3 0 7 8 2 5 6 4
+SEP xxxxxxyXXXYYxxxyXY xxxxxxyXyxxxYXYXXXY xxxxxxxxxxYxY 9 0 3 1 6 2 7 5 8 4 1 3 0 7 8 2 5 6 4
+SEP xxxxxxyXXXYYxxxyXY xxxxxxyxYxyXYxxxYxxYxxY xxxxxxxxxxYxY 9 0 3 1 6 2 7 5 8 4 1 3 0 7 8 2 5 6 4
+SEP xxxxxxyXXXYYxxxyXY xxyXXYxYxyXYYXyXy xxxxxxxxxxYxY 9 0 3 1 6 2 7 5 8 4 1 3 0 7 8 2 5 6 4
+SEP xxxxxxyXXXYYxxxyXY xyxyxyxyyXYXYYXYXyyXYYY xxxxxxxxxxYxY 9 0 3 1 6 2 7 5 8 4 1 3 0 7 8 2 5 6 4
+SEP xxxxxxyXXXYYxxxyXY xyyyyyyXYxyyyXYxYYYYYYY xxxxxxxxxxYxY 9 0 3 1 6 2 7 5 8 4 1 3 0 7 8 2 5 6 4
+SEP xxxxxxyXXXYYxxxyXY yyyyyyxYXyyyxYXYYYYYYYX xxxxxxxxxxYxY 9 0 3 1 6 2 7 5 8 4 1 3 0 7 8 2 5 6 4
+SEP xxxxxxyXXYXyyXYYXy XYXYXYXYXXyyxyxyxYxyxYY xxxxxxyXXXy 9 0 3 5 1 7 4 2 8 6 1 4 0 7 3 8 6 2 5
+SEP xxxxxxyXXYXyyXYYXy XYXYXYXYXXyyxyxyxYxyxYY xyyyxYY 9 0 3 5 1 7 4 2 8 6 1 4 0 7 3 8 6 2 5
+SEP xxxxxxyXXYXyyXYYXy xxxxxYXXXXXYXYXXyxyxy xxxxxxyXXXy 9 0 1 4 2 3 7 8 6 5 1 3 0 6 4 2 7 8 5
+SEP xxxxxxyXXYXyyXYYXy xxxxxYXXXXXYXYXXyxyxy xyyyxYY 9 0 1 4 2 3 7 8 6 5 1 3 0 6 4 2 7 8 5
+SEP xxxxxxyXXYXyyXYYXy xyxyxxyxyxyyXYXYxYXyy xxxxxxyXXXy 9 0 1 4 2 3 7 8 6 5 1 3 0 6 4 2 7 8 5
+SEP xxxxxxyXXYXyyXYYXy xyxyxxyxyxyyXYXYxYXyy xyyyxYY 9 0 1 4 2 3 7 8 6 5 1 3 0 6 4 2 7 8 5
+SEP xxxxxxyXXYXyyXYYXy xyxyxyyxyxyyXYXYXYxyxxx xxxxxxyXXXy 9 0 1 4 2 3 7 8 6 5 1 3 0 6 4 2 7 8 5
+SEP xxxxxxyXXYXyyXYYXy xyxyxyyxyxyyXYXYXYxyxxx xyyyxYY 9 0 1 4 2 3 7 8 6 5 1 3 0 6 4 2 7 8 5
+SEP xxxxxxyXXYxyyyxYXy XXXXXXyXyXXXYxxxYxxxxxY xxxxxxyXXXy 9 0 2 4 1 7 8 3 6 5 1 4 0 6 3 2 5 7 8
+SEP xxxxxxyXXYxyyyxYXy XXXXXXyXyXXXYxxxYxxxxxY xyyyxYY 9 0 2 4 1 7 8 3 6 5 1 4 0 6 3 2 5 7 8
+SEP xxxxxxyXXYxyyyxYXy YYYYYYXyyyxYXyXyX xxxxxxyXXXy 9 0 2 4 1 7 8 3 6 5 1 4 0 6 3 2 5 7 8
+SEP xxxxxxyXXYxyyyxYXy YYYYYYXyyyxYXyXyX xyyyxYY 9 0 2 4 1 7 8 3 6 5 1 4 0 6 3 2 5 7 8
+SEP xxxxxxyXXYxyyyxYXy YYYYYYxYXyXyXyyyX xxxxxxyXXXy 9 0 2 4 1 7 8 3 6 5 1 4 0 6 3 2 5 7 8
+SEP xxxxxxyXXYxyyyxYXy YYYYYYxYXyXyXyyyX xyyyxYY 9 0 2 4 1 7 8 3 6 5 1 4 0 6 3 2 5 7 8
+SEP xxxxxxyXXYxyyyxYXy YYYYxYXyXyXYxYYXyyyyX xxxxxxyXXXy 9 0 2 4 1 7 8 3 6 5 1 4 0 6 3 2 5 7 8
+SEP xxxxxxyXXYxyyyxYXy YYYYxYXyXyXYxYYXyyyyX xyyyxYY 9 0 2 4 1 7 8 3 6 5 1 4 0 6 3 2 5 7 8
+SEP xxxxxxyXXYxyyyxYXy xyyyyyyXyxYxYxYYY xxxxxxyXXXy 9 0 2 4 1 7 8 3 6 5 1 4 0 6 3 2 5 7 8
+SEP xxxxxxyXXYxyyyxYXy xyyyyyyXyxYxYxYYY xyyyxYY 9 0 2 4 1 7 8 3 6 5 1 4 0 6 3 2 5 7 8
+SEP xxxxxxyXXYxyyyxYXy yyyyXYXYYYxyyxYXYYXYX xxxxxxyXXXy 10 1 3 0 8 6 2 7 5 9 4 0 4 6 9 1 7 8 2 3 5
+SEP xxxxxxyXXYxyyyxYXy yyyyXYXYYYxyyxYXYYXYX xyyyxYY 10 1 3 0 8 6 2 7 5 9 4 0 4 6 9 1 7 8 2 3 5
+SEP xxxxxxyXXyxxxYYXXY XXXXXXYXyXYxyXXXyXXyXXy xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY XXXXXXYxYXXXyxyxxxy xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY XXXXXXYxxxYXXXyXyxy xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY XXXXXXYxxxyXyXXXYxy xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY XXXXXXYxyXXXYxyxxxy xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY XXXXXXYxyXXXYxyxy xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY XXXXXYxxxyXXyxxYxxYxy xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY XXXXXYxxxyxxyxxYXXYxy xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY XXXXXyxxxYXXXYxxyxxxyxY xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY XXXXXyxxxYxYxxyXyxY xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY XXXXXyxxxYxxxYxxyXXXyxY xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY XXXXXyxxyXXyxxYxxYxxY xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY XXXXYXyXXXyXXXyXYXXyy xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY XXXXYXyXXXyXXXyXyXX xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY XXXYXXXXYXXYxxxyyxyxy xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY XXXYXXXyyxxYXYxyy xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY XXXYXXYxxxyXYXXXyxyxy xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY XXXYXXyxyyXYxxYXy xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY XXXyXXYXYXyyxxxxyXY xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY XXXyXYxxxyXYxxxxxxxxY xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY XXXyxxYxYXyxYxxYxyXyX xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY XYXYXYXYYxyxyyxyxYYxyyy xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY XYXYXYxyxyyXYxyxyxyXYxY xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY YYYYYYxyXYYYxyXyyyyyyyX xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY YYYYYxyyyXYXYXyxyxyyx xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY YYYYxYxyyXyyxYxYxyXyXyX xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY YYYYxyyxxxYxyXyxx xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY xYXYXYXXYxyxyxyXYxyxy xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY xYYYXYYYxYXyyyxyyyy xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY xYYYYYYXyxYYYXyxyyyyyyy xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY xYxYxxYXyXyXyxYXyXyXY xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY xYxYxyXyxxYxxyXyxxYXY xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY xxxYXXyXyxYXyXXyXYxYx xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY xxxYxxyxyxYYXXXXYxy xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY xxxYxyXXXYxyXXXXXXXXy xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY xxxxxYXXXXXYXYXXyxyxy xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY xxxxxYXXXyXXXyXXYxxxYXy xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY xxxxxYXXXyXyXXYxYXy xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY xxxxxYXXXyxxxyXXYXXXYXy xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY xxxxxxyXXXYxYxxxyXY xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY xxxxxxyXXXyxxxYxYXY xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY xxxxxxyXYxxxyXYXXXY xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY xxxxxxyXYxxxyXYXY xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY xxxxxxyXyxxxYXYXXXY xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY xxxxxxyxYxxxYxxxYxY xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY xxxxxxyxYxyXYxxxYxxYxxY xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY xxxxxyXXXYXXYXXyxxyXY xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY xxxxxyXXXYxxYXXyXXyXY xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY xxxxyxYxxxYxxxYxyxxYY xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY xxxyxxYXYYxyXXyxY xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY xxxyxxxxyxxyXXXYYXYXY xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY xxxyxxyXXXYxyxxxYXYXY xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY xyxyxyxyyXYXYYXYXyyXYYY xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY xyyyyXyXYYxYYXyXyXYxYxY xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY xyyyyyyXYxyyyXYxYYYYYYY xxxxxxxxxxYxY 10 1 3 0 5 9 4 7 2 6 8 3 5 4 8 0 2 1 6 9 7
+SEP xxxxxxyXXyxxxYYXXY yXyXyXYxYXXyXXYxYXXyx xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY yyyyXYYXXXyXYxYXX xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY yyyyyXYYYxyxyxYXYXYYX xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXXyxxxYYXXY yyyyyyxYXyyyxYXYYYYYYYX xxxxxxxxxxYxY 11 0 1 4 7 8 2 3 9 10 6 5 1 3 0 6 5 10 2 9 7 4 8
+SEP xxxxxxyXYxxxyXYY XXXXXXYxxxYXXXyXyxy xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY XXXXXXYxxxxxYXXXyXXXyXy xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY XXXXXXYxxxyXXXyXXXYxy xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY XXXXXXYxyXXXYxyXy xxxxxxxxxxxxYxxxY 11 1 3 0 7 2 8 9 10 6 4 5 1 0 5 8 6 4 2 10 7 3 9
+SEP xxxxxxyXYxxxyXYY XXXXXXYxyXXXYxyxy xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY XXXXXyxxxyXyxxYxYxY xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY XXXYXXXyXXyxxYxYxyXXy xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY XXXYXXYYxxxyXXyXyXy xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY XXXYYxxxyXYXXXyXyXy xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY XXXyXXYxYXyXXyxxyXY xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY XXXyXYxxxyXYxxxxxxxxxxY xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY XYXYXYXYYYxyxyyxyxYxyyy xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY XYXYXYXYYxyxyyxyxYYxyyy xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY XYXYXYYXyxyxyxYXyxy xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY XyyyxxyXYXXYXXYXYXy xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY YYYYXYxyyyXYYXyxyyxyyXY xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY YYYYYXYYXYXyyyxyxyyyxyx xxxxxxxxxxxxYxxxY 11 1 3 0 7 2 8 9 10 6 4 5 1 0 5 8 6 4 2 10 7 3 9
+SEP xxxxxxyXYxxxyXYY YYYYYYxyXYYYxyXyyyyyyyX xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY YYYYYxyyyXYXYXyxyxyyx xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY YYYYxYxYxyyXyyxYxyXyXyX xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY YYYYxYxyyXyyxYxYxyXyXyX xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY YYYYxyyxxxYxyXyxx xxxxxxxxxxxxYxxxY 11 1 3 0 7 2 8 9 10 6 4 5 1 0 5 8 6 4 2 10 7 3 9
+SEP xxxxxxyXYxxxyXYY YYYxYYYXYxyyyXyyyyX xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY xYYYXXYxyxxyxxyxyxY xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY xYYYYYYXyxYYYXyxyyyyyyy xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY xxxYxxyXyxYxxYXXYxy xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY xxxxxxyXXXXXyxxxYxxxYxY xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY xxxxxxyXXXYxxxYxxxyXY xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY xxxxxxyXXXyxxxYxYXY xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY xxxxxxyXYxxxyXYXY xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY xxxxxxyXYxxxyXYxY xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY xxxxxyXXyxxyXXYXXYXXY xxxxxxxxxxxxYxxxY 11 1 3 0 7 2 8 9 10 6 4 5 1 0 5 8 6 4 2 10 7 3 9
+SEP xxxxxxyXYxxxyXYY xxxyxYXXXyxYxxxxY xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY xxxyxxxYxxYXXyXyXYxxY xxxxxxxxxxxxYxxxY 11 1 3 0 7 2 8 9 10 6 4 5 1 0 5 8 6 4 2 10 7 3 9
+SEP xxxxxxyXYxxxyXYY xxxyxxyyXXXYxxYxYxY xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY xxxyyXXXYxyxxxYxYxY xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY xyxyxyxyyXYXYYXYXyyXYYY xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY xyxyxyxyyyXYXYYXYXyXYYY xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY xyxyxyyxYXYXYXyxYXY xxxxxxxxxxxxYxxxY 11 1 3 0 7 2 8 9 10 6 4 5 1 0 5 8 6 4 2 10 7 3 9
+SEP xxxxxxyXYxxxyXYY xyyyyXyXYYxYYXyXyXYxYxY xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY xyyyyXyXyXYYxYYXyXYxYxY xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY xyyyyyyXYxyyyXYxYYYYYYY xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY yyyxyXYYYxyyxYXYYXYYxyy xxxxxxxxxxxxYxxxY 11 1 3 0 7 2 8 9 10 6 4 5 1 0 5 8 6 4 2 10 7 3 9
+SEP xxxxxxyXYxxxyXYY yyyyXYYXXXyXYxYXX xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY yyyyyXYYYxyxyxYXYXYYX xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY yyyyyxyyxyxYYYXYXYYYXYX xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyXYxxxyXYY yyyyyyxYXyyyxYXYYYYYYYX xxxxxxxxxxxxYxxxY 11 1 3 0 7 5 2 4 8 9 10 6 0 3 6 8 1 2 7 10 9 4 5
+SEP xxxxxxyxYxyXYxYYY XXXXXXYYXXXyxxyxxxxy xyXyxYxYxY 9 1 3 0 6 2 4 8 5 7 0 3 1 7 6 2 4 8 5
+SEP xxxxxxyxYxyXYxYYY XXXXXXYxxxyxxyXXXYxy xyXyxYxYxY 9 1 3 0 6 2 4 8 5 7 0 3 1 7 6 2 4 8 5
+SEP xxxxxxyxYxyXYxYYY YYYYXyXyyXyyXYxYYxyyyX xyXyxYxYxY 10 1 3 0 5 2 8 4 9 7 6 0 2 1 6 5 4 8 3 9 7
+SEP xxxxxxyxYxyXYxYYY YYYYYXyyyxYXyyXyyX xyXyxYxYxY 9 1 3 0 6 2 4 8 5 7 0 3 1 7 6 2 4 8 5
+SEP xxxxxxyxYxyXYxYYY xYxYxYxYxYxxyyxYYXyXyXy xyXyxYxYxY 9 1 3 0 6 2 4 8 5 7 0 3 1 7 6 2 4 8 5
+SEP xxxxxxyxYxyXYxYYY xxxxxxyXXXYXXYxxxyXY xyXyxYxYxY 9 1 3 0 6 2 4 8 5 7 0 3 1 7 6 2 4 8 5
+SEP xxxxxxyxYxyXYxYYY xxxxxxyyxxxYXXYXXXXY xyXyxYxYxY 9 1 3 0 6 2 4 8 5 7 0 3 1 7 6 2 4 8 5
+SEP xxxxxxyxyXyyyyyyXy XYXYXYXYXYYxYYxyxyxyyyy xxxyXXy 9 0 1 4 5 8 2 3 6 7 1 3 0 7 8 6 2 4 5
+SEP xxxxxxyxyXyyyyyyXy YYYYYYxYxYYYXyyyXyyyyyX xxxyXXy 10 1 4 0 5 8 2 3 9 6 7 1 5 4 0 2 9 8 3 7 6
+SEP xxxxxxyxyXyyyyyyXy YYYYYYxyXYYYxyXyyyyyX xxxyXXy 10 1 4 0 5 8 2 3 9 6 7 1 5 4 0 2 9 8 3 7 6
+SEP xxxxxxyxyXyyyyyyXy YYYxyxyyXyyxyxyxyXYXYXY xxxyXXy 9 0 1 4 5 8 2 3 6 7 1 3 0 7 8 6 2 4 5
+SEP xxxxxxyxyXyyyyyyXy YYxyyyyxyyxyyxyxyXyxyyx xxxyXXy 10 1 3 0 5 7 6 2 9 4 8 3 5 6 2 0 1 8 4 9 7
+SEP xxxxxxyxyXyyyyyyXy xYYYXYYYxYXyyyxyyyyyy xxxyXXy 10 1 3 0 5 7 6 2 9 4 8 3 5 6 2 0 1 8 4 9 7
+SEP xxxxxxyxyXyyyyyyXy xyxyxyxyxxYYXYXYXyXYXyy xxxyXXy 10 1 3 0 5 7 6 2 9 4 8 3 5 6 2 0 1 8 4 9 7
+SEP xxxxxxyxyXyyyyyyXy xyxyxyxyxyyXyyXYXYXYYYY xxxyXXy 9 0 1 4 5 8 2 3 6 7 1 3 0 7 8 6 2 4 5
+SEP xxxxxxyxyXyyyyyyXy xyxyxyyxYXYXYXyxYXYXYXY xxxyXXy 10 1 4 0 5 8 2 3 9 6 7 1 5 4 0 2 9 8 3 7 6
+SEP xxxxxxyxyXyyyyyyXy xyyyyyyXYxyyyXYxYYYYY xxxyXXy 9 0 1 4 5 8 2 3 6 7 1 3 0 7 8 6 2 4 5
+SEP xxxxxxyxyXyyyyyyXy yyXYYYYXYYXYYXYXYxYXYYX xxxyXXy 9 0 1 4 5 8 2 3 6 7 1 3 0 7 8 6 2 4 5
+SEP xxxxxxyxyXyyyyyyXy yyyyXYXYYxYYXYXYXYxyxyx xxxyXXy 10 1 4 0 5 8 2 3 9 6 7 1 5 4 0 2 9 8 3 7 6
+SEP xxxxxxyxyXyyyyyyXy yyyyyyXyXyyyxYYYxYYYYYx xxxyXXy 10 1 4 0 5 8 2 3 9 6 7 1 5 4 0 2 9 8 3 7 6
+SEP xxxxxxyxyyXYYYYYXY XXXXXXYXYXXXyxxxyxxxxxy xyyxYYY 10 1 3 0 5 8 7 2 9 6 4 0 4 7 5 9 1 8 6 2 3
+SEP xxxxxxyxyyyxYYXXXy XXXXXXyXyXXXYxxxYxxxxxY xxxxxxyXXXy 11 1 2 0 7 5 10 8 3 4 6 9 1 4 5 0 9 10 2 8 3 6 7
+SEP xxxxxxyxyyyxYYXXXy XXXXXXyXyXXXYxxxYxxxxxY xyyyxYY 11 1 2 0 7 5 10 8 3 4 6 9 1 4 5 0 9 10 2 8 3 6 7
+SEP xxxxxxyxyyyxYYXXXy YXYXYXYxyyxyxyXYXXXYx xxxxxxyXXXy 11 1 3 0 4 7 2 9 5 6 10 8 0 4 6 2 8 1 3 5 10 9 7
+SEP xxxxxxyxyyyxYYXXXy YXYXYXYxyyxyxyXYXXXYx xyyyxYY 11 1 3 0 4 7 2 9 5 6 10 8 0 4 6 2 8 1 3 5 10 9 7
+SEP xxxxxxyxyyyxYYXXXy xxxxxxYXyxxxYXyXXXXXy xxxxxxyXXXy 11 1 3 0 4 7 2 9 5 6 10 8 0 4 6 2 8 1 3 5 10 9 7
+SEP xxxxxxyxyyyxYYXXXy xxxxxxYXyxxxYXyXXXXXy xyyyxYY 11 1 3 0 4 7 2 9 5 6 10 8 0 4 6 2 8 1 3 5 10 9 7
+SEP xxxxxxyxyyyxYYXXXy xxxxxxYxYxxxyXXXyXXXXXy xxxxxxyXXXy 11 1 2 0 7 5 10 8 3 4 6 9 1 4 5 0 9 10 2 8 3 6 7
+SEP xxxxxxyxyyyxYYXXXy xxxxxxYxYxxxyXXXyXXXXXy xyyyxYY 11 1 2 0 7 5 10 8 3 4 6 9 1 4 5 0 9 10 2 8 3 6 7
+SEP xxxxxxyxyyyxYYXXXy xyxyxyxyxyxyyxxyXYxYY xxxxxxyXXXy 11 1 3 0 4 7 2 9 5 6 10 8 0 4 6 2 8 1 3 5 10 9 7
+SEP xxxxxxyxyyyxYYXXXy xyxyxyxyxyxyyxxyXYxYY xyyyxYY 11 1 3 0 4 7 2 9 5 6 10 8 0 4 6 2 8 1 3 5 10 9 7
+SEP xxxxxyXXXXyyXXYYY XXXXXXYYXXXyxxyxxxxy xyyyxYY 9 0 2 5 1 4 7 6 3 8 1 4 0 6 7 5 2 8 3
+SEP xxxxxyXXXXyyXXYYY XXXXXXYxxxyXXXXyXXXYxy xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY XXXXXXYxyXXXYxyXXXXXXXXy xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY XXXXXXYxyXXXYxyXXy xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY XXXXXXYxyXXXYxyxxxxy xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY XXXXXXyxYXXXyxYXXXXXY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY XXXXXXyxYXXXyxYxY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY XXXXXXyxYXXXyxYxxxxxxxY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY XXXXXXyxxxYXYXXXyxY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY XXXXXXyyXXXYxxYxxxxY xyyyxYY 10 0 3 6 2 1 7 4 5 9 8 1 5 0 7 8 2 9 4 3 6
+SEP xxxxxyXXXXyyXXYYY XXXXyXXXYxxxYXyXXXyXXX xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY XXXYXXXYXYxxxyXyyy xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY XXXYXXXYxxxyXYXXXyxxyxxy xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY XXXYXXXyXYxYxYxxxyXXy xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY XXXYXXYXyxYxYxxyXXy xyyyxYY 9 0 2 5 1 4 7 6 3 8 1 4 0 6 7 5 2 8 3
+SEP xxxxxyXXXXyyXXYYY XXXYXXyXyXYYxxxxYXy xyyyxYY 10 1 3 0 6 5 9 2 4 7 8 0 4 7 8 3 1 5 6 2 9
+SEP xxxxxyXXXXyyXXYYY XXXYXyxxxYXYxyxyxxYX xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY XXXYxyxYXXYxxyxxxxxyxxxy xyyyxYY 9 0 2 5 1 4 7 6 3 8 1 4 0 6 7 5 2 8 3
+SEP xxxxxyXXXXyyXXYYY XXXyXXXXyXXyxxxYYxYxY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY XXXyXXXXyXYxyXyxxYY xyyyxYY 9 0 2 5 1 4 7 6 3 8 1 4 0 6 7 5 2 8 3
+SEP xxxxxyXXXXyyXXYYY XXXyXXXYXXYxxyxyxYXXY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY XXXyXXXYXyxxYXXXYxyXY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY XXXyXXXYXyxxxYXXXXXY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY XXXyXXXYXyxxxxyXYXYXY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY XXXyXXXyXXyXXYxYxxxyXY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY XXXyXXYxxYXyXXXyxyXY xyyyxYY 9 0 2 5 1 4 7 6 3 8 1 4 0 6 7 5 2 8 3
+SEP xxxxxyXXXXyyXXYYY XXXyXXyyxxxYXXYXYXY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY XXXyxYxyxxxyxxYYXXY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY XXXyyxxxYXyXXXYXYXY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY XXYXXXyXXyXYxxY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY XYXYXYXXyxyxxyxyXXyxxxY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY XYXyxxxYXyXXXXXyXX xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY YXYXYXXXYxyxxxyxxxyxxyxY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY YYXyyxYxYXyxxyXyX xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY YYYYYYxYXYxyXyyXyyyXyyyX xyyyxYY 9 0 2 5 1 4 7 6 3 8 1 4 0 6 7 5 2 8 3
+SEP xxxxxyXXXXyyXXYYY YYYYYxxyyyXYXyxyxx xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY YYxyyXYXYxyXXyxyx xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY YxxyxYxxxxxxYxyXXXXXXyxY xyyyxYY 10 0 3 4 6 1 9 2 8 7 5 1 5 0 8 7 4 9 2 3 6
+SEP xxxxxyXXXXyyXXYYY YxyXXXYXXXXYXyxxxxyXXYX xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY YxyyXYYXYxyXYXyxyyx xyyyxYY 9 0 2 5 1 4 7 6 3 8 1 4 0 6 7 5 2 8 3
+SEP xxxxxyXXXXyyXXYYY xYXYXYXXYxyxyxyXYxy xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xYXyxxxYxxxxYxyXXXXyxxY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xYYYYYYXyxYYYXyxyyyyyyyy xyyyxYY 9 0 2 5 1 4 7 6 3 8 1 4 0 6 7 5 2 8 3
+SEP xxxxxyXXXXyyXXYYY xYxYxYxyXyXyxYxxyXyxyXY xyyyxYY 9 0 2 5 1 4 7 6 3 8 1 4 0 6 7 5 2 8 3
+SEP xxxxxyXXXXyyXXYYY xYxxYxyXyxyXYxyxYXY xyyyxYY 10 1 3 0 6 5 9 2 4 7 8 0 4 7 8 3 1 5 6 2 9
+SEP xxxxxyXXXXyyXXYYY xxYxxxYxxYxxxYXyXXyyyxY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xxxYXyXYXXXYXXyyxxy xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xxxYYXXXyxYxxxyxyxy xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xxxYxxYYXXXyxxyxyxy xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xxxYxxYxyXYXYXXyxxy xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xxxYxxxYYxxYXyXyxy xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xxxYxxxxYxxYXXXyyXyXy xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xxxYxxxyxYXXXyxxxxxy xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xxxYxxxyxYXXyXXXXyXYxy xyyyxYY 10 1 3 0 6 5 9 2 4 7 8 0 4 7 8 3 1 5 6 2 9
+SEP xxxxxyXXXXyyXXYYY xxxYxxyXXXXyxYxxxxxYxYxy xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xxxYxxyxxyxYXYXXXXXYxy xyyyxYY 10 1 3 0 6 5 9 2 4 7 8 0 4 7 8 3 1 5 6 2 9
+SEP xxxxxyXXXXyyXXYYY xxxYxxyyxYxYXXXYxy xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xxxYxyXXXYxyxxxy xyyyxYY 9 0 2 5 1 4 7 6 3 8 1 4 0 6 7 5 2 8 3
+SEP xxxxxyXXXXyyXXYYY xxxYxyXXyyxyxYXY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xxxxxYXXyXYXYXyxyXY xyyyxYY 10 0 3 1 7 8 2 9 5 4 6 1 4 0 8 3 9 2 6 5 7
+SEP xxxxxyXXXXyyXXYYY xxxxxYxYYxYxYXXXyXyXyXy xyyyxYY 9 0 2 5 1 4 7 6 3 8 1 4 0 6 7 5 2 8 3
+SEP xxxxxyXXXXyyXXYYY xxxxxxYXXXYxxxyxyXy xyyyxYY 9 0 2 5 1 4 7 6 3 8 1 4 0 6 7 5 2 8 3
+SEP xxxxxyXXXXyyXXYYY xxxxxxYXXXyxxxxyxxxYXy xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xxxxxxYXyxxxYXyXXXXy xyyyxYY 9 0 2 5 1 4 7 6 3 8 1 4 0 6 7 5 2 8 3
+SEP xxxxxyXXXXyyXXYYY xxxxxxYXyxxxYXyxxxxxxxxy xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xxxxxxYXyxxxYXyxxy xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xxxxxxyXXXYxxxxYxxxyXY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xxxxxxyXYxxxyXYXXXXY xyyyxYY 9 0 2 5 1 4 7 6 3 8 1 4 0 6 7 5 2 8 3
+SEP xxxxxyXXXXyyXXYYY xxxxxxyXYxxxyXYxxY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xxxxxxyXYxxxyXYxxxxxxxxY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xxxxxxyyxxxYXXYXXXXY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xxxyXXYXXYxyXXXYxyxyxx xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xxxyXyxYXyXXXXyXXYxxxxxY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xxxyxYXXXyxYXXXXXXXXXXY xyyyxYY 9 0 2 5 1 4 7 6 3 8 1 4 0 6 7 5 2 8 3
+SEP xxxxxyXXXXyyXXYYY xxxyxYXXXyxYXXXXY xyyyxYY 9 0 2 5 1 4 7 6 3 8 1 4 0 6 7 5 2 8 3
+SEP xxxxxyXXXXyyXXYYY xxxyxYXXXyxYxxxxxxxxY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xxxyxYXXXyyXYYXXy xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xxxyxxYxYxxYxyXXXXyxY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xxxyxxxYxyXXYXXXXXYXyxY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xxxyxxxxxyxYXyxxyXXYXY xyyyxYY 9 0 2 5 1 4 7 6 3 8 1 4 0 6 7 5 2 8 3
+SEP xxxxxyXXXXyyXXYYY xxxyxyXXXyxYxYYxxY xyyyxYY 9 0 2 5 1 4 7 6 3 8 1 4 0 6 7 5 2 8 3
+SEP xxxxxyXXXXyyXXYYY xxxyyXXXYxyxxxYxYxY xyyyxYY 9 0 2 5 1 4 7 6 3 8 1 4 0 6 7 5 2 8 3
+SEP xxxxxyXXXXyyXXYYY xxyxxyxxyyxYYYXYxyx xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xyXXXYXyxxxYXyxxxxxx xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY xyyxyyxyyyxYXYYXYYXyxYXY xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY yXYxxxyxxxxyxYXXXXYxxyx xyyyxYY 9 1 3 0 6 7 8 2 4 5 0 4 7 8 3 1 5 2 6
+SEP xxxxxyXXXXyyXXYYY yyyyXYxYYYYxxYxyXyXy xyyyxYY 10 1 3 0 6 5 9 2 4 7 8 0 4 7 8 3 1 5 6 2 9
+SEP xxxxxyXXXYYXXyyXY XXXXXXYYXXXyxxyxxxxy xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY XXXXXXYxxxxYXXXyXXyy xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY XXXXXXYxxxyXXXXyXXXYxy xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY XXXXXXYxxxyxxxxyXXXYxy xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY XXXXXXyXyXXXYxxxYxxxxxY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY XXXXXXyxxxYxYXXXyxY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY XXXXXXyxxxxxyXXXYXXXYXY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY XXXXXXyxyXXXYxYxxxY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY XXXXXyxyxxyxxxYXXYYXXY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY XXXXYYYxxyxxYYxyyy xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY XXXXyxYxxxxYYxYXyXyX xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY XXXXyxxyXXYxYxyXyxY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY XXXXyxyxyxxYxxyxyxYXYXY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY XXXYXXyxyXYXXYxxYXy xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY XXXYXXyyXyXYxxxYXy xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY XXXYXYxYxxxyXXXyXXyXXy xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY XXXYxYxxxyXYXXXyXXyXXy xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY XXXYxyxYxYxxyxxyy xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY XXXyXXYYXyXyxxxyXY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY XXXyXYxxxyXyxYxYxxyX xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY XYXXyXXyXXyXYxxxyxY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY XYXYXYXyxyxyXYXXyxyXyxY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY YXXyXXXyXXXyXYxxxyxY xyyyxYY 9 1 3 0 5 6 2 4 8 7 0 4 6 7 1 8 5 2 3
+SEP xxxxxyXXXYYXXyyXY YXYXYXYXYYxxyxyxyXyxyXX xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY YYYYYXXyyyxYxyXyXX xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY YYYYYXYXXyyyxxyyxx xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY YYYYYYxyXYYYxyXyyyyyyX xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 8 7 3 6 4
+SEP xxxxxyXXXYYXXyyXY YYYYYxxyyyXYXyxyxx xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY YYYYYxyyyXyyXyyxYYxyX xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY YYYYYxyyyyyxxyyxyyxYXYYX xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY YYxyxYXyxyyyyxyyXYYYYYXY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xYXyxxxYxxxxYxyXXXXyxxY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xYYYYYXyyyxyyyxyyXYYYXy xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xYYYYYYXyxYYYXyxyyyyyyyy xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 8 7 3 6 4
+SEP xxxxxyXXXYYXXyyXY xYYxYYxYxyXyyXYXyyyyyXY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xYxYxYXyXyXXXYXyyXXY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xxxYxxyyxYxYXXXYxy xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xxxYxyXXXYxYXyXyXXYx xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xxxYxyXXXYxyxxyyxY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xxxxYXYXYXXyXXYXYXyxyxy xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xxxxxYXYXXYXXXyxxyyxxy xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xxxxxxYXXXXXYxxxyxxxyxy xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xxxxxxYXXXyXyxxxYXy xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xxxxxxYXYxxxyXyXXXy xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xxxxxxYxYxxxyXXXyXXXXXy xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xxxxxxyXXXXyxxxYxxYY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xxxxxxyXXXYXXXXYxxxyXY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xxxxxxyXXXYxxxxYxxxyXY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 8 7 3 6 4
+SEP xxxxxyXXXYYXXyyXY xxxxxxyyxxxYXXYXXXXY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xxxxyyyXXYXXyyXYYY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xxxyXYXyXyXXYXXYY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xxxyXyXXXYxyxxxYxxYxxY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xxxyxxYXYxyxxyXXyxY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xxxyxxYYxYxyXXXyxY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xxxyxyXyXXXYxxxYxxYxxY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xyxxYxxYxxYxyXXXYXy xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 8 7 3 6 4
+SEP xxxxxyXXXYYXXyyXY xyxyxyxyxyyXXYXYXYxYXYx xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xyyyyyXYYYxYYxYYXyyXY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY xyyyyyyXYxyyyXYxYYYYYY xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY yXyXyXyxYxYxxxyxYYxx xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY yxYXXXyXXXXyXYxxxxYXXyX xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY yxxYxxxYxxxYxyXXXYXy xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY yxyxyxyxYXYXYxyxxYXYxYX xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY yyyXYXyxYXYYYYXYYxyyyyyx xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 8 7 3 6 4
+SEP xxxxxyXXXYYXXyyXY yyyXYxyxyXXYxYXYX xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY yyyyyXXYYYxyxYXYXX xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY yyyyyXYYYYYXXYYXYYXyxyyx xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY yyyyyXYYYxyXYYXYYX xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY yyyyyxYYYXYYYXYYxyyyxYX xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY yyyyyxxYYYXyXYxYxx xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY yyyyyxyxxYYYXXYYXX xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 4 7 3 8 6
+SEP xxxxxyXXXYYXXyyXY yyyyyyxYXyyyxYXYYYYYYYYX xyyyxYY 9 1 0 4 2 7 8 3 6 5 0 2 5 1 8 7 3 6 4
+SEP xxxxxyXXXYYxxxyXXy XXXXXXyxxxYxYXXXyxY xxxxxxxxyXy 10 0 2 4 1 3 6 8 5 7 9 1 0 5 7 3 6 2 4 9 8
+SEP xxxxxyXXXYYxxxyXXy XXYxyxYxxxYxxyyXXyX xxxxxxxxyXy 10 0 2 4 1 3 6 8 5 7 9 1 0 5 7 3 6 2 4 9 8
+SEP xxxxxyXXXYYxxxyXXy xYYYXYYYxYXyyyxyyyy xxxxxxxxyXy 10 0 2 5 1 3 7 4 8 6 9 1 4 0 3 6 2 9 7 5 8
+SEP xxxxxyXXXYYxxxyXXy xxxyXYXyXXXyXXYYxxY xxxxxxxxyXy 10 0 2 5 1 3 7 4 8 6 9 1 4 0 3 6 2 9 7 5 8
+SEP xxxxxyXXXyxYXyyXYY XXXXyxyxxYxxyxyxyxYXYXY xxxxxxyXXXy 10 1 4 0 6 8 2 3 9 5 7 1 4 6 0 9 2 8 3 7 5
+SEP xxxxxyXXXyxYXyyXYY XXXXyxyxxYxxyxyxyxYXYXY xyyyxYY 10 1 4 0 6 8 2 3 9 5 7 1 4 6 0 9 2 8 3 7 5
+SEP xxxxxyXXXyxYXyyXYY xYYYYYXyyyxyyxyyXYYXy xxxxxxyXXXy 10 1 4 0 6 8 2 3 9 5 7 1 4 6 0 9 2 8 3 7 5
+SEP xxxxxyXXXyxYXyyXYY xYYYYYXyyyxyyxyyXYYXy xyyyxYY 10 1 4 0 6 8 2 3 9 5 7 1 4 6 0 9 2 8 3 7 5
+SEP xxxxxyXXXyxYXyyXYY xYxYxYxyyXyXyyxyxyy xxxxxxyXXXy 10 1 0 3 5 2 8 9 4 6 7 2 3 0 6 1 4 8 9 7 5
+SEP xxxxxyXXXyxYXyyXYY xYxYxYxyyXyXyyxyxyy xyyyxYY 10 1 0 3 5 2 8 9 4 6 7 2 3 0 6 1 4 8 9 7 5
+SEP xxxxxyXXXyxYXyyXYY yXyXyXyXXYxYxxYxYXXYxxx xxxxxxyXXXy 10 1 0 3 5 2 8 9 4 6 7 2 3 0 6 1 4 8 9 7 5
+SEP xxxxxyXXXyxYXyyXYY yXyXyXyXXYxYxxYxYXXYxxx xyyyxYY 10 1 0 3 5 2 8 9 4 6 7 2 3 0 6 1 4 8 9 7 5
+SEP xxxxxyXXXyxYXyyXYY yyyyXYXYXYYxYYXYXYxyxyx xxxxxxyXXXy 10 1 4 0 6 8 2 3 9 5 7 1 4 6 0 9 2 8 3 7 5
+SEP xxxxxyXXXyxYXyyXYY yyyyXYXYXYYxYYXYXYxyxyx xyyyxYY 10 1 4 0 6 8 2 3 9 5 7 1 4 6 0 9 2 8 3 7 5
+SEP xxxxxyXXXyxYYXyyXY YYYxYXyyyxYXyyX xxxxxxyXXXy 10 1 3 0 6 2 8 9 5 4 7 1 0 5 7 2 6 9 3 4 8
+SEP xxxxxyXXXyxYYXyyXY YYYxYXyyyxYXyyX xyyyxYY 10 1 3 0 6 2 8 9 5 4 7 1 0 5 7 2 6 9 3 4 8
+SEP xxxxxyXXXyxxyyyxYY YXYXYYXXXYXYXYYXXyxyxyX xxxxxxyXXXy 9 1 0 4 6 5 2 3 8 7 0 2 5 1 6 8 3 4 7
+SEP xxxxxyXXXyxxyyyxYY YXYXYYXXXYXYXYYXXyxyxyX xyyyxYY 9 1 0 4 6 5 2 3 8 7 0 2 5 1 6 8 3 4 7
+SEP xxxxxyXXXyxxyyyxYY xyxyxyyxxxyxyxyyxxYXYXY xxxxxxyXXXy 9 1 0 4 6 5 2 3 8 7 0 2 5 1 6 8 3 4 7
+SEP xxxxxyXXXyxxyyyxYY xyxyxyyxxxyxyxyyxxYXYXY xyyyxYY 9 1 0 4 6 5 2 3 8 7 0 2 5 1 6 8 3 4 7
+SEP xxxxxyxYxYxYXXYYXy XXXyXYxxxyXYxxxxY xyyxYYY 9 0 2 4 1 5 3 7 8 6 1 0 4 2 5 7 3 6 8
+SEP xxxxxyxYxYxYXXYYXy YYYYXyXyyyxYYxyXyyXyX xyyxYYY 9 0 2 4 1 5 3 7 8 6 1 0 4 2 5 7 3 6 8
+SEP xxxxxyxYxYxYXXYYXy yyyyxYxYYYXyyXYxYYxYx xyyxYYY 9 0 2 4 1 5 3 7 8 6 1 0 4 2 5 7 3 6 8
+SEP xxxxxyxYxyyXYYYXYY yXyXyyXYxYxYxxYXYxxYx xyyxYYY 9 0 3 4 1 2 8 7 6 5 1 4 0 6 7 2 3 5 8
+SEP xxxxxyxxxyXYYYxyy yyyyyxYYYxYxYXyXyXYYx xxxxxxxxxxxxyxxxy 10 0 3 5 7 1 8 2 9 4 6 1 2 0 7 9 6 3 4 5 8
+SEP xxxxxyxyyXXXYYXXYY XXXXXXYXYXXXyxxxyxxxxxy xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY XXXXXXYxyXXXYxyxxxxxy xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY XXXXXyxxxYXXYxxyxxyxY xyyxYYY 10 1 3 0 2 7 6 9 4 5 8 0 2 5 4 1 7 3 8 6 9
+SEP xxxxxyxyyXXXYYXXYY XXXXyXXyXyxyXyyxYxY xyyxYYY 10 1 3 0 4 8 9 2 5 7 6 3 2 7 6 0 1 5 9 4 8
+SEP xxxxxyxyyXXXYYXXYY XXXyXYXyxxYxyyXyy xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY XXXyxxYxYXyxYxxYxyXyX xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY XXYxxyXyXYxxxyXYxxY xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY XYXYXYXYXYXyxyxxyyyxYxy xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY XyXyXXYxYxYxyXXyXyXyyyy xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY XyXyXXyXyyyXXYxYxYxYXyy xyyxYYY 10 1 2 0 7 5 3 4 9 6 8 0 3 5 8 1 4 2 9 7 6
+SEP xxxxxyxyyXXXYYXXYY XyXyXyXyXyXyxYXyXyXyxYY xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY XyXyXyyXYxYxYxyXYxYxY xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY XyXyXyyXyXyXXyxYxYxYY xyyxYYY 10 1 3 0 2 7 6 9 4 5 8 0 2 5 4 1 7 3 8 6 9
+SEP xxxxxyxyyXXXYYXXYY XyXyXyyXyXyXYYxYxyXyxYY xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY XyyXyyXyyyXYxYYxYYxyX xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY YYXyxYYxYXyXyxyXyyX xyyxYYY 10 1 3 0 2 7 6 9 4 5 8 0 2 5 4 1 7 3 8 6 9
+SEP xxxxxyxyyXXXYYXXYY YYYYXyXyyyxYYxyXyyXyX xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY YYYYYXyyyxxyyXXyx xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY YYYYYYxyXYYYxyXyyyyyyyX xyyxYYY 10 1 3 0 2 7 6 9 4 5 8 0 2 5 4 1 7 3 8 6 9
+SEP xxxxxyxyyXXXYYXXYY YYYYxyyyXYXyyxyxyXY xyyxYYY 10 1 2 0 7 5 3 4 9 6 8 0 3 5 8 1 4 2 9 7 6
+SEP xxxxxyxyyXXXYYXXYY YYYxYXyyyxYXyyX xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY xYYYXYYYxYXyyyxyyyy xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY xYYYXYYYxyyxyyXYYYXyxyy xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY xYYYYYYXYxYXyxyxyyxyy xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY xYxYYxYxxxxYXyXyXyyXY xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY xYxYxYYxYxYxyyXyXYxYXyy xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY xYxYxYxYxYxYXyxYxYxYXyx xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY xYxYxYxYxYxYXyxYxYxYXyy xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY xYxYxxYXyXyXyxYYxYxYY xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY xYxYxxYXyXyXyxYYxYxYxYY xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY xYxYxxYxYXXYxyXyXyXXyxY xyyxYYY 10 1 3 0 2 7 6 9 4 5 8 0 2 5 4 1 7 3 8 6 9
+SEP xxxxxyxyyXXXYYXXYY xYxYxxYxYXYxxYxyXyXyxYY xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY xYxYxxYxYXyXyXXyXYxyxYY xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY xYxYxxYxYYYxxyXyXyXyxYY xyyxYYY 10 1 2 0 7 5 3 4 9 6 8 0 3 5 8 1 4 2 9 7 6
+SEP xxxxxyxyyXXXYYXXYY xYxYxxYxYxYYXyXyxyXYY xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY xYxYxxyXyXyXYxxYxYxYYYY xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY xxxYXXyXyxYXyXXyXYxYx xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY xxxxxYXXXyxxyXXYXXYXy xyyxYYY 10 1 3 0 2 7 6 9 4 5 8 0 2 5 4 1 7 3 8 6 9
+SEP xxxxxyxyyXXXYYXXYY xxxxxxyXYxxxyXYXXXXXY xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY xxxxxxyxyxxxYXXXYXXXXXY xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY xxxxxyXyxxxyXXYXXXYXXXY xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY xyxyxyxyxyxxYXYYYYYYYXY xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY xyyyyyyXYxyyyXYxYYYYYYY xyyxYYY 10 1 2 0 7 5 3 4 9 6 8 0 3 5 8 1 4 2 9 7 6
+SEP xxxxxyxyyXXXYYXXYY yXyXXyxYxYxYXyyXyXyXyyX xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY yXyXyXXyXyxYxYxxYxyXYXy xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY yXyXyXXyXyxxyXYxYxYxxYX xyyxYYY 10 1 2 0 7 5 3 4 9 6 8 0 3 5 8 1 4 2 9 7 6
+SEP xxxxxyxyyXXXYYXXYY yXyXyXXyXyxyXXyXYxYxYXy xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY yXyXyXyXyXyxYXyXyXyxYXX xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY yXyXyyXyXXXXyxYxYxYYx xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY yXyXyyXyXyyXYxxxYxYXyXX xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY yyyyxYxYYYXyyXYxYYxYx xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY yyyyyXYYYxyxYYXYXYx xyyxYYY 10 1 3 0 2 7 6 9 4 5 8 0 2 5 4 1 7 3 8 6 9
+SEP xxxxxyxyyXXXYYXXYY yyyyyxYYYXXYYxxYX xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyxyyXXXYYXXYY yyyyyyxyXyxYXYXYYXYYX xyyxYYY 9 0 2 5 1 4 6 8 3 7 1 4 0 8 3 5 2 7 6
+SEP xxxxxyyXXXYxYXyXyy XXXXXXYxyXXXYxyxxxxxxxy xxxxxyXXXXy 9 0 3 5 2 1 7 4 8 6 1 2 0 4 3 6 5 8 7
+SEP xxxxxyyXXXYxYXyXyy XXXXYXYXYxxyxxYXYxyxyxy xxxxxyXXXXy 9 0 3 5 2 1 7 4 8 6 1 2 0 4 3 6 5 8 7
+SEP xxxxxyyXXXYxYXyXyy XXXXYXYxxyxxYXYXYxyxyxy xxxxxyXXXXy 9 0 3 5 2 1 7 4 8 6 1 2 0 4 3 6 5 8 7
+SEP xxxxxyyXXXYxYXyXyy XXXyXYxxxyXXyxYxxYxxyXX xxxxxyXXXXy 9 0 3 5 2 1 7 4 8 6 1 2 0 4 3 6 5 8 7
+SEP xxxxxyyXXXYxYXyXyy XYXYXYXYXXYYYxyxyxxxyXY xxxxxyXXXXy 9 0 3 5 2 1 7 4 8 6 1 2 0 4 3 6 5 8 7
+SEP xxxxxyyXXXYxYXyXyy XYXYXYXYXYXYYXYxYYYYYxY xxxxxyXXXXy 9 0 3 5 2 1 7 4 8 6 1 2 0 4 3 6 5 8 7
+SEP xxxxxyyXXXYxYXyXyy YXYXYXYXYXYxyxyXYxxYXyx xxxxxyXXXXy 9 0 3 5 2 1 7 4 8 6 1 2 0 4 3 6 5 8 7
+SEP xxxxxyyXXXYxYXyXyy YYXYYXYxyXyXyyxYYxY xxxxxyXXXXy 9 0 3 5 2 1 7 4 8 6 1 2 0 4 3 6 5 8 7
+SEP xxxxxyyXXXYxYXyXyy YYXYYxYxYXXyyyyXYxY xxxxxyXXXXy 9 1 0 3 4 2 7 8 6 5 0 2 5 1 6 3 4 7 8
+SEP xxxxxyyXXXYxYXyXyy YYYXyyxxYXyxyxyXX xxxxxyXXXXy 9 1 0 3 4 2 7 8 6 5 0 2 5 1 6 3 4 7 8
+SEP xxxxxyyXXXYxYXyXyy YYYYYXyyyxxyyXXyx xxxxxyXXXXy 9 1 0 3 4 2 7 8 6 5 0 2 5 1 6 3 4 7 8
+SEP xxxxxyyXXXYxYXyXyy YYYYYYxYxYYYXyyyXyyyyyX xxxxxyXXXXy 9 1 0 3 4 2 7 8 6 5 0 2 5 1 6 3 4 7 8
+SEP xxxxxyyXXXYxYXyXyy YYYYYYxyXYYYxyXyyyX xxxxxyXXXXy 9 0 3 5 2 1 7 4 8 6 1 2 0 4 3 6 5 8 7
+SEP xxxxxyyXXXYxYXyXyy YYYYYYxyXYYYxyXyyyyyX xxxxxyXXXXy 9 0 3 5 2 1 7 4 8 6 1 2 0 4 3 6 5 8 7
+SEP xxxxxyyXXXYxYXyXyy YYYYYxyyyXXyyxxyX xxxxxyXXXXy 9 0 3 5 2 1 7 4 8 6 1 2 0 4 3 6 5 8 7
+SEP xxxxxyyXXXYxYXyXyy YYYxYXYXYXYxYYXyyXY xxxxxyXXXXy 9 0 3 5 2 1 7 4 8 6 1 2 0 4 3 6 5 8 7
+SEP xxxxxyyXXXYxYXyXyy YYYxYYxyyyXYxYYYXyXyX xxxxxyXXXXy 9 1 0 3 4 2 7 8 6 5 0 2 5 1 6 3 4 7 8
+SEP xxxxxyyXXXYxYXyXyy YYxyyXYXYxyyyXYxyyx xxxxxyXXXXy 9 1 0 3 4 2 7 8 6 5 0 2 5 1 6 3 4 7 8
+SEP xxxxxyyXXXYxYXyXyy xxxYxyXXXYxxYXyXXyXXYxx xxxxxyXXXXy 10 1 3 0 6 2 9 8 5 4 7 0 1 5 4 8 9 2 3 7 6
+SEP xxxxxyyXXXYxYXyXyy xxxxxxyXYxxxyXYXXXXXXXY xxxxxyXXXXy 9 0 3 5 2 1 7 4 8 6 1 2 0 4 3 6 5 8 7
+SEP xxxxxyyXXXYxYXyXyy xxxxyxyXXYXXyxyxyXYXYXY xxxxxyXXXXy 9 0 3 5 2 1 7 4 8 6 1 2 0 4 3 6 5 8 7
+SEP xxxxxyyXXXYxYXyXyy xxxxyxyxyXXYXXyxyXYXYXY xxxxxyXXXXy 9 0 3 5 2 1 7 4 8 6 1 2 0 4 3 6 5 8 7
+SEP xxxxxyyXXXYxYXyXyy xyxyxyxyxyxyyxyXyyyyyXy xxxxxyXXXXy 10 1 3 0 6 2 9 8 5 4 7 0 1 5 4 8 9 2 3 7 6
+SEP xxxxxyyXXXYxYXyXyy xyyyyyyXYxyyyXYxYYY xxxxxyXXXXy 9 0 3 5 2 1 7 4 8 6 1 2 0 4 3 6 5 8 7
+SEP xxxxxyyXXXYxYXyXyy xyyyyyyXYxyyyXYxYYYYY xxxxxyXXXXy 9 0 3 5 2 1 7 4 8 6 1 2 0 4 3 6 5 8 7
+SEP xxxxxyyXXXYxYXyXyy yxyxyxyxyxxyyyXYXYXXXYx xxxxxyXXXXy 9 0 3 5 2 1 7 4 8 6 1 2 0 4 3 6 5 8 7
+SEP xxxxxyyXXXYxYXyXyy yyyXyyXYYYxyXyyyxYxYx xxxxxyXXXXy 9 1 0 3 4 2 7 8 6 5 0 2 5 1 6 3 4 7 8
+SEP xxxxxyyXXXYxYXyXyy yyyxYYXXyxYXYXYxx xxxxxyXXXXy 9 1 0 3 4 2 7 8 6 5 0 2 5 1 6 3 4 7 8
+SEP xxxxxyyXXXYxYXyXyy yyyxyyXyXyxxYYYYxyX xxxxxyXXXXy 9 1 0 3 4 2 7 8 6 5 0 2 5 1 6 3 4 7 8
+SEP xxxxxyyXXXYxYXyXyy yyyxyyxyXYxYxYYXyyX xxxxxyXXXXy 9 0 3 5 2 1 7 4 8 6 1 2 0 4 3 6 5 8 7
+SEP xxxxxyyXXXYxYXyXyy yyyyXyxyxyxyXyyxYYx xxxxxyXXXXy 9 0 3 5 2 1 7 4 8 6 1 2 0 4 3 6 5 8 7
+SEP xxxxxyyXXXYxYXyXyy yyyyyXYYYYXXYYxxx xxxxxyXXXXy 9 1 0 3 4 2 7 8 6 5 0 2 5 1 6 3 4 7 8
+SEP xxxxxyyXXXYxYXyXyy yyyyyXYYYxxYYXXYx xxxxxyXXXXy 9 0 3 5 2 1 7 4 8 6 1 2 0 4 3 6 5 8 7
+SEP xxxxxyyXXXYxYXyXyy yyyyyXyxYYYXyxYxYYYxyXy xxxxxyXXXXy 9 1 0 3 4 2 7 8 6 5 0 2 5 1 6 3 4 7 8
+SEP xxxxxyyXXXYxYXyXyy yyyyyxYYYXXYYxxYX xxxxxyXXXXy 9 1 0 3 4 2 7 8 6 5 0 2 5 1 6 3 4 7 8
+SEP xxxxxyyXXXYxYXyXyy yyyyyxYYxyyxYYXYYXYYX xxxxxyXXXXy 9 0 3 5 2 1 7 4 8 6 1 2 0 4 3 6 5 8 7
+SEP xxxxxyyXXXYxYXyXyy yyyyyyXyXyyyxYYYxYYYYYx xxxxxyXXXXy 9 1 0 3 4 2 7 8 6 5 0 2 5 1 6 3 4 7 8
+SEP xxxxxyyXyxyxyXyyyy YYYxyxyyXyyxyxyxyXYXYXY xxxyXXy 9 0 2 5 1 6 4 7 3 8 1 4 0 7 8 5 2 3 6
+SEP xxxxxyyXyyyXXXYYYY XXXXXYxxxyXyXyxYxYxxY xyyyxYY 10 1 3 0 2 7 8 9 4 6 5 0 4 6 2 3 1 7 9 8 5
+SEP xxxxxyyXyyyXXXYYYY XyXyXyXyXyXXYxYYYYYYYxY xyyyxYY 10 0 3 1 6 2 9 7 4 5 8 1 3 0 7 6 2 9 8 4 5
+SEP xxxxxyyXyyyXXXYYYY xYxYxYxYxYxxyXyyyyyyyXy xyyyxYY 10 0 3 1 6 2 9 7 4 5 8 1 3 0 7 6 2 9 8 4 5
+SEP xxxxxyyXyyyXXXYYYY xxxxxYXXXYxYXXyXyXy xyyyxYY 10 1 3 0 2 7 8 9 4 6 5 0 4 6 2 3 1 7 9 8 5
+SEP xxxxxyyXyyyXXXYYYY xxxxxyXXXYxYxYXyXyXXy xyyyxYY 10 1 3 0 2 7 8 9 4 6 5 0 4 6 2 3 1 7 9 8 5
+SEP xxxxxyyxYYXXyXyyyy YYYYYYXyyyxyxyxyXYXXY xxxyXXy 9 0 2 4 1 5 8 3 7 6 1 3 0 7 4 2 5 6 8
+SEP xxxxyXXXyxxYYXyyXY XXXXXyxxxYxYxxyXyxY xxxxxxyXXXy 10 0 3 1 6 2 4 7 8 5 9 1 3 0 7 4 2 6 9 5 8
+SEP xxxxyXXXyxxYYXyyXY XXXXXyxxxYxYxxyXyxY xyyyxYY 10 0 3 1 6 2 4 7 8 5 9 1 3 0 7 4 2 6 9 5 8
+SEP xxxxyXXXyxxYYXyyXY XYXYXYYXYXyXYYXYxyxyxYX xxxxxxyXXXy 11 0 2 4 1 8 3 7 5 6 10 9 1 2 0 6 9 10 5 3 7 4 8
+SEP xxxxyXXXyxxYYXyyXY XYXYXYYXYXyXYYXYxyxyxYX xyyyxYY 11 0 2 4 1 8 3 7 5 6 10 9 1 2 0 6 9 10 5 3 7 4 8
+SEP xxxxyXXXyxxYYXyyXY xyxyxyxyxyxyxyxYYXyyy xxxxxxyXXXy 10 0 3 1 6 2 4 7 8 5 9 1 3 0 7 4 2 6 9 5 8
+SEP xxxxyXXXyxxYYXyyXY xyxyxyxyxyxyxyxYYXyyy xyyyxYY 10 0 3 1 6 2 4 7 8 5 9 1 3 0 7 4 2 6 9 5 8
+SEP xxxxyXXXyxxYYXyyXY xyxyxyyxyxYxyyxyXYXYXyx xxxxxxyXXXy 11 0 2 4 1 8 3 7 5 6 10 9 1 2 0 6 9 10 5 3 7 4 8
+SEP xxxxyXXXyxxYYXyyXY xyxyxyyxyxYxyyxyXYXYXyx xyyyxYY 11 0 2 4 1 8 3 7 5 6 10 9 1 2 0 6 9 10 5 3 7 4 8
+SEP xxxxyXXXyxxyXYYYXy YXYXYYXYXYXXYXXYxyx xxxxxxyXXXy 9 0 3 4 2 1 6 8 5 7 1 3 0 4 6 2 5 7 8
+SEP xxxxyXXXyxxyXYYYXy YXYXYYXYXYXXYXXYxyx xyyyxYY 9 0 3 4 2 1 6 8 5 7 1 3 0 4 6 2 5 7 8
+SEP xxxxyXXXyxyyXXyyXY XYXYXYXXXyxyxxyxyXyxxxY xYYxYYYYYYY 9 0 3 5 6 1 2 8 4 7 1 5 0 3 2 8 7 6 4
+SEP xxxxyXXXyxyyXXyyXY XyXyXyxYxyyXyyxYxyyXY xYYxYYYYYYY 9 0 3 5 6 1 2 8 4 7 1 5 0 3 2 8 7 6 4
+SEP xxxxyXXXyxyyXXyyXY YYYYXyyyxYxyyXyXyxY xYYxYYYYYYY 9 1 0 4 6 7 2 8 3 5 2 3 0 8 1 4 7 5 6
+SEP xxxxyXXXyxyyXXyyXY xYYYXYYxyxYXYYXyyyx xYYxYYYYYYY 9 1 0 4 6 7 2 8 3 5 2 3 0 8 1 4 7 5 6
+SEP xxxxyXXXyxyyXXyyXY xYxYxYXyXYYxYYXyXYYxy xYYxYYYYYYY 9 0 3 5 6 1 2 8 4 7 1 5 0 3 2 8 7 6 4
+SEP xxxxyXXXyxyyXXyyXY xYxYxYYxyXyXyXYxyXyXy xYYxYYYYYYY 9 0 3 5 6 1 2 8 4 7 1 5 0 3 2 8 7 6 4
+SEP xxxxyXXXyxyyXXyyXY xyXyXyXXyxYxYxYXyxY xYYxYYYYYYY 9 0 3 5 6 1 2 8 4 7 1 5 0 3 2 8 7 6 4
+SEP xxxxyXXXyxyyXXyyXY xyxyxyyxYXYXYXyxYXYXY xYYxYYYYYYY 9 0 3 5 6 1 2 8 4 7 1 5 0 3 2 8 7 6 4
+SEP xxxxyXXXyxyyXXyyXY xyyyyyXYYYXyXYYxYxY xYYxYYYYYYY 9 0 3 5 6 1 2 8 4 7 1 5 0 3 2 8 7 6 4
+SEP xxxxyXXXyxyyXXyyXY yxyxyxyxxxYXYXXYXYxYXXX xYYxYYYYYYY 9 1 0 4 6 7 2 8 3 5 2 3 0 8 1 4 7 5 6
+SEP xxxxyXXXyxyyXXyyXY yyyxyyXYXyxyyxYYYXX xYYxYYYYYYY 9 0 3 5 6 1 2 8 4 7 1 5 0 3 2 8 7 6 4
+SEP xxxxyXXXyxyyXXyyXY yyyyyxYYYXyXYYxYxYX xYYxYYYYYYY 9 0 3 5 6 1 2 8 4 7 1 5 0 3 2 8 7 6 4
