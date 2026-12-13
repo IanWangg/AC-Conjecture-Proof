@@ -37,13 +37,13 @@ Scope: the ordinary (rank-2) AC conjecture only.
    - At L_t = 150 the summary lines of a run that was stopped are complete: 56 families, 99 junctions, 45 comparisons and 41 hidden reflections, all in D₆. The family list is truncated (§3.3).
 
 5. **Bridge and junction census (computed, §4).** New code `experiments/round26_families_junctions.cpp` classifies every stored orbit of a closed component.
-   - **C4, canonical length ≤ 32 of the closed cap-33 component (12,157,692 orbits; at ≤ 31: 4,417,794).** 98.1 % of the orbits contain exactly one torus relator. There are exactly four junction orbits ("bridge orbits" with relators from two torus families), the same at length ≤ 31 and ≤ 32:
+   - **C4, the whole closed cap-33 component (30,303,390 orbits of canonical length ≤ 33).** 98.2 % of the orbits contain exactly one torus relator. There are exactly four junction orbits ("bridge orbits" with relators from two torus families), the same as at length ≤ 31 and ≤ 32:
      - C4 itself;
      - (x⁴yXy, x⁸y⁵);
      - (x⁸y⁵, x⁷yX⁴y);
      - (x⁶yxy, x¹⁷y⁵).
 
-     There are 225,277 orbits with no torus relator. Six torus families occur, among them a **T(3,4) family reached only through non-torus states**. That family is invisible to the skeleton and has no torus partner of length ≤ 100. All 1.19·10⁷ frame comparisons and 1.18·10⁷ hidden reflections lie in D₆.
+     There are 546,785 orbits with no torus relator. Six torus families occur, among them a **T(3,4) family reached only through non-torus states**. That family is invisible to the skeleton and has no torus partner of length ≤ 100. All 2.98·10⁷ frame comparisons and 2.93·10⁷ hidden reflections lie in D₆.
    - **U₁₈ᵃ, canonical length ≤ 36 (2,322,528 orbits).** All but 1,338 orbits contain a relator of one of its two own families. The only junction is U₁₈ᵃ itself. All 2.3·10⁶ comparisons lie in G₁₂.
 
 6. **Heavy runs (computed, §5).**
@@ -261,26 +261,27 @@ The L_t = 150 skeleton matches these progressions exactly (parent/child lists in
 | component | orbits | one torus relator | junction orbits | no torus relator | torus families met | comparisons / hidden refl. (outside ref) |
 |---|---|---|---|---|---|---|
 | U₁₈ᵃ, closed cap 36, l ≤ 36 | 2,322,528 | 2,321,189 | 1 (U₁₈ᵃ) | 1,338 | 2 (own) | 2,321,189 / 2,321,191 (0 / 0) |
+| C4, closed cap 33 (this round), whole component, l ≤ 33 | 30,303,390 | 29,756,601 | 4 | 546,785 | 6 | 29,756,603 / 29,317,546 (0 / 0) |
 | C4, closed cap 33 (this round), l ≤ 32 | 12,157,692 | 11,932,411 | 4 | 225,277 | 6 | 11,932,413 / 11,760,632 (0 / 0) |
 | C4, Round 25 run L (closed cap 31), l ≤ 31 | 4,417,794 | 4,306,971 | 4 | 110,819 | 6 | 4,306,973 / 4,237,709 (0 / 0) |
 | C4, l ≤ 27 | 108,309 | 102,289 | 3 | 6,017 | 5 | 102,290 / 100,582 (0 / 0) |
 | U₁₇, closed cap 31 (store 32) | 132,400 | 131,284 | 1 (U₁₇) | 1,115 | 2 (own) | 131,284 / 131,286 (0 / 0) |
 
-**C4 junction orbits ("bridge orbits" with relators from two torus families), canonical length ≤ 32 of the closed cap-33 component.** There are exactly four, the same four as in Round 25's run L to length 31:
+**C4 junction orbits ("bridge orbits" with relators from two torus families) in the whole closed cap-33 component.** There are exactly four. They are the same four at l ≤ 31 (Round 25's run L), at l ≤ 32 and at l ≤ 33:
 1. C4 = (xxxxyXy, xyyyxYY), length 14: T(2,5)_A / T(2,5)_w.
 2. (x⁴yXy, x⁸y⁵), length 20, frame I: T(2,5)_A / T(5,8).
 3. (x⁸y⁵, x⁷yX⁴y), length 26, frame I: T(5,8) / T(2,11). This is P₇(0) of Theorem 3.3.
 4. (x⁶yxy, x¹⁷y⁵), length 31, frame [[1,−5],[0,−1]]: T(2,5)_A / T(5,17). This is of the shape of Lemma 3.4 with m = 5.
 
-C4 families met, with occurrence counts at l ≤ 32 in the closed cap-33 component (at l ≤ 31 in run L in parentheses):
-- T(2,5)_A: 8,199,446 (2,933,919);
-- T(2,5)_w: 3,561,137 (1,303,765);
-- **T(3,4): 171,610 (69,202), never with a torus partner, absent from the skeleton**;
-- T(5,8): 176 (67);
-- T(2,11): 49 (25);
-- T(5,17): 1 (1).
+C4 families met, with occurrence counts in the whole closed cap-33 component (l ≤ 33). The counts at l ≤ 32 and, in run L, at l ≤ 31 follow in parentheses:
+- T(2,5)_A: 20,279,137 (8,199,446; 2,933,919);
+- T(2,5)_w: 9,038,319 (3,561,137; 1,303,765);
+- **T(3,4): 438,792 (171,610; 69,202), never with a torus partner, absent from the skeleton**;
+- T(5,8): 270 (176; 67);
+- T(2,11): 90 (49; 25);
+- T(5,17): 1 (1; 1).
 
-No new family and no new junction appears between length 31 and length 32, although the number of orbits grows by a factor of 2.75.
+No new family and no new junction appears between length 31 and length 33, although the number of orbits grows by a factor of 6.9.
 
 The T(3,4) family has key 4,3,2,−1,1,2,2,1,2,1,2,1,2,2, standard partner YXyxxYXXYXXYXXY and frame [[2,−3],[−1,1]]; an example orbit is (xxyxxyXXy, xxyXYxxyyyy). It is reached only through non-torus states, which makes it a genuine bridge family. Seeding the skeleton with it (`./r26skel ... --Lt 100 --seeds c4_seeds_l27.txt`, `results/round26_families_skel_c4_L100_seeded.txt`) adds no junctions: its partner class contains no torus or primitive word of length ≤ 100. By Computation 6.8 it has no progression-type T(2,·) partner at any length. So C4's closed region consists of the two own families, the T(5,·)/T(2,·) chain hanging off A (Lemma 3.4), and one isolated T(3,4) family. All frames agree modulo D.
 
@@ -289,7 +290,7 @@ The T(3,4) family has key 4,3,2,−1,1,2,2,1,2,1,2,1,2,2, standard partner YXyxx
 Commands (outputs `results/round26_families_census_*.txt`):
 - `./r26junc --ckpt u18a_c36.ckpt --lmax 36 --ref "1,-1,0,-1;-1,0,-3,1" --skel u18a_L150.out`, 2.4 min;
 - `./r26junc --ckpt c4_runL.ckpt --lmax 31 --ref d6 --skel c4_L100.out`, 3.4 min. This uses Round 25's checkpoint `c4_runL.ckpt`, reproducible by the Round 25 commands.
-- `./r26junc --ckpt c4_c33_s2.ckpt --lmax 32 --ref d6 --skel c4_L100.out`, 8.7 min, 66 MB resident. The checkpoint is that of the closed cap-33 run (§5). Output: `results/round26_families_census_c4_c33_l32.txt`.
+- `./r26junc --ckpt c4_c33_s2.ckpt --lmax 32 --ref d6 --skel c4_L100.out`, 8.7 min, 66 MB resident, and the same with `--lmax 33`, 19.5 min. The checkpoint is that of the closed cap-33 run (§5). Outputs: `results/round26_families_census_c4_c33_l{32,33}.txt`.
 - `./r26junc --ckpt u17_c31.ckpt --lmax 32 --ref d6`. The checkpoint comes from `r25orb --source xxxyXYXy,xyyyyxYYY --cap 31 --store 32 --prodcap 43 --ref d6 --save u17_c31.ckpt` (27 s).
 
 ## 5. Heavy computations (computed)
@@ -474,5 +475,5 @@ For U₁₈ᵃ it is not realized for partners of length ≤ 150 or states of le
 - The counts at lengths 26–32 are slightly larger than at the end of segment 1 (for example 7,366,040 against 7,211,555 at length 32). The difference is orbits of length ≤ 32 that are reachable only through states of length 33.
 - **Census of the closed component.**
   - l ≤ 32 (§4): 12,157,692 orbits, the same 4 junction orbits and 6 families as at l ≤ 31, and all 1.19·10⁷ comparisons and 1.18·10⁷ hidden reflections in D.
-  - l ≤ 33: CENSUS33_PLACEHOLDER
+  - l ≤ 33, the whole component: 30,303,390 orbits. 29,756,601 have exactly one torus relator, 546,785 have none, and 4 are junctions, the same 4 as before. The same 6 families occur, with the T(3,4) family again never next to a torus partner. All 29,756,603 comparisons and 29,317,546 hidden reflections lie in D. Output: `results/round26_families_census_c4_c33_l33.txt`.
 - **Interpretation.** In the notation of Proposition 1.5(b), ⟨Σ_K⟩ = D₆ for the closed cap-33 region K. This is a finite-search statement, not a proof that Ŝ(C4) = D₆. U₁₇ is the cautionary example: its escape sits at partner length 64, and closed searches to cap 31 do not see it.

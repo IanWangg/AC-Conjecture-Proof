@@ -1,0 +1,22 @@
+### census (experiments/round26_families_junctions.cpp, binary r26junc) of the whole closed C4 cap-33 component, canonical length <= 33
+### command (single core, nice -n 10, ulimit -v 3000000), 06:08:58-06:28:29 UTC, 66 MB resident: r26junc --ckpt c4_c33_s2.ckpt --lmax 33 --ref d6 --skel skel/c4_L100.out
+# round26_families_junctions ckpt=c4_c33_s2.ckpt orbits=30303390 lmax=33 ref=d6 |ref|=12 skeleton keys=32
+orbits processed (canonical length <= 33): 30303390
+  relator kinds (other, other): 546785
+  relator kinds (other, torus): 29756601
+  relator kinds (torus, torus): 4
+torus families met: 6; comparisons 29756603 (outside ref 0); hidden reflections 29317546 (outside ref 0)
+FAMILY T(2,5) occurrences 20279137 (torus partner 3, other partner 20279134) in-skeleton frame [[1,-1],[0,1]] key 5,2,2,-1,1,1,4,1,4,1,4,1,4,1 example xxxxyXy,xyyyxYY
+FAMILY T(2,5) occurrences 9038319 (torus partner 1, other partner 9038318) in-skeleton frame [[0,1],[1,-2]] key 5,2,2,-1,3,1,3,1,3,1,4,1,4,1 example xxxxyXy,xyyyxYY
+FAMILY T(3,4) occurrences 438792 (torus partner 0, other partner 438792) NOT-in-skeleton frame [[2,-3],[-1,1]] key 4,3,2,-1,1,2,2,1,2,1,2,1,2,2 example xxyxxyXXy,xxyXYxxyyyy
+FAMILY T(5,8) occurrences 270 (torus partner 2, other partner 268) in-skeleton frame [[-1,0],[0,-1]] key 8,5,2,-1,4,1,7,1 example xxxxyxYYYY,xxxxxxxxYYYYY
+FAMILY T(2,11) occurrences 90 (torus partner 1, other partner 89) in-skeleton frame [[1,-4],[0,1]] key 11,2,2,-1,7,1,7,1,7,1,7,1,10,1 example xxxxxxxxyyyyy,xxxxxxxyXXXXy
+FAMILY T(5,17) occurrences 1 (torus partner 1, other partner 0) in-skeleton frame [[1,-5],[0,-1]] key 17,5,2,-1,11,4,16,4 example xxxxxxyxy,xxxxxxxxxxxxxxxxxyyyyy
+SEEDFAM 4 3 YXyxxYXXYXXYXXY 2,-3,-1,1
+families not in the skeleton: 1; families met only with non-torus partners: 1
+junction orbits (both relators torus) by family-key pair: 4 pairs
+JUNCTION 1 x [11,2,2,-1,7,1,7,1,7,1,7,1,10,1] -- [8,5,2,-1,4,1,7,1] example xxxxxxxxyyyyy,xxxxxxxyXXXXy len 26 frame [[1,0],[0,1]] types T(5,8)/T(2,11)
+JUNCTION 1 x [17,5,2,-1,11,4,16,4] -- [5,2,2,-1,1,1,4,1,4,1,4,1,4,1] example xxxxxxyxy,xxxxxxxxxxxxxxxxxyyyyy len 31 frame [[1,-5],[0,-1]] types T(2,5)/T(5,17)
+JUNCTION 1 x [5,2,2,-1,1,1,4,1,4,1,4,1,4,1] -- [5,2,2,-1,3,1,3,1,3,1,4,1,4,1] example xxxxyXy,xyyyxYY len 14 frame [[1,0],[0,1]] types T(2,5)/T(2,5)
+JUNCTION 1 x [5,2,2,-1,1,1,4,1,4,1,4,1,4,1] -- [8,5,2,-1,4,1,7,1] example xxxxyXy,xxxxxxxxyyyyy len 20 frame [[1,0],[0,1]] types T(2,5)/T(5,8)
+### stderr:
