@@ -1,0 +1,241 @@
+# Round 29, track `family`: the infinite D₆ family F_c = F(4,1,c+1,c), uniformly in c
+
+**No disproof is claimed.** Nothing below gives an AC-invariant that separates a presentation of the trivial group from the standard one.
+
+Notation as in Rounds 24–28: Ŝ(U) = μ({σ ∈ Aut F₂ : σ(U) ~AC U}) ⊆ GL₂(ℤ); capitals are inverses; quadruples (a,b,c,d) = [[a,b],[c,d]] (columns are the exponent vectors of σ(x), σ(y)).
+
+- F_c = (r_A, r_B) with r_A = x⁴yXy and r_B = y^{c+1}xY^cx.
+- R_A = [[1,−3],[0,−1]], R_B = M1 = [[−1,0],[−1,1]], and D₆ = ⟨R_A, R_B⟩, of order 12, containing −I = (R_AR_B)³.
+- A is the frozen family of F_c along r_A (type T(2,5)); B_c is the one along r_B (type T(2,2c+1)).
+- ρ_A, ρ_B are the hidden reflections of r_A and r_B: ρ_A = τ_Aβ₅τ_A⁻¹ with τ_A = φ₁, and ρ_B = τ_Bβ_{2c+1}τ_B⁻¹ with τ_B = swap∘φ_c, where φ_b : x ↦ x, y ↦ x^{−b}y.
+
+## 0. Results at a glance
+
+| # | statement | label |
+|---|---|---|
+| 1 | **Theorem W for every m**: W_m ~AC H_m(W_m) with μ(H_m) = [[−1,−13],[0,1]], and Ŝ(W_m) is infinite | **Lean** `FamilyW.W_escape`, `FamilyW.stabW_matrices_infinite` (all m : ℕ) |
+| 2 | **Theorem F**: ⟨⟨F_c⟩⟩ = F₂ ⟺ 3 ∤ 2c+1 (c ∈ ℤ); F₂/⟨⟨F_c⟩⟩ is trivial for c ≢ 1 (mod 3) | **Lean** `FamilyF.F_trivial`, `F_quotient_trivial`, `F_nontrivial`, `F_iff` |
+| 3 | **Uniform D₆**: D₆ ⊆ Ŝ(F_c) for every c ∈ ℕ | **Lean** `FamilyF.D6_le_mu_stab_F`, `F_family` |
+| 4 | Keys: key_A(c) = (ab)^{c+2}(a⁻¹b)^{c−1} ∈ ℤ/5∗ℤ/2 (length 4c+2), key_B(c) = (a^cb)³(ab)² ∈ ℤ/(2c+1)∗ℤ/2 (length 10) | **proved** (Lemma 3.1); computed check for c ≤ 200 |
+| 5 | Four T(2,·) junctions for every c: the source state and its images under ρ_A and ρ_B, with partner reflections R_B, R_AR_BR_A (A) and R_A, R_BR_AR_B = −R_AR_BR_A (B_c) | **proved**, **Lean** `FamilyF.second_junctions`, `rhoA_frozen`, `rhoB_frozen` |
+| 6 | (E_c) These are *all* T(2,·) junctions of A and B_c, at every length | **computed** (exact, by R28 Theorem A): both families for c = 2–40, 45, 50, 60, 80; B_c alone also for c = 61, 70, 80, 90, 100, 125, 150, 175, 200, 250, 300 (§3.3); second engine for c = 2–24; c = 1 differs |
+| 7 | **T(2,·)-closure theorem**: if (E_c) holds, the T(2,·)-skeleton of F_c is the ⟨ρ_A,ρ_B⟩-orbit of {A, B_c}, and all its hidden reflections and frame comparisons lie in D₆ | **proved** given (E_c); so it holds for c = 2–40, 45, 50, 60, 80, where (E_c) is computed for both families; **conjectured** for all c ≥ 2 |
+| 8 | For c ≥ 3 the torus skeleton has only the two source families; there is no T(m,·) junction partner of length ≤ 150 | **computed** to L_t = 150 for the c of §3.5 |
+| 9 | C4 (c = 2) has extra T(5,·) families (cusp-only), and c = 1 has T(3,4) and T(3,5) families and extra B-junctions. The T(5,·)/T(2,·) chain and the T(3,4)-type family are small-c phenomena | **computed** |
+| 10 | **No uniform escape exists among T(2,·) junctions**: for every computed c, every T(2,·) reflection reachable through T(2,·) junctions lies in D₆. An escape, if any, must use T(m,·) junctions longer than 150, or bridges | computed (exact for the T(2,·) layer) / **open** beyond it |
+
+Certificates: none. No escape was found, so there was nothing to certify; the D₆ part is now Lean for all c.
+
+## 1. What was asked and the answer in one paragraph
+
+The question was whether the torus skeleton of F_c is uniform in c, and whether there is a uniform escape (a T(2,·) or T(m,·) partner reflection outside D₆ for all c) or a uniform non-escape structure.
+
+The skeleton is uniform for c ≥ 3. It has two vertices (key_A(c), key_B(c), Lemma 3.1). Each vertex has exactly two T(2,·) junction partners at every length (computed exactly), and these are explained for all c by the two hidden reflections (Proposition 3.2, Lean). The reflections close up: the T(2,·)-skeleton is the orbit of the two source families under Γ = ⟨ρ_A, ρ_B⟩. Its reflections are, modulo ±I, exactly the three reflections of D₆/{±I} ≅ S₃ (Theorem 3.3).
+
+So there is **no uniform T(2,·) escape**. What we have is a uniform non-escape structure theorem for the T(2,·) layer. It is unconditional for each computed c and conditional on (E_c) in general. The remaining layers are T(m,·) junctions, of which none of length ≤ 150 exist for c ≥ 3, and bridges, which are open. The small members differ: c = 1 has a group of order 120, and c = 2 is C4. Their extra structure (C4's T(5,·)/T(2,·) chain, the T(3,4)-type families) does not occur for c ≥ 3 up to length 150.
+
+## 2. Lean formalisation
+
+All files compile with `lake env lean`. There is no `sorry` and no `native_decide`, and `#print axioms` shows only `[propext, Classical.choice, Quot.sound]` for every theorem listed. Logs: `results/round29_family_lean_W.log`, `results/round29_family_lean_F.log`.
+
+### 2.1 Theorem W for all m: `lean/ACResearch/Round29/FamilyW.lean`
+
+Round 28 (escape §1) proved Theorem W on paper, modulo two fixed trefoil identities, and noted that no Lean formalisation was done. That file is generated by `experiments/round29_family_wlean.py`. Main theorems, for every `m : ℕ`, with W_m = (`rW`, `sW m`) = (x³YXyXY, x y^m x Y^{m+1}):
+
+- `W_escape m : H m ∈ stab (rW, sW m) ∧ matOf (H m) = (-1, -13, 0, 1)`;
+- `stabW_matrices_infinite m : Set.Infinite {M | ∃ σ ∈ stab (rW, sW m), matOf σ = M}`;
+- `key_identity m : (cc * theta (sW m) * cc⁻¹)⁻¹ * wW m ∈ ⟨⟨x³y²⟩⟩`, the m-uniform frozen identity.
+
+**Method.** The m-dependence is isolated in pure group theory.
+
+1. θ maps rW to R = x³y² exactly (`theta_rW`, by `decide`).
+2. In G = F₂/⟨⟨R⟩⟩ the class Z of x³ is central (`Zq_central`).
+3. Round 28's two fixed identities (W1) are reformulated as two relations in G (`G1_mem`, `G2_mem`). Each is an explicit product of conjugates of R^{±1}, checked by kernel `decide`:
+   - (G1) q₁ = cθ(x)c⁻¹Z⁻¹, with 164 conjugates and 9,458 letters;
+   - (G2) P₁⁻¹ = cθ(y)c⁻¹Z⁻², with 117 conjugates and 6,061 letters.
+4. A general **central-twist lemma** (`central_twist`): if ψ(g) = cθ(g)c⁻¹Z^{e_g} on the two generators, then ψ(u) = cθ(u)c⁻¹Z^{e₁e_x(u)+e₂e_y(u)} for all u.
+5. For ψ : x ↦ q₁, y ↦ P₁⁻¹ we have ψ(s_m) = w_m. Since ev(s_m) = (2,−1) for every m, the Z-exponent is −2+2 = 0. Hence w_m ≡ cθ(s_m)c⁻¹ mod ⟨⟨R⟩⟩ for all m, and Round 24's `frozen_partner` gives (R, θ(s_m)) ~AC (R, w_m).
+6. w_m is conjugate to `twistWord θ₀ (m+1) m` (`twistWord_eq`). Its hidden reflection ρ_m has matrix (−6,5,−7,6) for every m (`matOf_twist_hidden`), and H_m = θ⁻¹ρ_mθ has matrix (−1,−13,0,1).
+7. Infinitude: σ₁ = H_m·h₁h₂h₁, where h₁ and h₂ are the hidden reflections of rW and s_m, has matrix (1,−10,0,1) for every m.
+
+This proves Round 27's Conjecture 4.1 (Round 28 Theorem W) in Lean, uniformly in m (m = 0 included). The witnesses were produced with the torus normal form of `experiments/round27_newcand_cert.py`. The generator asserts each identity in Python before writing it, and Lean re-checks it independently by `decide`.
+
+### 2.2 Theorem F: `lean/ACResearch/Round29/FamilyF.lean`
+
+- `F_trivial (c : ℤ) (hc : ¬ 3 ∣ 2c+1) : Subgroup.normalClosure {x⁴yx⁻¹y, y^{c+1}xy^{−c}x} = ⊤`.
+- `F_quotient_trivial`: every element of `F₂ ⧸ ⟨⟨F_c⟩⟩` is 1 under the same hypothesis.
+- `F_nontrivial (c : ℤ) (hc : 3 ∣ 2c+1) : … ≠ ⊤`. The proof is an explicit homomorphism to Perm(Fin 5) with x ↦ (0 1 2 3 4) and y ↦ (1 2 4); both relators are checked by `decide`, and x does not map to 1.
+- `F_iff`: ⟨⟨F_c⟩⟩ = F₂ ⟺ 3 ∤ 2c+1. For c ∈ ℕ the hypothesis is `c % 3 ≠ 1` (`not_dvd_of_mod`).
+
+The proof formalises Round 28 Lemma F0 and the dihedral argument:
+
+- x⁵ = (x⁻¹y)⁻² and y^{2c+1} = (y^{−c}x)⁻² are central (`central_of_gen`).
+- The abstract lemma `dihedral_trivial` / `dihedral_core` applies in G ⧸ ⟨⟨x⁵, y^{2c+1}⟩⟩. With a = y^{−c}x and b = y^c it uses Bezout 3k = 1 + (2c+1)t, then ab³a⁻¹ = b⁻³, (ab)² = (ab)⁵ = 1, and b = 1.
+- So x is central in G, and then x³y² = yx² = 1 forces x = y = 1.
+
+The identification of the group as SL(2,5) when 3 | 2c+1 (Round 28 F(b)) is not formalised; only nontriviality is.
+
+### 2.3 Uniform D₆ ⊆ Ŝ(F_c) and the second junctions (same file)
+
+- `relF1 = twistWord 1 4 1` and `relF2 c = twistWord swap (c+1) c`, so Round 27's `twist_hidden_mem_stab` gives ρ_A, ρ_B ∈ stab F_c for every c (`rhoA_mem`, `rhoB_mem`).
+- `matOf_twist_hidden` gives their matrices, (1,−3,0,−1) and (−1,0,−1,1), independent of c (`matOf_rhoA`, `matOf_rhoB`).
+- `D6_le_mu_stab_F (c : ℕ)`: every matrix of Round 24's list `D6` is μ of an element of stab F_c (via `le_mu_of_words`).
+- `F_family (c : ℕ) (hc : c % 3 ≠ 1)`: F_c presents the trivial group and D₆ ⊆ Ŝ(F_c).
+
+This replaces the per-member certificates of Rounds 24–27 (C4 up to ε_y, R107, V20b, V22, F(4,1,9,8), F(4,1,10,9)) by one theorem. By maximality of D₆ (classical), Ŝ(F_c) is either D₆ or infinite.
+
+The theorems `rhoA_frozen`, `rhoB_frozen` and `second_junctions` are the existence half of §3.2:
+
+- ρ_A(r_B) ≡ r_B mod ⟨⟨r_A⟩⟩, and ρ_B(r_A) ≡ r_A mod ⟨⟨r_B⟩⟩, via Round 24 `hidden_frozen`;
+- the partner relators are T(2,·) words;
+- ρ_Aρ_Bρ_A⁻¹ and ρ_Bρ_Aρ_B⁻¹ lie in stab F_c, with matOf(ρ_Aρ_Bρ_A) = (2,−3,1,−2) and matOf(ρ_Bρ_Aρ_B) = (−2,3,−1,2).
+
+## 3. Uniform analysis of the torus skeleton
+
+### 3.1 The two source families
+
+r_A = φ₁(x⁵y²) and r_B = swap(φ_c(x^{2c+1}y²)). Both are twisted T(2,·) words, with frames μ(φ₁) = [[1,−1],[0,1]] and μ(swap∘φ_c) = [[0,1],[1,−c]]. These match the skeleton engine's frames, e.g. [[0,1],[1,−3]] for c = 3.
+
+**Lemma 3.1 (keys; proved).** In Ḡ_A = ⟨a,b | a⁵, b²⟩ the key of A is the cyclic word key_A(c) = (ab)^{c+2}(a⁻¹b)^{c−1}, of length L_A = 4c+2. In Ḡ_B = ⟨a,b | a^{2c+1}, b²⟩ the key of B_c is key_B(c) = (a^cb)³(ab)², of length L_B = 10 for every c. Hence H₀ = ⌊PL/4⌋ = 5c+2 for both families.
+
+*Proof.* φ₁⁻¹ : y ↦ xy. Then φ₁⁻¹(r_B) = (xy)^{c+1}x(y⁻¹x⁻¹)^cx ↦ (ab)^{c+1}a(ba⁻¹)^{c−1}b = (ab)^{c+2}(a⁻¹b)^{c−1}, using b⁻¹ = b. Next, φ_c⁻¹ : y ↦ x^cy. Then φ_c⁻¹(swap r_A) = (x^cy)⁴xy⁻¹x^{1−c} ↦ (a^cb)⁴ab·a^{1−c}, which is cyclically (a^cb)³(ab)². Both words are cyclically reduced because a^{±1}, a^c ≠ 1. ∎
+
+Computed check: `experiments/round29_family_keys.py 200` recomputes both keys by direct free-product reduction for c = 1..200. It also compares the keys printed by the Round 26 skeleton engine for every c of the batch (two independent computations); all agree.
+
+### 3.2 Four junctions for every c (proved; Lean)
+
+**Proposition 3.2.** For every c ≥ 0:
+
+- (a) F_c is a junction of A and B_c. The partner reflection of A at F_c is ρ_B (matrix R_B), and that of B_c is ρ_A (matrix R_A).
+- (b) β_n induces the identity on ⟨x,y | xⁿy²⟩, since β_n(y) = y⁻¹x⁻ⁿ ≡ y⁻¹y² = y. Hence ρ_A induces the identity on F₂/⟨⟨r_A⟩⟩, and (r_A, ρ_A(r_B)) is one frozen move from F_c. It is a second T(2,2c+1) junction of A, whose partner family is ρ_A(B_c) with hidden reflection ρ_Aρ_Bρ_A⁻¹, of matrix R_AR_BR_A = [[2,−3],[1,−2]].
+- (c) Symmetrically, (ρ_B(r_A), r_B) is a second T(2,5) junction of B_c, with partner reflection matrix R_BR_AR_B = [[−2,3],[−1,2]] = −R_AR_BR_A.
+
+*Proof.* (a) is immediate. (b) and (c) follow from the displayed congruence, Round 24's `hidden_frozen`, and the fact that automorphic images of T(2,·) words are T(2,·) words. All of this is Lean (`second_junctions`, `rhoA_frozen`, `rhoB_frozen`). ∎
+
+Modulo ±I, the partner reflections are the three reflections R_A, R_B, R_AR_BR_A of D₆/{±I} ≅ S₃.
+
+### 3.3 Exactness (E_c): computed, exact at every length
+
+Round 28's Corollary 3.2 makes this exact: the T(2,·) partners of a torus family are exactly the χ-lifts of the Ḡ-solutions of height ≤ H₀. `experiments/round29_family_gsol_batch.py` uses it to compute the complete T(2,·) junction list of A and B_c at every length, with `round28_finiteness_gsol.py`. Output: `results/round29_family_gsol_batch.txt`.
+
+| c | A (T(2,5), L = 4c+2): Ḡ-solution slopes; partner slopes; reflections | B_c (T(2,2c+1), L = 10): Ḡ-solution slopes; partner slopes; reflections |
+|---|---|---|
+| 1 | (1,±1); (1,1),(4,1); R_B, R_AR_BR_A | (1,±1),(4,±3),(6,±5); **4 partners** (1,1),(2,1),(4,3),(5,3), all in D₆ |
+| 2 (C4) | (1,±1),(6,±5); (1,1),(4,1); R_B, R_AR_BR_A | (2,±1); (2,1),(3,1); R_A, R_BR_AR_B |
+| 3–40, 45, 50, 60, 80 | (1,±1) (8 solutions); (1,1),(4,1); R_B, R_AR_BR_A | (c,±1) (4 solutions); (c,1),(c+1,1); R_A, R_BR_AR_B |
+
+Neither source family has cusp residue classes for any c. Every row has `matches_prediction=True` for c ≥ 2. For c = 1, B₁ is a trefoil family with two extra partners, both with reflections in D₆; that member has group SL(2,5), so it is not a candidate. c ≡ 1 (mod 3) with c ≥ 4 (groups SL(2,5)) behave exactly like the other c.
+
+**Second engine.** `experiments/round29_family_gbar_check.sh` runs Round 27's C++ engine `r27gbar --exactlift` at H = 5c+5 ≥ H₀ for c = 2–24 (`results/round29_family_gbar_check.txt`). It reports the same partner slopes and the same reflections modulo ±I; that engine prints R_AR_BR_A where gsol prints R_BR_AR_B = −R_AR_BR_A. Round 28 had already done this for c = 5, 6 (V20b, V22) at H = 40.
+
+**B_c alone, large c.** `experiments/round29_family_bonly.sh` runs the same exact enumeration for the B_c-family only (`results/round29_family_bonly.txt`). Its key length stays 10, so this is cheap: 7 s at c = 100. For c = 61, 70, 80, 90, 100, 125, 150, 175, 200, 250, 300 it finds exactly 4 Ḡ-solutions at (c,±1), no cusp classes, and partner slopes (c,1), (c+1,1) with reflections R_A and R_BR_AR_B. The A-family's key length 4c+2 makes it the expensive half; it was run up to c = 80 (L_A = 322, H₀ = 402).
+
+So for c ∈ {2,…,40, 45, 50, 60, 80}, (E_c) holds: A and B_c have exactly the T(2,·) junctions of Proposition 3.2 and no others, at any length. The two computed partners of each family are realized by the source junction and its ρ-image, since their reflections (mod ±I) match.
+
+### 3.4 The T(2,·)-closure theorem (uniform non-escape structure)
+
+**Theorem 3.3 (proved, given (E_c)).** Let c satisfy (E_c). Let 𝔗₂(F_c) be the set of torus families reachable from A by chains of T(2,·) junctions, at any length. Put Γ = ⟨ρ_A, ρ_B⟩ ⊆ stab F_c. Then:
+
+1. 𝔗₂(F_c) = {g(A), g(B_c) : g ∈ Γ}. In particular it has exactly two Aut-orbits of families (keys key_A(c), key_B(c)).
+2. Every hidden reflection of a family in 𝔗₂(F_c) is Γ-conjugate to ρ_A or ρ_B, and every frame comparison is μ of an element of Γ. All lie in μ(Γ) = D₆; modulo ±I the reflections are the three reflections of S₃.
+3. So the Round 28 gap-theorem criterion ("every T(2,·) reflection lies in D") holds on 𝔗₂(F_c). An escape Ŝ(F_c) ⊋ D₆ would need a T(2,·) family of the class outside 𝔗₂(F_c), reachable only through T(m,·) junctions (m ≥ 3) or bridges.
+
+*Proof.* Induct along junction chains.
+
+- A family reached so far has the form g(A) or g(B_c) with g ∈ Γ, and g ∈ stab F_c maps the class onto itself.
+- Its T(2,·) junctions are the g-images of those of A (resp. B_c). By (E_c) these are g(F_c) and gρ_A(F_c) (resp. gρ_B(F_c)).
+- The partner families are therefore g(B_c) and gρ_A(B_c) (resp. g(A) and gρ_B(A)), again in the Γ-orbit.
+- The hidden reflection of g(V) is gρ_Vg⁻¹. Frames change by μ(g) ∈ μ(Γ) = ⟨R_A, R_B⟩ = D₆, using Lean `matOf_rhoA`, `matOf_rhoB`, and the order-12 computation in `round29_family_keys.py`. ∎
+
+Status:
+
+- **proved and computed** for c ∈ {2,…,40, 45, 50, 60, 80} (C4 included: its A and B₂ families satisfy (E₂); C4's other families are not reachable through T(2,·) junctions of these two);
+- **conjectured** for all c ≥ 2;
+- the heuristic in §3.6 explains why (E_c) should hold for all c ≥ 3.
+
+### 3.5 T(m,·) junctions, the T(5,·)/T(2,·) chains and the T(3,4)-type families
+
+The Round 26 skeleton engine enumerates every torus word of every type T(P′,Q′) with P′+Q′ ≤ L_t, and every primitive word, of cyclic length ≤ L_t. It records every junction of the source families and of each family found. Runs: `experiments/round29_family_skeletons.sh` at L_t = 150 (`results/round29_family_skeletons_L150.txt`), and L_t = 30 inside the batch.
+
+- **c ≥ 3**: runs at L_t = 150 for c = 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 17, 20. Each enumerates 370,678 torus and primitive words and takes about 30 s.
+
+  | c | families (types) | skeleton edges | frame comparisons outside D₆ | hidden reflections outside D₆ | primitive partners |
+  |---|---|---|---|---|---|
+  | 3–12, 14, 15 | 2 (T(2,5), T(2,2c+1)) | 4 | 0 of 4 | 0 of 2 | 0 |
+  | 17, 20 | 2 (T(2,5), T(2,2c+1)) | 3 | 0 of 3 | 0 of 2 | 0 |
+
+  For c = 17 and 20, one of the four junction partners of Proposition 3.2 is longer than 150 in its family's standard frame, so the length-bounded skeleton misses it; the exact enumeration of §3.3 has it. So for these c there is **no T(m,·) junction partner (m ≥ 3) of either source family of length ≤ 150** (computed), and no T(5,·)/T(2,·) chain or T(3,4)-type family appears. The four T(2,·) edges are exactly those of Proposition 3.2. This is a finite search, and it says nothing about partners longer than 150; for the A-family every partner has length ≥ |key_A| = 4c+2.
+- **c = 2 (C4)**: at L_t = 30 there are already two extra families, T(5,8) and T(5,17), both with key length 4 and only cusp Ḡ-solutions (2 residue classes each). This is the start of C4's T(5,·)/T(2,·) chain. In Round 26's L_t = 100 skeleton (`results/round26_families_skel_c4_L100.txt`) the A-family has **T(5,·) junctions** to a progression of T(5,k) families (k = 7, 8, 17, 18, 33, 42, 58, …), and T(5,8) and T(5,17) have T(2,·) junctions to progressions of T(2,n) families (n = 11, 21, 27, …).
+  - So C4's chain hangs off A through T(5,·) junctions (layer L1), not through T(2,·) junctions. It lies outside 𝔗₂(C4), which Theorem 3.3 describes.
+  - C4's T(3,4) family is a bridge family: it is reached only through non-torus states in Round 26's orbit census and has no torus partner of length ≤ 100. Round 28 showed it has no T(2,·) junction at any length.
+- **c = 1**: T(3,4) and T(3,5) families appear at L_t = 30. The T(3,4) family has one partner slope (1,1) with reflection R_A.
+
+*Heuristic explanation (not a proof).* For c = 2 the two relators have the same type T(2,5) and equal key lengths L_A = L_B = 10. This coincidence produces A's extra Ḡ-solutions at (6,±5) (which have no χ-lift) and the short T(5,·) partners. For c ≥ 3, L_A = 4c+2 > 10 = L_B, and the types differ. The extra structure needs short torus partners, and none exist up to length 150.
+
+### 3.6 Is there a uniform escape? Why (E_c) should hold for all c
+
+**No uniform T(2,·) escape exists.** For every computed c, every T(2,·) reflection reachable through T(2,·) junctions lies in D₆ (Theorem 3.3). A uniform T(2,·) escape would contradict (E_c) for every large c.
+
+A uniform T(m,·) escape is not excluded, but there is none of length ≤ 150 for any c ≥ 3 run.
+
+*Heuristic for (E_c), all c ≥ 3* (the B-half is computed up to c = 300).
+
+- For B_c the key has fixed shape and length 10 (Lemma 3.1). By Round 28 Corollary 3.2 a Ḡ-solution has ‖g‖ = 2·min|u_i| ≤ 10 and |n| ≤ 10/‖g‖ + 2.
+- Its only long periodic segment is (a^cb)³, which forces g ~ a^cb, ‖g‖ = 2, and slope (c,±1).
+- Once 2c+1 exceeds a fixed bound, the exponent congruences mod 2c+1 become c-independent integer equations. That is what the data show: 4 solutions at (c,±1) for every computed c (3–40, 45, 50, 60, 80), and at the eleven values from 61 to 300 that were run.
+- For A the key (ab)^{c+2}(a⁻¹b)^{c−1} has two long periodic segments of periods ab and a⁻¹b. The data show 8 solutions at (1,±1) for every c ≠ 2.
+
+Making this a proof means a periodic-subword case analysis in ℤ/(2c+1)∗ℤ/2 (resp. ℤ/5∗ℤ/2), uniform in c. That is Lead 1.
+
+## 4. Certificates
+
+None were produced, because no escape was found. The D₆ ⊆ Ŝ(F_c) statement, previously certified per member in coordinator format (Rounds 24–27), is now a single Lean theorem for all c.
+
+## 5. Open
+
+- (E_c) for all c ≥ 3 (uniform proof; Lead 1). Theorem 3.3 is then unconditional for the whole family.
+- T(m,·) junctions (layer L1) of A and B_c beyond length 150. Round 28's Theorem A_m is conjectured.
+- Bridges (layer L3) for F_c with c ≥ 3.
+- Ŝ(F_c) = D₆ or an escape for any single c ≥ 3: open, as before.
+
+## Reproduction
+
+All commands are run from `/home/user/ac-conjecture-proof`; S is a scratch directory.
+
+```bash
+# Lean (no ulimit for Lean)
+export PATH=$HOME/.elan/bin:$PATH; cd lean
+nice -n 10 lake env lean ACResearch/Round29/FamilyW.lean   # ~25 s; prints the three #print axioms lines
+nice -n 10 lake env lean ACResearch/Round29/FamilyF.lean   # ~12 s; prints nine #print axioms lines
+cd ..
+# regenerate FamilyW.lean (asserts theta(rW) = x^3y^2, the inverse bases, and both witnesses before writing)
+python3 -B experiments/round29_family_wlean.py lean/ACResearch/Round29/FamilyW.lean
+# engines
+g++ -O2 -march=native -std=c++17 -o S/r26skel experiments/round26_families_skeleton.cpp
+g++ -O2 -march=native -std=c++17 -o S/r27gbar experiments/round27_twisted_gbar.cpp
+# exact T(2,.) junction lists of both source families (Theorem A + gsol); about 40 min on a loaded machine
+nice -n 10 bash -c 'ulimit -v 3000000; python3 -B experiments/round29_family_gsol_batch.py S/r26skel S/gsb $(seq 1 40) 45 50 60 80' \
+   > results/round29_family_gsol_batch.txt
+# second engine (r27gbar --exactlift at H = 5c+5 >= H0), uses the .fam files written above
+nice -n 10 bash -c 'ulimit -v 3000000; bash experiments/round29_family_gbar_check.sh S/r27gbar S/gsb $(seq 2 24)' \
+   > results/round29_family_gbar_check.txt                     # about 8 min
+python3 -B experiments/round29_family_gbar_compare.py results/round29_family_gbar_check.txt \
+   > results/round29_family_gbar_compare.txt                   # compares with the prediction, mod +-I
+# B_c-family alone for large c (key length 10; ~5 min in total)
+nice -n 10 bash -c 'ulimit -v 3000000; bash experiments/round29_family_bonly.sh S/r26skel S/bonly 61 70 80 90 100 125 150 175 200 250 300' \
+   > results/round29_family_bonly.txt
+# keys (Lemma 3.1) by direct free-product reduction, and against the skeleton engine's keys; D6 = <R_A,R_B>
+python3 -B experiments/round29_family_keys.py 200 --famdir S/gsb > results/round29_family_keys.txt
+# torus skeletons to length 150
+nice -n 10 bash -c 'ulimit -v 3000000; bash experiments/round29_family_skeletons.sh S/r26skel 150 3 4 5 6 7 8 9 10 11 12 14 15 17 20' \
+   > results/round29_family_skeletons_L150.txt
+```
+
+## Leads for Round 30
+
+1. **Prove (E_c) uniformly in c.** That makes Theorem 3.3 an unconditional T(2,·)-layer non-escape theorem for an infinite family of trivial-group presentations.
+   - B_c: the key is (a^cb)³(ab)² of fixed length 10, and Theorem A bounds ‖g‖ ≤ 10 and |n| ≤ 7, so this is a finite periodic-subword case analysis in ℤ/(2c+1)∗ℤ/2 that becomes c-independent for 2c+1 large.
+   - A: the key is (ab)^{c+2}(a⁻¹b)^{c−1} in ℤ/5∗ℤ/2.
+   - The data give the exact target: 4 Ḡ-solutions at (c,±1) for B_c (computed for c = 3–40, 45, 50, 60, 80 and eleven values up to 300), and 8 at (1,±1) for A (c = 3–40, 45, 50, 60, 80). Both are confirmed by a second engine for c ≤ 24.
+2. **T(m,·) layer for F_c.** Proving Round 28's Theorem A_m (m = 3,4,5) plus a T(m,·) lift would extend the exact enumeration to T(m,·) junctions. The skeletons predict no T(m,·) junction at all for c ≥ 3. Together with Lead 1 this would reduce "Ŝ(F_c) = D₆ for all c ≥ 3" to the bridge layer (L3) alone. That is the cleanest route to a uniform structure theorem, and it would also say exactly where a disproof invariant would have to live.
+3. **Bridges for small c ≥ 3 (R107 = F₃, V20b = F₅).** The only remaining escape route is through non-torus states. An E59-style bridge search (non-torus paths between torus states, Round 28 §4.1) on F₃ and F₅ is the natural next computation. A bridge escape for one c would likely transfer to all c by the uniformity of §3, and could then be proved with parameter-c identities as in `FamilyW.lean`, whose central-twist method is reusable.
