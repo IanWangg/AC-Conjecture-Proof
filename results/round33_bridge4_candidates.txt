@@ -1,0 +1,134 @@
+# round33_bridge4_candidates.txt -- Round 33, track bridge4: open-end frozen closure (experiments/round33_bridge4_open.cpp) on the six candidates.
+# Run a: depth 3, L 26, budget 20000 (wl = bwl = 18 for U18a, 21 for V20a/V20b/V20c/V22); extra U18a run wl = bwl = 20, L 26, depth 3.
+# Run b: depth 4, L 28, budget 20000 (V's wl 21 bwl 22; U18a wl 20 bwl 20; F3 wl 16 bwl 18).
+# Reference groups and seeds: research/round-33-bridge4.md section 4.  Every line '# T(2,P) end states: ... OUTSIDE D 0' and
+# 'frame coincidences outside D 0' means: no escape and no bridge found within the stated bounds (computed, finite search).
+## run a: u18a
+# round33_bridge4_open wl<=18 bwl<=18 L=26 budget=20000 depth=3 |ref|=12 files: seeds/u18a_f0_c30.seeds seeds/u18a_f1_c32.seeds
+# seeds 59010: torus partners skipped 54, partner WL > 18 skipped 54106; seed T(2,P) reflections checked 59010 (outside D: 0); seed frame coincidences outside D 0; start nodes 363 (classes 313)
+# nodes 720 (by depth: 1:363 2:340 3:17), classes 338, frozen-family searches 720 (hit budget: 0), states 82447, recorded states 31430
+# torus states met: T(2,5):373 T(2,9):384
+# T(2,P) end states: reflection in D 757, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 16.2s
+## run a: v20a
+# round33_bridge4_open wl<=21 bwl<=21 L=26 budget=20000 depth=3 |ref|=12 files: seeds/v20a_f0_c30.seeds seeds/v20a_f1_c32.seeds
+# seeds 1884: torus partners skipped 30, partner WL > 21 skipped 0; seed T(2,P) reflections checked 1884 (outside D: 0); seed frame coincidences outside D 0; start nodes 405 (classes 337)
+# nodes 914 (by depth: 1:405 2:465 3:44), classes 374, frozen-family searches 914 (hit budget: 0), states 27156, recorded states 10502
+# torus states met: T(2,7):468 T(2,9):508
+# T(2,P) end states: reflection in D 976, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 5.5s
+## run a: v20b
+# round33_bridge4_open wl<=21 bwl<=21 L=26 budget=20000 depth=3 |ref|=12 files: seeds/v20b_f0_c28.seeds seeds/v20b_f1_c28.seeds
+# seeds 7154: torus partners skipped 20, partner WL > 21 skipped 0; seed T(2,P) reflections checked 7154 (outside D: 0); seed frame coincidences outside D 0; start nodes 1681 (classes 1681)
+# nodes 5029 (by depth: 1:1681 2:2837 3:511), classes 2672, frozen-family searches 5029 (hit budget: 0), states 166272, recorded states 75463
+# torus states met: T(2,11):280 T(2,5):4464
+# T(2,P) end states: reflection in D 4744, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 36.4s
+## run a: v20c
+# round33_bridge4_open wl<=21 bwl<=21 L=26 budget=20000 depth=3 |ref|=12 files: seeds/v20c_f0_c28.seeds seeds/v20c_f1_c28.seeds
+# seeds 1562: torus partners skipped 22, partner WL > 21 skipped 0; seed T(2,P) reflections checked 1562 (outside D: 0); seed frame coincidences outside D 0; start nodes 368 (classes 368)
+# nodes 1337 (by depth: 1:368 2:875 3:94), classes 589, frozen-family searches 1337 (hit budget: 0), states 63185, recorded states 25753
+# torus states met: T(2,11):309 T(2,5):986
+# T(2,P) end states: reflection in D 1295, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 14.4s
+## run a: v22
+# round33_bridge4_open wl<=21 bwl<=21 L=26 budget=20000 depth=3 |ref|=12 files: seeds/v22_f0_c28.seeds seeds/v22_f1_c28.seeds
+# seeds 1426: torus partners skipped 20, partner WL > 21 skipped 0; seed T(2,P) reflections checked 1426 (outside D: 0); seed frame coincidences outside D 0; start nodes 337 (classes 337)
+# nodes 710 (by depth: 1:337 2:298 3:75), classes 457, frozen-family searches 710 (hit budget: 0), states 16406, recorded states 9106
+# torus states met: T(2,13):52 T(2,5):618
+# T(2,P) end states: reflection in D 670, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 3.7s
+## run a': u18a wl 20 bwl 20 L 26 depth 3
+# round33_bridge4_open wl<=20 bwl<=20 L=26 budget=20000 depth=3 |ref|=12 files: seeds/u18a_f0_c30.seeds seeds/u18a_f1_c32.seeds
+# seeds 59010: torus partners skipped 54, partner WL > 20 skipped 43566; seed T(2,P) reflections checked 59010 (outside D: 0); seed frame coincidences outside D 0; start nodes 1835 (classes 1729)
+# nodes 4266 (by depth: 1:1835 2:2311 3:120), classes 1914, frozen-family searches 4266 (hit budget: 0), states 253313, recorded states 88893
+# torus states met: T(2,5):2185 T(2,9):2056
+# T(2,P) end states: reflection in D 4241, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 82.9s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+## run b: v22
+# round33_bridge4_open wl<=21 bwl<=22 L=28 budget=20000 depth=4 |ref|=12 files: seeds/v22_f0_c28.seeds seeds/v22_f1_c28.seeds
+# seeds 1426: torus partners skipped 20, partner WL > 21 skipped 0; seed T(2,P) reflections checked 1426 (outside D: 0); seed frame coincidences outside D 0; start nodes 337 (classes 337)
+# nodes 1876 (by depth: 1:337 2:1132 3:367 4:40), classes 1276, frozen-family searches 1876 (hit budget: 0), states 99287, recorded states 62253
+# torus states met: T(2,13):91 T(2,5):1686
+# T(2,P) end states: reflection in D 1777, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 37.2s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+## run b: v20c
+# round33_bridge4_open wl<=21 bwl<=22 L=28 budget=20000 depth=4 |ref|=12 files: seeds/v20c_f0_c28.seeds seeds/v20c_f1_c28.seeds
+# seeds 1562: torus partners skipped 22, partner WL > 21 skipped 0; seed T(2,P) reflections checked 1562 (outside D: 0); seed frame coincidences outside D 0; start nodes 368 (classes 368)
+# nodes 2541 (by depth: 1:368 2:1851 3:266 4:56), classes 1177, frozen-family searches 2541 (hit budget: 0), states 216048, recorded states 89391
+# torus states met: T(2,11):534 T(2,5):1972
+# T(2,P) end states: reflection in D 2506, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 98.4s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+## run b: v20a
+# round33_bridge4_open wl<=21 bwl<=22 L=28 budget=20000 depth=4 |ref|=12 files: seeds/v20a_f0_c30.seeds seeds/v20a_f1_c32.seeds
+# seeds 1884: torus partners skipped 30, partner WL > 21 skipped 0; seed T(2,P) reflections checked 1884 (outside D: 0); seed frame coincidences outside D 0; start nodes 405 (classes 337)
+# nodes 1369 (by depth: 1:405 2:872 3:64 4:28), classes 626, frozen-family searches 1369 (hit budget: 0), states 76271, recorded states 31953
+# torus states met: T(2,7):733 T(2,9):712
+# T(2,P) end states: reflection in D 1445, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 30.0s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+## run b: v20b
+# round33_bridge4_open wl<=21 bwl<=22 L=28 budget=20000 depth=4 |ref|=12 files: seeds/v20b_f0_c28.seeds seeds/v20b_f1_c28.seeds
+# seeds 7154: torus partners skipped 20, partner WL > 21 skipped 0; seed T(2,P) reflections checked 7154 (outside D: 0); seed frame coincidences outside D 0; start nodes 1681 (classes 1681)
+# nodes 11963 (by depth: 1:1681 2:7202 3:2558 4:522), classes 7169, frozen-family searches 11963 (hit budget: 0), states 746584, recorded states 384713
+# torus states met: T(2,11):527 T(2,5):11059
+# T(2,P) end states: reflection in D 11586, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 225.0s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+## run b: u18a
+# round33_bridge4_open wl<=20 bwl<=20 L=28 budget=20000 depth=4 |ref|=12 files: seeds/u18a_f0_c30.seeds seeds/u18a_f1_c32.seeds
+# seeds 59010: torus partners skipped 54, partner WL > 20 skipped 43566; seed T(2,P) reflections checked 59010 (outside D: 0); seed frame coincidences outside D 0; start nodes 1835 (classes 1729)
+# nodes 4285 (by depth: 1:1835 2:2316 3:120 4:14), classes 1921, frozen-family searches 4285 (hit budget: 0), states 504388, recorded states 178494
+# torus states met: T(2,5):2186 T(2,9):2066
+# T(2,P) end states: reflection in D 4252, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 120.8s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+## run b: f3
+# round33_bridge4_open wl<=16 bwl<=18 L=28 budget=20000 depth=4 |ref|=12 files: f3_A_c28.seeds f3_B_c30.seeds
+# seeds 230522: torus partners skipped 62, partner WL > 16 skipped 216842; seed T(2,P) reflections checked 230522 (outside D: 0); seed frame coincidences outside D 0; start nodes 896 (classes 854)
+# nodes 6800 (by depth: 1:896 2:3880 3:1825 4:199), classes 3840, frozen-family searches 6800 (hit budget: 0), states 1901514, recorded states 863787
+# torus states met: T(2,5):5322 T(2,7):895
+# T(2,P) end states: reflection in D 6217, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 411.3s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+## independent re-check (experiments/round33_bridge4_endcheck.py: GAP local reflection via round32_mech2_reflverify.py, Python F M F^-1 and membership in D)
+## sampled T(2,P) end states from runs with --dumpends 6 --dumpevery k (parameters in research/round-33-bridge4.md section 4.3)
+### v22
+END xxxxxxxyXXXXXYxYY xyxYxYxYxY F 0,1,1,1 local [[-4, -5], [3, 4]] R' [[1, 3], [0, -1]] agree inD
+END xxxxxxxyXXXXXXYXyXYY xyyyyxY F 0,1,-1,0 local [[-1, 0], [-3, 1]] R' [[1, 3], [0, -1]] agree inD
+END xxxxxxxxyXXXXYXyXyyXY xyyyyxY F 0,1,-1,0 local [[-1, 0], [-3, 1]] R' [[1, 3], [0, -1]] agree inD
+END xxxxxyXXXXYxYXXYxYY xYxYYYYYY F 2,1,1,0 local [[-1, 0], [7, 1]] R' [[1, 3], [0, -1]] agree inD
+END xxxxxxxyXyyXXXXYxyyy xyyyyxY F 0,1,-1,0 local [[-1, 0], [-3, 1]] R' [[1, 3], [0, -1]] agree inD
+END xxxxxxxyXXXXXyxYxYYXY xyxYxYxYxY F 0,1,1,1 local [[-4, -5], [3, 4]] R' [[1, 3], [0, -1]] agree inD
+ENDCHECK 6 checked, 6 agree with the C++ value (up to sign), 6 in D
+### u18a
+END xxxxxxyxYYYXXY xyyxYYY F 0,1,-1,0 local [[-1, 0], [1, 1]] R' [[1, -1], [0, -1]] agree inD
+END xxxxxyxYxYxYXXYYXy xyyxYYY F 0,1,-1,0 local [[-1, 0], [1, 1]] R' [[1, -1], [0, -1]] agree inD
+END xxxxxxyXXXYXYYYXY xYYxYYYYYYY F 4,1,-1,0 local [[-1, 0], [9, 1]] R' [[1, -1], [0, -1]] agree inD
+END xxxxxxyXXyxxxYYXXY xxxxxxxxxxYxY F 0,1,-1,-4 local [[1, 11], [0, -1]] R' [[-1, 0], [-3, 1]] agree inD
+END xxxxxyXXXyyyXYYY xxxxxxyXXXy F 0,1,1,0 local [[1, -3], [0, -1]] R' [[-1, 0], [-3, 1]] agree inD
+END xxxxxxyxYxYXYYXyXY xyyxYYY F 0,1,-1,0 local [[-1, 0], [1, 1]] R' [[1, -1], [0, -1]] agree inD
+ENDCHECK 6 checked, 6 agree with the C++ value (up to sign), 6 in D
+### v20a
+END xxxxxxyXXyyyyxYY xyyyyxYYY F 0,1,-1,0 local [[-1, 0], [-1, 1]] R' [[1, 1], [0, -1]] agree inD
+END xxxxxxyXXXyyyxYYYxyy xyyyyxYYY F 0,1,-1,0 local [[-1, 0], [-1, 1]] R' [[1, 1], [0, -1]] agree inD
+END xxxxxyXXXyyxYYYxYXyyy xyyyyxYYY F 0,1,-1,0 local [[-1, 0], [-1, 1]] R' [[1, 1], [0, -1]] agree inD
+END xxxxxxyXXYYYXyyyXYXy xxxxxxyXXXy F 0,1,-1,0 local [[1, -3], [0, -1]] R' [[-1, 0], [3, 1]] agree inD
+END xxxxyXXXyXYxYYYxyXyyy xyyyyyyxYYY F 1,0,0,-1 local [[-1, 0], [-3, 1]] R' [[-1, 0], [3, 1]] agree inD
+END xxxxxxyyxYxYxYYYYY xyyyxYYYY F 0,1,1,0 local [[-1, 0], [1, 1]] R' [[1, 1], [0, -1]] agree inD
+ENDCHECK 6 checked, 6 agree with the C++ value (up to sign), 6 in D
+### v20c
+END xxxxxxxyxYYYXXXY xyyxYYY F 0,1,1,0 local [[-1, 0], [1, 1]] R' [[1, 1], [0, -1]] agree inD
+END xxxxxyXXXXyxxyxYYxyy xyyyxYY F 0,1,-1,0 local [[-1, 0], [-1, 1]] R' [[1, 1], [0, -1]] agree inD
+END xxxxxyXXXXyyxYxYxxYYY xyyxYYY F 0,1,1,0 local [[-1, 0], [1, 1]] R' [[1, 1], [0, -1]] agree inD
+END xxxxxxyXXXXXYYYXXyy xyyyxYY F 0,1,-1,0 local [[-1, 0], [-1, 1]] R' [[1, 1], [0, -1]] agree inD
+END xxxxyXXXyXYYXYxyyXXXy xyyxYYY F 0,1,1,0 local [[-1, 0], [1, 1]] R' [[1, 1], [0, -1]] agree inD
+END xxxyXXyxyxYYYxyXYXY xyxyxYXYXY F 0,1,1,-1 local [[0, 1], [1, 0]] R' [[1, 1], [0, -1]] agree inD
+ENDCHECK 6 checked, 6 agree with the C++ value (up to sign), 6 in D
+### v20b
+END xxxxxxyXXXXYxYY xyxYxYxYxY F 0,1,1,1 local [[-4, -5], [3, 4]] R' [[1, 3], [0, -1]] agree inD
+END xxxxxxyXXXXYYXyyXYXy xyxYYYY F 0,1,1,0 local [[-1, 0], [3, 1]] R' [[1, 3], [0, -1]] agree inD
+END xxxxyXXYYXXXyyXYYXY xyxyxyxyxY F 0,1,-1,1 local [[-4, 5], [-3, 4]] R' [[1, 3], [0, -1]] agree inD
+END xxxxxyXXYYXXYxxYY xYxYxYxYxYYY F 2,1,1,1 local [[6, 5], [-7, -6]] R' [[1, 3], [0, -1]] agree inD
+END xxxxxxyXXXYxyyyxyyyyy xyyyyxY F 0,1,-1,0 local [[-1, 0], [-3, 1]] R' [[1, 3], [0, -1]] agree inD
+END xxxxxxyXXXYYXXyXYXyXY xyxyxyxyxY F 0,1,-1,1 local [[-4, 5], [-3, 4]] R' [[1, 3], [0, -1]] agree inD
+ENDCHECK 6 checked, 6 agree with the C++ value (up to sign), 6 in D
+### f3
+END xxxxyXXYxYY xyxYxYxYxY F 0,1,-1,-1 local [[-4, -5], [3, 4]] R' [[1, -3], [0, -1]] agree inD
+END xxxxyxYYXXXyxyy xyxyxyxyxY F 0,1,1,-1 local [[-4, 5], [-3, 4]] R' [[1, -3], [0, -1]] agree inD
+END xxxxyXXYxYXyXYYY xYxYYYYYY F 2,1,-1,0 local [[-1, 0], [7, 1]] R' [[1, -3], [0, -1]] agree inD
+END xxxyXXYxxxyyXyy xyxyxyxyxyyy F 2,-1,-1,1 local [[6, -5], [7, -6]] R' [[1, -3], [0, -1]] agree inD
+END xxxyxYxYxYYXXYxy xxxxxYXXY F 0,1,-1,-1 local [[1, 3], [0, -1]] R' [[-1, 0], [-1, 1]] agree inD
+END xxxyxYxxYxyyyXXy xxxxyXy F 1,0,0,1 local [[1, -3], [0, -1]] R' [[1, -3], [0, -1]] agree inD
+ENDCHECK 6 checked, 6 agree with the C++ value (up to sign), 6 in D
