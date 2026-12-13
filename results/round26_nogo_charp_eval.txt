@@ -1,0 +1,370 @@
+# Round 26 nogo: the characteristic-5 null-sector (type (ii)) solution of the two-label equations
+# (Fibonacci data mod 5) and the five characteristic-2 type (ii) points: verification and evaluation.
+# 2026-12-13. Commands as headed.
+
+=================== python3 -B experiments/round26_nogo_charp.py check
+prime 30 s-sign +1 w1=1: automatic eqs violated 0/140, round-25 template eqs violated 0/704
+prime 30 s-sign +1 w1=2: automatic eqs violated 0/140, round-25 template eqs violated 0/704
+prime 30 s-sign +1 w1=3: automatic eqs violated 0/140, round-25 template eqs violated 0/704
+prime 30 s-sign +1 w1=4: automatic eqs violated 0/140, round-25 template eqs violated 0/704
+prime 30 s-sign -1 w1=1: automatic eqs violated 0/140, round-25 template eqs violated 0/704
+prime 30 s-sign -1 w1=2: automatic eqs violated 0/140, round-25 template eqs violated 0/704
+prime 30 s-sign -1 w1=3: automatic eqs violated 0/140, round-25 template eqs violated 0/704
+prime 30 s-sign -1 w1=4: automatic eqs violated 0/140, round-25 template eqs violated 0/704
+prime 21 s-sign +1 w1=1: automatic eqs violated 0/140, round-25 template eqs violated 0/704
+prime 21 s-sign +1 w1=2: automatic eqs violated 0/140, round-25 template eqs violated 0/704
+prime 21 s-sign +1 w1=3: automatic eqs violated 0/140, round-25 template eqs violated 0/704
+prime 21 s-sign +1 w1=4: automatic eqs violated 0/140, round-25 template eqs violated 0/704
+prime 21 s-sign -1 w1=1: automatic eqs violated 0/140, round-25 template eqs violated 0/704
+prime 21 s-sign -1 w1=2: automatic eqs violated 0/140, round-25 template eqs violated 0/704
+prime 21 s-sign -1 w1=3: automatic eqs violated 0/140, round-25 template eqs violated 0/704
+prime 21 s-sign -1 w1=4: automatic eqs violated 0/140, round-25 template eqs violated 0/704
+prime 30: supported triads [(0, 0, 0), (0, 1, 1), (1, 1, 1)]; B on them: {(0, 0, 0): 0, (0, 1, 1): 0, (1, 1, 1): 0}
+prime 21: supported triads [(0, 0, 0), (0, 0, 1), (1, 1, 1)]; B on them: {(0, 0, 0): 0, (0, 0, 1): 0, (1, 1, 1): 0}
+start 8-disk polyhedron: Z = 2; 3 moved versions checked; Z(bubbled) = 0
+start 3-disk polyhedron: Z = 2; 8 moved versions checked; Z(bubbled) = 0
+start 2-disk polyhedron: Z = 2; 14 moved versions checked; Z(bubbled) = 0
+move-invariance violations: 0
+
+=================== python3 -B experiments/round26_nogo_charp.py table
+key = (chi, dim H1(F2), dim H2(F2), dim H1(F3), dim H1(F5)) -> {(Z30(s), Z30(-s), Z21(s)): count}
+  (-1, 2, 0, 2, 2) {('2', '2', '4'): 3, ('4', '4', '3'): 3}
+  (0, 1, 0, 1, 1) {('4', '4', '4'): 12, ('3', '3', '3'): 12, ('1', '1', '1'): 12, ('0', '0', '0'): 18, ('2', '2', '2'): 12}
+  (0, 1, 0, 1, 2) {('2', '2', '2'): 3, ('0', '0', '0'): 3}
+  (0, 1, 0, 2, 1) {('0', '0', '0'): 3, ('2', '2', '2'): 3}
+  (0, 2, 1, 1, 1) {('1', '1', '1'): 3, ('3', '3', '3'): 3, ('4', '4', '4'): 6, ('2', '2', '2'): 3}
+  (0, 2, 1, 2, 2) {('3', '3', '3'): 3}
+  (1, 0, 0, 0, 0) {('2', '2', '1'): 72, ('3', '3', '4'): 6}
+  (1, 0, 0, 0, 1) {('0', '0', '0'): 21}
+  (1, 0, 0, 1, 0) {('3', '3', '4'): 30}
+  (1, 1, 1, 0, 0) {('2', '2', '1'): 18, ('3', '3', '4'): 21}
+  (1, 1, 1, 1, 0) {('2', '2', '1'): 3}
+  (1, 1, 1, 1, 1) {('0', '0', '0'): 15}
+  (1, 2, 2, 0, 0) {('2', '2', '1'): 2}
+  (2, 0, 1, 0, 0) {('0', '0', '0'): 90}
+  (2, 0, 1, 0, 1) {('0', '0', '0'): 3}
+  (2, 0, 1, 1, 0) {('0', '0', '0'): 6}
+  (2, 1, 2, 0, 0) {('0', '0', '0'): 9}
+  (3, 0, 2, 0, 0) {('0', '0', '0'): 36}
+  (4, 0, 3, 0, 0) {('0', '0', '0'): 4}
+chi = 1 and acyclic (enumerated: H_*(P;Z) = 0 and all hom counts to Z2,Z3,S3,A4 trivial; others: acyclic over F2,F3,F5,F7):
+  Z = ('2', '2', '1'): 72 polyhedra (64 with >= 2 vertices); e.g. ['enum', 'enum', 'enum', 'enum', 'enum', 'enum']
+
+=================== python3 -B experiments/round26_nogo_charp.py char2
+F_2 prime 1: violated 0/140; supported [(0, 0, 0), (0, 1, 1)]; B = [0, 0]
+F_2 prime 2: violated 0/140; supported [(0, 0, 0), (0, 0, 1), (0, 1, 1), (1, 1, 1)]; B = [0, 0, 0, 0]
+F_2 prime 3: violated 0/140; supported [(0, 0, 0), (0, 0, 1), (1, 1, 1)]; B = [1, 0, 0]
+F_2 prime 4: violated 0/140; supported [(0, 0, 0), (0, 1, 1), (1, 1, 1)]; B = [0, 0, 1]
+F_2 prime 5: violated 0/140; supported [(0, 0, 1), (1, 1, 1)]; B = [0, 0]
+(chi, b1, torsion H1, dim H2(F2)) -> {(Z_1..Z_5 mod 2): count}
+  (-1, 2, (), 0) {(1, 0, 0, 0, 1): 6}
+  (0, 1, (), 0) {(1, 0, 0, 0, 1): 54}
+  (0, 1, (2,), 1) {(0, 0, 1, 1, 0): 12}
+  (0, 1, (3,), 0) {(1, 0, 0, 0, 1): 6}
+  (0, 1, (4,), 1) {(0, 0, 1, 1, 0): 3}
+  (0, 1, (5,), 0) {(1, 0, 0, 0, 1): 6}
+  (0, 2, (), 1) {(0, 0, 1, 1, 0): 3}
+  (1, 0, (), 0) {(1, 0, 0, 0, 1): 42}
+  (1, 0, (2,), 1) {(0, 0, 1, 1, 0): 15}
+  (1, 0, (2, 2), 2) {(0, 0, 1, 1, 0): 2}
+  (1, 0, (3,), 0) {(1, 0, 0, 0, 1): 27}
+  (1, 0, (4,), 1) {(0, 0, 1, 1, 0): 15}
+  (1, 0, (5,), 0) {(1, 0, 0, 0, 1): 18}
+  (1, 0, (6,), 1) {(0, 0, 1, 1, 0): 3}
+  (1, 0, (7,), 0) {(1, 0, 0, 0, 1): 6}
+  (1, 0, (8,), 1) {(0, 0, 1, 1, 0): 3}
+  (1, 1, (), 1) {(0, 0, 1, 1, 0): 3}
+  (2, 0, (), 1) {(0, 0, 1, 1, 0): 57}
+  (2, 0, (2,), 2) {(0, 0, 1, 1, 0): 3}
+  (2, 0, (3,), 1) {(0, 0, 1, 1, 0): 3}
+  (3, 0, (), 2) {(0, 0, 1, 1, 0): 18}
+  (4, 0, (), 3) {(0, 0, 1, 1, 0): 1}
+
+=================== python3 -B experiments/round26_nogo_pi1.py analyse pi1_recs.json pi1.txt
+(chi, abelian invariants, #subgroups of index 2..5, #epi classes onto D10,F20,A5,SL(2,5),PSL(2,7)) -> {Z_Fib5: count}
+(-1, '[0,0]', '[3,7,26,119]', '[3,12,19,76,67]') {'4': 1} 
+(-1, '[0,0]', '[3,7,26,119]', '[3,17,19,76,83]') {'4': 1} 
+(-1, '[0,0]', '[3,7,26,119]', '[3,22,19,76,67]') {'4': 1} 
+(-1, '[0,0]', '[3,7,30,125]', '[3,12,25,100,84]') {'2': 1} 
+(-1, '[0,0]', '[3,7,30,125]', '[3,17,25,100,84]') {'2': 1} 
+(-1, '[0,0]', '[3,7,30,125]', '[3,22,29,116,73]') {'2': 1} 
+(0, '[0,0]', '[3,4,8,9]', '[0,3,0,0,0]') {'3': 3} 
+(0, '[0,2]', '[3,1,5,1]', '[0,0,0,0,0]') {'4': 3} 
+(0, '[0,2]', '[3,2,6,3]', '[1,1,0,0,0]') {'3': 3} 
+(0, '[0,2]', '[3,2,7,2]', '[1,0,0,0,0]') {'2': 3} 
+(0, '[0,2]', '[3,2,7,4]', '[1,1,1,4,1]') {'1': 3} 
+(0, '[0,3]', '[1,4,1,2]', '[0,1,0,0,0]') {'0': 3} 
+(0, '[0,3]', '[1,4,3,2]', '[0,0,1,2,3]') {'2': 3} 
+(0, '[0,4]', '[3,1,7,3]', '[0,2,0,0,0]') {'4': 3} 
+(0, '[0,5]', '[1,1,1,7]', '[0,1,0,0,0]') {'2': 3} 
+(0, '[0,5]', '[1,1,2,8]', '[0,0,0,0,2]') {'0': 3} 
+(0, '[0]', '[1,1,1,1]', '[0,0,0,0,0]') {'1': 6, '0': 3}   <== VARIES
+     Z = 1 polyhedra [24, 25, 26, 30, 31, 32] simplified (gens, rels): ['[1,0]']
+     Z = 0 polyhedra [120, 121, 122] simplified (gens, rels): ['[2,1]']
+(0, '[0]', '[1,1,1,2]', '[0,0,0,0,1]') {'2': 1} 
+(0, '[0]', '[1,1,1,2]', '[0,0,1,2,0]') {'2': 3} 
+(0, '[0]', '[1,1,1,2]', '[0,1,0,0,0]') {'3': 6, '2': 2}   <== VARIES
+     Z = 3 polyhedra [12, 13, 14, 144, 145, 146] simplified (gens, rels): ['[2,1]']
+     Z = 2 polyhedra [117, 119] simplified (gens, rels): ['[2,1]']
+(0, '[0]', '[1,1,1,2]', '[1,0,0,0,0]') {'0': 3} 
+(0, '[0]', '[1,1,1,3]', '[0,1,1,2,0]') {'0': 3} 
+(0, '[0]', '[1,1,1,3]', '[1,1,0,0,0]') {'2': 3} 
+(0, '[0]', '[1,1,2,1]', '[0,0,0,0,0]') {'0': 3} 
+(0, '[0]', '[1,1,2,2]', '[0,1,0,0,0]') {'4': 9} 
+(0, '[0]', '[1,1,2,4]', '[0,0,1,2,2]') {'0': 3} 
+(0, '[0]', '[1,1,2,4]', '[1,0,0,0,4]') {'0': 3} 
+(0, '[0]', '[1,2,2,1]', '[0,0,0,0,0]') {'3': 3} 
+(0, '[0]', '[1,2,3,2]', '[0,0,1,2,1]') {'2': 3} 
+(1, '[0]', '[1,1,1,1]', '[0,0,0,0,0]') {'0': 3} 
+(1, '[2,2]', '[3,0,1,0]', '[0,0,0,0,0]') {'2': 2} 
+(1, '[2,3]', '[1,1,0,0]', '[0,0,0,0,0]') {'2': 3} 
+(1, '[2]', '[1,0,0,0]', '[0,0,0,0,0]') {'3': 15} 
+(1, '[3]', '[0,1,0,0]', '[0,0,0,0,0]') {'3': 27} 
+(1, '[4]', '[1,0,1,0]', '[0,0,0,0,0]') {'2': 15} 
+(1, '[5]', '[0,0,0,1]', '[0,0,0,0,0]') {'0': 18} 
+(1, '[7]', '[0,0,0,0]', '[0,0,0,0,0]') {'3': 6} 
+(1, '[8]', '[1,0,1,0]', '[0,0,0,0,0]') {'3': 3} 
+(1, '[]', '[0,0,0,0]', '[0,0,0,0,0]') {'2': 42} 
+classes: 39 varying: 2 of 224 polyhedra
+
+=================== python3 -B experiments/round26_nogo_pi1.py alex pi1_recs.json 12,13,14,144,145,146,117,119,120,121,122,24,25,26
+12: <a,b | [2, 1, -2, 1, 1, 2]>  exponent sums (3, 1)  Alexander polynomial (ascending) [1, -1, 0, 1]
+13: <a,b | [2, -1, -2, -1, -1, 2]>  exponent sums (-3, 1)  Alexander polynomial (ascending) [1, -1, 0, 1]
+14: <a,b | [2, -1, 2, 1, 1, 2]>  exponent sums (1, 3)  Alexander polynomial (ascending) [1, -1, 0, 1]
+144: <a,b | [-1, -2, 1, 1, -2, -2]>  exponent sums (1, -3)  Alexander polynomial (ascending) [1, -1, 0, 1]
+145: <a,b | [-1, -2, -2, 1, 1, -2]>  exponent sums (1, -3)  Alexander polynomial (ascending) [1, -1, 0, 1]
+146: <a,b | [-1, 2, 2, 1, 1, 2]>  exponent sums (1, 3)  Alexander polynomial (ascending) [1, -1, 0, 1]
+117: <a,b | [-1, -2, -2, -2, -1, -1, 2, 2]>  exponent sums (-3, -1)  Alexander polynomial (ascending) [1, -1, 0, 1, -1, 0, 1]
+119: <a,b | [-1, 2, 2, 2, -1, -1, -2, -2]>  exponent sums (-3, 1)  Alexander polynomial (ascending) [1, -1, 0, 1, -1, 0, 1]
+120: <a,b | [-1, 2, 2, 2, -1, -1, -2]>  exponent sums (-3, 2)  Alexander polynomial (ascending) [1, -1, 0, 1, -1, 1]
+121: <a,b | [-1, 2, 2, 2, -1, -1, -2]>  exponent sums (-3, 2)  Alexander polynomial (ascending) [1, -1, 0, 1, -1, 1]
+122: <a,b | [-1, 2, -1, -1, -2, -2, -2]>  exponent sums (-3, -2)  Alexander polynomial (ascending) [1, -1, 0, 1, -1, 1]
+24: simplified to 1 generators, relators []
+25: simplified to 1 generators, relators []
+26: simplified to 1 generators, relators []
+
+=================== raw GAP output of python3 -B experiments/round26_nogo_pi1.py pi1.g pi1_recs.json; gap -q pi1.g
+0 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+1 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+2 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+3 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+4 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+5 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+6 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+7 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+8 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+9 ab [ 0 ] low [ 1, 1, 2, 2 ] quo [ 0, 1, 0, 0, 0 ] simp [ 2, 1 ]
+10 ab [ 0 ] low [ 1, 1, 2, 2 ] quo [ 0, 1, 0, 0, 0 ] simp [ 2, 1 ]
+11 ab [ 0 ] low [ 1, 1, 2, 2 ] quo [ 0, 1, 0, 0, 0 ] simp [ 2, 1 ]
+12 ab [ 0 ] low [ 1, 1, 1, 2 ] quo [ 0, 1, 0, 0, 0 ] simp [ 2, 1 ]
+13 ab [ 0 ] low [ 1, 1, 1, 2 ] quo [ 0, 1, 0, 0, 0 ] simp [ 2, 1 ]
+14 ab [ 0 ] low [ 1, 1, 1, 2 ] quo [ 0, 1, 0, 0, 0 ] simp [ 2, 1 ]
+15 ab [ 4 ] low [ 1, 0, 1, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+16 ab [ 4 ] low [ 1, 0, 1, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+17 ab [ 4 ] low [ 1, 0, 1, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+18 ab [ 5 ] low [ 0, 0, 0, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+19 ab [ 5 ] low [ 0, 0, 0, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+20 ab [ 5 ] low [ 0, 0, 0, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+21 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+22 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+23 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+24 ab [ 0 ] low [ 1, 1, 1, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 0 ]
+25 ab [ 0 ] low [ 1, 1, 1, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 0 ]
+26 ab [ 0 ] low [ 1, 1, 1, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 0 ]
+27 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+28 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+29 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+30 ab [ 0 ] low [ 1, 1, 1, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 0 ]
+31 ab [ 0 ] low [ 1, 1, 1, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 0 ]
+32 ab [ 0 ] low [ 1, 1, 1, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 0 ]
+33 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+34 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+35 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+36 ab [ 2 ] low [ 1, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+37 ab [ 2 ] low [ 1, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+38 ab [ 2 ] low [ 1, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+39 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+40 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+41 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+42 ab [ 2 ] low [ 1, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+43 ab [ 2 ] low [ 1, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+44 ab [ 2 ] low [ 1, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+45 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+46 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+47 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+48 ab [ 2 ] low [ 1, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+49 ab [ 2 ] low [ 1, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+50 ab [ 2 ] low [ 1, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+51 ab [ 2 ] low [ 1, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+52 ab [ 2 ] low [ 1, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+53 ab [ 2 ] low [ 1, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+54 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+55 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+56 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+57 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+58 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+59 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+60 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+61 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+62 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+63 ab [ 0 ] low [ 1, 1, 2, 2 ] quo [ 0, 1, 0, 0, 0 ] simp [ 2, 1 ]
+64 ab [ 0 ] low [ 1, 1, 2, 2 ] quo [ 0, 1, 0, 0, 0 ] simp [ 2, 1 ]
+65 ab [ 0 ] low [ 1, 1, 2, 2 ] quo [ 0, 1, 0, 0, 0 ] simp [ 2, 1 ]
+66 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+67 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+68 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+69 ab [ 5 ] low [ 0, 0, 0, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+70 ab [ 5 ] low [ 0, 0, 0, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+71 ab [ 5 ] low [ 0, 0, 0, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+72 ab [ 4 ] low [ 1, 0, 1, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+73 ab [ 4 ] low [ 1, 0, 1, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+74 ab [ 4 ] low [ 1, 0, 1, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+75 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+76 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+77 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+78 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+79 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+80 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+81 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+82 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+83 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+84 ab [ 4 ] low [ 1, 0, 1, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+85 ab [ 4 ] low [ 1, 0, 1, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+86 ab [ 4 ] low [ 1, 0, 1, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+87 ab [ 5 ] low [ 0, 0, 0, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+88 ab [ 5 ] low [ 0, 0, 0, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+89 ab [ 5 ] low [ 0, 0, 0, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+90 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+91 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+92 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+93 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+94 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+95 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+96 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+97 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+98 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+99 ab [ 0, 0 ] low [ 3, 7, 30, 125 ] quo [ 3, 17, 25, 100, 84 ] simp [ 3, 1 ]
+100 ab [ 0, 0 ] low [ 3, 7, 30, 125 ] quo [ 3, 12, 25, 100, 84 ] simp [ 3, 1 ]
+101 ab [ 0, 0 ] low [ 3, 7, 30, 125 ] quo [ 3, 22, 29, 116, 73 ] simp [ 3, 1 ]
+102 ab [ 0, 0 ] low [ 3, 7, 26, 119 ] quo [ 3, 22, 19, 76, 67 ] simp [ 3, 1 ]
+103 ab [ 0, 0 ] low [ 3, 7, 26, 119 ] quo [ 3, 12, 19, 76, 67 ] simp [ 3, 1 ]
+104 ab [ 0, 0 ] low [ 3, 7, 26, 119 ] quo [ 3, 17, 19, 76, 83 ] simp [ 3, 1 ]
+105 ab [ 0 ] low [ 1, 1, 1, 3 ] quo [ 0, 1, 1, 2, 0 ] simp [ 2, 1 ]
+106 ab [ 0 ] low [ 1, 1, 1, 3 ] quo [ 0, 1, 1, 2, 0 ] simp [ 2, 1 ]
+107 ab [ 0 ] low [ 1, 1, 1, 3 ] quo [ 0, 1, 1, 2, 0 ] simp [ 2, 1 ]
+108 ab [ 0 ] low [ 1, 2, 2, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 2, 1 ]
+109 ab [ 0 ] low [ 1, 2, 2, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 2, 1 ]
+110 ab [ 0 ] low [ 1, 2, 2, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 2, 1 ]
+111 ab [ 0 ] low [ 1, 1, 2, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 2, 1 ]
+112 ab [ 0 ] low [ 1, 1, 2, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 2, 1 ]
+113 ab [ 0 ] low [ 1, 1, 2, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 2, 1 ]
+114 ab [ 0 ] low [ 1, 1, 2, 4 ] quo [ 0, 0, 1, 2, 2 ] simp [ 2, 1 ]
+115 ab [ 0 ] low [ 1, 1, 2, 4 ] quo [ 0, 0, 1, 2, 2 ] simp [ 2, 1 ]
+116 ab [ 0 ] low [ 1, 1, 2, 4 ] quo [ 0, 0, 1, 2, 2 ] simp [ 2, 1 ]
+117 ab [ 0 ] low [ 1, 1, 1, 2 ] quo [ 0, 1, 0, 0, 0 ] simp [ 2, 1 ]
+118 ab [ 0 ] low [ 1, 1, 1, 2 ] quo [ 0, 0, 0, 0, 1 ] simp [ 2, 1 ]
+119 ab [ 0 ] low [ 1, 1, 1, 2 ] quo [ 0, 1, 0, 0, 0 ] simp [ 2, 1 ]
+120 ab [ 0 ] low [ 1, 1, 1, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 2, 1 ]
+121 ab [ 0 ] low [ 1, 1, 1, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 2, 1 ]
+122 ab [ 0 ] low [ 1, 1, 1, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 2, 1 ]
+123 ab [ 0 ] low [ 1, 1, 1, 2 ] quo [ 0, 0, 1, 2, 0 ] simp [ 2, 1 ]
+124 ab [ 0 ] low [ 1, 1, 1, 2 ] quo [ 0, 0, 1, 2, 0 ] simp [ 2, 1 ]
+125 ab [ 0 ] low [ 1, 1, 1, 2 ] quo [ 0, 0, 1, 2, 0 ] simp [ 2, 1 ]
+126 ab [ 0, 2 ] low [ 3, 2, 7, 4 ] quo [ 1, 1, 1, 4, 1 ] simp [ 2, 1 ]
+127 ab [ 0, 2 ] low [ 3, 2, 7, 4 ] quo [ 1, 1, 1, 4, 1 ] simp [ 2, 1 ]
+128 ab [ 0, 2 ] low [ 3, 2, 7, 4 ] quo [ 1, 1, 1, 4, 1 ] simp [ 2, 1 ]
+129 ab [ 0, 2 ] low [ 3, 2, 6, 3 ] quo [ 1, 1, 0, 0, 0 ] simp [ 2, 1 ]
+130 ab [ 0, 2 ] low [ 3, 2, 6, 3 ] quo [ 1, 1, 0, 0, 0 ] simp [ 2, 1 ]
+131 ab [ 0, 2 ] low [ 3, 2, 6, 3 ] quo [ 1, 1, 0, 0, 0 ] simp [ 2, 1 ]
+132 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+133 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+134 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+135 ab [ 0, 3 ] low [ 1, 4, 1, 2 ] quo [ 0, 1, 0, 0, 0 ] simp [ 2, 1 ]
+136 ab [ 0, 3 ] low [ 1, 4, 1, 2 ] quo [ 0, 1, 0, 0, 0 ] simp [ 2, 1 ]
+137 ab [ 0, 3 ] low [ 1, 4, 1, 2 ] quo [ 0, 1, 0, 0, 0 ] simp [ 2, 1 ]
+138 ab [ 0 ] low [ 1, 1, 1, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 0 ]
+139 ab [ 0 ] low [ 1, 1, 1, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 0 ]
+140 ab [ 0 ] low [ 1, 1, 1, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 0 ]
+141 ab [ 5 ] low [ 0, 0, 0, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+142 ab [ 5 ] low [ 0, 0, 0, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+143 ab [ 5 ] low [ 0, 0, 0, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+144 ab [ 0 ] low [ 1, 1, 1, 2 ] quo [ 0, 1, 0, 0, 0 ] simp [ 2, 1 ]
+145 ab [ 0 ] low [ 1, 1, 1, 2 ] quo [ 0, 1, 0, 0, 0 ] simp [ 2, 1 ]
+146 ab [ 0 ] low [ 1, 1, 1, 2 ] quo [ 0, 1, 0, 0, 0 ] simp [ 2, 1 ]
+147 ab [ 4 ] low [ 1, 0, 1, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+148 ab [ 4 ] low [ 1, 0, 1, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+149 ab [ 4 ] low [ 1, 0, 1, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+150 ab [ 7 ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+151 ab [ 7 ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+152 ab [ 7 ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+153 ab [ 5 ] low [ 0, 0, 0, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+154 ab [ 5 ] low [ 0, 0, 0, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+155 ab [ 5 ] low [ 0, 0, 0, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+156 ab [ 0, 5 ] low [ 1, 1, 1, 7 ] quo [ 0, 1, 0, 0, 0 ] simp [ 2, 1 ]
+157 ab [ 0, 5 ] low [ 1, 1, 1, 7 ] quo [ 0, 1, 0, 0, 0 ] simp [ 2, 1 ]
+158 ab [ 0, 5 ] low [ 1, 1, 1, 7 ] quo [ 0, 1, 0, 0, 0 ] simp [ 2, 1 ]
+159 ab [ 8 ] low [ 1, 0, 1, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+160 ab [ 8 ] low [ 1, 0, 1, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+161 ab [ 8 ] low [ 1, 0, 1, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+162 ab [ 0, 4 ] low [ 3, 1, 7, 3 ] quo [ 0, 2, 0, 0, 0 ] simp [ 2, 1 ]
+163 ab [ 0, 4 ] low [ 3, 1, 7, 3 ] quo [ 0, 2, 0, 0, 0 ] simp [ 2, 1 ]
+164 ab [ 0, 4 ] low [ 3, 1, 7, 3 ] quo [ 0, 2, 0, 0, 0 ] simp [ 2, 1 ]
+165 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+166 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+167 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+168 ab [ 0 ] low [ 1, 1, 2, 2 ] quo [ 0, 1, 0, 0, 0 ] simp [ 2, 1 ]
+169 ab [ 0 ] low [ 1, 1, 2, 2 ] quo [ 0, 1, 0, 0, 0 ] simp [ 2, 1 ]
+170 ab [ 0 ] low [ 1, 1, 2, 2 ] quo [ 0, 1, 0, 0, 0 ] simp [ 2, 1 ]
+171 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+172 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+173 ab [ 3 ] low [ 0, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+174 ab [ 2, 3 ] low [ 1, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+175 ab [ 2, 3 ] low [ 1, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+176 ab [ 2, 3 ] low [ 1, 1, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+177 ab [ 0, 3 ] low [ 1, 4, 3, 2 ] quo [ 0, 0, 1, 2, 3 ] simp [ 2, 1 ]
+178 ab [ 0, 3 ] low [ 1, 4, 3, 2 ] quo [ 0, 0, 1, 2, 3 ] simp [ 2, 1 ]
+179 ab [ 0, 3 ] low [ 1, 4, 3, 2 ] quo [ 0, 0, 1, 2, 3 ] simp [ 2, 1 ]
+180 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+181 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+182 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+183 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+184 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+185 ab [  ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 0, 0 ]
+186 ab [ 4 ] low [ 1, 0, 1, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+187 ab [ 4 ] low [ 1, 0, 1, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+188 ab [ 4 ] low [ 1, 0, 1, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+189 ab [ 5 ] low [ 0, 0, 0, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+190 ab [ 5 ] low [ 0, 0, 0, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+191 ab [ 5 ] low [ 0, 0, 0, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+192 ab [ 2 ] low [ 1, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+193 ab [ 2 ] low [ 1, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+194 ab [ 2 ] low [ 1, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+195 ab [ 0 ] low [ 1, 2, 3, 2 ] quo [ 0, 0, 1, 2, 1 ] simp [ 2, 1 ]
+196 ab [ 0 ] low [ 1, 2, 3, 2 ] quo [ 0, 0, 1, 2, 1 ] simp [ 2, 1 ]
+197 ab [ 0 ] low [ 1, 2, 3, 2 ] quo [ 0, 0, 1, 2, 1 ] simp [ 2, 1 ]
+198 ab [ 7 ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+199 ab [ 7 ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+200 ab [ 7 ] low [ 0, 0, 0, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 1, 1 ]
+201 ab [ 0, 5 ] low [ 1, 1, 2, 8 ] quo [ 0, 0, 0, 0, 2 ] simp [ 2, 1 ]
+202 ab [ 0, 5 ] low [ 1, 1, 2, 8 ] quo [ 0, 0, 0, 0, 2 ] simp [ 2, 1 ]
+203 ab [ 0, 5 ] low [ 1, 1, 2, 8 ] quo [ 0, 0, 0, 0, 2 ] simp [ 2, 1 ]
+204 ab [ 0, 2 ] low [ 3, 2, 7, 2 ] quo [ 1, 0, 0, 0, 0 ] simp [ 2, 1 ]
+205 ab [ 0, 2 ] low [ 3, 2, 7, 2 ] quo [ 1, 0, 0, 0, 0 ] simp [ 2, 1 ]
+206 ab [ 0, 2 ] low [ 3, 2, 7, 2 ] quo [ 1, 0, 0, 0, 0 ] simp [ 2, 1 ]
+207 ab [ 0 ] low [ 1, 1, 1, 2 ] quo [ 1, 0, 0, 0, 0 ] simp [ 2, 1 ]
+208 ab [ 0 ] low [ 1, 1, 1, 2 ] quo [ 1, 0, 0, 0, 0 ] simp [ 2, 1 ]
+209 ab [ 0 ] low [ 1, 1, 1, 2 ] quo [ 1, 0, 0, 0, 0 ] simp [ 2, 1 ]
+210 ab [ 0 ] low [ 1, 1, 1, 3 ] quo [ 1, 1, 0, 0, 0 ] simp [ 2, 1 ]
+211 ab [ 0 ] low [ 1, 1, 1, 3 ] quo [ 1, 1, 0, 0, 0 ] simp [ 2, 1 ]
+212 ab [ 0 ] low [ 1, 1, 1, 3 ] quo [ 1, 1, 0, 0, 0 ] simp [ 2, 1 ]
+213 ab [ 0, 2 ] low [ 3, 1, 5, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 2, 1 ]
+214 ab [ 0, 2 ] low [ 3, 1, 5, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 2, 1 ]
+215 ab [ 0, 2 ] low [ 3, 1, 5, 1 ] quo [ 0, 0, 0, 0, 0 ] simp [ 2, 1 ]
+216 ab [ 0, 0 ] low [ 3, 4, 8, 9 ] quo [ 0, 3, 0, 0, 0 ] simp [ 2, 1 ]
+217 ab [ 0, 0 ] low [ 3, 4, 8, 9 ] quo [ 0, 3, 0, 0, 0 ] simp [ 2, 1 ]
+218 ab [ 0, 0 ] low [ 3, 4, 8, 9 ] quo [ 0, 3, 0, 0, 0 ] simp [ 2, 1 ]
+219 ab [ 0 ] low [ 1, 1, 2, 4 ] quo [ 1, 0, 0, 0, 4 ] simp [ 2, 1 ]
+220 ab [ 0 ] low [ 1, 1, 2, 4 ] quo [ 1, 0, 0, 0, 4 ] simp [ 2, 1 ]
+221 ab [ 0 ] low [ 1, 1, 2, 4 ] quo [ 1, 0, 0, 0, 4 ] simp [ 2, 1 ]
+222 ab [ 2, 2 ] low [ 3, 0, 1, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 2, 2 ]
+223 ab [ 2, 2 ] low [ 3, 0, 1, 0 ] quo [ 0, 0, 0, 0, 0 ] simp [ 2, 2 ]

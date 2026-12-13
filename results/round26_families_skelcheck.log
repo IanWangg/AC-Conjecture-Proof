@@ -1,0 +1,22 @@
+### python3 -B experiments/round26_families_skelcheck.py --source xxxxyXy,xyyyxYY --Lt 40 --ref d6 --edges c4_L40.edges   (edges file: results/round26_families_skel_c4_L40.txt, second section)
+# python: primitive words 980, torus types 206, words total 13038
+# python words per type: T(2,3):1758 T(2,5):594 T(3,4):696 T(3,5):488 T(2,7):370 T(4,5):312 T(3,7):312 T(2,9):274 T(3,8):264 T(4,7):200 T(5,6):180 T(5,7):148 T(2,11):210 T(3,10):200 T(4,9):148 T(5,8):124 T(6,7):112 T(3,11):180 T(5,9):108 T(2,13):170 T(4,11):116 T(7,8):80 T(3,13):144 T(5,11):84 T(7,9):64 T(2,15):118 T(3,14):132 T(4,13):96 T(5,12):76 T(6,11):64 T(7,10):56 T(8,9):52 T(5,13):64 T(7,11):52 T(2,17):118 T(3,16):120 T(4,15):80 T(5,14):60 T(6,13):48 T(7,12):48
+# python: source relator xxxxyXy T(2,5) family 0 frame ((1, -4), (0, -1))
+# python: source relator xyyyxYY T(2,5) family 1 frame ((0, 1), (-1, 3))
+# python: families 10, edges 19, primitive partners 0, comparisons 11 (outside ref 0), hidden reflections 7 (outside ref 0)
+# python families by type: T(2,5):2 T(2,11):1 T(2,21):1 T(2,27):1 T(2,29):1 T(2,37):1 T(5,7):1 T(5,8):1 T(5,17):1
+# comparison with C++: 10 families agree (type, invariant, frame modulo G_U and Stab), 0 mismatches; C++ families 10, python families 10
+### rc=0 wall=23s
+
+### python3 -B experiments/round26_families_skelcheck.py --source xxxyXXy,xyyyyyyxYYY --Lt 60 --ref G12 --edges u18a_L60.edges
+### (this edges file was written by an earlier build without FAMREP lines, so the automatic frame comparison is empty;
+###  by hand: C++ frames [[1,-2],[0,1]], [[0,1],[1,-3]] vs python ((1,-3),(0,-1)), ((0,1),(-1,6)): Phi_C * Phi_py^-1 = [[1,-1],[0,-1]] and [[1,0],[3,-1]], both in G12 mod +-I;
+###  family types, edges (4), comparisons (4, 0 outside) and hidden reflections (2, 0 outside) agree)
+# python: primitive words 2204, torus types 492, words total 37644
+# python words per type: T(2,3):4118 T(2,5):1334 T(3,4):1640 T(3,5):1164 T(2,7):854 T(4,5):744 T(3,7):744 T(2,9):618 T(3,8):620 T(4,7):480 T(5,6):424 T(5,7):344 T(2,11):454 T(3,10):476 T(4,9):356 T(5,8):292 T(6,7):280 T(3,11):428 T(5,9):260 T(2,13):414 T(4,11):276 T(7,8):188 T(3,13):344 T(5,11):204 T(7,9):172 T(2,15):318 T(3,14):324 T(4,13):228 T(5,12):188 T(6,11):160 T(7,10):148 T(8,9):148 T(5,13):168 T(7,11):132 T(2,17):258 T(3,16):280 T(4,15):196 T(5,14):148 T(6,13):132 T(7,12):124
+# python: source relator xxxyXXy T(2,5) family 0 frame ((1, -3), (0, -1))
+# python: source relator xyyyyyyxYYY T(2,9) family 1 frame ((0, 1), (-1, 6))
+# python: families 2, edges 4, primitive partners 0, comparisons 4 (outside ref 0), hidden reflections 2 (outside ref 0)
+# python families by type: T(2,5):1 T(2,9):1
+# comparison with C++: 0 families agree (type, invariant, frame modulo G_U and Stab), 0 mismatches; C++ families 0, python families 2
+### rc=0 wall=96s

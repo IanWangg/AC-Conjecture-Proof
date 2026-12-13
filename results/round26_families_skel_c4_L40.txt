@@ -1,0 +1,53 @@
+### experiments/round26_families_skeleton.cpp output for run c4_L40
+### === stdout ===
+# round26_families_skeleton source=xxxxyXy,xyyyxYY Lt=40 ref=d6 |ref|=12 maxtype=1000
+# primitive words of length <= 40: 980
+# torus types: 206, words (incl. primitive): 13038, enumeration 0.2s
+# words per type: T(2,3):1758 T(3,4):696 T(2,5):594 T(3,5):488 T(4,5):312 T(5,6):180 T(2,7):370 T(3,7):312 T(4,7):200 T(5,7):148 T(6,7):112 T(3,8):264 T(5,8):124 T(7,8):80 T(2,9):274 T(4,9):148 T(5,9):108 T(7,9):64 T(8,9):52 T(3,10):200 T(7,10):56 T(9,10):40 T(2,11):210 T(3,11):180 T(4,11):116 T(5,11):84 T(6,11):64 T(7,11):52 T(8,11):40 T(9,11):32 T(10,11):28 T(5,12):76 T(7,12):48 T(11,12):20 T(2,13):170 T(3,13):144 T(4,13):96 T(5,13):64 T(6,13):48 T(7,13):36 ...
+SOURCE relator 0: T(2,5) family 0 key 5,2,2,-1,1,1,4,1,4,1,4,1,4,1 frame [[1,-1],[0,1]]
+SOURCE relator 1: T(2,5) family 1 key 5,2,2,-1,3,1,3,1,3,1,4,1,4,1 frame [[0,1],[1,-2]]
+families: 10 (maxfam 2000)  skeleton edges (torus/primitive partners found): 19  primitive partners: 0  overflow: 0  non-torus(?): 0
+frame comparisons: 11, outside ref (mod +-I): 0 (0 distinct)
+hidden reflections of T(2,n) families: 7, outside ref: 0 (0 distinct)
+families by type: T(2,5):2 T(5,7):1 T(5,8):1 T(2,11):1 T(5,17):1 T(2,21):1 T(2,27):1 T(2,29):1 T(2,37):1
+FAM 0 T(2,5) key 5,2,2,-1,1,1,4,1,4,1,4,1,4,1 frame [[1,-1],[0,1]] [outside ref] parent -1 via -  rep xyxyxyxYXY
+FAM 1 T(2,5) key 5,2,2,-1,3,1,3,1,3,1,4,1,4,1 frame [[0,1],[1,-2]] [outside ref] parent -1 via -  rep yxxyxxyxxyxYx
+FAM 2 T(5,7) key 7,5,2,-1,5,4,6,4,5,4,6,4,5,4,6,4,5,4,6,4,5,4,6,4,6,4,6,4 frame [[3,-4],[-2,3]] [outside ref] parent 0 via xyXyyyXyyyXyyyXyxYYxYYxYYxYYxYY  rep xyxyxxyxyxxyxyxxyxyxxyxyxyxyx
+FAM 3 T(5,8) key 8,5,2,-1,4,1,7,1 frame [[1,0],[0,1]] [in ref] parent 0 via xxxxxxxxxyxyxyxyxy  rep xxxxyXy
+FAM 4 T(5,17) key 17,5,2,-1,11,4,16,4 frame [[1,-2],[0,1]] [outside ref] parent 0 via xxxxxxxxxxxxxxxxyXyXyXyXy  rep xxxxxyxyx
+FAM 5 T(2,11) key 11,2,2,-1,7,1,7,1,7,1,7,1,10,1 frame [[1,-4],[0,1]] [outside ref] parent 3 via xxxxxxxyXXXXy  rep xxxxxxxxyxxxxyxxxxyxxxxyxxxxyxxxx
+FAM 6 T(2,21) key 21,2,2,-1,4,1,12,1,12,1,12,1,12,1 frame [[1,-9],[0,1]] [outside ref] parent 3 via xxxxxxxxxxxxyXXXXXXXXXy  rep xxxxxxxxyxxxxxxxxxyxxxxxxxxxyxxxxxxxxxyxxxxxxxxxyxxxxxxxxx
+FAM 7 T(2,27) key 27,2,2,-1,7,1,15,1,15,1,15,1,15,1 frame [[1,-12],[0,1]] [outside ref] parent 3 via xxxxxxxxxxxxxxxyXXXXXXXXXXXXy  rep 73 letters
+FAM 8 T(2,37) key 37,2,2,-1,12,1,20,1,20,1,20,1,20,1 frame [[1,-17],[0,1]] [outside ref] parent 3 via xxxxxxxxxxxxxxxxxxxxyXXXXXXXXXXXXXXXXXy  rep 98 letters
+FAM 9 T(2,29) key 29,2,2,-1,11,1,11,1,11,1,11,1,28,1 frame [[1,-13],[0,1]] [outside ref] parent 4 via xxxxxxxxxxxxxxxxxxyXXXXXXXXXXXy  rep 77 letters
+time 1.4s
+### === --edges file ===
+EDGE fam 0 T(2,5) partner xyxyxyxYXY T(2,5) -> fam 1 old |transported 13 letters
+EDGE fam 0 T(2,5) partner xxxxyxxxxyXYXXXXYXy T(2,5) -> fam 1 old |transported 16 letters
+EDGE fam 0 T(2,5) partner xyXyyyXyyyXyyyXyxYYxYYxYYxYYxYY T(5,7) -> fam 2 NEW |transported 29 letters
+EDGE fam 0 T(2,5) partner xxxxxxxxxyxyxyxyxy T(5,8) -> fam 3 NEW |transported 7 letters
+EDGE fam 0 T(2,5) partner xxxxyxxxxyxxxxyxxxxyXXXXy T(5,8) -> fam 3 old |transported 7 letters
+EDGE fam 0 T(2,5) partner xxxxxxxxxxxxxxxxyXyXyXyXy T(5,17) -> fam 4 NEW |transported 9 letters
+EDGE fam 0 T(2,5) partner xxxxxxxxxxxYXXXXXXYXXXXXXYXXXXXXYXXXXXXY T(5,17) -> fam 4 old |transported 9 letters
+EDGE fam 1 T(2,5) partner xxyxxyxxyxYxy T(2,5) -> fam 0 old |transported 10 letters
+EDGE fam 1 T(2,5) partner xxxyxxxyxxxyXYXy T(2,5) -> fam 0 old |transported 10 letters
+EDGE fam 2 T(5,7) partner xxyxyxxyxyxxyxyxxyxyxxyxyxyxy T(2,5) -> fam 0 old |transported 31 letters
+EDGE fam 3 T(5,8) partner xxxxyXy T(2,5) -> fam 0 old |transported 18 letters
+EDGE fam 3 T(5,8) partner xxxxxxxyXXXXy T(2,11) -> fam 5 NEW |transported 33 letters
+EDGE fam 3 T(5,8) partner xxxxxxxxxxxxyXXXXXXXXXy T(2,21) -> fam 6 NEW |transported 58 letters
+EDGE fam 3 T(5,8) partner xxxxxxxxxxxxxxxyXXXXXXXXXXXXy T(2,27) -> fam 7 NEW |transported 73 letters
+EDGE fam 3 T(5,8) partner xxxxxxxxxxxxxxxxxxxxyXXXXXXXXXXXXXXXXXy T(2,37) -> fam 8 NEW |transported 98 letters
+EDGE fam 4 T(5,17) partner xxxxxxyxy T(2,5) -> fam 0 old |transported 25 letters
+EDGE fam 4 T(5,17) partner xxxxxxxxxxxxxxxxxxyXXXXXXXXXXXy T(2,29) -> fam 9 NEW |transported 77 letters
+EDGE fam 5 T(2,11) partner xxxxxxxxxxxxyxxxxyxxxxyxxxxyxxxxy T(5,8) -> fam 3 old |transported 13 letters
+EDGE fam 5 T(2,11) partner xxxxxxxyxxxxxxxyxxxxxxxyxxxxxxxyXy T(5,8) -> fam 3 old |transported 13 letters
+FAMREP 0 5 2 xyxyxyxYXY 1,-1,0,1
+FAMREP 1 5 2 yxxyxxyxxyxYx 0,1,1,-2
+FAMREP 2 7 5 xyxyxxyxyxxyxyxxyxyxxyxyxyxyx 3,-4,-2,3
+FAMREP 3 8 5 xxxxyXy 1,0,0,1
+FAMREP 4 17 5 xxxxxyxyx 1,-2,0,1
+FAMREP 5 11 2 xxxxxxxxyxxxxyxxxxyxxxxyxxxxyxxxx 1,-4,0,1
+FAMREP 6 21 2 xxxxxxxxyxxxxxxxxxyxxxxxxxxxyxxxxxxxxxyxxxxxxxxxyxxxxxxxxx 1,-9,0,1
+FAMREP 7 27 2 xxxxxxxxyxxxxxxxxxxxxyxxxxxxxxxxxxyxxxxxxxxxxxxyxxxxxxxxxxxxyxxxxxxxxxxxx 1,-12,0,1
+FAMREP 8 37 2 xxxxxxxxyxxxxxxxxxxxxxxxxxyxxxxxxxxxxxxxxxxxyxxxxxxxxxxxxxxxxxyxxxxxxxxxxxxxxxxxyxxxxxxxxxxxxxxxxx 1,-17,0,1
+FAMREP 9 29 2 xxxxxxxxxxxxxxxxxyxxxxxxxxxxxyxxxxxxxxxxxyxxxxxxxxxxxyxxxxxxxxxxxyxxxxxxxxxxx 1,-13,0,1

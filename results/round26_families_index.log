@@ -1,0 +1,22 @@
+### python3 -B experiments/round26_families_index.py GL2 '0,-1,1,0;0,-1,1,1;0,1,1,0' 100000
+INDEX GL2 1
+### rc=0 wall=2s
+### python3 -B experiments/round26_families_index.py SL2 '0,-1,1,0;0,-1,1,1' 100000
+INDEX SL2 2
+### rc=0 wall=1s
+### python3 -B experiments/round26_families_index.py Gamma2_GL '1,2,0,1;1,0,2,1;-1,0,0,-1;1,0,0,-1' 100000
+INDEX Gamma2_GL 6
+### rc=0 wall=1s
+### python3 -B experiments/round26_families_index.py Gamma0_2_GL '1,1,0,1;1,0,2,1;-1,0,0,-1;1,0,0,-1' 100000
+INDEX Gamma0_2_GL 3
+### rc=0 wall=1s
+### python3 -B experiments/round26_families_index.py D '-1,0,0,-1;-1,0,-1,1;-1,3,0,1' 100000
+INDEX D fail (coset limit 100000 exceeded)
+### rc=0 wall=1s
+### python3 -B experiments/round26_families_index.py D_rho '-1,0,0,-1;-1,0,-1,1;-1,3,0,1;19,-40,9,-19' 2000000
+INDEX D_rho fail (coset limit 2000000 exceeded)
+### rc=0 wall=2s
+### python3 -B experiments/round26_families_index.py D_rho_C '-1,0,0,-1;-1,0,-1,1;-1,3,0,1;19,-40,9,-19;11,-23,1,-2' 2000000
+INDEX D_rho_C fail (coset limit 2000000 exceeded)
+### rc=0 wall=3s
+### done

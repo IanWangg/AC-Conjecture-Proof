@@ -1,0 +1,119 @@
+# Round 26 (qn track): search records (engine experiments/round26_qn_bfs.cpp)
+# Build: g++ -O2 -march=native -std=c++17 -o qbfs experiments/round26_qn_bfs.cpp   (and -DKEY128 -o qbfs128)
+# Run:   nice -n 10 bash -c 'ulimit -v 3000000; ./qbfs --R xyXY --m N --cap CAP --delta D --r0 R0 --symm auto --start xxxYYYY xyxYXY --dir DIR'
+# Fields: cap = N, delta = D, r0 = R0 (state admitted iff total <= N, or total <= N+D and maxrun >= R0).
+
+## Engine validation (plain cap, delta = 0): orbit counts identical to Round 25
+Q8 cap 20 / 22 / 24: 5,020 / 32,295 / 197,870 orbits (exhausted, NOHIT)
+Q7 cap 22: 32,692 orbits (symmetry D8), 260,664 (symmetry none)
+F2-equivalent (m = 20) cap 22: 32,295 orbits
+KEY128 build reproduces Q8 (22,8,10) and Q8 cap 24 exactly
+
+## Q8 = F2 component at cap 24 (197,870 orbits): maxrun distribution (STATS=1)
+maxrun 2:269 3:31413 4:99076 5:46692 6:13426 7:4557 8:1533 9:682 10:122 11:48 12:26 13:10 14:16
+max run by total t=13..24: 4 4 6 7 8 9 11 11 14 14 14 14
+
+## Result lines
+HIT R=xyXY m=7 cap=26 delta=0 r0=1000 symm=8 states=1246008 steps=26 trivialcoord=0 ties=0 dehnfired=6652 time=127.4
+HIT R=xyXY m=7 cap=24 delta=2 r0=9 symm=8 states=202089 steps=26 trivialcoord=0 ties=0 dehnfired=5318 time=20.7
+NOHIT R=xyXY m=7 cap=23 delta=3 r0=9 symm=8 states=120181 exhausted=1 depth=64 trivialcoord=0 ties=0 dehnfired=5578 dehnstates=97 slackstates=4800 fast=101779 slow=18402 time=13.6
+NOHIT R=xyXY m=7 cap=22 delta=4 r0=9 symm=8 states=38771 exhausted=1 depth=37 trivialcoord=0 ties=0 dehnfired=5262 dehnstates=96 slackstates=5022 fast=29848 slow=8923 time=6.9
+HIT R=xyXY m=7 cap=22 delta=6 r0=8 symm=8 states=121805 steps=21 trivialcoord=0 ties=0 dehnfired=25748 time=81.6
+HIT R=xyXY m=8 cap=22 delta=8 r0=10 symm=8 states=63871 steps=19 trivialcoord=0 ties=0 dehnfired=13676 time=43.9
+HIT R=xyXY m=9 cap=22 delta=10 r0=12 symm=8 states=44077 steps=17 trivialcoord=0 ties=0 dehnfired=6542 time=22.1
+HIT R=xyXY m=9 cap=22 delta=10 r0=11 symm=8 states=106328 steps=17 trivialcoord=0 ties=0 dehnfired=8056 time=99.8
+HIT R=xyXY m=9 cap=22 delta=12 r0=12 symm=8 states=54256 steps=15 trivialcoord=0 ties=0 dehnfired=13387 time=48.8
+HIT R=xyXY m=10 cap=22 delta=12 r0=14 symm=8 states=33039 steps=18 trivialcoord=0 ties=0 dehnfired=6606 time=17.4
+HIT R=xyXY m=10 cap=22 delta=12 r0=13 symm=8 states=50012 steps=18 trivialcoord=0 ties=0 dehnfired=7668 time=44.7
+NOHIT R=xyXY m=11 cap=22 delta=14 r0=16 symm=8 states=40829 exhausted=1 depth=35 trivialcoord=0 ties=0 dehnfired=3228 dehnstates=45 slackstates=8510 fast=32250 slow=8579 time=40.5
+HIT R=xyXY m=11 cap=22 delta=14 r0=14 symm=8 states=37383 steps=16 trivialcoord=0 ties=0 dehnfired=2884 time=33.0
+NOHIT R=xyXY m=12 cap=22 delta=16 r0=16 symm=8 states=102061 exhausted=1 depth=45 trivialcoord=0 ties=0 dehnfired=8210 dehnstates=99 slackstates=69628 fast=32380 slow=69681 time=126.9
+NOHIT R=xyXY m=12 cap=22 delta=16 r0=18 symm=8 states=32893 exhausted=1 depth=35 trivialcoord=0 ties=0 dehnfired=402 dehnstates=8 slackstates=598 fast=32271 slow=622 time=10.1
+NOHIT R=xyXY m=12 cap=22 delta=16 r0=17 symm=8 states=44378 exhausted=1 depth=41 trivialcoord=0 ties=0 dehnfired=1720 dehnstates=24 slackstates=12033 fast=32314 slow=12064 time=30.4
+NOHIT R=xyXY m=12 cap=22 delta=16 r0=15 symm=8 states=215845 exhausted=1 depth=48 trivialcoord=0 ties=0 dehnfired=13102 dehnstates=128 slackstates=183390 fast=32398 slow=183447 time=308.7
+STOPPED (incomplete, no hit) R=xyXY m=12 cap=22 delta=16 r0=14: checkpoint head=518144 states=585543 layer_end=553047 depth=27 (stopped by hand after Theorem U settled every Q_n)
+
+## Hit paths (literal cyclic states, Round 24 string canonical form)
+### Q8
+XXXyyyy XYXyxy
+XXYXYxyyyyy XYXyxy
+XYXYYxyyyyy XYXyxy
+XYXYYxyyyyy XYYYxyyyy
+XYYYxyyyy XYYxyXyy
+XYYYxyyyy XYYxYYYXyyyyy
+XYYYxyyyy XYxYxyyy
+XYYYXyyyyxYYY XYYYxyyyy
+XYYYXyxy XYYYxyyyy
+XXyxYYY XYYYXyxy
+XXYxyxy XXyxYYY
+XXYxyxy XXyXYxyxYY
+XXYxyxy XXyXYxyXYxyxY
+XXyXYxyXYxyxY XYxyXYxyXYxyXy
+XXXyxYXyxYXyyxY XYxyXYxyXYxyXy
+XXyXyXyxY XYxyXYxyXYxyXy
+XXXyXyyXYxyXYxy XYxyXYxyXYxyXy
+XXyXyxYXy XYxyXYxyXYxyXy
+XXyXYxyXYxy XYxyXYxyXYxyXy
+X XYxyXYxyXYxyXy
+### Q9
+XXXyyyy XYXyxy
+XXYXYxyyyyy XYXyxy
+XYXYYxyyyyy XYXyxy
+XYXYYxyyyyy XYYYxyyyy
+XYYYxyyyy XYYxyXyy
+XYYXyxy XYYYxyyyy
+XYYXyxy XYxYxyyy
+XXyxYxY XYxYxyyy
+XXXyxxYYY XXyxYxY
+XXXyxyXYxxYY XXyxYxY
+XXXyxyXYxyXYxxY XXyxYxY
+XXyxYxY XYXyxyXYxyXYxy
+XXYxxyyxYXyxYXyxY XYXyxyXYxyXYxy
+XXyyyxYXyxYXyxYXY XYXyxyXYxyXYxy
+XXXyy XYXyxyXYxyXYxy
+XXXyy XXyxYXyxYXyxYXy
+XXyXyXXyxYXyxYXy XXyxYXyxYXyxYXy
+XXyXy XXyXyXXyxYXyxYXy
+### Q10
+XXXyyyy XYXyxy
+XXYXYxyyyyy XYXyxy
+XYXYYxyyyyy XYXyxy
+XYXYYxyyyyy XYYYxyyyy
+XYYYxyyyy XYYxyXyy
+XYYXyxy XYYYxyyyy
+XYYXyxy XYxYxyyy
+XXyxYxY XYxYxyyy
+XXyxYYxYxyy XXyxYxY
+XXyxYYxYXyxYxy XXyxYxY
+XXyxYxY XYxyXYxyXYxyXyy
+XXyxYYxyXYxyXYxyXy XYxyXYxyXYxyXyy
+XXyyxYXyxYXyxYXyy XYxyXYxyXYxyXyy
+XXyyyyXy XYxyXYxyXYxyXyy
+XXyxYXyxYXyxYXyxyXy XYxyXYxyXYxyXyy
+XYYxyXYxyXYxyyXy XYxyXYxyXYxyXyy
+XYxYYxyXy XYxyXYxyXYxyXyy
+XYxYxyXYxyXYxyXYxy XYxyXYxyXYxyXyy
+XYxYxyXYxyXYxyXYxy XyXyy
+### Q11
+XXXyyyy XYXyxy
+XXYXYxyyyyy XYXyxy
+XYXYYxyyyyy XYXyxy
+XYXYYxyyyyy XYYYxyyyy
+XYYYxyyyy XYYxyXyy
+XYYXyxy XYYYxyyyy
+XYYXyxy XYxYxyyy
+XXyxYxY XYxYxyyy
+XXyxYYxYxyy XXyxYxY
+XXyxYYxYXyxYxy XXyxYxY
+XXyxYxY XYxyXYxyXYxyXyy
+XXyxYYxyXYxyXYxyXy XYxyXYxyXYxyXyy
+XXyyxYXyxYXyxYXyxYXyy XYxyXYxyXYxyXyy
+XXyyyXyy XYxyXYxyXYxyXyy
+XYxYYxYxyXYxy XYxyXYxyXYxyXyy
+XYxyXYxyXYxyXYxyXy XYxyXYxyXYxyXyy
+XYxyXYxyXYxyXYxyXy Y
+
+## b-tower (R = xyxYXY), targeted search
+INCOMPLETE R=xyxYXY m=7 cap=22 delta=14 r0=15 symm=4 states=3939755 head=308224 depth=4 time=602.4 (resume with --resume)
+checkpoint: head=308224 states=3939755 layer_end=2254664 depth=4 ntrivial=0 ties=0 dehnfired=6866 dehnstates=5 slackstates=3938233
+(no further b^7 / b^8 configurations were run)

@@ -1,0 +1,38 @@
+# Round 26 nogo: verification runs (2026-12-13). Commands as headed; outputs verbatim (tail).
+=================== python3 -B experiments/round26_nogo_bubble.py
+m=2 E=False P(V=1,F=2,tw=0): 12 bubble instances, 0 mismatches
+m=2 E=False P(V=2,F=3,tw=0): 24 bubble instances, 0 mismatches
+m=2 E=False P(V=2,F=3,tw=3): 24 bubble instances, 0 mismatches
+m=2 E=False P(V=2,F=3,tw=3): 24 bubble instances, 0 mismatches
+m=2 E=False P(V=2,F=3,tw=3): 24 bubble instances, 0 mismatches
+m=2 E=False P(V=3,F=4,tw=3): 36 bubble instances, 0 mismatches
+m=2 E=True P(V=1,F=2,tw=0): 12 bubble instances, 0 mismatches
+m=2 E=True P(V=2,F=3,tw=0): 24 bubble instances, 0 mismatches
+m=2 E=True P(V=2,F=3,tw=3): 24 bubble instances, 0 mismatches
+m=2 E=True P(V=2,F=3,tw=3): 24 bubble instances, 0 mismatches
+m=2 E=True P(V=2,F=3,tw=3): 24 bubble instances, 0 mismatches
+m=2 E=True P(V=3,F=4,tw=3): 36 bubble instances, 0 mismatches
+m=3 E=False P(V=1,F=2,tw=0): 12 bubble instances, 0 mismatches
+m=3 E=False P(V=2,F=3,tw=0): 24 bubble instances, 0 mismatches
+m=3 E=False P(V=2,F=3,tw=3): 24 bubble instances, 0 mismatches
+m=3 E=False P(V=2,F=3,tw=3): 24 bubble instances, 0 mismatches
+m=3 E=False P(V=2,F=3,tw=3): 24 bubble instances, 0 mismatches
+m=2 Y7: 42 bubble instances, 0 mismatches
+TOTAL bubble instances 438 mismatches 0
+=================== python3 -B experiments/round26_nogo_families.py
+all 10 families satisfy all 704 T/U/T1/Lt equations at 3 random points each
+polyhedra: 438; mod-2 cycle basis vectors checked: 280 (56 of them contain twisted 2-cells); Lemma 4.1 violations: 0
+family evaluations: 4380; table mismatches: 0; Theorem 4.3 formula mismatches: 0
+=================== python3 -B experiments/round26_nogo_oriented.py validate
+(a) triv2: 93 automatic T/U generators; statesum hand templates: 93; shared variable names: 15/15
+    automatic set == statesum set: True (|A|=93, |B|=93, |A&B|=93)
+(b) inv3: 42 vertex orbits, 2056 automatic generators (T,U,T1,Lt); Z/3 cycle point violates 0
+    Z_(Z/3)(P) = |H2(P;Z/3)| on 329 polyhedra: mismatches 0
+(d) Z/3 bubble weights on head triads: {(0, 0, 0): 3, (0, 0, 1): 0, (0, 0, 2): 0, (0, 1, 1): 0, (0, 1, 2): 3, (0, 2, 2): 0, (1, 1, 1): 3, (1, 1, 2): 0, (1, 2, 2): 0, (2, 2, 2): 3}
+=================== python3 -B experiments/round26_nogo_kingcmp.py
+triv2: mine(T,U,Lt) 121  king(BE,N,L) 121  common 121  equal True
+inv2: mine(T,U,Lt) 50  king(BE,N,L) 50  common 50  equal True
+inv3: mine(T) 1661  king(BE) 1661  common 1661  equal True
+inv3: mine(U) 101  king(N) 101  common 101  equal True
+inv3: mine(Lt) 192  king(L) 192  common 192  equal True
+inv3: mine(T,U,Lt) 1954  king(BE,N,L) 1954  common 1954  equal True

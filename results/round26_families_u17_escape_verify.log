@@ -1,0 +1,11 @@
+### python3 -B experiments/round26_families_verify_u17.py --elem <scratch dir>   (run from the repository root, 2026-12-13)
+[1] coordinator verify certificates/round26_families_u17_escape_coord.json: ok=True moves=4001 peak_total_length=2822 (0.8s)
+    target == H(start) letter for letter: True;  H(x), H(y) a basis (Nielsen): True;  |H(x)|=216 |H(y)|=247;  mu(H) = [[19, -40], [9, -19]] (stated [[19, -40], [9, -19]])
+[2] negative control, corrupted target: ok=False
+[2] negative control, flipped sign of move 3998 (last mul): ok=False
+[2] negative control, dropped last move: ok=False
+[3] coordinator chirality replay (120s):
+    OK  u17_escape_elem.json moves 1049620 matrix [[19, -40], [9, -19]] 
+    failures: 0 of 1
+ALL CHECKS PASSED
+rc=0
