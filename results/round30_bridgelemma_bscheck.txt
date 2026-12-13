@@ -1,0 +1,90 @@
+# model triples (e,k,m,n): w = x^-k y^-m x^k y^n, r = x^-e y^-1 x^(e-1) y^-1, t = x^-e y x^(e-1) y
+MODEL e=3 k=2 m=4 n=3  w=XXYYYYxxyyy r=XXXYxxY t=XXXyxxy : OK (162 words checked)
+MODEL e=3 k=2 m=3 n=4  w=XXYYYxxyyyy r=XXXYxxY t=XXXyxxy : OK (162 words checked)
+MODEL e=3 k=3 m=4 n=3  w=XXXYYYYxxxyyy r=XXXYxxY t=XXXyxxy : OK (81 words checked)
+MODEL e=3 k=3 m=3 n=4  w=XXXYYYxxxyyyy r=XXXYxxY t=XXXyxxy : OK (81 words checked)
+MODEL e=4 k=3 m=4 n=3  w=XXXYYYYxxxyyy r=XXXXYxxxY t=XXXXyxxxy : OK (81 words checked)
+MODEL e=4 k=3 m=3 n=4  w=XXXYYYxxxyyyy r=XXXXYxxxY t=XXXXyxxxy : OK (81 words checked)
+MODEL e=4 k=4 m=4 n=3  w=XXXXYYYYxxxxyyy r=XXXXYxxxY t=XXXXyxxxy : OK (81 words checked)
+MODEL e=4 k=4 m=3 n=4  w=XXXXYYYxxxxyyyy r=XXXXYxxxY t=XXXXyxxxy : OK (81 words checked)
+COVERED dp_e59.txt: w=XXYYYYxxyyy r=XXXYxxY t=XXXyxxy  = signed permutation (False, False, False) of model e=3 k=2 m=4 n=3
+COVERED dp_e59.txt: w=XXYYYxxyyyy r=XXXYxxY t=XXXyxxy  = signed permutation (False, True, False) of model e=3 k=2 m=4 n=3
+COVERED dp_e59.txt: w=XXXXyyxxxYY r=XYYXyyy t=XYYYXyy  = signed permutation (True, False, False) of model e=3 k=2 m=4 n=3
+COVERED dp_e59.txt: w=XXXXYYxxxyy r=XYYXyyy t=XYYYXyy  = signed permutation (True, True, False) of model e=3 k=2 m=4 n=3
+COVERED dp_e59.txt: w=XXXYYYYxxxyyy r=XXXYxxY t=XXXyxxy  = signed permutation (False, False, False) of model e=3 k=3 m=4 n=3
+COVERED dp_e59.txt: w=XXXYYYxxxyyyy r=XXXYxxY t=XXXyxxy  = signed permutation (False, True, False) of model e=3 k=3 m=4 n=3
+COVERED dp_e59.txt: w=XXXXyyyxxxYYY r=XYYXyyy t=XYYYXyy  = signed permutation (True, False, False) of model e=3 k=3 m=4 n=3
+COVERED dp_e59.txt: w=XXXXYYYxxxyyy r=XYYXyyy t=XYYYXyy  = signed permutation (True, True, False) of model e=3 k=3 m=4 n=3
+NOT-BS-MODEL dp_e120.txt: w=XXXyyxxYYYxxyy r=XXYXXYXXYxY t=XYYXYYXYYXy
+NOT-BS-MODEL dp_e120.txt: w=XXXYYxxyyyxxYY r=XXyXXyXXyxy t=XYXyyXyyXyy
+COVERED dp_e120.txt: w=XXXYYYYxxxyyy r=XXXXYxxxY t=XXXXyxxxy  = signed permutation (False, False, False) of model e=4 k=3 m=4 n=3
+COVERED dp_e120.txt: w=XXXYYYxxxyyyy r=XXXXYxxxY t=XXXXyxxxy  = signed permutation (False, True, False) of model e=4 k=3 m=4 n=3
+COVERED dp_e120.txt: w=XXXXyyyxxxYYY r=XYYYXyyyy t=XYYYYXyyy  = signed permutation (True, False, False) of model e=4 k=3 m=4 n=3
+COVERED dp_e120.txt: w=XXXXYYYxxxyyy r=XYYYXyyyy t=XYYYYXyyy  = signed permutation (True, True, False) of model e=4 k=3 m=4 n=3
+NOT-BS-MODEL dp_e120.txt: w=XXXXyyyxxxYYYY r=XXXXYxxxY t=XYYYYXyyy
+NOT-BS-MODEL dp_e120.txt: w=XXXXYYYxxxyyyy r=XXXXyxxxy t=XYYYXyyyy
+NOT-BS-MODEL dp_e120.txt: w=XXXXyyyyxxxYYY r=XXXXyxxxy t=XYYYXyyyy
+NOT-BS-MODEL dp_e120.txt: w=XXXXYYYYxxxyyy r=XXXXYxxxY t=XYYYYXyyy
+COVERED dp_e120.txt: w=XXXXYYYYxxxxyyy r=XXXXYxxxY t=XXXXyxxxy  = signed permutation (False, False, False) of model e=4 k=4 m=4 n=3
+COVERED dp_e120.txt: w=XXXXYYYxxxxyyyy r=XXXXYxxxY t=XXXXyxxxy  = signed permutation (False, True, False) of model e=4 k=4 m=4 n=3
+COVERED dp_e120.txt: w=XXXXyyyyxxxYYYY r=XYYYXyyyy t=XYYYYXyyy  = signed permutation (True, False, False) of model e=4 k=4 m=4 n=3
+COVERED dp_e120.txt: w=XXXXYYYYxxxyyyy r=XYYYXyyyy t=XYYYYXyyy  = signed permutation (True, True, False) of model e=4 k=4 m=4 n=3
+NOT-BS-MODEL dp_u18a.txt: w=XXYYYYYxxyXXyyyyxxy r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a.txt: w=XXYxxYYYYXXYxxyyyyy r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a.txt: w=XXXXXyyxYYxxxxyyxYY r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_u18a.txt: w=XXXXXYYxyyxxxxYYxyy r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_u18a.txt: w=XXXYYYYYxxxyxxyyyyXXy r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a.txt: w=XXXYXXYYYYxxYxxxyyyyy r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a.txt: w=XXXXXyyyxyyxxxxYYxYYY r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_u18a.txt: w=XXXXXYYYxYYxxxxyyxyyy r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_u18a.txt: w=XXXYYYYxxxYxxyyyyyXXY r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a.txt: w=XXXYXXyyyyyxxYxxxYYYY r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a.txt: w=XXXXXYYxYYYxxxxyyyxyy r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_u18a.txt: w=XXXXXyyxyyyxxxxYYYxYY r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_u18a.txt: w=XXXyyyyXXyxxYYYYYxxxy r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a.txt: w=XXXYYYYXXYxxyyyyyxxxY r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a.txt: w=XXXYxxxyyyyyxxYXXYYYY r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a.txt: w=XXXYxxxYYYYxxYXXyyyyy r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a.txt: w=XXXXXyyyxYYYxxxxYYxyy r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_u18a.txt: w=XXXXXYYxyyxxxxyyyxYYY r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_u18a.txt: w=XXXXXYYYxyyyxxxxyyxYY r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_u18a.txt: w=XXXXXyyxYYxxxxYYYxyyy r=XYYXyyy t=XYYYXyy
+# candidates covered by the Britton argument: 16; not of the model form: 26
+=== final U18a candidates (f0 c30 + f1 c30) and V20c candidates
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXYYYYYxxyXXyyyyxxy r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXYxxYYYYXXYxxyyyyy r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXXXyyxYYxxxxyyxYY r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXXXYYxyyxxxxYYxyy r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXYYYYYxxxyxxyyyyXXy r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXYXXYYYYxxYxxxyyyyy r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXXXyyyxyyxxxxYYxYYY r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXXXYYYxYYxxxxyyxyyy r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXYYYYxxxYxxyyyyyXXY r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXYXXyyyyyxxYxxxYYYY r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXXXYYxYYYxxxxyyyxyy r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXXXyyxyyyxxxxYYYxYY r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXyyyyXXyxxYYYYYxxxy r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXYYYYXXYxxyyyyyxxxY r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXYxxxyyyyyxxYXXYYYY r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXYxxxYYYYxxYXXyyyyy r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXXXyyyxYYYxxxxYYxyy r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXXXYYxyyxxxxyyyxYYY r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXXXYYYxyyyxxxxyyxYY r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXXXyyxYYxxxxYYYxyyy r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXYYYYYxxxyXXXyyyyxxxy r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXYxxxYYYYXXXYxxxyyyyy r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXXXyyyxYYYxxxxyyyxYYY r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXXXYYYxyyyxxxxYYYxyyy r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXYxxYYYXYxxYXXYxyyyyyy r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXYxYYYXXYxxyyyyyyXYxxY r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXYYYYYYxyXXyxxyXyyyxxy r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXYxxYXYYYxxYXXyyyyyyxY r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXXXXYxyyxYYxyxxxYYxyy r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXXXXYYxyyxxxYxyyxYYxy r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXXXXyxYYxyyxYxxxyyxYY r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_u18a_c30.txt: w=XXXXXXyyxYYxxxyxYYxyyxY r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_v20c.txt: w=XXYYYYYYxxyXXyyyyyxxy r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_v20c.txt: w=XXYxxYYYYYXXYxxyyyyyy r=XXXYxxY t=XXXyxxy
+NOT-BS-MODEL dp_v20c.txt: w=XXXXXXyyxYYxxxxxyyxYY r=XYYXyyy t=XYYYXyy
+NOT-BS-MODEL dp_v20c.txt: w=XXXXXXYYxyyxxxxxYYxyy r=XYYXyyy t=XYYYXyy
+# candidates covered by the Britton argument: 0; not of the model form: 36

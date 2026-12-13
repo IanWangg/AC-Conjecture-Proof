@@ -1,0 +1,41 @@
+# Round 30 bridgelemma: certificates that the 32 family-length-1 bridge candidates of U18a (teleport states of both 𝔗₀ families with |r|+|s| <= 30) are not bridges.
+# Line format: SEPARATED w=W r=R t=T in S_n: X=perm Y=perm types (cycle type of r(X,Y)) vs (cycle type of t(X,Y))
+# perm i_0,...,i_{n-1} is the map j -> i_j. Words are evaluated with the convention 'p then q' (apply the letters
+# from left to right): experiments/round30_bridgelemma_separate.py by permutation products, and
+# experiments/round30_bridgelemma_sepcheck.py, written separately, by tracing every point through the letters.
+# x->X, y->Y is then a homomorphism into (S_n, then), the opposite group of (S_n, o); equivalently x->X^-1, y->Y^-1
+# is a homomorphism into (S_n, o). Cycle types are unchanged by inversion.
+# Meaning: x->X, y->Y defines a homomorphism G_w = <x,y|w> -> S_n (w(X,Y)=1), and r(X,Y), t(X,Y) have different
+# cycle types, so t is not conjugate to r or r^-1 in G_w; hence (r,w) and (t,w) lie in different frozen families Fam(w,.).
+SEPARATED w=XXYYYYYxxyXXyyyyxxy r=XXXYxxY t=XXXyxxy in S_5: X=1,2,3,4,0 Y=0,2,4,3,1 types (1, 1, 3) vs (5,)
+SEPARATED w=XXYxxYYYYXXYxxyyyyy r=XXXYxxY t=XXXyxxy in S_5: X=1,2,3,4,0 Y=0,2,4,3,1 types (1, 1, 3) vs (5,)
+SEPARATED w=XXXXXyyxYYxxxxyyxYY r=XYYXyyy t=XYYYXyy in S_5: X=1,2,0,3,4 Y=1,3,4,2,0 types (5,) vs (1, 1, 3)
+SEPARATED w=XXXXXYYxyyxxxxYYxyy r=XYYXyyy t=XYYYXyy in S_5: X=1,2,0,3,4 Y=1,3,4,2,0 types (5,) vs (1, 1, 3)
+SEPARATED w=XXXYYYYYxxxyxxyyyyXXy r=XXXYxxY t=XXXyxxy in S_5: X=1,2,3,4,0 Y=0,2,4,3,1 types (1, 1, 3) vs (5,)
+SEPARATED w=XXXYXXYYYYxxYxxxyyyyy r=XXXYxxY t=XXXyxxy in S_5: X=1,2,3,4,0 Y=0,2,4,3,1 types (1, 1, 3) vs (5,)
+SEPARATED w=XXXXXyyyxyyxxxxYYxYYY r=XYYXyyy t=XYYYXyy in S_5: X=1,2,0,3,4 Y=1,3,4,2,0 types (5,) vs (1, 1, 3)
+SEPARATED w=XXXXXYYYxYYxxxxyyxyyy r=XYYXyyy t=XYYYXyy in S_5: X=1,2,0,3,4 Y=1,3,4,2,0 types (5,) vs (1, 1, 3)
+SEPARATED w=XXXYYYYxxxYxxyyyyyXXY r=XXXYxxY t=XXXyxxy in S_5: X=1,2,3,4,0 Y=0,2,4,3,1 types (1, 1, 3) vs (5,)
+SEPARATED w=XXXYXXyyyyyxxYxxxYYYY r=XXXYxxY t=XXXyxxy in S_5: X=1,2,3,4,0 Y=0,2,4,3,1 types (1, 1, 3) vs (5,)
+SEPARATED w=XXXXXYYxYYYxxxxyyyxyy r=XYYXyyy t=XYYYXyy in S_5: X=1,2,0,3,4 Y=1,3,4,2,0 types (5,) vs (1, 1, 3)
+SEPARATED w=XXXXXyyxyyyxxxxYYYxYY r=XYYXyyy t=XYYYXyy in S_5: X=1,2,0,3,4 Y=1,3,4,2,0 types (5,) vs (1, 1, 3)
+SEPARATED w=XXXyyyyXXyxxYYYYYxxxy r=XXXYxxY t=XXXyxxy in S_5: X=1,2,3,4,0 Y=0,2,4,3,1 types (1, 1, 3) vs (5,)
+SEPARATED w=XXXYYYYXXYxxyyyyyxxxY r=XXXYxxY t=XXXyxxy in S_5: X=1,2,3,4,0 Y=0,2,4,3,1 types (1, 1, 3) vs (5,)
+SEPARATED w=XXXYxxxyyyyyxxYXXYYYY r=XXXYxxY t=XXXyxxy in S_5: X=1,2,3,4,0 Y=0,2,4,3,1 types (1, 1, 3) vs (5,)
+SEPARATED w=XXXYxxxYYYYxxYXXyyyyy r=XXXYxxY t=XXXyxxy in S_5: X=1,2,3,4,0 Y=0,2,4,3,1 types (1, 1, 3) vs (5,)
+SEPARATED w=XXXXXyyyxYYYxxxxYYxyy r=XYYXyyy t=XYYYXyy in S_5: X=1,2,0,3,4 Y=1,3,4,2,0 types (5,) vs (1, 1, 3)
+SEPARATED w=XXXXXYYxyyxxxxyyyxYYY r=XYYXyyy t=XYYYXyy in S_5: X=1,2,0,3,4 Y=1,3,4,2,0 types (5,) vs (1, 1, 3)
+SEPARATED w=XXXXXYYYxyyyxxxxyyxYY r=XYYXyyy t=XYYYXyy in S_5: X=1,2,0,3,4 Y=1,3,4,2,0 types (5,) vs (1, 1, 3)
+SEPARATED w=XXXXXyyxYYxxxxYYYxyyy r=XYYXyyy t=XYYYXyy in S_5: X=1,2,0,3,4 Y=1,3,4,2,0 types (5,) vs (1, 1, 3)
+SEPARATED w=XXXYYYYYxxxyXXXyyyyxxxy r=XXXYxxY t=XXXyxxy in S_4: X=1,2,3,0 Y=0,2,3,1 types (4,) vs (1, 1, 2)
+SEPARATED w=XXXYxxxYYYYXXXYxxxyyyyy r=XXXYxxY t=XXXyxxy in S_4: X=1,2,3,0 Y=0,2,3,1 types (4,) vs (1, 1, 2)
+SEPARATED w=XXXXXyyyxYYYxxxxyyyxYYY r=XYYXyyy t=XYYYXyy in S_4: X=1,2,0,3 Y=1,2,3,0 types (1, 1, 2) vs (4,)
+SEPARATED w=XXXXXYYYxyyyxxxxYYYxyyy r=XYYXyyy t=XYYYXyy in S_4: X=1,2,0,3 Y=1,2,3,0 types (1, 1, 2) vs (4,)
+SEPARATED w=XXYxxYYYXYxxYXXYxyyyyyy r=XXXYxxY t=XXXyxxy in S_5: X=1,2,0,4,3 Y=1,3,4,2,0 types (1, 4) vs (2, 3)
+SEPARATED w=XXYxYYYXXYxxyyyyyyXYxxY r=XXXYxxY t=XXXyxxy in S_5: X=1,2,0,4,3 Y=2,3,4,0,1 types (2, 3) vs (1, 4)
+SEPARATED w=XXYYYYYYxyXXyxxyXyyyxxy r=XXXYxxY t=XXXyxxy in S_5: X=1,2,0,4,3 Y=2,3,4,0,1 types (2, 3) vs (1, 4)
+SEPARATED w=XXYxxYXYYYxxYXXyyyyyyxY r=XXXYxxY t=XXXyxxy in S_5: X=1,2,0,4,3 Y=1,3,4,2,0 types (1, 4) vs (2, 3)
+SEPARATED w=XXXXXXYxyyxYYxyxxxYYxyy r=XYYXyyy t=XYYYXyy in S_5: X=1,2,3,4,0 Y=1,3,4,0,2 types (2, 3) vs (1, 4)
+SEPARATED w=XXXXXXYYxyyxxxYxyyxYYxy r=XYYXyyy t=XYYYXyy in S_5: X=1,2,3,4,0 Y=2,4,0,1,3 types (1, 4) vs (2, 3)
+SEPARATED w=XXXXXXyxYYxyyxYxxxyyxYY r=XYYXyyy t=XYYYXyy in S_5: X=1,2,3,4,0 Y=2,4,0,1,3 types (1, 4) vs (2, 3)
+SEPARATED w=XXXXXXyyxYYxxxyxYYxyyxY r=XYYXyyy t=XYYYXyy in S_5: X=1,2,3,4,0 Y=1,3,4,0,2 types (2, 3) vs (1, 4)

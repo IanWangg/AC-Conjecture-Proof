@@ -1,0 +1,13 @@
+# Round 30 bridgelemma: certificates that the 4 family-length-1 bridge candidates of V20c (teleport states of both families with |r|+|s| <= 28) are not bridges.
+# Line format: SEPARATED w=W r=R t=T in S_n: X=perm Y=perm types (cycle type of r(X,Y)) vs (cycle type of t(X,Y))
+# perm i_0,...,i_{n-1} is the map j -> i_j. Words are evaluated with the convention 'p then q' (apply the letters
+# from left to right): experiments/round30_bridgelemma_separate.py by permutation products, and
+# experiments/round30_bridgelemma_sepcheck.py, written separately, by tracing every point through the letters.
+# x->X, y->Y is then a homomorphism into (S_n, then), the opposite group of (S_n, o); equivalently x->X^-1, y->Y^-1
+# is a homomorphism into (S_n, o). Cycle types are unchanged by inversion.
+# Meaning: x->X, y->Y defines a homomorphism G_w = <x,y|w> -> S_n (w(X,Y)=1), and r(X,Y), t(X,Y) have different
+# cycle types, so t is not conjugate to r or r^-1 in G_w; hence (r,w) and (t,w) lie in different frozen families Fam(w,.).
+SEPARATED w=XXYYYYYYxxyXXyyyyyxxy r=XXXYxxY t=XXXyxxy in S_7: X=1,2,3,4,5,0,6 Y=1,2,5,6,0,3,4 types (1, 1, 2, 3) vs (2, 5)
+SEPARATED w=XXYxxYYYYYXXYxxyyyyyy r=XXXYxxY t=XXXyxxy in S_7: X=1,2,3,4,5,0,6 Y=1,2,4,0,6,3,5 types (1, 1, 2, 3) vs (2, 5)
+SEPARATED w=XXXXXXyyxYYxxxxxyyxYY r=XYYXyyy t=XYYYXyy in S_7: X=1,2,3,4,5,6,0 Y=0,5,3,4,6,2,1 types (2, 5) vs (1, 1, 2, 3)
+SEPARATED w=XXXXXXYYxyyxxxxxYYxyy r=XYYXyyy t=XYYYXyy in S_7: X=1,2,3,4,5,6,0 Y=0,3,6,4,5,2,1 types (2, 5) vs (1, 1, 2, 3)
