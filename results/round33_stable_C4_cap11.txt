@@ -1,0 +1,27 @@
+# C4 cap 11, moves T,Tinv,N,Ninv (first run: counts; second run: with twisted-cell histogram, stop at tw=0)
+C4: V=8 cap=11 moves=T,Tinv,N,Ninv target=7
+   expanded 200000 states 368730 minV 8 (36s)
+   expanded 400000 states 591408 minV 8 (63s)
+   expanded 600000 states 846344 minV 8 (94s)
+   expanded 800000 states 850946 minV 8 (114s)
+   expanded 1000000 states 1042696 minV 8 (133s)
+   expanded 1200000 states 1231552 minV 8 (154s)
+   expanded 1400000 states 1427226 minV 8 (178s)
+   expanded 1600000 states 1614700 minV 8 (201s)
+   expanded 1800000 states 1801336 minV 8 (220s)
+status=exhausted states=1801776 expanded=1801776 minV=8 secs=220.2 byV={8: 8, 9: 708, 10: 49189, 11: 1751871}
+
+C4: V=8 cap=11 moves=T,Tinv,N,Ninv target=7
+   new minimum twisted count 3 (V=9) after 26 states
+   new minimum twisted count 2 (V=11) after 8308 states
+   expanded 200000 states 368730 minV 8 (40s)
+   expanded 400000 states 591408 minV 8 (64s)
+   expanded 600000 states 846344 minV 8 (96s)
+   expanded 800000 states 850946 minV 8 (118s)
+   expanded 1000000 states 1042696 minV 8 (142s)
+   expanded 1200000 states 1231552 minV 8 (166s)
+   expanded 1400000 states 1427226 minV 8 (193s)
+   expanded 1600000 states 1614700 minV 8 (216s)
+   expanded 1800000 states 1801336 minV 8 (236s)
+status=exhausted states=1801776 expanded=1801776 minV=8 secs=236.0 byV={8: 8, 9: 708, 10: 49189, 11: 1751871} minTw=2
+  (V,tw)={(8,3): 2, (8,4): 5, (8,7): 1, (9,2): 7, (9,3): 79, (9,4): 190, (9,5): 142, (9,6): 150, (9,7): 93, (9,8): 36, (9,9): 11, (10,2): 410, (10,3): 2177, (10,4): 6917, (10,5): 9553, (10,6): 11349, (10,7): 9899, (10,8): 5930, (10,9): 2341, (10,10): 548, (10,11): 65, (11,2): 7851, (11,3): 39098, (11,4): 146333, (11,5): 266739, (11,6): 348084, (11,7): 407662, (11,8): 293919, (11,9): 167444, (11,10): 61022, (11,11): 12477, (11,12): 1242}
