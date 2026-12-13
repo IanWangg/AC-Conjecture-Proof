@@ -4,7 +4,7 @@
 
 The ordinary AC triviality of AK(3) and both the ordinary and stable Andrews–Curtis conjectures remain unresolved in this repository. No novelty or priority claim is made for the partial results.
 
-The latest completed round is [Round 26](research/round-26.md). From Round 24 on, all five tracks aim at a **disproof** of the ordinary or stable conjecture ([Round 24 plan](research/round-24-plan.md)). No disproof has been found. The round reports record the finite bounds, replayable paths and open cases at each checkpoint.
+The latest completed round is [Round 27](research/round-27.md). From Round 24 on, all five tracks aim at a **disproof** of the ordinary or stable conjecture ([Round 24 plan](research/round-24-plan.md)). No disproof has been found. The round reports record the finite bounds, replayable paths and open cases at each checkpoint.
 
 The five research tracks seek an ordinary AC trivialization of AK(3), a proof of Stable AC, a proof of ordinary AC, a counterexample to ordinary AC, and a counterexample to Stable AC. The marked AK(3) presentation is
 
@@ -40,8 +40,14 @@ The initial investigation began on 2026-11-02 and involved twenty-six research a
 | [24](research/round-24.md) | 2026-12-13 | First disproof round: AK(3) stable triviality not publicly established (MMS02 Thm 1.4 false as printed), Lean-verified quotient no-go theorems, AK(3) unobstructed in virtually free, triangle and ⟨x,y\|[x,y]ⁿ⟩ (n≤7) quotients, Ŝ(C4) = GL₂(ℤ) ⇔ (x⁵y², xyxyxyxYXY) ~AC C4 |
 | [25](research/round-25.md) | 2026-12-13 | Second disproof round: King's ideal TV invariants and all two-label state sums (over every ring) do not separate the AK(3) fake surface from B³; C4 stabiliser image D₆ through closed canonical length 32; AK(3) unobstructed in ⟨b⁶⟩, ⟨c⁴⟩; crossed modules over free groups are fibre products (no non-abelian torsion) |
 | [26](research/round-26.md) | 2026-12-13 | Third disproof round: AK(3) AC-trivial in every ⟨x,y\|[x,y]ⁿ⟩ and every quotient with [x,y] of finite order (Lean, all n); Ŝ(U₁₇) infinite (Lean); King's full F={0,1,2} quotient over Q gives Y7 ≡ B³, no nilpotents found; characteristic-0 state sums depend only on (π₁, χ); finite group schemes blind; U₁₈ᵇ AC-trivial |
+| [27](research/round-27.md) | 2026-12-13 | Fourth disproof round: an obstructing quotient of AK(3) needs Q^ab ≅ ℤ² and must survive a Baumslag–Gersten coordinate (Lean), closing ⟨bᵐ⟩, ⟨cᵐ⟩, ⟨(x³y⁻⁴)ᵐ⟩, ⟨[x²,y²]ᵐ⟩ for all m; twisted torus junctions decided slope by slope, no escape for C4, U₁₈ᵃ, R325; W-family (incl. U₁₇) eliminated, new order-12 candidates V20a/b/c, V22; Hopf spine invariants blind in all moderate-growth symmetric categories (Ver_p, Ver_{p^n}); Verlinde null sectors homological on χ ≥ 1 and not liftable to characteristic 0 |
 
 ## Current strongest checked results
+
+- **Round 27 (disproof round).** No disproof. [Synthesis](research/round-27.md).
+  - **Theorem V** (Lean): if some word of nonzero exponent sum has finite order in Q, φ: F₂ ↠ Q does not obstruct AK(3), so an obstructing quotient has Q^ab ≅ ℤ². A Baumslag–Gersten coordinate of AK(3) (Lean certificate) gives **Theorem BG** (Lean). Together with a second Baumslag-type coordinate they close ⟨bᵐ⟩, ⟨cᵐ⟩, ⟨(x³y⁻⁴)ᵐ⟩ and ⟨[x²,y²]ᵐ⟩ for every m, and 22 of the 30 F₂″ tower classes of length ≤ 22 ([cokernel](research/round-27-cokernel.md)).
+  - Twisted T(2,·) junctions, the only escape mechanism ever seen, are decided slope by slope; finiteness reduces to one hypothesis (F1′). No escape for U₁₈ᵃ, R325 or C4 at twist height ≤ 2000 and length ≤ 500 ([twisted](research/round-27-twisted.md)). A census of torus pairs up to length 24 eliminates the whole W-family, including U₁₇, by a uniform twisted partner (Lean for R48, V21), and leaves four new order-12 candidates V20a, V20b, V20c, V22 ([newcand](research/round-27-newcand.md)).
+  - Hopf-algebra spine invariants are blind in every symmetric tensor category of moderate growth, including Ver_p and Ver_{p^n} ([verlinde](research/round-27-verlinde.md)). The Verlinde null sectors of local state sums follow the Bobtcheva–Quinn homological law on χ ≥ 1, and Fib5 and Ver₇⁺ do not lift to characteristic 0 ([nullsector](research/round-27-nullsector.md)).
 
 - **Round 26 (disproof round).** No disproof. [Synthesis](research/round-26.md).
   - **Theorem U** (Lean, all n): if φ: F₂ ↠ Q sends [x,y] to an element of finite order, φ does not obstruct AK(3). So AK(3) is AC-trivial in every ⟨x,y \| [x,y]ⁿ⟩, and any obstructing quotient must give [x,y] infinite order modulo a BS(3,4)-type relator ([qn](research/round-26-qn.md)).

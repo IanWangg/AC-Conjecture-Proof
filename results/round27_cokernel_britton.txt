@@ -1,0 +1,16 @@
+selftest OK
+# R | ev | elliptic hit (coordinate, a-exponent, automorphism word) | images searched
+[x,y]                        (0, 0)   HIT C k=1 alpha=id image=XYxy | 1
+[x^2,y]                      (0, 0)   HIT C k=2 alpha=x>xY.x>xY image=XYxYYxyXyy | 8
+[x,y^2]                      (0, 0)   HIT C k=2 alpha=y>yX.x>xY image=XYxYYxyXyy | 8
+[x^3,y]                      (0, 0)   HIT R k=-1 alpha=swap image=XYYYxyyy | 4
+[x,y^3]                      (0, 0)   HIT R k=-1 alpha=id image=XYYYxyyy | 1
+[x^2,y^2]                    (0, 0)   none (depth 7, maxlen 70) | 369
+[x^2,y^3]                    (0, 0)   HIT C k=7 alpha=y>yX.x>xY image=XYxYYxYYxYxyXyyXyyXy | 18
+[x,[x,y]]                    (0, 0)   none (depth 7, maxlen 70) | 252
+[y,[x,y]]                    (0, 0)   none (depth 7, maxlen 70) | 252
+[x,y][x,y]^x                 (0, 0)   HIT C k=2 alpha=x>xY.x>xY image=XYxYYxyXyy | 8
+[x,y]^2 [x^2,y]              (0, 0)   HIT C k=5 alpha=swap.invy image=XYYxyXYxyXYxyy | 12
+[x,y^-1][x^-1,y]             (0, 0)   HIT C k=2 alpha=x>xY image=XYxYYxyXyy | 6
+[[x,y],[x,y]^x] (F2'')       (0, 0)   none (depth 7, maxlen 70) | 108
+[[x,y],[x,y]^y] (F2'')       (0, 0)   none (depth 7, maxlen 70) | 108

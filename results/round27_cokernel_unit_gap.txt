@@ -1,0 +1,39 @@
+# Round 27 / cokernel: GAP coset-enumeration batches (experiments/round27_cokernel_unit_gap.py).
+# For a census coordinate s with Delta_s = 1 and a tower relator R in F2', M = <x,y | s, R^m> is cyclic iff <p> = M, p complementary to ev(s).
+# 'index 1' = enumeration of <p> closed with index 1 (proof that M is cyclic); 'failed' = coset limit reached (inconclusive).
+# UNITLIST: lines 's p' for the 1,564 Delta = 1 census relators (cap 24), produced from the census queue (see round-27-cokernel.md, Section 4).
+
+## Batch 1: the 7 Baumslag-type coordinates (round27_cokernel_bglike.py), all 8 signed-permutation frames of R, coset limit 50000
+# python3 -B experiments/round27_cokernel_unit_gap.py BGLIKE R m 50000 --frames  for R = XXYYxxyy (m=5..8), the two length-20 F2'' classes (m=2,3), the 8 unreached length-22 classes (m=2)
+R=XXYYxxyy m=5 max=50000 tested 56 index1 0 failed 56
+R=XXYYxxyy m=6 max=50000 tested 56 index1 0 failed 56
+R=XXYYxxyy m=7 max=50000 tested 56 index1 0 failed 56
+R=XXYYxxyy m=8 max=50000 tested 56 index1 0 failed 56
+XXYYXyyxYYxyy YYXXyyxYYxyyXXYYxyyx index 1
+XXYYXyyxYYxyy YYxxyyXYYXyyxxYYXyyX index 1
+XXYYXyyxYYxyy yyXXYYxyyxYYXXyyxYYx index 1
+XXYYXyyxYYxyy yyxxYYXyyXYYxxyyXYYX index 1
+R=XXYYxxyXXyxxYYXXyxxy m=2 max=50000 tested 56 index1 4 failed 52
+XXYYXyyxYYxyy YYXXyyxYYxyyXXYYxyyx index 1
+XXYYXyyxYYxyy YYxxyyXYYXyyxxYYXyyX index 1
+XXYYXyyxYYxyy yyXXYYxyyxYYXXyyxYYx index 1
+XXYYXyyxYYxyy yyxxYYXyyXYYxxyyXYYX index 1
+R=XXYYxxyXXyxxYYXXyxxy m=3 max=50000 tested 56 index1 4 failed 52
+R=XXYYxyyxYXXyxYYXyxxy m=2 max=50000 tested 56 index1 0 failed 56
+R=XXYYxyyxYXXyxYYXyxxy m=3 max=50000 tested 56 index1 0 failed 56
+R=XXXYYxxyyxYXYXXyyxxYxy m=2 max=50000 tested 56 index1 0 failed 56
+R=XXXYYxyXyxxxYXXYXyxxxy m=2 max=50000 tested 56 index1 0 failed 56
+R=XXXYYxyxyxYXXYXyyxxYxy m=2 max=50000 tested 56 index1 0 failed 56
+R=XXXYYxyyxxYXXYXyyxYxxy m=2 max=50000 tested 56 index1 0 failed 56
+R=XXXYxYxyXXyxxxYXYXyxxy m=2 max=50000 tested 56 index1 0 failed 56
+R=XXXYxYxyyxYXYXyXyxxYxy m=2 max=50000 tested 56 index1 0 failed 56
+R=XXXYxxyxyXXYxYXXyxyxxY m=2 max=50000 tested 56 index1 0 failed 56
+R=XXYxYXyxyxYXXyxYXYxyxy m=2 max=50000 tested 56 index1 0 failed 56
+
+## Batch 2: all 1,564 Delta = 1 coordinates against [x^2,y^2]^5, coset limit 20000
+# python3 -B experiments/round27_cokernel_unit_gap.py UNITLIST XXYYxxyy 5 20000
+R=XXYYxxyy m=5 max=20000 tested 1564 index1 0 failed 1564
+
+## Batch 3: the 693 non-ascending Delta = 1 coordinates, all 8 frames of XXYYxyyxYXXyxYYXyxxy, m = 2, coset limit 20000
+# python3 -B experiments/round27_cokernel_unit_gap.py results/round27_cokernel_unit_neither_c24.txt XXYYxyyxYXXyxYYXyxxy 2 20000 --frames
+R=XXYYxyyxYXXyxYYXyxxy m=2 max=20000 tested 5544 index1 0 failed 5544

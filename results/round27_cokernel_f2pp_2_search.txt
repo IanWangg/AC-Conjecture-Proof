@@ -1,0 +1,32 @@
+# Round 27 / cokernel: AK(3) in <x,y | R^2>, R = YXyyxYXYxyyXYx in F2'' (canonical class XXYxyxYXXyxYxy, the unique length-14 class of F2'' up to rotation, inversion, signed letter permutations)
+# command: python3 -B experiments/round26_qn_drive.py --bin $S/qn_bfs --bin128 $S/qn_bfs --work $S/drive_f2pp_2 --R YXyyxYXYxyyXYx --m 2 --configs '20,0,1000;22,0,1000;22,8,15;24,0,1000' --certdir $S --time 400
+# (qn_bfs = g++ -O2 -std=c++17 experiments/round26_qn_bfs.cpp)
+HIT R=YXyyxYXYxyyXYx m=2 cap=20 delta=0 r0=1000 symm=4 states=2946 steps=9 trivialcoord=0 ties=0 dehnfired=100 time=1.3
+builder: moves 113 {'INV': 24, 'RMUL': 33, 'CONJ': 55, 'QSUB': 1} 
+  round24_coordinator_quotient_replay.py rc=0 OK  round26_qn_ak3_YXyyxYXYxyyXYx_2.json <x,y | (YXyyxYXYxyyXYx)^2>: 113 moves, final ['x', 'y']
+  round24_quotients_verify.py rc=0 /tmp/claude-0/s/481689775154/scratchpad/cokernel/round26_qn_ak3_YXyyxYXYxyyXYx_2.json OK replay reaches target {'INV': 24, 'RMUL': 33, 'CONJ': 55, 'QS
+  round24_quotients_replay3.py rc=0 /tmp/claude-0/s/481689775154/scratchpad/cokernel/round26_qn_ak3_YXyyxYXYxyyXYx_2.json OK 113 moves, 1 QSUB accepted
+CERT /tmp/claude-0/s/481689775154/scratchpad/cokernel/round26_qn_ak3_YXyyxYXYxyyXYx_2.json OK
+exit 0
+# cyclic path:
+XXXyyyy XYXyxy
+XXyxYXyyy XYXyxy
+XXYxxYYxy XYXyxy
+XYXyxy XYxYYxyXy
+XYYYxyXyy XYxYYxyXy
+XYYYYxyyXy XYYYxyXyy
+XYYYxyXyy XYxYXYxyy
+XXyxyXYYxy XYxYXYxyy
+XYxYXYxyy XYxYXyyyy
+XYxYXyyyy Xyyy
+# replays of certificates/round27_cokernel_ak3_f2pp_2.json:
+## round24_coordinator_quotient_replay.py
+OK  round27_cokernel_ak3_f2pp_2.json <x,y | (YXyyxYXYxyyXYx)^2>: 113 moves, final ['x', 'y']
+failures: 0 of 1
+exit status 0
+## round24_quotients_verify.py
+certificates/round27_cokernel_ak3_f2pp_2.json OK replay reaches target {'INV': 24, 'RMUL': 33, 'CONJ': 55, 'QSUB': 1, 'qsub_single_relator': 1, 'raw_peak_total_length': 35, 'final': ['x', 'y']}
+exit status 0
+## round24_quotients_replay3.py
+certificates/round27_cokernel_ak3_f2pp_2.json OK 113 moves, 1 QSUB accepted
+exit status 0

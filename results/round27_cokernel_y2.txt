@@ -1,0 +1,23 @@
+# python3 -B experiments/round27_cokernel_y2.py --depth 5 --maxlen 56 <words>   (window-2 test; 'wide' = index window > 2, not analysed)
+selftest ok
+XXYYxxyy                 Y2-ELLIPTIC  image XXYYxxyy  shift 0  BS(1,2) element (4, -8), c-exponent 2  alpha=id  (1 images)
+XXYYxxyXXyxxYYXXyxxy     Y2-ELLIPTIC  image XXYYxyyxYYXXyyxYYxyy  shift 0  BS(1,2) element (1, 1/2), c-exponent 0  alpha=swap  (6 images)
+XXYYxyyxYXXyxYYXyxxy     none found (258 images, depth 5, maxlen 56; {'wide': 203, 'hyperbolic': 55, 'trivial': 0})
+XXXYYxxyyxYXYXXyyxxYxy   none found (291 images, depth 5, maxlen 56; {'wide': 255, 'hyperbolic': 36, 'trivial': 0})
+XXXYYxyXyxxxYXXYXyxxxy   none found (200 images, depth 5, maxlen 56; {'wide': 178, 'hyperbolic': 22, 'trivial': 0})
+XXXYYxyxyxYXXYXyyxxYxy   none found (309 images, depth 5, maxlen 56; {'wide': 273, 'hyperbolic': 36, 'trivial': 0})
+XXXYYxyyxxYXXYXyyxYxxy   none found (298 images, depth 5, maxlen 56; {'wide': 262, 'hyperbolic': 36, 'trivial': 0})
+XXXYxYxyXXyxxxYXYXyxxy   none found (192 images, depth 5, maxlen 56; {'wide': 172, 'hyperbolic': 20, 'trivial': 0})
+XXXYxYxyyxYXYXyXyxxYxy   none found (339 images, depth 5, maxlen 56; {'wide': 303, 'hyperbolic': 36, 'trivial': 0})
+XXXYxxyxyXXYxYXXyxyxxY   Y2-ELLIPTIC  image XXYYxyyxYYXXyyxYYxyy  shift 0  BS(1,2) element (1, 1/2), c-exponent 0  alpha=swap.x>xY  (24 images)
+XXYxYXyxyxYXXyxYXYxyxy   none found (260 images, depth 5, maxlen 56; {'wide': 206, 'hyperbolic': 54, 'trivial': 0})
+
+# python3 -B experiments/round27_cokernel_y2.py --general --depth 5 --maxlen 56 <words>   (general E*O test; one representative per open Aut-orbit)
+selftest ok
+XXYYxxyy                 Y2-ELLIPTIC  image XXYYxxyy  shift-or-parity 0  BS(1,2) element (4, -2), c-exponent 2  alpha=id  (1 images)
+XXYYxxyXXyxxYYXXyxxy     Y2-ELLIPTIC  image XXYYxyyxYYXXyyxYYxyy  shift-or-parity 0  BS(1,2) element (1, 1/4), c-exponent 0  alpha=swap  (6 images)
+XXYYxyyxYXXyxYYXyxxy     none found (258 images, depth 5, maxlen 56; {'hyperbolic': 258})
+XXXYYxxyyxYXYXXyyxxYxy   none found (291 images, depth 5, maxlen 56; {'hyperbolic': 291})
+XXXYYxyXyxxxYXXYXyxxxy   none found (200 images, depth 5, maxlen 56; {'hyperbolic': 200})
+XXXYYxyxyxYXXYXyyxxYxy   none found (309 images, depth 5, maxlen 56; {'hyperbolic': 309})
+XXXYYxyyxxYXXYXyyxYxxy   none found (298 images, depth 5, maxlen 56; {'hyperbolic': 298})

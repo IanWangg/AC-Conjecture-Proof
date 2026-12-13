@@ -1,0 +1,24 @@
+# Round 27 / cokernel: relator-targeted search (experiments/round26_qn_drive.py + round26_qn_bfs.cpp) from AK(3) in F2'' towers <x,y | R^m>
+# command: nice -n 10 bash -c 'ulimit -v 3000000; python3 -B experiments/round27_cokernel_f2pp_batch.py --bin QN --bin128 QN128 --work W --jobs 16:2,18:2,14:3,20:2 --time 180'
+# (stopped by me during L20_0_m2: Theorem BG' closes L14..L18 and L20_0,1,2,4,6 for all m)
+L16_0_m2 R=XXYxyxyXYYXyxyxY m=2 K0=17 configs=22,0,1000;24,0,1000;22,8,17;26,0,1000 status=CERT_OK wall=8.3s
+   HIT R=XXYxyxyXYYXyxyxY m=2 cap=22 delta=0 r0=1000 symm=4 states=19322 steps=12 trivialcoord=0 ties=0 dehnfired=230 time=7.5
+L18_0_m2 R=XXXYxxyxYXXXyxxYxy m=2 K0=19 configs=24,0,1000;26,0,1000;24,8,19;28,0,1000 status=CERT_OK wall=145.0s
+   HIT R=XXXYxxyxYXXXyxxYxy m=2 cap=24 delta=0 r0=1000 symm=2 states=572050 steps=15 trivialcoord=0 ties=3 dehnfired=258 time=144.5
+L18_1_m2 R=XXYYxyXyxxYXYXyxxy m=2 K0=19 configs=24,0,1000;26,0,1000;24,8,19;28,0,1000 status=CERT_OK wall=121.6s
+   HIT R=XXYYxyXyxxYXYXyxxy m=2 cap=24 delta=0 r0=1000 symm=1 states=411197 steps=12 trivialcoord=0 ties=4 dehnfired=454 time=121.3
+L14_0_m3 R=XXYxyxYXXyxYxy m=3 K0=22 configs=27,0,1000;29,0,1000;27,8,22;31,0,1000 status=NOHIT wall=724.6s
+   INCOMPLETE R=XXYxyxYXXyxYxy m=3 cap=27 delta=0 r0=1000 symm=4 states=196271 head=115712 depth=5 time=182.0 (resume with --resume)
+   INCOMPLETE R=XXYxyxYXXyxYxy m=3 cap=29 delta=0 r0=1000 symm=4 states=383095 head=139264 depth=4 time=180.2 (resume with --resume)
+   INCOMPLETE R=XXYxyxYXXyxYxy m=3 cap=27 delta=8 r0=22 symm=4 states=1982169 head=53248 depth=3 time=181.3 (resume with --resume)
+   INCOMPLETE R=XXYxyxYXXyxYxy m=3 cap=31 delta=0 r0=1000 symm=4 states=816286 head=158720 depth=4 time=180.4 (resume with --resume)
+# replays:
+certificates/round27_cokernel_f2pp_L16_0_m2.json round24_coordinator_quotient_replay.py exit=0 OK  round27_cokernel_f2pp_L16_0_m2.json <x,y | (XXYxyxyXYYXyxyxY)^2>: 128 moves, final ['x', 'y']
+certificates/round27_cokernel_f2pp_L16_0_m2.json round24_quotients_verify.py exit=0 certificates/round27_cokernel_f2pp_L16_0_m2.json OK replay reaches target {'INV': 28, 'RMUL': 33, 'CONJ': 66, 'QSUB': 1, 'qsub_single_relator': 1, 'raw_peak_tot
+certificates/round27_cokernel_f2pp_L16_0_m2.json round24_quotients_replay3.py exit=0 certificates/round27_cokernel_f2pp_L16_0_m2.json OK 128 moves, 1 QSUB accepted
+certificates/round27_cokernel_f2pp_L18_0_m2.json round24_coordinator_quotient_replay.py exit=0 OK  round27_cokernel_f2pp_L18_0_m2.json <x,y | (XXXYxxyxYXXXyxxYxy)^2>: 172 moves, final ['x', 'y']
+certificates/round27_cokernel_f2pp_L18_0_m2.json round24_quotients_verify.py exit=0 certificates/round27_cokernel_f2pp_L18_0_m2.json OK replay reaches target {'INV': 34, 'RMUL': 47, 'CONJ': 90, 'QSUB': 1, 'qsub_single_relator': 1, 'raw_peak_tot
+certificates/round27_cokernel_f2pp_L18_0_m2.json round24_quotients_replay3.py exit=0 certificates/round27_cokernel_f2pp_L18_0_m2.json OK 172 moves, 1 QSUB accepted
+certificates/round27_cokernel_f2pp_L18_1_m2.json round24_coordinator_quotient_replay.py exit=0 OK  round27_cokernel_f2pp_L18_1_m2.json <x,y | (XXYYxyXyxxYXYXyxxy)^2>: 131 moves, final ['x', 'y']
+certificates/round27_cokernel_f2pp_L18_1_m2.json round24_quotients_verify.py exit=0 certificates/round27_cokernel_f2pp_L18_1_m2.json OK replay reaches target {'INV': 26, 'RMUL': 37, 'CONJ': 67, 'QSUB': 1, 'qsub_single_relator': 1, 'raw_peak_tot
+certificates/round27_cokernel_f2pp_L18_1_m2.json round24_quotients_replay3.py exit=0 certificates/round27_cokernel_f2pp_L18_1_m2.json OK 131 moves, 1 QSUB accepted

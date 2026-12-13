@@ -1,0 +1,15 @@
+# Round 27 / cokernel: 7 Baumslag-type coordinates x automorphic images of R, m = 2, coset limit 20,000
+# (index 1 for <p> PROVES <x,y | s, alpha(R)^2> cyclic; a failure is inconclusive)
+#
+# calibration (closed class L20_3, Lean instance 2):
+# python3 -B experiments/round27_cokernel_autimg_gap.py 1 40 2 20000 XXYYxxyXXyxxYYXXyxxy > t.g; nice -n 10 gap -q -o 2g t.g < /dev/null
+INDEX1 XXYYxxyXXyxxYYXXyxxy XXYYXyyxYYxyy XXYYxyyxYYXXyyxYYxyy id.swap
+depth=1 maxlen=40 m=2 max=20000 tested 42 index1 1 failed 41
+#
+# the 5 open Aut-orbits (representatives), Aut-depth 2 (164 images), 21.6 s:
+# python3 -B experiments/round27_cokernel_autimg_gap.py 2 40 2 20000 XXYYxyyxYXXyxYYXyxxy XXXYYxxyyxYXYXXyyxxYxy XXXYYxyXyxxxYXXYXyxxxy XXXYYxyxyxYXXYXyyxxYxy XXXYYxyyxxYXXYXyyxYxxy > t.g
+depth=2 maxlen=40 m=2 max=20000 tested 1148 index1 0 failed 1148
+#
+# same, Aut-depth 3 (420 images), 57.8 s:
+# python3 -B experiments/round27_cokernel_autimg_gap.py 3 44 2 20000 <same 5 words> > t.g
+depth=3 maxlen=44 m=2 max=20000 tested 2940 index1 0 failed 2940
