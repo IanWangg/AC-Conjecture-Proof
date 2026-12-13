@@ -1,0 +1,43 @@
+certificates/round31_hubs_g3_escape.json: ok moves 222
+certificates/round31_hubs_g4_escape.json: ok moves 384
+certificates/round31_hubs_g5_escape.json: ok moves 594
+certificates/round31_hubs_g6_escape.json: ok moves 852
+certificates/round31_hubs_g7_escape.json: ok moves 1158
+certificates/round31_hubs_h3_escape.json: ok moves 228
+certificates/round31_hubs_h4_escape.json: ok moves 390
+certificates/round31_hubs_h5_escape.json: ok moves 600
+certificates/round31_hubs_h6_escape.json: ok moves 858
+OK  round31_hubs_g3_escape_elem.json moves 4551 matrix [[1, 1], [-1, -2]] 
+OK  round31_hubs_g7_escape_elem.json moves 37267 matrix [[1, 1], [-1, -2]] 
+OK  round31_hubs_h3_escape_elem.json moves 5844 matrix [[1, 1], [-1, -2]] 
+OK  round31_hubs_h6_escape_elem.json moves 30930 matrix [[1, 1], [-1, -2]] 
+failures: 0 of 4
+
+# added 16:53 UTC: R30 survivors E273 = G_3^(5) and E438 = alpha(G_3^(6)), alpha: x->Yx, y->x (experiments/round31_hubs_transport.py)
+acverify certificates/round31_hubs_e273_escape.json: {"ok":true,"final":["xYxyXyXyXy","yyyyyyXyyXyyXyyXyyXyyXy"],"moves":238,"peak_total_length":131,"generators":"xy"}
+
+acverify certificates/round31_hubs_e438_escape.json: {"ok":true,"final":["XYXyyXYYx","XYXYXYXYXYXYXYXXXXXX"],"moves":248,"peak_total_length":125,"generators":"xy"}
+
+OK  round31_hubs_e273_escape_elem.json moves 7175 matrix [[1, 1], [-1, -2]] 
+OK  round31_hubs_e438_escape_elem.json moves 7017 matrix [[-1, -1], [-1, 0]] 
+failures: 0 of 2
+# final consolidated run 17:08 UTC
+certificates/round31_hubs_e273_escape.json: ok moves 238
+certificates/round31_hubs_e438_escape.json: ok moves 248
+certificates/round31_hubs_g3_escape.json: ok moves 222
+certificates/round31_hubs_g4_escape.json: ok moves 384
+certificates/round31_hubs_g5_escape.json: ok moves 594
+certificates/round31_hubs_g6_escape.json: ok moves 852
+certificates/round31_hubs_g7_escape.json: ok moves 1158
+certificates/round31_hubs_h3_escape.json: ok moves 228
+certificates/round31_hubs_h4_escape.json: ok moves 390
+certificates/round31_hubs_h5_escape.json: ok moves 600
+certificates/round31_hubs_h6_escape.json: ok moves 858
+OK  round31_hubs_e273_escape_elem.json moves 7175 matrix [[1, 1], [-1, -2]] 
+OK  round31_hubs_e438_escape_elem.json moves 7017 matrix [[-1, -1], [-1, 0]] 
+OK  round31_hubs_g3_escape_elem.json moves 4551 matrix [[1, 1], [-1, -2]] 
+OK  round31_hubs_g7_escape_elem.json moves 37267 matrix [[1, 1], [-1, -2]] 
+OK  round31_hubs_h3_escape_elem.json moves 5844 matrix [[1, 1], [-1, -2]] 
+OK  round31_hubs_h6_escape_elem.json moves 30930 matrix [[1, 1], [-1, -2]] 
+failures: 0 of 6
+selftest ok: 60 (k, j) pairs, k = 0..9, j = 1..6
