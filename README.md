@@ -4,7 +4,7 @@
 
 The ordinary AC triviality of AK(3) and both the ordinary and stable Andrews–Curtis conjectures remain unresolved in this repository. No novelty or priority claim is made for the partial results.
 
-The latest completed round is [Round 23](research/round-23.md). From Round 24 on, all five tracks aim at a **disproof** of the ordinary or stable conjecture; see the [Round 24 plan](research/round-24-plan.md). The round reports record the finite bounds, replayable paths and open cases at each checkpoint.
+The latest completed round is [Round 24](research/round-24.md). From Round 24 on, all five tracks aim at a **disproof** of the ordinary or stable conjecture ([Round 24 plan](research/round-24-plan.md)). No disproof has been found. The round reports record the finite bounds, replayable paths and open cases at each checkpoint.
 
 The five research tracks seek an ordinary AC trivialization of AK(3), a proof of Stable AC, a proof of ordinary AC, a counterexample to ordinary AC, and a counterexample to Stable AC. The marked AK(3) presentation is
 
@@ -37,8 +37,14 @@ The initial investigation began on 2026-11-02 and involved twenty-six research a
 | [21](research/round-21.md) | 2026-11-19 | Four-product exclusion at all nine minima, exact ordinary entries to twenty stable projections, and a single remaining normalized four-active block |
 | [22](research/round-22.md) | 2026-12-01 | Six ordinary conjugations, five and six products at the cap-33 waypoints, sixth-power Wirtinger exclusion, and the closed two-padding stable branch |
 | [23](research/round-23.md) | 2026-12-02 | Nine ordinary conjugations, six products at all nine energy-17 minima, the empty conjugated-overlap Wirtinger branch, and a 94-million-pair search (no stable-disproof report) |
+| [24](research/round-24.md) | 2026-12-13 | First disproof round: AK(3) stable triviality not publicly established (MMS02 Thm 1.4 false as printed), Lean-verified quotient no-go theorems, AK(3) unobstructed in virtually free, triangle and ⟨x,y\|[x,y]ⁿ⟩ (n≤7) quotients, Ŝ(C4) = GL₂(ℤ) ⇔ (x⁵y², xyxyxyxYXY) ~AC C4 |
 
 ## Current strongest checked results
+
+- **Round 24 (disproof round).** No disproof. [Synthesis](research/round-24.md).
+  - AK(3) is not publicly established to be stably AC-trivial. The only public claim rested on MMS02 Theorem 1.4, which is false as printed: an A₅ quotient, checked by a Lean kernel proof ([literature](research/round-24-literature.md)).
+  - Lean-verified: no finite, solvable, virtually solvable or simple quotient obstructs any balanced presentation of the trivial group on two generators ([Lean track](research/round-24-lean.md)).
+  - The chirality route reduces to one question. Ŝ(C4) = GL₂(ℤ) iff (x⁵y², xyxyxyxYXY) ~AC C4, and a negative answer would disprove AC ([chirality](research/round-24-chirality.md)).
 
 - **At least six single-generator conjugations in any ordinary AK(3) trivialization.** All 396 five-conjugation schedules fail two successive parity splits of the source rows. [Census and proof](research/round-22-ac-disproof.md).
 - **Six products at eight energy-17 minima, five at all higher waypoints.** Eight of the nine cap-33 energy-17 minima need at least six ordinary products to expose a primitive row, and all 75 energy-19 and energy-20 pairs need at least five. Two ABAB equations on minimum 7 remain open. [Product bounds](research/round-22-ak3.md).

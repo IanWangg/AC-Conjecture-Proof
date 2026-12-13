@@ -1,0 +1,35 @@
+# Research round 24
+
+2026-12-12/13. This is the first disproof-directed round ([plan](round-24-plan.md)). Five independent researchers (Opus, maximum effort) worked in one 4 vCPU / 15 GB workspace. **No disproof of the ordinary or stable Andrews–Curtis conjecture was found.** The round settled one public factual question, machine-checked the main obstruction no-go theorems, closed many candidate quotients, and reduced the chirality route for C4 to a single AC-equivalence question.
+
+## Track reports
+
+| Track | Result |
+| --- | --- |
+| [Public frontier and stable status](round-24-literature.md) | **AK(3) is not publicly established to be stably AC-trivial.** The only claim (Shehper et al. v1, repeated by Lisitsa v1) rested on Theorem 1.4 of Myasnikov–Myasnikov–Shpilrain (2002), and both have since withdrawn it. That theorem is **false as printed**: its group maps onto A₅, and ⟨x,y,z \| r₁, r₂, xyxy⁻²⟩ is nontrivial. This is checked by two scripts and a Lean kernel proof. All four public P → AK(3) sequences replay, so the length-25 P is ordinarily AC-equivalent to AK(3). In the SAIR challenge snapshot AK(3) and AK(4) are unsolved in both tracks. The report also contains a 23-item survey, status and no-go tables, and ranked routes. |
+| [Infinite obstructing quotients](round-24-quotients.md) | AK(3) is AC-trivial in Qₙ = ⟨x,y \| [x,y]ⁿ⟩ for n = 2–7, under every surjection (Pride). The same holds in nine one-relator groups with torsion ⟨x,y \| Rᵐ⟩, and for the length-14 frontier (P1, P2, C3, C4) in every Qₙ, n ≤ 6 (C4 also n = 7). **No finitely generated virtually free group** (non-injective surjection) and **no triangle group** obstructs AK(3). Qₙ for n ≥ 8 stays open. |
+| [Chirality](round-24-chirality.md) | D₆ ⊆ Ŝ(C4) is re-verified and proved in Lean. **Theorem: Ŝ(C4) = GL₂(ℤ) ⇔ (x⁵y², xyxyxyxYXY) ~AC C4.** A negative answer would disprove AC. An Aut-quotient orbit graph (soundness proved in Lean) certifies Ŝ = GL₂(ℤ) for AK(3), P1, P2, C3 and R279. For C4 it finds exactly D₆ through canonical length 30 (4.9M orbits). C4, R48, R107, R137 and R325 each have a proved maximal-finite subgroup of Ŝ that no search enlarged. |
+| [3-deformation invariants](round-24-deformation.md) | No published Q\*\*-invariant finer than simple homotopy type is known for any group. Barmak's separation dies after one stabilization (Suslin). Quinn, Bobtcheva–Quinn and Bobtcheva–Messia invariants are determined by homology at χ ≥ 1, and semisimple TQFTs are blind (Khovanov–Krushkal–Nicholson). The proved results are a substitution principle generalizing Q\*P vs Q, linear and quotient blindness of substitution pairs, and a cocommutativity lemma for order-free Hopf contractions (Lean). Twisted torsion sums are Q\*\*-invariants equal to 1 on all trivial-group presentations. **King's ideal Turaev–Viro invariants remain the only unreduced candidates.** |
+| [Lean framework and no-go audit](round-24-lean.md) | AC moves, equivalence, obstruction, stabilization and the quotient principle are formalized in Lean 4/Mathlib, with no `sorry`, no `native_decide` and standard axioms only. Lean-verified for pairs: no finite, solvable, virtually solvable or simple quotient obstructs any balanced presentation of the trivial group. Non-obstruction lifts through abelian, solvable, finite and nonabelian minimal normal kernels, and the TH05/H structure theorems hold. The audit found **no new gap**; the literal H 2(ii) is false, as already known, and its corrected form is verified. The certificate checkers re-check 121 repository certificates. |
+
+## Coordinator checks
+
+- **A₅ witness.** It was re-derived with separate code. There are 120 surjections onto A₅ under [a,b] = aba⁻¹b⁻¹, which is the convention that reproduces Shehper's P exactly, and none under the other convention.
+- **Lean.** All 13 Round 24 Lean files compile. The headline theorems (`finite_quotient_not_obstructs`, `solvable_quotient_not_obstructs`, `virtuallySolvable_quotient_not_obstructs`, `simple_quotient_not_obstructs`, `not_obstructs_of_minimal_normal`, `not_isACTrivial_of_obstructs`) depend only on `propext`, `Classical.choice` and `Quot.sound`. The move relation is exactly the four standard AC moves.
+- **Quotient certificates.** All 36 replay in [an independent checker](../experiments/round24_coordinator_quotient_replay.py). Its relator substitutions are decided by Dehn's algorithm, valid by Newman's spelling theorem. Corrupted substitutions are rejected as a negative control.
+- **Chirality certificates.** All 32 replay in [an independent checker](../experiments/round24_coordinator_chirality_replay.py). Each ends exactly at φ(start) for an automorphism φ with the stated matrix.
+- **The C4 reduction.** |⟨−I, M₁, M₂⟩| = 12, and adding T_y = [[1,1],[0,1]] generates GL₂(ℤ), which confirms the reduction to the single question above.
+
+## What is now ruled out, and what is left
+
+- **Quotient obstructions** (Lean-verified for rank 2): finite, solvable, virtually solvable and simple quotients are useless, as are quotients with abelian, solvable, finite or minimal normal subgroups below a non-obstructing quotient. An obstruction needs an infinite *just-obstructing* quotient: ICC, no solvable or finite normal subgroups, a subdirect product of infinitely many JNA groups with perfect monolith. Virtually free groups, triangle groups and Qₙ (n ≤ 7) are excluded for AK(3) by explicit computation and proof.
+- **Chirality comparisons** U vs σ(U) through quotients reduce to triviality obstructions (Lean). A chirality disproof for C4 therefore needs a basis-sensitive non-quotient invariant, or a proof that T_y(C4) ≁AC C4.
+- **Stable route.** Every analysed invariant family that is invariant under stabilization is blind to contractible complexes. King's ideal Turaev–Viro invariants are the exception: they are invariant under 3-deformation of special polyhedra with at least two vertices and not known to be determined by homology. They have never been evaluated on the 7-vertex AK(3) fake surface of Fagan–McCammond.
+
+## Leads for Round 25
+
+1. **King's ideal Turaev–Viro invariants** on the Fagan–McCammond 7-vertex AK(3) fake surface, compared with special spines of the 3-ball and AC-trivial controls. Singular is now installed. A separation would disprove stable AC.
+2. **New state-sum solutions** of the generating 3-deformation moves (T, N, L̃) over small label sets and finite rings, beyond King's families, evaluated on the same spines.
+3. **The decisive C4 question** T_y(C4) ~AC C4, and the R325 mirror test, by disk-backed orbit search. A theoretical analysis of the frozen-family "bridges" is the only visible route to Ŝ(C4) = D₆.
+4. **Quantitative quotient towers.** Compare exact AC distances in E's 2-group tower and in congruence towers of residually finite hyperbolic groups for AK(3), C4 and length-matched trivial controls. Settle Q₈.
+5. **Stable route theory.** Non-abelian torsion of free crossed modules after stabilization, Barmak's pair at the Q\*\* level, and Quinn's s-moves: does any Q\*\*-invariant beyond simple homotopy type exist for any group?
