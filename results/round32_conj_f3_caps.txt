@@ -1,0 +1,727 @@
+# Round 32 conj: F3 = R107 family-length-1 (Lemma D) test at larger seed caps (computed)
+# Seeds: A3 = T(2,5) family of F3 to cap 30 (new), B3 = T(2,7) family to cap 32 (Round 31 file f3_f1_c32.seeds, 243,468 lines).
+#
+## 1. famenum A3 cap 30
+# command: famenum --fam 5,2,xyxyxyxyxYXYXY,1,-1,0,1 --cap 30 --out f3_f0_c30.seeds   (binary: g++ -O2 -march=native -std=c++17 experiments/round30_bridgelemma_famenum.cpp)
+# output: 1,294,404 lines, sha256 bf906d1b90bfebb21ebaf03be460cc8ce4f4a3eee75192a02461899f9264bdbb (sha256 of the C-sorted file: 0b0f1cb61bebf27612624e13494e7ab8d7003c00bfe005788d63f8217707dc78)
+# check: all 190,630 lines of Round 31's cap-28 seed file (same frames) occur in the cap-30 file (comm -23 on sorted files: 0 lines)
+# log (stderr lines: one per T(2,5) relator class; then the summary):
+  r=xxxxxyy |r|=7 |g|=1 |h|=1 alpha,beta=2,-5 sols 525868  (nodes 5679221489, 507.6s)
+  r=xxxxyXy |r|=7 |g|=1 |h|=2 alpha,beta=2,-3 sols 589136  (nodes 11311991128, 1247.6s)
+  r=xxxyXXy |r|=7 |g|=1 |h|=2 alpha,beta=2,-1 sols 66820  (nodes 17941755907, 2152.7s)
+  r=xxxxxxyxy |r|=9 |g|=1 |h|=2 alpha,beta=2,-7 sols 58074  (nodes 18660555257, 2226.7s)
+  r=xyxyxyxyxY |r|=10 |g|=2 |h|=1 alpha,beta=-3,5 sols 43048  (nodes 18898460405, 2243.9s)
+  r=xyxyxyxYXY |r|=10 |g|=2 |h|=2 alpha,beta=-1,3 sols 3514  (nodes 19184243806, 2258.1s)
+  r=xyxyxYXYXY |r|=10 |g|=2 |h|=2 alpha,beta=1,1 sols 176  (nodes 19486378872, 2271.8s)
+  r=xxxxxxxyxxy |r|=11 |g|=1 |h|=2 alpha,beta=2,-9 sols 702  (nodes 19579039078, 2277.8s)
+  r=xxxyxyxyxyxy |r|=12 |g|=1 |h|=2 alpha,beta=-5,7 sols 4780  (nodes 19607725531, 2279.1s)
+  r=xxxxxxxxyxxxy |r|=13 |g|=1 |h|=2 alpha,beta=2,-11 sols 110  (nodes 19619838405, 2280.3s)
+  r=xxyxxyxxyxxyy |r|=13 |g|=1 |h|=3 alpha,beta=5,-8 sols 434  (nodes 19630725293, 2280.8s)
+  r=xxyxxyxxyxYxy |r|=13 |g|=2 |h|=1 alpha,beta=-3,8 sols 1438  (nodes 19642594368, 2281.8s)
+  r=xxyxxyxxyXYXy |r|=13 |g|=2 |h|=4 alpha,beta=3,-4 sols 158  (nodes 19654008637, 2282.3s)
+  r=xxyxxyxYXXYxy |r|=13 |g|=2 |h|=4 alpha,beta=-1,4 sols 50  (nodes 19667755819, 2282.7s)
+  r=xxyxxyXYXXYXy |r|=13 |g|=2 |h|=4 alpha,beta=1,0 sols 0  (nodes 19688470338, 2283.4s)
+  r=xxxxxxxxxyxxxxy |r|=15 |g|=1 |h|=2 alpha,beta=2,-13 sols 42  (nodes 19690109562, 2283.5s)
+  r=xxxyxxxyxxxyxYxy |r|=16 |g|=2 |h|=3 alpha,beta=-3,11 sols 14  (nodes 19690721500, 2283.5s)
+  r=xxxyxxxyxxxyXYXy |r|=16 |g|=2 |h|=6 alpha,beta=3,-7 sols 18  (nodes 19691324352, 2283.5s)
+  r=xxxyxxxyxYXXXYxy |r|=16 |g|=2 |h|=6 alpha,beta=-1,5 sols 0  (nodes 19691990118, 2283.6s)
+  r=xxxyxxxyXYXXXYXy |r|=16 |g|=2 |h|=6 alpha,beta=1,-1 sols 0  (nodes 19692728538, 2283.6s)
+  r=xxyxxyxyxyxyxyxy |r|=16 |g|=2 |h|=2 alpha,beta=-7,9 sols 16  (nodes 19693242963, 2283.6s)
+  r=xxxxxxxxxxyxxxxxy |r|=17 |g|=1 |h|=1 alpha,beta=2,-15 sols 0  (nodes 19693470690, 2283.6s)
+  r=xxxxyxxyxxyxxyxxy |r|=17 |g|=1 |h|=1 alpha,beta=-5,12 sols 0  (nodes 19693690271, 2283.6s)
+  r=xxxyxxxyxxxyxxxyxy |r|=18 |g|=1 |h|=2 alpha,beta=5,-13 sols 0  (nodes 19693774511, 2283.6s)
+  r=xxxxxxxxxxxyxxxxxxy |r|=19 |g|=1 |h|=2 alpha,beta=2,-17 sols 0  (nodes 19693807964, 2283.6s)
+  r=xxxxyxxxxyxxxxyxYxy |r|=19 |g|=2 |h|=5 alpha,beta=-3,14 sols 2  (nodes 19693841322, 2283.6s)
+  r=xxxxyxxxxyxxxxyXYXy |r|=19 |g|=2 |h|=8 alpha,beta=3,-10 sols 2  (nodes 19693874607, 2283.7s)
+  r=xxxxyxxxxyxYXXXXYxy |r|=19 |g|=2 |h|=8 alpha,beta=-1,6 sols 0  (nodes 19693911954, 2283.7s)
+  r=xxxxyxxxxyXYXXXXYXy |r|=19 |g|=2 |h|=8 alpha,beta=1,-2 sols 0  (nodes 19693953871, 2283.7s)
+  r=xxyxxyxxyxxyxxyxyxy |r|=19 |g|=2 |h|=1 alpha,beta=7,-12 sols 2  (nodes 19693983499, 2283.7s)
+  r=xxyxyxxyxyxxyxyxxyy |r|=19 |g|=3 |h|=5 alpha,beta=8,-11 sols 0  (nodes 19694011878, 2283.7s)
+  r=xxyxyxxyxyxxyXYXYXy |r|=19 |g|=4 |h|=6 alpha,beta=4,-5 sols 0  (nodes 19694041536, 2283.7s)
+  r=xxyxyxxyxyxYXXYxyxy |r|=19 |g|=4 |h|=6 alpha,beta=-4,7 sols 0  (nodes 19694074140, 2283.7s)
+  r=xxyxyxxyXYXYXXYXYXy |r|=19 |g|=4 |h|=6 alpha,beta=0,1 sols 0  (nodes 19694131990, 2283.7s)
+  r=xxyxyxxyxyxyxyxyxyxy |r|=20 |g|=2 |h|=2 alpha,beta=-9,11 sols 0  (nodes 19694143151, 2283.7s)
+  r=xxxxxxxxxxxxyxxxxxxxy |r|=21 |g|=1 |h|=2 alpha,beta=2,-19 sols 0  (nodes 19694148447, 2283.7s)
+  r=xxxyxyxxyxyxxyxyxxyxy |r|=21 |g|=1 |h|=2 alpha,beta=-8,13 sols 0  (nodes 19694153119, 2283.7s)
+  r=xxxxxyxxxxxyxxxxxyxYxy |r|=22 |g|=2 |h|=7 alpha,beta=-3,17 sols 0  (nodes 19694155366, 2283.7s)
+  r=xxxxxyxxxxxyxxxxxyXYXy |r|=22 |g|=2 |h|=10 alpha,beta=3,-13 sols 0  (nodes 19694157612, 2283.7s)
+  r=xxxxxyxxxxxyxYXXXXXYxy |r|=22 |g|=2 |h|=10 alpha,beta=-1,7 sols 0  (nodes 19694159955, 2283.7s)
+  r=xxxxxyxxxxxyXYXXXXXYXy |r|=22 |g|=2 |h|=10 alpha,beta=1,-3 sols 0  (nodes 19694162453, 2283.7s)
+  r=xxxxxyxxxyxxxyxxxyxxxy |r|=22 |g|=1 |h|=2 alpha,beta=-5,17 sols 0  (nodes 19694164652, 2283.7s)
+  r=xxxxxxxxxxxxxyxxxxxxxxy |r|=23 |g|=1 |h|=2 alpha,beta=2,-21 sols 0  (nodes 19694165586, 2283.7s)
+  r=xxxxyxxxxyxxxxyxxxxyxxy |r|=23 |g|=1 |h|=3 alpha,beta=5,-18 sols 0  (nodes 19694166491, 2283.7s)
+  r=xxxyxxxyxxyxxyxxyxxyxxy |r|=23 |g|=2 |h|=4 alpha,beta=-7,16 sols 0  (nodes 19694167361, 2283.7s)
+  r=xxyxyxyxxyxyxyxyxyxyxyxy |r|=24 |g|=2 |h|=2 alpha,beta=-11,13 sols 0  (nodes 19694167719, 2283.7s)
+  r=xxxxxxxxxxxxxxyxxxxxxxxxy |r|=25 |g|=1 |h|=2 alpha,beta=2,-23 sols 0  (nodes 19694167910, 2283.7s)
+  r=xxxxxxyxxxxxxyxxxxxxyxYxy |r|=25 |g|=2 |h|=9 alpha,beta=-3,20 sols 0  (nodes 19694168101, 2283.7s)
+  r=xxxxxxyxxxxxxyxxxxxxyXYXy |r|=25 |g|=2 |h|=12 alpha,beta=3,-16 sols 0  (nodes 19694168292, 2283.7s)
+  r=xxxxxxyxxxxxxyxYXXXXXXYxy |r|=25 |g|=2 |h|=12 alpha,beta=-1,8 sols 0  (nodes 19694168499, 2283.7s)
+  r=xxxxxxyxxxxxxyXYXXXXXXYXy |r|=25 |g|=2 |h|=12 alpha,beta=1,-4 sols 0  (nodes 19694168706, 2283.7s)
+  r=xxxyxxyxxxyxxyxxxyXYXXYXy |r|=25 |g|=4 |h|=10 alpha,beta=4,-9 sols 0  (nodes 19694168898, 2283.7s)
+  r=xxxyxxyxxxyxxyxYXXXYxyxxy |r|=25 |g|=4 |h|=10 alpha,beta=-4,11 sols 0  (nodes 19694169083, 2283.7s)
+  r=xxxyxxyxxxyXYXXYXXXYXXYXy |r|=25 |g|=4 |h|=10 alpha,beta=0,1 sols 0  (nodes 19694169361, 2283.7s)
+  r=xxyxxyxxyxxyxxyxxyxyxxyxy |r|=25 |g|=2 |h|=4 alpha,beta=9,-16 sols 0  (nodes 19694169534, 2283.7s)
+  r=xxyxyxyxxyxyxyxxyxyxyxxyy |r|=25 |g|=5 |h|=7 alpha,beta=11,-14 sols 0  (nodes 19694169690, 2283.7s)
+  r=xxyxyxyxxyxyxyxxyXYXYXYXy |r|=25 |g|=6 |h|=8 alpha,beta=5,-6 sols 0  (nodes 19694169851, 2283.7s)
+  r=xxyxyxyxxyxyxyxYXXYxyxyxy |r|=25 |g|=6 |h|=8 alpha,beta=-7,10 sols 0  (nodes 19694170024, 2283.7s)
+  r=xxyxyxyxxyXYXYXYXXYXYXYXy |r|=25 |g|=6 |h|=8 alpha,beta=-1,2 sols 0  (nodes 19694170243, 2283.7s)
+  r=xxxyxxxyxxxyxxxyxxxyxxyxxy |r|=26 |g|=2 |h|=3 alpha,beta=7,-19 sols 0  (nodes 19694170330, 2283.7s)
+  r=xxxxxxxxxxxxxxxyxxxxxxxxxxy |r|=27 |g|=1 |h|=1 alpha,beta=2,-25 sols 0  (nodes 19694170372, 2283.7s)
+  r=xxxxxxyxxxxyxxxxyxxxxyxxxxy |r|=27 |g|=1 |h|=1 alpha,beta=-5,22 sols 0  (nodes 19694170414, 2283.7s)
+  r=xxxyxxyxxxyxxyxxxyxxyxxxyxy |r|=27 |g|=3 |h|=5 alpha,beta=8,-19 sols 0  (nodes 19694170456, 2283.7s)
+  r=xxxxxxxyxxxxxxxyxxxxxxxyxYxy |r|=28 |g|=2 |h|=11 alpha,beta=-3,23 sols 0  (nodes 19694170474, 2283.7s)
+  r=xxxxxxxyxxxxxxxyxxxxxxxyXYXy |r|=28 |g|=2 |h|=14 alpha,beta=3,-19 sols 0  (nodes 19694170492, 2283.7s)
+  r=xxxxxxxyxxxxxxxyxYXXXXXXXYxy |r|=28 |g|=2 |h|=14 alpha,beta=-1,9 sols 0  (nodes 19694170510, 2283.7s)
+  r=xxxxxxxyxxxxxxxyXYXXXXXXXYXy |r|=28 |g|=2 |h|=14 alpha,beta=1,-5 sols 0  (nodes 19694170528, 2283.7s)
+  r=xxxxxyxxxxxyxxxxxyxxxxxyxxxy |r|=28 |g|=1 |h|=2 alpha,beta=5,-23 sols 0  (nodes 19694170546, 2283.7s)
+  r=xxyxxyxyxxyxxyxyxxyxxyXYXYXy |r|=28 |g|=6 |h|=10 alpha,beta=7,-11 sols 0  (nodes 19694170564, 2283.7s)
+  r=xxyxxyxyxxyxxyxyxYXXYXXYxyxy |r|=28 |g|=6 |h|=10 alpha,beta=-5,9 sols 0  (nodes 19694170582, 2283.7s)
+  r=xxyxxyxyxxyxxyXYXYXXYXXYXYXy |r|=28 |g|=6 |h|=10 alpha,beta=1,-1 sols 0  (nodes 19694170600, 2283.7s)
+  r=xxyxyxyxyxxyxyxyxyxyxyxyxyxy |r|=28 |g|=2 |h|=1 alpha,beta=-13,15 sols 0  (nodes 19694170618, 2283.7s)
+  r=xxxxxxxxxxxxxxxxyxxxxxxxxxxxy |r|=29 |g|=1 |h|=2 alpha,beta=2,-27 sols 0  (nodes 19694170623, 2283.7s)
+  r=xxxxyxxyxxxyxxyxxxyxxyxxxyxxy |r|=29 |g|=1 |h|=2 alpha,beta=-8,21 sols 0  (nodes 19694170628, 2283.7s)
+  r=xxxyxxyxxxyxxyxxyxxyxxyxxyxxy |r|=29 |g|=2 |h|=4 alpha,beta=-9,20 sols 0  (nodes 19694170633, 2283.7s)
+  r=xxyxyxxyxyxxyxyxxyxyxxyxyxyxy |r|=29 |g|=1 |h|=2 alpha,beta=12,-17 sols 0  (nodes 19694170638, 2283.7s)
+  # round30_bridgelemma_famenum fam=5,2,xyxyxyxyxYXYXY,1,-1,0,1 cap=30 key=5,2,2,-1,1,1,1,1,4,1,4,1,4,1,4,1,4,1 L0=14
+  # T(2,5) words of length <= 29: 302 (signed-permutation classes: 76, used: 76)
+  # nodes 19694170638 leaves 4569940692 chi-ok 985592452 length-ok 175606006 solutions 1294404 time 2283.7s
+  # solutions by |r|: 7:1181824 9:58074 10:46738 11:702 12:4780 13:2190 15:42 16:48 17:0 18:0 19:6 20:0 21:0 22:0 23:0 24:0 25:0 26:0 27:0 28:0 29:0
+  exit 0 after 2283 s
+
+## 2. Validation of experiments/round32_conj_dpstream.py on Round 31's seeds (A3 cap 28 + B3 cap 32)
+# command: python3 -B experiments/round32_conj_dpstream.py --ref '1,-3,0,-1;-1,0,-1,1;-1,0,0,-1' f3_f0_c28.seeds f3_f1_c32.seeds   (75 s)
+  # seeds 434098 (x8 signed permutations); distinct partners 864084; partners with >= 2 torus relators: 3936, of which non-torus: 3904; |D| (mod +-I) = 6
+  BRIDGE CANDIDATES (pairs of torus relators at a non-torus partner, frame ratio outside D): 1076
+  # signed-permutation orbits of candidates: 144
+# comparison with the full output of Round 31's round31_family_dpall.py run on the same seeds (Round 31 scratch file dpall_f3_c32.txt;
+# its header and 144 REP lines are results/round31_family_lemmaD_f3.txt lines 612-759, the CAND lines were omitted there):
+#   the sorted CAND lines are byte-identical (1,076 = 1,076); same statistics line; 144 orbits = 144 orbits;
+#   the 144 orbits (canonical keys under the 8 signed letter permutations) equal those of certificates/round32_conj_sep_f3_all144.txt
+
+## 3. Lemma D candidates at seeds A3 cap 30 + B3 cap 32
+# command: python3 -B experiments/round32_conj_dpstream.py --ref '1,-3,0,-1;-1,0,-1,1;-1,0,0,-1' f3_f0_c30.seeds f3_f1_c32.seeds   (378 s, RSS < 20 MB)
+  # seeds 1537872 (x8 signed permutations); distinct partners 3065684; partners with >= 2 torus relators: 9792, of which non-torus: 9756; |D| (mod +-I) = 6
+  # frame coincidences (same partner and relator, second frame != +-first): 1008, ratio outside D: 0
+  BRIDGE CANDIDATES (pairs of torus relators at a non-torus partner, frame ratio outside D): 1444
+  # signed-permutation orbits of candidates: 190
+# comparison with section 2 (caps A3 c28 + B3 c32): all 1,076 old CAND lines occur among the 1,444 new ones; 368 new candidates;
+#   144 old orbits all present, 46 new orbits (orbit keys under the 8 signed letter permutations)
+# frame ratios of the 190 orbit representatives:
+#       96 (1, 0, 1, 1)
+#       41 (1, 0, 0, -1)
+#       27 (0, 1, 1, 0)
+#       15 (1, -2, -2, 3)
+#        3 (1, 1, 1, 0)
+#        3 (1, -2, -1, 1)
+#        2 (3, 2, 1, 1)
+#        2 (2, -3, -1, 1)
+#        1 (2, -3, -1, 2)
+# the 190 orbit representatives (REP lines; QUESTION lines = input of the separator):
+  REP partner XXXXXXXXYYYxyxxxxyyxxxy relators XXXXYxxxY / XXXXyxxxy orbit_size 8 ratio (1, 0, 0, -1)
+  REP partner XXXXXXXYXyxxxyyxxxxyxYY relators XXXXYxxxY / XXXXyxxxy orbit_size 8 ratio (1, 0, 0, -1)
+  REP partner XXXXXXXYYXyxxxyyxxxxyxY relators XXXXYxxxY / XXXXyxxxy orbit_size 8 ratio (1, 0, 0, -1)
+  REP partner XXXXXXXYxYxYxxxYxyXyxY relators XXXYxxY / XXYYYYY orbit_size 8 ratio (1, -2, -1, 1)
+  REP partner XXXXXXXYxYxYxyXyxYxxxY relators XXXYxxY / XXYYYYY orbit_size 8 ratio (1, -2, -1, 1)
+  REP partner XXXXXXXYxYxYxyxYxyxY relators XXXYxxY / XYXYYYYYY orbit_size 8 ratio (2, -3, -1, 1)
+  REP partner XXXXXXXYxxxYXyyyxYxxxxY relators XXXXYxxxY / XXXXyxxxy orbit_size 8 ratio (1, 0, 0, -1)
+  REP partner XXXXXXXYxxxYxYxYxyXyxY relators XXXYxxY / XXYYYYY orbit_size 8 ratio (1, -2, -1, 1)
+  REP partner XXXXXXYXXXyxxyxxyxYxxYY relators XXXXXXYxY / XXXXXYxxY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXXXYXXYxxYxyxxyxxyXY relators XXXXXXYxY / XXXXXYxxY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXXXYXyxxyXyxxxyxYxY relators XXXXXyxxy / XXXXyxxxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXXXYYYXyxxxyyxxxxy relators XXXXYxxxY / XXXXyxxxy orbit_size 8 ratio (1, 0, 0, -1)
+  REP partner XXXXXXYxYXyxxyXyxxxyxY relators XXXXXyxxy / XXXXyxxxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXXXYxYxYXyxxyXyxxxy relators XXXXXyxxy / XXXXyxxxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXXXYxxYXXYxYXyxxyxxy relators XXXXXXYxY / XXXXXYxxY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXXXYxxYYxYXXXyxxyxxy relators XXXXXXYxY / XXXXXYxxY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXXYXXXYxyyyxxxxYxxxY relators XXXXYxxxY / XXXXyxxxy orbit_size 8 ratio (1, 0, 0, -1)
+  REP partner XXXXXYXXXyxyXYxxxyxxyxY relators XXXXXXyxy / XXXXXyxxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXXYXXXyxyXYxyxxyxxxY relators XXXXXXyxy / XXXXXyxxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXXYXXXyxyxyxYxxxYxY relators XXXXXYxxY / XXXXYxxxY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXXYXXXyxyyxxyxYxxY relators XXXXXXyxy / XXXXXyxxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXXYXXYxYXyxxyxxyxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXXYXYxxxYxyxyxyXY relators XXXXXYxxY / XXXXYxxxY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXXYXyxyXXXYxxxyxxyxY relators XXXXXXyxy / XXXXXyxxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXXYXyxyXXXYxyxxyxxxY relators XXXXXXyxy / XXXXXyxxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXXYXyxyXXyxxyxYxxY relators XXXXXXyxy / XXXXXyxxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXXYYxYXXXyxxyxxyxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXXYxYxYYYYxxyyyyxyxy relators XYYYXyyyy / XYYYYXyyy orbit_size 4 ratio (1, 0, 0, -1)
+  REP partner XXXXXYxYxyyyxxYYYxyxy relators XYYYXyyyy / XYYYYXyyy orbit_size 4 ratio (1, 0, 0, -1)
+  REP partner XXXXXYxxYXXXyxyyxxyxY relators XXXXXXyxy / XXXXXyxxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXXYxxYXyxyXXyxxyxY relators XXXXXXyxy / XXXXXyxxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXXYxxxYXXXyyyxYxxxxY relators XXXXYxxxY / XXXXyxxxy orbit_size 8 ratio (1, 0, 0, -1)
+  REP partner XXXXXYxxxyXXXYxYXyxxyxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXXYxxxyXYxYXXXyxxyxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXXYxxxyxxyXXXYxYXyxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXXYxxxyxxyXYxYXXXyxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXXXXYXyyxxxxYxyxy relators XXXXXXXyy / XXXXXXyxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXXXXYXyyxxxxyxyxY relators XXXXXXXyy / XXXXXXyxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXXXXYXyyxxyxyxxxY relators XXXXXXXyy / XXXXXXyxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXXXXYxxxYXyyxxyxy relators XXXXXXXyy / XXXXXXyxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXXXXYxxxxyyXYxyxy relators XXXXXXXyy / XXXXXXyxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXXXXYxxxxyyXyxyxY relators XXXXXXXyy / XXXXXXyxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXXXYXyXyxxxxYxyy relators XXXXXXXXyXy / XXXXXXXyy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXXXYYxxxYxxxxyyy relators XXXXYxxxY / XXXXyxxxy orbit_size 4 ratio (1, 0, 0, -1)
+  REP partner XXXXYXXXYxxYXyxyxyxxxY relators XXXXXYxxY / XXXXYxxxY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXXXYxxxxYXyXyxyy relators XXXXXXXXyXy / XXXXXXXyy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXXXYxxxxyXyXYxyy relators XXXXXXXXyXy / XXXXXXXyy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXXXYxyXYxxxYxxxxyy relators XXXXYxxxY / XXXXyxxxy orbit_size 4 ratio (1, 0, 0, -1)
+  REP partner XXXXYXXXYxyxxxxYxxxYXyy relators XXXXYxxxY / XXXXyxxxy orbit_size 8 ratio (1, 0, 0, -1)
+  REP partner XXXXYXXXYxyyXYxxxYxxxxy relators XXXXYxxxY / XXXXyxxxy orbit_size 4 ratio (1, 0, 0, -1)
+  REP partner XXXXYXXXyXyXYxxxxYxyy relators XXXXXXXXyXy / XXXXXXXyy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXXXyxYxxxxYxxxyyXY relators XXXXYxxxY / XXXXyxxxy orbit_size 8 ratio (1, 0, 0, -1)
+  REP partner XXXXYXXXyxxxYxxxxYxyyXY relators XXXXYxxxY / XXXXyxxxy orbit_size 4 ratio (1, 0, 0, -1)
+  REP partner XXXXYXXXyxxxyXYYxyxxxxy relators XXXXYxxxY / XXXXyxxxy orbit_size 8 ratio (1, 0, 0, -1)
+  REP partner XXXXYXXXyxxyXYxYxyxxxy relators XXXXXyxxy / XXXXyxxxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXXXyxyXYxxYxyxxy relators XXXXXXyxy / XXXXXyxxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXXXyyXYxYxyxyyxxY relators XXXXXXXyy / XXXXXXyxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXXXyyXYxxxYxyxy relators XXXXXXXyy / XXXXXXyxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXXXyyXYxxxyxyxY relators XXXXXXXyy / XXXXXXyxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXXXyyXYxxyyxyxYxY relators XXXXXXXyy / XXXXXXyxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXXXyyXYxyxyxxxY relators XXXXXXXyy / XXXXXXyxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXXXyyXyxyxYxxxY relators XXXXXXXyy / XXXXXXyxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXXXyyxxxYxxxxYxyXY relators XXXXYxxxY / XXXXyxxxy orbit_size 4 ratio (1, 0, 0, -1)
+  REP partner XXXXYXXXyyyxYxxxxYxxY relators XXXXYxxxY / XXXXyxxxy orbit_size 8 ratio (1, 0, 0, -1)
+  REP partner XXXXYXXXyyyxxxYxxxxYY relators XXXXYxxxY / XXXXyxxxy orbit_size 4 ratio (1, 0, 0, -1)
+  REP partner XXXXYXXYYxxxyXyXyxyxyxY relators XXXXXyxxy / XXXXXyy orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXXXYXXYYxxxyxyxyXyXyxY relators XXXXXyxxy / XXXXXyy orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXXXYXYXyXXXyxxxxyxYY relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXYXyxxxxyXXXyxYY relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXYXyxyxyxyxy relators XXXyxxy / XXyyXyyXyyXyy orbit_size 8 ratio (1, -2, -2, 3)
+  REP partner XXXXYXYXyxyxyxyxy relators XXyyXyyXyyXyy / XYXYXYXyxyxyxy orbit_size 8 ratio (3, 2, 1, 1)
+  REP partner XXXXYXYxxYXXXyxyxyxxxY relators XXXXXYxxY / XXXXYxxxY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXYxxYXyxyxyxY relators XXXXXYxxY / XXXXYxxxY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXyXYxYxYxYxy relators XXXYxxY / XXYYXYYXYYXYY orbit_size 8 ratio (1, -2, -2, 3)
+  REP partner XXXXYXyXYxYxYxyxY relators XXXYxxY / XXYYXYYXYYXYY orbit_size 8 ratio (1, -2, -2, 3)
+  REP partner XXXXYXyXYxYxyxYxY relators XXXYxxY / XXYYXYYXYYXYY orbit_size 8 ratio (1, -2, -2, 3)
+  REP partner XXXXYXyXYxyxYxYxY relators XXXYxxY / XXYYXYYXYYXYY orbit_size 8 ratio (1, -2, -2, 3)
+  REP partner XXXXYXyXyXXXYxxxxYxyy relators XXXXXXXXyXy / XXXXXXXyy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXyXyxYxYxYxY relators XXXYxxY / XXYYXYYXYYXYY orbit_size 8 ratio (1, -2, -2, 3)
+  REP partner XXXXYXyXyxxxxYXXXYxyy relators XXXXXXXXyXy / XXXXXXXyy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXyXyyyxxyxYxyxY relators XYXyyyyyy / XyXyyyyyy orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXXXYXyxYXXXYxxxyyxxxxY relators XXXXYxxxY / XXXXyxxxy orbit_size 8 ratio (1, 0, 0, -1)
+  REP partner XXXXYXyxxxYXXXYxyyxxxxY relators XXXXYxxxY / XXXXyxxxy orbit_size 8 ratio (1, 0, 0, -1)
+  REP partner XXXXYXyxxxyXXXYYxyxxxxy relators XXXXYxxxY / XXXXyxxxy orbit_size 8 ratio (1, 0, 0, -1)
+  REP partner XXXXYXyxxyXXXYxYxyxxxy relators XXXXXyxxy / XXXXyxxxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXyxyXXXYxxYxyxxy relators XXXXXXyxy / XXXXXyxxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXyxyxYYYxxYXyyyxY relators XXXXYxxxY / XYYYYXyyy orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXXXYXyyXXXYxYxyxyyxxY relators XXXXXXXyy / XXXXXXyxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXyyXXXYxxxYxyxy relators XXXXXXXyy / XXXXXXyxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXyyXXXYxxxyxyxY relators XXXXXXXyy / XXXXXXyxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXyyXXXYxxyyxyxYxY relators XXXXXXXyy / XXXXXXyxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXyyXXXYxyxyxxxY relators XXXXXXXyy / XXXXXXyxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXyyXXXyxyxYxxxY relators XXXXXXXyy / XXXXXXyxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXyyxxxxYXXXXYxyxy relators XXXXXXXyy / XXXXXXyxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXyyxxxxYXXXXyxyxY relators XXXXXXXyy / XXXXXXyxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXyyxxyxyXXXXYxxxY relators XXXXXXXyy / XXXXXXyxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXyyxxyxyxxxYxxxY relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYXyyyXYxxYYYxyxyxY relators XXXXYxxxY / XYYYYXyyy orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXXXYXyyyxYxxxxYY relators XXXXYxxxY / XXXXyxxxy orbit_size 4 ratio (1, 0, 0, -1)
+  REP partner XXXXYYXXXYxxxyyyxxxxY relators XXXXYxxxY / XXXXyxxxy orbit_size 8 ratio (1, 0, 0, -1)
+  REP partner XXXXYYYXyxxxyXXyxxxxy relators XXXXYxxxY / XXXXyxxxy orbit_size 8 ratio (1, 0, 0, -1)
+  REP partner XXXXYYYxxxxyXXXXyyxxxxy relators XXXXYxxxY / XXXXyxxxy orbit_size 4 ratio (1, 0, 0, -1)
+  REP partner XXXXYYYxyXXXyyxyxxxyxxY relators XXXXYxxxY / XXXXyxxxy orbit_size 8 ratio (1, 0, 0, -1)
+  REP partner XXXXYYYxyyyxYxyxYYYxyyy relators XYYYXyyyy / XYYYYXyyy orbit_size 4 ratio (1, 0, 0, -1)
+  REP partner XXXXYYYxyyyxYxyyyxYYYxy relators XYYYXyyyy / XYYYYXyyy orbit_size 8 ratio (1, 0, 0, -1)
+  REP partner XXXXYYxYXYXyXXXyxxxxy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYYxyXXXYXYXyxxxxy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYYxyXXXyXYXYxxxxy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYYxyXYXYXXXyxxxxy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYxYXXXyxxyXYxyxxxy relators XXXXXyxxy / XXXXyxxxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYxYXXYxyxYxyxY relators XXXYxxY / XYXYYYYYY orbit_size 8 ratio (2, -3, -1, 1)
+  REP partner XXXXYxYXyXYxYxYxy relators XXXYxxY / XXYYXYYXYYXYY orbit_size 8 ratio (1, -2, -2, 3)
+  REP partner XXXXYxYXyXYxYxyxY relators XXXYxxY / XXYYXYYXYYXYY orbit_size 8 ratio (1, -2, -2, 3)
+  REP partner XXXXYxYXyXYxyxYxY relators XXXYxxY / XXYYXYYXYYXYY orbit_size 8 ratio (1, -2, -2, 3)
+  REP partner XXXXYxYXyXyxYxYxY relators XXXYxxY / XXYYXYYXYYXYY orbit_size 8 ratio (1, -2, -2, 3)
+  REP partner XXXXYxYXyxxyXXXYxyxxxy relators XXXXXyxxy / XXXXyxxxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYxYXyxxyxxyXXXXYxxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYxYYXXXYxyyyxxxyxxY relators XXXXYxxxY / XXXXyxxxy orbit_size 8 ratio (1, 0, 0, -1)
+  REP partner XXXXYxYxYXXXyxxyXyxxxy relators XXXXXyxxy / XXXXyxxxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYxYxYXyXYxYxy relators XXXYxxY / XXYYXYYXYYXYY orbit_size 8 ratio (1, -2, -2, 3)
+  REP partner XXXXYxYxYXyXYxyxY relators XXXYxxY / XXYYXYYXYYXYY orbit_size 8 ratio (1, -2, -2, 3)
+  REP partner XXXXYxYxYXyXyxYxY relators XXXYxxY / XXYYXYYXYYXYY orbit_size 8 ratio (1, -2, -2, 3)
+  REP partner XXXXYxYxYXyxxyXXXyxxxy relators XXXXXyxxy / XXXXyxxxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYxYxYxYXyXYxy relators XXXYxxY / XXYYXYYXYYXYY orbit_size 8 ratio (1, -2, -2, 3)
+  REP partner XXXXYxYxYxYXyXyxY relators XXXYxxY / XXYYXYYXYYXYY orbit_size 8 ratio (1, -2, -2, 3)
+  REP partner XXXXYxYxYxYXyXyxY relators XXYYXYYXYYXYY / XYxYxYxYXyXyXy orbit_size 8 ratio (3, 2, 1, 1)
+  REP partner XXXXYxYxxYXXXyxyxyxY relators XXXXXYxxY / XXXXYxxxY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYxYxxYYXyxxxyxxxy relators XXXXXXXXyXy / XXXXXXXyy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYxYxyXXXYYXyxxxy relators XXXXXXXYY / XXXXXXYxY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYxYxyXYYXXXyxxxy relators XXXXXXXYY / XXXXXXYxY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYxxYXXXyxyXYxyxxy relators XXXXXXyxy / XXXXXyxxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYxxYXXYxYXXXyxxyxxy relators XXXXXXYxY / XXXXXYxxY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYxxYXyxyXXXYxyxxy relators XXXXXXyxy / XXXXXyxxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYxxYXyyyyxYXXYxxxxY relators XXXXYxxxY / XXXXyxxxy orbit_size 4 ratio (1, 0, 0, -1)
+  REP partner XXXXYxxYYxyxYxyyyxxxY relators XXXXXXXyy / XXXXXXyXy orbit_size 8 ratio (1, 1, 1, 0)
+  REP partner XXXXYxxYYxyyyxYxyxxxY relators XXXXXXXyy / XXXXXXyXy orbit_size 8 ratio (1, 1, 1, 0)
+  REP partner XXXXYxxxYXXXyyXyxyxY relators XXXXXXXyy / XXXXXXyxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYxxxYXyyXXXyxyxY relators XXXXXXXyy / XXXXXXyxy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYxxxYXyyxxyxyxxxY relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYxxxyXXXYxxYXyxyxY relators XXXXXYxxY / XXXXYxxxY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYxxxyXYxxYXXXyxyxY relators XXXXXYxxY / XXXXYxxxY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYxxxyxYYYxyyyxxxY relators XXXXXXXyy / XXXXXXyXy orbit_size 8 ratio (1, 1, 1, 0)
+  REP partner XXXXYxxxyxyXXXYxxYXyxY relators XXXXXYxxY / XXXXYxxxY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYxxxyxyXYxxYXXXyxY relators XXXXXYxxY / XXXXYxxxY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXXYxyyxyyyxYYYxYYxy relators XYYYXyyyy / XYYYYXyyy orbit_size 4 ratio (1, 0, 0, -1)
+  REP partner XXXXYxyyyxYYYxyyyxYYYxy relators XYYYXyyyy / XYYYYXyyy orbit_size 4 ratio (1, 0, 0, -1)
+  REP partner XXXYXXXYXyXyxxxyyxY relators XXXXXXXXyXy / XXXXXXXyy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXYXXXYXyXyxyyxxxY relators XXXXXXXXyXy / XXXXXXXyy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXYXXXYxxxyyxYXyXy relators XXXXXXXXyXy / XXXXXXXyy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXYXXXYxyyxxxYXyXy relators XXXXXXXXyXy / XXXXXXXyy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXYXXYxxxYXyyyxxxY relators XXXXYxxxY / XXXXyxxxy orbit_size 8 ratio (1, 0, 0, -1)
+  REP partner XXXYXXyxYxxxYXyyyxxxYXY relators XXXXYxxxY / XXXXyxxxy orbit_size 8 ratio (1, 0, 0, -1)
+  REP partner XXXYXXyyXyXYXYxxxyyxY relators XXXXXXXXyXy / XXXXXXXyy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXYXXyyXyXYXYxyyxxxY relators XXXXXXXXyXy / XXXXXXXyy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXYXYXXXYxyxxyxxyyyxY relators XXXXyxxxy / XXXXyxy orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXXYXYXyXXXyxYYxxxy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXYXYXyXXXyxxxYYxy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXYXYXyXyyXXYxxxyyxY relators XXXXXXXXyXy / XXXXXXXyy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXYXYXyXyyXXYxyyxxxY relators XXXXXXXXyXy / XXXXXXXyy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXYXyXyXyxYXXYxY relators XXXXXXXXXXYXXXY / XXXXXXXXXYXXY orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXYXyXyyXYxyxYxyxxy relators XYXyyyyyy / XyXyyyyyy orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXXYYXYXyXYxxYxyxYxy relators XYXYYYYYY / XYYYYYYXy orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXXYYXYYXyxYxyxYxy relators XYXYYYYYY / XYYYYYYXy orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXXYYXyxYYYxyyyxYxyyyxY relators XYYYXyyyy / XYYYYXyyy orbit_size 8 ratio (1, 0, 0, -1)
+  REP partner XXXYYXyxxyyyxY relators XXXXyxxxy / XYYYXyyyy orbit_size 4 ratio (0, 1, 1, 0)
+  REP partner XXXYYYxxxyXXXyyxxxy relators XXXXYxxxY / XXXXyxxxy orbit_size 4 ratio (1, 0, 0, -1)
+  REP partner XXXYYxxxYXyyyxY relators XXXXYxxxY / XXXXyxxxy orbit_size 4 ratio (1, 0, 0, -1)
+  REP partner XXXYYxxxyXXXyxYXyxxxy relators XXXXYxxxY / XXXXyxxxy orbit_size 4 ratio (1, 0, 0, -1)
+  REP partner XXXYYxyXXXyxxxYXyxxxy relators XXXXYxxxY / XXXXyxxxy orbit_size 8 ratio (1, 0, 0, -1)
+  REP partner XXXYxYYxxYxyxxyxxy relators XXXXXXXXXyXXy / XXXXXXXXyXy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXXYxxYXYxyxYxyxY relators XXXyxxy / XyXyXyXyXyyy orbit_size 8 ratio (2, -3, -1, 2)
+  REP partner XXXYxxxYXyyxYXXXYxxxy relators XXXXYxxxY / XXXXyxxxy orbit_size 4 ratio (1, 0, 0, -1)
+  REP partner XXYXXYXyXXyxxyXyxY relators XXXXXXXXXyXXy / XXXXXXXXyXy orbit_size 8 ratio (1, 0, 1, 1)
+  REP partner XXYXYXYXyXyxyxYYxxYYxyy relators XXYYYYY / XYYYYYXyy orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXYXYXYXyxYYxxYYxyxyXyy relators XXYYYYY / XYYYYYXyy orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXYXYXYxyxYYxxYYxyXyXyy relators XXYYYYY / XYYYYYXyy orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXYXYXYxyxyxxyyxxyXYxYY relators XXXXXyxxy / XXXXXyy orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXYXYXyxxyyXyxyxyxYXXYY relators XXXXXyxxy / XXXXXyy orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXYXYXyxxyyxxyXYxYxyxYY relators XXXXXyxxy / XXXXXyy orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXYXYXyxxyyxxyXYxyxYxYY relators XXXXXyxxy / XXXXXyy orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXYXYXyxxyyxxyxyxYXYxYY relators XXXXXyxxy / XXXXXyy orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXYXYxYYxyXyxyXyyXYY relators XXXXXXYXY / XXXXXXYxY orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXYXYxYxYXyxxyyxxyXyxYY relators XXXXXyxxy / XXXXXyy orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXYXYxYxyXyxxyyxxyXYxYY relators XXXXXyxxy / XXXXXyy orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXYXYxyxYXyxxyyxxyXYxYY relators XXXXXyxxy / XXXXXyy orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXYXyXyXYXYxyxYYxxYYxyy relators XXYYYYY / XYYYYYXyy orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXYXyxYYxxYYxyXYXYxyXyy relators XXYYYYY / XYYYYYXyy orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXYXyxYYxxYYxyXyXYxYXyy relators XXYYYYY / XYYYYYXyy orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXYYXXYxyXyXyxyxyxY relators XXXXXyxxy / XXXXXyy orbit_size 8 ratio (0, 1, 1, 0)
+  REP partner XXYxYXyxyXyXyxY relators XXXXXyxxy / XYxYxYXyXyXyXy orbit_size 8 ratio (0, 1, 1, 0)
+  QUESTION XXXXXXXXYYYxyxxxxyyxxxy XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXXXXYXyxxxyyxxxxyxYY XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXXXXYYXyxxxyyxxxxyxY XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXXXXYxYxYxxxYxyXyxY XXXYxxY XXYYYYY
+  QUESTION XXXXXXXYxYxYxyXyxYxxxY XXXYxxY XXYYYYY
+  QUESTION XXXXXXXYxYxYxyxYxyxY XXXYxxY XYXYYYYYY
+  QUESTION XXXXXXXYxxxYXyyyxYxxxxY XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXXXXYxxxYxYxYxyXyxY XXXYxxY XXYYYYY
+  QUESTION XXXXXXYXXXyxxyxxyxYxxYY XXXXXXYxY XXXXXYxxY
+  QUESTION XXXXXXYXXYxxYxyxxyxxyXY XXXXXXYxY XXXXXYxxY
+  QUESTION XXXXXXYXyxxyXyxxxyxYxY XXXXXyxxy XXXXyxxxy
+  QUESTION XXXXXXYYYXyxxxyyxxxxy XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXXXYxYXyxxyXyxxxyxY XXXXXyxxy XXXXyxxxy
+  QUESTION XXXXXXYxYxYXyxxyXyxxxy XXXXXyxxy XXXXyxxxy
+  QUESTION XXXXXXYxxYXXYxYXyxxyxxy XXXXXXYxY XXXXXYxxY
+  QUESTION XXXXXXYxxYYxYXXXyxxyxxy XXXXXXYxY XXXXXYxxY
+  QUESTION XXXXXYXXXYxyyyxxxxYxxxY XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXXYXXXyxyXYxxxyxxyxY XXXXXXyxy XXXXXyxxy
+  QUESTION XXXXXYXXXyxyXYxyxxyxxxY XXXXXXyxy XXXXXyxxy
+  QUESTION XXXXXYXXXyxyxyxYxxxYxY XXXXXYxxY XXXXYxxxY
+  QUESTION XXXXXYXXXyxyyxxyxYxxY XXXXXXyxy XXXXXyxxy
+  QUESTION XXXXXYXXYxYXyxxyxxyxY XXXXXXYxY XXXXXYxxY
+  QUESTION XXXXXYXYxxxYxyxyxyXY XXXXXYxxY XXXXYxxxY
+  QUESTION XXXXXYXyxyXXXYxxxyxxyxY XXXXXXyxy XXXXXyxxy
+  QUESTION XXXXXYXyxyXXXYxyxxyxxxY XXXXXXyxy XXXXXyxxy
+  QUESTION XXXXXYXyxyXXyxxyxYxxY XXXXXXyxy XXXXXyxxy
+  QUESTION XXXXXYYxYXXXyxxyxxyxY XXXXXXYxY XXXXXYxxY
+  QUESTION XXXXXYxYxYYYYxxyyyyxyxy XYYYXyyyy XYYYYXyyy
+  QUESTION XXXXXYxYxyyyxxYYYxyxy XYYYXyyyy XYYYYXyyy
+  QUESTION XXXXXYxxYXXXyxyyxxyxY XXXXXXyxy XXXXXyxxy
+  QUESTION XXXXXYxxYXyxyXXyxxyxY XXXXXXyxy XXXXXyxxy
+  QUESTION XXXXXYxxxYXXXyyyxYxxxxY XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXXYxxxyXXXYxYXyxxyxY XXXXXXYxY XXXXXYxxY
+  QUESTION XXXXXYxxxyXYxYXXXyxxyxY XXXXXXYxY XXXXXYxxY
+  QUESTION XXXXXYxxxyxxyXXXYxYXyxY XXXXXXYxY XXXXXYxxY
+  QUESTION XXXXXYxxxyxxyXYxYXXXyxY XXXXXXYxY XXXXXYxxY
+  QUESTION XXXXYXXXXYXyyxxxxYxyxy XXXXXXXyy XXXXXXyxy
+  QUESTION XXXXYXXXXYXyyxxxxyxyxY XXXXXXXyy XXXXXXyxy
+  QUESTION XXXXYXXXXYXyyxxyxyxxxY XXXXXXXyy XXXXXXyxy
+  QUESTION XXXXYXXXXYxxxYXyyxxyxy XXXXXXXyy XXXXXXyxy
+  QUESTION XXXXYXXXXYxxxxyyXYxyxy XXXXXXXyy XXXXXXyxy
+  QUESTION XXXXYXXXXYxxxxyyXyxyxY XXXXXXXyy XXXXXXyxy
+  QUESTION XXXXYXXXYXyXyxxxxYxyy XXXXXXXXyXy XXXXXXXyy
+  QUESTION XXXXYXXXYYxxxYxxxxyyy XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXYXXXYxxYXyxyxyxxxY XXXXXYxxY XXXXYxxxY
+  QUESTION XXXXYXXXYxxxxYXyXyxyy XXXXXXXXyXy XXXXXXXyy
+  QUESTION XXXXYXXXYxxxxyXyXYxyy XXXXXXXXyXy XXXXXXXyy
+  QUESTION XXXXYXXXYxyXYxxxYxxxxyy XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXYXXXYxyxxxxYxxxYXyy XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXYXXXYxyyXYxxxYxxxxy XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXYXXXyXyXYxxxxYxyy XXXXXXXXyXy XXXXXXXyy
+  QUESTION XXXXYXXXyxYxxxxYxxxyyXY XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXYXXXyxxxYxxxxYxyyXY XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXYXXXyxxxyXYYxyxxxxy XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXYXXXyxxyXYxYxyxxxy XXXXXyxxy XXXXyxxxy
+  QUESTION XXXXYXXXyxyXYxxYxyxxy XXXXXXyxy XXXXXyxxy
+  QUESTION XXXXYXXXyyXYxYxyxyyxxY XXXXXXXyy XXXXXXyxy
+  QUESTION XXXXYXXXyyXYxxxYxyxy XXXXXXXyy XXXXXXyxy
+  QUESTION XXXXYXXXyyXYxxxyxyxY XXXXXXXyy XXXXXXyxy
+  QUESTION XXXXYXXXyyXYxxyyxyxYxY XXXXXXXyy XXXXXXyxy
+  QUESTION XXXXYXXXyyXYxyxyxxxY XXXXXXXyy XXXXXXyxy
+  QUESTION XXXXYXXXyyXyxyxYxxxY XXXXXXXyy XXXXXXyxy
+  QUESTION XXXXYXXXyyxxxYxxxxYxyXY XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXYXXXyyyxYxxxxYxxY XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXYXXXyyyxxxYxxxxYY XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXYXXYYxxxyXyXyxyxyxY XXXXXyxxy XXXXXyy
+  QUESTION XXXXYXXYYxxxyxyxyXyXyxY XXXXXyxxy XXXXXyy
+  QUESTION XXXXYXYXyXXXyxxxxyxYY XXXXXXXXYXY XXXXXXXYY
+  QUESTION XXXXYXYXyxxxxyXXXyxYY XXXXXXXXYXY XXXXXXXYY
+  QUESTION XXXXYXYXyxyxyxyxy XXXyxxy XXyyXyyXyyXyy
+  QUESTION XXXXYXYXyxyxyxyxy XXyyXyyXyyXyy XYXYXYXyxyxyxy
+  QUESTION XXXXYXYxxYXXXyxyxyxxxY XXXXXYxxY XXXXYxxxY
+  QUESTION XXXXYXYxxYXyxyxyxY XXXXXYxxY XXXXYxxxY
+  QUESTION XXXXYXyXYxYxYxYxy XXXYxxY XXYYXYYXYYXYY
+  QUESTION XXXXYXyXYxYxYxyxY XXXYxxY XXYYXYYXYYXYY
+  QUESTION XXXXYXyXYxYxyxYxY XXXYxxY XXYYXYYXYYXYY
+  QUESTION XXXXYXyXYxyxYxYxY XXXYxxY XXYYXYYXYYXYY
+  QUESTION XXXXYXyXyXXXYxxxxYxyy XXXXXXXXyXy XXXXXXXyy
+  QUESTION XXXXYXyXyxYxYxYxY XXXYxxY XXYYXYYXYYXYY
+  QUESTION XXXXYXyXyxxxxYXXXYxyy XXXXXXXXyXy XXXXXXXyy
+  QUESTION XXXXYXyXyyyxxyxYxyxY XYXyyyyyy XyXyyyyyy
+  QUESTION XXXXYXyxYXXXYxxxyyxxxxY XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXYXyxxxYXXXYxyyxxxxY XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXYXyxxxyXXXYYxyxxxxy XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXYXyxxyXXXYxYxyxxxy XXXXXyxxy XXXXyxxxy
+  QUESTION XXXXYXyxyXXXYxxYxyxxy XXXXXXyxy XXXXXyxxy
+  QUESTION XXXXYXyxyxYYYxxYXyyyxY XXXXYxxxY XYYYYXyyy
+  QUESTION XXXXYXyyXXXYxYxyxyyxxY XXXXXXXyy XXXXXXyxy
+  QUESTION XXXXYXyyXXXYxxxYxyxy XXXXXXXyy XXXXXXyxy
+  QUESTION XXXXYXyyXXXYxxxyxyxY XXXXXXXyy XXXXXXyxy
+  QUESTION XXXXYXyyXXXYxxyyxyxYxY XXXXXXXyy XXXXXXyxy
+  QUESTION XXXXYXyyXXXYxyxyxxxY XXXXXXXyy XXXXXXyxy
+  QUESTION XXXXYXyyXXXyxyxYxxxY XXXXXXXyy XXXXXXyxy
+  QUESTION XXXXYXyyxxxxYXXXXYxyxy XXXXXXXyy XXXXXXyxy
+  QUESTION XXXXYXyyxxxxYXXXXyxyxY XXXXXXXyy XXXXXXyxy
+  QUESTION XXXXYXyyxxyxyXXXXYxxxY XXXXXXXyy XXXXXXyxy
+  QUESTION XXXXYXyyxxyxyxxxYxxxY XXXXXXXXYXY XXXXXXXYY
+  QUESTION XXXXYXyyyXYxxYYYxyxyxY XXXXYxxxY XYYYYXyyy
+  QUESTION XXXXYXyyyxYxxxxYY XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXYYXXXYxxxyyyxxxxY XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXYYYXyxxxyXXyxxxxy XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXYYYxxxxyXXXXyyxxxxy XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXYYYxyXXXyyxyxxxyxxY XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXYYYxyyyxYxyxYYYxyyy XYYYXyyyy XYYYYXyyy
+  QUESTION XXXXYYYxyyyxYxyyyxYYYxy XYYYXyyyy XYYYYXyyy
+  QUESTION XXXXYYxYXYXyXXXyxxxxy XXXXXXXXYXY XXXXXXXYY
+  QUESTION XXXXYYxyXXXYXYXyxxxxy XXXXXXXXYXY XXXXXXXYY
+  QUESTION XXXXYYxyXXXyXYXYxxxxy XXXXXXXXYXY XXXXXXXYY
+  QUESTION XXXXYYxyXYXYXXXyxxxxy XXXXXXXXYXY XXXXXXXYY
+  QUESTION XXXXYxYXXXyxxyXYxyxxxy XXXXXyxxy XXXXyxxxy
+  QUESTION XXXXYxYXXYxyxYxyxY XXXYxxY XYXYYYYYY
+  QUESTION XXXXYxYXyXYxYxYxy XXXYxxY XXYYXYYXYYXYY
+  QUESTION XXXXYxYXyXYxYxyxY XXXYxxY XXYYXYYXYYXYY
+  QUESTION XXXXYxYXyXYxyxYxY XXXYxxY XXYYXYYXYYXYY
+  QUESTION XXXXYxYXyXyxYxYxY XXXYxxY XXYYXYYXYYXYY
+  QUESTION XXXXYxYXyxxyXXXYxyxxxy XXXXXyxxy XXXXyxxxy
+  QUESTION XXXXYxYXyxxyxxyXXXXYxxY XXXXXXYxY XXXXXYxxY
+  QUESTION XXXXYxYYXXXYxyyyxxxyxxY XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXYxYxYXXXyxxyXyxxxy XXXXXyxxy XXXXyxxxy
+  QUESTION XXXXYxYxYXyXYxYxy XXXYxxY XXYYXYYXYYXYY
+  QUESTION XXXXYxYxYXyXYxyxY XXXYxxY XXYYXYYXYYXYY
+  QUESTION XXXXYxYxYXyXyxYxY XXXYxxY XXYYXYYXYYXYY
+  QUESTION XXXXYxYxYXyxxyXXXyxxxy XXXXXyxxy XXXXyxxxy
+  QUESTION XXXXYxYxYxYXyXYxy XXXYxxY XXYYXYYXYYXYY
+  QUESTION XXXXYxYxYxYXyXyxY XXXYxxY XXYYXYYXYYXYY
+  QUESTION XXXXYxYxYxYXyXyxY XXYYXYYXYYXYY XYxYxYxYXyXyXy
+  QUESTION XXXXYxYxxYXXXyxyxyxY XXXXXYxxY XXXXYxxxY
+  QUESTION XXXXYxYxxYYXyxxxyxxxy XXXXXXXXyXy XXXXXXXyy
+  QUESTION XXXXYxYxyXXXYYXyxxxy XXXXXXXYY XXXXXXYxY
+  QUESTION XXXXYxYxyXYYXXXyxxxy XXXXXXXYY XXXXXXYxY
+  QUESTION XXXXYxxYXXXyxyXYxyxxy XXXXXXyxy XXXXXyxxy
+  QUESTION XXXXYxxYXXYxYXXXyxxyxxy XXXXXXYxY XXXXXYxxY
+  QUESTION XXXXYxxYXyxyXXXYxyxxy XXXXXXyxy XXXXXyxxy
+  QUESTION XXXXYxxYXyyyyxYXXYxxxxY XXXXYxxxY XXXXyxxxy
+  QUESTION XXXXYxxYYxyxYxyyyxxxY XXXXXXXyy XXXXXXyXy
+  QUESTION XXXXYxxYYxyyyxYxyxxxY XXXXXXXyy XXXXXXyXy
+  QUESTION XXXXYxxxYXXXyyXyxyxY XXXXXXXyy XXXXXXyxy
+  QUESTION XXXXYxxxYXyyXXXyxyxY XXXXXXXyy XXXXXXyxy
+  QUESTION XXXXYxxxYXyyxxyxyxxxY XXXXXXXXYXY XXXXXXXYY
+  QUESTION XXXXYxxxyXXXYxxYXyxyxY XXXXXYxxY XXXXYxxxY
+  QUESTION XXXXYxxxyXYxxYXXXyxyxY XXXXXYxxY XXXXYxxxY
+  QUESTION XXXXYxxxyxYYYxyyyxxxY XXXXXXXyy XXXXXXyXy
+  QUESTION XXXXYxxxyxyXXXYxxYXyxY XXXXXYxxY XXXXYxxxY
+  QUESTION XXXXYxxxyxyXYxxYXXXyxY XXXXXYxxY XXXXYxxxY
+  QUESTION XXXXYxyyxyyyxYYYxYYxy XYYYXyyyy XYYYYXyyy
+  QUESTION XXXXYxyyyxYYYxyyyxYYYxy XYYYXyyyy XYYYYXyyy
+  QUESTION XXXYXXXYXyXyxxxyyxY XXXXXXXXyXy XXXXXXXyy
+  QUESTION XXXYXXXYXyXyxyyxxxY XXXXXXXXyXy XXXXXXXyy
+  QUESTION XXXYXXXYxxxyyxYXyXy XXXXXXXXyXy XXXXXXXyy
+  QUESTION XXXYXXXYxyyxxxYXyXy XXXXXXXXyXy XXXXXXXyy
+  QUESTION XXXYXXYxxxYXyyyxxxY XXXXYxxxY XXXXyxxxy
+  QUESTION XXXYXXyxYxxxYXyyyxxxYXY XXXXYxxxY XXXXyxxxy
+  QUESTION XXXYXXyyXyXYXYxxxyyxY XXXXXXXXyXy XXXXXXXyy
+  QUESTION XXXYXXyyXyXYXYxyyxxxY XXXXXXXXyXy XXXXXXXyy
+  QUESTION XXXYXYXXXYxyxxyxxyyyxY XXXXyxxxy XXXXyxy
+  QUESTION XXXYXYXyXXXyxYYxxxy XXXXXXXXYXY XXXXXXXYY
+  QUESTION XXXYXYXyXXXyxxxYYxy XXXXXXXXYXY XXXXXXXYY
+  QUESTION XXXYXYXyXyyXXYxxxyyxY XXXXXXXXyXy XXXXXXXyy
+  QUESTION XXXYXYXyXyyXXYxyyxxxY XXXXXXXXyXy XXXXXXXyy
+  QUESTION XXXYXyXyXyxYXXYxY XXXXXXXXXXYXXXY XXXXXXXXXYXXY
+  QUESTION XXXYXyXyyXYxyxYxyxxy XYXyyyyyy XyXyyyyyy
+  QUESTION XXXYYXYXyXYxxYxyxYxy XYXYYYYYY XYYYYYYXy
+  QUESTION XXXYYXYYXyxYxyxYxy XYXYYYYYY XYYYYYYXy
+  QUESTION XXXYYXyxYYYxyyyxYxyyyxY XYYYXyyyy XYYYYXyyy
+  QUESTION XXXYYXyxxyyyxY XXXXyxxxy XYYYXyyyy
+  QUESTION XXXYYYxxxyXXXyyxxxy XXXXYxxxY XXXXyxxxy
+  QUESTION XXXYYxxxYXyyyxY XXXXYxxxY XXXXyxxxy
+  QUESTION XXXYYxxxyXXXyxYXyxxxy XXXXYxxxY XXXXyxxxy
+  QUESTION XXXYYxyXXXyxxxYXyxxxy XXXXYxxxY XXXXyxxxy
+  QUESTION XXXYxYYxxYxyxxyxxy XXXXXXXXXyXXy XXXXXXXXyXy
+  QUESTION XXXYxxYXYxyxYxyxY XXXyxxy XyXyXyXyXyyy
+  QUESTION XXXYxxxYXyyxYXXXYxxxy XXXXYxxxY XXXXyxxxy
+  QUESTION XXYXXYXyXXyxxyXyxY XXXXXXXXXyXXy XXXXXXXXyXy
+  QUESTION XXYXYXYXyXyxyxYYxxYYxyy XXYYYYY XYYYYYXyy
+  QUESTION XXYXYXYXyxYYxxYYxyxyXyy XXYYYYY XYYYYYXyy
+  QUESTION XXYXYXYxyxYYxxYYxyXyXyy XXYYYYY XYYYYYXyy
+  QUESTION XXYXYXYxyxyxxyyxxyXYxYY XXXXXyxxy XXXXXyy
+  QUESTION XXYXYXyxxyyXyxyxyxYXXYY XXXXXyxxy XXXXXyy
+  QUESTION XXYXYXyxxyyxxyXYxYxyxYY XXXXXyxxy XXXXXyy
+  QUESTION XXYXYXyxxyyxxyXYxyxYxYY XXXXXyxxy XXXXXyy
+  QUESTION XXYXYXyxxyyxxyxyxYXYxYY XXXXXyxxy XXXXXyy
+  QUESTION XXYXYxYYxyXyxyXyyXYY XXXXXXYXY XXXXXXYxY
+  QUESTION XXYXYxYxYXyxxyyxxyXyxYY XXXXXyxxy XXXXXyy
+  QUESTION XXYXYxYxyXyxxyyxxyXYxYY XXXXXyxxy XXXXXyy
+  QUESTION XXYXYxyxYXyxxyyxxyXYxYY XXXXXyxxy XXXXXyy
+  QUESTION XXYXyXyXYXYxyxYYxxYYxyy XXYYYYY XYYYYYXyy
+  QUESTION XXYXyxYYxxYYxyXYXYxyXyy XXYYYYY XYYYYYXyy
+  QUESTION XXYXyxYYxxYYxyXyXYxYXyy XXYYYYY XYYYYYXyy
+  QUESTION XXYYXXYxyXyXyxyxyxY XXXXXyxxy XXXXXyy
+  QUESTION XXYxYXyxyXyXyxY XXXXXyxxy XYxYxYXyXyXyXy
+
+## 4. Separation of all 190 orbits
+# round32_conj_sl2sep --pmax 61 (QUESTION lines): separated 190, not separated 0 -> certificates/round32_conj_sep_f3_c30.txt
+# primes used (all 190):
+#        5 p=3
+#       69 p=5
+#       42 p=7
+#        8 p=11
+#        6 p=13
+#       13 p=17
+#        5 p=19
+#       15 p=23
+#        8 p=29
+#        6 p=31
+#        8 p=37
+#        1 p=41
+#        1 p=43
+#        3 p=47
+# primes used (the 46 new orbits):
+#        5 p=3
+#       16 p=5
+#        8 p=7
+#        2 p=13
+#        7 p=17
+#        1 p=19
+#        3 p=23
+#        1 p=29
+#        1 p=41
+#        1 p=43
+#        1 p=47
+# sign-only separations (tr t = -tr u) among the 46 new: 21; PSL-visible: 25
+# coverage: the orbit keys of the 190 certificate lines equal the 190 orbit keys of the candidate list (script check)
+# Lean: lean/ACResearch/Round32/ConjF3c30.lean (generated by experiments/round32_conj_sl2lean.py from the certificate file),
+#   theorem ACResearch.Round32.ConjF3c30.f3_c30_all190_orbits_refuted, 4 min 10 s, axioms propext, Classical.choice, Quot.sound;
+#   the 190 (W, u, t, p, matrices) of the Lean file equal those of the certificate file (script check, 190/190)
+# python3 -B experiments/round32_conj_sl2check.py certificates/round32_conj_sep_f3_c30.txt: round32_conj_sl2check: 190 valid, 0 invalid
+# GAP experiments/round32_conj_sl2check.g: round32_conj_sl2check.g: 190 valid, 0 invalid
+# GAP lines (image order, traces, element orders):
+  OK p=13 |image|=2184 tr u=8 tr t=10 order u=7 order t=	7  XXXXXXXXYYYxyxxxxyyxxxy XXXXYxxxY XXXXyxxxy
+  OK p=7 |image|=336 tr u=6 tr t=1 order u=3 order t=	6  XXXXXXXYXyxxxyyxxxxyxYY XXXXYxxxY XXXXyxxxy
+  OK p=11 |image|=1320 tr u=4 tr t=3 order u=10 order t=	5  XXXXXXXYYXyxxxyyxxxxyxY XXXXYxxxY XXXXyxxxy
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXXXXYxYxYxxxYxyXyxY XXXYxxY XXYYYYY
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXXXXYxYxYxyXyxYxxxY XXXYxxY XXYYYYY
+  OK p=7 |image|=336 tr u=5 tr t=6 order u=14 order t=	3  XXXXXXXYxYxYxyxYxyxY XXXYxxY XYXYYYYYY
+  OK p=7 |image|=336 tr u=5 tr t=2 order u=14 order t=	7  XXXXXXXYxxxYXyyyxYxxxxY XXXXYxxxY XXXXyxxxy
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXXXXYxxxYxYxYxyXyxY XXXYxxY XXYYYYY
+  OK p=7 |image|=336 tr u=6 tr t=0 order u=3 order t=	4  XXXXXXYXXXyxxyxxyxYxxYY XXXXXXYxY XXXXXYxxY
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXXXYXXYxxYxyxxyxxyXY XXXXXXYxY XXXXXYxxY
+  OK p=7 |image|=336 tr u=1 tr t=6 order u=6 order t=	3  XXXXXXYXyxxyXyxxxyxYxY XXXXXyxxy XXXXyxxxy
+  OK p=31 |image|=29760 tr u=27 tr t=2 order u=32 order t=	31  XXXXXXYYYXyxxxyyxxxxy XXXXYxxxY XXXXyxxxy
+  OK p=11 |image|=1320 tr u=3 tr t=4 order u=5 order t=	10  XXXXXXYxYXyxxyXyxxxyxY XXXXXyxxy XXXXyxxxy
+  OK p=31 |image|=29760 tr u=2 tr t=27 order u=31 order t=	32  XXXXXXYxYxYXyxxyXyxxxy XXXXXyxxy XXXXyxxxy
+  OK p=31 |image|=29760 tr u=2 tr t=27 order u=31 order t=	32  XXXXXXYxxYXXYxYXyxxyxxy XXXXXXYxY XXXXXYxxY
+  OK p=19 |image|=6840 tr u=5 tr t=4 order u=10 order t=	5  XXXXXXYxxYYxYXXXyxxyxxy XXXXXXYxY XXXXXYxxY
+  OK p=5 |image|=120 tr u=3 tr t=4 order u=10 order t=	3  XXXXXYXXXYxyyyxxxxYxxxY XXXXYxxxY XXXXyxxxy
+  OK p=7 |image|=48 tr u=0 tr t=4 order u=4 order t=	8  XXXXXYXXXyxyXYxxxyxxyxY XXXXXXyxy XXXXXyxxy
+  OK p=31 |image|=29760 tr u=6 tr t=7 order u=15 order t=	15  XXXXXYXXXyxyXYxyxxyxxxY XXXXXXyxy XXXXXyxxy
+  OK p=7 |image|=336 tr u=6 tr t=0 order u=3 order t=	4  XXXXXYXXXyxyxyxYxxxYxY XXXXXYxxY XXXXYxxxY
+  OK p=19 |image|=6840 tr u=5 tr t=10 order u=10 order t=	18  XXXXXYXXXyxyyxxyxYxxY XXXXXXyxy XXXXXyxxy
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXXYXXYxYXyxxyxxyxY XXXXXXYxY XXXXXYxxY
+  OK p=5 |image|=120 tr u=3 tr t=2 order u=10 order t=	5  XXXXXYXYxxxYxyxyxyXY XXXXXYxxY XXXXYxxxY
+  OK p=7 |image|=48 tr u=0 tr t=4 order u=4 order t=	8  XXXXXYXyxyXXXYxxxyxxyxY XXXXXXyxy XXXXXyxxy
+  OK p=23 |image|=12144 tr u=21 tr t=9 order u=46 order t=	22  XXXXXYXyxyXXXYxyxxyxxxY XXXXXXyxy XXXXXyxxy
+  OK p=7 |image|=336 tr u=1 tr t=6 order u=6 order t=	3  XXXXXYXyxyXXyxxyxYxxY XXXXXXyxy XXXXXyxxy
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXXYYxYXXXyxxyxxyxY XXXXXXYxY XXXXXYxxY
+  OK p=5 |image|=120 tr u=3 tr t=2 order u=10 order t=	5  XXXXXYxYxYYYYxxyyyyxyxy XYYYXyyyy XYYYYXyyy
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXXYxYxyyyxxYYYxyxy XYYYXyyyy XYYYYXyyy
+  OK p=23 |image|=12144 tr u=21 tr t=9 order u=46 order t=	22  XXXXXYxxYXXXyxyyxxyxY XXXXXXyxy XXXXXyxxy
+  OK p=11 |image|=1320 tr u=3 tr t=4 order u=5 order t=	10  XXXXXYxxYXyxyXXyxxyxY XXXXXXyxy XXXXXyxxy
+  OK p=47 |image|=103776 tr u=31 tr t=33 order u=46 order t=	46  XXXXXYxxxYXXXyyyxYxxxxY XXXXYxxxY XXXXyxxxy
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXXYxxxyXXXYxYXyxxyxY XXXXXXYxY XXXXXYxxY
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXXYxxxyXYxYXXXyxxyxY XXXXXXYxY XXXXXYxxY
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXXYxxxyxxyXXXYxYXyxY XXXXXXYxY XXXXXYxxY
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXXYxxxyxxyXYxYXXXyxY XXXXXXYxY XXXXXYxxY
+  OK p=13 |image|=2184 tr u=7 tr t=12 order u=7 order t=	3  XXXXYXXXXYXyyxxxxYxyxy XXXXXXXyy XXXXXXyxy
+  OK p=23 |image|=12144 tr u=18 tr t=2 order u=8 order t=	23  XXXXYXXXXYXyyxxxxyxyxY XXXXXXXyy XXXXXXyxy
+  OK p=7 |image|=48 tr u=0 tr t=4 order u=4 order t=	8  XXXXYXXXXYXyyxxyxyxxxY XXXXXXXyy XXXXXXyxy
+  OK p=7 |image|=48 tr u=3 tr t=4 order u=8 order t=	8  XXXXYXXXXYxxxYXyyxxyxy XXXXXXXyy XXXXXXyxy
+  OK p=11 |image|=1320 tr u=2 tr t=4 order u=11 order t=	10  XXXXYXXXXYxxxxyyXYxyxy XXXXXXXyy XXXXXXyxy
+  OK p=37 |image|=50616 tr u=2 tr t=11 order u=37 order t=	38  XXXXYXXXXYxxxxyyXyxyxY XXXXXXXyy XXXXXXyxy
+  OK p=13 |image|=2184 tr u=7 tr t=12 order u=7 order t=	3  XXXXYXXXYXyXyxxxxYxyy XXXXXXXXyXy XXXXXXXyy
+  OK p=29 |image|=24360 tr u=21 tr t=5 order u=15 order t=	5  XXXXYXXXYYxxxYxxxxyyy XXXXYxxxY XXXXyxxxy
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXYXXXYxxYXyxyxyxxxY XXXXXYxxY XXXXYxxxY
+  OK p=7 |image|=48 tr u=4 tr t=3 order u=8 order t=	8  XXXXYXXXYxxxxYXyXyxyy XXXXXXXXyXy XXXXXXXyy
+  OK p=11 |image|=1320 tr u=2 tr t=4 order u=11 order t=	10  XXXXYXXXYxxxxyXyXYxyy XXXXXXXXyXy XXXXXXXyy
+  OK p=37 |image|=50616 tr u=20 tr t=32 order u=36 order t=	18  XXXXYXXXYxyXYxxxYxxxxyy XXXXYxxxY XXXXyxxxy
+  OK p=7 |image|=336 tr u=5 tr t=4 order u=14 order t=	8  XXXXYXXXYxyxxxxYxxxYXyy XXXXYxxxY XXXXyxxxy
+  OK p=7 |image|=48 tr u=3 tr t=4 order u=8 order t=	8  XXXXYXXXYxyyXYxxxYxxxxy XXXXYxxxY XXXXyxxxy
+  OK p=7 |image|=48 tr u=4 tr t=3 order u=8 order t=	8  XXXXYXXXyXyXYxxxxYxyy XXXXXXXXyXy XXXXXXXyy
+  OK p=5 |image|=120 tr u=3 tr t=2 order u=10 order t=	5  XXXXYXXXyxYxxxxYxxxyyXY XXXXYxxxY XXXXyxxxy
+  OK p=29 |image|=24360 tr u=13 tr t=0 order u=28 order t=	4  XXXXYXXXyxxxYxxxxYxyyXY XXXXYxxxY XXXXyxxxy
+  OK p=7 |image|=48 tr u=3 tr t=4 order u=8 order t=	8  XXXXYXXXyxxxyXYYxyxxxxy XXXXYxxxY XXXXyxxxy
+  OK p=7 |image|=48 tr u=4 tr t=3 order u=8 order t=	8  XXXXYXXXyxxyXYxYxyxxxy XXXXXyxxy XXXXyxxxy
+  OK p=7 |image|=48 tr u=3 tr t=4 order u=8 order t=	8  XXXXYXXXyxyXYxxYxyxxy XXXXXXyxy XXXXXyxxy
+  OK p=7 |image|=48 tr u=3 tr t=4 order u=8 order t=	8  XXXXYXXXyyXYxYxyxyyxxY XXXXXXXyy XXXXXXyxy
+  OK p=7 |image|=48 tr u=3 tr t=4 order u=8 order t=	8  XXXXYXXXyyXYxxxYxyxy XXXXXXXyy XXXXXXyxy
+  OK p=7 |image|=48 tr u=0 tr t=4 order u=4 order t=	8  XXXXYXXXyyXYxxxyxyxY XXXXXXXyy XXXXXXyxy
+  OK p=37 |image|=50616 tr u=6 tr t=12 order u=38 order t=	38  XXXXYXXXyyXYxxyyxyxYxY XXXXXXXyy XXXXXXyxy
+  OK p=31 |image|=29760 tr u=6 tr t=7 order u=15 order t=	15  XXXXYXXXyyXYxyxyxxxY XXXXXXXyy XXXXXXyxy
+  OK p=19 |image|=6840 tr u=5 tr t=10 order u=10 order t=	18  XXXXYXXXyyXyxyxYxxxY XXXXXXXyy XXXXXXyxy
+  OK p=47 |image|=103776 tr u=3 tr t=40 order u=16 order t=	8  XXXXYXXXyyxxxYxxxxYxyXY XXXXYxxxY XXXXyxxxy
+  OK p=7 |image|=336 tr u=6 tr t=0 order u=3 order t=	4  XXXXYXXXyyyxYxxxxYxxY XXXXYxxxY XXXXyxxxy
+  OK p=29 |image|=24360 tr u=21 tr t=5 order u=15 order t=	5  XXXXYXXXyyyxxxYxxxxYY XXXXYxxxY XXXXyxxxy
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXYXXYYxxxyXyXyxyxyxY XXXXXyxxy XXXXXyy
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXYXXYYxxxyxyxyXyXyxY XXXXXyxxy XXXXXyy
+  OK p=7 |image|=336 tr u=1 tr t=6 order u=6 order t=	3  XXXXYXYXyXXXyxxxxyxYY XXXXXXXXYXY XXXXXXXYY
+  OK p=11 |image|=1320 tr u=3 tr t=4 order u=5 order t=	10  XXXXYXYXyxxxxyXXXyxYY XXXXXXXXYXY XXXXXXXYY
+  OK p=7 |image|=336 tr u=0 tr t=1 order u=4 order t=	6  XXXXYXYXyxyxyxyxy XXXyxxy XXyyXyyXyyXyy
+  OK p=7 |image|=336 tr u=1 tr t=0 order u=6 order t=	4  XXXXYXYXyxyxyxyxy XXyyXyyXyyXyy XYXYXYXyxyxyxy
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXYXYxxYXXXyxyxyxxxY XXXXXYxxY XXXXYxxxY
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXYXYxxYXyxyxyxY XXXXXYxxY XXXXYxxxY
+  OK p=17 |image|=4896 tr u=0 tr t=10 order u=4 order t=	18  XXXXYXyXYxYxYxYxy XXXYxxY XXYYXYYXYYXYY
+  OK p=3 |image|=24 tr u=1 tr t=2 order u=6 order t=	3  XXXXYXyXYxYxYxyxY XXXYxxY XXYYXYYXYYXYY
+  OK p=43 |image|=79464 tr u=41 tr t=31 order u=86 order t=	42  XXXXYXyXYxYxyxYxY XXXYxxY XXYYXYYXYYXYY
+  OK p=19 |image|=6840 tr u=11 tr t=12 order u=20 order t=	18  XXXXYXyXYxyxYxYxY XXXYxxY XXYYXYYXYYXYY
+  OK p=5 |image|=120 tr u=3 tr t=0 order u=10 order t=	4  XXXXYXyXyXXXYxxxxYxyy XXXXXXXXyXy XXXXXXXyy
+  OK p=3 |image|=24 tr u=1 tr t=2 order u=6 order t=	3  XXXXYXyXyxYxYxYxY XXXYxxY XXYYXYYXYYXYY
+  OK p=17 |image|=4896 tr u=2 tr t=8 order u=17 order t=	16  XXXXYXyXyxxxxYXXXYxyy XXXXXXXXyXy XXXXXXXyy
+  OK p=17 |image|=4896 tr u=8 tr t=15 order u=16 order t=	34  XXXXYXyXyyyxxyxYxyxY XYXyyyyyy XyXyyyyyy
+  OK p=5 |image|=120 tr u=0 tr t=3 order u=4 order t=	10  XXXXYXyxYXXXYxxxyyxxxxY XXXXYxxxY XXXXyxxxy
+  OK p=5 |image|=120 tr u=3 tr t=4 order u=10 order t=	3  XXXXYXyxxxYXXXYxyyxxxxY XXXXYxxxY XXXXyxxxy
+  OK p=5 |image|=120 tr u=0 tr t=3 order u=4 order t=	10  XXXXYXyxxxyXXXYYxyxxxxy XXXXYxxxY XXXXyxxxy
+  OK p=5 |image|=120 tr u=3 tr t=0 order u=10 order t=	4  XXXXYXyxxyXXXYxYxyxxxy XXXXXyxxy XXXXyxxxy
+  OK p=5 |image|=120 tr u=3 tr t=0 order u=10 order t=	4  XXXXYXyxyXXXYxxYxyxxy XXXXXXyxy XXXXXyxxy
+  OK p=13 |image|=2184 tr u=12 tr t=1 order u=3 order t=	6  XXXXYXyxyxYYYxxYXyyyxY XXXXYxxxY XYYYYXyyy
+  OK p=7 |image|=48 tr u=3 tr t=4 order u=8 order t=	8  XXXXYXyyXXXYxYxyxyyxxY XXXXXXXyy XXXXXXyxy
+  OK p=5 |image|=120 tr u=3 tr t=0 order u=10 order t=	4  XXXXYXyyXXXYxxxYxyxy XXXXXXXyy XXXXXXyxy
+  OK p=7 |image|=48 tr u=0 tr t=4 order u=4 order t=	8  XXXXYXyyXXXYxxxyxyxY XXXXXXXyy XXXXXXyxy
+  OK p=11 |image|=1320 tr u=6 tr t=0 order u=12 order t=	4  XXXXYXyyXXXYxxyyxyxYxY XXXXXXXyy XXXXXXyxy
+  OK p=23 |image|=12144 tr u=21 tr t=9 order u=46 order t=	22  XXXXYXyyXXXYxyxyxxxY XXXXXXXyy XXXXXXyxy
+  OK p=7 |image|=336 tr u=1 tr t=6 order u=6 order t=	3  XXXXYXyyXXXyxyxYxxxY XXXXXXXyy XXXXXXyxy
+  OK p=17 |image|=4896 tr u=2 tr t=8 order u=17 order t=	16  XXXXYXyyxxxxYXXXXYxyxy XXXXXXXyy XXXXXXyxy
+  OK p=37 |image|=50616 tr u=6 tr t=21 order u=38 order t=	36  XXXXYXyyxxxxYXXXXyxyxY XXXXXXXyy XXXXXXyxy
+  OK p=23 |image|=12144 tr u=21 tr t=9 order u=46 order t=	22  XXXXYXyyxxyxyXXXXYxxxY XXXXXXXyy XXXXXXyxy
+  OK p=19 |image|=6840 tr u=5 tr t=10 order u=10 order t=	18  XXXXYXyyxxyxyxxxYxxxY XXXXXXXXYXY XXXXXXXYY
+  OK p=29 |image|=24360 tr u=24 tr t=14 order u=10 order t=	15  XXXXYXyyyXYxxYYYxyxyxY XXXXYxxxY XYYYYXyyy
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXYXyyyxYxxxxYY XXXXYxxxY XXXXyxxxy
+  OK p=29 |image|=24360 tr u=21 tr t=5 order u=15 order t=	5  XXXXYYXXXYxxxyyyxxxxY XXXXYxxxY XXXXyxxxy
+  OK p=17 |image|=4896 tr u=14 tr t=9 order u=9 order t=	16  XXXXYYYXyxxxyXXyxxxxy XXXXYxxxY XXXXyxxxy
+  OK p=5 |image|=120 tr u=4 tr t=3 order u=3 order t=	10  XXXXYYYxxxxyXXXXyyxxxxy XXXXYxxxY XXXXyxxxy
+  OK p=5 |image|=120 tr u=3 tr t=2 order u=10 order t=	5  XXXXYYYxyXXXyyxyxxxyxxY XXXXYxxxY XXXXyxxxy
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXYYYxyyyxYxyxYYYxyyy XYYYXyyyy XYYYYXyyy
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXYYYxyyyxYxyyyxYYYxy XYYYXyyyy XYYYYXyyy
+  OK p=23 |image|=12144 tr u=21 tr t=9 order u=46 order t=	22  XXXXYYxYXYXyXXXyxxxxy XXXXXXXXYXY XXXXXXXYY
+  OK p=5 |image|=120 tr u=4 tr t=3 order u=3 order t=	10  XXXXYYxyXXXYXYXyxxxxy XXXXXXXXYXY XXXXXXXYY
+  OK p=37 |image|=50616 tr u=6 tr t=21 order u=38 order t=	36  XXXXYYxyXXXyXYXYxxxxy XXXXXXXXYXY XXXXXXXYY
+  OK p=5 |image|=120 tr u=3 tr t=0 order u=10 order t=	4  XXXXYYxyXYXYXXXyxxxxy XXXXXXXXYXY XXXXXXXYY
+  OK p=5 |image|=120 tr u=3 tr t=0 order u=10 order t=	4  XXXXYxYXXXyxxyXYxyxxxy XXXXXyxxy XXXXyxxxy
+  OK p=7 |image|=48 tr u=4 tr t=0 order u=8 order t=	4  XXXXYxYXXYxyxYxyxY XXXYxxY XYXYYYYYY
+  OK p=7 |image|=336 tr u=4 tr t=0 order u=8 order t=	4  XXXXYxYXyXYxYxYxy XXXYxxY XXYYXYYXYYXYY
+  OK p=29 |image|=24360 tr u=18 tr t=4 order u=7 order t=	15  XXXXYxYXyXYxYxyxY XXXYxxY XXYYXYYXYYXYY
+  OK p=7 |image|=48 tr u=4 tr t=0 order u=8 order t=	4  XXXXYxYXyXYxyxYxY XXXYxxY XXYYXYYXYYXYY
+  OK p=47 |image|=103776 tr u=42 tr t=23 order u=46 order t=	23  XXXXYxYXyXyxYxYxY XXXYxxY XXYYXYYXYYXYY
+  OK p=5 |image|=120 tr u=4 tr t=3 order u=3 order t=	10  XXXXYxYXyxxyXXXYxyxxxy XXXXXyxxy XXXXyxxxy
+  OK p=17 |image|=4896 tr u=9 tr t=14 order u=16 order t=	9  XXXXYxYXyxxyxxyXXXXYxxY XXXXXXYxY XXXXXYxxY
+  OK p=5 |image|=120 tr u=3 tr t=2 order u=10 order t=	5  XXXXYxYYXXXYxyyyxxxyxxY XXXXYxxxY XXXXyxxxy
+  OK p=29 |image|=24360 tr u=5 tr t=21 order u=5 order t=	15  XXXXYxYxYXXXyxxyXyxxxy XXXXXyxxy XXXXyxxxy
+  OK p=3 |image|=24 tr u=2 tr t=1 order u=3 order t=	6  XXXXYxYxYXyXYxYxy XXXYxxY XXYYXYYXYYXYY
+  OK p=13 |image|=2184 tr u=4 tr t=11 order u=12 order t=	26  XXXXYxYxYXyXYxyxY XXXYxxY XXYYXYYXYYXYY
+  OK p=17 |image|=4896 tr u=16 tr t=14 order u=3 order t=	9  XXXXYxYxYXyXyxYxY XXXYxxY XXYYXYYXYYXYY
+  OK p=17 |image|=4896 tr u=9 tr t=14 order u=16 order t=	9  XXXXYxYxYXyxxyXXXyxxxy XXXXXyxxy XXXXyxxxy
+  OK p=13 |image|=2184 tr u=7 tr t=9 order u=7 order t=	12  XXXXYxYxYxYXyXYxy XXXYxxY XXYYXYYXYYXYY
+  OK p=3 |image|=24 tr u=1 tr t=2 order u=6 order t=	3  XXXXYxYxYxYXyXyxY XXXYxxY XXYYXYYXYYXYY
+  OK p=3 |image|=24 tr u=2 tr t=1 order u=3 order t=	6  XXXXYxYxYxYXyXyxY XXYYXYYXYYXYY XYxYxYxYXyXyXy
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXYxYxxYXXXyxyxyxY XXXXXYxxY XXXXYxxxY
+  OK p=37 |image|=50616 tr u=2 tr t=11 order u=37 order t=	38  XXXXYxYxxYYXyxxxyxxxy XXXXXXXXyXy XXXXXXXyy
+  OK p=5 |image|=120 tr u=4 tr t=3 order u=3 order t=	10  XXXXYxYxyXXXYYXyxxxy XXXXXXXYY XXXXXXYxY
+  OK p=5 |image|=120 tr u=3 tr t=0 order u=10 order t=	4  XXXXYxYxyXYYXXXyxxxy XXXXXXXYY XXXXXXYxY
+  OK p=5 |image|=120 tr u=3 tr t=0 order u=10 order t=	4  XXXXYxxYXXXyxyXYxyxxy XXXXXXyxy XXXXXyxxy
+  OK p=29 |image|=24360 tr u=21 tr t=5 order u=15 order t=	5  XXXXYxxYXXYxYXXXyxxyxxy XXXXXXYxY XXXXXYxxY
+  OK p=5 |image|=120 tr u=4 tr t=3 order u=3 order t=	10  XXXXYxxYXyxyXXXYxyxxy XXXXXXyxy XXXXXyxxy
+  OK p=17 |image|=4896 tr u=14 tr t=2 order u=9 order t=	17  XXXXYxxYXyyyyxYXXYxxxxY XXXXYxxxY XXXXyxxxy
+  OK p=23 |image|=12144 tr u=9 tr t=12 order u=22 order t=	22  XXXXYxxYYxyxYxyyyxxxY XXXXXXXyy XXXXXXyXy
+  OK p=7 |image|=48 tr u=4 tr t=0 order u=8 order t=	4  XXXXYxxYYxyyyxYxyxxxY XXXXXXXyy XXXXXXyXy
+  OK p=23 |image|=12144 tr u=21 tr t=9 order u=46 order t=	22  XXXXYxxxYXXXyyXyxyxY XXXXXXXyy XXXXXXyxy
+  OK p=11 |image|=1320 tr u=3 tr t=4 order u=5 order t=	10  XXXXYxxxYXyyXXXyxyxY XXXXXXXyy XXXXXXyxy
+  OK p=23 |image|=12144 tr u=21 tr t=9 order u=46 order t=	22  XXXXYxxxYXyyxxyxyxxxY XXXXXXXXYXY XXXXXXXYY
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXYxxxyXXXYxxYXyxyxY XXXXXYxxY XXXXYxxxY
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXYxxxyXYxxYXXXyxyxY XXXXXYxxY XXXXYxxxY
+  OK p=23 |image|=12144 tr u=9 tr t=12 order u=22 order t=	22  XXXXYxxxyxYYYxyyyxxxY XXXXXXXyy XXXXXXyXy
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXYxxxyxyXXXYxxYXyxY XXXXXYxxY XXXXYxxxY
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXYxxxyxyXYxxYXXXyxY XXXXXYxxY XXXXYxxxY
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXYxyyxyyyxYYYxYYxy XYYYXyyyy XYYYYXyyy
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXXYxyyyxYYYxyyyxYYYxy XYYYXyyyy XYYYYXyyy
+  OK p=23 |image|=12144 tr u=18 tr t=2 order u=8 order t=	23  XXXYXXXYXyXyxxxyyxY XXXXXXXXyXy XXXXXXXyy
+  OK p=7 |image|=48 tr u=0 tr t=4 order u=4 order t=	8  XXXYXXXYXyXyxyyxxxY XXXXXXXXyXy XXXXXXXyy
+  OK p=31 |image|=29760 tr u=6 tr t=7 order u=15 order t=	15  XXXYXXXYxxxyyxYXyXy XXXXXXXXyXy XXXXXXXyy
+  OK p=7 |image|=48 tr u=0 tr t=4 order u=4 order t=	8  XXXYXXXYxyyxxxYXyXy XXXXXXXXyXy XXXXXXXyy
+  OK p=5 |image|=120 tr u=3 tr t=2 order u=10 order t=	5  XXXYXXYxxxYXyyyxxxY XXXXYxxxY XXXXyxxxy
+  OK p=5 |image|=120 tr u=3 tr t=2 order u=10 order t=	5  XXXYXXyxYxxxYXyyyxxxYXY XXXXYxxxY XXXXyxxxy
+  OK p=7 |image|=336 tr u=0 tr t=2 order u=4 order t=	7  XXXYXXyyXyXYXYxxxyyxY XXXXXXXXyXy XXXXXXXyy
+  OK p=7 |image|=48 tr u=0 tr t=4 order u=4 order t=	8  XXXYXXyyXyXYXYxyyxxxY XXXXXXXXyXy XXXXXXXyy
+  OK p=5 |image|=120 tr u=3 tr t=2 order u=10 order t=	5  XXXYXYXXXYxyxxyxxyyyxY XXXXyxxxy XXXXyxy
+  OK p=7 |image|=48 tr u=0 tr t=4 order u=4 order t=	8  XXXYXYXyXXXyxYYxxxy XXXXXXXXYXY XXXXXXXYY
+  OK p=23 |image|=12144 tr u=21 tr t=9 order u=46 order t=	22  XXXYXYXyXXXyxxxYYxy XXXXXXXXYXY XXXXXXXYY
+  OK p=7 |image|=336 tr u=2 tr t=4 order u=7 order t=	8  XXXYXYXyXyyXXYxxxyyxY XXXXXXXXyXy XXXXXXXyy
+  OK p=7 |image|=48 tr u=0 tr t=4 order u=4 order t=	8  XXXYXYXyXyyXXYxyyxxxY XXXXXXXXyXy XXXXXXXyy
+  OK p=23 |image|=12144 tr u=18 tr t=2 order u=8 order t=	23  XXXYXyXyXyxYXXYxY XXXXXXXXXXYXXXY XXXXXXXXXYXXY
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXYXyXyyXYxyxYxyxxy XYXyyyyyy XyXyyyyyy
+  OK p=17 |image|=4896 tr u=13 tr t=12 order u=9 order t=	16  XXXYYXYXyXYxxYxyxYxy XYXYYYYYY XYYYYYYXy
+  OK p=5 |image|=120 tr u=3 tr t=2 order u=10 order t=	5  XXXYYXYYXyxYxyxYxy XYXYYYYYY XYYYYYYXy
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXXYYXyxYYYxyyyxYxyyyxY XYYYXyyyy XYYYYXyyy
+  OK p=37 |image|=50616 tr u=20 tr t=17 order u=36 order t=	36  XXXYYXyxxyyyxY XXXXyxxxy XYYYXyyyy
+  OK p=5 |image|=120 tr u=3 tr t=2 order u=10 order t=	5  XXXYYYxxxyXXXyyxxxy XXXXYxxxY XXXXyxxxy
+  OK p=5 |image|=120 tr u=3 tr t=2 order u=10 order t=	5  XXXYYxxxYXyyyxY XXXXYxxxY XXXXyxxxy
+  OK p=5 |image|=120 tr u=3 tr t=2 order u=10 order t=	5  XXXYYxxxyXXXyxYXyxxxy XXXXYxxxY XXXXyxxxy
+  OK p=5 |image|=120 tr u=3 tr t=2 order u=10 order t=	5  XXXYYxyXXXyxxxYXyxxxy XXXXYxxxY XXXXyxxxy
+  OK p=7 |image|=48 tr u=0 tr t=4 order u=4 order t=	8  XXXYxYYxxYxyxxyxxy XXXXXXXXXyXXy XXXXXXXXyXy
+  OK p=7 |image|=48 tr u=3 tr t=0 order u=8 order t=	4  XXXYxxYXYxyxYxyxY XXXyxxy XyXyXyXyXyyy
+  OK p=5 |image|=120 tr u=3 tr t=2 order u=10 order t=	5  XXXYxxxYXyyxYXXXYxxxy XXXXYxxxY XXXXyxxxy
+  OK p=23 |image|=12144 tr u=18 tr t=2 order u=8 order t=	23  XXYXXYXyXXyxxyXyxY XXXXXXXXXyXXy XXXXXXXXyXy
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXYXYXYXyXyxyxYYxxYYxyy XXYYYYY XYYYYYXyy
+  OK p=41 |image|=68880 tr u=31 tr t=9 order u=21 order t=	40  XXYXYXYXyxYYxxYYxyxyXyy XXYYYYY XYYYYYXyy
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXYXYXYxyxYYxxYYxyXyXyy XXYYYYY XYYYYYXyy
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXYXYXYxyxyxxyyxxyXYxYY XXXXXyxxy XXXXXyy
+  OK p=17 |image|=4896 tr u=12 tr t=13 order u=16 order t=	9  XXYXYXyxxyyXyxyxyxYXXYY XXXXXyxxy XXXXXyy
+  OK p=5 |image|=120 tr u=1 tr t=4 order u=6 order t=	3  XXYXYXyxxyyxxyXYxYxyxYY XXXXXyxxy XXXXXyy
+  OK p=17 |image|=4896 tr u=13 tr t=8 order u=9 order t=	16  XXYXYXyxxyyxxyXYxyxYxYY XXXXXyxxy XXXXXyy
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXYXYXyxxyyxxyxyxYXYxYY XXXXXyxxy XXXXXyy
+  OK p=5 |image|=120 tr u=3 tr t=2 order u=10 order t=	5  XXYXYxYYxyXyxyXyyXYY XXXXXXYXY XXXXXXYxY
+  OK p=5 |image|=120 tr u=1 tr t=4 order u=6 order t=	3  XXYXYxYxYXyxxyyxxyXyxYY XXXXXyxxy XXXXXyy
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXYXYxYxyXyxxyyxxyXYxYY XXXXXyxxy XXXXXyy
+  OK p=7 |image|=336 tr u=4 tr t=3 order u=8 order t=	8  XXYXYxyxYXyxxyyxxyXYxYY XXXXXyxxy XXXXXyy
+  OK p=23 |image|=12144 tr u=22 tr t=3 order u=3 order t=	24  XXYXyXyXYXYxyxYYxxYYxyy XXYYYYY XYYYYYXyy
+  OK p=5 |image|=120 tr u=4 tr t=2 order u=3 order t=	5  XXYXyxYYxxYYxyXYXYxyXyy XXYYYYY XYYYYYXyy
+  OK p=17 |image|=4896 tr u=3 tr t=13 order u=18 order t=	9  XXYXyxYYxxYYxyXyXYxYXyy XXYYYYY XYYYYYXyy
+  OK p=5 |image|=120 tr u=2 tr t=3 order u=5 order t=	10  XXYYXXYxyXyXyxyxyxY XXXXXyxxy XXXXXyy
+  OK p=37 |image|=50616 tr u=20 tr t=17 order u=36 order t=	36  XXYxYXyxyXyXyxY XXXXXyxxy XYxYxYXyXyXyXy
