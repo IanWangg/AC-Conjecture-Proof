@@ -4,7 +4,7 @@
 
 The ordinary AC triviality of AK(3) and both the ordinary and stable Andrews–Curtis conjectures remain unresolved in this repository. No novelty or priority claim is made for the partial results.
 
-The latest completed round is [Round 25](research/round-25.md). From Round 24 on, all five tracks aim at a **disproof** of the ordinary or stable conjecture ([Round 24 plan](research/round-24-plan.md)). No disproof has been found. The round reports record the finite bounds, replayable paths and open cases at each checkpoint.
+The latest completed round is [Round 26](research/round-26.md). From Round 24 on, all five tracks aim at a **disproof** of the ordinary or stable conjecture ([Round 24 plan](research/round-24-plan.md)). No disproof has been found. The round reports record the finite bounds, replayable paths and open cases at each checkpoint.
 
 The five research tracks seek an ordinary AC trivialization of AK(3), a proof of Stable AC, a proof of ordinary AC, a counterexample to ordinary AC, and a counterexample to Stable AC. The marked AK(3) presentation is
 
@@ -39,8 +39,14 @@ The initial investigation began on 2026-11-02 and involved twenty-six research a
 | [23](research/round-23.md) | 2026-12-02 | Nine ordinary conjugations, six products at all nine energy-17 minima, the empty conjugated-overlap Wirtinger branch, and a 94-million-pair search (no stable-disproof report) |
 | [24](research/round-24.md) | 2026-12-13 | First disproof round: AK(3) stable triviality not publicly established (MMS02 Thm 1.4 false as printed), Lean-verified quotient no-go theorems, AK(3) unobstructed in virtually free, triangle and ⟨x,y\|[x,y]ⁿ⟩ (n≤7) quotients, Ŝ(C4) = GL₂(ℤ) ⇔ (x⁵y², xyxyxyxYXY) ~AC C4 |
 | [25](research/round-25.md) | 2026-12-13 | Second disproof round: King's ideal TV invariants and all two-label state sums (over every ring) do not separate the AK(3) fake surface from B³; C4 stabiliser image D₆ through closed canonical length 32; AK(3) unobstructed in ⟨b⁶⟩, ⟨c⁴⟩; crossed modules over free groups are fibre products (no non-abelian torsion) |
+| [26](research/round-26.md) | 2026-12-13 | Third disproof round: AK(3) AC-trivial in every ⟨x,y\|[x,y]ⁿ⟩ and every quotient with [x,y] of finite order (Lean, all n); Ŝ(U₁₇) infinite (Lean); King's full F={0,1,2} quotient over Q gives Y7 ≡ B³, no nilpotents found; characteristic-0 state sums depend only on (π₁, χ); finite group schemes blind; U₁₈ᵇ AC-trivial |
 
 ## Current strongest checked results
+
+- **Round 26 (disproof round).** No disproof. [Synthesis](research/round-26.md).
+  - **Theorem U** (Lean, all n): if φ: F₂ ↠ Q sends [x,y] to an element of finite order, φ does not obstruct AK(3). So AK(3) is AC-trivial in every ⟨x,y \| [x,y]ⁿ⟩, and any obstructing quotient must give [x,y] infinite order modulo a BS(3,4)-type relator ([qn](research/round-26-qn.md)).
+  - Ŝ(U₁₇) is infinite (Lean), so U₁₇ is not a candidate. C4 to cap 33 and U₁₈ᵃ to cap 36 stay inside their order-12 groups. The only escape mechanism ever observed is a twisted torus junction ([families](research/round-26-families.md)).
+  - King's full quotient for F = {0,1,2} gives Y7 ≡ B³ over Q, with no nilpotents wherever decomposable ([nilpotent](research/round-26-nilpotent.md)). Every characteristic-0 state-sum component found depends only on (π₁, χ) ([no-go](research/round-26-nogo.md)). Finite group schemes are blind, and the 4D thickening route is a reformulation, not a disproof route ([routes](research/round-26-routes.md)).
 
 - **Round 25 (disproof round).** No disproof. [Synthesis](research/round-25.md).
   - King's ideal Turaev–Viro invariants give the Fagan–McCammond AK(3) fake surface the same value as the 3-ball class: exactly for \|F\| ≤ 2 and F = {−1,0,1}. Every two-label local state sum does the same over every commutative ring. Every quotient computed is reduced, so only nilpotent structure could still separate ([kingtv](research/round-25-kingtv.md), [statesum](research/round-25-statesum.md)).
