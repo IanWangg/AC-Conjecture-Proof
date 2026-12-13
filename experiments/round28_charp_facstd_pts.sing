@@ -1,0 +1,45 @@
+// Round 28 `charp` (report §3.5): decomposition of the (++-) p = 5 chart D(W65) and one point per
+// component (one-dimensional components sliced by a weight value), printed as @@PRIME lines for
+//   python3 -B experiments/round28_charp_identify.py <triv3_ppm_wxxx_p5.sing> <this output> ++-
+// Input: the basis written by  round28_charp_split.py triv3_ppm_wxxx_p5.sing wc1:W65 ... (file *_wc1_W65.gb);
+// adjust the path in read(...) below. minAssGTZ fails here (Hilbert-series overflow), so facstd is used.
+// Run: nice -n 10 bash -c "ulimit -v 2900000; Singular -q --no-warn experiments/round28_charp_facstd_pts.sing"
+LIB "primdec.lib";
+ring r2 = 5, (W0,W1,W2,W3,W4,W5,W6,W7,W8,W9,W10,W11,W12,W13,W14,W15,W16,W17,W18,W19,W20,W21,W22,W23,W24,W25,W26,W27,W28,W29,W30,W31,W32,W33,W34,W35,W36,W37,W38,W39,W40,W41,W42,W43,W44,W45,W46,W47,W48,W49,W50,W51,W52,W53,W54,W55,W56,W57,W58,W59,W60,W61,W62,W63,W64,W65,w0,w1,w2,yy), dp;
+option(redSB);
+string s = read("/tmp/claude-0/s/481689775154/scratchpad/charp/batch/out/triv3_ppm_wxxx_p5_wc1_W65.gb");
+execute("ideal G = " + s + ";");
+G = std(G);
+list L = facstd(G);
+print("@@NFAC " + string(size(L)));
+int j; int k; int id = 0;
+ideal P; ideal S;
+list sl;
+for (j = 1; j <= size(L); j++) {
+  P = std(L[j]);
+  sl = list();
+  if (dim(P) == 0) { sl = list(ideal(0)); }
+  else {
+    if (reduce(w0 - 1, P) == 0) { sl = list(ideal(w1 - 2), ideal(w1 - 3)); }
+    else {
+      if (reduce(w1 - 1, P) == 0) { sl = list(ideal(w0 - 2), ideal(w0 - 3)); }
+      else { sl = list(ideal(w1 - 2, W43 - W58), ideal(w1 - 2, W43 + W58), ideal(w1 - 3, W43 - W58), ideal(w1 - 3, W43 + W58)); }
+    }
+  }
+  for (k = 1; k <= size(sl); k++) {
+    S = std(P + sl[k]);
+    if (dim(S) == 0) {
+      list mp = minAssChar(S);
+      int i;
+      for (i = 1; i <= size(mp); i++) {
+        ideal Q = std(mp[i]);
+        id = id + 1;
+        print("@@SLICE comp " + string(j) + " dim " + string(dim(P)) + " slice " + string(sl[k]) + " -> prime " + string(id));
+        print("@@PRIME " + string(id) + " vdim " + string(vdim(Q)) + " : " + string(Q));
+        kill Q;
+      }
+      kill mp; kill i;
+    } else { print("@@SLICE comp " + string(j) + " slice " + string(sl[k]) + " dim " + string(dim(S)) + " (skipped)"); }
+  }
+}
+quit;
