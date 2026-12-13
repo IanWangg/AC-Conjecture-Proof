@@ -1,0 +1,48 @@
+# Round 29 levels: certificate builds for the 21 new length-24 orbits (m = 2 flip witnesses)
+# replay = quotient_replay / quotients_verify / quotients_replay3 on _m2.json (1 = OK); acverify = coordinator_acverify on flipA / flipB (1 = ok)
+## pass 1 (experiments/round29_levels_flipcert.py; first run had a path-B start bug, fixed and rerun in pass 2)
+NOHIT XXXYYxxxyXYXXyyxxxYYXyxy
+L24_7 XXXYYxxyXXyxxxYXYXXyxxxy W=XXXYYxxyXXyxxxYXYXXyxxxy c=x v=XXYxyxy replay=111 acverify=11 sig invx+invx A moves 46 B moves 34 -> certs/round29_levels_L24_7_m2.json
+L24_9 XXXYYxxyXyxxYXYXXyyxYxxy W=YXXyXYYxxyxyXXYxYXXyyxxx c=x v=XXyxYxY replay=000 acverify=10 AssertionError: path B does not start at (W^-1 c, v)
+L24_11 XXXYYxxyyxyXYYYXXyyxxyxY W=YxxyyxyXYYYXXyyxxyxYXXXY c=x v=XXyxyxY replay=111 acverify=11 sig invx+invy A moves 62 B moves 46 -> certs/round29_levels_L24_11_m2.json
+NOHIT XXXYYxyyxxYXXXyxYYXyxxxy
+L24_15 XXXYYxyyxxYXYXXyyxYYxyxy W=XXXYYxyyxxYXYXXyyxYYxyxy c=y v=XXYYxy replay=000 acverify=10 AssertionError: path B does not start at (W^-1 c, v)
+L24_16 XXXYYxyyxxYXyXYYXyyxxYxy W=YXyXXYYxyyxYxyXXYYXyyxxx c=x v=XXYxYxy replay=000 acverify=00 subprocess.CalledProcessError: Command '['/usr/local/bin/python3', '-B', '/home/user/ac-conjecture-proof/experiments/round28_towers_flipcert.py', 'AK3_24/queue.bin', '24', 'XXXYYxyyxxYXyXYYXyyxxYxy', 'YXyXXYYxyyxYxyXXYYXyyxxx', 'x', 'XXYxYxy', '12', 'certs/r29_L24_16']' returned non-zero exit status 1.
+L24_17 XXXYYxyyxxyXXYYYXyyxyxxY W=xyxxYXXXYYxyyxxyXXYYYXyy c=x v=XXYxyxy replay=111 acverify=11 sig invx+invx A moves 69 B moves 51 -> certs/round29_levels_L24_17_m2.json
+L24_18 XXXYYxyyxxyXYXYYXyyxxyxY W=xyyxxyXYXYYXyyxxyxYXXXYY c=x v=XXyxyxY replay=000 acverify=00 subprocess.CalledProcessError: Command '['/usr/local/bin/python3', '-B', '/home/user/ac-conjecture-proof/experiments/round28_towers_flipcert.py', 'AK3_24/queue.bin', '24', 'XXXYYxyyxxyXYXYYXyyxxyxY', 'xyyxxyXYXYYXyyxxyxYXXXYY', 'x', 'XXyxyxY', '12', 'certs/r29_L24_18']' returned non-zero exit status 1.
+L24_21 XXXYxYxyyxYXXXyxxYYXyxxy W=XYYXyXyxxxYXXYxyyXXYxxxy c=x v=XXYxYxy replay=111 acverify=11 sig invx A moves 48 B moves 28 -> certs/round29_levels_L24_21_m2.json
+L24_22 XXXYxYxyyxyXYYYXyXyxxyxY W=XYXXYxYxyyyxYXYYXyXyxxxy c=x v=XXYxYxy replay=111 acverify=11 sig invx+invy A moves 34 B moves 40 -> certs/round29_levels_L24_22_m2.json
+## pass 2 (round29_levels_flipcert.py, up to 10 witnesses per orbit)
+NOCERT L24_6 XXXYYxxxyXYXXyyxxxYYXyxy (tries=0)
+L24_7 XXXYYxxyXXyxxxYXYXXyxxxy W=XXXYYxxyXXyxxxYXYXXyxxxy c=x v=XXYxyxy replay=111 acverify=11 sig invx+invx A moves 46 B moves 34 -> certs/round29_levels_L24_7_m2.json
+L24_9 XXXYYxxyXyxxYXYXXyyxYxxy W=YXXyXYYxxyxyXXYxYXXyyxxx c=x v=XXyxYxY replay=111 acverify=11 try=1 sig invx+invx A moves 48 B moves 46 -> certs/round29_levels_L24_9_m2.json
+L24_11 XXXYYxxyyxyXYYYXXyyxxyxY W=YxxyyxyXYYYXXyyxxyxYXXXY c=x v=XXyxyxY replay=111 acverify=11 sig invx+invy A moves 62 B moves 46 -> certs/round29_levels_L24_11_m2.json
+NOCERT L24_14 XXXYYxyyxxYXXXyxYYXyxxxy (tries=0)
+L24_15 XXXYYxyyxxYXYXXyyxYYxyxy W=XXXYYxyyxxYXYXXyyxYYxyxy c=y v=XXYYxy replay=111 acverify=11 try=1 sig invx A moves 67 B moves 23 -> certs/round29_levels_L24_15_m2.json
+NOCERT L24_16 XXXYYxyyxxYXyXYYXyyxxYxy (tries=11)
+L24_17 XXXYYxyyxxyXXYYYXyyxyxxY W=xyxxYXXXYYxyyxxyXXYYYXyy c=x v=XXYxyxy replay=111 acverify=11 sig invx+invx A moves 69 B moves 51 -> certs/round29_levels_L24_17_m2.json
+NOCERT L24_18 XXXYYxyyxxyXYXYYXyyxxyxY (tries=11)
+L24_21 XXXYxYxyyxYXXXyxxYYXyxxy W=XYYXyXyxxxYXXYxyyXXYxxxy c=x v=XXYxYxy replay=111 acverify=11 sig invx A moves 48 B moves 28 -> certs/round29_levels_L24_21_m2.json
+L24_22 XXXYxYxyyxyXYYYXyXyxxyxY W=XYXXYxYxyyyxYXYYXyXyxxxy c=x v=XXYxYxy replay=111 acverify=11 sig invx+invy A moves 34 B moves 40 -> certs/round29_levels_L24_22_m2.json
+NOCERT L24_26 XXXYxxyxyXXYYXyxxYXyyxxY (tries=11)
+NOCERT L24_28 XXXYxyxxYXyyXYYXyxyxYYxy (tries=4)
+L24_32 XXYXYxyyxxYYXyXYXyxxYxyy W=XYxyyxxYYXyXYXyxxYxyyXXY c=x v=XXYxyxy replay=111 acverify=11 try=1 sig invy A moves 59 B moves 42 -> certs/round29_levels_L24_32_m2.json
+L24_43 XXYYxxyXYXyxyxYYXyXyxYxy W=yyxxYXyXYxYxyyXYXYxyxYXX c=xY v=XXYxYxy replay=111 acverify=11 try=7 sig invx+invy A moves 40 B moves 45 -> certs/round29_levels_L24_43_m2.json
+L24_44 XXYYxxyXyxYXYXyyxYxYXyxy W=YxYXyxyXXYYxxyXyxYXYXyyx c=x v=XXYxyxy replay=111 acverify=11 try=1 sig invx+invx A moves 54 B moves 31 -> certs/round29_levels_L24_44_m2.json
+NOCERT L24_45 XXYYxyXyxYYXyyxxYXyXYxxy (tries=11)
+L24_48 XXYxYXyyxYXYxxyXyxYYXyxy W=XYxYXXyxyXYYxyXyxxYXYxyy c=x v=XXYxYxy replay=111 acverify=11 try=1 sig invx A moves 47 B moves 38 -> certs/round29_levels_L24_48_m2.json
+L24_49 XXYxYXyyxYXyxxYXyXYYxyxy W=YXyxxYXyXYYxyxyXXYxYXyyx c=x v=XXYxYxy replay=111 acverify=11 try=1 sig invx A moves 58 B moves 38 -> certs/round29_levels_L24_49_m2.json
+NOCERT L24_51 XXYxyXyxYYXyxxYXyyXYxYxy (tries=11)
+NOCERT L24_53 XXYxyXyxYxyXYYXyxyXYxyxY (tries=0)
+CERTDONE
+## pass 3 (experiments/round29_levels_flipcert2.py for the remaining orbits)
+NOHIT L24_6 XXXYYxxxyXYXXyyxxxYYXyxy
+NOHIT L24_14 XXXYYxyyxxYXXXyxYYXyxxxy
+L24_16 XXXYYxyyxxYXyXYYXyyxxYxy W=YXyXXYYxyyxYxyXXYYXyyxxx c=x v=XXYxYxy replay=111 acverify=11 try=1 builder=flipcert2 sig invx A moves 70 B moves 40 -> certs2/round29_levels_L24_16_m2.json
+L24_18 XXXYYxyyxxyXYXYYXyyxxyxY W=xyyxxyXYXYYXyyxxyxYXXXYY c=x v=XXyxyxY replay=111 acverify=11 try=1 builder=flipcert2 sig invx+invy A moves 70 B moves 35 -> certs2/round29_levels_L24_18_m2.json
+L24_26 XXXYxxyxyXXYYXyxxYXyyxxY W=YXXXYxxyxyXXYYXyxxYXyyxx c=x v=XXYxYxy replay=111 acverify=11 try=1 builder=flipcert2 sig invx A moves 58 B moves 31 -> certs2/round29_levels_L24_26_m2.json
+L24_28 XXXYxyxxYXyyXYYXyxyxYYxy W=XyyXYYXyxyxYYxyXXXYxyxxY c=y v=XXYYxy replay=111 acverify=11 try=1 builder=flipcert2 sig swap+invy A moves 74 B moves 24 -> certs2/round29_levels_L24_28_m2.json
+L24_45 XXYYxyXyxYYXyyxxYXyXYxxy W=XyxYYXyyxxYXyXYxxyXXYYxy c=x v=XXYxYxy replay=111 acverify=11 try=1 builder=flipcert2 sig invx+invy A moves 40 B moves 43 -> certs2/round29_levels_L24_45_m2.json
+L24_51 XXYxyXyxYYXyxxYXyyXYxYxy W=XyXyxYYxyXXYxyyXYxYXyxxY c=x v=XXYxYxy replay=111 acverify=11 try=1 builder=flipcert2 sig invx+invy A moves 76 B moves 23 -> certs2/round29_levels_L24_51_m2.json
+NOHIT L24_53 XXYxyXyxYxyXYYXyxyXYxyxY
+CERT3DONE

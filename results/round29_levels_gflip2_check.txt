@@ -1,0 +1,16 @@
+# m = 2 sanity runs of experiments/round29_levels_gflip.cpp (k = n): hit counts equal those of experiments/round28_towers_flipsearch.py
+## ./gflip XXXYYxyyxxYXXYXyyxYxxy 2 22 22 2 12 12 ak3_24_pairs.txt vlist7.txt   (L22_5; Round 28: 42 hits)
+HIT m=2 W=XXXYYxyyxxYXXYXyyxYxxy k=22 c=y v=XXYYxy  A=XXXYYxyyxxYXXYXyyxYxxy A'=YXXyXYYxyxxyXXYYXyyxxx  (Ac,v)->(XXYxxyyXY,v) in AK(3) comp; (A'c,v)->(XYXYY,v) trivial by criterion
+HIT m=2 W=yXXXYYxyyxxYXXYXyyxYxx k=22 c=y v=XXYYxy  A=yXXXYYxyyxxYXXYXyyxYxx A'=XXyXYYxyxxyXXYYXyyxxxY  (Ac,v)->(XXYxxyyXY,v) in AK(3) comp; (A'c,v)->(XYXYY,v) trivial by criterion
+HIT m=2 W=XXyXYYxyxxyXXYYXyyxxxY k=22 c=Y v=XXYYxy  A=XXyXYYxyxxyXXYYXyyxxxY A'=yXXXYYxyyxxYXXYXyyxYxx  (Ac,v)->(XXYxxyyXY,v) in AK(3) comp; (A'c,v)->(XYXYY,v) trivial by criterion
+DONE R=XXXYYxyyxxYXXYXyyxYxxy m=2 k=[22,22] LC=2 EB=12 EA=12 tests=20768 passB=260 hits=42
+## ./gflip XXXYYxyyxxYXyXYYXyyxxYxy 2 24 24 2 12 12 ak3_24_pairs.txt vlist7.txt   (flipsearch.py hits: 24)
+HIT m=2 W=XXXYYxyyxxYXyXYYXyyxxYxy k=24 c=y v=XXyyxY  A=XXXYYxyyxxYXyXYYXyyxxYxy A'=YXyXXYYxyyxYxyXXYYXyyxxx  (Ac,v)->(XXYxxYxyy,v) in AK(3) comp; (A'c,v)->(XyXyy,v) trivial by criterion
+HIT m=2 W=yXXXYYxyyxxYXyXYYXyyxxYx k=24 c=y v=XXyyxY  A=yXXXYYxyyxxYXyXYYXyyxxYx A'=XyXXYYxyyxYxyXXYYXyyxxxY  (Ac,v)->(XXYxxYxyy,v) in AK(3) comp; (A'c,v)->(XyXyy,v) trivial by criterion
+HIT m=2 W=XyXXYYxyyxYxyXXYYXyyxxxY k=24 c=Y v=XXyyxY  A=XyXXYYxyyxYxyXXYYXyyxxxY A'=yXXXYYxyyxxYXyXYYXyyxxYx  (Ac,v)->(XXYxxYxyy,v) in AK(3) comp; (A'c,v)->(XyXyy,v) trivial by criterion
+DONE R=XXXYYxyyxxYXyXYYXyyxxYxy m=2 k=[24,24] LC=2 EB=12 EA=12 tests=22656 passB=352 hits=24
+## ./gflip XXXYYxyyxxyXYXYYXyyxxyxY 2 24 24 2 12 12 ak3_24_pairs.txt vlist7.txt   (flipsearch.py hits: 22)
+HIT m=2 W=xyyxxyXYXYYXyyxxyxYXXXYY k=24 c=x v=XXyxyxY  A=xyyxxyXYXYYXyyxxyxYXXXYY A'=yyxxxyXYXXYYxyyxyxYXXYYX  (Ac,v)->(XXYYYxy,v) in AK(3) comp; (A'c,v)->(XYYY,v) trivial by criterion
+HIT m=2 W=yyxxyXYXYYXyyxxyxYXXXYYx k=24 c=x v=XXyxyxY  A=yyxxyXYXYYXyyxxyxYXXXYYx A'=XyyxxxyXYXXYYxyyxyxYXXYY  (Ac,v)->(XXYYYxy,v) in AK(3) comp; (A'c,v)->(XYYY,v) trivial by criterion
+HIT m=2 W=XyyxxxyXYXXYYxyyxyxYXXYY k=24 c=X v=XXyxyxY  A=XyyxxxyXYXXYYxyyxyxYXXYY A'=yyxxyXYXYYXyyxxyxYXXXYYx  (Ac,v)->(XXYYYxy,v) in AK(3) comp; (A'c,v)->(XYYY,v) trivial by criterion
+DONE R=XXXYYxyyxxyXYXYYXyyxxyxY m=2 k=[24,24] LC=2 EB=12 EA=12 tests=22656 passB=320 hits=22
