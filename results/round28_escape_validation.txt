@@ -1,0 +1,77 @@
+# Round 28 escape: validation of experiments/round28_escape_mslopes.cpp
+## (1) V20a, m=2, H=2000 (new engine)
+  [m=2] SLOPE u=(3,1) eps=+1 N=3 hyperbolic Rstd=[[-10,33],[-3,10]] Rsrc=[[1,0],[-3,-1]] [in ref] solutions: s=6(n=-9) s=-3(n=9)
+    WORD s=6 n=-9 |w|=32 key ok type (9,2) VERIFIED w=YXXXYXXXYxyxxxyxxxyxxxyxxxyxxxyx
+    WORD s=-3 n=9 |w|=32 key ok type (9,2) VERIFIED w=xyxxxyxxxyxxxyxxxyxxxyxYXXXYXXXY
+  [m=2] SLOPE u=(4,1) eps=+1 N=-3 hyperbolic Rstd=[[11,-40],[3,-11]] Rsrc=[[2,1],[-3,-2]] [in ref] solutions: s=3(n=-9) s=-6(n=9)
+    WORD s=3 n=-9 |w|=39 key ok type (9,2) VERIFIED w=YXXXXYXXXXYXXXXYXXXXYXXXXYxyxxxxyxxxxyx
+    WORD s=-6 n=9 |w|=39 key ok type (9,2) VERIFIED w=xyxxxxyxxxxyxYXXXXYXXXXYXXXXYXXXXYXXXXY
+  summary v20a_f0_T2_7 m=2 H=2000: slopes 3965, admissible 4535 (elliptic 0, hyperbolic 4535), undecided 0, max window 8, partner slopes 2, outside ref 0, primitive 0, new families 0, time 1.2s
+  [m=2] SLOPE u=(3,1) eps=+1 N=1 hyperbolic Rstd=[[-4,15],[-1,4]] Rsrc=[[1,1],[0,-1]] [in ref] solutions: s=4(n=-7) s=-3(n=7)
+    WORD s=4 n=-7 |w|=24 key ok type (7,2) VERIFIED w=YXXXYXXXYxyxxxyxxxyxxxyx
+    WORD s=-3 n=7 |w|=24 key ok type (7,2) VERIFIED w=xyxxxyxxxyxxxyxYXXXYXXXY
+  [m=2] SLOPE u=(6,1) eps=+1 N=-1 hyperbolic Rstd=[[5,-24],[1,-5]] Rsrc=[[2,1],[-3,-2]] [in ref] solutions: s=3(n=-7) s=-4(n=7)
+    WORD s=3 n=-7 |w|=39 key ok type (7,2) VERIFIED w=YXXXXXXYXXXXXXYXXXXXXYxyxxxxxxyxxxxxxyx
+    WORD s=-4 n=7 |w|=39 key ok type (7,2) VERIFIED w=xyxxxxxxyxxxxxxyxYXXXXXXYXXXXXXYXXXXXXY
+  summary v20a_f1_T2_9 m=2 H=2000: slopes 2968, admissible 3410 (elliptic 0, hyperbolic 3410), undecided 0, max window 8, partner slopes 2, outside ref 0, primitive 0, new families 0, time 0.7s
+TOTAL families-explored 2 partner-slopes 4 outside-ref 0 primitive 0 new-families 0 verified 8 verify-failures 0
+ESCAPES 0
+## (1') V20a, Round 27 engine r27slopes --H 2000
+  SLOPE u=(3,1) eps=+1 t=3 TWISTED hyperbolic Rstd=[[-10,33],[-3,10]] Rsrc=[[1,0],[-3,-1]] [in ref]  solutions: a=6(n=9) a=-3(n=-9)
+    WORD a=6 n=9 |w|=32 key ok type (9,2) VERIFIED  w=xyxxxyxxxyxxxyxxxyxxxyxYXXXYXXXY
+  SLOPE u=(4,1) eps=+1 t=-3 TWISTED hyperbolic Rstd=[[11,-40],[3,-11]] Rsrc=[[2,1],[-3,-2]] [in ref]  solutions: a=3(n=9) a=-6(n=-9)
+    WORD a=3 n=9 |w|=39 key ok type (9,2) VERIFIED  w=xyxxxxyxxxxyxYXXXXYXXXXYXXXXYXXXXYXXXXY
+  summary v20a_f0_T2_7: slopes 4866352, chi-integral 4535 (elliptic 0, hyperbolic 4535), undecided 0, max window 5, partner slopes 2, outside ref 0, primitive 0, time 34.5s
+  SLOPE u=(3,1) eps=+1 t=1 TWISTED hyperbolic Rstd=[[-4,15],[-1,4]] Rsrc=[[1,1],[0,-1]] [in ref]  solutions: a=4(n=7) a=-3(n=-7)
+    WORD a=4 n=7 |w|=24 key ok type (7,2) VERIFIED  w=xyxxxyxxxyxxxyxYXXXYXXXY
+  SLOPE u=(6,1) eps=+1 t=-1 TWISTED hyperbolic Rstd=[[5,-24],[1,-5]] Rsrc=[[2,1],[-3,-2]] [in ref]  solutions: a=3(n=7) a=-4(n=-7)
+    WORD a=3 n=7 |w|=39 key ok type (7,2) VERIFIED  w=xyxxxxxxyxxxxxxyxYXXXXXXYXXXXXXYXXXXXXY
+  summary v20a_f1_T2_9: slopes 4866352, chi-integral 3410 (elliptic 0, hyperbolic 3410), undecided 0, max window 5, partner slopes 2, outside ref 0, primitive 0, time 27.7s
+TOTAL families 2 partner-slopes 4 outside-ref 0 primitive 0 verified-words 4 verify-failures 0
+## (2) U17, m=2, H=2000
+  [m=2] SLOPE u=(4,3) eps=+1 N=-1 hyperbolic Rstd=[[-5,8],[-3,5]] Rsrc=[[1,-3],[0,-1]] [in ref] solutions: s=3(n=-7) s=-4(n=7)
+  [m=2] SLOPE u=(5,3) eps=+1 N=-1 hyperbolic Rstd=[[4,-5],[3,-4]] Rsrc=[[1,0],[1,-1]] [in ref] solutions: s=3(n=-7) s=-4(n=7)
+  [m=2] SLOPE u=(5,7) eps=-1 N=-1 hyperbolic Rstd=[[-6,5],[-7,6]] Rsrc=[[19,-40],[9,-19]] [OUTSIDE REF: ESCAPE] solutions: s=3(n=-7) s=-4(n=7)
+  [m=2] SLOPE u=(16,7) eps=-1 N=-1 hyperbolic Rstd=[[15,-32],[7,-15]] Rsrc=[[1,-13],[0,-1]] [OUTSIDE REF: ESCAPE] solutions: s=3(n=-7) s=-4(n=7)
+  summary u17_f0_T23 m=2 H=2000: slopes 10662, admissible 11995 (elliptic 4, hyperbolic 11991), undecided 0, max window 12, partner slopes 4, outside ref 2, primitive 0, new families 0, time 6.9s
+  [m=2] SLOPE u=(10,3) eps=+1 N=-1 hyperbolic Rstd=[[-11,40],[-3,11]] Rsrc=[[2,-3],[1,-2]] [in ref] solutions: s=1(n=-3) s=-2(n=3)
+  [m=2] SLOPE u=(11,3) eps=+1 N=-1 hyperbolic Rstd=[[10,-33],[3,-10]] Rsrc=[[1,-3],[0,-1]] [in ref] solutions: s=1(n=-3) s=-2(n=3)
+  summary u17_f1_T27 m=2 H=2000: slopes 3965, admissible 4535 (elliptic 0, hyperbolic 4535), undecided 0, max window 8, partner slopes 2, outside ref 0, primitive 0, new families 0, time 1.2s
+ESCAPES 2
+  reflection u17_f0_T23 u=(5,7) [[19,-40],[9,-19]]
+  reflection u17_f0_T23 u=(16,7) [[1,-13],[0,-1]]
+## (3) C4 T(2,5) families, m=5,3,4, H=300 (T(5,P) families of the skeleton)
+  [m=5] SLOPE u=(1,-2) eps=-1 N=-3 elliptic(period 5) solutions: s=3(n=-18)
+    new-family candidate c4_f0_T2_5>m5(1,-2)s-2 T(5,7) |rep|=29 frame [[3,-4],[-2,3]] (depth limit, not explored)
+    new-family candidate c4_f0_T2_5>m5(1,-2)s3 T(5,18) |rep|=55 frame [[-3,11],[2,-7]] (depth limit, not explored)
+  [m=5] SLOPE u=(1,0) eps=-1 N=12 elliptic(period 5) solutions: s=4(n=-8)
+    new-family candidate c4_f0_T2_5>m5(1,0)s4 T(5,8) |rep|=7 frame [[-1,3],[0,1]] (depth limit, not explored)
+    new-family candidate c4_f0_T2_5>m5(1,0)s-1 T(5,17) |rep|=9 frame [[1,-2],[0,1]] (depth limit, not explored)
+  [m=5] SLOPE u=(1,0) eps=+1 N=13 elliptic(period 5) solutions: s=1(n=8)
+    new-family candidate c4_f0_T2_5>m5(1,0)s1 T(5,8) |rep|=7 frame [[1,0],[0,1]] (depth limit, not explored)
+    new-family candidate c4_f0_T2_5>m5(1,0)s6 T(5,17) |rep|=9 frame [[-1,5],[0,1]] (depth limit, not explored)
+  [m=5] SLOPE u=(1,2) eps=+1 N=-2 elliptic(period 5) solutions: s=0(n=-2)
+    new-family candidate c4_f0_T2_5>m5(1,2)s-5 T(5,23) |rep|=45 frame [[-1,5],[2,-9]] (depth limit, not explored)
+    new-family candidate c4_f0_T2_5>m5(1,2)s5 T(5,27) |rep|=51 frame [[1,-5],[-2,11]] (depth limit, not explored)
+  [m=5] SLOPE u=(4,3) eps=+1 N=-3 hyperbolic solutions: s=-1(n=2)
+  [m=5] SLOPE u=(9,2) eps=+1 N=-3 elliptic(period 5) solutions: s=4(n=-23)
+    new-family candidate c4_f0_T2_5>m5(9,2)s4 T(5,23) |rep|=45 frame [[-7,32],[-2,9]] (depth limit, not explored)
+    new-family candidate c4_f0_T2_5>m5(9,2)s-6 T(5,27) |rep|=51 frame [[7,-38],[2,-11]] (depth limit, not explored)
+  [m=5] SLOPE u=(11,2) eps=-1 N=-3 elliptic(period 5) solutions: s=3(n=-18)
+    new-family candidate c4_f0_T2_5>m5(11,2)s-2 T(5,7) |rep|=29 frame [[9,-13],[2,-3]] (depth limit, not explored)
+    new-family candidate c4_f0_T2_5>m5(11,2)s3 T(5,18) |rep|=55 frame [[-9,32],[-2,7]] (depth limit, not explored)
+  [m=5] SLOPE u=(11,3) eps=+1 N=-2 hyperbolic solutions: s=0(n=-2)
+  summary c4_f0_T2_5 m=5 H=300: slopes 999, admissible 1178 (elliptic 6, hyperbolic 1172), undecided 0, max window 6, partner slopes 8, outside ref 0, primitive 0, new families 0, time 0.2s
+  summary c4_f0_T2_5 m=3 H=300: slopes 824, admissible 1004 (elliptic 6, hyperbolic 998), undecided 0, max window 7, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.1s
+  summary c4_f0_T2_5 m=4 H=300: slopes 651, admissible 769 (elliptic 0, hyperbolic 769), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.1s
+  [m=5] SLOPE u=(1,1) eps=+1 N=3 hyperbolic solutions: s=1(n=-2)
+  [m=5] SLOPE u=(4,1) eps=+1 N=-3 hyperbolic solutions: s=-1(n=2)
+  [m=5] SLOPE u=(9,4) eps=+1 N=-3 hyperbolic solutions: s=-1(n=2)
+  [m=5] SLOPE u=(11,4) eps=+1 N=-2 hyperbolic solutions: s=0(n=-2)
+  summary c4_f1_T2_5 m=5 H=300: slopes 999, admissible 1178 (elliptic 6, hyperbolic 1172), undecided 0, max window 6, partner slopes 4, outside ref 0, primitive 0, new families 0, time 0.2s
+  summary c4_f1_T2_5 m=3 H=300: slopes 824, admissible 1004 (elliptic 6, hyperbolic 998), undecided 0, max window 7, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.1s
+  summary c4_f1_T2_5 m=4 H=300: slopes 651, admissible 769 (elliptic 0, hyperbolic 769), undecided 0, max window 6, partner slopes 0, outside ref 0, primitive 0, new families 0, time 0.1s
+## (4) all 57 C4 families, m=5,2, H=300: frame comparisons
+FRAMECMP total: 148, in ref: 148
+TOTAL families-explored 57 partner-slopes 133 outside-ref 0 primitive 0 new-families 0 verified 0 verify-failures 0
+ESCAPES 0
