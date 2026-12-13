@@ -1,0 +1,167 @@
+# Round 33 collins: raw outputs of the cyclic-cover searches (computed). CCSEP = separated (certificate in
+# certificates/round33_collins_sep_compact.txt after round33_collins_fbc.py compact), CCNOSEP = no separation found
+# (says nothing), SEP/ASCNOSEP = ascending relator (round33_collins_asc.py). Fields of CCSEP: W u t Q init=<element
+# indices of the group as built by round33_collins_fbc.groups()> p=<period> clsu/clst = cycle-type ids.
+# Reproduce: python3 experiments/round33_collins_fbc.py ccdata QUESTIONS q.in; g++ -O2 -o ccsearch experiments/round33_collins_ccsearch.cpp;
+#            ./ccsearch NMAX TRIALS SEED < q.in      (groups S3 A4 S4 A5 S5 L27 in this order)
+## A. Negative controls (6 fibred halves of round-32-conj 4.3 (B)): ./ccsearch 2000000 40 1
+CCSEP XXXXYYYYxxxyyy XXXXYxxxY XYYYYXyyy S4 init=2,5,11,19,7,23 p=42 clsu=0 clst=3
+CCSEP XXXXYYYxxxyyyy XXXXyxxxy XYYYXyyyy S4 init=15,20,3,20,6,4 p=252 clsu=3 clst=0
+CCSEP XXXXyyyxxxYYYY XXXXYxxxY XYYYYXyyy S4 init=22,7,4,22,9,20 p=504 clsu=3 clst=0
+CCSEP XXXXyyyyxxxYYY XXXXyxxxy XYYYXyyyy S4 init=6,21,22,2,14,16 p=84 clsu=3 clst=0
+CCSEP XXXYYxxyyyxxYY XXyXXyXXyxy XYXyyXyyXyy S3 init=3,3,1,5,0,3 p=14 clsu=0 clst=2
+CCSEP XXXyyxxYYYxxyy XXYXXYXXYxY XYYXYYXYYXy S4 init=20,8,0,10,14,8 p=126 clsu=3 clst=0
+## B. True conjugacies (46 fibred halves of round-32-conj 4.3 (A)): ./ccsearch 2000000 10 7   -> expect 0 CCSEP
+CCNOSEP XXXXXYxxxxyy xxxxxyXXXXYYY XYXyyXyyXyy
+CCNOSEP XXXXXYxxxxyy xxxxyXXXXyxYYYY XYXyyXyyXyy
+CCNOSEP XXXXXYxxxxyyy xxxxxyXXXXYY XYXyyyXyyy
+CCNOSEP XXXXXYxxxxyyy xxxxyXXXXyxYYY XYXyyyXyyy
+CCNOSEP XXXXXyxxxxYXyyy xxxxxyXXXXYY XyyyXyyyXY
+CCNOSEP XXXXXyxxxxYY xxxxxyXXXXYxyyy XyXYYXYYXYY
+CCNOSEP XXXXYxxxxYXyyy xxxxxyXXXXYYY XYXyyXyyXyy
+CCNOSEP XXXXYxxxxYXyyyy xxxxxyXXXXYY XYXyyyXyyy
+CCNOSEP XXXXYxxxyy xxxxyXXXYYY XYXyyXyyXyy
+CCNOSEP XXXXYxxxyyy xxxxyXXXYY XYXyyyXyyy
+CCNOSEP XXXXYxxxyyy xxxyXXXyxYYY XYXyyyXyyy
+CCNOSEP XXXXyxxxYXyyy xxxxyXXXYY XyyyXyyyXY
+CCNOSEP XXXXyxxxYY xxxxyXXXYxyyy XyXYYXYYXYY
+CCNOSEP XXXYxxxYXyyy xxxxyXXXYYY XYXyyXyyXyy
+CCNOSEP XXXYxxyy xxxyXXYYY XYXyyXyyXyy
+CCNOSEP XXXYxxyyy xxxyXXYY XYXyyyXyyy
+CCNOSEP YYYYxyXXXyxxx xxxxyXXXYY YYYxYYYxyx
+CCNOSEP xxxxxyXXXXYY XXXXXYxxxxyyy xyxYYxYYxYY
+CCNOSEP xxxxxyXXXXYY XXXXXyxxxxYXyyy xyxYYxYYxYY
+CCNOSEP xxxxxyXXXXYY XXXXYxxxxYXyyyy xyxYYxYYxYY
+CCNOSEP xxxxxyXXXXYY xxxxxyxYYYXXXXY xyxYYxYYxYY
+CCNOSEP xxxxxyXXXXYYY XXXXXYxxxxyy xyxYYYxYYY
+CCNOSEP xxxxxyXXXXYYY XXXXYxxxxYXyyy xyxYYYxYYY
+CCNOSEP xxxxxyXXXXYYY xxxxxyxYYYXXXXXy xyxYYYxYYY
+CCNOSEP xxxxxyXXXXYxyyy XXXXXyxxxxYY xyyyxyyyxY
+CCNOSEP xxxxxyxYYYXXXXXy xxxxxyXXXXYYY xyxYYxYYxYY
+CCNOSEP xxxxxyxYYYXXXXY xxxxxyXXXXYY xyxYYYxYYY
+CCNOSEP xxxxyXXXXyxYYY XXXXXYxxxxyyy xyxYYxYYxYY
+CCNOSEP xxxxyXXXXyxYYYY XXXXXYxxxxyy xyxYYYxYYY
+CCNOSEP xxxxyXXXYY XXXXYxxxyyy xyxYYxYYxYY
+CCNOSEP xxxxyXXXYY XXXXyxxxYXyyy xyxYYxYYxYY
+CCNOSEP xxxxyXXXYY YYYYxyXXXyxxx xyxYYxYYxYY
+CCNOSEP xxxxyXXXYY xxxxyxYYYXXXY xyxYYxYYxYY
+CCNOSEP xxxxyXXXYYY XXXXYxxxyy xyxYYYxYYY
+CCNOSEP xxxxyXXXYYY XXXYxxxYXyyy xyxYYYxYYY
+CCNOSEP xxxxyXXXYYY xxxxyxYYYXXXXy xyxYYYxYYY
+CCNOSEP xxxxyXXXYxyyy XXXXyxxxYY xyyyxyyyxY
+CCNOSEP xxxxyXYYYXyyy yyyyXYYYxx xxxyxxxyXy
+CCNOSEP xxxxyxYYYXXXXy xxxxyXXXYYY xyxYYxYYxYY
+CCNOSEP xxxxyxYYYXXXY xxxxyXXXYY xyxYYYxYYY
+CCNOSEP xxxyXXXyxYYY XXXXYxxxyyy xyxYYxYYxYY
+CCNOSEP xxxyXXYY XXXYxxyyy xyxYYxYYxYY
+CCNOSEP xxxyXXYYY XXXYxxyy xyxYYYxYYY
+CCNOSEP xxxyXXYYY YYYxyXXyxx xyxYYYxYYY
+CCNOSEP yyyXYYxxx xxxyXYYXyy yXyxxxyxxx
+CCNOSEP yyyyXYYYxx xxxxyXYYYXyyy yXyxxyxxyxx
+## C. Candidate halves, pass 1: 68 fibred halves with rank <= 13, ./ccsearch 2000000 40 11 (stopped after 52 of 68;
+##    of the 16 not reached, 7 belonged to already refuted candidates and 9 were moved to pass 2)
+CCSEP XXXXYYXyxxY XXYXXYXYXYXYXYXyXYXY XYXYXYXYXy A5 init=59,13,35,12 p=95222 clsu=2 clst=1
+CCSEP XXXXYYXyxxY XXYXyyXYXYXYXYXYXYXYXY XYXYXYXYXy A5 init=47,27,26,44 p=4360 clsu=0 clst=1
+CCSEP XXyxYYxxYYxxy XXXXXyxYxyyyXYXy XYXyXyXyXy A5 init=57,54,15,39 p=110910 clsu=0 clst=2
+CCSEP XXyxYYxxYYxxy XXXyXyXXyXyXXXyXyXyXyXyXXyXyXXyXy XYXyXyXyXy A5 init=50,37,23,40 p=50892 clsu=0 clst=1
+CCSEP XXyxYYxxYYxxy XXYXXYXyxxyxxyyXY XYXyXyXyXy A5 init=28,59,4,38 p=110910 clsu=1 clst=2
+CCSEP XXyxYYxxYYxxy XXyXyXXyXyXyXYXyXyXyXyXy XYXyXyXyXy A5 init=45,21,35,53 p=95222 clsu=1 clst=2
+CCSEP XXyxYYxxYYxxy XXyXyXyXyXyXXyXyXyXyXyXYxYxYxYXyXyXy XYXyXyXyXy A5 init=39,25,54,12 p=110910 clsu=1 clst=2
+CCSEP XXyxYYxxYYxxy XXyyXYxYxYYxYxYXyyXyXyy XYXyXyXyXy A5 init=31,41,7,35 p=110910 clsu=1 clst=2
+CCSEP XXXXYYXXYxyyxxxxyXXYY XYYXyxyyyyyyyyXYYYYYYYY XYXYXYXYXy S3 init=3,3,5,2,4 p=403 clsu=2 clst=0
+CCSEP XXXXYYXXYxyyxxxxyXXYY XYYYYYYYYxYXyXyyyyyyy XYXYXYXYXy A5 init=7,46,54,49,21 p=51345 clsu=3 clst=0
+CCSEP XXXXXYYXXyxxxxY XXXXYXXXXYxyXYXyxxxyxxxyxxxyxxxyxxxyxYXXXYXXXY XYXYXYXYXy S4 init=1,5,22,4,16,17,13 p=322707 clsu=0 clst=3
+CCSEP XXXXXYYXXyxxxxY XXXXYXXYXXYXXYxyxxxxyxxyxxyxYXXYXXY XYXYXYXYXy S3 init=5,0,1,4,2,3,3 p=15367 clsu=2 clst=0
+CCNOSEP XXXXXYYXXyxxxxY XXXXYXXYXXYxyxxyxxyxxyxxyxxyyxY XYXYXYXYXy
+CCSEP XXXXXYYXXyxxxxY XXXYXXXYXXXYXyxxxyxxxyxxxyXYXyxxxyxY XYXYXYXYXy S3 init=3,5,3,5,5,2,1 p=15367 clsu=2 clst=0
+CCNOSEP XXXXXYYXXyxxxxY XXYXXYXYXYXYXYXyxyxxyxxyxyXYXYXYXY XYXYXYXYXy
+CCSEP XXXXXYYXXyxxxxY XYXYXYXYxyxyXYXYXYXyxy XYXYXYXYXy S3 init=5,3,3,1,4,1,2 p=15367 clsu=2 clst=0
+CCNOSEP XXXXXYYXXyxxxxY XYxYXyXYxYxYXyXyxYxyXy XYXYXYXYXy
+CCSEP XXXXXYYXXyxxxxY XYxYxYxYxYXyXYxyXyXyXy XYXYXYXYXy S3 init=0,0,0,3,5,2,3 p=15367 clsu=2 clst=0
+CCSEP XXXXXXYYXyxxxxY XXXXXXYXXXXXXYXyxxxxxxyxYXXXXYxyxYxyxxxxxxyXY XYXYXYXYXy A4 init=9,8,7,0,4,6,9,1 p=34440 clsu=2 clst=0
+CCSEP XXXXXXYYXyxxxxY XXXXXYXXXXXYXXXXXYxyxxxxxyxYxyxxxxxyxYxyXY XYXYXYXYXy A4 init=9,6,1,3,2,2,9,8 p=34440 clsu=2 clst=0
+CCSEP XXXXXXYYXyxxxxY XXXXYXXXXYXXXYXXXYxyxxxyxxxyxxxyxxxyxxxyXYXyxY XYXYXYXYXy S4 init=18,21,4,18,21,14,15,20 p=556920 clsu=0 clst=3
+CCNOSEP XXXXXXYYXyxxxxY XXXXYXXYXXYXXYxyxxxxyxxyxxyxYXXYXXY XYXYXYXYXy
+CCSEP XXXXXXYYXyxxxxY XXXXYxyyxxyxxyxxyxxyxxyxYXXYXXY XYXYXYXYXy S4 init=12,6,8,15,1,11,11,15 p=71400 clsu=0 clst=3
+CCSEP XXXXXXYYXyxxxxY XXYXXYXYxyxyxyxyXYXYXYXYXYXY XYXYXYXYXy A4 init=1,6,6,6,11,11,7,11 p=34440 clsu=2 clst=0
+CCSEP XXXXXXYYXyxxxxY XXYYYYXXyxyyyyXYYYY XYXYXYXYXy A4 init=9,6,4,0,9,7,7,1 p=34440 clsu=2 clst=0
+CCSEP XXXXXXYYXyxxxxY XYYYYYYxyyyXyXyxYXy XYXYXYXYXy A4 init=6,1,3,7,1,10,7,8 p=34440 clsu=2 clst=0
+CCSEP XXXXYYXXYxY XXXyXXXyxYxxxYxyxYxy XXYXXYXYXYXYXYXY S3 init=5,0,1,2,4,3,3,3 p=5304 clsu=2 clst=0
+CCNOSEP XXXXYYXXYxY XXYXXYXXYxyxxyxYXXYXYXY XXYXXYXYXYXYXYXY
+CCNOSEP XXXXYYXXYxY XXYXXYXXYxyxxyxxyxYXXYXYXXYXY XXYXXYXYXYXYXYXY
+CCSEP XXXXYYXXYxY XXYXYXXYXYXYXYXYXYXYXXYXYXYXXYXYXYXYXY XXYXXYXYXYXYXYXY S3 init=0,2,0,1,5,4,3,0 p=1326 clsu=2 clst=0
+CCSEP XXXXYYXXYxY XXYXYXYXXYXYXYXXYXYXYXXYxyxyxyxYXXYXYXYXYXY XXYXXYXYXYXYXYXY S3 init=1,3,5,2,3,1,0,5 p=5304 clsu=2 clst=0
+CCSEP XXXXYYXXYxY XXYXYXYXyxxyXYYXXYY XXYXXYXYXYXYXYXY S3 init=0,2,2,1,0,5,4,1 p=5304 clsu=2 clst=0
+CCNOSEP XXXXXXYYXXyxxxxxY XYYYYYYXyXYxyyyyy XYXYXYXYXy
+CCNOSEP XXXXXXYYXXyxxxxxY XYYYYYYXyyyyyxYXy XYXYXYXYXy
+CCNOSEP XXXXXyxxxYYxxxxxY XXXyXyXyXyXyxYxYXYxYxYxyXyXy XYXyXyXyXy
+CCNOSEP XXXXXyxxxYYxxxxxY XXYYYYXyyyyyyyyXY XYXyXyXyXy
+CCNOSEP XXXXXyxxxYYxxxxxY XYYYYYYYYxYXyyXyyyyyyyy XYXyXyXyXy
+CCNOSEP XXXXXyxxxYYxxxxxY XYxYYYYYYYYXyyyyyyyyXyy XYXyXyXyXy
+CCNOSEP XXXXXXXYYXyxxxxxY XXXYXYXYXYXYXYXyxyxyxyxyxYXY XYXYXYXYXy
+CCSEP XXXXXXXYYXyxxxxxY XXXYXYxyxyxyxyxyXYXYXYXYXYXY XYXYXYXYXy A4 init=10,10,8,1,3,11,6,2,1,10 p=91840 clsu=0 clst=2
+CCSEP XXXXXXXYYXyxxxxxY XXyXYYYYYYYYXyyyy XYXYXYXYXy A4 init=11,8,3,11,5,9,9,9,10,3 p=91840 clsu=0 clst=2
+CCNOSEP XXXXYYXYxxY XXXXYXXYxxxyxxyxxxYXXYXXY XYXYXYXYXYYY
+CCNOSEP XXXXYYXYxxY XXXYXyXYxyxYxyxY XYXYXYXYXYYY
+CCNOSEP XXXXYYXYxxY XXYXXYXXYYxyxxyxY XYXYXYXYXYYY
+CCNOSEP XXXXYYXYxxY XXYXXYXXYxyxxyxYY XYXYXYXYXYYY
+CCNOSEP XXXXYYXYxxY XXYXXYxyxxyxYXXYY XYXYXYXYXYYY
+CCNOSEP XXXXYYXYxxY XYXYXYXYXYXYXYXYXYYXYXYYYY XYXYXYXYXYYY
+CCNOSEP XXXXYYXYxxY XYXYXYXYXYXYXYXYXYYYYXYXYY XYXYXYXYXYYY
+CCNOSEP XXXXYYXYxxY XYXYXYYXYYXYXyxyxyxyXYYXYY XYXYXYXYXYYY
+CCNOSEP XXXXYYXYxxY XYXYYXyyXYYYY XYXYXYXYXYYY
+CCNOSEP XXXXYYXYxxY XYXYYYYXyyXYY XYXYXYXYXYYY
+CCNOSEP XXXXYYXYxxY XYYXYYYYXYYYYXyyyyy XYXYXYXYXYYY
+## D. Candidate halves, pass 2: the 46 untried halves of candidates still open after pass 1, ./ccsearch 4000000 6 13
+##    (timeout 1200 s)
+CCNOSEP xxxxyXXYYXXYYXYYXXy YYYYYxyyyyyyxyyxyyx xyxyxyxyxyyy
+CCSEP xxxxyXXYYXXYYXYYXXy YXYXYXYXyxyXYXYXYxyxYXYY xyxyxyxyxyyy A4 init=3,10,5,4,6,11,11,5,7,8 p=3749548 clsu=0 clst=2
+CCNOSEP xxxxyXXYYXXYYXYYXXy xyxyxyxYXYxyxyxyXYXyxyyy xyxyxyxyxyyy
+CCNOSEP xxxxyXXyxyy YYYYYxyyxyyyyxyyyyx xyxyxyxyxyyy
+CCNOSEP xxxxxxyXXXYYXyxYY YYYXyyyyxYYXyyX xyxYxYxYxY
+CCNOSEP xxxxxyXXYYXXXyxxxYY yyyyyxYYYYxyxYYYX xyxYxYxYxY
+CCSEP xxxxxxyXYYXXXXyxxYY yyyyyyyyXyxYYxYYYYYYYYx xyxYxYxYxY S3 init=1,1,0,4,5,2,3,2,2,5,2,0 p=66066 clsu=2 clst=0
+CCNOSEP xxxxyXXyyXXXyyXXY yXyXyXyXYxYXyXyXyxYxyXyy xYxYxYxYxYYY
+CCNOSEP xxxxxyXXyyy XYXXYXyxxyxxyyxxy xyxyxyxyxyyy
+CCNOSEP xxxxyXyxxxYXXYxYY yXyXyXyxYxYxYxYXyxYxYx xxYxxYxxYxyxY
+CCNOSEP xxxxyXyxxxYXXYxYY yyxYYXyyXYYxyxYYx xxYxxYxxYxyxY
+CCNOSEP xxxxyXyxxxYXXYxYY xYxYxYxYxYxYxyXyXyXyxxxxY xxYxxYxxYxyxY
+CCNOSEP xxxxyXyxxxYXXYxYY yyyyxyxyyyXYYYYXYXYYX xxYxxYxxYxyxY
+CCNOSEP xxxxyXyxxxYXXYxYY yXXyXXyXXyxYxyXXyXXyXYxxYXyXXXX xxYxxYxxYxyxY
+CCNOSEP xxxxyXyxxxYXXYxYY yXyXyXyXyXyXyXYxYxYxYXXX xxYxxYxxYxyxY
+CCNOSEP xxxxyXyxxxYXXYxYY yXyXyXyXyXyXyXYxYxYxYXXXX xxYxxYxxYxyxY
+CCNOSEP xxxxyXyxxxYXXYxYY xYYYYXYXYYYxyyyyxyxyy xxYxxYxxYxyxY
+CCNOSEP xxxxyXyxxxYXXYxYY xxYxxYxxYXyXYxxYxxYxyXXyxYxxxxY xxYxxYxxYxyxY
+CCNOSEP xxxxyXyxxxYXXYxYY XYXYXYXYxyxYxyxyxYxyxy xxYxxYxxYxyxY
+CCNOSEP xxxxyXyxxxYXXYxYY XYXYXYXyxyxYxyxYxYxyxy xxYxxYxxYxyxY
+CCNOSEP xxxxyXyxxxYXXYxYY xyxyxyxYXYXyXYXyXyXYXY xxYxxYxxYxyxY
+CCNOSEP xxxxxxxxyxYxxxxxxYY yXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyxYxxxxxxxxYxxxxxxxxYxyXXXXXX xxxxxxxYxxxxxxxYxxxxxxxYxyxY
+CCNOSEP xxxxxxxxyxYxxxxxxYY xxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxyXXXXXXXyXXXXXXXyxYxx xxxxxxxYxxxxxxxYxxxxxxxYxyxY
+CCNOSEP xxxxxxxxyxYxxxxxxYY xxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxxxxxxxYxyXXXXXXXyxYxxxxxxxYxxxxxxxYxx xxxxxxxYxxxxxxxYxxxxxxxYxyxY
+CCNOSEP xxxxxxxxyxYxxxxxxYY yXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXXXXXXXyXYxxxxxxxYxxxxxxxYXyXXXXXXXXX xxxxxxxYxxxxxxxYxxxxxxxYxyxY
+CCNOSEP xxxxxxxxyxYxxxxxxYY YxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXyXXXXXXXXyXXXXXXXXyX xxxxxxxYxxxxxxxYxxxxxxxYxyxY
+CCNOSEP xxxxxxxxyxYxxxxxxYY xxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxyXXXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyxYxxxxxxxxY xxxxxxxYxxxxxxxYxxxxxxxYxyxY
+CCNOSEP xxxxxxxxyxYxxxxxxYY yXXXXXXXXyXXXXXXXXyXXXXXXXXyXXXXXXXXyXYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxYxxxxxxxxYxxxxxxxxYx xxxxxxxYxxxxxxxYxxxxxxxYxyxY
+CCNOSEP xxxxxxxxyxYxxxxxxYY xxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYxxxxxxxxYXyXXXXXXXXyXXXXXXXXyXY xxxxxxxYxxxxxxxYxxxxxxxYxyxY
+CCNOSEP xxxxxxxxyXXyxxxyy yyyyyyyyXyxYxYYYYYYYx xxxyxxxyxxyxxyxxyxxyxxy
+CCNOSEP xxxyyxxxYYXXYYY XXYxxxxYxYxxY xxxYxYxYxYxY
+CCNOSEP xxxxxxxyXXXXyyy YYYYxxYYYXyyyXXyX xyxyxyxyxyyy
+CCNOSEP xxxxxxxyXXXXyyy yxxyxxyxxyXYXXYYXXYYYXXYX xyxyxyxyxyyy
+CCNOSEP xxxxxxxyXXXXyyy YYYYYxyyyyyyxyyxyyx xyxyxyxyxyyy
+CCNOSEP xxxxxxxyXXXXyyy yxxyxxyxxyxxyxxyxxyXYXXYXXYXXYXXX xyxyxyxyxyyy
+CCNOSEP xxxxxxxxxyxxyyy xYxYxYxyXyXyxy xxxyxxxyxxxyxxxyxxxyxxyxxy
+CCNOSEP xxxxxxxxxyxxyyy XyXyXyXYxYxYXY xxxyxxxyxxxyxxxyxxxyxxyxxy
+CCNOSEP xxxxxxxxxyxxyyy XXYXXXXYXXXXYXXXXYxyxxxxyxY xxxyxxxyxxxyxxxyxxxyxxyxxy
+CCNOSEP xxxxxxxxxyxxyyy yxxxxyxxxxyxxxxyXYXXXXYXyxx xxxyxxxyxxxyxxxyxxxyxxyxxy
+CCNOSEP xxxxxxxxxyXXXyxyy yyyyyyyyxyXYYXYYYYYYYYX xxyxxyxxyxxyxxyxyxy
+CCNOSEP xxxxxxxxxyXXXyxyy yyyyyyyyXyxYxYYYYYYYx xxyxxyxxyxxyxxyxyxy
+CCNOSEP xxxxxxxxxyXXXyxyy YYYYYYYYxYXyXyyyyyyyX xxyxxyxxyxxyxxyxyxy
+CCNOSEP xxxxxxxxxyXXXyxyy YYYYYYYYXYxyyxyyyyyyyyx xxyxxyxxyxxyxxyxyxy
+CCNOSEP xxxxxxxxxyXXXyxyy yxyxyxyxyXYXYXYXYXYXXXYXYXYx xxyxxyxxyxxyxxyxyxy
+CCNOSEP xxxxxxxyXXXXyyyy xyyyyXXyyyxYYYxxY xyyyyxY
+CCNOSEP xxxxxxxyXXXXyyyy YYYYxxYYYXyyyXXyX xyyyyxY
+## E. Ascending relator XXXXYYXXXYxxyyxxY (3 halves): round33_collins_asc.py FILE 20 2000000 (explicit SEP lines are in
+##    certificates/round33_collins_sep_explicit.txt)
+ASCNOSEP XXXXYYXXXYxxyyxxY XXYXXYXXYYxyxxyxYXXYXXYXyXY XYXYXYXYXy
+SEP XXXXYYXXXYxxyyxxY XXYXXYXYXYXYXYXYXyxyxyxyxYXY XYXYXYXYXy (degree 98, Q = S_7, p = 14; explicit permutations in the certificate file)
+SEP XXXXYYXXXYxxyyxxY XYxYxYxYXyXyXyXyxYxYXy XYXYXYXYXy (degree 1180, Q = A_5, p = 236; explicit permutations in the certificate file)
