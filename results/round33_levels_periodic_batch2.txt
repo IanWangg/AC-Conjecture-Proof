@@ -1,0 +1,19 @@
+# Round 33 levels: Lemma Q periodic-orbit search, batch 2 (experiments/round33_levels_periodic.g with BATCH := 2;; NSTEPS = 40)
+# reproduce: { echo 'BATCH := 2;;'; sed 's#OUTFILE#out2.txt#; s#NSTEPS#40#' experiments/round33_levels_periodic.g; } > run2.g; gap -q -o 2g run2.g < /dev/null
+# periodic-orbit search for K3 (a_{i+2} = (a_i^-1 a_{i+1})^3, a_i^3 = 1)
+PSL(3,8) |T|=16482816 order-3 classes 1 #elements of order 3 261632 pairs 
+261632 longest survival 3 survival histogram [ 247619, 13257, 378, 378 
+ ] periodic 0 time 1380 ms
+PSU(3,8) |T|=5515776 order-3 classes 3 #elements of order 3 75392 pairs 
+226176 longest survival 2 survival histogram [ 207627, 17091, 1458 ] periodic 
+0 time 240171 ms
+A13 |T|=3113510400 order-3 classes 4 #elements of order 3 4874012 pairs 
+19496048 longest survival 3 survival histogram 
+[ 16430954, 2873124, 184194, 7776 ] periodic 0 time 34952 ms
+G2(3) |T|=4245696 order-3 classes 5 #elements of order 3 59696 pairs 
+298480 longest survival 3 survival histogram [ 263731, 33777, 324, 648 
+ ] periodic 0 time 5526 ms
+O8+(2) |T|=174182400 order-3 classes 5 #elements of order 3 365120 pairs 
+1825600 longest survival 3 survival histogram [ 1639624, 164592, 17496, 3888 
+ ] periodic 0 time 9016 ms
+DONE

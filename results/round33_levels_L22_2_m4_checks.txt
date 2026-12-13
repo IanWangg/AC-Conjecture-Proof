@@ -1,0 +1,34 @@
+# Round 33 levels: checks for the closure of level 4 of L22_2 (R = XXXYYxxyyxYXYXXyyxxYxy)
+# generated Sun Dec 13 21:15:43 UTC 2026
+## 1. Felsch enumerator (experiments/round33_levels_felsch.cpp, g++ -O2 -std=c++17): [M_4 : <y>]
+yXXXYYxxyyxYXYXXyyxxY,XXXX <y>: INDEX 1  (defs 174438, maxlive 130635, coincidences 174437, table check OK)
+yXXYYxxyxyXYYXXyyxxxYXx,xxxx (unreduced W'c') <y>: INDEX 1  (defs 434136, maxlive 327587, coincidences 434135, table check OK)
+## 2. GAP 4.12 HLT (CosetTableFromGensAndRels, max 10^6): [M_4 : <y>]
+[ "yXXXYYxxyyxYXYXXyyxxYx", "X" ] m=4 <y>: HLT max 1000000 INDEX 1 (121 ms)
+[ "yXXYYxxyxyXYYXXyyxxxYX", "x" ] m=4 <y>: HLT max 1000000 INDEX 1 (152 ms)
+## 3. GAP: local group P of Lemma 5.2
+|P| = 16
+b^2 = 1 in P: true
+## 4. derivation certificate: free reduction (generator) and GAP free-group arithmetic
+atoms: images of the P relators [1, 1, 9, 11] ; b^2 in P 35
+derivation of c = X over ['yXXXYYxxyyxYXYXXyyxxY', 'XXXX'] : 332 atoms; verified by free reduction: True
+regenerated certificate identical to certificates/round33_levels_L22_2_m4_deriv.json
+L22_2 true 
+## 5. side-B certificate: coordinator verifier
+{
+ "ok": true,
+ "final": [
+  "yXXXYYxxyyxYXYXXyyxxY",
+  "XXYXyy"
+ ],
+ "moves": 104,
+ "peak_total_length": 33,
+ "generators": "xy"
+}
+## 6. Lean (lake build ACResearch.Round33.LevelsL222m4Cert; lake env lean ACResearch/Round33/LevelsR33.lean)
+info: ACResearch/Round33/LevelsL222m4Cert.lean:750:0: 'ACResearch.Round33.LevelsL222m4Cert.acEquiv_wit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ACResearch/Round33/LevelsL222m4Cert.lean:751:0: 'ACResearch.Round33.LevelsL222m4Cert.acEquiv_pq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ACResearch/Round33/LevelsL222m4Cert.lean:752:0: 'ACResearch.Round33.LevelsL222m4Cert.deriv_ok' depends on axioms: [propext]
+info: ACResearch/Round33/LevelsL222m4Cert.lean:753:0: 'ACResearch.Round33.LevelsL222m4Cert.W_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round33.LevelsR33.level4_L222' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round33.LevelsR33.level4_L222_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
