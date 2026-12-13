@@ -1,0 +1,17 @@
+== Ver19+: m=9 labels, sum w^2 = 0, 72 supported triads, B on support ['0'] (13.0s)
+   V2_2_thick V= 2 F= 3 tw= 0  VE(SP)=1 VE(FP)=1   scope=(2, 2)  0.0s
+   Bing       V= 2 F= 3 tw= 0  VE(SP)=1 VE(FP)=1   scope=(2, 2)  0.0s
+   abalone    V= 1 F= 2 tw= 0  VE(SP)=1 VE(FP)=1   scope=(2, 2)  0.0s
+Traceback (most recent call last):
+  File "/home/user/ac-conjecture-proof/experiments/round32_stable_verp.py", line 179, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/ac-conjecture-proof/experiments/round32_stable_verp.py", line 153, in main
+    z2, ms2 = ve_statesum(fp.vcells, fp.tw, fp.nc, pt)
+              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/ac-conjecture-proof/experiments/round31_spines_ve.py", line 91, in ve_statesum
+    g = join(g, f)
+  File "/home/user/ac-conjecture-proof/experiments/round31_spines_ve.py", line 61, in join
+    out[full] = F.mul(v1, v2)
+    ~~~^^^^^^
+MemoryError

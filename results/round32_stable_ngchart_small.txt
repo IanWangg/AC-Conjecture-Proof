@@ -1,0 +1,244 @@
+=== fib: python3 -B experiments/round32_stable_ngchart.py --m 2 --p 5 --dims 1,3 --triads 111 fib.sing; Singular -q fib.sing
+m=2 p=5 supported classes 5 (theta 4), generators 35 (T equations kept 47), vars 7
+NGENS 35 NVARS 7
+DIM 0
+VDIM 2
+GBSIZE 7
+TVALS
+-1
+t1+1,
+V111111-1,
+V011111-2,
+V011110-2,
+V000111+2*u,
+V000000-1,
+u^2+2
+BUBBLES
+B000 = 0
+B011 = 0
+B111 = 0
+=== ver7: python3 -B experiments/round32_stable_ngchart.py --m 3 --p 7 --dims 1,3,5 --triads 111,112,122 ver7.sing; Singular -q ver7.sing
+m=3 p=7 supported classes 17 (theta 10), generators 214 (T equations kept 748), vars 20
+NGENS 214 NVARS 20
+DIM 0
+VDIM 8
+GBSIZE 23
+TVALS
+-1,
+1
+t2-1,
+t1+1,
+V122221+1,
+V112212+2,
+V112211+3,
+V111122-3*V111222,
+V111112-1,
+V111111+1,
+V022221-3,
+V022220-3,
+V011222+2*u,
+V011221+2*u,
+V011112+2,
+V011111+2,
+V011110+2,
+V000000-1,
+u^2-2,
+V000222*u-2*V000111,
+V000111*u-V000222,
+V111222^2-3,
+V000222^2-3,
+V000111*V000222+2*u,
+V000111^2+2
+BUBBLES
+B000 = 0
+B011 = 0
+B022 = 0
+B111 = 0
+B112 = 0
+B122 = 0
+=== reps3: python3 -B experiments/round32_stable_ngchart.py --m 3 --p 3 --dims 1,2,1 --triads 111,112 reps3.sing; Singular -q reps3.sing
+m=3 p=3 supported classes 11 (theta 8), generators 100 (T equations kept 235), vars 14
+NGENS 100 NVARS 14
+DIM 0
+VDIM 4
+GBSIZE 17
+TVALS
+1,
+-1
+u-1,
+t2+1,
+t1-1,
+V112211+1,
+V111112-1,
+V111111,
+V022220-1,
+V011112+1,
+V011111+1,
+V011110+1,
+V000000-1,
+V011221^2+1,
+V000222*V011221-V000111,
+V000111*V011221+V000222,
+V000222^2-1,
+V000111*V000222-V011221,
+V000111^2+1
+BUBBLES
+B000 = 0
+B011 = 0
+B022 = 0
+B111 = 0
+B112 = 0
+=== reps3_q: python3 -B experiments/round32_stable_ngchart.py --m 3 --p 0 --dims 1,2,1 --triads 111,112 reps3_q.sing; Singular -q reps3_q.sing
+m=3 p=0 supported classes 11 (theta 8), generators 100 (T equations kept 235), vars 14
+NGENS 100 NVARS 14
+DIM 0
+VDIM 4
+GBSIZE 17
+TVALS
+1,
+-1
+u-16,
+t2+1,
+t1-1,
+2*V112211-1,
+2*V111112+1,
+V111111,
+V022220-1,
+2*V011112-1,
+2*V011111-1,
+2*V011110-1,
+V000000-1,
+2*V011221^2-1,
+V000222*V011221-V000111,
+2*V000111*V011221-V000222,
+V000222^2-1,
+V000111*V000222-V011221,
+2*V000111^2-1
+BUBBLES
+B000 = 6
+B011 = 6
+B022 = 6
+B111 = 6
+B112 = 6
+=== repd5: python3 -B experiments/round32_stable_ngchart.py --m 4 --p 5 --dims 1,2,2,1 --triads 112,113,122,223 repd5.sing; Singular -q repd5.sing
+m=4 p=5 supported classes 24 (theta 15), generators 313 (T equations kept 1138), vars 28
+NGENS 313 NVARS 28
+DIM 0
+VDIM 16
+GBSIZE 42
+TVALS
+1,
+1,
+-1
+t3+1,
+t2-1,
+t1-1,
+V223322+2,
+V122223-2,
+V122221,
+V113311+2,
+V112311-2,
+V112212+2,
+V112211,
+V112123+V113222,
+V033330-1,
+V022223+2,
+V022221+2,
+V022220+2,
+V011221-V011222,
+V011113+2,
+V011112+2,
+V011110+2,
+V000333+u,
+V000000-1,
+u^2-1,
+V022332*u+V000222,
+V011331*u+V000111,
+V000222*u+V022332,
+V000111*u+V011331,
+V113222^2+1,
+V022332^2+2,
+V011331*V022332-V011222,
+V011222*V022332+2*V011331,
+V000222*V022332-2*u,
+V000111*V022332+V011222*u,
+V011331^2+2,
+V011222*V011331+2*V022332,
+V000222*V011331+V011222*u,
+V000111*V011331-2*u,
+V011222^2+1,
+V000222*V011222+2*V000111,
+V000111*V011222+2*V000222,
+V000222^2+2,
+V000111*V000222-V011222,
+V000111^2+2
+BUBBLES
+B000 = 0
+B011 = 0
+B022 = 0
+B033 = 0
+B112 = 0
+B113 = 0
+B122 = 0
+B223 = 0
+=== repd5_q: python3 -B experiments/round32_stable_ngchart.py --m 4 --p 0 --dims 1,2,2,1 --triads 112,113,122,223 repd5_q.sing; Singular -q repd5_q.sing
+m=4 p=0 supported classes 24 (theta 15), generators 313 (T equations kept 1138), vars 28
+NGENS 313 NVARS 28
+DIM 0
+VDIM 16
+GBSIZE 42
+TVALS
+1,
+1,
+-1
+t3+1,
+t2-1,
+t1-1,
+2*V223322-1,
+2*V122223+1,
+V122221,
+2*V113311-1,
+2*V112311+1,
+2*V112212-1,
+V112211,
+V112123+V113222,
+V033330-1,
+2*V022223-1,
+2*V022221-1,
+2*V022220-1,
+V011221-V011222,
+2*V011113-1,
+2*V011112-1,
+2*V011110-1,
+1024*V000333-u,
+V000000-1,
+u^2-1048576,
+V022332*u-1024*V000222,
+V011331*u-1024*V000111,
+V000222*u-1024*V022332,
+V000111*u-1024*V011331,
+4*V113222^2-1,
+2*V022332^2-1,
+V011331*V022332-V011222,
+2*V011222*V022332-V011331,
+2048*V000222*V022332-u,
+1024*V000111*V022332-V011222*u,
+2*V011331^2-1,
+2*V011222*V011331-V022332,
+1024*V000222*V011331-V011222*u,
+2048*V000111*V011331-u,
+4*V011222^2-1,
+2*V000222*V011222-V000111,
+2*V000111*V011222-V000222,
+2*V000222^2-1,
+V000111*V000222-V011222,
+2*V000111^2-1
+BUBBLES
+B000 = 10
+B011 = 10
+B022 = 10
+B033 = 10
+B112 = 10
+B113 = 10
+B122 = 10
+B223 = 10

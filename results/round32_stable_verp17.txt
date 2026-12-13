@@ -1,0 +1,22 @@
+== Ver17+: m=8 labels, sum w^2 = 0, 54 supported triads, B on support ['0'] (4.7s)
+   templates U/T1/Lt (equations, violated): {'U': (262144, 0), 'T1': (262144, 0), 'Lt': (262144, 0)} (396s)
+   T template spot check: 20000 equations, 0 violated (3s)
+   V2_2_thick V= 2 F= 3 tw= 0  VE(SP)=1 VE(FP)=1   scope=(2, 2)  0.0s
+   Bing       V= 2 F= 3 tw= 0  VE(SP)=1 VE(FP)=1   scope=(2, 2)  0.0s
+   abalone    V= 1 F= 2 tw= 0  VE(SP)=1 VE(FP)=1   scope=(2, 2)  0.0s
+   C4         V= 8 F= 9 tw= 4  VE(SP)=1 VE(FP)=1 BT=1 FPBT=1 (10s)  scope=(9, 9)  23.7s
+Traceback (most recent call last):
+  File "/home/user/ac-conjecture-proof/experiments/round32_stable_verp.py", line 139, in <module>
+    main()
+  File "/home/user/ac-conjecture-proof/experiments/round32_stable_verp.py", line 112, in main
+    z1, ms1 = ve_statesum(S.arcs, S.tw, len(S.disks), pt)
+  File "/home/user/ac-conjecture-proof/experiments/round31_spines_ve.py", line 91, in ve_statesum
+    g = join(g, f)
+  File "/home/user/ac-conjecture-proof/experiments/round31_spines_ve.py", line 60, in join
+    full = tuple(a1[j] if src == 0 else ae[j] for src, j in order)
+object address  : 0x7fd27f12d180
+object refcount : 3
+object type     : 0x12f1728
+object type name: MemoryError
+object repr     : MemoryError()
+lost sys.stderr

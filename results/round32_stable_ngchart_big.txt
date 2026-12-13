@@ -1,0 +1,29 @@
+=== ng17: python3 -B experiments/round32_stable_ngchart.py --m 5 --p 17 --dims 1,9,1,1,1 --triads 111,112,113,114,234 ng17.sing; Singular -q ng17.sing
+NGENS 404 NVARS 36
+UNIT_IDEAL
+=== r5p13: python3 -B experiments/round32_stable_ngchart.py --m 5 --p 13 --dims 1,7,2,7,1 --triads 111,112,123,133,134,222,224,233 r5p13.sing; Singular -q r5p13.sing
+m=5 p=13 supported classes 53 (theta 25), generators 992 (T equations kept 5147), vars 58
+NGENS 992 NVARS 58
+UNIT_IDEAL
+=== r5p5: python3 -B experiments/round32_stable_ngchart.py --m 5 --p 5 --dims 1,1,4,4,1 --triads 111,112,113,114,122,123,133,222,233,234 r5p5.sing; timeout 1500 Singular -q r5p5.sing
+m=5 p=5 supported classes 82 (theta 29), generators 2335 (T equations kept 16141), vars 87
+
+halt 1
+(no result: Singular std was stopped by timeout after 1500 s wall-clock, about 17 min CPU, on a loaded machine)
+=== r5p5 with the t-signs fixed (t_i - s_i in place of t_i^2 - 1), each run capped at 20 s:
+t-1_-1_-1_-1.sing: no result within 20 s (20.0 s)
+t-1_-1_-1_1.sing: no result within 20 s (20.0 s)
+t-1_-1_1_-1.sing: no result within 20 s (20.0 s)
+t-1_-1_1_1.sing: no result within 20 s (20.0 s)
+t-1_1_-1_-1.sing: no result within 20 s (20.0 s)
+t-1_1_-1_1.sing: no result within 20 s (20.0 s)
+t-1_1_1_-1.sing: no result within 20 s (20.0 s)
+t-1_1_1_1.sing: no result within 20 s (20.0 s)
+t1_-1_-1_-1.sing: no result within 20 s (20.0 s)
+t1_-1_-1_1.sing: no result within 20 s (20.0 s)
+t1_-1_1_-1.sing: no result within 20 s (20.0 s)
+t1_-1_1_1.sing: no result within 20 s (20.0 s)
+t1_1_-1_-1.sing: no result within 20 s (20.0 s)
+t1_1_-1_1.sing: no result within 20 s (20.0 s)
+t1_1_1_-1.sing: no result within 20 s (20.0 s)
+t1_1_1_1.sing: no result within 20 s (20.0 s)
