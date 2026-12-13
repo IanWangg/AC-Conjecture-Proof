@@ -1,0 +1,36 @@
+# Round 31 family: python3 -B experiments/round31_family_ahalf.py --bch 400 --b2 40 --r2 16 --bm 16 --mm 9 --sm 5 --em 9 --cmax 300 --gsol 41,44
+[1] Christoffel facts: 73016 F-slopes with 2 <= beta <= 400: OK
+[2] T(2,.) good-word classification: 176640 words (beta <= 40, |A|,|B| <= 16); unexpected 0; good words at u != (1,1): slopes [(4, 3), (5, 4), (6, 5)] ... [(40, 39), (41, 40)] (all (beta+1,beta), (A,B)=(0,-3), one 1)
+    good words with >= 2 ones and >= 2 fours: 112, all at u=(1,1) with A >= 1 (shape (ab)^(A+1)(a^-1 b)^(-B-1))
+[3] T(m>=3,.) good-word classification: 130438 words (beta <= 16, 3 <= m <= 9, |s| <= 5, |n+s| <= 9); unexpected 0; patterns (slope, min(#1,#4)) -> count: [(((1, 1), 0), 70), (((1, 1), 1), 40)]
+[4] chi-lifts of the 8 solutions (u, A+B, sign, partner slope, Rsrc) at c = 3:
+      ((1, -1), -5, -1, (1, 1), ((-1, 0), (-1, 1)))
+      ((1, -1), -5, -1, (4, 1), ((2, -3), (1, -2)))
+      ((1, -1), 1, 1, (1, 1), ((-1, 0), (-1, 1)))
+      ((1, -1), 1, 1, (4, 1), ((2, -3), (1, -2)))
+      ((1, 1), -5, -1, (1, 1), ((-1, 0), (-1, 1)))
+      ((1, 1), -5, -1, (4, 1), ((2, -3), (1, -2)))
+      ((1, 1), 1, 1, (1, 1), ((-1, 0), (-1, 1)))
+      ((1, 1), 1, 1, (4, 1), ((2, -3), (1, -2)))
+    identical for every c = 3..300; partner slopes/reflections: (1,1) R_B, (4,1) R_A R_B R_A
+[5] gsol A_41: L=166 tests=323412 solutions=8 cusp=0 match_prediction=True
+[5] gsol A_44: L=178 tests=373008 solutions=8 cusp=0 match_prediction=True
+ALL CHECKS PASSED
+
+# re-run of [1] after adding the assertions (first run of p = ceil(alpha/beta), (P), case S/L lcs/lcp facts):
+# python3 -B experiments/round31_family_ahalf.py --bch 400 --b2 8 --r2 6 --bm 6 --mm 4 --sm 2 --em 4 --cmax 10
+[1] Christoffel facts: 73016 F-slopes with 2 <= beta <= 400: OK
+[2] T(2,.) good-word classification: 1020 words (beta <= 8, |A|,|B| <= 6); unexpected 0; good words at u != (1,1): slopes [(4, 3), (5, 4), (6, 5)] ... [(8, 7), (9, 8)] (all (beta+1,beta), (A,B)=(0,-3), one 1)
+    good words with >= 2 ones and >= 2 fours: 12, all at u=(1,1) with A >= 1 (shape (ab)^(A+1)(a^-1 b)^(-B-1))
+[3] T(m>=3,.) good-word classification: 760 words (beta <= 6, 3 <= m <= 4, |s| <= 2, |n+s| <= 4); unexpected 0; patterns (slope, min(#1,#4)) -> count: [(((1, 1), 0), 4), (((1, 1), 1), 2)]
+[4] chi-lifts of the 8 solutions (u, A+B, sign, partner slope, Rsrc) at c = 3:
+      ((1, -1), -5, -1, (1, 1), ((-1, 0), (-1, 1)))
+      ((1, -1), -5, -1, (4, 1), ((2, -3), (1, -2)))
+      ((1, -1), 1, 1, (1, 1), ((-1, 0), (-1, 1)))
+      ((1, -1), 1, 1, (4, 1), ((2, -3), (1, -2)))
+      ((1, 1), -5, -1, (1, 1), ((-1, 0), (-1, 1)))
+      ((1, 1), -5, -1, (4, 1), ((2, -3), (1, -2)))
+      ((1, 1), 1, 1, (1, 1), ((-1, 0), (-1, 1)))
+      ((1, 1), 1, 1, (4, 1), ((2, -3), (1, -2)))
+    identical for every c = 3..10; partner slopes/reflections: (1,1) R_B, (4,1) R_A R_B R_A
+ALL CHECKS PASSED

@@ -1,0 +1,1130 @@
+# Round 31 family: Lemma D (family-length-1) test for F_3 = R107
+# seeds: famenum A_3 (5,2,xyxyxyxyxYXYXY,1,-1,0,1) cap 28 + B_3 (7,2,xxxyxxxyxxxyxxxyxYXX,0,1,1,-3) cap 30
+## python3 -B experiments/round31_family_dpall.py --ref '1,-3,0,-1;-1,0,-1,1;-1,0,0,-1' f3_f0_c28.seeds f3_f1_c30.seeds
+# seeds 230522 (x8 signed permutations); distinct partners 457780; partners with >= 2 torus relators: 3136, of which non-torus: 3108; |D| (mod +-I) = 6
+BRIDGE CANDIDATES (pairs of torus relators at a non-torus partner, frame ratio outside D): 368
+  CAND partner XXyxYxYxYXYXYxyXXyy (other 18) relators XXXXXYY / XXXXXYxxY ratio (0, 1, 1, 0)
+  CAND partner XXYYXXYxyxyxyXyXyxY (other 18) relators XXXXXyxxy / XXXXXyy ratio (0, 1, 1, 0)
+  CAND partner XXYYXXYxyXyXyxyxyxY (other 18) relators XXXXXyxxy / XXXXXyy ratio (0, 1, 1, 0)
+  CAND partner XXyxYXYXYxYxYxyXXyy (other 18) relators XXXXXYY / XXXXXYxxY ratio (0, 1, 1, 0)
+  CAND partner XXyyXYxyxyxYxYxYXyy (other 18) relators XXYYYYY / XYYYYYXyy ratio (0, 1, 1, 0)
+  CAND partner XXYYXyxyxyxYxYxyXYY (other 18) relators XXyyyyy / XYYXyyyyy ratio (0, 1, 1, 0)
+  CAND partner XXYYXyxYxYxyxyxyXYY (other 18) relators XXyyyyy / XYYXyyyyy ratio (0, 1, 1, 0)
+  CAND partner XXyyXYxYxYxyxyxYXyy (other 18) relators XXYYYYY / XYYYYYXyy ratio (0, 1, 1, 0)
+  CAND partner XXXXYxyxYxyxYXXYxY (other 16) relators XXXYxxY / XYXYYYYYY ratio (2, -3, -1, 1)
+  CAND partner XXXXyxYxyxYxyXXyxy (other 16) relators XXXyxxy / XyXyyyyyy ratio (2, -3, -1, 1)
+  CAND partner XXXXyxyXXyxYxyxYxy (other 16) relators XXXyxxy / XyXyyyyyy ratio (2, -3, -1, 1)
+  CAND partner XXXXYxYXXYxyxYxyxY (other 16) relators XXXYxxY / XYXYYYYYY ratio (2, -3, -1, 1)
+  CAND partner XYYXyXYYYYXyxyXyxy (other 16) relators XXXXXXYXY / XYYYXyy ratio (1, 3, 1, 2)
+  CAND partner XYXyyXYxYXYxYXyyyy (other 16) relators XXXXXXyXy / XYYXyyy ratio (1, 3, 1, 2)
+  CAND partner XYXyyyyXYxYXYxYXyy (other 16) relators XXXXXXyXy / XYYXyyy ratio (1, 3, 1, 2)
+  CAND partner XYYXyxyXyxyXYYYYXy (other 16) relators XXXXXXYXY / XYYYXyy ratio (1, 3, 1, 2)
+  CAND partner XXYXXYYYxyXyxyXyxY (other 18) relators XXXXXXYXY / XXXXXXYxY ratio (0, 1, 1, 0)
+  CAND partner XXyXXyyyxYXYxYXYxy (other 18) relators XXXXXXyXy / XXXXXXyxy ratio (0, 1, 1, 0)
+  CAND partner XXyXXyxYXYxYXYxyyy (other 18) relators XXXXXXyXy / XXXXXXyxy ratio (0, 1, 1, 0)
+  CAND partner XXYXXYxyXyxyXyxYYY (other 18) relators XXXXXXYXY / XXXXXXYxY ratio (0, 1, 1, 0)
+  CAND partner XXXyxYxyxYxyXYYXYY (other 18) relators XYXYYYYYY / XYYYYYYXy ratio (0, 1, 1, 0)
+  CAND partner XXXyyXyyXYxyxYxyxY (other 18) relators XYXyyyyyy / XyXyyyyyy ratio (0, 1, 1, 0)
+  CAND partner XXXYxyxYxyxYXyyXyy (other 18) relators XYXyyyyyy / XyXyyyyyy ratio (0, 1, 1, 0)
+  CAND partner XXXYYXYYXyxYxyxYxy (other 18) relators XYXYYYYYY / XYYYYYYXy ratio (0, 1, 1, 0)
+  CAND partner XXXyXYXYXXXyxYYxxxy (other 19) relators XXXXXXXXYXY / XXXXXXXYY ratio (1, 0, 1, 1)
+  CAND partner XXXYXyXyXXXYxyyxxxY (other 19) relators XXXXXXXXyXy / XXXXXXXyy ratio (1, 0, 1, 1)
+  CAND partner XXXYxxxyyxYXXXyXyXY (other 19) relators XXXXXXXXyXy / XXXXXXXyy ratio (1, 0, 1, 1)
+  CAND partner XXXYXYXyXXXyxxxYYxy (other 19) relators XXXXXXXXYXY / XXXXXXXYY ratio (1, 0, 1, 1)
+  CAND partner XXyyyxYYYxYXYXYYYxy (other 19) relators XXYYYYYYY / XYXYYYYYYYY ratio (1, 0, -1, 1)
+  CAND partner XXYxyyyXyXyxyyyxYYY (other 19) relators XXyyyyyyy / XyXyyyyyyyy ratio (1, 0, -1, 1)
+  CAND partner XXYYYxyyyxyXyXyyyxY (other 19) relators XXyyyyyyy / XyXyyyyyyyy ratio (1, 0, -1, 1)
+  CAND partner XXyxYYYXYXYxYYYxyyy (other 19) relators XXYYYYYYY / XYXYYYYYYYY ratio (1, 0, -1, 1)
+  CAND partner XXXYxxxyxyxYxxxYXyy (other 19) relators XXXXXXXXYXY / XXXXXXXYY ratio (1, 0, 1, 1)
+  CAND partner XXXYXyXyXXXYxxxyyxY (other 19) relators XXXXXXXXyXy / XXXXXXXyy ratio (1, 0, 1, 1)
+  CAND partner XXXYYXyxxxyxYxYxxxy (other 19) relators XXXXXXXXyXy / XXXXXXXyy ratio (1, 0, 1, 1)
+  CAND partner XXXYXYXyXXXyxYYxxxy (other 19) relators XXXXXXXXYXY / XXXXXXXYY ratio (1, 0, 1, 1)
+  CAND partner XXyxYYYxYXYXYYYxyyy (other 19) relators XXYYYYYYY / XYXYYYYYYYY ratio (1, 0, -1, 1)
+  CAND partner XXYYYxyyyXyXyxyyyxY (other 19) relators XXyyyyyyy / XyXyyyyyyyy ratio (1, 0, -1, 1)
+  CAND partner XXYxyyyxyXyXyyyxYYY (other 19) relators XXyyyyyyy / XyXyyyyyyyy ratio (1, 0, -1, 1)
+  CAND partner XXyyyxYYYXYXYxYYYxy (other 19) relators XXYYYYYYY / XYXYYYYYYYY ratio (1, 0, -1, 1)
+  CAND partner XXXyXXXyxYYxxxyXYXY (other 19) relators XXXXXXXXYXY / XXXXXXXYY ratio (1, 0, 1, 1)
+  CAND partner XXXYXXXYxyyxxxYXyXy (other 19) relators XXXXXXXXyXy / XXXXXXXyy ratio (1, 0, 1, 1)
+  CAND partner XXXYXXXyXyXYxxxyyxY (other 19) relators XXXXXXXXyXy / XXXXXXXyy ratio (1, 0, 1, 1)
+  CAND partner XXXYXYXyxxxYYxyXXXy (other 19) relators XXXXXXXXYXY / XXXXXXXYY ratio (1, 0, 1, 1)
+  CAND partner XXyyyxYXYXYYYxYYYxy (other 19) relators XXYYYYYYY / XYXYYYYYYYY ratio (1, 0, -1, 1)
+  CAND partner XXYxyyyxyyyXyXyxYYY (other 19) relators XXyyyyyyy / XyXyyyyyyyy ratio (1, 0, -1, 1)
+  CAND partner XXYYYxyXyXyyyxyyyxY (other 19) relators XXyyyyyyy / XyXyyyyyyyy ratio (1, 0, -1, 1)
+  CAND partner XXyxYYYxYYYXYXYxyyy (other 19) relators XXYYYYYYY / XYXYYYYYYYY ratio (1, 0, -1, 1)
+  CAND partner XXXYxxxYxxxyxyxYXyy (other 19) relators XXXXXXXXYXY / XXXXXXXYY ratio (1, 0, 1, 1)
+  CAND partner XXXYXXXYxxxyyxYXyXy (other 19) relators XXXXXXXXyXy / XXXXXXXyy ratio (1, 0, 1, 1)
+  CAND partner XXXYXXXyXyXYxyyxxxY (other 19) relators XXXXXXXXyXy / XXXXXXXyy ratio (1, 0, 1, 1)
+  CAND partner XXXYXYXyxYYxxxyXXXy (other 19) relators XXXXXXXXYXY / XXXXXXXYY ratio (1, 0, 1, 1)
+  CAND partner XXyxYXYXYYYxYYYxyyy (other 19) relators XXYYYYYYY / XYXYYYYYYYY ratio (1, 0, -1, 1)
+  CAND partner XXYYYxyyyxyyyXyXyxY (other 19) relators XXyyyyyyy / XyXyyyyyyyy ratio (1, 0, -1, 1)
+  CAND partner XXYxyXyXyyyxyyyxYYY (other 19) relators XXyyyyyyy / XyXyyyyyyyy ratio (1, 0, -1, 1)
+  CAND partner XXyyyxYYYxYYYXYXYxy (other 19) relators XXYYYYYYY / XYXYYYYYYYY ratio (1, 0, -1, 1)
+  CAND partner XXXyXXXyXYXYxYYxxxy (other 18) relators XXXXXXXXYXY / XXXXXXXYY ratio (1, 0, 1, 1)
+  CAND partner XXXYXXXYXyXyxyyxxxY (other 18) relators XXXXXXXXyXy / XXXXXXXyy ratio (1, 0, 1, 1)
+  CAND partner XXXYXXXYxxxyyxyXyXY (other 18) relators XXXXXXXXyXy / XXXXXXXyy ratio (1, 0, 1, 1)
+  CAND partner XXXYxxxYxxxYxyxyXyy (other 18) relators XXXXXXXXYXY / XXXXXXXYY ratio (1, 0, 1, 1)
+  CAND partner XXyyyxYYYxYYYxYXYXy (other 18) relators XXYYYYYYY / XYXYYYYYYYY ratio (1, 0, -1, 1)
+  CAND partner XXYXyXyxyyyxyyyxYYY (other 18) relators XXyyyyyyy / XyXyyyyyyyy ratio (1, 0, -1, 1)
+  CAND partner XXYYYxyyyxyyyxyXyXY (other 18) relators XXyyyyyyy / XyXyyyyyyyy ratio (1, 0, -1, 1)
+  CAND partner XXyXYXYxYYYxYYYxyyy (other 18) relators XXYYYYYYY / XYXYYYYYYYY ratio (1, 0, -1, 1)
+  CAND partner XXXyXXXyxYYxxxYXYXy (other 16) relators XXXXXXXXYXY / XXXXXXXYY ratio (1, 0, 1, 1)
+  CAND partner XXXYXXXYxyyxxxyXyXY (other 16) relators XXXXXXXXyXy / XXXXXXXyy ratio (1, 0, 1, 1)
+  CAND partner XXXYXXXYXyXyxxxyyxY (other 16) relators XXXXXXXXyXy / XXXXXXXyy ratio (1, 0, 1, 1)
+  CAND partner XXXyXXXyXYXYxxxYYxy (other 16) relators XXXXXXXXYXY / XXXXXXXYY ratio (1, 0, 1, 1)
+  CAND partner XXyyyXYXYxYYYxYYYxy (other 16) relators XXYYYYYYY / XYXYYYYYYYY ratio (1, 0, -1, 1)
+  CAND partner XXYxyyyxyyyxyXyXYYY (other 16) relators XXyyyyyyy / XyXyyyyyyyy ratio (1, 0, -1, 1)
+  CAND partner XXYYYXyXyxyyyxyyyxY (other 16) relators XXyyyyyyy / XyXyyyyyyyy ratio (1, 0, -1, 1)
+  CAND partner XXyxYYYxYYYxYXYXyyy (other 16) relators XXYYYYYYY / XYXYYYYYYYY ratio (1, 0, -1, 1)
+  CAND partner XXXXyxxxyXYYXXXyxYxY (other 20) relators XXXXXXXYY / XXXXXXYxY ratio (1, 0, 1, 1)
+  CAND partner XXXXYxxxYXyyXXXYxyxy (other 20) relators XXXXXXXyy / XXXXXXyxy ratio (1, 0, 1, 1)
+  CAND partner XXXXyxyxYXXXyyXYxxxY (other 20) relators XXXXXXXyy / XXXXXXyxy ratio (1, 0, 1, 1)
+  CAND partner XXXXYxYxyXXXYYXyxxxy (other 20) relators XXXXXXXYY / XXXXXXYxY ratio (1, 0, 1, 1)
+  CAND partner XXYYYxyXyXYYYYxyyyxY (other 20) relators XXYYYYYYY / XYYYYYYXy ratio (1, 0, 1, 1)
+  CAND partner XXyxYYYxyyyyXYXYxyyy (other 20) relators XXyyyyyyy / XYXyyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXyyyxYXYXyyyyxYYYxy (other 20) relators XXyyyyyyy / XYXyyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXYxyyyxYYYYXyXyxYYY (other 20) relators XXYYYYYYY / XYYYYYYXy ratio (1, 0, 1, 1)
+  CAND partner XXXXyxxxyXXXYYXyxYxY (other 20) relators XXXXXXXYY / XXXXXXYxY ratio (1, 0, 1, 1)
+  CAND partner XXXXYxxxYXXXyyXYxyxy (other 20) relators XXXXXXXyy / XXXXXXyxy ratio (1, 0, 1, 1)
+  CAND partner XXXXyxyxYXyyXXXYxxxY (other 20) relators XXXXXXXyy / XXXXXXyxy ratio (1, 0, 1, 1)
+  CAND partner XXXXYxYxyXYYXXXyxxxy (other 20) relators XXXXXXXYY / XXXXXXYxY ratio (1, 0, 1, 1)
+  CAND partner XXYxyXyXYYYYxyyyxYYY (other 20) relators XXYYYYYYY / XYYYYYYXy ratio (1, 0, 1, 1)
+  CAND partner XXyyyxYYYxyyyyXYXYxy (other 20) relators XXyyyyyyy / XYXyyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXyxYXYXyyyyxYYYxyyy (other 20) relators XXyyyyyyy / XYXyyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXYYYxyyyxYYYYXyXyxY (other 20) relators XXYYYYYYY / XYYYYYYXy ratio (1, 0, 1, 1)
+  CAND partner XXXXyXYYXXXyxxxyxYxY (other 20) relators XXXXXXXYY / XXXXXXYxY ratio (1, 0, 1, 1)
+  CAND partner XXXXYXyyXXXYxxxYxyxy (other 20) relators XXXXXXXyy / XXXXXXyxy ratio (1, 0, 1, 1)
+  CAND partner XXXXyxyxYxxxYXXXyyXY (other 20) relators XXXXXXXyy / XXXXXXyxy ratio (1, 0, 1, 1)
+  CAND partner XXXXYxYxyxxxyXXXYYXy (other 20) relators XXXXXXXYY / XXXXXXYxY ratio (1, 0, 1, 1)
+  CAND partner XXYYYxyyyxyXyXYYYYxY (other 20) relators XXYYYYYYY / XYYYYYYXy ratio (1, 0, 1, 1)
+  CAND partner XXyxyyyyXYXYxYYYxyyy (other 20) relators XXyyyyyyy / XYXyyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXyyyxYYYxYXYXyyyyxy (other 20) relators XXyyyyyyy / XYXyyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXYxYYYYXyXyxyyyxYYY (other 20) relators XXYYYYYYY / XYYYYYYXy ratio (1, 0, 1, 1)
+  CAND partner XXXXyXXXYYXyxxxyxYxY (other 20) relators XXXXXXXYY / XXXXXXYxY ratio (1, 0, 1, 1)
+  CAND partner XXXXYXXXyyXYxxxYxyxy (other 20) relators XXXXXXXyy / XXXXXXyxy ratio (1, 0, 1, 1)
+  CAND partner XXXXyxyxYxxxYXyyXXXY (other 20) relators XXXXXXXyy / XXXXXXyxy ratio (1, 0, 1, 1)
+  CAND partner XXXXYxYxyxxxyXYYXXXy (other 20) relators XXXXXXXYY / XXXXXXYxY ratio (1, 0, 1, 1)
+  CAND partner XXYxyyyxyXyXYYYYxYYY (other 20) relators XXYYYYYYY / XYYYYYYXy ratio (1, 0, 1, 1)
+  CAND partner XXyyyxyyyyXYXYxYYYxy (other 20) relators XXyyyyyyy / XYXyyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXyxYYYxYXYXyyyyxyyy (other 20) relators XXyyyyyyy / XYXyyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXYYYxYYYYXyXyxyyyxY (other 20) relators XXYYYYYYY / XYYYYYYXy ratio (1, 0, 1, 1)
+  CAND partner XXXXyxxxyxYxYXYYXXXy (other 20) relators XXXXXXXYY / XXXXXXYxY ratio (1, 0, 1, 1)
+  CAND partner XXXXYxxxYxyxyXyyXXXY (other 20) relators XXXXXXXyy / XXXXXXyxy ratio (1, 0, 1, 1)
+  CAND partner XXXXYXXXyyXyxyxYxxxY (other 20) relators XXXXXXXyy / XXXXXXyxy ratio (1, 0, 1, 1)
+  CAND partner XXXXyXXXYYXYxYxyxxxy (other 20) relators XXXXXXXYY / XXXXXXYxY ratio (1, 0, 1, 1)
+  CAND partner XXYYYxYYYYxyyyxyXyXY (other 20) relators XXYYYYYYY / XYYYYYYXy ratio (1, 0, 1, 1)
+  CAND partner XXyXYXYxYYYxyyyyxyyy (other 20) relators XXyyyyyyy / XYXyyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXyyyxyyyyxYYYxYXYXy (other 20) relators XXyyyyyyy / XYXyyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXYXyXyxyyyxYYYYxYYY (other 20) relators XXYYYYYYY / XYYYYYYXy ratio (1, 0, 1, 1)
+  CAND partner XXXXyxYxYxxxyXYYXXXy (other 19) relators XXXXXXXYY / XXXXXXYxY ratio (1, 0, 1, 1)
+  CAND partner XXXXYxyxyxxxYXyyXXXY (other 19) relators XXXXXXXyy / XXXXXXyxy ratio (1, 0, 1, 1)
+  CAND partner XXXXYXXXyyXYxxxyxyxY (other 19) relators XXXXXXXyy / XXXXXXyxy ratio (1, 0, 1, 1)
+  CAND partner XXXXyXXXYYXyxxxYxYxy (other 19) relators XXXXXXXYY / XXXXXXYxY ratio (1, 0, 1, 1)
+  CAND partner XXYYYxYYYYxyXyXyyyxY (other 19) relators XXYYYYYYY / XYYYYYYXy ratio (1, 0, 1, 1)
+  CAND partner XXyxYYYXYXYxyyyyxyyy (other 19) relators XXyyyyyyy / XYXyyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXyyyxyyyyxYXYXYYYxy (other 19) relators XXyyyyyyy / XYXyyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXYxyyyXyXyxYYYYxYYY (other 19) relators XXYYYYYYY / XYYYYYYXy ratio (1, 0, 1, 1)
+  CAND partner XXXXyxxxYxYxyXYYXXXy (other 19) relators XXXXXXXYY / XXXXXXYxY ratio (1, 0, 1, 1)
+  CAND partner XXXXYxxxyxyxYXyyXXXY (other 19) relators XXXXXXXyy / XXXXXXyxy ratio (1, 0, 1, 1)
+  CAND partner XXXXYXXXyyXYxyxyxxxY (other 19) relators XXXXXXXyy / XXXXXXyxy ratio (1, 0, 1, 1)
+  CAND partner XXXXyXXXYYXyxYxYxxxy (other 19) relators XXXXXXXYY / XXXXXXYxY ratio (1, 0, 1, 1)
+  CAND partner XXYYYxYYYYxyyyXyXyxY (other 19) relators XXYYYYYYY / XYYYYYYXy ratio (1, 0, 1, 1)
+  CAND partner XXyxYXYXYYYxyyyyxyyy (other 19) relators XXyyyyyyy / XYXyyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXyyyxyyyyxYYYXYXYxy (other 19) relators XXyyyyyyy / XYXyyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXYxyXyXyyyxYYYYxYYY (other 19) relators XXYYYYYYY / XYYYYYYXy ratio (1, 0, 1, 1)
+  CAND partner XXXXyxxxyxYxYXXXYYXy (other 20) relators XXXXXXXYY / XXXXXXYxY ratio (1, 0, 1, 1)
+  CAND partner XXXXYxxxYxyxyXXXyyXY (other 20) relators XXXXXXXyy / XXXXXXyxy ratio (1, 0, 1, 1)
+  CAND partner XXXXYXyyXXXyxyxYxxxY (other 20) relators XXXXXXXyy / XXXXXXyxy ratio (1, 0, 1, 1)
+  CAND partner XXXXyXYYXXXYxYxyxxxy (other 20) relators XXXXXXXYY / XXXXXXYxY ratio (1, 0, 1, 1)
+  CAND partner XXYxYYYYxyyyxyXyXYYY (other 20) relators XXYYYYYYY / XYYYYYYXy ratio (1, 0, 1, 1)
+  CAND partner XXyyyXYXYxYYYxyyyyxy (other 20) relators XXyyyyyyy / XYXyyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXyxyyyyxYYYxYXYXyyy (other 20) relators XXyyyyyyy / XYXyyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXYYYXyXyxyyyxYYYYxY (other 20) relators XXYYYYYYY / XYYYYYYXy ratio (1, 0, 1, 1)
+  CAND partner XXXXyxYxYxxxyXXXYYXy (other 19) relators XXXXXXXYY / XXXXXXYxY ratio (1, 0, 1, 1)
+  CAND partner XXXXYxyxyxxxYXXXyyXY (other 19) relators XXXXXXXyy / XXXXXXyxy ratio (1, 0, 1, 1)
+  CAND partner XXXXYXyyXXXYxxxyxyxY (other 19) relators XXXXXXXyy / XXXXXXyxy ratio (1, 0, 1, 1)
+  CAND partner XXXXyXYYXXXyxxxYxYxy (other 19) relators XXXXXXXYY / XXXXXXYxY ratio (1, 0, 1, 1)
+  CAND partner XXYxYYYYxyXyXyyyxYYY (other 19) relators XXYYYYYYY / XYYYYYYXy ratio (1, 0, 1, 1)
+  CAND partner XXyyyxYYYXYXYxyyyyxy (other 19) relators XXyyyyyyy / XYXyyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXyxyyyyxYXYXYYYxyyy (other 19) relators XXyyyyyyy / XYXyyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXYYYxyyyXyXyxYYYYxY (other 19) relators XXYYYYYYY / XYYYYYYXy ratio (1, 0, 1, 1)
+  CAND partner XXXXyxxxYxYxyXXXYYXy (other 19) relators XXXXXXXYY / XXXXXXYxY ratio (1, 0, 1, 1)
+  CAND partner XXXXYxxxyxyxYXXXyyXY (other 19) relators XXXXXXXyy / XXXXXXyxy ratio (1, 0, 1, 1)
+  CAND partner XXXXYXyyXXXYxyxyxxxY (other 19) relators XXXXXXXyy / XXXXXXyxy ratio (1, 0, 1, 1)
+  CAND partner XXXXyXYYXXXyxYxYxxxy (other 19) relators XXXXXXXYY / XXXXXXYxY ratio (1, 0, 1, 1)
+  CAND partner XXYxYYYYxyyyXyXyxYYY (other 19) relators XXYYYYYYY / XYYYYYYXy ratio (1, 0, 1, 1)
+  CAND partner XXyyyxYXYXYYYxyyyyxy (other 19) relators XXyyyyyyy / XYXyyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXyxyyyyxYYYXYXYxyyy (other 19) relators XXyyyyyyy / XYXyyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXYYYxyXyXyyyxYYYYxY (other 19) relators XXYYYYYYY / XYYYYYYXy ratio (1, 0, 1, 1)
+  CAND partner XXXXyxYxYXYYXXXyxxxy (other 20) relators XXXXXXXYY / XXXXXXYxY ratio (1, 0, 1, 1)
+  CAND partner XXXXYxyxyXyyXXXYxxxY (other 20) relators XXXXXXXyy / XXXXXXyxy ratio (1, 0, 1, 1)
+  CAND partner XXXXYxxxYXXXyyXyxyxY (other 20) relators XXXXXXXyy / XXXXXXyxy ratio (1, 0, 1, 1)
+  CAND partner XXXXyxxxyXXXYYXYxYxy (other 20) relators XXXXXXXYY / XXXXXXYxY ratio (1, 0, 1, 1)
+  CAND partner XXYYYxyyyxYYYYxyXyXY (other 20) relators XXYYYYYYY / XYYYYYYXy ratio (1, 0, 1, 1)
+  CAND partner XXyXYXYxyyyyxYYYxyyy (other 20) relators XXyyyyyyy / XYXyyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXyyyxYYYxyyyyxYXYXy (other 20) relators XXyyyyyyy / XYXyyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXYXyXyxYYYYxyyyxYYY (other 20) relators XXYYYYYYY / XYYYYYYXy ratio (1, 0, 1, 1)
+  CAND partner XXXXyxYxYXXXYYXyxxxy (other 20) relators XXXXXXXYY / XXXXXXYxY ratio (1, 0, 1, 1)
+  CAND partner XXXXYxyxyXXXyyXYxxxY (other 20) relators XXXXXXXyy / XXXXXXyxy ratio (1, 0, 1, 1)
+  CAND partner XXXXYxxxYXyyXXXyxyxY (other 20) relators XXXXXXXyy / XXXXXXyxy ratio (1, 0, 1, 1)
+  CAND partner XXXXyxxxyXYYXXXYxYxy (other 20) relators XXXXXXXYY / XXXXXXYxY ratio (1, 0, 1, 1)
+  CAND partner XXYxyyyxYYYYxyXyXYYY (other 20) relators XXYYYYYYY / XYYYYYYXy ratio (1, 0, 1, 1)
+  CAND partner XXyyyXYXYxyyyyxYYYxy (other 20) relators XXyyyyyyy / XYXyyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXyxYYYxyyyyxYXYXyyy (other 20) relators XXyyyyyyy / XYXyyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXYYYXyXyxYYYYxyyyxY (other 20) relators XXYYYYYYY / XYYYYYYXy ratio (1, 0, 1, 1)
+  CAND partner XXXXXYxyxxyxxyXYxYXXY (other 15) relators XXXXXXYxY / XXXXXYxxY ratio (1, 0, 1, 1)
+  CAND partner XXXXXyxYxxYxxYXyxyXXy (other 15) relators XXXXXXyxy / XXXXXyxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXXyXXyxyXYxxYxxYxy (other 15) relators XXXXXXyxy / XXXXXyxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXXYXXYxYXyxxyxxyxY (other 15) relators XXXXXXYxY / XXXXXYxxY ratio (1, 0, 1, 1)
+  CAND partner XYYXYYXYxyyyyyxyyxYxy (other 15) relators XYYYYYXyy / XYYYYYYXy ratio (1, 0, -1, 1)
+  CAND partner XYXyxYYxYYxYXyyyyyXyy (other 15) relators XYXyyyyyy / XYYXyyyyy ratio (1, 0, 1, 1)
+  CAND partner XYXyyXyyyyyXYxYYxYYxy (other 15) relators XYXyyyyyy / XYYXyyyyy ratio (1, 0, 1, 1)
+  CAND partner XYYXYYXyxYxyyxyyyyyxY (other 15) relators XYYYYYXyy / XYYYYYYXy ratio (1, 0, -1, 1)
+  CAND partner XXXXXYYxYXXXyxxyxxyxY (other 19) relators XXXXXXYxY / XXXXXYxxY ratio (1, 0, 1, 1)
+  CAND partner XXXXXyyxyXXXYxxYxxYxy (other 19) relators XXXXXXyxy / XXXXXyxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXXyxYxxYxxYXXXyxyy (other 19) relators XXXXXXyxy / XXXXXyxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXXYxyxxyxxyXXXYxYY (other 19) relators XXXXXXYxY / XXXXXYxxY ratio (1, 0, 1, 1)
+  CAND partner XXyXYYYxyyxyyxyXYYYYY (other 19) relators XYYYYYXyy / XYYYYYYXy ratio (1, 0, -1, 1)
+  CAND partner XXyyyyyXYxYYxYYxyyyXY (other 19) relators XYXyyyyyy / XYYXyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXYXyyyxYYxYYxYXyyyyy (other 19) relators XYXyyyyyy / XYYXyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXYYYYYXyxyyxyyxYYYXy (other 19) relators XYYYYYXyy / XYYYYYYXy ratio (1, 0, -1, 1)
+  CAND partner XXXXXyxxyxYxxYYxYXXXy (other 20) relators XXXXXXYxY / XXXXXYxxY ratio (1, 0, 1, 1)
+  CAND partner XXXXXYxxYxyxxyyxyXXXY (other 20) relators XXXXXXyxy / XXXXXyxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXXYXXXyxyyxxyxYxxY (other 20) relators XXXXXXyxy / XXXXXyxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXXyXXXYxYYxxYxyxxy (other 20) relators XXXXXXYxY / XXXXXYxxY ratio (1, 0, 1, 1)
+  CAND partner XXyXYYYxYYYYYxyyxyXyy (other 20) relators XYYYYYXyy / XYYYYYYXy ratio (1, 0, -1, 1)
+  CAND partner XXYYXYxYYxyyyyyxyyyXY (other 20) relators XYXyyyyyy / XYYXyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXYXyyyxyyyyyxYYxYXYY (other 20) relators XYXyyyyyy / XYYXyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXyyXyxyyxYYYYYxYYYXy (other 20) relators XYYYYYXyy / XYYYYYYXy ratio (1, 0, -1, 1)
+  CAND partner XXXXXyxxyxYxxYXXYxYXy (other 20) relators XXXXXXYxY / XXXXXYxxY ratio (1, 0, 1, 1)
+  CAND partner XXXXXYxxYxyxxyXXyxyXY (other 20) relators XXXXXXyxy / XXXXXyxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXXYXyxyXXyxxyxYxxY (other 20) relators XXXXXXyxy / XXXXXyxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXXyXYxYXXYxxYxyxxy (other 20) relators XXXXXXYxY / XXXXXYxxY ratio (1, 0, 1, 1)
+  CAND partner XYYXyXYxYYYYYxyyxyXyy (other 20) relators XYYYYYXyy / XYYYYYYXy ratio (1, 0, -1, 1)
+  CAND partner XYXyyXYYXYxYYxyyyyyxy (other 20) relators XYXyyyyyy / XYYXyyyyy ratio (1, 0, 1, 1)
+  CAND partner XYXyxyyyyyxYYxYXYYXyy (other 20) relators XYXyyyyyy / XYYXyyyyy ratio (1, 0, 1, 1)
+  CAND partner XYYXYxYYxyyxYxyXyyyyy (other 20) relators XYYYYYXyy / XYYYYYYXy ratio (1, 0, -1, 1)
+  CAND partner XXXXXyxYxxYYxYXXXyxxy (other 20) relators XXXXXXYxY / XXXXXYxxY ratio (1, 0, 1, 1)
+  CAND partner XXXXXYxyxxyyxyXXXYxxY (other 20) relators XXXXXXyxy / XXXXXyxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXXYxxYXXXyxyyxxyxY (other 20) relators XXXXXXyxy / XXXXXyxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXXyxxyXXXYxYYxxYxy (other 20) relators XXXXXXYxY / XXXXXYxxY ratio (1, 0, 1, 1)
+  CAND partner XXyXYYYxyyxYYYYYxyXyy (other 20) relators XYYYYYXyy / XYYYYYYXy ratio (1, 0, -1, 1)
+  CAND partner XXYYXYxyyyyyxYYxyyyXY (other 20) relators XYXyyyyyy / XYYXyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXYXyyyxYYxyyyyyxYXYY (other 20) relators XYXyyyyyy / XYYXyyyyy ratio (1, 0, 1, 1)
+  CAND partner XXyyXyxYYYYYxyyxYYYXy (other 20) relators XYYYYYXyy / XYYYYYYXy ratio (1, 0, -1, 1)
+  CAND partner XXXXXyxYxxYXXYxYXyxxy (other 20) relators XXXXXXYxY / XXXXXYxxY ratio (1, 0, 1, 1)
+  CAND partner XXXXXYxyxxyXXyxyXYxxY (other 20) relators XXXXXXyxy / XXXXXyxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXXYxxYXyxyXXyxxyxY (other 20) relators XXXXXXyxy / XXXXXyxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXXyxxyXYxYXXYxxYxy (other 20) relators XXXXXXYxY / XXXXXYxxY ratio (1, 0, 1, 1)
+  CAND partner XYYXyXYxyyxYYYYYxyXyy (other 20) relators XYYYYYXyy / XYYYYYYXy ratio (1, 0, -1, 1)
+  CAND partner XYXyyXYYXYxyyyyyxYYxy (other 20) relators XYXyyyyyy / XYYXyyyyy ratio (1, 0, 1, 1)
+  CAND partner XYXyxYYxyyyyyxYXYYXyy (other 20) relators XYXyyyyyy / XYYXyyyyy ratio (1, 0, 1, 1)
+  CAND partner XYYXyyXyxYYYYYxyyxYXy (other 20) relators XYYYYYXyy / XYYYYYYXy ratio (1, 0, -1, 1)
+  CAND partner XXXXyxxyXYxYXXXyxYxxY (other 20) relators XXXXXXYxY / XXXXXYxxY ratio (1, 0, 1, 1)
+  CAND partner XXXXYxxYXyxyXXXYxyxxy (other 20) relators XXXXXXyxy / XXXXXyxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXyxxyxYXXXyxyXYxxY (other 20) relators XXXXXXyxy / XXXXXyxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXYxxYxyXXXYxYXyxxy (other 20) relators XXXXXXYxY / XXXXXYxxY ratio (1, 0, 1, 1)
+  CAND partner XYYXyyyyxYYxYXyyyxYxy (other 20) relators XYYYYYXyy / XYYYYYYXy ratio (1, 0, -1, 1)
+  CAND partner XYXyxYYxyyyyXYYXYxyyy (other 20) relators XYXyyyyyy / XYYXyyyyy ratio (1, 0, 1, 1)
+  CAND partner XYXyyyxYXYYXyyyyxYYxy (other 20) relators XYXyyyyyy / XYYXyyyyy ratio (1, 0, 1, 1)
+  CAND partner XYYXyxYxyyyXYxYYxyyyy (other 20) relators XYYYYYXyy / XYYYYYYXy ratio (1, 0, -1, 1)
+  CAND partner XXXXyxxyXXXYxYXyxYxxY (other 20) relators XXXXXXYxY / XXXXXYxxY ratio (1, 0, 1, 1)
+  CAND partner XXXXYxxYXXXyxyXYxyxxy (other 20) relators XXXXXXyxy / XXXXXyxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXyxxyxYXyxyXXXYxxY (other 20) relators XXXXXXyxy / XXXXXyxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXYxxYxyXYxYXXXyxxy (other 20) relators XXXXXXYxY / XXXXXYxxY ratio (1, 0, 1, 1)
+  CAND partner XYYXyyyyxYYxYXyxYxyyy (other 20) relators XYYYYYXyy / XYYYYYYXy ratio (1, 0, -1, 1)
+  CAND partner XYXyyyxYYxyyyyXYYXYxy (other 20) relators XYXyyyyyy / XYYXyyyyy ratio (1, 0, 1, 1)
+  CAND partner XYXyxYXYYXyyyyxYYxyyy (other 20) relators XYXyyyyyy / XYYXyyyyy ratio (1, 0, 1, 1)
+  CAND partner XYYXyyyxYxyXYxYYxyyyy (other 20) relators XYYYYYXyy / XYYYYYYXy ratio (1, 0, -1, 1)
+  CAND partner XXXXyXYxYXXXyxxyxYxxY (other 20) relators XXXXXXYxY / XXXXXYxxY ratio (1, 0, 1, 1)
+  CAND partner XXXXYXyxyXXXYxxYxyxxy (other 20) relators XXXXXXyxy / XXXXXyxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXyxxyxYxxYXXXyxyXY (other 20) relators XXXXXXyxy / XXXXXyxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXYxxYxyxxyXXXYxYXy (other 20) relators XXXXXXYxY / XXXXXYxxY ratio (1, 0, 1, 1)
+  CAND partner XYYXyyyxYxyXyyyyxYYxY (other 20) relators XYYYYYXyy / XYYYYYYXy ratio (1, 0, -1, 1)
+  CAND partner XYXyxyyyyXYYXYxYYxyyy (other 20) relators XYXyyyyyy / XYYXyyyyy ratio (1, 0, 1, 1)
+  CAND partner XYXyyyxYYxYXYYXyyyyxy (other 20) relators XYXyyyyyy / XYYXyyyyy ratio (1, 0, 1, 1)
+  CAND partner XYYXYxYYxyyyyXyxYxyyy (other 20) relators XYYYYYXyy / XYYYYYYXy ratio (1, 0, -1, 1)
+  CAND partner XXXXyXXXYxYXyxxyxYxxY (other 20) relators XXXXXXYxY / XXXXXYxxY ratio (1, 0, 1, 1)
+  CAND partner XXXXYXXXyxyXYxxYxyxxy (other 20) relators XXXXXXyxy / XXXXXyxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXyxxyxYxxYXyxyXXXY (other 20) relators XXXXXXyxy / XXXXXyxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXYxxYxyxxyXYxYXXXy (other 20) relators XXXXXXYxY / XXXXXYxxY ratio (1, 0, 1, 1)
+  CAND partner XYYXyxYxyyyXyyyyxYYxY (other 20) relators XYYYYYXyy / XYYYYYYXy ratio (1, 0, -1, 1)
+  CAND partner XYXyyyxyyyyXYYXYxYYxy (other 20) relators XYXyyyyyy / XYYXyyyyy ratio (1, 0, 1, 1)
+  CAND partner XYXyxYYxYXYYXyyyyxyyy (other 20) relators XYXyyyyyy / XYYXyyyyy ratio (1, 0, 1, 1)
+  CAND partner XYYXYxYYxyyyyXyyyxYxy (other 20) relators XYYYYYXyy / XYYYYYYXy ratio (1, 0, -1, 1)
+  CAND partner XXyxyXYxYXYXYxy (other 14) relators XXXXXYxxY / XYXYXYXYXyxyxy ratio (0, 1, 1, 0)
+  CAND partner XXYxYXyxyXyXyxY (other 14) relators XXXXXyxxy / XYxYxYXyXyXyXy ratio (0, 1, 1, 0)
+  CAND partner XXYxyXyXyxyXYxY (other 14) relators XXXXXyxxy / XYxYxYXyXyXyXy ratio (0, 1, 1, 0)
+  CAND partner XXyxYXYXYxYXyxy (other 14) relators XXXXXYxxY / XYXYXYXYXyxyxy ratio (0, 1, 1, 0)
+  CAND partner XYXYXyxYYxyxYXy (other 14) relators XYXYXYXYxyxyxY / XYYYYYXyy ratio (0, 1, 1, 0)
+  CAND partner XYXyxYxyyxYXyXy (other 14) relators XYYXyyyyy / XYxYxYxYxYXyXy ratio (0, 1, 1, 0)
+  CAND partner XYXyXyXYxyyxYxy (other 14) relators XYYXyyyyy / XYxYxYxYxYXyXy ratio (0, 1, 1, 0)
+  CAND partner XYXYXyXYxyxYYxy (other 14) relators XYXYXYXYxyxyxY / XYYYYYXyy ratio (0, 1, 1, 0)
+  CAND partner XXXXYxyxyxyXYxxYXY (other 15) relators XXXXXYxxY / XXXXYxxxY ratio (1, 0, 1, 1)
+  CAND partner XXXXyxYxYxYXyxxyXy (other 15) relators XXXXXyxxy / XXXXyxxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXyXyxxyXYxYxYxy (other 15) relators XXXXXyxxy / XXXXyxxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXYXYxxYXyxyxyxY (other 15) relators XXXXXYxxY / XXXXYxxxY ratio (1, 0, 1, 1)
+  CAND partner XYXYXYxyyyyxyxYYxy (other 15) relators XYYYYXyyy / XYYYYYXyy ratio (1, 0, -1, 1)
+  CAND partner XYYXyxYxYxYXyyyyXy (other 15) relators XYYXyyyyy / XYYYXyyyy ratio (1, 0, 1, 1)
+  CAND partner XYYXyXyyyyXYxYxYxy (other 15) relators XYYXyyyyy / XYYYXyyyy ratio (1, 0, 1, 1)
+  CAND partner XYXYXyxYYxyxyyyyxY (other 15) relators XYYYYXyyy / XYYYYYXyy ratio (1, 0, -1, 1)
+  CAND partner XXXXXYXyxyxyxYxxxYXY (other 17) relators XXXXXYxxY / XXXXYxxxY ratio (1, 0, 1, 1)
+  CAND partner XXXXXyXYxYxYxyxxxyXy (other 17) relators XXXXXyxxy / XXXXyxxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXXyXyxxxyxYxYxYXy (other 17) relators XXXXXyxxy / XXXXyxxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXXYXYxxxYxyxyxyXY (other 17) relators XXXXXYxxY / XXXXYxxxY ratio (1, 0, 1, 1)
+  CAND partner XYXYXyxyyyyyxyxYYYxY (other 17) relators XYYYYXyyy / XYYYYYXyy ratio (1, 0, -1, 1)
+  CAND partner XYYYXYxYxYxyXyyyyyXy (other 17) relators XYYXyyyyy / XYYYXyyyy ratio (1, 0, 1, 1)
+  CAND partner XYYYXyXyyyyyXyxYxYxY (other 17) relators XYYXyyyyy / XYYYXyyyy ratio (1, 0, 1, 1)
+  CAND partner XYXYXYxYYYxyxyyyyyxy (other 17) relators XYYYYXyyy / XYYYYYXyy ratio (1, 0, -1, 1)
+  CAND partner XXXXYxyxyxyXXXYxxYxY (other 19) relators XXXXXYxxY / XXXXYxxxY ratio (1, 0, 1, 1)
+  CAND partner XXXXyxYxYxYXXXyxxyxy (other 19) relators XXXXXyxxy / XXXXyxxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXyxyxxyXXXYxYxYxy (other 19) relators XXXXXyxxy / XXXXyxxxy ratio (1, 0, 1, 1)
+  CAND partner XXXXYxYxxYXXXyxyxyxY (other 19) relators XXXXXYxxY / XXXXYxxxY ratio (1, 0, 1, 1)
+  CAND partner XYXYXYxyyyyxYxYYxyyy (other 19) relators XYYYYXyyy / XYYYYYXyy ratio (1, 0, -1, 1)
+  CAND partner XYXYYXyyyxYxYxYXyyyy (other 19) relators XYYXyyyyy / XYYYXyyyy ratio (1, 0, 1, 1)
+  CAND partner XYXyyyyXYxYxYxyyyXYY (other 19) relators XYYXyyyyy / XYYYXyyyy ratio (1, 0, 1, 1)
+  CAND partner XYXYXyyyxYYxYxyyyyxY (other 19) relators XYYYYXyyy / XYYYYYXyy ratio (1, 0, -1, 1)
+  CAND partner XXXyyXYxxYYYxy (other 14) relators XXXXYxxxY / XYYYYXyyy ratio (0, 1, 1, 0)
+  CAND partner XXXYYXyxxyyyxY (other 14) relators XXXXyxxxy / XYYYXyyyy ratio (0, 1, 1, 0)
+  CAND partner XXXYxyyyxxyXYY (other 14) relators XXXXyxxxy / XYYYXyyyy ratio (0, 1, 1, 0)
+  CAND partner XXXyxYYYxxYXyy (other 14) relators XXXXYxxxY / XYYYYXyyy ratio (0, 1, 1, 0)
+  CAND partner XXXYYxxxYXyyyxY (other 15) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXYxyyyXYxxxYY (other 15) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXyxYYYxxyyyxY (other 15) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXYxyyyxxYYYxy (other 15) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXXYYxxxxYxyyyXY (other 17) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXXYXyyyxYxxxxYY (other 17) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXYxYYYYxxyyyyxy (other 17) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXyxyyyyxxYYYYxY (other 17) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXYxxxyyyXYxxxYXXY (other 19) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXYxxxYxxYXXXYxyyy (other 19) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXYxxYxxxYXXXyyyxY (other 19) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXYXXYxxxYXyyyxxxY (other 19) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXYYYxyyyxyyxYYYxy (other 19) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXYxyyyxYYxYYYxyyy (other 19) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXyyyxYYYxYYxyyyxY (other 19) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXyxYYYxyyxyyyxYYY (other 19) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXYYYxxxyXXXyyxxxy (other 19) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXYxxxYYXXXYxxxyyy (other 19) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXyyyxYYYxxyyyxYYY (other 19) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXYYYxyyyxxYYYxyyy (other 19) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXXXXyyyXYxxxYYxxxxY (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXXXXYYYXyxxxyyxxxxy (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXXXXyxxxxyyxxxyXYYY (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXXXXYxxxxYYxxxYXyyy (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXyyyyyyxYYYYxxYYYxy (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXYxyyyxxyyyyxYYYYYY (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXYYYYYYxyyyyxxyyyxY (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXyxYYYxxYYYYxyyyyyy (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXXYYYxxxxyxxxyyXXXy (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXXYXXXYYxxxYxxxxyyy (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXyyyyxyyyxxYYYxYYYY (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXYYYYxYYYxxyyyxyyyy (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXXYYxxxxYxxxyyyXXXY (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXXYXXXyyyxxxYxxxxYY (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXYYYxYYYYxxyyyyxyyy (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXyyyxyyyyxxYYYYxYYY (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXXYxxYxxxxYxyyyXXXY (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXXYXXYxxxxYxxxyyyXY (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXXYXyyyxxxYxxxxYXXY (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXXYXXXyyyxYxxxxYxxY (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXYxYYYYxYYxyyyyxyyy (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXYYYxYYYYxyyxyyyyxy (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXyxyyyyxyyxYYYYxYYY (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXyyyxyyyyxYYxYYYYxY (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXXyxxyXXXyxYYYxxxxy (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXXYYYXyxxxyXXyxxxxy (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXXYxxxxyyyxYXXXYxxY (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXXYxxxxYXXYxxxYXyyy (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXyyyyxYYYYxyyxYYYxy (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXYxyyyxYYxyyyyxYYYY (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXYYYYxyyyyxYYxyyyxY (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXyxYYYxyyxYYYYxyyyy (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXXyyXXXyxxxYYYxxxxy (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXXYYXXXYxxxyyyxxxxY (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXXYxxxxyyyxxxYXXXYY (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXXYxxxxYYxxxYXXXyyy (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXyyyyxYYYYxxYYYxyyy (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXYYYxyyyxxyyyyxYYYY (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXYYYYxyyyyxxyyyxYYY (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXyyyxYYYxxYYYYxyyyy (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXYxxxYxxYXyyyyxYXXY (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXYXXYxyyyyXYxxYxxxY (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXXyxYYxYYYxyyyxyyxY (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXXYxyyxyyyxYYYxYYxy (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXYxxxyXYxxxYXXXyyxY (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXYYxyXXXyxxxYXyxxxy (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXYxxxyyXYxxxYXXXyxY (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXYxxxYXyxxxYXXXYxyy (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXyyyxYYYxyXYYYxyyyxY (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXyxYYYxyyyXYxyyyxYYY (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXYYYxyyyxYXyyyxYYYxy (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXYxyyyxYYYXyxYYYxyyy (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXYYxxxyXXXyxYXyxxxy (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXYxxxYXyxYXXXYxxxyy (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXyyyxYYYxyXYxyyyxYYY (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXYYYxyyyxYXyxYYYxyyy (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXYxxxyXXXyxYYXyxxxy (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXYxxxYXyyxYXXXYxxxy (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXYxyyyxYYYXyyyxYYYxy (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXyxYYYxyyyXYYYxyyyxY (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXYYxxxYXYXyyyyyxYxY (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXYxYxyyyyyXYXYxxxYY (other 21) relators XXXXYxxxY / XXXXyxxxy ratio (1, 0, 0, -1)
+  CAND partner XXXXXyxyxYYYxxyyyxYxY (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  CAND partner XXXXXYxYxyyyxxYYYxyxy (other 21) relators XYYYXyyyy / XYYYYXyyy ratio (1, 0, 0, -1)
+  REP partner XXyxYxYxYXYXYxyXXyy relators XXXXXYY / XXXXXYxxY orbit_size 8
+  REP partner XXXXYxyxYxyxYXXYxY relators XXXYxxY / XYXYYYYYY orbit_size 8
+  REP partner XXYXXYYYxyXyxyXyxY relators XXXXXXYXY / XXXXXXYxY orbit_size 8
+  REP partner XXXyXYXYXXXyxYYxxxy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXYxxxyxyxYxxxYXyy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXyXXXyxYYxxxyXYXY relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXYxxxYxxxyxyxYXyy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXyXXXyXYXYxYYxxxy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXyXXXyxYYxxxYXYXy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXXyxxxyXYYXXXyxYxY relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyxxxyXXXYYXyxYxY relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyXYYXXXyxxxyxYxY relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyXXXYYXyxxxyxYxY relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyxxxyxYxYXYYXXXy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyxYxYxxxyXYYXXXy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyxxxYxYxyXYYXXXy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyxxxyxYxYXXXYYXy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyxYxYxxxyXXXYYXy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyxxxYxYxyXXXYYXy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyxYxYXYYXXXyxxxy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyxYxYXXXYYXyxxxy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXXYxyxxyxxyXYxYXXY relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXXYYxYXXXyxxyxxyxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXXyxxyxYxxYYxYXXXy relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXXyxxyxYxxYXXYxYXy relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXXyxYxxYYxYXXXyxxy relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXXyxYxxYXXYxYXyxxy relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXyxxyXYxYXXXyxYxxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXyxxyXXXYxYXyxYxxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXyXYxYXXXyxxyxYxxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXyXXXYxYXyxxyxYxxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXyxyXYxYXYXYxy relators XXXXXYxxY / XYXYXYXYXyxyxy orbit_size 8
+  REP partner XXXXYxyxyxyXYxxYXY relators XXXXXYxxY / XXXXYxxxY orbit_size 8
+  REP partner XXXXXYXyxyxyxYxxxYXY relators XXXXXYxxY / XXXXYxxxY orbit_size 8
+  REP partner XXXXYxyxyxyXXXYxxYxY relators XXXXXYxxY / XXXXYxxxY orbit_size 8
+  REP partner XXXyyXYxxYYYxy relators XXXXYxxxY / XYYYYXyyy orbit_size 4
+  REP partner XXXYYxxxYXyyyxY relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXXYYxxxxYxyyyXY relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXYxxxyyyXYxxxYXXY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXYYYxxxyXXXyyxxxy relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXXXXyyyXYxxxYYxxxxY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXXYYYxxxxyxxxyyXXXy relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXXYYxxxxYxxxyyyXXXY relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXXYxxYxxxxYxyyyXXXY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXXyxxyXXXyxYYYxxxxy relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXXyyXXXyxxxYYYxxxxy relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXYxxxYxxYXyyyyxYXXY relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXYxxxyXYxxxYXXXyyxY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXYYxxxyXXXyxYXyxxxy relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXYxxxyXXXyxYYXyxxxy relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXYYxxxYXYXyyyyyxYxY relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+# signed-permutation orbits of candidates: 51
+
+## round30_bridgelemma_separate.py on the 51 representatives, S_n n <= 5
+OPEN w=XXyxYxYxYXYXYxyXXyy r=XXXXXYY t=XXXXXYxxY (no separating homomorphism to S_n, n <= 5)
+SEPARATED w=XXXXYxyxYxyxYXXYxY r=XXXYxxY t=XYXYYYYYY in S_4: X=1,0,2,3 Y=1,2,3,0 types (4,) vs (1, 1, 2)
+OPEN w=XXYXXYYYxyXyxyXyxY r=XXXXXXYXY t=XXXXXXYxY (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXyXYXYXXXyxYYxxxy r=XXXXXXXXYXY t=XXXXXXXYY (no separating homomorphism to S_n, n <= 5)
+SEPARATED w=XXXYxxxyxyxYxxxYXyy r=XXXXXXXXYXY t=XXXXXXXYY in S_4: X=1,2,3,0 Y=0,2,3,1 types (1, 1, 2) vs (4,)
+SEPARATED w=XXXyXXXyxYYxxxyXYXY r=XXXXXXXXYXY t=XXXXXXXYY in S_4: X=1,2,3,0 Y=0,2,3,1 types (1, 1, 2) vs (4,)
+OPEN w=XXXYxxxYxxxyxyxYXyy r=XXXXXXXXYXY t=XXXXXXXYY (no separating homomorphism to S_n, n <= 5)
+SEPARATED w=XXXyXXXyXYXYxYYxxxy r=XXXXXXXXYXY t=XXXXXXXYY in S_4: X=1,2,3,0 Y=0,2,3,1 types (1, 1, 2) vs (4,)
+SEPARATED w=XXXyXXXyxYYxxxYXYXy r=XXXXXXXXYXY t=XXXXXXXYY in S_5: X=1,2,3,0,4 Y=0,1,3,4,2 types (1, 4) vs (2, 3)
+SEPARATED w=XXXXyxxxyXYYXXXyxYxY r=XXXXXXXYY t=XXXXXXYxY in S_5: X=1,2,0,3,4 Y=2,3,4,0,1 types (1, 1, 3) vs (5,)
+SEPARATED w=XXXXyxxxyXXXYYXyxYxY r=XXXXXXXYY t=XXXXXXYxY in S_5: X=1,2,3,4,0 Y=0,1,3,4,2 types (5,) vs (1, 2, 2)
+SEPARATED w=XXXXyXYYXXXyxxxyxYxY r=XXXXXXXYY t=XXXXXXYxY in S_5: X=1,2,3,4,0 Y=0,1,3,4,2 types (5,) vs (1, 2, 2)
+OPEN w=XXXXyXXXYYXyxxxyxYxY r=XXXXXXXYY t=XXXXXXYxY (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXXyxxxyxYxYXYYXXXy r=XXXXXXXYY t=XXXXXXYxY (no separating homomorphism to S_n, n <= 5)
+SEPARATED w=XXXXyxYxYxxxyXYYXXXy r=XXXXXXXYY t=XXXXXXYxY in S_4: X=1,2,3,0 Y=1,3,0,2 types (1, 1, 2) vs (4,)
+OPEN w=XXXXyxxxYxYxyXYYXXXy r=XXXXXXXYY t=XXXXXXYxY (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXXyxxxyxYxYXXXYYXy r=XXXXXXXYY t=XXXXXXYxY (no separating homomorphism to S_n, n <= 5)
+SEPARATED w=XXXXyxYxYxxxyXXXYYXy r=XXXXXXXYY t=XXXXXXYxY in S_4: X=1,2,3,0 Y=1,3,0,2 types (1, 1, 2) vs (4,)
+OPEN w=XXXXyxxxYxYxyXXXYYXy r=XXXXXXXYY t=XXXXXXYxY (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXXyxYxYXYYXXXyxxxy r=XXXXXXXYY t=XXXXXXYxY (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXXyxYxYXXXYYXyxxxy r=XXXXXXXYY t=XXXXXXYxY (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXXXYxyxxyxxyXYxYXXY r=XXXXXXYxY t=XXXXXYxxY (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXXXYYxYXXXyxxyxxyxY r=XXXXXXYxY t=XXXXXYxxY (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXXXyxxyxYxxYYxYXXXy r=XXXXXXYxY t=XXXXXYxxY (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXXXyxxyxYxxYXXYxYXy r=XXXXXXYxY t=XXXXXYxxY (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXXXyxYxxYYxYXXXyxxy r=XXXXXXYxY t=XXXXXYxxY (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXXXyxYxxYXXYxYXyxxy r=XXXXXXYxY t=XXXXXYxxY (no separating homomorphism to S_n, n <= 5)
+SEPARATED w=XXXXyxxyXYxYXXXyxYxxY r=XXXXXXYxY t=XXXXXYxxY in S_5: X=1,2,0,3,4 Y=0,3,4,1,2 types (1, 1, 3) vs (5,)
+SEPARATED w=XXXXyxxyXXXYxYXyxYxxY r=XXXXXXYxY t=XXXXXYxxY in S_5: X=1,2,3,4,0 Y=1,2,4,0,3 types (5,) vs (1, 2, 2)
+SEPARATED w=XXXXyXYxYXXXyxxyxYxxY r=XXXXXXYxY t=XXXXXYxxY in S_5: X=1,2,3,4,0 Y=1,2,4,0,3 types (5,) vs (1, 2, 2)
+OPEN w=XXXXyXXXYxYXyxxyxYxxY r=XXXXXXYxY t=XXXXXYxxY (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXyxyXYxYXYXYxy r=XXXXXYxxY t=XYXYXYXYXyxyxy (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXXYxyxyxyXYxxYXY r=XXXXXYxxY t=XXXXYxxxY (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXXXYXyxyxyxYxxxYXY r=XXXXXYxxY t=XXXXYxxxY (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXXYxyxyxyXXXYxxYxY r=XXXXXYxxY t=XXXXYxxxY (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXyyXYxxYYYxy r=XXXXYxxxY t=XYYYYXyyy (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXYYxxxYXyyyxY r=XXXXYxxxY t=XXXXyxxxy (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXXYYxxxxYxyyyXY r=XXXXYxxxY t=XXXXyxxxy (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXYxxxyyyXYxxxYXXY r=XXXXYxxxY t=XXXXyxxxy (no separating homomorphism to S_n, n <= 5)
+SEPARATED w=XXXYYYxxxyXXXyyxxxy r=XXXXYxxxY t=XXXXyxxxy in S_5: X=1,2,3,4,0 Y=1,2,4,0,3 types (1, 2, 2) vs (5,)
+OPEN w=XXXXXXyyyXYxxxYYxxxxY r=XXXXYxxxY t=XXXXyxxxy (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXXYYYxxxxyxxxyyXXXy r=XXXXYxxxY t=XXXXyxxxy (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXXYYxxxxYxxxyyyXXXY r=XXXXYxxxY t=XXXXyxxxy (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXXYxxYxxxxYxyyyXXXY r=XXXXYxxxY t=XXXXyxxxy (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXXyxxyXXXyxYYYxxxxy r=XXXXYxxxY t=XXXXyxxxy (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXXyyXXXyxxxYYYxxxxy r=XXXXYxxxY t=XXXXyxxxy (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXYxxxYxxYXyyyyxYXXY r=XXXXYxxxY t=XXXXyxxxy (no separating homomorphism to S_n, n <= 5)
+SEPARATED w=XXXYxxxyXYxxxYXXXyyxY r=XXXXYxxxY t=XXXXyxxxy in S_5: X=1,2,3,4,0 Y=1,2,4,0,3 types (1, 2, 2) vs (5,)
+OPEN w=XXXYYxxxyXXXyxYXyxxxy r=XXXXYxxxY t=XXXXyxxxy (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXYxxxyXXXyxYYXyxxxy r=XXXXYxxxY t=XXXXyxxxy (no separating homomorphism to S_n, n <= 5)
+OPEN w=XXXYYxxxYXYXyyyyyxYxY r=XXXXYxxxY t=XXXXyxxxy (no separating homomorphism to S_n, n <= 5)
+# candidates separated 15, open 36
+
+## same, S_n n <= 7, on the 36 open ones
+SEPARATED w=XXyxYxYxYXYXYxyXXyy r=XXXXXYY t=XXXXXYxxY in S_7: X=1,2,3,4,5,6,0 Y=0,2,6,4,5,3,1 types (1, 2, 4) vs (1, 3, 3)
+SEPARATED w=XXYXXYYYxyXyxyXyxY r=XXXXXXYXY t=XXXXXXYxY in S_7: X=1,2,3,4,5,6,0 Y=0,1,6,3,5,4,2 types (1, 2, 4) vs (1, 3, 3)
+OPEN w=XXXyXYXYXXXyxYYxxxy r=XXXXXXXXYXY t=XXXXXXXYY (no separating homomorphism to S_n, n <= 7)
+OPEN w=XXXYxxxYxxxyxyxYXyy r=XXXXXXXXYXY t=XXXXXXXYY (no separating homomorphism to S_n, n <= 7)
+SEPARATED w=XXXXyXXXYYXyxxxyxYxY r=XXXXXXXYY t=XXXXXXYxY in S_6: X=1,2,3,0,4,5 Y=0,4,3,5,1,2 types (1, 2, 3) vs (6,)
+OPEN w=XXXXyxxxyxYxYXYYXXXy r=XXXXXXXYY t=XXXXXXYxY (no separating homomorphism to S_n, n <= 7)
+OPEN w=XXXXyxxxYxYxyXYYXXXy r=XXXXXXXYY t=XXXXXXYxY (no separating homomorphism to S_n, n <= 7)
+OPEN w=XXXXyxxxyxYxYXXXYYXy r=XXXXXXXYY t=XXXXXXYxY (no separating homomorphism to S_n, n <= 7)
+OPEN w=XXXXyxxxYxYxyXXXYYXy r=XXXXXXXYY t=XXXXXXYxY (no separating homomorphism to S_n, n <= 7)
+SEPARATED w=XXXXyxYxYXYYXXXyxxxy r=XXXXXXXYY t=XXXXXXYxY in S_6: X=1,2,3,4,5,0 Y=0,3,1,2,5,4 types (6,) vs (1, 1, 4)
+SEPARATED w=XXXXyxYxYXXXYYXyxxxy r=XXXXXXXYY t=XXXXXXYxY in S_6: X=1,2,3,4,5,0 Y=1,3,4,5,0,2 types (1, 1, 4) vs (6,)
+OPEN w=XXXXXYxyxxyxxyXYxYXXY r=XXXXXXYxY t=XXXXXYxxY (no separating homomorphism to S_n, n <= 7)
+SEPARATED w=XXXXXYYxYXXXyxxyxxyxY r=XXXXXXYxY t=XXXXXYxxY in S_7: X=1,2,3,4,5,0,6 Y=0,5,1,2,4,6,3 types (2, 5) vs (1, 6)
+OPEN w=XXXXXyxxyxYxxYYxYXXXy r=XXXXXXYxY t=XXXXXYxxY (no separating homomorphism to S_n, n <= 7)
+OPEN w=XXXXXyxxyxYxxYXXYxYXy r=XXXXXXYxY t=XXXXXYxxY (no separating homomorphism to S_n, n <= 7)
+SEPARATED w=XXXXXyxYxxYYxYXXXyxxy r=XXXXXXYxY t=XXXXXYxxY in S_6: X=1,2,3,4,5,0 Y=0,1,4,3,5,2 types (6,) vs (1, 1, 4)
+SEPARATED w=XXXXXyxYxxYXXYxYXyxxy r=XXXXXXYxY t=XXXXXYxxY in S_6: X=1,2,3,4,5,0 Y=2,4,5,0,1,3 types (1, 1, 4) vs (6,)
+SEPARATED w=XXXXyXXXYxYXyxxyxYxxY r=XXXXXXYxY t=XXXXXYxxY in S_6: X=1,2,3,0,4,5 Y=1,4,0,5,2,3 types (1, 2, 3) vs (6,)
+OPEN w=XXyxyXYxYXYXYxy r=XXXXXYxxY t=XYXYXYXYXyxyxy (no separating homomorphism to S_n, n <= 7)
+OPEN w=XXXXYxyxyxyXYxxYXY r=XXXXXYxxY t=XXXXYxxxY (no separating homomorphism to S_n, n <= 7)
+SEPARATED w=XXXXXYXyxyxyxYxxxYXY r=XXXXXYxxY t=XXXXYxxxY in S_7: X=1,2,3,4,0,5,6 Y=0,3,1,2,5,6,4 types (7,) vs (1, 2, 4)
+SEPARATED w=XXXXYxyxyxyXXXYxxYxY r=XXXXXYxxY t=XXXXYxxxY in S_7: X=1,2,3,4,5,0,6 Y=0,1,3,2,5,6,4 types (2, 5) vs (1, 6)
+OPEN w=XXXyyXYxxYYYxy r=XXXXYxxxY t=XYYYYXyyy (no separating homomorphism to S_n, n <= 7)
+OPEN w=XXXYYxxxYXyyyxY r=XXXXYxxxY t=XXXXyxxxy (no separating homomorphism to S_n, n <= 7)
+SEPARATED w=XXXXYYxxxxYxyyyXY r=XXXXYxxxY t=XXXXyxxxy in S_7: X=1,2,3,4,0,5,6 Y=0,1,3,5,2,6,4 types (7,) vs (1, 2, 4)
+SEPARATED w=XXXYxxxyyyXYxxxYXXY r=XXXXYxxxY t=XXXXyxxxy in S_7: X=1,2,3,4,5,0,6 Y=0,5,6,1,3,4,2 types (1, 6) vs (2, 5)
+OPEN w=XXXXXXyyyXYxxxYYxxxxY r=XXXXYxxxY t=XXXXyxxxy (no separating homomorphism to S_n, n <= 7)
+SEPARATED w=XXXXYYYxxxxyxxxyyXXXy r=XXXXYxxxY t=XXXXyxxxy in S_7: X=1,2,3,4,5,6,0 Y=0,2,5,3,1,6,4 types (1, 1, 1, 2, 2) vs (1, 3, 3)
+SEPARATED w=XXXXYYxxxxYxxxyyyXXXY r=XXXXYxxxY t=XXXXyxxxy in S_7: X=1,2,3,4,5,6,0 Y=0,2,5,3,1,6,4 types (1, 1, 1, 2, 2) vs (1, 3, 3)
+SEPARATED w=XXXXYxxYxxxxYxyyyXXXY r=XXXXYxxxY t=XXXXyxxxy in S_7: X=1,2,3,0,5,4,6 Y=1,4,6,5,2,0,3 types (2, 2, 3) vs (1, 1, 1, 2, 2)
+OPEN w=XXXXyxxyXXXyxYYYxxxxy r=XXXXYxxxY t=XXXXyxxxy (no separating homomorphism to S_n, n <= 7)
+SEPARATED w=XXXXyyXXXyxxxYYYxxxxy r=XXXXYxxxY t=XXXXyxxxy in S_7: X=1,2,3,4,5,6,0 Y=0,2,5,3,1,6,4 types (1, 1, 1, 2, 2) vs (1, 3, 3)
+OPEN w=XXXYxxxYxxYXyyyyxYXXY r=XXXXYxxxY t=XXXXyxxxy (no separating homomorphism to S_n, n <= 7)
+OPEN w=XXXYYxxxyXXXyxYXyxxxy r=XXXXYxxxY t=XXXXyxxxy (no separating homomorphism to S_n, n <= 7)
+OPEN w=XXXYxxxyXXXyxYYXyxxxy r=XXXXYxxxY t=XXXXyxxxy (no separating homomorphism to S_n, n <= 7)
+SEPARATED w=XXXYYxxxYXYXyyyyyxYxY r=XXXXYxxxY t=XXXXyxxxy in S_7: X=1,2,3,0,5,4,6 Y=1,4,3,6,5,2,0 types (2, 2, 3) vs (1, 2, 4)
+# candidates separated 18, open 18
+
+## python3 -B experiments/round31_family_lowindex.py open7 9
+# 18 open candidates from q1/open7_f3.txt; MAXIDX=9
+SEPARATED w=XXXyXYXYXXXyxYYxxxy r=XXXXXXXXYXY t=XXXXXXXYY in S_8: X=1,2,0,5,3,7,4,6 Y=0,3,1,5,2,7,4,6 crit cycletype
+SEPARATED w=XXXYxxxYxxxyxyxYXyy r=XXXXXXXXYXY t=XXXXXXXYY in S_8: X=1,4,0,5,7,6,2,3 Y=1,5,3,0,7,2,4,6 crit cycletype
+SEPARATED w=XXXXyxxxyxYxYXYYXXXy r=XXXXXXXYY t=XXXXXXYxY in S_8: X=0,2,5,1,4,6,7,3 Y=1,4,0,6,3,5,2,7 crit cycletype
+SEPARATED w=XXXXyxxxYxYxyXYYXXXy r=XXXXXXXYY t=XXXXXXYxY in S_8: X=1,3,0,7,5,2,4,6 Y=3,5,4,6,0,7,1,2 crit cycletype
+SEPARATED w=XXXXyxxxyxYxYXXXYYXy r=XXXXXXXYY t=XXXXXXYxY in S_9: X=1,3,0,6,5,7,8,2,4 Y=3,5,7,2,0,4,1,8,6 crit cycletype
+SEPARATED w=XXXXyxxxYxYxyXXXYYXy r=XXXXXXXYY t=XXXXXXYxY in S_8: X=1,2,0,5,7,4,3,6 Y=0,2,4,1,6,7,5,3 crit cycletype
+OPEN w=XXXXXYxyxxyxxyXYxYXXY r=XXXXXXYxY t=XXXXXYxxY (no separating quotient of index <= 9; subgroups=40)
+SEPARATED w=XXXXXyxxyxYxxYYxYXXXy r=XXXXXXYxY t=XXXXXYxxY in S_8: X=0,2,4,1,7,3,6,5 Y=1,0,4,6,2,7,3,5 crit cycletype
+SEPARATED w=XXXXXyxxyxYxxYXXYxYXy r=XXXXXXYxY t=XXXXXYxxY in S_9: X=1,3,0,6,7,2,4,8,5 Y=0,2,4,3,1,5,8,6,7 crit cycletype
+SEPARATED w=XXyxyXYxYXYXYxy r=XXXXXYxxY t=XYXYXYXYXyxyxy in S_9: X=0,3,1,6,2,8,7,4,5 Y=1,4,0,6,8,2,5,3,7 crit cycletype
+OPEN w=XXXXYxyxyxyXYxxYXY r=XXXXXYxxY t=XXXXYxxxY (no separating quotient of index <= 9; subgroups=40)
+SEPARATED w=XXXyyXYxxYYYxy r=XXXXYxxxY t=XYYYYXyyy in S_9: X=0,3,4,5,1,6,2,8,7 Y=1,5,0,7,2,3,8,6,4 crit cycletype
+OPEN w=XXXYYxxxYXyyyxY r=XXXXYxxxY t=XXXXyxxxy (no separating quotient of index <= 9; subgroups=40)
+OPEN w=XXXXXXyyyXYxxxYYxxxxY r=XXXXYxxxY t=XXXXyxxxy (no separating quotient of index <= 9; subgroups=12)
+SEPARATED w=XXXXyxxyXXXyxYYYxxxxy r=XXXXYxxxY t=XXXXyxxxy in S_9: X=1,3,0,4,2,8,7,5,6 Y=0,4,6,7,8,1,3,2,5 crit cycletype
+SEPARATED w=XXXYxxxYxxYXyyyyxYXXY r=XXXXYxxxY t=XXXXyxxxy in S_8: X=1,3,0,5,2,6,7,4 Y=0,2,1,4,6,7,3,5 crit cycletype
+SEPARATED w=XXXYYxxxyXXXyxYXyxxxy r=XXXXYxxxY t=XXXXyxxxy in S_8: X=1,0,3,5,2,6,7,4 Y=0,2,5,1,7,4,3,6 crit cycletype
+OPEN w=XXXYxxxyXXXyxYYXyxxxy r=XXXXYxxxY t=XXXXyxxxy (no separating quotient of index <= 9; subgroups=14)
+# separated 13, open 5, of 18 sent to GAP
+
+## python3 -B experiments/round31_family_lowindex.py open9 11
+# 5 open candidates from q1/open9_f3.txt; MAXIDX=11
+SEPARATED w=XXXXXYxyxxyxxyXYxYXXY r=XXXXXXYxY t=XXXXXYxxY in S_11: X=0,3,6,2,1,4,7,9,10,8,5 Y=1,5,0,8,7,6,3,2,10,4,9 crit cycletype
+SEPARATED w=XXXXYxyxyxyXYxxYXY r=XXXXXYxxY t=XXXXYxxxY in S_11: X=1,3,0,6,2,9,8,4,10,7,5 Y=0,2,5,1,7,10,3,8,4,6,9 crit cycletype
+SEPARATED w=XXXYYxxxYXyyyxY r=XXXXYxxxY t=XXXXyxxxy in S_11: X=1,3,0,7,2,10,8,5,4,6,9 Y=0,1,5,7,9,6,2,3,8,4,10 crit cycletype
+OPEN w=XXXXXXyyyXYxxxYYxxxxY r=XXXXYxxxY t=XXXXyxxxy (no separating quotient of index <= 11; subgroups=17)
+OPEN w=XXXYxxxyXXXyxYYXyxxxy r=XXXXYxxxY t=XXXXyxxxy (no separating quotient of index <= 11; subgroups=29)
+# separated 3, open 2, of 5 sent to GAP
+
+## gap -q -o 2g experiments/round31_family_gquot.g
+# case 1 PSL(2,7): 0 epimorphisms
+# case 1 PSL(2,8): 0 epimorphisms
+# case 1 PSL(2,9): 0 epimorphisms
+# case 1 PSL(2,11): 0 epimorphisms
+# case 1 PSL(2,13): 0 epimorphisms
+# case 1 PSL(2,16): 0 epimorphisms
+# case 1 PSL(2,17): 0 epimorphisms
+# case 1 PSL(2,19): 0 epimorphisms
+# case 1 PSL(2,23): 0 epimorphisms
+# case 1 PSL(2,25): 0 epimorphisms
+# case 1 PSL(2,27): 0 epimorphisms
+# case 1 PSL(2,29): 0 epimorphisms
+SEPARATED w=XXXXXXyyyXYxxxYYxxxxY r=XXXXYxxxY t=XXXXyxxxy in S_32: X=0,9,1,18,6,29,20,4,15,30,28,10,7,13,22,21,26,3,27,23,25,17,12,16,5,8,24,14,31,11,19,2 Y=11,0,18,14,19,27,25,29,5,28,23,24,15,9,12,30,2,17,6,22,31,8,20,1,4,21,13,3,16,26,10,7 crit cycletype group PSL(2,31)
+# case 1 PSL(2,31): 1 epimorphisms
+# case 2 PSL(2,7): 0 epimorphisms
+# case 2 PSL(2,8): 0 epimorphisms
+# case 2 PSL(2,9): 0 epimorphisms
+# case 2 PSL(2,11): 0 epimorphisms
+# case 2 PSL(2,13): 0 epimorphisms
+# case 2 PSL(2,16): 0 epimorphisms
+# case 2 PSL(2,17): 0 epimorphisms
+# case 2 PSL(2,19): 0 epimorphisms
+# case 2 PSL(2,23): 0 epimorphisms
+# case 2 PSL(2,25): 0 epimorphisms
+# case 2 PSL(2,27): 1 epimorphisms
+# case 2 PSL(2,29): 1 epimorphisms
+# case 2 PSL(2,31): 0 epimorphisms
+# case 2 PSL(2,32): 0 epimorphisms
+# case 2 PSL(2,37): 0 epimorphisms
+# case 2 PSL(2,41): 0 epimorphisms
+# case 2 PSL(2,43): 0 epimorphisms
+# case 2 PSL(2,47): 0 epimorphisms
+# case 2 PSL(2,49): 0 epimorphisms
+# case 2 PSL(2,53): 1 epimorphisms
+# case 2 PSL(2,59): 0 epimorphisms
+# case 2 PSL(2,61): 0 epimorphisms
+# case 2 PSL(3,3): 0 epimorphisms
+# case 2 PSU(3,3): 0 epimorphisms
+# case 2 M11: 0 epimorphisms
+# case 2 M12: 0 epimorphisms
+# case 2 A8: 0 epimorphisms
+# case 2 A9: 1 epimorphisms
+# case 2 PSL(3,4): 0 epimorphisms
+# case 2 PSL(2,64): 0 epimorphisms
+OPEN w=XXXYxxxyXXXyxYYXyxxxy r=XXXXYxxxY t=XXXXyxxxy
+
+## frozen BFS on the open candidate
+# w=XXXYxxxyXXXyxYYXyxxxy r=XXXXYxxxY t=XXXXyxxxy cap=30: visited 195, stored 195; by length [(9, 1), (12, 1), (16, 2), (19, 1), (20, 1), (23, 2), (24, 5), (25, 1), (26, 19), (27, 7), (28, 33), (29, 26), (30, 96)]
+NOT FOUND within the cap (no conclusion)
+# w=XXXYxxxyXXXyxYYXyxxxy r=XXXXYxxxY t=XXXXyxxxy cap=38: visited 2516, stored 2516; by length [(9, 1), (12, 1), (16, 2), (19, 1), (20, 1), (23, 2), (24, 5), (25, 1), (26, 19), (27, 7), (28, 33), (29, 26), (30, 96), (31, 67), (32, 198), (33, 233), (34, 150), (35, 304), (36, 228), (37, 772), (38, 369)]
+NOT FOUND within the cap (no conclusion)
+
+## independent re-check of all 50 certificates
+independent check: 50 of 50 certificates valid (also valid with X, Y in the composition convention: 27)
+
+## frozen BFS, cap 44
+# w=XXXYxxxyXXXyxYYXyxxxy r=XXXXYxxxY t=XXXXyxxxy cap=44: visited 24943, stored 24943; by length [(9, 1), (12, 1), (16, 2), (19, 1), (20, 1), (23, 2), (24, 5), (25, 1), (26, 19), (27, 7), (28, 33), (29, 26), (30, 96), (31, 67), (32, 389), (33, 233), (34, 584), (35, 517), (36, 786), (37, 1054), (38, 1144), (39, 1777), (40, 1715), (41, 3161), (42, 2326), (43, 6106), (44, 4889)]
+NOT FOUND within the cap (no conclusion)
+
+########## Part 2: Lemma D candidates at seeds A_3 cap 28 + B_3 cap 32
+## python3 -B experiments/round31_family_dpall.py --ref '1,-3,0,-1;-1,0,-1,1;-1,0,0,-1' f3_f0_c28.seeds f3_f1_c32.seeds   (header and the 144 REP lines; the 1076 CAND lines are omitted)
+# seeds 434098 (x8 signed permutations); distinct partners 864084; partners with >= 2 torus relators: 3936, of which non-torus: 3904; |D| (mod +-I) = 6
+BRIDGE CANDIDATES (pairs of torus relators at a non-torus partner, frame ratio outside D): 1076
+  REP partner XXyxYxYxYXYXYxyXXyy relators XXXXXYY / XXXXXYxxY orbit_size 8
+  REP partner XXXXYxyxYxyxYXXYxY relators XXXYxxY / XYXYYYYYY orbit_size 8
+  REP partner XXYXXYYYxyXyxyXyxY relators XXXXXXYXY / XXXXXXYxY orbit_size 8
+  REP partner XXXyXYXYXXXyxYYxxxy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXYxxxyxyxYxxxYXyy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXyXXXyxYYxxxyXYXY relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXYxxxYxxxyxyxYXyy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXyXXXyXYXYxYYxxxy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXyXXXyxYYxxxYXYXy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXXyxxxyXYYXXXyxYxY relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyxxxyXXXYYXyxYxY relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyXYYXXXyxxxyxYxY relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyXXXYYXyxxxyxYxY relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyxxxyxYxYXYYXXXy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyxYxYxxxyXYYXXXy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyxxxYxYxyXYYXXXy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyxxxyxYxYXXXYYXy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyxYxYxxxyXXXYYXy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyxxxYxYxyXXXYYXy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyxYxYXYYXXXyxxxy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyxYxYXXXYYXyxxxy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXYXyyxxxxyxyxYxxxY relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXXYYxyXXXyxxxxyXYXY relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXXyXXXyXYXYxxxxyxYY relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXXYxyxyxxxYxxxxyyXY relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXXYxxxyxyxYxxxxyyXY relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXXYxxxYxxxyxyxxyyXY relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXXYYxyXXXyXYXYxxxxy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXXYYxyXXXYXYXyxxxxy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXXYYxyXYXYXXXyxxxxy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXXYYxYXYXyXXXyxxxxy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXXyXYXYxxxxyXXXyxYY relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXXYxxxyxyxxyyXYxxxY relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXXYYxyXYXYxxxxyXXXy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXXYYxYXYXyxxxxyXXXy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXXyxyxxyyXYxxxYxxxY relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXyXXYYXYXyXyxYYxxxy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXyXyXYXYYXXyxYYxxxy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXyxYYxxxyXXYYXYXyXy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXyxYYxxxyXyXYXYYXXy relators XXXXXXXXYXY / XXXXXXXYY orbit_size 8
+  REP partner XXXXyXXXXyXYYxxxxyxYxY relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyXYYxxxxyXXXXyxYxY relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyXXXXyxYxYXYYxxxxy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXYxYxyXYYxxxxyXXXXy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXYxYxyXXXXyXYYxxxxy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyXYYxxYxYXXXXyxxxy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyXXXXyxxxyXYYxxYxY relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyXXXXyxYxYxxxxYYXy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyXXXXyxxxYxYxxYYXy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyxyxYxYYxxyXYYXXXy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyxxYYxYxyxyXYYXXXy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyxyxYxYYxxyXXXYYXy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXyxxYYxYxyxyXXXYYXy relators XXXXXXXYY / XXXXXXYxY orbit_size 8
+  REP partner XXXXXYxyxxyxxyXYxYXXY relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXXYYxYXXXyxxyxxyxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXXyxxyxYxxYYxYXXXy relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXXyxxyxYxxYXXYxYXy relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXXyxYxxYYxYXXXyxxy relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXXyxYxxYXXYxYXyxxy relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXyxxyXYxYXXXyxYxxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXyxxyXXXYxYXyxYxxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXyXYxYXXXyxxyxYxxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXyXXXYxYXyxxyxYxxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXXXYYxxYxyxxyxxyXXXY relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXXXYXyxxyxxyxYxxYXXY relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXXXyxxyxxyXYxYXXYxxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXXXyxxyxxyXXXYxYYxxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXXYxyxxyXYxYXXXyxxxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXXYxyxxyXXXYxYXyxxxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXXYxyXYxYXXXyxxyxxxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXXYxyXXXYxYXyxxyxxxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXXyxYxxYxxxyXYxYXXXy relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXXyxxxYxxYxyXYxYXXXy relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXXyxYxxYxxxyXXXYxYXy relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXXyxxxYxxYxyXXXYxYXy relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXYxxYXXXXyxxyxxyXYxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXXXyxxyxxyXXXYxYXXYxxY relators XXXXXXYxY / XXXXXYxxY orbit_size 8
+  REP partner XXyxyXYxYXYXYxy relators XXXXXYxxY / XYXYXYXYXyxyxy orbit_size 8
+  REP partner XXXXYxyxyxyXYxxYXY relators XXXXXYxxY / XXXXYxxxY orbit_size 8
+  REP partner XXXXXYXyxyxyxYxxxYXY relators XXXXXYxxY / XXXXYxxxY orbit_size 8
+  REP partner XXXXYxyxyxyXXXYxxYxY relators XXXXXYxxY / XXXXYxxxY orbit_size 8
+  REP partner XXXXXXyxyxyXYxxYXYxxxY relators XXXXXYxxY / XXXXYxxxY orbit_size 8
+  REP partner XXXXXXyxyxYxxxYXYxxYXy relators XXXXXYxxY / XXXXYxxxY orbit_size 8
+  REP partner XXXXXXyxyXYxxYXYxxxYxy relators XXXXXYxxY / XXXXYxxxY orbit_size 8
+  REP partner XXXXXYxYxxxYxyxyxyXXXY relators XXXXXYxxY / XXXXYxxxY orbit_size 8
+  REP partner XXXXYxxxyxyxyXYxxYXXXY relators XXXXXYxxY / XXXXYxxxY orbit_size 8
+  REP partner XXXXYxxxyxyxyXXXYxxYXY relators XXXXXYxxY / XXXXYxxxY orbit_size 8
+  REP partner XXXXyxyxyXYxxYXXXYxxxY relators XXXXXYxxY / XXXXYxxxY orbit_size 8
+  REP partner XXXXyxyxyXXXYxxYXYxxxY relators XXXXXYxxY / XXXXYxxxY orbit_size 8
+  REP partner XXXXyxyXYxxYXXXyxYxxxY relators XXXXXYxxY / XXXXYxxxY orbit_size 8
+  REP partner XXXXyxyXXXYxxYXyxYxxxY relators XXXXXYxxY / XXXXYxxxY orbit_size 8
+  REP partner XXXXyXYxxYXXXyxyxYxxxY relators XXXXXYxxY / XXXXYxxxY orbit_size 8
+  REP partner XXXXyXXXYxxYXyxyxYxxxY relators XXXXXYxxY / XXXXYxxxY orbit_size 8
+  REP partner XXXXYxyxyXYxxYXXXyxxxY relators XXXXXYxxY / XXXXYxxxY orbit_size 8
+  REP partner XXXXYxyxyXXXYxxYXyxxxY relators XXXXXYxxY / XXXXYxxxY orbit_size 8
+  REP partner XXXXYxyXYxxYXXXyxyxxxY relators XXXXXYxxY / XXXXYxxxY orbit_size 8
+  REP partner XXXXYxyXXXYxxYXyxyxxxY relators XXXXXYxxY / XXXXYxxxY orbit_size 8
+  REP partner XXXyyXYxxYYYxy relators XXXXYxxxY / XYYYYXyyy orbit_size 4
+  REP partner XXXYYxxxYXyyyxY relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXXYYxxxxYxyyyXY relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXYxxxyyyXYxxxYXXY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXYYYxxxyXXXyyxxxy relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXXXXyyyXYxxxYYxxxxY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXXYYYxxxxyxxxyyXXXy relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXXYYxxxxYxxxyyyXXXY relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXXYxxYxxxxYxyyyXXXY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXXyxxyXXXyxYYYxxxxy relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXXyyXXXyxxxYYYxxxxy relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXYxxxYxxYXyyyyxYXXY relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXYxxxyXYxxxYXXXyyxY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXYYxxxyXXXyxYXyxxxy relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXYxxxyXXXyxYYXyxxxy relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXYYxxxYXYXyyyyyxYxY relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXXYxyyyXYxxYYYxyxyXY relators XXXXYxxxY / XYYYYXyyy orbit_size 8
+  REP partner XXXXYxyxyxYYYxxYXyyyXY relators XXXXYxxxY / XYYYYXyyy orbit_size 8
+  REP partner XXXXXXXXyyyxYxxxxYYxxxY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXXXXXYYxyxxxxyyxxxyXY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXXXXXYxxxYXyyyxYxxxxY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXXXXXYYXyxxxyyxxxxyxY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXXXYxxxYxxxxyyyxYXXXY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXXXYxxxYXXXyyyxYxxxxY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXXYYxxxxyxxxyXYxyXXXy relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXXyXXXyxYYxxxxyxxxyXY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXXYxxxxyxxxyXYYxyXXXy relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXXYXyyxYxxxxYxxxyXXXY relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXXYxxxxyxxxYXXXYxyyXY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXXYXyyxxxYxxxxYxyXXXY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXXYXyxYxxxxYxxxyyXXXY relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXXYYxxxxYxYxyyyyyXYXY relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXXYxxxxyyxYXXXYxxxyXY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXXYxxxxyxYXXXYxxxyyXY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXXYxxxxyyxxxYXXXYxyXY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXXYxxYXyyyyxYXXYxxxxY relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXXYYYxxxxyXXXXyyxxxxy relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXXYYYxyXXXyyxyxxxyxxY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXXYxYYXXXYxyyyxxxyxxY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXYXYxxxyyyXYxxxYxyXXY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXYxxxYXXXYxyyyyXYxxxY relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXYxxxYXYxxxYXXXyyyyxY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXYxyXXyyyXYxxxYXYxxxY relators XXXXYxxxY / XXXXyxxxy orbit_size 8
+  REP partner XXXYYYYxxxyXXXyxyXyxxxy relators XXXXYxxxY / XXXXyxxxy orbit_size 4
+  REP partner XXXyxyyxxyxYxxYxxY relators XXXXXXXXXYXXY / XXXXXXXXYXY orbit_size 8
+  REP partner XXYxxYXYxyXXyXXyXY relators XXXXXXXXXYXXY / XXXXXXXXYXY orbit_size 8
+  REP partner XXXYxYXXYxyXyXyXY relators XXXXXXXXXXYXXXY / XXXXXXXXXYXXY orbit_size 8
+# signed-permutation orbits of candidates: 144
+## check: the 51 REP triples of part 1 all occur among these 144; the other 93 are new; orbit sizes sum to 1076 (part 1: 368)
+## the 93 new representatives (OPEN format), input of round31_family_lowindex.py
+OPEN w=XXXXYXyyxxxxyxyxYxxxY r=XXXXXXXXYXY t=XXXXXXXYY
+OPEN w=XXXXYYxyXXXyxxxxyXYXY r=XXXXXXXXYXY t=XXXXXXXYY
+OPEN w=XXXXyXXXyXYXYxxxxyxYY r=XXXXXXXXYXY t=XXXXXXXYY
+OPEN w=XXXXYxyxyxxxYxxxxyyXY r=XXXXXXXXYXY t=XXXXXXXYY
+OPEN w=XXXXYxxxyxyxYxxxxyyXY r=XXXXXXXXYXY t=XXXXXXXYY
+OPEN w=XXXXYxxxYxxxyxyxxyyXY r=XXXXXXXXYXY t=XXXXXXXYY
+OPEN w=XXXXYYxyXXXyXYXYxxxxy r=XXXXXXXXYXY t=XXXXXXXYY
+OPEN w=XXXXYYxyXXXYXYXyxxxxy r=XXXXXXXXYXY t=XXXXXXXYY
+OPEN w=XXXXYYxyXYXYXXXyxxxxy r=XXXXXXXXYXY t=XXXXXXXYY
+OPEN w=XXXXYYxYXYXyXXXyxxxxy r=XXXXXXXXYXY t=XXXXXXXYY
+OPEN w=XXXXyXYXYxxxxyXXXyxYY r=XXXXXXXXYXY t=XXXXXXXYY
+OPEN w=XXXXYxxxyxyxxyyXYxxxY r=XXXXXXXXYXY t=XXXXXXXYY
+OPEN w=XXXXYYxyXYXYxxxxyXXXy r=XXXXXXXXYXY t=XXXXXXXYY
+OPEN w=XXXXYYxYXYXyxxxxyXXXy r=XXXXXXXXYXY t=XXXXXXXYY
+OPEN w=XXXXyxyxxyyXYxxxYxxxY r=XXXXXXXXYXY t=XXXXXXXYY
+OPEN w=XXXyXXYYXYXyXyxYYxxxy r=XXXXXXXXYXY t=XXXXXXXYY
+OPEN w=XXXyXyXYXYYXXyxYYxxxy r=XXXXXXXXYXY t=XXXXXXXYY
+OPEN w=XXXyxYYxxxyXXYYXYXyXy r=XXXXXXXXYXY t=XXXXXXXYY
+OPEN w=XXXyxYYxxxyXyXYXYYXXy r=XXXXXXXXYXY t=XXXXXXXYY
+OPEN w=XXXXyXXXXyXYYxxxxyxYxY r=XXXXXXXYY t=XXXXXXYxY
+OPEN w=XXXXyXYYxxxxyXXXXyxYxY r=XXXXXXXYY t=XXXXXXYxY
+OPEN w=XXXXyXXXXyxYxYXYYxxxxy r=XXXXXXXYY t=XXXXXXYxY
+OPEN w=XXXXYxYxyXYYxxxxyXXXXy r=XXXXXXXYY t=XXXXXXYxY
+OPEN w=XXXXYxYxyXXXXyXYYxxxxy r=XXXXXXXYY t=XXXXXXYxY
+OPEN w=XXXXyXYYxxYxYXXXXyxxxy r=XXXXXXXYY t=XXXXXXYxY
+OPEN w=XXXXyXXXXyxxxyXYYxxYxY r=XXXXXXXYY t=XXXXXXYxY
+OPEN w=XXXXyXXXXyxYxYxxxxYYXy r=XXXXXXXYY t=XXXXXXYxY
+OPEN w=XXXXyXXXXyxxxYxYxxYYXy r=XXXXXXXYY t=XXXXXXYxY
+OPEN w=XXXXyxyxYxYYxxyXYYXXXy r=XXXXXXXYY t=XXXXXXYxY
+OPEN w=XXXXyxxYYxYxyxyXYYXXXy r=XXXXXXXYY t=XXXXXXYxY
+OPEN w=XXXXyxyxYxYYxxyXXXYYXy r=XXXXXXXYY t=XXXXXXYxY
+OPEN w=XXXXyxxYYxYxyxyXXXYYXy r=XXXXXXXYY t=XXXXXXYxY
+OPEN w=XXXXXXYYxxYxyxxyxxyXXXY r=XXXXXXYxY t=XXXXXYxxY
+OPEN w=XXXXXXYXyxxyxxyxYxxYXXY r=XXXXXXYxY t=XXXXXYxxY
+OPEN w=XXXXXXyxxyxxyXYxYXXYxxY r=XXXXXXYxY t=XXXXXYxxY
+OPEN w=XXXXXXyxxyxxyXXXYxYYxxY r=XXXXXXYxY t=XXXXXYxxY
+OPEN w=XXXXXYxyxxyXYxYXXXyxxxY r=XXXXXXYxY t=XXXXXYxxY
+OPEN w=XXXXXYxyxxyXXXYxYXyxxxY r=XXXXXXYxY t=XXXXXYxxY
+OPEN w=XXXXXYxyXYxYXXXyxxyxxxY r=XXXXXXYxY t=XXXXXYxxY
+OPEN w=XXXXXYxyXXXYxYXyxxyxxxY r=XXXXXXYxY t=XXXXXYxxY
+OPEN w=XXXXXyxYxxYxxxyXYxYXXXy r=XXXXXXYxY t=XXXXXYxxY
+OPEN w=XXXXXyxxxYxxYxyXYxYXXXy r=XXXXXXYxY t=XXXXXYxxY
+OPEN w=XXXXXyxYxxYxxxyXXXYxYXy r=XXXXXXYxY t=XXXXXYxxY
+OPEN w=XXXXXyxxxYxxYxyXXXYxYXy r=XXXXXXYxY t=XXXXXYxxY
+OPEN w=XXXXYxxYXXXXyxxyxxyXYxY r=XXXXXXYxY t=XXXXXYxxY
+OPEN w=XXXXyxxyxxyXXXYxYXXYxxY r=XXXXXXYxY t=XXXXXYxxY
+OPEN w=XXXXXXyxyxyXYxxYXYxxxY r=XXXXXYxxY t=XXXXYxxxY
+OPEN w=XXXXXXyxyxYxxxYXYxxYXy r=XXXXXYxxY t=XXXXYxxxY
+OPEN w=XXXXXXyxyXYxxYXYxxxYxy r=XXXXXYxxY t=XXXXYxxxY
+OPEN w=XXXXXYxYxxxYxyxyxyXXXY r=XXXXXYxxY t=XXXXYxxxY
+OPEN w=XXXXYxxxyxyxyXYxxYXXXY r=XXXXXYxxY t=XXXXYxxxY
+OPEN w=XXXXYxxxyxyxyXXXYxxYXY r=XXXXXYxxY t=XXXXYxxxY
+OPEN w=XXXXyxyxyXYxxYXXXYxxxY r=XXXXXYxxY t=XXXXYxxxY
+OPEN w=XXXXyxyxyXXXYxxYXYxxxY r=XXXXXYxxY t=XXXXYxxxY
+OPEN w=XXXXyxyXYxxYXXXyxYxxxY r=XXXXXYxxY t=XXXXYxxxY
+OPEN w=XXXXyxyXXXYxxYXyxYxxxY r=XXXXXYxxY t=XXXXYxxxY
+OPEN w=XXXXyXYxxYXXXyxyxYxxxY r=XXXXXYxxY t=XXXXYxxxY
+OPEN w=XXXXyXXXYxxYXyxyxYxxxY r=XXXXXYxxY t=XXXXYxxxY
+OPEN w=XXXXYxyxyXYxxYXXXyxxxY r=XXXXXYxxY t=XXXXYxxxY
+OPEN w=XXXXYxyxyXXXYxxYXyxxxY r=XXXXXYxxY t=XXXXYxxxY
+OPEN w=XXXXYxyXYxxYXXXyxyxxxY r=XXXXXYxxY t=XXXXYxxxY
+OPEN w=XXXXYxyXXXYxxYXyxyxxxY r=XXXXXYxxY t=XXXXYxxxY
+OPEN w=XXXXYxyyyXYxxYYYxyxyXY r=XXXXYxxxY t=XYYYYXyyy
+OPEN w=XXXXYxyxyxYYYxxYXyyyXY r=XXXXYxxxY t=XYYYYXyyy
+OPEN w=XXXXXXXXyyyxYxxxxYYxxxY r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXXXXXYYxyxxxxyyxxxyXY r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXXXXXYxxxYXyyyxYxxxxY r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXXXXXYYXyxxxyyxxxxyxY r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXXXYxxxYxxxxyyyxYXXXY r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXXXYxxxYXXXyyyxYxxxxY r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXXYYxxxxyxxxyXYxyXXXy r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXXyXXXyxYYxxxxyxxxyXY r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXXYxxxxyxxxyXYYxyXXXy r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXXYXyyxYxxxxYxxxyXXXY r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXXYxxxxyxxxYXXXYxyyXY r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXXYXyyxxxYxxxxYxyXXXY r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXXYXyxYxxxxYxxxyyXXXY r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXXYYxxxxYxYxyyyyyXYXY r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXXYxxxxyyxYXXXYxxxyXY r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXXYxxxxyxYXXXYxxxyyXY r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXXYxxxxyyxxxYXXXYxyXY r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXXYxxYXyyyyxYXXYxxxxY r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXXYYYxxxxyXXXXyyxxxxy r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXXYYYxyXXXyyxyxxxyxxY r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXXYxYYXXXYxyyyxxxyxxY r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXYXYxxxyyyXYxxxYxyXXY r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXYxxxYXXXYxyyyyXYxxxY r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXYxxxYXYxxxYXXXyyyyxY r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXYxyXXyyyXYxxxYXYxxxY r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXYYYYxxxyXXXyxyXyxxxy r=XXXXYxxxY t=XXXXyxxxy
+OPEN w=XXXyxyyxxyxYxxYxxY r=XXXXXXXXXYXXY t=XXXXXXXXYXY
+OPEN w=XXYxxYXYxyXXyXXyXY r=XXXXXXXXXYXXY t=XXXXXXXXYXY
+OPEN w=XXXYxYXXYxyXyXyXY r=XXXXXXXXXXYXXXY t=XXXXXXXXXYXXY
+## (cd scratch; python3 -B experiments/round31_family_lowindex.py open_c32_new.txt 9 1500)
+# 93 open candidates from q1/open_c32_new.txt; MAXIDX=9
+SEPARATED w=XXXXYXyyxxxxyxyxYxxxY r=XXXXXXXXYXY t=XXXXXXXYY in S_9: X=1,4,0,6,7,2,5,8,3 Y=1,5,6,0,3,7,8,2,4 crit cycletype
+SEPARATED w=XXXXYYxyXXXyxxxxyXYXY r=XXXXXXXXYXY t=XXXXXXXYY in S_6: X=0,2,1,5,3,4 Y=1,3,0,4,2,5 crit cycletype
+SEPARATED w=XXXXyXXXyXYXYxxxxyxYY r=XXXXXXXXYXY t=XXXXXXXYY in S_8: X=0,3,5,7,1,6,2,4 Y=1,5,0,4,2,7,6,3 crit cycletype
+SEPARATED w=XXXXYxyxyxxxYxxxxyyXY r=XXXXXXXXYXY t=XXXXXXXYY in S_6: X=0,2,4,1,3,5 Y=1,3,0,5,4,2 crit cycletype
+SEPARATED w=XXXXYxxxyxyxYxxxxyyXY r=XXXXXXXXYXY t=XXXXXXXYY in S_5: X=1,3,0,4,2 Y=0,1,4,2,3 crit cycletype
+SEPARATED w=XXXXYxxxYxxxyxyxxyyXY r=XXXXXXXXYXY t=XXXXXXXYY in S_8: X=0,3,5,2,1,6,4,7 Y=1,4,0,6,2,7,5,3 crit cycletype
+SEPARATED w=XXXXYYxyXXXyXYXYxxxxy r=XXXXXXXXYXY t=XXXXXXXYY in S_8: X=1,3,0,4,6,2,7,5 Y=0,4,1,6,2,3,5,7 crit cycletype
+SEPARATED w=XXXXYYxyXXXYXYXyxxxxy r=XXXXXXXXYXY t=XXXXXXXYY in S_5: X=0,3,1,2,4 Y=1,3,0,4,2 crit cycletype
+SEPARATED w=XXXXYYxyXYXYXXXyxxxxy r=XXXXXXXXYXY t=XXXXXXXYY in S_5: X=1,3,0,4,2 Y=0,1,4,2,3 crit cycletype
+SEPARATED w=XXXXYYxYXYXyXXXyxxxxy r=XXXXXXXXYXY t=XXXXXXXYY in S_9: X=1,3,0,6,2,8,7,5,4 Y=0,4,5,1,2,8,6,3,7 crit cycletype
+SEPARATED w=XXXXyXYXYxxxxyXXXyxYY r=XXXXXXXXYXY t=XXXXXXXYY in S_9: X=1,2,0,4,6,3,8,5,7 Y=0,1,3,5,2,4,8,7,6 crit cycletype
+SEPARATED w=XXXXYxxxyxyxxyyXYxxxY r=XXXXXXXXYXY t=XXXXXXXYY in S_6: X=0,3,5,4,1,2 Y=1,5,0,3,2,4 crit cycletype
+SEPARATED w=XXXXYYxyXYXYxxxxyXXXy r=XXXXXXXXYXY t=XXXXXXXYY in S_7: X=1,0,3,6,2,4,5 Y=0,2,5,1,3,4,6 crit cycletype
+SEPARATED w=XXXXYYxYXYXyxxxxyXXXy r=XXXXXXXXYXY t=XXXXXXXYY in S_6: X=0,3,4,2,1,5 Y=1,3,0,5,4,2 crit cycletype
+SEPARATED w=XXXXyxyxxyyXYxxxYxxxY r=XXXXXXXXYXY t=XXXXXXXYY in S_8: X=1,3,0,5,2,4,7,6 Y=0,1,3,5,6,2,7,4 crit cycletype
+SEPARATED w=XXXyXXYYXYXyXyxYYxxxy r=XXXXXXXXYXY t=XXXXXXXYY in S_4: X=1,3,0,2 Y=0,3,1,2 crit cycletype
+SEPARATED w=XXXyXyXYXYYXXyxYYxxxy r=XXXXXXXXYXY t=XXXXXXXYY in S_4: X=1,3,0,2 Y=0,3,1,2 crit cycletype
+SEPARATED w=XXXyxYYxxxyXXYYXYXyXy r=XXXXXXXXYXY t=XXXXXXXYY in S_7: X=0,3,5,4,1,6,2 Y=1,3,0,6,2,4,5 crit cycletype
+SEPARATED w=XXXyxYYxxxyXyXYXYYXXy r=XXXXXXXXYXY t=XXXXXXXYY in S_7: X=0,3,1,2,6,4,5 Y=1,4,0,6,3,2,5 crit cycletype
+SEPARATED w=XXXXyXXXXyXYYxxxxyxYxY r=XXXXXXXYY t=XXXXXXYxY in S_8: X=0,3,5,7,1,6,2,4 Y=1,4,0,3,6,7,2,5 crit cycletype
+SEPARATED w=XXXXyXYYxxxxyXXXXyxYxY r=XXXXXXXYY t=XXXXXXYxY in S_9: X=1,3,0,5,2,4,8,6,7 Y=0,3,1,2,6,5,8,4,7 crit cycletype
+SEPARATED w=XXXXyXXXXyxYxYXYYxxxxy r=XXXXXXXYY t=XXXXXXYxY in S_8: X=1,0,4,2,7,3,5,6 Y=0,2,5,1,7,4,3,6 crit cycletype
+SEPARATED w=XXXXYxYxyXYYxxxxyXXXXy r=XXXXXXXYY t=XXXXXXYxY in S_7: X=1,0,3,5,2,6,4 Y=1,2,0,5,6,4,3 crit cycletype
+SEPARATED w=XXXXYxYxyXXXXyXYYxxxxy r=XXXXXXXYY t=XXXXXXYxY in S_8: X=1,4,0,5,3,7,2,6 Y=1,5,4,0,7,2,3,6 crit cycletype
+SEPARATED w=XXXXyXYYxxYxYXXXXyxxxy r=XXXXXXXYY t=XXXXXXYxY in S_9: X=1,3,0,6,2,7,8,4,5 Y=0,1,5,3,8,2,6,7,4 crit cycletype
+SEPARATED w=XXXXyXXXXyxxxyXYYxxYxY r=XXXXXXXYY t=XXXXXXYxY in S_6: X=0,2,4,1,3,5 Y=1,0,2,5,3,4 crit cycletype
+SEPARATED w=XXXXyXXXXyxYxYxxxxYYXy r=XXXXXXXYY t=XXXXXXYxY in S_5: X=0,2,4,1,3 Y=1,0,4,2,3 crit cycletype
+SEPARATED w=XXXXyXXXXyxxxYxYxxYYXy r=XXXXXXXYY t=XXXXXXYxY in S_4: X=1,3,0,2 Y=1,2,3,0 crit cycletype
+SEPARATED w=XXXXyxyxYxYYxxyXYYXXXy r=XXXXXXXYY t=XXXXXXYxY in S_8: X=0,2,4,1,7,6,3,5 Y=1,0,4,6,7,2,5,3 crit cycletype
+SEPARATED w=XXXXyxxYYxYxyxyXYYXXXy r=XXXXXXXYY t=XXXXXXYxY in S_6: X=0,2,4,1,5,3 Y=1,0,4,2,5,3 crit cycletype
+SEPARATED w=XXXXyxyxYxYYxxyXXXYYXy r=XXXXXXXYY t=XXXXXXYxY in S_8: X=0,2,4,1,7,3,5,6 Y=1,2,0,4,6,5,3,7 crit cycletype
+SEPARATED w=XXXXyxxYYxYxyxyXXXYYXy r=XXXXXXXYY t=XXXXXXYxY in S_8: X=1,0,4,5,7,2,3,6 Y=0,2,4,1,5,3,6,7 crit cycletype
+SEPARATED w=XXXXXXYYxxYxyxxyxxyXXXY r=XXXXXXYxY t=XXXXXYxxY in S_7: X=0,1,3,6,2,5,4 Y=1,3,0,5,4,2,6 crit cycletype
+SEPARATED w=XXXXXXYXyxxyxxyxYxxYXXY r=XXXXXXYxY t=XXXXXYxxY in S_5: X=1,3,0,4,2 Y=0,3,4,1,2 crit imageconj order=60
+OPEN w=XXXXXXyxxyxxyXYxYXXYxxY r=XXXXXXYxY t=XXXXXYxxY (no separating quotient of index <= 9; subgroups=12)
+SEPARATED w=XXXXXXyxxyxxyXXXYxYYxxY r=XXXXXXYxY t=XXXXXYxxY in S_8: X=1,3,0,6,7,2,4,5 Y=0,4,3,1,2,6,5,7 crit cycletype
+OPEN w=XXXXXYxyxxyXYxYXXXyxxxY r=XXXXXXYxY t=XXXXXYxxY (no separating quotient of index <= 9; subgroups=14)
+SEPARATED w=XXXXXYxyxxyXXXYxYXyxxxY r=XXXXXXYxY t=XXXXXYxxY in S_5: X=1,3,0,4,2 Y=0,1,4,2,3 crit cycletype
+SEPARATED w=XXXXXYxyXYxYXXXyxxyxxxY r=XXXXXXYxY t=XXXXXYxxY in S_8: X=1,0,3,5,2,7,4,6 Y=0,2,3,1,6,5,7,4 crit cycletype
+SEPARATED w=XXXXXYxyXXXYxYXyxxyxxxY r=XXXXXXYxY t=XXXXXYxxY in S_5: X=1,4,0,2,3 Y=1,4,3,0,2 crit cycletype
+SEPARATED w=XXXXXyxYxxYxxxyXYxYXXXy r=XXXXXXYxY t=XXXXXYxxY in S_4: X=1,3,0,2 Y=0,2,3,1 crit cycletype
+SEPARATED w=XXXXXyxxxYxxYxyXYxYXXXy r=XXXXXXYxY t=XXXXXYxxY in S_8: X=1,4,0,2,5,6,7,3 Y=3,0,5,6,7,1,2,4 crit cycletype
+SEPARATED w=XXXXXyxYxxYxxxyXXXYxYXy r=XXXXXXYxY t=XXXXXYxxY in S_4: X=1,3,0,2 Y=0,2,3,1 crit cycletype
+SEPARATED w=XXXXXyxxxYxxYxyXXXYxYXy r=XXXXXXYxY t=XXXXXYxxY in S_8: X=1,2,0,5,7,4,3,6 Y=1,0,3,7,2,6,4,5 crit cycletype
+SEPARATED w=XXXXYxxYXXXXyxxyxxyXYxY r=XXXXXXYxY t=XXXXXYxxY in S_9: X=1,3,0,6,7,8,2,5,4 Y=0,4,3,5,7,1,8,2,6 crit cycletype
+SEPARATED w=XXXXyxxyxxyXXXYxYXXYxxY r=XXXXXXYxY t=XXXXXYxxY in S_7: X=1,3,0,4,6,2,5 Y=0,4,6,2,1,3,5 crit cycletype
+OPEN w=XXXXXXyxyxyXYxxYXYxxxY r=XXXXXYxxY t=XXXXYxxxY (no separating quotient of index <= 9; subgroups=12)
+SEPARATED w=XXXXXXyxyxYxxxYXYxxYXy r=XXXXXYxxY t=XXXXYxxxY in S_9: X=1,3,0,6,5,2,8,4,7 Y=0,3,5,2,1,7,8,4,6 crit cycletype
+SEPARATED w=XXXXXXyxyXYxxYXYxxxYxy r=XXXXXYxxY t=XXXXYxxxY in S_6: X=0,2,1,5,3,4 Y=1,0,3,4,2,5 crit cycletype
+SEPARATED w=XXXXXYxYxxxYxyxyxyXXXY r=XXXXXYxxY t=XXXXYxxxY in S_7: X=0,3,5,6,1,2,4 Y=1,3,0,4,5,6,2 crit cycletype
+SEPARATED w=XXXXYxxxyxyxyXYxxYXXXY r=XXXXXYxxY t=XXXXYxxxY in S_7: X=0,2,5,1,6,4,3 Y=1,4,0,6,2,3,5 crit cycletype
+SEPARATED w=XXXXYxxxyxyxyXXXYxxYXY r=XXXXXYxxY t=XXXXYxxxY in S_5: X=1,3,0,4,2 Y=0,4,3,2,1 crit cycletype
+SEPARATED w=XXXXyxyxyXYxxYXXXYxxxY r=XXXXXYxxY t=XXXXYxxxY in S_9: X=1,4,0,7,5,2,8,6,3 Y=1,3,5,0,6,8,2,4,7 crit cycletype
+SEPARATED w=XXXXyxyxyXXXYxxYXYxxxY r=XXXXXYxxY t=XXXXYxxxY in S_7: X=1,3,0,4,6,2,5 Y=0,4,5,1,2,3,6 crit cycletype
+SEPARATED w=XXXXyxyXYxxYXXXyxYxxxY r=XXXXXYxxY t=XXXXYxxxY in S_5: X=0,3,1,2,4 Y=1,3,0,4,2 crit cycletype
+SEPARATED w=XXXXyxyXXXYxxYXyxYxxxY r=XXXXXYxxY t=XXXXYxxxY in S_5: X=1,3,0,4,2 Y=0,4,3,2,1 crit cycletype
+SEPARATED w=XXXXyXYxxYXXXyxyxYxxxY r=XXXXXYxxY t=XXXXYxxxY in S_5: X=1,3,0,4,2 Y=0,4,3,2,1 crit cycletype
+SEPARATED w=XXXXyXXXYxxYXyxyxYxxxY r=XXXXXYxxY t=XXXXYxxxY in S_6: X=0,2,4,1,3,5 Y=1,0,5,3,2,4 crit cycletype
+OPEN w=XXXXYxyxyXYxxYXXXyxxxY r=XXXXXYxxY t=XXXXYxxxY (no separating quotient of index <= 9; subgroups=14)
+SEPARATED w=XXXXYxyxyXXXYxxYXyxxxY r=XXXXXYxxY t=XXXXYxxxY in S_5: X=1,3,0,4,2 Y=0,1,3,4,2 crit cycletype
+SEPARATED w=XXXXYxyXYxxYXXXyxyxxxY r=XXXXXYxxY t=XXXXYxxxY in S_8: X=1,3,0,5,2,4,7,6 Y=0,1,3,4,2,6,7,5 crit cycletype
+SEPARATED w=XXXXYxyXXXYxxYXyxyxxxY r=XXXXXYxxY t=XXXXYxxxY in S_5: X=1,3,0,4,2 Y=0,4,3,2,1 crit cycletype
+SEPARATED w=XXXXYxyyyXYxxYYYxyxyXY r=XXXXYxxxY t=XYYYYXyyy in S_6: X=0,1,4,3,5,2 Y=1,3,0,2,5,4 crit cycletype
+SEPARATED w=XXXXYxyxyxYYYxxYXyyyXY r=XXXXYxxxY t=XYYYYXyyy in S_8: X=1,3,0,7,6,2,4,5 Y=0,4,6,1,3,5,7,2 crit cycletype
+SEPARATED w=XXXXXXXXyyyxYxxxxYYxxxY r=XXXXYxxxY t=XXXXyxxxy in S_8: X=0,3,5,4,1,6,2,7 Y=1,4,0,6,3,5,7,2 crit cycletype
+SEPARATED w=XXXXXXXYYxyxxxxyyxxxyXY r=XXXXYxxxY t=XXXXyxxxy in S_9: X=1,3,0,4,7,2,5,8,6 Y=0,4,6,1,5,2,7,3,8 crit cycletype
+SEPARATED w=XXXXXXXYxxxYXyyyxYxxxxY r=XXXXYxxxY t=XXXXyxxxy in S_6: X=0,2,1,5,3,4 Y=1,3,0,4,2,5 crit cycletype
+SEPARATED w=XXXXXXXYYXyxxxyyxxxxyxY r=XXXXYxxxY t=XXXXyxxxy in S_6: X=0,2,1,5,3,4 Y=1,3,0,4,2,5 crit cycletype
+SEPARATED w=XXXXXYxxxYxxxxyyyxYXXXY r=XXXXYxxxY t=XXXXyxxxy in S_5: X=0,3,1,2,4 Y=1,3,0,4,2 crit cycletype
+SEPARATED w=XXXXXYxxxYXXXyyyxYxxxxY r=XXXXYxxxY t=XXXXyxxxy in S_9: X=1,3,0,5,2,7,8,6,4 Y=0,1,4,6,7,2,8,3,5 crit cycletype
+SEPARATED w=XXXXYYxxxxyxxxyXYxyXXXy r=XXXXYxxxY t=XXXXyxxxy in S_9: X=0,3,5,7,1,6,2,8,4 Y=1,5,0,2,7,6,3,4,8 crit cycletype
+SEPARATED w=XXXXyXXXyxYYxxxxyxxxyXY r=XXXXYxxxY t=XXXXyxxxy in S_7: X=0,3,6,4,1,2,5 Y=1,5,0,4,6,3,2 crit cycletype
+SEPARATED w=XXXXYxxxxyxxxyXYYxyXXXy r=XXXXYxxxY t=XXXXyxxxy in S_6: X=0,2,4,1,3,5 Y=1,3,0,5,4,2 crit cycletype
+SEPARATED w=XXXXYXyyxYxxxxYxxxyXXXY r=XXXXYxxxY t=XXXXyxxxy in S_9: X=0,3,5,7,1,8,2,6,4 Y=1,2,0,5,3,4,6,7,8 crit cycletype
+SEPARATED w=XXXXYxxxxyxxxYXXXYxyyXY r=XXXXYxxxY t=XXXXyxxxy in S_6: X=0,3,1,4,2,5 Y=1,3,0,5,4,2 crit cycletype
+SEPARATED w=XXXXYXyyxxxYxxxxYxyXXXY r=XXXXYxxxY t=XXXXyxxxy in S_5: X=1,3,0,4,2 Y=3,0,4,2,1 crit imageconj order=60
+SEPARATED w=XXXXYXyxYxxxxYxxxyyXXXY r=XXXXYxxxY t=XXXXyxxxy in S_9: X=0,3,5,7,1,8,2,6,4 Y=1,2,0,4,5,3,6,7,8 crit cycletype
+SEPARATED w=XXXXYYxxxxYxYxyyyyyXYXY r=XXXXYxxxY t=XXXXyxxxy in S_5: X=1,3,0,4,2 Y=3,0,4,2,1 crit imageconj order=60
+SEPARATED w=XXXXYxxxxyyxYXXXYxxxyXY r=XXXXYxxxY t=XXXXyxxxy in S_5: X=0,3,1,2,4 Y=1,3,0,4,2 crit cycletype
+SEPARATED w=XXXXYxxxxyxYXXXYxxxyyXY r=XXXXYxxxY t=XXXXyxxxy in S_5: X=1,4,0,2,3 Y=1,4,3,0,2 crit cycletype
+SEPARATED w=XXXXYxxxxyyxxxYXXXYxyXY r=XXXXYxxxY t=XXXXyxxxy in S_5: X=1,4,0,2,3 Y=1,4,3,0,2 crit cycletype
+SEPARATED w=XXXXYxxYXyyyyxYXXYxxxxY r=XXXXYxxxY t=XXXXyxxxy in S_8: X=0,1,4,5,7,2,3,6 Y=1,3,0,4,5,6,2,7 crit imageconj order=336
+SEPARATED w=XXXXYYYxxxxyXXXXyyxxxxy r=XXXXYxxxY t=XXXXyxxxy in S_5: X=1,0,3,4,2 Y=2,3,4,0,1 crit cycletype
+SEPARATED w=XXXXYYYxyXXXyyxyxxxyxxY r=XXXXYxxxY t=XXXXyxxxy in S_8: X=0,3,4,1,2,6,7,5 Y=1,4,0,6,5,2,7,3 crit cycletype
+SEPARATED w=XXXXYxYYXXXYxyyyxxxyxxY r=XXXXYxxxY t=XXXXyxxxy in S_5: X=0,3,1,2,4 Y=1,3,0,4,2 crit cycletype
+SEPARATED w=XXXYXYxxxyyyXYxxxYxyXXY r=XXXXYxxxY t=XXXXyxxxy in S_7: X=0,3,5,4,1,6,2 Y=1,4,0,2,5,6,3 crit cycletype
+SEPARATED w=XXXYxxxYXXXYxyyyyXYxxxY r=XXXXYxxxY t=XXXXyxxxy in S_9: X=0,2,5,1,7,6,8,3,4 Y=1,4,0,6,7,8,2,5,3 crit cycletype
+SEPARATED w=XXXYxxxYXYxxxYXXXyyyyxY r=XXXXYxxxY t=XXXXyxxxy in S_6: X=1,3,0,5,2,4 Y=0,3,1,5,2,4 crit cycletype
+SEPARATED w=XXXYxyXXyyyXYxxxYXYxxxY r=XXXXYxxxY t=XXXXyxxxy in S_8: X=1,0,4,2,5,7,3,6 Y=0,2,5,1,3,7,4,6 crit cycletype
+OPEN w=XXXYYYYxxxyXXXyxyXyxxxy r=XXXXYxxxY t=XXXXyxxxy (no separating quotient of index <= 9; subgroups=20)
+SEPARATED w=XXXyxyyxxyxYxxYxxY r=XXXXXXXXXYXXY t=XXXXXXXXYXY in S_4: X=1,3,0,2 Y=0,1,3,2 crit cycletype
+SEPARATED w=XXYxxYXYxyXXyXXyXY r=XXXXXXXXXYXXY t=XXXXXXXXYXY in S_5: X=0,3,4,2,1 Y=1,4,0,3,2 crit cycletype
+SEPARATED w=XXXYxYXXYxyXyXyXY r=XXXXXXXXXXYXXXY t=XXXXXXXXXYXXY in S_5: X=0,3,1,4,2 Y=1,4,0,2,3 crit cycletype
+# separated 88, open 5, of 93 sent to GAP
+## (cd scratch; python3 -B experiments/round31_family_lowindex.py open9_c32.txt 11 1500)   [open9_c32.txt = the 5 OPEN lines above]
+# 5 open candidates from q1/open9_c32.txt; MAXIDX=11
+OPEN w=XXXXXXyxxyxxyXYxYXXYxxY r=XXXXXXYxY t=XXXXXYxxY (no separating quotient of index <= 11; subgroups=17)
+OPEN w=XXXXXYxyxxyXYxYXXXyxxxY r=XXXXXXYxY t=XXXXXYxxY (no separating quotient of index <= 11; subgroups=29)
+OPEN w=XXXXXXyxyxyXYxxYXYxxxY r=XXXXXYxxY t=XXXXYxxxY (no separating quotient of index <= 11; subgroups=17)
+OPEN w=XXXXYxyxyXYxxYXXXyxxxY r=XXXXXYxxY t=XXXXYxxxY (no separating quotient of index <= 11; subgroups=29)
+SEPARATED w=XXXYYYYxxxyXXXyxyXyxxxy r=XXXXYxxxY t=XXXXyxxxy in S_10: X=1,0,6,9,8,7,3,2,5,4 Y=2,4,8,0,6,1,9,3,7,5 crit cycletype
+# separated 1, open 4, of 5 sent to GAP
+## independent re-check (all criteria): python3 -B experiments/round31_family_sepcheck.py lowidx9_c32.txt lowidx11_c32.txt
+ok   class of R in <X,Y> (size 12) avoids T and T^-1; |<X,Y>| = 60 :: SEPARATED w=XXXXXXYXyxxyxxyxYxxYXXY r=XXXXXXYxY t=XXXXXYxxY
+ok   class of R in <X,Y> (size 12) avoids T and T^-1; |<X,Y>| = 60 :: SEPARATED w=XXXXYXyyxxxYxxxxYxyXXXY r=XXXXYxxxY t=XXXXyxxxy
+ok   class of R in <X,Y> (size 12) avoids T and T^-1; |<X,Y>| = 60 :: SEPARATED w=XXXXYYxxxxYxYxyyyyyXYXY r=XXXXYxxxY t=XXXXyxxxy
+ok   class of R in <X,Y> (size 42) avoids T and T^-1; |<X,Y>| = 336 :: SEPARATED w=XXXXYxxYXyyyyxYXXYxxxxY r=XXXXYxxxY t=XXXXyxxxy
+independent check: 89 of 89 certificates valid
+## (experiments/round30_bridgelemma_sepcheck.py checks cycle types only, so it accepts 84 of the 88 index<=9 certificates;
+##  the other 4 are of type imageconj and are accepted by round31_family_sepcheck.py, which computes the conjugacy class in the image group)
+## the merged certificate file: python3 -B experiments/round31_family_sepcheck.py certificates/round31_family_sep_f3.txt
+independent check: 139 of 139 certificates valid
+## status of the 144 orbits: 139 refuted (certificates/round31_family_sep_f3.txt), 5 open (1 from part 1, 4 from part 2)
+
+########## frozen BFS (cap 48, 150 s limit each) on the 5 open F_3 candidates: python3 -B experiments/round31_family_frozenbfs.py W R T 48 3000000
+# w=XXXYxxxyXXXyxYYXyxxxy r=XXXXYxxxY t=XXXXyxxxy cap=48: visited 192529, stored 192529; by length [(9, 1), (12, 1), (16, 2), (19, 1), (20, 1), (23, 2), (24, 5), (25, 1), (26, 19), (27, 7), (28, 33), (29, 26), (30, 96), (31, 67), (32, 451), (33, 233), (34, 1069), (35, 750), (36, 2406), (37, 1827), (38, 4125), (39, 3655), (40, 5815), (41, 6868), (42, 8476), (43, 13860), (44, 12294), (45, 25128), (4
+NOT FOUND within the cap (no conclusion)
+# exit 0, 120 s
+# w=XXXXXXyxxyxxyXYxYXXYxxY r=XXXXXXYxY t=XXXXXYxxY cap=48: visited 21188, stored 21188; by length [(9, 1), (16, 1), (20, 1), (22, 2), (24, 5), (26, 4), (28, 16), (29, 3), (30, 38), (31, 8), (32, 95), (33, 11), (34, 429), (35, 39), (36, 582), (37, 137), (38, 811), (39, 350), (40, 1016), (41, 476), (42, 1038), (43, 1399), (44, 1026), (45, 3448), (46, 1310), (47, 7156), (48, 1786)]
+NOT FOUND within the cap (no conclusion)
+# exit 0, 14 s
+# w=XXXXXYxyxxyXYxYXXXyxxxY r=XXXXXXYxY t=XXXXXYxxY cap=48: visited 18159, stored 18159; by length [(9, 1), (18, 3), (22, 1), (24, 3), (26, 9), (28, 10), (30, 41), (31, 6), (32, 95), (33, 14), (34, 461), (35, 44), (36, 509), (37, 104), (38, 804), (39, 308), (40, 674), (41, 852), (42, 877), (43, 1129), (44, 830), (45, 2608), (46, 959), (47, 6713), (48, 1104)]
+NOT FOUND within the cap (no conclusion)
+# exit 0, 14 s
+# w=XXXXXXyxyxyXYxxYXYxxxY r=XXXXXYxxY t=XXXXYxxxY cap=48: visited 47088, stored 47088; by length [(9, 1), (15, 1), (19, 1), (21, 1), (23, 4), (25, 6), (27, 14), (29, 46), (31, 107), (33, 490), (35, 974), (37, 1840), (39, 2386), (41, 3670), (43, 5628), (45, 10324), (47, 21595)]
+NOT FOUND within the cap (no conclusion)
+# exit 0, 31 s
+# w=XXXXYxyxyXYxxYXXXyxxxY r=XXXXXYxxY t=XXXXYxxxY cap=48: visited 41325, stored 41325; by length [(9, 1), (15, 1), (17, 1), (19, 2), (25, 8), (27, 19), (29, 40), (31, 107), (33, 520), (35, 835), (37, 1622), (39, 2279), (41, 3506), (43, 5204), (45, 9098), (47, 18082)]
+NOT FOUND within the cap (no conclusion)
+# exit 0, 28 s
+## 17:52:12 done
+## (earlier, cap 42, the 4 part-2 candidates:)
+# w=XXXXXXyxxyxxyXYxYXXYxxY r=XXXXXXYxY t=XXXXXYxxY cap=42: visited 1607, stored 1607; by length [(9, 1), (16, 1), (20, 1), (22, 2), (24, 5)
+NOT FOUND within the cap (no conclusion)
+# 1 s
+# w=XXXXXYxyxxyXYxYXXXyxxxY r=XXXXXXYxY t=XXXXXYxxY cap=42: visited 2210, stored 2210; by length [(9, 1), (18, 3), (22, 1), (24, 3), (26, 9)
+NOT FOUND within the cap (no conclusion)
+# 1 s
+# w=XXXXXXyxyxyXYxxYXYxxxY r=XXXXXYxxY t=XXXXYxxxY cap=42: visited 2768, stored 2768; by length [(9, 1), (15, 1), (19, 1), (21, 1), (23, 4),
+NOT FOUND within the cap (no conclusion)
+# 2 s
+# w=XXXXYxyxyXYxxYXXXyxxxY r=XXXXXYxxY t=XXXXYxxxY cap=42: visited 3372, stored 3372; by length [(9, 1), (15, 1), (17, 1), (19, 2), (25, 8),
+NOT FOUND within the cap (no conclusion)
+# 2 s
+
+########## GAP epimorphisms onto small simple groups for the 4 open part-2 candidates: gap -q -o 2g experiments/round31_family_gquot_c32.g < /dev/null
+# case 1 PSL(2,7): 0 epimorphisms
+# case 1 PSL(2,8): 0 epimorphisms
+# case 1 PSL(2,9): 0 epimorphisms
+# case 1 PSL(2,11): 0 epimorphisms
+# case 1 PSL(2,13): 0 epimorphisms
+# case 1 PSL(2,16): 0 epimorphisms
+# case 1 PSL(2,17): 0 epimorphisms
+# case 1 PSL(2,19): 0 epimorphisms
+# case 1 PSL(2,23): 0 epimorphisms
+# case 1 PSL(2,25): 0 epimorphisms
+# case 1 PSL(2,27): 0 epimorphisms
+# case 1 PSL(2,29): 0 epimorphisms
+SEPARATED w=XXXXXXyxxyxxyXYxYXXYxxY r=XXXXXXYxY t=XXXXXYxxY in S_32: X=2,14,9,6,22,5,0,13,20,31,29,18,23,28,17,15,26,3,1,11,24,10,7,25,4,27,30,8,16,19,12,21 Y=0,1,24,25,26,27,28,29,30,31,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23 crit cycletype group PSL(2,31)
+# case 1 PSL(2,31): 1 epimorphisms
+# case 2 PSL(2,7): 0 epimorphisms
+# case 2 PSL(2,8): 0 epimorphisms
+# case 2 PSL(2,9): 0 epimorphisms
+# case 2 PSL(2,11): 0 epimorphisms
+# case 2 PSL(2,13): 0 epimorphisms
+# case 2 PSL(2,16): 0 epimorphisms
+# case 2 PSL(2,17): 0 epimorphisms
+# case 2 PSL(2,19): 0 epimorphisms
+# case 2 PSL(2,23): 0 epimorphisms
+# case 2 PSL(2,25): 0 epimorphisms
+# case 2 PSL(2,27): 1 epimorphisms
+# case 2 PSL(2,29): 1 epimorphisms
+# case 2 PSL(2,31): 0 epimorphisms
+# case 2 PSL(2,32): 0 epimorphisms
+# case 2 PSL(2,37): 0 epimorphisms
+# case 2 PSL(2,41): 0 epimorphisms
+# case 2 PSL(2,43): 0 epimorphisms
+# case 2 PSL(2,47): 0 epimorphisms
+# case 2 PSL(2,49): 0 epimorphisms
+# case 2 PSL(2,53): 1 epimorphisms
+# case 2 PSL(2,59): 0 epimorphisms
+# case 2 PSL(2,61): 0 epimorphisms
+# case 2 PSL(3,3): 0 epimorphisms
+# case 2 PSU(3,3): 0 epimorphisms
+# case 2 M11: 0 epimorphisms
+# case 2 M12: 0 epimorphisms
+# case 2 A8: 0 epimorphisms
+# case 2 A9: 1 epimorphisms
+# case 2 PSL(3,4): 0 epimorphisms
+# case 2 PSL(2,64): 0 epimorphisms
+OPEN w=XXXXXYxyxxyXYxYXXXyxxxY r=XXXXXXYxY t=XXXXXYxxY
+# case 3 PSL(2,7): 0 epimorphisms
+# case 3 PSL(2,8): 0 epimorphisms
+# case 3 PSL(2,9): 0 epimorphisms
+# case 3 PSL(2,11): 0 epimorphisms
+# case 3 PSL(2,13): 0 epimorphisms
+# case 3 PSL(2,16): 0 epimorphisms
+# case 3 PSL(2,17): 0 epimorphisms
+# case 3 PSL(2,19): 0 epimorphisms
+# case 3 PSL(2,23): 0 epimorphisms
+# case 3 PSL(2,25): 0 epimorphisms
+# case 3 PSL(2,27): 0 epimorphisms
+# case 3 PSL(2,29): 0 epimorphisms
+SEPARATED w=XXXXXXyxyxyXYxxYXYxxxY r=XXXXXYxxY t=XXXXYxxxY in S_32: X=0,5,16,30,11,26,24,6,3,9,18,17,22,29,23,19,21,13,8,12,31,4,20,10,27,7,15,28,1,14,2,25 Y=25,0,16,31,20,6,15,22,4,1,18,5,27,17,30,10,24,21,2,28,3,11,9,13,19,12,7,8,29,23,26,14 crit cycletype group PSL(2,31)
+# case 3 PSL(2,31): 1 epimorphisms
+# case 4 PSL(2,7): 0 epimorphisms
+# case 4 PSL(2,8): 0 epimorphisms
+# case 4 PSL(2,9): 0 epimorphisms
+# case 4 PSL(2,11): 0 epimorphisms
+# case 4 PSL(2,13): 0 epimorphisms
+# case 4 PSL(2,16): 0 epimorphisms
+# case 4 PSL(2,17): 0 epimorphisms
+# case 4 PSL(2,19): 0 epimorphisms
+# case 4 PSL(2,23): 0 epimorphisms
+# case 4 PSL(2,25): 0 epimorphisms
+# case 4 PSL(2,27): 1 epimorphisms
+# case 4 PSL(2,29): 1 epimorphisms
+# case 4 PSL(2,31): 0 epimorphisms
+# case 4 PSL(2,32): 0 epimorphisms
+# case 4 PSL(2,37): 0 epimorphisms
+# case 4 PSL(2,41): 0 epimorphisms
+# case 4 PSL(2,43): 0 epimorphisms
+# case 4 PSL(2,47): 0 epimorphisms
+# case 4 PSL(2,49): 0 epimorphisms
+# case 4 PSL(2,53): 1 epimorphisms
+# case 4 PSL(2,59): 0 epimorphisms
+# case 4 PSL(2,61): 0 epimorphisms
+# case 4 PSL(3,3): 0 epimorphisms
+# case 4 PSU(3,3): 0 epimorphisms
+# case 4 M11: 0 epimorphisms
+# case 4 M12: 0 epimorphisms
+# case 4 A8: 0 epimorphisms
+# case 4 A9: 1 epimorphisms
+# case 4 PSL(3,4): 0 epimorphisms
+# case 4 PSL(2,64): 0 epimorphisms
+OPEN w=XXXXYxyxyXYxxYXXXyxxxY r=XXXXXYxxY t=XXXXYxxxY
+## independent re-check: python3 -B experiments/round31_family_sepcheck.py gquot_c32.txt
+independent check: 2 of 2 certificates valid
+## merged certificate file:
+independent check: 141 of 141 certificates valid
+## final status of the 144 orbits: 141 refuted, 3 open (1 from part 1, 2 from part 2)
+
+########## the 3 open candidates are one question: python3 -B experiments/round31_family_whitehead.py W:R:T ... (Whitehead minimisation with tracked automorphisms)
+w=XXXYxxxyXXXyxYYXyxxxy: 4 minimal words, 4 (word, {r-image, t-image}) records
+w=XXXXXYxyxxyXYxYXXXyxxxY: 4 minimal words, 4 (word, {r-image, t-image}) records
+w=XXXXYxyxyXYxxYXXXyxxxY: 4 minimal words, 4 (word, {r-image, t-image}) records
+XXXYxxxyXXXyxYYXyxxxy -> XXXXXYxyxxyXYxYXXXyxxxY : SAME QUESTION (automorphism found)
+   certificate: alpha=(x->X, y->y) maps w to XXXYxxxYXyyxYXXXYxxxy; beta=(x->X, y->yxx) maps w' to XXXYxxxYXyyxYXXXYxxxy; both reduce to the cyclic word XXXYxxxYXyyxYXXXYxxxy; images of {r,t} and {r',t'}: ['XXXXYxxxY', 'XXXXyxxxy']
+XXXYxxxyXXXyxYYXyxxxy -> XXXXYxyxyXYxxYXXXyxxxY : SAME QUESTION (automorphism found)
+   certificate: alpha=(x->X, y->y) maps w to XXXYxxxYXyyxYXXXYxxxy; beta=(x->X, y->yx) maps w' to XXXYxxxYXyyxYXXXYxxxy; both reduce to the cyclic word XXXYxxxYXyyxYXXXYxxxy; images of {r,t} and {r',t'}: ['XXXXYxxxY', 'XXXXyxxxy']
+XXXXXYxyxxyXYxYXXXyxxxY -> XXXXYxyxyXYxxYXXXyxxxY : SAME QUESTION (automorphism found)
+   certificate: alpha=(x->X, y->yxx) maps w to XXXYxxxYXyyxYXXXYxxxy; beta=(x->X, y->yx) maps w' to XXXYxxxYXyyxYXXXYxxxy; both reduce to the cyclic word XXXYxxxYXyyxYXXXYxxxy; images of {r,t} and {r',t'}: ['XXXXYxxxY', 'XXXXyxxxy']
+## orbits of the relators alone: python3 -B experiments/round31_family_whitehead.py XXXYxxxyXXXyxYYXyxxxy XXXXXYxyxxyXYxYXXXyxxxY XXXXYxyxyXYxxYXXXyxxxY XXXXXXyxxyxxyXYxYXXYxxY XXXXXXyxyxyXYxxYXYxxxY XXXXXYYxxxxxYXyyyxY
+w=XXXYxxxyXXXyxYYXyxxxy |w|=21 minimal length 21, 4 minimal cyclic words, smallest XXXYxxxYXyyxYXXXYxxxy
+w=XXXXXYxyxxyXYxYXXXyxxxY |w|=23 minimal length 21, 4 minimal cyclic words, smallest XXXYxxxYXyyxYXXXYxxxy
+w=XXXXYxyxyXYxxYXXXyxxxY |w|=22 minimal length 21, 4 minimal cyclic words, smallest XXXYxxxYXyyxYXXXYxxxy
+w=XXXXXXyxxyxxyXYxYXXYxxY |w|=23 minimal length 21, 8 minimal cyclic words, smallest XXXXXXYYYXyxxxyyxxxxy
+w=XXXXXXyxyxyXYxxYXYxxxY |w|=22 minimal length 21, 8 minimal cyclic words, smallest XXXXXXYYYXyxxxyyxxxxy
+w=XXXXXYYxxxxxYXyyyxY |w|=19 minimal length 19, 4 minimal cyclic words, smallest XXXXXYYxxxxxYXyyyxY
+XXXYxxxyXXXyxYYXyxxxy ~Aut XXXXXYxyxxyXYxYXXXyxxxY : YES
+XXXYxxxyXXXyxYYXyxxxy ~Aut XXXXYxyxyXYxxYXXXyxxxY : YES
+XXXYxxxyXXXyxYYXyxxxy ~Aut XXXXXXyxxyxxyXYxYXXYxxY : no
+XXXYxxxyXXXyxYYXyxxxy ~Aut XXXXXXyxyxyXYxxYXYxxxY : no
+XXXYxxxyXXXyxYYXyxxxy ~Aut XXXXXYYxxxxxYXyyyxY : no
+XXXXXYxyxxyXYxYXXXyxxxY ~Aut XXXXYxyxyXYxxYXXXyxxxY : YES
+XXXXXYxyxxyXYxYXXXyxxxY ~Aut XXXXXXyxxyxxyXYxYXXYxxY : no
+XXXXXYxyxxyXYxYXXXyxxxY ~Aut XXXXXXyxyxyXYxxYXYxxxY : no
+XXXXXYxyxxyXYxYXXXyxxxY ~Aut XXXXXYYxxxxxYXyyyxY : no
+XXXXYxyxyXYxxYXXXyxxxY ~Aut XXXXXXyxxyxxyXYxYXXYxxY : no
+XXXXYxyxyXYxxYXXXyxxxY ~Aut XXXXXXyxyxyXYxxYXYxxxY : no
+XXXXYxyxyXYxxYXXXyxxxY ~Aut XXXXXYYxxxxxYXyyyxY : no
+XXXXXXyxxyxxyXYxYXXYxxY ~Aut XXXXXXyxyxyXYxxYXYxxxY : YES
+XXXXXXyxxyxxyXYxYXXYxxY ~Aut XXXXXYYxxxxxYXyyyxY : no
+XXXXXXyxyxyXYxxYXYxxxY ~Aut XXXXXYYxxxxxYXyyyxY : no
