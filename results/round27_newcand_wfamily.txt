@@ -1,0 +1,30 @@
+# Round 27 newcand: W-family (x^3YXyXY, x y^m x Y^(m+1)), types T(2,3) + T(2,2m+1).
+# Command: nice -n 10 python3 -B experiments/round27_newcand_wfamily.py 2 10 $B/wfam   (about 5 min)
+# For each m: twisted partner v_n (n = 2m+1, |v_n| = 12n-20) of the T(2,3) relator's frozen family,
+# certificate U ~AC H(U) by experiments/round27_newcand_cert.py --coord-only, coordinator verifier,
+# target == H(start), and mu(H) against the order-12 group G_W = <[[2,3],[-1,-2]], [[-1,0],[1,1]], -I>.
+m=2 n=5 |v|=40 len(U)=15 moves=941 verifier=True target==H(start)=True mu(H)=[[-1, -13], [0, 1]] in G_W(|G_W|=12): False; <G_W,mu(H)> INFINITE
+m=3 n=7 |v|=64 len(U)=17 moves=2109 verifier=True target==H(start)=True mu(H)=[[-1, -13], [0, 1]] in G_W(|G_W|=12): False; <G_W,mu(H)> INFINITE
+m=4 n=9 |v|=88 len(U)=19 moves=3757 verifier=True target==H(start)=True mu(H)=[[-1, -13], [0, 1]] in G_W(|G_W|=12): False; <G_W,mu(H)> INFINITE
+m=5 n=11 |v|=112 len(U)=21 moves=5885 verifier=True target==H(start)=True mu(H)=[[-1, -13], [0, 1]] in G_W(|G_W|=12): False; <G_W,mu(H)> INFINITE
+m=6 n=13 |v|=136 len(U)=23 moves=8493 verifier=True target==H(start)=True mu(H)=[[-1, -13], [0, 1]] in G_W(|G_W|=12): False; <G_W,mu(H)> INFINITE
+m=7 n=15 |v|=160 len(U)=25 moves=11581 verifier=True target==H(start)=True mu(H)=[[-1, -13], [0, 1]] in G_W(|G_W|=12): False; <G_W,mu(H)> INFINITE
+m=8 n=17 |v|=184 len(U)=27 moves=15149 verifier=True target==H(start)=True mu(H)=[[-1, -13], [0, 1]] in G_W(|G_W|=12): False; <G_W,mu(H)> INFINITE
+m=9 n=19 |v|=208 len(U)=29 moves=19197 verifier=True target==H(start)=True mu(H)=[[-1, -13], [0, 1]] in G_W(|G_W|=12): False; <G_W,mu(H)> INFINITE
+m=10 n=21 |v|=232 len(U)=31 moves=23725 verifier=True target==H(start)=True mu(H)=[[-1, -13], [0, 1]] in G_W(|G_W|=12): False; <G_W,mu(H)> INFINITE
+#
+# GAP coset enumeration (max 400000 cosets), gap -q -o 2g wgap.g (script text below):
+m=2 n=5 order: 1
+m=3 n=7 order: 1
+m=4 n=9 order: 120
+m=5 n=11 order: 1
+m=6 n=13 order: 1
+m=7 n=15 order: 120
+m=8 n=17 order: 1
+m=9 n=19 order: 1
+m=10 n=21 order: 120
+# wgap.g:
+# F := FreeGroup("x","y");; x := F.1;; y := F.2;;
+# for m in [2..10] do r := x^3*y^-1*x^-1*y*x^-1*y^-1;; s := x*y^m*x*y^-(m+1);;
+#   ct := CosetTableFromGensAndRels([F.1,F.2],[r,s],[] : max := 400000, silent := true);
+#   Print("m=", m, " order: ", Length(ct[1]), "\n"); od;
