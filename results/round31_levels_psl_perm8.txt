@@ -1,0 +1,11 @@
+# PSL(2,p) exhaustive pair screens (experiments/round31_levels_pslscreen.py WCFILE PLIST MLIST OUT)
+# m<k>:- means no homomorphism M_k -> PSL(2,p) with c != 1 for any listed p
+## Theorem L3 witnesses, p in {5,7,11,13,17,19,23,29,31}, m in {4,7}
+XXYYxyyxYXXyxYYXyxxy Y m4:- m7:-
+XXXYYxyXyxxxYXXYXyxxxy X m4:- m7:-
+## Round 31 level-3 witnesses of L22_2 and L22_5, p in {5,7,11,13,17,19,23}, m in {4,5,6}
+XXYYxxyxyXYYXXyyxxxYXy X m4:- m5:- m6:-
+XYYxyxxyXXYYXyyxxxYXXy x m4:- m5:- m6:-
+## degree-8 permutation screen of the L22_2 witness at m = 4 (round31_levels_permscreen.py l222wit.txt 8 4)
+XXYYxxyxyXYYXXyyxxxYXy X m4:8 | m4 a=12305674 b=02475361
+# a = (1,2,3,4)(5,6,7,8), b = (2,3,5,6,4,8) generate PGL(2,7) = PSL(3,2):C2 (order 336, GAP); Wc = 1, c^4 = 1, c^2 != 1 (direct evaluation)

@@ -1,0 +1,114 @@
+# PGL(2)/PSL(2) trace-variety tests (experiments/round31_levels_sl2var.py W c m OUT.sing; Singular -q OUT.sing)
+# RESULT = Groebner basis of the irreducible locus with rho(Wc) = eps*I, f_m(tr c) = 0 (c^m = +-I), 1 - T*(tr[A,B]-2)
+# basis 1: no solution over any field (over Z) / over Q; basis containing an integer N: solutions only in characteristics p | N
+# split runs (sl2/splitf.py): f_m(tr c) replaced by each irreducible factor; V(f) = union of V(factors)
+
+######## summaries (sl2/summ.py) ########
+== v_l205_m4.out 
+   W=XXYYxyyxYXXyxYYXyxxy c=Y m=4 eps=1 -> GB = {1}: no solution
+   W=XXYYxyyxYXXyxYYXyxxy c=Y m=4 eps=-1 -> GB = {1}: no solution
+== v_l223_m4.out 
+   W=XXXYYxyXyxxxYXXYXyxxxy c=X m=4 eps=1 -> GB = {1}: no solution
+   W=XXXYYxyXyxxxYXXYXyxxxy c=X m=4 eps=-1 -> GB = {1}: no solution
+== sl2/v_L222_m4.out 
+   W=XXYYxxyxyXYYXXyyxxxYXy c=X m=4 eps=1 -> contains integer 7: solutions only in char p | 7; GB = 7, Y-3Z, X+3, T+3, Z2+2
+   W=XXYYxxyxyXYYXXyyxxxYXy c=X m=4 eps=-1 -> contains integer 7: solutions only in char p | 7; GB = 7, Y+3Z, X-3, T+3, Z2+2
+== sl2/sp_L225_m4.out 
+   L22_5_m4 eps=+1 factor=X over Q -> GB = {1}: no solution
+   L22_5_m4 eps=+1 factor=X over Z -> GB = {1}: no solution
+   L22_5_m4 eps=+1 factor=X^2-2 over Q -> GB = {1}: no solution
+== sl2/sp_L222_m5.out 
+   L22_2_m5 eps=+1 factor=X^2-X-1 over Q -> GB = {1}: no solution
+   L22_2_m5 eps=+1 factor=X^2-X-1 over Z -> GB = {1}: no solution
+   L22_2_m5 eps=+1 factor=X^2+X-1 over Q -> GB = {1}: no solution
+   L22_2_m5 eps=+1 factor=X^2+X-1 over Z -> contains integer 41: solutions only in char p | 41; GB = 41, Y+20Z, X-6, T+10, Z2+25
+   L22_2_m5 eps=-1 factor=X^2-X-1 over Q -> GB = {1}: no solution
+   L22_2_m5 eps=-1 factor=X^2-X-1 over Z -> contains integer 41: solutions only in char p | 41; GB = 41, Y-20Z, X+6, T+10, Z2+25
+   L22_2_m5 eps=-1 factor=X^2+X-1 over Q -> GB = {1}: no solution
+   L22_2_m5 eps=-1 factor=X^2+X-1 over Z -> GB = {1}: no solution
+== sl2/sp_L225_m5.out 
+   L22_5_m5 eps=+1 factor=X^2-X-1 over Q -> contains integer 1: solutions only in char p | 1; GB = 1, System 2968040k:2968040k Appl 2905145k/1584k Malloc 2894442k/0k Valloc 12288k/1584k Pages 2753/319 Regions 6:6 Internal: 784
+== sl2/sp_L222_m6.out 
+   L22_2_m6 eps=+1 factor=X over Q -> GB = {1}: no solution
+   L22_2_m6 eps=+1 factor=X over Z -> GB = {1}: no solution
+   L22_2_m6 eps=+1 factor=X-1 over Q -> GB = {1}: no solution
+   L22_2_m6 eps=+1 factor=X-1 over Z -> GB = {1}: no solution
+   L22_2_m6 eps=+1 factor=X+1 over Q -> GB = {1}: no solution
+   L22_2_m6 eps=+1 factor=X+1 over Z -> GB = {1}: no solution
+   L22_2_m6 eps=+1 factor=X^2-3 over Q -> GB = {1}: no solution
+   L22_2_m6 eps=+1 factor=X^2-3 over Z -> contains integer 181: solutions only in char p | 181; GB = 181, Y-11Z, X+33, T-31, Z2-63
+   L22_2_m6 eps=-1 factor=X over Q -> GB = {1}: no solution
+   L22_2_m6 eps=-1 factor=X over Z -> GB = {1}: no solution
+   L22_2_m6 eps=-1 factor=X-1 over Q -> GB = {1}: no solution
+   L22_2_m6 eps=-1 factor=X-1 over Z -> GB = {1}: no solution
+   L22_2_m6 eps=-1 factor=X+1 over Q -> GB = {1}: no solution
+   L22_2_m6 eps=-1 factor=X+1 over Z -> GB = {1}: no solution
+   L22_2_m6 eps=-1 factor=X^2-3 over Q -> GB = {1}: no solution
+   L22_2_m6 eps=-1 factor=X^2-3 over Z -> contains integer 181: solutions only in char p | 181; GB = 181, Y+11Z, X-33, T-31, Z2-63
+== sl2/sp_L225_m6.out 
+   L22_5_m6 eps=+1 factor=X over Q -> GB = {1}: no solution
+   L22_5_m6 eps=+1 factor=X over Z -> GB = {1}: no solution
+   L22_5_m6 eps=+1 factor=X-1 over Q -> GB = {1}: no solution
+   L22_5_m6 eps=+1 factor=X-1 over Z -> GB = {1}: no solution
+   L22_5_m6 eps=+1 factor=X+1 over Q -> GB = {1}: no solution
+   L22_5_m6 eps=+1 factor=X+1 over Z -> GB = {1}: no solution
+   L22_5_m6 eps=+1 factor=X^2-3 over Q -> GB = {1}: no solution
+   L22_5_m6 eps=+1 factor=X^2-3 over Z -> contains integer 47: solutions only in char p | 47; GB = 47, Y-5Z, X+12, T-35, Z2-18
+   L22_5_m6 eps=-1 factor=X over Q -> GB = {1}: no solution
+   L22_5_m6 eps=-1 factor=X over Z -> GB = {1}: no solution
+   L22_5_m6 eps=-1 factor=X-1 over Q -> GB = {1}: no solution
+   L22_5_m6 eps=-1 factor=X-1 over Z -> GB = {1}: no solution
+   L22_5_m6 eps=-1 factor=X+1 over Q -> GB = {1}: no solution
+   L22_5_m6 eps=-1 factor=X+1 over Z -> GB = {1}: no solution
+   L22_5_m6 eps=-1 factor=X^2-3 over Q -> contains integer 1: solutions only in char p | 1; GB = 1, System 2968788k:2968788k Appl 2897117k/21823k Malloc 1720860k/0k Valloc 1198080k/21823k Pages 299243/277 Regions 585:585 Internal: 70264
+== sl2/s7_l205.out 
+   L20_5 m=7 eps=+1 factor=Y^3-Y^2-2*Y+1 over Q -> GB = {1}: no solution
+== sl2/s7_l223.out 
+   L22_3 m=7 eps=+1 factor=X^3-X^2-2*X+1 over Q -> contains integer 1: solutions only in char p | 1; GB = 1, System 2968024k:2968024k Appl 2890785k/1980k Malloc 2872286k/0k Valloc 20480k/1980k Pages 4730/390 Regions 10:10 Internal: 1200
+## full (unsplit) m = 7 runs for the L3 witnesses: out of memory (3 GB cap)
+Singular error: no more memory
+System 2968368k:2968368k Appl 2937440k/1999k Malloc 2906671k/0k Valloc 32768k/1999k Pages 7867/325 Regions 16:16 Internal: 1984
+halt 14
+Singular error: no more memory
+System 2968212k:2968212k Appl 2872429k/1146k Malloc 2838760k/0k Valloc 34816k/1146k Pages 8586/118 Regions 17:17 Internal: 2104
+halt 14
+## L22_3 m=5: char-0 solutions (Singular output not kept)
+
+######## explicit pair checks (experiments/round31_levels_pairverify.py) ########
+## pairverify XXYYxxyxyXYYXXyyxxxYXy X 4 7 5 -3 3s s
+irreducible (tr[A,B] != 2): True
+W c scalar: True | c^4 scalar: True
+c^1 scalar: False
+c^2 scalar: False
+## pairverify XXYYxxyxyXYYXXyyxxxYXy X 5 41 3 6 2 4
+irreducible (tr[A,B] != 2): True
+W c scalar: True | c^5 scalar: True
+c^1 scalar: False
+## pairverify XXYYxxyxyXYYXXyyxxxYXy X 6 181 63 -33 11s s
+irreducible (tr[A,B] != 2): True
+W c scalar: True | c^6 scalar: True
+c^1 scalar: False
+c^2 scalar: False
+c^3 scalar: False
+## pairverify XYYxyxxyXXYYXyyxxxYXXy x 6 47 5 -12 11 21
+irreducible (tr[A,B] != 2): True
+W c scalar: True | c^6 scalar: True
+c^1 scalar: False
+c^2 scalar: False
+c^3 scalar: False
+
+######## L22_5 witness m = 4, 5: Q-only and Z-only split runs (run_alg3.sh) ########
+== sl2/sp_L225_m4_Q.out 
+   L22_5_m4 eps=+1 factor=X over Q -> GB = {1}: no solution
+   L22_5_m4 eps=+1 factor=X^2-2 over Q -> GB = {1}: no solution
+   L22_5_m4 eps=-1 factor=X over Q -> GB = {1}: no solution
+   L22_5_m4 eps=-1 factor=X^2-2 over Q -> GB = {1}: no solution
+== sl2/sp_L225_m5_Q.out 
+   L22_5_m5 eps=+1 factor=X^2-X-1 over Q -> GB = {1}: no solution
+   L22_5_m5 eps=+1 factor=X^2+X-1 over Q -> GB = {1}: no solution
+   L22_5_m5 eps=-1 factor=X^2-X-1 over Q -> GB = {1}: no solution
+   L22_5_m5 eps=-1 factor=X^2+X-1 over Q -> GB = {1}: no solution
+== sl2/sp_L225_m4_Z.out 
+   L22_5_m4 eps=+1 factor=X over Z -> GB = {1}: no solution
+sp_L225_m4_Z: (eps=+1, X^2-2) and eps=-1 over Z: timed out at 420 s
+sp_L225_m5_Z: first integer computation out of memory (3 GB)

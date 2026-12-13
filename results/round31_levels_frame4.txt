@@ -1,0 +1,37 @@
+# m = 4 frame-group truncations (GAP, TC over the trivial subgroup and over <a1>), Proposition S1/S2 route
+## L20_5 (R, y^-1): a_{k+2} = [a_k, a_{k+1}^2], frame (a0, a1), relators a_k^4 (k <= N), (a1 a0^2)^2
+N=3 trivial-subgroup TC undecided at 1.5e6
+N=4 trivial-subgroup TC undecided at 1.5e6
+N=5 trivial-subgroup TC undecided at 1.5e6
+N=6 trivial-subgroup TC undecided at 1.5e6
+N=7 trivial-subgroup TC undecided at 1.5e6
+## L22_3 (R, x^-1): a_{k+2} = a_{k+1}^2 a_k^-1 a_{k+1}^-1 a_k a_{k+1}^-1, frame (a1, a2), relators a_k^4, (a1^-1 a2)^4
+L22_3 m=4 N=4 trivial-subgroup TC undecided at 1e6; index of <a1> undecided
+L22_3 m=4 N=6 trivial-subgroup TC undecided at 1e6; index of <a1> undecided
+# ---- frame4.g ----
+F:=FreeGroup("b","c");; b:=F.1;; c:=F.2;;
+comm:=function(g,h) return g*h*g^-1*h^-1; end;;
+# L20_5, c=Y, m=4: a_{k+2} = [a_k, a_{k+1}^2], a_0=b, a_1=c
+for N in [3,4,5,6,7,8,10] do
+  a:=[b,c];; for k in [3..N+1] do Add(a, comm(a[k-2], a[k-1]^2)); od;
+  rels:=Concatenation(List(a, g->g^4), [(c*b^2)^2]);
+  ct:=CosetTableFromGensAndRels([b,c], rels, [] : max:=1500000, silent:=true);
+  if ct=fail then Print("N=",N," trivial-subgroup TC undecided at 1.5e6\n");
+  else Print("N=",N," |G|=",Length(ct[1]),"\n");
+    G:=F/rels;; Print("   orders a_k: ", List(a, g->Order(MappedWord(g,[b,c],GeneratorsOfGroup(G)))),"\n"); fi;
+od;
+QUIT;
+# ---- frame4b.g ----
+F:=FreeGroup("b","c");; b:=F.1;; c:=F.2;;
+# L22_3 (R, x^-1), m=4: a_{k+2} = a_{k+1}^2 a_k^-1 a_{k+1}^-1 a_k a_{k+1}^-1; frame (a1,a2)=(b,c); backward (b^-1 c)^4
+rr:=function(p,q) return q^2*p^-1*q^-1*p*q^-1; end;;
+for N in [4,6] do
+  a:=[b,c];; for k in [3..N] do Add(a, rr(a[k-2], a[k-1])); od;
+  rels:=Concatenation(List(a, g->g^4), [(b^-1*c)^4]);
+  ct:=CosetTableFromGensAndRels([b,c], rels, [] : max:=1000000, silent:=true);
+  if ct=fail then Print("L22_3 m=4 N=",N," trivial-subgroup TC undecided at 1e6\n");
+  else Print("L22_3 m=4 N=",N," |frame|=",Length(ct[1]),"\n"); fi;
+  ct:=CosetTableFromGensAndRels([b,c], rels, [b] : max:=1000000, silent:=true);
+  if ct=fail then Print("   index of <a1> undecided\n"); else Print("   index of <a1> = ",Length(ct[1]),"\n"); fi;
+od;
+QUIT;

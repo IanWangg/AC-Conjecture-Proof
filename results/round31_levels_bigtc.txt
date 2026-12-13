@@ -1,0 +1,51 @@
+# Large GAP coset enumerations (CosetTableFromGensAndRels of <d> in M_m = <x,y | W c, c^m>, silent, max cosets as stated)
+# Theorem L3 witnesses: L20_5 (W = R, c = y^-1, d = x), L22_3 (W = R, c = x^-1, d = y); script: bigtc.g (inlined below)
+L20_5 m=7 UNDECIDED at 8e6 cosets
+L22_3 m=7 UNDECIDED at 8e6 cosets
+L20_5 m=4 UNDECIDED at 8e6 cosets
+L22_3 m=4 UNDECIDED at 8e6 cosets
+# New level-3 witnesses of L22_2 (c = x^-1) and L22_5 (c = x), d = y, max 4e6 cosets
+L22_2 m=4 UNDECIDED at 4e6 cosets
+L22_5 m=4 UNDECIDED at 4e6 cosets
+L22_2 m=5 UNDECIDED at 4e6 cosets
+L22_5 m=5 UNDECIDED at 4e6 cosets
+L22_2 m=6 UNDECIDED at 4e6 cosets
+L22_5 m=6 UNDECIDED at 4e6 cosets
+# ---- bigtc.g ----
+# Large coset enumerations of <d> in M_m = <x,y | W c, c^m> for the Theorem L3 witnesses, m = 4, 7
+F:=FreeGroup("x","y");; x:=F.1;; y:=F.2;;
+w:=function(s) local r,ch; r:=One(F); for ch in s do
+  if ch='x' then r:=r*x; elif ch='X' then r:=r*x^-1; elif ch='y' then r:=r*y; else r:=r*y^-1; fi; od; return r; end;;
+cases:=[["L20_5",w("XXYYxyyxYXXyxYYXyxxy"),y^-1,x],["L22_3",w("XXXYYxyXyxxxYXXYXyxxxy"),x^-1,y]];;
+for m in [7,4] do for cs in cases do
+  ct:=CosetTableFromGensAndRels([x,y], [cs[2]*cs[3], cs[3]^m], [cs[4]] : max:=8000000, silent:=true);;
+  if ct=fail then Print(cs[1]," m=",m," UNDECIDED at 8e6 cosets\n");
+  else Print(cs[1]," m=",m," index ",Length(ct[1]),"\n"); fi;
+od; od;
+QUIT;
+# ---- bigtc2.g ----
+# Larger coset enumerations of <d> in M_m = <x,y | W c, c^m> for the new level-3 witnesses (survive perm screens at m = 4,5,6)
+F:=FreeGroup("x","y");; x:=F.1;; y:=F.2;;
+w:=function(s) local r,ch; r:=One(F); for ch in s do
+  if ch='x' then r:=r*x; elif ch='X' then r:=r*x^-1; elif ch='y' then r:=r*y; else r:=r*y^-1; fi; od; return r; end;;
+cases:=[["L22_2",w("XXYYxxyxyXYYXXyyxxxYXy"),x^-1,y],["L22_5",w("XYYxyxxyXXYYXyyxxxYXXy"),x,y]];;
+for m in [4,5,6] do for cs in cases do
+  ct:=CosetTableFromGensAndRels([x,y], [cs[2]*cs[3], cs[3]^m], [cs[4]] : max:=4000000, silent:=true);;
+  if ct=fail then Print(cs[1]," m=",m," UNDECIDED at 4e6 cosets\n");
+  else Print(cs[1]," m=",m," index ",Length(ct[1]),"\n"); fi;
+od; od;
+QUIT;
+# L22_5 level-3 witness (W = XYYxyxxyXXYYXyyxxxYXXy, c = x, d = y), max 2e7 cosets (bigtc3.g)
+L22_5 witness m=4 UNDECIDED at 2e7 cosets
+L22_5 witness m=5 UNDECIDED at 2e7 cosets
+# ---- bigtc3.g ----
+F:=FreeGroup("x","y");; x:=F.1;; y:=F.2;;
+w:=function(s) local r,ch; r:=One(F); for ch in s do
+  if ch='x' then r:=r*x; elif ch='X' then r:=r*x^-1; elif ch='y' then r:=r*y; else r:=r*y^-1; fi; od; return r; end;;
+W:=w("XYYxyxxyXXYYXyyxxxYXXy");; c:=x;;
+for m in [4,5] do
+  ct:=CosetTableFromGensAndRels([x,y], [W*c, c^m], [y] : max:=20000000, silent:=true);;
+  if ct=fail then Print("L22_5 witness m=",m," UNDECIDED at 2e7 cosets\n");
+  else Print("L22_5 witness m=",m," index ",Length(ct[1]),"\n"); fi;
+od;
+QUIT;

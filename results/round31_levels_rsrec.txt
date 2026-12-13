@@ -1,0 +1,38 @@
+W c = XXYxyXyxYxyXYYXyxyXYxyxYY, t = x, a_i = x^i y x^-i
+raw relator   : a0^-1 a1^1 a0^1 a1^-1 a2^1 a1^-2 a0^1 a1^1 a0^-1 a1^1 a2^-2
+mod m = 2    : a0^1 a1^1 a0^1 a1^1 a2^1 a0^1 a1^1 a0^1 a1^1 | recursion: ['a2 = a1^-1 a0^-1 a1^-1 a0^-1 a1^-1 a0^-1 a1^-1 a0^-1']
+mod m = 3    : a0^-1 a1^1 a0^1 a1^-1 a2^1 a1^1 a0^1 a1^1 a0^-1 a1^1 a2^1 | recursion: None
+mod m = 4    : a0^-1 a1^1 a0^1 a1^-1 a2^1 a1^2 a0^1 a1^1 a0^-1 a1^1 a2^2 | recursion: None
+
+W c = XXYYxyyxYXXyxYYXyxxyY, t = x, a_i = x^i y x^-i
+raw relator   : a0^-1 a1^2 a2^-1 a0^1 a1^-2
+mod m = 3    : a0^-1 a1^-1 a2^-1 a0^1 a1^1 | recursion: ['a2 = a0^1 a1^1 a0^-1 a1^-1']
+mod m = 4    : a0^-1 a1^2 a2^-1 a0^1 a1^2 | recursion: ['a2 = a0^1 a1^2 a0^-1 a1^2']
+mod m = 5    : a0^-1 a1^2 a2^-1 a0^1 a1^-2 | recursion: ['a2 = a0^1 a1^-2 a0^-1 a1^2']
+mod m = 7    : a0^-1 a1^2 a2^-1 a0^1 a1^-2 | recursion: ['a2 = a0^1 a1^-2 a0^-1 a1^2']
+
+W c = XXXYYxyXyxxxYXXYXyxxxyX, t = y, a_i = y^i x y^-i
+raw relator   : a2^-4 a0^1 a1^-1 a2^3 a1^-2 a0^-1 a1^3
+mod m = 3    : a2^-1 | recursion: ['a0 = 1', 'a0 = 1']
+mod m = 4    : a0^1 a1^-1 a2^-1 a1^2 a0^-1 a1^-1 | recursion: ['a2 = a1^2 a0^-1 a1^-1 a0^1 a1^-1']
+mod m = 5    : a2^1 a0^1 a1^-1 a2^-2 a1^-2 a0^-1 a1^-2 | recursion: None
+
+W c = XXYYxxyxyXYYXXyyxxxYXyX, t = y, a_i = y^i x y^-i
+raw relator   : a2^-3 a0^2 a1^1 a2^-1 a0^-2 a2^3 a1^-1
+mod m = 3    : a0^-1 a1^1 a2^-1 a0^1 a1^-1 | recursion: ['a2 = a0^1 a1^-1 a0^-1 a1^1']
+mod m = 4    : a2^1 a0^2 a1^1 a2^-1 a0^2 a2^-1 a1^-1 | recursion: None
+mod m = 5    : a2^2 a0^2 a1^1 a2^-1 a0^-2 a2^-2 a1^-1 | recursion: None
+mod m = 6    : a2^3 a0^2 a1^1 a2^-1 a0^-2 a2^3 a1^-1 | recursion: None
+
+W c = XYXYXyyxxxYXyXXYYxyxxyx, t = y, a_i = y^i x y^-i
+raw relator   : a1^1 a0^-1 a2^3 a1^-1 a2^-2 a0^1
+mod m = 3    : a1^1 a0^-1 a1^-1 a2^1 a0^1 | recursion: ['a2 = a1^1 a0^1 a1^-1 a0^-1']
+mod m = 4    : a1^1 a0^-1 a2^-1 a1^-1 a2^2 a0^1 | recursion: None
+
+W c = XYYxyxxyXXYYXyyxxxYXXyx, t = y, a_i = y^i x y^-i
+raw relator   : a0^1 a1^2 a2^-2 a0^-1 a2^3 a1^-2
+mod m = 3    : a0^1 a1^-1 a2^1 a0^-1 a1^1 | recursion: ['a2 = a1^1 a0^-1 a1^-1 a0^1']
+mod m = 4    : a0^1 a1^2 a2^2 a0^-1 a2^-1 a1^2 | recursion: None
+mod m = 5    : a0^1 a1^2 a2^-2 a0^-1 a2^-2 a1^-2 | recursion: None
+mod m = 6    : a0^1 a1^2 a2^-2 a0^-1 a2^3 a1^-2 | recursion: None
+
