@@ -1,0 +1,17 @@
+# E562 triviality, independent check (GAP 4, coset enumeration over cyclic subgroups; G cyclic + det(ab) = +-1 => G trivial)
+# script:
+F := FreeGroup("a","b");; a := F.1;; b := F.2;;
+w := function(s) local r, c; r := One(F);
+  for c in s do
+    if c = 'x' then r := r*a; elif c = 'X' then r := r*a^-1; elif c = 'y' then r := r*b; else r := r*b^-1; fi;
+  od; return r; end;;
+rels := [w("xxxxYXXXY"), w("xyXyyyXyxYYYxYYY")];;
+t := CosetTableFromGensAndRels([a,b], rels, [a] : max := 2000000, silent := true);;
+if t = fail then Print("index over <x>: fail\n"); else Print("index over <x>: ", Length(t[1]), "\n"); fi;
+t := CosetTableFromGensAndRels([a,b], rels, [b] : max := 2000000, silent := true);;
+if t = fail then Print("index over <y>: fail\n"); else Print("index over <y>: ", Length(t[1]), "\n"); fi;
+QUIT;
+# output:
+index over <x>: 1
+index over <y>: 1
+# R27 pipeline (round27_newcand_enum.py, CosetTableFromGensAndRels over the trivial subgroup, max 300000): cosets_trivial_subgroup = 1

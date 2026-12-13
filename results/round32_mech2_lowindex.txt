@@ -1,0 +1,23 @@
+# GAP: LowIndexSubgroupsFpGroup(G, 6), sorted list of [index, AbelianInvariants], compared with <a,b | a^2 b^-5>
+F := FreeGroup("a","b");; a := F.1;; b := F.2;;
+w := function(s) local r, c; r := One(F);
+  for c in s do
+    if c = 'x' then r := r*a; elif c = 'X' then r := r*a^-1; elif c = 'y' then r := r*b; else r := r*b^-1; fi;
+  od; return r; end;;
+inv := function(rel) local G, L;
+  G := F / [rel];;
+  L := LowIndexSubgroupsFpGroup(G, 6);;
+  return SortedList(List(L, H -> [Index(G, H), AbelianInvariants(H)]));
+end;;
+ref := inv(a^2*b^-5);;
+for s in ["XXXYYXXYY", "XXXYXyyxYxy", "XXXYXyxxxYXyy", "XXXXYXyyxxYY"] do
+  Print(s, " same low-index profile (index<=6) as T(2,5) group: ", inv(w(s)) = ref, "\n");
+od;
+Print("profile size ", Length(ref), "\n");
+QUIT;
+# output:
+XXXYYXXYY (o9) same low-index profile (index<=6) as T(2,5) group: true
+XXXYXyyxYxy (o11) same low-index profile (index<=6) as T(2,5) group: false
+XXXYXyxxxYXyy (U18a T(2,9)-family partner, Alexander = T(2,5)) same profile: false
+XXXXYXyyxxYY (control) same profile: false
+profile size 21

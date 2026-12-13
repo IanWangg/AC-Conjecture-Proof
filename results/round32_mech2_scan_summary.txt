@@ -1,0 +1,56 @@
+# Round 32 mech2: per-class summaries of the closed scans (raw records: results/round32_mech2_scans.jsonl.gz)
+## scan_o12
+E562   L 25 base 25  T(2,7)+T(2,5)                                 closed to cap 39
+E711   L 26 base 26  T(2,5)+T(2,17)                                closed to cap 38, cap 39 not closed (budget/time)
+E901   L 27 base 27  T(2,3)+T(2,17)                                closed to cap 41
+E1037  L 28 base 28  T(2,5)+T(2,19)                                closed to cap 40, cap 41 not closed (budget/time)
+## scan_o4
+E504   L 25 base  2  T(2,5)+T(5,6)                                 ESCAPE at cap 34 (base 2)
+E506   L 25 base  2  T(3,7)+T(2,13)|T(3,7)+T(2,15)                 ESCAPE at cap 25 (base 2)
+E548   L 25 base 17  T(2,3)+T(3,10)                                closed to cap 30, cap 31 not closed (budget/time)
+E550   L 25 base 25  T(3,4)+T(2,13)                                closed to cap 35
+E563   L 25 base 25  T(2,7)+T(5,6)                                 closed to cap 35
+E567   L 25 base 23  T(2,3)+T(5,11)                                closed to cap 35
+E585   L 25 base 17  T(2,3)+T(3,11)                                closed to cap 30, cap 31 not closed (budget/time)
+E629   L 25 base 19  T(2,3)+T(4,15)|T(2,3)+T(5,14)|T(2,3)+T(7,13)| closed to cap 28, cap 29 not closed (budget/time)
+E631   L 25 base 21  T(2,3)+T(3,14)                                closed to cap 30
+## scan_nc
+E654   L 26 base 22  T(2,7)+T(4,7)                                 closed to cap 33, cap 34 not closed (budget/time)
+E691   L 26 base 20  T(2,7)+T(7,10)                                closed to cap 34
+E697   L 26 base 22  T(2,7)+T(6,11)                                closed to cap 33, cap 34 not closed (budget/time)
+E712   L 26 base 25  T(2,5)+T(4,11)                                closed to cap 33, cap 34 not closed (budget/time)
+E725   L 26 base 24  T(2,5)+T(6,13)|T(2,7)+T(6,13)                 closed to cap 34
+E786   L 27 base  6  T(5,7)+T(2,13)                                ESCAPE at cap 27 (base 6)
+E811   L 27 base  2  T(2,9)+T(5,11)                                ESCAPE at cap 27 (base 2)
+E818   L 27 base 21  T(2,7)+T(7,11)                                closed to cap 35
+E879   L 27 base 25  T(2,5)+T(7,13)                                closed to cap 35
+E959   L 28 base 28  T(2,9)+T(4,9)                                 closed to cap 36
+E961   L 28 base  2  T(3,8)+T(2,15)                                ESCAPE at cap 28 (base 2)
+E977   L 28 base 25  T(2,9)+T(7,10)                                ESCAPE at cap 36 (base 25)
+E514   L 25 base 21  T(5,7)+T(3,7)|T(5,7)+T(3,8)                   closed to cap 33
+E516   L 25 base 23  T(5,7)+T(4,7)                                 closed to cap 33
+E590   L 25 base 25  T(3,5)+T(4,11)|T(3,7)+T(4,11)                 closed to cap 33
+E657   L 26 base 21  T(3,8)+T(5,7)                                 ESCAPE at cap 29 (base 21)
+E659   L 26 base 22  T(3,7)+T(5,8)|T(5,8)+T(3,8)                   closed to cap 34
+E713   L 26 base 25  T(3,5)+T(7,10)                                closed to cap 34
+E771   L 27 base 26  T(5,8)+T(3,7)                                 closed to cap 35
+E782   L 27 base 23  T(3,7)+T(3,5)                                 closed to cap 35
+E784   L 27 base 22  T(4,7)+T(3,11)                                closed to cap 35
+E787   L 27 base 22  T(5,7)+T(3,10)                                closed to cap 35
+E788   L 27 base 25  T(5,7)+T(3,8)                                 closed to cap 35
+E804   L 27 base 24  T(3,7)+T(7,9)                                 closed to cap 35
+E806   L 27 base 27  T(4,7)+T(3,5)                                 closed to cap 35
+E860   L 27 base 26  T(3,5)+T(7,11)                                closed to cap 35
+E871   L 27 base 25  T(3,5)+T(5,7)                                 closed to cap 34, cap 35 not closed (budget/time)
+E884   L 27 base 27  T(3,5)+T(4,13)                                closed to cap 35
+E913   L 27 base 24  T(3,5)+T(7,9)                                 closed to cap 35
+E989   L 28 base 26  T(3,7)+T(5,9)                                 closed to cap 36
+E1082  L 28 base 27  T(3,5)+T(5,12)                                closed to cap 36
+
+## E562, extra closed search to cap 42 (single engine run, 2026-12-13T19:49Z)
+r25orb --source xxxxYXXXY,xyXyyyXyxYYYxYYY --cap 42 --store 44 --prodcap 54 --ref "-2,-1,3,1;-2,-1,3,2;-1,-1,0,1;-1,-1,3,2;-1,0,0,-1;-1,0,3,1;1,0,-3,-1;1,0,0,1;1,1,-3,-2;1,1,0,-1;2,1,-3,-2;2,1,-3,-1" --stop-infinite --maxorbits 4000000 --timelimit 1200
+# round25_c4_orbit source=xxxxYXXXY,xyXyyyXyxYYYxYYY cap=42 store=44 prodcap=54 ref=-2,-1,3,1;-2,-1,3,2;-1,-1,0,1;-1,-1,3,2;-1,0,0,-1;-1,0,3,1;1,0,-3,-1;1,0,0,1;1,1,-3,-2;1,1,0,-1;2,1,-3,-2;2,1,-3,-1 |ref|=12 levelcap=20000
+orbits stored: 1787584  expanded: 319905  pending(<=cap): 0  budget_hit=0 timeout=0
+products: 173211318  edges(canonicalised): 84698645  beyond store: 79989926  coincidences: 2921136 (outside ref 0)  stabiliser elements: 639 (outside ref 0)  level overflow: 0  frame overflow: 0  time(cum) 189.9s
+orbits by canonical length (stored/expanded): 25:1/1 28:1/1 29:3/3 30:8/8 31:13/13 32:43/43 33:60/60 34:190/190 35:438/438 36:919/919 37:2385/2385 38:5537/5537 39:13542/13542 40:31432/31432 41:79023/79023 42:186310/186310 43:469831/0 44:997848/0
+group generated by ref and recovered matrices: finite (closure size 12)
