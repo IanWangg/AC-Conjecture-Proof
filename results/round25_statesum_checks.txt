@@ -1,0 +1,43 @@
+# Round 25 statesum: validation outputs (generated 2026-12-13T01:41Z)
+
+## python3 -B round25_statesum_equations.py
+m=2 E=False move=Lt: instances 51, mismatches 0
+m=2 E=False move=T: instances 4, mismatches 0
+m=2 E=False move=T1: instances 34, mismatches 0
+m=2 E=False move=U: instances 7, mismatches 0
+m=2 E=True move=Lt: instances 44, mismatches 0
+m=2 E=True move=T: instances 2, mismatches 0
+m=2 E=True move=T1: instances 47, mismatches 0
+m=2 E=True move=U: instances 3, mismatches 0
+m=3 E=False move=Lt: instances 38, mismatches 0
+m=3 E=False move=T: instances 3, mismatches 0
+m=3 E=False move=T1: instances 33, mismatches 0
+m=3 E=False move=U: instances 10, mismatches 0
+TOTAL MISMATCHES 0
+
+## FQW_DATA=<clone>/data python3 -B round25_statesum_twistcheck.py
+checked 4934 surfaces; mismatches 0
+
+## FQW_DATA=<clone>/data python3 -B round25_statesum_dual.py
+implementation A vs B: compared 548 polynomials, mismatches 0
+
+## negative control (scratch dual_sanity.py: flip implementation B's twist flags on Y7)
+rows sizes [2, 17, 239]
+abalone 2 terms A 4 terms B 4 sumcoef 4 equal True tw [False, False] 0.0
+Bing 2 terms A 6 terms B 6 sumcoef 8 equal True tw [False, False, False] 0.0
+Y7 2 terms A 130 terms B 130 sumcoef 256 equal True tw [True, True, False, False, False, False, False, False] 0.008
+abalone 3 terms A 9 terms B 9 sumcoef 9 equal True tw [False, False] 0.0
+Bing 3 terms A 18 terms B 18 sumcoef 27 equal True tw [False, False, False] 0.0
+negative control (flipped twists) equal? False
+
+## python3 -B round25_statesum_z2model.py
+Z/2 homological model, E=False, t=1: 704 equations (T,U,T1,Lt), failures 0
+Z/2 homological model, E=False, t=(-1)^c: 704 equations (T,U,T1,Lt), failures 0
+Z/2 homological model, E=True, t=1: 704 equations (T,U,T1,Lt), failures 0
+Z/2 homological model, E=True, t=(-1)^c: 704 equations (T,U,T1,Lt), failures 0
+
+## python3 -B round25_statesum_y7pi1.py > y7.g && gap -q y7.g
+Size of pi1(Y7): 1
+
+## Y7 basic data
+V 7 E 14 F 8 chi 1 face lengths [5, 4, 6, 6, 4, 5, 5, 7] twisted [True, False, False, False, False, True, False, False] H {'b1': 0, 'torsion_H1': [], 'b2': 0}

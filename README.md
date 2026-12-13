@@ -4,7 +4,7 @@
 
 The ordinary AC triviality of AK(3) and both the ordinary and stable Andrews–Curtis conjectures remain unresolved in this repository. No novelty or priority claim is made for the partial results.
 
-The latest completed round is [Round 24](research/round-24.md). From Round 24 on, all five tracks aim at a **disproof** of the ordinary or stable conjecture ([Round 24 plan](research/round-24-plan.md)). No disproof has been found. The round reports record the finite bounds, replayable paths and open cases at each checkpoint.
+The latest completed round is [Round 25](research/round-25.md). From Round 24 on, all five tracks aim at a **disproof** of the ordinary or stable conjecture ([Round 24 plan](research/round-24-plan.md)). No disproof has been found. The round reports record the finite bounds, replayable paths and open cases at each checkpoint.
 
 The five research tracks seek an ordinary AC trivialization of AK(3), a proof of Stable AC, a proof of ordinary AC, a counterexample to ordinary AC, and a counterexample to Stable AC. The marked AK(3) presentation is
 
@@ -38,8 +38,15 @@ The initial investigation began on 2026-11-02 and involved twenty-six research a
 | [22](research/round-22.md) | 2026-12-01 | Six ordinary conjugations, five and six products at the cap-33 waypoints, sixth-power Wirtinger exclusion, and the closed two-padding stable branch |
 | [23](research/round-23.md) | 2026-12-02 | Nine ordinary conjugations, six products at all nine energy-17 minima, the empty conjugated-overlap Wirtinger branch, and a 94-million-pair search (no stable-disproof report) |
 | [24](research/round-24.md) | 2026-12-13 | First disproof round: AK(3) stable triviality not publicly established (MMS02 Thm 1.4 false as printed), Lean-verified quotient no-go theorems, AK(3) unobstructed in virtually free, triangle and ⟨x,y\|[x,y]ⁿ⟩ (n≤7) quotients, Ŝ(C4) = GL₂(ℤ) ⇔ (x⁵y², xyxyxyxYXY) ~AC C4 |
+| [25](research/round-25.md) | 2026-12-13 | Second disproof round: King's ideal TV invariants and all two-label state sums (over every ring) do not separate the AK(3) fake surface from B³; C4 stabiliser image D₆ through closed canonical length 32; AK(3) unobstructed in ⟨b⁶⟩, ⟨c⁴⟩; crossed modules over free groups are fibre products (no non-abelian torsion) |
 
 ## Current strongest checked results
+
+- **Round 25 (disproof round).** No disproof. [Synthesis](research/round-25.md).
+  - King's ideal Turaev–Viro invariants give the Fagan–McCammond AK(3) fake surface the same value as the 3-ball class: exactly for \|F\| ≤ 2 and F = {−1,0,1}. Every two-label local state sum does the same over every commutative ring. Every quotient computed is reduced, so only nilpotent structure could still separate ([kingtv](research/round-25-kingtv.md), [statesum](research/round-25-statesum.md)).
+  - Closed searches find only D₆ in Ŝ(C4) through canonical length 32. Ŝ(C4) = D₆ iff every hidden reflection in C4's class lies in D₆. There are two new chirality candidates of length 17 and 18, each with a Lean-proved order-12 stabiliser subgroup ([c4](research/round-25-c4.md)).
+  - AK(3) is AC-trivial in ⟨x,y \| (xyxy⁻¹x⁻¹y⁻¹)⁶⟩ and ⟨x,y \| (y⁻¹x³yx⁻⁴)⁴⟩. Q₈ is open to cap 28 ([towers](research/round-25-towers.md)).
+  - Crossed modules over free groups are fibre products (Lean core), so they carry no non-abelian torsion beyond relator tuples and linear data ([crossed](research/round-25-crossed.md)).
 
 - **Round 24 (disproof round).** No disproof. [Synthesis](research/round-24.md).
   - AK(3) is not publicly established to be stably AC-trivial. The only public claim rested on MMS02 Theorem 1.4, which is false as printed: an A₅ quotient, checked by a Lean kernel proof ([literature](research/round-24-literature.md)).

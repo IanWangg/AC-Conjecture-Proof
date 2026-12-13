@@ -1,0 +1,416 @@
+# Round 25 towers track: explicit shortest instruction paths from phi(U) to (x, y) in the free products <x,y | x^m, y^k>
+# (round25_towers_freeprod.cpp with PATHS=1; replay: python3 experiments/round25_towers_fpverify.py m k <block file> pres_l2.txt).
+# One block per group, headed by a line with three hashes, GROUP, m, k; then FREEPROD lines and PATH blocks (len+1 states 'u0 u1', '-' = empty word).
+### GROUP 2 0
+FREEPROD AK3 d 9 (radii 4 4, states 14208)
+PATH AK3 9
+xYYYY xyxYxY
+xYYYxyxYx xyxYxY
+xYYYxyxYx YxyxYx
+xYY YxyxYx
+YYx YxyxYx
+YYx Yxyxy
+YYx xyx
+Yx xyx
+x xyx
+x y
+FREEPROD AK2 d 8 (radii 3 4, states 2119)
+PATH AK2 8
+YYY xyxYxY
+yyy xyxYxY
+xyxYxY yyy
+xyxYxY yyyxyxYxY
+xyxYxY yyxyxYx
+xyxYxY y
+xyxYx y
+yxY y
+x y
+FREEPROD AK1 d 6 (radii 2 3, states 1154)
+PATH AK1 6
+xYY xyxYxY
+YxY xyxYxY
+YxY xyx
+xYxYx xyx
+xY xyx
+xY y
+x y
+FREEPROD MS3 d 8 (radii 3 4, states 3265)
+PATH MS3 8
+xyyyxYYYY xYY
+xyyyxYYYY yyx
+xyyyxYYx yyx
+xyyxYYYx yyx
+yyxYYY yyx
+yxYY yyx
+xY yyx
+xY y
+x y
+FREEPROD C4 d 7 (radii 3 3, states 1608)
+PATH C4 7
+yxy xyyyxYY
+yyx xyyyxYY
+yyx xyyy
+yyx yxyy
+xyy yxyy
+xyy y
+xy y
+x y
+FREEPROD P2 d 7 (radii 3 3, states 1346)
+PATH P2 7
+xyyxYYY xYY
+xyyxYx xYY
+yyxY xYY
+yyxY Y
+yx Y
+xY Y
+x Y
+x y
+FREEPROD K10bs d 4 (radii 1 2, states 130)
+PATH K10bs 4
+yxY yyxYx
+x yyxYx
+x yyxY
+x yx
+x y
+FREEPROD K17bs d 1 (radii 0 0, states 6)
+PATH K17bs 1
+x yx
+x y
+FREEPROD CTRL0 d 5 (radii 2 2, states 211)
+PATH CTRL0 5
+xYxyxy YxYYxyx
+xYxyxy YxYxy
+x YxYxy
+x xYx
+x Y
+x y
+FREEPROD CTRL1 d 5 (radii 2 2, states 261)
+PATH CTRL1 5
+xyxYY yyxyyxYx
+xyxYY yyx
+xy yyx
+xy yxy
+xy y
+x y
+FREEPROD CTRL2 d 8 (radii 3 4, states 5887)
+PATH CTRL2 8
+xyxyyyy xYxyxyy
+xyxyyxYxyx xYxyxyy
+YxyxyyxYxyxy xYxyxyy
+YxyxyyxYxyxy yxYxyxy
+Yxyxy yxYxyxy
+Yxyxy yx
+xyx yx
+x yx
+x y
+FREEPROD CTRL3 d 7 (radii 3 3, states 1459)
+PATH CTRL3 7
+YxYxyx xYYxYxy
+xYxyxy xYYxYxy
+Yxyxyx xYYxYxy
+Yxyxyx xYx
+Yxy xYx
+x xYx
+x Y
+x y
+FREEPROD CTRL4 d 4 (radii 1 2, states 93)
+PATH CTRL4 4
+yxyy xyy
+xyy yxyy
+xyy y
+xy y
+x y
+FREEPROD CTRL5 d 7 (radii 3 3, states 1689)
+PATH CTRL5 7
+xyxyxyx xyxYxY
+yxyxy xyxYxY
+yxyxy xyy
+yxyxy yxy
+yx yxy
+xy yxy
+xy y
+x y
+### GROUP 3 0
+FREEPROD AK3 d 10 (radii 4 5, states 42841)
+PATH AK3 10
+YYYY xyxYXY
+yyyy xyxYXY
+xyxYXY yyyy
+xyxYXY yyyyxyxYXY
+xyxYXY yyyxyxYX
+xyxYXY yyyxyXYXY
+xyxYXY yyxyXYX
+xyxYXY y
+xyxYX y
+yxY y
+x y
+FREEPROD AK2 d 9 (radii 4 4, states 31661)
+PATH AK2 9
+XYYY xyxYXY
+YYYX xyxYXY
+YYXY xyxYXY
+YXYX xyxYXY
+YXYX XyxYXYX
+YXYX Xyx
+xYXYx Xyx
+xY Xyx
+xY y
+x y
+FREEPROD AK1 d 8 (radii 3 4, states 13096)
+PATH AK1 8
+xYY xyxYXY
+xYY xyxYXyX
+xYY yxYXy
+YxY yxYXy
+YxY yxYY
+xYY yxYY
+xYY y
+xY y
+x y
+FREEPROD MS3 d 11 (radii 5 5, states 170768)
+PATH MS3 11
+XyyyxYYYY XYXY
+yyyyXYYYx XYXY
+yyyyXYYYx XYXyyyXYYYx
+yyyyXYYYx YXyyyXYYY
+yyyXYYYxy YXyyyXYYY
+yyyxYYY YXyyyXYYY
+yyyxYYY YX
+yyxYY YX
+yxY YX
+x YX
+x Y
+x y
+FREEPROD C4 d 12 (radii 5 6, states 391915)
+PATH C4 12
+xyXy xyyyxYY
+YxYX xyyyxYY
+YxyyxYY xyyyxYY
+YxyyxYY yyyxYYx
+xyyxYYY yyyxYYx
+xyyXYYx yyyxYYx
+xyyXYYx XyyyxYYX
+xyyXYYx Xyx
+xyyXYx Xyx
+xyy Xyx
+xyy y
+xy y
+x y
+FREEPROD P2 d 8 (radii 3 4, states 8336)
+PATH P2 8
+XyyxYYY YXY
+XyyxYYY yxy
+XyyxYYY yyx
+XyyxYx yyx
+yyxY yyx
+yx yyx
+yx y
+xy y
+x y
+FREEPROD K10bs d 7 (radii 3 3, states 3483)
+PATH K10bs 7
+XyXY yyxYX
+XyXY yxYXy
+xy yxYXy
+Yxyy yxYXy
+Yxyy yxy
+xy yxy
+xy y
+x y
+FREEPROD K17bs d 4 (radii 1 2, states 209)
+PATH K17bs 4
+yxY yxyxYX
+yxY XyxyxY
+yxY Xyx
+x Xyx
+x y
+FREEPROD CTRL0 d 10 (radii 4 5, states 47021)
+PATH CTRL0 10
+XYxyXy YxYYxyX
+YxYXyx YxYYxyX
+YxYXyx xYXyyXy
+YxYXyx xYXyXyx
+YxYXyx XYXyXy
+YxYxyXy XYXyXy
+YxYxyXy xy
+xYxyX xy
+Yxy xy
+Yxy y
+x y
+FREEPROD CTRL1 d 5 (radii 2 2, states 468)
+PATH CTRL1 5
+xyXYY yyxyyxYX
+xyXYY yyx
+xy yyx
+xy yxy
+xy y
+x y
+FREEPROD CTRL2 d 11 (radii 5 5, states 187463)
+PATH CTRL2 11
+xyxyyyy XYxyxyy
+xyxyyyy YXYxyxyyy
+xyxyyyy YYXYxyxyyyy
+xyxyyyy YYXY
+xyxyyyy YYYX
+xyxyyyy YYYYXy
+xyy YYYYXy
+xyy YYYX
+xyy Y
+xy Y
+x Y
+x y
+FREEPROD CTRL3 d 8 (radii 3 4, states 9235)
+PATH CTRL3 8
+YXYXyx XYYXYXy
+XYYXYXy YXYXyx
+XYYXYXy xYXYXy
+XYX xYXYXy
+XYX yxYXYX
+XYX yxY
+xY yxY
+xY y
+x y
+FREEPROD CTRL4 d 6 (radii 2 3, states 1103)
+PATH CTRL4 6
+yyyx Xyyx
+Xyyx yyyx
+Xyyx yx
+Xy yx
+xyx yx
+x yx
+x y
+FREEPROD CTRL5 d 10 (radii 4 5, states 53016)
+PATH CTRL5 10
+xyxyXyx XyxYXY
+XYxYXYX XyxYXY
+xYxYXY XyxYXY
+xYYx XyxYXY
+YYX XyxYXY
+YXY XyxYXY
+YXY Xyx
+YXY y
+YX y
+xy y
+x y
+### GROUP 3 3
+FREEPROD AK3 d 5 (radii 2 2, states 292)
+PATH AK3 5
+Y xyxYXY
+Y xyxYX
+Y yxY
+Y x
+x Y
+x y
+FREEPROD AK2 d 5 (radii 2 2, states 276)
+PATH AK2 5
+X xyxYXY
+X yxyXYX
+X yxyXY
+X xyX
+X y
+x y
+FREEPROD AK1 d 5 (radii 2 2, states 431)
+PATH AK1 5
+xy xyxYXY
+xy XyxYXYX
+xy XyxYX
+xy Xyx
+xy y
+x y
+FREEPROD MS3 d 5 (radii 2 2, states 271)
+PATH MS3 5
+Y XYXY
+Y XYX
+Y xY
+Y x
+x Y
+x y
+FREEPROD C4 d 5 (radii 2 2, states 269)
+PATH C4 5
+xyXy Xy
+xy Xy
+X Xy
+X yX
+X y
+x y
+FREEPROD P2 d 5 (radii 2 2, states 282)
+PATH P2 5
+XYx YXY
+Y YXY
+Y yX
+X yX
+X y
+x y
+FREEPROD K10bs d 7 (radii 3 3, states 2925)
+PATH K10bs 7
+XyXY YxYX
+XyXY yxYXy
+xy yxYXy
+YxY yxYXy
+YxY yxy
+xy yxy
+xy y
+x y
+FREEPROD K17bs d 4 (radii 1 2, states 205)
+PATH K17bs 4
+yxY yxyxYX
+yxY XyxyxY
+yxY Xyx
+x Xyx
+x y
+FREEPROD CTRL0 d 8 (radii 3 4, states 15399)
+PATH CTRL0 8
+XYxyXy YxyxyX
+XYxyXy yxyxyXy
+XyXY yxyxyXy
+XyXY xyxyXY
+XyXY xyX
+XyXY y
+XyX y
+xy y
+x y
+FREEPROD CTRL1 d 5 (radii 2 2, states 434)
+PATH CTRL1 5
+xyXy YxYxYX
+xyXy Yx
+xy Yx
+xy yxy
+xy y
+x y
+FREEPROD CTRL2 d 7 (radii 3 3, states 2388)
+PATH CTRL2 7
+xyxy XYxyxY
+YxyxY XYxyxY
+x XYxyxY
+x YXYxyx
+x YXYxy
+x XYx
+x Y
+x y
+FREEPROD CTRL3 d 8 (radii 3 4, states 7784)
+PATH CTRL3 8
+YXYXyx XyXYXy
+XyXYXy YXYXyx
+XyXYXy xYXYXy
+XYX xYXYXy
+XYX yxYXYX
+XYX yxY
+xY yxY
+xY y
+x y
+FREEPROD CTRL4 d 2 (radii 1 0, states 16)
+PATH CTRL4 2
+x XYx
+x Y
+x y
+FREEPROD CTRL5 d 8 (radii 3 4, states 12239)
+PATH CTRL5 8
+xyxyXyx XyxYXY
+yxyXyX XyxYXY
+yxyXyX XYX
+xyxyXyx XYX
+xyxyx XYX
+xy XYX
+xy X
+xy y
+x y
