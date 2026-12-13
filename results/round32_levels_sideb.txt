@@ -1,0 +1,856 @@
+# Round 32 (levels): gflip runs for level 3 of L24_53 (R = XXYxyXyxYxyXYYXyxyXYxyxY), experiments/round29_levels_gflip.cpp
+# AKDUMP = exhausted cap-24 free cyclic-AC component of AK(3) (197870 states, Round 24 qbfs, as in Rounds 29-31).
+#
+## 1. Side B on the new v-words (lengths 8-10 of the 1504-word list), k = |R| = 24, |c| <= 4, EB = 12, EA = 1:
+#   gflip R 3 24 24 4 12 1 AKDUMP vlist_8to10.txt   -- stopped after about 670 of the 1410 new words (20 min CPU)
+#   499 B-ONLY lines -> 112 new distinct cokernel keys (experiments/round32_levels_newpairs.py), all inside the |c| <= 4 census
+#   (results/round32_levels_census.txt), where none is cyclic within 10^4 cosets.  New keys (W c v e c'):
+XYXyxYXYxyyxYXyXYxYXyxxy Y XYxyyyXy -1 Y
+XXYxyXyxYxyXYYXyxyXYxyxY y XYxyyyXy 1 y
+YXyxYXYxyyxYXyXYxYXyxxyX xYY XYxyyyXy -1 YxY
+yXYXyxYXYxyyxYXyXYxYXyxx xxY XXYxyXyxY -1 xxY
+XYXyxYXYxyyxYXyXYxYXyxxy Xyy XYxyyXyy -1 yXy
+XXYxyXyxYxyXYYXyxyXYxyxY YxY XYxyyXyy 1 YxY
+XXYxyXyxYxyXYYXyxyXYxyxY yXX XXYxyXyxY 1 yXX
+XXYxyXyxYxyXYYXyxyXYxyxY yXy XYxyyyXy 1 yXy
+yXYXyxYXYxyyxYXyXYxYXyxx XYYY XYYXyxYYY -1 XYYY
+yXYXyxYXYxyyxYXyXYxYXyxx Xyyy XYxyyyXyy -1 Xyyy
+yXYXyxYXYxyyxYXyXYxYXyxx Yxyy XYXYXyxYY -1 Yxyy
+XXYxyXyxYxyXYYXyxyXYxyxY YYXy XYXYXyxYY 1 YYXy
+XYxyXyxYxyXYYXyxyXYxyxYX xYYY XYxyyyXyy 1 YYYx
+XYxyXyxYxyXYYXyxyXYxyxYX xyyy XYYXyxYYY 1 yyyx
+YxyXyxYxyXYYXyxyXYxyxYXX y XYXYYYxy 1 XXyxx
+XYxyXyxYxyXYYXyxyXYxyxYX yXy XYxyyXyy 1 XyXyx
+XYxyXyxYxyXYYXyxyXYxyxYX yyxY XYXYXYYxy 1 XyyxYx
+YXyxYXYxyyxYXyXYxYXyxxyX XYx XXYxYXyxY -1 yXXYxxY
+YXyxYXYxyyxYXyXYxYXyxxyX yxx XXYXXYxy -1 yXyxxxY
+YxyXyxYxyXYYXyxyXYxyxYXX XXy XXyXyXyxY 1 XXXXyxx
+YxyXyxYxyXYYXyxyXYxyxYXX XXXy XXXyXXyxY 1 XXXXXyxx
+yXyxYxyXYYXyxyXYxyxYXXYx XY XYXYXyxYY 1 XXYYXyxx
+XyxYXYxyyxYXyXYxYXyxxyXY XXy XXXyXyxY -1 yXYXXyyxY
+yXyxYxyXYYXyxyXYxyxYXXYx XYY XYXyxYYY 1 XXYYYXyxx
+xyXyxYxyXYYXyxyXYxyxYXXY xYx XXXyXyxY 1 XXYxYxyxx
+xyXyxYxyXYYXyxyXYxyxYXXY xxyx XXXyxYXXY 1 XXYxxyxyxx
+xYXYxyyxYXyXYxYXyxxyXYXy xxy XXYXXYxy -1 yXYXyxxxyxY
+xYXYxyyxYXyXYxYXyxxyXYXy xyy XYYXYYxy -1 yXYXyxyxyxY
+yxYxyXYYXyxyXYxyxYXXYxyX xYY XYYXyxYxy 1 XXYxYxYXyxx
+yXyxYxyXYYXyxyXYxyxYXXYx YxYY XXyxyXYxy 1 XXYxYxYYXyxx
+XyxYxyXYYXyxyXYxyxYXXYxy yxyy XYYXyxYYY 1 XXYxyyxyXyxx
+XyxYxyXYYXyxyXYxyxYXXYxy xYY XYxyyXyXy 1 XXYxyxYYYXyxx
+XYxyyxYXyXYxYXyxxyXYXyxY xYY XYxyyyXy -1 yXYXyxYxYXYxyxY
+yxYxyXYYXyxyXYxyxYXXYxyX XXY XXyxYXYxy 1 XXYxyXXXYxYXyxx
+YxyXYYXyxyXYxyxYXXYxyXyx XYY XYXyxYYxy 1 XXYxyXYXYxYXyxx
+yxYxyXYYXyxyXYxyxYXXYxyX YYXy XYYXyXYxy 1 XXYxyXYYXyxYXyxx
+YxyXYYXyxyXYxyxYXXYxyXyx XXy XXYxyXyxY 1 XXYxyXyXyXYxYXyxx
+YxyyxYXyXYxYXyxxyXYXyxYX XXy XXXyXyxY -1 yXYXyxYXXXyxyXYxyxY
+xyyxYXyXYxYXyxxyXYXyxYXY X XXXyXyxY -1 yXYXyxYXYXyxyXYxyxY
+xyyxYXyXYxYXyxxyXYXyxYXY xxY XXyXXyxY -1 yXYXyxYXYxxxyXYxyxY
+YxyyxYXyXYxYXyxxyXYXyxYX yXY XYYXyxYXy -1 yXYXyxYXyXYxyXYxyxY
+yyxYXyXYxYXyxxyXYXyxYXYx Xyy XYYXyxYxy -1 yXYXyxYXyXyxyXYxyxY
+YxyyxYXyXYxYXyxxyXYXyxYX yyx XYYXYYxy -1 yXYXyxYXyyxxyXYxyxY
+yXYYXyxyXYxyxYXXYxyXyxYx XY XXyxYXYXY 1 XXYxyXyxYYXyXYxYXyxx
+YxyXYYXyxyXYxyxYXXYxyXyx xYXX XXYxyXYxY 1 XXYxyXyxxYXXXYxYXyxx
+xyXYYXyxyXYxyxYXXYxyXyxY XXy XXyXyXyxY 1 XXYxyXyxYXXyyXYxYXyxx
+yXYYXyxyXYxyxYXXYxyXyxYx XXY XXXyxYXY 1 XXYxyXyxYXYXyXYxYXyxx
+yyxYXyXYxYXyxxyXYXyxYXYx XXXY XXXyxYXXY -1 yXYXyxYXYXXYXyxyXYxyxY
+yXYYXyxyXYxyxYXXYxyXyxYx XXyX XYXyxYXyy 1 XXYxyXyxYXyXXyXYxYXyxx
+xyXYYXyxyXYxyxYXXYxyXyxY xxyx XXXyxYXXY 1 XXYxyXyxYxxyxyXYxYXyxx
+YYXyxyXYxyxYXXYxyXyxYxyX xYY XYxyyXyXy 1 XXYxyXyxYxYxYXyXYxYXyxx
+XYYXyxyXYxyxYXXYxyXyxYxy x XXXYXYxy 1 XXYxyXyxYxyxYXyXYxYXyxx
+XYYXyxyXYxyxYXXYxyXyxYxy yXy XYxyyyXy 1 XXYxyXyxYxyyXXyXYxYXyxx
+yyxYXyXYxYXyxxyXYXyxYXYx xxxY XXXyXXyxY -1 yXYXyxYXYxxxxYXyxyXYxyxY
+yyxYXyXYxYXyxxyXYXyxYXYx xxyX XXyxYXYXY -1 yXYXyxYXYxxxyXXyxyXYxyxY
+YYXyxyXYxyxYXXYxyXyxYxyX xYYY XYxyyyXyy 1 XXYxyXyxYxYYxYXyXYxYXyxx
+XYYXyxyXYxyxYXXYxyXyxYxy yxyy XYYXyxYYY 1 XXYxyXyxYxyyxyXyXYxYXyxx
+yxYXyXYxYXyxxyXYXyxYXYxy XyX XXyXXyxY -1 yXYXyxYXYxyXyXYXyxyXYxyxY
+YXyXYxYXyxxyXYXyxYXYxyyx X XXXYXYxy -1 yXYXyxYXYxyyXYYXyxyXYxyxY
+yxYXyXYxYXyxxyXYXyxYXYxy XXYx XXYXYXYxy -1 yXYXyxYXYxyXXYxYXyxyXYxyxY
+YXyXYxYXyxxyXYXyxYXYxyyx Xyy XYxyyXyXy -1 yXYXyxYXYxyyyyXYYXyxyXYxyxY
+YXyXYxYXyxxyXYXyxYXYxyyx xy XXyxYXYXY -1 yXYXyxYXYxyyxxyXYYXyxyXYxyxY
+YXyXYxYXyxxyXYXyxYXYxyyx Xyyy XYxyyyXyy -1 yXYXyxYXYxyyyyyXYYXyxyXYxyxY
+XyXYxYXyxxyXYXyxYXYxyyxY xYY XYxyyyXy -1 yXYXyxYXYxyyxYxYXYYXyxyXYxyxY
+YXyXYxYXyxxyXYXyxYXYxyyx xxy XXXyxYXY -1 yXYXyxYXYxyyxxxyXYYXyxyXYxyxY
+XyxyXYxyxYXXYxyXyxYxyXYY x XXXyXyxY 1 XXYxyXyxYxyXYYxyyxYXyXYxYXyxx
+YXyxyXYxyxYXXYxyXyxYxyXY xYx XXyXXyxY 1 XXYxyXyxYxyXYxYxyxYXyXYxYXyxx
+XyXYxYXyxxyXYXyxYXYxyyxY YXYY XYYXyxYYY -1 yXYXyxYXYxyyxYYXYXYYXyxyXYxyxY
+YXyxyXYxyxYXXYxyXyxYxyXY XXXy XXXyXXyxY 1 XXYxyXyxYxyXYXXXyyxYXyXYxYXyxx
+YXyxyXYxyxYXXYxyXyxYxyXY Xyxx XXYXYXYxy 1 XXYxyXyxYxyXYXyxxyxYXyXYxYXyxx
+YXyxyXYxyxYXXYxyXyxYxyXY xxxy XXXyxYXXY 1 XXYxyXyxYxyXYxxxyyxYXyXYxYXyxx
+yXYxYXyxxyXYXyxYXYxyyxYX xxY XXYxyXyxY -1 yXYXyxYXYxyyxYxYxyXYYXyxyXYxyxY
+xyXYxyxYXXYxyXyxYxyXYYXy XXy XXyXXyxY 1 XXYxyXyxYxyXYYXyXyyxYXyXYxYXyxx
+yxyXYxyxYXXYxyXyxYxyXYYX xYY XYYXyxYxy 1 XXYxyXyxYxyXYYYYxyyxYXyXYxYXyxx
+yxyXYxyxYXXYxyXyxYxyXYYX xxY XXXyXyxY 1 XXYxyXyxYxyXYYxYxyyxYXyXYxYXyxx
+XyXYxYXyxxyXYXyxYXYxyyxY XXYX XXXyxYXXY -1 yXYXyxYXYxyyxYXXYXyXYYXyxyXYxyxY
+yXYxYXyxxyXYXyxYXYxyyxYX xxYx XYXyxYXyy -1 yXYXyxYXYxyyxYxYxxyXYYXyxyXYxyxY
+XyxyXYxyxYXXYxyXyxYxyXYY xYXX XXyxYXYXY 1 XXYxyXyxYxyXYYxYXXyyxYXyXYxYXyxx
+yXYxYXyxxyXYXyxYXYxyyxYX Yxx XXyXyXyxY -1 yXYXyxYXYxyyxYXYxxxyXYYXyxyXYxyxY
+YxYXyxxyXYXyxYXYxyyxYXyX xxy XXyxYXYxy -1 yXYXyxYXYxyyxYXyxyxYxyXYYXyxyXYxyxY
+YxYXyxxyXYXyxYXYxyyxYXyX xyy XYXyxYYxy -1 yXYXyxYXYxyyxYXyyyxYxyXYYXyxyXYxyxY
+xyXYxyxYXXYxyXyxYxyXYYXy XYY XYYXYYxy 1 XXYxyXyxYxyXYYXyXYYYxyyxYXyXYxYXyxx
+xyXYxyxYXXYxyXyxYxyXYYXy yxY XYYXyxYXy 1 XXYxyXyxYxyXYYXyyxYYxyyxYXyXYxYXyxx
+XYxYXyxxyXYXyxYXYxyyxYXy xxyX XXYxyXYxY -1 yXYXyxYXYxyyxYXyxxyXYxyXYYXyxyXYxyxY
+YXyxxyXYXyxYXYxyyxYXyXYx Xyy XYYXyxYxy -1 yXYXyxYXYxyyxYXyXyXyxYxyXYYXyxyXYxyxY
+XYxyxYXXYxyXyxYxyXYYXyxy yXy XYxyyyXy 1 XXYxyXyxYxyXYYXyxyyXXYxyyxYXyXYxYXyxx
+xyxYXXYxyXyxYxyXYYXyxyXY XXY XXYXXYxy 1 XXYxyXyxYxyXYYXyxyXYXYXYxyyxYXyXYxYXyxx
+XYxyxYXXYxyXyxYxyXYYXyxy XYY XYYXYYxy 1 XXYxyXyxYxyXYYXyxyXYYYXYxyyxYXyXYxYXyxx
+xYXyxxyXYXyxYXYxyyxYXyXY Yxyy XYYXyXYxy -1 yXYXyxYXYxyyxYXyXYYxyyyxYxyXYYXyxyXYxyxY
+YXyxxyXYXyxYXYxyyxYXyXYx xy XYXYXyxYY -1 yXYXyxYXYxyyxYXyXYxxyXyxYxyXYYXyxyXYxyxY
+yxxyXYXyxYXYxyyxYXyXYxYX xyy XYXyxYYY -1 yXYXyxYXYxyyxYXyXYxyxyXyxYxyXYYXyxyXYxyxY
+YXyxxyXYXyxYXYxyyxYXyXYx yyX XYxyyXyXy -1 yXYXyxYXYxyyxYXyXYxyyXXyxYxyXYYXyxyXYxyxY
+XyxxyXYXyxYXYxyyxYXyXYxY YXYY XYYXyxYYY -1 yXYXyxYXYxyyxYXyXYxYYXYXyxYxyXYYXyxyXYxyxY
+YXyxxyXYXyxYXYxyyxYXyXYx yXyy XXyxyXYxy -1 yXYXyxYXYxyyxYXyXYxyXyyXyxYxyXYYXyxyXYxyxY
+XyxxyXYXyxYXYxyyxYXyXYxY XXy XXXyXyxY -1 yXYXyxYXYxyyxYXyXYxYXXyyXyxYxyXYYXyxyXYxyxY
+xxyXYXyxYXYxyyxYXyXYxYXy Y XYXYYYxy -1 yXYXyxYXYxyyxYXyXYxYXYxyXyxYxyXYYXyxyXYxyxY
+yxxyXYXyxYXYxyyxYXyXYxYX xxY XXyXyXyxY -1 yXYXyxYXYxyyxYXyXYxYxYxyXyxYxyXYYXyxyXYxyxY
+xyxYXXYxyXyxYxyXYYXyxyXY xYx XXXyXyxY 1 XXYxyXyxYxyXYYXyxyXYxYxyxYXYxyyxYXyXYxYXyxx
+XyxxyXYXyxYXYxyyxYXyXYxY XXYX XXXyxYXXY -1 yXYXyxYXYxyyxYXyXYxYXXYXyXyxYxyXYYXyxyXYxyxY
+yxxyXYXyxYXYxyyxYXyXYxYX xxxY XXXyXXyxY -1 yXYXyxYXYxyyxYXyXYxYxxYxyXyxYxyXYYXyxyXYxyxY
+xYXXYxyXyxYxyXYYXyxyXYxy XXY XXYXXYxy 1 XXYxyXyxYxyXYYXyxyXYxyXXYYXyxYXYxyyxYXyXYxYXyxx
+YXXYxyXyxYxyXYYXyxyXYxyx XXy XXYxyXyxY 1 XXYxyXyxYxyXYYXyxyXYxyXyXYXyxYXYxyyxYXyXYxYXyxx
+xYXXYxyXyxYxyXYYXyxyXYxy Xyx XXYxYXyxY 1 XXYxyXyxYxyXYYXyxyXYxyXyxYXyxYXYxyyxYXyXYxYXyxx
+xYXXYxyXyxYxyXYYXyxyXYxy xYY XYxyyXyy 1 XXYxyXyxYxyXYYXyxyXYxyxYYYXyxYXYxyyxYXyXYxYXyxx
+YXXYxyXyxYxyXYYXyxyXYxyx y XYxyyyXy 1 XXYxyXyxYxyXYYXyxyXYxyxyXYXyxYXYxyyxYXyXYxYXyxx
+YXXYxyXyxYxyXYYXyxyXYxyx Xyy XYxyyyXy 1 XXYxyXyxYxyXYYXyxyXYxyyyXYXyxYXYxyyxYXyXYxYXyxx
+xyXYXyxYXYxyyxYXyXYxYXyx YxY XYxyyXyy -1 yXYXyxYXYxyyxYXyXYxYXyxYxYXYxyXyxYxyXYYXyxyXYxyxY
+xyXYXyxYXYxyyxYXyXYxYXyx xYX XYxyyyXy -1 yXYXyxYXYxyyxYXyXYxYXyxxYXXYxyXyxYxyXYYXyxyXYxyxY
+xyXYXyxYXYxyyxYXyXYxYXyx YYYX XYYXyxYYY -1 yXYXyxYXYxyyxYXyXYxYXyxYYYXXYxyXyxYxyXYYXyxyXYxyxY
+xyXYXyxYXYxyyxYXyXYxYXyx yXYY XYXYXYYxy -1 yXYXyxYXYxyyxYXyXYxYXyxyXYYXYxyXyxYxyXYYXyxyXYxyxY
+xyXYXyxYXYxyyxYXyXYxYXyx yyyX XYxyyyXyy -1 yXYXyxYXYxyyxYXyXYxYXyxyyyXXYxyXyxYxyXYYXyxyXYxyxY
+YXXYxyXyxYxyXYYXyxyXYxyx yyxy XYYXyxYYY 1 XXYxyXyxYxyXYYXyxyXYxyxyyxyXYXyxYXYxyyxYXyXYxYXyxx
+## 2. A-side run, general flips k != |R|:
+#   gflip R 3 23,25,35,36,37,47,48,49 0 2 12 60 AKDUMP vlist7.txt   (94 v-words, |c| <= 2, EB = 12, EA = 60)
+DONE R=XXYxyXyxYxyXYYXyxyXYxyxY m=3 k=[23,0] LC=2 EB=12 EA=60 tests=181248 passB=620 hits=0
+#   0 HIT (side A fails for every side-B line). 620 B-ONLY lines -> 232 distinct cokernels M_3(W, c~) (reduction of
+#   research/round-32-levels.md section 2.7): 125 in the census; 107 with |c~| = 11..15 (1 primitive), all UNDECIDED at 10^4 cosets:
+XXYxyXyxYxyXYYXyxyXYxyxY XXYxyXyxYxy 3 d=x UNDECIDED
+XyXYxYXyxxyXYXyxYXYxyyxY XyXYxYXyxxy 3 d=x UNDECIDED
+YXXYxyXyxYxyXYYXyxyXYxyx YXXYxyXyxYxyx 3 d=y UNDECIDED
+YXyxxyXYXyxYXYxyyxYXyXYx YXyxxyXYXyxYx 3 d=y UNDECIDED
+YYXyxyXYxyxYXXYxyXyxYxyX YYXyxyXYxyxYx 3 d=x UNDECIDED
+YXyXYxYXyxxyXYXyxYXYxyyx YXyXYxYXyxxyX 3 d=y UNDECIDED
+YxyxYXXYxyXyxYxyXYYXyxyX YxyxYXXYxyXyX 3 d=y UNDECIDED
+xYXXYxyXyxYxyXYYXyxyXYxy xYXXYxyXyxY 3 d=x UNDECIDED
+xYXyXYxYXyxxyXYXyxYXYxyy xYXyXYxYXyx 3 d=x UNDECIDED
+yXYXyxYXYxyyxYXyXYxYXyxx yXYXyxYXYxyyX 3 d=x UNDECIDED
+XyXYxYXyxxyXYXyxYXYxyyxY XyXYxYXyxxyXy 3 d=y UNDECIDED
+YXXYxyXyxYxyXYYXyxyXYxyx YXXYxyXyxYxyy 3 d=x UNDECIDED
+yXYXyxYXYxyyxYXyXYxYXyxx yXYXyxYXYxyyy 3 d=y UNDECIDED
+yXYxyxYXXYxyXyxYxyXYYXyx yXYxyxYXXYxyy 3 d=x UNDECIDED
+YXyxxyXYXyxYXYxyyxYXyXYx YXyxxyXYXyxYY 3 d=x UNDECIDED
+YYXyxyXYxyxYXXYxyXyxYxyX YYXyxyXYxyxYY 3 d=y UNDECIDED
+xYXXYxyXyxYxyXYYXyxyXYxy xYXXYxyXyxYxY 3 d=y UNDECIDED
+XYxyXyxYxyXYYXyxyXYxyxYX XYxyXyxYxyXYx 3 d=y UNDECIDED
+XYxyyxYXyXYxYXyxxyXYXyxY XYxyyxYXyXYxx 3 d=y UNDECIDED
+YXYxyyxYXyXYxYXyxxyXYXyx YXYxyyxYXyXYx 3 d=x UNDECIDED
+YxyXYYXyxyXYxyxYXXYxyXyx YxyXYYXyxyXYx 3 d=x UNDECIDED
+YxyyxYXyXYxYXyxxyXYXyxYX YxyyxYXyXYxYx 3 d=x UNDECIDED
+xxyXYXyxYXYxyyxYXyXYxYXy xxyXYXyxYXYxx 3 d=x UNDECIDED
+xyXYYXyxyXYxyxYXXYxyXyxY xyXYYXyxyXYxx 3 d=y UNDECIDED
+yXyxYxyXYYXyxyXYxyxYXXYx yXyxYxyXYYXyx 3 d=x UNDECIDED
+XyxYXYxyyxYXyXYxYXyxxyXY XyxYXYxyyxYXX 3 d=y UNDECIDED
+XyxYxyXYYXyxyXYxyxYXXYxy XyxYxyXYYXy 3 d=y UNDECIDED
+XyxyXYxyxYXXYxyXyxYxyXYY XyxyXYxyxYXXX 3 d=x UNDECIDED
+xyyxYXyXYxYXyxxyXYXyxYXY xyyxYXyXYxYXX 3 d=y UNDECIDED
+yXyxYxyXYYXyxyXYxyxYXXYx yXyxYxyXYYXyX 3 d=x UNDECIDED
+yxYXYxyyxYXyXYxYXyxxyXYX yxYXYxyyxYXyX 3 d=x UNDECIDED
+XyxyXYxyxYXXYxyXyxYxyXYY XyxyXYxyxYXXy 3 d=y UNDECIDED
+xxyXYXyxYXYxyyxYXyXYxYXy xxyXYXyxYXYxY 3 d=y UNDECIDED
+YXyXYxYXyxxyXYXyxYXYxyyx YXyXYxYXyxxyx 3 d=y UNDECIDED
+YXyxxyXYXyxYXYxyyxYXyXYx YXyxxyXYXyxx 3 d=x UNDECIDED
+xyXyxYxyXYYXyxyXYxyxYXXY xyXyxYxyXYYXyx 3 d=x UNDECIDED
+xyxYXXYxyXyxYxyXYYXyxyXY xyxYXXYxyXyx 3 d=x UNDECIDED
+XYxYXyxxyXYXyxYXYxyyxYXy XYxYXyxxyXYX 3 d=x UNDECIDED
+XYxyXyxYxyXYYXyxyXYxyxYX XYxyXyxYxyXYX 3 d=y UNDECIDED
+XYxyxYXXYxyXyxYxyXYYXyxy XYxyxYXXYxyX 3 d=x UNDECIDED
+XYxyyxYXyXYxYXyxxyXYXyxY XYxyyxYXyXYxYX 3 d=x UNDECIDED
+YXXYxyXyxYxyXYYXyxyXYxyx YXXYxyXyxYxyX 3 d=y UNDECIDED
+yxYXXYxyXyxYxyXYYXyxyXYx yxYXXYxyXyxYxy 3 d=x UNDECIDED
+XYxyXyxYxyXYYXyxyXYxyxYX XYxyXyxYxyXYXY 3 d=x UNDECIDED
+YXyXYxYXyxxyXYXyxYXYxyyx YXyXYxYXyxxyXY 3 d=x UNDECIDED
+yXYxYXyxxyXYXyxYXYxyyxYX yXYxYXyxxyXXY 3 d=y UNDECIDED
+yxxyXYXyxYXYxyyxYXyXYxYX yxxyXYXyxYXXY 3 d=y UNDECIDED
+xYXXYxyXyxYxyXYYXyxyXYxy xYXXYxyXyxx 3 d=y UNDECIDED
+yxYXyXYxYXyxxyXYXyxYXYxy yxYXyXYxYXyxyx 3 d=x UNDECIDED
+xyXyxYxyXYYXyxyXYxyxYXXY xyXyxYxyXYYXyxY 3 d=y UNDECIDED
+XYxyXyxYxyXYYXyxyXYxyxYX XYxyXyxYxyXYXy 3 d=x UNDECIDED
+XYxyyxYXyXYxYXyxxyXYXyxY XYxyyxYXyXYxYXy 3 d=y UNDECIDED
+yxYXyXYxYXyxxyXYXyxYXYxy yxYXyXYxYXyxYx 3 d=x UNDECIDED
+XyxYxyXYYXyxyXYxyxYXXYxy XyxYxyXYYXyxxY 3 d=x UNDECIDED
+YXyxxyXYXyxYXYxyyxYXyXYx YXyxxyXYXyxYxY 3 d=x UNDECIDED
+XYxyyxYXyXYxYXyxxyXYXyxY XYxyyxYXyXYxyX 3 d=x UNDECIDED
+yXYxyxYXXYxyXyxYxyXYYXyx yXYxyxYXXYxyyX 3 d=x UNDECIDED
+xyXYXyxYXYxyyxYXyXYxYXyx xyXYXyxYXYxyx 3 d=y UNDECIDED
+xyXYXyxYXYxyyxYXyXYxYXyx xyXYXyxYXYxyyx 3 d=x UNDECIDED
+xyXYYXyxyXYxyxYXXYxyXyxY xyXYYXyxyXYxyx 3 d=x UNDECIDED
+yXYXyxYXYxyyxYXyXYxYXyxx yXYXyxYXYxyyxx 3 d=x UNDECIDED
+yXYxyxYXXYxyXyxYxyXYYXyx yXYxyxYXXYxyx 3 d=y UNDECIDED
+XYXyxYXYxyyxYXyXYxYXyxxy XYXyxYXYxyyxYX 3 d=x UNDECIDED
+XYYXyxyXYxyxYXXYxyXyxYxy XYYXyxyXYxyxYX 3 d=x UNDECIDED
+YXyxxyXYXyxYXYxyyxYXyXYx YXyxxyXYXyxYX 3 d=y UNDECIDED
+YXyxyXYxyxYXXYxyXyxYxyXY YXyxyXYxyxYXX 3 d=y UNDECIDED
+XYXyxYXYxyyxYXyXYxYXyxxy XYXyxYXYxyyxYxy 3 d=y UNDECIDED
+xYXYxyyxYXyXYxYXyxxyXYXy xYXYxyyxYXyXYxy 3 d=y UNDECIDED
+xyXYXyxYXYxyyxYXyXYxYXyx xyXYXyxYXYxxy 3 d=y UNDECIDED
+xyXYXyxYXYxyyxYXyXYxYXyx xyXYXyxYXYxyxy 3 d=x UNDECIDED
+yXYxyxYXXYxyXyxYxyXYYXyx yXYxyxYXXYxyxy 3 d=x UNDECIDED
+XyxYxyXYYXyxyXYxyxYXXYxy XyxYxyXYYXyxyXY 3 d=y UNDECIDED
+XyxyXYxyxYXXYxyXyxYxyXYY XyxyXYxyxYXYX 3 d=y UNDECIDED
+YXyxxyXYXyxYXYxyyxYXyXYx YXyxxyXYXyxYYX 3 d=x UNDECIDED
+YXyxyXYxyxYXXYxyXyxYxyXY YXyxyXYxyxYXYX 3 d=x UNDECIDED
+yXYYXyxyXYxyxYXXYxyXyxYx yXYYXyxyXYxyxYX 3 d=y UNDECIDED
+xYXYxyyxYXyXYxYXyxxyXYXy xYXYxyyxYXyy 3 d=x UNDECIDED
+xYxyXYYXyxyXYxyxYXXYxyXy xYxyXYYXyxyy 3 d=x UNDECIDED
+xyyxYXyXYxYXyxxyXYXyxYXY xyyxYXyXYxYXy 3 d=x UNDECIDED
+XYxyXyxYxyXYYXyxyXYxyxYX XYxyXyxYxyXYY 3 d=x UNDECIDED
+XYxyyxYXyXYxYXyxxyXYXyxY XYxyyxYXyXYY 3 d=x UNDECIDED
+YxyXYYXyxyXYxyxYXXYxyXyx YxyXYYXyxyXY 3 d=x UNDECIDED
+YxyyxYXyXYxYXyxxyXYXyxYX YxyyxYXyXYY 3 d=x UNDECIDED
+XyxYxyXYYXyxyXYxyxYXXYxy XyxYxyXYYXyyx 3 d=x UNDECIDED
+XYXyxYXYxyyxYXyXYxYXyxxy XYXyxYXYxyyxy 3 d=x UNDECIDED
+XYYXyxyXYxyxYXXYxyXyxYxy XYYXyxyXYxyxy 3 d=x UNDECIDED
+xyXYXyxYXYxyyxYXyXYxYXyx xyXYXyxYXYxyy 3 d=x UNDECIDED
+xyXYxyxYXXYxyXyxYxyXYYXy xyXYxyxYXXYxyy 3 d=x UNDECIDED
+XYXyxYXYxyyxYXyXYxYXyxxy XYXyxYXYxyyxY 3 d=x UNDECIDED
+XYYXyxyXYxyxYXXYxyXyxYxy XYYXyxyXYxyxY 3 d=x UNDECIDED
+XyxxyXYXyxYXYxyyxYXyXYxY XyxxyXYXyxYXYY 3 d=x UNDECIDED
+XYxYXyxxyXYXyxYXYxyyxYXy XYxYXyxxyXYXyxy 3 d=x UNDECIDED
+XyxxyXYXyxYXYxyyxYXyXYxY XyxxyXYXyxYXYxy 3 d=x UNDECIDED
+xyXYYXyxyXYxyxYXXYxyXyxY xyXYYXyxyXYxxy 3 d=x UNDECIDED
+yXYXyxYXYxyyxYXyXYxYXyxx yXYXyxYXYxyxy 3 d=x UNDECIDED
+xyxYXXYxyXyxYxyXYYXyxyXY xyxYXXYxyXyxYXY 3 d=x UNDECIDED
+XyxYXYxyyxYXyXYxYXyxxyXY XyxYXYxyyxYXYX 3 d=x UNDECIDED
+YXyxyXYxyxYXXYxyXyxYxyXY YXyxyXYxyxYYX 3 d=x UNDECIDED
+yxyXYxyxYXXYxyXyxYxyXYYX yxyXYxyxYXXYxYX 3 d=x UNDECIDED
+XYxyXyxYxyXYYXyxyXYxyxYX XYxyXyxYxyXYxY 3 d=x UNDECIDED
+XyXYxYXyxxyXYXyxYXYxyyxY XyXYxYXyxxyXYxY 3 d=x UNDECIDED
+xYXXYxyXyxYxyXYYXyxyXYxy xYXXYxyXyxYxyXy 3 d=x UNDECIDED
+yxYXyXYxYXyxxyXYXyxYXYxy yxYXyXYxYXyxyX 3 d=x UNDECIDED
+XyxYXYxyyxYXyXYxYXyxxyXY XyxYXYxyyxYXXy 3 d=x UNDECIDED
+yxYXXYxyXyxYxyXYYXyxyXYx yxYXXYxyXyxYXy 3 d=x UNDECIDED
+xyXYYXyxyXYxyxYXXYxyXyxY xyXYYXyxyXYxYx 3 d=x UNDECIDED
+yXYxYXyxxyXYXyxYXYxyyxYX yXYxYXyxxyXYYx 3 d=x UNDECIDED
+## 2a. Rerun with EA = 2000 (same k, LC, EB, v-list):
+#   gflip R 3 23,25,35,36,37,47,48,49 0 2 12 2000 AKDUMP vlist7.txt
+DONE R=XXYxyXyxYxyXYYXyxyXYxyxY m=3 k=[23,0] LC=2 EB=12 EA=2000 tests=181248 passB=620 hits=0
+#   0 HIT; the 620 side-B pairs (W, k, c, v) are the same as in the EA = 60 run listed below (only the side-A residues a= may differ).
+## 2b. The 620 B-ONLY lines:
+B-ONLY W=XyxyXYxyxYXXYxyXyxYxyXYY k=25 c=y v=XXyxy  b=XYYYxyyyy  a=XYYXyyXyyyXyyyyXYYXyyyyXyyyy
+B-ONLY W=yxYXXYxyXyxYxyXYYXyxyXYx k=23 c=y v=XXyxy  b=XYYYxyyyy  a=XYYXyyXyyyXyyyyXYYXyyyyXyyyy
+B-ONLY W=xyyxYXyXYxYXyxxyXYXyxYXY k=25 c=Y v=XXyxy  b=XYYYxyyyy  a=XYYXyyXyyyXyyyyXYYXyyyyXyyyy
+B-ONLY W=yxYXYxyyxYXyXYxYXyxxyXYX k=23 c=Y v=XXyxy  b=XYYYxyyyy  a=XYYXyyXyyyXyyyyXYYXyyyyXyyyy
+B-ONLY W=XYxyxYXXYxyXyxYxyXYYXyxy k=25 c=xY v=XXyxy  b=XYYYxyyyy  a=XYYXyyXyyyXyyyyXYYXyyyyXyyyy
+B-ONLY W=yXYxyxYXXYxyXyxYxyXYYXyx k=23 c=xY v=XXyxy  b=XYYYxyyyy  a=XYYXyyXyyyXyyyyXYYXyyyyXyyyy
+B-ONLY W=YxYXyxxyXYXyxYXYxyyxYXyX k=23 c=Xy v=XXyxy  b=XYYYYxyyy  a=XYYXyyXyyyyyXyyyyXYYXyyyyXyy
+B-ONLY W=xYXyxxyXYXyxYXYxyyxYXyXY k=25 c=Xy v=XXyxy  b=XYYYYxyyy  a=XYYXyyXyyyyyXyyyyXYYXyyyyXyy
+B-ONLY W=YxyyxYXyXYxYXyxxyXYXyxYX k=23 c=yX v=XXyxy  b=XYYYxyyyy  a=XYYXyyXyyyXyyyyXYYXyyyyXyyyy
+B-ONLY W=xYXYxyyxYXyXYxYXyxxyXYXy k=25 c=yX v=XXyxy  b=XYYYxyyyy  a=XYYXyyXyyyXyyyyXYYXyyyyXyyyy
+B-ONLY W=XyxYxyXYYXyxyXYxyxYXXYxy k=25 c=Yx v=XXyxy  b=XYYYYxyyy  a=XYYXyyXyyyyyXyyyyXYYXyyyyXyy
+B-ONLY W=YxyXYYXyxyXYxyxYXXYxyXyx k=23 c=Yx v=XXyxy  b=XYYYYxyyy  a=XYYXyyXyyyyyXyyyyXYYXyyyyXyy
+B-ONLY W=XYxyxYXXYxyXyxYxyXYYXyxy k=23 c=x v=XYXyy  b=XXXXYxxxy  a=XXXXXyXXXXyxxyXXXXyXXyxxyXXy
+B-ONLY W=YXXYxyXyxYxyXYYXyxyXYxyx k=25 c=x v=XYXyy  b=XXXXYxxxy  a=XXXXXyXXyxxyXXyXXXXyxxyXXXXy
+B-ONLY W=XYxyyxYXyXYxYXyxxyXYXyxY k=23 c=X v=XYXyy  b=XXXXYxxxy  a=XXXXXyXXXXyxxyXXXXyXXyxxyXXy
+B-ONLY W=yXYXyxYXYxyyxYXyXYxYXyxx k=25 c=X v=XYXyy  b=XXXXYxxxy  a=XXXXXyXXyxxyXXyXXXXyxxyXXXXy
+B-ONLY W=xYXyxxyXYXyxYXYxyyxYXyXY k=23 c=xY v=XYXyy  b=XXXXYxxxy  a=XXXXXyXXXXXyXXXXyxxyXyxxyXXy
+B-ONLY W=yXYxYXyxxyXYXyxYXYxyyxYX k=25 c=xY v=XYXyy  b=XXXXYxxxy  a=XXXXXyXXXXXyXXXXyxxyXyxxyXXy
+B-ONLY W=YxyxYXXYxyXyxYxyXYYXyxyX k=25 c=Xy v=XYXyy  b=XXXXYxxxy  a=XXXXXyXXyxxyXXyXXXXyxxyXXXXy
+B-ONLY W=xYXXYxyXyxYxyXYYXyxyXYxy k=23 c=Xy v=XYXyy  b=XXXXYxxxy  a=XXXXXyXXyxxyXXyXXXXyxxyXXXXy
+B-ONLY W=YxyXYYXyxyXYxyxYXXYxyXyx k=25 c=yX v=XYXyy  b=XXXXYxxxy  a=XXXXXyXXXXXyXXXXyxxyXyxxyXXy
+B-ONLY W=xYxyXYYXyxyXYxyxYXXYxyXy k=23 c=yX v=XYXyy  b=XXXXYxxxy  a=XXXXXyXXXXXyXXXXyxxyXyxxyXXy
+B-ONLY W=XyxYXYxyyxYXyXYxYXyxxyXY k=23 c=Yx v=XYXyy  b=XXXXYxxxy  a=XXXXXyXXyxxyXXyXXXXyxxyXXXXy
+B-ONLY W=yxYXYxyyxYXyXYxYXyxxyXYX k=25 c=Yx v=XYXyy  b=XXXXYxxxy  a=XXXXXyXXyxxyXXyXXXXyxxyXXXXy
+B-ONLY W=XXYxyXyxYxyXYYXyxyXYxyxY k=36 c=x v=XXYxyy  b=XXyxYxYxy  a=XXyXYYxyXyyxY
+B-ONLY W=XyXYxYXyxxyXYXyxYXYxyyxY k=36 c=x v=XXYxyy  b=XXyXYxYxy  a=XXyXYxxyXyyxY
+B-ONLY W=YXXYxyXyxYxyXYYXyxyXYxyx k=36 c=x v=XXYxyy  b=XXXyxYxxY  a=XXyXYxxyXXyxY
+B-ONLY W=YXyxxyXYXyxYXYxyyxYXyXYx k=36 c=x v=XXYxyy  b=XXyXYxYxy  a=XXyXYxxyXyyxY
+B-ONLY W=YYXyxyXYxyxYXXYxyXyxYxyX k=36 c=x v=XXYxyy  b=XXXyxYxxY  a=XXyXYxxYXyyxY
+B-ONLY W=YxYXyxxyXYXyxYXYxyyxYXyX k=36 c=x v=XXYxyy  b=XXyXYxYxy  a=XXyXYxxyXyyxY
+B-ONLY W=YxyxYXXYxyXyxYxyXYYXyxyX k=36 c=x v=XXYxyy  b=XXXyxYxxY  a=XXyXYxxyXXyxY
+B-ONLY W=yxYXXYxyXyxYxyXYYXyxyXYx k=36 c=x v=XXYxyy  b=XXXyxYxxY  a=XXyXYxxyXXyxY
+B-ONLY W=YXyXYxYXyxxyXYXyxYXYxyyx k=36 c=X v=XXYxyy  b=XXXyxYxxY  a=XXyXYxxyXXyxY
+B-ONLY W=YxYXyxxyXYXyxYXYxyyxYXyX k=36 c=X v=XXYxyy  b=XXXyxYxxY  a=XXyXYxxyXXyxY
+B-ONLY W=YxyxYXXYxyXyxYxyXYYXyxyX k=36 c=X v=XXYxyy  b=XXyXYxYxy  a=XXyXYxxyXyyxY
+B-ONLY W=xYXXYxyXyxYxyXYYXyxyXYxy k=36 c=X v=XXYxyy  b=XXyXYxYxy  a=XXyXYxxyXyyxY
+B-ONLY W=xYXyXYxYXyxxyXYXyxYXYxyy k=36 c=X v=XXYxyy  b=XXyxYxYxy  a=XXyXYYxyXyyxY
+B-ONLY W=yXYXyxYXYxyyxYXyXYxYXyxx k=36 c=X v=XXYxyy  b=XXXyxYxxY  a=XXyXYxxYXyyxY
+B-ONLY W=yXYxYXyxxyXYXyxYXYxyyxYX k=36 c=X v=XXYxyy  b=XXXyxYxxY  a=XXyXYxxyXXyxY
+B-ONLY W=yXYxyxYXXYxyXyxYxyXYYXyx k=36 c=X v=XXYxyy  b=XXyXYxYxy  a=XXyXYxxyXyyxY
+B-ONLY W=XYxYXyxxyXYXyxYXYxyyxYXy k=36 c=y v=XXYxyy  b=XXXyxYxxY  a=XXyXYxxyXXyxY
+B-ONLY W=XYxyXyxYxyXYYXyxyXYxyxYX k=36 c=y v=XXYxyy  b=XXyxYxYxy  a=XXyXYYxyXyyxY
+B-ONLY W=XYxyxYXXYxyXyxYxyXYYXyxy k=36 c=y v=XXYxyy  b=XXyXYxYxy  a=XXyXYxxyXyyxY
+B-ONLY W=XyXYxYXyxxyXYXyxYXYxyyxY k=36 c=y v=XXYxyy  b=XXyXYYxxy  a=XXyXYxxyXXyxy
+B-ONLY W=YXXYxyXyxYxyXYYXyxyXYxyx k=36 c=y v=XXYxyy  b=XXyxYxYxy  a=XXyXYYxyXyyxY
+B-ONLY W=YXyXYxYXyxxyXYXyxYXYxyyx k=36 c=y v=XXYxyy  b=XXyXYxYxy  a=XXyXYxxyXyyxY
+B-ONLY W=xYXXYxyXyxYxyXYYXyxyXYxy k=36 c=y v=XXYxyy  b=XXXyxYxxY  a=XXyXYxxyXXyxY
+B-ONLY W=yXYXyxYXYxyyxYXyXYxYXyxx k=36 c=y v=XXYxyy  b=XXyXYxYxy  a=XXyXYxxyXyyxY
+B-ONLY W=yXYxYXyxxyXYXyxYXYxyyxYX k=36 c=y v=XXYxyy  b=XXyXYxYxy  a=XXyXYxxyXyyxY
+B-ONLY W=yXYxyxYXXYxyXyxYxyXYYXyx k=36 c=y v=XXYxyy  b=XXXyxYxxY  a=XXyXYxxYXyyxY
+B-ONLY W=XyXYxYXyxxyXYXyxYXYxyyxY k=36 c=Y v=XXYxyy  b=XXXyxYxxY  a=XXyXYxxyXXyxY
+B-ONLY W=YXXYxyXyxYxyXYYXyxyXYxyx k=36 c=Y v=XXYxyy  b=XXyXYxYxy  a=XXyXYxxyXyyxY
+B-ONLY W=YXyXYxYXyxxyXYXyxYXYxyyx k=36 c=Y v=XXYxyy  b=XXyxYxYxy  a=XXyXYYxyXyyxY
+B-ONLY W=YXyxxyXYXyxYXYxyyxYXyXYx k=36 c=Y v=XXYxyy  b=XXXyxYxxY  a=XXyXYxxYXyyxY
+B-ONLY W=YYXyxyXYxyxYXXYxyXyxYxyX k=36 c=Y v=XXYxyy  b=XXyXYxYxy  a=XXyXYxxyXyyxY
+B-ONLY W=xYXXYxyXyxYxyXYYXyxyXYxy k=36 c=Y v=XXYxyy  b=XXyXYYxxy  a=XXyXYxxyXXyxy
+B-ONLY W=xYXyxxyXYXyxYXYxyyxYXyXY k=36 c=Y v=XXYxyy  b=XXyXYxYxy  a=XXyXYxxyXyyxY
+B-ONLY W=xyxYXXYxyXyxYxyXYYXyxyXY k=36 c=Y v=XXYxyy  b=XXXyxYxxY  a=XXyXYxxyXXyxY
+B-ONLY W=yxYXXYxyXyxYxyXYYXyxyXYx k=36 c=Y v=XXYxyy  b=XXyXYxYxy  a=XXyXYxxyXyyxY
+B-ONLY W=yxYXyXYxYXyxxyXYXyxYXYxy k=36 c=Y v=XXYxyy  b=XXyxYxYxy  a=XXyXYYxyXyyxY
+B-ONLY W=XYxyXyxYxyXYYXyxyXYxyxYX k=36 c=x v=XXyyxY  b=XYxYxYXyy  a=XXYxYYXyxxYxy
+B-ONLY W=XYxyyxYXyXYxYXyxxyXYXyxY k=36 c=x v=XXyyxY  b=XYxYYxyXy  a=XXYXyyXyxxYXy
+B-ONLY W=YXYxyyxYXyXYxYXyxxyXYXyx k=36 c=x v=XXyyxY  b=XYxYYxyyy  a=XYxYYXyxYYxyy
+B-ONLY W=YxyXYYXyxyXYxyxYXXYxyXyx k=36 c=x v=XXyyxY  b=XYxYYxyXy  a=XXYXyyXyxxYXy
+B-ONLY W=YxyyxYXyXYxYXyxxyXYXyxYX k=36 c=x v=XXyyxY  b=XXYxYYxyy  a=XYXyyXyxYYXyy
+B-ONLY W=xxyXYXyxYXYxyyxYXyXYxYXy k=36 c=x v=XXyyxY  b=XYxYYxyXy  a=XXYXyyXyxxYXy
+B-ONLY W=xyXYYXyxyXYxyxYXXYxyXyxY k=36 c=x v=XXyyxY  b=XYxYYxyyy  a=XXYxYYXyxxYxy
+B-ONLY W=xyXyxYxyXYYXyxyXYxyxYXXY k=36 c=x v=XXyyxY  b=XYxYxYXyy  a=XXYxYYXyxxYxy
+B-ONLY W=xyyxYXyXYxYXyxxyXYXyxYXY k=36 c=x v=XXyyxY  b=XYxYYxyXy  a=XXYXyyXyxxYXy
+B-ONLY W=yXyxYxyXYYXyxyXYxyxYXXYx k=36 c=x v=XXyyxY  b=XYxYYxyyy  a=XYxYYXyxYYxyy
+B-ONLY W=XyxYXYxyyxYXyXYxYXyxxyXY k=36 c=X v=XXyyxY  b=XYxYYxyyy  a=XXYxYYXyxxYxy
+B-ONLY W=XyxYxyXYYXyxyXYxyxYXXYxy k=36 c=X v=XXyyxY  b=XYxYYxyXy  a=XXYXyyXyxxYXy
+B-ONLY W=XyxyXYxyxYXXYxyXyxYxyXYY k=36 c=X v=XXyyxY  b=XYxYYxyXy  a=XXYXyyXyxxYXy
+B-ONLY W=YxyyxYXyXYxYXyxxyXYXyxYX k=36 c=X v=XXyyxY  b=XYxYYxyyy  a=XYxYYXyxYYxyy
+B-ONLY W=xyXyxYxyXYYXyxyXYxyxYXXY k=36 c=X v=XXyyxY  b=XYxYYxyXy  a=XXYXyyXyxxYXy
+B-ONLY W=xyyxYXyXYxYXyxxyXYXyxYXY k=36 c=X v=XXyyxY  b=XYxYxYXyy  a=XXYxYYXyxxYxy
+B-ONLY W=yXyxYxyXYYXyxyXYxyxYXXYx k=36 c=X v=XXyyxY  b=XXYxYYxyy  a=XYXyyXyxYYXyy
+B-ONLY W=yxYXYxyyxYXyXYxYXyxxyXYX k=36 c=X v=XXyyxY  b=XYxYYxyXy  a=XXYXyyXyxxYXy
+B-ONLY W=yxYXyXYxYXyxxyXYXyxYXYxy k=36 c=X v=XXyyxY  b=XYxYxYXyy  a=XXYxYYXyxxYxy
+B-ONLY W=yxYxyXYYXyxyXYxyxYXXYxyX k=36 c=X v=XXyyxY  b=XYxYYxyyy  a=XYxYYXyxYYxyy
+B-ONLY W=XyxYXYxyyxYXyXYxYXyxxyXY k=36 c=y v=XXyyxY  b=XYxYYxyXy  a=XXYXyyXyxxYXy
+B-ONLY W=XyxYxyXYYXyxyXYxyxYXXYxy k=36 c=y v=XXyyxY  b=XYxYYxyyy  a=XYxYYXyxYYxyy
+B-ONLY W=XyxyXYxyxYXXYxyXyxYxyXYY k=36 c=y v=XXyyxY  b=XYxYYxyyy  a=XXYxYYXyxxYxy
+B-ONLY W=YxyXyxYxyXYYXyxyXYxyxYXX k=36 c=y v=XXyyxY  b=XYxYxYXyy  a=XXYxYYXyxxYxy
+B-ONLY W=YxyyxYXyXYxYXyxxyXYXyxYX k=36 c=y v=XXyyxY  b=XYxYYxyXy  a=XXYXyyXyxxYXy
+B-ONLY W=xYXYxyyxYXyXYxYXyxxyXYXy k=36 c=y v=XXyyxY  b=XYxYYxyXy  a=XXYXyyXyxxYXy
+B-ONLY W=xYxyXYYXyxyXYxyxYXXYxyXy k=36 c=y v=XXyyxY  b=XYxYYxyyy  a=XYxYYXyxYYxyy
+B-ONLY W=xyXyxYxyXYYXyxyXYxyxYXXY k=36 c=y v=XXyyxY  b=XYxYYxyyy  a=XYxYYXyxYYxyy
+B-ONLY W=XYxyyxYXyXYxYXyxxyXYXyxY k=36 c=Y v=XXyyxY  b=XYxYYxyyy  a=XYxYYXyxYYxyy
+B-ONLY W=xYXYxyyxYXyXYxYXyxxyXYXy k=36 c=Y v=XXyyxY  b=XYxYYxyyy  a=XYxYYXyxYYxyy
+B-ONLY W=xYxyXYYXyxyXYxyxYXXYxyXy k=36 c=Y v=XXyyxY  b=XYxYYxyXy  a=XXYXyyXyxxYXy
+B-ONLY W=xxyXYXyxYXYxyyxYXyXYxYXy k=36 c=Y v=XXyyxY  b=XYxYYxyyy  a=XXYxYYXyxxYxy
+B-ONLY W=xyXYYXyxyXYxyxYXXYxyXyxY k=36 c=Y v=XXyyxY  b=XYxYYxyXy  a=XXYXyyXyxxYXy
+B-ONLY W=xyyxYXyXYxYXyxxyXYXyxYXY k=36 c=Y v=XXyyxY  b=XYxYYxyyy  a=XYxYYXyxYYxyy
+B-ONLY W=yXyxYxyXYYXyxyXYxyxYXXYx k=36 c=Y v=XXyyxY  b=XYxYYxyXy  a=XXYXyyXyxxYXy
+B-ONLY W=yyxYXyXYxYXyxxyXYXyxYXYx k=36 c=Y v=XXyyxY  b=XYxYxYXyy  a=XXYxYYXyxxYxy
+B-ONLY W=xxyXYXyxYXYxyyxYXyXYxYXy k=36 c=x v=XYXyxy  b=XXXXyyy  a=XXXyxYYxYxYxyXyxYxy
+B-ONLY W=XyxyXYxyxYXXYxyXyxYxyXYY k=36 c=X v=XYXyxy  b=XXXXyyy  a=XXXyxYYxYxYxyXyxYxy
+B-ONLY W=yXYXyxYXYxyyxYXyXYxYXyxx k=36 c=y v=XYXyxy  b=XXXXyyy  a=XXXyxYxyXyXyXXyxYxy
+B-ONLY W=YYXyxyXYxyxYXXYxyXyxYxyX k=36 c=Y v=XYXyxy  b=XXXXyyy  a=XXXyxYxyXyXyXXyxYxy
+B-ONLY W=xyxYXXYxyXyxYxyXYYXyxyXY k=23 c=xY v=XXXYxyy  b=XXyyxY  a=XXXyxYxYxyxYXXyyXYxYxyxY
+B-ONLY W=yXYxyxYXXYxyXyxYxyXYYXyx k=25 c=xY v=XXXYxyy  b=XXyyxY  a=XXXyxYxYxyxYXXyyXYxYxyxY
+B-ONLY W=YXYxyyxYXyXYxYXyxxyXYXyx k=25 c=yX v=XXXYxyy  b=XXyyxY  a=XXXyxYxYxyxYXXyyXYxYxyxY
+B-ONLY W=xYXYxyyxYXyXYxYXyxxyXYXy k=23 c=yX v=XXXYxyy  b=XXyyxY  a=XXXyxYxYxyxYXXyyXYxYxyxY
+B-ONLY W=xYXYxyyxYXyXYxYXyxxyXYXy k=23 c=x v=XXXyyxY  b=XXYxyy  a=XYxYxYxYxyyXYxYxYxyy
+B-ONLY W=xxyXYXyxYXYxyyxYXyXYxYXy k=23 c=x v=XXXyyxY  b=XXYxyy  a=XYxYxYxYxyyXYxYxYxyy
+B-ONLY W=xyXyxYxyXYYXyxyXYxyxYXXY k=23 c=X v=XXXyyxY  b=XXYxyy  a=XYxYxYxYxyyXYxYxYxyy
+B-ONLY W=xyxYXXYxyXyxYxyXYYXyxyXY k=23 c=X v=XXXyyxY  b=XXYxyy  a=XYxYxYxYxyyXYxYxYxyy
+B-ONLY W=yxxyXYXyxYXYxyyxYXyXYxYX k=25 c=xY v=XXXyyxY  b=XYxYYxyy  a=XXyXyxYYXyXyXyxYYXy
+B-ONLY W=YXXYxyXyxYxyXYYXyxyXYxyx k=25 c=Xy v=XXXyyxY  b=XYxYYxyy  a=XXyXyxYYXyXyXyxYYXy
+B-ONLY W=YxyXyxYxyXYYXyxyXYxyxYXX k=25 c=yX v=XXXyyxY  b=XYxYYxyy  a=XXyXyxYYXyXyXyxYYXy
+B-ONLY W=yXYXyxYXYxyyxYXyXYxYXyxx k=25 c=Yx v=XXXyyxY  b=XYxYYxyy  a=XXyXyxYYXyXyXyxYYXy
+B-ONLY W=XYxyyxYXyXYxYXyxxyXYXyxY k=23 c=x v=XXYXYxy  b=XXyxYxyyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=YXXYxyXyxYxyXYYXyxyXYxyx k=36 c=x v=XXYXYxy  b=XXXYxxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=YXyXYxYXyxxyXYXyxYXYxyyx k=36 c=x v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=YXyxxyXYXyxYXYxyyxYXyXYx k=35 c=x v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=YxyxYXXYxyXyxYxyXYYXyxyX k=36 c=x v=XXYXYxy  b=XXXYxxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=xYXyxxyXYXyxYXYxyyxYXyXY k=35 c=x v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=xyXYYXyxyXYxyxYXXYxyXyxY k=23 c=x v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=xyXyxYxyXYYXyxyXYxyxYXXY k=23 c=x v=XXYXYxy  b=XXyxYxyyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=xyXyxYxyXYYXyxyXYxyxYXXY k=37 c=x v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=xyxYXXYxyXyxYxyXYYXyxyXY k=35 c=x v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=xyyxYXyXYxYXyxxyXYXyxYXY k=23 c=x v=XXYXYxy  b=XXyxYxyyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=yXYYXyxyXYxyxYXXYxyXyxYx k=25 c=x v=XXYXYxy  b=XXXXYxxyxY  a=XXXYYXXXYxxyXY
+B-ONLY W=yXyxYxyXYYXyxyXYxyxYXXYx k=37 c=x v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=yxYXXYxyXyxYxyXYYXyxyXYx k=25 c=x v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=yxYXXYxyXyxYxyXYYXyxyXYx k=35 c=x v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=yxYXXYxyXyxYxyXYYXyxyXYx k=36 c=x v=XXYXYxy  b=XXXYxxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=yxYXyXYxYXyxxyXYXyxYXYxy k=25 c=x v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=yxYXyXYxYXyxxyXYXyxYXYxy k=36 c=x v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=yxYxyXYYXyxyXYxyxYXXYxyX k=25 c=x v=XXYXYxy  b=XXyxYxyyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=XYxYXyxxyXYXyxYXYxyyxYXy k=23 c=X v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=XYxYXyxxyXYXyxYXYxyyxYXy k=35 c=X v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=XYxyXyxYxyXYYXyxyXYxyxYX k=36 c=X v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=XYxyxYXXYxyXyxYxyXYYXyxy k=23 c=X v=XXYXYxy  b=XXyxYxyyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=XYxyxYXXYxyXyxYxyXYYXyxy k=35 c=X v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=XYxyyxYXyXYxYXyxxyXYXyxY k=37 c=X v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=YXXYxyXyxYxyXYYXyxyXYxyx k=36 c=X v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=YXyXYxYXyxxyXYXyxYXYxyyx k=25 c=X v=XXYXYxy  b=XXXXYxxyxY  a=XXXYYXXXYxxyXY
+B-ONLY W=YXyXYxYXyxxyXYXyxYXYxyyx k=36 c=X v=XXYXYxy  b=XXXYxxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=YXyxYXYxyyxYXyXYxYXyxxyX k=25 c=X v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=YYXyxyXYxyxYXXYxyXyxYxyX k=25 c=X v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=YxYXyxxyXYXyxYXYxyyxYXyX k=25 c=X v=XXYXYxy  b=XXyxYxyyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=YxYXyxxyXYXyxYXYxyyxYXyX k=35 c=X v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=YxYXyxxyXYXyxYXYxyyxYXyX k=36 c=X v=XXYXYxy  b=XXXYxxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=YxyxYXXYxyXyxYxyXYYXyxyX k=35 c=X v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=YxyyxYXyXYxYXyxxyXYXyxYX k=37 c=X v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=xxyXYXyxYXYxyyxYXyXYxYXy k=23 c=X v=XXYXYxy  b=XXyxYxyyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=xyXYxyxYXXYxyXyxYxyXYYXy k=23 c=X v=XXYXYxy  b=XXyxYxyyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=yXYxYXyxxyXYXyxYXYxyyxYX k=36 c=X v=XXYXYxy  b=XXXYxxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=XYYXyxyXYxyxYXXYxyXyxYxy k=23 c=xy v=XXYXYxy  b=XXXYxxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=XyxYxyXYYXyxyXYxyxYXXYxy k=36 c=xy v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=YxYXyxxyXYXyxYXYxyyxYXyX k=36 c=xy v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=YxyXYYXyxyXYxyxYXXYxyXyx k=25 c=xy v=XXYXYxy  b=XXXYxxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=YxyxYXXYxyXyxYxyXYYXyxyX k=25 c=xy v=XXYXYxy  b=XXXYxxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=YxyxYXXYxyXyxYxyXYYXyxyX k=36 c=xy v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=xYXXYxyXyxYxyXYYXyxyXYxy k=23 c=xy v=XXYXYxy  b=XXXYxxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=xYXXYxyXyxYxyXYYXyxyXYxy k=35 c=xy v=XXYXYxy  b=XXXYxxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=xYXyXYxYXyxxyXYXyxYXYxyy k=23 c=xy v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=xYXyXYxYXyxxyXYXyxYXYxyy k=35 c=xy v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=yxYXXYxyXyxYxyXYYXyxyXYx k=36 c=xy v=XXYXYxy  b=XXXXYxxyxY  a=XXXYYXXXYxxyXY
+B-ONLY W=XXYxyXyxYxyXYYXyxyXYxyxY k=35 c=XY v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=XYxyXyxYxyXYYXyxyXYxyxYX k=36 c=XY v=XXYXYxy  b=XXXYxxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=XyXYxYXyxxyXYXyxYXYxyyxY k=35 c=XY v=XXYXYxy  b=XXXYxxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=XyxYXYxyyxYXyXYxYXyxxyXY k=23 c=XY v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=XyxyXYxyxYXXYxyXyxYxyXYY k=23 c=XY v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=YXyXYxYXyxxyXYXyxYXYxyyx k=36 c=XY v=XXYXYxy  b=XXXXYxxyxY  a=XXXYYXXXYxxyXY
+B-ONLY W=xYXyxxyXYXyxYXYxyyxYXyXY k=23 c=XY v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=xYXyxxyXYXyxYXYxyyxYXyXY k=35 c=XY v=XXYXYxy  b=XXXYxxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=xyxYXXYxyXyxYxyXYYXyxyXY k=23 c=XY v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=xyyxYXyXYxYXyxxyXYXyxYXY k=36 c=XY v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=yXYXyxYXYxyyxYXyXYxYXyxx k=25 c=XY v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=yXYxYXyxxyXYXyxYXYxyyxYX k=25 c=XY v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=yXYxYXyxxyXYXyxYXYxyyxYX k=35 c=XY v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=yXYxYXyxxyXYXyxYXYxyyxYX k=36 c=XY v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=yXYxyxYXXYxyXyxYxyXYYXyx k=25 c=XY v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=yXYxyxYXXYxyXyxYxyXYYXyx k=36 c=XY v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=yxxyXYXyxYXYxyyxYXyXYxYX k=35 c=XY v=XXYXYxy  b=XXXYxxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=YXXYxyXyxYxyXYYXyxyXYxyx k=25 c=yx v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=YXXYxyXyxYxyXYYXyxyXYxyx k=35 c=yx v=XXYXYxy  b=XXXYxxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=YXXYxyXyxYxyXYYXyxyXYxyx k=36 c=yx v=XXYXYxy  b=XXXXYxxyxY  a=XXXYYXXXYxxyXY
+B-ONLY W=YXYxyyxYXyXYxYXyxxyXYXyx k=25 c=yx v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=YXyXYxYXyxxyXYXyxYXYxyyx k=35 c=yx v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=YXyxxyXYXyxYXYxyyxYXyXYx k=36 c=yx v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=YxyXYYXyxyXYxyxYXXYxyXyx k=25 c=yx v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=YxyxYXXYxyXyxYxyXYYXyxyX k=35 c=yx v=XXYXYxy  b=XXXYxxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=xYXXYxyXyxYxyXYYXyxyXYxy k=23 c=yx v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=xYXXYxyXyxYxyXYYXyxyXYxy k=35 c=yx v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=xYXYxyyxYXyXYxYXyxxyXYXy k=23 c=yx v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=xYxyXYYXyxyXYxyxYXXYxyXy k=23 c=yx v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=xyXYxyxYXXYxyXyxYxyXYYXy k=35 c=yx v=XXYXYxy  b=XXXYxxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=xyXyxYxyXYYXyxyXYxyxYXXY k=36 c=yx v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=yxYXXYxyXyxYxyXYYXyxyXYx k=36 c=yx v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=yxYXyXYxYXyxxyXYXyxYXYxy k=23 c=yx v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=yxYXyXYxYXyxxyXYXyxYXYxy k=36 c=yx v=XXYXYxy  b=XXXYxxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=XYxyXyxYxyXYYXyxyXYxyxYX k=35 c=YX v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=XYxyyxYXyXYxYXyxxyXYXyxY k=36 c=YX v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=XyXYxYXyxxyXYXyxYXYxyyxY k=23 c=YX v=XXYXYxy  b=XXXYxxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=XyxYXYxyyxYXyXYxYXyxxyXY k=23 c=YX v=XXYXYxy  b=XXXYxxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=YXyxyXYxyxYXXYxyXyxYxyXY k=23 c=YX v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=YxYXyxxyXYXyxYXYxyyxYXyX k=36 c=YX v=XXYXYxy  b=XXXXYxxyxY  a=XXXYxxyxYXXyxY
+B-ONLY W=YxyxYXXYxyXyxYxyXYYXyxyX k=36 c=YX v=XXYXYxy  b=XXXXYxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=yXYxYXyxxyXYXyxYXYxyyxYX k=25 c=YX v=XXYXYxy  b=XXXYxxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=yXYxYXyxxyXYXyxYXYxyyxYX k=35 c=YX v=XXYXYxy  b=XXXYxxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=yXYxYXyxxyXYXyxYXYxyyxYX k=36 c=YX v=XXYXYxy  b=XXXXYxxyxY  a=XXXYYXXXYxxyXY
+B-ONLY W=yxYXYxyyxYXyXYxYXyxxyXYX k=25 c=YX v=XXYXYxy  b=XXXYxxxyXY  a=XXXYxxyXYXXyxY
+B-ONLY W=XYxyxYXXYxyXyxYxyXYYXyxy k=23 c=x v=XXYxyXy  b=XXXyxyxY  a=XXyxyxYYxxyXYXyXyxYYxxyXY
+B-ONLY W=YXyXYxYXyxxyXYXyxYXYxyyx k=25 c=x v=XXYxyXy  b=XXXXyXYxxy  a=XXyXYYxxyXYXyyXyxY
+B-ONLY W=YXyxyXYxyxYXXYxyXyxYxyXY k=25 c=x v=XXYxyXy  b=XXXyxyxY  a=XXyxyxYYxxyXYXyXyxYYxxyXY
+B-ONLY W=XYxyyxYXyXYxYXyxxyXYXyxY k=23 c=X v=XXYxyXy  b=XXXyxyxY  a=XXyxyxYYxxyXYXyXyxYYxxyXY
+B-ONLY W=yXYYXyxyXYxyxYXXYxyXyxYx k=25 c=X v=XXYxyXy  b=XXXXyXYxxy  a=XXyXYYxxyXYXyyXyxY
+B-ONLY W=yyxYXyXYxYXyxxyXYXyxYXYx k=25 c=X v=XXYxyXy  b=XXXyxyxY  a=XXyxyxYYxxyXYXyXyxYYxxyXY
+B-ONLY W=xyXyxYxyXYYXyxyXYxyxYXXY k=37 c=xY v=XXYxyXy  b=XXXXyXYxxy  a=XXyXYYxxyXYXyyXyxY
+B-ONLY W=xyxYXXYxyXyxYxyXYYXyxyXY k=23 c=xY v=XXYxyXy  b=XXXyXYYxyy  a=XXXXyxYYxyxyXYxxxY
+B-ONLY W=yXYxyxYXXYxyXyxYxyXYYXyx k=25 c=xY v=XXYxyXy  b=XXXyXYYxyy  a=XXXXyxYYxyxyXYxxxY
+B-ONLY W=XYYXyxyXYxyxYXXYxyXyxYxy k=23 c=Xy v=XXYxyXy  b=XXXyXyxY  a=XXXyyXYxYxyxYXXyyXYxYxyxY
+B-ONLY W=XYxyXyxYxyXYYXyxyXYxyxYX k=36 c=Xy v=XXYxyXy  b=XXXXyXYxxy  a=XXyXYYxxyXYXyyXyxY
+B-ONLY W=XYxyyxYXyXYxYXyxxyXYXyxY k=37 c=Xy v=XXYxyXy  b=XXXXyXYxxy  a=XXyXYYxxyXYXyyXyxY
+B-ONLY W=YxyXYYXyxyXYxyxYXXYxyXyx k=25 c=Xy v=XXYxyXy  b=XXXyXyxY  a=XXXyyXYxYxyxYXXyyXYxYxyxY
+B-ONLY W=YXYxyyxYXyXYxYXyxxyXYXyx k=25 c=yX v=XXYxyXy  b=XXXyXYYxyy  a=XXXXyxYYxyxyXYxxxY
+B-ONLY W=YxyyxYXyXYxYXyxxyXYXyxYX k=37 c=yX v=XXYxyXy  b=XXXXyXYxxy  a=XXyXYYxxyXYXyyXyxY
+B-ONLY W=xYXYxyyxYXyXYxYXyxxyXYXy k=23 c=yX v=XXYxyXy  b=XXXyXYYxyy  a=XXXXyxYYxyxyXYxxxY
+B-ONLY W=XyXYxYXyxxyXYXyxYXYxyyxY k=23 c=Yx v=XXYxyXy  b=XXXyXyxY  a=XXXyyXYxYxyxYXXyyXYxYxyxY
+B-ONLY W=yXYxYXyxxyXYXyxYXYxyyxYX k=25 c=Yx v=XXYxyXy  b=XXXyXyxY  a=XXXyyXYxYxyxYXXyyXYxYxyxY
+B-ONLY W=yXyxYxyXYYXyxyXYxyxYXXYx k=37 c=Yx v=XXYxyXy  b=XXXXyXYxxy  a=XXyXYYxxyXYXyyXyxY
+B-ONLY W=yxYXyXYxYXyxxyXYXyxYXYxy k=36 c=Yx v=XXYxyXy  b=XXXXyXYxxy  a=XXyXYYxxyXYXyyXyxY
+B-ONLY W=xyXyxYxyXYYXyxyXYxyxYXXY k=23 c=x v=XXYxyxy  b=XYYxYXy  a=XXXyxYxxyXYxYXXyyyxYxxyXYxY
+B-ONLY W=yXyxYxyXYYXyxyXYxyxYXXYx k=25 c=x v=XXYxyxy  b=XYxYXyy  a=XXyXYxYxxyXyyXyxY
+B-ONLY W=YXyxxyXYXyxYXYxyyxYXyXYx k=25 c=X v=XXYxyxy  b=XYxYXyy  a=XXyXYxYxxyXyyXyxY
+B-ONLY W=xxyXYXyxYXYxyyxYXyXYxYXy k=23 c=X v=XXYxyxy  b=XYYxYXy  a=XXXyxYxxyXYxYXXyyyxYxxyXYxY
+B-ONLY W=XXYxyXyxYxyXYYXyxyXYxyxY k=23 c=xy v=XXYxyxy  b=XYYxYXy  a=XXXyxYxxyXYxYXXyyyxYxxyXYxY
+B-ONLY W=YXyxYXYxyyxYXyXYxYXyxxyX k=25 c=xy v=XXYxyxy  b=XYxYxyy  a=XXyxYYxyXyxYYXXyxYxYYxyXyxYY
+B-ONLY W=xYXYxyyxYXyXYxYXyxxyXYXy k=23 c=xy v=XXYxyxy  b=XYxYxyy  a=XXyxYYxyXyxYYXXyxYxYYxyXyxYY
+B-ONLY W=yXyxYxyXYYXyxyXYxyxYXXYx k=25 c=xy v=XXYxyxy  b=XYYxYXy  a=XXXyxYxxyXYxYXXyyyxYxxyXYxY
+B-ONLY W=XYxyyxYXyXYxYXyxxyXYXyxY k=23 c=xY v=XXYxyxy  b=XXyxYYY  a=XXyXyxYxYYxYYXYY
+B-ONLY W=yxYXYxyyxYXyXYxYXyxxyXYX k=25 c=xY v=XXYxyxy  b=XXyxYYY  a=XXyXyxYxYYxYYXYY
+B-ONLY W=YxyxYXXYxyXyxYxyXYYXyxyX k=25 c=Xy v=XXYxyxy  b=XYxYxyy  a=XXyxYYxyXyxYYXXyxYxYYxyXyxYY
+B-ONLY W=xYXXYxyXyxYxyXYYXyxyXYxy k=23 c=Xy v=XXYxyxy  b=XYxYxyy  a=XXyxYYxyXyxYYXXyxYxYYxyXyxYY
+B-ONLY W=xyxYXXYxyXyxYxyXYYXyxyXY k=23 c=XY v=XXYxyxy  b=XXyxYYY  a=XXyXyxYxYYxYYXYY
+B-ONLY W=yXYxyxYXXYxyXyxYxyXYYXyx k=25 c=XY v=XXYxyxy  b=XXyxYYY  a=XXyXyxYxYYxYYXYY
+B-ONLY W=YXYxyyxYXyXYxYXyxxyXYXyx k=25 c=yx v=XXYxyxy  b=XXyxYYY  a=XXyXyxYxYYxYYXYY
+B-ONLY W=xYXYxyyxYXyXYxYXyxxyXYXy k=23 c=yx v=XXYxyxy  b=XXyxYYY  a=XXyXyxYxYYxYYXYY
+B-ONLY W=XYxyxYXXYxyXyxYxyXYYXyxy k=23 c=yX v=XXYxyxy  b=XXyxYYY  a=XXyXyxYxYYxYYXYY
+B-ONLY W=YxyxYXXYxyXyxYxyXYYXyxyX k=25 c=yX v=XXYxyxy  b=XXyxYYY  a=XXyXyxYxYYxYYXYY
+B-ONLY W=XyxYXYxyyxYXyXYxYXyxxyXY k=23 c=Yx v=XXYxyxy  b=XYxYxyy  a=XXyxYYxyXyxYYXXyxYxYYxyXyxYY
+B-ONLY W=yxYXYxyyxYXyXYxYXyxxyXYX k=25 c=Yx v=XXYxyxy  b=XYxYxyy  a=XXyxYYxyXyxYYXXyxYxYYxyXyxYY
+B-ONLY W=XYXyxYXYxyyxYXyXYxYXyxxy k=23 c=YX v=XXYxyxy  b=XYYxYXy  a=XXXyxYxxyXYxYXXyyyxYxxyXYxY
+B-ONLY W=YXyxxyXYXyxYXYxyyxYXyXYx k=25 c=YX v=XXYxyxy  b=XYYxYXy  a=XXXyxYxxyXYxYXXyyyxYxxyXYxY
+B-ONLY W=xyxYXXYxyXyxYxyXYYXyxyXY k=23 c=YX v=XXYxyxy  b=XYxYxyy  a=XXyxYYxyXyxYYXXyxYxYYxyXyxYY
+B-ONLY W=yxYXXYxyXyxYxyXYYXyxyXYx k=25 c=YX v=XXYxyxy  b=XYxYxyy  a=XXyxYYxyXyxYYXXyxYxYYxyXyxYY
+B-ONLY W=YXYxyyxYXyXYxYXyxxyXYXyx k=23 c=y v=XXYxyyy  b=XXyyxY  a=XXyxYxYxYXXyxYxYxYxY
+B-ONLY W=YXyXYxYXyxxyXYXyxYXYxyyx k=23 c=y v=XXYxyyy  b=XXyyxY  a=XXyxYxYxYXXyxYxYxYxY
+B-ONLY W=YYXyxyXYxyxYXXYxyXyxYxyX k=23 c=Y v=XXYxyyy  b=XXyyxY  a=XXyxYxYxYXXyxYxYxYxY
+B-ONLY W=YxyxYXXYxyXyxYxyXYYXyxyX k=23 c=Y v=XXYxyyy  b=XXyyxY  a=XXyxYxYxYXXyxYxYxYxY
+B-ONLY W=XyxyXYxyxYXXYxyXyxYxyXYY k=25 c=xY v=XXYxyyy  b=XXyXYxxy  a=XXyxYxYYxYXXyxYxYxY
+B-ONLY W=xYXyXYxYXyxxyXYXyxYXYxyy k=25 c=Xy v=XXYxyyy  b=XXyXYxxy  a=XXyxYxYYxYXXyxYxYxY
+B-ONLY W=xyyxYXyXYxYXyxxyXYXyxYXY k=25 c=yX v=XXYxyyy  b=XXyXYxxy  a=XXyxYxYYxYXXyxYxYxY
+B-ONLY W=XYYXyxyXYxyxYXXYxyXyxYxy k=25 c=Yx v=XXYxyyy  b=XXyXYxxy  a=XXyxYxYYxYXXyxYxYxY
+B-ONLY W=XyxYxyXYYXyxyXYxyxYXXYxy k=36 c=xY v=XXyXyxY  b=XXYxxYxyy  a=XXXYxyxy
+B-ONLY W=YXyxxyXYXyxYXYxyyxYXyXYx k=36 c=xY v=XXyXyxY  b=XXYxxYxyy  a=XXXYxyxy
+B-ONLY W=XYxyyxYXyXYxYXyxxyXYXyxY k=36 c=yX v=XXyXyxY  b=XXYxxYxyy  a=XXXYxyxy
+B-ONLY W=yXYxyxYXXYxyXyxYxyXYYXyx k=36 c=yX v=XXyXyxY  b=XXYxxYxyy  a=XXXYxyxy
+B-ONLY W=xyXYXyxYXYxyyxYXyXYxYXyx k=36 c=x v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=xyXYXyxYXYxyyxYXyXYxYXyx k=37 c=x v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=xyXYYXyxyXYxyxYXXYxyXyxY k=23 c=x v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=xyXYYXyxyXYxyxYXXYxyXyxY k=36 c=x v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=xyXYYXyxyXYxyxYXXYxyXyxY k=37 c=x v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=yXYXyxYXYxyyxYXyXYxYXyxx k=25 c=x v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=yXYXyxYXYxyyxYXyXYxYXyxx k=37 c=x v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=yXYYXyxyXYxyxYXXYxyXyxYx k=37 c=x v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=yXYxyxYXXYxyXyxYxyXYYXyx k=36 c=x v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=yXyxYxyXYYXyxyXYxyxYXXYx k=25 c=x v=XXyxYXY  b=XXXYXyyxYY  a=XXXYxyXXYxyxxY
+B-ONLY W=yxYXyXYxYXyxxyXYXyxYXYxy k=25 c=x v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=yxxyXYXyxYXYxyyxYXyXYxYX k=25 c=x v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=yxxyXYXyxYXYxyyxYXyXYxYX k=36 c=x v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=yxyXYxyxYXXYxyXyxYxyXYYX k=36 c=x v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=yyxYXyXYxYXyxxyXYXyxYXYx k=25 c=x v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=XYXyxYXYxyyxYXyXYxYXyxxy k=37 c=X v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=XYYXyxyXYxyxYXXYxyXyxYxy k=37 c=X v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=XYxYXyxxyXYXyxYXYxyyxYXy k=23 c=X v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=XyxYXYxyyxYXyXYxYXyxxyXY k=36 c=X v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=YXXYxyXyxYxyXYYXyxyXYxyx k=25 c=X v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=YXyxYXYxyyxYXyXYxYXyxxyX k=37 c=X v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=YXyxxyXYXyxYXYxyyxYXyXYx k=25 c=X v=XXyxYXY  b=XXXYXyyxYY  a=XXXYxyXXYxyxxY
+B-ONLY W=YXyxxyXYXyxYXYxyyxYXyXYx k=36 c=X v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=YXyxyXYxyxYXXYxyXyxYxyXY k=25 c=X v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=YXyxyXYxyxYXXYxyXyxYxyXY k=36 c=X v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=YYXyxyXYxyxYXXYxyXyxYxyX k=25 c=X v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=YYXyxyXYxyxYXXYxyXyxYxyX k=37 c=X v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=YxyXyxYxyXYYXyxyXYxyxYXX k=25 c=X v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=yxxyXYXyxYXYxyyxYXyXYxYX k=36 c=X v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=yxyXYxyxYXXYxyXyxYxyXYYX k=36 c=X v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=XYXyxYXYxyyxYXyXYxYXyxxy k=23 c=xy v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=XYXyxYXYxyyxYXyXYxYXyxxy k=36 c=xy v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=XYXyxYXYxyyxYXyXYxYXyxxy k=37 c=xy v=XXyxYXY  b=XXXYXyxxxY  a=XXXYXyXXYxyxxY
+B-ONLY W=XYYXyxyXYxyxYXXYxyXyxYxy k=23 c=xy v=XXyxYXY  b=XXXXYXyxxY  a=XXXYXyxxYXyxxY
+B-ONLY W=XYYXyxyXYxyxYXXYxyXyxYxy k=36 c=xy v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=XYxyxYXXYxyXyxYxyXYYXyxy k=35 c=xy v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=YXyxYXYxyyxYXyXYxYXyxxyX k=25 c=xy v=XXyxYXY  b=XXXYxyyxYY  a=XXXYxyXXYXyxxY
+B-ONLY W=YxyXYYXyxyXYxyxYXXYxyXyx k=25 c=xy v=XXyxYXY  b=XXXXYXyxxY  a=XXXYXyxxYXyxxY
+B-ONLY W=YxyXYYXyxyXYxyxYXXYxyXyx k=37 c=xy v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=YxyyxYXyXYxYXyxxyXYXyxYX k=25 c=xy v=XXyxYXY  b=XXXYxyyxYY  a=XXXYxyXXYXyxxY
+B-ONLY W=xYXYxyyxYXyXYxYXyxxyXYXy k=23 c=xy v=XXyxYXY  b=XXXYxyyxYY  a=XXXYxyXXYXyxxY
+B-ONLY W=xYXYxyyxYXyXYxYXyxxyXYXy k=37 c=xy v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=xYXyXYxYXyxxyXYXyxYXYxyy k=23 c=xy v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=xYxyXYYXyxyXYxyxYXXYxyXy k=23 c=xy v=XXyxYXY  b=XXXYxyyxYY  a=XXXYxyXXYXyxxY
+B-ONLY W=xxyXYXyxYXYxyyxYXyXYxYXy k=35 c=xy v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=xyXYXyxYXYxyyxYXyXYxYXyx k=35 c=xy v=XXyxYXY  b=XXXYxyyxYY  a=XXXYxyXXYXyxxY
+B-ONLY W=xyXYXyxYXYxyyxYXyXYxYXyx k=36 c=xy v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=xyXYxyxYXXYxyXyxYxyXYYXy k=35 c=xy v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=yXYxyxYXXYxyXyxYxyXYYXyx k=36 c=xy v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=yxYXyXYxYXyxxyXYXyxYXYxy k=23 c=xy v=XXyxYXY  b=XXXYxyyxYY  a=XXXYxyXXYXyxxY
+B-ONLY W=yxxyXYXyxYXYxyyxYXyXYxYX k=36 c=xy v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=XyxYXYxyyxYXyXYxYXyxxyXY k=36 c=XY v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=XyxYxyXYYXyxyXYxyxYXXYxy k=37 c=XY v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=XyxxyXYXyxYXYxyyxYXyXYxY k=23 c=XY v=XXyxYXY  b=XXXYxyyxYY  a=XXXYxyXXYXyxxY
+B-ONLY W=XyxxyXYXyxYXYxyyxYXyXYxY k=35 c=XY v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=XyxyXYxyxYXXYxyXyxYxyXYY k=23 c=XY v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=XyxyXYxyxYXXYxyXyxYxyXYY k=35 c=XY v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=YXyxyXYxyxYXXYxyXyxYxyXY k=23 c=XY v=XXyxYXY  b=XXXYXyxxxY  a=XXXYXyXXYxyxxY
+B-ONLY W=YXyxyXYxyxYXXYxyXyxYxyXY k=36 c=XY v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=xyXyxYxyXYYXyxyXYxyxYXXY k=23 c=XY v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=yXYYXyxyXYxyxYXXYxyXyxYx k=25 c=XY v=XXyxYXY  b=XXXYXyxxxY  a=XXXYXyXXYxyxxY
+B-ONLY W=XyxYxyXYYXyxyXYxyxYXXYxy k=23 c=yx v=XXyxYXY  b=XXXYxyyxYY  a=XXXYxyXXYXyxxY
+B-ONLY W=YXYxyyxYXyXYxYXyxxyXYXyx k=37 c=yx v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=YXyXYxYXyxxyXYXyxYXYxyyx k=25 c=yx v=XXyxYXY  b=XXXYXyxxxY  a=XXXYXyXXYxyxxY
+B-ONLY W=xYXyXYxYXyxxyXYXyxYXYxyy k=23 c=yx v=XXyxYXY  b=XXXYXyxxxY  a=XXXYXyXXYxyxxY
+B-ONLY W=xxyXYXyxYXYxyyxYXyXYxYXy k=23 c=yx v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=xyXYXyxYXYxyyxYXyXYxYXyx k=35 c=yx v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=xyXYXyxYXYxyyxYXyXYxYXyx k=36 c=yx v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=xyXYYXyxyXYxyxYXXYxyXyxY k=36 c=yx v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=yXYxyxYXXYxyXyxYxyXYYXyx k=35 c=yx v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=yxYXyXYxYXyxxyXYXyxYXYxy k=23 c=yx v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=XXYxyXyxYxyXYYXyxyXYxyxY k=23 c=YX v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=XYXyxYXYxyyxYXyXYxYXyxxy k=36 c=YX v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=XYYXyxyXYxyxYXXYxyXyxYxy k=36 c=YX v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=XyXYxYXyxxyXYXyxYXYxyyxY k=23 c=YX v=XXyxYXY  b=XXXXYXyxxY  a=XXXYXyxxYXyxxY
+B-ONLY W=XyxYXYxyyxYXyXYxYXyxxyXY k=37 c=YX v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=XyxyXYxyxYXXYxyXyxYxyXYY k=23 c=YX v=XXyxYXY  b=XXXYxyyxYY  a=XXXYxyXXYXyxxY
+B-ONLY W=XyxyXYxyxYXXYxyXyxYxyXYY k=35 c=YX v=XXyxYXY  b=XXXYxyyxYY  a=XXXYxyXXYXyxxY
+B-ONLY W=YXyxxyXYXyxYXYxyyxYXyXYx k=35 c=YX v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=YXyxxyXYXyxYXYxyyxYXyXYx k=36 c=YX v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=YXyxyXYxyxYXXYxyXyxYxyXY k=23 c=YX v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=YXyxyXYxyxYXXYxyXyxYxyXY k=36 c=YX v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=xYXyxxyXYXyxYXYxyyxYXyXY k=23 c=YX v=XXyxYXY  b=XXXYxyyxYY  a=XXXYxyXXYXyxxY
+B-ONLY W=xyxYXXYxyXyxYxyXYYXyxyXY k=23 c=YX v=XXyxYXY  b=XXXYxyyxYY  a=XXXYxyXXYXyxxY
+B-ONLY W=yXYYXyxyXYxyxYXXYxyXyxYx k=37 c=YX v=XXyxYXY  b=XXXYXyxxxY  a=XXXYXyXXYxyxxY
+B-ONLY W=yXYxYXyxxyXYXyxYXYxyyxYX k=25 c=YX v=XXyxYXY  b=XXXXYXyxxY  a=XXXYXyxxYXyxxY
+B-ONLY W=yxYXXYxyXyxYxyXYYXyxyXYx k=25 c=YX v=XXyxYXY  b=XXXYxyyxYY  a=XXXYxyXXYXyxxY
+B-ONLY W=yxYxyXYYXyxyXYxyxYXXYxyX k=37 c=YX v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=yxxyXYXyxYXYxyyxYXyXYxYX k=35 c=YX v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=yxyXYxyxYXXYxyXyxYxyXYYX k=25 c=YX v=XXyxYXY  b=XXXYxyyxYY  a=XXXYxyXXYXyxxY
+B-ONLY W=yxyXYxyxYXXYxyXyxYxyXYYX k=35 c=YX v=XXyxYXY  b=XXXXYXyxxY  a=XXXYxyXXYXyxxY
+B-ONLY W=yxyXYxyxYXXYxyXyxYxyXYYX k=36 c=YX v=XXyxYXY  b=XXXXYxyxxY  a=XXXYxyXXYxyxxY
+B-ONLY W=xxyXYXyxYXYxyyxYXyXYxYXy k=23 c=x v=XXyxyxY  b=XYYxyXy  a=XXYYxyXyxYYxYxyXXYYxyXyxYYxy
+B-ONLY W=xyxYXXYxyXyxYxyXYYXyxyXY k=23 c=x v=XXyxyxY  b=XYxYXyy  a=XXYxYYxYXyxxYxyXy
+B-ONLY W=xYXYxyyxYXyXYxYXyxxyXYXy k=23 c=X v=XXyxyxY  b=XYxYXyy  a=XXYxYYxYXyxxYxyXy
+B-ONLY W=xyXyxYxyXYYXyxyXYxyxYXXY k=23 c=X v=XXyxyxY  b=XYYxyXy  a=XXYYxyXyxYYxYxyXXYYxyXyxYYxy
+B-ONLY W=YXyxxyXYXyxYXYxyyxYXyXYx k=25 c=xy v=XXyxyxY  b=XXYYYxy  a=XXYYXYYxYYxYxyXy
+B-ONLY W=xxyXYXyxYXYxyyxYXyXYxYXy k=23 c=xy v=XXyxyxY  b=XXYYYxy  a=XXYYXYYxYYxYxyXy
+B-ONLY W=xyxYXXYxyXyxYxyXYYXyxyXY k=23 c=xy v=XXyxyxY  b=XYxYYXy  a=XXXYxYXyxxYxyyyXXYxYXyxxYxy
+B-ONLY W=XyxYxyXYYXyxyXYxyxYXXYxy k=23 c=Xy v=XXyxyxY  b=XXYYYxy  a=XXYYXYYxYYxYxyXy
+B-ONLY W=YxyXyxYxyXYYXyxyXYxyxYXX k=25 c=Xy v=XXyxyxY  b=XXYYYxy  a=XXYYXYYxYYxYxyXy
+B-ONLY W=XyxxyXYXyxYXYxyyxYXyXYxY k=23 c=Yx v=XXyxyxY  b=XXYYYxy  a=XXYYXYYxYYxYxyXy
+B-ONLY W=yxxyXYXyxYXYxyyxYXyXYxYX k=25 c=Yx v=XXyxyxY  b=XXYYYxy  a=XXYYXYYxYYxYxyXy
+B-ONLY W=xYXYxyyxYXyXYxYXyxxyXYXy k=23 c=YX v=XXyxyxY  b=XYxYYXy  a=XXXYxYXyxxYxyyyXXYxYXyxxYxy
+B-ONLY W=xyXyxYxyXYYXyxyXYxyxYXXY k=23 c=YX v=XXyxyxY  b=XXYYYxy  a=XXYYXYYxYYxYxyXy
+B-ONLY W=yXyxYxyXYYXyxyXYxyxYXXYx k=25 c=YX v=XXyxyxY  b=XXYYYxy  a=XXYYXYYxYYxYxyXy
+B-ONLY W=YxyxYXXYxyXyxYxyXYYXyxyX k=23 c=Xy v=XXyyyxY  b=XXYxyy  a=XXyxYxYXYxyyyXYxYxYXYxyy
+B-ONLY W=xyxYXXYxyXyxYxyXYYXyxyXY k=25 c=Xy v=XXyyyxY  b=XXYxyy  a=XXyxYxYXYxyyyXYxYxYXYxyy
+B-ONLY W=XyxYXYxyyxYXyXYxYXyxxyXY k=25 c=Yx v=XXyyyxY  b=XXYxyy  a=XXyxYxYXYxyyyXYxYxYXYxyy
+B-ONLY W=YXYxyyxYXyXYxYXyxxyXYXyx k=23 c=Yx v=XXyyyxY  b=XXYxyy  a=XXyxYxYXYxyyyXYxYxYXYxyy
+B-ONLY W=XyxYxyXYYXyxyXYxyxYXXYxy k=36 c=y v=XYXYYxy  b=XYYYXYxyyy  a=XYYYXyxYYXYxyy
+B-ONLY W=YXyxYXYxyyxYXyXYxYXyxxyX k=23 c=y v=XYXYYxy  b=XXYxyyXYxY  a=XYYYXyxYYXyxyy
+B-ONLY W=YYXyxyXYxyxYXXYxyXyxYxyX k=23 c=y v=XYXYYxy  b=XXYxyyXYxY  a=XYYYXyxYYXyxyy
+B-ONLY W=xYXXYxyXyxYxyXYYXyxyXYxy k=37 c=y v=XYXYYxy  b=XYYYYXyxyy  a=XYYYXyxYYXyxyy
+B-ONLY W=xYXYxyyxYXyXYxYXyxxyXYXy k=35 c=y v=XYXYYxy  b=XXYYYXyxxy  a=XYYYXyxYYXYxyy
+B-ONLY W=xYxyXYYXyxyXYxyxYXXYxyXy k=25 c=y v=XYXYYxy  b=XXYxyyXYxY  a=XYYYXyxYYXyxyy
+B-ONLY W=xYxyXYYXyxyXYxyxYXXYxyXy k=35 c=y v=XYXYYxy  b=XXYYYXYxxy  a=XYYYXyxYYXyxyy
+B-ONLY W=xYxyXYYXyxyXYxyxYXXYxyXy k=36 c=y v=XYXYYxy  b=XYYYXYxyyy  a=XYYYXyxYYXYxyy
+B-ONLY W=xxyXYXyxYXYxyyxYXyXYxYXy k=25 c=y v=XYXYYxy  b=XYYYYXyxyy  a=XYYYXyxYYXyxyy
+B-ONLY W=xyXYxyxYXXYxyXyxYxyXYYXy k=25 c=y v=XYXYYxy  b=XXYYYXYxxy  a=XYYYXyxYYXyxyy
+B-ONLY W=xyXyxYxyXYYXyxyXYxyxYXXY k=25 c=y v=XYXYYxy  b=XYYYYXyxyy  a=XXYYYXYxyyXYYY
+B-ONLY W=xyXyxYxyXYYXyxyXYxyxYXXY k=36 c=y v=XYXYYxy  b=XYYYXYxyyy  a=XYYYXyxYYXYxyy
+B-ONLY W=xyyxYXyXYxYXyxxyXYXyxYXY k=36 c=y v=XYXYYxy  b=XXYYYXYxxy  a=XYYYXyxYYXyxyy
+B-ONLY W=yxYXXYxyXyxYxyXYYXyxyXYx k=37 c=y v=XYXYYxy  b=XYYYYXyxyy  a=XYYYXyxYYXyxyy
+B-ONLY W=yxYXYxyyxYXyXYxYXyxxyXYX k=23 c=y v=XYXYYxy  b=XXYxyyXYxY  a=XYYYXyxYYXyxyy
+B-ONLY W=yxYXYxyyxYXyXYxYXyxxyXYX k=35 c=y v=XYXYYxy  b=XXYYYXyxxy  a=XYYYXyxYYXYxyy
+B-ONLY W=yxYXyXYxYXyxxyXYXyxYXYxy k=36 c=y v=XYXYYxy  b=XXYYYXYxxy  a=XYYYXyxYYXyxyy
+B-ONLY W=yxYxyXYYXyxyXYxyxYXXYxyX k=23 c=y v=XYXYYxy  b=XXYYYXYxxy  a=XYYYXyxYYXyxyy
+B-ONLY W=yxYxyXYYXyxyXYxyxYXXYxyX k=35 c=y v=XYXYYxy  b=XXYYYXYxxy  a=XYYYXyxYYXyxyy
+B-ONLY W=XYxYXyxxyXYXyxYXYxyyxYXy k=25 c=Y v=XYXYYxy  b=XXYxyyXYxY  a=XYYYXyxYYXyxyy
+B-ONLY W=XYxyXyxYxyXYYXyxyXYxyxYX k=25 c=Y v=XYXYYxy  b=XYYYYXyxyy  a=XYYYXyxYYXyxyy
+B-ONLY W=XYxyXyxYxyXYYXyxyXYxyxYX k=36 c=Y v=XYXYYxy  b=XXYYYXYxxy  a=XYYYXyxYYXyxyy
+B-ONLY W=XYxyyxYXyXYxYXyxxyXYXyxY k=25 c=Y v=XYXYYxy  b=XXYYYXYxxy  a=XYYYXyxYYXyxyy
+B-ONLY W=XYxyyxYXyXYxYXyxxyXYXyxY k=35 c=Y v=XYXYYxy  b=XXYYYXYxxy  a=XYYYXyxYYXyxyy
+B-ONLY W=XYxyyxYXyXYxYXyxxyXYXyxY k=36 c=Y v=XYXYYxy  b=XYYYXYxyyy  a=XYYYXyxYYXYxyy
+B-ONLY W=XyXYxYXyxxyXYXyxYXYxyyxY k=37 c=Y v=XYXYYxy  b=XYYYYXyxyy  a=XYYYXyxYYXyxyy
+B-ONLY W=XyxxyXYXyxYXYxyyxYXyXYxY k=25 c=Y v=XYXYYxy  b=XYYYYXyxyy  a=XXYYYXYxyyXYYY
+B-ONLY W=YXXYxyXyxYxyXYYXyxyXYxyx k=23 c=Y v=XYXYYxy  b=XXYxyyXYxY  a=XYYYXyxYYXyxyy
+B-ONLY W=YXYxyyxYXyXYxYXyxxyXYXyx k=35 c=Y v=XYXYYxy  b=XXYYYXYxxy  a=XYYYXyxYYXyxyy
+B-ONLY W=YXyXYxYXyxxyXYXyxYXYxyyx k=23 c=Y v=XYXYYxy  b=XXYxyyXYxY  a=XYYYXyxYYXyxyy
+B-ONLY W=YXyXYxYXyxxyXYXyxYXYxyyx k=37 c=Y v=XYXYYxy  b=XYYYYXyxyy  a=XYYYXyxYYXyxyy
+B-ONLY W=YXyxxyXYXyxYXYxyyxYXyXYx k=23 c=Y v=XYXYYxy  b=XXYYYXYxxy  a=XYYYXyxYYXyxyy
+B-ONLY W=YxyXYYXyxyXYxyxYXXYxyXyx k=35 c=Y v=XYXYYxy  b=XXYYYXyxxy  a=XYYYXyxYYXYxyy
+B-ONLY W=xYXYxyyxYXyXYxYXyxxyXYXy k=36 c=Y v=XYXYYxy  b=XYYYXYxyyy  a=XYYYXyxYYXYxyy
+B-ONLY W=xyXYYXyxyXYxyxYXXYxyXyxY k=35 c=Y v=XYXYYxy  b=XXYYYXyxxy  a=XYYYXyxYYXYxyy
+B-ONLY W=xyXyxYxyXYYXyxyXYxyxYXXY k=36 c=Y v=XYXYYxy  b=XXYYYXYxxy  a=XYYYXyxYYXyxyy
+B-ONLY W=xyyxYXyXYxYXyxxyXYXyxYXY k=36 c=Y v=XYXYYxy  b=XYYYXYxyyy  a=XYYYXyxYYXYxyy
+B-ONLY W=yxYXXYxyXyxYxyXYYXyxyXYx k=23 c=Y v=XYXYYxy  b=XXYxyyXYxY  a=XYYYXyxYYXyxyy
+B-ONLY W=XYxyxYXXYxyXyxYxyXYYXyxy k=25 c=xy v=XYXYYxy  b=XYYYXYxyyy  a=XYYYXyxYYXYxyy
+B-ONLY W=XyxYxyXYYXyxyXYxyxYXXYxy k=25 c=xy v=XYXYYxy  b=XYYYXYxyyy  a=XYYYXyxYYXYxyy
+B-ONLY W=XyxYxyXYYXyxyXYxyxYXXYxy k=35 c=xy v=XYXYYxy  b=XYYYXYxyyy  a=XYYYXyxYYXYxyy
+B-ONLY W=XyxYxyXYYXyxyXYxyxYXXYxy k=36 c=xy v=XYXYYxy  b=XYYYYXyxyy  a=XXYYYXYxyyXYYY
+B-ONLY W=xYXYxyyxYXyXYxYXyxxyXYXy k=36 c=xy v=XYXYYxy  b=XXYYYXyxxy  a=XYYYXyxYYXYxyy
+B-ONLY W=xYxyXYYXyxyXYxyxYXXYxyXy k=36 c=xy v=XYXYYxy  b=XXYYYXYxxy  a=XYYYXyxYYXyxyy
+B-ONLY W=xyXYXyxYXYxyyxYXyXYxYXyx k=23 c=xy v=XYXYYxy  b=XYYYYXYxyy  a=XYYYXyxYYXYxyy
+B-ONLY W=yXYxyxYXXYxyXyxYxyXYYXyx k=23 c=xy v=XYXYYxy  b=XYYYXYxyyy  a=XYYYXyxYYXYxyy
+B-ONLY W=yXyxYxyXYYXyxyXYxyxYXXYx k=23 c=xy v=XYXYYxy  b=XYYYXYxyyy  a=XYYYXyxYYXYxyy
+B-ONLY W=yxYXXYxyXyxYxyXYYXyxyXYx k=36 c=xy v=XYXYYxy  b=XYYYYXyxyy  a=XYYYXyxYYXyxyy
+B-ONLY W=yxYXyXYxYXyxxyXYXyxYXYxy k=35 c=xy v=XYXYYxy  b=XXYYYXYxxy  a=XYYYXyxYYXyxyy
+B-ONLY W=XYxyXyxYxyXYYXyxyXYxyxYX k=23 c=XY v=XYXYYxy  b=XYYYYXYxyy  a=XYYYXyxYYXYxyy
+B-ONLY W=XYxyXyxYxyXYYXyxyXYxyxYX k=36 c=XY v=XYXYYxy  b=XYYYXYxyyy  a=XYYYXyxYYXYxyy
+B-ONLY W=XYxyyxYXyXYxYXyxxyXYXyxY k=36 c=XY v=XYXYYxy  b=XXYYYXYxxy  a=XYYYXyxYYXyxyy
+B-ONLY W=YXyXYxYXyxxyXYXyxYXYxyyx k=36 c=XY v=XYXYYxy  b=XYYYYXyxyy  a=XYYYXyxYYXyxyy
+B-ONLY W=YXyxYXYxyyxYXyXYxYXyxxyX k=35 c=XY v=XYXYYxy  b=XYYYXYxyyy  a=XYYYXyxYYXYxyy
+B-ONLY W=YxYXyxxyXYXyxYXYxyyxYXyX k=23 c=XY v=XYXYYxy  b=XXYYYXyxxy  a=XYYYXyxYYXYxyy
+B-ONLY W=YxyxYXXYxyXyxYxyXYYXyxyX k=23 c=XY v=XYXYYxy  b=XXYYYXyxxy  a=XYYYXyxYYXYxyy
+B-ONLY W=YxyyxYXyXYxYXyxxyXYXyxYX k=23 c=XY v=XYXYYxy  b=XXYYYXyxxy  a=XYYYXyxYYXYxyy
+B-ONLY W=YxyyxYXyXYxYXyxxyXYXyxYX k=35 c=XY v=XYXYYxy  b=XXYYYXyxxy  a=XYYYXyxYYXYxyy
+B-ONLY W=xYXYxyyxYXyXYxYXyxxyXYXy k=35 c=XY v=XYXYYxy  b=XYYYXYxyyy  a=XYYYXyxYYXYxyy
+B-ONLY W=xYXyxxyXYXyxYXYxyyxYXyXY k=25 c=XY v=XYXYYxy  b=XXYYYXyxxy  a=XYYYXyxYYXYxyy
+B-ONLY W=xyXYYXyxyXYxyxYXXYxyXyxY k=36 c=XY v=XYXYYxy  b=XXYYYXyxxy  a=XYYYXyxYYXYxyy
+B-ONLY W=xyXyxYxyXYYXyxyXYxyxYXXY k=35 c=XY v=XYXYYxy  b=XXYYYXYxxy  a=XYYYXyxYYXyxyy
+B-ONLY W=xyxYXXYxyXyxYxyXYYXyxyXY k=25 c=XY v=XYXYYxy  b=XXYYYXyxxy  a=XYYYXyxYYXYxyy
+B-ONLY W=xyyxYXyXYxYXyxxyXYXyxYXY k=25 c=XY v=XYXYYxy  b=XXYYYXyxxy  a=XYYYXyxYYXYxyy
+B-ONLY W=xyyxYXyXYxYXyxxyXYXyxYXY k=35 c=XY v=XYXYYxy  b=XYYYXYxyyy  a=XYYYXyxYYXYxyy
+B-ONLY W=xyyxYXyXYxYXyxxyXYXyxYXY k=36 c=XY v=XYXYYxy  b=XYYYYXyxyy  a=XXYYYXYxyyXYYY
+B-ONLY W=XYYXyxyXYxyxYXXYxyXyxYxy k=35 c=yx v=XYXYYxy  b=XYYYXYxyyy  a=XYYYXyxYYXYxyy
+B-ONLY W=XyxYXYxyyxYXyXYxYXyxxyXY k=25 c=yx v=XYXYYxy  b=XXYYYXyxxy  a=XYYYXyxYYXYxyy
+B-ONLY W=XyxYXYxyyxYXyXYxYXyxxyXY k=36 c=yx v=XYXYYxy  b=XXYYYXyxxy  a=XYYYXyxYYXYxyy
+B-ONLY W=XyxYxyXYYXyxyXYxyxYXXYxy k=25 c=yx v=XYXYYxy  b=XXYYYXyxxy  a=XYYYXyxYYXYxyy
+B-ONLY W=XyxYxyXYYXyxyXYxyxYXXYxy k=35 c=yx v=XYXYYxy  b=XXYYYXyxxy  a=XYYYXyxYYXYxyy
+B-ONLY W=XyxYxyXYYXyxyXYxyxYXXYxy k=36 c=yx v=XYXYYxy  b=XXYYYXYxxy  a=XYYYXyxYYXyxyy
+B-ONLY W=XyxyXYxyxYXXYxyXyxYxyXYY k=25 c=yx v=XYXYYxy  b=XXYYYXyxxy  a=XYYYXyxYYXYxyy
+B-ONLY W=YXXYxyXyxYxyXYYXyxyXYxyx k=36 c=yx v=XYXYYxy  b=XYYYYXyxyy  a=XYYYXyxYYXyxyy
+B-ONLY W=YXYxyyxYXyXYxYXyxxyXYXyx k=23 c=yx v=XYXYYxy  b=XXYYYXyxxy  a=XYYYXyxYYXYxyy
+B-ONLY W=YxyXYYXyxyXYxyxYXXYxyXyx k=23 c=yx v=XYXYYxy  b=XXYYYXyxxy  a=XYYYXyxYYXYxyy
+B-ONLY W=YxyXYYXyxyXYxyxYXXYxyXyx k=35 c=yx v=XYXYYxy  b=XYYYXYxyyy  a=XYYYXyxYYXYxyy
+B-ONLY W=xyXyxYxyXYYXyxyXYxyxYXXY k=36 c=yx v=XYXYYxy  b=XYYYYXyxyy  a=XXYYYXYxyyXYYY
+B-ONLY W=yXYXyxYXYxyyxYXyXYxYXyxx k=23 c=yx v=XYXYYxy  b=XYYYYXYxyy  a=XYYYXyxYYXYxyy
+B-ONLY W=yXYxyxYXXYxyXyxYxyXYYXyx k=23 c=yx v=XYXYYxy  b=XXYYYXyxxy  a=XYYYXyxYYXYxyy
+B-ONLY W=yXyxYxyXYYXyxyXYxyxYXXYx k=35 c=yx v=XYXYYxy  b=XYYYXYxyyy  a=XYYYXyxYYXYxyy
+B-ONLY W=yxYXyXYxYXyxxyXYXyxYXYxy k=36 c=yx v=XYXYYxy  b=XYYYXYxyyy  a=XYYYXyxYYXYxyy
+B-ONLY W=yyxYXyXYxYXyxxyXYXyxYXYx k=35 c=yx v=XYXYYxy  b=XXYYYXYxxy  a=XYYYXyxYYXyxyy
+B-ONLY W=XYxyyxYXyXYxYXyxxyXYXyxY k=36 c=YX v=XYXYYxy  b=XYYYYXyxyy  a=XXYYYXYxyyXYYY
+B-ONLY W=YxyXyxYxyXYYXyxyXYxyxYXX k=23 c=YX v=XYXYYxy  b=XYYYYXYxyy  a=XYYYXyxYYXYxyy
+B-ONLY W=YxyXyxYxyXYYXyxyXYxyxYXX k=35 c=YX v=XYXYYxy  b=XXYYYXYxxy  a=XYYYXyxYYXyxyy
+B-ONLY W=YxyyxYXyXYxYXyxxyXYXyxYX k=23 c=YX v=XYXYYxy  b=XYYYXYxyyy  a=XYYYXyxYYXYxyy
+B-ONLY W=YxyyxYXyXYxYXyxxyXYXyxYX k=35 c=YX v=XYXYYxy  b=XYYYXYxyyy  a=XYYYXyxYYXYxyy
+B-ONLY W=xYXYxyyxYXyXYxYXyxxyXYXy k=25 c=YX v=XYXYYxy  b=XYYYXYxyyy  a=XYYYXyxYYXYxyy
+B-ONLY W=xYXYxyyxYXyXYxYXyxxyXYXy k=36 c=YX v=XYXYYxy  b=XXYYYXYxxy  a=XYYYXyxYYXyxyy
+B-ONLY W=xYXyxxyXYXyxYXYxyyxYXyXY k=25 c=YX v=XYXYYxy  b=XYYYXYxyyy  a=XYYYXyxYYXYxyy
+B-ONLY W=xYxyXYYXyxyXYxyxYXXYxyXy k=36 c=YX v=XYXYYxy  b=XXYYYXyxxy  a=XYYYXyxYYXYxyy
+B-ONLY W=yXYxYXyxxyXYXyxYXYxyyxYX k=36 c=YX v=XYXYYxy  b=XYYYYXyxyy  a=XYYYXyxYYXyxyy
+B-ONLY W=yxxyXYXyxYXYxyyxYXyXYxYX k=23 c=YX v=XYXYYxy  b=XYYYXYxyyy  a=XYYYXyxYYXYxyy
+B-ONLY W=YXyXYxYXyxxyXYXyxYXYxyyx k=23 c=y v=XYXYxyy  b=XXYxYxy  a=XXYYxyXXyxYxyXXYYxyXyXXyxYxy
+B-ONLY W=YxyxYXXYxyXyxYxyXYYXyxyX k=23 c=y v=XYXYxyy  b=XXyxYxy  a=XXyXYYxYxyXyyxYXy
+B-ONLY W=YXYxyyxYXyXYxYXyxxyXYXyx k=23 c=Y v=XYXYxyy  b=XXyxYxy  a=XXyXYYxYxyXyyxYXy
+B-ONLY W=YYXyxyXYxyxYXXYxyXyxYxyX k=23 c=Y v=XYXYxyy  b=XXYxYxy  a=XXYYxyXXyxYxyXXYYxyXyXXyxYxy
+B-ONLY W=XyXYxYXyxxyXYXyxYXYxyyxY k=25 c=xy v=XYXYxyy  b=XXXYYxy  a=XXYYxyxyXyXXyXYYXY
+B-ONLY W=YXyXYxYXyxxyXYXyxYXYxyyx k=23 c=xy v=XYXYxyy  b=XXXYYxy  a=XXYYxyxyXyXXyXYYXY
+B-ONLY W=YxyxYXXYxyXyxYxyXYYXyxyX k=23 c=xy v=XYXYxyy  b=XXyXYxY  a=XXXyXYYxyXXYYxyXXyxYxyXXYYxy
+B-ONLY W=XYYXyxyXYxyxYXXYxyXyxYxy k=25 c=xY v=XYXYxyy  b=XXXYYxy  a=XXYYxyxyXyXXyXYYXY
+B-ONLY W=yXYYXyxyXYxyxYXXYxyXyxYx k=23 c=xY v=XYXYxyy  b=XXXYYxy  a=XXYYxyxyXyXXyXYYXY
+B-ONLY W=xYXyXYxYXyxxyXYXyxYXYxyy k=25 c=yX v=XYXYxyy  b=XXXYYxy  a=XXYYxyxyXyXXyXYYXY
+B-ONLY W=yXYxYXyxxyXYXyxYXYxyyxYX k=23 c=yX v=XYXYxyy  b=XXXYYxy  a=XXYYxyxyXyXXyXYYXY
+B-ONLY W=YXYxyyxYXyXYxYXyxxyXYXyx k=23 c=YX v=XYXYxyy  b=XXyXYxY  a=XXXyXYYxyXXYYxyXXyxYxyXXYYxy
+B-ONLY W=YYXyxyXYxyxYXXYxyXyxYxyX k=23 c=YX v=XYXYxyy  b=XXXYYxy  a=XXYYxyxyXyXXyXYYXY
+B-ONLY W=xyXYYXyxyXYxyxYXXYxyXyxY k=25 c=YX v=XYXYxyy  b=XXXYYxy  a=XXYYxyxyXyXXyXYYXY
+B-ONLY W=XYXyxYXYxyyxYXyXYxYXyxxy k=36 c=y v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=XYYXyxyXYxyxYXXYxyXyxYxy k=36 c=y v=XYXyxYY  b=XXYxYXyyxY  a=XYYYXyyxyXYYxy
+B-ONLY W=xYXyXYxYXyxxyXYXyxYXYxyy k=25 c=y v=XYXyxYY  b=XYYYYXyyxy  a=XXYYYXyyxYXYYY
+B-ONLY W=xxyXYXyxYXYxyyxYXyXYxYXy k=25 c=y v=XYXyxYY  b=XYYYYXyyxy  a=XXYYYXyyxYXYYY
+B-ONLY W=xxyXYXyxYXYxyyxYXyXYxYXy k=37 c=y v=XYXyxYY  b=XYYYYXyyxy  a=XXYYYXyyxYXYYY
+B-ONLY W=xyXYXyxYXYxyyxYXyXYxYXyx k=25 c=y v=XYXyxYY  b=XXYxYXyyxY  a=XYYYXyyxyXYYxy
+B-ONLY W=xyXYXyxYXYxyyxYXyXYxYXyx k=36 c=y v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=xyXYYXyxyXYxyxYXXYxyXyxY k=25 c=y v=XYXyxYY  b=XXYxYXyyxY  a=XYYYXyyxyXYYxy
+B-ONLY W=xyXYYXyxyXYxyxYXXYxyXyxY k=36 c=y v=XYXyxYY  b=XXYxYXyyxY  a=XYYYXyyxyXYYxy
+B-ONLY W=xyXYxyxYXXYxyXyxYxyXYYXy k=37 c=y v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=xyyxYXyXYxYXyxxyXYXyxYXY k=25 c=y v=XYXyxYY  b=XXYxYXyyxY  a=XYYYXyyxyXYYxy
+B-ONLY W=yXYxyxYXXYxyXyxYxyXYYXyx k=36 c=y v=XYXyxYY  b=XYYYYXyyxy  a=XXYYYXyyxYXYYY
+B-ONLY W=yxYxyXYYXyxyXYxyxYXXYxyX k=23 c=y v=XYXyxYY  b=XYYYYXyyxy  a=XYYYXyyxyXYYxy
+B-ONLY W=yxxyXYXyxYXYxyyxYXyXYxYX k=37 c=y v=XYXyxYY  b=XYYYYXyyxy  a=XXYYYXyyxYXYYY
+B-ONLY W=yxyXYxyxYXXYxyXyxYxyXYYX k=37 c=y v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=XXYxyXyxYxyXYYXyxyXYxyxY k=25 c=Y v=XYXyxYY  b=XXYxYXyyxY  a=XYYYXyyxyXYYxy
+B-ONLY W=XYXyxYXYxyyxYXyXYxYXyxxy k=36 c=Y v=XYXyxYY  b=XXYxYXyyxY  a=XYYYXyyxyXYYxy
+B-ONLY W=XYYXyxyXYxyxYXXYxyXyxYxy k=25 c=Y v=XYXyxYY  b=XYYYYXyyxy  a=XXYYYXyyxYXYYY
+B-ONLY W=XYYXyxyXYxyxYXXYxyXyxYxy k=36 c=Y v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=XYxyXyxYxyXYYXyxyXYxyxYX k=25 c=Y v=XYXyxYY  b=XYYYYXyyxy  a=XXYYYXyyxYXYYY
+B-ONLY W=XyXYxYXyxxyXYXyxYXYxyyxY k=25 c=Y v=XYXyxYY  b=XXYxYXyyxY  a=XYYYXyyxyXYYxy
+B-ONLY W=XyxYXYxyyxYXyXYxYXyxxyXY k=36 c=Y v=XYXyxYY  b=XXYxYXyyxY  a=XYYYXyyxyXYYxy
+B-ONLY W=XyxxyXYXyxYXYxyyxYXyXYxY k=37 c=Y v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=XyxyXYxyxYXXYxyXyxYxyXYY k=25 c=Y v=XYXyxYY  b=XXYxYXyyxY  a=XYYYXyyxyXYYxy
+B-ONLY W=XyxyXYxyxYXXYxyXyxYxyXYY k=37 c=Y v=XYXyxYY  b=XYYYYXyyxy  a=XXYYYXyyxYXYYY
+B-ONLY W=YXyxxyXYXyxYXYxyyxYXyXYx k=23 c=Y v=XYXyxYY  b=XYYYYXyyxy  a=XYYYXyyxyXYYxy
+B-ONLY W=YXyxxyXYXyxYXYxyyxYXyXYx k=36 c=Y v=XYXyxYY  b=XYYYYXyyxy  a=XXYYYXyyxYXYYY
+B-ONLY W=YXyxxyXYXyxYXYxyyxYXyXYx k=37 c=Y v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=YXyxyXYxyxYXXYxyXyxYxyXY k=36 c=Y v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=YXyxyXYxyxYXXYxyXyxYxyXY k=37 c=Y v=XYXyxYY  b=XYYYYXyyxy  a=XXYYYXyyxYXYYY
+B-ONLY W=XYXyxYXYxyyxYXyXYxYXyxxy k=25 c=xy v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=XYXyxYXYxyyxYXyXYxYXyxxy k=35 c=xy v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=XYXyxYXYxyyxYXyXYxYXyxxy k=36 c=xy v=XYXyxYY  b=XYYYYXyyxy  a=XXYYYXyyxYXYYY
+B-ONLY W=XYYXyxyXYxyxYXXYxyXyxYxy k=35 c=xy v=XYXyxYY  b=XXYxYXyyxY  a=XYYYXyyxyXYYxy
+B-ONLY W=XYxYXyxxyXYXyxYXYxyyxYXy k=37 c=xy v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=XYxyyxYXyXYxYXyxxyXYXyxY k=25 c=xy v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=XyxYxyXYYXyxyXYxyxYXXYxy k=25 c=xy v=XYXyxYY  b=XYYYXyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=XyxxyXYXyxYXYxyyxYXyXYxY k=37 c=xy v=XYXyxYY  b=XYYYXyyyxY  a=XXYYxyyyxYXYYY
+B-ONLY W=YXYxyyxYXyXYxYXyxxyXYXyx k=23 c=xy v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=YxyXYYXyxyXYxyxYXXYxyXyx k=23 c=xy v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=xyXYXyxYXYxyyxYXyXYxYXyx k=23 c=xy v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=xyXYXyxYXYxyyxYXyXYxYXyx k=36 c=xy v=XYXyxYY  b=XXYxYXyyxY  a=XYYYXyyxyXYYxy
+B-ONLY W=xyXYYXyxyXYxyxYXXYxyXyxY k=35 c=xy v=XYXyxYY  b=XXYxYXyyxY  a=XYYYXyyxyXYYxy
+B-ONLY W=xyXYYXyxyXYxyxYXXYxyXyxY k=36 c=xy v=XYXyxYY  b=XYYYXyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=yXYXyxYXYxyyxYXyXYxYXyxx k=23 c=xy v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=yXYXyxYXYxyyxYXyXYxYXyxx k=35 c=xy v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=yXYxyxYXXYxyXyxYxyXYYXyx k=37 c=xy v=XYXyxYY  b=XYYYYXyyxy  a=XXYYYXyyxYXYYY
+B-ONLY W=yXyxYxyXYYXyxyXYxyxYXXYx k=23 c=xy v=XYXyxYY  b=XYYYXyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=yxxyXYXyxYXYxyyxYXyXYxYX k=36 c=xy v=XYXyxYY  b=XYYYYXyyxy  a=XXYYYXyyxYXYYY
+B-ONLY W=yxyXYxyxYXXYxyXyxYxyXYYX k=36 c=xy v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=yyxYXyXYxYXyxxyXYXyxYXYx k=23 c=xy v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=XYxyXyxYxyXYYXyxyXYxyxYX k=23 c=XY v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=XyxYXYxyyxYXyXYxYXyxxyXY k=35 c=XY v=XYXyxYY  b=XXYxYXyyxY  a=XYYYXyyxyXYYxy
+B-ONLY W=YXyxxyXYXyxYXYxyyxYXyXYx k=36 c=XY v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=YXyxyXYxyxYXXYxyXyxYxyXY k=35 c=XY v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=YXyxyXYxyxYXXYxyXyxYxyXY k=36 c=XY v=XYXyxYY  b=XYYYYXyyxy  a=XXYYYXyyxYXYYY
+B-ONLY W=YYXyxyXYxyxYXXYxyXyxYxyX k=23 c=XY v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=YxyXyxYxyXYYXyxyXYxyxYXX k=23 c=XY v=XYXyxYY  b=XYYYXyyyxY  a=XXYYxyyyxYXYYY
+B-ONLY W=xyXyxYxyXYYXyxyXYxyxYXXY k=25 c=XY v=XYXyxYY  b=XYYYXyyyxY  a=XXYYxyyyxYXYYY
+B-ONLY W=xyxYXXYxyXyxYxyXYYXyxyXY k=37 c=XY v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=yXYxYXyxxyXYXyxYXYxyyxYX k=23 c=XY v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=XyxxyXYXyxYXYxyyxYXyXYxY k=25 c=yx v=XYXyxYY  b=XYYYXyyyxY  a=XXYYxyyyxYXYYY
+B-ONLY W=YXyXYxYXyxxyXYXyxYXYxyyx k=23 c=yx v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=xyXYXyxYXYxyyxYXyXYxYXyx k=23 c=yx v=XYXyxYY  b=XYYYXyyyxY  a=XXYYxyyyxYXYYY
+B-ONLY W=xyXYXyxYXYxyyxYXyXYxYXyx k=36 c=yx v=XYXyxYY  b=XYYYYXyyxy  a=XXYYYXyyxYXYYY
+B-ONLY W=yXYXyxYXYxyyxYXyXYxYXyxx k=23 c=yx v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=yXYXyxYXYxyyxYXyXYxYXyxx k=35 c=yx v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=yXYYXyxyXYxyxYXXYxyXyxYx k=23 c=yx v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=yXYYXyxyXYxyxYXXYxyXyxYx k=35 c=yx v=XYXyxYY  b=XXYxYXyyxY  a=XYYYXyyxyXYYxy
+B-ONLY W=yXYxYXyxxyXYXyxYXYxyyxYX k=37 c=yx v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=yXYxyxYXXYxyXyxYxyXYYXyx k=36 c=yx v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=XYYXyxyXYxyxYXXYxyXyxYxy k=36 c=YX v=XYXyxYY  b=XYYYYXyyxy  a=XXYYYXyyxYXYYY
+B-ONLY W=XYxyXyxYxyXYYXyxyXYxyxYX k=23 c=YX v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=XyxYXYxyyxYXyXYxYXyxxyXY k=36 c=YX v=XYXyxYY  b=XYYYXyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=YXyxYXYxyyxYXyXYxYXyxxyX k=35 c=YX v=XYXyxYY  b=XXYxYXyyxY  a=XYYYXyyxyXYYxy
+B-ONLY W=YXyxyXYxyxYXXYxyXyxYxyXY k=35 c=YX v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=YXyxyXYxyxYXXYxyXyxYxyXY k=36 c=YX v=XYXyxYY  b=XXYxYXyyxY  a=XYYYXyyxyXYYxy
+B-ONLY W=YYXyxyXYxyxYXXYxyXyxYxyX k=35 c=YX v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=YxYXyxxyXYXyxYXYxyyxYXyX k=23 c=YX v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=YxyXyxYxyXYYXyxyXYxyxYXX k=23 c=YX v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=YxyxYXXYxyXyxYxyXYYXyxyX k=23 c=YX v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=YxyxYXXYxyXyxYxyXYYXyxyX k=37 c=YX v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=xYXXYxyXyxYxyXYYXyxyXYxy k=25 c=YX v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=xYXyxxyXYXyxYXYxyyxYXyXY k=25 c=YX v=XYXyxYY  b=XYYYXyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=xYXyxxyXYXyxYXYxyyxYXyXY k=37 c=YX v=XYXyxYY  b=XYYYYXyyxy  a=XXYYYXyyxYXYYY
+B-ONLY W=xyXYxyxYXXYxyXyxYxyXYYXy k=25 c=YX v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=yxYXYxyyxYXyXYxYXyxxyXYX k=35 c=YX v=XYXyxYY  b=XXYxYXyyxY  a=XYYYXyyxyXYYxy
+B-ONLY W=yxxyXYXyxYXYxyyxYXyXYxYX k=23 c=YX v=XYXyxYY  b=XYYYXyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=yxxyXYXyxYXYxyyxYXyXYxYX k=36 c=YX v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=yxyXYxyxYXXYxyXyxYxyXYYX k=23 c=YX v=XYXyxYY  b=XXYxxyyyxY  a=XYYYXyyxYXYYxy
+B-ONLY W=yxyXYxyxYXXYxyXyxYxyXYYX k=36 c=YX v=XYXyxYY  b=XYYYYXyyxy  a=XXYYYXyyxYXYYY
+B-ONLY W=yxyXYxyxYXXYxyXyxYxyXYYX k=37 c=YX v=XYXyxYY  b=XYYYXyyyxY  a=XXYYxyyyxYXYYY
+B-ONLY W=YYXyxyXYxyxYXXYxyXyxYxyX k=23 c=y v=XYXyyxY  b=XXYxYXy  a=XXXYxYYXyxYxyyyXYxYYXyxYxyy
+B-ONLY W=xyXYYXyxyXYxyxYXXYxyXyxY k=25 c=y v=XYXyyxY  b=XXyxYxy  a=XXyXYxyyXyxYxYYXy
+B-ONLY W=XyXYxYXyxxyXYXyxYXYxyyxY k=25 c=Y v=XYXyyxY  b=XXyxYxy  a=XXyXYxyyXyxYxYYXy
+B-ONLY W=YXyXYxYXyxxyXYXyxYXYxyyx k=23 c=Y v=XYXyyxY  b=XXYxYXy  a=XXXYxYYXyxYxyyyXYxYYXyxYxyy
+B-ONLY W=XYxyyxYXyXYxYXyxxyXYXyxY k=25 c=xy v=XYXyyxY  b=XXyxYxY  a=XXYXYxyyXyxxYXyXYxxyyXYxYxxY
+B-ONLY W=YXYxyyxYXyXYxYXyxxyXYXyx k=23 c=xy v=XYXyyxY  b=XXyxYxY  a=XXYXYxyyXyxxYXyXYxxyyXYxYxxY
+B-ONLY W=xyXYYXyxyXYxyxYXXYxyXyxY k=25 c=xy v=XYXyyxY  b=XXYxYXy  a=XXXYxYYXyxYxyyyXYxYYXyxYxyy
+B-ONLY W=yxyXYxyxYXXYxyXyxYxyXYYX k=23 c=xy v=XYXyyxY  b=XXYxYXy  a=XXXYxYYXyxYxyyyXYxYYXyxYxyy
+B-ONLY W=XYxyxYXXYxyXyxYxyXYYXyxy k=25 c=xY v=XYXyyxY  b=XXyxYxY  a=XXYXYxyyXyxxYXyXYxxyyXYxYxxY
+B-ONLY W=yXYxyxYXXYxyXyxYxyXYYXyx k=23 c=xY v=XYXyyxY  b=XXyxYxY  a=XXYXYxyyXyxxYXyXYxxyyXYxYxxY
+B-ONLY W=xYXYxyyxYXyXYxYXyxxyXYXy k=25 c=Xy v=XYXyyxY  b=XXXyxYY  a=XXYXXyXXyXyxYxYY
+B-ONLY W=yxYXYxyyxYXyXYxYXyxxyXYX k=23 c=Xy v=XYXyyxY  b=XXXyxYY  a=XXYXXyXXyXyxYxYY
+B-ONLY W=YxyxYXXYxyXyxYxyXYYXyxyX k=23 c=XY v=XYXyyxY  b=XXXyxYY  a=XXYXXyXXyXyxYxYY
+B-ONLY W=xyxYXXYxyXyxYxyXYYXyxyXY k=25 c=XY v=XYXyyxY  b=XXXyxYY  a=XXYXXyXXyXyxYxYY
+B-ONLY W=XyxYXYxyyxYXyXYxYXyxxyXY k=25 c=yx v=XYXyyxY  b=XXXyxYY  a=XXYXXyXXyXyxYxYY
+B-ONLY W=YXYxyyxYXyXYxYXyxxyXYXyx k=23 c=yx v=XYXyyxY  b=XXXyxYY  a=XXYXXyXXyXyxYxYY
+B-ONLY W=YxyyxYXyXYxYXyxxyXYXyxYX k=23 c=yX v=XYXyyxY  b=XXyxYxY  a=XXYXYxyyXyxxYXyXYxxyyXYxYxxY
+B-ONLY W=xYXYxyyxYXyXYxYXyxxyXYXy k=25 c=yX v=XYXyyxY  b=XXyxYxY  a=XXYXYxyyXyxxYXyXYxxyyXYxYxxY
+B-ONLY W=XYxyxYXXYxyXyxYxyXYYXyxy k=25 c=Yx v=XYXyyxY  b=XXXyxYY  a=XXYXXyXXyXyxYxYY
+B-ONLY W=yxYXXYxyXyxYxyXYYXyxyXYx k=23 c=Yx v=XYXyyxY  b=XXXyxYY  a=XXYXXyXXyXyxYxYY
+B-ONLY W=XyXYxYXyxxyXYXyxYXYxyyxY k=25 c=YX v=XYXyyxY  b=XXYxYXy  a=XXXYxYYXyxYxyyyXYxYYXyxYxyy
+B-ONLY W=YxyxYXXYxyXyxYxyXYYXyxyX k=23 c=YX v=XYXyyxY  b=XXyxYxY  a=XXYXYxyyXyxxYXyXYxxyyXYxYxxY
+B-ONLY W=xyXYxyxYXXYxyXyxYxyXYYXy k=25 c=YX v=XYXyyxY  b=XXyxYxY  a=XXYXYxyyXyxxYXyXYxxyyXYxYxxY
+B-ONLY W=yyxYXyXYxYXyxxyXYXyxYXYx k=23 c=YX v=XYXyyxY  b=XXYxYXy  a=XXXYxYYXyxYxyyyXYxYYXyxYxyy
+B-ONLY W=XXYxyXyxYxyXYYXyxyXYxyxY k=25 c=y v=XYYxYxy  b=XXYYYxyxy  a=XXyxYxYXYxyyXXyxyxYYXYxyy
+B-ONLY W=XyxxyXYXyxYXYxyyxYXyXYxY k=25 c=y v=XYYxYxy  b=XXyxYYYxxy  a=XXYxYYXyxYxxYXYxyy
+B-ONLY W=yxYXXYxyXyxYxyXYYXyxyXYx k=23 c=y v=XYYxYxy  b=XXYYYxyxy  a=XXyxYxYXYxyyXXyxyxYYXYxyy
+B-ONLY W=xyXYXyxYXYxyyxYXyXYxYXyx k=25 c=Y v=XYYxYxy  b=XXYYYxyxy  a=XXyxYxYXYxyyXXyxyxYYXYxyy
+B-ONLY W=xyXyxYxyXYYXyxyXYxyxYXXY k=25 c=Y v=XYYxYxy  b=XXyxYYYxxy  a=XXYxYYXyxYxxYXYxyy
+B-ONLY W=yxYXYxyyxYXyXYxYXyxxyXYX k=23 c=Y v=XYYxYxy  b=XXYYYxyxy  a=XXyxYxYXYxyyXXyxyxYYXYxyy
+B-ONLY W=XYxyXyxYxyXYYXyxyXYxyxYX k=36 c=xY v=XYYxYxy  b=XXyxYYYxxy  a=XXYxYYXyxYxxYXYxyy
+B-ONLY W=XyXYxYXyxxyXYXyxYXYxyyxY k=37 c=xY v=XYYxYxy  b=XXyxYYYxxy  a=XXYxYYXyxYxxYXYxyy
+B-ONLY W=XyxYxyXYYXyxyXYxyxYXXYxy k=25 c=xY v=XYYxYxy  b=XXyyXyxYxY  a=XXyxYxYXYxyyXXyxYxYXYxyyy
+B-ONLY W=yXyxYxyXYYXyxyXYxyxYXXYx k=23 c=xY v=XYYxYxy  b=XXyyXyxYxY  a=XXyxYxYXYxyyXXyxYxYXYxyyy
+B-ONLY W=YxyxYXXYxyXyxYxyXYYXyxyX k=23 c=Xy v=XYYxYxy  b=XXYxYYYxxy  a=XXyxYYYYXyyyXYxyxy
+B-ONLY W=xYXXYxyXyxYxyXYYXyxyXYxy k=37 c=Xy v=XYYxYxy  b=XXyxYYYxxy  a=XXYxYYXyxYxxYXYxyy
+B-ONLY W=xyxYXXYxyXyxYxyXYYXyxyXY k=25 c=Xy v=XYYxYxy  b=XXYxYYYxxy  a=XXyxYYYYXyyyXYxyxy
+B-ONLY W=xYXyxxyXYXyxYXYxyyxYXyXY k=25 c=yX v=XYYxYxy  b=XXyyXyxYxY  a=XXyxYxYXYxyyXXyxYxYXYxyyy
+B-ONLY W=yxYXXYxyXyxYxyXYYXyxyXYx k=37 c=yX v=XYYxYxy  b=XXyxYYYxxy  a=XXYxYYXyxYxxYXYxyy
+B-ONLY W=yxYXyXYxYXyxxyXYXyxYXYxy k=36 c=yX v=XYYxYxy  b=XXyxYYYxxy  a=XXYxYYXyxYxxYXYxyy
+B-ONLY W=yxxyXYXyxYXYxyyxYXyXYxYX k=23 c=yX v=XYYxYxy  b=XXyyXyxYxY  a=XXyxYxYXYxyyXXyxYxYXYxyyy
+B-ONLY W=XyxYXYxyyxYXyXYxYXyxxyXY k=25 c=Yx v=XYYxYxy  b=XXYxYYYxxy  a=XXyxYYYYXyyyXYxyxy
+B-ONLY W=YXYxyyxYXyXYxYXyxxyXYXyx k=23 c=Yx v=XYYxYxy  b=XXYxYYYxxy  a=XXyxYYYYXyyyXYxyxy
+B-ONLY W=YXyXYxYXyxxyXYXyxYXYxyyx k=37 c=Yx v=XYYxYxy  b=XXyxYYYxxy  a=XXYxYYXyxYxxYXYxyy
+B-ONLY W=XyxYXYxyyxYXyXYxYXyxxyXY k=36 c=Xy v=XYxyyXy  b=XXyyxYYxY  a=XYXyyyxY
+B-ONLY W=yxYXXYxyXyxYxyXYYXyxyXYx k=36 c=Xy v=XYxyyXy  b=XXyyxYYxY  a=XYXyyyxY
+B-ONLY W=xyXYYXyxyXYxyxYXXYxyXyxY k=36 c=Yx v=XYxyyXy  b=XXyyxYYxY  a=XYXyyyxY
+B-ONLY W=yXYxYXyxxyXYXyxYXYxyyxYX k=36 c=Yx v=XYxyyXy  b=XXyyxYYxY  a=XYXyyyxY
