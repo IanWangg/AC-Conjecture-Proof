@@ -1,0 +1,963 @@
+# Round 38, track uniform: python3 experiments/round38_uniform_cover.py
+#
+# shape 0: x+K y-1 x-1 y-1 x1 y1 x-K-1 y2; relator in the shape frame (tokens, z = x^K): TTxtZtXtz; 504 cases, 70 partner templates, 462 pair templates
+MODEL S0: q=2 d=0 O=[1] f=1, t: ('w', 0, 1)->('w', 1, 1), ('w', 1, 1)->('f', 0), ('f', 0)->('w', 0, 1); block length s = K + d; relator TTxtZtXtz killed for all s >= 4: True
+  TEMPLATE TZTxz                          cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTZTzTX                        cycles [(1, 0), (1, 1)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TXTxtZxTz                      cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TZtZTxTzTz                     cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTxtZtZXTzzx                   cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTTTXTXttZTxz                  cycles [(1, 0), (1, 1)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTTxtZtXtzzxTZ                 cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTXttZTxTzzxTZ                 cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTZXtztxtZtXtz                 cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTxtZtXTZTzxtz                 cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTxtZtXTzxTZtz                 cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTxtZtXtZTzxTz                 cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTxtZtXtztztXZ                 cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTxtZtZTxzTXtz                 cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTxtZtzxTZTXtz                 cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTxtzxTZTZtXtz                 cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTTTTXttZTxTXtz                cycles [(1, 0), (1, 1)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTTTXTTxtZtXttz                cycles [(1, 0), (1, 1)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTxtZtXTxtZtzTz                cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTTZTzzXtZtZxxtz               cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTXXztZttztxZZtz               cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTXXztZtxZZtzttz               cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTZTXTxTzTXttxTX               cycles [(1, 0), (1, 1)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTZTXtXtzTTxtxTX               cycles [(1, 0), (1, 1)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTZTxtXtzTTxtXTX               cycles [(1, 0), (1, 1)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTxtZtXXTzxTZxtz               cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTxtZtXtXZTxzTxz               cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTxtZtZxTzxTXXtz               cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTxtZxtZxTzTXXtz               cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTzTxzTxZZtZtXtz               cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTzztZXtZxtZtXtz               cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TXZtZTxTzTXtxTxz               cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TXtXTxzTxZtZTxTz               cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TXtXZTxzTxtZTxTz               cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TXtZTxTzTXtxZTxz               cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTTTXXTTxtZtXtxtz              cycles [(1, 0), (1, 1)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTTTXXTXttZTxTxtz              cycles [(1, 0), (1, 1)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTTTXZtXTxTzTXttx              cycles [(1, 0), (1, 1)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTTTXZtXtXtzTTxtx              cycles [(1, 0), (1, 1)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTTTXZtxTxTzTXttX              cycles [(1, 0), (1, 1)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTTTXZtxtXtzTTxtX              cycles [(1, 0), (1, 1)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTTTxTXttZTxTXXtz              cycles [(1, 0), (1, 1)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTTTxtxZTzTXttXTX              cycles [(1, 0), (1, 1)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTTxtXTTxtZtXtxtz              cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTTxtXTXttZTxTxtz              cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTTxtZtxtXtzTTxtX              cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTTxtxTXttZTxTXtz              cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTXttZTxTXtzTTxtx              cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTxTzTXttxtXTXttZ              cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTTTXTXttXZtzTTxtx             cycles [(1, 0), (1, 1)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTXXztZtxZZTxzTxtz             cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTxtZtXXXTzxTZxxtz             cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 6
+  TEMPLATE TTxtZtXtZxtZXtzzzX             cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTxtZtXtxZZTxzTXzz             cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTxtZtZxtZXtzzXXtz             cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 6
+  TEMPLATE TTxtZtxTXXzzTxZZtz             cycles [(1, -2), (1, 3)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTxtZtzzXXtZXtZxtz             cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TXXtZTxTzTXtxxZTxz             cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TXXzTZTxxxTxtZtXtz             cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 6
+  TEMPLATE TXtXXTxzTxxZtZTxTz             cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 6
+  TEMPLATE TXtXzTxzTxZZtZTxTz             cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TXtZxtZXtzzXtZTxTz             cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TXtxZZTxzTXztZTxTz             cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TXtzzXtZXtZxtZTxTz             cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTZxTxtXtxtXtzTTxtX            cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTxtZtXzTXttXTXtxtx            cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 6
+  TEMPLATE TTxtZtXtxTxtZxTzTzXX           cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TXXXtZTxTzTXtxxxZTxz           cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 6
+  TEMPLATE TTxtZtXTxtZtXtXTzxTzx          cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  TEMPLATE TTxtZtXTxtZtXtxTzxTzX          cycles [(0, 1), (2, 0)] (lengths c*s+delta) for all s >= 4
+  direct check 3 <= K <= 6 (Lemma L bound for the pairs this model covers): 0 exceptions
+COVER shape 0: 462 / 462 pair templates (504 / 504 cases) separated for every K >= K1 (per pair below):
+  PAIR TTTTTXttZTxTXtz              TTTxtXTTxtZtXtxtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTTXttZTxTXtz              TTTxtXTXttZTxTxtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTTXttZTxTXtz              TTTxtZtxtXtzTTxtX            cases=1   by S0 for every K >= 4
+  PAIR TTTTTXttZTxTXtz              TTTxtxTXttZTxTXtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTTXttZTxTXtz              TTXttZTxTXtzTTxtx            cases=1   by S0 for every K >= 4
+  PAIR TTTTTXttZTxTXtz              TTZxTxtXtxtXtzTTxtX          cases=1   by S0 for every K >= 4
+  PAIR TTTTTXttZTxTXtz              TTxTzTXttxtXTXttZ            cases=1   by S0 for every K >= 4
+  PAIR TTTTTXttZTxTXtz              TTxtZtXTxtZtXtXTzxTzx        cases=1   by S0 for every K >= 4
+  PAIR TTTTTXttZTxTXtz              TTxtZtXTxtZtXtxTzxTzX        cases=1   by S0 for every K >= 4
+  PAIR TTTTTXttZTxTXtz              TTxtZtXTxtZtzTz              cases=1   by S0 for every K >= 4
+  PAIR TTTTTXttZTxTXtz              TTxtZtXTzxTZtz               cases=1   by S0 for every K >= 4
+  PAIR TTTTTXttZTxTXtz              TTxtZtXXTzxTZxtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTTXttZTxTXtz              TTxtZtXXXTzxTZxxtz           cases=1   by S0 for every K >= 6
+  PAIR TTTTTXttZTxTXtz              TTxtZtXtXZTxzTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTTXttZTxTXtz              TTxtZtXtZTzxTz               cases=1   by S0 for every K >= 4
+  PAIR TTTTTXttZTxTXtz              TTxtZtXtxTxtZxTzTzXX         cases=1   by S0 for every K >= 4
+  PAIR TTTTTXttZTxTXtz              TTxtZtXzTXttXTXtxtx          cases=1   by S0 for every K >= 6
+  PAIR TTTTTXttZTxTXtz              TTxtZtZTxzTXtz               cases=1   by S0 for every K >= 4
+  PAIR TTTTTXttZTxTXtz              TTxtZtZXTzzx                 cases=2   by S0 for every K >= 4
+  PAIR TTTTTXttZTxTXtz              TTxtZtZxTzxTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTTXttZTxTXtz              TTxtZxtZxTzTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTTXttZTxTXtz              TXTxtZxTz                    cases=2   by S0 for every K >= 4
+  PAIR TTTTTXttZTxTXtz              TXXXtZTxTzTXtxxxZTxz         cases=1   by S0 for every K >= 6
+  PAIR TTTTTXttZTxTXtz              TXXtZTxTzTXtxxZTxz           cases=2   by S0 for every K >= 4
+  PAIR TTTTTXttZTxTXtz              TXXzTZTxxxTxtZtXtz           cases=1   by S0 for every K >= 6
+  PAIR TTTTTXttZTxTXtz              TXZtZTxTzTXtxTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTTXttZTxTXtz              TXtXTxzTxZtZTxTz             cases=2   by S0 for every K >= 4
+  PAIR TTTTTXttZTxTXtz              TXtXXTxzTxxZtZTxTz           cases=2   by S0 for every K >= 6
+  PAIR TTTTTXttZTxTXtz              TXtXZTxzTxtZTxTz             cases=1   by S0 for every K >= 4
+  PAIR TTTTTXttZTxTXtz              TXtZTxTzTXtxZTxz             cases=2   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TTTxtXTTxtZtXtxtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TTTxtXTXttZTxTxtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TTTxtZtxtXtzTTxtX            cases=1   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TTTxtxTXttZTxTXtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TTXttZTxTXtzTTxtx            cases=1   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TTZxTxtXtxtXtzTTxtX          cases=1   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TTxTzTXttxtXTXttZ            cases=1   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TTxtZtXTxtZtXtXTzxTzx        cases=1   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TTxtZtXTxtZtXtxTzxTzX        cases=1   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TTxtZtXTxtZtzTz              cases=1   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TTxtZtXTzxTZtz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TTxtZtXXTzxTZxtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TTxtZtXXXTzxTZxxtz           cases=1   by S0 for every K >= 6
+  PAIR TTTTXTTxtZtXttz              TTxtZtXtXZTxzTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TTxtZtXtZTzxTz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TTxtZtXtxTxtZxTzTzXX         cases=1   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TTxtZtXzTXttXTXtxtx          cases=1   by S0 for every K >= 6
+  PAIR TTTTXTTxtZtXttz              TTxtZtZTxzTXtz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TTxtZtZXTzzx                 cases=2   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TTxtZtZxTzxTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TTxtZxtZxTzTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TXTxtZxTz                    cases=2   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TXXXtZTxTzTXtxxxZTxz         cases=1   by S0 for every K >= 6
+  PAIR TTTTXTTxtZtXttz              TXXtZTxTzTXtxxZTxz           cases=2   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TXXzTZTxxxTxtZtXtz           cases=1   by S0 for every K >= 6
+  PAIR TTTTXTTxtZtXttz              TXZtZTxTzTXtxTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TXtXTxzTxZtZTxTz             cases=2   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TXtXXTxzTxxZtZTxTz           cases=2   by S0 for every K >= 6
+  PAIR TTTTXTTxtZtXttz              TXtXZTxzTxtZTxTz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXTTxtZtXttz              TXtZTxTzTXtxZTxz             cases=2   by S0 for every K >= 4
+  PAIR TTTTXTXttXZtzTTxtx           TTTZTzzXtZtZxxtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXTXttXZtzTTxtx           TTTxtZtXtzzxTZ               cases=1   by S0 for every K >= 4
+  PAIR TTTTXTXttXZtzTTxtx           TTXXztZttztxZZtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXTXttXZtzTTxtx           TTXXztZtxZZTxzTxtz           cases=1   by S0 for every K >= 4
+  PAIR TTTTXTXttXZtzTTxtx           TTXXztZtxZZtzttz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXTXttXZtzTTxtx           TTXttZTxTzzxTZ               cases=1   by S0 for every K >= 4
+  PAIR TTTTXTXttXZtzTTxtx           TTZXtztxtZtXtz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXTXttXZtzTTxtx           TTxtZtXTZTzxtz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXTXttXZtzTTxtx           TTxtZtXtZxtZXtzzzX           cases=1   by S0 for every K >= 4
+  PAIR TTTTXTXttXZtzTTxtx           TTxtZtXtxZZTxzTXzz           cases=1   by S0 for every K >= 4
+  PAIR TTTTXTXttXZtzTTxtx           TTxtZtXtztztXZ               cases=1   by S0 for every K >= 4
+  PAIR TTTTXTXttXZtzTTxtx           TTxtZtZxtZXtzzXXtz           cases=1   by S0 for every K >= 6
+  PAIR TTTTXTXttXZtzTTxtx           TTxtZtxTXXzzTxZZtz           cases=1   by S0 for every K >= 4
+  PAIR TTTTXTXttXZtzTTxtx           TTxtZtzxTZTXtz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXTXttXZtzTTxtx           TTxtZtzzXXtZXtZxtz           cases=1   by S0 for every K >= 4
+  PAIR TTTTXTXttXZtzTTxtx           TTxtzxTZTZtXtz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXTXttXZtzTTxtx           TTzTxzTxZZtZtXtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXTXttXZtzTTxtx           TTzztZXtZxtZtXtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXTXttXZtzTTxtx           TXtXzTxzTxZZtZTxTz           cases=1   by S0 for every K >= 4
+  PAIR TTTTXTXttXZtzTTxtx           TXtZxtZXtzzXtZTxTz           cases=1   by S0 for every K >= 4
+  PAIR TTTTXTXttXZtzTTxtx           TXtxZZTxzTXztZTxTz           cases=1   by S0 for every K >= 4
+  PAIR TTTTXTXttXZtzTTxtx           TXtzzXtZXtZxtZTxTz           cases=1   by S0 for every K >= 4
+  PAIR TTTTXTXttXZtzTTxtx           TZTxz                        cases=1   by S0 for every K >= 4
+  PAIR TTTTXTXttZTxz                TXTxtZxTz                    cases=1   by S0 for every K >= 4
+  PAIR TTTTXTXttZTxz                TZtZTxTzTz                   cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TTTxtXTTxtZtXtxtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TTTxtXTXttZTxTxtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TTTxtZtxtXtzTTxtX            cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TTTxtxTXttZTxTXtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TTXttZTxTXtzTTxtx            cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TTZxTxtXtxtXtzTTxtX          cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TTxTzTXttxtXTXttZ            cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TTxtZtXTxtZtXtXTzxTzx        cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TTxtZtXTxtZtXtxTzxTzX        cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TTxtZtXTxtZtzTz              cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TTxtZtXTzxTZtz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TTxtZtXXTzxTZxtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TTxtZtXXXTzxTZxxtz           cases=1   by S0 for every K >= 6
+  PAIR TTTTXXTTxtZtXtxtz            TTxtZtXtXZTxzTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TTxtZtXtZTzxTz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TTxtZtXtxTxtZxTzTzXX         cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TTxtZtXzTXttXTXtxtx          cases=1   by S0 for every K >= 6
+  PAIR TTTTXXTTxtZtXtxtz            TTxtZtZTxzTXtz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TTxtZtZXTzzx                 cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TTxtZtZxTzxTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TTxtZxtZxTzTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TXTxtZxTz                    cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TXXtZTxTzTXtxxZTxz           cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TXXzTZTxxxTxtZtXtz           cases=1   by S0 for every K >= 6
+  PAIR TTTTXXTTxtZtXtxtz            TXZtZTxTzTXtxTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TXtXTxzTxZtZTxTz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TXtXXTxzTxxZtZTxTz           cases=1   by S0 for every K >= 6
+  PAIR TTTTXXTTxtZtXtxtz            TXtXZTxzTxtZTxTz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTTxtZtXtxtz            TXtZTxTzTXtxZTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TTTxtXTTxtZtXtxtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TTTxtXTXttZTxTxtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TTTxtZtxtXtzTTxtX            cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TTTxtxTXttZTxTXtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TTXttZTxTXtzTTxtx            cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TTZxTxtXtxtXtzTTxtX          cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TTxTzTXttxtXTXttZ            cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TTxtZtXTxtZtXtXTzxTzx        cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TTxtZtXTxtZtXtxTzxTzX        cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TTxtZtXTxtZtzTz              cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TTxtZtXTzxTZtz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TTxtZtXXTzxTZxtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TTxtZtXXXTzxTZxxtz           cases=1   by S0 for every K >= 6
+  PAIR TTTTXXTXttZTxTxtz            TTxtZtXtXZTxzTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TTxtZtXtZTzxTz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TTxtZtXtxTxtZxTzTzXX         cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TTxtZtXzTXttXTXtxtx          cases=1   by S0 for every K >= 6
+  PAIR TTTTXXTXttZTxTxtz            TTxtZtZTxzTXtz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TTxtZtZXTzzx                 cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TTxtZtZxTzxTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TTxtZxtZxTzTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TXTxtZxTz                    cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TXXtZTxTzTXtxxZTxz           cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TXXzTZTxxxTxtZtXtz           cases=1   by S0 for every K >= 6
+  PAIR TTTTXXTXttZTxTxtz            TXZtZTxTzTXtxTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TXtXTxzTxZtZTxTz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TXtXXTxzTxxZtZTxTz           cases=1   by S0 for every K >= 6
+  PAIR TTTTXXTXttZTxTxtz            TXtXZTxzTxtZTxTz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXXTXttZTxTxtz            TXtZTxTzTXtxZTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TTTxtXTTxtZtXtxtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TTTxtXTXttZTxTxtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TTTxtZtxtXtzTTxtX            cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TTTxtxTXttZTxTXtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TTXttZTxTXtzTTxtx            cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TTZxTxtXtxtXtzTTxtX          cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TTxTzTXttxtXTXttZ            cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TTxtZtXTxtZtXtXTzxTzx        cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TTxtZtXTxtZtXtxTzxTzX        cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TTxtZtXTxtZtzTz              cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TTxtZtXTzxTZtz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TTxtZtXXTzxTZxtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TTxtZtXXXTzxTZxxtz           cases=1   by S0 for every K >= 6
+  PAIR TTTTXZtXTxTzTXttx            TTxtZtXtXZTxzTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TTxtZtXtZTzxTz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TTxtZtXtxTxtZxTzTzXX         cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TTxtZtXzTXttXTXtxtx          cases=1   by S0 for every K >= 6
+  PAIR TTTTXZtXTxTzTXttx            TTxtZtZTxzTXtz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TTxtZtZXTzzx                 cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TTxtZtZxTzxTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TTxtZxtZxTzTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TXTxtZxTz                    cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TXXtZTxTzTXtxxZTxz           cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TXXzTZTxxxTxtZtXtz           cases=1   by S0 for every K >= 6
+  PAIR TTTTXZtXTxTzTXttx            TXZtZTxTzTXtxTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TXtXTxzTxZtZTxTz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TXtXXTxzTxxZtZTxTz           cases=1   by S0 for every K >= 6
+  PAIR TTTTXZtXTxTzTXttx            TXtXZTxzTxtZTxTz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXTxTzTXttx            TXtZTxTzTXtxZTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TTTxtXTTxtZtXtxtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TTTxtXTXttZTxTxtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TTTxtZtxtXtzTTxtX            cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TTTxtxTXttZTxTXtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TTXttZTxTXtzTTxtx            cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TTZxTxtXtxtXtzTTxtX          cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TTxTzTXttxtXTXttZ            cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TTxtZtXTxtZtXtXTzxTzx        cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TTxtZtXTxtZtXtxTzxTzX        cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TTxtZtXTxtZtzTz              cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TTxtZtXTzxTZtz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TTxtZtXXTzxTZxtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TTxtZtXXXTzxTZxxtz           cases=1   by S0 for every K >= 6
+  PAIR TTTTXZtXtXtzTTxtx            TTxtZtXtXZTxzTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TTxtZtXtZTzxTz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TTxtZtXtxTxtZxTzTzXX         cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TTxtZtXzTXttXTXtxtx          cases=1   by S0 for every K >= 6
+  PAIR TTTTXZtXtXtzTTxtx            TTxtZtZTxzTXtz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TTxtZtZXTzzx                 cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TTxtZtZxTzxTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TTxtZxtZxTzTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TXTxtZxTz                    cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TXXtZTxTzTXtxxZTxz           cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TXXzTZTxxxTxtZtXtz           cases=1   by S0 for every K >= 6
+  PAIR TTTTXZtXtXtzTTxtx            TXZtZTxTzTXtxTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TXtXTxzTxZtZTxTz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TXtXXTxzTxxZtZTxTz           cases=1   by S0 for every K >= 6
+  PAIR TTTTXZtXtXtzTTxtx            TXtXZTxzTxtZTxTz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtXtXtzTTxtx            TXtZTxTzTXtxZTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TTTxtXTTxtZtXtxtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TTTxtXTXttZTxTxtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TTTxtZtxtXtzTTxtX            cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TTTxtxTXttZTxTXtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TTXttZTxTXtzTTxtx            cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TTZxTxtXtxtXtzTTxtX          cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TTxTzTXttxtXTXttZ            cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TTxtZtXTxtZtXtXTzxTzx        cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TTxtZtXTxtZtXtxTzxTzX        cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TTxtZtXTxtZtzTz              cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TTxtZtXTzxTZtz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TTxtZtXXTzxTZxtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TTxtZtXXXTzxTZxxtz           cases=1   by S0 for every K >= 6
+  PAIR TTTTXZtxTxTzTXttX            TTxtZtXtXZTxzTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TTxtZtXtZTzxTz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TTxtZtXtxTxtZxTzTzXX         cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TTxtZtXzTXttXTXtxtx          cases=1   by S0 for every K >= 6
+  PAIR TTTTXZtxTxTzTXttX            TTxtZtZTxzTXtz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TTxtZtZXTzzx                 cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TTxtZtZxTzxTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TTxtZxtZxTzTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TXTxtZxTz                    cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TXXtZTxTzTXtxxZTxz           cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TXXzTZTxxxTxtZtXtz           cases=1   by S0 for every K >= 6
+  PAIR TTTTXZtxTxTzTXttX            TXZtZTxTzTXtxTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TXtXTxzTxZtZTxTz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TXtXXTxzTxxZtZTxTz           cases=1   by S0 for every K >= 6
+  PAIR TTTTXZtxTxTzTXttX            TXtXZTxzTxtZTxTz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxTxTzTXttX            TXtZTxTzTXtxZTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TTTxtXTTxtZtXtxtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TTTxtXTXttZTxTxtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TTTxtZtxtXtzTTxtX            cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TTTxtxTXttZTxTXtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TTXttZTxTXtzTTxtx            cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TTZxTxtXtxtXtzTTxtX          cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TTxTzTXttxtXTXttZ            cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TTxtZtXTxtZtXtXTzxTzx        cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TTxtZtXTxtZtXtxTzxTzX        cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TTxtZtXTxtZtzTz              cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TTxtZtXTzxTZtz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TTxtZtXXTzxTZxtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TTxtZtXXXTzxTZxxtz           cases=1   by S0 for every K >= 6
+  PAIR TTTTXZtxtXtzTTxtX            TTxtZtXtXZTxzTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TTxtZtXtZTzxTz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TTxtZtXtxTxtZxTzTzXX         cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TTxtZtXzTXttXTXtxtx          cases=1   by S0 for every K >= 6
+  PAIR TTTTXZtxtXtzTTxtX            TTxtZtZTxzTXtz               cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TTxtZtZXTzzx                 cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TTxtZtZxTzxTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TTxtZxtZxTzTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TXTxtZxTz                    cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TXXtZTxTzTXtxxZTxz           cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TXXzTZTxxxTxtZtXtz           cases=1   by S0 for every K >= 6
+  PAIR TTTTXZtxtXtzTTxtX            TXZtZTxTzTXtxTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TXtXTxzTxZtZTxTz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TXtXXTxzTxxZtZTxTz           cases=1   by S0 for every K >= 6
+  PAIR TTTTXZtxtXtzTTxtX            TXtXZTxzTxtZTxTz             cases=1   by S0 for every K >= 4
+  PAIR TTTTXZtxtXtzTTxtX            TXtZTxTzTXtxZTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TTTxtXTTxtZtXtxtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TTTxtXTXttZTxTxtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TTTxtZtxtXtzTTxtX            cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TTTxtxTXttZTxTXtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TTXttZTxTXtzTTxtx            cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TTZxTxtXtxtXtzTTxtX          cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TTxTzTXttxtXTXttZ            cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TTxtZtXTxtZtXtXTzxTzx        cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TTxtZtXTxtZtXtxTzxTzX        cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TTxtZtXTxtZtzTz              cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TTxtZtXTzxTZtz               cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TTxtZtXXTzxTZxtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TTxtZtXXXTzxTZxxtz           cases=1   by S0 for every K >= 6
+  PAIR TTTTxTXttZTxTXXtz            TTxtZtXtXZTxzTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TTxtZtXtZTzxTz               cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TTxtZtXtxTxtZxTzTzXX         cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TTxtZtXzTXttXTXtxtx          cases=1   by S0 for every K >= 6
+  PAIR TTTTxTXttZTxTXXtz            TTxtZtZTxzTXtz               cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TTxtZtZXTzzx                 cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TTxtZtZxTzxTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TTxtZxtZxTzTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TXTxtZxTz                    cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TXXtZTxTzTXtxxZTxz           cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TXXzTZTxxxTxtZtXtz           cases=1   by S0 for every K >= 6
+  PAIR TTTTxTXttZTxTXXtz            TXZtZTxTzTXtxTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TXtXTxzTxZtZTxTz             cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TXtXXTxzTxxZtZTxTz           cases=1   by S0 for every K >= 6
+  PAIR TTTTxTXttZTxTXXtz            TXtXZTxzTxtZTxTz             cases=1   by S0 for every K >= 4
+  PAIR TTTTxTXttZTxTXXtz            TXtZTxTzTXtxZTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TTTxtXTTxtZtXtxtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TTTxtXTXttZTxTxtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TTTxtZtxtXtzTTxtX            cases=1   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TTTxtxTXttZTxTXtz            cases=1   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TTXttZTxTXtzTTxtx            cases=1   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TTZxTxtXtxtXtzTTxtX          cases=1   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TTxTzTXttxtXTXttZ            cases=1   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TTxtZtXTxtZtXtXTzxTzx        cases=1   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TTxtZtXTxtZtXtxTzxTzX        cases=1   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TTxtZtXTxtZtzTz              cases=1   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TTxtZtXTzxTZtz               cases=1   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TTxtZtXXTzxTZxtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TTxtZtXXXTzxTZxxtz           cases=1   by S0 for every K >= 6
+  PAIR TTTTxtxZTzTXttXTX            TTxtZtXtXZTxzTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TTxtZtXtZTzxTz               cases=1   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TTxtZtXtxTxtZxTzTzXX         cases=1   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TTxtZtXzTXttXTXtxtx          cases=1   by S0 for every K >= 6
+  PAIR TTTTxtxZTzTXttXTX            TTxtZtZTxzTXtz               cases=1   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TTxtZtZXTzzx                 cases=2   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TTxtZtZxTzxTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TTxtZxtZxTzTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TXTxtZxTz                    cases=2   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TXXXtZTxTzTXtxxxZTxz         cases=1   by S0 for every K >= 6
+  PAIR TTTTxtxZTzTXttXTX            TXXtZTxTzTXtxxZTxz           cases=2   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TXXzTZTxxxTxtZtXtz           cases=1   by S0 for every K >= 6
+  PAIR TTTTxtxZTzTXttXTX            TXZtZTxTzTXtxTxz             cases=1   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TXtXTxzTxZtZTxTz             cases=2   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TXtXXTxzTxxZtZTxTz           cases=2   by S0 for every K >= 6
+  PAIR TTTTxtxZTzTXttXTX            TXtXZTxzTxtZTxTz             cases=1   by S0 for every K >= 4
+  PAIR TTTTxtxZTzTXttXTX            TXtZTxTzTXtxZTxz             cases=2   by S0 for every K >= 4
+  PAIR TTTZTzzXtZtZxxtz             TTZTzTX                      cases=1   by S0 for every K >= 4
+  PAIR TTTxtXTTxtZtXtxtz            TTZTXTxTzTXttxTX             cases=1   by S0 for every K >= 4
+  PAIR TTTxtXTTxtZtXtxtz            TTZTXtXtzTTxtxTX             cases=1   by S0 for every K >= 4
+  PAIR TTTxtXTTxtZtXtxtz            TTZTxtXtzTTxtXTX             cases=1   by S0 for every K >= 4
+  PAIR TTTxtXTTxtZtXtxtz            TTZTzTX                      cases=1   by S0 for every K >= 4
+  PAIR TTTxtXTXttZTxTxtz            TTZTXTxTzTXttxTX             cases=1   by S0 for every K >= 4
+  PAIR TTTxtXTXttZTxTxtz            TTZTXtXtzTTxtxTX             cases=1   by S0 for every K >= 4
+  PAIR TTTxtXTXttZTxTxtz            TTZTxtXtzTTxtXTX             cases=1   by S0 for every K >= 4
+  PAIR TTTxtXTXttZTxTxtz            TTZTzTX                      cases=1   by S0 for every K >= 4
+  PAIR TTTxtZtXtzzxTZ               TTZTzTX                      cases=1   by S0 for every K >= 4
+  PAIR TTTxtZtxtXtzTTxtX            TTZTXTxTzTXttxTX             cases=1   by S0 for every K >= 4
+  PAIR TTTxtZtxtXtzTTxtX            TTZTXtXtzTTxtxTX             cases=1   by S0 for every K >= 4
+  PAIR TTTxtZtxtXtzTTxtX            TTZTxtXtzTTxtXTX             cases=1   by S0 for every K >= 4
+  PAIR TTTxtZtxtXtzTTxtX            TTZTzTX                      cases=1   by S0 for every K >= 4
+  PAIR TTTxtxTXttZTxTXtz            TTZTXTxTzTXttxTX             cases=1   by S0 for every K >= 4
+  PAIR TTTxtxTXttZTxTXtz            TTZTXtXtzTTxtxTX             cases=1   by S0 for every K >= 4
+  PAIR TTTxtxTXttZTxTXtz            TTZTxtXtzTTxtXTX             cases=1   by S0 for every K >= 4
+  PAIR TTTxtxTXttZTxTXtz            TTZTzTX                      cases=1   by S0 for every K >= 4
+  PAIR TTXXztZttztxZZtz             TTZTzTX                      cases=1   by S0 for every K >= 4
+  PAIR TTXXztZtxZZTxzTxtz           TTZTzTX                      cases=1   by S0 for every K >= 4
+  PAIR TTXXztZtxZZtzttz             TTZTzTX                      cases=1   by S0 for every K >= 4
+  PAIR TTXttZTxTXtzTTxtx            TTZTXTxTzTXttxTX             cases=1   by S0 for every K >= 4
+  PAIR TTXttZTxTXtzTTxtx            TTZTXtXtzTTxtxTX             cases=1   by S0 for every K >= 4
+  PAIR TTXttZTxTXtzTTxtx            TTZTxtXtzTTxtXTX             cases=1   by S0 for every K >= 4
+  PAIR TTXttZTxTXtzTTxtx            TTZTzTX                      cases=1   by S0 for every K >= 4
+  PAIR TTXttZTxTzzxTZ               TTZTzTX                      cases=1   by S0 for every K >= 4
+  PAIR TTZTXTxTzTXttxTX             TTZxTxtXtxtXtzTTxtX          cases=1   by S0 for every K >= 4
+  PAIR TTZTXTxTzTXttxTX             TTxTzTXttxtXTXttZ            cases=1   by S0 for every K >= 4
+  PAIR TTZTXTxTzTXttxTX             TTxtZtXTxtZtXtXTzxTzx        cases=1   by S0 for every K >= 4
+  PAIR TTZTXTxTzTXttxTX             TTxtZtXTxtZtXtxTzxTzX        cases=1   by S0 for every K >= 4
+  PAIR TTZTXTxTzTXttxTX             TTxtZtXTxtZtzTz              cases=1   by S0 for every K >= 4
+  PAIR TTZTXTxTzTXttxTX             TTxtZtXTzxTZtz               cases=1   by S0 for every K >= 4
+  PAIR TTZTXTxTzTXttxTX             TTxtZtXXTzxTZxtz             cases=1   by S0 for every K >= 4
+  PAIR TTZTXTxTzTXttxTX             TTxtZtXXXTzxTZxxtz           cases=1   by S0 for every K >= 6
+  PAIR TTZTXTxTzTXttxTX             TTxtZtXtXZTxzTxz             cases=1   by S0 for every K >= 4
+  PAIR TTZTXTxTzTXttxTX             TTxtZtXtZTzxTz               cases=1   by S0 for every K >= 4
+  PAIR TTZTXTxTzTXttxTX             TTxtZtXtxTxtZxTzTzXX         cases=1   by S0 for every K >= 4
+  PAIR TTZTXTxTzTXttxTX             TTxtZtXzTXttXTXtxtx          cases=1   by S0 for every K >= 6
+  PAIR TTZTXTxTzTXttxTX             TTxtZtZTxzTXtz               cases=1   by S0 for every K >= 4
+  PAIR TTZTXTxTzTXttxTX             TTxtZtZXTzzx                 cases=2   by S0 for every K >= 4
+  PAIR TTZTXTxTzTXttxTX             TTxtZtZxTzxTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTZTXTxTzTXttxTX             TTxtZxtZxTzTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTZTXTxTzTXttxTX             TXTxtZxTz                    cases=2   by S0 for every K >= 4
+  PAIR TTZTXTxTzTXttxTX             TXXXtZTxTzTXtxxxZTxz         cases=1   by S0 for every K >= 6
+  PAIR TTZTXTxTzTXttxTX             TXXtZTxTzTXtxxZTxz           cases=2   by S0 for every K >= 4
+  PAIR TTZTXTxTzTXttxTX             TXXzTZTxxxTxtZtXtz           cases=1   by S0 for every K >= 6
+  PAIR TTZTXTxTzTXttxTX             TXZtZTxTzTXtxTxz             cases=1   by S0 for every K >= 4
+  PAIR TTZTXTxTzTXttxTX             TXtXTxzTxZtZTxTz             cases=2   by S0 for every K >= 4
+  PAIR TTZTXTxTzTXttxTX             TXtXXTxzTxxZtZTxTz           cases=2   by S0 for every K >= 6
+  PAIR TTZTXTxTzTXttxTX             TXtXZTxzTxtZTxTz             cases=1   by S0 for every K >= 4
+  PAIR TTZTXTxTzTXttxTX             TXtZTxTzTXtxZTxz             cases=2   by S0 for every K >= 4
+  PAIR TTZTXtXtzTTxtxTX             TTZxTxtXtxtXtzTTxtX          cases=1   by S0 for every K >= 4
+  PAIR TTZTXtXtzTTxtxTX             TTxTzTXttxtXTXttZ            cases=1   by S0 for every K >= 4
+  PAIR TTZTXtXtzTTxtxTX             TTxtZtXTxtZtXtXTzxTzx        cases=1   by S0 for every K >= 4
+  PAIR TTZTXtXtzTTxtxTX             TTxtZtXTxtZtXtxTzxTzX        cases=1   by S0 for every K >= 4
+  PAIR TTZTXtXtzTTxtxTX             TTxtZtXTxtZtzTz              cases=1   by S0 for every K >= 4
+  PAIR TTZTXtXtzTTxtxTX             TTxtZtXTzxTZtz               cases=1   by S0 for every K >= 4
+  PAIR TTZTXtXtzTTxtxTX             TTxtZtXXTzxTZxtz             cases=1   by S0 for every K >= 4
+  PAIR TTZTXtXtzTTxtxTX             TTxtZtXXXTzxTZxxtz           cases=1   by S0 for every K >= 6
+  PAIR TTZTXtXtzTTxtxTX             TTxtZtXtXZTxzTxz             cases=1   by S0 for every K >= 4
+  PAIR TTZTXtXtzTTxtxTX             TTxtZtXtZTzxTz               cases=1   by S0 for every K >= 4
+  PAIR TTZTXtXtzTTxtxTX             TTxtZtXtxTxtZxTzTzXX         cases=1   by S0 for every K >= 4
+  PAIR TTZTXtXtzTTxtxTX             TTxtZtXzTXttXTXtxtx          cases=1   by S0 for every K >= 6
+  PAIR TTZTXtXtzTTxtxTX             TTxtZtZTxzTXtz               cases=1   by S0 for every K >= 4
+  PAIR TTZTXtXtzTTxtxTX             TTxtZtZXTzzx                 cases=2   by S0 for every K >= 4
+  PAIR TTZTXtXtzTTxtxTX             TTxtZtZxTzxTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTZTXtXtzTTxtxTX             TTxtZxtZxTzTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTZTXtXtzTTxtxTX             TXTxtZxTz                    cases=2   by S0 for every K >= 4
+  PAIR TTZTXtXtzTTxtxTX             TXXXtZTxTzTXtxxxZTxz         cases=1   by S0 for every K >= 6
+  PAIR TTZTXtXtzTTxtxTX             TXXtZTxTzTXtxxZTxz           cases=2   by S0 for every K >= 4
+  PAIR TTZTXtXtzTTxtxTX             TXXzTZTxxxTxtZtXtz           cases=1   by S0 for every K >= 6
+  PAIR TTZTXtXtzTTxtxTX             TXZtZTxTzTXtxTxz             cases=1   by S0 for every K >= 4
+  PAIR TTZTXtXtzTTxtxTX             TXtXTxzTxZtZTxTz             cases=2   by S0 for every K >= 4
+  PAIR TTZTXtXtzTTxtxTX             TXtXXTxzTxxZtZTxTz           cases=2   by S0 for every K >= 6
+  PAIR TTZTXtXtzTTxtxTX             TXtXZTxzTxtZTxTz             cases=1   by S0 for every K >= 4
+  PAIR TTZTXtXtzTTxtxTX             TXtZTxTzTXtxZTxz             cases=2   by S0 for every K >= 4
+  PAIR TTZTxtXtzTTxtXTX             TTZxTxtXtxtXtzTTxtX          cases=1   by S0 for every K >= 4
+  PAIR TTZTxtXtzTTxtXTX             TTxTzTXttxtXTXttZ            cases=1   by S0 for every K >= 4
+  PAIR TTZTxtXtzTTxtXTX             TTxtZtXTxtZtXtXTzxTzx        cases=1   by S0 for every K >= 4
+  PAIR TTZTxtXtzTTxtXTX             TTxtZtXTxtZtXtxTzxTzX        cases=1   by S0 for every K >= 4
+  PAIR TTZTxtXtzTTxtXTX             TTxtZtXTxtZtzTz              cases=1   by S0 for every K >= 4
+  PAIR TTZTxtXtzTTxtXTX             TTxtZtXTzxTZtz               cases=1   by S0 for every K >= 4
+  PAIR TTZTxtXtzTTxtXTX             TTxtZtXXTzxTZxtz             cases=1   by S0 for every K >= 4
+  PAIR TTZTxtXtzTTxtXTX             TTxtZtXXXTzxTZxxtz           cases=1   by S0 for every K >= 6
+  PAIR TTZTxtXtzTTxtXTX             TTxtZtXtXZTxzTxz             cases=1   by S0 for every K >= 4
+  PAIR TTZTxtXtzTTxtXTX             TTxtZtXtZTzxTz               cases=1   by S0 for every K >= 4
+  PAIR TTZTxtXtzTTxtXTX             TTxtZtXtxTxtZxTzTzXX         cases=1   by S0 for every K >= 4
+  PAIR TTZTxtXtzTTxtXTX             TTxtZtXzTXttXTXtxtx          cases=1   by S0 for every K >= 6
+  PAIR TTZTxtXtzTTxtXTX             TTxtZtZTxzTXtz               cases=1   by S0 for every K >= 4
+  PAIR TTZTxtXtzTTxtXTX             TTxtZtZXTzzx                 cases=2   by S0 for every K >= 4
+  PAIR TTZTxtXtzTTxtXTX             TTxtZtZxTzxTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTZTxtXtzTTxtXTX             TTxtZxtZxTzTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTZTxtXtzTTxtXTX             TXTxtZxTz                    cases=2   by S0 for every K >= 4
+  PAIR TTZTxtXtzTTxtXTX             TXXXtZTxTzTXtxxxZTxz         cases=1   by S0 for every K >= 6
+  PAIR TTZTxtXtzTTxtXTX             TXXtZTxTzTXtxxZTxz           cases=2   by S0 for every K >= 4
+  PAIR TTZTxtXtzTTxtXTX             TXXzTZTxxxTxtZtXtz           cases=1   by S0 for every K >= 6
+  PAIR TTZTxtXtzTTxtXTX             TXZtZTxTzTXtxTxz             cases=1   by S0 for every K >= 4
+  PAIR TTZTxtXtzTTxtXTX             TXtXTxzTxZtZTxTz             cases=2   by S0 for every K >= 4
+  PAIR TTZTxtXtzTTxtXTX             TXtXXTxzTxxZtZTxTz           cases=2   by S0 for every K >= 6
+  PAIR TTZTxtXtzTTxtXTX             TXtXZTxzTxtZTxTz             cases=1   by S0 for every K >= 4
+  PAIR TTZTxtXtzTTxtXTX             TXtZTxTzTXtxZTxz             cases=2   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTZXtztxtZtXtz               cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTZxTxtXtxtXtzTTxtX          cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTxTzTXttxtXTXttZ            cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTxtZtXTZTzxtz               cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTxtZtXTxtZtXtXTzxTzx        cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTxtZtXTxtZtXtxTzxTzX        cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTxtZtXTxtZtzTz              cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTxtZtXTzxTZtz               cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTxtZtXXTzxTZxtz             cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTxtZtXXXTzxTZxxtz           cases=1   by S0 for every K >= 6
+  PAIR TTZTzTX                      TTxtZtXtXZTxzTxz             cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTxtZtXtZTzxTz               cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTxtZtXtZxtZXtzzzX           cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTxtZtXtxTxtZxTzTzXX         cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTxtZtXtxZZTxzTXzz           cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTxtZtXtztztXZ               cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTxtZtXzTXttXTXtxtx          cases=1   by S0 for every K >= 6
+  PAIR TTZTzTX                      TTxtZtZTxzTXtz               cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTxtZtZXTzzx                 cases=2   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTxtZtZxTzxTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTxtZtZxtZXtzzXXtz           cases=1   by S0 for every K >= 6
+  PAIR TTZTzTX                      TTxtZtxTXXzzTxZZtz           cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTxtZtzxTZTXtz               cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTxtZtzzXXtZXtZxtz           cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTxtZxtZxTzTXXtz             cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTxtzxTZTZtXtz               cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTzTxzTxZZtZtXtz             cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TTzztZXtZxtZtXtz             cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TXTxtZxTz                    cases=2   by S0 for every K >= 4
+  PAIR TTZTzTX                      TXXXtZTxTzTXtxxxZTxz         cases=1   by S0 for every K >= 6
+  PAIR TTZTzTX                      TXXtZTxTzTXtxxZTxz           cases=2   by S0 for every K >= 4
+  PAIR TTZTzTX                      TXXzTZTxxxTxtZtXtz           cases=1   by S0 for every K >= 6
+  PAIR TTZTzTX                      TXZtZTxTzTXtxTxz             cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TXtXTxzTxZtZTxTz             cases=2   by S0 for every K >= 4
+  PAIR TTZTzTX                      TXtXXTxzTxxZtZTxTz           cases=2   by S0 for every K >= 6
+  PAIR TTZTzTX                      TXtXZTxzTxtZTxTz             cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TXtXzTxzTxZZtZTxTz           cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TXtZTxTzTXtxZTxz             cases=2   by S0 for every K >= 4
+  PAIR TTZTzTX                      TXtZxtZXtzzXtZTxTz           cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TXtxZZTxzTXztZTxTz           cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TXtzzXtZXtZxtZTxTz           cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TZTxz                        cases=1   by S0 for every K >= 4
+  PAIR TTZTzTX                      TZtZTxTzTz                   cases=1   by S0 for every K >= 4
+#
+# shape 8: x+K y-1 x1 y3 x-1 y-1 x-K y-2; relator in the shape frame (tokens, z = x^K): TxtttXTZTTz; 45 cases, 12 partner templates, 29 pair templates
+MODEL S8a: q=4 d=0 O=[0, 1] f=0, t: ('w', 0, 1)->('w', 1, 1), ('w', 1, 0)->('w', 3, 0), ('w', 1, 1)->('w', 0, 1), ('w', 2, 0)->('w', 1, 0), ('w', 2, 1)->('w', 3, 1), ('w', 3, 0)->('w', 2, 0), ('w', 3, 1)->('w', 2, 1); block length s = K + d; relator TxtttXTZTTz killed for all s >= 5: True
+  TEMPLATE TTXTZTz                        cycles [(4, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTZTzTx                        cycles [(4, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTXtZtz                       cycles [(4, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTZtztx                       cycles [(1, 0), (1, 0), (2, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTTTXTZTz                     cycles [(4, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTTTXtZtz                     cycles [(4, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTTTZTzTx                     cycles [(1, 0), (1, 0), (2, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTTTZtztx                     cycles [(4, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTXtXTZtztx                   cycles [(4, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTXtZtzTxtx                   cycles [(1, 0), (1, 0), (2, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTTTTTTXtZtz                  cycles [(4, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTTTTTTZtztx                  cycles [(1, 0), (1, 0), (2, 0)] (lengths c*s+delta) for all s >= 5
+  direct check 3 <= K <= 5 (Lemma L bound for the pairs this model covers): 0 exceptions
+MODEL S8b: q=4 d=0 O=[0, 1] f=0, t: ('w', 0, 1)->('w', 1, 1), ('w', 1, 0)->('w', 2, 0), ('w', 1, 1)->('w', 0, 1), ('w', 2, 0)->('w', 3, 0), ('w', 2, 1)->('w', 3, 1), ('w', 3, 0)->('w', 1, 0), ('w', 3, 1)->('w', 2, 1); block length s = K + d; relator TxtttXTZTTz killed for all s >= 5: True
+  TEMPLATE TTXTZTz                        cycles [(4, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTZTzTx                        cycles [(4, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTXtZtz                       cycles [(1, 0), (1, 0), (2, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTZtztx                       cycles [(4, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTTTXTZTz                     cycles [(1, 0), (1, 0), (2, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTTTXtZtz                     cycles [(4, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTTTZTzTx                     cycles [(4, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTTTZtztx                     cycles [(4, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTXtXTZtztx                   cycles [(1, 0), (1, 0), (2, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTXtZtzTxtx                   cycles [(4, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTTTTTTXtZtz                  cycles [(1, 0), (1, 0), (2, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTTTTTTZtztx                  cycles [(4, 0)] (lengths c*s+delta) for all s >= 5
+  direct check 3 <= K <= 5 (Lemma L bound for the pairs this model covers): 0 exceptions
+COVER shape 8: 24 / 29 pair templates (34 / 45 cases) separated for every K >= K1 (per pair below):
+  PAIR TTTTTTTTXtZtz                TTTTTTTTZtztx                cases=1   by S8a for every K >= 5
+  PAIR TTTTTTTTXtZtz                TTTTTZTzTx                   cases=1   by S8a for every K >= 5
+  PAIR TTTTTTTTZtztx                TTTTTXtZtz                   cases=1   by S8a for every K >= 5
+  PAIR TTTTTTTTZtztx                TTTXtZtz                     cases=1   by S8a for every K >= 5
+  PAIR TTTTTTTTZtztx                TTZTzTx                      cases=1   by S8a for every K >= 5
+  PAIR TTTTTXTZTz                   TTTTTZTzTx                   cases=1   by S8a for every K >= 5
+  PAIR TTTTTXtZtz                   TTTTTZTzTx                   cases=1   by S8a for every K >= 5
+  PAIR TTTTTXtZtz                   TTTXtZtzTxtx                 cases=1   by S8a for every K >= 5
+  PAIR TTTTTZTzTx                   TTTTTZtztx                   cases=1   by S8a for every K >= 5
+  PAIR TTTTTZTzTx                   TTTXtZtz                     cases=1   by S8a for every K >= 5
+  PAIR TTTTTZTzTx                   TTZTzTx                      cases=1   by S8a for every K >= 5
+  PAIR TTTTTZtztx                   TTTXtZtzTxtx                 cases=1   by S8a for every K >= 5
+  PAIR TTTXtXTZtztx                 TTTXtZtzTxtx                 cases=1   by S8a for every K >= 5
+  PAIR TTTXtZtz                     TTTXtZtzTxtx                 cases=1   by S8a for every K >= 5
+  PAIR TTTXtZtz                     TTTZtztx                     cases=3   by S8a for every K >= 5
+  PAIR TTTXtZtzTxtx                 TTZTzTx                      cases=1   by S8a for every K >= 5
+  PAIR TTTZtztx                     TTZTzTx                      cases=3   by S8a for every K >= 5
+  PAIR TTTTTTTTXtZtz                TTTTTXtZtz                   cases=1   by S8b for every K >= 5
+  PAIR TTTTTTTTXtZtz                TTZTzTx                      cases=1   by S8b for every K >= 5
+  PAIR TTTTTXTZTz                   TTZTzTx                      cases=1   by S8b for every K >= 5
+  PAIR TTTTTXtZtz                   TTTXtZtz                     cases=3   by S8b for every K >= 5
+  PAIR TTTTTZtztx                   TTTXtZtz                     cases=3   by S8b for every K >= 5
+  PAIR TTTXtXTZtztx                 TTZTzTx                      cases=1   by S8b for every K >= 5
+  PAIR TTTXtZtz                     TTZTzTx                      cases=3   by S8b for every K >= 5
+  UNCOVERED TTTTTTTTXtZtz                TTTXtZtz                     cases=1
+  UNCOVERED TTTTTXtZtz                   TTTTTZtztx                   cases=3
+  UNCOVERED TTTTTXtZtz                   TTZTzTx                      cases=3
+  UNCOVERED TTTTTZTzTx                   TTTZtztx                     cases=1
+  UNCOVERED TTXTZTz                      TTZTzTx                      cases=3
+#
+# shape 15: x+K y-1 x1 y-2 x-1 y4 x-K y-2; relator in the shape frame (tokens, z = x^K): TxTTXttttZTTz; 27 cases, 6 partner templates, 15 pair templates
+MODEL S15a: q=4 d=1 O=[0, 1] f=0, t: ('w', 0, 0)->('w', 1, 0), ('w', 0, 1)->('w', 2, 1), ('w', 1, 0)->('w', 0, 0), ('w', 1, 1)->('w', 0, 1), ('w', 2, 0)->('w', 3, 0), ('w', 2, 1)->('w', 1, 1), ('w', 3, 0)->('w', 2, 0); block length s = K + d; relator TxTTXttttZTTz killed for all s >= 5: True
+  TEMPLATE TTTTZxtz                       cycles [(4, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTXtZtz                       cycles [(4, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTTTXtZtz                     cycles [(4, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTTxttZtz                     cycles [(1, 0), (1, 0), (2, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTTxTTTZtz                    cycles [(1, 0), (1, 0), (2, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTTTTTTXtZtz                  cycles [(4, 0)] (lengths c*s+delta) for all s >= 5
+  direct check 3 <= K <= 4 (Lemma L bound for the pairs this model covers): 0 exceptions
+MODEL S15b: q=4 d=1 O=[0, 1] f=0, t: ('w', 0, 0)->('w', 2, 0), ('w', 1, 0)->('w', 3, 0), ('w', 1, 1)->('w', 2, 1), ('w', 2, 0)->('w', 0, 0), ('w', 2, 1)->('w', 3, 1), ('w', 3, 0)->('w', 1, 0), ('w', 3, 1)->('w', 1, 1); block length s = K + d; relator TxTTXttttZTTz killed for all s >= 5: True
+  TEMPLATE TTTTZxtz                       cycles [(1, 0), (1, 0), (2, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTXtZtz                       cycles [(1, 0), (1, 0), (2, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTTTXtZtz                     cycles [(4, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTTxttZtz                     cycles [(1, 0), (1, 0), (2, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTTxTTTZtz                    cycles [(4, 0)] (lengths c*s+delta) for all s >= 5
+  TEMPLATE TTTTTTTTXtZtz                  cycles [(1, 0), (1, 0), (2, 0)] (lengths c*s+delta) for all s >= 5
+  direct check 3 <= K <= 4 (Lemma L bound for the pairs this model covers): 0 exceptions
+COVER shape 15: 12 / 15 pair templates (22 / 27 cases) separated for every K >= K1 (per pair below):
+  PAIR TTTTTTTTXtZtz                TTTTxTTTZtz                  cases=1   by S15a for every K >= 4
+  PAIR TTTTTTTTXtZtz                TTTTxttZtz                   cases=1   by S15a for every K >= 4
+  PAIR TTTTTXtZtz                   TTTTxTTTZtz                  cases=1   by S15a for every K >= 4
+  PAIR TTTTTXtZtz                   TTTTxttZtz                   cases=3   by S15a for every K >= 4
+  PAIR TTTTZxtz                     TTTTxTTTZtz                  cases=1   by S15a for every K >= 4
+  PAIR TTTTZxtz                     TTTTxttZtz                   cases=3   by S15a for every K >= 4
+  PAIR TTTTxTTTZtz                  TTTXtZtz                     cases=1   by S15a for every K >= 4
+  PAIR TTTTxttZtz                   TTTXtZtz                     cases=3   by S15a for every K >= 4
+  PAIR TTTTTTTTXtZtz                TTTTTXtZtz                   cases=1   by S15b for every K >= 4
+  PAIR TTTTTXtZtz                   TTTTZxtz                     cases=3   by S15b for every K >= 4
+  PAIR TTTTTXtZtz                   TTTXtZtz                     cases=3   by S15b for every K >= 4
+  PAIR TTTTxTTTZtz                  TTTTxttZtz                   cases=1   by S15b for every K >= 4
+  UNCOVERED TTTTTTTTXtZtz                TTTTZxtz                     cases=1
+  UNCOVERED TTTTTTTTXtZtz                TTTXtZtz                     cases=1
+  UNCOVERED TTTTZxtz                     TTTXtZtz                     cases=3
+#
+# ---- model searches (experiments/round38_uniform_msearch.c via experiments/round38_uniform_models.py search SHAPE q d f O):
+# every permutation t of the S = q|O| + f support points is tried; a solution kills the relator at two block lengths s1, s2 > the Lemma L bound;
+# solutions are then checked symbolically (Lemma L) and used for a greedy cover of the observed pair templates.
+# batch 1 (shapes 1, 8, 15; 32 geometries each):
+# shape 1 q=1 d=0 f=3 O=[0, 1]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=11,12: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=1 d=0 f=4 O=[0, 1]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=11,12: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=1 d=-1 f=3 O=[0, 1, 2]: relator tXTZxtxtzTX (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=10,11: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=1 d=1 f=3 O=[-1, 0, 1]: relator TXtXTZxtxtz (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=14,15: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=1 d=-2 f=3 O=[0, 1, 2, 3]: relator TZxtxtzTXtX (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=13,14: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=1 d=2 f=3 O=[-2, -1, 0, 1]: relator TXtXTZxtxtz (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=17,18: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=2 d=0 f=3 O=[0, 1]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=11,12: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=2 d=0 f=4 O=[0, 1]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=11,12: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=2 d=0 f=2 O=[0, 1, 2]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=12,13: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=2 d=0 f=2 O=[-1, 0, 1]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=12,13: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=2 d=-1 f=2 O=[0, 1, 2]: relator tXTZxtxtzTX (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=10,11: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=2 d=1 f=2 O=[-1, 0, 1]: relator TXtXTZxtxtz (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=14,15: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=3 d=0 f=2 O=[0, 1]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=11,12: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=3 d=0 f=3 O=[0, 1]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=11,12: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=3 d=-1 f=0 O=[0, 1, 2]: relator tXTZxtxtzTX (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=10,11: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=3 d=1 f=0 O=[-1, 0, 1]: relator TXtXTZxtxtz (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=14,15: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=4 d=0 f=1 O=[0, 1]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=11,12: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=4 d=0 f=2 O=[0, 1]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=11,12: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=4 d=-1 f=0 O=[0, 1]: relator tXTZxtxtzTX (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=9,10: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=4 d=1 f=0 O=[0, 1]: relator TXtXTZxtxtz (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=13,14: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=2 d=-2 f=2 O=[0, 1, 2]: relator TZxtxtzTXtX (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=12,13: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=2 d=2 f=2 O=[-2, -1, 0]: relator TXtXTZxtxtz (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=16,17: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=6 d=0 f=0 O=[0]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=10,11: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=6 d=0 f=1 O=[0]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=10,11: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=6 d=0 f=2 O=[0]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=10,11: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=6 d=0 f=3 O=[0]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=10,11: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=8 d=0 f=0 O=[0]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=10,11: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=8 d=0 f=1 O=[0]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=10,11: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=8 d=0 f=2 O=[0]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=10,11: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=5 d=0 f=0 O=[0, 1]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=11,12: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=3 d=0 f=0 O=[0, 1, 2]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=12,13: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=3 d=0 f=1 O=[-1, 0, 1]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=12,13: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 8 q=1 d=0 f=3 O=[0, 1]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=5,6: 0 solutions
+# greedy cover: 0 models cover 0 / 29 pair templates (0 / 45 cases)
+# shape 8 q=1 d=0 f=4 O=[0, 1]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=5,6: 0 solutions
+# greedy cover: 0 models cover 0 / 29 pair templates (0 / 45 cases)
+# shape 8 q=1 d=-1 f=3 O=[0, 1, 2]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 0 solutions
+# greedy cover: 0 models cover 0 / 29 pair templates (0 / 45 cases)
+# shape 8 q=1 d=1 f=3 O=[-1, 0, 1]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 12 solutions
+# greedy cover: 1 models cover 19 / 29 pair templates (31 / 45 cases)
+# shape 8 q=1 d=-2 f=3 O=[0, 1, 2, 3]: relator TxtttXTZTTz (R=2), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=9,10: 0 solutions
+# greedy cover: 0 models cover 0 / 29 pair templates (0 / 45 cases)
+# shape 8 q=1 d=2 f=3 O=[-2, -1, 0, 1]: relator tttXTZTTzTx (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=9,10: 0 solutions
+# greedy cover: 0 models cover 0 / 29 pair templates (0 / 45 cases)
+# shape 8 q=2 d=0 f=3 O=[0, 1]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=5,6: 36 solutions
+# greedy cover: 1 models cover 12 / 29 pair templates (20 / 45 cases)
+# shape 8 q=2 d=0 f=4 O=[0, 1]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=5,6: 64 solutions
+# greedy cover: 1 models cover 12 / 29 pair templates (20 / 45 cases)
+# shape 8 q=2 d=0 f=2 O=[0, 1, 2]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 44 solutions
+# greedy cover: 1 models cover 12 / 29 pair templates (20 / 45 cases)
+# shape 8 q=2 d=0 f=2 O=[-1, 0, 1]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 44 solutions
+# greedy cover: 1 models cover 12 / 29 pair templates (20 / 45 cases)
+# shape 8 q=2 d=-1 f=2 O=[0, 1, 2]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 0 solutions
+# greedy cover: 0 models cover 0 / 29 pair templates (0 / 45 cases)
+# shape 8 q=2 d=1 f=2 O=[-1, 0, 1]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 0 solutions
+# greedy cover: 0 models cover 0 / 29 pair templates (0 / 45 cases)
+# shape 8 q=3 d=0 f=2 O=[0, 1]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=5,6: 0 solutions
+# greedy cover: 0 models cover 0 / 29 pair templates (0 / 45 cases)
+# shape 8 q=3 d=0 f=3 O=[0, 1]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=5,6: 0 solutions
+# greedy cover: 0 models cover 0 / 29 pair templates (0 / 45 cases)
+# shape 8 q=3 d=-1 f=0 O=[0, 1, 2]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 0 solutions
+# greedy cover: 0 models cover 0 / 29 pair templates (0 / 45 cases)
+# shape 8 q=3 d=1 f=0 O=[-1, 0, 1]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 0 solutions
+# greedy cover: 0 models cover 0 / 29 pair templates (0 / 45 cases)
+# shape 8 q=4 d=0 f=1 O=[0, 1]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=5,6: 8 solutions
+# greedy cover: 2 models cover 24 / 29 pair templates (34 / 45 cases)
+# shape 8 q=4 d=0 f=2 O=[0, 1]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=5,6: 8 solutions
+# greedy cover: 2 models cover 24 / 29 pair templates (34 / 45 cases)
+# shape 8 q=4 d=-1 f=0 O=[0, 1]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=5,6: 0 solutions
+# greedy cover: 0 models cover 0 / 29 pair templates (0 / 45 cases)
+# shape 8 q=4 d=1 f=0 O=[0, 1]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=5,6: 0 solutions
+# greedy cover: 0 models cover 0 / 29 pair templates (0 / 45 cases)
+# shape 8 q=2 d=-2 f=2 O=[0, 1, 2]: relator TxtttXTZTTz (R=2), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=8,9: 0 solutions
+# greedy cover: 0 models cover 0 / 29 pair templates (0 / 45 cases)
+# shape 8 q=2 d=2 f=2 O=[-2, -1, 0]: relator tttXTZTTzTx (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=8,9: 0 solutions
+# greedy cover: 0 models cover 0 / 29 pair templates (0 / 45 cases)
+# shape 8 q=6 d=0 f=0 O=[0]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=4,5: 2 solutions
+# greedy cover: 0 models cover 0 / 29 pair templates (0 / 45 cases)
+# shape 8 q=6 d=0 f=1 O=[0]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=4,5: 2 solutions
+# greedy cover: 0 models cover 0 / 29 pair templates (0 / 45 cases)
+# shape 8 q=6 d=0 f=2 O=[0]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=4,5: 2 solutions
+# greedy cover: 0 models cover 0 / 29 pair templates (0 / 45 cases)
+# shape 8 q=6 d=0 f=3 O=[0]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=4,5: 2 solutions
+# greedy cover: 0 models cover 0 / 29 pair templates (0 / 45 cases)
+# shape 8 q=8 d=0 f=0 O=[0]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=4,5: 0 solutions
+# greedy cover: 0 models cover 0 / 29 pair templates (0 / 45 cases)
+# shape 8 q=8 d=0 f=1 O=[0]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=4,5: 0 solutions
+# greedy cover: 0 models cover 0 / 29 pair templates (0 / 45 cases)
+# shape 8 q=8 d=0 f=2 O=[0]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=4,5: 0 solutions
+# greedy cover: 0 models cover 0 / 29 pair templates (0 / 45 cases)
+# shape 8 q=5 d=0 f=0 O=[0, 1]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=5,6: 10 solutions
+# greedy cover: 2 models cover 24 / 29 pair templates (34 / 45 cases)
+# shape 8 q=3 d=0 f=0 O=[0, 1, 2]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 0 solutions
+# greedy cover: 0 models cover 0 / 29 pair templates (0 / 45 cases)
+# shape 8 q=3 d=0 f=1 O=[-1, 0, 1]: relator TxtttXTZTTz (R=1), 12 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 0 solutions
+# greedy cover: 0 models cover 0 / 29 pair templates (0 / 45 cases)
+# shape 15 q=1 d=0 f=3 O=[0, 1]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=5,6: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=1 d=0 f=4 O=[0, 1]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=5,6: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=1 d=-1 f=3 O=[0, 1, 2]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=1 d=1 f=3 O=[-1, 0, 1]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 12 solutions
+# greedy cover: 1 models cover 9 / 15 pair templates (17 / 27 cases)
+# shape 15 q=1 d=-2 f=3 O=[0, 1, 2, 3]: relator TxTTXttttZTTz (R=2), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=9,10: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=1 d=2 f=3 O=[-2, -1, 0, 1]: relator TTXttttZTTzTx (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=9,10: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=2 d=0 f=3 O=[0, 1]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=5,6: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=2 d=0 f=4 O=[0, 1]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=5,6: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=2 d=0 f=2 O=[0, 1, 2]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=2 d=0 f=2 O=[-1, 0, 1]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=2 d=-1 f=2 O=[0, 1, 2]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=2 d=1 f=2 O=[-1, 0, 1]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 4 solutions
+# greedy cover: 1 models cover 8 / 15 pair templates (14 / 27 cases)
+# shape 15 q=3 d=0 f=2 O=[0, 1]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=5,6: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=3 d=0 f=3 O=[0, 1]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=5,6: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=3 d=-1 f=0 O=[0, 1, 2]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=3 d=1 f=0 O=[-1, 0, 1]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=4 d=0 f=1 O=[0, 1]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=5,6: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=4 d=0 f=2 O=[0, 1]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=5,6: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=4 d=-1 f=0 O=[0, 1]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=5,6: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=4 d=1 f=0 O=[0, 1]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=5,6: 8 solutions
+# greedy cover: 2 models cover 12 / 15 pair templates (22 / 27 cases)
+# shape 15 q=2 d=-2 f=2 O=[0, 1, 2]: relator TxTTXttttZTTz (R=2), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=8,9: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=2 d=2 f=2 O=[-2, -1, 0]: relator TTXttttZTTzTx (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=8,9: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=6 d=0 f=0 O=[0]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=4,5: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=6 d=0 f=1 O=[0]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=4,5: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=6 d=0 f=2 O=[0]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=4,5: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=6 d=0 f=3 O=[0]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=4,5: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=8 d=0 f=0 O=[0]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=4,5: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=8 d=0 f=1 O=[0]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=4,5: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=8 d=0 f=2 O=[0]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=4,5: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=5 d=0 f=0 O=[0, 1]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=5,6: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=3 d=0 f=0 O=[0, 1, 2]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# shape 15 q=3 d=0 f=1 O=[-1, 0, 1]: relator TxTTXttttZTTz (R=1), 6 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 0 solutions
+# greedy cover: 0 models cover 0 / 15 pair templates (0 / 27 cases)
+# batch 2 (shape 1, 24 more geometries with offsets {-1,0,1}, as the shape-1 relator needs):
+# shape 1 q=1 d=0 f=2 O=[-1, 0, 1]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=12,13: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=1 d=0 f=3 O=[-1, 0, 1]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=12,13: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=1 d=-1 f=2 O=[-1, 0, 1]: relator tXTZxtxtzTX (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=10,11: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=1 d=-1 f=3 O=[-1, 0, 1]: relator tXTZxtxtzTX (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=10,11: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=1 d=0 f=4 O=[-1, 0, 1]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=12,13: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=1 d=-1 f=4 O=[-1, 0, 1]: relator tXTZxtxtzTX (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=10,11: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=2 d=0 f=0 O=[-1, 0, 1]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=12,13: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=2 d=0 f=1 O=[-1, 0, 1]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=12,13: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=2 d=-1 f=0 O=[-1, 0, 1]: relator tXTZxtxtzTX (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=10,11: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=2 d=-1 f=1 O=[-1, 0, 1]: relator tXTZxtxtzTX (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=10,11: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=2 d=-1 f=2 O=[-1, 0, 1]: relator tXTZxtxtzTX (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=10,11: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=2 d=0 f=3 O=[-1, 0, 1]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=12,13: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=2 d=-1 f=3 O=[-1, 0, 1]: relator tXTZxtxtzTX (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=10,11: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=3 d=0 f=0 O=[-1, 0, 1]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=12,13: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=3 d=-1 f=0 O=[-1, 0, 1]: relator tXTZxtxtzTX (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=10,11: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=3 d=0 f=1 O=[-1, 0, 1]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=12,13: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=3 d=-1 f=1 O=[-1, 0, 1]: relator tXTZxtxtzTX (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=10,11: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=1 d=1 f=3 O=[-1, 0, 1, 2]: relator TXtXTZxtxtz (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=15,16: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=2 d=1 f=0 O=[-1, 0, 1, 2]: relator TXtXTZxtxtz (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=15,16: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=2 d=1 f=1 O=[-1, 0, 1, 2]: relator TXtXTZxtxtz (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=15,16: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=1 d=-2 f=3 O=[-1, 0, 1]: relator TZxtxtzTXtX (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=12,13: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=2 d=-2 f=1 O=[-1, 0, 1]: relator TZxtxtzTXtX (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=12,13: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=4 d=0 f=0 O=[-1, 0, 1]: relator tXTZxtxtzTX (R=1), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=12,13: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# shape 1 q=4 d=-1 f=0 O=[-1, 0, 1]: relator tXTZxtxtzTX (R=2), 36 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=10,11: 0 solutions
+# greedy cover: 0 models cover 0 / 161 pair templates (0 / 173 cases)
+# batch 3 (shape 2 in the K-dependent frame y = x^(1-K) t = x z^-1 t; 42 geometries):
+# shape 2 q=1 d=0 f=3 O=[0, 1]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=7,8: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=1 d=0 f=4 O=[0, 1]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=7,8: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=1 d=-1 f=3 O=[0, 1, 2]: relator TzXTZxtzTZxtX (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=8,9: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=1 d=1 f=3 O=[-1, 0, 1]: relator TZxtXTzXTZxtz (R=2), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=10,11: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=1 d=0 f=3 O=[-1, 0, 1]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=8,9: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=1 d=0 f=4 O=[-1, 0, 1]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=8,9: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=1 d=-1 f=2 O=[-1, 0, 1]: relator TzXTZxtzTZxtX (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=8,9: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=1 d=-1 f=3 O=[-1, 0, 1]: relator TzXTZxtzTZxtX (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=8,9: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=1 d=-2 f=3 O=[0, 1, 2, 3]: relator tXTzXTZxtzTZx (R=2), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=11,12: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=1 d=2 f=3 O=[-2, -1, 0, 1]: relator TZxtXTzXTZxtz (R=3), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=13,14: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=2 d=0 f=2 O=[0, 1]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=7,8: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=2 d=0 f=3 O=[0, 1]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=7,8: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=2 d=0 f=4 O=[0, 1]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=7,8: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=2 d=0 f=2 O=[0, 1, 2]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=8,9: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=2 d=0 f=1 O=[-1, 0, 1]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=8,9: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=2 d=0 f=2 O=[-1, 0, 1]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=8,9: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=2 d=-1 f=1 O=[-1, 0, 1]: relator TzXTZxtzTZxtX (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=8,9: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=2 d=-1 f=2 O=[-1, 0, 1]: relator TzXTZxtzTZxtX (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=8,9: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=2 d=1 f=1 O=[-1, 0, 1]: relator TZxtXTzXTZxtz (R=2), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=10,11: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=2 d=1 f=2 O=[-1, 0, 1]: relator TZxtXTzXTZxtz (R=2), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=10,11: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=2 d=-1 f=2 O=[0, 1, 2]: relator TzXTZxtzTZxtX (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=8,9: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=2 d=0 f=1 O=[0]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=2 d=0 f=1 O=[1]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=3 d=0 f=1 O=[0, 1]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=7,8: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=3 d=0 f=2 O=[0, 1]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=7,8: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=3 d=0 f=0 O=[-1, 0, 1]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=8,9: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=3 d=0 f=1 O=[-1, 0, 1]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=8,9: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=3 d=-1 f=0 O=[-1, 0, 1]: relator TzXTZxtzTZxtX (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=8,9: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=3 d=1 f=0 O=[-1, 0, 1]: relator TZxtXTzXTZxtz (R=2), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=10,11: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=4 d=0 f=0 O=[0, 1]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=7,8: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=4 d=0 f=1 O=[0, 1]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=7,8: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=4 d=-1 f=0 O=[0, 1]: relator TzXTZxtzTZxtX (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=7,8: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=4 d=1 f=0 O=[0, 1]: relator TZxtXTzXTZxtz (R=2), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=9,10: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=4 d=0 f=2 O=[0, 1]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=7,8: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=4 d=0 f=0 O=[-1, 0, 1]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=8,9: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=5 d=0 f=0 O=[0, 1]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=7,8: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=6 d=0 f=0 O=[0]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=6 d=0 f=1 O=[0]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=6 d=0 f=2 O=[0]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=8 d=0 f=0 O=[0]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=8 d=0 f=1 O=[0]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)
+# shape 2 q=8 d=0 f=2 O=[0]: relator TZxtXTzXTZxtz (R=1), 23 partner templates (0 skipped: zsum != 0 or |e| != 1), search at s=6,7: 0 solutions
+# greedy cover: 0 models cover 0 / 84 pair templates (0 / 86 cases)

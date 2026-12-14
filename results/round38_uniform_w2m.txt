@@ -1,0 +1,288 @@
+# Round 38, track uniform: python3 experiments/round38_uniform_w2m.py classify
+# W2_k = ztXTTTxtZtt (tokens, t = y, z = x^k); models (block length s, k = s - d):
+MODEL U1  q=2 d=+0 O=[0] f=1 ord(y)=3; kills W2_k for all large k (Lemma L): True
+MODEL A   q=1 d=-1 O=[0, 1, 2] f=2 ord(y)=5; kills W2_k for all large k (Lemma L): True
+MODEL B   q=4 d=+0 O=[0, 1] f=0 ord(y)=6; kills W2_k for all large k (Lemma L): True
+MODEL B'  q=4 d=+0 O=[0, 1] f=0 ord(y)=6; kills W2_k for all large k (Lemma L): True
+# cycle type of P(m, eps) per model as a function of (m mod 30, eps), lengths c*s + delta (s = block length):
+P( 0 mod 30, +): U1 (1, 2s)  A (1s+2)  B (1s, 1s, 2s)  B' (4s)
+P( 0 mod 30, -): U1 (1, 2s)  A (1, 2, 1s-1)  B (4s)  B' (1s, 1s, 2s)
+P( 1 mod 30, +): U1 (1s, 1s+1)  A (1, 1, 1s)  B (1s, 1s, 2s)  B' (1s, 1s, 2s)
+P( 1 mod 30, -): U1 (1s, 1s+1)  A (1, 3, 1s-2)  B (1s, 1s, 2s)  B' (4s)
+P( 2 mod 30, +): U1 (1s, 1s+1)  A (1, 2, 1s-1)  B (1s, 1s, 2s)  B' (1s, 1s, 2s)
+P( 2 mod 30, -): U1 (1s, 1s+1)  A (1s+2)  B (4s)  B' (1s, 1s, 2s)
+P( 3 mod 30, +): U1 (1, 2s)  A (1, 3, 1s-2)  B (4s)  B' (1s, 1s, 2s)
+P( 3 mod 30, -): U1 (1, 2s)  A (1s+2)  B (1s, 1s, 2s)  B' (4s)
+P( 4 mod 30, +): U1 (1s, 1s+1)  A (1s+2)  B (1s, 1s, 2s)  B' (4s)
+P( 4 mod 30, -): U1 (1s, 1s+1)  A (1, 1, 1s)  B (1s, 1s, 2s)  B' (1s, 1s, 2s)
+P( 5 mod 30, +): U1 (1s, 1s+1)  A (1s+2)  B (4s)  B' (1s, 1s, 2s)
+P( 5 mod 30, -): U1 (1s, 1s+1)  A (1, 2, 1s-1)  B (1s, 1s, 2s)  B' (1s, 1s, 2s)
+P( 6 mod 30, +): U1 (1, 2s)  A (1, 1, 1s)  B (1s, 1s, 2s)  B' (4s)
+P( 6 mod 30, -): U1 (1, 2s)  A (1, 3, 1s-2)  B (4s)  B' (1s, 1s, 2s)
+P( 7 mod 30, +): U1 (1s, 1s+1)  A (1, 2, 1s-1)  B (1s, 1s, 2s)  B' (1s, 1s, 2s)
+P( 7 mod 30, -): U1 (1s, 1s+1)  A (1s+2)  B (1s, 1s, 2s)  B' (4s)
+P( 8 mod 30, +): U1 (1s, 1s+1)  A (1, 3, 1s-2)  B (1s, 1s, 2s)  B' (1s, 1s, 2s)
+P( 8 mod 30, -): U1 (1s, 1s+1)  A (1s+2)  B (4s)  B' (1s, 1s, 2s)
+P( 9 mod 30, +): U1 (1, 2s)  A (1s+2)  B (4s)  B' (1s, 1s, 2s)
+P( 9 mod 30, -): U1 (1, 2s)  A (1, 1, 1s)  B (1s, 1s, 2s)  B' (4s)
+P(10 mod 30, +): U1 (1s, 1s+1)  A (1s+2)  B (1s, 1s, 2s)  B' (4s)
+P(10 mod 30, -): U1 (1s, 1s+1)  A (1, 2, 1s-1)  B (1s, 1s, 2s)  B' (1s, 1s, 2s)
+P(11 mod 30, +): U1 (1s, 1s+1)  A (1, 1, 1s)  B (4s)  B' (1s, 1s, 2s)
+P(11 mod 30, -): U1 (1s, 1s+1)  A (1, 3, 1s-2)  B (1s, 1s, 2s)  B' (1s, 1s, 2s)
+P(12 mod 30, +): U1 (1, 2s)  A (1, 2, 1s-1)  B (1s, 1s, 2s)  B' (4s)
+P(12 mod 30, -): U1 (1, 2s)  A (1s+2)  B (4s)  B' (1s, 1s, 2s)
+P(13 mod 30, +): U1 (1s, 1s+1)  A (1, 3, 1s-2)  B (1s, 1s, 2s)  B' (1s, 1s, 2s)
+P(13 mod 30, -): U1 (1s, 1s+1)  A (1s+2)  B (1s, 1s, 2s)  B' (4s)
+P(14 mod 30, +): U1 (1s, 1s+1)  A (1s+2)  B (1s, 1s, 2s)  B' (1s, 1s, 2s)
+P(14 mod 30, -): U1 (1s, 1s+1)  A (1, 1, 1s)  B (4s)  B' (1s, 1s, 2s)
+P(15 mod 30, +): U1 (1, 2s)  A (1s+2)  B (4s)  B' (1s, 1s, 2s)
+P(15 mod 30, -): U1 (1, 2s)  A (1, 2, 1s-1)  B (1s, 1s, 2s)  B' (4s)
+P(16 mod 30, +): U1 (1s, 1s+1)  A (1, 1, 1s)  B (1s, 1s, 2s)  B' (4s)
+P(16 mod 30, -): U1 (1s, 1s+1)  A (1, 3, 1s-2)  B (1s, 1s, 2s)  B' (1s, 1s, 2s)
+P(17 mod 30, +): U1 (1s, 1s+1)  A (1, 2, 1s-1)  B (4s)  B' (1s, 1s, 2s)
+P(17 mod 30, -): U1 (1s, 1s+1)  A (1s+2)  B (1s, 1s, 2s)  B' (1s, 1s, 2s)
+P(18 mod 30, +): U1 (1, 2s)  A (1, 3, 1s-2)  B (1s, 1s, 2s)  B' (4s)
+P(18 mod 30, -): U1 (1, 2s)  A (1s+2)  B (4s)  B' (1s, 1s, 2s)
+P(19 mod 30, +): U1 (1s, 1s+1)  A (1s+2)  B (1s, 1s, 2s)  B' (1s, 1s, 2s)
+P(19 mod 30, -): U1 (1s, 1s+1)  A (1, 1, 1s)  B (1s, 1s, 2s)  B' (4s)
+P(20 mod 30, +): U1 (1s, 1s+1)  A (1s+2)  B (1s, 1s, 2s)  B' (1s, 1s, 2s)
+P(20 mod 30, -): U1 (1s, 1s+1)  A (1, 2, 1s-1)  B (4s)  B' (1s, 1s, 2s)
+P(21 mod 30, +): U1 (1, 2s)  A (1, 1, 1s)  B (4s)  B' (1s, 1s, 2s)
+P(21 mod 30, -): U1 (1, 2s)  A (1, 3, 1s-2)  B (1s, 1s, 2s)  B' (4s)
+P(22 mod 30, +): U1 (1s, 1s+1)  A (1, 2, 1s-1)  B (1s, 1s, 2s)  B' (4s)
+P(22 mod 30, -): U1 (1s, 1s+1)  A (1s+2)  B (1s, 1s, 2s)  B' (1s, 1s, 2s)
+P(23 mod 30, +): U1 (1s, 1s+1)  A (1, 3, 1s-2)  B (4s)  B' (1s, 1s, 2s)
+P(23 mod 30, -): U1 (1s, 1s+1)  A (1s+2)  B (1s, 1s, 2s)  B' (1s, 1s, 2s)
+P(24 mod 30, +): U1 (1, 2s)  A (1s+2)  B (1s, 1s, 2s)  B' (4s)
+P(24 mod 30, -): U1 (1, 2s)  A (1, 1, 1s)  B (4s)  B' (1s, 1s, 2s)
+P(25 mod 30, +): U1 (1s, 1s+1)  A (1s+2)  B (1s, 1s, 2s)  B' (1s, 1s, 2s)
+P(25 mod 30, -): U1 (1s, 1s+1)  A (1, 2, 1s-1)  B (1s, 1s, 2s)  B' (4s)
+P(26 mod 30, +): U1 (1s, 1s+1)  A (1, 1, 1s)  B (1s, 1s, 2s)  B' (1s, 1s, 2s)
+P(26 mod 30, -): U1 (1s, 1s+1)  A (1, 3, 1s-2)  B (4s)  B' (1s, 1s, 2s)
+P(27 mod 30, +): U1 (1, 2s)  A (1, 2, 1s-1)  B (4s)  B' (1s, 1s, 2s)
+P(27 mod 30, -): U1 (1, 2s)  A (1s+2)  B (1s, 1s, 2s)  B' (4s)
+P(28 mod 30, +): U1 (1s, 1s+1)  A (1, 3, 1s-2)  B (1s, 1s, 2s)  B' (4s)
+P(28 mod 30, -): U1 (1s, 1s+1)  A (1s+2)  B (1s, 1s, 2s)  B' (1s, 1s, 2s)
+P(29 mod 30, +): U1 (1s, 1s+1)  A (1s+2)  B (4s)  B' (1s, 1s, 2s)
+P(29 mod 30, -): U1 (1s, 1s+1)  A (1, 1, 1s)  B (1s, 1s, 2s)  B' (1s, 1s, 2s)
+T+             : U1 (1, 2s)  A (1, 2, 1s-1)  B (4s)  B' (1s, 1s, 2s)
+T-             : U1 (1, 2s)  A (1s+2)  B (1s, 1s, 2s)  B' (4s)
+Q              : U1 (1, 2s)  A (1s+2)  B (1s, 1s, 2s)  B' (4s)
+Q'             : U1 (1, 2s)  A (1, 2, 1s-1)  B (4s)  B' (1s, 1s, 2s)
+# joint classes (labels equal in all four models: such pairs are NOT split by U1, A, B, B'):
+CLASS size  4: P(0,-) P(27,+) T+ Q'
+CLASS size  6: P(0,+) P(3,-) P(24,+) P(27,-) T- Q
+CLASS size  2: P(1,-) P(28,+)
+CLASS size  4: P(1,+) P(4,-) P(26,+) P(29,-)
+CLASS size  2: P(11,+) P(14,-)
+CLASS size  2: P(12,+) P(15,-)
+CLASS size  8: P(14,+) P(17,-) P(19,+) P(20,+) P(22,-) P(23,-) P(25,+) P(28,-)
+CLASS size  2: P(16,+) P(19,-)
+CLASS size  2: P(17,+) P(20,-)
+CLASS size  2: P(18,+) P(21,-)
+CLASS size  4: P(2,-) P(5,+) P(8,-) P(29,+)
+CLASS size  4: P(2,+) P(5,-) P(7,+) P(10,-)
+CLASS size  2: P(21,+) P(24,-)
+CLASS size  2: P(22,+) P(25,-)
+CLASS size  2: P(23,+) P(26,-)
+CLASS size  2: P(3,+) P(6,-)
+CLASS size  4: P(4,+) P(7,-) P(10,+) P(13,-)
+CLASS size  2: P(6,+) P(9,-)
+CLASS size  4: P(8,+) P(11,-) P(13,+) P(16,-)
+CLASS size  4: P(9,+) P(12,-) P(15,+) P(18,-)
+# 20 joint classes on 60 residue-sign pairs and T+, T-, Q, Q'; unsplit pairs of distinct labels: 96
+# Lemma L bound over all these words: k >= 7; distinct labels in the first splitting model differ for all k >= 6
+# Consequence: P(m, eps) and P(m', eps') are split by U1, A, B or B' (for every k above these bounds) iff their joint
+# classes differ; in particular P(m, eps) / P(m + 30 j, eps) is never split by these four models.
+# Round 38, track uniform: python3 experiments/round38_uniform_w2m.py search  (186 geometries)
+# every permutation tau of the support points is tried (msearch, relator checked at two block lengths above the
+# Lemma L bound), then re-checked symbolically (Model.kills_all); ord(tau) not dividing 30 is what can split
+# P(m, eps) from P(m + 30 j, eps).
+GEOM q=1 d=-2 f=2 O=[0, 1, 2] S=5: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=-2 f=3 O=[0, 1, 2] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=-2 f=4 O=[0, 1, 2] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=-2 f=5 O=[0, 1, 2] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=-2 f=2 O=[0, 1, 2, 3] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=-2 f=3 O=[0, 1, 2, 3] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=-2 f=4 O=[0, 1, 2, 3] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=-2 f=3 O=[0, 1] S=5: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=-2 f=4 O=[0, 1] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=-2 f=5 O=[0, 1] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=-2 f=3 O=[-1, 0, 1] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=-2 f=4 O=[-1, 0, 1] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=-2 f=5 O=[-1, 0, 1] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=-1 f=2 O=[0, 1, 2] S=5: 4 solutions (4 pass Lemma L), orders of y: [5]
+GEOM q=1 d=-1 f=3 O=[0, 1, 2] S=6: 12 solutions (12 pass Lemma L), orders of y: [5]
+GEOM q=1 d=-1 f=4 O=[0, 1, 2] S=7: 24 solutions (24 pass Lemma L), orders of y: [5]
+GEOM q=1 d=-1 f=5 O=[0, 1, 2] S=8: 40 solutions (40 pass Lemma L), orders of y: [5]
+GEOM q=1 d=-1 f=2 O=[0, 1, 2, 3] S=6: 12 solutions (12 pass Lemma L), orders of y: [5]
+GEOM q=1 d=-1 f=3 O=[0, 1, 2, 3] S=7: 30 solutions (30 pass Lemma L), orders of y: [5]
+GEOM q=1 d=-1 f=4 O=[0, 1, 2, 3] S=8: 56 solutions (56 pass Lemma L), orders of y: [5]
+GEOM q=1 d=-1 f=3 O=[0, 1] S=5: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=-1 f=4 O=[0, 1] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=-1 f=5 O=[0, 1] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=-1 f=3 O=[-1, 0, 1] S=6: 12 solutions (12 pass Lemma L), orders of y: [5]
+GEOM q=1 d=-1 f=4 O=[-1, 0, 1] S=7: 24 solutions (24 pass Lemma L), orders of y: [5]
+GEOM q=1 d=-1 f=5 O=[-1, 0, 1] S=8: 40 solutions (40 pass Lemma L), orders of y: [5]
+GEOM q=1 d=+0 f=2 O=[0, 1, 2] S=5: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+0 f=3 O=[0, 1, 2] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+0 f=4 O=[0, 1, 2] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+0 f=5 O=[0, 1, 2] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+0 f=2 O=[0, 1, 2, 3] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+0 f=3 O=[0, 1, 2, 3] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+0 f=4 O=[0, 1, 2, 3] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+0 f=3 O=[0, 1] S=5: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+0 f=4 O=[0, 1] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+0 f=5 O=[0, 1] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+0 f=3 O=[-1, 0, 1] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+0 f=4 O=[-1, 0, 1] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+0 f=5 O=[-1, 0, 1] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+1 f=2 O=[0, 1, 2] S=5: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+1 f=3 O=[0, 1, 2] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+1 f=4 O=[0, 1, 2] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+1 f=5 O=[0, 1, 2] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+1 f=2 O=[0, 1, 2, 3] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+1 f=3 O=[0, 1, 2, 3] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+1 f=4 O=[0, 1, 2, 3] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+1 f=3 O=[0, 1] S=5: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+1 f=4 O=[0, 1] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+1 f=5 O=[0, 1] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+1 f=3 O=[-1, 0, 1] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+1 f=4 O=[-1, 0, 1] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+1 f=5 O=[-1, 0, 1] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+2 f=2 O=[0, 1, 2] S=5: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+2 f=3 O=[0, 1, 2] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+2 f=4 O=[0, 1, 2] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+2 f=5 O=[0, 1, 2] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+2 f=2 O=[0, 1, 2, 3] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+2 f=3 O=[0, 1, 2, 3] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+2 f=4 O=[0, 1, 2, 3] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+2 f=3 O=[0, 1] S=5: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+2 f=4 O=[0, 1] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+2 f=5 O=[0, 1] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+2 f=3 O=[-1, 0, 1] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+2 f=4 O=[-1, 0, 1] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=1 d=+2 f=5 O=[-1, 0, 1] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=-1 f=2 O=[0] S=4: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=-1 f=3 O=[0] S=5: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=-1 f=4 O=[0] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=-1 f=5 O=[0] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=-1 f=6 O=[0] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=-1 f=1 O=[0, 1] S=5: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=-1 f=2 O=[0, 1] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=-1 f=3 O=[0, 1] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=-1 f=4 O=[0, 1] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=-1 f=0 O=[0, 1, 2] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=-1 f=1 O=[0, 1, 2] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=-1 f=2 O=[0, 1, 2] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=-1 f=3 O=[0, 1, 2] S=9: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=-1 f=0 O=[-1, 0, 1] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=-1 f=1 O=[-1, 0, 1] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=-1 f=2 O=[-1, 0, 1] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=-1 f=3 O=[-1, 0, 1] S=9: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=-1 f=1 O=[0] S=4: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=-1 f=2 O=[0] S=5: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=-1 f=3 O=[0] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=-1 f=4 O=[0] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=-1 f=5 O=[0] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=-1 f=0 O=[0, 1] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=-1 f=1 O=[0, 1] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=-1 f=2 O=[0, 1] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=-1 f=3 O=[0, 1] S=9: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=-1 f=0 O=[0, 1, 2] S=9: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=-1 f=1 O=[0, 1, 2] S=10: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=4 d=-1 f=0 O=[0] S=4: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=4 d=-1 f=1 O=[0] S=5: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=4 d=-1 f=2 O=[0] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=4 d=-1 f=3 O=[0] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=4 d=-1 f=4 O=[0] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=4 d=-1 f=0 O=[0, 1] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=4 d=-1 f=1 O=[0, 1] S=9: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=4 d=-1 f=2 O=[0, 1] S=10: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=+0 f=2 O=[0] S=4: 4 solutions (4 pass Lemma L), orders of y: [3]
+GEOM q=2 d=+0 f=3 O=[0] S=5: 6 solutions (6 pass Lemma L), orders of y: [3]
+GEOM q=2 d=+0 f=4 O=[0] S=6: 8 solutions (8 pass Lemma L), orders of y: [3]
+GEOM q=2 d=+0 f=5 O=[0] S=7: 10 solutions (10 pass Lemma L), orders of y: [3]
+GEOM q=2 d=+0 f=6 O=[0] S=8: 12 solutions (12 pass Lemma L), orders of y: [3]
+GEOM q=2 d=+0 f=1 O=[0, 1] S=5: 4 solutions (4 pass Lemma L), orders of y: [3]
+GEOM q=2 d=+0 f=2 O=[0, 1] S=6: 16 solutions (16 pass Lemma L), orders of y: [3]
+GEOM q=2 d=+0 f=3 O=[0, 1] S=7: 36 solutions (36 pass Lemma L), orders of y: [3]
+GEOM q=2 d=+0 f=4 O=[0, 1] S=8: 64 solutions (64 pass Lemma L), orders of y: [3]
+GEOM q=2 d=+0 f=0 O=[0, 1, 2] S=6: 8 solutions (8 pass Lemma L), orders of y: [3]
+GEOM q=2 d=+0 f=1 O=[0, 1, 2] S=7: 14 solutions (14 pass Lemma L), orders of y: [3]
+GEOM q=2 d=+0 f=2 O=[0, 1, 2] S=8: 44 solutions (44 pass Lemma L), orders of y: [3]
+GEOM q=2 d=+0 f=3 O=[0, 1, 2] S=9: 146 solutions (146 pass Lemma L), orders of y: [3]
+GEOM q=2 d=+0 f=0 O=[-1, 0, 1] S=6: 8 solutions (8 pass Lemma L), orders of y: [3]
+GEOM q=2 d=+0 f=1 O=[-1, 0, 1] S=7: 14 solutions (14 pass Lemma L), orders of y: [3]
+GEOM q=2 d=+0 f=2 O=[-1, 0, 1] S=8: 44 solutions (44 pass Lemma L), orders of y: [3]
+GEOM q=2 d=+0 f=3 O=[-1, 0, 1] S=9: 146 solutions (146 pass Lemma L), orders of y: [3]
+GEOM q=3 d=+0 f=1 O=[0] S=4: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=+0 f=2 O=[0] S=5: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=+0 f=3 O=[0] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=+0 f=4 O=[0] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=+0 f=5 O=[0] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=+0 f=0 O=[0, 1] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=+0 f=1 O=[0, 1] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=+0 f=2 O=[0, 1] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=+0 f=3 O=[0, 1] S=9: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=+0 f=0 O=[0, 1, 2] S=9: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=+0 f=1 O=[0, 1, 2] S=10: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=4 d=+0 f=0 O=[0] S=4: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=4 d=+0 f=1 O=[0] S=5: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=4 d=+0 f=2 O=[0] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=4 d=+0 f=3 O=[0] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=4 d=+0 f=4 O=[0] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=4 d=+0 f=0 O=[0, 1] S=8: 8 solutions (8 pass Lemma L), orders of y: [6]
+GEOM q=4 d=+0 f=1 O=[0, 1] S=9: 8 solutions (8 pass Lemma L), orders of y: [6]
+GEOM q=4 d=+0 f=2 O=[0, 1] S=10: 8 solutions (8 pass Lemma L), orders of y: [6]
+GEOM q=2 d=+1 f=2 O=[0] S=4: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=+1 f=3 O=[0] S=5: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=+1 f=4 O=[0] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=+1 f=5 O=[0] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=+1 f=6 O=[0] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=+1 f=1 O=[0, 1] S=5: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=+1 f=2 O=[0, 1] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=+1 f=3 O=[0, 1] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=+1 f=4 O=[0, 1] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=+1 f=0 O=[0, 1, 2] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=+1 f=1 O=[0, 1, 2] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=+1 f=2 O=[0, 1, 2] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=+1 f=3 O=[0, 1, 2] S=9: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=+1 f=0 O=[-1, 0, 1] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=+1 f=1 O=[-1, 0, 1] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=+1 f=2 O=[-1, 0, 1] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=2 d=+1 f=3 O=[-1, 0, 1] S=9: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=+1 f=1 O=[0] S=4: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=+1 f=2 O=[0] S=5: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=+1 f=3 O=[0] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=+1 f=4 O=[0] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=+1 f=5 O=[0] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=+1 f=0 O=[0, 1] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=+1 f=1 O=[0, 1] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=+1 f=2 O=[0, 1] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=+1 f=3 O=[0, 1] S=9: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=+1 f=0 O=[0, 1, 2] S=9: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=3 d=+1 f=1 O=[0, 1, 2] S=10: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=4 d=+1 f=0 O=[0] S=4: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=4 d=+1 f=1 O=[0] S=5: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=4 d=+1 f=2 O=[0] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=4 d=+1 f=3 O=[0] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=4 d=+1 f=4 O=[0] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=4 d=+1 f=0 O=[0, 1] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=4 d=+1 f=1 O=[0, 1] S=9: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=4 d=+1 f=2 O=[0, 1] S=10: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=5 d=+0 f=0 O=[0] S=5: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=5 d=+0 f=0 O=[0, 1] S=10: 10 solutions (10 pass Lemma L), orders of y: [6]
+GEOM q=5 d=+0 f=1 O=[0] S=6: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=5 d=+0 f=2 O=[0] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=6 d=+0 f=0 O=[0] S=6: 2 solutions (2 pass Lemma L), orders of y: [3]
+GEOM q=6 d=+0 f=1 O=[0] S=7: 2 solutions (2 pass Lemma L), orders of y: [3]
+GEOM q=6 d=+0 f=2 O=[0] S=8: 2 solutions (2 pass Lemma L), orders of y: [3]
+GEOM q=7 d=+0 f=0 O=[0] S=7: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=7 d=+0 f=1 O=[0] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=7 d=+0 f=2 O=[0] S=9: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=8 d=+0 f=0 O=[0] S=8: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=8 d=+0 f=1 O=[0] S=9: 0 solutions (0 pass Lemma L), orders of y: []
+GEOM q=8 d=+0 f=2 O=[0] S=10: 0 solutions (0 pass Lemma L), orders of y: []
+# orders of y over all solutions: {3: 590, 5: 254, 6: 34}
+# solutions with ord(y) not dividing 30: 0
