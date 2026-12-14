@@ -1,0 +1,15 @@
+# Round 38, track twinf: W2 = xxxxyXXXYYYXYYYXYxyyyxyyyxyyy (ab = (2,3)); tau = (x -> XYYY, y -> y) fixes W2 up to rotation/inversion.
+# Families (R37 bridge 5.1): A = Fam(W2,[r0]) contains r0 = xxxxyXXXy and s0 = xyXYYYXYYYXyxyyy;
+#                            B = tau(A) = Fam(W2,[t2]) contains tau(r0) = XYYYXYYYXYYYXyxyyyxyyyxy (cyclically = xyXYYYXYYYXYYYXyxyyyxyyy) and t2 = xxxyXXy.
+# A = B iff r0 is conjugate to tau(r0)^{+-1} in G_W2 = <x,y | W2>.  Each PERM line below shows that it is not (and that s0 is not
+# conjugate to t2^{+-1}), by a transitive permutation quotient on 16 points.  Format of experiments/round36_coord_sepcheck.py:
+#   PERM cls W u v n ximg yimg   (images of 0..n-1, i -> i^x; words read left to right).
+# The quotients come from Lam = <g, j | j^2, R>, which contains G_W2 with index 2 via x = g^-3 j, y = g^2 (tau = conjugation by g^3);
+# coset actions of Lam of index 16 (GAP LowIndexSubgroupsFpGroupIterator, experiments/round38_twinf_lamlow.g).
+# Lines a: H = <x,y> = transitive group 16T1842, |H| = 43008, O_2(H) = 2^7, H/O_2(H) = PGL(2,7) (= PSL(3,2):2).
+# Lines b: H = 16T1843, |H| = 43008 (not isomorphic to 16T1842).  In both, u and v have the same cycle type, so the checker uses
+# its brute-force conjugacy test over all 43008 elements of H.
+PERM W2_AB_r0_a xxxxyXXXYYYXYYYXYxyyyxyyyxyyy xxxxyXXXy XYYYXYYYXYYYXyxyyyxyyyxy 16 3,1,0,4,8,10,12,9,6,2,5,7,13,14,11,15 3,2,1,0,7,9,5,11,4,10,6,8,15,14,13,12
+PERM W2_AB_s0_a xxxxyXXXYYYXYYYXYxyyyxyyyxyyy xyXYYYXYYYXyxyyy xxxyXXy 16 3,1,0,4,8,10,12,9,6,2,5,7,13,14,11,15 3,2,1,0,7,9,5,11,4,10,6,8,15,14,13,12
+PERM W2_AB_r0_b xxxxyXXXYYYXYYYXYxyyyxyyyxyyy xxxxyXXXy XYYYXYYYXYYYXyxyyyxyyyxy 16 4,7,10,5,11,13,0,1,14,2,3,12,9,15,8,6 3,6,1,10,0,12,7,2,9,8,4,13,5,11,15,14
+PERM W2_AB_s0_b xxxxyXXXYYYXYYYXYxyyyxyyyxyyy xyXYYYXYYYXyxyyy xxxyXXy 16 4,7,10,5,11,13,0,1,14,2,3,12,9,15,8,6 3,6,1,10,0,12,7,2,9,8,4,13,5,11,15,14

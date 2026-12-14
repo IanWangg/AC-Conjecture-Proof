@@ -1,0 +1,51 @@
+# Round 38 twinf: the (K_adj) pair not separated by SL(2,p<=13) and index<=12:
+# W = XXXXYYxYXyyyXyyyXYxxxxy, u = XXXyxxy (non-base key), base partners t7 = XXXXyxxxy, t5 = XYxYYYxYXyyyXyyy
+## SL(2,p), p = 17, 19, 23 (experiments/round38_twinf_kadjsep.py W 18 17,19,23):
+# W XXXXYYxYXyyyXyyyXYxxxxy base partners [(7, 'XXXXyxxxy'), (5, 'XYxYYYxYXyyyXyyy')] candidates 10
+# SL(2,p) solutions used: 2799
+# separated pairs: 0  unseparated pairs: 20
+# UNSEP XXXyXXXyxYxxxYxy XXXXyxxxy
+# UNSEP XXXyXXXyxYxxxYxy XYxYYYxYXyyyXyyy
+# UNSEP XXXyxxy XXXXyxxxy
+# UNSEP XXXyxxy XYxYYYxYXyyyXyyy
+# UNSEP XXyyXyyXyyXyy XXXXyxxxy
+# UNSEP XXyyXyyXyyXyy XYxYYYxYXyyyXyyy
+# UNSEP XYXYXyxyxy XXXXyxxxy
+# UNSEP XYXYXyxyxy XYxYYYxYXyyyXyyy
+# UNSEP XYxYXyyXyyXyy XXXXyxxxy
+# UNSEP XYxYXyyXyyXyy XYxYYYxYXyyyXyyy
+# UNSEP XYxYxYxYxY XXXXyxxxy
+# UNSEP XYxYxYxYxY XYxYYYxYXyyyXyyy
+# UNSEP XyXyXyXyXyyy XXXXyxxxy
+# UNSEP XyXyXyXyXyyy XYxYYYxYXyyyXyyy
+# UNSEP XYXYXYXyxyxyxy XXXXyxxxy
+# UNSEP XYXYXYXyxyxyxy XYxYYYxYXyyyXyyy
+# UNSEP XYxYxYxYxYxYXy XXXXyxxxy
+# UNSEP XYxYxYxYxYxYXy XYxYYYxYXyyyXyyy
+# UNSEP XYxYxYxYxYxYxY XXXXyxxxy
+# UNSEP XYxYxYxYxYxYxY XYxYYYxYXyyyXyyy
+## GAP coset actions of G_W, index <= 12 (round38_twinf_kadj_gap.g): u not separated from t7, t5 (14 actions); see the DoW line
+XXXXYYxYXyyyXyyyXYxxxxy actions 14 unseparated left 2 
+[ [ "XXXyxxy", "XXXXyxxxy" ], [ "XXXyxxy", "XYxYYYxYXyyyXyyy" ] ]
+## <x,y | W, u>: permutation representations of degree 2..14 (experiments/round38_twinf_kadj_hard.g):
+|<x,y | W, t7>| = 1  |<x,y | W, t5>| = 1
+abelian invariants of <W,u>: [  ]
+index 2 done, found = false
+index 3 done, found = false
+index 4 done, found = false
+index 5 done, found = false
+index 6 done, found = false
+index 7 done, found = false
+index 8 done, found = false
+index 9 done, found = false
+index 10 done, found = false
+index 11 done, found = false
+index 12 done, found = false
+index 13 done, found = false
+index 14 done, found = false
+## frozen-family BFS from u (experiments/round38_twinf_frozenbfs.py W XXXyxxy L BUDGET XXXXyxxxy,XYxYYYxYXyyyXyyy):
+#   L = 26: 20 states complete, no target;  L = 30: 53;  L = 34: 60;  L = 38: 149;  L = 44: 1921;  L = 50: 56437 (221 s) -- no target reached
+#   from t7 at L = 34: HIT t5 after one substitution (t7, t5 in one W-frozen family)
+## coset enumeration of <y> in <x,y | W, u> (CosetTableDefaultMaxLimit 3*10^7): exceeded 32,768,000 cosets -- undecided
+## SL(2,p) solutions of W(a,b) = I, p <= 23 (a over the class types used by kadjsep): all have tr[a,b] = 2 (p: solutions = 5:49, 7:121, 11:241, 13:385, 17:577, 19:901, 23:1321)
+## coset actions of G_W of index 13..16 (experiments/round38_twinf_kadj_hard16.g): the low-index iterator produced no subgroup of index >= 13 within the 900 s limit (no output) -- not run to completion

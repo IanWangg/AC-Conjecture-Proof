@@ -1,0 +1,36 @@
+# Round 38 twinf: all-partner frame test (experiments/round38_twinf_twrun.py 30 34 slice_f0_L44_w34.txt slice_f1_L51.txt slice_f0_L45_w30.txt)
+# ELL = 30 (torus words |t| <= 30 in every word of each class's minimal level set), WL <= 34.  Slice files: R37 round37_bridge_open.cpp dumps.
+# NOTE: the line '# other-key presentation-level candidates' is only meaningful with --kadj, which was OFF in this run.
+# torus words: T(2,7) 206, T(2,5) 310, ELL 30, level True
+# classes 14917 read in 86.4s
+# 2000 classes 122s
+# 4000 classes 219s
+# 6000 classes 306s
+# 8000 classes 411s
+# 10000 classes 542s
+# 12000 classes 652s
+# 14000 classes 729s
+# time 764s
+# classes with a T(2,5) partner 740
+# classes with a T(2,7) partner 14190
+# classes with both 13
+# classes with no partner found 0
+# (TW) violations (classes with > 1 left D-coset): 0
+# classes with both T(2,5) and T(2,7) partners (cross-slice instances): 13
+BOTH XXXYXXXYxyxxxYYYXyy 19 {'(0, 1, -1, 3)': [('T5', 16), ('T7', 9), ('slice', 'slice_f0_L44_w34.txt'), ('slice', 'slice_f0_L45_w30.txt')]}
+BOTH XXXYXXXYxYYYXyyyxxyxY 21 {'(0, 1, -1, 3)': [('T5', 16), ('T7', 9), ('slice', 'slice_f0_L44_w34.txt'), ('slice', 'slice_f0_L45_w30.txt')]}
+BOTH XXXYXyxxxYYYXyyyxxyXY 21 {'(0, 1, -1, 3)': [('T5', 16), ('T7', 9), ('slice', 'slice_f0_L44_w34.txt'), ('slice', 'slice_f0_L45_w30.txt')]}
+BOTH XXXYXXXYxYYXyyyXYxxxyxY 23 {'(0, 1, -1, 3)': [('T5', 16), ('T7', 9), ('slice', 'slice_f0_L44_w34.txt'), ('slice', 'slice_f0_L45_w30.txt')]}
+BOTH XXXYXXXYxYXyyyXYYxxxyxY 23 {'(0, 1, -1, 3)': [('T5', 16), ('T7', 9), ('slice', 'slice_f0_L44_w34.txt'), ('slice', 'slice_f0_L45_w30.txt')]}
+BOTH XXXXYYxYXyyyXyyyXYxxxxy 23 {'(1, 0, 0, -1)': [('T5', 16), ('T7', 9), ('slice', 'slice_f0_L44_w34.txt'), ('slice', 'slice_f0_L45_w30.txt')]}
+BOTH XXXXYxYXyyyXyyyXYxYxxxy 23 {'(1, 0, 0, -1)': [('T5', 16), ('T7', 9), ('slice', 'slice_f0_L44_w34.txt'), ('slice', 'slice_f0_L45_w30.txt')]}
+BOTH XXXXYYxYYYxyXyyyXyxxxxy 23 {'(1, 0, 0, -1)': [('T5', 16), ('T7', 9), ('slice', 'slice_f0_L44_w34.txt'), ('slice', 'slice_f0_L45_w30.txt')]}
+BOTH XXXXYxxxyxyyyxYXYYYXYxy 23 {'(1, -1, 0, -1)': [('T5', 16), ('T7', 9), ('slice', 'slice_f0_L44_w34.txt'), ('slice', 'slice_f0_L45_w30.txt')]}
+BOTH XXXXYxYYYxyXyyyXyxYxxxy 23 {'(1, 0, 0, -1)': [('T5', 16), ('T7', 9), ('slice', 'slice_f0_L44_w34.txt'), ('slice', 'slice_f0_L45_w30.txt')]}
+BOTH XXXXYYYXyxyyyxyXYYxxxxy 23 {'(1, -1, 0, -1)': [('T5', 16), ('T7', 9), ('slice', 'slice_f0_L44_w34.txt'), ('slice', 'slice_f0_L45_w30.txt')]}
+BOTH XXXYXyxxxYXyyyXYYxxxyXY 23 {'(0, 1, -1, 3)': [('T5', 16), ('T7', 9), ('slice', 'slice_f0_L44_w34.txt'), ('slice', 'slice_f0_L45_w30.txt')]}
+BOTH XXXYXXYYYxyyyxyxxxyxY 21 {'(0, 1, -1, 3)': [('T5', 13), ('T5', 16), ('T7', 9), ('T7', 14), ('slice', 'slice_f0_L45_w30.txt')]}
+# other-key presentation-level candidates (chi = +-1, key not a base key): 0
+# partner (type,|t|) statistics from the pickle: T5: 7 (576 classes), 11 (151), 13 (1), 16 (13); T7: 9 (10261), 13 (9), 14 (3), 15 (3595), 17 (325); max |t| found 17.
+# normal-frame lengths (x^7y^2 / x^5y^2) of the 13 cross-type classes, computed transporters:
+#   T7: 42-45; T5: 53, 63, 59, 61, 61, 75, 69, 73, 67, 67, 73, 55, 57 (in the order of the BOTH lines)
