@@ -1,0 +1,242 @@
+# Round 41 stable, Q2 (research/round-41-stable.md sec. 2): R107's Gamma_2, the Alexander polynomial of ker w, the A5 counts
+# of the tw = 2 classes of B^3's cap-6 component, and the L~ / N move tests.
+# Reproduction: bash experiments/round41_stable_runs.sh S R40CENSUS q2   (S = scratch directory; the GAP scripts are
+# written by that script: q2/g2.g, q2/types.g, q2/alex2check.g).
+
+## 1. GAP on the R107 core Gamma_2 = <a,b,c | b a b^-1 c^-1 a c a^-1 c^-1 a^-1 c a, (c^-2 a c b^-1)^2, (c^-1 b c a)^2>
+##    (q2/g2.g; GQuotients counts epimorphisms up to automorphisms of the target; D_inf = Z/2 * Z/2 for comparison)
+AbelianInvariants(G) = [ 2, 2 ]
+simplified: gens 3 rels [ 8, 10, 11 ]
+#I  generators: [ a, b, c ]
+#I  relators:
+#I  1.  8  [ -3, 2, 3, 1, -3, 2, 3, 1 ]
+#I  2.  10  [ -3, -3, 1, 3, -2, -3, -3, 1, 3, -2 ]
+#I  3.  11  [ 2, 1, -2, -3, 1, 3, -1, -3, -1, 3, 1 ]
+subgroups of index <= 5 (conj. classes): 28
+  index 1 ab [ 2, 2 ]
+  index 2 ab [ 2, 2 ]
+  index 3 ab [ 2, 2 ]
+  index 4 ab [ 2, 2 ]
+  index 5 ab [ 2, 2 ]
+  index 5 ab [ 2, 2, 2, 2 ]
+  index 5 ab [ 2, 2, 2, 2 ]
+  index 5 ab [ 2, 2, 2, 2, 2 ]
+  index 5 ab [ 2, 2, 2, 2, 3 ]
+  index 2 ab [ 0 ]
+  index 2 ab [ 2, 2 ]
+  index 4 ab [ 2, 2 ]
+  index 5 ab [ 2, 2, 2, 2 ]
+  index 4 ab [ 0 ]
+  index 5 ab [ 2, 2, 2, 2, 2 ]
+  index 5 ab [ 2, 2, 2, 2 ]
+  index 5 ab [ 2, 2, 2, 2, 3, 5 ]
+  index 5 ab [ 2, 2, 2, 2, 3 ]
+  index 5 ab [ 2, 2, 3, 5 ]
+  index 5 ab [ 2, 2, 2, 2, 3, 5 ]
+  index 5 ab [ 0, 2, 2, 3 ]
+  index 5 ab [ 2, 2, 3, 5 ]
+  index 5 ab [ 0, 2, 2, 2, 2 ]
+  index 5 ab [ 2, 2, 2, 2, 3, 5 ]
+  index 5 ab [ 0, 2, 2 ]
+  index 5 ab [ 0, 2, 2 ]
+  index 5 ab [ 2, 2, 2, 2, 3 ]
+  index 5 ab [ 0, 2, 2, 2, 2 ]
+D_inf: subgroups of index <= 5: 9
+  index 1 ab [ 2, 2 ]
+  index 2 ab [ 2, 2 ]
+  index 3 ab [ 2, 2 ]
+  index 4 ab [ 2, 2 ]
+  index 5 ab [ 2, 2 ]
+  index 2 ab [ 2, 2 ]
+  index 4 ab [ 2, 2 ]
+  index 2 ab [ 0 ]
+  index 4 ab [ 0 ]
+epimorphism classes onto A5 (order 60): G 13  D_inf 0
+epimorphism classes onto PSL(3,2) (order 168): G 6  D_inf 0
+epimorphism classes onto A6 (order 360): G 15  D_inf 0
+epimorphism classes onto PSL(2,8) (order 504): G 20  D_inf 0
+epimorphism classes onto PSL(2,11) (order 660): G 0  D_inf 0
+epimorphism classes onto PSL(2,13) (order 1092): G 59  D_inf 0
+epimorphism classes onto S5 (order 120): G 6  D_inf 0
+epimorphism classes onto PSL(3,2) : C2 (order 336): G 32  D_inf 0
+
+## 2. One class per A5-count type of B^3's tw = 2 classes (4 random V = 6 classes per count, the first used here),
+##    with the R107 and C4 cores (q2/types.g): numbers of epimorphism classes onto
+##    [A5, PSL(2,7), A6, PSL(2,8), PSL(2,11), PSL(2,13)], and abelian invariants of the subgroups of index <= 3
+R107core gens 3: [ 13, 6, 15, 20, 0, 59 ]  L2ab: 
+[ [ [ 0 ], 1 ], [ [ 2, 2 ], 4 ] ]
+C4core gens 3: [ 13, 2, 15, 2, 30, 7 ]  L2ab: 
+[ [ [ 0 ], 1 ], [ [ 2, 2 ], 2 ], [ [ 2, 2, 5 ], 2 ] ]
+B3_c256 gens 2: [ 0, 0, 0, 0, 0, 0 ]  L2ab: [ [ [ 0 ], 1 ], [ [ 2, 2 ], 4 ] ]
+B3_c496 gens 3: [ 2, 3, 0, 6, 3, 8 ]  L2ab: [ [ [ 0 ], 1 ], [ [ 2, 2 ], 4 ] ]
+B3_c616 gens 3: [ 3, 2, 1, 2, 0, 7 ]  L2ab: [ [ [ 0 ], 1 ], [ [ 2, 2 ], 4 ] ]
+B3_c856 gens 2: [ 5, 3, 8, 15, 27, 16 ]  L2ab: 
+[ [ [ 0 ], 1 ], [ [ 2, 2 ], 1 ], [ [ 2, 2, 5, 5 ], 1 ], [ [ 2, 2, 7 ], 2 ] ]
+B3_c1096 gens 2: [ 5, 8, 14, 18, 12, 58 ]  L2ab: 
+[ [ [ 0 ], 1 ], [ [ 2, 2 ], 1 ], [ [ 2, 2, 4, 4 ], 1 ], [ [ 2, 2, 5 ], 2 ] ]
+B3_c1216 gens 2: [ 8, 4, 4, 16, 6, 46 ]  L2ab: 
+[ [ [ 0 ], 1 ], [ [ 2, 2 ], 3 ], [ [ 2, 2, 2, 2 ], 1 ] ]
+B3_c1456 gens 3: [ 9, 0, 0, 18, 0, 54 ]  L2ab: 
+[ [ [ 0 ], 1 ], [ [ 2, 2 ], 1 ], [ [ 2, 2, 2, 2 ], 3 ], [ [ 2, 2, 3 ], 2 ] ]
+B3_c1696 gens 3: [ 10, 0, 15, 0, 30, 0 ]  L2ab: 
+[ [ [ 0 ], 1 ], [ [ 2, 2 ], 2 ], [ [ 2, 2, 5 ], 2 ] ]
+B3_c2296 gens 3: [ 17, 0, 30, 0, 70, 0 ]  L2ab: 
+[ [ [ 0 ], 1 ], [ [ 2, 2 ], 3 ], [ [ 2, 2, 5, 5 ], 1 ] ]
+
+## 3. Independent check of the Alexander polynomials at t = -1 (GAP, q2/alex2check.g): Gamma' = derived subgroup =
+##    the index-2 subgroup of K = ker w with K/Gamma' = Z/2; H_1(Gamma') = Z + A/(t+1)A, of order |Delta_1(-1)|:
+##    predicted 1 (R107, 256, 496, 616, 1216, 2296), 25 (C4, 1096, 1696), 49 (856), 9 (1456)
+R107core: index of derived subgroup 4, H_1(Gamma') = [ 0 ]
+C4core: index of derived subgroup 4, H_1(Gamma') = [ 0, 5, 5 ]
+B3_c256: index of derived subgroup 4, H_1(Gamma') = [ 0 ]
+B3_c496: index of derived subgroup 4, H_1(Gamma') = [ 0 ]
+B3_c616: index of derived subgroup 4, H_1(Gamma') = [ 0 ]
+B3_c856: index of derived subgroup 4, H_1(Gamma') = [ 0, 7, 7 ]
+B3_c1096: index of derived subgroup 4, H_1(Gamma') = [ 0, 5, 5 ]
+B3_c1216: index of derived subgroup 4, H_1(Gamma') = [ 0 ]
+B3_c1456: index of derived subgroup 4, H_1(Gamma') = [ 0, 3, 3 ]
+B3_c1696: index of derived subgroup 4, H_1(Gamma') = [ 0, 5, 5 ]
+B3_c2296: index of derived subgroup 4, H_1(Gamma') = [ 0 ]
+
+## 4. Alexander polynomial Delta_1 of ker w (experiments/round41_stable_alexander.py)
+### controls (mode controls): ker w = knot group
+expected t^2 - t + 1: trefoil x Z/2 (generator order xys): Gamma gens 3 -> 3 after Tietze, relators 4; ker w: 5 gens, 8 rels; H_1(ker w) = Z^1 + 0; Delta_1 = t**2 - t + 1
+expected t^2 - t + 1: trefoil x Z/2 (generator order sxy): Gamma gens 3 -> 3 after Tietze, relators 4; ker w: 5 gens, 8 rels; H_1(ker w) = Z^1 + 0; Delta_1 = t**2 - t + 1
+expected t^2 - 3t + 1: figure-eight x Z/2 (generator order xys): Gamma gens 3 -> 3 after Tietze, relators 4; ker w: 5 gens, 8 rels; H_1(ker w) = Z^1 + 0; Delta_1 = t**2 - 3*t + 1
+expected t^2 - 3t + 1: figure-eight x Z/2 (generator order sxy): Gamma gens 3 -> 3 after Tietze, relators 4; ker w: 5 gens, 8 rels; H_1(ker w) = Z^1 + 0; Delta_1 = t**2 - 3*t + 1
+### cores (mode core)
+R107 core: Gamma gens 3 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+C4 core: Gamma gens 3 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**4 - t**3 + t**2 - t + 1)**2 (a square)
+D_inf control: Gamma gens 2 -> 2 after Tietze, relators 2; ker w: 3 gens, 4 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+### 12 random tw = 2 members of R107's walk (results/round40_stable_r107_walk_tw4.lt.gz, shuf seed 41: q2/r107_tw2_s12.lt)
+line 1 (tw 2, V 14): Gamma gens 15 -> 4 after Tietze, relators 4; ker w: 7 gens, 8 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 2 (tw 2, V 13): Gamma gens 14 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 3 (tw 2, V 15): Gamma gens 16 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 4 (tw 2, V 13): Gamma gens 14 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 5 (tw 2, V 15): Gamma gens 16 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 6 (tw 2, V 13): Gamma gens 14 -> 4 after Tietze, relators 4; ker w: 7 gens, 8 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 7 (tw 2, V 13): Gamma gens 14 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 8 (tw 2, V 15): Gamma gens 16 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 9 (tw 2, V 11): Gamma gens 12 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 10 (tw 2, V 15): Gamma gens 16 -> 4 after Tietze, relators 4; ker w: 7 gens, 8 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 11 (tw 2, V 13): Gamma gens 14 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 12 (tw 2, V 13): Gamma gens 14 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+### B^3's cap-6 component, V <= 5, the first 3 classes of each A5 count (q2/b3v5_types.lt; counts in the order
+### 256, 616, 856, 1096, 1216, 1456, 1696, 2296, three lines each)
+line 1 (tw 2, V 5): Gamma gens 6 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 2 (tw 2, V 5): Gamma gens 6 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 3 (tw 2, V 5): Gamma gens 6 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 4 (tw 2, V 5): Gamma gens 6 -> 2 after Tietze, relators 2; ker w: 3 gens, 4 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 5 (tw 2, V 5): Gamma gens 6 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 6 (tw 2, V 5): Gamma gens 6 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 7 (tw 2, V 5): Gamma gens 6 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (2*t**2 - 3*t + 2)**2 (a square)
+line 8 (tw 2, V 5): Gamma gens 6 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (2*t**2 - 3*t + 2)**2 (a square)
+line 9 (tw 2, V 5): Gamma gens 6 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (2*t**2 - 3*t + 2)**2 (a square)
+line 10 (tw 2, V 4): Gamma gens 5 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**2 - 3*t + 1)**2 (a square)
+line 11 (tw 2, V 5): Gamma gens 6 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**2 - 3*t + 1)**2 (a square)
+line 12 (tw 2, V 5): Gamma gens 6 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**2 - 3*t + 1)**2 (a square)
+line 13 (tw 2, V 5): Gamma gens 6 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**4 - t**2 + 1)**2 (a square)
+line 14 (tw 2, V 5): Gamma gens 6 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**4 - t**2 + 1)**2 (a square)
+line 15 (tw 2, V 5): Gamma gens 6 -> 2 after Tietze, relators 2; ker w: 3 gens, 4 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**4 - t**2 + 1)**2 (a square)
+line 16 (tw 2, V 5): Gamma gens 6 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**2 - t + 1)**2 (a square)
+line 17 (tw 2, V 5): Gamma gens 6 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**2 - t + 1)**2 (a square)
+line 18 (tw 2, V 5): Gamma gens 6 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**2 - t + 1)**2 (a square)
+line 19 (tw 2, V 5): Gamma gens 6 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**4 - t**3 + t**2 - t + 1)**2 (a square)
+line 20 (tw 2, V 5): Gamma gens 6 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**4 - t**3 + t**2 - t + 1)**2 (a square)
+line 21 (tw 2, V 5): Gamma gens 6 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**4 - t**3 + t**2 - t + 1)**2 (a square)
+line 22 (tw 2, V 5): Gamma gens 6 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**8 - t**7 + t**5 - t**4 + t**3 - t + 1)**2 (a square)
+line 23 (tw 2, V 5): Gamma gens 6 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**8 - t**7 + t**5 - t**4 + t**3 - t + 1)**2 (a square)
+line 24 (tw 2, V 5): Gamma gens 6 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**8 - t**7 + t**5 - t**4 + t**3 - t + 1)**2 (a square)
+### B^3's cap-6 component, V = 6, 4 random classes of each A5 count (q2/b3c6_types.txt; counts in the order
+### 256, 496, 616, 856, 1096, 1216, 1456, 1696, 2296, four lines each)
+line 1 (tw 2, V 6): Gamma gens 7 -> 2 after Tietze, relators 2; ker w: 3 gens, 4 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 2 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 3 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 4 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 5 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 6 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 7 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 8 (tw 2, V 6): Gamma gens 7 -> 2 after Tietze, relators 2; ker w: 3 gens, 4 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 9 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 10 (tw 2, V 6): Gamma gens 7 -> 2 after Tietze, relators 2; ker w: 3 gens, 4 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 11 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 12 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = 1 (a square)
+line 13 (tw 2, V 6): Gamma gens 7 -> 2 after Tietze, relators 2; ker w: 3 gens, 4 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (2*t**2 - 3*t + 2)**2 (a square)
+line 14 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (2*t**2 - 3*t + 2)**2 (a square)
+line 15 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (2*t**2 - 3*t + 2)**2 (a square)
+line 16 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (2*t**2 - 3*t + 2)**2 (a square)
+line 17 (tw 2, V 6): Gamma gens 7 -> 2 after Tietze, relators 2; ker w: 3 gens, 4 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**2 - 3*t + 1)**2 (a square)
+line 18 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**2 - 3*t + 1)**2 (a square)
+line 19 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**2 - 3*t + 1)**2 (a square)
+line 20 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**2 - 3*t + 1)**2 (a square)
+line 21 (tw 2, V 6): Gamma gens 7 -> 2 after Tietze, relators 2; ker w: 3 gens, 4 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**4 - t**2 + 1)**2 (a square)
+line 22 (tw 2, V 6): Gamma gens 7 -> 2 after Tietze, relators 2; ker w: 3 gens, 4 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**4 - t**2 + 1)**2 (a square)
+line 23 (tw 2, V 6): Gamma gens 7 -> 2 after Tietze, relators 2; ker w: 3 gens, 4 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**4 - t**2 + 1)**2 (a square)
+line 24 (tw 2, V 6): Gamma gens 7 -> 2 after Tietze, relators 2; ker w: 3 gens, 4 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**4 - t**2 + 1)**2 (a square)
+line 25 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**2 - t + 1)**2 (a square)
+line 26 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**2 - t + 1)**2 (a square)
+line 27 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**2 - t + 1)**2 (a square)
+line 28 (tw 2, V 6): Gamma gens 7 -> 2 after Tietze, relators 2; ker w: 3 gens, 4 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**2 - t + 1)**2 (a square)
+line 29 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**4 - t**3 + t**2 - t + 1)**2 (a square)
+line 30 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**4 - t**3 + t**2 - t + 1)**2 (a square)
+line 31 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**4 - t**3 + t**2 - t + 1)**2 (a square)
+line 32 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**4 - t**3 + t**2 - t + 1)**2 (a square)
+line 33 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**8 - t**7 + t**5 - t**4 + t**3 - t + 1)**2 (a square)
+line 34 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**8 - t**7 + t**5 - t**4 + t**3 - t + 1)**2 (a square)
+line 35 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**8 - t**7 + t**5 - t**4 + t**3 - t + 1)**2 (a square)
+line 36 (tw 2, V 6): Gamma gens 7 -> 3 after Tietze, relators 3; ker w: 5 gens, 6 rels; H_1(ker w) = Z^1 + 0; Delta_1 = (t**8 - t**7 + t**5 - t**4 + t**3 - t + 1)**2 (a square)
+
+## 5. |Hom(Gamma, A5)| of the tw = 2 classes of B^3's cap-6 component with positive greedy residual
+##    (round40_stable_a5 a5 --countonly 1 --tietze 1; A5classes = conjugacy classes of epimorphisms under A5)
+### V <= 5 (from the Q1 BFS dump): 1,261 classes
+tested 1261 in 5.8s
+  tw=2 count=1096 A5classes=10: 15
+  tw=2 count=1216 A5classes=16: 3
+  tw=2 count=1456 A5classes=18: 833
+  tw=2 count=1696 A5classes=20: 144
+  tw=2 count=2296 A5classes=34: 14
+  tw=2 count=256 A5classes=0: 158
+  tw=2 count=616 A5classes=6: 90
+  tw=2 count=856 A5classes=10: 4
+### all V <= 6 (resid39 bfs ... --dumplo 2 --dumphi 2): 238,176 tw = 2 classes, 226,586 with residual 0 (free,
+### count 256 = 16^2), 11,590 with positive residual:
+   expanded 1769472 seen 1778733 (541s)
+bfs done in 549 s
+a5 counts done in 54 s
+tested 11590 in 53.6s
+  tw=2 count=1096 A5classes=10: 165
+  tw=2 count=1216 A5classes=16: 37
+  tw=2 count=1456 A5classes=18: 7824
+  tw=2 count=1696 A5classes=20: 1127
+  tw=2 count=2296 A5classes=34: 101
+  tw=2 count=256 A5classes=0: 1232
+  tw=2 count=496 A5classes=4: 6
+  tw=2 count=616 A5classes=6: 1057
+  tw=2 count=856 A5classes=10: 41
+### the 11,590 counts with codes: results/round41_stable_q2_b3tw2_counts.txt.gz (lines: count=N tw V code)
+
+## 6. Second check of the counts: Python enumeration (experiments/round40_stable_corecount.py) on the Tietze-reduced
+##    presentation of the first class of each count in q2/b3c6_types.txt (q2/second_check.py)
+C++ count=256 | Python corecount on the Tietze-reduced presentation (2 gens): count 256 transitive 120
+C++ count=496 | Python corecount on the Tietze-reduced presentation (3 gens): count 496 transitive 360
+C++ count=616 | Python corecount on the Tietze-reduced presentation (3 gens): count 616 transitive 480
+C++ count=856 | Python corecount on the Tietze-reduced presentation (2 gens): count 856 transitive 720
+C++ count=1096 | Python corecount on the Tietze-reduced presentation (2 gens): count 1096 transitive 960
+C++ count=1216 | Python corecount on the Tietze-reduced presentation (2 gens): count 1216 transitive 1080
+C++ count=1456 | Python corecount on the Tietze-reduced presentation (3 gens): count 1456 transitive 1200
+C++ count=1696 | Python corecount on the Tietze-reduced presentation (3 gens): count 1696 transitive 1560
+C++ count=2296 | Python corecount on the Tietze-reduced presentation (3 gens): count 2296 transitive 2160
+
+## 7. Moves
+### 4 R107 tw = 2 members (the first 4 of q2/r107_tw2_s12.lt), all neighbours by L~ and N (reach41 neigh, cap 30):
+  L tw=2: 44
+  L tw=4: 284
+  N tw=5: 30
+  N tw=7: 78
+  N tw=9: 57
+  (the 4 sources have count 1816; N never gives tw = 3: N changes tw by an odd number, research sec. 2.4)
+### |Hom(-, A5)| of the 44 tw-preserving L~ neighbours:
+     44   count=1816
+### B^3: the first 2 classes of each A5 count at V <= 5 (q2/b3_types16.lt, 16 classes), L~ neighbours (cap 30):
+### 71 tw-preserving L~ neighbours, count of the neighbour = count of its source in every case:
+  neighbours keeping the source's count: 71, changing it: 0; by count: count=256: 8, count=616: 9, count=856: 7, count=1096: 9, count=1216: 14, count=1456: 9, count=1696: 8, count=2296: 7

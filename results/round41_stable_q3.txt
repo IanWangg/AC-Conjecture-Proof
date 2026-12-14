@@ -1,0 +1,97 @@
+# Round 41 stable, Q3 (research/round-41-stable.md sec. 3): the all-twisted enumerator (experiments/round41_stable_enumtw.cpp)
+# Reproduction: bash experiments/round41_stable_runs.sh S R40CENSUS q3
+
+## 1. Validation against Round 40's census (round40_stable_enum output enum_v1..5.txt restricted to tw = V + 1)
+V=1: Round 40 0, Round 41 0, symmetric difference 0
+V=2: Round 40 2, Round 41 2, symmetric difference 0
+V=3: Round 40 13, Round 41 13, symmetric difference 0
+V=4: Round 40 156, Round 41 156, symmetric difference 0
+V=5: Round 40 1760, Round 41 1760, symmetric difference 0
+status letters (T = contractible by Tietze, U = undecided): V=5 Round 40:    1759 T       1 U   Round 41:    1759 T       1 U 
+
+## 2. Search statistics with the cut (cut on) and without it (--cut 0; Round 40's numbers for V = 5)
+V=1 nodes=174 cut=57 complete=2 canonical(classes)=2 time=0.0s (cut on)
+V=1 nodes=313 cut=0 complete=11 canonical(classes)=11 time=0.0s (cut off)
+  V=1: outputs with and without the cut identical
+V=2 nodes=2599 cut=830 complete=30 canonical(classes)=30 time=0.0s (cut on)
+V=2 nodes=3878 cut=0 complete=173 canonical(classes)=173 time=0.0s (cut off)
+  V=2: outputs with and without the cut identical
+V=3 nodes=28758 cut=8491 complete=1355 canonical(classes)=1355 time=0.0s (cut on)
+V=3 nodes=65123 cut=0 complete=5929 canonical(classes)=5929 time=0.1s (cut off)
+  V=3: outputs with and without the cut identical
+V=4 nodes=1420829 cut=377894 complete=89541 canonical(classes)=89541 time=2.3s (cut on)
+V=4 nodes=3905204 cut=0 complete=405607 canonical(classes)=405607 time=5.8s (cut off)
+  V=4: outputs with and without the cut identical
+V=5 nodes=117074472 cut=28949211 complete=8308395 canonical(classes)=8308395 time=263.4s (cut on)
+faces: F1:3244344 F2:3209156 F3:1422890 F4:364406 F5:60700 F6:6899
+chi=1: 6899  |det|=1: 1760  all-twisted: Tietze-trivial (contractible): 1759  undecided: 1
+contractible by (V,tw): (5,6):1759
+undecided by (V,tw): (5,6):1
+V=5 without the cut (Round 40, enum_v5.log): V=5 nodes=334628199 complete=39115002 canonical(classes)=39115002 time=507.2s
+
+## 3. The partition option (--part R K Q) checked at V = 4: union of the parts R = 0, 1, 2 of K = 3 equals the full output
+Q=4: lines 156, distinct 156, symmetric difference with the full V=4 output 0
+Q=8: lines 156, distinct 156, symmetric difference with the full V=4 output 0
+Q=12: lines 156, distinct 156, symmetric difference with the full V=4 output 0
+V=5, part 0 of 12 at position 8 (time profile: the first 20% of the subtrees take 95% of the time):
+V=5 nodes=9732495 cut=2417541 complete=695237 canonical(classes)=695237 time=17.1s (cut on)
+part 0 of 12 at position 8: split=125343 nodes at position 8, 10446 in this part
+  progress: split index 23988, in part 2000, nodes 9503750, all-twisted classes 103, 16s
+  progress: split index 47988, in part 4000, nodes 9723381, all-twisted classes 103, 17s
+  progress: split index 71988, in part 6000, nodes 9726539, all-twisted classes 103, 17s
+  progress: split index 95988, in part 8000, nodes 9729217, all-twisted classes 103, 17s
+  progress: split index 119988, in part 10000, nodes 9731901, all-twisted classes 103, 17s
+
+## 4. V = 6
+### (A) parts 0..9 of 500 at position 10 (550,016 search nodes at position 10), complete
+part 0: V=6 nodes=57486235 cut=12926853 complete=5029038 canonical(classes)=5029038 time=102.8s (cut on) |  1101 in this part | exit 0 after 103 s | lines 78 (     74 T       4 U )
+part 1: V=6 nodes=24409597 cut=5896362 complete=1678245 canonical(classes)=1678245 time=32.8s (cut on) |  1101 in this part | exit 0 after 33 s | lines 5 (      5 T )
+part 2: V=6 nodes=37535039 cut=8644804 complete=3025778 canonical(classes)=3025778 time=46.3s (cut on) |  1101 in this part | exit 0 after 46 s | lines 7 (      7 T )
+part 3: V=6 nodes=21968532 cut=5291142 complete=1505660 canonical(classes)=1505660 time=28.4s (cut on) |  1101 in this part | exit 0 after 28 s | lines 4 (      4 T )
+part 4: V=6 nodes=26073475 cut=6381620 complete=1842712 canonical(classes)=1842712 time=33.5s (cut on) |  1101 in this part | exit 0 after 34 s | lines 16 (     16 T )
+part 5: V=6 nodes=30573418 cut=7314111 complete=2169044 canonical(classes)=2169044 time=40.8s (cut on) |  1101 in this part | exit 0 after 41 s | lines 22 (     22 T )
+part 6: V=6 nodes=25019470 cut=6022052 complete=1715372 canonical(classes)=1715372 time=33.6s (cut on) |  1101 in this part | exit 0 after 34 s | lines 37 (     37 T )
+part 7: V=6 nodes=22602367 cut=5362593 complete=1580455 canonical(classes)=1580455 time=29.6s (cut on) |  1101 in this part | exit 0 after 29 s | lines 21 (     20 T       1 U )
+part 8: V=6 nodes=25765376 cut=6059868 complete=1859045 canonical(classes)=1859045 time=34.2s (cut on) |  1101 in this part | exit 0 after 34 s | lines 37 (     37 T )
+part 9: V=6 nodes=27183860 cut=6496415 complete=1807310 canonical(classes)=1807310 time=37.8s (cut on) |  1101 in this part | exit 0 after 38 s | lines 13 (     13 T )
+total lines (A): 240, distinct codes 240
+### (B) part 0 of 12 at position 8 (135,930 search nodes at position 8), stopped after 30 minutes
+exit 143 after 1802 s
+counters read from /proc/PID/mem just before the stop: splitidx=14533 splitdone=1212 nodes=1149588000 cutnodes=263422040 trivT=992 undec=8
+  (the subtrees with index = 0 mod 12 and index < 14,532 are complete: 1,211 of the part's 11,328; index 14,532 was in progress)
+lines (B): 1000 (    992 T       8 U )
+### union of (A) and (B): 1234 distinct codes (common to A and B: 6)
+U lines decided by GAP (round40_stable_census_gap.py):       1 NONTRIVIAL      12 TRIVIAL 
+  the NONTRIVIAL one (pi_1 of order 120, H_1 = 0; not contractible, excluded): 13 NONTRIVIAL order 120
+contractible all-twisted classes: 1233   (list: results/round41_stable_q3_v6.lt.gz)
+greedy residuals (resid39 resid):   tw=7 n=1233 zero=0 min=12 median=20 max=26
+battery (exact37 test --kv4 8 --ka5 0 --ks4 7 --k3 9):
+  tested 1233 in 7.6s
+    tw=7 idx2: 1054
+    tw=7 idx3: 174
+    tw=7 idx4: 5
+certcheck: nonfree_cert.txt: 1233 certificate lines, 1233 accepted; accepted by kind {'idx2': 1054, 'idx3': 174, 'idx4': 5}
+certcheck --negctl: nonfree_cert.txt: 1233 certificate lines, 0 accepted (NEGATIVE CONTROL); accepted by kind {}
+in B^3's cap-6 component (codes of certificates/round39_stable_b3cap6_alltwisted_nonfree.txt.gz with V = 6): 863; outside: 370
+outside classes, reach41 reach cap 7 (T,Tinv,N,Ninv; nearest untwisted or residual-0 class):
+  FOUND: 370
+  path length 1: 112
+  path length 2: 45
+  path length 3: 165
+  path length 4: 22
+  path length 5: 11
+  path length 6: 1
+  path length 7: 12
+  path length 9: 2
+  end class tw 2: 25
+  end class tw 3: 80
+  end class tw 4: 96
+  end class tw 5: 106
+  end class tw 6: 63
+end classes of the cap-7 search: 355 distinct; the prover (budget 30 s) proves all but 2 (tw 4, C++ residual 0, ends of outside classes 53 and 356):
+  for these two, reach41 with the move order Ninv,N,Tinv,T finds paths of length 3 to two other free classes (tw 5, proved);
+  their PATH lines are replaced (path_53b.txt, path_356b.txt). FREECERTs in all (353 + 2): 355
+q1check (certificates/round41_stable_q3_v6_manifest.txt.gz etc.): manifest.txt: 370 lines, 370 accepted; 355 FREECERT lines, 355 accepted; by kind: PATH ok: 370
+q1check --negctl: manifest.txt: 370 lines, 0 accepted (NEGATIVE CONTROL); 355 FREECERT lines, 0 accepted; by kind: PATH rejected: 370
+freecheck: ends_free.txt: 355 freeness certificates, 355 accepted
+freecheck --negctl: ends_free.txt: 355 freeness certificates, 0 accepted (NEGATIVE CONTROL)
