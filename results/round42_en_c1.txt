@@ -1,0 +1,100 @@
+# Round 42 track en: C1 type (4,4,8) (research/round-42-en.md section 2). All computations exact.
+# Groebner runs: Singular 4 via experiments/round42_en_c1gb.py with EN42=<work dir>; each Singular case prints UNIT when the ideal is (1).
+
+## 2.3 rigid subcase (dim C(g) = 10): exact norms of the 15 test entries of h^2, h = comp(alpha)^4 comp(beta)^3 (CRT)
+$ python3 -B experiments/round42_en_c1rigid.py
+4200 triples, 28 Galois orbits
+323 primes p = 1 mod 616 below 2^30, product > 2 * (2 * 7^14)^240
+orbit 0 (size 240): alpha-exps (0, 88, 176, 264), beta-exps (13, 69, 181, 573); zero norms 3; max digits 213; gcd = 1
+orbit 1 (size 240): alpha-exps (0, 88, 176, 264), beta-exps (13, 69, 237, 517); zero norms 3; max digits 210; gcd = 1
+orbit 2 (size 120): alpha-exps (0, 88, 176, 264), beta-exps (13, 69, 349, 405); zero norms 3; max digits 203; gcd = 1
+orbit 3 (size 120): alpha-exps (0, 88, 176, 264), beta-exps (13, 125, 293, 405); zero norms 3; max digits 228; gcd = 1
+orbit 4 (size 80): alpha-exps (0, 88, 176, 352), beta-exps (7, 63, 287, 567); zero norms 3; max digits 222; gcd = 1
+orbit 5 (size 40): alpha-exps (0, 88, 176, 352), beta-exps (7, 63, 399, 455); zero norms 3; max digits 210; gcd = 1
+orbit 6 (size 80): alpha-exps (0, 88, 176, 352), beta-exps (7, 119, 231, 567); zero norms 3; max digits 212; gcd = 1
+orbit 7 (size 40): alpha-exps (0, 88, 176, 352), beta-exps (7, 175, 287, 455); zero norms 3; max digits 189; gcd = 1
+orbit 8 (size 240): alpha-exps (0, 88, 176, 440), beta-exps (1, 57, 113, 225); zero norms 3; max digits 222; gcd = 1
+orbit 9 (size 240): alpha-exps (0, 88, 176, 440), beta-exps (1, 57, 393, 561); zero norms 3; max digits 212; gcd = 1
+orbit 10 (size 120): alpha-exps (0, 88, 176, 440), beta-exps (1, 57, 449, 505); zero norms 3; max digits 210; gcd = 1
+orbit 11 (size 120): alpha-exps (0, 88, 176, 440), beta-exps (1, 113, 393, 505); zero norms 3; max digits 189; gcd = 1
+orbit 12 (size 240): alpha-exps (0, 88, 176, 528), beta-exps (9, 65, 121, 289); zero norms 3; max digits 210; gcd = 1
+orbit 13 (size 120): alpha-exps (0, 88, 176, 528), beta-exps (9, 65, 177, 233); zero norms 3; max digits 228; gcd = 1
+orbit 14 (size 240): alpha-exps (0, 88, 176, 528), beta-exps (9, 65, 457, 569); zero norms 3; max digits 213; gcd = 1
+orbit 15 (size 120): alpha-exps (0, 88, 176, 528), beta-exps (9, 233, 289, 569); zero norms 3; max digits 203; gcd = 1
+orbit 16 (size 240): alpha-exps (88, 176, 264, 352), beta-exps (3, 59, 115, 395); zero norms 3; max digits 213; gcd = 1
+orbit 17 (size 120): alpha-exps (88, 176, 264, 352), beta-exps (3, 59, 227, 283); zero norms 3; max digits 228; gcd = 1
+orbit 18 (size 240): alpha-exps (88, 176, 264, 352), beta-exps (3, 171, 451, 563); zero norms 3; max digits 210; gcd = 1
+orbit 19 (size 120): alpha-exps (88, 176, 264, 352), beta-exps (3, 283, 339, 563); zero norms 3; max digits 203; gcd = 1
+orbit 20 (size 240): alpha-exps (88, 176, 264, 440), beta-exps (11, 67, 123, 459); zero norms 3; max digits 212; gcd = 1
+orbit 21 (size 240): alpha-exps (88, 176, 264, 440), beta-exps (25, 81, 137, 417); zero norms 3; max digits 222; gcd = 1
+orbit 22 (size 120): alpha-exps (88, 176, 264, 440), beta-exps (25, 81, 249, 305); zero norms 3; max digits 210; gcd = 1
+orbit 23 (size 120): alpha-exps (88, 176, 264, 440), beta-exps (25, 305, 361, 585); zero norms 3; max digits 189; gcd = 1
+orbit 24 (size 120): alpha-exps (88, 176, 440, 528), beta-exps (7, 63, 287, 567); zero norms 3; max digits 213; gcd = 1
+orbit 25 (size 60): alpha-exps (88, 176, 440, 528), beta-exps (7, 63, 399, 455); zero norms 3; max digits 228; gcd = 1
+orbit 26 (size 120): alpha-exps (88, 176, 440, 528), beta-exps (7, 119, 231, 567); zero norms 3; max digits 210; gcd = 1
+orbit 27 (size 60): alpha-exps (88, 176, 440, 528), beta-exps (7, 175, 287, 455); zero norms 3; max digits 203; gcd = 1
+SUMMARY (exact, modular): orbits 28, gcd = 1 in 28, gcd != 1 in 0
+
+## 2.4 doubly non-rigid subcase (and both subcases at once): Groebner bases
+### characteristic 0 over Q(zeta_77)
+$ python3 -B experiments/round42_en_c1gb.py char0 0 --newton    (run as the scratch twin q77.py with identical Singular input)
+char0 orbit 0 (size 15) alpha-exps (0, 11, 22, 33) gamma-exps (0, 7, 14, 21) (exponents of zeta_77), a diagonal, Newton sums: UNIT [294.2 s]
+$ python3 -B experiments/round42_en_c1gb.py char0 0 --cdiag
+char0 orbit 0 (size 15) alpha-exps (0, 11, 22, 33) gamma-exps (0, 7, 14, 21) (exponents of zeta_77), c diagonal: UNIT [327.5 s]
+$ for I in 2 3 4 5 6 7 1: python3 -B experiments/round42_en_c1gb.py char0 I 1500 --cdiag
+char0 orbit 2 (size 30) alpha-exps (0, 11, 22, 33) gamma-exps (0, 7, 14, 35) (exponents of zeta_77), c diagonal: UNIT [404.3 s]
+char0 orbit 3 (size 15) alpha-exps (0, 11, 22, 33) gamma-exps (0, 7, 21, 28) (exponents of zeta_77), c diagonal: UNIT [226.6 s]
+char0 orbit 4 (size 10) alpha-exps (0, 11, 22, 44) gamma-exps (0, 7, 14, 21) (exponents of zeta_77), c diagonal: UNIT [148.3 s]
+char0 orbit 5 (size 20) alpha-exps (0, 11, 22, 44) gamma-exps (0, 7, 14, 28) (exponents of zeta_77), c diagonal: UNIT [166.9 s]
+char0 orbit 6 (size 20) alpha-exps (0, 11, 22, 44) gamma-exps (0, 7, 14, 35) (exponents of zeta_77), c diagonal: UNIT [168.8 s]
+char0 orbit 7 (size 10) alpha-exps (0, 11, 22, 44) gamma-exps (0, 7, 21, 28) (exponents of zeta_77), c diagonal: UNIT [155.5 s]
+char0 orbit 1 (size 30) alpha-exps (0, 11, 22, 33) gamma-exps (0, 7, 14, 28) (exponents of zeta_77), c diagonal: UNIT [236.0 s]
+DONE
+### second formulation (A diagonal, principal minors): for I in 4 7 5 6: python3 -B experiments/round42_en_c1gb.py char0 I 600
+char0 orbit 4 (size 10) alpha-exps (0, 11, 22, 44) gamma-exps (0, 7, 14, 21) (exponents of zeta_77), a diagonal, minors: UNIT [325.9 s]
+char0 orbit 7 (size 10) alpha-exps (0, 11, 22, 44) gamma-exps (0, 7, 21, 28) (exponents of zeta_77), a diagonal, minors: UNIT [354.4 s]
+orbit 5 (a diagonal, minors): no result within 600 s
+# orbit 6: run stopped unfinished at the session time limit (no result); orbits 1, 2, 3 not run in this formulation
+### scratch twin of 'char0 I --newton' (identical Singular input), log:
+orbit0: ((0, 11, 22, 33), (0, 7, 14, 21)) 15 UNIT 294.2 s
+150 data mod scalars; 8 Galois orbits: [15, 30, 30, 15, 10, 20, 20, 10]
+((0, 11, 22, 33), (0, 7, 14, 28)) 30  1922.1 s
+# (the orbit-1 line above: that run was stopped by its operator after 1922 s, Singular printed nothing; no result)
+### characteristic 2
+$ python3 -B experiments/round42_en_c1gb.py small 2
+characteristic 2 over F_{2^30}: 12 cases, UNIT 12, other [] [775.4 s]
+### characteristics 11, 7, 3; F_p for five primes p = 1 mod 77; encoding sanity; pi-coordinates (2.2)
+$ python3 -B experiments/round42_en_c1gb.py small 11
+characteristic 11 over F_{11^3}: 5 cases, UNIT 5, other [] [2.6 s]
+$ python3 -B experiments/round42_en_c1gb.py small 7
+characteristic 7 over F_{7^10} (C diagonal, A unipotent of any Jordan type): 30 cases, UNIT 30, other [] [46.9 s]
+$ python3 -B experiments/round42_en_c1gb.py small 3
+characteristic 3 over F_{3^30}: 12 cases, UNIT 12, other [] [111.2 s]
+$ python3 -B experiments/round42_en_c1gb.py fp 463 617 1000231 1000847 1003003
+F_463 (w = 64): 150 data, UNIT 150, other [] [6.1 s]
+F_617 (w = 256): 150 data, UNIT 150, other [] [6.0 s]
+F_1000231 (w = 367247): 150 data, UNIT 150, other [] [6.1 s]
+F_1000847 (w = 841867): 150 data, UNIT 150, other [] [6.1 s]
+F_1003003 (w = 577910): 150 data, UNIT 150, other [] [5.6 s]
+$ python3 -B experiments/round42_en_c1gb.py sanity 1000231
+F_1000231, first 6 data, without g-relation: NONUNIT dim=6 | NONUNIT dim=6 | NONUNIT dim=6 | NONUNIT dim=6 | NONUNIT dim=6 | NONUNIT dim=6
+F_1000231, first 6 data, diagonal of g-relation only: NONUNIT dim=3 | UNIT | UNIT | UNIT | UNIT | UNIT
+$ python3 -B experiments/round42_en_c1pi.py 1
+p = 1005313: 4200 data; rank of (L_gamma_1..4): {3: 4200}; 8400 reconstructed points (both sheets), 0 failures
+ALL CHECKS PASSED
+real	0m3.163s
+user	0m2.449s
+sys	0m0.012s
+$ python3 -B experiments/round42_en_c1gb.py small 23
+characteristic 23 over F_{23^3}: 90 cases, UNIT 90, other [] [28.2 s]
+$ python3 -B experiments/round42_en_c1gb.py small 43
+characteristic 43 over F_{43^2}: 100 cases, UNIT 100, other [] [21.0 s]
+
+## 2.5 PSL(2) images of T1 (sub-locus Sym^3 of the (4,4,8) family)
+$ python3 -B experiments/round42_en_c1psl2.py
+setup checks (det A = det C = 1, tr AC = 0, C^-1): True
+t = tr(C^-4 A^2) = x**2*y**4 - 3*x**2*y**2 + x**2 - y**4 + 4*y**2 - 2 ; even in x and y: True
+f7 = x**3 + x**2 - 2*x - 1 ; f11 = y**5 + y**4 - 4*y**3 - 3*y**2 + 3*y + 1
+norm of t over Q(cos 2pi/7, cos 2pi/11) = 1
+Sym^3 eigenvalues of the involution lift: [-I, I, -I, I]
+ALL CHECKS PASSED

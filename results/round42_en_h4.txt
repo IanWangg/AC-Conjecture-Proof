@@ -1,0 +1,16 @@
+# Round 42 track en: H4 checks (Theorem H in research/round-42-en.md section 1)
+# reproduce: python3 -B experiments/round42_en_h4examples.py   (exact sympy arithmetic, about 1 s)
+# (1),(2): both hypotheses of Theorem H are needed (characteristic 0; the relator (p^-1 q)^4)
+# (3): the bound lcm(2^j - 1 : j <= n) on the order of rho(q) in a characteristic-0 representation of dimension n
+
+(1) characteristic 3: relations of H4 hold: True; rho(q) unipotent of order 3, not semisimple: True
+(2) BS(1,2) representation: p^2 q p^-2 = q^2 holds: True; (p^-1 q)^4 = 1 fails: True (it is [1/4, 3/4 + 3*sqrt(2)/4, 0, 1])
+(3) n = 1: the order of rho(q) divides lcm(2^j - 1 : j <= n) = 1
+(3) n = 2: the order of rho(q) divides lcm(2^j - 1 : j <= n) = 3
+(3) n = 3: the order of rho(q) divides lcm(2^j - 1 : j <= n) = 21
+(3) n = 4: the order of rho(q) divides lcm(2^j - 1 : j <= n) = 105
+(3) n = 5: the order of rho(q) divides lcm(2^j - 1 : j <= n) = 3255
+(3) n = 6: the order of rho(q) divides lcm(2^j - 1 : j <= n) = 9765
+(3) n = 7: the order of rho(q) divides lcm(2^j - 1 : j <= n) = 1240155
+(3) n = 8: the order of rho(q) divides lcm(2^j - 1 : j <= n) = 21082635
+ALL CHECKS PASSED
