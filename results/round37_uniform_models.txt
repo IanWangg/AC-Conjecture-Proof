@@ -1,0 +1,76 @@
+# Round 37, track uniform: python3 experiments/round37_uniform_models.py 400 (four uniform models for W2_k, k <= 400)
+# U1 at k=400: cycle types (cycles > 1): {'Tp': (800,), 'Tm': (800,), 'Q': (800,), 'Qp': (800,), 'P2p': (400, 401), 'P-5p': (400, 401), 'P-8p': (400, 401), 'P5p': (400, 401), 'P-2m': (400, 401), 'P5m': (400, 401), 'P8m': (400, 401), 'P-5m': (400, 401), 'P-3p': (800,), 'P3m': (800,)}
+# A at k=400: cycle types (cycles > 1): {'Tp': (2, 398), 'Tm': (401,), 'Q': (401,), 'Qp': (2, 398), 'P2p': (2, 398), 'P-5p': (401,), 'P-8p': (2, 398), 'P5p': (401,), 'P-2m': (401,), 'P5m': (2, 398), 'P8m': (401,), 'P-5m': (2, 398), 'P-3p': (2, 398), 'P3m': (401,)}
+# B at k=400: cycle types (cycles > 1): {'Tp': (1600,), 'Tm': (400, 400, 800), 'Q': (400, 400, 800), 'Qp': (1600,), 'P2p': (400, 400, 800), 'P-5p': (400, 400, 800), 'P-8p': (400, 400, 800), 'P5p': (1600,), 'P-2m': (400, 400, 800), 'P5m': (400, 400, 800), 'P8m': (1600,), 'P-5m': (400, 400, 800), 'P-3p': (1600,), 'P3m': (400, 400, 800)}
+# B' at k=400: cycle types (cycles > 1): {'Tp': (400, 400, 800), 'Tm': (1600,), 'Q': (1600,), 'Qp': (400, 400, 800), 'P2p': (400, 400, 800), 'P-5p': (400, 400, 800), 'P-8p': (1600,), 'P5p': (400, 400, 800), 'P-2m': (400, 400, 800), 'P5m': (400, 400, 800), 'P8m': (400, 400, 800), 'P-5m': (1600,), 'P-3p': (400, 400, 800), 'P3m': (1600,)}
+W2_k not killed: []
+PAIR Tm/Tp        models(all k>=kmin): A,B,B'         models(all 5<=k<=400): A,B,B'
+PAIR Tp/P2p       models(all k>=kmin): U1,B           models(all 5<=k<=400): U1,B
+PAIR Tm/P2p       models(all k>=kmin): U1,A,B'        models(all 5<=k<=400): U1,A,B'
+PAIR Tp/P-5p      models(all k>=kmin): U1,A,B         models(all 5<=k<=400): U1,A,B
+PAIR Tm/P-5p      models(all k>=kmin): U1,B'          models(all 5<=k<=400): U1,B'
+PAIR Tp/Q         models(all k>=kmin): A,B,B'         models(all 5<=k<=400): A,B,B'
+PAIR P-2m/P2p     models(all k>=kmin): A              models(all 5<=k<=400): A
+PAIR P2p/P-5p     models(all k>=kmin): A              models(all 5<=k<=400): A
+PAIR P2p/Q        models(all k>=kmin): U1,A,B'        models(all 5<=k<=400): U1,A,B'
+PAIR P-2m/Q       models(all k>=kmin): U1,B'          models(all 5<=k<=400): U1,B'
+PAIR P5m/P-5p     models(all k>=kmin): A              models(all 5<=k<=400): A
+PAIR P-5p/Q       models(all k>=kmin): U1,B'          models(all 5<=k<=400): U1,B'
+PAIR P5m/Q        models(all k>=kmin): U1,A,B'        models(all 5<=k<=400): U1,A,B'
+PAIR Qp/Q         models(all k>=kmin): A,B,B'         models(all 5<=k<=400): A,B,B'
+PAIR Tp/P-8p      models(all k>=kmin): U1,B,B'        models(all 5<=k<=400): U1,B,B'
+PAIR Tm/P-8p      models(all k>=kmin): U1,A           models(all 5<=k<=400): U1,A
+PAIR Tp/P5p       models(all k>=kmin): U1,A           models(all 5<=k<=400): U1,A
+PAIR Tm/P5p       models(all k>=kmin): U1,B,B'        models(all 5<=k<=400): U1,B,B'
+PAIR P2p/P-8p     models(all k>=kmin): B'             models(all 5<=k<=400): B'
+PAIR P-2m/P-8p    models(all k>=kmin): A,B'           models(all 5<=k<=400): A,B'
+PAIR P2p/P5p      models(all k>=kmin): A,B            models(all 5<=k<=400): A,B
+PAIR P-2m/P5p     models(all k>=kmin): B              models(all 5<=k<=400): B
+PAIR P-5p/P-8p    models(all k>=kmin): A,B'           models(all 5<=k<=400): A,B'
+PAIR P5m/P-8p     models(all k>=kmin): B'             models(all 5<=k<=400): B'
+PAIR P-5p/P5p     models(all k>=kmin): B              models(all 5<=k<=400): B
+PAIR P5m/P5p      models(all k>=kmin): A,B            models(all 5<=k<=400): A,B
+PAIR Q/P-8p       models(all k>=kmin): U1,A           models(all 5<=k<=400): U1,A
+PAIR Qp/P-8p      models(all k>=kmin): U1,B,B'        models(all 5<=k<=400): U1,B,B'
+PAIR Q/P5p        models(all k>=kmin): U1,B,B'        models(all 5<=k<=400): U1,B,B'
+PAIR Qp/P5p       models(all k>=kmin): U1,A           models(all 5<=k<=400): U1,A
+PAIR P8m/P-8p     models(all k>=kmin): A,B,B'         models(all 5<=k<=400): A,B,B'
+PAIR P-8p/P5p     models(all k>=kmin): A,B,B'         models(all 5<=k<=400): A,B,B'
+PAIR P-5m/P5p     models(all k>=kmin): A,B,B'         models(all 5<=k<=400): A,B,B'
+pairs with no model for all 5 <= k <= KMAX: []
+
+# Independent GAP check: gap -q -o 2g -c 'KMAX := 40;' experiments/round37_uniform_modelcheck.g < /dev/null
+Tm/Tp models [ "A", "B", "Bp" ]
+Tp/P2p models [ "B", "U1" ]
+Tm/P2p models [ "A", "Bp", "U1" ]
+Tp/P-5p models [ "A", "B", "U1" ]
+Tm/P-5p models [ "Bp", "U1" ]
+Tp/Q models [ "A", "B", "Bp" ]
+P-2m/P2p models [ "A" ]
+P2p/P-5p models [ "A" ]
+P2p/Q models [ "A", "Bp", "U1" ]
+P-2m/Q models [ "Bp", "U1" ]
+P5m/P-5p models [ "A" ]
+P-5p/Q models [ "Bp", "U1" ]
+P5m/Q models [ "A", "Bp", "U1" ]
+Qp/Q models [ "A", "B", "Bp" ]
+Tp/P-8p models [ "B", "Bp", "U1" ]
+Tm/P-8p models [ "A", "U1" ]
+Tp/P5p models [ "A", "U1" ]
+Tm/P5p models [ "B", "Bp", "U1" ]
+P2p/P-8p models [ "Bp" ]
+P-2m/P-8p models [ "A", "Bp" ]
+P2p/P5p models [ "A", "B" ]
+P-2m/P5p models [ "B" ]
+P-5p/P-8p models [ "A", "Bp" ]
+P5m/P-8p models [ "Bp" ]
+P-5p/P5p models [ "B" ]
+P5m/P5p models [ "A", "B" ]
+Q/P-8p models [ "A", "U1" ]
+Qp/P-8p models [ "B", "Bp", "U1" ]
+Q/P5p models [ "B", "Bp", "U1" ]
+Qp/P5p models [ "A", "U1" ]
+P8m/P-8p models [ "A", "B", "Bp" ]
+P-8p/P5p models [ "A", "B", "Bp" ]
+P-5m/P5p models [ "A", "B", "Bp" ]
+pairs uncovered for some 5 <= k <= 40: 0

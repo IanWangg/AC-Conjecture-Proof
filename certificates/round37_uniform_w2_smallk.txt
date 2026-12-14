@@ -1,0 +1,136 @@
+# Round 37, track uniform: finite-quotient certificates for the 33 observed pair shapes of W2_k at k = 1, 2, 3, 4
+# (132 cases).  For k >= 5 every pair is separated by one of the uniform models U1, A, B, B' (research/round-37-uniform.md section 2).
+# Format of results/round36_coord_torus_undecided.txt; check: python3 experiments/round36_coord_sepcheck.py certificates/round37_uniform_w2_smallk.txt
+#   MAT cls W u v K p a b : SL(2,p) (K=S), PSL(2,p) (K=P) or GL(2,p) (K=G) image; producer experiments/round36_coord_sepsearch.c
+#   PERM cls W u v n ximg yimg : transitive action of degree n (GAP LowIndexSubgroupsFpGroup, index <= 9; scratch script lowidx_nf.g)
+# The 4 cases k1_P2p_P-8p, k1_P-2m_P5p, k1_P5m_P-8p, k1_P-5p_P5p have no SL(2,p) separation for p <= 61 and no permutation
+# separation of degree <= 9; they keep the Round 36 cover certificates (results/round36_fthree_fam2.txt, I_3 at index 6),
+# re-confirmed here by experiments/round36_fthree_covercheck.g in MODE "quotient": non-conjugate in a finite quotient of order 10,628,820.
+MAT k1_Tm_Tp xyXYYYxyXyy xxYXY xxyXy P 5 0,4,1,1 0,1,4,3
+MAT k1_Tp_P2p xyXYYYxyXyy xxyXy xyXyyXy S 5 0,4,1,0 1,2,3,2
+MAT k1_Tm_P2p xyXYYYxyXyy xxYXY xyXyyXy P 5 0,4,1,1 0,1,4,3
+MAT k1_Tp_P-5p xyXYYYxyXyy xxyXy xyXYYYYYXy P 5 0,4,1,1 0,1,4,3
+MAT k1_Tm_P-5p xyXYYYxyXyy xxYXY xyXYYYYYXy S 5 0,4,1,0 1,2,3,2
+MAT k1_Tp_Q xyXYYYxyXyy xxyXy xyXYXyyyxYXY P 5 0,4,1,1 0,1,4,3
+MAT k1_P-2m_P2p xyXYYYxyXyy xYXYYXY xyXyyXy P 5 0,4,1,1 0,1,4,3
+MAT k1_P2p_P-5p xyXYYYxyXyy xyXyyXy xyXYYYYYXy P 5 0,4,1,1 0,1,4,3
+MAT k1_P2p_Q xyXYYYxyXyy xyXyyXy xyXYXyyyxYXY P 5 0,4,1,1 0,1,4,3
+MAT k1_P-2m_Q xyXYYYxyXyy xYXYYXY xyXYXyyyxYXY S 5 0,4,1,0 1,2,3,2
+MAT k1_P5m_P-5p xyXYYYxyXyy xYXyyyyyXY xyXYYYYYXy P 5 0,4,1,1 0,1,4,3
+MAT k1_P-5p_Q xyXYYYxyXyy xyXYYYYYXy xyXYXyyyxYXY S 5 0,4,1,0 1,2,3,2
+MAT k1_P5m_Q xyXYYYxyXyy xYXyyyyyXY xyXYXyyyxYXY P 5 0,4,1,1 0,1,4,3
+MAT k1_Qp_Q xyXYYYxyXyy xYXyXYYYxyXy xyXYXyyyxYXY P 5 0,4,1,1 0,1,4,3
+MAT k1_Tp_P-8p xyXYYYxyXyy xxyXy xyXYYYYYYYYXy S 5 0,4,1,0 1,2,3,2
+MAT k1_Tm_P-8p xyXYYYxyXyy xxYXY xyXYYYYYYYYXy P 5 0,4,1,1 0,1,4,3
+MAT k1_Tp_P5p xyXYYYxyXyy xxyXy xyXyyyyyXy P 5 0,4,1,1 0,1,4,3
+MAT k1_Tm_P5p xyXYYYxyXyy xxYXY xyXyyyyyXy S 5 0,4,1,0 1,2,3,2
+MAT k1_P-2m_P-8p xyXYYYxyXyy xYXYYXY xyXYYYYYYYYXy P 5 0,4,1,1 0,1,4,3
+MAT k1_P2p_P5p xyXYYYxyXyy xyXyyXy xyXyyyyyXy P 5 0,4,1,1 0,1,4,3
+MAT k1_P-5p_P-8p xyXYYYxyXyy xyXYYYYYXy xyXYYYYYYYYXy P 5 0,4,1,1 0,1,4,3
+MAT k1_P5m_P5p xyXYYYxyXyy xYXyyyyyXY xyXyyyyyXy P 5 0,4,1,1 0,1,4,3
+MAT k1_Q_P-8p xyXYYYxyXyy xyXYXyyyxYXY xyXYYYYYYYYXy P 5 0,4,1,1 0,1,4,3
+MAT k1_Qp_P-8p xyXYYYxyXyy xYXyXYYYxyXy xyXYYYYYYYYXy S 5 0,4,1,0 1,2,3,2
+MAT k1_Q_P5p xyXYYYxyXyy xyXYXyyyxYXY xyXyyyyyXy S 5 0,4,1,0 1,2,3,2
+MAT k1_Qp_P5p xyXYYYxyXyy xYXyXYYYxyXy xyXyyyyyXy P 5 0,4,1,1 0,1,4,3
+MAT k1_P8m_P-8p xyXYYYxyXyy xYXyyyyyyyyXY xyXYYYYYYYYXy P 5 0,4,1,1 0,1,4,3
+MAT k1_P-8p_P5p xyXYYYxyXyy xyXYYYYYYYYXy xyXyyyyyXy P 5 0,4,1,1 0,1,4,3
+MAT k1_P-5m_P5p xyXYYYxyXyy xYXYYYYYXY xyXyyyyyXy P 5 0,4,1,1 0,1,4,3
+MAT k2_Tp_P2p xxyXYYYxyXXyy xxxyXXy xxyXyyXXy G 5 0,2,1,1 1,2,1,3
+MAT k2_Tm_P2p xxyXYYYxyXXyy xxxYXXY xxyXyyXXy G 5 0,2,1,1 1,2,1,3
+MAT k2_Tp_P-5p xxyXYYYxyXXyy xxxyXXy xxyXYYYYYXXy G 5 0,2,1,1 1,2,1,3
+MAT k2_Tm_P-5p xxyXYYYxyXXyy xxxYXXY xxyXYYYYYXXy G 5 0,2,1,1 1,2,1,3
+MAT k2_P2p_Q xxyXYYYxyXXyy xxyXyyXXy xxyXYXyyyxYXXY G 5 0,2,1,1 1,2,1,3
+MAT k2_P-2m_Q xxyXYYYxyXXyy xxYXYYXXY xxyXYXyyyxYXXY G 5 0,2,1,1 1,2,1,3
+MAT k2_P-5p_Q xxyXYYYxyXXyy xxyXYYYYYXXy xxyXYXyyyxYXXY G 5 0,2,1,1 1,2,1,3
+MAT k2_P5m_Q xxyXYYYxyXXyy xxYXyyyyyXXY xxyXYXyyyxYXXY G 5 0,2,1,1 1,2,1,3
+MAT k2_Tp_P-8p xxyXYYYxyXXyy xxxyXXy xxyXYYYYYYYYXXy G 5 0,2,1,1 1,2,1,3
+MAT k2_Tm_P-8p xxyXYYYxyXXyy xxxYXXY xxyXYYYYYYYYXXy G 5 0,2,1,1 1,2,1,3
+MAT k2_Tp_P5p xxyXYYYxyXXyy xxxyXXy xxyXyyyyyXXy G 5 0,2,1,1 1,2,1,3
+MAT k2_Tm_P5p xxyXYYYxyXXyy xxxYXXY xxyXyyyyyXXy G 5 0,2,1,1 1,2,1,3
+MAT k2_Q_P-8p xxyXYYYxyXXyy xxyXYXyyyxYXXY xxyXYYYYYYYYXXy G 5 0,2,1,1 1,2,1,3
+MAT k2_Qp_P-8p xxyXYYYxyXXyy xxYXyXYYYxyXXy xxyXYYYYYYYYXXy G 5 0,2,1,1 1,2,1,3
+MAT k2_Q_P5p xxyXYYYxyXXyy xxyXYXyyyxYXXY xxyXyyyyyXXy G 5 0,2,1,1 1,2,1,3
+MAT k2_Qp_P5p xxyXYYYxyXXyy xxYXyXYYYxyXXy xxyXyyyyyXXy G 5 0,2,1,1 1,2,1,3
+MAT k3_Tm_Tp xxxyXYYYxyXXXyy xxxxYXXXY xxxxyXXXy S 5 0,4,1,0 1,2,3,2
+MAT k3_Tp_P2p xxxyXYYYxyXXXyy xxxxyXXXy xxxyXyyXXXy S 5 0,4,1,0 1,2,3,2
+MAT k3_Tm_P2p xxxyXYYYxyXXXyy xxxxYXXXY xxxyXyyXXXy G 5 0,3,1,1 0,1,4,4
+MAT k3_Tp_P-5p xxxyXYYYxyXXXyy xxxxyXXXy xxxyXYYYYYXXXy G 5 0,3,1,1 0,1,4,4
+MAT k3_Tm_P-5p xxxyXYYYxyXXXyy xxxxYXXXY xxxyXYYYYYXXXy S 5 0,4,1,0 1,2,3,2
+MAT k3_Tp_Q xxxyXYYYxyXXXyy xxxxyXXXy xxxyXYXyyyxYXXXY S 5 0,4,1,0 1,2,3,2
+MAT k3_P-2m_P2p xxxyXYYYxyXXXyy xxxYXYYXXXY xxxyXyyXXXy S 5 0,4,1,0 1,2,3,2
+MAT k3_P2p_P-5p xxxyXYYYxyXXXyy xxxyXyyXXXy xxxyXYYYYYXXXy S 5 0,4,1,0 1,2,3,2
+MAT k3_P2p_Q xxxyXYYYxyXXXyy xxxyXyyXXXy xxxyXYXyyyxYXXXY G 5 0,3,1,1 0,1,4,4
+MAT k3_P-2m_Q xxxyXYYYxyXXXyy xxxYXYYXXXY xxxyXYXyyyxYXXXY S 5 0,4,1,0 1,2,3,2
+MAT k3_P5m_P-5p xxxyXYYYxyXXXyy xxxYXyyyyyXXXY xxxyXYYYYYXXXy S 5 0,4,1,0 1,2,3,2
+MAT k3_P-5p_Q xxxyXYYYxyXXXyy xxxyXYYYYYXXXy xxxyXYXyyyxYXXXY S 5 0,4,1,0 1,2,3,2
+MAT k3_P5m_Q xxxyXYYYxyXXXyy xxxYXyyyyyXXXY xxxyXYXyyyxYXXXY G 5 0,3,1,1 0,1,4,4
+MAT k3_Qp_Q xxxyXYYYxyXXXyy xxxYXyXYYYxyXXXy xxxyXYXyyyxYXXXY S 5 0,4,1,0 1,2,3,2
+MAT k3_Tp_P-8p xxxyXYYYxyXXXyy xxxxyXXXy xxxyXYYYYYYYYXXXy S 5 0,4,1,0 1,2,3,2
+MAT k3_Tm_P-8p xxxyXYYYxyXXXyy xxxxYXXXY xxxyXYYYYYYYYXXXy G 5 0,3,1,1 0,1,4,4
+MAT k3_Tp_P5p xxxyXYYYxyXXXyy xxxxyXXXy xxxyXyyyyyXXXy G 5 0,3,1,1 0,1,4,4
+MAT k3_Tm_P5p xxxyXYYYxyXXXyy xxxxYXXXY xxxyXyyyyyXXXy S 5 0,4,1,0 1,2,3,2
+MAT k3_P2p_P-8p xxxyXYYYxyXXXyy xxxyXyyXXXy xxxyXYYYYYYYYXXXy G 11 0,9,1,1 0,9,6,6
+MAT k3_P-2m_P-8p xxxyXYYYxyXXXyy xxxYXYYXXXY xxxyXYYYYYYYYXXXy S 5 0,4,1,0 1,2,3,2
+MAT k3_P2p_P5p xxxyXYYYxyXXXyy xxxyXyyXXXy xxxyXyyyyyXXXy S 5 0,4,1,0 1,2,3,2
+MAT k3_P-2m_P5p xxxyXYYYxyXXXyy xxxYXYYXXXY xxxyXyyyyyXXXy G 11 0,9,1,1 0,9,6,6
+MAT k3_P-5p_P-8p xxxyXYYYxyXXXyy xxxyXYYYYYXXXy xxxyXYYYYYYYYXXXy S 5 0,4,1,0 1,2,3,2
+MAT k3_P5m_P-8p xxxyXYYYxyXXXyy xxxYXyyyyyXXXY xxxyXYYYYYYYYXXXy G 11 0,9,1,1 0,9,6,6
+MAT k3_P-5p_P5p xxxyXYYYxyXXXyy xxxyXYYYYYXXXy xxxyXyyyyyXXXy G 11 0,9,1,1 0,9,6,6
+MAT k3_P5m_P5p xxxyXYYYxyXXXyy xxxYXyyyyyXXXY xxxyXyyyyyXXXy S 5 0,4,1,0 1,2,3,2
+MAT k3_Q_P-8p xxxyXYYYxyXXXyy xxxyXYXyyyxYXXXY xxxyXYYYYYYYYXXXy G 5 0,3,1,1 0,1,4,4
+MAT k3_Qp_P-8p xxxyXYYYxyXXXyy xxxYXyXYYYxyXXXy xxxyXYYYYYYYYXXXy S 5 0,4,1,0 1,2,3,2
+MAT k3_Q_P5p xxxyXYYYxyXXXyy xxxyXYXyyyxYXXXY xxxyXyyyyyXXXy S 5 0,4,1,0 1,2,3,2
+MAT k3_Qp_P5p xxxyXYYYxyXXXyy xxxYXyXYYYxyXXXy xxxyXyyyyyXXXy G 5 0,3,1,1 0,1,4,4
+MAT k3_P8m_P-8p xxxyXYYYxyXXXyy xxxYXyyyyyyyyXXXY xxxyXYYYYYYYYXXXy S 5 0,4,1,0 1,2,3,2
+MAT k3_P-8p_P5p xxxyXYYYxyXXXyy xxxyXYYYYYYYYXXXy xxxyXyyyyyXXXy S 5 0,4,1,0 1,2,3,2
+MAT k3_P-5m_P5p xxxyXYYYxyXXXyy xxxYXYYYYYXXXY xxxyXyyyyyXXXy S 5 0,4,1,0 1,2,3,2
+MAT k4_Tm_Tp xxxxyXYYYxyXXXXyy xxxxxYXXXXY xxxxxyXXXXy P 5 0,4,1,1 0,1,4,3
+MAT k4_Tp_P2p xxxxyXYYYxyXXXXyy xxxxxyXXXXy xxxxyXyyXXXXy S 5 0,4,1,1 0,1,4,3
+MAT k4_Tm_P2p xxxxyXYYYxyXXXXyy xxxxxYXXXXY xxxxyXyyXXXXy P 5 0,4,1,1 0,1,4,3
+MAT k4_Tp_P-5p xxxxyXYYYxyXXXXyy xxxxxyXXXXy xxxxyXYYYYYXXXXy P 5 0,4,1,1 0,1,4,3
+MAT k4_Tm_P-5p xxxxyXYYYxyXXXXyy xxxxxYXXXXY xxxxyXYYYYYXXXXy S 5 0,4,1,1 0,1,4,3
+MAT k4_Tp_Q xxxxyXYYYxyXXXXyy xxxxxyXXXXy xxxxyXYXyyyxYXXXXY P 5 0,4,1,1 0,1,4,3
+MAT k4_P-2m_P2p xxxxyXYYYxyXXXXyy xxxxYXYYXXXXY xxxxyXyyXXXXy P 5 0,4,1,1 0,1,4,3
+MAT k4_P2p_P-5p xxxxyXYYYxyXXXXyy xxxxyXyyXXXXy xxxxyXYYYYYXXXXy P 5 0,4,1,1 0,1,4,3
+MAT k4_P2p_Q xxxxyXYYYxyXXXXyy xxxxyXyyXXXXy xxxxyXYXyyyxYXXXXY P 5 0,4,1,1 0,1,4,3
+MAT k4_P-2m_Q xxxxyXYYYxyXXXXyy xxxxYXYYXXXXY xxxxyXYXyyyxYXXXXY S 5 0,4,1,1 0,1,4,3
+MAT k4_P5m_P-5p xxxxyXYYYxyXXXXyy xxxxYXyyyyyXXXXY xxxxyXYYYYYXXXXy P 5 0,4,1,1 0,1,4,3
+MAT k4_P-5p_Q xxxxyXYYYxyXXXXyy xxxxyXYYYYYXXXXy xxxxyXYXyyyxYXXXXY S 5 0,4,1,1 0,1,4,3
+MAT k4_P5m_Q xxxxyXYYYxyXXXXyy xxxxYXyyyyyXXXXY xxxxyXYXyyyxYXXXXY P 5 0,4,1,1 0,1,4,3
+MAT k4_Qp_Q xxxxyXYYYxyXXXXyy xxxxYXyXYYYxyXXXXy xxxxyXYXyyyxYXXXXY P 5 0,4,1,1 0,1,4,3
+MAT k4_Tp_P-8p xxxxyXYYYxyXXXXyy xxxxxyXXXXy xxxxyXYYYYYYYYXXXXy S 5 0,4,1,1 0,1,4,3
+MAT k4_Tm_P-8p xxxxyXYYYxyXXXXyy xxxxxYXXXXY xxxxyXYYYYYYYYXXXXy P 5 0,4,1,1 0,1,4,3
+MAT k4_Tp_P5p xxxxyXYYYxyXXXXyy xxxxxyXXXXy xxxxyXyyyyyXXXXy P 5 0,4,1,1 0,1,4,3
+MAT k4_Tm_P5p xxxxyXYYYxyXXXXyy xxxxxYXXXXY xxxxyXyyyyyXXXXy S 5 0,4,1,1 0,1,4,3
+MAT k4_P-2m_P-8p xxxxyXYYYxyXXXXyy xxxxYXYYXXXXY xxxxyXYYYYYYYYXXXXy P 5 0,4,1,1 0,1,4,3
+MAT k4_P2p_P5p xxxxyXYYYxyXXXXyy xxxxyXyyXXXXy xxxxyXyyyyyXXXXy P 5 0,4,1,1 0,1,4,3
+MAT k4_P-5p_P-8p xxxxyXYYYxyXXXXyy xxxxyXYYYYYXXXXy xxxxyXYYYYYYYYXXXXy P 5 0,4,1,1 0,1,4,3
+MAT k4_P5m_P5p xxxxyXYYYxyXXXXyy xxxxYXyyyyyXXXXY xxxxyXyyyyyXXXXy P 5 0,4,1,1 0,1,4,3
+MAT k4_Q_P-8p xxxxyXYYYxyXXXXyy xxxxyXYXyyyxYXXXXY xxxxyXYYYYYYYYXXXXy P 5 0,4,1,1 0,1,4,3
+MAT k4_Qp_P-8p xxxxyXYYYxyXXXXyy xxxxYXyXYYYxyXXXXy xxxxyXYYYYYYYYXXXXy S 5 0,4,1,1 0,1,4,3
+MAT k4_Q_P5p xxxxyXYYYxyXXXXyy xxxxyXYXyyyxYXXXXY xxxxyXyyyyyXXXXy S 5 0,4,1,1 0,1,4,3
+MAT k4_Qp_P5p xxxxyXYYYxyXXXXyy xxxxYXyXYYYxyXXXXy xxxxyXyyyyyXXXXy P 5 0,4,1,1 0,1,4,3
+MAT k4_P8m_P-8p xxxxyXYYYxyXXXXyy xxxxYXyyyyyyyyXXXXY xxxxyXYYYYYYYYXXXXy P 5 0,4,1,1 0,1,4,3
+MAT k4_P-8p_P5p xxxxyXYYYxyXXXXyy xxxxyXYYYYYYYYXXXXy xxxxyXyyyyyXXXXy P 5 0,4,1,1 0,1,4,3
+MAT k4_P-5m_P5p xxxxyXYYYxyXXXXyy xxxxYXYYYYYXXXXY xxxxyXyyyyyXXXXy P 5 0,4,1,1 0,1,4,3
+PERM k2_Tm_Tp xxyXYYYxyXXyy xxxYXXY xxxyXXy 9 0,1,4,2,6,7,3,5,8 1,3,0,7,4,2,8,5,6
+PERM k2_Tp_Q xxyXYYYxyXXyy xxxyXXy xxyXYXyyyxYXXY 9 0,1,4,2,6,7,3,5,8 1,3,0,7,4,2,8,5,6
+PERM k2_P-2m_P2p xxyXYYYxyXXyy xxYXYYXXY xxyXyyXXy 9 0,1,4,2,6,7,3,5,8 1,3,0,7,4,2,8,5,6
+PERM k2_P2p_P-5p xxyXYYYxyXXyy xxyXyyXXy xxyXYYYYYXXy 9 0,1,4,2,6,7,3,5,8 1,3,0,7,4,2,8,5,6
+PERM k2_P5m_P-5p xxyXYYYxyXXyy xxYXyyyyyXXY xxyXYYYYYXXy 9 0,1,4,2,6,7,3,5,8 1,3,0,7,4,2,8,5,6
+PERM k2_Qp_Q xxyXYYYxyXXyy xxYXyXYYYxyXXy xxyXYXyyyxYXXY 9 0,1,4,2,6,7,3,5,8 1,3,0,7,4,2,8,5,6
+PERM k2_P2p_P-8p xxyXYYYxyXXyy xxyXyyXXy xxyXYYYYYYYYXXy 9 0,1,4,2,8,7,3,5,6 1,3,0,7,4,2,8,5,6
+PERM k2_P-2m_P-8p xxyXYYYxyXXyy xxYXYYXXY xxyXYYYYYYYYXXy 9 0,1,4,2,6,7,3,5,8 1,3,0,7,4,2,8,5,6
+PERM k2_P2p_P5p xxyXYYYxyXXyy xxyXyyXXy xxyXyyyyyXXy 9 0,1,4,2,6,7,3,5,8 1,3,0,7,4,2,8,5,6
+PERM k2_P-2m_P5p xxyXYYYxyXXyy xxYXYYXXY xxyXyyyyyXXy 9 0,1,4,2,6,7,3,5,8 1,3,0,7,4,2,8,5,6
+PERM k2_P-5p_P-8p xxyXYYYxyXXyy xxyXYYYYYXXy xxyXYYYYYYYYXXy 9 0,1,4,2,6,7,3,5,8 1,3,0,7,4,2,8,5,6
+PERM k2_P5m_P-8p xxyXYYYxyXXyy xxYXyyyyyXXY xxyXYYYYYYYYXXy 9 0,1,4,2,8,7,3,5,6 1,3,0,7,4,2,8,5,6
+PERM k2_P-5p_P5p xxyXYYYxyXXyy xxyXYYYYYXXy xxyXyyyyyXXy 9 0,1,4,2,6,7,3,5,8 1,3,0,7,4,2,8,5,6
+PERM k2_P5m_P5p xxyXYYYxyXXyy xxYXyyyyyXXY xxyXyyyyyXXy 9 0,1,4,2,6,7,3,5,8 1,3,0,7,4,2,8,5,6
+PERM k2_P8m_P-8p xxyXYYYxyXXyy xxYXyyyyyyyyXXY xxyXYYYYYYYYXXy 9 0,1,4,2,6,7,3,5,8 1,3,0,7,4,2,8,5,6
+PERM k2_P-8p_P5p xxyXYYYxyXXyy xxyXYYYYYYYYXXy xxyXyyyyyXXy 9 0,1,4,2,6,7,3,5,8 1,3,0,7,4,2,8,5,6
+PERM k2_P-5m_P5p xxyXYYYxyXXyy xxYXYYYYYXXY xxyXyyyyyXXy 9 0,1,4,2,6,7,3,5,8 1,3,0,7,4,2,8,5,6
+PERM k4_P2p_P-8p xxxxyXYYYxyXXXXyy xxxxyXyyXXXXy xxxxyXYYYYYYYYXXXXy 8 1,3,0,4,6,7,2,5 0,4,7,6,3,1,2,5
+PERM k4_P-2m_P5p xxxxyXYYYxyXXXXyy xxxxYXYYXXXXY xxxxyXyyyyyXXXXy 8 1,3,0,4,6,7,2,5 0,4,7,6,3,1,2,5
+PERM k4_P5m_P-8p xxxxyXYYYxyXXXXyy xxxxYXyyyyyXXXXY xxxxyXYYYYYYYYXXXXy 8 1,3,0,4,6,7,2,5 0,4,7,6,3,1,2,5
+PERM k4_P-5p_P5p xxxxyXYYYxyXXXXyy xxxxyXYYYYYXXXXy xxxxyXyyyyyXXXXy 8 1,3,0,4,6,7,2,5 0,4,7,6,3,1,2,5

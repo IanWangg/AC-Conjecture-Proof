@@ -1,0 +1,76 @@
+# Round 37, track uniform: python3 experiments/round37_uniform_classify.py
+# distinct cases: 1682
+# by source: Counter({'fthree_f3b21': 628, 'fthree_r35': 418, 'coord': 323, 'fthree_f3b20': 185, 'torus': 160, 'fthree_f3': 76, 'fthree_f3re': 51, 'fthree_v20c': 3})
+# separators: [('perm deg<=7', 804), ('perm deg<=8', 258), ('FTHREE', 141), ('GAP:SL', 82), ('MAT:G', 81), ('cover deg<=7', 74), ('MAT:P', 54), ('GAP:PSL', 50), ('MAT:S', 42), ('cover deg<=8', 35), ('perm deg<=9', 28), ('GAP:A5', 23), ('perm deg<=10', 3), ('GAP:A6', 3), ('GAP:A7', 2), ('SL2', 1), ('cover deg<=9', 1)]
+# relator shapes: 501 distinct; top 30 (cases, distinct K, candidates):
+SHAPE  115  K=3,5,6        cands=F3,V20b,r35                  x+K y-1 x-1 y-1 x1 y1 x-K-1 y2
+SHAPE   65  K=4,6          cands=F3,V20B,V20b                 x+K y-1 x-K-1 y1 x-1 y-2 x-K-1 y1
+SHAPE   61  K=3,5,6        cands=F3,r35                       x+K y-1 x-1 y3 x1 y-1 x-K y-2
+SHAPE   60  K=5            cands=F3                           x+K y-3 x-1 y1 x-1 y-1 x-2 y1 x-1 y-1 x-1 y3
+SHAPE   47  K=4,6,7        cands=F3,V20b,r35                  x+K y-1 x-1 y1 x-1 y-1 x-K-1 y2
+SHAPE   46  K=5,6          cands=?,V20c,r35                   x+K y-2 x-1 y2 x-K-1 y-2 x-1 y2
+SHAPE   45  K=4,6,7        cands=F3,r35                       x+K y-1 x1 y3 x-1 y-1 x-K y-2
+SHAPE   40  K=4            cands=F3                           x+K y-1 x-1 y2 x+K y-1 x-K-1 y1
+SHAPE   34  K=5            cands=F3                           x+K y-2 x-1 y1 x-1 y-1 x-2 y1 x-1 y-1 x-1 y2
+SHAPE   33  K=3            cands=F3                           x+K y-1 x-K y-2 x+K y-1 x-K y3
+SHAPE   33  K=3            cands=F3                           x+K y-1 x-1 y1 x1 y-1 x-K y-1 x+K y2 x-K y-1
+SHAPE   33  K=3            cands=F3                           x+K y-1 x-1 y2 x1 y-1 x-K y-1 x+K y1 x-K y-1
+SHAPE   27  K=4,6,7        cands=F3,V20b,r35                  x+K y-1 x1 y-2 x-1 y4 x-K y-2
+SHAPE   20  K=4            cands=F3                           x+K y-1 x-1 y2 x-K-1 y-1 x-1 y2 x-2 y-1
+SHAPE   15  K=4            cands=F3                           x+K y-1 x-2 y1 x-1 y-3 x-2 y3
+SHAPE   15  K=4            cands=F3                           x+K y-1 x-1 y3 x-1 y-2 x-1 y-1 x-1 y3 x-1 y-2
+SHAPE   15  K=3            cands=F3                           x+K y-1 x-1 y-2 x-1 y1 x-1 y-1 x-K-1 y1 x1 y-1 x1 y2 x-1 y1
+SHAPE   15  K=5,6          cands=r35                          x+K y-1 x-1 y-2 x1 y4 x-K y-2
+SHAPE   14  K=5            cands=r35                          x+K y-3 x-1 y3 x-K-1 y-3 x-1 y3
+SHAPE   14  K=5            cands=V20b                         x+K y-4 x-1 y1 x-1 y-1 x-2 y1 x-1 y-1 x-1 y4
+SHAPE   13  K=5            cands=r35                          x+K y-1 x-1 y-1 x1 y-2 x-1 y-1 x1 y-1 x-K y5
+SHAPE   12  K=4,6,7        cands=F3,V20b,r35                  x+K y-1 x-1 y-1 x-K y2 x1 y-1
+SHAPE   11  K=3            cands=?                            x+K y-1 x-1 y1 x-1 y-1 x-1 y1 x-K-1 y-1 x1 y1 x1 y-1 x-1 y1
+SHAPE   10  K=3            cands=F3                           x+K y-1 x-K-1 y3 x-1 y-1 x-K-1 y1 x1 y-2
+SHAPE   10  K=3            cands=F3                           x+K y-1 x-K-1 y2 x-1 y-1 x-1 y1 x-K-1 y-1 x1 y1 x1 y-1
+SHAPE    9  K=3            cands=F3                           x+K y-1 x-1 y2 x-1 y-1 x-K-1 y1 x1 y-2 x-1 y1
+SHAPE    9  K=3            cands=F3                           x+K y-1 x-1 y1 x-1 y-2 x-K-1 y2 x1 y-1 x-1 y1
+SHAPE    9  K=3            cands=F3                           x+K y-1 x-K-1 y-1 x1 y1 x1 y-1 x-K-1 y1 x-1 y-1 x-1 y2
+SHAPE    9  K=5            cands=F3                           x+K y-1 x-3 y-1 x-1 y2 x+K-1 y-1 x-1 y2
+SHAPE    8  K=3,5,6        cands=F3,V20b,r35                  x+K y-1 x-1 y-2 x1 y1 x-K y-1 x-1 y3 x1 y-1
+# shapes met with >= 2 distinct K (parametrised families across bounds/candidates): 65, covering 594 cases
+MULTIK  115  K=3,5,6        cands=F3,V20b,r35                  x+K y-1 x-1 y-1 x1 y1 x-K-1 y2
+MULTIK   65  K=4,6          cands=F3,V20B,V20b                 x+K y-1 x-K-1 y1 x-1 y-2 x-K-1 y1
+MULTIK   61  K=3,5,6        cands=F3,r35                       x+K y-1 x-1 y3 x1 y-1 x-K y-2
+MULTIK   47  K=4,6,7        cands=F3,V20b,r35                  x+K y-1 x-1 y1 x-1 y-1 x-K-1 y2
+MULTIK   46  K=5,6          cands=?,V20c,r35                   x+K y-2 x-1 y2 x-K-1 y-2 x-1 y2
+MULTIK   45  K=4,6,7        cands=F3,r35                       x+K y-1 x1 y3 x-1 y-1 x-K y-2
+MULTIK   27  K=4,6,7        cands=F3,V20b,r35                  x+K y-1 x1 y-2 x-1 y4 x-K y-2
+MULTIK   15  K=5,6          cands=r35                          x+K y-1 x-1 y-2 x1 y4 x-K y-2
+MULTIK   12  K=4,6,7        cands=F3,V20b,r35                  x+K y-1 x-1 y-1 x-K y2 x1 y-1
+MULTIK    8  K=3,5,6        cands=F3,V20b,r35                  x+K y-1 x-1 y-2 x1 y1 x-K y-1 x-1 y3 x1 y-1
+MULTIK    6  K=5,6          cands=r35                          x+K y-1 x-1 y-2 x1 y1 x-K-1 y3 x-1 y-2
+MULTIK    6  K=5,6          cands=V20C,V20c,r35                x+K y-1 x-K-1 y-2 x-2 y3
+MULTIK    6  K=5,6          cands=V20C,V20c,r35                x+K y-1 x-K-1 y3 x-2 y-2
+MULTIK    5  K=4,6,7        cands=F3,r35                       x+K y-2 x-K-1 y-2 x-1 y3
+MULTIK    5  K=4,6,7        cands=F3,r35                       x+K y-2 x-1 y3 x-K-1 y-2
+MULTIK    5  K=3,5,6        cands=F3,V20b,r35                  x+K y-1 x-1 y-1 x-1 y2 x1 y-2 x1 y1 x-K y2
+MULTIK    5  K=4,5          cands=r35                          x+K y-1 x-1 y1 x-1 y-1 x-1 y1 x2 y1 x-K y-2
+MULTIK    5  K=4,5          cands=r35                          x+K y-1 x-1 y1 x-1 y-1 x-K-1 y-1 x2 y2 x-2 y1
+MULTIK    4  K=3,5,6        cands=F3,V20b,r35                  x+K y-1 x-1 y1 x-1 y-1 x-K y-1 x1 y2 x1 y-1 x1 y2
+MULTIK    3  K=4,6,7        cands=F3,r35                       x+K y-1 x-1 y-1 x-1 y3 x-K-1 y-1 x1 y-1
+MULTIK    3  K=4,6,7        cands=F3,r35                       x+K y-1 x1 y-1 x-K-1 y-1 x-1 y-1 x-1 y3
+MULTIK    3  K=3,5,6        cands=F3,V20B,r35                  x+K y-1 x-1 y2 x1 y-1 x-1 y2 x-K y-2
+MULTIK    3  K=3,5,6        cands=F3,V20b,r35                  x+K y-1 x-1 y3 x-1 y-1 x-1 y-1 x1 y1 x-K-1 y-1 x1 y-1
+MULTIK    3  K=2,4,5        cands=F3,V20b,r35                  x+K y-1 x-1 y-1 x1 y1 x1 y-1 x-1 y-1 x1 y1 x-K y2 x-1 y-1
+MULTIK    3  K=3,5,6        cands=F3,V20b,r35                  x+K y-1 x-1 y-1 x-1 y1 x-K y-1 x1 y2 x1 y-1 x1 y2
+MULTIK    3  K=3,5,6        cands=F3,V20b,r35                  x+K y-1 x-1 y-1 x-1 y-1 x-1 y3 x1 y1 x-K-1 y-1 x1 y-1
+MULTIK    3  K=3,5,6        cands=F3,V20b,r35                  x+K y-1 x-1 y-1 x-1 y1 x-1 y2 x1 y1 x-K-1 y1 x1 y-2
+MULTIK    3  K=4,5          cands=F3,V20C,r35                  x+K y-1 x-K-1 y-3 x-1 y1 x-1 y3
+MULTIK    3  K=3,4          cands=V20b,r35                     x+K y-1 x-1 y-1 x1 y-1 x-1 y3 x1 y-1 x-1 y1 x1 y1 x-K y-2
+MULTIK    3  K=3,4          cands=V20b,r35                     x+K y-1 x-1 y-1 x1 y3 x-1 y-1 x1 y1 x-K y1 x1 y-2 x-1 y-1
+MULTIK    3  K=5,6          cands=V20b,r35                     x+K y-1 x-1 y-2 x1 y-1 x-1 y-2 x-K-1 y5
+MULTIK    3  K=4,6          cands=?,r35                        x+K y-1 x-K-1 y3 x-1 y1 x-1 y-3
+MULTIK    3  K=3,4          cands=r35                          x+K y-1 x-K-1 y1 x-1 y-3 x+K-1 y-1 x-K-1 y3
+MULTIK    2  K=4,6          cands=F3,V20b                      x+K y-1 x1 y3 x-1 y-1 x+K-1 y-2
+MULTIK    2  K=4,7          cands=F3,r35                       x+K y-1 x1 y-1 x-K-1 y-2 x-1 y-1 x-1 y4
+MULTIK    2  K=4,7          cands=F3,r35                       x+K y-1 x1 y-1 x-K-1 y4 x-1 y-1 x-1 y-2
+MULTIK    2  K=4,7          cands=F3,r35                       x+K y-1 x1 y2 x-1 y-1 x1 y2 x-K y-2
+MULTIK    2  K=5,6          cands=V20b,r35                     x+K y-1 x-1 y-3 x-1 y-2 x-K-1 y1 x1 y4
+MULTIK    2  K=4,5          cands=r35                          x+K y-1 x-1 y-2 x1 y1 x-K y-1 x1 y3 x-1 y-1
+MULTIK    2  K=5,6          cands=r35                          x+K y-1 x-2 y-1 x-1 y2 x1 y1 x-K-1 y-1 x1 y-1
