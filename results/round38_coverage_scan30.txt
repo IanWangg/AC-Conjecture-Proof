@@ -1,0 +1,551 @@
+# Round 38, track coverage: cap-30 scan of all 81,015 components of the undirected F3 bwl 21 closure u26 (research/round-38-coverage.md §3.4).
+# Input: python3 experiments/round38_coverage_symscan.py runs/u26.sig 26 all 4 > scan_all30_u26.in, shuffled (python3: random.seed(3838); random.shuffle(lines))
+#   so that partial progress is a random sample; input md5 a4e6c3c3df771206ab2009677d1c2140.
+# Run: nice -n 10 bash -c 'ulimit -v 3000000; ./open38 --symbfs --famballs2 scan_all30s_u26.in'   (13.5 min; full output md5 3bb1274ff542a036b8cdc4ad7b121d2a, 81017 lines;
+#   only the summary and the DIFFERENT lines are kept here)
+# famballs2: 81015 lines, partner sets different 495, budget hit 0
+EXIT 0
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 26 cap 30: partners<=L0 1 (cap L0) 12 (cap 30); balls 1 49 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xxyxxyxxyXYxyxyxyxyxxyxYXXYXYXXYxyy L0 26 cap 30: partners<=L0 0 (cap L0) 649 (cap 30); balls 1 6951 DIFFERENT
+FAMBALLS(undirected) W xxxyXXXyxxxYYY s xxxxxxYXY L0 26 cap 30: partners<=L0 702 (cap L0) 726 (cap 30); balls 702 7077 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxxxyyXYYYYY s xxxxxxYxY L0 26 cap 30: partners<=L0 146 (cap L0) 175 (cap 30); balls 146 1692 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xxxyxyxyxYXXYXXYXYXXYxxyyxyxxyxy L0 26 cap 30: partners<=L0 0 (cap L0) 2650 (cap 30); balls 1 35006 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxyxxxYxxyy s xxxxxxxyxxxxxxxyxxxxxxxyxxxYxxyXYXXyXXXYXy L0 26 cap 30: partners<=L0 0 (cap L0) 6 (cap 30); balls 1 28 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyxYxxyy s xxxxxxyxYxxyxxxxyyxxxxxyxxxxxyxxxxxyxxxy L0 26 cap 30: partners<=L0 0 (cap L0) 56 (cap 30); balls 1 372 DIFFERENT
+FAMBALLS(undirected) W xxxxxyXXyXYxyyxxxxxyy s xxxxyXy L0 26 cap 30: partners<=L0 59 (cap L0) 60 (cap 30); balls 59 529 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxyxYYXXyxxyyxxyy s xxyxxyxyxyxyxyxy L0 26 cap 30: partners<=L0 11 (cap L0) 13 (cap 30); balls 11 91 DIFFERENT
+FAMBALLS(undirected) W xxxxyxxxyxYXXXXyyxY s xxxxyXYxyxyxyxyxY L0 26 cap 30: partners<=L0 6 (cap L0) 7 (cap 30); balls 6 33 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xxyxxyxyxxyXYYXXYXXYXYXYxyxyxyxxyy L0 26 cap 30: partners<=L0 0 (cap L0) 649 (cap 30); balls 1 6951 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxxyyXYYxyyy s xxxxxxyxy L0 26 cap 30: partners<=L0 73 (cap L0) 82 (cap 30); balls 73 1005 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXXyyXYxyxYY s xxxyyyXyxYY L0 26 cap 30: partners<=L0 115 (cap L0) 116 (cap 30); balls 115 1180 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxxyyxYxYxyy s xyxYxyxYXyyxY L0 26 cap 30: partners<=L0 270 (cap L0) 271 (cap 30); balls 270 2749 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxyxyXYYXyyxYXYxxyXYY s xxyXYYxxyyxYxYxYxY L0 26 cap 30: partners<=L0 3 (cap L0) 4 (cap 30); balls 3 11 DIFFERENT
+FAMBALLS(undirected) W xxxyXXyyXXY s xyXyXyXyxY L0 26 cap 30: partners<=L0 2617 (cap L0) 2623 (cap 30); balls 2617 34786 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxxxyXYYxyXYXyy s xxxxxyxxxxyxxxxyXYYXXXXXYXXXXYXyy L0 26 cap 30: partners<=L0 0 (cap L0) 179 (cap 30); balls 1 1917 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXXYXyyXXXY s xxxxxyXXXYXyXXXXXyXXXXyXXXyxYxxxxxY L0 26 cap 30: partners<=L0 0 (cap L0) 174 (cap 30); balls 1 1838 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxxyxYxxxYY s xxxxxxxxYxxxYYxxxxxYxxxxxYxxxxxYxxxxxY L0 26 cap 30: partners<=L0 0 (cap L0) 105 (cap 30); balls 1 799 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xxxyxyxxyxxyyxYXXYXyxYXXYXXYxyxy L0 26 cap 30: partners<=L0 0 (cap L0) 649 (cap 30); balls 1 6951 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xxxyxyxxyxxyyxYXXYXYXXYXXYxyxyxy L0 26 cap 30: partners<=L0 0 (cap L0) 649 (cap 30); balls 1 6951 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xxYxxYxxYXyXyXyXyXyXXyxYxYxYYxxYY L0 26 cap 30: partners<=L0 0 (cap L0) 829 (cap 30); balls 1 9347 DIFFERENT
+FAMBALLS(undirected) W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 26 cap 30: partners<=L0 1 (cap L0) 12 (cap 30); balls 1 49 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xxyxxyxyxxyxyxyxyxYXYXXYYXXYXXYxyy L0 26 cap 30: partners<=L0 0 (cap L0) 649 (cap 30); balls 1 6951 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyxYxxyy s xxxxxxxyxxxxyyxxxxxxyxYXXyxxxxxyxxxxxyxxxxxy L0 26 cap 30: partners<=L0 0 (cap L0) 56 (cap 30); balls 1 372 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXYxyy s xxxxyxxyxyxxYXXYXXXXYXXYxyXy L0 26 cap 30: partners<=L0 0 (cap L0) 2786 (cap 30); balls 1 37172 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyxxYYxyyXYYxyy s xxxxxxxxxYXyyxYYXyy L0 26 cap 30: partners<=L0 5 (cap L0) 6 (cap 30); balls 5 25 DIFFERENT
+FAMBALLS(undirected) W xxxyXXyyXXY s xyXyXyXyxY L0 26 cap 30: partners<=L0 2617 (cap L0) 2623 (cap 30); balls 2617 34786 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXYxyy s xxxxyxxyxxyXYXXXXYXXYXXXYYXyxxyxxy L0 26 cap 30: partners<=L0 0 (cap L0) 2786 (cap 30); balls 1 37173 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxyXXyyXXyyXY s xYxYxYxYxYYY L0 26 cap 30: partners<=L0 501 (cap L0) 521 (cap 30); balls 501 5882 DIFFERENT
+FAMBALLS(undirected) W xxyXXyyXXyyXY s xYxYxYxYxYYY L0 26 cap 30: partners<=L0 501 (cap L0) 521 (cap 30); balls 501 5882 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxxxyXXXYYXyXY s xxxxYxyyxxxYXY L0 26 cap 30: partners<=L0 14 (cap L0) 16 (cap 30); balls 14 95 DIFFERENT
+FAMBALLS(undirected) W xxxxxyxYxxxYY s xxxxxyxYxxxxYxxxxYxxxxYxxxxYxxxxYxYxxxxxY L0 26 cap 30: partners<=L0 0 (cap L0) 105 (cap 30); balls 1 799 DIFFERENT
+FAMBALLS(undirected) W xxxyXXXyyxxxyXXXYYY s xxxxyXXXyyyyyy L0 26 cap 30: partners<=L0 27 (cap L0) 31 (cap 30); balls 27 166 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXXYxxxxyXYY s xxxxyXYxxYXyXXXXyXXXXyXXXyXXyXXY L0 26 cap 30: partners<=L0 0 (cap L0) 7 (cap 30); balls 1 48 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXXYxxxxyXYY s xxxxyXXXyXXyXXXyXXXXyXXXXyXYxxYY L0 26 cap 30: partners<=L0 0 (cap L0) 7 (cap 30); balls 1 48 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxyxyxYxxyyxYxxyyxY s xxxxxxxyy L0 26 cap 30: partners<=L0 49 (cap L0) 83 (cap 30); balls 49 366 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxyxYXyyxxxxYXyy s xxxxxxyxy L0 26 cap 30: partners<=L0 37 (cap L0) 38 (cap 30); balls 37 218 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyxYxxyy s xxxxxxyxYxxyxxyyxxxxxyxxxxxyxxxxxyxxxxxy L0 26 cap 30: partners<=L0 0 (cap L0) 56 (cap 30); balls 1 372 DIFFERENT
+FAMBALLS(undirected) W xxxxyyxYXYYXyyxYXYY s xyXYYxyyxYY L0 26 cap 30: partners<=L0 36 (cap L0) 42 (cap 30); balls 36 339 DIFFERENT
+FAMBALLS(undirected) W xxxxyXYXyXXYYXyXXYYXy s xxxxxxxyy L0 26 cap 30: partners<=L0 38 (cap L0) 39 (cap 30); balls 38 237 DIFFERENT
+FAMBALLS(undirected) W xxxxxyXYYxyXYXyy s xxxxxyxxxxyxxxxyxxxxxyxYxyXXXYXyy L0 26 cap 30: partners<=L0 0 (cap L0) 179 (cap 30); balls 1 1917 DIFFERENT
+FAMBALLS(undirected) W xxxxyXYXyXYxyxYY s xxxxxYxxxxxYXyXXXYxyxYYxxxxYxxxxY L0 26 cap 30: partners<=L0 0 (cap L0) 161 (cap 30); balls 1 1516 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXXYxxxxyXYY s xxxxyXXXyXXyXXXyXXXXyXYxxYxxYY L0 26 cap 30: partners<=L0 0 (cap L0) 95 (cap 30); balls 1 837 DIFFERENT
+FAMBALLS(undirected) W xxxxyxYYxYYxYYxYXyyXY s xyxYYxYYxYYxYYYxYXyyyXyyXyyXyyXY L0 26 cap 30: partners<=L0 0 (cap L0) 9 (cap 30); balls 1 40 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxxyyyXYXyyy s xxxxyXy L0 26 cap 30: partners<=L0 191 (cap L0) 193 (cap 30); balls 191 1879 DIFFERENT
+FAMBALLS(undirected) W xxxxyxxxyxYXXXXyyxY s xxxxyXYxyxyxyxyxY L0 26 cap 30: partners<=L0 6 (cap L0) 7 (cap 30); balls 6 33 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxyxxxYxxyy s xxxxxxxxxyyxxxxxxxxyxxYXyxxxxxxxyxxxxxxxy L0 26 cap 30: partners<=L0 0 (cap L0) 6 (cap 30); balls 1 28 DIFFERENT
+FAMBALLS(undirected) W xxxxxyxxxxxyXYXyyyy s xxxxyXy L0 26 cap 30: partners<=L0 141 (cap L0) 142 (cap 30); balls 141 1327 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxxyyxxxyy s xxxyxxyxxyxxyxxyXYxYxxyyxyxxy L0 26 cap 30: partners<=L0 0 (cap L0) 5 (cap 30); balls 1 19 DIFFERENT
+FAMBALLS(undirected) W xxxxyxYYXYxYxxxyxYYXY s xyxYxYxYxYxYXy L0 26 cap 30: partners<=L0 1 (cap L0) 2 (cap 30); balls 1 27 DIFFERENT
+FAMBALLS(undirected) W xxxxxyxYxxxYY s xxxxxxxYxyxYxxxYYxxxxYxxxxxYxxxxxYxxxxxY L0 26 cap 30: partners<=L0 0 (cap L0) 105 (cap 30); balls 1 799 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxyxYYXXyxxyyXYXXYxyy s xyxyxyXYXy L0 26 cap 30: partners<=L0 12 (cap L0) 16 (cap 30); balls 12 110 DIFFERENT
+FAMBALLS(undirected) W xxxxxyxYxxxYY s xxxxxxYXXXXXyyXXXYxxxxxYxxxxxYxxxxxY L0 26 cap 30: partners<=L0 0 (cap L0) 105 (cap 30); balls 1 799 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxyXYYXyxxyy s xxyxxyxxyxxyXYYXyxyxyxyxxyXYXYXYXy L0 26 cap 30: partners<=L0 0 (cap L0) 592 (cap 30); balls 1 6720 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxyxYYXXyxxyyxxyy s xxyxxyxyxyxyxyxy L0 26 cap 30: partners<=L0 11 (cap L0) 13 (cap 30); balls 11 91 DIFFERENT
+FAMBALLS(undirected) W xxxxxyXXXXyyXYYxyyxYY s xxxxyyyyyxYY L0 26 cap 30: partners<=L0 11 (cap L0) 12 (cap 30); balls 11 74 DIFFERENT
+FAMBALLS(undirected) W xxxxyyxYxYxyy s xyxYxyxYxyyXY L0 26 cap 30: partners<=L0 270 (cap L0) 271 (cap 30); balls 270 2749 DIFFERENT
+FAMBALLS(undirected) W xxyxYYXyyXXyyXXyyXY s xYxYxYxYxYYY L0 26 cap 30: partners<=L0 10 (cap L0) 14 (cap 30); balls 10 105 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyxyyxYxYXXy s xxxxxxyXyxxxxyxxxxyxxxxy L0 26 cap 30: partners<=L0 4 (cap L0) 5 (cap 30); balls 4 15 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxYXYYxYXYYxYXY s xxxYYYYXXYxYXY L0 26 cap 30: partners<=L0 10 (cap L0) 12 (cap 30); balls 10 33 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxxxyxxxxxyXYXyyyy s xxxxyXy L0 26 cap 30: partners<=L0 141 (cap L0) 142 (cap 30); balls 141 1327 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxyxxyxYXXXXyyyy s xxxxyxxyxxxyxxyXYXXXYXXYXXXXy L0 26 cap 30: partners<=L0 0 (cap L0) 59 (cap 30); balls 1 594 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXYxyy s xxxxyxxyxxyXYXYXyxxYXXYXXXXYXXYXy L0 26 cap 30: partners<=L0 0 (cap L0) 2786 (cap 30); balls 1 37173 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxyxxxYxxyy s xxxxxxxxxxyxxxxxxxyxxxxxxxyXYxyyxxxxxxxxy L0 26 cap 30: partners<=L0 0 (cap L0) 6 (cap 30); balls 1 28 DIFFERENT
+FAMBALLS(undirected) W xxxxxyXXyyxxYxyXY s xxxxxyxxxyxxxyxxxyXXy L0 26 cap 30: partners<=L0 4 (cap L0) 5 (cap 30); balls 4 15 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyxYxxyy s xxxxxxxyxxxxxyyxxxxxxyxYXXXyxxxxxyxxxxxyxxxxxy L0 26 cap 30: partners<=L0 0 (cap L0) 56 (cap 30); balls 1 372 DIFFERENT
+FAMBALLS(undirected) W xxyxxyxYxYXyXYXYxyXyy s xxyxxyxyxxyxxyxyxxyxxyxYxyxxyXyy L0 26 cap 30: partners<=L0 0 (cap L0) 8 (cap 30); balls 1 21 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxyxYXyyxxyXXyy s xxyXyyyxyyxyy L0 26 cap 30: partners<=L0 118 (cap L0) 119 (cap 30); balls 118 1065 DIFFERENT
+FAMBALLS(undirected) W xxxxyxxYYXXXyxxYY s xxxxxxxYxxYxxYxxYY L0 26 cap 30: partners<=L0 12 (cap L0) 13 (cap 30); balls 12 88 DIFFERENT
+FAMBALLS(undirected) W xxxxyxYYYYxyXyxYYYYxy s xyyyxYYYY L0 26 cap 30: partners<=L0 27 (cap L0) 29 (cap 30); balls 27 211 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxxxyyxYYxYYYY s xyyyyXyyXyyXyyXyxYYxYYxYYxYYxYYYY L0 26 cap 30: partners<=L0 0 (cap L0) 677 (cap 30); balls 1 6446 DIFFERENT
+FAMBALLS(undirected) W xxyxYYXXyxxYYxxYY s xxyxYxYxYxYxYxxYYY L0 26 cap 30: partners<=L0 5 (cap L0) 6 (cap 30); balls 5 18 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYYXXYYXXYYXyy s xxxyxyxyxyxy L0 26 cap 30: partners<=L0 10 (cap L0) 14 (cap 30); balls 10 146 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXYxyy s xxxxyxxyxxyxxyXXYxyxyxyxxyxyxyxyxy L0 26 cap 30: partners<=L0 0 (cap L0) 2786 (cap 30); balls 1 37173 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxxyxYYxxyxxyyXYXXXy s xxxxyxxxxyxxxxyxxxxyxxyyXYXXXXYXy L0 26 cap 30: partners<=L0 0 (cap L0) 3 (cap 30); balls 1 8 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxyXXyyXXY s xyXyXyXyxY L0 26 cap 30: partners<=L0 2617 (cap L0) 2623 (cap 30); balls 2617 34786 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXYxYxxyxxYY s xxxxxxxYxxxxyXXYxYxxxYxxxYxxxYxxxYxxxY L0 26 cap 30: partners<=L0 0 (cap L0) 5 (cap 30); balls 1 10 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xxyxxyxyxyXYXYXYXYXXYXyxYXXYXXYYXy L0 26 cap 30: partners<=L0 0 (cap L0) 649 (cap 30); balls 1 6951 DIFFERENT
+FAMBALLS(undirected) W xxxxyxYYXXXyxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 179 (cap L0) 182 (cap 30); balls 179 1809 DIFFERENT
+FAMBALLS(undirected) W xxxxxyyyxxxYYxxxyyy s xxxyxxyyyxxxY L0 26 cap 30: partners<=L0 49 (cap L0) 55 (cap 30); balls 49 349 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxyXXyyXXyyXY s xYxYxYxYxYYY L0 26 cap 30: partners<=L0 501 (cap L0) 521 (cap 30); balls 501 5882 DIFFERENT
+FAMBALLS(undirected) W xxyXXyyXXyyXY s xYxYxYxYxYYY L0 26 cap 30: partners<=L0 501 (cap L0) 521 (cap 30); balls 501 5882 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxxyyxYYXyxyyxyyXYY s xyyxyyXYYxyyxYYXYYXYYYXYxyyxyyy L0 26 cap 30: partners<=L0 0 (cap L0) 15 (cap 30); balls 1 91 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyxYxxyy s xxxxxxxyXXXYXXyXYXXXXXXYxxxyxxxxxyxxxxxyxxxxxy L0 26 cap 30: partners<=L0 0 (cap L0) 56 (cap 30); balls 1 372 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxyxxxYxxyy s xxxxxxxyxxxxxxxyxxxxxxxyxxxxxxxyxxYxxyy L0 26 cap 30: partners<=L0 0 (cap L0) 6 (cap 30); balls 1 28 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxyXXyyXXY s xyXyXyXyxY L0 26 cap 30: partners<=L0 2617 (cap L0) 2623 (cap 30); balls 2617 34786 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyxYxxyy s xxxxxxxyxxyyxxxxxxyxxxxxxyxxxxxyxxxxxy L0 26 cap 30: partners<=L0 0 (cap L0) 56 (cap 30); balls 1 372 DIFFERENT
+FAMBALLS(undirected) W xxxyXXyxxyXXyxxyxYY s xxxyxyxyxyxy L0 26 cap 30: partners<=L0 17 (cap L0) 18 (cap 30); balls 17 171 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxxyXYXyyxYxyy s xxxxxxyxy L0 26 cap 30: partners<=L0 22 (cap L0) 23 (cap 30); balls 22 188 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXYxyy s xxxyxxyxxyxxyXXYxyxyxyxyXYXYXYXy L0 26 cap 30: partners<=L0 0 (cap L0) 2786 (cap 30); balls 1 37173 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXXYxxxxyXYY s xxxxyXYxxYxxYxxxYxxxxYxyXXyXXyXXY L0 26 cap 30: partners<=L0 0 (cap L0) 95 (cap 30); balls 1 838 DIFFERENT
+FAMBALLS(undirected) W xxxxyxxxYxxxxyy s xxxxyxxxxyxxxxyxxxxyxxxxYXXXXyxY L0 26 cap 30: partners<=L0 0 (cap L0) 2 (cap 30); balls 1 20 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxyyXXYXXYYYYYY s xxYYxyyXXYYYYYYxyyy L0 26 cap 30: partners<=L0 3 (cap L0) 4 (cap 30); balls 3 9 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxxYXyyxYxxYXY s xxxYxxxYxxxYxyxY L0 26 cap 30: partners<=L0 3 (cap L0) 4 (cap 30); balls 3 25 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxxyxYYXyyyy s xxxxxxyxy L0 26 cap 30: partners<=L0 87 (cap L0) 89 (cap 30); balls 87 1104 DIFFERENT
+FAMBALLS(undirected) W xxxxyXYYXyXYY s xxyyxYxyXYXYXYXyxY L0 26 cap 30: partners<=L0 58 (cap L0) 77 (cap 30); balls 58 570 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyyyxYYYY s xxxYXXyyyyXXYYY L0 26 cap 30: partners<=L0 212 (cap L0) 214 (cap 30); balls 212 1843 DIFFERENT
+FAMBALLS(undirected) W xxyxYYXXyxxyyxxyy s xxyxxyxyxyxyxyxy L0 26 cap 30: partners<=L0 11 (cap L0) 13 (cap 30); balls 11 91 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyXXXyyxxxyXXXYYY s xxxyXXXyyXy L0 26 cap 30: partners<=L0 52 (cap L0) 56 (cap 30); balls 52 361 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxxyxxYYXXXyxxYY s xxxxxxxYxxYxxYxxYY L0 26 cap 30: partners<=L0 12 (cap L0) 13 (cap 30); balls 12 88 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXYxyy s xxxxyxxyxxyxxyXYxyxyxyxxyxyxyxyy L0 26 cap 30: partners<=L0 0 (cap L0) 2786 (cap 30); balls 1 37173 DIFFERENT
+FAMBALLS(undirected) W xxxxxyXXyxxxxxyXXyy s xxxYXYxyXXyy L0 26 cap 30: partners<=L0 137 (cap L0) 309 (cap 30); balls 137 1404 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xxyxxyxxyxxyXYXYXYXyxxyxyxyxyXXY L0 26 cap 30: partners<=L0 0 (cap L0) 2650 (cap 30); balls 1 35006 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyyxYXYYxyyxYXYY s xxxxxxxxxyyxYYYYY L0 26 cap 30: partners<=L0 19 (cap L0) 22 (cap 30); balls 19 47 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXYxyy s xxxxyxxyxxyXYXyxxyxxxxyXXYXXXYXXYXy L0 26 cap 30: partners<=L0 0 (cap L0) 2786 (cap 30); balls 1 37173 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xxyxxyxyxxyxyxyxyxYXYXyxYXXYXXYYXy L0 26 cap 30: partners<=L0 0 (cap L0) 649 (cap 30); balls 1 6951 DIFFERENT
+FAMBALLS(undirected) W xxxyyxxxyyxYYXYYxyy s xxyxyyxxYXXYYXYxyy L0 26 cap 30: partners<=L0 3 (cap L0) 6 (cap 30); balls 3 22 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xxxyxyxxyxxyyxYXXYXyxyxYXXYXXYxy L0 26 cap 30: partners<=L0 0 (cap L0) 649 (cap 30); balls 1 6951 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxxxyyxxxxxyyXYXyy s xxxxyXy L0 26 cap 30: partners<=L0 197 (cap L0) 219 (cap 30); balls 197 1993 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xxyxxyxyxyxyxYXYXYXXYXXYYXyxxyxxyy L0 26 cap 30: partners<=L0 0 (cap L0) 649 (cap 30); balls 1 6951 DIFFERENT
+FAMBALLS(undirected) W xxxxxyxYxxxYY s xxxxyXXXyXYxyxYxxxYxYxxxxYxxxxY L0 26 cap 30: partners<=L0 0 (cap L0) 105 (cap 30); balls 1 799 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxyxYYXXyxxyyxxyy s xxyxxyxyxyxyxyxy L0 26 cap 30: partners<=L0 11 (cap L0) 13 (cap 30); balls 11 91 DIFFERENT
+FAMBALLS(undirected) W xxyxYxYXYxyxyXyXYY s xxxxxxyxyXyXYXYXYXY L0 26 cap 30: partners<=L0 6 (cap L0) 7 (cap 30); balls 6 19 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYYxyyxYYXyy s xxxxxyyxxyXXXYYxyy L0 26 cap 30: partners<=L0 15 (cap L0) 16 (cap 30); balls 15 75 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxyyxYYYYY s xxxxxxYxY L0 26 cap 30: partners<=L0 358 (cap L0) 365 (cap 30); balls 358 3406 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxxxyyXYXyyXYY s xxxxxxyyyxYYxyxY L0 26 cap 30: partners<=L0 17 (cap L0) 18 (cap 30); balls 17 58 DIFFERENT
+FAMBALLS(undirected) W xxxxxyxYxxxYY s xxxxxyxYxxxxYxxxYXXXXyXXXXyXXXXyXYxxxxY L0 26 cap 30: partners<=L0 0 (cap L0) 105 (cap 30); balls 1 799 DIFFERENT
+FAMBALLS(undirected) W xxxxyxxxyxYXXXXyyxY s xxxxyXYxyxyxyxyxY L0 26 cap 30: partners<=L0 6 (cap L0) 7 (cap 30); balls 6 33 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxxxyxYxxxYY s xxxxxxYxxxxxyxYxxxxYxxxYxYxxxxYxxxxYxxxxY L0 26 cap 30: partners<=L0 0 (cap L0) 105 (cap 30); balls 1 799 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyxYxxyy s xxxxxxxyxYXXyXYXXXXXXYXyxxxxxyxxxxxyxxxxxy L0 26 cap 30: partners<=L0 0 (cap L0) 56 (cap 30); balls 1 372 DIFFERENT
+FAMBALLS(undirected) W xxxxyXYYYXyyXyXYYYXyy s xxxxxYYYxyyyxY L0 26 cap 30: partners<=L0 7 (cap L0) 8 (cap 30); balls 7 25 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxyxxxYxxxxyy s xxxxyxxxxyxxxxyxxxxYXXXXyXXYXXXXY L0 26 cap 30: partners<=L0 0 (cap L0) 2 (cap 30); balls 1 20 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxxyyxYYXyyy s xxxxxxyxy L0 26 cap 30: partners<=L0 72 (cap L0) 82 (cap 30); balls 72 1000 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxyXyxyXyxxyXYYXy s xyXyxyyyxyyyxyyy L0 26 cap 30: partners<=L0 5 (cap L0) 11 (cap 30); balls 5 39 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxyXYYYYYY s xxxxYXY L0 26 cap 30: partners<=L0 741 (cap L0) 742 (cap 30); balls 741 6322 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxyXYxxxxyXYXyxYY s xxxxxxxxxYxxxxY L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 71 DIFFERENT
+FAMBALLS(undirected) W xxxxyXYXyXXYYXyXXYYXy s xxxxxyxxxxyxxxxyxxxxyXyxxYxyxYXXXXYxy L0 26 cap 30: partners<=L0 0 (cap L0) 2 (cap 30); balls 1 4 DIFFERENT
+FAMBALLS(undirected) W xxxyyxxxyyxxyXYxYYxyy s xxyyXYYYxyy L0 26 cap 30: partners<=L0 22 (cap L0) 23 (cap 30); balls 22 129 DIFFERENT
+FAMBALLS(undirected) W xxyXXyyXXyyXY s xYxYxYxYxYYY L0 26 cap 30: partners<=L0 501 (cap L0) 521 (cap 30); balls 501 5882 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxyXYxxxxyXYxyyXY s xxxxxxxxxyxxxxy L0 26 cap 30: partners<=L0 29 (cap L0) 35 (cap 30); balls 29 97 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxxyxYxxxYY s xxxxxxxYxyXXXyXYXXXXXyXYxxxxxYxxxxxYxxxxxY L0 26 cap 30: partners<=L0 0 (cap L0) 105 (cap 30); balls 1 799 DIFFERENT
+FAMBALLS(undirected) W xxxxxyxYxxxYY s xxxxxxxYXyXXXyXYXXXXXyxYxxxxxYxxxxxYxxxxxY L0 26 cap 30: partners<=L0 0 (cap L0) 105 (cap 30); balls 1 799 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxyxYXyyxxxxYXyy s xxxxxxyxy L0 26 cap 30: partners<=L0 37 (cap L0) 38 (cap 30); balls 37 218 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxxxyxYYXyyxxxxxyy s xxxxxxyxy L0 26 cap 30: partners<=L0 84 (cap L0) 88 (cap 30); balls 84 764 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxyXyxyXyxxyXYYXy s xyXyxyyyxyyyxyyy L0 26 cap 30: partners<=L0 5 (cap L0) 11 (cap 30); balls 5 39 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxyXXXYxxxYXyy s xxxxxxxxxxyxxxy L0 26 cap 30: partners<=L0 17 (cap L0) 18 (cap 30); balls 17 77 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyxyyxYxYXXy s xxxxxxyXyxxxxyxxxxyxxxxy L0 26 cap 30: partners<=L0 4 (cap L0) 5 (cap 30); balls 4 15 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxyxYYxyXYXyxYYxyXY s xxxxxxxxxYxYxYxYxYxyXY L0 26 cap 30: partners<=L0 2 (cap L0) 3 (cap 30); balls 2 6 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxyxYxyyyyXY s xxxxxxyxy L0 26 cap 30: partners<=L0 73 (cap L0) 75 (cap 30); balls 73 776 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxyXXyXXyyyXYY s xxxxyXy L0 26 cap 30: partners<=L0 47 (cap L0) 48 (cap 30); balls 47 503 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xxyxxyXYXXYXYXYXYXyxyxyxYXXYXXYYXy L0 26 cap 30: partners<=L0 0 (cap L0) 649 (cap 30); balls 1 6951 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxxyXyxYXXYY s xxxxyxxyXYxYxY L0 26 cap 30: partners<=L0 24 (cap L0) 27 (cap 30); balls 24 136 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYYXXYYXXYYYXXyy s xxxyxyxyxyxxxyyy L0 26 cap 30: partners<=L0 3 (cap L0) 4 (cap 30); balls 3 12 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxyXXyyXXY s xyXyXyXyxY L0 26 cap 30: partners<=L0 2617 (cap L0) 2623 (cap 30); balls 2617 34786 DIFFERENT
+FAMBALLS(undirected) W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 26 cap 30: partners<=L0 1 (cap L0) 12 (cap 30); balls 1 49 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxxyXXyXYxyyxxxxxyy s xxxxyXy L0 26 cap 30: partners<=L0 59 (cap L0) 60 (cap 30); balls 59 529 DIFFERENT
+FAMBALLS(undirected) W xxyXXyyXXyyXY s xYxYxYxYxYYY L0 26 cap 30: partners<=L0 501 (cap L0) 521 (cap 30); balls 501 5882 DIFFERENT
+FAMBALLS(undirected) W xxyxYYXXyxxyyxxyy s xxyxxyxyxyxyxyxy L0 26 cap 30: partners<=L0 11 (cap L0) 13 (cap 30); balls 11 91 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxyxxxYxxyy s xxxxxxxyxxxxxxxyxxxxxxxyxxxxxxxyxxxYxxyXy L0 26 cap 30: partners<=L0 0 (cap L0) 6 (cap 30); balls 1 28 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxxxyxyyyxYYXYXXXy s xxxxxyxyyXXXyxxyxxyxxyxxyxxy L0 26 cap 30: partners<=L0 0 (cap L0) 31 (cap 30); balls 1 223 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxyXyyXYYxyyXYY s xxxxxxxxxyxxxxy L0 26 cap 30: partners<=L0 11 (cap L0) 12 (cap 30); balls 11 31 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxxyxYxyyyXYXy s xxxxxxyxy L0 26 cap 30: partners<=L0 20 (cap L0) 21 (cap 30); balls 20 197 DIFFERENT
+FAMBALLS(undirected) W xxyxyXYxyyXYYxxyxyXYY s xxxxxxyxy L0 26 cap 30: partners<=L0 46 (cap L0) 47 (cap 30); balls 46 406 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxxyXYXyXYxyxYY s xxxxxYXyxxxYxyxYXXXXyXXXXyXXXXyxY L0 26 cap 30: partners<=L0 0 (cap L0) 161 (cap 30); balls 1 1516 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxxyXYYXyxYxxyxyy s xxxxxyxxxxyxxxxyxxxxyXYxyy L0 26 cap 30: partners<=L0 1 (cap L0) 2 (cap 30); balls 1 8 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 26 cap 30: partners<=L0 1 (cap L0) 12 (cap 30); balls 1 49 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxyXXXYxxxYXyy s xxxxxxxxxxyxxxy L0 26 cap 30: partners<=L0 17 (cap L0) 18 (cap 30); balls 17 77 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXYxyy s xxxxyxxyXXYxyxyxxyxxyxxyXXXYXyxxy L0 26 cap 30: partners<=L0 0 (cap L0) 2786 (cap 30); balls 1 37173 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxyXXXYxxxYXyy s xxxxxxxxxxyxxxy L0 26 cap 30: partners<=L0 17 (cap L0) 18 (cap 30); balls 17 77 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxxyxYxyyXXXXY s xxxxYYXyxxxyxy L0 26 cap 30: partners<=L0 15 (cap L0) 16 (cap 30); balls 15 77 DIFFERENT
+FAMBALLS(undirected) W xxxxxyxYxxxYY s xxxxxyxYxxxxxYxxxxYxxxxYxxxxYxxxxYYxxxxxY L0 26 cap 30: partners<=L0 0 (cap L0) 105 (cap 30); balls 1 799 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxxxyxxxxxyXYXyyyy s xxxxyXy L0 26 cap 30: partners<=L0 141 (cap L0) 142 (cap 30); balls 141 1327 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyXXYYxyxxyxYXyy s xxxxxxxyxxxyxxxyxxxyxxxyxYXyyxxxxxxy L0 26 cap 30: partners<=L0 0 (cap L0) 4 (cap 30); balls 1 7 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyXYYXyxxyy s xxxyxxyxxyxxyXYxyxyxyxxyxyxyxxyy L0 26 cap 30: partners<=L0 0 (cap L0) 592 (cap 30); balls 1 6720 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xxyxxyxxyyxyXYXYXYXYXYXXYXYXXYxyy L0 26 cap 30: partners<=L0 0 (cap L0) 649 (cap 30); balls 1 6951 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyyxxxYXyXYxy s xxxxxyxYxyxxxyxxxxyxxxyxYxyyxxxyxxxy L0 26 cap 30: partners<=L0 0 (cap L0) 9 (cap 30); balls 1 39 DIFFERENT
+FAMBALLS(undirected) W xxxxyyxxYYYXXXyyxxYYY s xxxxxxxxxYxxYxxYYY L0 26 cap 30: partners<=L0 9 (cap L0) 10 (cap 30); balls 9 19 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyxYxxyy s xxxxxxxyXYXXyXYXXXXXXYxyxxxxxyxxxxxyxxxxxy L0 26 cap 30: partners<=L0 0 (cap L0) 56 (cap 30); balls 1 372 DIFFERENT
+FAMBALLS(undirected) W xxxxyxYYXyXYXyxYYXyXY s xxxxxxxxxYXYXYXYXYXyXY L0 26 cap 30: partners<=L0 2 (cap L0) 3 (cap 30); balls 2 6 DIFFERENT
+FAMBALLS(undirected) W xxxxxyXXyxxxxxyXXyy s xxxxxyxxxyxxyxyXYXXXXXy L0 26 cap 30: partners<=L0 2 (cap L0) 309 (cap 30); balls 2 1404 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxyXXyyXXY s xyXyXyXyxY L0 26 cap 30: partners<=L0 2617 (cap L0) 2623 (cap 30); balls 2617 34786 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyxYxxyy s xxxxxxyxYxxyxxxyyxxxxxyxxxxxyxxxxxyxxxxy L0 26 cap 30: partners<=L0 0 (cap L0) 56 (cap 30); balls 1 372 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyxYxxyy s xxxxxxxyXXYXXyXYXXXXXXYxxyxxxxxyxxxxxyxxxxxy L0 26 cap 30: partners<=L0 0 (cap L0) 56 (cap 30); balls 1 372 DIFFERENT
+FAMBALLS(undirected) W xxyXXyyXXyyXY s xYxYxYxYxYYY L0 26 cap 30: partners<=L0 501 (cap L0) 521 (cap 30); balls 501 5882 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxyxyyXYYYXYXXXYYXXy s xxxyxyyXYXXXYxxyxxyxxyxxyxxyy L0 26 cap 30: partners<=L0 0 (cap L0) 11 (cap 30); balls 1 85 DIFFERENT
+FAMBALLS(undirected) W xxxyxYXXXYYYxxyXyyy s xxxYYxyXyyy L0 26 cap 30: partners<=L0 39 (cap L0) 40 (cap 30); balls 39 391 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXYxyxyyyxYYXYXy s xxxxyxxyxxyxxyxxyXXYxyxyyXYXy L0 26 cap 30: partners<=L0 0 (cap L0) 13 (cap 30); balls 1 83 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxxyXyyxYYYYYY s xxxxxxYxY L0 26 cap 30: partners<=L0 26 (cap L0) 27 (cap 30); balls 26 217 DIFFERENT
+FAMBALLS(undirected) W xxxyXYxyyxYxyy s xxxyxyxyxyXYxyxYXXYXYXYXXYxyy L0 26 cap 30: partners<=L0 0 (cap L0) 1369 (cap 30); balls 1 13932 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXYxyy s xxxxxxyxxYXXXXYXXYXXXYYXXXYXXXXYxy L0 26 cap 30: partners<=L0 0 (cap L0) 2786 (cap 30); balls 1 37173 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xxyxxyxxyxxyxyxyxyxYXyxYXXYXYXXYxyy L0 26 cap 30: partners<=L0 0 (cap L0) 649 (cap 30); balls 1 6951 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxxxyxYYYXyXYY s xxxxxxYxY L0 26 cap 30: partners<=L0 24 (cap L0) 25 (cap 30); balls 24 273 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXYYXYxYYXYxYYXY s xxxxYYYYXXYYXY L0 26 cap 30: partners<=L0 10 (cap L0) 12 (cap 30); balls 10 38 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyyxyXYYxyyxyXYY s xxxxyyxYXyyXYY L0 26 cap 30: partners<=L0 18 (cap L0) 29 (cap 30); balls 18 63 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxyXXXYxxxYXyy s xxxxxxxxxxyxxxy L0 26 cap 30: partners<=L0 17 (cap L0) 18 (cap 30); balls 17 77 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxxxyXYYXyXYYXyXYYXy s xyxyxyxyyXYYXyXY L0 26 cap 30: partners<=L0 6 (cap L0) 15 (cap 30); balls 6 29 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxxyXYxyxyyxYxYXy s xxxxxyxxxxyxxxxyxxxxyXYxyy L0 26 cap 30: partners<=L0 1 (cap L0) 2 (cap 30); balls 1 8 DIFFERENT
+FAMBALLS(undirected) W xxxyyxyXXYxyy s xxxyyxyxyyxyxyyxyXyxyxyxyxyyxyxyxyy L0 26 cap 30: partners<=L0 0 (cap L0) 264 (cap 30); balls 1 2785 DIFFERENT
+FAMBALLS(undirected) W xxxxxyXXyXYxyyxxxxxyy s xxxxyXy L0 26 cap 30: partners<=L0 59 (cap L0) 60 (cap 30); balls 59 529 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxxxyxxxxxyXYYxyyy s xxxxxxyxy L0 26 cap 30: partners<=L0 62 (cap L0) 64 (cap 30); balls 62 666 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXXYxxxxyXXXYY s xxxyXXXYXyXXyXXy L0 26 cap 30: partners<=L0 21 (cap L0) 62 (cap 30); balls 21 252 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxyxYxyXYYYY s xxxxxxYxY L0 26 cap 30: partners<=L0 55 (cap L0) 56 (cap 30); balls 55 699 DIFFERENT
+FAMBALLS(undirected) W xxxxxyxyyyXYxxxxyyyXY s xxxxyXy L0 26 cap 30: partners<=L0 77 (cap L0) 78 (cap 30); balls 77 674 DIFFERENT
+FAMBALLS(undirected) W xxxyXXyxxyXXyxxyXYY s xyxyxyxyXy L0 26 cap 30: partners<=L0 52 (cap L0) 92 (cap 30); balls 52 396 DIFFERENT
+FAMBALLS(undirected) W xxxxxyxyyxYYXyyxYY s xxxxxxxxxyxxxxy L0 26 cap 30: partners<=L0 13 (cap L0) 14 (cap 30); balls 13 44 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXXYxxxxyXYY s xxxxyXXXyXXyXXyxYxxxxYxxxYxxYxxYY L0 26 cap 30: partners<=L0 0 (cap L0) 95 (cap 30); balls 1 838 DIFFERENT
+FAMBALLS(undirected) W xxxyXXXyyxYYxxxyXXXYY s xxxxYxxxYXXXyyy L0 26 cap 30: partners<=L0 11 (cap L0) 13 (cap 30); balls 11 48 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxxxyXXXYXyXYY s xxxyxYxyxxxYXY L0 26 cap 30: partners<=L0 13 (cap L0) 14 (cap 30); balls 13 88 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxyxYYXYxxxYxyxYYXY s xyxYxYxYxYxYXy L0 26 cap 30: partners<=L0 1 (cap L0) 2 (cap 30); balls 1 24 DIFFERENT
+FAMBALLS(undirected) W xxxxxyXYYXyxYxxyxyy s xxxxxyxxxxyxxxxyxxxxyXYxyy L0 26 cap 30: partners<=L0 1 (cap L0) 2 (cap 30); balls 1 8 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxxyXXXyxYYY s xxxxyyXYxxxYxY L0 26 cap 30: partners<=L0 28 (cap L0) 31 (cap 30); balls 28 231 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyxYxxyy s xxxxxxxyxxYXXyXYXXXXXXYXXyxxxxxyxxxxxyxxxxxy L0 26 cap 30: partners<=L0 0 (cap L0) 56 (cap 30); balls 1 372 DIFFERENT
+FAMBALLS(undirected) W xxxxxyxxxxxyXYXyyyy s xxxxyXy L0 26 cap 30: partners<=L0 141 (cap L0) 142 (cap 30); balls 141 1327 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxxyXYYxyyyy s xxxxxxyxy L0 26 cap 30: partners<=L0 73 (cap L0) 74 (cap 30); balls 73 1018 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxyXXXyyxxxyXXXYYY s xxxxYXXXYYYYYY L0 26 cap 30: partners<=L0 27 (cap L0) 31 (cap 30); balls 27 166 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxxyyXXXyyxxxyXXXYY s xxxxyXXXy L0 26 cap 30: partners<=L0 39 (cap L0) 40 (cap 30); balls 39 211 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xxyxxyxxyxxyXXYXYXXYXYYXXyxxyxyxy L0 26 cap 30: partners<=L0 0 (cap L0) 1448 (cap 30); balls 1 18379 DIFFERENT
+FAMBALLS(undirected) W xxxyXXXyxxxYYY s xxxxxxYXY L0 26 cap 30: partners<=L0 702 (cap L0) 726 (cap 30); balls 702 7077 DIFFERENT
+FAMBALLS(undirected) W xxxyxxxyxxxyXXXyxYYY s xxxxyyyXYxxxY L0 26 cap 30: partners<=L0 12 (cap L0) 13 (cap 30); balls 12 83 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxxxyXXXyXYYxxxxyXYY s xxxxxxxYxxYXyXXXXyXXXyXXyXXXyXYY L0 26 cap 30: partners<=L0 0 (cap L0) 16 (cap 30); balls 1 53 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxyyxyy s xxyyXXYYXYYXYXYYXYXYYXYXYYXYXYYXy L0 26 cap 30: partners<=L0 0 (cap L0) 279 (cap 30); balls 1 2891 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xxyxxyXYXYxyxyxyxyxxyxyxYXXYXXYYXy L0 26 cap 30: partners<=L0 0 (cap L0) 649 (cap 30); balls 1 6951 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyxYYxyxyyXYXXXy s xxxxxxyxyXYXXXyxxxyxxxyxxxy L0 26 cap 30: partners<=L0 0 (cap L0) 8 (cap 30); balls 1 40 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXyyXYXyyXYXyyXY s xyxYYYY L0 26 cap 30: partners<=L0 66 (cap L0) 68 (cap 30); balls 66 648 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyxYxxyy s xxxxxxyxYxyxxxxxyxxxxxyxxxyXYXXXXXXYXy L0 26 cap 30: partners<=L0 0 (cap L0) 56 (cap 30); balls 1 372 DIFFERENT
+FAMBALLS(undirected) W xxyxyXyyxyXXYxxyXXY s xyxyyyyyy L0 26 cap 30: partners<=L0 62 (cap L0) 63 (cap 30); balls 62 570 DIFFERENT
+FAMBALLS(undirected) W xxxxxyyxYXYXyyxYXYXyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 20 (cap L0) 22 (cap 30); balls 20 137 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxxxyyyxxxxYXyyy s xxxxyXy L0 26 cap 30: partners<=L0 487 (cap L0) 490 (cap 30); balls 487 4414 DIFFERENT
+FAMBALLS(undirected) W xxxxxyXXyyxxYxyXY s xxxxxyxxxyxxxyxxxyXXy L0 26 cap 30: partners<=L0 4 (cap L0) 5 (cap 30); balls 4 15 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXYxyy s xxxxyXXYXXXYXXYXXXYxyxyxyxxxyxxxyxxy L0 26 cap 30: partners<=L0 0 (cap L0) 2786 (cap 30); balls 1 37173 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyXyyXYXYYxxxyXYXYY s xyxYYYY L0 26 cap 30: partners<=L0 119 (cap L0) 120 (cap 30); balls 119 1057 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXXYxxxxyXXXYY s xxxxyXXYxxYxY L0 26 cap 30: partners<=L0 118 (cap L0) 326 (cap 30); balls 118 1587 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxyxxxyxxxyXXXyxYYY s xxxxyyyXYxxxY L0 26 cap 30: partners<=L0 12 (cap L0) 13 (cap 30); balls 12 83 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxxyXYYXyXYYXyXYYXy s xyxyxyxYXyXYYXyy L0 26 cap 30: partners<=L0 6 (cap L0) 15 (cap 30); balls 6 29 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyXXYxYxxyyy s xxxxxxyxxxxyxxxxyxxxxyXy L0 26 cap 30: partners<=L0 3 (cap L0) 4 (cap 30); balls 3 8 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xxyxxyxyxxyXYYXXYXXYXyxYXXYxyXYXYXy L0 26 cap 30: partners<=L0 0 (cap L0) 649 (cap 30); balls 1 6951 DIFFERENT
+FAMBALLS(undirected) W xxxxxyxYxxxYY s xxxxxxxYXyxYxxxYYxxxxxxYxxxxxYxxxxxYxxxxxY L0 26 cap 30: partners<=L0 0 (cap L0) 105 (cap 30); balls 1 799 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxyXXyyXXyyXY s xYxYxYxYxYYY L0 26 cap 30: partners<=L0 501 (cap L0) 521 (cap 30); balls 501 5882 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyyyyXyyyy s xyyyyxY L0 26 cap 30: partners<=L0 1308 (cap L0) 1310 (cap 30); balls 1308 12677 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xxyxxyxxyyxxyXYXYXYXYXXYXXYXYXXYxyy L0 26 cap 30: partners<=L0 0 (cap L0) 649 (cap 30); balls 1 6951 DIFFERENT
+FAMBALLS(undirected) W xxxxxyxYYXyyXYXy s xxxxxyxYxyxxyyXYXyxxxxyxxxxyxxxxy L0 26 cap 30: partners<=L0 0 (cap L0) 225 (cap 30); balls 1 2245 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxyXXyyXXyyXY s xYxYxYxYxYYY L0 26 cap 30: partners<=L0 501 (cap L0) 521 (cap 30); balls 501 5882 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXXYXyyXXXY s xxxxxYxxxxYxxxYXyXXXXXyXXXXyxxxYY L0 26 cap 30: partners<=L0 0 (cap L0) 174 (cap 30); balls 1 1838 DIFFERENT
+FAMBALLS(undirected) W xxxxxyXYXyXYXyXYY s xyXyXyXyxY L0 26 cap 30: partners<=L0 84 (cap L0) 85 (cap 30); balls 84 823 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxyxxxxyyXY s xxxxyxxxxyxxxxyxxxxyxxxxYXXXXyxY L0 26 cap 30: partners<=L0 0 (cap L0) 1 (cap 30); balls 1 8 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxxyXXyxxxxxyXXyy s xxxyxxxyXXyxxYXXXYXyxyxxy L0 26 cap 30: partners<=L0 2 (cap L0) 309 (cap 30); balls 2 1404 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xxyxxyxyxxyXYxyxyxyxYXYXXYXYXXYxyy L0 26 cap 30: partners<=L0 0 (cap L0) 649 (cap 30); balls 1 6951 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxxxyXXXXyXYYY s xxxxYXYxxxyyxY L0 26 cap 30: partners<=L0 22 (cap L0) 23 (cap 30); balls 22 140 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxyxxxYxxyy s xxxxxxxxyxxxYXXXXXYXXXXXXXYXXXXXXXYxyxy L0 26 cap 30: partners<=L0 0 (cap L0) 6 (cap 30); balls 1 28 DIFFERENT
+FAMBALLS(undirected) W xxxxyXYXyXYxyxYY s xxxxxYxxxxYxyxYXXXXyXXXXyXXXXyyXY L0 26 cap 30: partners<=L0 0 (cap L0) 161 (cap 30); balls 1 1516 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyXXyxyXyyxyXyyxyXy s xxxyyyyyyXXyxyXy L0 26 cap 30: partners<=L0 9 (cap L0) 12 (cap 30); balls 9 25 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxyXYYxyyXYY s xxxxxxyxYYXyyxYxxY L0 26 cap 30: partners<=L0 20 (cap L0) 26 (cap 30); balls 20 65 DIFFERENT
+FAMBALLS(undirected) W xxyXXyyXXyyXY s xYxYxYxYxYYY L0 26 cap 30: partners<=L0 501 (cap L0) 521 (cap 30); balls 501 5882 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXYYXyXXXYYXy s xxxxxxxyxxxxyxxxyXYXXXXXYXXXXYxyy L0 26 cap 30: partners<=L0 0 (cap L0) 40 (cap 30); balls 1 319 DIFFERENT
+FAMBALLS(undirected) W xxxxyyxYYxYYxYXyyXYY s xyXyyyXyyXyyXYYxyyxYYxYYxYYYxYY L0 26 cap 30: partners<=L0 0 (cap L0) 15 (cap 30); balls 1 100 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxxyxyyXYYYYYY s xxxxxxYxY L0 26 cap 30: partners<=L0 17 (cap L0) 18 (cap 30); balls 17 208 DIFFERENT
+FAMBALLS(undirected) W xxxyXXXyxyyXyxyyXyxyy s xxxYXYYYYYXXYYXY L0 26 cap 30: partners<=L0 9 (cap L0) 12 (cap 30); balls 9 20 DIFFERENT
+FAMBALLS(undirected) W xxxxxyXXXyXYYxxxxyXYY s xxxxxyxYxxxxYxxxxYxxxYXyXYY L0 26 cap 30: partners<=L0 0 (cap L0) 2 (cap 30); balls 1 12 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxyXXyXXyXYYxyy s xxxxyXy L0 26 cap 30: partners<=L0 48 (cap L0) 49 (cap 30); balls 48 473 DIFFERENT
+FAMBALLS(undirected) W xxyXXyyXXyyXY s xYxYxYxYxYYY L0 26 cap 30: partners<=L0 501 (cap L0) 521 (cap 30); balls 501 5882 DIFFERENT
+FAMBALLS(undirected) W xxxxxyyxxxxYxyxYXyy s xxxxxxyxy L0 26 cap 30: partners<=L0 59 (cap L0) 60 (cap 30); balls 59 583 DIFFERENT
+FAMBALLS(undirected) W xxxyXYYXyxxyy s xxxyxxyxxyxxxyxyxyxYXyxyxyxyxxyy L0 26 cap 30: partners<=L0 0 (cap L0) 592 (cap 30); balls 1 6720 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxyxYYXyyXYXyxYY s xyxYYXyxYYY L0 26 cap 30: partners<=L0 137 (cap L0) 145 (cap 30); balls 137 1286 DIFFERENT
+FAMBALLS(undirected) W xxxxxyXYYxyyxxxxxyy s xxxxxxyxy L0 26 cap 30: partners<=L0 100 (cap L0) 105 (cap 30); balls 100 990 DIFFERENT
+FAMBALLS(undirected) W xxyXXyyXXyyXY s xxyXXyXXyXyXXyyXyXyXyXyxYxxYxY L0 26 cap 30: partners<=L0 0 (cap L0) 521 (cap 30); balls 1 5882 DIFFERENT
+FAMBALLS(undirected) W xxxxyxYYxxyxxyyXYXXXy s xxxxyxxxxyxxxxyxxyyXYXXXXYXYXy L0 26 cap 30: partners<=L0 0 (cap L0) 3 (cap 30); balls 1 7 DIFFERENT
+FAMBALLS(undirected) W xxyxYYXXyxxyyxxyy s xxyxxyxyxyxyxyxy L0 26 cap 30: partners<=L0 11 (cap L0) 13 (cap 30); balls 11 91 DIFFERENT
+FAMBALLS(undirected) W xxxyXXXyyxxxyXXXYYY s xxxyXXXyxyy L0 26 cap 30: partners<=L0 52 (cap L0) 56 (cap 30); balls 52 361 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyxYxxyy s xxxxxxxyxxxYXXyXYXXXXXXYXXXyxxxxxyxxxxxyxxxxxy L0 26 cap 30: partners<=L0 0 (cap L0) 56 (cap 30); balls 1 372 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXXYxxxxyXYY s xxxxyXYxxYxxYXyXXXXyXXXyXXyXXY L0 26 cap 30: partners<=L0 0 (cap L0) 95 (cap 30); balls 1 837 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxyyxyy s xxyyxyXXYYXYYXYXYYXYXYYXYXYYXy L0 26 cap 30: partners<=L0 0 (cap L0) 279 (cap 30); balls 1 2890 DIFFERENT
+FAMBALLS(undirected) W xxxyXXyyXXY s xyXyXyXyxY L0 26 cap 30: partners<=L0 2617 (cap L0) 2623 (cap 30); balls 2617 34786 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyXXYxYxxyyy s xxxxxxyxxxxyxxxxyxxxxyXy L0 26 cap 30: partners<=L0 3 (cap L0) 4 (cap 30); balls 3 8 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxyyxxxYXXXYYXyy s xxxxxxxxxxyxxxy L0 26 cap 30: partners<=L0 10 (cap L0) 11 (cap 30); balls 10 42 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxyxYxyyxxYXyXYXy s xxxxyyxxyxxYXyXYXyxxxyxxxyxxxyxxxy L0 26 cap 30: partners<=L0 0 (cap L0) 19 (cap 30); balls 1 103 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxyXXyyXXyyXY s xYxYxYxYxYYY L0 26 cap 30: partners<=L0 501 (cap L0) 521 (cap 30); balls 501 5882 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxyxxxYxxyy s xxxxxxxxyxxxYxyxxxxxxxyxxxxxxxyxxxxxxxyXy L0 26 cap 30: partners<=L0 0 (cap L0) 6 (cap 30); balls 1 28 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxyxYXyyXYxy s xyxyXYxyxYxyxY L0 26 cap 30: partners<=L0 13 (cap L0) 15 (cap 30); balls 13 58 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyxYxxyy s xxxxxxxxxyyxxxxxxyxyxxxxxyxxxxxyxxxxxy L0 26 cap 30: partners<=L0 0 (cap L0) 56 (cap 30); balls 1 372 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxyxxxYxxxxyy s xxxxyxxxxyxxxxyxxxxyxxxxyxYXXXXY L0 26 cap 30: partners<=L0 0 (cap L0) 2 (cap 30); balls 1 20 DIFFERENT
+FAMBALLS(undirected) W xxxyXXyyXXY s xyXyXyXyxY L0 26 cap 30: partners<=L0 2617 (cap L0) 2623 (cap 30); balls 2617 34786 DIFFERENT
+FAMBALLS(undirected) W xxyXyxyXyxxyXYYXy s xyXyxyyyxyyyxyyy L0 26 cap 30: partners<=L0 5 (cap L0) 11 (cap 30); balls 5 39 DIFFERENT
+FAMBALLS(undirected) W xxxxxyxYxyyxYXy s xxxxxyxxxxxyxxxxyxxxyXYXXXXXYxyXYXyxYXy L0 26 cap 30: partners<=L0 0 (cap L0) 19 (cap 30); balls 1 86 DIFFERENT
+FAMBALLS(undirected) W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 26 cap 30: partners<=L0 1 (cap L0) 12 (cap 30); balls 1 49 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXXYXyyXXXY s xxxxxyXXXYXyXXXXXyXXXXyXXXyXXXyxY L0 26 cap 30: partners<=L0 0 (cap L0) 14 (cap 30); balls 1 77 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXYxyy s xxxxyXXYXXXYXXYxyxxxYXXYXXYXXYXyxxy L0 26 cap 30: partners<=L0 0 (cap L0) 2786 (cap 30); balls 1 37173 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyxYxxyy s xxxxxxxyxxxyyxxxxxxyxYXyxxxxxyxxxxxyxxxxxy L0 26 cap 30: partners<=L0 0 (cap L0) 56 (cap 30); balls 1 372 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxyXYxyxYYYY s xxxxxxYxY L0 26 cap 30: partners<=L0 59 (cap L0) 60 (cap 30); balls 59 700 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXYxyy s xxxxyXXYXXXYXXXYXXYxyyxxxyxxxyxyxxxy L0 26 cap 30: partners<=L0 0 (cap L0) 2786 (cap 30); balls 1 37173 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xxxyxyxyxxyxyxyxyXYxxyxxyxxyxxyy L0 26 cap 30: partners<=L0 0 (cap L0) 2650 (cap 30); balls 1 35006 DIFFERENT
+FAMBALLS(undirected) W xxxxyyxyXYYXyyxyXYY s xyyxYxyyXYY L0 26 cap 30: partners<=L0 30 (cap L0) 36 (cap 30); balls 30 280 DIFFERENT
+FAMBALLS(undirected) W xxyXXyyXXyyXY s xYxYxYxYxYYY L0 26 cap 30: partners<=L0 501 (cap L0) 521 (cap 30); balls 501 5882 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxyyxyXYYXyyxyXYY s xxxxxxyyyyyXYY L0 26 cap 30: partners<=L0 25 (cap L0) 31 (cap 30); balls 25 95 DIFFERENT
+FAMBALLS(undirected) W xxxxyxYXyyXYXyxYXyyXY s xxxxxxyxYXyXyXyXyXY L0 26 cap 30: partners<=L0 4 (cap L0) 7 (cap 30); balls 4 15 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXYxyy s xxxxyXXYXXXYXXXYXYXXXYxyyxxxyxxxyxxy L0 26 cap 30: partners<=L0 0 (cap L0) 2786 (cap 30); balls 1 37173 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 26 cap 30: partners<=L0 1 (cap L0) 12 (cap 30); balls 1 49 DIFFERENT
+FAMBALLS(undirected) W xxyXXyyXXyyXY s xxyXXyXXyXYxYxYxYxYXyyXYxxYxY L0 26 cap 30: partners<=L0 0 (cap L0) 521 (cap 30); balls 1 5882 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 635 (cap L0) 649 (cap 30); balls 635 6950 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxyxxxyxxxyXXXyxYYY s xxxxyyyXYxxxY L0 26 cap 30: partners<=L0 12 (cap L0) 13 (cap 30); balls 12 83 DIFFERENT
+FAMBALLS(undirected) W xxxxxyxYxxxyyXYXy s xxxxxxxyxxxyyXYXyxxxxyxxxxyxxxxyxxxxy L0 26 cap 30: partners<=L0 0 (cap L0) 22 (cap 30); balls 1 109 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxyXXyyXXY s xyXyXyXyxY L0 26 cap 30: partners<=L0 2617 (cap L0) 2623 (cap 30); balls 2617 34786 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXYYXYYxyyyxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 33 (cap L0) 34 (cap 30); balls 33 230 DIFFERENT
+FAMBALLS(undirected) W xxxxxyxxxxxyXYXyyyy s xxxxyXy L0 26 cap 30: partners<=L0 141 (cap L0) 142 (cap 30); balls 141 1327 DIFFERENT
+FAMBALLS(undirected) W xxxyXYYxYxyxYXXYXyXyy s xxxyxxyXYXyyxYXXXY L0 26 cap 30: partners<=L0 3 (cap L0) 5 (cap 30); balls 3 12 DIFFERENT
+FAMBALLS(undirected) W xxyXXyyXXyyXY s xYxYxYxYxYYY L0 26 cap 30: partners<=L0 501 (cap L0) 521 (cap 30); balls 501 5882 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyxYxxyy s xxxxxxyxYxxyxxxxxyyxxxxxyxxxxxyxxxxxyxxy L0 26 cap 30: partners<=L0 0 (cap L0) 56 (cap 30); balls 1 372 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyXXXYxxxxyXXXYY s xxxxxxxxYxY L0 26 cap 30: partners<=L0 38 (cap L0) 39 (cap 30); balls 38 113 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyxxyyXYxxxxyyXY s xxxxxxyxy L0 26 cap 30: partners<=L0 45 (cap L0) 46 (cap 30); balls 45 252 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxyXXXYxxxYXyy s xxxxxxxxxxyxxxy L0 26 cap 30: partners<=L0 17 (cap L0) 18 (cap 30); balls 17 77 DIFFERENT
+FAMBALLS(undirected) W xxyxyXYYxxyxyXYYXyXYY s xxxxYXY L0 26 cap 30: partners<=L0 119 (cap L0) 192 (cap 30); balls 119 1049 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxyXXyXXyyy s xxxxyXXyXXyxxYxxYXXXyXXyXXyxxYxxY L0 26 cap 30: partners<=L0 0 (cap L0) 241 (cap 30); balls 1 2578 DIFFERENT
+
+# Follow-up: WD=. bash experiments/round38_coverage_scanfollow.sh ./open38 runs/u26.sig runs/all30s_u26.out all30 30 <the six earlier separation certificates>
+components with different partner sets: 251; nodes: 251
+round 1: frontier 251; T(2,.) end states in D 558, outside D 0; frame coincidences outside D 0; family-test triples with g outside D 86 (FAMESC 0); new children 26
+round 2: frontier 26; T(2,.) end states in D 0, outside D 0; frame coincidences outside D 0; family-test triples with g outside D 0 (FAMESC 0); new children 1
+round 3: frontier 1; T(2,.) end states in D 0, outside D 0; frame coincidences outside D 0; family-test triples with g outside D 0 (FAMESC 0); new children 0
+# closed after 3 rounds: new states 278; T(2,.) end states in D 558, outside D 0; frame coincidences outside D 0; family-test triples with g outside D 86 (FAMESC 0)
+NEW children: 27
+# family test (cap 30, budget 100000): classes 3670 (Stab infinite/large: 4), (component pair, tau) triples 5113, with g outside D 86: connected (FAMESC) 0, not connected (FAMOPEN) 86, skipped by --famtestmax 0; 2.5s
+# reuse: FTHREE 42, copied MAT/PERM 7, new 37
+sepsearch: 35 separated, 2 not found
+# xxxxyXXXyxxYXYYxyXXXy counts 1 1 1 1 1 1 2 2 nodes 103181 complete
+# xxxyXXXyyxxxyXXXYYY counts 1 1 2 1 6 9 23 38 nodes 91447 complete
+# classes 2, representations of degree 3..8 printed 87, classes with incomplete search (budget) 0
+perm: 2 PERM, 0 NOSEP
+# lines by type: {'FTHREE': 42, 'MAT': 42, 'PERM': 2}; undecided 0
+# new children (states (class, double coset) absent from u26), all rounds:
+  NEW xxxxyxxyyyxyXXXyyXyXy,xxxxyXXXyxxxxyXXXyXy,2,-1,-1,0
+  NEW xxxyxyxyyXXXyyXyXyXXy,xxxxYXXXYxxxxYXYXXXY,2,1,-1,0
+  NEW xxxyxyxyXyXXXyyXyyXXy,xxxxYXXXYxxxxYXYXXXY,2,1,-1,0
+  NEW xxxxyXXyxyXXYxxxYXXYY,xxxxxYxxxYXXYxxxxxYXXY,2,3,-1,-2
+  NEW xxxxyxyyyxxyXXXyXyXyy,xxxxyXXXyxxxxyXXXyXy,2,-1,-1,0
+  NEW xxxxyxxyyXXYxYYxYXYXY,xxxxyXXXYxxxxyXXXYXY,0,1,-1,-1
+  NEW xxxxxyXyXyXXXYYxxxxyy,xxxxyXXXYxxxxyXyXXXY,0,1,-1,2
+  NEW xxxxyyxyXXyyyxyXyXYYY,xxyyyyXYYYxyyyyXYYY,1,0,-2,1
+  NEW xxxxxyXyyXYYYXYXYXyyy,xxYYYYXyyyxYYYYXyyy,1,0,-2,-1
+  NEW xxxyxxYXYYXyyyXXyXYYY,xxyyyyXYYYxyyyyXYYY,1,0,-2,1
+  NEW xxxxyXyxxxYXyXXXYXyy,xxxxyXXXYxxxxyXXXYXXY,2,-1,-1,0
+  NEW xxxxyxyyXXXYXyXXyXXYY,xxxxyXXXYxxxxyXXXYY,2,3,-1,-2
+  NEW xxxyxyyxYxxxyXyxxYXXY,xxxxYXXXyxxxxYXXXyxxy,2,-7,-1,4
+  NEW xxxxyXYXXYXXyyXXXYxYY,xxxxyXXXYxxxxyyXXXY,2,-3,-1,2
+  NEW xxxxyxYXYXXyyyyXYXXXy,xxxyxYXYXXYYxxxyxYYYYYY,1,0,-1,-1
+  NEW xxxyxYxYYxyyyXYYXyyXy,xyXyxYxYYxyyyyXyxYxYYxyy,0,1,-1,2
+  NEW xxxyXYYxYxyxxYYXXyyXY,xyxYYxyyXYY,1,0,0,-1
+  NEW xxxyxYxxyyxxxYXyXXYxy,xxyxYxyXYXyxYxy,1,-5,0,-1
+  NEW xxxyxxYXyyXYXXyxYXXXy,xyxYXyXYxyxYXY,1,-1,0,-1
+  NEW xxxyxyyXYXyXYYxyxxYxy,xxyxYxyxxyxYxyxyyxyxYxy,1,-2,-1,3
+  NEW xxxxxxyxYxYxyxyyXXYXy,xyxYxyxYxyyXY,1,-5,0,-1
+  NEW xxxxxyxYYxyxxYYXyyyXy,xyxYxyxYxyyXY,1,-5,0,-1
+  NEW xxxxxyyxYYYxyXXYXXyy,xyxYxyxYXyyxY,1,-5,0,-1
+  NEW xxxxxxyxYxYYXyyyxYxYY,xyxYxyxYxYYxyyXyXYxY,1,3,0,-1
+  NEW xxxxxyXYYxyxyyxYxYXYY,xyxyXyXYXyXYXyXYY,1,2,0,-1
+  NEW xxxxxxyXyyxyXyy,xyXyyxYYxYXyXyyyXyxYYYxY,1,-2,0,-1
+  NEW xxxyXXYYXYXyyxxYxyxyy,xxyxxyxxyxxyxxyxxyxyyxxyxyy,0,1,-1,2
+# python3 experiments/round36_coord_sepcheck.py certificates/round38_coverage_scan30_sep.txt:
+42 FTHREE OK
+42 MAT OK
+2 PERM OK
+ALL OK

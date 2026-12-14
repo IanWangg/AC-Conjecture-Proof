@@ -1,0 +1,344 @@
+# Round 38, track coverage: run log (research/round-38-coverage.md). All runs: nice -n 10, ulimit -v 3000000, 4 vCPU shared machine.
+# Build: g++ -O2 -march=native -std=c++17 -o open38 experiments/round38_coverage_open.cpp   (source md5 d7e17a11bc2e9116525bb8cb1b70e99f)
+# Seeds (Round 37 F3 bwl 21 seeds): f3_A_c28.seeds md5 98ce2843ae074738321f7f86d638cdf2, f3_B_c30.seeds md5 17e1accb4cfb4353df50c40f5373fff6
+
+## Part 1. Regression (default directed mode, fast forward search): the Round 37 F3 bwl 21 command
+# ./open38 --ref '1,-3,0,-1;-1,0,-1,1;-1,0,0,-1' --wl 16 --bwl 21 --L 26 --budget 20000 --depth 40 --hub --hslack 4 --hbudget 30000 --twl 40 --famtest 30 100000 --famtestmax 20000 --famshow 100000 --infstab F.infstab --sig F.sig seeds/f3_A_c28.seeds seeds/f3_B_c30.seeds
+# Round 37 reference (scratch exact37/runs/f3b21.*): sig md5 54be6f7e3b4ea5a9027cf71085344411, infstab md5 fe722927e0da9b466a462287a059e054
+# Round 38 rerun (final flat-map build): sig md5 54be6f7e3b4ea5a9027cf71085344411, infstab md5 fe722927e0da9b466a462287a059e054
+# T(2,P) end states: reflection in D 77162, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 348.9s
+
+# Final build (the binary of every Round 38 run), same command: sig md5 54be6f7e3b4ea5a9027cf71085344411, infstab md5 fe722927e0da9b466a462287a059e054; output identical to the run above up to timing fields
+# T(2,P) end states: reflection in D 77162, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 255.7s
+
+## Part 2. Undirected closure u26 (--symbfs), otherwise the same command (experiments/round38_coverage_run.sh u26)
+# round36_torus_open exacttorus=0 wl<=16 bwl<=21 L=26 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=0 redepth=1000 twl=40 files: seeds/f3_A_c28.seeds seeds/f3_B_c30.seeds
+# seeds 230522: torus partners skipped 62, partner WL > 16 skipped 216842; seed T(2,P) reflections checked 230522 (outside D: 0); seed frame coincidences outside D 0; start nodes 896 (classes 854)
+# nodes 137991 (by depth: 1:896 2:30862 3:60849 4:29091 5:9588 6:3548 7:1383 8:666 9:370 10:261 11:157 12:97 13:74 14:56 15:33 16:17 17:7 18:8 19:5 20:6 21:5 22:4 23:2 24:4 25:2; by kind: plain:137991), classes 77725, frozen-family searches 81015 (hit budget: 0; skipped as explored components: 56976), states 3640562, recorded states 2589091
+# torus states met: T(2,5):70171 T(2,7):6508
+# hub classes met 9; hub nodes 24; Lemma-S T(2,.) partner tests 36: R in D 19, R outside D 17 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 17; extra membership searches 13; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxxxyXYYYYYY(1) xxxxxxxxyXXXXXXYYYY(2) xxxxxxxxyxxxYYYYYYYY(2) xxxxxxxxyxxxyyyyyy(2) xxxxxxyyXYYYYY(2) xxxxxxyyxyy(1) xxxxxxyyyyXyyyy(1) xxxxxyXXyyyy(3) xxxxyXXXYYYY(3)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 510935, by (D') moves 0
+# T(2,P) end states: reflection in D 76679, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 321.1s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 81015 (budget-full 0), classes with a component 77725, (class, double coset D F Stab(W)) pairs 78103, distinct T(2,.) end states 74198, nodes not processed (depth/maxnodes) 0
+# family test (cap 30, budget 100000): classes 77725 (Stab infinite/large: 4), (component pair, tau) triples 129556, with g outside D 916: connected (FAMESC) 0, not connected (FAMOPEN) 916, skipped by --famtestmax 0; 20.5s
+EXIT 0
+# u26.sig md5 972efc6c5fe8772f77b6bd68ff178784; u26.infstab md5 8f79704d99da6eae509706b753497c03
+# (a first attempt, binary open38h, stopped at node 86,000 with std::bad_alloc: an unbounded per-class cache of (D') tables; open38i bounds it)
+
+## Part 3. Comparison with Round 37 (python3 experiments/round38_coverage_sigcompare.py REF R37.sig u26.sig)
+|D| = 12
+OLD ../exact37/runs/f3b21.sig: components 81435, classes 77686, states 78064, T(2,.) end states 74159
+NEW runs/u26.sig: components 81015, classes 77725, states 78103, T(2,.) end states 74198
+classes: new not old 39, old not new 0
+states: new not old 39, old not new 0
+end states: new not old 39, old not new 0
+NEW end states with reflection outside D: 0
+new end states by (type, R): T(2,5) 1,-3,0,-1 x39
+NEW STATE xxxxxxxyyxyXXYXXYYXyy 0,1,-1,2
+NEW STATE xxxxxxyXYYxyXXYXXyxyy 0,1,-1,2
+NEW STATE xxxxxxyXyyXXYXYxyXyXY 0,1,-1,1
+NEW STATE xxxxxxyXyyXXYXYxyyyy 0,1,-1,1
+NEW STATE xxxxxxyxYXyyyXYYYXXy 1,-5,0,-1
+NEW STATE xxxxxxyyxyXXYXXXYYxyy 0,1,-1,2
+NEW STATE xxxxxyXXyyXyyxYxyyxyy 0,1,-1,1
+NEW STATE xxxxxyXXyyxyxYxyyyXyy 0,1,-1,1
+NEW STATE xxxxxyXXyyxyyxYxyyXyy 0,1,-1,1
+NEW STATE xxxxxyXyyXXYXXYYYYXy 0,1,-1,1
+NEW STATE xxxxxyxyyxYxyyXyyyXXy 0,1,-1,1
+NEW STATE xxxxyXXXYXYXXyyxYYYXy 0,1,-1,2
+NEW STATE xxxxyXXXYXYYYxyyXXYXy 0,1,-1,2
+NEW STATE xxxxyXXYxyxyXyyxYYYXy 0,1,-1,2
+NEW STATE xxxxyXXyxYxyXyyxYYYXy 0,1,-1,2
+NEW STATE xxxxyXXyxyxYXyyxYXy 2,-1,-1,1
+NEW STATE xxxxyXXyxyxYXyyxYYYXy 0,1,-1,2
+NEW STATE xxxxyXXyxyxxyyXYYXy 2,-1,-1,1
+NEW STATE xxxxyXYXYxyyyxYYYXXyy 1,-3,0,-1
+NEW STATE xxxxyXYxxyyyXYYYXyxyy 1,-3,0,-1
+NEW STATE xxxxyxYXyyxYXYYXXyxyy 0,1,-1,2
+NEW STATE xxxxyxYXyyyXYYYxxYYXY 1,0,0,-1
+NEW STATE xxxxyxxYXyXyxYXXyyXXY 0,1,-1,1
+NEW STATE xxxxyxxYYYXyyyXYxYYXY 1,0,0,-1
+NEW STATE xxxxyxxxyyXYYXXyxyXXY 0,1,-1,2
+NEW STATE xxxxyxxyyXYYXYYXXyxyy 0,1,-1,2
+NEW STATE xxxxyxxyyyyxYXXyyXXY 0,1,-1,1
+NEW STATE xxxxyxyxYYXyXXyXYYXy 1,-3,0,-1
+NEW STATE xxxxyxyyXYYxxYxyyXXy 1,-3,0,-1
+NEW STATE xxxxyxyyyxYxxYYXyXXy 1,-3,0,-1
+NEW STATE xxxyXXXyxYXYYxyxyyXyy 2,-1,-1,0
+NEW STATE xxxyXXXyxYXyyxyxYYXyy 2,-1,-1,0
+NEW STATE xxxyXXXyxYxYYxyxYYXYY 0,1,-1,0
+NEW STATE xxxyXYYxyXYXXYxxyyxyy 0,1,-1,2
+NEW STATE xxxyxYXyyyXYYYxxYxYXY 1,0,0,-1
+NEW STATE xxxyxxYYYXyyyXYxYxYXY 1,0,0,-1
+NEW STATE xxxyyxyyxxYXXYXXYYxyy 0,1,-1,2
+NEW STATE xxyxYXyXyxYYxxyXyyXXY 0,1,-1,1
+NEW STATE xxyxxyyXYYXYxxyyxyXXY 0,1,-1,2
+
+## Part 4. The 64 states of Round 37's coverage test + iteration (r37_missing64.nodes) against u26
+|D| = 12
+OLD runs/m64.sig: components 64, classes 64, states 64, T(2,.) end states 36
+NEW runs/u26.sig: components 81015, classes 77725, states 78103, T(2,.) end states 74198
+classes: new not old 77689, old not new 28
+states: new not old 78067, old not new 28
+end states: new not old 74162, old not new 0
+NEW end states with reflection outside D: 0
+new end states by (type, R): T(2,5) 1,-3,0,-1 x67894, T(2,7) 1,0,1,-1 x6260, T(2,5) 2,-3,1,-2 x8
+OLD-ONLY STATE xxxxxxxyXXYYxxxxyxyXy 0,1,-1,5
+OLD-ONLY STATE xxxxxxyxYxYYXXYXyXyXY 1,0,0,-1
+OLD-ONLY STATE xxxxxxyxxYYXyxxYY 0,1,-1,-4
+OLD-ONLY STATE xxxxxyXXXYxYxxxxyxxYY 0,1,-1,-4
+OLD-ONLY STATE xxxxxyXXXyyyXXXYYXyXY 1,0,0,-1
+# the 28 states of the 64 that u26 lacks (W, s, |W|, |s|, family size at L 26, frame):
+xxxxyyxYxxyyXXYYXYXyy xyyxYYXyyxY 21 11 12 1,-3,0,-1
+xxxyXYYxYxyxxYYXXyyXY xyxYYxyyXYY 21 11 11 1,0,0,-1
+xxxxxxyxYxYYXXYXyXyXY xyxYXyXYxyxYY 21 13 8 1,0,0,-1
+xxxxyxYYxyXYXXYYXyyXY xyxYXyXYxyxYXY 21 14 3 1,-1,0,-1
+xxxyxYYxyXYXXYxYXyyXY xyxYXyXYxyxYXY 21 14 3 1,-1,0,-1
+xxxyxxYXyyXYXXyxYXXXy xyxYXyXYxyxYXY 21 14 1 1,-1,0,-1
+xxyxYXyyXYXXyxYYxyXXy xyxYXyXYxyxYXY 21 14 3 1,-1,0,-1
+xxyxYYxyXXYXyyxxYXXYY xyxYXyXYxyxYXY 21 14 1 1,-1,0,-1
+xxyxYYxyXXYYXXYxxyyXY xyxYXyXYxyxYXY 21 14 1 1,-1,0,-1
+xxyxYYxyXXYxYXXYxyyXY xyxYXyXYxyxYXY 21 14 1 1,-1,0,-1
+xxyxxyXXYXyXXYxyyxY xyxYXyXYxYXyXY 19 14 7 1,-2,0,-1
+xxyxyXXyxYYXyXXYxyyxY xyxYXyXYxYXyXY 21 14 1 1,-2,0,-1
+xxxyxYxxyyxxxYXyXXYxy xxyxYxyXYXyxYxy 21 15 5 1,-5,0,-1
+xxyxYXXyXYxxYXyxxYY xxxYXyXYxyxYXyXY 19 16 5 1,0,0,-1
+xxxxxyXXXyyyXXXYYXyXY xxxYxxxYxxxYYYXyXY 21 18 2 1,0,0,-1
+xxxxyXYXyyXXXYYxxxxyy xxxyxxxyxxxyXYXyyy 21 18 2 1,-3,0,-1
+xxxxyxYYYXXXyyxxxyXXy xxxyxxxyxxxyyyXYXy 21 18 2 1,-3,0,-1
+xxxxyxxxYYYXyXXXXyxYY xxxYxxxYxxxYYYXyXY 21 18 2 1,0,0,-1
+xxxxxyXXYYxxYXyXyxxyy xxxxxyxxxyxxxyxxxyXXy 21 21 1 0,1,-1,3
+xxxxyXXYYxxYxyXXyyy xxxxyxxyxxyxxyxxyXXyy 19 21 3 0,1,-1,2
+xxxxxxyxxYYXyxxYY xxxxxYxxxxxYxxxxxYxyyXXYXY 17 26 2 0,1,-1,-4
+xxxxxyxyyXyxxYxYXYXXy xxxxxyxyXyxxxyxxxyxxxyxxxy 21 26 1 0,1,-1,3
+xxxxxxxyXXYYxxxxyxyXy xxxxxxxyxxxxxyxxxxxyxxxxxyy 21 27 1 0,1,-1,5
+xxxxxyXXXYxYxxxxyxxYY xxxxxxxYYxxxxxYxxxxxYxxxxxY 21 27 1 0,1,-1,-4
+xxxxxyxxxYxYXXyxxYY xxxxxxxYYxxxxxYxxxxxYxxxxxY 19 27 1 0,1,-1,-4
+xxxxxyxxxxYxYXXXyxxYY xxxxxxxYYxxxxxYxxxxxYxxxxxY 21 27 1 0,1,-1,-4
+xxxxyXXyXYYxxyxxYxxYY xxxxYxxxxYxxxxYxxxxYXXyyxYxxYY 21 30 1 0,1,-1,-3
+xxxxyXXyxxYYXyxxYxxYY xxxxYxxxxYxxxxYxxxxYxyyXXYxxYY 21 30 1 0,1,-1,-3
+
+## Part 5. The 9 parent nodes of Round 37's coverage samples (NODE lines with missing states), reprocessed with children recorded
+# (--budget 3000000 --budget2 1 --depth 2): L 26 with undirected balls of cap 30 / 34, and Round 37's rule L 30 (undirected cap 30)
+xxxxxyXXyyyy,xyyyyxY,0,1,-1,1
+xxxxxyyxYYxYYYY,xyyyyXyyXyyXyyXyxYYxYYxYYxYYxYYYY,1,0,0,-1
+xxxxyXXYxYY,xyxYxYxYxY,0,1,-1,-1
+xxxxyXXyxyy,xyxyxyxyxyyy,2,-1,-1,1
+xxxxyXyxyyyxyyy,xyyyyxY,0,1,-1,1
+xxxyXXXyxYYY,xyxYYYY,0,1,-1,0
+xxxyXXYxxyy,xxxyxyxyxxyxyxyxyXYxxyxxyxxyxxyy,0,1,-1,2
+xxxyXXYxxyy,xyxyxyxyxY,0,1,-1,2
+xxxyyxYXXYxyy,xxyxxyxyxxyXYYXXYXXYXyxYXXYxyXYXYXy,0,1,-1,2
+# par_L26_c30:
+# signature: components 2474 (budget-full 2466), classes with a component 2433, (class, double coset D F Stab(W)) pairs 2452, distinct T(2,.) end states 52, nodes not processed (depth/maxnodes) 0
+classes: new not old 75295, old not new 3
+states: new not old 75654, old not new 3
+OLD-ONLY STATE xxxyXYYxYxyxxYYXXyyXY 1,0,0,-1
+OLD-ONLY STATE xxxyxYxxyyxxxYXyXXYxy 1,-5,0,-1
+OLD-ONLY STATE xxxyxxYXyyXYXXyxYXXXy 1,-1,0,-1
+# par_L26_c34:
+# signature: components 2475 (budget-full 2467), classes with a component 2433, (class, double coset D F Stab(W)) pairs 2452, distinct T(2,.) end states 12, nodes not processed (depth/maxnodes) 0
+classes: new not old 75295, old not new 3
+states: new not old 75654, old not new 3
+OLD-ONLY STATE xxxyXYYxYxyxxYYXXyyXY 1,0,0,-1
+OLD-ONLY STATE xxxyxYxxyyxxxYXyXXYxy 1,-5,0,-1
+OLD-ONLY STATE xxxyxxYXyyXYXXyxYXXXy 1,-1,0,-1
+# par_L30_c0:
+# signature: components 2641 (budget-full 2633), classes with a component 2600, (class, double coset D F Stab(W)) pairs 2619, distinct T(2,.) end states 53, nodes not processed (depth/maxnodes) 0
+classes: new not old 75153, old not new 28
+states: new not old 75512, old not new 28
+OLD-ONLY STATE xxxxxxxyXXYYxxxxyxyXy 0,1,-1,5
+OLD-ONLY STATE xxxxxxyxYxYYXXYXyXyXY 1,0,0,-1
+OLD-ONLY STATE xxxxxxyxxYYXyxxYY 0,1,-1,-4
+OLD-ONLY STATE xxxxxyXXXYxYxxxxyxxYY 0,1,-1,-4
+OLD-ONLY STATE xxxxxyXXXyyyXXXYYXyXY 1,0,0,-1
+OLD-ONLY STATE xxxxxyXXYYxxYXyXyxxyy 0,1,-1,3
+OLD-ONLY STATE xxxxxyxxxYxYXXyxxYY 0,1,-1,-4
+OLD-ONLY STATE xxxxxyxxxxYxYXXXyxxYY 0,1,-1,-4
+OLD-ONLY STATE xxxxxyxyyXyxxYxYXYXXy 0,1,-1,3
+OLD-ONLY STATE xxxxyXXYYxxYxyXXyyy 0,1,-1,2
+OLD-ONLY STATE xxxxyXXyXYYxxyxxYxxYY 0,1,-1,-3
+OLD-ONLY STATE xxxxyXXyxxYYXyxxYxxYY 0,1,-1,-3
+OLD-ONLY STATE xxxxyXYXyyXXXYYxxxxyy 1,-3,0,-1
+OLD-ONLY STATE xxxxyxYYYXXXyyxxxyXXy 1,-3,0,-1
+OLD-ONLY STATE xxxxyxYYxyXYXXYYXyyXY 1,-1,0,-1
+OLD-ONLY STATE xxxxyxxxYYYXyXXXXyxYY 1,0,0,-1
+OLD-ONLY STATE xxxxyyxYxxyyXXYYXYXyy 1,-3,0,-1
+OLD-ONLY STATE xxxyXYYxYxyxxYYXXyyXY 1,0,0,-1
+OLD-ONLY STATE xxxyxYYxyXYXXYxYXyyXY 1,-1,0,-1
+OLD-ONLY STATE xxxyxYxxyyxxxYXyXXYxy 1,-5,0,-1
+OLD-ONLY STATE xxxyxxYXyyXYXXyxYXXXy 1,-1,0,-1
+OLD-ONLY STATE xxyxYXXyXYxxYXyxxYY 1,0,0,-1
+OLD-ONLY STATE xxyxYXyyXYXXyxYYxyXXy 1,-1,0,-1
+OLD-ONLY STATE xxyxYYxyXXYXyyxxYXXYY 1,-1,0,-1
+OLD-ONLY STATE xxyxYYxyXXYYXXYxxyyXY 1,-1,0,-1
+OLD-ONLY STATE xxyxYYxyXXYxYXXYxyyXY 1,-1,0,-1
+OLD-ONLY STATE xxyxxyXXYXyXXYxyyxY 1,-2,0,-1
+OLD-ONLY STATE xxyxyXXyxYYXyXXYxyyxY 1,-2,0,-1
+# parents of the 3 L-26 states (each parent alone, L 26, undirected cap 30): parents 7, 8 (W xxxyXXYxxyy, |W| 11, longest piece 3) and 9 (W xxxyyxYXXYxyy, |W| 13, longest piece 4, start word of length 35)
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 28: partners<=L0 2649 (cap L0) 2650 (cap 28); balls 2649 9578 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 32: partners<=L0 2649 (cap L0) 2650 (cap 32); balls 2649 126005 DIFFERENT
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 34: partners<=L0 2649 (cap L0) 2650 (cap 34); balls 2649 459655 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xxyxxyxyxxyXYYXXYXXYXyxYXXYxyXYXYXy L0 26 cap 30: partners<=L0 0 (cap L0) 649 (cap 30); balls 1 6951 DIFFERENT
+FAMBALLS(undirected) W xxxyyxYXXYxyy s xxyxxyxyxxyXYYXXYXXYXyxYXXYxyXYXYXy L0 26 cap 34: partners<=L0 0 (cap L0) 649 (cap 34); balls 1 77677 DIFFERENT
+# famballs2: 6 lines, partner sets different 6, budget hit 0
+# the 3 L-26 states closed under the closure's rules (python3 experiments/round37_exact_coverage_iterate.py ./open38 u26.sig REF 21 26 gap3.nodes --symbfs --bfscap 30):
+xxxyXYYxYxyxxYYXXyyXY,xyxYYxyyXYY,1,0,0,-1
+xxxyxYxxyyxxxYXyXXYxy,xxyxYxyXYXyxYxy,1,-5,0,-1
+xxxyxxYXyyXYXXyxYXXXy,xyxYXyXYxyxYXY,1,-1,0,-1
+round 1: frontier 3; T(2,.) end states in D 0, outside D 0; frame coincidences outside D 0; family-test triples with g outside D 0 (FAMESC 0); new children 0
+# closed after 1 rounds: new states 3; T(2,.) end states in D 0, outside D 0; frame coincidences outside D 0; family-test triples with g outside D 0 (FAMESC 0)
+
+## Part 6. Components of u26 whose start word is longer than L = 26 (their cap-26 family is the start word alone)
+# components 81015, with minimal word longer than 26: 230 (all of size 1), longest 58
+# by length: 27:5 28:5 29:14 30:9 31:9 32:22 33:26 34:18 35:17 36:11 37:8 38:7 39:8 40:8 41:10 42:12 44:9 45:1 46:9 47:4 48:9 49:3 51:3 52:1 58:2 
+
+## Part 7. INFSTAB (WD=. bash experiments/round37_exact_infstab_pipeline.sh u26, with runs/inf_u26.txt = u26.infstab, ./open37d -> open38)
+# u26.infstab = Round 37's f3b21.infstab up to component and node numbers (sed normalisation, diff empty)
+wrote 4 normalised class words to runs/u26_infcls.txt
+# xxxyXYxyxYXXyXYXyXY counts 1 1 2 1 2 3 20 nodes 18043 complete
+# xxxxyXXYXyxYxyXXYXyXY counts 1 1 1 1 2 1 9 nodes 19911 complete
+# xxxxxyxYXyXYXXyXYXyXY counts 1 1 2 1 7 18 35 nodes 21702 complete
+# xxxxyxYxyXXYXyXYXyXXY counts 1 1 1 1 2 1 2 nodes 19506 complete
+# classes 4, representations of degree 3..7 printed 112, classes with incomplete search (budget) 0
+RESULT xxxyXYxyxYXXyXYXyXY : DECIDED: no element outside D
+RESULT xxxxyXXYXyxYxyXXYXyXY : DECIDED: no element outside D
+RESULT xxxxxyxYXyXYXXyXYXyXY : DECIDED: no element outside D
+RESULT xxxxyxYxyXXYXyXYXyXXY : DECIDED: no element outside D
+ALL CHECKS PASSED
+8
+
+[exited with code 0]
+
+## Part 8. FAMOPEN separation (round37_exact_sep.py cases/reuse with the three Round 37 certificates, sepsearch on the new cases, assemble)
+# f3b21u: 916 FAMOPEN lines, 916 distinct cases (keys: W up to rotation/inversion, {u, v} up to rotation/inversion)
+# reuse: FTHREE 912, copied MAT/PERM 0, new 4
+NEW f3b21u_451 xxxxyXXXyxxxYYxyXYXY xxxYxxxYXyyXXXY xxxxyXXXyXXXyXYXY
+NEW f3b21u_454 xxxxyxYYxxxyXXXyXYXY xxxyXXXyXXXyxYY xxxxyXXXyXXXyXYXY
+NEW f3b21u_459 xxxxyxxxYYxyXXXyXYXY xxxYxxxYXyyXXXY xxxxyXXXyXXXyXYXY
+NEW f3b21u_914 xxyxyXyXYxyxYXXYYXyxY xxxyXYXyxYxYXXyXYxyy xxxxyXYXyxYxYXXyXYxyxY
+f3b21u_451 P5 SEPARATED a=[0,4,1,2] b=[0,1,4,1] W=-I
+f3b21u_454 P5 SEPARATED a=[0,4,1,2] b=[0,1,4,1] W=-I
+f3b21u_459 G5 SEPARATED a=[0,3,1,0] b=[1,0,3,3] W=I
+f3b21u_914 G5 SEPARATED a=[0,4,1,4] b=[0,1,2,0] W=I
+# python3 experiments/round36_coord_sepcheck.py certificates/round38_coverage_f3b21u_sep.txt:
+912 FTHREE OK
+4 MAT OK
+ALL OK
+
+## Part 9. HUBOPEN (python3 experiments/round36_fthree_hubcheck.py runs/u26.out)
+HUBOPEN lines 17: tenth-hub type 14, Lemma-H type 3, not covered 0
+
+## Part 10. Validation (experiments/round38_coverage_validate.sh ./open38 bfscheck.in sb1.in; inputs in results/round38_coverage_validation_inputs.txt)
+== 1. bfscheck (bfscheck.in)
+# bfscheck: 318 lines, 172896 states, mismatches 0, time old 38.57s new 4.98s, fast-path fallbacks 1314159
+== 2. symballs (sb1.in)
+SYMBALLS W xxxyXXyyxYYYXy s xxxxyXy L0 26: directed cap 26: 554, directed cap 33: 1226, undirected cap 26: 1226; in dir-33 not in undir: 0, in undir not in dir-33: 0; balls 554 36461 1226
+SYMBALLS W xxxyXYYXyxxYY s xYxYxYxYxy L0 26: directed cap 26: 215, directed cap 32: 470, undirected cap 26: 470; in dir-32 not in undir: 0, in undir not in dir-32: 0; balls 215 10221 470
+SYMBALLS W xxxyXXyxYYxyy s xyxyxyxyxY L0 26: directed cap 26: 211, directed cap 32: 466, undirected cap 26: 466; in dir-32 not in undir: 0, in undir not in dir-32: 0; balls 211 10216 466
+SYMBALLS W xxxxyXXYxyy s xyxyxyxyxY L0 26: directed cap 26: 2248, directed cap 32: 2786, undirected cap 26: 2786; in dir-32 not in undir: 0, in undir not in dir-32: 0; balls 2248 110943 2786
+SYMBALLS W xxxxyXXYxyy s xyxyxyxyxY L0 26: directed cap 26: 2248, directed cap 32: 2786, undirected cap 28: 2786; in dir-32 not in undir: 0, in undir not in dir-32: 0; balls 2248 110943 10203
+# symballs: 5 lines, lines with directed-cap words missing from the undirected ball 0, lines with undirected words missing from the directed ball 0, budget 0
+== 3. symcheck
+SYMCHECK W xxyxY s xy cap 12: undirected ball 2464 (directed ball 2442; reached by B-moves 279, C-moves 0); forward moves leaving the ball 0; cyclic words <= cap 34998, with a forward move into the ball 2464, not in the ball 0
+SYMCHECK W xxyxY s xY cap 12: undirected ball 2464 (directed ball 2442; reached by B-moves 281, C-moves 0); forward moves leaving the ball 0; cyclic words <= cap 34998, with a forward move into the ball 2464, not in the ball 0
+SYMCHECK W xxyXYY s xyy cap 12: undirected ball 388 (directed ball 376; reached by B-moves 69, C-moves 0); forward moves leaving the ball 0; cyclic words <= cap 34998, with a forward move into the ball 388, not in the ball 0
+SYMCHECK W xyXYxY s xx cap 12: undirected ball 2150 (directed ball 2142; reached by B-moves 90, C-moves 0); forward moves leaving the ball 0; cyclic words <= cap 34998, with a forward move into the ball 2150, not in the ball 0
+SYMCHECK W xxxyXYxyy s xy cap 12: undirected ball 82 (directed ball 82; reached by B-moves 0, C-moves 0); forward moves leaving the ball 0; cyclic words <= cap 34998, with a forward move into the ball 82, not in the ball 0
+SYMCHECK W xxyyXY s xyx cap 12: undirected ball 279 (directed ball 269; reached by B-moves 75, C-moves 0); forward moves leaving the ball 0; cyclic words <= cap 34998, with a forward move into the ball 279, not in the ball 0
+SYMCHECK W xxyXyy s y cap 11: undirected ball 318 (directed ball 308; reached by B-moves 78, C-moves 0); forward moves leaving the ball 0; cyclic words <= cap 12813, with a forward move into the ball 318, not in the ball 0
+SYMCHECK W xxxyy s xYxy cap 12: undirected ball 547 (directed ball 539; reached by B-moves 79, C-moves 0); forward moves leaving the ball 0; cyclic words <= cap 34998, with a forward move into the ball 547, not in the ball 0
+== 4. capdiff
+CAPDIFF W xxxyXXyyxYYYXy s xxxxyXy L0 26 caps 26/33: balls 554 36461, words <= L0 only in the cap-33 ball: 672; by length: 23:140 25:532
+PATH xxxxxxyXyXYYYXyxxxyXXyy: distance 2; lengths 7 23
+  words xxxxyXy xxxxxxyXyXYYYXyxxxyXXyy
+PATH xxxxxyXyXYYXyxxxyXXyyxY: distance 2; lengths 7 23
+  words xxxxyXy xxxxxyXyXYYXyxxxyXXyyxY
+
+## Part 11. The 230 long-start components reprocessed with undirected balls of cap 30 (L 26 rule)
+# python3 experiments/round37_exact_coverage_iterate.py ./open38 u26.sig REF 21 26 long230.nodes --symbfs --bfscap 30   (long230.nodes: W,s,frame of the 230 C lines with |s| > 26)
+round 1: frontier 230; T(2,.) end states in D 276, outside D 0; frame coincidences outside D 0; family-test triples with g outside D 41 (FAMESC 0); new children 6
+  NEW xxxyxYxxyyxxxYXyXXYxy,xxyxYxyXYXyxYxy,1,-5,0,-1
+  NEW xxxyxxYXyyXYXXyxYXXXy,xyxYXyXYxyxYXY,1,-1,0,-1
+  NEW xxxyXYYxYxyxxYYXXyyXY,xyxYYxyyXYY,1,0,0,-1
+  NEW xxxxxxyxYxYxyxyyXXYXy,xyxYxyxYxyyXY,1,-5,0,-1
+  NEW xxxxxyxYYxyxxYYXyyyXy,xyxYxyxYxyyXY,1,-5,0,-1
+  NEW xxxxxyyxYYYxyXXYXXyy,xyxYxyxYXyyxY,1,-5,0,-1
+round 2: frontier 6; T(2,.) end states in D 0, outside D 0; frame coincidences outside D 0; family-test triples with g outside D 0 (FAMESC 0); new children 0
+# closed after 2 rounds: new states 236; T(2,.) end states in D 276, outside D 0; frame coincidences outside D 0; family-test triples with g outside D 41 (FAMESC 0)
+# round 1 rerun by hand to keep its FAMOPEN lines (./open38 --ref REF --wl 99 --bwl 21 --L 26 --budget 20000 --budget2 1 --depth 2 --nodes long230.nodes --famtest 30 100000 --famtestmax 20000 --famshow 100000 --sig S --symbfs --bfscap 30):
+# T(2,P) end states: reflection in D 276, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 17.5s
+# family test (cap 30, budget 100000): classes 2492 (Stab infinite/large: 4), (component pair, tau) triples 4404, with g outside D 41: connected (FAMESC) 0, not connected (FAMOPEN) 41, skipped by --famtestmax 0; 0.8s
+# long230: 41 FAMOPEN lines, 41 distinct cases (keys: W up to rotation/inversion, {u, v} up to rotation/inversion)
+# reuse: FTHREE 34, copied MAT/PERM 0, new 7
+long230_16 X xxxyXYYxyXXYXyyXY xxxxxyXYYxyXYXyy xyxYXyyxYYY
+long230_19 X xxxyXYxyyXXYYXyXY xyyxYYXyyxY xxxxxYxyyXYYXyXY
+long230_24 X xxxyXXyxYxyXXYXyXYY xxYxyxYxyxYXyXY xxxxyXXyxYxyXYXyXY
+long230_26 X xxxyxYxyXXYXyXYYXXy xxxyxYxyXYXyXYXy xxxxyxxxyxYxyXYXyXY
+long230_29 X xxyXYxyXXyxYYxxyXYY xxxYxxYxxxYYxxyXY xxxYYxxyXXY
+long230_31 X xxyXyxYxyXyxYXXYYXy xxyXyxYXYxyXy xxyXyxYXXyyXy
+long230_34 X xxxxxyXYXyyXYXYXyyXYY xyxYYXyyxYY xxxxxyXYXyyXYYxy
+long230_16 G5 SEPARATED a=[0,4,1,4] b=[1,0,1,2] W=I
+long230_19 S5 SEPARATED a=[0,4,1,3] b=[1,3,1,4] W=I
+long230_24 P7 SEPARATED a=[0,6,1,1] b=[0,1,6,4] W=-I
+long230_26 P11 SEPARATED a=[0,10,1,1] b=[0,1,10,3] W=-I
+long230_29 G5 SEPARATED a=[0,3,1,0] b=[0,1,1,3] W=I
+long230_31 S5 SEPARATED a=[0,4,1,1] b=[2,0,4,3] W=I
+long230_34 S5 SEPARATED a=[0,4,1,3] b=[0,1,4,1] W=I
+# python3 experiments/round36_coord_sepcheck.py certificates/round38_coverage_long230_sep.txt:
+34 FTHREE OK
+7 MAT OK
+ALL OK
+
+## Part 12. Round 37's coverage sample B (seed 5151, 2,500 components; reconstruction checked: all 14 NODE components of Round 37's
+#   coverage2 output are in it), undirected balls of cap 26 vs 30 (r37sampleB_26_30.in = lines 1001-3500 of r37samples_26_30.in)
+# Round 37 (directed, same sample): 41 components with partners of length <= 26 only at cap 30, 21 of them non-torus of WL <= 21
+# famballs2: 2500 lines, partner sets different 12, budget hit 0
+EXIT 0
+FAMBALLS(undirected) W xxxyXXYxxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 2649 (cap L0) 2650 (cap 30); balls 2649 35005 DIFFERENT
+FAMBALLS(undirected) W xxxxxxyyxyXYYxyyxyXYY s xxxxyyxYXyyXYY L0 26 cap 30: partners<=L0 18 (cap L0) 29 (cap 30); balls 18 63 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxxxyxYYYXyXYY s xxxxxxYxY L0 26 cap 30: partners<=L0 24 (cap L0) 25 (cap 30); balls 24 273 DIFFERENT
+FAMBALLS(undirected) W xxxxxxxxxyxYxyyyyXY s xxxxxxyxy L0 26 cap 30: partners<=L0 73 (cap L0) 75 (cap 30); balls 73 776 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxxyxYxyxYY s xxxxxYxxxxxYxxxxYXXXy L0 26 cap 30: partners<=L0 19 (cap L0) 21 (cap 30); balls 19 239 DIFFERENT
+FAMBALLS(undirected) W xxxxxyXXyXYxyyxxxxxyy s xxxxyXy L0 26 cap 30: partners<=L0 59 (cap L0) 60 (cap 30); balls 59 529 DIFFERENT
+FAMBALLS(undirected) W xxxxxyXXXXyyXYYxyyxYY s xxxxyyyyyxYY L0 26 cap 30: partners<=L0 11 (cap L0) 12 (cap 30); balls 11 74 DIFFERENT
+FAMBALLS(undirected) W xxxxyXXXYxxxxyXYY s xxxxyXYxxYxxYXyXXXXyXXXyXXyXXY L0 26 cap 30: partners<=L0 0 (cap L0) 95 (cap 30); balls 1 837 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+FAMBALLS(undirected) W xxyXXyxYYxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 828 (cap L0) 829 (cap 30); balls 828 9346 DIFFERENT
+# the 9 distinct components reprocessed with cap-30 balls (iterate script, --symbfs --bfscap 30):
+xxxxxxxxxxxyxYYYXyXYY,xxxxxxYxY,1,2,0,-1
+xxxxxxxxxyxYxyyyyXY,xxxxxxyxy,1,-5,0,-1
+xxxxxxyyxyXYYxyyxyXYY,xxxxyyxYXyyXYY,1,-5,0,-1
+xxxxxyXXXXyyXYYxyyxYY,xxxxyyyyyxYY,1,-3,0,-1
+xxxxxyXXyXYxyyxxxxxyy,xxxxyXy,1,-3,0,-1
+xxxxyXXXYxxxxyXYY,xxxxyXYxxYxxYXyXXXXyXXXyXXyXXY,0,1,-1,-4
+xxxyXXYxxyy,xyxyxyxyxY,0,1,-1,2
+xxxyxYxyxYY,xxxxxYxxxxxYxxxxYXXXy,0,1,-1,-5
+xxyXXyxYYxxYY,xyxYxYxYxY,0,1,-1,-1
+round 1: frontier 9; T(2,.) end states in D 39, outside D 0; frame coincidences outside D 0; family-test triples with g outside D 1 (FAMESC 0); new children 0
+# closed after 1 rounds: new states 9; T(2,.) end states in D 39, outside D 0; frame coincidences outside D 0; family-test triples with g outside D 1 (FAMESC 0)
+FAMOPEN W xxxyXyXYxyxYYXYXyXYXy s1 xyxYxyyXYXyxY tau - -> xyxYxyyXYXyxY s2 xyxyXYXyxYxyxY g 1,-1,0,1 (cap 30, budget 100000)
+FTHREE sampleB_0 xxxyXyXYxyxYYXYXyXYXy xyxYxyyXYXyxY xyxyXYXyxYxyxY round36_fthree_f3b21_permsep.txt
+1 FTHREE OK
+ALL OK
+
+## Part 13. Cap-30 coverage scan of all 81,015 component lines and its follow-up: see results/round38_coverage_scan30.txt
+## Part 14. Exact-cap scan of the 8,106 C'(1/6) component lines: see results/round38_coverage_c16scan.txt
+# distinct components (W, minimal word): u26 78425, Round 37 78386; C'(1/6) 8044
+
+## Part 15. Cap 34 on a random sample: the first 4,000 lines of the shuffled cap-30 scan input, undirected balls of caps 26 and 34
+# (./open38 --symbfs --famballs2 samp4000_34.in; samp4000_34.in = those lines with cap 34)
+# famballs2: 4000 lines, partner sets different 21, budget hit 0
+# per line, against the cap-30 scan: grow at cap 30: 20, grow at cap 34: 21, grow from cap 30 to cap 34: 1, namely
+#   W xxxyyxYXXYxyy, start word of length 42 (> 30): 0 partners of length <= 26 at caps 26 and 30, 649 at cap 34
+# the 24 long-start lines of class xxxyyxYXXYxyy (all with frame 0,1,-1,2), closed under the closure's rules with cap-34 balls
+# (python3 experiments/round37_exact_coverage_iterate.py ./open38 u26.sig REF 21 26 w13long.nodes --symbfs --bfscap 34):
+round 1: frontier 24; T(2,.) end states in D 22, outside D 0; frame coincidences outside D 0; family-test triples with g outside D 0 (FAMESC 0); new children 0
+# closed after 1 rounds: new states 24; T(2,.) end states in D 22, outside D 0; frame coincidences outside D 0; family-test triples with g outside D 0 (FAMESC 0)
