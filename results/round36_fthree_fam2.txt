@@ -1,0 +1,844 @@
+# Round 36, track fthree: the second recurring relator family W2_k = x^k y x^-1 y^-3 x y x^-k y^2 (shape of F3's
+# resistant cases; also V20b k = 5, V22 k = 6), every observed partner pair shape (33) + 2 controls, k = 1..12
+# (experiments/round36_fthree_fam2.py 12 cases.g W.txt; lowindex 8, and 11 for k = 12; coversep ELLS 2,3).
+# All 420 separated.  Evidence for a uniform statement (computed for k <= 12 only; NOT a proof for all k).
+CASE k1_Tm_Tp xyXYYYxyXyy xxYXY xxyXy
+SEP k1_Tm_Tp perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k1_Tp_P2p xyXYYYxyXyy xxyXy xyXyyXy
+SEP k1_Tp_P2p cover 6 3 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k1_Tm_P2p xyXYYYxyXyy xxYXY xyXyyXy
+SEP k1_Tm_P2p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k1_Tp_P-5p xyXYYYxyXyy xxyXy xyXYYYYYXy
+SEP k1_Tp_P-5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k1_Tm_P-5p xyXYYYxyXyy xxYXY xyXYYYYYXy
+SEP k1_Tm_P-5p cover 6 3 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k1_Tp_Q xyXYYYxyXyy xxyXy xyXYXyyyxYXY
+SEP k1_Tp_Q perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k1_P-2m_P2p xyXYYYxyXyy xYXYYXY xyXyyXy
+SEP k1_P-2m_P2p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k1_P2p_P-5p xyXYYYxyXyy xyXyyXy xyXYYYYYXy
+SEP k1_P2p_P-5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k1_P2p_Q xyXYYYxyXyy xyXyyXy xyXYXyyyxYXY
+SEP k1_P2p_Q perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k1_P-2m_Q xyXYYYxyXyy xYXYYXY xyXYXyyyxYXY
+SEP k1_P-2m_Q cover 6 3 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k1_P5m_P-5p xyXYYYxyXyy xYXyyyyyXY xyXYYYYYXy
+SEP k1_P5m_P-5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k1_P-5p_Q xyXYYYxyXyy xyXYYYYYXy xyXYXyyyxYXY
+SEP k1_P-5p_Q cover 6 3 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k1_P5m_Q xyXYYYxyXyy xYXyyyyyXY xyXYXyyyxYXY
+SEP k1_P5m_Q perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k1_Qp_Q xyXYYYxyXyy xYXyXYYYxyXy xyXYXyyyxYXY
+SEP k1_Qp_Q perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k1_Tp_P-8p xyXYYYxyXyy xxyXy xyXYYYYYYYYXy
+SEP k1_Tp_P-8p cover 6 3 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k1_Tm_P-8p xyXYYYxyXyy xxYXY xyXYYYYYYYYXy
+SEP k1_Tm_P-8p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k1_Tp_P5p xyXYYYxyXyy xxyXy xyXyyyyyXy
+SEP k1_Tp_P5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k1_Tm_P5p xyXYYYxyXyy xxYXY xyXyyyyyXy
+SEP k1_Tm_P5p cover 6 3 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k1_P2p_P-8p xyXYYYxyXyy xyXyyXy xyXYYYYYYYYXy
+SEP k1_P2p_P-8p cover 6 3 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k1_P-2m_P-8p xyXYYYxyXyy xYXYYXY xyXYYYYYYYYXy
+SEP k1_P-2m_P-8p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k1_P2p_P5p xyXYYYxyXyy xyXyyXy xyXyyyyyXy
+SEP k1_P2p_P5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k1_P-2m_P5p xyXYYYxyXyy xYXYYXY xyXyyyyyXy
+SEP k1_P-2m_P5p cover 6 3 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k1_P-5p_P-8p xyXYYYxyXyy xyXYYYYYXy xyXYYYYYYYYXy
+SEP k1_P-5p_P-8p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k1_P5m_P-8p xyXYYYxyXyy xYXyyyyyXY xyXYYYYYYYYXy
+SEP k1_P5m_P-8p cover 6 3 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k1_P-5p_P5p xyXYYYxyXyy xyXYYYYYXy xyXyyyyyXy
+SEP k1_P-5p_P5p cover 6 3 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k1_P5m_P5p xyXYYYxyXyy xYXyyyyyXY xyXyyyyyXy
+SEP k1_P5m_P5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k1_Q_P-8p xyXYYYxyXyy xyXYXyyyxYXY xyXYYYYYYYYXy
+SEP k1_Q_P-8p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k1_Qp_P-8p xyXYYYxyXyy xYXyXYYYxyXy xyXYYYYYYYYXy
+SEP k1_Qp_P-8p cover 6 3 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k1_Q_P5p xyXYYYxyXyy xyXYXyyyxYXY xyXyyyyyXy
+SEP k1_Q_P5p cover 6 3 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k1_Qp_P5p xyXYYYxyXyy xYXyXYYYxyXy xyXyyyyyXy
+SEP k1_Qp_P5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k1_P8m_P-8p xyXYYYxyXyy xYXyyyyyyyyXY xyXYYYYYYYYXy
+SEP k1_P8m_P-8p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k1_P-8p_P5p xyXYYYxyXyy xyXYYYYYYYYXy xyXyyyyyXy
+SEP k1_P-8p_P5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k1_P-5m_P5p xyXYYYxyXyy xYXYYYYYXY xyXyyyyyXy
+SEP k1_P-5m_P5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k1_P-3p_P2p xyXYYYxyXyy xyXYYYXy xyXyyXy
+SEP k1_P-3p_P2p cover 6 3 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k1_P3m_P2p xyXYYYxyXyy xYXyyyXY xyXyyXy
+SEP k1_P3m_P2p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k2_Tm_Tp xxyXYYYxyXXyy xxxYXXY xxxyXXy
+SEP k2_Tm_Tp perm 8 0 0 2 4 1 6 3 7 5 1 0 5 3 7 6 2 4
+CASE k2_Tp_P2p xxyXYYYxyXXyy xxxyXXy xxyXyyXXy
+SEP k2_Tp_P2p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k2_Tm_P2p xxyXYYYxyXXyy xxxYXXY xxyXyyXXy
+SEP k2_Tm_P2p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k2_Tp_P-5p xxyXYYYxyXXyy xxxyXXy xxyXYYYYYXXy
+SEP k2_Tp_P-5p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k2_Tm_P-5p xxyXYYYxyXXyy xxxYXXY xxyXYYYYYXXy
+SEP k2_Tm_P-5p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k2_Tp_Q xxyXYYYxyXXyy xxxyXXy xxyXYXyyyxYXXY
+SEP k2_Tp_Q perm 8 0 0 2 4 1 6 3 7 5 1 0 5 3 7 6 2 4
+CASE k2_P-2m_P2p xxyXYYYxyXXyy xxYXYYXXY xxyXyyXXy
+SEP k2_P-2m_P2p perm 8 0 0 2 4 1 6 3 7 5 1 0 5 3 7 6 2 4
+CASE k2_P2p_P-5p xxyXYYYxyXXyy xxyXyyXXy xxyXYYYYYXXy
+SEP k2_P2p_P-5p perm 8 0 0 2 4 1 6 3 7 5 1 0 5 3 7 6 2 4
+CASE k2_P2p_Q xxyXYYYxyXXyy xxyXyyXXy xxyXYXyyyxYXXY
+SEP k2_P2p_Q perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k2_P-2m_Q xxyXYYYxyXXyy xxYXYYXXY xxyXYXyyyxYXXY
+SEP k2_P-2m_Q perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k2_P5m_P-5p xxyXYYYxyXXyy xxYXyyyyyXXY xxyXYYYYYXXy
+SEP k2_P5m_P-5p perm 8 0 0 2 4 1 6 3 7 5 1 0 5 3 7 6 2 4
+CASE k2_P-5p_Q xxyXYYYxyXXyy xxyXYYYYYXXy xxyXYXyyyxYXXY
+SEP k2_P-5p_Q perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k2_P5m_Q xxyXYYYxyXXyy xxYXyyyyyXXY xxyXYXyyyxYXXY
+SEP k2_P5m_Q perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k2_Qp_Q xxyXYYYxyXXyy xxYXyXYYYxyXXy xxyXYXyyyxYXXY
+SEP k2_Qp_Q perm 8 0 0 2 4 1 6 3 7 5 1 0 5 3 7 6 2 4
+CASE k2_Tp_P-8p xxyXYYYxyXXyy xxxyXXy xxyXYYYYYYYYXXy
+SEP k2_Tp_P-8p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k2_Tm_P-8p xxyXYYYxyXXyy xxxYXXY xxyXYYYYYYYYXXy
+SEP k2_Tm_P-8p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k2_Tp_P5p xxyXYYYxyXXyy xxxyXXy xxyXyyyyyXXy
+SEP k2_Tp_P5p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k2_Tm_P5p xxyXYYYxyXXyy xxxYXXY xxyXyyyyyXXy
+SEP k2_Tm_P5p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k2_P2p_P-8p xxyXYYYxyXXyy xxyXyyXXy xxyXYYYYYYYYXXy
+SEP k2_P2p_P-8p perm 8 0 0 2 3 1 6 7 4 5 1 0 4 3 5 2 7 6
+CASE k2_P-2m_P-8p xxyXYYYxyXXyy xxYXYYXXY xxyXYYYYYYYYXXy
+SEP k2_P-2m_P-8p perm 8 0 0 2 3 1 6 7 4 5 1 0 4 3 5 2 7 6
+CASE k2_P2p_P5p xxyXYYYxyXXyy xxyXyyXXy xxyXyyyyyXXy
+SEP k2_P2p_P5p perm 8 0 0 2 3 1 6 7 4 5 1 0 4 3 5 2 7 6
+CASE k2_P-2m_P5p xxyXYYYxyXXyy xxYXYYXXY xxyXyyyyyXXy
+SEP k2_P-2m_P5p perm 8 0 0 2 3 1 6 7 4 5 1 0 4 3 5 2 7 6
+CASE k2_P-5p_P-8p xxyXYYYxyXXyy xxyXYYYYYXXy xxyXYYYYYYYYXXy
+SEP k2_P-5p_P-8p perm 8 0 0 2 3 1 6 7 4 5 1 0 4 3 5 2 7 6
+CASE k2_P5m_P-8p xxyXYYYxyXXyy xxYXyyyyyXXY xxyXYYYYYYYYXXy
+SEP k2_P5m_P-8p perm 8 0 0 2 3 1 6 7 4 5 1 0 4 3 5 2 7 6
+CASE k2_P-5p_P5p xxyXYYYxyXXyy xxyXYYYYYXXy xxyXyyyyyXXy
+SEP k2_P-5p_P5p perm 8 0 0 2 3 1 6 7 4 5 1 0 4 3 5 2 7 6
+CASE k2_P5m_P5p xxyXYYYxyXXyy xxYXyyyyyXXY xxyXyyyyyXXy
+SEP k2_P5m_P5p perm 8 0 0 2 3 1 6 7 4 5 1 0 4 3 5 2 7 6
+CASE k2_Q_P-8p xxyXYYYxyXXyy xxyXYXyyyxYXXY xxyXYYYYYYYYXXy
+SEP k2_Q_P-8p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k2_Qp_P-8p xxyXYYYxyXXyy xxYXyXYYYxyXXy xxyXYYYYYYYYXXy
+SEP k2_Qp_P-8p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k2_Q_P5p xxyXYYYxyXXyy xxyXYXyyyxYXXY xxyXyyyyyXXy
+SEP k2_Q_P5p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k2_Qp_P5p xxyXYYYxyXXyy xxYXyXYYYxyXXy xxyXyyyyyXXy
+SEP k2_Qp_P5p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k2_P8m_P-8p xxyXYYYxyXXyy xxYXyyyyyyyyXXY xxyXYYYYYYYYXXy
+SEP k2_P8m_P-8p perm 8 0 0 2 4 1 6 3 7 5 1 0 5 3 7 6 2 4
+CASE k2_P-8p_P5p xxyXYYYxyXXyy xxyXYYYYYYYYXXy xxyXyyyyyXXy
+SEP k2_P-8p_P5p perm 8 0 0 2 4 1 6 3 7 5 1 0 5 3 7 6 2 4
+CASE k2_P-5m_P5p xxyXYYYxyXXyy xxYXYYYYYXXY xxyXyyyyyXXy
+SEP k2_P-5m_P5p perm 8 0 0 2 4 1 6 3 7 5 1 0 5 3 7 6 2 4
+CASE k2_P-3p_P2p xxyXYYYxyXXyy xxyXYYYXXy xxyXyyXXy
+SEP k2_P-3p_P2p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k2_P3m_P2p xxyXYYYxyXXyy xxYXyyyXXY xxyXyyXXy
+SEP k2_P3m_P2p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k3_Tm_Tp xxxyXYYYxyXXXyy xxxxYXXXY xxxxyXXXy
+SEP k3_Tm_Tp cover 6 2 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k3_Tp_P2p xxxyXYYYxyXXXyy xxxxyXXXy xxxyXyyXXXy
+SEP k3_Tp_P2p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k3_Tm_P2p xxxyXYYYxyXXXyy xxxxYXXXY xxxyXyyXXXy
+SEP k3_Tm_P2p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k3_Tp_P-5p xxxyXYYYxyXXXyy xxxxyXXXy xxxyXYYYYYXXXy
+SEP k3_Tp_P-5p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k3_Tm_P-5p xxxyXYYYxyXXXyy xxxxYXXXY xxxyXYYYYYXXXy
+SEP k3_Tm_P-5p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k3_Tp_Q xxxyXYYYxyXXXyy xxxxyXXXy xxxyXYXyyyxYXXXY
+SEP k3_Tp_Q cover 6 2 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k3_P-2m_P2p xxxyXYYYxyXXXyy xxxYXYYXXXY xxxyXyyXXXy
+SEP k3_P-2m_P2p cover 6 2 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k3_P2p_P-5p xxxyXYYYxyXXXyy xxxyXyyXXXy xxxyXYYYYYXXXy
+SEP k3_P2p_P-5p cover 6 2 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k3_P2p_Q xxxyXYYYxyXXXyy xxxyXyyXXXy xxxyXYXyyyxYXXXY
+SEP k3_P2p_Q perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k3_P-2m_Q xxxyXYYYxyXXXyy xxxYXYYXXXY xxxyXYXyyyxYXXXY
+SEP k3_P-2m_Q perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k3_P5m_P-5p xxxyXYYYxyXXXyy xxxYXyyyyyXXXY xxxyXYYYYYXXXy
+SEP k3_P5m_P-5p cover 6 2 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k3_P-5p_Q xxxyXYYYxyXXXyy xxxyXYYYYYXXXy xxxyXYXyyyxYXXXY
+SEP k3_P-5p_Q perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k3_P5m_Q xxxyXYYYxyXXXyy xxxYXyyyyyXXXY xxxyXYXyyyxYXXXY
+SEP k3_P5m_Q perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k3_Qp_Q xxxyXYYYxyXXXyy xxxYXyXYYYxyXXXy xxxyXYXyyyxYXXXY
+SEP k3_Qp_Q cover 6 2 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k3_Tp_P-8p xxxyXYYYxyXXXyy xxxxyXXXy xxxyXYYYYYYYYXXXy
+SEP k3_Tp_P-8p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k3_Tm_P-8p xxxyXYYYxyXXXyy xxxxYXXXY xxxyXYYYYYYYYXXXy
+SEP k3_Tm_P-8p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k3_Tp_P5p xxxyXYYYxyXXXyy xxxxyXXXy xxxyXyyyyyXXXy
+SEP k3_Tp_P5p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k3_Tm_P5p xxxyXYYYxyXXXyy xxxxYXXXY xxxyXyyyyyXXXy
+SEP k3_Tm_P5p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k3_P2p_P-8p xxxyXYYYxyXXXyy xxxyXyyXXXy xxxyXYYYYYYYYXXXy
+SEP k3_P2p_P-8p cover 7 2 0 3 5 6 1 4 2 1 2 0 3 4 5 6
+CASE k3_P-2m_P-8p xxxyXYYYxyXXXyy xxxYXYYXXXY xxxyXYYYYYYYYXXXy
+SEP k3_P-2m_P-8p cover 6 2 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k3_P2p_P5p xxxyXYYYxyXXXyy xxxyXyyXXXy xxxyXyyyyyXXXy
+SEP k3_P2p_P5p cover 6 2 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k3_P-2m_P5p xxxyXYYYxyXXXyy xxxYXYYXXXY xxxyXyyyyyXXXy
+SEP k3_P-2m_P5p cover 7 2 0 3 5 6 1 4 2 1 2 0 3 4 5 6
+CASE k3_P-5p_P-8p xxxyXYYYxyXXXyy xxxyXYYYYYXXXy xxxyXYYYYYYYYXXXy
+SEP k3_P-5p_P-8p cover 6 2 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k3_P5m_P-8p xxxyXYYYxyXXXyy xxxYXyyyyyXXXY xxxyXYYYYYYYYXXXy
+SEP k3_P5m_P-8p cover 7 2 0 3 5 6 1 4 2 1 2 0 3 4 5 6
+CASE k3_P-5p_P5p xxxyXYYYxyXXXyy xxxyXYYYYYXXXy xxxyXyyyyyXXXy
+SEP k3_P-5p_P5p cover 7 2 0 3 5 6 1 4 2 1 2 0 3 4 5 6
+CASE k3_P5m_P5p xxxyXYYYxyXXXyy xxxYXyyyyyXXXY xxxyXyyyyyXXXy
+SEP k3_P5m_P5p cover 6 2 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k3_Q_P-8p xxxyXYYYxyXXXyy xxxyXYXyyyxYXXXY xxxyXYYYYYYYYXXXy
+SEP k3_Q_P-8p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k3_Qp_P-8p xxxyXYYYxyXXXyy xxxYXyXYYYxyXXXy xxxyXYYYYYYYYXXXy
+SEP k3_Qp_P-8p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k3_Q_P5p xxxyXYYYxyXXXyy xxxyXYXyyyxYXXXY xxxyXyyyyyXXXy
+SEP k3_Q_P5p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k3_Qp_P5p xxxyXYYYxyXXXyy xxxYXyXYYYxyXXXy xxxyXyyyyyXXXy
+SEP k3_Qp_P5p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k3_P8m_P-8p xxxyXYYYxyXXXyy xxxYXyyyyyyyyXXXY xxxyXYYYYYYYYXXXy
+SEP k3_P8m_P-8p cover 6 2 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k3_P-8p_P5p xxxyXYYYxyXXXyy xxxyXYYYYYYYYXXXy xxxyXyyyyyXXXy
+SEP k3_P-8p_P5p cover 6 2 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k3_P-5m_P5p xxxyXYYYxyXXXyy xxxYXYYYYYXXXY xxxyXyyyyyXXXy
+SEP k3_P-5m_P5p cover 6 2 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k3_P-3p_P2p xxxyXYYYxyXXXyy xxxyXYYYXXXy xxxyXyyXXXy
+SEP k3_P-3p_P2p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k3_P3m_P2p xxxyXYYYxyXXXyy xxxYXyyyXXXY xxxyXyyXXXy
+SEP k3_P3m_P2p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k4_Tm_Tp xxxxyXYYYxyXXXXyy xxxxxYXXXXY xxxxxyXXXXy
+SEP k4_Tm_Tp perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k4_Tp_P2p xxxxyXYYYxyXXXXyy xxxxxyXXXXy xxxxyXyyXXXXy
+SEP k4_Tp_P2p perm 7 0 1 0 3 2 5 6 4 2 3 0 4 1 6 5
+CASE k4_Tm_P2p xxxxyXYYYxyXXXXyy xxxxxYXXXXY xxxxyXyyXXXXy
+SEP k4_Tm_P2p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k4_Tp_P-5p xxxxyXYYYxyXXXXyy xxxxxyXXXXy xxxxyXYYYYYXXXXy
+SEP k4_Tp_P-5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k4_Tm_P-5p xxxxyXYYYxyXXXXyy xxxxxYXXXXY xxxxyXYYYYYXXXXy
+SEP k4_Tm_P-5p perm 7 0 1 0 3 2 5 6 4 2 3 0 4 1 6 5
+CASE k4_Tp_Q xxxxyXYYYxyXXXXyy xxxxxyXXXXy xxxxyXYXyyyxYXXXXY
+SEP k4_Tp_Q perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k4_P-2m_P2p xxxxyXYYYxyXXXXyy xxxxYXYYXXXXY xxxxyXyyXXXXy
+SEP k4_P-2m_P2p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k4_P2p_P-5p xxxxyXYYYxyXXXXyy xxxxyXyyXXXXy xxxxyXYYYYYXXXXy
+SEP k4_P2p_P-5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k4_P2p_Q xxxxyXYYYxyXXXXyy xxxxyXyyXXXXy xxxxyXYXyyyxYXXXXY
+SEP k4_P2p_Q perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k4_P-2m_Q xxxxyXYYYxyXXXXyy xxxxYXYYXXXXY xxxxyXYXyyyxYXXXXY
+SEP k4_P-2m_Q perm 7 0 1 0 3 2 5 6 4 2 3 0 4 1 6 5
+CASE k4_P5m_P-5p xxxxyXYYYxyXXXXyy xxxxYXyyyyyXXXXY xxxxyXYYYYYXXXXy
+SEP k4_P5m_P-5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k4_P-5p_Q xxxxyXYYYxyXXXXyy xxxxyXYYYYYXXXXy xxxxyXYXyyyxYXXXXY
+SEP k4_P-5p_Q perm 7 0 1 0 3 2 5 6 4 2 3 0 4 1 6 5
+CASE k4_P5m_Q xxxxyXYYYxyXXXXyy xxxxYXyyyyyXXXXY xxxxyXYXyyyxYXXXXY
+SEP k4_P5m_Q perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k4_Qp_Q xxxxyXYYYxyXXXXyy xxxxYXyXYYYxyXXXXy xxxxyXYXyyyxYXXXXY
+SEP k4_Qp_Q perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k4_Tp_P-8p xxxxyXYYYxyXXXXyy xxxxxyXXXXy xxxxyXYYYYYYYYXXXXy
+SEP k4_Tp_P-8p perm 7 0 1 0 3 2 5 6 4 2 3 0 4 1 6 5
+CASE k4_Tm_P-8p xxxxyXYYYxyXXXXyy xxxxxYXXXXY xxxxyXYYYYYYYYXXXXy
+SEP k4_Tm_P-8p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k4_Tp_P5p xxxxyXYYYxyXXXXyy xxxxxyXXXXy xxxxyXyyyyyXXXXy
+SEP k4_Tp_P5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k4_Tm_P5p xxxxyXYYYxyXXXXyy xxxxxYXXXXY xxxxyXyyyyyXXXXy
+SEP k4_Tm_P5p perm 7 0 1 0 3 2 5 6 4 2 3 0 4 1 6 5
+CASE k4_P2p_P-8p xxxxyXYYYxyXXXXyy xxxxyXyyXXXXy xxxxyXYYYYYYYYXXXXy
+SEP k4_P2p_P-8p perm 8 0 1 0 4 6 3 2 7 5 1 3 0 7 4 2 5 6
+CASE k4_P-2m_P-8p xxxxyXYYYxyXXXXyy xxxxYXYYXXXXY xxxxyXYYYYYYYYXXXXy
+SEP k4_P-2m_P-8p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k4_P2p_P5p xxxxyXYYYxyXXXXyy xxxxyXyyXXXXy xxxxyXyyyyyXXXXy
+SEP k4_P2p_P5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k4_P-2m_P5p xxxxyXYYYxyXXXXyy xxxxYXYYXXXXY xxxxyXyyyyyXXXXy
+SEP k4_P-2m_P5p perm 8 0 1 0 4 6 3 2 7 5 1 3 0 7 4 2 5 6
+CASE k4_P-5p_P-8p xxxxyXYYYxyXXXXyy xxxxyXYYYYYXXXXy xxxxyXYYYYYYYYXXXXy
+SEP k4_P-5p_P-8p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k4_P5m_P-8p xxxxyXYYYxyXXXXyy xxxxYXyyyyyXXXXY xxxxyXYYYYYYYYXXXXy
+SEP k4_P5m_P-8p perm 8 0 1 0 4 6 3 2 7 5 1 3 0 7 4 2 5 6
+CASE k4_P-5p_P5p xxxxyXYYYxyXXXXyy xxxxyXYYYYYXXXXy xxxxyXyyyyyXXXXy
+SEP k4_P-5p_P5p perm 8 0 1 0 4 6 3 2 7 5 1 3 0 7 4 2 5 6
+CASE k4_P5m_P5p xxxxyXYYYxyXXXXyy xxxxYXyyyyyXXXXY xxxxyXyyyyyXXXXy
+SEP k4_P5m_P5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k4_Q_P-8p xxxxyXYYYxyXXXXyy xxxxyXYXyyyxYXXXXY xxxxyXYYYYYYYYXXXXy
+SEP k4_Q_P-8p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k4_Qp_P-8p xxxxyXYYYxyXXXXyy xxxxYXyXYYYxyXXXXy xxxxyXYYYYYYYYXXXXy
+SEP k4_Qp_P-8p perm 7 0 1 0 3 2 5 6 4 2 3 0 4 1 6 5
+CASE k4_Q_P5p xxxxyXYYYxyXXXXyy xxxxyXYXyyyxYXXXXY xxxxyXyyyyyXXXXy
+SEP k4_Q_P5p perm 7 0 1 0 3 2 5 6 4 2 3 0 4 1 6 5
+CASE k4_Qp_P5p xxxxyXYYYxyXXXXyy xxxxYXyXYYYxyXXXXy xxxxyXyyyyyXXXXy
+SEP k4_Qp_P5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k4_P8m_P-8p xxxxyXYYYxyXXXXyy xxxxYXyyyyyyyyXXXXY xxxxyXYYYYYYYYXXXXy
+SEP k4_P8m_P-8p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k4_P-8p_P5p xxxxyXYYYxyXXXXyy xxxxyXYYYYYYYYXXXXy xxxxyXyyyyyXXXXy
+SEP k4_P-8p_P5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k4_P-5m_P5p xxxxyXYYYxyXXXXyy xxxxYXYYYYYXXXXY xxxxyXyyyyyXXXXy
+SEP k4_P-5m_P5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k4_P-3p_P2p xxxxyXYYYxyXXXXyy xxxxyXYYYXXXXy xxxxyXyyXXXXy
+SEP k4_P-3p_P2p perm 7 0 1 0 3 2 5 6 4 2 3 0 4 1 6 5
+CASE k4_P3m_P2p xxxxyXYYYxyXXXXyy xxxxYXyyyXXXXY xxxxyXyyXXXXy
+SEP k4_P3m_P2p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k5_Tm_Tp xxxxxyXYYYxyXXXXXyy xxxxxxYXXXXXY xxxxxxyXXXXXy
+SEP k5_Tm_Tp perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k5_Tp_P2p xxxxxyXYYYxyXXXXXyy xxxxxxyXXXXXy xxxxxyXyyXXXXXy
+SEP k5_Tp_P2p perm 7 0 1 0 3 5 2 6 4 1 2 0 3 4 5 6
+CASE k5_Tm_P2p xxxxxyXYYYxyXXXXXyy xxxxxxYXXXXXY xxxxxyXyyXXXXXy
+SEP k5_Tm_P2p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k5_Tp_P-5p xxxxxyXYYYxyXXXXXyy xxxxxxyXXXXXy xxxxxyXYYYYYXXXXXy
+SEP k5_Tp_P-5p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k5_Tm_P-5p xxxxxyXYYYxyXXXXXyy xxxxxxYXXXXXY xxxxxyXYYYYYXXXXXy
+SEP k5_Tm_P-5p perm 7 0 1 0 3 5 2 6 4 1 2 0 3 4 5 6
+CASE k5_Tp_Q xxxxxyXYYYxyXXXXXyy xxxxxxyXXXXXy xxxxxyXYXyyyxYXXXXXY
+SEP k5_Tp_Q perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k5_P-2m_P2p xxxxxyXYYYxyXXXXXyy xxxxxYXYYXXXXXY xxxxxyXyyXXXXXy
+SEP k5_P-2m_P2p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k5_P2p_P-5p xxxxxyXYYYxyXXXXXyy xxxxxyXyyXXXXXy xxxxxyXYYYYYXXXXXy
+SEP k5_P2p_P-5p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k5_P2p_Q xxxxxyXYYYxyXXXXXyy xxxxxyXyyXXXXXy xxxxxyXYXyyyxYXXXXXY
+SEP k5_P2p_Q perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k5_P-2m_Q xxxxxyXYYYxyXXXXXyy xxxxxYXYYXXXXXY xxxxxyXYXyyyxYXXXXXY
+SEP k5_P-2m_Q perm 7 0 1 0 3 5 2 6 4 1 2 0 3 4 5 6
+CASE k5_P5m_P-5p xxxxxyXYYYxyXXXXXyy xxxxxYXyyyyyXXXXXY xxxxxyXYYYYYXXXXXy
+SEP k5_P5m_P-5p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k5_P-5p_Q xxxxxyXYYYxyXXXXXyy xxxxxyXYYYYYXXXXXy xxxxxyXYXyyyxYXXXXXY
+SEP k5_P-5p_Q perm 7 0 1 0 3 5 2 6 4 1 2 0 3 4 5 6
+CASE k5_P5m_Q xxxxxyXYYYxyXXXXXyy xxxxxYXyyyyyXXXXXY xxxxxyXYXyyyxYXXXXXY
+SEP k5_P5m_Q perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k5_Qp_Q xxxxxyXYYYxyXXXXXyy xxxxxYXyXYYYxyXXXXXy xxxxxyXYXyyyxYXXXXXY
+SEP k5_Qp_Q perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k5_Tp_P-8p xxxxxyXYYYxyXXXXXyy xxxxxxyXXXXXy xxxxxyXYYYYYYYYXXXXXy
+SEP k5_Tp_P-8p perm 7 0 1 0 3 5 2 6 4 1 2 0 3 4 5 6
+CASE k5_Tm_P-8p xxxxxyXYYYxyXXXXXyy xxxxxxYXXXXXY xxxxxyXYYYYYYYYXXXXXy
+SEP k5_Tm_P-8p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k5_Tp_P5p xxxxxyXYYYxyXXXXXyy xxxxxxyXXXXXy xxxxxyXyyyyyXXXXXy
+SEP k5_Tp_P5p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k5_Tm_P5p xxxxxyXYYYxyXXXXXyy xxxxxxYXXXXXY xxxxxyXyyyyyXXXXXy
+SEP k5_Tm_P5p perm 7 0 1 0 3 5 2 6 4 1 2 0 3 4 5 6
+CASE k5_P2p_P-8p xxxxxyXYYYxyXXXXXyy xxxxxyXyyXXXXXy xxxxxyXYYYYYYYYXXXXXy
+SEP k5_P2p_P-8p cover 7 2 0 3 5 6 1 4 2 1 5 0 2 6 4 3
+CASE k5_P-2m_P-8p xxxxxyXYYYxyXXXXXyy xxxxxYXYYXXXXXY xxxxxyXYYYYYYYYXXXXXy
+SEP k5_P-2m_P-8p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k5_P2p_P5p xxxxxyXYYYxyXXXXXyy xxxxxyXyyXXXXXy xxxxxyXyyyyyXXXXXy
+SEP k5_P2p_P5p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k5_P-2m_P5p xxxxxyXYYYxyXXXXXyy xxxxxYXYYXXXXXY xxxxxyXyyyyyXXXXXy
+SEP k5_P-2m_P5p cover 7 2 0 3 5 6 1 4 2 1 5 0 2 6 4 3
+CASE k5_P-5p_P-8p xxxxxyXYYYxyXXXXXyy xxxxxyXYYYYYXXXXXy xxxxxyXYYYYYYYYXXXXXy
+SEP k5_P-5p_P-8p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k5_P5m_P-8p xxxxxyXYYYxyXXXXXyy xxxxxYXyyyyyXXXXXY xxxxxyXYYYYYYYYXXXXXy
+SEP k5_P5m_P-8p cover 7 2 0 3 5 6 1 4 2 1 5 0 2 6 4 3
+CASE k5_P-5p_P5p xxxxxyXYYYxyXXXXXyy xxxxxyXYYYYYXXXXXy xxxxxyXyyyyyXXXXXy
+SEP k5_P-5p_P5p cover 7 2 0 3 5 6 1 4 2 1 5 0 2 6 4 3
+CASE k5_P5m_P5p xxxxxyXYYYxyXXXXXyy xxxxxYXyyyyyXXXXXY xxxxxyXyyyyyXXXXXy
+SEP k5_P5m_P5p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k5_Q_P-8p xxxxxyXYYYxyXXXXXyy xxxxxyXYXyyyxYXXXXXY xxxxxyXYYYYYYYYXXXXXy
+SEP k5_Q_P-8p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k5_Qp_P-8p xxxxxyXYYYxyXXXXXyy xxxxxYXyXYYYxyXXXXXy xxxxxyXYYYYYYYYXXXXXy
+SEP k5_Qp_P-8p perm 7 0 1 0 3 5 2 6 4 1 2 0 3 4 5 6
+CASE k5_Q_P5p xxxxxyXYYYxyXXXXXyy xxxxxyXYXyyyxYXXXXXY xxxxxyXyyyyyXXXXXy
+SEP k5_Q_P5p perm 7 0 1 0 3 5 2 6 4 1 2 0 3 4 5 6
+CASE k5_Qp_P5p xxxxxyXYYYxyXXXXXyy xxxxxYXyXYYYxyXXXXXy xxxxxyXyyyyyXXXXXy
+SEP k5_Qp_P5p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k5_P8m_P-8p xxxxxyXYYYxyXXXXXyy xxxxxYXyyyyyyyyXXXXXY xxxxxyXYYYYYYYYXXXXXy
+SEP k5_P8m_P-8p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k5_P-8p_P5p xxxxxyXYYYxyXXXXXyy xxxxxyXYYYYYYYYXXXXXy xxxxxyXyyyyyXXXXXy
+SEP k5_P-8p_P5p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k5_P-5m_P5p xxxxxyXYYYxyXXXXXyy xxxxxYXYYYYYXXXXXY xxxxxyXyyyyyXXXXXy
+SEP k5_P-5m_P5p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k5_P-3p_P2p xxxxxyXYYYxyXXXXXyy xxxxxyXYYYXXXXXy xxxxxyXyyXXXXXy
+SEP k5_P-3p_P2p perm 7 0 1 0 3 5 2 6 4 1 2 0 3 4 5 6
+CASE k5_P3m_P2p xxxxxyXYYYxyXXXXXyy xxxxxYXyyyXXXXXY xxxxxyXyyXXXXXy
+SEP k5_P3m_P2p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k6_Tm_Tp xxxxxxyXYYYxyXXXXXXyy xxxxxxxYXXXXXXY xxxxxxxyXXXXXXy
+SEP k6_Tm_Tp perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k6_Tp_P2p xxxxxxyXYYYxyXXXXXXyy xxxxxxxyXXXXXXy xxxxxxyXyyXXXXXXy
+SEP k6_Tp_P2p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k6_Tm_P2p xxxxxxyXYYYxyXXXXXXyy xxxxxxxYXXXXXXY xxxxxxyXyyXXXXXXy
+SEP k6_Tm_P2p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k6_Tp_P-5p xxxxxxyXYYYxyXXXXXXyy xxxxxxxyXXXXXXy xxxxxxyXYYYYYXXXXXXy
+SEP k6_Tp_P-5p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k6_Tm_P-5p xxxxxxyXYYYxyXXXXXXyy xxxxxxxYXXXXXXY xxxxxxyXYYYYYXXXXXXy
+SEP k6_Tm_P-5p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k6_Tp_Q xxxxxxyXYYYxyXXXXXXyy xxxxxxxyXXXXXXy xxxxxxyXYXyyyxYXXXXXXY
+SEP k6_Tp_Q perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k6_P-2m_P2p xxxxxxyXYYYxyXXXXXXyy xxxxxxYXYYXXXXXXY xxxxxxyXyyXXXXXXy
+SEP k6_P-2m_P2p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k6_P2p_P-5p xxxxxxyXYYYxyXXXXXXyy xxxxxxyXyyXXXXXXy xxxxxxyXYYYYYXXXXXXy
+SEP k6_P2p_P-5p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k6_P2p_Q xxxxxxyXYYYxyXXXXXXyy xxxxxxyXyyXXXXXXy xxxxxxyXYXyyyxYXXXXXXY
+SEP k6_P2p_Q perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k6_P-2m_Q xxxxxxyXYYYxyXXXXXXyy xxxxxxYXYYXXXXXXY xxxxxxyXYXyyyxYXXXXXXY
+SEP k6_P-2m_Q perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k6_P5m_P-5p xxxxxxyXYYYxyXXXXXXyy xxxxxxYXyyyyyXXXXXXY xxxxxxyXYYYYYXXXXXXy
+SEP k6_P5m_P-5p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k6_P-5p_Q xxxxxxyXYYYxyXXXXXXyy xxxxxxyXYYYYYXXXXXXy xxxxxxyXYXyyyxYXXXXXXY
+SEP k6_P-5p_Q perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k6_P5m_Q xxxxxxyXYYYxyXXXXXXyy xxxxxxYXyyyyyXXXXXXY xxxxxxyXYXyyyxYXXXXXXY
+SEP k6_P5m_Q perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k6_Qp_Q xxxxxxyXYYYxyXXXXXXyy xxxxxxYXyXYYYxyXXXXXXy xxxxxxyXYXyyyxYXXXXXXY
+SEP k6_Qp_Q perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k6_Tp_P-8p xxxxxxyXYYYxyXXXXXXyy xxxxxxxyXXXXXXy xxxxxxyXYYYYYYYYXXXXXXy
+SEP k6_Tp_P-8p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k6_Tm_P-8p xxxxxxyXYYYxyXXXXXXyy xxxxxxxYXXXXXXY xxxxxxyXYYYYYYYYXXXXXXy
+SEP k6_Tm_P-8p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k6_Tp_P5p xxxxxxyXYYYxyXXXXXXyy xxxxxxxyXXXXXXy xxxxxxyXyyyyyXXXXXXy
+SEP k6_Tp_P5p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k6_Tm_P5p xxxxxxyXYYYxyXXXXXXyy xxxxxxxYXXXXXXY xxxxxxyXyyyyyXXXXXXy
+SEP k6_Tm_P5p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k6_P2p_P-8p xxxxxxyXYYYxyXXXXXXyy xxxxxxyXyyXXXXXXy xxxxxxyXYYYYYYYYXXXXXXy
+SEP k6_P2p_P-8p perm 8 0 1 0 3 2 5 7 4 6 2 3 0 4 1 6 5 7
+CASE k6_P-2m_P-8p xxxxxxyXYYYxyXXXXXXyy xxxxxxYXYYXXXXXXY xxxxxxyXYYYYYYYYXXXXXXy
+SEP k6_P-2m_P-8p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k6_P2p_P5p xxxxxxyXYYYxyXXXXXXyy xxxxxxyXyyXXXXXXy xxxxxxyXyyyyyXXXXXXy
+SEP k6_P2p_P5p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k6_P-2m_P5p xxxxxxyXYYYxyXXXXXXyy xxxxxxYXYYXXXXXXY xxxxxxyXyyyyyXXXXXXy
+SEP k6_P-2m_P5p perm 8 0 1 0 3 2 5 7 4 6 2 3 0 4 1 6 5 7
+CASE k6_P-5p_P-8p xxxxxxyXYYYxyXXXXXXyy xxxxxxyXYYYYYXXXXXXy xxxxxxyXYYYYYYYYXXXXXXy
+SEP k6_P-5p_P-8p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k6_P5m_P-8p xxxxxxyXYYYxyXXXXXXyy xxxxxxYXyyyyyXXXXXXY xxxxxxyXYYYYYYYYXXXXXXy
+SEP k6_P5m_P-8p perm 8 0 1 0 3 2 5 7 4 6 2 3 0 4 1 6 5 7
+CASE k6_P-5p_P5p xxxxxxyXYYYxyXXXXXXyy xxxxxxyXYYYYYXXXXXXy xxxxxxyXyyyyyXXXXXXy
+SEP k6_P-5p_P5p perm 8 0 1 0 3 2 5 7 4 6 2 3 0 4 1 6 5 7
+CASE k6_P5m_P5p xxxxxxyXYYYxyXXXXXXyy xxxxxxYXyyyyyXXXXXXY xxxxxxyXyyyyyXXXXXXy
+SEP k6_P5m_P5p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k6_Q_P-8p xxxxxxyXYYYxyXXXXXXyy xxxxxxyXYXyyyxYXXXXXXY xxxxxxyXYYYYYYYYXXXXXXy
+SEP k6_Q_P-8p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k6_Qp_P-8p xxxxxxyXYYYxyXXXXXXyy xxxxxxYXyXYYYxyXXXXXXy xxxxxxyXYYYYYYYYXXXXXXy
+SEP k6_Qp_P-8p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k6_Q_P5p xxxxxxyXYYYxyXXXXXXyy xxxxxxyXYXyyyxYXXXXXXY xxxxxxyXyyyyyXXXXXXy
+SEP k6_Q_P5p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k6_Qp_P5p xxxxxxyXYYYxyXXXXXXyy xxxxxxYXyXYYYxyXXXXXXy xxxxxxyXyyyyyXXXXXXy
+SEP k6_Qp_P5p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k6_P8m_P-8p xxxxxxyXYYYxyXXXXXXyy xxxxxxYXyyyyyyyyXXXXXXY xxxxxxyXYYYYYYYYXXXXXXy
+SEP k6_P8m_P-8p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k6_P-8p_P5p xxxxxxyXYYYxyXXXXXXyy xxxxxxyXYYYYYYYYXXXXXXy xxxxxxyXyyyyyXXXXXXy
+SEP k6_P-8p_P5p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k6_P-5m_P5p xxxxxxyXYYYxyXXXXXXyy xxxxxxYXYYYYYXXXXXXY xxxxxxyXyyyyyXXXXXXy
+SEP k6_P-5m_P5p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k6_P-3p_P2p xxxxxxyXYYYxyXXXXXXyy xxxxxxyXYYYXXXXXXy xxxxxxyXyyXXXXXXy
+SEP k6_P-3p_P2p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k6_P3m_P2p xxxxxxyXYYYxyXXXXXXyy xxxxxxYXyyyXXXXXXY xxxxxxyXyyXXXXXXy
+SEP k6_P3m_P2p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k7_Tm_Tp xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxxYXXXXXXXY xxxxxxxxyXXXXXXXy
+SEP k7_Tm_Tp perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k7_Tp_P2p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxxyXXXXXXXy xxxxxxxyXyyXXXXXXXy
+SEP k7_Tp_P2p cover 6 2 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k7_Tm_P2p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxxYXXXXXXXY xxxxxxxyXyyXXXXXXXy
+SEP k7_Tm_P2p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k7_Tp_P-5p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxxyXXXXXXXy xxxxxxxyXYYYYYXXXXXXXy
+SEP k7_Tp_P-5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k7_Tm_P-5p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxxYXXXXXXXY xxxxxxxyXYYYYYXXXXXXXy
+SEP k7_Tm_P-5p cover 6 2 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k7_Tp_Q xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxxyXXXXXXXy xxxxxxxyXYXyyyxYXXXXXXXY
+SEP k7_Tp_Q perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k7_P-2m_P2p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxYXYYXXXXXXXY xxxxxxxyXyyXXXXXXXy
+SEP k7_P-2m_P2p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k7_P2p_P-5p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxyXyyXXXXXXXy xxxxxxxyXYYYYYXXXXXXXy
+SEP k7_P2p_P-5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k7_P2p_Q xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxyXyyXXXXXXXy xxxxxxxyXYXyyyxYXXXXXXXY
+SEP k7_P2p_Q perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k7_P-2m_Q xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxYXYYXXXXXXXY xxxxxxxyXYXyyyxYXXXXXXXY
+SEP k7_P-2m_Q cover 6 2 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k7_P5m_P-5p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxYXyyyyyXXXXXXXY xxxxxxxyXYYYYYXXXXXXXy
+SEP k7_P5m_P-5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k7_P-5p_Q xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxyXYYYYYXXXXXXXy xxxxxxxyXYXyyyxYXXXXXXXY
+SEP k7_P-5p_Q cover 6 2 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k7_P5m_Q xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxYXyyyyyXXXXXXXY xxxxxxxyXYXyyyxYXXXXXXXY
+SEP k7_P5m_Q perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k7_Qp_Q xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxYXyXYYYxyXXXXXXXy xxxxxxxyXYXyyyxYXXXXXXXY
+SEP k7_Qp_Q perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k7_Tp_P-8p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxxyXXXXXXXy xxxxxxxyXYYYYYYYYXXXXXXXy
+SEP k7_Tp_P-8p cover 6 2 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k7_Tm_P-8p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxxYXXXXXXXY xxxxxxxyXYYYYYYYYXXXXXXXy
+SEP k7_Tm_P-8p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k7_Tp_P5p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxxyXXXXXXXy xxxxxxxyXyyyyyXXXXXXXy
+SEP k7_Tp_P5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k7_Tm_P5p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxxYXXXXXXXY xxxxxxxyXyyyyyXXXXXXXy
+SEP k7_Tm_P5p cover 6 2 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k7_P2p_P-8p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxyXyyXXXXXXXy xxxxxxxyXYYYYYYYYXXXXXXXy
+SEP k7_P2p_P-8p cover 6 3 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k7_P-2m_P-8p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxYXYYXXXXXXXY xxxxxxxyXYYYYYYYYXXXXXXXy
+SEP k7_P-2m_P-8p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k7_P2p_P5p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxyXyyXXXXXXXy xxxxxxxyXyyyyyXXXXXXXy
+SEP k7_P2p_P5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k7_P-2m_P5p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxYXYYXXXXXXXY xxxxxxxyXyyyyyXXXXXXXy
+SEP k7_P-2m_P5p cover 6 3 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k7_P-5p_P-8p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxyXYYYYYXXXXXXXy xxxxxxxyXYYYYYYYYXXXXXXXy
+SEP k7_P-5p_P-8p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k7_P5m_P-8p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxYXyyyyyXXXXXXXY xxxxxxxyXYYYYYYYYXXXXXXXy
+SEP k7_P5m_P-8p cover 6 3 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k7_P-5p_P5p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxyXYYYYYXXXXXXXy xxxxxxxyXyyyyyXXXXXXXy
+SEP k7_P-5p_P5p cover 6 3 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k7_P5m_P5p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxYXyyyyyXXXXXXXY xxxxxxxyXyyyyyXXXXXXXy
+SEP k7_P5m_P5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k7_Q_P-8p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxyXYXyyyxYXXXXXXXY xxxxxxxyXYYYYYYYYXXXXXXXy
+SEP k7_Q_P-8p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k7_Qp_P-8p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxYXyXYYYxyXXXXXXXy xxxxxxxyXYYYYYYYYXXXXXXXy
+SEP k7_Qp_P-8p cover 6 2 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k7_Q_P5p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxyXYXyyyxYXXXXXXXY xxxxxxxyXyyyyyXXXXXXXy
+SEP k7_Q_P5p cover 6 2 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k7_Qp_P5p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxYXyXYYYxyXXXXXXXy xxxxxxxyXyyyyyXXXXXXXy
+SEP k7_Qp_P5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k7_P8m_P-8p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxYXyyyyyyyyXXXXXXXY xxxxxxxyXYYYYYYYYXXXXXXXy
+SEP k7_P8m_P-8p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k7_P-8p_P5p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxyXYYYYYYYYXXXXXXXy xxxxxxxyXyyyyyXXXXXXXy
+SEP k7_P-8p_P5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k7_P-5m_P5p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxYXYYYYYXXXXXXXY xxxxxxxyXyyyyyXXXXXXXy
+SEP k7_P-5m_P5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k7_P-3p_P2p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxyXYYYXXXXXXXy xxxxxxxyXyyXXXXXXXy
+SEP k7_P-3p_P2p cover 6 2 0 1 3 2 5 4 1 3 0 4 2 5
+CASE k7_P3m_P2p xxxxxxxyXYYYxyXXXXXXXyy xxxxxxxYXyyyXXXXXXXY xxxxxxxyXyyXXXXXXXy
+SEP k7_P3m_P2p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k8_Tm_Tp xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxxYXXXXXXXXY xxxxxxxxxyXXXXXXXXy
+SEP k8_Tm_Tp perm 7 0 1 3 0 6 2 4 5 0 1 3 6 5 2 4
+CASE k8_Tp_P2p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxxyXXXXXXXXy xxxxxxxxyXyyXXXXXXXXy
+SEP k8_Tp_P2p perm 8 0 0 2 3 1 6 7 4 5 1 0 4 3 5 2 7 6
+CASE k8_Tm_P2p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxxYXXXXXXXXY xxxxxxxxyXyyXXXXXXXXy
+SEP k8_Tm_P2p perm 7 0 1 3 0 6 2 4 5 0 1 3 6 5 2 4
+CASE k8_Tp_P-5p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxxyXXXXXXXXy xxxxxxxxyXYYYYYXXXXXXXXy
+SEP k8_Tp_P-5p perm 7 0 1 3 0 6 2 4 5 0 1 3 6 5 2 4
+CASE k8_Tm_P-5p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxxYXXXXXXXXY xxxxxxxxyXYYYYYXXXXXXXXy
+SEP k8_Tm_P-5p perm 8 0 0 2 3 1 6 7 4 5 1 0 4 3 5 2 7 6
+CASE k8_Tp_Q xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxxyXXXXXXXXy xxxxxxxxyXYXyyyxYXXXXXXXXY
+SEP k8_Tp_Q perm 7 0 1 3 0 6 2 4 5 0 1 3 6 5 2 4
+CASE k8_P-2m_P2p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxYXYYXXXXXXXXY xxxxxxxxyXyyXXXXXXXXy
+SEP k8_P-2m_P2p perm 7 0 1 3 0 6 2 4 5 0 1 3 6 5 2 4
+CASE k8_P2p_P-5p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxyXyyXXXXXXXXy xxxxxxxxyXYYYYYXXXXXXXXy
+SEP k8_P2p_P-5p perm 7 0 1 3 0 6 2 4 5 0 1 3 6 5 2 4
+CASE k8_P2p_Q xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxyXyyXXXXXXXXy xxxxxxxxyXYXyyyxYXXXXXXXXY
+SEP k8_P2p_Q perm 7 0 1 3 0 6 2 4 5 0 1 3 6 5 2 4
+CASE k8_P-2m_Q xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxYXYYXXXXXXXXY xxxxxxxxyXYXyyyxYXXXXXXXXY
+SEP k8_P-2m_Q perm 8 0 0 2 3 1 6 7 4 5 1 0 4 3 5 2 7 6
+CASE k8_P5m_P-5p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxYXyyyyyXXXXXXXXY xxxxxxxxyXYYYYYXXXXXXXXy
+SEP k8_P5m_P-5p perm 7 0 1 3 0 6 2 4 5 0 1 3 6 5 2 4
+CASE k8_P-5p_Q xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxyXYYYYYXXXXXXXXy xxxxxxxxyXYXyyyxYXXXXXXXXY
+SEP k8_P-5p_Q perm 8 0 0 2 3 1 6 7 4 5 1 0 4 3 5 2 7 6
+CASE k8_P5m_Q xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxYXyyyyyXXXXXXXXY xxxxxxxxyXYXyyyxYXXXXXXXXY
+SEP k8_P5m_Q perm 7 0 1 3 0 6 2 4 5 0 1 3 6 5 2 4
+CASE k8_Qp_Q xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxYXyXYYYxyXXXXXXXXy xxxxxxxxyXYXyyyxYXXXXXXXXY
+SEP k8_Qp_Q perm 7 0 1 3 0 6 2 4 5 0 1 3 6 5 2 4
+CASE k8_Tp_P-8p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxxyXXXXXXXXy xxxxxxxxyXYYYYYYYYXXXXXXXXy
+SEP k8_Tp_P-8p perm 8 0 0 2 3 1 6 7 5 4 1 0 4 3 5 2 7 6
+CASE k8_Tm_P-8p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxxYXXXXXXXXY xxxxxxxxyXYYYYYYYYXXXXXXXXy
+SEP k8_Tm_P-8p perm 7 0 1 3 0 6 2 4 5 0 1 3 6 5 2 4
+CASE k8_Tp_P5p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxxyXXXXXXXXy xxxxxxxxyXyyyyyXXXXXXXXy
+SEP k8_Tp_P5p perm 7 0 1 3 0 6 2 4 5 0 1 3 6 5 2 4
+CASE k8_Tm_P5p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxxYXXXXXXXXY xxxxxxxxyXyyyyyXXXXXXXXy
+SEP k8_Tm_P5p perm 8 0 0 2 3 1 6 7 5 4 1 0 4 3 5 2 7 6
+CASE k8_P2p_P-8p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxyXyyXXXXXXXXy xxxxxxxxyXYYYYYYYYXXXXXXXXy
+SEP k8_P2p_P-8p perm 8 0 0 2 3 1 6 7 4 5 1 0 4 3 5 2 7 6
+CASE k8_P-2m_P-8p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxYXYYXXXXXXXXY xxxxxxxxyXYYYYYYYYXXXXXXXXy
+SEP k8_P-2m_P-8p perm 7 0 1 3 0 6 2 4 5 0 1 3 6 5 2 4
+CASE k8_P2p_P5p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxyXyyXXXXXXXXy xxxxxxxxyXyyyyyXXXXXXXXy
+SEP k8_P2p_P5p perm 7 0 1 3 0 6 2 4 5 0 1 3 6 5 2 4
+CASE k8_P-2m_P5p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxYXYYXXXXXXXXY xxxxxxxxyXyyyyyXXXXXXXXy
+SEP k8_P-2m_P5p perm 8 0 0 2 3 1 6 7 4 5 1 0 4 3 5 2 7 6
+CASE k8_P-5p_P-8p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxyXYYYYYXXXXXXXXy xxxxxxxxyXYYYYYYYYXXXXXXXXy
+SEP k8_P-5p_P-8p perm 7 0 1 3 0 6 2 4 5 0 1 3 6 5 2 4
+CASE k8_P5m_P-8p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxYXyyyyyXXXXXXXXY xxxxxxxxyXYYYYYYYYXXXXXXXXy
+SEP k8_P5m_P-8p perm 8 0 0 2 3 1 6 7 4 5 1 0 4 3 5 2 7 6
+CASE k8_P-5p_P5p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxyXYYYYYXXXXXXXXy xxxxxxxxyXyyyyyXXXXXXXXy
+SEP k8_P-5p_P5p perm 8 0 0 2 3 1 6 7 4 5 1 0 4 3 5 2 7 6
+CASE k8_P5m_P5p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxYXyyyyyXXXXXXXXY xxxxxxxxyXyyyyyXXXXXXXXy
+SEP k8_P5m_P5p perm 7 0 1 3 0 6 2 4 5 0 1 3 6 5 2 4
+CASE k8_Q_P-8p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxyXYXyyyxYXXXXXXXXY xxxxxxxxyXYYYYYYYYXXXXXXXXy
+SEP k8_Q_P-8p perm 7 0 1 3 0 6 2 4 5 0 1 3 6 5 2 4
+CASE k8_Qp_P-8p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxYXyXYYYxyXXXXXXXXy xxxxxxxxyXYYYYYYYYXXXXXXXXy
+SEP k8_Qp_P-8p perm 8 0 0 2 3 1 6 7 5 4 1 0 4 3 5 2 7 6
+CASE k8_Q_P5p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxyXYXyyyxYXXXXXXXXY xxxxxxxxyXyyyyyXXXXXXXXy
+SEP k8_Q_P5p perm 8 0 0 2 3 1 6 7 5 4 1 0 4 3 5 2 7 6
+CASE k8_Qp_P5p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxYXyXYYYxyXXXXXXXXy xxxxxxxxyXyyyyyXXXXXXXXy
+SEP k8_Qp_P5p perm 7 0 1 3 0 6 2 4 5 0 1 3 6 5 2 4
+CASE k8_P8m_P-8p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxYXyyyyyyyyXXXXXXXXY xxxxxxxxyXYYYYYYYYXXXXXXXXy
+SEP k8_P8m_P-8p perm 7 0 1 3 0 6 2 4 5 0 1 3 6 5 2 4
+CASE k8_P-8p_P5p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxyXYYYYYYYYXXXXXXXXy xxxxxxxxyXyyyyyXXXXXXXXy
+SEP k8_P-8p_P5p perm 7 0 1 3 0 6 2 4 5 0 1 3 6 5 2 4
+CASE k8_P-5m_P5p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxYXYYYYYXXXXXXXXY xxxxxxxxyXyyyyyXXXXXXXXy
+SEP k8_P-5m_P5p perm 7 0 1 3 0 6 2 4 5 0 1 3 6 5 2 4
+CASE k8_P-3p_P2p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxyXYYYXXXXXXXXy xxxxxxxxyXyyXXXXXXXXy
+SEP k8_P-3p_P2p perm 8 0 0 2 3 1 6 7 4 5 1 0 4 3 5 2 7 6
+CASE k8_P3m_P2p xxxxxxxxyXYYYxyXXXXXXXXyy xxxxxxxxYXyyyXXXXXXXXY xxxxxxxxyXyyXXXXXXXXy
+SEP k8_P3m_P2p perm 7 0 1 3 0 6 2 4 5 0 1 3 6 5 2 4
+CASE k9_Tm_Tp xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxxYXXXXXXXXXY xxxxxxxxxxyXXXXXXXXXy
+SEP k9_Tm_Tp perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k9_Tp_P2p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxxyXXXXXXXXXy xxxxxxxxxyXyyXXXXXXXXXy
+SEP k9_Tp_P2p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k9_Tm_P2p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxxYXXXXXXXXXY xxxxxxxxxyXyyXXXXXXXXXy
+SEP k9_Tm_P2p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k9_Tp_P-5p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxxyXXXXXXXXXy xxxxxxxxxyXYYYYYXXXXXXXXXy
+SEP k9_Tp_P-5p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k9_Tm_P-5p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxxYXXXXXXXXXY xxxxxxxxxyXYYYYYXXXXXXXXXy
+SEP k9_Tm_P-5p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k9_Tp_Q xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxxyXXXXXXXXXy xxxxxxxxxyXYXyyyxYXXXXXXXXXY
+SEP k9_Tp_Q perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k9_P-2m_P2p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxYXYYXXXXXXXXXY xxxxxxxxxyXyyXXXXXXXXXy
+SEP k9_P-2m_P2p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k9_P2p_P-5p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxyXyyXXXXXXXXXy xxxxxxxxxyXYYYYYXXXXXXXXXy
+SEP k9_P2p_P-5p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k9_P2p_Q xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxyXyyXXXXXXXXXy xxxxxxxxxyXYXyyyxYXXXXXXXXXY
+SEP k9_P2p_Q perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k9_P-2m_Q xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxYXYYXXXXXXXXXY xxxxxxxxxyXYXyyyxYXXXXXXXXXY
+SEP k9_P-2m_Q perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k9_P5m_P-5p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxYXyyyyyXXXXXXXXXY xxxxxxxxxyXYYYYYXXXXXXXXXy
+SEP k9_P5m_P-5p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k9_P-5p_Q xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxyXYYYYYXXXXXXXXXy xxxxxxxxxyXYXyyyxYXXXXXXXXXY
+SEP k9_P-5p_Q perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k9_P5m_Q xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxYXyyyyyXXXXXXXXXY xxxxxxxxxyXYXyyyxYXXXXXXXXXY
+SEP k9_P5m_Q perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k9_Qp_Q xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxYXyXYYYxyXXXXXXXXXy xxxxxxxxxyXYXyyyxYXXXXXXXXXY
+SEP k9_Qp_Q perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k9_Tp_P-8p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxxyXXXXXXXXXy xxxxxxxxxyXYYYYYYYYXXXXXXXXXy
+SEP k9_Tp_P-8p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k9_Tm_P-8p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxxYXXXXXXXXXY xxxxxxxxxyXYYYYYYYYXXXXXXXXXy
+SEP k9_Tm_P-8p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k9_Tp_P5p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxxyXXXXXXXXXy xxxxxxxxxyXyyyyyXXXXXXXXXy
+SEP k9_Tp_P5p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k9_Tm_P5p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxxYXXXXXXXXXY xxxxxxxxxyXyyyyyXXXXXXXXXy
+SEP k9_Tm_P5p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k9_P2p_P-8p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxyXyyXXXXXXXXXy xxxxxxxxxyXYYYYYYYYXXXXXXXXXy
+SEP k9_P2p_P-8p perm 8 0 0 2 4 1 6 3 7 5 1 0 5 3 7 6 2 4
+CASE k9_P-2m_P-8p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxYXYYXXXXXXXXXY xxxxxxxxxyXYYYYYYYYXXXXXXXXXy
+SEP k9_P-2m_P-8p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k9_P2p_P5p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxyXyyXXXXXXXXXy xxxxxxxxxyXyyyyyXXXXXXXXXy
+SEP k9_P2p_P5p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k9_P-2m_P5p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxYXYYXXXXXXXXXY xxxxxxxxxyXyyyyyXXXXXXXXXy
+SEP k9_P-2m_P5p perm 8 0 0 2 4 1 6 3 7 5 1 0 5 3 7 6 2 4
+CASE k9_P-5p_P-8p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxyXYYYYYXXXXXXXXXy xxxxxxxxxyXYYYYYYYYXXXXXXXXXy
+SEP k9_P-5p_P-8p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k9_P5m_P-8p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxYXyyyyyXXXXXXXXXY xxxxxxxxxyXYYYYYYYYXXXXXXXXXy
+SEP k9_P5m_P-8p perm 8 0 0 2 4 1 6 3 7 5 1 0 5 3 7 6 2 4
+CASE k9_P-5p_P5p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxyXYYYYYXXXXXXXXXy xxxxxxxxxyXyyyyyXXXXXXXXXy
+SEP k9_P-5p_P5p perm 8 0 0 2 4 1 6 3 7 5 1 0 5 3 7 6 2 4
+CASE k9_P5m_P5p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxYXyyyyyXXXXXXXXXY xxxxxxxxxyXyyyyyXXXXXXXXXy
+SEP k9_P5m_P5p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k9_Q_P-8p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxyXYXyyyxYXXXXXXXXXY xxxxxxxxxyXYYYYYYYYXXXXXXXXXy
+SEP k9_Q_P-8p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k9_Qp_P-8p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxYXyXYYYxyXXXXXXXXXy xxxxxxxxxyXYYYYYYYYXXXXXXXXXy
+SEP k9_Qp_P-8p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k9_Q_P5p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxyXYXyyyxYXXXXXXXXXY xxxxxxxxxyXyyyyyXXXXXXXXXy
+SEP k9_Q_P5p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k9_Qp_P5p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxYXyXYYYxyXXXXXXXXXy xxxxxxxxxyXyyyyyXXXXXXXXXy
+SEP k9_Qp_P5p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k9_P8m_P-8p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxYXyyyyyyyyXXXXXXXXXY xxxxxxxxxyXYYYYYYYYXXXXXXXXXy
+SEP k9_P8m_P-8p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k9_P-8p_P5p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxyXYYYYYYYYXXXXXXXXXy xxxxxxxxxyXyyyyyXXXXXXXXXy
+SEP k9_P-8p_P5p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k9_P-5m_P5p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxYXYYYYYXXXXXXXXXY xxxxxxxxxyXyyyyyXXXXXXXXXy
+SEP k9_P-5m_P5p perm 6 0 0 1 3 5 2 4 1 3 0 5 4 2
+CASE k9_P-3p_P2p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxyXYYYXXXXXXXXXy xxxxxxxxxyXyyXXXXXXXXXy
+SEP k9_P-3p_P2p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k9_P3m_P2p xxxxxxxxxyXYYYxyXXXXXXXXXyy xxxxxxxxxYXyyyXXXXXXXXXY xxxxxxxxxyXyyXXXXXXXXXy
+SEP k9_P3m_P2p perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE k10_Tm_Tp xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxxYXXXXXXXXXXY xxxxxxxxxxxyXXXXXXXXXXy
+SEP k10_Tm_Tp perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k10_Tp_P2p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxxyXXXXXXXXXXy xxxxxxxxxxyXyyXXXXXXXXXXy
+SEP k10_Tp_P2p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k10_Tm_P2p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxxYXXXXXXXXXXY xxxxxxxxxxyXyyXXXXXXXXXXy
+SEP k10_Tm_P2p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k10_Tp_P-5p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxxyXXXXXXXXXXy xxxxxxxxxxyXYYYYYXXXXXXXXXXy
+SEP k10_Tp_P-5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k10_Tm_P-5p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxxYXXXXXXXXXXY xxxxxxxxxxyXYYYYYXXXXXXXXXXy
+SEP k10_Tm_P-5p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k10_Tp_Q xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxxyXXXXXXXXXXy xxxxxxxxxxyXYXyyyxYXXXXXXXXXXY
+SEP k10_Tp_Q perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k10_P-2m_P2p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxYXYYXXXXXXXXXXY xxxxxxxxxxyXyyXXXXXXXXXXy
+SEP k10_P-2m_P2p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k10_P2p_P-5p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxyXyyXXXXXXXXXXy xxxxxxxxxxyXYYYYYXXXXXXXXXXy
+SEP k10_P2p_P-5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k10_P2p_Q xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxyXyyXXXXXXXXXXy xxxxxxxxxxyXYXyyyxYXXXXXXXXXXY
+SEP k10_P2p_Q perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k10_P-2m_Q xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxYXYYXXXXXXXXXXY xxxxxxxxxxyXYXyyyxYXXXXXXXXXXY
+SEP k10_P-2m_Q perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k10_P5m_P-5p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxYXyyyyyXXXXXXXXXXY xxxxxxxxxxyXYYYYYXXXXXXXXXXy
+SEP k10_P5m_P-5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k10_P-5p_Q xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxyXYYYYYXXXXXXXXXXy xxxxxxxxxxyXYXyyyxYXXXXXXXXXXY
+SEP k10_P-5p_Q perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k10_P5m_Q xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxYXyyyyyXXXXXXXXXXY xxxxxxxxxxyXYXyyyxYXXXXXXXXXXY
+SEP k10_P5m_Q perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k10_Qp_Q xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxYXyXYYYxyXXXXXXXXXXy xxxxxxxxxxyXYXyyyxYXXXXXXXXXXY
+SEP k10_Qp_Q perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k10_Tp_P-8p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxxyXXXXXXXXXXy xxxxxxxxxxyXYYYYYYYYXXXXXXXXXXy
+SEP k10_Tp_P-8p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k10_Tm_P-8p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxxYXXXXXXXXXXY xxxxxxxxxxyXYYYYYYYYXXXXXXXXXXy
+SEP k10_Tm_P-8p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k10_Tp_P5p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxxyXXXXXXXXXXy xxxxxxxxxxyXyyyyyXXXXXXXXXXy
+SEP k10_Tp_P5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k10_Tm_P5p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxxYXXXXXXXXXXY xxxxxxxxxxyXyyyyyXXXXXXXXXXy
+SEP k10_Tm_P5p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k10_P2p_P-8p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxyXyyXXXXXXXXXXy xxxxxxxxxxyXYYYYYYYYXXXXXXXXXXy
+SEP k10_P2p_P-8p perm 8 0 1 0 4 6 3 2 7 5 1 3 0 7 4 2 5 6
+CASE k10_P-2m_P-8p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxYXYYXXXXXXXXXXY xxxxxxxxxxyXYYYYYYYYXXXXXXXXXXy
+SEP k10_P-2m_P-8p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k10_P2p_P5p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxyXyyXXXXXXXXXXy xxxxxxxxxxyXyyyyyXXXXXXXXXXy
+SEP k10_P2p_P5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k10_P-2m_P5p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxYXYYXXXXXXXXXXY xxxxxxxxxxyXyyyyyXXXXXXXXXXy
+SEP k10_P-2m_P5p perm 8 0 1 0 4 6 3 2 7 5 1 3 0 7 4 2 5 6
+CASE k10_P-5p_P-8p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxyXYYYYYXXXXXXXXXXy xxxxxxxxxxyXYYYYYYYYXXXXXXXXXXy
+SEP k10_P-5p_P-8p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k10_P5m_P-8p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxYXyyyyyXXXXXXXXXXY xxxxxxxxxxyXYYYYYYYYXXXXXXXXXXy
+SEP k10_P5m_P-8p perm 8 0 1 0 4 6 3 2 7 5 1 3 0 7 4 2 5 6
+CASE k10_P-5p_P5p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxyXYYYYYXXXXXXXXXXy xxxxxxxxxxyXyyyyyXXXXXXXXXXy
+SEP k10_P-5p_P5p perm 8 0 1 0 4 6 3 2 7 5 1 3 0 7 4 2 5 6
+CASE k10_P5m_P5p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxYXyyyyyXXXXXXXXXXY xxxxxxxxxxyXyyyyyXXXXXXXXXXy
+SEP k10_P5m_P5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k10_Q_P-8p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxyXYXyyyxYXXXXXXXXXXY xxxxxxxxxxyXYYYYYYYYXXXXXXXXXXy
+SEP k10_Q_P-8p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k10_Qp_P-8p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxYXyXYYYxyXXXXXXXXXXy xxxxxxxxxxyXYYYYYYYYXXXXXXXXXXy
+SEP k10_Qp_P-8p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k10_Q_P5p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxyXYXyyyxYXXXXXXXXXXY xxxxxxxxxxyXyyyyyXXXXXXXXXXy
+SEP k10_Q_P5p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k10_Qp_P5p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxYXyXYYYxyXXXXXXXXXXy xxxxxxxxxxyXyyyyyXXXXXXXXXXy
+SEP k10_Qp_P5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k10_P8m_P-8p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxYXyyyyyyyyXXXXXXXXXXY xxxxxxxxxxyXYYYYYYYYXXXXXXXXXXy
+SEP k10_P8m_P-8p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k10_P-8p_P5p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxyXYYYYYYYYXXXXXXXXXXy xxxxxxxxxxyXyyyyyXXXXXXXXXXy
+SEP k10_P-8p_P5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k10_P-5m_P5p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxYXYYYYYXXXXXXXXXXY xxxxxxxxxxyXyyyyyXXXXXXXXXXy
+SEP k10_P-5m_P5p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k10_P-3p_P2p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxyXYYYXXXXXXXXXXy xxxxxxxxxxyXyyXXXXXXXXXXy
+SEP k10_P-3p_P2p perm 5 0 0 3 4 2 1 1 2 0 3 4
+CASE k10_P3m_P2p xxxxxxxxxxyXYYYxyXXXXXXXXXXyy xxxxxxxxxxYXyyyXXXXXXXXXXY xxxxxxxxxxyXyyXXXXXXXXXXy
+SEP k10_P3m_P2p perm 5 0 0 2 3 1 4 1 3 0 4 2
+CASE k11_Tm_Tp xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxxYXXXXXXXXXXXY xxxxxxxxxxxxyXXXXXXXXXXXy
+SEP k11_Tm_Tp perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k11_Tp_P2p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxxyXXXXXXXXXXXy xxxxxxxxxxxyXyyXXXXXXXXXXXy
+SEP k11_Tp_P2p perm 8 0 0 3 4 2 1 7 5 6 1 4 0 5 6 2 3 7
+CASE k11_Tm_P2p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxxYXXXXXXXXXXXY xxxxxxxxxxxyXyyXXXXXXXXXXXy
+SEP k11_Tm_P2p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k11_Tp_P-5p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxxyXXXXXXXXXXXy xxxxxxxxxxxyXYYYYYXXXXXXXXXXXy
+SEP k11_Tp_P-5p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k11_Tm_P-5p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxxYXXXXXXXXXXXY xxxxxxxxxxxyXYYYYYXXXXXXXXXXXy
+SEP k11_Tm_P-5p perm 8 0 0 3 4 2 1 7 5 6 1 5 0 2 6 4 3 7
+CASE k11_Tp_Q xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxxyXXXXXXXXXXXy xxxxxxxxxxxyXYXyyyxYXXXXXXXXXXXY
+SEP k11_Tp_Q perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k11_P-2m_P2p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxYXYYXXXXXXXXXXXY xxxxxxxxxxxyXyyXXXXXXXXXXXy
+SEP k11_P-2m_P2p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k11_P2p_P-5p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxyXyyXXXXXXXXXXXy xxxxxxxxxxxyXYYYYYXXXXXXXXXXXy
+SEP k11_P2p_P-5p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k11_P2p_Q xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxyXyyXXXXXXXXXXXy xxxxxxxxxxxyXYXyyyxYXXXXXXXXXXXY
+SEP k11_P2p_Q perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k11_P-2m_Q xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxYXYYXXXXXXXXXXXY xxxxxxxxxxxyXYXyyyxYXXXXXXXXXXXY
+SEP k11_P-2m_Q perm 8 0 0 3 4 2 1 7 5 6 1 5 0 2 6 4 3 7
+CASE k11_P5m_P-5p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxYXyyyyyXXXXXXXXXXXY xxxxxxxxxxxyXYYYYYXXXXXXXXXXXy
+SEP k11_P5m_P-5p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k11_P-5p_Q xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxyXYYYYYXXXXXXXXXXXy xxxxxxxxxxxyXYXyyyxYXXXXXXXXXXXY
+SEP k11_P-5p_Q perm 8 0 0 3 4 2 1 7 5 6 1 5 0 2 6 4 3 7
+CASE k11_P5m_Q xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxYXyyyyyXXXXXXXXXXXY xxxxxxxxxxxyXYXyyyxYXXXXXXXXXXXY
+SEP k11_P5m_Q perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k11_Qp_Q xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxYXyXYYYxyXXXXXXXXXXXy xxxxxxxxxxxyXYXyyyxYXXXXXXXXXXXY
+SEP k11_Qp_Q perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k11_Tp_P-8p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxxyXXXXXXXXXXXy xxxxxxxxxxxyXYYYYYYYYXXXXXXXXXXXy
+SEP k11_Tp_P-8p perm 8 0 0 3 4 2 1 7 5 6 1 4 0 5 6 2 3 7
+CASE k11_Tm_P-8p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxxYXXXXXXXXXXXY xxxxxxxxxxxyXYYYYYYYYXXXXXXXXXXXy
+SEP k11_Tm_P-8p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k11_Tp_P5p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxxyXXXXXXXXXXXy xxxxxxxxxxxyXyyyyyXXXXXXXXXXXy
+SEP k11_Tp_P5p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k11_Tm_P5p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxxYXXXXXXXXXXXY xxxxxxxxxxxyXyyyyyXXXXXXXXXXXy
+SEP k11_Tm_P5p perm 8 0 0 3 4 2 1 7 5 6 1 4 0 5 6 2 3 7
+CASE k11_P2p_P-8p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxyXyyXXXXXXXXXXXy xxxxxxxxxxxyXYYYYYYYYXXXXXXXXXXXy
+SEP k11_P2p_P-8p perm 8 0 0 3 4 2 1 7 5 6 1 4 0 5 6 2 3 7
+CASE k11_P-2m_P-8p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxYXYYXXXXXXXXXXXY xxxxxxxxxxxyXYYYYYYYYXXXXXXXXXXXy
+SEP k11_P-2m_P-8p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k11_P2p_P5p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxyXyyXXXXXXXXXXXy xxxxxxxxxxxyXyyyyyXXXXXXXXXXXy
+SEP k11_P2p_P5p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k11_P-2m_P5p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxYXYYXXXXXXXXXXXY xxxxxxxxxxxyXyyyyyXXXXXXXXXXXy
+SEP k11_P-2m_P5p perm 8 0 0 3 4 2 1 7 5 6 1 4 0 5 6 2 3 7
+CASE k11_P-5p_P-8p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxyXYYYYYXXXXXXXXXXXy xxxxxxxxxxxyXYYYYYYYYXXXXXXXXXXXy
+SEP k11_P-5p_P-8p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k11_P5m_P-8p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxYXyyyyyXXXXXXXXXXXY xxxxxxxxxxxyXYYYYYYYYXXXXXXXXXXXy
+SEP k11_P5m_P-8p perm 8 0 0 3 4 2 1 7 5 6 1 4 0 5 6 2 3 7
+CASE k11_P-5p_P5p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxyXYYYYYXXXXXXXXXXXy xxxxxxxxxxxyXyyyyyXXXXXXXXXXXy
+SEP k11_P-5p_P5p perm 8 0 0 3 4 2 1 7 5 6 1 4 0 5 6 2 3 7
+CASE k11_P5m_P5p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxYXyyyyyXXXXXXXXXXXY xxxxxxxxxxxyXyyyyyXXXXXXXXXXXy
+SEP k11_P5m_P5p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k11_Q_P-8p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxyXYXyyyxYXXXXXXXXXXXY xxxxxxxxxxxyXYYYYYYYYXXXXXXXXXXXy
+SEP k11_Q_P-8p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k11_Qp_P-8p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxYXyXYYYxyXXXXXXXXXXXy xxxxxxxxxxxyXYYYYYYYYXXXXXXXXXXXy
+SEP k11_Qp_P-8p perm 8 0 0 3 4 2 1 7 5 6 1 4 0 5 6 2 3 7
+CASE k11_Q_P5p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxyXYXyyyxYXXXXXXXXXXXY xxxxxxxxxxxyXyyyyyXXXXXXXXXXXy
+SEP k11_Q_P5p perm 8 0 0 3 4 2 1 7 5 6 1 4 0 5 6 2 3 7
+CASE k11_Qp_P5p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxYXyXYYYxyXXXXXXXXXXXy xxxxxxxxxxxyXyyyyyXXXXXXXXXXXy
+SEP k11_Qp_P5p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k11_P8m_P-8p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxYXyyyyyyyyXXXXXXXXXXXY xxxxxxxxxxxyXYYYYYYYYXXXXXXXXXXXy
+SEP k11_P8m_P-8p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k11_P-8p_P5p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxyXYYYYYYYYXXXXXXXXXXXy xxxxxxxxxxxyXyyyyyXXXXXXXXXXXy
+SEP k11_P-8p_P5p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k11_P-5m_P5p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxYXYYYYYXXXXXXXXXXXY xxxxxxxxxxxyXyyyyyXXXXXXXXXXXy
+SEP k11_P-5m_P5p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k11_P-3p_P2p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxyXYYYXXXXXXXXXXXy xxxxxxxxxxxyXyyXXXXXXXXXXXy
+SEP k11_P-3p_P2p perm 8 0 0 3 4 2 1 7 5 6 1 4 0 5 6 2 3 7
+CASE k11_P3m_P2p xxxxxxxxxxxyXYYYxyXXXXXXXXXXXyy xxxxxxxxxxxYXyyyXXXXXXXXXXXY xxxxxxxxxxxyXyyXXXXXXXXXXXy
+SEP k11_P3m_P2p perm 7 0 0 1 3 5 2 6 4 1 3 0 5 4 2 6
+CASE k12_Tm_Tp xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxxYXXXXXXXXXXXXY xxxxxxxxxxxxxyXXXXXXXXXXXXy
+SEP k12_Tm_Tp perm 9 0 0 3 5 2 1 7 6 8 4 1 3 0 7 5 4 2 6 8
+CASE k12_Tp_P2p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxxyXXXXXXXXXXXXy xxxxxxxxxxxxyXyyXXXXXXXXXXXXy
+SEP k12_Tp_P2p perm 8 0 1 3 0 5 2 7 4 6 0 2 3 1 5 6 4 7
+CASE k12_Tm_P2p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxxYXXXXXXXXXXXXY xxxxxxxxxxxxyXyyXXXXXXXXXXXXy
+SEP k12_Tm_P2p perm 8 0 1 3 0 5 2 7 4 6 0 2 3 1 5 6 4 7
+CASE k12_Tp_P-5p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxxyXXXXXXXXXXXXy xxxxxxxxxxxxyXYYYYYXXXXXXXXXXXXy
+SEP k12_Tp_P-5p perm 8 0 1 3 0 5 2 7 4 6 0 2 3 1 5 6 4 7
+CASE k12_Tm_P-5p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxxYXXXXXXXXXXXXY xxxxxxxxxxxxyXYYYYYXXXXXXXXXXXXy
+SEP k12_Tm_P-5p perm 8 0 1 3 0 5 2 7 4 6 0 2 3 1 5 6 4 7
+CASE k12_Tp_Q xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxxyXXXXXXXXXXXXy xxxxxxxxxxxxyXYXyyyxYXXXXXXXXXXXXY
+SEP k12_Tp_Q perm 9 0 0 3 5 2 1 7 6 8 4 1 3 0 7 5 4 2 6 8
+CASE k12_P-2m_P2p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxYXYYXXXXXXXXXXXXY xxxxxxxxxxxxyXyyXXXXXXXXXXXXy
+SEP k12_P-2m_P2p perm 9 0 0 3 4 7 1 5 2 8 6 1 5 0 8 6 2 7 4 3
+CASE k12_P2p_P-5p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxyXyyXXXXXXXXXXXXy xxxxxxxxxxxxyXYYYYYXXXXXXXXXXXXy
+SEP k12_P2p_P-5p perm 9 0 0 3 4 7 1 5 2 8 6 1 5 0 8 6 2 7 4 3
+CASE k12_P2p_Q xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxyXyyXXXXXXXXXXXXy xxxxxxxxxxxxyXYXyyyxYXXXXXXXXXXXXY
+SEP k12_P2p_Q perm 8 0 1 3 0 5 2 7 4 6 0 2 3 1 5 6 4 7
+CASE k12_P-2m_Q xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxYXYYXXXXXXXXXXXXY xxxxxxxxxxxxyXYXyyyxYXXXXXXXXXXXXY
+SEP k12_P-2m_Q perm 8 0 1 3 0 5 2 7 4 6 0 2 3 1 5 6 4 7
+CASE k12_P5m_P-5p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxYXyyyyyXXXXXXXXXXXXY xxxxxxxxxxxxyXYYYYYXXXXXXXXXXXXy
+SEP k12_P5m_P-5p perm 9 0 0 3 4 7 1 5 2 8 6 1 5 0 8 6 2 7 4 3
+CASE k12_P-5p_Q xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxyXYYYYYXXXXXXXXXXXXy xxxxxxxxxxxxyXYXyyyxYXXXXXXXXXXXXY
+SEP k12_P-5p_Q perm 8 0 1 3 0 5 2 7 4 6 0 2 3 1 5 6 4 7
+CASE k12_P5m_Q xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxYXyyyyyXXXXXXXXXXXXY xxxxxxxxxxxxyXYXyyyxYXXXXXXXXXXXXY
+SEP k12_P5m_Q perm 8 0 1 3 0 5 2 7 4 6 0 2 3 1 5 6 4 7
+CASE k12_Qp_Q xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxYXyXYYYxyXXXXXXXXXXXXy xxxxxxxxxxxxyXYXyyyxYXXXXXXXXXXXXY
+SEP k12_Qp_Q perm 9 0 0 3 5 2 1 7 6 8 4 1 3 0 7 5 4 2 6 8
+CASE k12_Tp_P-8p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxxyXXXXXXXXXXXXy xxxxxxxxxxxxyXYYYYYYYYXXXXXXXXXXXXy
+SEP k12_Tp_P-8p perm 8 0 1 3 0 5 2 7 4 6 0 2 3 1 5 6 4 7
+CASE k12_Tm_P-8p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxxYXXXXXXXXXXXXY xxxxxxxxxxxxyXYYYYYYYYXXXXXXXXXXXXy
+SEP k12_Tm_P-8p perm 8 0 1 3 0 5 2 7 4 6 0 2 3 1 5 6 4 7
+CASE k12_Tp_P5p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxxyXXXXXXXXXXXXy xxxxxxxxxxxxyXyyyyyXXXXXXXXXXXXy
+SEP k12_Tp_P5p perm 8 0 1 3 0 5 2 7 4 6 0 2 3 1 5 6 4 7
+CASE k12_Tm_P5p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxxYXXXXXXXXXXXXY xxxxxxxxxxxxyXyyyyyXXXXXXXXXXXXy
+SEP k12_Tm_P5p perm 8 0 1 3 0 5 2 7 4 6 0 2 3 1 5 6 4 7
+CASE k12_P2p_P-8p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxyXyyXXXXXXXXXXXXy xxxxxxxxxxxxyXYYYYYYYYXXXXXXXXXXXXy
+SEP k12_P2p_P-8p perm 9 0 0 1 3 6 2 7 8 5 4 1 3 0 7 8 2 6 5 4
+CASE k12_P-2m_P-8p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxYXYYXXXXXXXXXXXXY xxxxxxxxxxxxyXYYYYYYYYXXXXXXXXXXXXy
+SEP k12_P-2m_P-8p perm 9 0 0 1 3 6 2 7 8 5 4 1 3 0 7 8 2 6 5 4
+CASE k12_P2p_P5p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxyXyyXXXXXXXXXXXXy xxxxxxxxxxxxyXyyyyyXXXXXXXXXXXXy
+SEP k12_P2p_P5p perm 9 0 0 1 3 6 2 7 8 5 4 1 3 0 7 8 2 6 5 4
+CASE k12_P-2m_P5p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxYXYYXXXXXXXXXXXXY xxxxxxxxxxxxyXyyyyyXXXXXXXXXXXXy
+SEP k12_P-2m_P5p perm 9 0 0 1 3 6 2 7 8 5 4 1 3 0 7 8 2 6 5 4
+CASE k12_P-5p_P-8p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxyXYYYYYXXXXXXXXXXXXy xxxxxxxxxxxxyXYYYYYYYYXXXXXXXXXXXXy
+SEP k12_P-5p_P-8p perm 9 0 0 1 3 6 2 7 8 5 4 1 3 0 7 8 2 6 5 4
+CASE k12_P5m_P-8p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxYXyyyyyXXXXXXXXXXXXY xxxxxxxxxxxxyXYYYYYYYYXXXXXXXXXXXXy
+SEP k12_P5m_P-8p perm 9 0 0 1 3 6 2 7 8 5 4 1 3 0 7 8 2 6 5 4
+CASE k12_P-5p_P5p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxyXYYYYYXXXXXXXXXXXXy xxxxxxxxxxxxyXyyyyyXXXXXXXXXXXXy
+SEP k12_P-5p_P5p perm 9 0 0 1 3 6 2 7 8 5 4 1 3 0 7 8 2 6 5 4
+CASE k12_P5m_P5p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxYXyyyyyXXXXXXXXXXXXY xxxxxxxxxxxxyXyyyyyXXXXXXXXXXXXy
+SEP k12_P5m_P5p perm 9 0 0 1 3 6 2 7 8 5 4 1 3 0 7 8 2 6 5 4
+CASE k12_Q_P-8p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxyXYXyyyxYXXXXXXXXXXXXY xxxxxxxxxxxxyXYYYYYYYYXXXXXXXXXXXXy
+SEP k12_Q_P-8p perm 8 0 1 3 0 5 2 7 4 6 0 2 3 1 5 6 4 7
+CASE k12_Qp_P-8p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxYXyXYYYxyXXXXXXXXXXXXy xxxxxxxxxxxxyXYYYYYYYYXXXXXXXXXXXXy
+SEP k12_Qp_P-8p perm 8 0 1 3 0 5 2 7 4 6 0 2 3 1 5 6 4 7
+CASE k12_Q_P5p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxyXYXyyyxYXXXXXXXXXXXXY xxxxxxxxxxxxyXyyyyyXXXXXXXXXXXXy
+SEP k12_Q_P5p perm 8 0 1 3 0 5 2 7 4 6 0 2 3 1 5 6 4 7
+CASE k12_Qp_P5p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxYXyXYYYxyXXXXXXXXXXXXy xxxxxxxxxxxxyXyyyyyXXXXXXXXXXXXy
+SEP k12_Qp_P5p perm 8 0 1 3 0 5 2 7 4 6 0 2 3 1 5 6 4 7
+CASE k12_P8m_P-8p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxYXyyyyyyyyXXXXXXXXXXXXY xxxxxxxxxxxxyXYYYYYYYYXXXXXXXXXXXXy
+SEP k12_P8m_P-8p perm 9 0 0 1 3 6 2 7 8 5 4 1 3 0 7 8 2 6 5 4
+CASE k12_P-8p_P5p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxyXYYYYYYYYXXXXXXXXXXXXy xxxxxxxxxxxxyXyyyyyXXXXXXXXXXXXy
+SEP k12_P-8p_P5p perm 9 0 0 1 3 6 2 7 8 5 4 1 3 0 7 8 2 6 5 4
+CASE k12_P-5m_P5p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxYXYYYYYXXXXXXXXXXXXY xxxxxxxxxxxxyXyyyyyXXXXXXXXXXXXy
+SEP k12_P-5m_P5p perm 9 0 0 1 3 6 2 7 8 5 4 1 3 0 7 8 2 6 5 4
+CASE k12_P-3p_P2p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxyXYYYXXXXXXXXXXXXy xxxxxxxxxxxxyXyyXXXXXXXXXXXXy
+SEP k12_P-3p_P2p perm 8 0 1 3 0 5 2 7 4 6 0 2 3 1 5 6 4 7
+CASE k12_P3m_P2p xxxxxxxxxxxxyXYYYxyXXXXXXXXXXXXyy xxxxxxxxxxxxYXyyyXXXXXXXXXXXXY xxxxxxxxxxxxyXyyXXXXXXXXXXXXy
+SEP k12_P3m_P2p perm 8 0 1 3 0 5 2 7 4 6 0 2 3 1 5 6 4 7

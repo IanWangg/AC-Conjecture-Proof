@@ -1,0 +1,379 @@
+# Round 36, track fthree: separation certificates for the 185 NEW cross-family (FAMOPEN) cases of F3 met by the
+# larger run f3_b20 (run Z with --bwl 20, i.e. frozen-family word cap 20 instead of 18; 261 FAMOPEN lines, 261 distinct
+# cases, 76 of them equal to the 76 cases of run Z (certificates in round36_fthree_f3_famsep.txt), 185 new).
+# Question: is u = tau(s1) conjugate to v^{+-1} (v = s2) in G_W = <x,y | W>?  Every case is answered NO below.
+# CASE name W u v
+# SEP name kind n ell img(x)_0..img(x)_{n-1} img(y)_0..img(y)_{n-1}   (0-based, i -> i^g, letters left to right)
+#   kind perm : cycle types of u, v differ in S_n;  kind cover: the H^ab/ell cycle invariant (H = Stab(0)) differs
+# producer: experiments/round36_fthree_coversep.py; checkers: experiments/round36_fthree_covercheck.g (all lines),
+#   experiments/round31_bridge2_check.py sep (perm lines, file round36_fthree_f3b20_permsep.txt)
+CASE f3b20_0 xxxyXyyXYYXyyxYY xxxxyXy xxyyyyyxYYxyyyyyxYY
+SEP f3b20_0 perm 6 0 0 3 5 4 1 2 1 4 0 3 2 5
+CASE f3b20_1 xxxyXyyXYYXyyxYY xyyxYYxyyXY xxyyyyyxYYxyyyyyxYY
+SEP f3b20_1 perm 6 0 0 3 5 4 1 2 1 4 0 3 2 5
+CASE f3b20_2 xxxxyXXXYXyyXXXY xxxxxxYXY xxxxxYxxxxYxxxYxxxYXyXXXXyxxxYY
+SEP f3b20_2 perm 5 0 1 0 4 2 3 1 3 0 2 4
+CASE f3b20_3 xxxxyXXXYXyyXXXY xxxxxxYYxxxxYxxxY xxxxxYxxxxYxxxYXyXXXXXyXXXXyxxxYY
+SEP f3b20_3 perm 5 0 1 0 4 2 3 1 3 0 2 4
+CASE f3b20_4 xxxxyXXXYXyyXXXY xxxxxxYYxxxxYxxxY xxxxxyXXXYXyXXXXXyXYxxxYxxxxY
+SEP f3b20_4 perm 5 0 1 0 4 2 3 1 3 0 2 4
+CASE f3b20_5 xxxxyXXXYXyyXXXY xxxxxYxyXXXyXXXXyXXXXyxxxYY xxxxxYxxxxYxxxYxxxYXyXXXXyxxxYY
+SEP f3b20_5 perm 5 0 1 0 4 2 3 1 3 0 2 4
+CASE f3b20_6 xxxxyXXXYXyyXXXY xxxxxYxxxxYxxxYxxxYXyXXXXyxxxYY xxxxxYxxxxYxxxYXyXXXXXyXXXXyxxxYY
+SEP f3b20_6 perm 5 0 1 0 4 2 3 1 3 0 2 4
+CASE f3b20_7 xxxxyXXXYXyyXXXY xxxxxYxxxxYxxxYxxxYXyXXXXyxxxYY xxxxxyXXXYXyXXXXXyXYxxxYxxxxY
+SEP f3b20_7 perm 5 0 1 0 4 2 3 1 3 0 2 4
+CASE f3b20_8 xxxxyXXXYXyyXXXY xxxxxyXXXYXyXYxxxYxxxYxxxxY xxxxxYxxxxYxxxYXyXXXXXyXXXXyxxxYY
+SEP f3b20_8 perm 5 0 1 0 4 2 3 1 3 0 2 4
+CASE f3b20_9 xxxxyXXXYXyyXXXY xxxxxyXXXYXyXYxxxYxxxYxxxxY xxxxxyXXXYXyXXXXXyXYxxxYxxxxY
+SEP f3b20_9 perm 5 0 1 0 4 2 3 1 3 0 2 4
+CASE f3b20_10 xxxxyxyXXXXyXYY xxxxyXXXYYYY xxxxyXXXXyXYxyXXXXyXYYxxxxY
+SEP f3b20_10 perm 8 0 0 3 6 5 1 4 7 2 1 5 0 2 3 7 6 4
+CASE f3b20_11 xxxxyXXXYxxxxyXXXYY xxxxyXXYxxYxY xxxxyXXXXyXXyXXyXY
+SEP f3b20_11 perm 7 0 1 3 0 5 2 6 4 0 1 3 4 6 2 5
+CASE f3b20_12 xxxxyxyXXYxYXyXyXYYY xxxxyXXYxYY xxxxyXXYxYYYY
+SEP f3b20_12 perm 4 0 0 1 3 2 1 3 0 2
+CASE f3b20_13 xxxxyxYYXXYXXXYXyyy xxyyXYYYYxy xxyyyxYYYxy
+SEP f3b20_13 perm 4 0 0 3 1 2 1 3 0 2
+CASE f3b20_14 xxxxxyyXXyXYXXyXYYY xxYYXyyyyxY xxYYYxyyyxY
+SEP f3b20_14 perm 4 0 0 2 3 1 1 3 0 2
+CASE f3b20_15 xxxxxyyXXyXYXXyXYYY xxYYXyyyyxY xxxxxyyyxYxxYYXy
+SEP f3b20_15 cover 7 2 0 1 4 6 3 2 5 1 3 0 2 6 5 4
+CASE f3b20_16 xxxxxyyXXyXYXXyXYYY xxYYYxyyyxY xxxxxyyyxYxxYYXy
+SEP f3b20_16 perm 4 0 0 2 3 1 1 3 0 2
+CASE f3b20_17 xxxxyxyXXYxYYYXyXyXY xxxxyXXYxYY xxxxyXXYxYYYY
+SEP f3b20_17 perm 4 0 0 1 3 2 1 3 0 2
+CASE f3b20_18 xxxxxyXXXXYYxyxYxyy xxxxxyXXXXYxxyxxxxy xxxxxyxxyxYxyxYxyy
+SEP f3b20_18 perm 5 0 0 3 1 4 2 1 3 0 4 2
+CASE f3b20_19 xxxyxyXXYxyXyXYYYXy xxxyXXYxyXy xxxyXXYxyXyXyXy
+SEP f3b20_19 perm 5 0 0 2 4 1 3 1 0 3 2 4
+CASE f3b20_20 xxxyXXXyxYYXXXyxyXY xxxYXYxxyXY xxxyXXXyxYYxxY
+SEP f3b20_20 perm 5 0 1 3 0 4 2 0 1 4 2 3
+CASE f3b20_21 xxxxyXXYYXyXXXYYXy xxxxyyxxYXy xxxxxxxyxxxxyxxxyxxxyXYXXXXYxyy
+SEP f3b20_21 cover 8 2 0 3 4 1 7 2 5 6 1 3 0 7 4 5 2 6
+CASE f3b20_22 xxxxyXXYYXyXXXYYXy xxxxyyxxYXy xxxxxyXXYYXyXYXyxxxyxxxyxxxxy
+SEP f3b20_22 cover 8 2 0 3 4 1 7 2 5 6 1 3 0 7 4 5 2 6
+CASE f3b20_23 xxxxyXXYYXyXXXYYXy xxxxxxyxxxyxxxxyy xxxxxxxyxxxxyxxxyXYXXXXXYXXXXYxyy
+SEP f3b20_23 cover 8 2 0 3 4 1 7 2 5 6 1 3 0 7 4 5 2 6
+CASE f3b20_24 xxxxyXXYYXyXXXYYXy xxxxxxxyxYXXXYXXXXYXXXXYxyy xxxxxxxyxxxxyxxxyxxxyXYXXXXYxyy
+SEP f3b20_24 cover 8 2 0 3 4 1 7 2 5 6 1 3 0 7 4 5 2 6
+CASE f3b20_25 xxxxyXXYYXyXXXYYXy xxxxxxxyxYXXXYXXXXYXXXXYxyy xxxxxyXXYYXyXYXyxxxyxxxyxxxxy
+SEP f3b20_25 cover 8 2 0 3 4 1 7 2 5 6 1 3 0 7 4 5 2 6
+CASE f3b20_26 xxxxyXXYYXyXXXYYXy xxxxxxxyxxxxyxxxyxxxyXYXXXXYxyy xxxxxxxyxxxxyxxxyXYXXXXXYXXXXYxyy
+SEP f3b20_26 cover 8 2 0 3 4 1 7 2 5 6 1 3 0 7 4 5 2 6
+CASE f3b20_27 xxxxyXXYYXyXXXYYXy xxxxxyXXYYXyXYXyxxxyxxxyxxxxy xxxxxxxyxxxxyxxxyXYXXXXXYXXXXYxyy
+SEP f3b20_27 cover 8 2 0 3 4 1 7 2 5 6 1 3 0 7 4 5 2 6
+CASE f3b20_28 xxyXyxYxyXyxYXXYYXy xxxyXyxYXXy xxyXyxYXXyyXy
+SEP f3b20_28 perm 4 0 1 3 0 2 0 2 3 1
+CASE f3b20_29 xxxyXYYXXYxyXYxxyyy xxxyXYxxyXy xxxyxxyyxYXXXY
+SEP f3b20_29 cover 8 2 0 3 6 2 1 7 5 4 1 5 0 2 7 4 6 3
+CASE f3b20_30 xxxyxYxyXXXYYXyXYYXy xxxxyXXYxyy xxxyxyxyxyXXXYYXy
+SEP f3b20_30 perm 8 0 1 3 0 4 7 2 5 6 1 4 0 6 5 7 2 3
+CASE f3b20_31 xxxyxYxYXXXyyXYXyyXY xxxxYXXyxYY xxxyXyXyXyXXXyxYY
+SEP f3b20_31 perm 8 0 0 3 5 4 1 6 2 7 1 2 0 3 7 4 6 5
+CASE f3b20_32 xxyXYxyXXyxYYxxyXYY xxxYXYxxyXY xxxYxxYxxxYYxxyXY
+SEP f3b20_32 perm 4 0 0 1 3 2 1 2 0 3
+CASE f3b20_33 xxyXYxyXXyxYYxxyXYY xxxYXYxxyXY xxxYxyXXyxYYxxyXXYxxYxxYxxY
+SEP f3b20_33 perm 4 0 0 1 3 2 1 2 0 3
+CASE f3b20_34 xxyXYxyXXyxYYxxyXYY xxxYXYxxyXY xxxYxxYxxYxxYXYxxyXYxyXXyxY
+SEP f3b20_34 perm 4 0 0 1 3 2 1 2 0 3
+CASE f3b20_35 xxxyxyXXYxYYYXyXyXy xxxyXXYxyXy xxxyXXYxyXyXyXy
+SEP f3b20_35 perm 4 0 0 1 3 2 1 2 0 3
+CASE f3b20_36 xxxyxYYYXyXXXyxyyXY xxxYXXyxYXY xxxyxyyXXXyxyXY
+SEP f3b20_36 perm 8 0 1 0 3 5 2 6 7 4 0 2 5 1 7 4 3 6
+CASE f3b20_37 xxxyxYYYXyXXXyxyyXY xxxYXXyxYXY xxxyyyyyXyXXXyxyXY
+SEP f3b20_37 perm 8 0 1 0 3 5 2 4 7 6 0 2 1 4 6 7 3 5
+CASE f3b20_38 xxxyxYYYXyXXXyxyyXY xxxyxyyXXXyxyXY xxxyyyyyXyXXXyxyXY
+SEP f3b20_38 perm 8 0 1 0 3 5 2 4 7 6 0 2 1 4 6 7 3 5
+CASE f3b20_39 xxxxyXXYXyyxYXXyXYY xyXYYxyyyxY xxxxxYXyyxYXyXYY
+SEP f3b20_39 cover 8 2 0 3 5 6 1 7 2 4 1 2 0 3 5 7 6 4
+CASE f3b20_40 xxxxyXXYXyyxYXXyXYY xyXYYxyyyxY xxxxxyyxYxyXYYxy
+SEP f3b20_40 perm 7 0 1 3 0 5 2 6 4 0 3 1 4 2 6 5
+CASE f3b20_41 xxxxyXXYXyyxYXXyXYY xxxxxYXyyxYXyXYY xxxxxyyxYxyXYYxy
+SEP f3b20_41 perm 7 0 1 3 0 5 2 6 4 0 3 1 4 2 6 5
+CASE f3b20_42 xxxxxyyXYXyXXYXyXYY XyXYYxyyyXY xyxYYXyyyxY
+SEP f3b20_42 perm 5 0 1 3 0 4 2 0 2 3 1 4
+CASE f3b20_43 xxxxxyyXYXyXXYXyXYY xyxYYXyyyxY xyxYYxyyyxY
+SEP f3b20_43 perm 5 0 1 3 0 4 2 0 2 3 1 4
+CASE f3b20_44 xxxxxyyXYXyXXYXyXYY XyXYYxyyyXY xyxYYxyyyxY
+SEP f3b20_44 perm 8 0 1 2 0 5 7 4 3 6 0 3 5 6 1 4 2 7
+CASE f3b20_45 xxxxxyyXYXyXXYXyXYY xyxYYXyyyxY xxxxyyXYXyXYYY
+SEP f3b20_45 perm 5 0 1 3 0 4 2 0 2 3 1 4
+CASE f3b20_46 xxxxxyyXYXyXXYXyXYY xyxYYXyyyxY xxxxxxyyXYXyXYYY
+SEP f3b20_46 perm 8 0 1 2 0 5 7 4 3 6 0 3 5 6 1 4 2 7
+CASE f3b20_47 xxxxxyyXYXyXXYXyXYY XyXYYxyyyXY xxxxxxyyXYXyXYYY
+SEP f3b20_47 perm 5 0 1 3 0 4 2 0 2 3 1 4
+CASE f3b20_48 xxxxxyyXYXyXXYXyXYY xyxYYXyyyxY xxxxxyyxYxyxYYXy
+SEP f3b20_48 perm 8 0 1 2 0 5 7 4 3 6 0 3 5 6 1 4 2 7
+CASE f3b20_49 xxxxxyyXYXyXXYXyXYY XyXYYxyyyXY xxxxxyyxYxyxYYXy
+SEP f3b20_49 perm 5 0 1 3 0 4 2 0 2 3 1 4
+CASE f3b20_50 xxxxxyyXYXyXXYXyXYY xyxYYXyyyxY xxxxxyyxYxyxYYxy
+SEP f3b20_50 perm 5 0 1 3 0 4 2 0 2 3 1 4
+CASE f3b20_51 xxxxxyyXYXyXXYXyXYY XyXYYxyyyXY xxxxxyyxYxyxYYxy
+SEP f3b20_51 perm 8 0 1 2 0 5 7 4 3 6 0 3 5 6 1 4 2 7
+CASE f3b20_52 xxxxxyyXYXyXXYXyXYY XyXYYXyyyXY xyxYYxyyyxY
+SEP f3b20_52 perm 5 0 1 3 0 4 2 0 2 3 1 4
+CASE f3b20_53 xxxxxyyXYXyXXYXyXYY xyxYYxyyyxY xxxxyyXYXyXYYY
+SEP f3b20_53 perm 8 0 1 2 0 5 7 4 3 6 0 3 5 6 1 4 2 7
+CASE f3b20_54 xxxxxyyXYXyXXYXyXYY XyXYYXyyyXY xxxxyyXYXyXYYY
+SEP f3b20_54 perm 5 0 1 3 0 4 2 0 2 3 1 4
+CASE f3b20_55 xxxxxyyXYXyXXYXyXYY xyxYYxyyyxY xxxxxxyyXYXyXYYY
+SEP f3b20_55 perm 5 0 1 3 0 4 2 0 2 3 1 4
+CASE f3b20_56 xxxxxyyXYXyXXYXyXYY xyxYYxyyyxY xxxxxyyxYxyxYYXy
+SEP f3b20_56 perm 5 0 1 3 0 4 2 0 2 3 1 4
+CASE f3b20_57 xxxxxyyXYXyXXYXyXYY XyXYYXyyyXY xxxxxyyxYxyxYYXy
+SEP f3b20_57 perm 8 0 1 3 0 4 2 6 7 5 0 3 4 1 6 2 7 5
+CASE f3b20_58 xxxxxyyXYXyXXYXyXYY xyxYYxyyyxY xxxxxyyxYxyxYYxy
+SEP f3b20_58 perm 8 0 1 3 0 4 2 6 7 5 0 3 4 1 6 2 7 5
+CASE f3b20_59 xxxxxyyXYXyXXYXyXYY XyXYYXyyyXY xxxxxyyxYxyxYYxy
+SEP f3b20_59 perm 5 0 1 3 0 4 2 0 2 3 1 4
+CASE f3b20_60 xxxxxyyXYXyXXYXyXYY XXXXyyxYxyxYYY xxxxyyXYXyXYYY
+SEP f3b20_60 perm 5 0 1 3 0 4 2 0 2 3 1 4
+CASE f3b20_61 xxxxxyyXYXyXXYXyXYY xxxxyyXYXyXYYY xxxxxxyyXYXyXYYY
+SEP f3b20_61 perm 5 0 1 3 0 4 2 0 2 3 1 4
+CASE f3b20_62 xxxxxyyXYXyXXYXyXYY XXXXyyxYxyxYYY xxxxxxyyXYXyXYYY
+SEP f3b20_62 perm 8 0 1 2 0 5 7 4 3 6 0 3 5 6 1 4 2 7
+CASE f3b20_63 xxxxxyyXYXyXXYXyXYY xxxxyyXYXyXYYY xxxxxyyxYxyxYYXy
+SEP f3b20_63 perm 5 0 1 3 0 4 2 0 2 3 1 4
+CASE f3b20_64 xxxxxyyXYXyXXYXyXYY XXXXyyxYxyxYYY xxxxxyyxYxyxYYXy
+SEP f3b20_64 perm 8 0 1 2 0 5 7 4 3 6 0 3 5 6 1 4 2 7
+CASE f3b20_65 xxxxxyyXYXyXXYXyXYY xxxxyyXYXyXYYY xxxxxyyxYxyxYYxy
+SEP f3b20_65 perm 8 0 1 2 0 5 7 4 3 6 0 3 5 6 1 4 2 7
+CASE f3b20_66 xxxxxyyXYXyXXYXyXYY XXXXyyxYxyxYYY xxxxxyyxYxyxYYxy
+SEP f3b20_66 perm 5 0 1 3 0 4 2 0 2 3 1 4
+CASE f3b20_67 xxxxxyyXYXyXXYXyXYY XXXXXXyyxYxyxYYY xxxxxxyyXYXyXYYY
+SEP f3b20_67 perm 5 0 1 3 0 4 2 0 2 3 1 4
+CASE f3b20_68 xxxxxyyXYXyXXYXyXYY xxxxxxyyXYXyXYYY xxxxxyyxYxyxYYXy
+SEP f3b20_68 perm 8 0 1 3 0 4 2 6 7 5 0 3 4 1 6 2 7 5
+CASE f3b20_69 xxxxxyyXYXyXXYXyXYY XXXXXXyyxYxyxYYY xxxxxyyxYxyxYYXy
+SEP f3b20_69 perm 5 0 1 3 0 4 2 0 2 3 1 4
+CASE f3b20_70 xxxxxyyXYXyXXYXyXYY xxxxxxyyXYXyXYYY xxxxxyyxYxyxYYxy
+SEP f3b20_70 perm 5 0 1 3 0 4 2 0 2 3 1 4
+CASE f3b20_71 xxxxxyyXYXyXXYXyXYY XXXXXXyyxYxyxYYY xxxxxyyxYxyxYYxy
+SEP f3b20_71 perm 8 0 1 3 0 4 2 6 7 5 0 3 4 1 6 2 7 5
+CASE f3b20_72 xxxxxyyXYXyXXYXyXYY XXXXXyyXYXyXYYxy xxxxxyyxYxyxYYXy
+SEP f3b20_72 perm 5 0 1 3 0 4 2 0 2 3 1 4
+CASE f3b20_73 xxxxxyyXYXyXXYXyXYY xxxxxyyxYxyxYYXy xxxxxyyxYxyxYYxy
+SEP f3b20_73 perm 5 0 1 3 0 4 2 0 2 3 1 4
+CASE f3b20_74 xxxxxyyXYXyXXYXyXYY XXXXXyyXYXyXYYxy xxxxxyyxYxyxYYxy
+SEP f3b20_74 cover 7 2 0 1 3 5 2 6 4 1 2 0 4 3 5 6
+CASE f3b20_75 xxxxxyyXYXyXXYXyXYY XXXXXyyXYXyXYYXy xxxxxyyxYxyxYYxy
+SEP f3b20_75 perm 5 0 1 3 0 4 2 0 2 3 1 4
+CASE f3b20_76 xxyXXYxyXyxYYxxyXXYY xxxYXXyyXXy xxyXXYxxYxYxxYY
+SEP f3b20_76 perm 4 0 0 1 3 2 1 3 0 2
+CASE f3b20_77 xxxyXyXYYXyXYXYYxyy xyyxYYXyyxY xyyxYxYxYYXyyxY
+SEP f3b20_77 perm 7 0 0 3 4 1 6 2 5 1 2 0 5 4 3 6
+CASE f3b20_78 xxxyyxYYXyXYXyxYYXyy xyyxYYXyyxY xxyxyxyxyxxyyxYYXyy
+SEP f3b20_78 perm 4 0 1 3 0 2 0 1 3 2
+CASE f3b20_79 xxxyXyyxYYXXyyXYYXY xyxYYxyyXYY xxyxyyxYYxyyXYY
+SEP f3b20_79 perm 7 0 1 3 0 4 6 2 5 0 4 1 5 6 2 3
+CASE f3b20_80 xxxyXyyxYYXXyyXYYXY xyxYYxyyXYY xxxxxyyxYYxyyXYYxY
+SEP f3b20_80 perm 7 0 1 3 0 5 2 6 4 0 2 4 1 3 6 5
+CASE f3b20_81 xxxyXyyxYYXXyyXYYXY xxyxyyxYYxyyXYY xxxxxyyxYYxyyXYYxY
+SEP f3b20_81 perm 7 0 1 3 0 5 2 6 4 0 2 4 1 3 6 5
+CASE f3b20_82 xxxyXyXyyxYYXYXyXYY xyyxYxyyXYY xyyxYxyyXYYxYxY
+SEP f3b20_82 perm 4 0 0 2 3 1 1 0 2 3
+CASE f3b20_83 xxxxyxYYXXyyXYXyXXY xyxYYxyyXYY xxxxxyxYYXyyXYXy
+SEP f3b20_83 perm 7 0 0 3 6 4 1 2 5 1 5 0 4 3 2 6
+CASE f3b20_84 xxxxyxYYXXyyXYXyXXY xyxYYxyyXYY xxxxxYxyxYYxyyXY
+SEP f3b20_84 perm 8 0 0 3 4 1 5 2 7 6 1 3 0 2 6 7 4 5
+CASE f3b20_85 xxxxyxYYXXyyXYXyXXY xxxxxyxYYXyyXYXy xxxxxYxyxYYxyyXY
+SEP f3b20_85 perm 7 0 0 3 6 4 1 2 5 1 5 0 4 3 2 6
+CASE f3b20_86 xxxxyXXXyyxYYXYXyXY xyyxYxyyXYY xxxxyxxxyyxYYXyXY
+SEP f3b20_86 perm 5 0 0 1 3 4 2 1 2 0 3 4
+CASE f3b20_87 xxxxyXXyxYXYYxyXYXy xyxYXyxyXYXyXY xxYxxYxyxYXyxyXY
+SEP f3b20_87 perm 7 0 0 3 5 1 6 4 2 1 4 0 3 6 2 5
+CASE f3b20_88 xxxyxYxyXXYXyXYYXXy xyxYXyXYxyyxY xxxxyxxxyxYxyXYXyXY
+SEP f3b20_88 perm 8 0 0 2 1 4 5 3 7 6 1 0 3 2 6 7 5 4
+CASE f3b20_89 xxxyxYxyXXYXyXYYXXy xyxYXyXYxyyxY xxxxyxYxyXYXyXYY
+SEP f3b20_89 perm 7 0 0 3 5 4 1 6 2 1 5 0 4 3 2 6
+CASE f3b20_90 xxxyxYxyXXYXyXYYXXy xxxxyxxxyxYxyXYXyXY xxxxyxYxyXYXyXYY
+SEP f3b20_90 perm 7 0 0 3 5 4 1 6 2 1 5 0 4 3 2 6
+CASE f3b20_91 xxyxyXYxYXXyXYYxyXy xxyXYxYXyxyXy xxyXYxYXYYYYxyXy
+SEP f3b20_91 perm 8 0 0 3 1 2 4 7 5 6 1 4 0 3 6 2 7 5
+CASE f3b20_92 xxxyXXyxYxyXXYXyXYY xyxYXyXYxyyxY xxYxyxYxyxYXyXY
+SEP f3b20_92 perm 7 0 0 2 3 1 5 6 4 1 0 4 2 3 5 6
+CASE f3b20_93 xxxyXXyxYxyXXYXyXYY xyxYXyXYxyyxY xxxxxxyyxYxyxYXyXY
+SEP f3b20_93 perm 7 0 0 2 3 1 5 6 4 1 0 4 2 3 5 6
+CASE f3b20_94 xxxyXXyxYxyXXYXyXYY xyxYXyXYxyyxY xxxxxxyxYxyxYXyXYxxY
+SEP f3b20_94 perm 7 0 0 2 3 1 5 6 4 1 0 4 2 3 5 6
+CASE f3b20_95 xxxyXXyxYxyXXYXyXYY xxYxyxYxyxYXyXY xxxxxxyyxYxyxYXyXY
+SEP f3b20_95 perm 7 0 0 2 3 1 5 6 4 1 0 4 2 3 5 6
+CASE f3b20_96 xxxyXXyxYxyXXYXyXYY xxYxyxYxyxYXyXY xxxxxxyxYxyxYXyXYxxY
+SEP f3b20_96 perm 7 0 0 2 3 1 5 6 4 1 0 4 2 3 5 6
+CASE f3b20_97 xxxyXXyxYxyXXYXyXYY xxxxxxyyxYxyxYXyXY xxxxxxyxYxyxYXyXYxxY
+SEP f3b20_97 perm 8 0 0 3 6 5 1 2 7 4 1 5 0 4 2 6 3 7
+CASE f3b20_98 xxyxyXYxYXXYxYXyXyy xxyXyxxyXYYXy xxyXyxYXXYYxYXXy
+SEP f3b20_98 perm 7 0 1 0 3 2 5 6 4 0 2 1 4 6 3 5
+CASE f3b20_99 xxxxyXXYXyxYYXXyyXY xxyxYYxyyXYxy xxxYXyxYYXyyXY
+SEP f3b20_99 perm 8 0 0 3 5 1 7 2 4 6 1 4 0 6 2 7 3 5
+CASE f3b20_100 xxxxyXXYXyxYYXXyyXY xxyxYYxyyXYxy xxxxxxxxYXyxYYXyyXY
+SEP f3b20_100 perm 7 0 0 3 5 4 1 6 2 1 5 0 3 4 6 2
+CASE f3b20_101 xxxxyXXYXyxYYXXyyXY xxxYXyxYYXyyXY xxxxxxxxYXyxYYXyyXY
+SEP f3b20_101 perm 7 0 0 3 5 4 1 6 2 1 5 0 3 4 6 2
+CASE f3b20_102 xxxxxyXXYXXYYYXXyyy xxyxYYYxyyy xxxxYXXYYYXyyy
+SEP f3b20_102 perm 7 0 1 3 0 5 2 6 4 0 1 3 2 5 4 6
+CASE f3b20_103 xxxyXXXyyxxxyXXXYYY xxxYXXXYxYY xxxyXXXyxyy
+SEP f3b20_103 perm 5 0 1 3 0 4 2 1 4 0 2 3
+CASE f3b20_104 xxxyXXXyyxxxyXXXYYY xxxyXXXyxyy xxxyXXXyxYYY
+SEP f3b20_104 perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE f3b20_105 xxxyXXXyyxxxyXXXYYY xxxYXXXYxYY xxxyXXXyxYYY
+SEP f3b20_105 perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE f3b20_106 xxxyXXXyyxxxyXXXYYY xxxyXXXyxyy xxxyXXXyyXYYYY
+SEP f3b20_106 perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE f3b20_107 xxxyXXXyyxxxyXXXYYY xxxYXXXYxYY xxxyXXXyyXYYYY
+SEP f3b20_107 perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE f3b20_108 xxxyXXXyyxxxyXXXYYY xxxyXXXyxyy xxxxyXXXYYYY
+SEP f3b20_108 perm 5 0 1 3 0 4 2 1 4 0 2 3
+CASE f3b20_109 xxxyXXXyyxxxyXXXYYY xxxYXXXYxyyy xxxyXXXyxYYY
+SEP f3b20_109 perm 5 0 1 3 0 4 2 1 4 0 2 3
+CASE f3b20_110 xxxyXXXyyxxxyXXXYYY xxxyXXXyxYYY xxxyXXXyyXYYYY
+SEP f3b20_110 perm 5 0 1 3 0 4 2 1 4 0 2 3
+CASE f3b20_111 xxxyXXXyyxxxyXXXYYY xxxyXXXyxYYY xxxxyXXXYYYY
+SEP f3b20_111 perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE f3b20_112 xxxyXXXyyxxxyXXXYYY xxxYXXXYxyyy xxxxyXXXYYYY
+SEP f3b20_112 perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE f3b20_113 xxxyXXXyyxxxyXXXYYY xxxYXXXYYXyyyy xxxyXXXyyXYYYY
+SEP f3b20_113 perm 5 0 1 3 0 4 2 1 4 0 2 3
+CASE f3b20_114 xxxyXXXyyxxxyXXXYYY xxxyXXXyyXYYYY xxxxyXXXYYYY
+SEP f3b20_114 perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE f3b20_115 xxxyXXXyyxxxyXXXYYY xxxYXXXYYXyyyy xxxxyXXXYYYY
+SEP f3b20_115 perm 5 0 1 0 3 4 2 1 2 0 3 4
+CASE f3b20_116 xxxyXXXyyxxxyXXXYYY xxxxYXXXyyyy xxxxyXXXYYYY
+SEP f3b20_116 perm 5 0 1 3 0 4 2 1 4 0 2 3
+CASE f3b20_117 xxxxyXXXXyxxxyXXXYY xxxyXXXyyXy xxxyXXXYYYXy
+SEP f3b20_117 perm 9 0 0 1 4 6 3 2 8 5 7 1 3 0 6 5 2 4 7 8
+CASE f3b20_118 xxxxyxyXXXyyXyXYYYY xxxyXXXyyXy xxxxyXXXyXyXYYYY
+SEP f3b20_118 perm 7 0 1 3 0 5 2 6 4 2 0 1 6 5 4 3
+CASE f3b20_119 xxxxyXXYXyyXYXXyxYY xxyyXYxyxYYxy xxxYXyyXYXyxYY
+SEP f3b20_119 perm 7 0 1 3 0 5 2 6 4 0 1 3 2 5 4 6
+CASE f3b20_120 xxxxyXXYXyyXYXXyxYY xxyyXYxyxYYxy xxxxxxxxYXyyXYXyxYY
+SEP f3b20_120 perm 7 0 1 3 0 5 2 6 4 0 1 3 2 5 4 6
+CASE f3b20_121 xxxxyXXYXyyXYXXyxYY xxxYXyyXYXyxYY xxxxxxxxYXyyXYXyxYY
+SEP f3b20_121 perm 7 0 1 3 0 5 2 6 4 0 1 3 2 5 4 6
+CASE f3b20_122 xxyxyXyxyXXyXYYxYXY xxyXyxyXyxYXY xxyXyxyXYYYYxYXY
+SEP f3b20_122 perm 7 0 0 1 4 2 5 3 6 1 3 0 5 2 6 4
+CASE f3b20_123 xxyXyxyXYYXXYxYxyXy xyXyxyXyxYXYxY xyXyxyXYYXYYYYXYxY
+SEP f3b20_123 perm 4 0 1 3 0 2 0 3 1 2
+CASE f3b20_124 xxxyXyXYYxyyxYXXXYY xxxyXYYYXXXy xxxyXyXyyyxYXXXY
+SEP f3b20_124 perm 5 0 1 0 4 2 3 0 2 3 1 4
+CASE f3b20_125 xxxyxxyXXXyxYYYXXXy xxxyXYYYXXXy xxxyXXXyxYYY
+SEP f3b20_125 perm 7 0 0 2 4 1 6 3 5 1 0 3 6 2 5 4
+CASE f3b20_126 xxxxyXXXyxYYxxxyXYXY xxxyXXXyXXXyxYY xxxxyXXXyXXXyXYXY
+SEP f3b20_126 perm 5 0 0 3 1 2 4 1 3 0 4 2
+CASE f3b20_127 xxxxyXyxYXYXXYxYXyy xxyXYxYXyXYxyXy xxxxyxxxxyXyxYXXYxYXy
+SEP f3b20_127 perm 8 0 0 3 6 4 1 7 2 5 1 5 0 6 3 4 7 2
+CASE f3b20_128 xxxxyXXXYxxxxyXYY xxxxyXXXXyXXXXyXXXXyXXXY xxxxyXYxxYxxxYxxxxYxyXXyXXY
+SEP f3b20_128 perm 8 0 0 3 5 4 1 6 2 7 1 4 0 6 7 2 3 5
+CASE f3b20_129 xxxxyXXXYxxxxyXYY xxxxyXXXXyXXXXyXXXXyXXXY xxxxyXXXyXXyxYxxxxYxxxYxxYY
+SEP f3b20_129 perm 8 0 0 3 5 4 1 6 2 7 1 4 0 6 7 2 3 5
+CASE f3b20_130 xxxxyXXXYxxxxyXYY xxxxyXXXXyXXXXyXXXXyXXXY xxxxyXYxxYxxYXyXXXXyXXXyXXyXXY
+SEP f3b20_130 perm 8 0 0 3 5 4 1 6 2 7 1 4 0 6 7 2 3 5
+CASE f3b20_131 xxxxyXXXYxxxxyXYY xxxxyXXXXyXXXXyXXXXyXXXY xxxxyXXXyXXyXXXyXXXXyXYxxYxxYY
+SEP f3b20_131 perm 8 0 0 3 5 4 1 6 2 7 1 4 0 6 7 2 3 5
+CASE f3b20_132 xxxxyXXXYxxxxyXYY xxxxyXYxxxYxxxxYxyXXY xxxxyXYxxYxxxYxxxxYxxxxYxyXXY
+SEP f3b20_132 perm 8 0 0 3 5 4 1 6 2 7 1 4 0 6 7 2 3 5
+CASE f3b20_133 xxxxyXXXYxxxxyXYY xxxxyXYxxxYxxxxYxyXXY xxxxyXXXyxYxxxxYxxxxYxxxYxxYY
+SEP f3b20_133 perm 8 0 0 3 5 4 1 6 2 7 1 4 0 6 7 2 3 5
+CASE f3b20_134 xxxxyXXXYxxxxyXYY xxxxyXYxxYxxxYxxxxYxxxxYxyXXY xxxxyXYxxYxxxYxxxxYxyXXyXXY
+SEP f3b20_134 perm 8 0 0 3 5 4 1 6 2 7 1 4 0 6 7 2 3 5
+CASE f3b20_135 xxxxyXXXYxxxxyXYY xxxxyXYxxYxxxYxxxxYxxxxYxyXXY xxxxyXXXyXXyxYxxxxYxxxYxxYY
+SEP f3b20_135 perm 8 0 0 3 5 4 1 6 2 7 1 4 0 6 7 2 3 5
+CASE f3b20_136 xxxxyXXXYxxxxyXYY xxxxyXYxxYxxxYxxxxYxxxxYxyXXY xxxxyXYxxYxxYXyXXXXyXXXyXXyXXY
+SEP f3b20_136 perm 8 0 0 3 5 4 1 6 2 7 1 4 0 6 7 2 3 5
+CASE f3b20_137 xxxxyXXXYxxxxyXYY xxxxyXYxxYxxxYxxxxYxxxxYxyXXY xxxxyXXXyXXyXXXyXXXXyXYxxYxxYY
+SEP f3b20_137 perm 8 0 0 3 5 4 1 6 2 7 1 4 0 6 7 2 3 5
+CASE f3b20_138 xxxxyXXXYxxxxyXYY xxxxyXYxxYxxxYxxxxYxyXXyXXY xxxxyXXXyxYxxxxYxxxxYxxxYxxYY
+SEP f3b20_138 perm 8 0 0 3 5 4 1 6 2 7 1 4 0 6 7 2 3 5
+CASE f3b20_139 xxxxyXXXYxxxxyXYY xxxxyXXXyxYxxxxYxxxxYxxxYxxYY xxxxyXXXyXXyxYxxxxYxxxYxxYY
+SEP f3b20_139 perm 8 0 0 3 5 4 1 6 2 7 1 4 0 6 7 2 3 5
+CASE f3b20_140 xxxxyXXXYxxxxyXYY xxxxyXXXyxYxxxxYxxxxYxxxYxxYY xxxxyXYxxYxxYXyXXXXyXXXyXXyXXY
+SEP f3b20_140 perm 8 0 0 3 5 4 1 6 2 7 1 4 0 6 7 2 3 5
+CASE f3b20_141 xxxxyXXXYxxxxyXYY xxxxyXXXyxYxxxxYxxxxYxxxYxxYY xxxxyXXXyXXyXXXyXXXXyXYxxYxxYY
+SEP f3b20_141 perm 8 0 0 3 5 4 1 6 2 7 1 4 0 6 7 2 3 5
+CASE f3b20_142 xxxxyxyXXXYYYYXyXyy xxxxyXXXYYYY xxxxyXXXYYYYXyXy
+SEP f3b20_142 perm 7 0 0 3 4 5 1 2 6 1 3 0 6 5 2 4
+CASE f3b20_143 xxxxyxyyXYYYYXXXXyy xxxxyyyyXXXY xxxxyxYYYXXXXy
+SEP f3b20_143 perm 8 0 1 2 0 4 6 3 7 5 0 3 1 2 4 5 6 7
+CASE f3b20_144 xxxxyxyyXYYYYXXXXyy xxxxyyyyXXXY xxxxyyXYYYYXXXXy
+SEP f3b20_144 perm 7 0 0 1 3 5 2 6 4 1 3 0 4 2 5 6
+CASE f3b20_145 xxxxyxyyXYYYYXXXXyy xxxxyyyyXXXY xxxxyxYYYYYXXXXy
+SEP f3b20_145 perm 7 0 0 1 3 5 2 6 4 1 3 0 4 2 5 6
+CASE f3b20_146 xxxxyxyyXYYYYXXXXyy xxxxyxYYYXXXXy xxxxyyXYYYYXXXXy
+SEP f3b20_146 perm 7 0 0 1 3 5 2 6 4 1 3 0 4 2 5 6
+CASE f3b20_147 xxxxyxyyXYYYYXXXXyy xxxxyxYYYXXXXy xxxxyxYYYYYXXXXy
+SEP f3b20_147 perm 7 0 0 1 3 5 2 6 4 1 3 0 4 2 5 6
+CASE f3b20_148 xxxxyxyyXYYYYXXXXyy xxxxyyXYYYYXXXXy xxxxyxYYYYYXXXXy
+SEP f3b20_148 perm 8 0 1 2 0 4 6 3 7 5 0 3 1 2 4 5 6 7
+CASE f3b20_149 xxxxyXXXyxxYXyXXXYYY xxxxyxyxyxyXXXY xxxYxyXXyyy
+SEP f3b20_149 perm 8 0 0 1 3 4 2 6 7 5 1 3 0 5 2 4 7 6
+CASE f3b20_150 xxxxyXXXyXYxxYYYXXXy xxxxYXXXyxyxyxy xxxyyyXXyxY
+SEP f3b20_150 perm 6 0 0 2 3 1 5 4 1 4 0 2 5 3
+CASE f3b20_151 xxxxyXyXXyxYXYYxyXY xxYxyXXyxYXYxyXY xxxxyxxxyXXyxYXYxyXY
+SEP f3b20_151 perm 7 0 1 3 0 4 5 6 2 0 4 3 5 6 1 2
+CASE f3b20_152 xxxyXyxYYYXXyyyXYXY xxyxYYYxyyyXYxY xxxyXyxYYYXyyyXY
+SEP f3b20_152 perm 8 0 0 2 1 4 5 3 7 6 1 0 3 2 6 7 5 4
+CASE f3b20_153 xxxyXyXYXYYxYXXYxyy xxxyXyXYYxYXXXY xxxyXyXYYxYXXYxYY
+SEP f3b20_153 perm 4 0 0 1 3 2 1 2 0 3
+CASE f3b20_154 xxxxyxxyXXyyXyXYXYYY xxxxyXXyyyxYY xxxxyXXyyXYXYXYXYYY
+SEP f3b20_154 perm 8 0 1 0 3 4 7 2 5 6 2 3 0 6 1 4 7 5
+CASE f3b20_155 xxxxyxxyXXyyXYXyXYYY xxxxyXXyyyxYY xxxxyXXyyXYXYXYXYYY
+SEP f3b20_155 perm 5 0 0 2 4 1 3 1 2 0 4 3
+CASE f3b20_156 xxxyxxyXyyXXYXYXyxYY xxxyXyyXyxxYY xxxyXyyXyxyyxYY
+SEP f3b20_156 perm 4 0 0 1 3 2 1 3 0 2
+CASE f3b20_157 xxxyxxyXyyXXYXyXYxYY xxxyXyyXyxxYY xxxyXyyXXYXYXYXYxYY
+SEP f3b20_157 perm 5 0 1 0 3 4 2 0 2 4 1 3
+CASE f3b20_158 xxxyxxyXyyXXyXYXYxYY xxxyXyyXyxxYY xxxyXyyXXYXYXYXYxYY
+SEP f3b20_158 perm 6 0 0 1 3 5 2 4 1 2 0 4 3 5
+CASE f3b20_159 xxxyxyxYXXyyXXYXXYYY xxxyXXyyyxxYY xxyyxyXXyyyxxYY
+SEP f3b20_159 perm 4 0 0 1 3 2 1 3 0 2
+CASE f3b20_160 xxxyxYxyXXyyXXYXXYYY xxxyXXyyyxxYY xxxyxyxyxyXXyyXXYYY
+SEP f3b20_160 perm 6 0 0 3 5 4 1 2 1 4 0 5 3 2
+CASE f3b20_161 xxxyxYxYXXYYXXyXXyyy xxxYXXYYYxxyy xxxYxYxYxYXXYYXXyyy
+SEP f3b20_161 perm 8 0 0 3 5 4 1 6 2 7 1 2 0 3 7 4 6 5
+CASE f3b20_162 xxxxyxxxYYxyXXXyXYXY xxxxyXXXyXXXyXYXY xxxxyxxxYYxyxxxYXXYXY
+SEP f3b20_162 perm 6 0 0 2 4 1 3 5 1 0 2 4 5 3
+CASE f3b20_163 xxxxyXXXyxxxYYxyXYXY xxxxyXXXyXXXyXYXY xxxxyxxxYxxYYxyXYXY
+SEP f3b20_163 perm 5 0 1 3 0 4 2 0 1 4 2 3
+CASE f3b20_164 xxxxyxYYxxxyXXXyXYXY xxxxyXXXyXXXyXYXY xxxxyxYYxxYxxxyXYXY
+SEP f3b20_164 perm 5 0 1 3 0 4 2 0 1 4 2 3
+CASE f3b20_165 xxxxxyxxyXXXyXYXyXYY xxxxxyXXXyyxY xxxxxyXXXyXYXYXYXYY
+SEP f3b20_165 perm 4 0 0 1 3 2 1 3 0 2
+CASE f3b20_166 xxxyxxYYXXXYxyXXyXXy xxxxxyxYYXXXY xxxxYXXXYxxxxYXXXYxxY
+SEP f3b20_166 perm 8 0 1 2 0 6 7 4 5 3 3 4 6 5 0 1 7 2
+CASE f3b20_167 xxxxxyxxyXXXyXyXYXYY xxxxxyXXXyXyyxYxY xxxxxyXXXyXYXYXYXYY
+SEP f3b20_167 perm 7 0 1 3 0 6 5 2 4 1 4 0 6 5 3 2
+CASE f3b20_168 xxxxyXXXXyxxyxYXXYYY xxxyxYXXYYY xxxxxYXXYxxxxxYXXYY
+SEP f3b20_168 perm 5 0 1 0 3 4 2 2 3 1 0 4
+CASE f3b20_169 xxxxyxYYXyxYYXXXXyy xxxxyyXYXXXyXXXY xxxxyyXYXXXyxxxxY
+SEP f3b20_169 perm 6 0 0 3 4 5 1 2 1 2 0 5 4 3
+CASE f3b20_170 xxxyxyxYxxxYXXXyyXY xxxxyxYYxxxyXXXy xxxxyyXYxxxyxyxYxxxy
+SEP f3b20_170 perm 8 0 1 2 0 5 3 7 4 6 0 3 1 5 2 7 4 6
+CASE f3b20_171 xxxxyxxxYYxYXYXyXXXy xxxxyXXXYXYXyXXXy xxxyxxxYYxYXYXyxxxY
+SEP f3b20_171 perm 8 0 0 3 1 4 7 2 6 5 1 4 0 3 5 6 2 7
+CASE f3b20_172 xxxyxxxyXXXYYXyxYxY xxxxYxyyxxxYXXXY xxxxYYXyxYxYxxxyxxxY
+SEP f3b20_172 perm 8 0 1 4 0 7 5 3 2 6 2 3 5 0 6 1 7 4
+CASE f3b20_173 xxxxyxYYxxxYXYXyXXXy xxxxyXXXYXYXyXXXy xxxxyxYYXXXXyXXXy
+SEP f3b20_173 cover 8 2 1 3 0 2 5 6 7 4 0 3 5 4 1 6 2 7
+CASE f3b20_174 xxxyxyxYxxxYXyyXXXY xxxxyxxxYYxyXXXy xxxxyxxxyxyxYxxxYXyy
+SEP f3b20_174 perm 4 0 1 3 0 2 0 3 1 2
+CASE f3b20_175 xxxxyXXXyxYYxxxYXYXy xxxxyXXXyXXXYXYXy xxxxyxxxYYYxxxYXYXy
+SEP f3b20_175 perm 6 0 0 2 1 5 3 4 1 0 3 4 2 5
+CASE f3b20_176 xxxyxxxyXYYXXXyxYxY xxxxYxxxyyxYXXXY xxxxYxYxYxxxyxxxyXYY
+SEP f3b20_176 perm 4 0 1 3 0 2 0 2 3 1
+CASE f3b20_177 xxxxyXXXyxxxYYxYXYXy xxxxyXXXyXXXYXYXy xxxxyXXXyXXXyxYxYXYXy
+SEP f3b20_177 perm 6 0 0 3 5 1 2 4 1 4 0 5 3 2
+CASE f3b20_178 xxxyyxYXyXYYXYXyXYY xxxyyxyyyXYXyXYY xxyyxYXyXYYXyyxY
+SEP f3b20_178 perm 7 0 0 3 4 1 6 2 5 1 2 0 5 4 6 3
+CASE f3b20_179 xxxyXYxxyXYXyyXXYYY xxxyXYXyyXYYYxYY xxxyXYXyyyxyyyyXYYY
+SEP f3b20_179 perm 7 0 1 0 4 6 3 2 5 2 3 4 0 1 5 6
+CASE f3b20_180 xxxyxYYXyyXYXXyyyXY xxyxYxYYYXXyxYYY xxxxyxYYXyyXYXXYYY
+SEP f3b20_180 perm 6 0 1 0 4 2 5 3 0 2 4 1 5 3
+CASE f3b20_181 xxxxyxYxYYYXXYXyXYXy xxxxyyyyXXYXyXYXy xxxxyxYxYYYXXYXYYYY
+SEP f3b20_181 perm 6 0 0 3 4 1 5 2 1 4 0 5 3 2
+CASE f3b20_182 xxxyxYxYYxyXYXyXYXXY xxxyyyyyxyXYXyXYXXY xxxyxYxYYxYYYYXYXXY
+SEP f3b20_182 cover 6 2 1 2 0 4 5 3 0 1 3 2 5 4
+CASE f3b20_183 xxxyXYXyXYXXYxyxYxYY xxxyXYXyXYXXYxyyyyy xxxYYYYXYXXYxyxYxYY
+SEP f3b20_183 perm 7 0 1 2 0 4 5 6 3 0 3 4 1 5 2 6
+CASE f3b20_184 xxyxyXyyXYxYXYxYYxyy xxxxYxYYxyyxxyxyXyy xxxxxYYXyyXyxyXyxYY
+SEP f3b20_184 perm 5 0 0 3 4 2 1 1 4 0 3 2

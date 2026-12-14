@@ -1,0 +1,400 @@
+# Round 36, track fthree: independent checks (experiments/round36_fthree_checkall.sh), 2026-12-14
+
+## 1. Case questions: every FAMOPEN line asks u ~ v^{+-1} in G_W with u = tau(s1), tau in Stab(W) (round36_fthree_taucheck.py)
+# Round 36 runs (F3 run Z, F3 L 28, F3 bwl 20, V20c, E(5)-E(7), F3 with re-entry, F3 bwl 21):
+FAMOPEN lines 1465 (tau identity 1217, tau nontrivial 248): question confirmed 1465, not confirmed 0
+# Round 35 FAMOPEN lines (F3 + V22, V20a, V20b, U18a):
+FAMOPEN lines 750 (tau identity 643, tau nontrivial 107): question confirmed 750, not confirmed 0
+
+## 1b. Coverage: every FAMOPEN question is answered by a CASE line carrying a SEP/SL2SEP certificate (round36_fthree_coverage.py)
+# Round 36 runs:
+certificate files 5: cases 943, cases without a SEP/SL2SEP line 0
+FAMOPEN lines 1465: answered by a certificate case 1465, not answered 0 (other-format lines skipped 0)
+# Round 35 FAMOPEN lines:
+certificate files 2: cases 494, cases without a SEP/SL2SEP line 0
+FAMOPEN lines 750: answered by a certificate case 750, not answered 0 (other-format lines skipped 9)
+
+## 2. Permutation certificates (cycle types differ), Round 31 checker (independent code, written in Round 31)
+# certificates/round36_fthree_f3_permsep.txt
+separation certificates: 64 valid, 0 invalid
+# certificates/round36_fthree_f3b20_permsep.txt
+separation certificates: 172 valid, 0 invalid
+# certificates/round36_fthree_f3re_permsep.txt
+separation certificates: 39 valid, 0 invalid
+# certificates/round36_fthree_f3b21_permsep.txt
+separation certificates: 561 valid, 0 invalid
+# certificates/round36_fthree_r35_permsep.txt
+separation certificates: 388 valid, 0 invalid
+# certificates/round36_fthree_v20c_permsep.txt
+separation certificates: 3 valid, 0 invalid
+# certificates/round36_fthree_recpair_base.txt (base cases of the residue-class certificates)
+separation certificates: 15 valid, 0 invalid
+
+## 3. All certificates (perm and cover), GAP checker round36_fthree_covercheck.g, MODE quotient
+#    (cover lines: H = Stab(1), H^ab by GAP's MaximalAbelianQuotient; and conjugacy test in the finite quotient G/core(H_1))
+# certificates/round36_fthree_f3_famsep.txt
+f3_famopen_8: index 7, H^ab = [ 0, 0, 2, 3 ], ell 2, separated: true
+   finite quotient: degree 56, order 20643840, u ~ v^(+-1) in it: false
+f3_famopen_10: index 6, H^ab = [ 0, 2, 3, 4, 4 ], ell 2, separated: true
+   finite quotient: degree 96, order 7680, u ~ v^(+-1) in it: false
+f3_famopen_15: index 6, H^ab = [ 0, 2, 3, 4, 4 ], ell 2, separated: true
+   finite quotient: degree 96, order 7680, u ~ v^(+-1) in it: false
+f3_famopen_16: index 6, H^ab = [ 0, 2, 3, 4, 4 ], ell 2, separated: true
+   finite quotient: degree 96, order 7680, u ~ v^(+-1) in it: false
+f3_famopen_17: index 6, H^ab = [ 0, 2, 3, 4, 4 ], ell 2, separated: true
+   finite quotient: degree 96, order 7680, u ~ v^(+-1) in it: false
+f3_famopen_20: index 6, H^ab = [ 0, 2, 3, 4, 4 ], ell 2, separated: true
+   finite quotient: degree 96, order 7680, u ~ v^(+-1) in it: false
+f3_famopen_23: index 6, H^ab = [ 0, 2, 3, 4, 4 ], ell 2, separated: true
+   finite quotient: degree 96, order 7680, u ~ v^(+-1) in it: false
+f3_famopen_26: index 8, H^ab = [ 0, 2 ], ell 2, separated: true
+   finite quotient: degree 32, order 5160960, u ~ v^(+-1) in it: false
+f3_famopen_27: index 8, H^ab = [ 0, 2 ], ell 2, separated: true
+   finite quotient: degree 32, order 5160960, u ~ v^(+-1) in it: false
+f3_famopen_28: index 5, H^ab = [ 0, 4 ], ell 2, separated: true
+   finite quotient: degree 20, order 320, u ~ v^(+-1) in it: false
+f3_famopen_47: index 8, H^ab = [ 0, 2, 7 ], ell 2, separated: true
+   finite quotient: degree 32, order 5160960, u ~ v^(+-1) in it: false
+f3_famopen_59: index 6, H^ab = [ 0, 0, 4, 4 ], ell 2, separated: true
+   finite quotient: degree 96, order 7680, u ~ v^(+-1) in it: false
+covercheck: confirmed 76, not confirmed 0, other lines 85
+# certificates/round36_fthree_f3b20_famsep.txt
+f3b20_15: index 7, H^ab = [ 0, 0, 2, 5, 8 ], ell 2, separated: true
+   finite quotient: degree 112, order 1321205760, u ~ v^(+-1) in it: false
+f3b20_21: index 8, H^ab = [ 0, 2 ], ell 2, separated: true
+   finite quotient: degree 32, order 5160960, u ~ v^(+-1) in it: false
+f3b20_22: index 8, H^ab = [ 0, 2 ], ell 2, separated: true
+   finite quotient: degree 32, order 5160960, u ~ v^(+-1) in it: false
+f3b20_23: index 8, H^ab = [ 0, 2 ], ell 2, separated: true
+   finite quotient: degree 32, order 5160960, u ~ v^(+-1) in it: false
+f3b20_24: index 8, H^ab = [ 0, 2 ], ell 2, separated: true
+   finite quotient: degree 32, order 5160960, u ~ v^(+-1) in it: false
+f3b20_25: index 8, H^ab = [ 0, 2 ], ell 2, separated: true
+   finite quotient: degree 32, order 5160960, u ~ v^(+-1) in it: false
+f3b20_26: index 8, H^ab = [ 0, 2 ], ell 2, separated: true
+   finite quotient: degree 32, order 5160960, u ~ v^(+-1) in it: false
+f3b20_27: index 8, H^ab = [ 0, 2 ], ell 2, separated: true
+   finite quotient: degree 32, order 5160960, u ~ v^(+-1) in it: false
+f3b20_29: index 8, H^ab = [ 0, 2, 2 ], ell 2, separated: true
+   finite quotient: degree 64, order 3584, u ~ v^(+-1) in it: false
+f3b20_39: index 8, H^ab = [ 0, 2, 3, 3, 5 ], ell 2, separated: true
+   finite quotient: degree 32, order 672, u ~ v^(+-1) in it: false
+f3b20_74: index 7, H^ab = [ 0, 0, 2, 5, 8 ], ell 2, separated: true
+   finite quotient: degree 112, order 1321205760, u ~ v^(+-1) in it: false
+f3b20_173: index 8, H^ab = [ 0, 3, 4 ], ell 2, separated: true
+   finite quotient: degree 32, order 672, u ~ v^(+-1) in it: false
+f3b20_182: index 6, H^ab = [ 0, 0, 8 ], ell 2, separated: true
+   finite quotient: degree 48, order 3840, u ~ v^(+-1) in it: false
+covercheck: confirmed 185, not confirmed 0, other lines 194
+# certificates/round36_fthree_f3re_famsep.txt
+f3re_4: index 7, H^ab = [ 0, 0, 3, 3, 5 ], ell 2, separated: true
+   finite quotient: degree 28, order 322560, u ~ v^(+-1) in it: false
+f3re_5: index 6, H^ab = [ 0, 2, 3, 4, 4 ], ell 2, separated: true
+   finite quotient: degree 96, order 7680, u ~ v^(+-1) in it: false
+f3re_6: index 6, H^ab = [ 0, 2, 3, 4, 4 ], ell 2, separated: true
+   finite quotient: degree 96, order 7680, u ~ v^(+-1) in it: false
+f3re_7: index 7, H^ab = [ 0, 0, 3, 3, 5 ], ell 2, separated: true
+   finite quotient: degree 28, order 322560, u ~ v^(+-1) in it: false
+f3re_8: index 6, H^ab = [ 0, 2, 3, 4, 4 ], ell 2, separated: true
+   finite quotient: degree 96, order 7680, u ~ v^(+-1) in it: false
+f3re_9: index 7, H^ab = [ 0, 0, 3, 3, 5 ], ell 2, separated: true
+   finite quotient: degree 28, order 322560, u ~ v^(+-1) in it: false
+f3re_10: index 7, H^ab = [ 0, 0, 3, 3, 5 ], ell 2, separated: true
+   finite quotient: degree 28, order 322560, u ~ v^(+-1) in it: false
+f3re_11: index 6, H^ab = [ 0, 2, 3, 4, 4 ], ell 2, separated: true
+   finite quotient: degree 96, order 7680, u ~ v^(+-1) in it: false
+f3re_16: index 6, H^ab = [ 0, 2, 3, 4, 4 ], ell 2, separated: true
+   finite quotient: degree 96, order 7680, u ~ v^(+-1) in it: false
+f3re_17: index 6, H^ab = [ 0, 2, 3, 4, 4 ], ell 2, separated: true
+   finite quotient: degree 96, order 7680, u ~ v^(+-1) in it: false
+f3re_18: index 6, H^ab = [ 0, 2, 3, 4, 4 ], ell 2, separated: true
+   finite quotient: degree 96, order 7680, u ~ v^(+-1) in it: false
+f3re_27: index 7, H^ab = [ 0, 2, 3, 13 ], ell 2, separated: true
+   finite quotient: degree 28, order 2688, u ~ v^(+-1) in it: false
+covercheck: confirmed 51, not confirmed 0, other lines 57
+# certificates/round36_fthree_f3b21_famsep.txt
+f3b21_52: index 8, H^ab = [ 0, 0, 2, 3, 5, 16 ], ell 2, separated: true
+   finite quotient: degree 128, order 84557168640, u ~ v^(+-1) in it: false
+f3b21_54: index 6, H^ab = [ 0, 0, 3, 4 ], ell 3, separated: true
+   finite quotient: degree 162, order 10628820, u ~ v^(+-1) in it: false
+f3b21_56: index 7, H^ab = [ 0, 0, 2, 5, 8 ], ell 2, separated: true
+   finite quotient: degree 112, order 1321205760, u ~ v^(+-1) in it: false
+f3b21_79: index 7, H^ab = [ 0, 2, 13 ], ell 2, separated: true
+   finite quotient: degree 28, order 2688, u ~ v^(+-1) in it: false
+f3b21_81: index 8, H^ab = [ 0, 2 ], ell 2, separated: true
+   finite quotient: degree 32, order 5160960, u ~ v^(+-1) in it: false
+f3b21_82: index 8, H^ab = [ 0, 2 ], ell 2, separated: true
+   finite quotient: degree 32, order 5160960, u ~ v^(+-1) in it: false
+f3b21_83: index 8, H^ab = [ 0, 2 ], ell 2, separated: true
+   finite quotient: degree 32, order 5160960, u ~ v^(+-1) in it: false
+f3b21_84: index 8, H^ab = [ 0, 2 ], ell 2, separated: true
+   finite quotient: degree 32, order 5160960, u ~ v^(+-1) in it: false
+f3b21_85: index 8, H^ab = [ 0, 2 ], ell 2, separated: true
+   finite quotient: degree 32, order 5160960, u ~ v^(+-1) in it: false
+f3b21_86: index 8, H^ab = [ 0, 2 ], ell 2, separated: true
+   finite quotient: degree 32, order 5160960, u ~ v^(+-1) in it: false
+f3b21_87: index 8, H^ab = [ 0, 2 ], ell 2, separated: true
+   finite quotient: degree 32, order 5160960, u ~ v^(+-1) in it: false
+f3b21_88: index 8, H^ab = [ 0, 2 ], ell 2, separated: true
+   finite quotient: degree 32, order 5160960, u ~ v^(+-1) in it: false
+f3b21_89: index 8, H^ab = [ 0, 2 ], ell 2, separated: true
+   finite quotient: degree 32, order 5160960, u ~ v^(+-1) in it: false
+f3b21_90: index 8, H^ab = [ 0, 2 ], ell 2, separated: true
+   finite quotient: degree 32, order 5160960, u ~ v^(+-1) in it: false
+f3b21_91: index 8, H^ab = [ 0, 2 ], ell 2, separated: true
+   finite quotient: degree 32, order 5160960, u ~ v^(+-1) in it: false
+f3b21_123: index 6, H^ab = [ 0, 3, 3, 4 ], ell 3, separated: true
+   finite quotient: degree 162, order 10628820, u ~ v^(+-1) in it: false
+f3b21_126: index 8, H^ab = [ 0, 2, 3, 3, 5 ], ell 2, separated: true
+   finite quotient: degree 32, order 672, u ~ v^(+-1) in it: false
+f3b21_133: index 7, H^ab = [ 0, 0, 2, 2, 5 ], ell 2, separated: true
+   finite quotient: degree 112, order 1321205760, u ~ v^(+-1) in it: false
+f3b21_216: index 7, H^ab = [ 0, 0 ], ell 2, separated: true
+   finite quotient: degree 28, order 2688, u ~ v^(+-1) in it: false
+f3b21_268: index 5, H^ab = [ 0, 2, 5 ], ell 2, separated: true
+   finite quotient: degree 20, order 320, u ~ v^(+-1) in it: false
+f3b21_303: index 6, H^ab = [ 0, 8, 8 ], ell 2, separated: true
+   finite quotient: degree 48, order 3840, u ~ v^(+-1) in it: false
+f3b21_306: index 6, H^ab = [ 0, 8, 8 ], ell 2, separated: true
+   finite quotient: degree 48, order 3840, u ~ v^(+-1) in it: false
+f3b21_321: index 6, H^ab = [ 0, 8, 8 ], ell 2, separated: true
+   finite quotient: degree 48, order 3840, u ~ v^(+-1) in it: false
+f3b21_333: index 6, H^ab = [ 0, 8, 8 ], ell 2, separated: true
+   finite quotient: degree 48, order 3840, u ~ v^(+-1) in it: false
+f3b21_334: index 6, H^ab = [ 0, 8, 8 ], ell 2, separated: true
+   finite quotient: degree 48, order 3840, u ~ v^(+-1) in it: false
+f3b21_335: index 6, H^ab = [ 0, 8, 8 ], ell 2, separated: true
+   finite quotient: degree 48, order 3840, u ~ v^(+-1) in it: false
+f3b21_336: index 6, H^ab = [ 0, 2, 4 ], ell 2, separated: true
+   finite quotient: degree 48, order 3840, u ~ v^(+-1) in it: false
+f3b21_339: index 6, H^ab = [ 0, 2, 4 ], ell 2, separated: true
+   finite quotient: degree 48, order 3840, u ~ v^(+-1) in it: false
+f3b21_346: index 6, H^ab = [ 0, 2, 4 ], ell 2, separated: true
+   finite quotient: degree 48, order 3840, u ~ v^(+-1) in it: false
+f3b21_349: index 6, H^ab = [ 0, 2, 4 ], ell 2, separated: true
+   finite quotient: degree 48, order 3840, u ~ v^(+-1) in it: false
+f3b21_350: index 6, H^ab = [ 0, 2, 4 ], ell 2, separated: true
+   finite quotient: degree 48, order 3840, u ~ v^(+-1) in it: false
+f3b21_351: index 7, H^ab = [ 0, 2, 2, 3 ], ell 2, separated: true
+   finite quotient: degree 56, order 172032, u ~ v^(+-1) in it: false
+f3b21_352: index 7, H^ab = [ 0, 2, 2, 3 ], ell 2, separated: true
+   finite quotient: degree 56, order 172032, u ~ v^(+-1) in it: false
+f3b21_353: index 6, H^ab = [ 0, 2, 4 ], ell 2, separated: true
+   finite quotient: degree 48, order 3840, u ~ v^(+-1) in it: false
+f3b21_354: index 6, H^ab = [ 0, 2, 4 ], ell 2, separated: true
+   finite quotient: degree 48, order 3840, u ~ v^(+-1) in it: false
+f3b21_361: index 6, H^ab = [ 0, 2, 4 ], ell 2, separated: true
+   finite quotient: degree 48, order 3840, u ~ v^(+-1) in it: false
+f3b21_362: index 7, H^ab = [ 0, 2, 2, 3 ], ell 2, separated: true
+   finite quotient: degree 56, order 172032, u ~ v^(+-1) in it: false
+f3b21_363: index 6, H^ab = [ 0, 2, 4 ], ell 2, separated: true
+   finite quotient: degree 48, order 3840, u ~ v^(+-1) in it: false
+f3b21_364: index 6, H^ab = [ 0, 2, 4 ], ell 2, separated: true
+   finite quotient: degree 48, order 3840, u ~ v^(+-1) in it: false
+f3b21_365: index 7, H^ab = [ 0, 2, 2, 3 ], ell 2, separated: true
+   finite quotient: degree 56, order 172032, u ~ v^(+-1) in it: false
+f3b21_366: index 6, H^ab = [ 0, 2, 4 ], ell 2, separated: true
+   finite quotient: degree 48, order 3840, u ~ v^(+-1) in it: false
+f3b21_367: index 6, H^ab = [ 0, 2, 4 ], ell 2, separated: true
+   finite quotient: degree 48, order 3840, u ~ v^(+-1) in it: false
+f3b21_368: index 6, H^ab = [ 0, 2, 4 ], ell 2, separated: true
+   finite quotient: degree 48, order 3840, u ~ v^(+-1) in it: false
+f3b21_380: index 7, H^ab = [ 0, 7 ], ell 7, separated: true
+   finite quotient: degree 343, order 34588806, u ~ v^(+-1) in it: false
+f3b21_381: index 7, H^ab = [ 0, 7 ], ell 7, separated: true
+   finite quotient: degree 343, order 34588806, u ~ v^(+-1) in it: false
+f3b21_382: index 7, H^ab = [ 0, 7 ], ell 7, separated: true
+   finite quotient: degree 343, order 34588806, u ~ v^(+-1) in it: false
+f3b21_411: index 7, H^ab = [ 0, 4 ], ell 2, separated: true
+   finite quotient: degree 28, order 2688, u ~ v^(+-1) in it: false
+f3b21_428: index 5, H^ab = [ 0, 0 ], ell 3, separated: true
+   finite quotient: degree 45, order 4860, u ~ v^(+-1) in it: false
+f3b21_429: index 7, H^ab = [ 0, 2, 3 ], ell 2, separated: true
+   finite quotient: degree 28, order 2688, u ~ v^(+-1) in it: false
+f3b21_432: index 8, H^ab = [ 0, 2, 2, 5, 7 ], ell 2, separated: true
+   finite quotient: degree 64, order 3584, u ~ v^(+-1) in it: false
+f3b21_433: index 5, H^ab = [ 0, 0, 2, 13 ], ell 2, separated: true
+   finite quotient: degree 40, order 30720, u ~ v^(+-1) in it: false
+f3b21_434: index 5, H^ab = [ 0, 0, 2, 13 ], ell 2, separated: true
+   finite quotient: degree 40, order 30720, u ~ v^(+-1) in it: false
+f3b21_435: index 5, H^ab = [ 0, 0, 2, 13 ], ell 2, separated: true
+   finite quotient: degree 40, order 30720, u ~ v^(+-1) in it: false
+f3b21_450: index 8, H^ab = [ 0, 3, 4 ], ell 2, separated: true
+   finite quotient: degree 32, order 43008, u ~ v^(+-1) in it: false
+f3b21_487: index 7, H^ab = [ 0, 2, 3, 5 ], ell 2, separated: true
+   finite quotient: degree 28, order 2688, u ~ v^(+-1) in it: false
+f3b21_540: index 6, H^ab = [ 0, 2, 2, 4, 11 ], ell 2, separated: true
+   finite quotient: degree 96, order 7680, u ~ v^(+-1) in it: false
+f3b21_542: index 6, H^ab = [ 0, 0 ], ell 2, separated: true
+   finite quotient: degree 24, order 23040, u ~ v^(+-1) in it: false
+f3b21_567: index 8, H^ab = [ 0, 2, 2, 5 ], ell 2, separated: true
+   finite quotient: degree 64, order 3584, u ~ v^(+-1) in it: false
+f3b21_576: index 8, H^ab = [ 0, 2, 2, 13 ], ell 2, separated: true
+   finite quotient: degree 64, order 3584, u ~ v^(+-1) in it: false
+f3b21_591: index 9, H^ab = [ 0, 2, 8 ], ell 2, separated: true
+   finite quotient: degree 72, order 13824, u ~ v^(+-1) in it: false
+f3b21_592: index 8, H^ab = [ 0, 2, 3, 9 ], ell 3, separated: true
+   finite quotient: degree 216, order 209952, u ~ v^(+-1) in it: false
+f3b21_599: index 6, H^ab = [ 0, 2, 3, 4, 4 ], ell 2, separated: true
+   finite quotient: degree 96, order 7680, u ~ v^(+-1) in it: false
+f3b21_611: index 4, H^ab = [ 0, 2, 2, 3 ], ell 3, separated: true
+   finite quotient: degree 36, order 324, u ~ v^(+-1) in it: false
+f3b21_615: index 8, H^ab = [ 0, 0, 3 ], ell 2, separated: true
+   finite quotient: degree 32, order 384, u ~ v^(+-1) in it: false
+f3b21_625: index 8, H^ab = [ 0, 4, 8, 9 ], ell 2, separated: true
+   finite quotient: degree 64, order 10752, u ~ v^(+-1) in it: false
+f3b21_627: index 6, H^ab = [ 0, 0, 8 ], ell 2, separated: true
+   finite quotient: degree 48, order 3840, u ~ v^(+-1) in it: false
+covercheck: confirmed 627, not confirmed 0, other lines 643
+# certificates/round36_fthree_r35_famsep.txt
+r35_other_famopen_148: index 7, H^ab = [ 0, 2, 2, 9 ], ell 2, separated: true
+   finite quotient: degree 56, order 172032, u ~ v^(+-1) in it: false
+r35_other_famopen_151: index 7, H^ab = [ 0, 2, 2, 9 ], ell 2, separated: true
+   finite quotient: degree 56, order 172032, u ~ v^(+-1) in it: false
+r35_other_famopen_173: index 7, H^ab = [ 0, 7 ], ell 7, separated: true
+   finite quotient: degree 343, order 34588806, u ~ v^(+-1) in it: false
+r35_other_famopen_174: index 8, H^ab = [ 0, 2, 4, 29 ], ell 2, separated: true
+   finite quotient: degree 64, order 3584, u ~ v^(+-1) in it: false
+r35_other_famopen_180: index 5, H^ab = [ 0, 2 ], ell 2, separated: true
+   finite quotient: degree 20, order 1920, u ~ v^(+-1) in it: false
+r35_other_famopen_188: index 8, H^ab = [ 0, 2, 9 ], ell 2, separated: true
+   finite quotient: degree 32, order 5160960, u ~ v^(+-1) in it: false
+r35_other_famopen_190: index 7, H^ab = [ 0, 0, 0, 2 ], ell 2, separated: true
+   finite quotient: degree 112, order 1321205760, u ~ v^(+-1) in it: false
+r35_other_famopen_196: index 8, H^ab = [ 0, 2, 2, 3, 3 ], ell 
+   finite quotient: degree 64, order 3584, u ~ v^(+-1) in it: false
+r35_other_famopen_226: index 7, H^ab = [ 0, 7 ], ell 7, separated: true
+   finite quotient: degree 343, order 34588806, u ~ v^(+-1) in it: false
+r35_other_famopen_229: index 7, H^ab = [ 0, 2 ], ell 2, separated: true
+   finite quotient: degree 28, order 2688, u ~ v^(+-1) in it: false
+r35_other_famopen_234: index 5, H^ab = [ 0, 2 ], ell 2, separated: true
+   finite quotient: degree 20, order 1920, u ~ v^(+-1) in it: false
+r35_other_famopen_236: index 7, H^ab = [ 0, 2, 7 ], ell 2, separated: true
+   finite quotient: degree 28, order 2688, u ~ v^(+-1) in it: false
+r35_other_famopen_243: index 7, H^ab = [ 0, 0, 0, 2 ], ell 2, separated: true
+   finite quotient: degree 112, order 1321205760, u ~ v^(+-1) in it: false
+r35_other_famopen_262: index 8, H^ab = [ 0, 2, 2, 3, 3 ], ell 
+   finite quotient: degree 64, order 3584, u ~ v^(+-1) in it: false
+r35_other_famopen_267: index 5, H^ab = [ 0, 2 ], ell 2, separated: true
+   finite quotient: degree 20, order 1920, u ~ v^(+-1) in it: false
+r35_other_famopen_268: index 7, H^ab = [ 0, 2, 7 ], ell 2, separated: true
+   finite quotient: degree 28, order 2688, u ~ v^(+-1) in it: false
+r35_other_famopen_341: index 8, H^ab = [ 0, 2, 4 ], ell 2, separated: true
+   finite quotient: degree 64, order 3584, u ~ v^(+-1) in it: false
+r35_other_famopen_349: index 8, H^ab = [ 0, 3, 5 ], ell 5, separated: true
+   finite quotient: degree 200, order 15750000000, u ~ v^(+-1) in it: false
+r35_other_famopen_353: index 7, H^ab = [ 0, 4, 7 ], ell 2, separated: true
+   finite quotient: degree 28, order 2688, u ~ v^(+-1) in it: false
+r35_other_famopen_354: index 7, H^ab = [ 0, 4, 7 ], ell 2, separated: true
+   finite quotient: degree 28, order 2688, u ~ v^(+-1) in it: false
+r35_other_famopen_355: index 7, H^ab = [ 0, 4, 7 ], ell 7, separated: true
+   finite quotient: degree 343, order 34588806, u ~ v^(+-1) in it: false
+r35_other_famopen_361: index 5, H^ab = [ 0, 16 ], ell 2, separated: true
+   finite quotient: degree 20, order 320, u ~ v^(+-1) in it: false
+r35_other_famopen_363: index 8, H^ab = [ 0, 2, 2, 3, 5 ], ell 
+   finite quotient: degree 72, order 132269760, u ~ v^(+-1) in it: false
+r35_other_famopen_368: index 8, H^ab = [ 0, 0, 0, 2, 2, 3, 3 ], ell 
+   finite quotient: degree 256, order 603979776, u ~ v^(+-1) in it: false
+r35_other_famopen_371: index 8, H^ab = [ 0, 0, 0, 2, 2, 3, 3 ], ell 
+   finite quotient: degree 256, order 603979776, u ~ v^(+-1) in it: false
+r35_other_famopen_376: index 8, H^ab = [ 0, 0, 0, 2, 2, 3, 3 ], ell 
+   finite quotient: degree 256, order 603979776, u ~ v^(+-1) in it: false
+r35_other_famopen_377: index 8, H^ab = [ 0, 0, 0, 2, 2, 3, 3 ], ell 
+   finite quotient: degree 256, order 603979776, u ~ v^(+-1) in it: false
+r35_other_famopen_393: index 5, H^ab = [ 0, 0 ], ell 2, separated: true
+   finite quotient: degree 20, order 320, u ~ v^(+-1) in it: false
+r35_other_famopen_413: index 7, H^ab = [ 0, 2, 2, 9 ], ell 2, separated: true
+   finite quotient: degree 56, order 172032, u ~ v^(+-1) in it: false
+r35_other_famopen_414: index 7, H^ab = [ 0, 2, 2, 9 ], ell 2, separated: true
+   finite quotient: degree 56, order 172032, u ~ v^(+-1) in it: false
+covercheck: confirmed 418, not confirmed 0, other lines 421
+# certificates/round36_fthree_v20c_famsep.txt
+covercheck: confirmed 3, not confirmed 0, other lines 6
+# results/round36_fthree_fam2.txt (second recurring relator family, k = 1..12; evidence only)
+covercheck: confirmed 420, not confirmed 0, other lines 424
+
+## 4. Structure of the quotients separating the resistant F3 cases 10 (= 15) and 8 (round36_fthree_q2struct.g)
+case 10: image of degree-6 rep: A5 order 60
+   quotient G/core(H1): order 7680 = [ [ 2, 9 ], [ 3, 1 ], [ 5, 1 ] 
+ ]; O_2 order 128, QQ/O_2 = A5
+   orders of u, v: 10 10; class sizes 192 192
+   O_2 abelian: true, exponent 2
+case 8: image of degree-7 rep: S7 order 5040
+   quotient G/core(H1): order 20643840 = [ [ 2, 16 ], [ 3, 2 ], [ 5, 1 ], 
+  [ 7, 1 ] ]; O_2 order 4096, QQ/O_2 = S7
+   orders of u, v: 12 12; class sizes 53760 53760
+   O_2 abelian: true, exponent 2
+
+## 4b. Structural second certificates: exact SL(2,p) traces (Round 32 checker) and the binary icosahedral representation
+round32_conj_sl2check: 37 valid, 0 invalid
+# all 733 cases of the first five files (second certificate type, p <= 61 and two at p = 79; 726 have one):
+round32_conj_sl2check: 726 valid, 0 invalid
+# the 628 bwl 21 cases (613 have one; for f3b21_383 it is the only certificate: no transitive action of degree <= 10 separates it):
+round32_conj_sl2check: 613 valid, 0 invalid
+W(X,Y) = I: True
+case 10 : tr u = -phi , tr v = phi , differ: True (numerically -1.618034, 1.618034)
+case 15 : tr u = phi , tr v = -phi , differ: True (numerically 1.618034, -1.618034)
+
+## 5. Positive controls: true conjugates r u^{+-1} r^-1 (with inserted relator conjugates) must give NOSEP
+# f3: results on the controls (expected: all NOSEP):
+    228 NOSEP
+# f3b20: results on the controls (expected: all NOSEP):
+    555 NOSEP
+# f3re: results on the controls (expected: all NOSEP):
+    153 NOSEP
+# f3b21: results on the controls (expected: all NOSEP):
+   1884 NOSEP
+
+## 6. Recurring pair: residue-class certificates and Lemma R (numeric, independent of Lean)
+REC d=4 r=1 k0=1 degree 5: valid
+REC d=2 r=0 k0=2 degree 4: valid
+REC d=6 r=2 k0=2 degree 7: valid
+REC d=8 r=3 k0=3 degree 9: valid
+REC d=3 r=0 k0=3 degree 9: valid
+REC d=12 r=3 k0=3 degree 8: valid
+REC d=5 r=3 k0=3 degree 10: valid
+REC d=6 r=4 k0=4 degree 7: valid
+REC d=10 r=4 k0=4 degree 7: valid
+REC d=12 r=5 k0=5 degree 7: valid
+REC d=9 r=7 k0=7 degree 10: valid
+REC d=6 r=1 k0=7 degree 9: valid
+REC d=3 r=1 k0=7 degree 8: valid
+REC d=7 r=5 k0=19 degree 9: valid
+REC d=21 r=19 k0=19 degree 10: valid
+all valid: True | lcm of moduli 2520 | uncovered residues mod 2520 : 72 (density 0.0286) | smallest uncovered k: [71, 95, 119, 167, 191, 239]
+Lemma R numeric check, k = 1..300: all valid
+# cases of all certificate files closed for every k by the uniform Lean lemmas (Lemma R / R')
+exact k=3 f3_famopen_7 xxxxyxyXXXXyXYY xxxxyXXXy xxxxyXXXYYYY
+exact k=3 f3_famopen_25 xxxxyyXXXYYYXyy xxxxyXXXy xxxxyXXXYYYY
+kernel k=3 f3b20_10 xxxxyxyXXXXyXYY xxxxyXXXYYYY xxxxyXXXXyXYxyXXXXyXYYxxxxY
+exact k=6 r35_other_famopen_0 xxxxxxxyxyXXXXXXXyXYY xxxxxxxyXXXXXXy xxxxxxxyXXXXXXYYYY
+kernel k=6 r35_other_famopen_1 xxxxxxxyxyXXXXXXXyXYY xxxxxxxyXXXXXXYYYY xxxxxxxYXYxxxxyXXXXXXyXXXXyyxY
+kernel k=6 r35_other_famopen_2 xxxxxxxyxyXXXXXXXyXYY xxxxxxxyXXXXXXYYYY xxxxxxxxxxxxxYXXXXXXyXXXXXXXyXYY
+kernel k=6 r35_other_famopen_3 xxxxxxxyxyXXXXXXXyXYY xxxxxxxyXXXXXXYYYY xxxxxxxyXXXXXXXyXYxyXXXXXXXyXYYxxxxxxxY
+kernel k=6 r35_other_famopen_118 xxxxxxxyxyXXXXXXYYYXyXy xxxxxxyXXXXXXYYYXy xxxxxxxyXXXXXXYYYY
+exact k=6 r35_other_famopen_119 xxxxxxxyyXXXXXXYYYXyy xxxxxxyXXXXXXYYYXy xxxxxxxyXXXXXXYYYY
+exact k=6 r35_other_famopen_269 xxxxxxxyxyXXXXXXXyXYY xxxxxxxyXXXXXXXyXYYY xxxxxxxyXXXXXXYYYY
+kernel k=5 r35_other_famopen_320 xxxxxxyxyXXXXXYYYXyXy xxxxxyXXXXXYYYXy xxxxxxyXXXXXYYYY
+exact k=5 r35_other_famopen_321 xxxxxxyyXXXXXYYYXyy xxxxxyXXXXXYYYXy xxxxxxyXXXXXYYYY
+exact k=5 r35_other_famopen_338 xxxxxxyxyXXXXXXyXYY xxxxxxyXXXXXXyXYYY xxxxxxyXXXXXYYYY
+kernel k=5 r35_other_famopen_339 xxxxxxyxyXXXXXXyXYY xxxxxxyXXXXXYYYY xxxxxxxxxxxYXXXXXyXXXXXXyXYY
+cases 1361: closed by the uniform lemmas 14 (exact shapes 7, kernel form 7)
+
+## 7. Hub partner tests left open by the program (HUBOPEN): each covered by a Lean theorem (round36_fthree_hubcheck.py)
+HUBOPEN lines 37: tenth-hub type 22, Lemma-H type 15, not covered 0
+
+## 8. Lean (no sorry, no native_decide)
+'ACResearch.Round36.FThreeHub.hub10_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round36.FThreeHub.hub10_sep_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round36.FThreeHub.hub10_not_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round36.FThreeRecPair.recpair_sep_mod2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round36.FThreeRecPair.recpair_sep_mod4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round36.FThreeRecPair.recpair_sep_mod8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round36.FThreeRecPair.recpair_sep_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round36.FThreeRecPair.recpair_sep_of_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round36.FThreeRecPair.recpair_sep_all2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round36.FThreeRecPair.hubpartner_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round36.FThreeRecPair.recpair_sep_ck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round36.FThreeRecPair.recpair_sep_dk' depends on axioms: [propext, Classical.choice, Quot.sound]
+# lines mentioning sorry|native_decide (docstrings only): lean/ACResearch/Round36/FThreeHub.lean:1
+# lines mentioning sorry|native_decide (docstrings only): lean/ACResearch/Round36/FThreeRecPair.lean:1

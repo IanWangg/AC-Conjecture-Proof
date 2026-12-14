@@ -1,0 +1,20 @@
+# Round 36, track fthree: residue-class certificates for the recurring pair (W_k, a_k, b_k),
+#   W_k = x^{k+1} y x y x^{-k-1} y x^{-1} y^{-2},  a_k = x^{k+1} y x^{-k} y,  b_k = x^{k+1} y x^{-k} y^{-4}.
+# REC d r k0 n img(x) img(y): rho(x)^d = 1, rho(W_k) = 1 and cycle types of rho(a_k), rho(b_k) differ for every k = r mod d
+#   (periodicity lemma), checked for k0 <= k <= 400 by experiments/round36_fthree_recpair.py check; base cases k0 in
+#   round36_fthree_recpair_base.txt (round31_bridge2_check.py sep).  Superseded by Lemma R (Lean recpair_sep_all, every k >= 1).
+REC 4 1 1 5 0 3 4 2 1 1 2 0 3 4
+REC 2 0 2 4 0 1 3 2 1 2 0 3
+REC 6 2 2 7 0 3 5 6 1 4 2 1 2 0 3 4 5 6
+REC 8 3 3 9 0 3 5 7 1 8 2 6 4 1 2 0 3 4 5 6 7 8
+REC 3 0 3 9 0 3 6 4 1 2 5 7 8 1 5 0 7 4 8 6 2 3
+REC 12 3 3 8 0 3 6 5 1 4 7 2 1 5 0 2 3 7 6 4
+REC 5 3 3 10 1 4 0 5 6 9 2 8 3 7 1 5 3 0 7 4 9 2 6 8
+REC 6 4 4 7 0 3 5 2 1 6 4 1 2 0 6 5 4 3
+REC 10 4 4 7 1 0 3 5 2 6 4 1 2 0 3 4 5 6
+REC 12 5 5 7 1 2 0 5 6 4 3 0 1 3 4 2 5 6
+REC 9 7 7 10 0 3 5 7 1 4 2 9 6 8 1 3 0 2 5 7 9 6 4 8
+REC 6 1 7 9 0 3 6 5 1 8 2 4 7 1 5 0 6 4 2 8 3 7
+REC 3 1 7 8 0 3 6 4 1 5 7 2 1 5 0 4 6 2 7 3
+REC 7 5 19 9 0 1 4 7 6 2 3 8 5 1 3 0 4 8 5 2 7 6
+REC 21 19 19 10 1 3 0 7 2 8 5 9 6 4 0 3 5 8 1 4 2 6 9 7

@@ -1,0 +1,44 @@
+# Round 36, track fthree: exact SL(2,F_p) trace separations (second, structural certificates) for the cover-kind F3 cases
+# (round36_fthree_sl2search.py FAMSEP 31 cover on certificates/round36_fthree_{f3,f3b20,f3re}_famsep.txt).  Line: SEP W u v p=P X=.. Y=..
+# x -> X, y -> Y is a homomorphism G_W -> SL(2,p) and tr u != tr v, so u is conjugate to neither v nor v^-1 (checker:
+# experiments/round32_conj_sl2check.py).  Most lines have p = 5: the image is SL(2,5) = 2.A5 (binary icosahedral group); the traces of u
+# and v differ by sign, i.e. u and v differ by the central element -1, which is invisible in every PSL(2) quotient.
+# The last 5 lines (f3_famopen_8 at p = 37; f3re_4, f3re_7, f3re_9, f3re_10 at p = 41) were found by the C version
+# experiments/round36_fthree_sl2fast.c (no certificate exists for them with p <= 31).  So all 37 cover-kind F3 cases have one.
+SEP xxxyXYYYxyXXXyy xxxxYXXXY xxxxyXXXy p=5 X=0,4,1,0 Y=1,2,3,2 #case f3_famopen_10
+SEP xxxyXYYYxyXXXyy xxxxyXXXy xxxyXYXyyyxYXXXY p=5 X=0,4,1,0 Y=1,2,3,2 #case f3_famopen_15
+SEP xxxyXYYYxyXXXyy xxxYXYYXXXY xxxyXyyXXXy p=5 X=0,4,1,0 Y=1,2,3,2 #case f3_famopen_16
+SEP xxxyXYYYxyXXXyy xxxyXyyXXXy xxxyXYYYYYXXXy p=5 X=0,4,1,0 Y=1,2,3,2 #case f3_famopen_17
+SEP xxxyXYYYxyXXXyy xxxYXyyyyyXXXY xxxyXYYYYYXXXy p=5 X=0,4,1,0 Y=1,2,3,2 #case f3_famopen_20
+SEP xxxyXYYYxyXXXyy xxxYXyXYYYxyXXXy xxxyXYXyyyxYXXXY p=5 X=0,4,1,0 Y=1,2,3,2 #case f3_famopen_23
+SEP xxxxyXXYYXyXXXYYXy xxxxyyxxYXy xxxxxxyxxxyxxxxyy p=5 X=0,4,1,2 Y=0,1,4,2 #case f3_famopen_26
+SEP xxxxyXXYYXyXXXYYXy xxxxxxyxxxyxxxxyy xxxxxxxyxYXXXYXXXXYXXXXYxyy p=5 X=0,4,1,2 Y=0,1,4,2 #case f3_famopen_27
+SEP xxxyXXyyXYxxxYYXY xxxYXYxxyXY xxxyXXXyxYYxxY p=5 X=0,4,1,0 Y=1,0,1,1 #case f3_famopen_28
+SEP xxxyXXYYxyyXXYYXy xyyxYYXyyxY xxxxYYxyyXYYXy p=29 X=0,28,1,8 Y=0,2,14,22 #case f3_famopen_47
+SEP xxxxyXXYXyyyXXYYY xxyyyxYYYxy xxxxxYXyyyXYYY p=5 X=0,4,1,3 Y=1,3,1,4 #case f3_famopen_59
+SEP xxxxxyyXXyXYXXyXYYY xxYYXyyyyxY xxxxxyyyxYxxYYXy p=5 X=0,4,1,3 Y=0,1,4,3 #case f3b20_15
+SEP xxxxyXXYYXyXXXYYXy xxxxyyxxYXy xxxxxxxyxxxxyxxxyxxxyXYXXXXYxyy p=5 X=0,4,1,2 Y=0,1,4,2 #case f3b20_21
+SEP xxxxyXXYYXyXXXYYXy xxxxyyxxYXy xxxxxyXXYYXyXYXyxxxyxxxyxxxxy p=5 X=0,4,1,2 Y=0,1,4,2 #case f3b20_22
+SEP xxxxyXXYYXyXXXYYXy xxxxxxyxxxyxxxxyy xxxxxxxyxxxxyxxxyXYXXXXXYXXXXYxyy p=5 X=0,4,1,2 Y=0,1,4,2 #case f3b20_23
+SEP xxxxyXXYYXyXXXYYXy xxxxxxxyxYXXXYXXXXYXXXXYxyy xxxxxxxyxxxxyxxxyxxxyXYXXXXYxyy p=5 X=0,4,1,2 Y=0,1,4,2 #case f3b20_24
+SEP xxxxyXXYYXyXXXYYXy xxxxxxxyxYXXXYXXXXYXXXXYxyy xxxxxyXXYYXyXYXyxxxyxxxyxxxxy p=5 X=0,4,1,2 Y=0,1,4,2 #case f3b20_25
+SEP xxxxyXXYYXyXXXYYXy xxxxxxxyxxxxyxxxyxxxyXYXXXXYxyy xxxxxxxyxxxxyxxxyXYXXXXXYXXXXYxyy p=5 X=0,4,1,2 Y=0,1,4,2 #case f3b20_26
+SEP xxxxyXXYYXyXXXYYXy xxxxxyXXYYXyXYXyxxxyxxxyxxxxy xxxxxxxyxxxxyxxxyXYXXXXXYXXXXYxyy p=5 X=0,4,1,2 Y=0,1,4,2 #case f3b20_27
+SEP xxxyXYYXXYxyXYxxyyy xxxyXYxxyXy xxxyxxyyxYXXXY p=5 X=0,4,1,0 Y=1,0,1,1 #case f3b20_29
+SEP xxxxyXXYXyyxYXXyXYY xyXYYxyyyxY xxxxxYXyyxYXyXYY p=7 X=0,6,1,5 Y=0,2,3,1 #case f3b20_39
+SEP xxxxxyyXYXyXXYXyXYY XXXXXyyXYXyXYYxy xxxxxyyxYxyxYYxy p=5 X=0,4,1,3 Y=0,1,4,1 #case f3b20_74
+SEP xxxxyxYYxxxYXYXyXXXy xxxxyXXXYXYXyXXXy xxxxyxYYXXXXyXXXy p=7 X=0,6,1,3 Y=0,3,2,1 #case f3b20_173
+SEP xxxyxYxYYxyXYXyXYXXY xxxyyyyyxyXYXyXYXXY xxxyxYxYYxYYYYXYXXY p=5 X=0,4,1,1 Y=0,4,1,0 #case f3b20_182
+SEP xxxyXYYYxyXXXyy xxxYXYYXXXY xxxyXYYYYYYYYXXXy p=5 X=0,4,1,0 Y=1,2,3,2 #case f3re_5
+SEP xxxyXYYYxyXXXyy xxxyXyyXXXy xxxyXyyyyyXXXy p=5 X=0,4,1,0 Y=1,2,3,2 #case f3re_6
+SEP xxxyXYYYxyXXXyy xxxyXYYYYYXXXy xxxyXYYYYYYYYXXXy p=5 X=0,4,1,0 Y=1,2,3,2 #case f3re_8
+SEP xxxyXYYYxyXXXyy xxxYXyyyyyXXXY xxxyXyyyyyXXXy p=5 X=0,4,1,0 Y=1,2,3,2 #case f3re_11
+SEP xxxyXYYYxyXXXyy xxxYXyyyyyyyyXXXY xxxyXYYYYYYYYXXXy p=5 X=0,4,1,0 Y=1,2,3,2 #case f3re_16
+SEP xxxyXYYYxyXXXyy xxxyXYYYYYYYYXXXy xxxyXyyyyyXXXy p=5 X=0,4,1,0 Y=1,2,3,2 #case f3re_17
+SEP xxxyXYYYxyXXXyy xxxYXYYYYYXXXY xxxyXyyyyyXXXy p=5 X=0,4,1,0 Y=1,2,3,2 #case f3re_18
+SEP xxxyXyxyXYYxyxYxyy xyxYxyyyXYY xxyxxyxxyxxyxxyxyxy p=17 X=0,16,1,5 Y=0,5,10,12 #case f3re_27
+SEP xxxyXYYYxyXXXyy xxxyXyyXXXy xxxyXYYYYYYYYXXXy p=41 X=0,40,1,8 Y=1,11,15,2 #case f3re_4
+SEP xxxyXYYYxyXXXyy xxxYXYYXXXY xxxyXyyyyyXXXy p=41 X=0,40,1,8 Y=1,11,15,2 #case f3re_7
+SEP xxxyXYYYxyXXXyy xxxYXyyyyyXXXY xxxyXYYYYYYYYXXXy p=41 X=0,40,1,8 Y=1,11,15,2 #case f3re_9
+SEP xxxyXYYYxyXXXyy xxxyXYYYYYXXXy xxxyXyyyyyXXXy p=41 X=0,40,1,8 Y=1,11,15,2 #case f3re_10
+SEP xxxyXYYYXXYxyy yyyyXYYYX xxxxYXXXY p=37 X=0,36,1,7 Y=4,12,24,26 #case f3_famopen_8
