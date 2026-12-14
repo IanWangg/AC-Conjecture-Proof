@@ -1,0 +1,32 @@
+== Round 37 bridge: the three excess-1 WL-bottleneck violations of the Round 35 bwl-30 E562 grid
+== single-family BFS (open36 --ref REF --wl 30 --bwl 28 --L 40|44 --budget 3000000 --depth 1 --node W,minw,0,1,-1,0)
+-- component 31140, cap 40
+# nodes 1 (by depth: 1:1; by kind: given:1), classes 1, frozen-family searches 1 (hit budget: 0; skipped as explored components: 0), states 554, recorded states 554
+# torus states met: T(2,5):1
+# T(2,P) end states: reflection in D 1, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 0.3s
+E xxxyxxxyxYXXXYXXXyyxYYXXyXYY|xyyyxYY T(2,5) 1,1,0,-1
+-- component 23859, cap 40
+# nodes 1 (by depth: 1:1; by kind: given:1), classes 1, frozen-family searches 1 (hit budget: 0; skipped as explored components: 0), states 555, recorded states 555
+# torus states met: T(2,5):1
+# T(2,P) end states: reflection in D 1, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 0.3s
+E xxxyxxxyxYXXXYXXXyyxYYXXyXYY|xyyyxYY T(2,5) 1,1,0,-1
+-- component 23859, cap 44
+# nodes 1 (by depth: 1:1; by kind: given:1), classes 1, frozen-family searches 1 (hit budget: 0; skipped as explored components: 0), states 1088, recorded states 1088
+# torus states met: T(2,5):1
+# T(2,P) end states: reflection in D 1, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 0.7s
+E xxxyxxxyxYXXXYXXXyyxYYXXyXYY|xyyyxYY T(2,5) 1,1,0,-1
+-- component 9671, cap 40
+# nodes 1 (by depth: 1:1; by kind: given:1), classes 1, frozen-family searches 1 (hit budget: 0; skipped as explored components: 0), states 223, recorded states 223
+# torus states met: T(2,5):1
+# T(2,P) end states: reflection in D 1, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 0.1s
+E xxxyxxxyxxxyXYXXXyyxYYXXyyxY|xyyyxYY T(2,5) 1,1,0,-1
+-- component 9671, cap 44
+# nodes 1 (by depth: 1:1; by kind: given:1), classes 1, frozen-family searches 1 (hit budget: 0; skipped as explored components: 0), states 260, recorded states 260
+# torus states met: T(2,5):1
+# T(2,P) end states: reflection in D 1, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 0.1s
+E xxxyxxxyxxxyXYXXXyyxYYXXyyxY|xyyyxYY T(2,5) 1,1,0,-1
+
+== explicit frozen paths (certificates/round37_bridge_violpaths.txt) and independent check (experiments/round37_bridge_pathcheck.py)
+W xxxyxxxyxYXXXYXXXyyxYYXXyXYY from xxxxYXXXYXXXyyxYYXXY... to xyyyxYY steps 4 max partner length 39 VALID
+W xxxyxxxyxYXXXYXXXyyxYYXXyXYY from xxxxxYXXXYXXXYXXXYXX... to xyyyxYY steps 5 max partner length 41 VALID
+W xxxyxxxyxxxyXYXXXyyxYYXXyyxY from xxxyxxxyxxxyxxyxYXXX... to xyyyxYY steps 3 max partner length 51 VALID

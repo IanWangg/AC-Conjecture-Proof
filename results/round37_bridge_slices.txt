@@ -1,0 +1,65 @@
+== exact slices (Lemma E) of the two base families, normal frames x^7y^2 (partner c0) and x^5y^2 (partner c1)
+-- ./open36 --torusfam 7,2,c0,40,10
+TORUSFAM P 7 Q 2 s xyXYXXXYXXXYXXXXYXXXYXXXYXyxxxxyxxxyxxxyxxx L 40 key 7,2:x1y1x3y1x3y1x4y1x3y1x3y1x1y1x3y1x4y1x4y1x3y1|1: exact slice 331 words (ok 1, block sequences 330) 0.01s; by length: 40:330 43:1
+  key check of every listed word: 0 bad
+  BFS ball (frozen_family, budget 10): 1 words (complete) 0.00s; BFS words in the exact slice: 1 / 1; exact words not in the BFS ball: 330
+  BFS ball by length: 43:1
+  exact slice: T(2,.) words 1, other torus words 0; non-torus words by WL: 27:4 29:24 31:20 33:13 35:66 37:97 39:106
+-- ./open36 --torusfam 7,2,c0,42,10
+TORUSFAM P 7 Q 2 s xyXYXXXYXXXYXXXXYXXXYXXXYXyxxxxyxxxyxxxyxxx L 42 key 7,2:x1y1x3y1x3y1x4y1x3y1x3y1x1y1x3y1x4y1x4y1x3y1|1: exact slice 31186 words (ok 1, block sequences 31185) 0.20s; by length: 40:330 41:3267 42:27588 43:1
+  key check of every listed word: 0 bad
+  BFS ball (frozen_family, budget 10): 10 words (BUDGET HIT) 0.00s; BFS words in the exact slice: 10 / 10; exact words not in the BFS ball: 31176
+  BFS ball by length: 41:3 42:6 43:1
+  exact slice: T(2,.) words 1, other torus words 0; non-torus words by WL: 19:2 21:7 22:1 23:3 24:16 25:94 26:28 27:139 28:28 29:127 30:244 31:904 32:324 33:1290 34:116 35:683 36:874 37:3471 38:1468 39:6183 40:1278 41:8715 42:5190
+-- ./open36 --torusfam 7,2,c0,44,10
+TORUSFAM P 7 Q 2 s xyXYXXXYXXXYXXXXYXXXYXXXYXyxxxxyxxxyxxxyxxx L 44 key 7,2:x1y1x3y1x3y1x4y1x3y1x3y1x1y1x3y1x4y1x4y1x3y1|1: exact slice 1167749 words (ok 1, block sequences 1167749) 2.25s; by length: 40:330 41:3267 42:27588 43:171644 44:964920
+  key check of every listed word: 0 bad
+  BFS ball (frozen_family, budget 10): 10 words (BUDGET HIT) 0.00s; BFS words in the exact slice: 10 / 10; exact words not in the BFS ball: 1167739
+  BFS ball by length: 42:2 43:1 44:7
+  exact slice: T(2,.) words 1, other torus words 0; non-torus words by WL: 19:2 20:6 21:13 22:41 23:59 24:25 25:115 26:232 27:602 28:817 29:1303 30:560 31:2382 32:3128 33:9200 34:6457 35:17151 36:6425 37:19613 38:25921 39:64139 40:56689 41:142168 42:80750 43:324889 44:405061
+-- ./open36 --torusfam 5,2,c1,49,10
+TORUSFAM P 5 Q 2 s YXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYxyxxyxxxyxxxyxxyxxxyxxxyxxyx L 49 key 5,2:x1y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x1y1x2y1x3y1x3y1x2y1x3y1x3y1x2y1|1: exact slice 19449 words (ok 1, block sequences 19448) 0.03s; by length: 49:19448 59:1
+  key check of every listed word: 0 bad
+  BFS ball (frozen_family, budget 10): 1 words (complete) 0.00s; BFS words in the exact slice: 1 / 1; exact words not in the BFS ball: 19448
+  BFS ball by length: 59:1
+  exact slice: T(2,.) words 1, other torus words 0; non-torus words by WL: 35:57 37:312 39:626 41:1632 43:2570 45:3808 46:636 47:4866 48:4941
+-- ./open36 --torusfam 5,2,c1,51,10
+TORUSFAM P 5 Q 2 s YXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYxyxxyxxxyxxxyxxyxxxyxxxyxxyx L 51 key 5,2:x1y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x1y1x2y1x3y1x3y1x2y1x3y1x3y1x2y1|1: exact slice 3174003 words (ok 1, block sequences 3174002) 5.40s; by length: 49:19448 50:293046 51:2861508 59:1
+  key check of every listed word: 0 bad
+  BFS ball (frozen_family, budget 10): 1 words (complete) 0.00s; BFS words in the exact slice: 1 / 1; exact words not in the BFS ball: 3174002
+  BFS ball by length: 59:1
+  exact slice: T(2,.) words 1, other torus words 0; non-torus words by WL: 29:12 31:152 32:51 33:816 34:412 35:4665 36:1513 37:13110 38:6346 39:45706 40:11709 41:90535 42:26306 43:195954 44:41416 45:325960 46:70561 47:456577 48:214409 49:640721 50:738972 51:288099
+
+== slice dumps used below: DUMPSLICE=slice_f0_L44.txt DUMPWL=32 ./open37 --torusfam 7,2,c0,44,10 ; DUMPSLICE=slice_f1_L51.txt DUMPWL=34 ./open37 --torusfam 5,2,c1,51,10
+  9286 slice_f0_L44.txt
+  1444 slice_f1_L51.txt
+ 10730 total
+
+== lambda statistics (python3 experiments/round37_bridge_lamstat.py)
+slice_f0_L44.txt WL <= 30 lambda - WL: {9: 2943, 14: 6, 15: 766, 16: 60}  lambda: {28: 2, 29: 6, 30: 12, 31: 31, 32: 51, 33: 23, 34: 91, 35: 204, 36: 477, 37: 625, 38: 1014, 39: 428, 40: 24, 41: 28, 42: 110, 43: 174, 44: 347, 45: 128}
+slice_f1_L51.txt WL <= 34 lambda - WL: {7: 1144, 11: 299}  lambda: {36: 12, 38: 132, 39: 45, 40: 645, 41: 310, 42: 20, 43: 6, 44: 171, 45: 102}
+
+== f0 exact slice at cap 45 (DUMPSLICE=slice_f0_L45_w30.txt DUMPWL=30 ./open37 --torusfam 7,2,c0,45,10)
+TORUSFAM P 7 Q 2 s xyXYXXXYXXXYXXXXYXXXYXXXYXyxxxxyxxxyxxxyxxx L 45 key 7,2:x1y1x3y1x3y1x4y1x3y1x3y1x1y1x3y1x4y1x4y1x3y1|1: exact slice 5924720 words (ok 1, block sequences 5924720) 10.18s; by length: 40:330 41:3267 42:27588 43:171644 44:964920 45:4756971
+  key check of every listed word: 0 bad
+  BFS ball (frozen_family, budget 10): 10 words (BUDGET HIT) 0.00s; BFS words in the exact slice: 10 / 10; exact words not in the BFS ball: 5924710
+  BFS ball by length: 42:2 43:1 44:7
+  exact slice: T(2,.) words 1, other torus words 0; non-torus words by WL: 19:2 20:6 21:23 22:51 23:97 24:83 25:115 26:337 27:694 28:1553 29:1762 30:3357 31:2382 32:7193 33:9742 34:25325 35:20030 36:49290 37:27427 38:69829 39:102094 40:224925 41:249061 42:596266 43:431905 44:1689204 45:2411966
+real	7m3.839s
+
+== exact lambda (full Whitehead descent, Gersten): python3 experiments/round37_bridge_lamfull.py DUMP T WLMAX
+slice_f0_L44.txt WL <= 30 exact lambda - WL: {9: 2943, 14: 6, 15: 766, 16: 60}
+  examples with the largest excess 16 : [(27, 'xxxxYxxxyXXXXyxYxxxYXXXyXXXyXXXXyxYxxxyxxxY'), (27, 'xxxxYxxxyXXXXyxYxxxYXXXyXXXyxxxYxyXXXXyxxxY'), (27, 'xxxxYxxxyXXXXyxYxxxyXXXyXXXYxxxYxyXXXXyxxxY')]
+slice_f0_L45_w30.txt WL <= 30 exact lambda - WL: {9: 6377, 14: 6, 15: 1477, 16: 192, 17: 28}
+  examples with the largest excess 17 : [(27, 'xxxxYxxxxYxxxYxyXXXXyXXXXyXXXYxxxyXXXXyxYxxxy'), (27, 'xxxxYxxxyXXXXyxYxxxYxxxxYXXXyXXXXyxYxxxyXXXXy'), (27, 'xxxxYxxxxYxxxYxyXXXXyXXXXyXXXYxxxyxxxYxyXXXXy')]
+slice_f1_L51.txt WL <= 34 exact lambda - WL: {7: 1144, 11: 299}
+  examples with the largest excess 11 : [(34, 'xxxYXyXXyXXYxxYXXyXXYxxYXXyXXyXyXXYxxYxxyXXyxxYxxY'), (34, 'xxxYxxYxxYXXYXyXXyXXYxxYXXyXXYxxyXXyXXyXyXXyxxYxxY'), (34, 'xxxYxxYxxYXXyXYXXyXXYxxYXXyXXYxxyXXyXXyXyXXyxxYxxY')]
+== per-class minimal exact excess: python3 experiments/round37_bridge_clsexcess.py DUMP T 30
+slice_f0_L44.txt classes 1789 per-class minimal exact excess: {9: 1371, 14: 3, 15: 385, 16: 30}
+classes whose minimal excess is the largest: ['XXXYXXXyXYYXYxxxyxyXYYXXXyy', 'XXXYXYxxxyxyXYYXXXyyXXXYYXy', 'XXXYXYYYXyXXXYxxxyyXXXYXyxy', 'XXXYXXXyXYxYYxxxyXXXYXyyyXy', 'XXXYXXXyXYXXXyxxxYYxYXyyyXy']
+slice_f0_L45_w30.txt classes 3812 per-class minimal exact excess: {9: 2957, 14: 3, 15: 742, 16: 96, 17: 14}
+classes whose minimal excess is the largest: ['XXXXYXXXyXYYXXXyxxxYYYXyxyy', 'XXXXYXXXyyXYxYYxxxyyXYXXXyy', 'XXXXYYXyXXXYXXXyxxxYYYXyxyy', 'XXXXYYXyXXXYYxxxyXXXYYXyxyy', 'XXXXYYxYYxxxyxYxxxyyyxxxYxy']
+== WL of the 14 classes with minimal excess 17 (cap 45; all 14 are among the 856 classes absent from the grid):
+      1 21
+     13 27
+slice_f0_L44 lambda range 28 45; slice_f0_L45_w30 lambda range 28 45; slice_f1_L51 lambda range 36 45 (exact, WL <= 30/30/34)

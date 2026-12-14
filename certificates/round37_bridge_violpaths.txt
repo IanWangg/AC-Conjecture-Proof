@@ -1,0 +1,9 @@
+# Round 37, track bridge: explicit frozen paths for the three excess-1 bottleneck violations of the Round 35 bwl-30 E562 grid
+# (components 31140 and 23859: W = xxxyxxxyxYXXXYXXXyyxYYXXyXYY; component 9671: W = xxxyxxxyxxxyXYXXXyyxYYXXyyxY).
+# Each line: frozen relator W, start partner a (the component's minimal partner), end partner b = xyyyxYY (a T(2,5) word),
+# and a path of partners in which each word arises from the previous one by multiplying with a rotation of W^{+-1}
+# and cyclic reduction (up to rotation and inversion).  Produced by: open36 --fconnect W,a,xyyyxYY,52,20000000
+# (open36 = g++ -O2 -std=c++17 experiments/round36_torus_open.cpp).  Check: python3 experiments/round37_bridge_pathcheck.py THISFILE
+FCONNECT W xxxyxxxyxYXXXYXXXyyxYYXXyXYY a xxxxYXXXYXXXyyxYYXXYXXYXXYXXYxyxxxyxxxy b xyyyxYY cap 52 budget 20000000: CONNECTED, path length 4: xxxxYXXXYXXXyyxYYXXYXXYXXYXXYxyxxxyxxxy xxxyxxxyxxxYXXXYXXXyyxYYXXYXXYXXYxy xxxyxxxyxxYXXXYXXXyyxYYXXYXXYxy xxxyxxxyxYXXXYXXXyyxYYXXYxy xyyyxYY
+FCONNECT W xxxyxxxyxYXXXYXXXyyxYYXXyXYY a xxxxxYXXXYXXXYXXXYXXYXXYXXYXXyXYYxxxyxxxy b xyyyxYY cap 52 budget 20000000: CONNECTED, path length 5: xxxxxYXXXYXXXYXXXYXXYXXYXXYXXyXYYxxxyxxxy xxxxYXXXYXXXYXXXYXXYXXYXXyXYYxxxyxxxy xxxyxxxyxxxyXXXYXXXYXXXyyxYxxyxxy xxxyxxxyxxxyXXYXXXYXXXyyxYxxy xxxyxxxyxxxyXYXXXYXXXyyxY xyyyxYY
+FCONNECT W xxxyxxxyxxxyXYXXXyyxYYXXyyxY a xxxyxxxyxxxyxxyxYXXXYXXXYXXXYxyxYXXXYXXXYXXXyXYYxxy b xyyyxYY cap 52 budget 20000000: CONNECTED, path length 3: xxxyxxxyxxxyxxyxYXXXYXXXYXXXYxyxYXXXYXXXYXXXyXYYxxy xxxyxxxyxxxyxxyxYXXXYXXXYXXXYXXyyxY xxxyxxxyxxxyXyyxYYXXyyxYYXXyyxY xyyyxYY

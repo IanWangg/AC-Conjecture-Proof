@@ -1,0 +1,161 @@
+== Round 37 bridge: W1 and W2 (decisive question 3)
+== tau-images and matrices: python3 experiments/round37_bridge_taumap.py
+W xxxyxxxyxxYYYXyyyXYXXXYXXXYXy tau(W)~W^+-1 True mu(tau) (-1, 3, 0, 1) ab(W) (-1, 0)
+   xyyyxYY -> tau: XXXYXXXYxyxxxyxY index in list: 3 ab (2, 1)
+   xxxyxxxyxxxyXYXXXYXXXYXy -> tau: XYYYYXyyy index in list: 2 ab (1, 1)
+   xyyyyxYYY -> tau: XXXYXXXYXXXYxyxxxyxxxyxY index in list: 1 ab (2, 1)
+   xxxyxxxyXYXXXYXy -> tau: XYYYXyy index in list: 0 ab (1, 1)
+W xxxxyXXXYYYXYYYXYxyyyxyyyxyyy tau(W)~W^+-1 True mu(tau) (-1, 0, -3, 1) ab(W) (2, 3)
+   xxxxyXXXy -> tau: XYYYXYYYXYYYXyxyyyxyyyxy index in list: 3 ab (1, 2)
+   xyXYYYXYYYXyxyyy -> tau: XXXYxxY index in list: 2 ab (-1, -1)
+   xxxyXXy -> tau: XYYYXYYYXyxyyyxy index in list: 1 ab (1, 2)
+   xyXYYYXYYYXYYYXyxyyyxyyy -> tau: XXXXYxxxY index in list: 0 ab (-1, -1)
+
+== family BFS (open36 --ref REF --wl 60 --bwl 60 --L cap --budget 6000000 --depth 1 --node W,s,program-frame coset)
+-- W2r0_L32
+# round36_torus_open exacttorus=0 wl<=60 bwl<=60 L=32 budget=4000000 depth=1 |ref|=12 hub=0 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: node:xxxxyXXXYYYXYYYXYxyyyxyyyxyyy,xxxxyXXXy,1,-1,-3,2
+# nodes 1 (by depth: 1:1; by kind: given:1), classes 1, frozen-family searches 1 (hit budget: 0; skipped as explored components: 0), states 14, recorded states 14
+# torus states met: T(2,5):1 T(2,7):1
+# T(2,P) end states: reflection in D 2, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 0.0s
+C 0 xxxxyXXXYYYXYYYXYxyyyxyyyxyyy xxxxyXXXy size 14 full 0 coset 1,-1,-3,2 dcoset2 1,-1,-3,2 node 0
+E xxxxyXXXYYYXYYYXYxyyyxyyyxyyy|xxxxyXXXy T(2,7) 2,1,-3,-2
+E xxxxyXXXYYYXYYYXYxyyyxyyyxyyy|xyXYYYXYYYXyxyyy T(2,5) 1,0,-3,-1
+-- W2r0_L40
+# round36_torus_open exacttorus=0 wl<=60 bwl<=60 L=40 budget=4000000 depth=1 |ref|=12 hub=0 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: node:xxxxyXXXYYYXYYYXYxyyyxyyyxyyy,xxxxyXXXy,1,-1,-3,2
+# nodes 1 (by depth: 1:1; by kind: given:1), classes 1, frozen-family searches 1 (hit budget: 0; skipped as explored components: 0), states 354, recorded states 354
+# torus states met: T(2,5):1 T(2,7):1
+# T(2,P) end states: reflection in D 2, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 0.2s
+C 0 xxxxyXXXYYYXYYYXYxyyyxyyyxyyy xxxxyXXXy size 354 full 0 coset 1,-1,-3,2 dcoset2 1,-1,-3,2 node 0
+E xxxxyXXXYYYXYYYXYxyyyxyyyxyyy|xxxxyXXXy T(2,7) 2,1,-3,-2
+E xxxxyXXXYYYXYYYXYxyyyxyyyxyyy|xyXYYYXYYYXyxyyy T(2,5) 1,0,-3,-1
+-- W2r0_L44
+# round36_torus_open exacttorus=0 wl<=60 bwl<=60 L=44 budget=6000000 depth=1 |ref|=12 hub=0 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: node:xxxxyXXXYYYXYYYXYxyyyxyyyxyyy,xxxxyXXXy,1,-1,-3,2
+# nodes 1 (by depth: 1:1; by kind: given:1), classes 1, frozen-family searches 1 (hit budget: 0; skipped as explored components: 0), states 1037, recorded states 1037
+# torus states met: T(2,5):1 T(2,7):1
+# T(2,P) end states: reflection in D 2, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 0.9s
+C 0 xxxxyXXXYYYXYYYXYxyyyxyyyxyyy xxxxyXXXy size 1037 full 0 coset 1,-1,-3,2 dcoset2 1,-1,-3,2 node 0
+E xxxxyXXXYYYXYYYXYxyyyxyyyxyyy|xxxxyXXXy T(2,7) 2,1,-3,-2
+E xxxxyXXXYYYXYYYXYxyyyxyyyxyyy|xyXYYYXYYYXyxyyy T(2,5) 1,0,-3,-1
+-- W2r0_L48
+# round36_torus_open exacttorus=0 wl<=60 bwl<=60 L=48 budget=6000000 depth=1 |ref|=12 hub=0 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: node:xxxxyXXXYYYXYYYXYxyyyxyyyxyyy,xxxxyXXXy,1,-1,-3,2
+# nodes 1 (by depth: 1:1; by kind: given:1), classes 1, frozen-family searches 1 (hit budget: 0; skipped as explored components: 0), states 3032, recorded states 3032
+# torus states met: T(2,5):1 T(2,7):1
+# T(2,P) end states: reflection in D 2, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 2.8s
+C 0 xxxxyXXXYYYXYYYXYxyyyxyyyxyyy xxxxyXXXy size 3032 full 0 coset 1,-1,-3,2 dcoset2 1,-1,-3,2 node 0
+E xxxxyXXXYYYXYYYXYxyyyxyyyxyyy|xxxxyXXXy T(2,7) 2,1,-3,-2
+E xxxxyXXXYYYXYYYXYxyyyxyyyxyyy|xyXYYYXYYYXyxyyy T(2,5) 1,0,-3,-1
+-- W2t2_L32
+# round36_torus_open exacttorus=0 wl<=60 bwl<=60 L=32 budget=4000000 depth=1 |ref|=12 hub=0 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: node:xxxxyXXXYYYXYYYXYxyyyxyyyxyyy,xxxyXXy,1,-1,-3,2
+# nodes 1 (by depth: 1:1; by kind: given:1), classes 1, frozen-family searches 1 (hit budget: 0; skipped as explored components: 0), states 21, recorded states 21
+# torus states met: T(2,5):1 T(2,7):1
+# T(2,P) end states: reflection in D 2, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 0.0s
+C 0 xxxxyXXXYYYXYYYXYxyyyxyyyxyyy xxxyXXy size 21 full 0 coset 1,-1,-3,2 dcoset2 1,-1,-3,2 node 0
+E xxxxyXXXYYYXYYYXYxyyyxyyyxyyy|xxxyXXy T(2,5) 2,1,-3,-2
+E xxxxyXXXYYYXYYYXYxyyyxyyyxyyy|xyXYYYXYYYXYYYXyxyyyxyyy T(2,7) 1,0,-3,-1
+-- W2t2_L40
+# round36_torus_open exacttorus=0 wl<=60 bwl<=60 L=40 budget=4000000 depth=1 |ref|=12 hub=0 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: node:xxxxyXXXYYYXYYYXYxyyyxyyyxyyy,xxxyXXy,1,-1,-3,2
+# nodes 1 (by depth: 1:1; by kind: given:1), classes 1, frozen-family searches 1 (hit budget: 0; skipped as explored components: 0), states 344, recorded states 344
+# torus states met: T(2,5):1 T(2,7):1
+# T(2,P) end states: reflection in D 2, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 0.2s
+C 0 xxxxyXXXYYYXYYYXYxyyyxyyyxyyy xxxyXXy size 344 full 0 coset 1,-1,-3,2 dcoset2 1,-1,-3,2 node 0
+E xxxxyXXXYYYXYYYXYxyyyxyyyxyyy|xxxyXXy T(2,5) 2,1,-3,-2
+E xxxxyXXXYYYXYYYXYxyyyxyyyxyyy|xyXYYYXYYYXYYYXyxyyyxyyy T(2,7) 1,0,-3,-1
+-- W1a_L32
+# round36_torus_open exacttorus=0 wl<=60 bwl<=60 L=32 budget=4000000 depth=1 |ref|=12 hub=0 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: node:xxxyxxxyxxYYYXyyyXYXXXYXXXYXy,xyyyxYY,0,1,-1,0
+# nodes 1 (by depth: 1:1; by kind: given:1), classes 1, frozen-family searches 1 (hit budget: 0; skipped as explored components: 0), states 20, recorded states 20
+# torus states met: T(2,5):1 T(2,7):1
+# T(2,P) end states: reflection in D 2, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 0.0s
+C 0 xxxyxxxyxxYYYXyyyXYXXXYXXXYXy xyyyxYY size 20 full 0 coset 0,1,-1,0 dcoset2 0,1,-1,0 node 0
+E xxxyxxxyxxYYYXyyyXYXXXYXXXYXy|xxxyxxxyxxxyXYXXXYXXXYXy T(2,7) 2,1,-3,-2
+E xxxyxxxyxxYYYXyyyXYXXXYXXXYXy|xyyyxYY T(2,5) 1,1,0,-1
+-- W1a_L40
+# round36_torus_open exacttorus=0 wl<=60 bwl<=60 L=40 budget=4000000 depth=1 |ref|=12 hub=0 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: node:xxxyxxxyxxYYYXyyyXYXXXYXXXYXy,xyyyxYY,0,1,-1,0
+# nodes 1 (by depth: 1:1; by kind: given:1), classes 1, frozen-family searches 1 (hit budget: 0; skipped as explored components: 0), states 236, recorded states 236
+# torus states met: T(2,5):1 T(2,7):1
+# T(2,P) end states: reflection in D 2, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 0.1s
+C 0 xxxyxxxyxxYYYXyyyXYXXXYXXXYXy xyyyxYY size 236 full 0 coset 0,1,-1,0 dcoset2 0,1,-1,0 node 0
+E xxxyxxxyxxYYYXyyyXYXXXYXXXYXy|xxxyxxxyxxxyXYXXXYXXXYXy T(2,7) 2,1,-3,-2
+E xxxyxxxyxxYYYXyyyXYXXXYXXXYXy|xyyyxYY T(2,5) 1,1,0,-1
+-- W1b_L32
+# round36_torus_open exacttorus=0 wl<=60 bwl<=60 L=32 budget=4000000 depth=1 |ref|=12 hub=0 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: node:xxxyxxxyxxYYYXyyyXYXXXYXXXYXy,xyyyyxYYY,0,1,-1,0
+# nodes 1 (by depth: 1:1; by kind: given:1), classes 1, frozen-family searches 1 (hit budget: 0; skipped as explored components: 0), states 12, recorded states 12
+# torus states met: T(2,5):1 T(2,7):1
+# T(2,P) end states: reflection in D 2, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 0.0s
+C 0 xxxyxxxyxxYYYXyyyXYXXXYXXXYXy xyyyyxYYY size 12 full 0 coset 0,1,-1,0 dcoset2 0,1,-1,0 node 0
+E xxxyxxxyxxYYYXyyyXYXXXYXXXYXy|xxxyxxxyXYXXXYXy T(2,5) 2,1,-3,-2
+E xxxyxxxyxxYYYXyyyXYXXXYXXXYXy|xyyyyxYYY T(2,7) 1,1,0,-1
+-- W1b_L40
+# round36_torus_open exacttorus=0 wl<=60 bwl<=60 L=40 budget=4000000 depth=1 |ref|=12 hub=0 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: node:xxxyxxxyxxYYYXyyyXYXXXYXXXYXy,xyyyyxYYY,0,1,-1,0
+# nodes 1 (by depth: 1:1; by kind: given:1), classes 1, frozen-family searches 1 (hit budget: 0; skipped as explored components: 0), states 314, recorded states 314
+# torus states met: T(2,5):1 T(2,7):1
+# T(2,P) end states: reflection in D 2, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 0.2s
+C 0 xxxyxxxyxxYYYXyyyXYXXXYXXXYXy xyyyyxYYY size 314 full 0 coset 0,1,-1,0 dcoset2 0,1,-1,0 node 0
+E xxxyxxxyxxYYYXyyyXYXXXYXXXYXy|xxxyxxxyXYXXXYXy T(2,5) 2,1,-3,-2
+E xxxyxxxyxxYYYXyyyXYXXXYXXXYXy|xyyyyxYYY T(2,7) 1,1,0,-1
+
+== W1: SL(2,5) separations, certificate certificates/round37_bridge_W1_sep.txt, coordinator verifier:
+3 MAT OK
+ALL OK
+
+== separation search (round36_coord_sepsearch.c, SL/PSL(2,p) p <= 23): cases and results
+W2_tau_r0 X xxxxyXXXYYYXYYYXYxyyyxyyyxyyy XYYYXYYYXYYYXyxyyyxyyyxy xxxxyXXXy
+W2_t2_s0 X xxxxyXXXYYYXYYYXYxyyyxyyyxyyy xxxyXXy xyXYYYXYYYXyxyyy
+W2_t2_r0 X xxxxyXXXYYYXYYYXYxyyyxyyyxyyy xxxyXXy xxxxyXXXy
+W1_tau_a X xxxyxxxyxxYYYXyyyXYXXXYXXXYXy XXXYXXXYxyxxxyxY xyyyxYY
+W1_c_a X xxxyxxxyxxYYYXyyyXYXXXYXXXYXy xyyyyxYYY xyyyxYY
+W1_c_b X xxxyxxxyxxYYYXyyyXYXXXYXXXYXy xyyyyxYYY xxxyxxxyxxxyXYXXXYXXXYXy
+W2_tau_r0 ALL NOTFOUND
+W2_t2_s0 ALL NOTFOUND
+W2_t2_r0 ALL NOTFOUND
+W1_tau_a S5 SEPARATED a=[0,4,1,1] b=[0,1,4,3] W=I
+W1_c_a S5 SEPARATED a=[0,4,1,1] b=[0,1,4,3] W=I
+W1_c_b S5 SEPARATED a=[0,4,1,1] b=[0,1,4,3] W=I
+-- W2, larger fields (S/P p = 29,31,37,41,43; GL(2,17), GL(2,19)):
+W2_tau_r0 X xxxxyXXXYYYXYYYXYxyyyxyyyxyyy XYYYXYYYXYYYXyxyyyxyyyxy xxxxyXXXy
+W2_t2_s0 X xxxxyXXXYYYXYYYXYxyyyxyyyxyyy xxxyXXy xyXYYYXYYYXyxyyy
+W2_tau_r0 ALL NOTFOUND
+W2_t2_s0 ALL NOTFOUND
+
+== character test + GAP (low-index separation, inner-ness of tau)
+== python3 experiments/round37_bridge_charfix.py W2 5,7,11,13
+p 5 solutions 61 on Fix(tau*) 61 | irreducible 0 of them on Fix 0 examples off Fix: []
+p 7 solutions 131 on Fix(tau*) 131 | irreducible 0 of them on Fix 0 examples off Fix: []
+p 11 solutions 275 on Fix(tau*) 275 | irreducible 24 of them on Fix 24 examples off Fix: []
+p 13 solutions 401 on Fix(tau*) 401 | irreducible 0 of them on Fix 0 examples off Fix: []
+
+real	0m1.679s
+user	0m1.153s
+sys	0m0.004s
+== gap -q -o 2g experiments/round36_coord_lowidx.g  (CASES = experiments/round37_bridge_lowcases.g, MAXIDX 10)
+W2_tau_r0 NOSEP up to index 10 (25 actions)
+W2_t2_s0 NOSEP up to index 10 (25 actions)
+
+real	0m23.955s
+user	0m22.232s
+sys	0m0.072s
+== gap -q -o 2g experiments/round37_bridge_innertest.g
+W2: coset actions of index <= 10: 25; tau inner on the image in 
+18; surviving k (y^k conjugator, |k| <= 40): [  ]
+W1: coset actions of index <= 8: 143; tau inner on the image in 
+40; surviving k (y^k conjugator, |k| <= 40): [  ]
+
+real	0m12.198s
+user	0m11.826s
+sys	0m0.085s
+GAPDONE
+-- character test, larger primes:
+p 17 solutions 593 on Fix(tau*) 593 | irreducible 0 of them on Fix 0 examples off Fix: []
+p 19 solutions 855 on Fix(tau*) 855 | irreducible 40 of them on Fix 40 examples off Fix: []
+p 23 solutions 1219 on Fix(tau*) 1219 | irreducible 96 of them on Fix 96 examples off Fix: []
+p 29 solutions 1765 on Fix(tau*) 1765 | irreducible 56 of them on Fix 56 examples off Fix: []
+
+== SL(2,C) character variety of G_{W2} lies in Fix(tau*) (Singular)
+-- python3 experiments/round37_bridge_traceideal.py  (trace polynomials of W2, W2 a, W2 b, W2 ab in Q[X,Y,Z]; terms/degrees:)
+{'t0': 214, 'ta': 236, 'tb': 241, 'tab': 234} degrees {'t0': 23, 'ta': 24, 'tb': 24, 'tab': 24}
+-- python3 experiments/round37_bridge_checktrace.py
+trace polynomials agree on 20 random SL(2,Z) pairs: True
+-- tau* formula check: ((Y^2-1)Z - XY, Y, YZ - X) verified on 50 random SL(2,Z) pairs: True
+-- Singular -q w2trace.sing  (I = (t0 - 2, ta - X, tb - Y, tab - Z), f = X - (Y-1) Z), 60 s:
+dim of the trace ideal: 1
+f mod I (0: f in I): 0
+Rabinowitsch: 1 in I + (1 - T f) (so f in radical(I))? 1

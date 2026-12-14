@@ -1,0 +1,61 @@
+== Round 37 bridge: growth from the 419 new distance-1 seeds (skeleton-based seeding), depth 2 and 3
+== seeds419.txt = first three columns of jobs30.txt (s',T',P), one 'W,s,a,b,c,d' line per seed
+-- depth 2: open36 --ref REF --wl 30 --bwl 30 --L 40 --budget 3000000 --depth 2 --nodes seeds419.txt --sig sig_new419_d2.txt
+# seeds 419: torus partners skipped 0, partner WL > 30 skipped 0; seed T(2,P) reflections checked 419 (outside D: 0); seed frame coincidences outside D 0; start nodes 419 (classes 419)
+# nodes 760 (by depth: 1:419 2:341; by kind: plain:341 given:419), classes 608, frozen-family searches 608 (hit budget: 0; skipped as explored components: 152), states 46323, recorded states 45769
+# torus states met: T(2,7):606
+# torus tests stopped at the level cap (non-torus): 0
+# T(2,P) end states: reflection in D 606, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 30.9s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 608 (budget-full 0), classes with a component 608, (class, double coset D F Stab(W)) pairs 608, distinct T(2,.) end states 606, nodes not processed (depth/maxnodes) 0
+-- keys of all T(2,.) end states (round37_bridge_newfam.py keys)
+# base keys: P=7 ((1, 3, 3, 4, 3, 3, 1, 3, 4, 4, 3), 1)  P=5 ((1, 2, 2, 3, 2, 2, 3, 2, 2, 1, 2, 3, 3, 2, 3, 3, 2), 1)
+# T(2,.) end states: 606  distinct (P, key): 1
+KEY 7 ((1, 3, 3, 4, 3, 3, 1, 3, 4, 4, 3), 1) 606 BASE
+# end states with a non-base key: 0
+-- torus-free families (round37_bridge_grow.py)
+# components 608  with a T(2,.) end state 606  without 2
+NOTORUS comp 453 W xxyxxyxYXXYXYxYxyXyXXYxYxyXyy WL 29 entered from [146] their WL [22] their torus end state [True] bottleneck <= own WL
+NOTORUS comp 454 W xxxyxyXyXYxYYXXYXXYXyxyXyXYxY WL 29 entered from [146] their WL [22] their torus end state [True] bottleneck <= own WL
+# torus-free components not entered from a skeleton-adjacent component of WL <= own WL: 0
+-- depth 3: open36 --ref REF --wl 30 --bwl 30 --L 40 --budget 3000000 --depth 3 --nodes seeds419.txt --sig sig_new419_d3.txt
+# seeds 419: torus partners skipped 0, partner WL > 30 skipped 0; seed T(2,P) reflections checked 419 (outside D: 0); seed frame coincidences outside D 0; start nodes 419 (classes 419)
+# nodes 974 (by depth: 1:419 2:341 3:214; by kind: plain:555 given:419), classes 814, frozen-family searches 816 (hit budget: 0; skipped as explored components: 158), states 62961, recorded states 62391
+# torus states met: T(2,7):811
+# torus tests stopped at the level cap (non-torus): 0
+# T(2,P) end states: reflection in D 811, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 41.3s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 816 (budget-full 0), classes with a component 814, (class, double coset D F Stab(W)) pairs 814, distinct T(2,.) end states 811, nodes not processed (depth/maxnodes) 0
+-- keys of all T(2,.) end states (round37_bridge_newfam.py keys)
+# base keys: P=7 ((1, 3, 3, 4, 3, 3, 1, 3, 4, 4, 3), 1)  P=5 ((1, 2, 2, 3, 2, 2, 3, 2, 2, 1, 2, 3, 3, 2, 3, 3, 2), 1)
+# T(2,.) end states: 811  distinct (P, key): 1
+KEY 7 ((1, 3, 3, 4, 3, 3, 1, 3, 4, 4, 3), 1) 811 BASE
+# end states with a non-base key: 0
+-- torus-free families (round37_bridge_grow.py)
+# components 816  with a T(2,.) end state 811  without 5
+NOTORUS comp 453 W xxyxxyxYXXYXYxYxyXyXXYxYxyXyy WL 29 entered from [146] their WL [22] their torus end state [True] bottleneck <= own WL
+NOTORUS comp 454 W xxxyxyXyXYxYYXXYXXYXyxyXyXYxY WL 29 entered from [146] their WL [22] their torus end state [True] bottleneck <= own WL
+NOTORUS comp 651 W xxyxxyxYXXYXYxYxyXyXXYxYxyXyy WL 29 entered from [445, 451] their WL [27, 21] their torus end state [True, True] bottleneck <= own WL
+NOTORUS comp 656 W xxxyxyXyXYxYYXXYXXYXyxyXyXYxY WL 29 entered from [446, 451] their WL [29, 21] their torus end state [True, True] bottleneck <= own WL
+NOTORUS comp 677 W xxxyxxxyxYXXXyyxYYXXyyxYYXXYxy WL 30 entered from [451] their WL [21] their torus end state [True] bottleneck <= own WL
+# torus-free components not entered from a skeleton-adjacent component of WL <= own WL: 0
+
+-- depth 3 from the 856 cap-45 seeds: open36 --ref REF --wl 30 --bwl 30 --L 40 --budget 3000000 --depth 3 --nodes seeds856.txt --sig sig_new856_d3.txt
+# seeds 856: torus partners skipped 0, partner WL > 30 skipped 0; seed T(2,P) reflections checked 856 (outside D: 0); seed frame coincidences outside D 0; start nodes 856 (classes 856)
+# nodes 1811 (by depth: 1:856 2:576 3:379; by kind: plain:955 given:856), classes 1476, frozen-family searches 1478 (hit budget: 0; skipped as explored components: 333), states 97450, recorded states 96447
+# torus states met: T(2,7):1473
+# torus tests stopped at the level cap (non-torus): 0
+# T(2,P) end states: reflection in D 1473, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 58.1s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 1478 (budget-full 0), classes with a component 1476, (class, double coset D F Stab(W)) pairs 1476, distinct T(2,.) end states 1473, nodes not processed (depth/maxnodes) 0
+# base keys: P=7 ((1, 3, 3, 4, 3, 3, 1, 3, 4, 4, 3), 1)  P=5 ((1, 2, 2, 3, 2, 2, 3, 2, 2, 1, 2, 3, 3, 2, 3, 3, 2), 1)
+# T(2,.) end states: 1473  distinct (P, key): 1
+KEY 7 ((1, 3, 3, 4, 3, 3, 1, 3, 4, 4, 3), 1) 1473 BASE
+# end states with a non-base key: 0
+# components 1478  with a T(2,.) end state 1473  without 5
+NOTORUS comp 879 W xxyxxyxYXXYXYxYxyXyXXYxYxyXyy WL 29 entered from [146] their WL [22] their torus end state [True] bottleneck <= own WL
+NOTORUS comp 880 W xxxyxyXyXYxYYXXYXXYXyxyXyXYxY WL 29 entered from [146] their WL [22] their torus end state [True] bottleneck <= own WL
+NOTORUS comp 1136 W xxyxxyxYXXYXYxYxyXyXXYxYxyXyy WL 29 entered from [871, 877] their WL [27, 21] their torus end state [True, True] bottleneck <= own WL
+NOTORUS comp 1141 W xxxyxyXyXYxYYXXYXXYXyxyXyXYxY WL 29 entered from [872, 877] their WL [29, 21] their torus end state [True, True] bottleneck <= own WL
+NOTORUS comp 1161 W xxxyxxxyxYXXXyyxYYXXyyxYYXXYxy WL 30 entered from [877] their WL [21] their torus end state [True] bottleneck <= own WL
+# torus-free components not entered from a skeleton-adjacent component of WL <= own WL: 0
