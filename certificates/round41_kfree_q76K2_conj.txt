@@ -1,0 +1,7 @@
+# Round 41, track kfree: question Q76 (shape 7, components C3/C4) at K = 2 is a CONJUGACY (a collapse, not an elimination).
+# Format: CONJ id K W u v g h e   meaning   g u g^-1 v^e = h W h^-1   in the free group F(x, y)  (letters x X y Y,
+#   capitals are inverses; W, u, v are the K-expansions of the question's token words, z = x^K, t = y).
+#   e = +1: u ~ v^-1 modulo W;  e = -1: u ~ v modulo W.
+# Check: python3 experiments/round41_kfree_conjcheck.py certificates/round41_kfree_q76K2_conj.txt [QUESTIONS.json]
+# Lean: ACResearch.Round41.KFreeQ76.Q76_K2_explicit, Q76_K2_conj (lean/ACResearch/Round41/KFreeQ76.lean)
+CONJ Q76_K2 2 xxYYXyyXYYXyy YYXyyXXXYxx YYXyyyxx XXYxx XXY +1

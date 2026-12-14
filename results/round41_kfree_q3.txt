@@ -1,0 +1,511 @@
+# python3 experiments/round41_kfree_q3.py --qjson Q.json certificates/round39_undirected_v20b26u_sep.txt certificates/round39_undirected_f3b21x_sep.txt
+# (Q.json = python3 experiments/round40_kfree_questions.py --json Q.json); run time < 1 min
+# Round 41 kfree question 3: certificates/round39_undirected_v20b26u_sep.txt certificates/round39_undirected_f3b21x_sep.txt
+TOTAL round39_undirected_f3b21x_sep.txt NOSHAPE 731
+TOTAL round39_undirected_f3b21x_sep.txt QUESTION 185
+TOTAL round39_undirected_v20b26u_sep.txt NEWTEMP 433
+TOTAL round39_undirected_v20b26u_sep.txt NOSHAPE 328
+TOTAL round39_undirected_v20b26u_sep.txt QUESTION 669
+# NEWTEMP cases: assignment of the unknown templates (at the case K; steps = relator applications)
+NEWTEMP shape 0 K=5 QUESTION C0/C1 steps<=1 : 287 cases -> NEW PAIR (not among the 120 questions)
+NEWTEMP shape 0 K=5 UNASSIGNED steps<=-1 : 33 cases
+NEWTEMP shape 1 K=6 QUESTION C0/C1 steps<=1 : 72 cases -> NEW PAIR (not among the 120 questions)
+NEWTEMP shape 1 K=6 QUESTION C0/C1 steps<=2 : 33 cases -> NEW PAIR (not among the 120 questions)
+NEWTEMP shape 1 K=6 QUESTION C1/C2 steps<=2 : 1 cases -> NEW PAIR (not among the 120 questions)
+NEWTEMP shape 73 K=4 QUESTION C0/C1 steps<=2 : 1 cases -> Q6 PROVED (Round 40: every K >= 2)
+NEWTEMP shape 75 K=4 QUESTION C0/C1 steps<=1 : 1 cases -> Q7 PROVED (Round 40: every K >= 2)
+NEWTEMP shape 75 K=4 QUESTION C0/C1 steps<=2 : 1 cases -> Q7 PROVED (Round 40: every K >= 2)
+NEWTEMP shape 88 K=5 QUESTION C0/C1 steps<=2 : 2 cases -> Q12 PROVED (Round 40: every K >= 2)
+NEWTEMP shape 106 K=5 QUESTION C0/C1 steps<=1 : 1 cases -> NEW PAIR (not among the 120 questions)
+NEWTEMP shape 170 K=6 UNASSIGNED steps<=-1 : 1 cases
+# NEWTEMP tally by status of the question reached (status, question index or shape): cases
+NEWTEMP_STATUS NEW PAIR 0 287
+NEWTEMP_STATUS NEW PAIR 1 106
+NEWTEMP_STATUS NEW PAIR 106 1
+NEWTEMP_STATUS PROVED 12 2
+NEWTEMP_STATUS PROVED 6 1
+NEWTEMP_STATUS PROVED 7 2
+# NOSHAPE shapes: cases, K values, in Round 38 table (cases there, K there)
+NOSHAPE_SUMMARY shapes 482, cases 1059, multi-K among new 8, already in Round 38 table 426
+NOSHAPE   60 K=[5] R38=(60, [5]) files={'round39_undirected_f3b21x_sep.txt': 60} | x+K y-3 x-1 y1 x-1 y-1 x-2 y1 x-1 y-1 x-1 y3
+NOSHAPE   40 K=[4] R38=(65, [4]) files={'round39_undirected_f3b21x_sep.txt': 40} | x+K y-1 x-1 y2 x+K y-1 x-K-1 y1
+NOSHAPE   34 K=[5] R38=(34, [5]) files={'round39_undirected_f3b21x_sep.txt': 34} | x+K y-2 x-1 y1 x-1 y-1 x-2 y1 x-1 y-1 x-1 y2
+NOSHAPE   33 K=[3] R38=(33, [3]) files={'round39_undirected_f3b21x_sep.txt': 33} | x+K y-1 x-K y-2 x+K y-1 x-K y3
+NOSHAPE   33 K=[3] R38=(33, [3]) files={'round39_undirected_f3b21x_sep.txt': 33} | x+K y-1 x-1 y1 x1 y-1 x-K y-1 x+K y2 x-K y-1
+NOSHAPE   33 K=[3] R38=(33, [3]) files={'round39_undirected_f3b21x_sep.txt': 33} | x+K y-1 x-1 y2 x1 y-1 x-K y-1 x+K y1 x-K y-1
+NOSHAPE   20 K=[4] R38=(20, [4]) files={'round39_undirected_f3b21x_sep.txt': 20} | x+K y-1 x-1 y2 x-K-1 y-1 x-1 y2 x-2 y-1
+NOSHAPE   18 K=[3] R38=(12, [3]) files={'round39_undirected_v20b26u_sep.txt': 18} | x+K y-1 x-1 y-1 x1 y1 x-K-1 y1 x+K-1 y2 x-K-1 y-1
+NOSHAPE   15 K=[4] R38=(15, [4]) files={'round39_undirected_f3b21x_sep.txt': 15} | x+K y-1 x-2 y1 x-1 y-3 x-2 y3
+NOSHAPE   15 K=[4] R38=(20, [4]) files={'round39_undirected_f3b21x_sep.txt': 15} | x+K y-1 x-1 y3 x-1 y-2 x-1 y-1 x-1 y3 x-1 y-2
+NOSHAPE   15 K=[3] R38=(15, [3]) files={'round39_undirected_f3b21x_sep.txt': 15} | x+K y-1 x-1 y-2 x-1 y1 x-1 y-1 x-K-1 y1 x1 y-1 x1 y2 x-1 y1
+NOSHAPE   14 K=[5] R38=(14, [5]) files={'round39_undirected_v20b26u_sep.txt': 14} | x+K y-4 x-1 y1 x-1 y-1 x-2 y1 x-1 y-1 x-1 y4
+NOSHAPE   10 K=[3] R38=(10, [3]) files={'round39_undirected_f3b21x_sep.txt': 10} | x+K y-1 x-K-1 y3 x-1 y-1 x-K-1 y1 x1 y-2
+NOSHAPE   10 K=[3] R38=(14, [3]) files={'round39_undirected_f3b21x_sep.txt': 10} | x+K y-1 x-K-1 y2 x-1 y-1 x-1 y1 x-K-1 y-1 x1 y1 x1 y-1
+NOSHAPE    9 K=[3] R38=(9, [3]) files={'round39_undirected_f3b21x_sep.txt': 9} | x+K y-1 x-K-1 y-1 x1 y1 x1 y-1 x-K-1 y1 x-1 y-1 x-1 y2
+NOSHAPE    9 K=[5] R38=(12, [5]) files={'round39_undirected_f3b21x_sep.txt': 9} | x+K y-1 x-3 y-1 x-1 y2 x+K-1 y-1 x-1 y2
+NOSHAPE    8 K=[5] R38=(21, [5]) files={'round39_undirected_v20b26u_sep.txt': 8} | x+K y-1 x-1 y-1 x1 y-2 x-1 y-1 x1 y-1 x-K y5
+NOSHAPE    6 K=[6] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 6} | x+K y-1 x-K-1 y4
+NOSHAPE    6 K=[3] R38=(6, [3]) files={'round39_undirected_f3b21x_sep.txt': 6} | x+K y-1 x-1 y2 x-K-1 y-2 x1 y2 x-K-1 y-1
+NOSHAPE    6 K=[3] R38=(6, [3]) files={'round39_undirected_f3b21x_sep.txt': 6} | x+K y-1 x-K-1 y-1 x-1 y2 x-K-1 y-2 x1 y2
+NOSHAPE    6 K=[3] R38=(6, [3]) files={'round39_undirected_f3b21x_sep.txt': 6} | x+K y-1 x-K-1 y-2 x1 y1 x-K-1 y-1 x-1 y3
+NOSHAPE    6 K=[3] R38=(9, [3]) files={'round39_undirected_f3b21x_sep.txt': 6} | x+K y-1 x-1 y2 x-1 y-1 x-K-1 y1 x1 y-2 x-1 y1
+NOSHAPE    6 K=[3] R38=(9, [3]) files={'round39_undirected_f3b21x_sep.txt': 6} | x+K y-1 x-1 y1 x-1 y-2 x-K-1 y2 x1 y-1 x-1 y1
+NOSHAPE    6 K=[5] R38=(9, [5]) files={'round39_undirected_f3b21x_sep.txt': 6} | x+K y-2 x-2 y-1 x-1 y1 x-2 y-1 x-1 y3
+NOSHAPE    6 K=[4] R38=(6, [4]) files={'round39_undirected_f3b21x_sep.txt': 6} | x+K y-1 x-1 y2 x-2 y-2 x1 y1 x-1 y-1 x-2 y1
+NOSHAPE    6 K=[4] R38=(6, [4]) files={'round39_undirected_f3b21x_sep.txt': 6} | x+K y-1 x-2 y1 x-1 y-2 x-1 y1 x-2 y-1 x1 y2
+NOSHAPE    6 K=[4] R38=(6, [4]) files={'round39_undirected_f3b21x_sep.txt': 6} | x+K y-1 x-2 y1 x-1 y-2 x1 y1 x-2 y-1 x-1 y2
+NOSHAPE    6 K=[4] R38=(6, [4]) files={'round39_undirected_f3b21x_sep.txt': 6} | x+K y-1 x-2 y1 x-1 y-1 x-1 y2 x-2 y-2 x1 y1
+NOSHAPE    6 K=[3] R38=(6, [3]) files={'round39_undirected_f3b21x_sep.txt': 6} | x+K y-1 x-1 y-2 x-1 y2 x-K-1 y-2 x1 y2 x-1 y1
+NOSHAPE    6 K=[5] R38=(6, [5]) files={'round39_undirected_f3b21x_sep.txt': 6} | x+K y-1 x-2 y1 x-2 y2 x1 y-1 x-2 y1 x-1 y-2
+NOSHAPE    6 K=[5] R38=(6, [5]) files={'round39_undirected_f3b21x_sep.txt': 6} | x+K y-1 x-1 y1 x-1 y-2 x-1 y1 x-1 y1 x-1 y-2 x-1 y2
+NOSHAPE    6 K=[5] R38=(6, [5]) files={'round39_undirected_f3b21x_sep.txt': 6} | x+K y-1 x-1 y2 x-1 y-1 x-2 y1 x-1 y-1 x-2 y-1 x1 y1
+NOSHAPE    6 K=[5] R38=(6, [5]) files={'round39_undirected_f3b21x_sep.txt': 6} | x+K y-1 x-2 y1 x-2 y1 x-1 y-2 x-2 y2 x1 y-1
+NOSHAPE    6 K=[5] R38=(6, [5]) files={'round39_undirected_f3b21x_sep.txt': 6} | x+K y-3 x-2 y-1 x-1 y1 x-2 y-1 x-1 y4
+NOSHAPE    6 K=[4] R38=(6, [4]) files={'round39_undirected_f3b21x_sep.txt': 6} | x+K y-1 x-2 y1 x-1 y2 x-1 y-2 x-2 y2 x1 y-2
+NOSHAPE    6 K=[4] R38=(6, [4]) files={'round39_undirected_f3b21x_sep.txt': 6} | x+K y-1 x-2 y1 x-1 y3 x1 y-1 x-2 y1 x-1 y-3
+NOSHAPE    6 K=[4] R38=(6, [4]) files={'round39_undirected_f3b21x_sep.txt': 6} | x+K y-1 x-1 y2 x-2 y-1 x1 y1 x-1 y-1 x-1 y2 x-2 y-1
+NOSHAPE    6 K=[3] R38=(6, [3]) files={'round39_undirected_f3b21x_sep.txt': 6} | x+K y-1 x-1 y2 x-K y-1 x+K y-1 x-1 y2 x1 y-2
+NOSHAPE    6 K=[3] R38=(6, [3]) files={'round39_undirected_f3b21x_sep.txt': 6} | x+K y-1 x-1 y1 x1 y-1 x-K-1 y2 x-1 y-1 x-1 y1 x1 y-1 x-K-1 y1
+NOSHAPE    6 K=[3] R38=(6, [3]) files={'round39_undirected_f3b21x_sep.txt': 6} | x+K y-1 x1 y3 x-1 y-2 x-K-1 y-1 x1 y3 x-1 y-2
+NOSHAPE    4 K=[2] R38=(2, [2]) files={'round39_undirected_v20b26u_sep.txt': 4} | x+K y-1 x-1 y2 x-1 y-2 x-1 y1 x-1 y-1 x1 y1 x1 y-2 x1 y1
+NOSHAPE    4 K=[3] R38=(4, [3]) files={'round39_undirected_v20b26u_sep.txt': 4} | x+K y-1 x-K-1 y-1 x1 y1 x-1 y-1 x-1 y2 x+K-1 y1 x-K y-2
+NOSHAPE    4 K=[3] R38=(4, [3]) files={'round39_undirected_v20b26u_sep.txt': 4} | x+K y-1 x-1 y1 x-1 y-1 x-K-1 y-1 x+K-1 y-1 x-1 y2 x1 y1 x-K-1 y1
+NOSHAPE    4 K=[2] R38=(4, [2]) files={'round39_undirected_v20b26u_sep.txt': 4} | x+K y-1 x-1 y1 x-1 y-1 x-1 y1 x+K y1 x-K y1 x+K y-2 x-K y-1
+NOSHAPE    4 K=[2] R38=(4, [2]) files={'round39_undirected_v20b26u_sep.txt': 4} | x+K y-1 x-1 y-1 x-1 y1 x-1 y-1 x+K y1 x-K y1 x+K y2 x-K y-1
+NOSHAPE    4 K=[4] R38=(5, [4]) files={'round39_undirected_f3b21x_sep.txt': 4} | x+K y-1 x-1 y1 x-1 y-1 x-2 y2 x-1 y-1 x-2 y2 x-1 y-1
+NOSHAPE    3 K=[2] R38=(2, [2]) files={'round39_undirected_v20b26u_sep.txt': 3} | x+K y-1 x-1 y-1 x1 y-1 x-1 y2 x-K y2 x-K y2 x+K y-2
+NOSHAPE    3 K=[2] R38=(3, [2]) files={'round39_undirected_v20b26u_sep.txt': 3} | x+K y-1 x-1 y-1 x-1 y1 x-1 y-1 x+K y1 x-K y2 x-K y2 x+K y-2
+NOSHAPE    3 K=[2] R38=(3, [2]) files={'round39_undirected_v20b26u_sep.txt': 3} | x+K y-1 x-1 y1 x-1 y-1 x-1 y2 x-K y1 x+K y2 x-K y-1 x+K y-2
+NOSHAPE    3 K=[2] R38=(3, [2]) files={'round39_undirected_v20b26u_sep.txt': 3} | x+K y-1 x-1 y-1 x+K y-1 x-1 y1 x1 y-1 x1 y2 x-K y1 x1 y1 x-K y-2
+NOSHAPE    3 K=[2] R38=(3, [2]) files={'round39_undirected_v20b26u_sep.txt': 3} | x+K y-1 x-1 y2 x-1 y-1 x-1 y2 x-1 y-1 x1 y-1 x-1 y-1 x1 y1 x1 y-2 x1 y1
+NOSHAPE    3 K=[5] R38=(3, [5]) files={'round39_undirected_v20b26u_sep.txt': 3} | x+K y-1 x-1 y-1 x-1 y5 x1 y-1 x1 y-1 x-K y-2
+NOSHAPE    3 K=[4, 6] R38=(2, [4]) files={'round39_undirected_v20b26u_sep.txt': 1, 'round39_undirected_f3b21x_sep.txt': 2} | x+K y-1 x-1 y-1 x-1 y1 x+K-1 y-2 x1 y1 x-K-1 y1
+NOSHAPE    3 K=[4, 6] R38=(3, [4]) files={'round39_undirected_v20b26u_sep.txt': 1, 'round39_undirected_f3b21x_sep.txt': 2} | x+K y-1 x-1 y-1 x-1 y1 x-K-1 y1 x+K-1 y-2 x1 y1
+NOSHAPE    3 K=[3] R38=(15, [3]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-K-1 y-1 x1 y1 x1 y-1 x1 y1 x1 y-2
+NOSHAPE    3 K=[5] R38=(3, [5]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-2 y1 x-2 y3 x-2 y-3
+NOSHAPE    3 K=[3] R38=(3, [3]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-1 y-1 x-1 y3 x-K-1 y-3 x1 y1 x-1 y1
+NOSHAPE    3 K=[2] R38=(3, [2]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-1 y1 x1 y-1 x-K y-1 x1 y2 x+K y-1 x-1 y2
+NOSHAPE    3 K=[5] R38=(3, [5]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-3 y1 x-3 y3 x2 y-3
+NOSHAPE    3 K=[5] R38=(3, [5]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-2 y1 x-2 y-4 x-2 y4
+NOSHAPE    3 K=[5] R38=(3, [5]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-1 y-1 x-1 y3 x-2 y-3 x-1 y1 x-1 y1
+NOSHAPE    3 K=[5] R38=(3, [5]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-2 x-3 y-1 x1 y1 x-3 y-1 x1 y3
+NOSHAPE    3 K=[5] R38=(3, [5]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-3 x-1 y-1 x-2 y1 x-1 y-1 x-2 y4
+NOSHAPE    3 K=[4] R38=(3, [4]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-1 y2 x-K-1 y1 x+K-1 y-2 x-K-1 y1
+NOSHAPE    3 K=[4] R38=(3, [4]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-K-1 y1 x+K-1 y-1 x-K-1 y-2 x-1 y2
+NOSHAPE    3 K=[4] R38=(3, [4]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-1 y3 x-K-1 y-1 x+K-1 y-1 x-K-1 y-1
+NOSHAPE    3 K=[4] R38=(3, [4]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-K-1 y-1 x+K-1 y-1 x-1 y3 x-K-1 y-1
+NOSHAPE    3 K=[4] R38=(3, [4]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-2 y1 x-1 y3 x-1 y-1 x-2 y1 x1 y-3
+NOSHAPE    3 K=[4] R38=(3, [4]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-2 y1 x-1 y2 x1 y-2 x-2 y2 x-1 y-2
+NOSHAPE    3 K=[4] R38=(3, [4]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-1 y3 x-2 y-3 x1 y1 x-1 y1 x-2 y-1
+NOSHAPE    3 K=[4] R38=(4, [4]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-1 y1 x-1 y-1 x-1 y2 x-2 y-1 x-1 y2 x-2 y-1
+NOSHAPE    3 K=[4] R38=(3, [4]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-1 y2 x-2 y-1 x-1 y1 x-1 y-1 x-1 y2 x-2 y-1
+NOSHAPE    3 K=[4] R38=(3, [4]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-2 y1 x-1 y1 x-1 y-3 x-2 y3 x1 y-1
+NOSHAPE    3 K=[4] R38=(3, [4]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x+K-1 y-2 x-K-1 y-1 x-K y3
+NOSHAPE    3 K=[4] R38=(3, [4]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-3 x-1 y-2 x-1 y1 x-1 y-1 x-1 y2 x-1 y3
+NOSHAPE    3 K=[3] R38=(3, [3]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-1 y2 x-K y2 x-K y-1 x+K y-2
+NOSHAPE    3 K=[3] R38=(3, [3]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-1 y-1 x-1 y1 x1 y-1 x1 y2 x-1 y1 x-1 y-1 x-1 y1 x-1 y-1
+NOSHAPE    3 K=[3] R38=(3, [3]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-1 y-1 x-1 y2 x1 y-1 x-K-1 y1 x-1 y-2 x1 y1 x-1 y1
+NOSHAPE    3 K=[3] R38=(3, [3]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-1 y-1 x-1 y1 x-1 y-2 x-K-1 y2 x1 y-1 x1 y1 x-1 y1
+NOSHAPE    3 K=[3] R38=(3, [3]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-1 y-1 x-K y1 x+K y-1 x-1 y-1 x1 y1 x-1 y2
+NOSHAPE    3 K=[3] R38=(3, [3]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-K y-1 x-1 y3 x-K-1 y-3 x1 y1 x1 y1
+NOSHAPE    3 K=[2] R38=(3, [2]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-1 y-1 x-1 y1 x1 y-2 x+K y2 x-1 y-1 x1 y1 x-K y1
+NOSHAPE    3 K=[2] R38=(3, [2]) files={'round39_undirected_f3b21x_sep.txt': 3} | x+K y-1 x-1 y-1 x-1 y2 x-1 y-1 x+K y1 x1 y-2 x1 y1 x-K y1
+NOSHAPE    2 K=[2] R38=(2, [2]) files={'round39_undirected_v20b26u_sep.txt': 2} | x+K y-1 x-1 y-1 x1 y-1 x-1 y2 x-K y1 x+K y2 x-K y-1
+NOSHAPE    2 K=[7] R38=(1, [7]) files={'round39_undirected_v20b26u_sep.txt': 2} | x+K y-1 x2 y-1 x-5 y-1 x-1 y-1 x-1 y1 x-1 y2
+NOSHAPE    2 K=[4, 6] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1, 'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y1 x+K-1 y2 x1 y-1 x-K-1 y-1
+NOSHAPE    2 K=[4, 6] R38=(3, [4]) files={'round39_undirected_v20b26u_sep.txt': 1, 'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y1 x1 y2 x+K-1 y-1 x-K-1 y-1
+NOSHAPE    2 K=[4, 6] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1, 'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y1 x1 y-2 x+K-1 y1 x-K-1 y1
+NOSHAPE    2 K=[4, 6] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1, 'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-K-1 y-1 x-1 y1 x-1 y1 x+K-1 y2 x1 y-1
+NOSHAPE    2 K=[4, 6] R38=(2, [4]) files={'round39_undirected_v20b26u_sep.txt': 1, 'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x+K-1 y2 x1 y1 x-1 y1 x-1 y-1 x-K-1 y-1
+NOSHAPE    2 K=[4, 6] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1, 'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x+K-1 y2 x1 y-1 x-K-1 y-1 x-1 y1 x-1 y1
+NOSHAPE    2 K=[3] R38=(2, [3]) files={'round39_undirected_f3b21x_sep.txt': 2} | x+K y-1 x-1 y-2 x-1 y2 x-1 y-2 x1 y2
+NOSHAPE    2 K=[4] R38=(4, [4]) files={'round39_undirected_f3b21x_sep.txt': 2} | x+K y-1 x-1 y3 x-1 y-2 x-1 y-2 x-1 y3 x-1 y-1
+NOSHAPE    2 K=[4] R38=(2, [4]) files={'round39_undirected_f3b21x_sep.txt': 2} | x+K y-2 x-1 y3 x-1 y-1 x-1 y-1 x-1 y3 x-1 y-2
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-2 y1 x-2 y5 x-2 y-5
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-2 x-K-1 y-1 x1 y-1 x-1 y2 x1 y-1 x-1 y3
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y4 x-2 y-4 x1 y1 x-1 y-1 x-2 y1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-2 y1 x-1 y-4 x-1 y1 x-2 y-1 x1 y4
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-2 y1 x-1 y-4 x1 y1 x-2 y-1 x-1 y4
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-2 y1 x-1 y-1 x-1 y4 x-2 y-4 x1 y1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K-1 y3 x-1 y-1 x-1 y2 x-K-1 y-2 x1 y1 x1 y-2
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-2 x1 y1 x-K y1 x+K-1 y-2 x-1 y3 x-1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K-1 y-1 x-1 y3 x-1 y-1 x-K-1 y1 x1 y-3 x1 y2
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x1 y-1 x+K-1 y1 x-K y1 x1 y2 x-1 y-1 x-K-1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K-1 y-1 x1 y1 x1 y-3 x-K-1 y3 x-1 y-1 x-1 y2
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K-1 y-2 x1 y1 x1 y-2 x-K-1 y2 x-1 y-1 x-1 y3
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y2 x-1 y-1 x-1 y2 x-K-1 y-2 x1 y1 x1 y-2 x-1 y1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-2 x-K-1 y1 x-1 y1 x1 y2 x1 y1 x-K-1 y1 x1 y-2
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K-1 y2 x-1 y-1 x-1 y3 x-K-1 y-3 x1 y1 x1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x+K-1 y1 x-1 y1 x-K y1 x1 y1 x-K-1 y-2 x1 y1
+NOSHAPE    1 K=[2] R38=(1, [2]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x1 y-1 x+K y1 x-K y1 x1 y1 x-1 y2 x-1 y-2 x-1 y-1
+NOSHAPE    1 K=[7] R38=(1, [7]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x2 y-1 x-5 y-1 x-1 y1 x-1 y-1 x-1 y2
+NOSHAPE    1 K=[6] R38=(1, [6]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x2 y-1 x-4 y-2 x-1 y1 x-1 y-1 x-1 y3
+NOSHAPE    1 K=[6] R38=(1, [6]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x2 y-1 x-4 y-2 x-1 y-1 x-1 y1 x-1 y3
+NOSHAPE    1 K=[6] R38=(1, [6]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y-1 x-4 y1 x1 y1 x-1 y-1 x-1 y-1 x-1 y3
+NOSHAPE    1 K=[6] R38=(1, [6]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y1 x-1 y-3 x1 y-1 x-4 y1 x1 y1
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y1 x1 y1 x-K-1 y2 x-2 y-1 x-2 y-3
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y1 x1 y-1 x-K-1 y-2 x-2 y1 x-2 y3
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x2 y-1 x-3 y-2 x-2 y1 x-1 y1 x-1 y-1 x1 y2
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x2 y-1 x-3 y-2 x-2 y1 x-1 y-1 x-1 y1 x1 y2
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x2 y-1 x-3 y-2 x-2 y-1 x-1 y1 x-1 y1 x1 y2
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y-1 x1 y1 x-K-1 y-2 x-2 y1 x-2 y3
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y1 x1 y1 x-K-1 y2 x-K-1 y-1 x-2 y-1 x1 y-2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y1 x1 y-1 x-K-1 y-2 x-K-1 y1 x-2 y1 x1 y2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x2 y-1 x-2 y-2 x-K-1 y1 x-1 y1 x-1 y-1 x2 y2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x2 y-1 x-2 y-2 x-K-1 y1 x-1 y-1 x-1 y1 x2 y2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x2 y-1 x-2 y-2 x-K-1 y-1 x-1 y1 x-1 y1 x2 y2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y-1 x1 y1 x-K-1 y-2 x-K-1 y1 x-2 y1 x1 y2
+NOSHAPE    1 K=[6] R38=(1, [6]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K-1 y-3 x-1 y1 x-1 y-1 x-1 y5
+NOSHAPE    1 K=[6] R38=(1, [6]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K-1 y-3 x-1 y3 x-1 y-1 x-1 y3
+NOSHAPE    1 K=[6] R38=(1, [6]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-5 x-1 y3 x-K-1 y1
+NOSHAPE    1 K=[6] R38=(1, [6]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-1 y1 x-1 y-4 x-4 y3
+NOSHAPE    1 K=[6] R38=(1, [6]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-3 x-1 y1 x-1 y-2 x-4 y3
+NOSHAPE    1 K=[6] R38=(1, [6]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-5 x-1 y1 x-K-1 y3
+NOSHAPE    1 K=[6] R38=(1, [6]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y4 x-3 y1 x-2 y1 x1 y-5
+NOSHAPE    1 K=[6] R38=(1, [6]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y-1 x-K-1 y5 x-1 y-1 x-1 y-3
+NOSHAPE    1 K=[6] R38=(1, [6]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y-1 x-K-1 y-3 x-1 y-1 x-1 y5
+NOSHAPE    1 K=[6] R38=(1, [6]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y-2 x-1 y-1 x-1 y5 x-K-1 y-2
+NOSHAPE    1 K=[6] R38=(1, [6]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-2 x-1 y-2 x1 y5 x-K y-2
+NOSHAPE    1 K=[6] R38=(1, [6]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-2 x-K-1 y-1 x1 y-2 x-1 y-1 x-1 y5
+NOSHAPE    1 K=[6] R38=(1, [6]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-2 x-1 y-1 x1 y-2 x-1 y-1 x-K-1 y5
+NOSHAPE    1 K=[6] R38=(1, [6]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-2 x-1 y-3 x-1 y-1 x-K-1 y1 x1 y4
+NOSHAPE    1 K=[6] R38=(1, [6]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-3 x-K-1 y-1 x-1 y1 x-1 y-1 x-1 y5
+NOSHAPE    1 K=[6] R38=(1, [6]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-3 x-1 y1 x-1 y-3 x-1 y1 x-K-1 y3
+NOSHAPE    1 K=[6] R38=(1, [6]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-3 x-1 y1 x-1 y-1 x-1 y1 x-1 y-2 x-4 y3
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K-1 y2 x-1 y-1 x-1 y1 x-1 y-1 x-1 y3 x1 y-2
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K-1 y2 x-1 y-1 x-1 y3 x-1 y-1 x-1 y1 x1 y-2
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K-1 y4 x-1 y-1 x-1 y1 x-1 y-1 x-1 y1 x1 y-2
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K-1 y3 x1 y-1 x-1 y1 x-1 y-1 x-1 y1 x-1 y-3
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-3 x-1 y1 x-1 y-1 x1 y3 x-K-1 y-1
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-1 y1 x-1 y-3 x1 y3 x-K-1 y-1
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-3 y1 x-3 y5 x2 y-5
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-2 y1 x-2 y4 x1 y-1 x-2 y1 x-1 y-4
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y2 x1 y-4 x1 y1 x-K y2
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-1 y1 x-1 y-1 x1 y3 x-K-1 y-3
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-1 y1 x-1 y-2 x-K-1 y3 x1 y-2
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-1 y3 x-K y1 x1 y-4
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-3 x-1 y3 x-K y1 x1 y-2
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y2 x-K y3 x1 y-1 x1 y1 x1 y-3
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y3 x1 y1 x-K-1 y-1 x+K-1 y-1 x-1 y-2
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y3 x1 y-1 x-1 y3 x-K-1 y-5
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y-2 x1 y4 x1 y1 x-K y-2
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y-3 x-K y1 x1 y3 x1 y2
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y-3 x1 y3 x1 y1 x-K y2
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-3 x-1 y-2 x-K y2 x1 y1 x1 y2
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y4 x-1 y-1 x-2 y1 x-1 y-1 x-2 y-3 x1 y1
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y3 x-1 y-1 x-1 y1 x-2 y-1 x-1 y1 x-1 y-3 x1 y1
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-2 y1 x-2 y1 x-1 y-4 x-2 y4 x1 y-1
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K y-1 x-1 y5 x-1 y-1 x-1 y1 x1 y-2
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K y-1 x-1 y3 x-1 y-1 x-1 y3 x1 y-2
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y1 x1 y-1 x1 y3 x-K y2 x-1 y-3
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K y-1 x-1 y1 x-1 y-1 x-1 y5 x1 y-2
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-2 x-1 y1 x-1 y-2 x-1 y2 x-K-1 y1 x2 y1
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y-1 x-K-1 y5 x-2 y1 x1 y-4
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-2 x-1 y-1 x-1 y4 x1 y1 x-K-1 y-1 x1 y-1
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y4 x-1 y-1 x-1 y-2 x1 y1 x-K-1 y-1 x1 y-1
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y-1 x-K-1 y-5 x-1 y2 x-1 y4
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-3 x-1 y-2 x-K y3 x1 y1 x1 y1
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-2 x1 y1 x-K y4 x-1 y-2 x1 y-1
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-2 x1 y1 x-K y-1 x-1 y-2 x1 y4
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-3 x-1 y1 x-1 y-2 x-1 y1 x-1 y1 x-1 y-2 x-1 y4
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-3 x-1 y1 x-1 y-1 x-1 y1 x-2 y-1 x-1 y1 x-1 y-1 x1 y3
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-3 x-1 y1 x-2 y1 x-1 y-1 x-2 y1 x-1 y-2 x1 y3
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-3 x-1 y1 x-1 y-1 x1 y2 x1 y-1 x-K y1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-1 y1 x-1 y-3 x1 y2 x1 y-1 x-K y1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y2 x-1 y-1 x1 y1 x1 y-1 x1 y1 x1 y-3 x-K y1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K-1 y1 x1 y1 x1 y-1 x-K-1 y1 x1 y1 x-2 y1 x1 y-2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-2 y1 x-1 y2 x1 y-4 x2 y1 x-K y2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x1 y-1 x2 y1 x-K y4 x-1 y-1 x-1 y-2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x1 y-1 x2 y1 x-K y-2 x-1 y-1 x-1 y4
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y3 x-1 y-1 x-2 y1 x1 y-3 x1 y1 x-1 y-1 x-2 y1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-3 x-2 y3 x1 y-1 x1 y1 x-1 y-1 x-2 y1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-2 y1 x-1 y-2 x-1 y1 x-1 y-2 x-2 y2 x1 y-1 x1 y2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-2 y1 x-1 y-2 x1 y1 x1 y-2 x-2 y2 x-1 y-1 x-1 y2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-2 y1 x-1 y-3 x-1 y1 x-1 y-1 x-2 y1 x1 y-1 x1 y3
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-2 y1 x-1 y-3 x1 y1 x1 y-1 x-2 y1 x-1 y-1 x-1 y3
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-2 y-1 x-1 y-2 x1 y4 x2 y1 x-K y-2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-2 y-1 x1 y1 x1 y-1 x1 y1 x1 y-3 x-K y3
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-3 x-1 y1 x-1 y-1 x2 y-1 x-K y3
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-1 y1 x-1 y-3 x2 y-1 x-K y3
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y2 x-K y-4 x2 y-1 x-1 y3
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-1 y1 x-1 y-1 x1 y2 x1 y-1 x-K-1 y-2 x-1 y1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-1 y1 x-1 y-3 x1 y1 x-K y-1 x1 y2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x1 y2 x-1 y1 x-1 y-1 x-1 y-1 x1 y1 x-K-1 y1 x1 y-2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-3 x-1 y1 x-1 y-1 x1 y1 x-K y-1 x1 y2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x1 y-1 x1 y1 x1 y-1 x1 y3 x-K y-2 x-1 y1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x1 y-2 x1 y2 x-1 y-1 x-1 y-1 x1 y1 x-K y2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y2 x1 y-2 x1 y1 x-K y1 x1 y2 x-1 y-1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-2 x-1 y-2 x1 y2 x1 y1 x-K-1 y3 x-1 y-2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-2 x-1 y-2 x1 y2 x1 y1 x-K-1 y-2 x-1 y3
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-2 x-2 y1 x-1 y1 x1 y2 x1 y1 x-K-1 y-2 x1 y1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y4 x-1 y-1 x-1 y1 x-1 y1 x-1 y-1 x-1 y1 x-1 y-4
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-2 y1 x-1 y-1 x-1 y3 x-1 y-1 x-2 y1 x1 y-3 x1 y1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y3 x1 y-1 x-1 y1 x-K-1 y1 x-2 y1 x-1 y-4
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-2 y1 x-1 y-1 x-1 y1 x-1 y-3 x-2 y3 x1 y-1 x1 y1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x+K-1 y-1 x-1 y1 x1 y1 x-K y1 x1 y1 x-1 y-1 x-1 y-2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x1 y-1 x-1 y-1 x-1 y3 x-1 y1 x1 y1 x-K-1 y-1 x1 y-1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x1 y3 x-1 y-1 x-1 y-1 x-1 y1 x1 y1 x-K-1 y-1 x1 y-1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-2 x-1 y1 x-1 y-1 x-1 y1 x1 y2 x1 y1 x-K-1 y-1 x1 y-1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-2 x-2 y-1 x-1 y2 x1 y2 x1 y1 x-K-1 y-1 x1 y-1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x1 y-1 x+K y-1 x-1 y-1 x1 y1 x-K y3
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x1 y-1 x+K-1 y1 x-K y1 x1 y-1 x-1 y-1 x-1 y3 x-1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K-1 y3 x-1 y-1 x-1 y1 x-1 y-1 x-K-1 y1 x1 y-1 x1 y1 x1 y-2
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-1 y2 x-K-1 y-2 x1 y1 x1 y-1 x1 y2 x-K-1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y2 x-1 y-1 x-1 y1 x-K-1 y-1 x1 y1 x1 y-2 x1 y2 x-K-1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K-1 y-1 x-K-1 y-1 x-1 y3 x-K-1 y-3 x1 y1 x+K-1 y2
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K-1 y-1 x-1 y1 x-1 y-1 x-1 y2 x-K-1 y-2 x1 y1 x1 y-1 x1 y2
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K-1 y-1 x-1 y2 x-1 y-1 x-1 y1 x-K-1 y-1 x1 y1 x1 y-2 x1 y2
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K-1 y-1 x-1 y3 x-K-1 y-3 x1 y1 x+K-1 y2 x-K-1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K-1 y-1 x1 y1 x1 y-2 x1 y1 x-K-1 y-1 x-1 y2 x-1 y-1 x-1 y2
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K-1 y-2 x1 y1 x1 y-1 x1 y1 x-K-1 y-1 x-1 y1 x-1 y-1 x-1 y3
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y2 x-1 y-1 x-1 y1 x-1 y-1 x-K-1 y1 x1 y-1 x1 y1 x1 y-2 x-1 y1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-1 y2 x-1 y-1 x-K-1 y1 x1 y-2 x1 y1 x1 y-1 x-1 y1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-1 y1 x-1 y-2 x-K-1 y2 x1 y-1 x1 y1 x1 y-1 x-1 y1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-2 x-1 y1 x-1 y-1 x-K-1 y1 x1 y-1 x1 y2 x1 y-1 x-1 y1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x+K-1 y-1 x1 y-1 x-1 y1 x1 y1 x-K y3 x-1 y-1 x-1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-2 x-1 y-1 x1 y3 x-1 y-1 x1 y2 x1 y1 x-K y-2
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-2 x-1 y-2 x1 y2 x1 y1 x-K y-1 x1 y3 x-1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x1 y-1 x-K-1 y1 x-1 y1 x1 y1 x-1 y1 x1 y1 x-K-1 y-2 x1 y1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y-1 x-1 y3 x-1 y-1 x-1 y1 x-1 y2 x1 y-3 x1 y1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-2 x-1 y-1 x1 y-1 x+K-1 y2 x1 y1 x-K y1 x-1 y-1 x-1 y1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y1 x-1 y-1 x-1 y1 x-1 y-1 x1 y2 x-1 y1 x1 y-1 x1 y1 x1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K-1 y2 x-1 y-1 x-1 y2 x-1 y-1 x-K-1 y1 x1 y-2 x1 y1 x1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x+K-1 y-1 x-1 y-1 x-1 y3 x-K-1 y1 x1 y1 x-K-1 y-1 x1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x+K-1 y3 x-1 y-1 x-1 y-1 x-K-1 y1 x1 y1 x-K-1 y-1 x1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x1 y-1 x-K-1 y-1 x-1 y2 x1 y1 x-1 y1 x1 y1 x-K-1 y-1 x1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-2 x-1 y-2 x-1 y2 x-1 y1 x1 y2 x1 y1 x-K-1 y-1 x1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x+K-1 y-1 x1 y-1 x-1 y1 x1 y1 x-K y-1 x-1 y-1 x-1 y3
+NOSHAPE    1 K=[2] R38=(1, [2]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x+K y-1 x-K y-1 x-1 y2 x1 y1 x-K y1 x1 y1 x-1 y-1 x1 y-1
+NOSHAPE    1 K=[2] R38=(1, [2]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-2 x-1 y-1 x1 y-1 x-1 y2 x-K y1 x1 y2 x1 y1 x-1 y-1 x1 y-1
+NOSHAPE    1 K=[2] R38=(1, [2]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x+K y-1 x-K y1 x-1 y1 x1 y1 x-K y1 x1 y1 x-1 y-2 x1 y1
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-3 x-1 y1 x-K y3 x1 y-2
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-1 y1 x-K y3 x1 y-4
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y3 x-1 y2 x-1 y-4 x1 y1 x-K-1 y-1 x1 y-1
+NOSHAPE    1 K=[3] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y2 x-K y1 x1 y-3 x+K-1 y-1 x-1 y2 x-1 y-1
+NOSHAPE    1 K=[7] R38=(1, [5]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y1 x1 y1 x-K-1 y1 x-2 y-1 x-2 y-2
+NOSHAPE    1 K=[7] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x2 y-1 x-5 y3 x-1 y1 x-1 y-1 x-1 y-2
+NOSHAPE    1 K=[7] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x2 y-1 x-5 y3 x-1 y-1 x-1 y1 x-1 y-2
+NOSHAPE    1 K=[7] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x2 y-1 x-5 y-3 x-1 y1 x-1 y1 x-1 y2
+NOSHAPE    1 K=[7] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y-1 x-5 y1 x-1 y-1 x-1 y-1 x-1 y3 x1 y1
+NOSHAPE    1 K=[7] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y-1 x-1 y1 x-1 y1 x-1 y-3 x-5 y1 x1 y1
+NOSHAPE    1 K=[6] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y1 x-4 y-2 x-1 y1 x3 y-2 x-1 y1
+NOSHAPE    1 K=[6] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-4 y2 x-1 y-1 x3 y2 x-1 y-1
+NOSHAPE    1 K=[6] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y1 x-4 y2 x-1 y-1 x3 y2 x-1 y-1
+NOSHAPE    1 K=[6] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y-1 x-1 y-2 x-4 y3 x2 y3
+NOSHAPE    1 K=[6] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y-3 x-K-1 y3 x2 y3
+NOSHAPE    1 K=[6] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-3 x-1 y-1 x-K-1 y3 x2 y3
+NOSHAPE    1 K=[6] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y1 x-K y2 x1 y-1 x1 y2 x1 y-1
+NOSHAPE    1 K=[6] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y1 x1 y1 x-K-1 y2 x-1 y-1 x-2 y-1 x-1 y-2
+NOSHAPE    1 K=[6] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-K y2 x1 y-1 x1 y2 x1 y-1
+NOSHAPE    1 K=[6] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x2 y-1 x-4 y4 x-1 y1 x-1 y-1 x-1 y-3
+NOSHAPE    1 K=[6] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x2 y-1 x-4 y4 x-1 y-1 x-1 y1 x-1 y-3
+NOSHAPE    1 K=[6] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y1 x-1 y-1 x-1 y-2 x1 y1 x-4 y1 x2 y1
+NOSHAPE    1 K=[6] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x2 y-1 x-4 y-4 x-1 y1 x-1 y1 x-1 y3
+NOSHAPE    1 K=[6] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y1 x-K y-2 x1 y1 x1 y-2 x1 y1
+NOSHAPE    1 K=[6] R38=(1, [4]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-3 x-1 y-1 x-1 y-1 x-K-1 y3 x2 y3
+NOSHAPE    1 K=[5] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-2 y-3 x-2 y-2 x-K-1 y1 x1 y1 x1 y3
+NOSHAPE    1 K=[5] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y1 x-1 y1 x1 y-1 x-K-1 y-3 x1 y-1 x1 y2
+NOSHAPE    1 K=[5] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y1 x-1 y-3 x1 y-1 x-K-1 y-1 x1 y1 x1 y2
+NOSHAPE    1 K=[5] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-1 y2 x-K-1 y1 x1 y-2 x1 y1 x1 y-2
+NOSHAPE    1 K=[5] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y1 x-1 y2 x-K-1 y1 x1 y-2 x1 y1 x1 y-2
+NOSHAPE    1 K=[5] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y1 x-1 y-1 x1 y1 x-K-1 y3 x1 y1 x1 y-2
+NOSHAPE    1 K=[5] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y-1 x-1 y2 x-K-1 y-1 x1 y2 x1 y-1 x1 y2
+NOSHAPE    1 K=[5] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y-1 x-1 y1 x1 y1 x-K-1 y3 x1 y1 x1 y-2
+NOSHAPE    1 K=[5] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y1 x1 y1 x-K-1 y-4 x-2 y-1 x-2 y3
+NOSHAPE    1 K=[5] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y1 x1 y-1 x-K-1 y4 x-2 y1 x-2 y-3
+NOSHAPE    1 K=[5] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-2 x-1 y1 x-1 y-2 x-1 y2 x-K-1 y1 x1 y-1 x1 y1
+NOSHAPE    1 K=[5] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x2 y-1 x-3 y-2 x-1 y2 x-1 y1 x-1 y-1 x-1 y-1 x1 y2
+NOSHAPE    1 K=[5] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x2 y-1 x-3 y-2 x-1 y2 x-1 y-1 x-1 y1 x-1 y-1 x1 y2
+NOSHAPE    1 K=[5] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x2 y-1 x-3 y-2 x-1 y-2 x-1 y1 x-1 y1 x-1 y1 x1 y2
+NOSHAPE    1 K=[5] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y-1 x-K-1 y-1 x1 y1 x-1 y-1 x-1 y-1 x-1 y3 x1 y2
+NOSHAPE    1 K=[5] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y-1 x-K-1 y-1 x1 y3 x-1 y-1 x-1 y-1 x-1 y1 x1 y2
+NOSHAPE    1 K=[5] R38=(6, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y-1 x-K-1 y-3 x1 y1 x-1 y1 x-1 y1 x-1 y-1 x1 y2
+NOSHAPE    1 K=[5] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y-1 x-K-1 y-3 x1 y-1 x-1 y1 x-1 y1 x-1 y1 x1 y2
+NOSHAPE    1 K=[5] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y-1 x1 y1 x-K-1 y4 x-2 y1 x-2 y-3
+NOSHAPE    1 K=[5] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-2 x-1 y1 x-1 y-2 x-1 y2 x-K-1 y-1 x1 y1 x1 y1
+NOSHAPE    1 K=[5] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-2 y1 x-2 y2 x-K y-2 x1 y-1 x1 y1 x1 y1
+NOSHAPE    1 K=[5] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-2 y-3 x-2 y-2 x-K-1 y3 x1 y1 x1 y1
+NOSHAPE    1 K=[5] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-2 x1 y-1 x1 y1 x-K-1 y1 x1 y1 x-1 y-1 x-1 y-1 x-1 y3
+NOSHAPE    1 K=[4] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-2 y1 x-2 y2 x-K y-3 x1 y1 x1 y-1 x1 y2
+NOSHAPE    1 K=[4] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-2 y1 x-2 y2 x-K y-3 x1 y-1 x1 y1 x1 y2
+NOSHAPE    1 K=[4] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y1 x-1 y1 x1 y-1 x-K-1 y-2 x-1 y-1 x1 y-1 x2 y2
+NOSHAPE    1 K=[4] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-1 y2 x-K y-3 x2 y-1 x2 y2
+NOSHAPE    1 K=[4] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y1 x-1 y2 x-K y-3 x2 y-1 x2 y2
+NOSHAPE    1 K=[4] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y-1 x-1 y2 x-K y3 x2 y1 x2 y-2
+NOSHAPE    1 K=[4] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y-1 x-1 y1 x1 y1 x-K-1 y2 x-1 y1 x1 y1 x2 y-2
+NOSHAPE    1 K=[4] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y1 x1 y1 x-K-1 y2 x-1 y-2 x-2 y-1 x-2 y1 x1 y-2
+NOSHAPE    1 K=[4] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y1 x1 y-1 x-K-1 y-2 x-1 y2 x-2 y1 x-2 y-1 x1 y2
+NOSHAPE    1 K=[4] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x2 y-1 x-2 y-2 x-2 y2 x-1 y1 x-1 y-1 x-1 y-1 x2 y2
+NOSHAPE    1 K=[4] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x2 y-1 x-2 y-2 x-2 y2 x-1 y-1 x-1 y1 x-1 y-1 x2 y2
+NOSHAPE    1 K=[4] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x2 y-1 x-2 y-2 x-2 y-2 x-1 y1 x-1 y1 x-1 y1 x2 y2
+NOSHAPE    1 K=[4] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y-1 x-K-1 y-2 x-1 y-1 x1 y1 x-1 y1 x-1 y1 x-1 y-1 x2 y2
+NOSHAPE    1 K=[4] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y-1 x-K-1 y-2 x-1 y-1 x1 y-1 x-1 y1 x-1 y1 x-1 y1 x2 y2
+NOSHAPE    1 K=[4] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y-1 x1 y1 x-K-1 y-2 x-1 y2 x-2 y1 x-2 y-1 x1 y2
+NOSHAPE    1 K=[3] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K-1 y1 x-K-1 y2 x-K y-2 x-1 y1 x1 y-1 x1 y-1 x+K-1 y2
+NOSHAPE    1 K=[3] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K-1 y1 x-K-1 y2 x-K y-2 x-1 y-1 x1 y1 x1 y-1 x+K-1 y2
+NOSHAPE    1 K=[3] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-K-1 y1 x-K-1 y2 x-K y-2 x-1 y-1 x1 y-1 x1 y1 x+K-1 y2
+NOSHAPE    1 K=[3] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y1 x1 y1 x-K-1 y2 x-K-1 y-2 x-K-1 y-1 x-K-1 y1 x+K-1 y-2
+NOSHAPE    1 K=[3] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y1 x1 y-1 x-K-1 y-2 x-K-1 y2 x-K-1 y1 x-K-1 y-1 x+K-1 y2
+NOSHAPE    1 K=[3] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x+K-1 y-1 x-1 y-2 x-K y2 x-1 y1 x-1 y-1 x-1 y-1 x+K y2
+NOSHAPE    1 K=[3] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x+K-1 y-1 x-1 y-2 x-K y2 x-1 y-1 x-1 y1 x-1 y-1 x+K y2
+NOSHAPE    1 K=[3] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x+K-1 y-1 x-1 y-2 x-K y-2 x-1 y1 x-1 y1 x-1 y1 x+K y2
+NOSHAPE    1 K=[3] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y1 x-1 y1 x1 y-1 x-K-1 y-2 x-K-1 y-1 x1 y-1 x+K y2
+NOSHAPE    1 K=[3] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y-1 x-1 y1 x1 y1 x-K-1 y2 x-K-1 y1 x1 y1 x+K y-2
+NOSHAPE    1 K=[3] R38=(None, None) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x1 y-1 x1 y1 x-K-1 y-2 x-K-1 y2 x-K-1 y1 x-K-1 y-1 x+K-1 y2
+NOSHAPE    1 K=[5] R38=(1, [3]) files={'round39_undirected_v20b26u_sep.txt': 1} | x+K y-1 x-1 y-2 x-1 y1 x-1 y-2 x-1 y2 x-K-1 y1 x1 y1 x1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y3 x-K-1 y1 x1 y-2
+NOSHAPE    1 K=[2] R38=(1, [2]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x1 y-1 x-1 y2 x-K y2
+NOSHAPE    1 K=[2] R38=(2, [2]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-1 y1 x+K y1 x-K y-2
+NOSHAPE    1 K=[2] R38=(2, [2]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y1 x-1 y-1 x+K y1 x-K y2
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y1 x-1 y-1 x1 y2 x-1 y1 x1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-K-1 y1 x-1 y1 x1 y1 x-K-1 y-2 x1 y1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-K-1 y-1 x-1 y2 x1 y1 x-K-1 y-1 x1 y-1
+NOSHAPE    1 K=[3] R38=(2, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-2 x-K-1 y-1 x-1 y1 x-K-1 y1 x-K-1 y1
+NOSHAPE    1 K=[3] R38=(2, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-1 y1 x-1 y-1 x1 y2 x1 y2
+NOSHAPE    1 K=[2] R38=(1, [2]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x1 y-1 x-1 y2 x-K y2 x+K y-2
+NOSHAPE    1 K=[2] R38=(1, [2]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x1 y1 x-1 y-2 x-1 y1 x-K y-1 x1 y2
+NOSHAPE    1 K=[5] R38=(2, [5]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-K-1 y2 x1 y-1 x1 y1 x1 y-2
+NOSHAPE    1 K=[5] R38=(3, [5]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-3 y-1 x-1 y3 x-1 y1 x-1 y-2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-K y-1 x+K-1 y-1 x-K-1 y2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-K-1 y1 x+K y-1 x-K-1 y2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-1 y-2 x1 y2 x-K-1 y1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x1 y2 x-1 y1 x1 y-1 x-2 y-1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-2 y-1 x1 y1 x-1 y2 x1 y-1 x-1 y1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x1 y1 x-1 y1 x-2 y1 x1 y1 x-1 y-2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x1 y2 x-2 y1 x-K-1 y1 x-1 y-3
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-K y-3 x1 y4
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x1 y-1 x-K-1 y-1 x-1 y4 x-1 y-2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y4 x-1 y-2 x-K-1 y-1 x1 y-1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x1 y-1 x-2 y-1 x-1 y-1 x1 y1 x-1 y1 x-1 y2
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-3 x-1 y1 x-1 y-1 x1 y1 x-K-1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y2 x-K-1 y1 x1 y-1 x-1 y1 x+K-1 y-3
+NOSHAPE    1 K=[3] R38=(2, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x+K-1 y-1 x-1 y1 x-1 y-2 x-K-1 y3
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y2 x-1 y-1 x-1 y1 x-1 y2 x1 y-2
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y-2 x1 y2 x-1 y1 x-1 y-1 x-1 y2
+NOSHAPE    1 K=[3] R38=(2, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y3 x-K-1 y-1 x-1 y2 x-1 y-2 x1 y1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x+K-1 y-1 x-K y-1 x1 y3 x-K y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-K y-1 x+K y3 x-K-1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-2 x-1 y1 x-1 y-1 x-1 y-2 x-1 y1 x-1 y-1 x1 y2
+NOSHAPE    1 K=[2] R38=(1, [2]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y1 x1 y1 x-K y1 x1 y1 x-1 y1 x1 y-2
+NOSHAPE    1 K=[2] R38=(1, [2]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x1 y1 x-1 y1 x-K y2 x1 y1 x1 y-1 x-1 y-1
+NOSHAPE    1 K=[2] R38=(1, [2]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x1 y1 x-1 y1 x-K y1 x1 y1 x-1 y-2 x1 y1
+NOSHAPE    1 K=[2] R38=(1, [2]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x1 y-1 x-1 y-1 x-K y1 x1 y1 x-1 y2 x1 y-1
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x2 y-1 x-3 y-1 x-1 y1 x-1 y-1 x-1 y2
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x2 y-1 x-3 y-1 x-1 y-1 x-1 y1 x-1 y2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-2 y-1 x-1 y1 x2 y3 x-K y-1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-K-1 y-1 x-1 y1 x2 y3 x-K-1 y-1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-K-1 y-1 x2 y1 x-1 y-1 x-K-1 y3
+NOSHAPE    1 K=[4] R38=(2, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-1 y1 x-2 y3 x1 y1 x1 y-1
+NOSHAPE    1 K=[4] R38=(2, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x+K-1 y3 x-K-1 y-1 x+K-1 y-2
+NOSHAPE    1 K=[4] R38=(5, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x+K-1 y3 x-1 y-1 x+K-1 y-1 x-2 y-1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x2 y-1 x-2 y-2 x-1 y1 x-1 y-1 x-1 y3
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x2 y-1 x-2 y-2 x-1 y-1 x-1 y1 x-1 y3
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x1 y-1 x-2 y1 x1 y1 x-1 y-1 x-1 y-1 x-1 y3
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y1 x-1 y-3 x1 y-1 x-2 y1 x1 y1
+NOSHAPE    1 K=[3] R38=(2, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-1 y1 x-K-1 y1 x1 y-1 x1 y1 x1 y2
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x1 y1 x1 y1 x-K-1 y2 x-K-1 y-1 x-K-1 y-3
+NOSHAPE    1 K=[3] R38=(3, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-K-1 y-1 x-1 y1 x-1 y-1 x-1 y1 x1 y-2 x1 y-1 x1 y1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x1 y1 x1 y-1 x-K-1 y-2 x-K-1 y1 x-K-1 y3
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x+K-1 y2 x-K y1 x1 y-1 x-K-1 y-1 x-K-1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x+K-1 y-1 x-1 y-2 x-K-1 y1 x-1 y1 x-1 y-1 x1 y2
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x+K-1 y-1 x-1 y-2 x-K-1 y1 x-1 y-1 x-1 y1 x1 y2
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x+K-1 y-1 x-1 y-2 x-K-1 y-1 x-1 y1 x-1 y1 x1 y2
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x1 y-1 x1 y1 x-K-1 y-2 x-K-1 y1 x-K-1 y3
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-2 x-1 y2 x1 y-1 x-1 y1 x-1 y-1 x-1 y2 x1 y-2
+NOSHAPE    1 K=[2] R38=(1, [2]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x1 y1 x-1 y-2 x-K y1 x+K y-2 x-K y1
+NOSHAPE    1 K=[2] R38=(2, [2]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x1 y-1 x-1 y-2 x-1 y1 x1 y1 x-1 y1 x1 y2 x1 y-2
+NOSHAPE    1 K=[6] R38=(1, [6]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-4 y-2 x-3 y-1 x1 y3
+NOSHAPE    1 K=[6] R38=(1, [6]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y2 x-3 y1 x-2 y1 x1 y-3
+NOSHAPE    1 K=[6] R38=(1, [6]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-3 x-1 y1 x-3 y1 x-2 y2
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x1 y1 x-3 y-2 x1 y1 x-3 y1
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-2 y-1 x-K-1 y3 x1 y1 x1 y-2
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-3 y4 x-1 y1 x-1 y-3
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-3 y-3 x-1 y1 x-1 y4
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-2 y1 x-1 y4 x-2 y-3
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-2 y1 x-1 y-3 x-2 y4
+NOSHAPE    1 K=[5] R38=(2, [5]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x1 y2 x-2 y1 x-3 y1 x-1 y-2
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-3 y-1 x-1 y1 x-1 y-1 x-1 y1 x-1 y2 x1 y-1
+NOSHAPE    1 K=[5] R38=(1, [5]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x1 y-1 x-K-1 y3 x-2 y1 x1 y-2
+NOSHAPE    1 K=[5] R38=(2, [5]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-2 x-2 y-1 x-1 y4 x1 y-1 x1 y-1
+NOSHAPE    1 K=[5] R38=(2, [5]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-3 y-3 x-1 y4 x1 y-1 x1 y-1
+NOSHAPE    1 K=[4] R38=(2, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y1 x-K-1 y1 x1 y-2 x-K y1
+NOSHAPE    1 K=[4] R38=(2, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-K y-1 x+K-1 y-1 x1 y1 x1 y1 x-1 y2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-2 y-1 x+K-1 y-1 x-1 y3 x-K y-1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y1 x-K-1 y1 x1 y2 x-K y-1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-K y-2 x-K-1 y-1 x+K-1 y3
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-2 y-2 x+K-1 y1 x-1 y2 x-K y1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-K-1 y2 x-1 y-1 x-1 y1 x-1 y2 x1 y-3
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-K-1 y1 x1 y-2 x-1 y1 x-1 y3 x-1 y-2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-2 y-2 x1 y1 x-K-1 y1 x-K-1 y1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-K-1 y-1 x-1 y-1 x+K-1 y-1 x-K-1 y3
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-K-1 y-1 x1 y2 x-1 y1 x2 y-1 x-K-1 y-1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-2 x1 y2 x-1 y1 x-1 y-1 x-1 y2 x-2 y-1
+NOSHAPE    1 K=[4] R38=(3, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-1 y2 x-2 y-1 x1 y2 x-2 y-1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y3 x-1 y1 x-1 y-2 x1 y1 x-2 y-1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x1 y-2 x-1 y1 x-1 y3 x-1 y-1 x-2 y-1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y2 x-1 y-1 x-1 y1 x-1 y2 x1 y-2 x-2 y-1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-2 x-1 y1 x1 y-1 x1 y3 x-2 y1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-1 y2 x-1 y-1 x-1 y1 x1 y1 x-1 y-2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y2 x-1 y3 x-1 y-3 x-1 y-2 x-1 y1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y3 x-1 y-2 x-2 y3 x-1 y-3
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-2 y2 x-1 y-1 x-1 y1 x-1 y2 x1 y-2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-2 y1 x1 y-2 x-1 y1 x-1 y3 x-1 y-1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-2 y-2 x1 y2 x-1 y1 x-1 y-1 x-1 y2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x1 y-1 x-1 y1 x-K y1 x1 y2 x-1 y-1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x1 y2 x-1 y-1 x-1 y1 x-1 y1 x-1 y-1 x-1 y1 x-1 y-2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-2 y-1 x-1 y3 x-1 y1 x-1 y-2 x1 y1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x1 y3 x-K-1 y1 x-2 y1 x1 y-4
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x1 y3 x-1 y1 x-K-1 y1 x-2 y-4
+NOSHAPE    1 K=[4] R38=(2, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y1 x-K y-2 x1 y1 x-K-1 y1
+NOSHAPE    1 K=[4] R38=(3, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x+K-1 y3 x-K-1 y-1 x-K y-2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x+K-1 y3 x-1 y-1 x-K y-1 x-2 y-1
+NOSHAPE    1 K=[4] R38=(2, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x+K-1 y-1 x-K y1 x1 y1 x1 y-1 x-1 y2
+NOSHAPE    1 K=[4] R38=(2, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x+K-1 y-1 x-K y-1 x1 y1 x1 y1 x-1 y2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x+K-1 y-1 x1 y1 x1 y1 x-K y-1 x-1 y2
+NOSHAPE    1 K=[4] R38=(2, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-2 x-1 y1 x-1 y-1 x-K-1 y1 x2 y1
+NOSHAPE    1 K=[4] R38=(2, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x1 y-1 x-K-1 y1 x-1 y4 x-1 y-4
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-2 x-2 y-1 x1 y1 x-K-1 y1 x1 y1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-4 x-1 y4 x-K-1 y1 x1 y1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x1 y-1 x-1 y1 x-1 y-2 x-1 y1 x-1 y-1 x-1 y1 x-1 y2
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-2 x1 y1 x-K y-1 x1 y1 x-1 y1 x1 y1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-K-1 y-1 x-1 y1 x-1 y1 x-K y-2 x1 y1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x1 y-2 x-2 y-1 x-1 y2 x-2 y-1 x-1 y3
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-2 x-2 y1 x-1 y-2 x-1 y2 x1 y1
+NOSHAPE    1 K=[4] R38=(1, [4]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-2 x-K-1 y-1 x+K-1 y1 x-1 y-1 x-K-1 y2
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x+K y-1 x-K y-1 x1 y2 x-K y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y2 x-K-1 y-1 x1 y1 x-1 y-2 x1 y1 x-K y1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x1 y1 x-K y-1 x+K y-1 x-K y2
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-K y-2 x-1 y1 x-1 y-2 x-1 y1 x1 y-1 x1 y2
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-K y-2 x1 y2 x+K y-1 x-K y2
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-2 x+K y-1 x-1 y3 x-K-1 y1 x-K-1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y2 x-1 y-2 x-K-1 y1 x+K y-2 x-K-1 y1
+NOSHAPE    1 K=[3] R38=(3, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x-1 y1 x1 y-1 x-K-1 y2 x1 y-1 x-K-1 y1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x1 y-2 x1 y1 x1 y-1 x-1 y2 x-1 y-1 x-K-1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y2 x-1 y-1 x-1 y1 x1 y-2 x1 y1 x1 y-1 x-K-1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y1 x+K y-1 x-1 y-2 x-1 y2 x-K-1 y1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x-K-1 y-1 x-1 y1 x-1 y-1 x-1 y2 x1 y1 x1 y-2
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x1 y-1 x-K-1 y-1 x+K-1 y1 x-1 y-1 x1 y2 x-1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y1 x-1 y2 x-1 y1 x1 y1 x1 y1 x-1 y-3
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x1 y1 x-1 y2 x-1 y1 x-1 y1 x1 y1 x-1 y-3
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-2 x+K y-1 x-1 y1 x1 y1 x-K-1 y-1 x-1 y2
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y1 x-1 y-1 x-1 y2 x-1 y1 x-1 y-1 x1 y1 x1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x1 y1 x1 y-1 x-1 y-1 x-K-1 y-1 x-1 y1 x-1 y-1 x-1 y3
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x+K-1 y-1 x-K y-1 x1 y2 x-K y-1 x1 y2
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x+K-1 y-1 x-K-1 y-2 x-1 y2 x-1 y-1 x-1 y2 x-1 y1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x+K-1 y-1 x-1 y3 x-K-1 y1 x1 y-2 x-K y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x+K-1 y-3 x-K y1 x-1 y1 x-1 y3 x1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x+K-1 y-3 x-K-1 y1 x-1 y1 x-K-1 y3 x1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x+K-1 y-3 x-1 y1 x-1 y1 x-K y3 x1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x1 y-1 x1 y1 x-1 y-1 x-K-1 y-1 x-1 y-1 x-1 y1 x-1 y3
+NOSHAPE    1 K=[3] R38=(2, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y2 x-1 y-1 x-K-1 y2 x-1 y-1 x-1 y1 x1 y-1 x1 y-1
+NOSHAPE    1 K=[3] R38=(2, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-K-1 y-1 x-1 y2 x-K-1 y-1 x-1 y3 x1 y-1 x1 y-1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x+K-1 y-1 x-1 y-1 x1 y1 x-1 y1 x-K-1 y2 x1 y1
+NOSHAPE    1 K=[3] R38=(1, [3]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y3 x-1 y-1 x-1 y-1 x-1 y3 x-1 y-2 x1 y-1
+NOSHAPE    1 K=[2] R38=(1, [2]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y-1 x1 y1 x-K y2 x+K y-1 x1 y1 x-K y-1
+NOSHAPE    1 K=[2] R38=(1, [2]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x1 y-2 x1 y1 x-1 y-2 x-K y2 x-1 y-1 x1 y1
+NOSHAPE    1 K=[2] R38=(1, [2]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y2 x-1 y-1 x-K y1 x1 y-2 x1 y1 x-1 y-1 x1 y2
+NOSHAPE    1 K=[2] R38=(1, [2]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x+K y-1 x1 y1 x-1 y-1 x-1 y-2 x-1 y1 x-K y2 x-1 y1
+NOSHAPE    1 K=[2] R38=(1, [2]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x1 y-1 x-1 y-1 x-1 y1 x-K y2 x-1 y-1 x1 y1 x1 y1 x1 y-1
+NOSHAPE    1 K=[2] R38=(1, [2]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y1 x-1 y-1 x-K y-1 x-1 y-1 x1 y-1 x1 y1 x1 y2
+NOSHAPE    1 K=[2] R38=(1, [2]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y1 x-1 y-1 x1 y1 x1 y1 x-1 y1 x-K y-1 x-1 y1 x1 y-2
+NOSHAPE    1 K=[2] R38=(1, [2]) files={'round39_undirected_f3b21x_sep.txt': 1} | x+K y-1 x-1 y-1 x-1 y1 x-1 y1 x-K y1 x-1 y-1 x1 y1 x1 y1 x1 y-2
