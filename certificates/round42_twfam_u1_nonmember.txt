@@ -1,0 +1,7 @@
+# Round 42 twfam (research/round-42-twfam.md §2.3): u1 = T t^-1 ~ x^7 y^3 is not a member of W_t (t = XYYYXyy, T = xxxxxyy).
+# Line 1: in G1 = <x,y | T>, u1 is conjugate to neither c nor c^-1 (degree 6, image A6). Line 2: in G2 = <x,y | t>, u1 is
+# conjugate to neither d nor d^-1 (degree 5, image A5). Either line alone shows u1 not in W_t; W_t is conjugation- and
+# inversion-invariant, so no conjugate of u1^{+-1} is a member.  Found by experiments/round42_twfam_g1.g.
+# check: python3 experiments/round36_coord_sepcheck.py certificates/round42_twfam_u1_nonmember.txt
+PERM twfam42u1 xxxxxyy xxxxxxxyyy YXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYxyxxyxxxyxxxyxxyxxxyxxxyxxyx 6 0,2,4,1,5,3 1,0,2,5,4,3
+PERM twfam42u1 XYYYXyy xxxxxxxyyy yXYXYXXYXYXXYXYXyxxyxyxxyxyxx 5 0,1,4,2,3 1,3,0,4,2

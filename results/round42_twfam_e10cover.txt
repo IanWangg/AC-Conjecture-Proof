@@ -1,0 +1,17 @@
+# Round 42 twfam: output of  gap -q -o 2g experiments/round42_twfam_e10cover.g  (run from experiments/; research/round-42-twfam.md §1.3)
+# E10 = R40/R41 degree-10 action; for p = 2, 3, 5: relative p-central cover E (d = dim Z), |E|, whether the R40 witness w is trivial
+# in E, the exact family test (nW member classes, nbad bad) and MBInfo (l = |L|, ll = |[L,L]|, ncyc, nmet, viol = MB' violations).
+
+E10 rec( l := 80, ll := 16, met_and_good := 0, nW := 7, nbad := 6, ncyc := 4, nmet := 6, order := 320, viol := 0 )
+p=2 d=3
+ |E| = 2560 expected 2560 w(E)=1? false
+ FamTest: nW 14 nbad 12
+ MB: rec( l := 160, ll := 32, met_and_good := 0, nW := 14, nbad := 12, ncyc := 10, nmet := 12, order := 2560, viol := 0 )
+p=3 d=2
+ |E| = 2880 expected 2880 w(E)=1? false
+ FamTest: nW 14 nbad 12
+ MB: rec( l := 80, ll := 16, met_and_good := 0, nW := 14, nbad := 12, ncyc := 8, nmet := 12, order := 2880, viol := 0 )
+p=5 d=2
+ |E| = 8000 expected 8000 w(E)=1? false
+ FamTest: nW 14 nbad 12
+ MB: rec( l := 80, ll := 16, met_and_good := 0, nW := 14, nbad := 12, ncyc := 8, nmet := 12, order := 8000, viol := 0 )
