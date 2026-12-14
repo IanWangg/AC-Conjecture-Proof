@@ -1,0 +1,48 @@
+# Round 38 stable: three-colour King state sums modulo Biedenharn-Elliott (research/round-38-stable.md section 3)
+# colours {1,2,3}, trivial involution; unit rule (default) / weak rule (TV3RULE=weak); F_32003; dp ordering
+unit rule: BE generators 187, ring variables 26 (W0..W20, w1, w2, t0, t1, t2)
+weak rule: BE generators 646, ring variables 40 (W0..W34, w1, w2, t0, t1, t2)
+full std(I_BE), unit rule: not finished in 600 s (Singular, RSS about 200 MB after 4 min); weak rule: not attempted
+
+## specializations I_BE + (w1 - a, w2 - b): Groebner basis size, Krull dimension (t0, t1, t2 are free: dim 3 = finitely many points in the 6j-variables), normal forms
+## B3 = complete cap-4 component, tw = 1 (254 classes) and tw = 2 (656); candidates tw = 2: C4 (20 of 168, V = 9, 10), R137small (all 21, V = 11), R107small (10 of 941, V = 11)
+-- unit rule, w1-(5), w2-(7) (first run, files be3u_spec.*): SIZE 120 TIME 0 DIM 3 
+   B3 tw1: 2 distinct NF (253 classes with V >= 2 share one, the V = 1 class differs); B3 tw2: 1 distinct NF; c4: 1 distinct, 20/20 equal to a B3 tw2 NF; r137: 1 distinct, 21/21 equal; r107: 1 distinct, 10/10 equal;
+-- unit rule, w1-(1), w2-(2): SIZE 150 TIME 1 DIM 3 
+   B3 tw1: 2 distinct NF; B3 tw2: 4 distinct NF; c4: 1 distinct, 20/20 equal to a B3 tw2 NF; r137: 3 distinct, 21/21 equal to a B3 tw2 NF; r107: 1 distinct, 10/10 equal to a B3 tw2 NF;
+-- unit rule, w1-(2), w2-(1): SIZE 153 TIME 0 DIM 3 
+   B3 tw1: 2 distinct NF; B3 tw2: 4 distinct NF; c4: 1 distinct, 20/20 equal to a B3 tw2 NF; r137: 3 distinct, 21/21 equal to a B3 tw2 NF; r107: 1 distinct, 10/10 equal to a B3 tw2 NF;
+-- unit rule, w1-(1), w2-(1): SIZE 180 TIME 1 DIM 3 
+   B3 tw1: 2 distinct NF; B3 tw2: 1 distinct NF; c4: 1 distinct, 20/20 equal to a B3 tw2 NF; r137: 1 distinct, 21/21 equal to a B3 tw2 NF; r107: 1 distinct, 10/10 equal to a B3 tw2 NF;
+-- unit rule, w1-(16002), w2-(1): SIZE 125 TIME 0 DIM 3 
+   B3 tw1: 2 distinct NF; B3 tw2: 1 distinct NF; c4: 1 distinct, 20/20 equal to a B3 tw2 NF; r137: 1 distinct, 21/21 equal to a B3 tw2 NF; r107: 1 distinct, 10/10 equal to a B3 tw2 NF;
+-- unit rule, w1-(-1), w2-(2): SIZE 125 TIME 0 DIM 3 
+   B3 tw1: 2 distinct NF; B3 tw2: 1 distinct NF; c4: 1 distinct, 20/20 equal to a B3 tw2 NF; r137: 1 distinct, 21/21 equal to a B3 tw2 NF; r107: 1 distinct, 10/10 equal to a B3 tw2 NF;
+-- unit rule, w1-(3), w2-(5): SIZE 120 TIME 0 DIM 3 
+   B3 tw1: 2 distinct NF; B3 tw2: 1 distinct NF; c4: 1 distinct, 20/20 equal to a B3 tw2 NF; r137: 1 distinct, 21/21 equal to a B3 tw2 NF; r107: 1 distinct, 10/10 equal to a B3 tw2 NF;
+-- weak rule, w1-(1), w2-(2): SIZE 363 TIME 12 DIM 3 
+   B3 tw1: 2 distinct NF; B3 tw2: 4 distinct NF; c4: 1 distinct, 20/20 equal to a B3 tw2 NF; r137: 3 distinct, 21/21 equal to a B3 tw2 NF; r107: 1 distinct, 10/10 equal to a B3 tw2 NF;
+-- weak rule, w1-(2), w2-(1): SIZE 368 TIME 15 DIM 3 
+   B3 tw1: 2 distinct NF; B3 tw2: 4 distinct NF; c4: 1 distinct, 20/20 equal to a B3 tw2 NF; r137: 3 distinct, 21/21 equal to a B3 tw2 NF; r107: 1 distinct, 10/10 equal to a B3 tw2 NF;
+-- weak rule, w1-(1), w2-(1): SIZE 395 TIME 17 DIM 3 
+   B3 tw1: 2 distinct NF; B3 tw2: 1 distinct NF; c4: 1 distinct, 20/20 equal to a B3 tw2 NF; r137: 1 distinct, 21/21 equal to a B3 tw2 NF; r107: 1 distinct, 10/10 equal to a B3 tw2 NF;
+-- weak rule, w1-(3), w2-(5): SIZE 315 TIME 13 DIM 3 
+   B3 tw1: 2 distinct NF; B3 tw2: 1 distinct NF; c4: 1 distinct, 20/20 equal to a B3 tw2 NF; r137: 1 distinct, 21/21 equal to a B3 tw2 NF; r107: 1 distinct, 10/10 equal to a B3 tw2 NF;
+
+## unit rule, (w1, w2) = (1, 2): the distinct normal forms
+-- nf_a_b3c4_tw1
+    253 W10^2*t1+8*W19*W20*t1+10*W19*W20*t2+8*W20^2*t2+t0
+      1 W3*t1+W10*t1+2*W11*t1+2*W9*t2+2*W19*t2+4*W20*t2+t0
+-- nf_a_b3c4_tw2
+    605 W10^2*t1^2+2*W19*W20*t1^2+12*W19*W20*t1*t2+4*W19*W20*t2^2+8*W20^2*t2^2+t0^2
+     29 W10^2*t1^2+2*W19*W20*t1^2+8*W19^2*t0*t2-8*W19*W20*t0*t2+8*W19^2*t1*t2+4*W19*W20*t1*t2+4*W19*W20*t2^2+8*W20^2*t2^2+t0^2
+     18 2*W19^2*t0^2-2*W19*W20*t0^2+W10^2*t1^2-2*W19^2*t1^2+4*W19*W20*t1^2+4*W19^2*t0*t2-4*W19*W20*t0*t2+4*W19^2*t1*t2+8*W19*W20*t1*t2+4*W19*W20*t2^2+8*W20^2*t2^2+t0^2
+      4 4*W19^2*t0^2-4*W19*W20*t0^2+W10^2*t1^2-4*W19^2*t1^2+6*W19*W20*t1^2+12*W19*W20*t1*t2+4*W19*W20*t2^2+8*W20^2*t2^2+t0^2
+-- nf_a_c4
+     20 W10^2*t1^2+2*W19*W20*t1^2+12*W19*W20*t1*t2+4*W19*W20*t2^2+8*W20^2*t2^2+t0^2
+-- nf_a_r137
+     12 2*W19^2*t0^2-2*W19*W20*t0^2+W10^2*t1^2-2*W19^2*t1^2+4*W19*W20*t1^2+4*W19^2*t0*t2-4*W19*W20*t0*t2+4*W19^2*t1*t2+8*W19*W20*t1*t2+4*W19*W20*t2^2+8*W20^2*t2^2+t0^2
+      6 4*W19^2*t0^2-4*W19*W20*t0^2+W10^2*t1^2-4*W19^2*t1^2+6*W19*W20*t1^2+12*W19*W20*t1*t2+4*W19*W20*t2^2+8*W20^2*t2^2+t0^2
+      3 W10^2*t1^2+2*W19*W20*t1^2+12*W19*W20*t1*t2+4*W19*W20*t2^2+8*W20^2*t2^2+t0^2
+-- nf_a_r107
+     10 W10^2*t1^2+2*W19*W20*t1^2+12*W19*W20*t1*t2+4*W19*W20*t2^2+8*W20^2*t2^2+t0^2

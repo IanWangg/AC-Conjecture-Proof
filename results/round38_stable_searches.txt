@@ -1,0 +1,113 @@
+# Round 38 stable: low-twist anneals with the index-3 score (research/round-38-stable.md section 2)
+# bash experiments/round38_stable_runs.sh ./low38 . runs38 {V22,OTHERS,E562} 200 ; outputs of round38_stable_low.cpp anneal
+
+== v22_spine
+V22small: anneal cap=18 moves=T,Tinv,N,Ninv,L,Linv temp=2.50 lam=0.50 mu=1.50 seed=3801 twmax=8 s3max=6 sv4=0 starts=1 V0=13 p3=2,3,5,7,11, scorep=3,5,7,
+anneal: steps=140000 accepted=34367 classes=31704 secs=200 flagged=0 best E=13.5
+  classes by tw: 3:2 4:5 5:45 6:1237 7:20264 8:10151 
+  accepted visits by tw: 3:2 5:1 6:2 7:28933 8:5429 
+  min S2+S3 by tw: 3:19 4:58 5:16 6:18 7:2 8:2 
+  zero-score classes by (tw,V): 
+  battery verdicts on zero-score classes (tw, kind): 
+-- stderr (new best lines, last 5):
+-- flagged classes: 0; classes with tw <= 4 dumped: 7
+
+== v22_tw3
+V22small: anneal cap=18 moves=T,Tinv,N,Ninv,L,Linv temp=2.50 lam=0.50 mu=1.50 seed=3802 twmax=6 s3max=6 sv4=0 starts=210 V0=15 p3=2,3,5,7,11, scorep=3,5,7,
+anneal: steps=32640 accepted=7103 classes=7244 secs=200 flagged=0 best E=12.0
+  classes by tw: 3:3057 4:1889 5:1404 6:894 
+  accepted visits by tw: 3:4536 4:2559 5:1 6:4 
+  min S2+S3 by tw: 3:7 4:8 5:18 6:12 
+  zero-score classes by (tw,V): 
+  battery verdicts on zero-score classes (tw, kind): 
+-- stderr (new best lines, last 5):
+   new best E=14.5 (S2=0 S3=8 tw=4 V=16) (76s)
+   new best E=14.0 (S2=0 S3=8 tw=4 V=15) (76s)
+   new best E=13.0 (S2=0 S3=7 tw=3 V=18) (100s)
+   new best E=12.5 (S2=0 S3=7 tw=3 V=17) (100s)
+   new best E=12.0 (S2=0 S3=7 tw=3 V=16) (101s)
+-- flagged classes: 0; classes with tw <= 4 dumped: 4946
+
+== c4_tw2
+C4: anneal cap=13 moves=T,Tinv,N,Ninv,L,Linv temp=2.50 lam=0.50 mu=1.50 seed=3804 twmax=6 s3max=6 sv4=0 starts=168 V0=10 p3=2,3,5,7,11, scorep=3,5,7,
+anneal: steps=140128 accepted=32246 classes=29544 secs=200 flagged=0 best E=5.0
+  classes by tw: 2:14265 3:937 4:8795 5:4922 6:625 
+  accepted visits by tw: 2:28226 3:474 4:2885 5:516 6:129 
+  min S2+S3 by tw: 2:2 3:6 4:2 5:8 6:9 
+  zero-score classes by (tw,V): 
+  battery verdicts on zero-score classes (tw, kind): 
+-- stderr (new best lines, last 5):
+-- flagged classes: 0; classes with tw <= 4 dumped: 23997
+
+== r107_tw2
+R107small: anneal cap=15 moves=T,Tinv,N,Ninv,L,Linv temp=2.50 lam=0.50 mu=1.50 seed=3805 twmax=6 s3max=6 sv4=0 starts=941 V0=12 p3=2,3,5,7,11, scorep=3,5,7,
+anneal: steps=6368 accepted=1249 classes=1298 secs=217 flagged=0 best E=17.5
+  classes by tw: 2:66 3:8 4:808 5:171 6:245 
+  accepted visits by tw: 2:1 4:1240 5:8 
+  min S2+S3 by tw: 2:0 3:0 4:11 5:9 6:27 
+  zero-score classes by (tw,V): 
+  battery verdicts on zero-score classes (tw, kind): 
+-- stderr (new best lines, last 5):
+   new best E=18.0 (S2=2 S3=9 tw=4 V=14) (0s)
+   new best E=17.5 (S2=2 S3=9 tw=4 V=13) (7s)
+-- flagged classes: 0; classes with tw <= 4 dumped: 882
+
+== r137_tw2
+R137small: anneal cap=14 moves=T,Tinv,N,Ninv,L,Linv temp=2.50 lam=0.50 mu=1.50 seed=3806 twmax=6 s3max=6 sv4=0 starts=21 V0=11 p3=2,3,5,7,11, scorep=3,5,7,
+anneal: steps=16525504 accepted=2 classes=3 secs=200 flagged=0 best E=9.5
+  classes by tw: 2:2 4:1 
+  accepted visits by tw: 2:1 4:1 
+  min S2+S3 by tw: 2:0 4:2 
+  zero-score classes by (tw,V): 
+  battery verdicts on zero-score classes (tw, kind): 
+-- stderr (new best lines, last 5):
+   new best E=9.5 (S2=2 S3=0 tw=4 V=14) (0s)
+-- flagged classes: 0; classes with tw <= 4 dumped: 3
+
+== u18a_tw3
+U18asmall: anneal cap=15 moves=T,Tinv,N,Ninv,L,Linv temp=2.50 lam=0.50 mu=1.50 seed=3807 twmax=6 s3max=6 sv4=0 starts=3 V0=12 p3=2,3,5,7,11, scorep=3,5,7,
+anneal: steps=80960 accepted=16699 classes=12372 secs=200 flagged=0 best E=18.5
+  classes by tw: 3:6415 4:1830 5:2618 6:1509 
+  accepted visits by tw: 3:16615 4:7 5:69 
+  min S2+S3 by tw: 3:20 4:11 5:23 6:49 
+  zero-score classes by (tw,V): 
+  battery verdicts on zero-score classes (tw, kind): 
+-- stderr (new best lines, last 5):
+   new best E=18.5 (S2=2 S3=9 tw=4 V=15) (165s)
+-- flagged classes: 0; classes with tw <= 4 dumped: 8245
+
+== e562_spine
+E562small: anneal cap=24 moves=T,Tinv,N,Ninv,L,Linv temp=2.50 lam=0.50 mu=1.50 seed=3803 twmax=12 s3max=6 sv4=0 starts=1 V0=20 p3=2,3,5,7,11, scorep=3,5,7,
+anneal: steps=40224 accepted=8819 classes=12101 secs=200 flagged=0 best E=18.0
+  classes by tw: 5:1 6:21 7:806 8:3044 9:3086 10:1923 11:1990 12:1230 
+  accepted visits by tw: 7:1181 8:3577 9:3481 10:330 11:220 12:30 
+  min S2+S3 by tw: 5:250 6:41 7:7 8:5 9:8 10:9 11:9 12:11 
+  zero-score classes by (tw,V): 
+  battery verdicts on zero-score classes (tw, kind): 
+-- stderr (new best lines, last 5):
+   new best E=20.0 (S2=6 S3=-1 tw=8 V=24) (78s)
+   new best E=19.5 (S2=6 S3=-1 tw=8 V=23) (78s)
+   new best E=19.0 (S2=5 S3=-1 tw=8 V=24) (136s)
+   new best E=18.5 (S2=5 S3=-1 tw=8 V=23) (147s)
+   new best E=18.0 (S2=7 S3=-1 tw=7 V=21) (153s)
+-- flagged classes: 0; classes with tw <= 4 dumped: 0
+
+== score scans (low38 score <file>.lt): per twist: classes, min S2+S3, classes with S2+S3=0
+sc_b3cap4_tw.txt tw=1: 254 classes, min 0, zero 254; tw=2: 656 classes, min 0, zero 595; tw=3: 750 classes, min 0, zero 466; tw=4: 394 classes, min 0, zero 102; tw=5: 103 classes, min 1, zero 0
+sc_c4c10_tw3.txt tw=2: 168 classes, min 2, zero 0; tw=3: 564 classes, min 2, zero 0
+sc_r107c12_tw3.txt tw=2: 941 classes, min 0, zero 941; tw=3: 54 classes, min 2, zero 0
+sc_r137c11_tw3.txt tw=2: 21 classes, min 0, zero 3; tw=3: 21 classes, min 10, zero 0
+sc_u18ac12_tw3.txt tw=3: 3 classes, min 20, zero 0
+sc_v22c15_tw4.txt tw=3: 210 classes, min 19, zero 0; tw=4: 135 classes, min 5, zero 0
+
+== r137b_tw2 (rerun of r137_tw2 with the restart fix, binary low38b built from the current round38_stable_low.cpp)
+R137small: anneal cap=14 moves=T,Tinv,N,Ninv,L,Linv temp=2.50 lam=0.50 mu=1.50 seed=3806 twmax=6 s3max=6 sv4=0 starts=21 V0=11 p3=2,3,5,7,11, scorep=3,5,7,
+anneal: steps=252672 accepted=9597 classes=5258 secs=200 flagged=0 best E=9.5
+  classes by tw: 2:134 3:147 4:2499 5:1102 6:1376 
+  accepted visits by tw: 2:10 4:7190 5:1381 6:1010 
+  min S2+S3 by tw: 2:0 3:0 4:2 5:9 6:9 
+  zero-score classes by (tw,V): 
+  battery verdicts on zero-score classes (tw, kind): 
+-- stderr (last 5):
+   new best E=9.5 (S2=2 S3=0 tw=4 V=14) (0s)
+-- flagged classes: 0
