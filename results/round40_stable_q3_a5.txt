@@ -1,0 +1,34 @@
+# Round 40 stable, Section 4: degree-5 representations of Gamma(P) along R107's walk, and of B3's tw = 2 classes
+# samples: shuf --random-source=<(yes SEED) of Round 39's final-test input (f_r107.lt) and of B3's cap-5 component (b3cap5.lt); see experiments/round40_stable_runs.sh, part q3
+# ./a5_40t a5 FILE --countonly 1 --tietze 1  (experiments/round40_stable_a5.cpp)
+
+## R107 tw=2, 300 random classes: |Hom(Gamma, A5)| and transitive classes by image order
+    300 count=1816 transitive_classes=28 image60=26 image10=2 image5=0
+## R107 tw=2, the first 200 classes of the untested list (r107/u2.lt)
+    200 count=1816 transitive_classes=28 image60=26 image10=2 image5=0
+## R107 tw=3, 40 random classes
+     34 count=29056 transitive_classes=472 image60=454 image10=18 image5=0
+      3 count=7696 transitive_classes=116 image60=98 image10=18 image5=0
+      2 count=23536 transitive_classes=380 image60=350 image10=30 image5=0
+      1 count=33376 transitive_classes=544 image60=502 image10=42 image5=0
+## B3 cap-5 tw=2, 150 random classes
+    141 count=256 transitive_classes=2 image60=0 image10=2 image5=0
+      8 count=1456 transitive_classes=20 image60=18 image10=2 image5=0
+      1 count=1696 transitive_classes=26 image60=20 image10=6 image5=0
+
+## profiles (--profile): per transitive class [o = image order, dt = twisted cells mapped to non-identity, r, a = Lemma 1.1 prediction, def_p = dim H_1(stabiliser; F_p) - prediction]
+# R107 tw=2, 100 random classes (the first 100 of the 300):
+classes profiled: 100  distinct signatures: 1
+100 x count=1816 : 2x[o=10 dt=2 r=0 a=2 def2=0 def3=0 def5=0]; 4x[o=60 dt=2 r=0 a=2 def2=0 def3=1 def5=1]; 4x[o=60 dt=2 r=0 a=2 def2=1 def3=1 def5=1]; 2x[o=60 dt=2 r=0 a=2 def2=1 def3=2 def5=1]; 6x[o=60 dt=2 r=0 a=2 def2=2 def3=1 def5=0]; 6x[o=60 dt=2 r=0 a=2 def2=2 def3=1 def5=1]; 4x[o=60 dt=2 r=0 a=2 def2=3 def3=1 def5=1]
+# R107 tw=3, 40 random classes:
+classes profiled: 40  distinct signatures: 4
+34 x count=29056 : 6x[o=10 dt=2 r=0 a=7 def2=0 def3=0 def5=0]; 12x[o=10 dt=3 r=2 a=3 def2=0 def3=0 def5=0]; 4x[o=60 dt=2 r=0 a=7 def2=0 def3=1 def5=1]; 4x[o=60 dt=2 r=0 a=7 def2=1 def3=1 def5=1]; 2x[o=60 dt=2 r=0 a=7 def2=1 def3=2 def5=1]; 6x[o=60 dt=2 r=0 a=7 def2=2 def3=1 def5=0]; 6x[o=60 dt=2 r=0 a=7 def2=2 def3=1 def5=1]; 4x[o=60 dt=2 r=0 a=7 def2=3 def3=1 def5=1]; 38x[o=60 dt=3 r=2 a=3 def2=0 def3=0 def5=0]; 60x[o=60 dt=3 r=2 a=3 def2=0 def3=1 def5=1]; 60x[o=60 dt=3 r=2 a=3 def2=1 def3=1 def5=1]; 30x[o=60 dt=3 r=2 a=3 def2=1 def3=2 def5=1]; 90x[o=60 dt=3 r=2 a=3 def2=2 def3=1 def5=0]; 90x[o=60 dt=3 r=2 a=3 def2=2 def3=1 def5=1]; 60x[o=60 dt=3 r=2 a=3 def2=3 def3=1 def5=1]
+3 x count=7696 : 6x[o=10 dt=2 r=0 a=7 def2=0 def3=0 def5=0]; 10x[o=10 dt=3 r=2 a=3 def2=0 def3=0 def5=0]; 2x[o=10 dt=3 r=2 a=3 def2=2 def3=0 def5=0]; 2x[o=60 dt=1 r=-2 a=11 def2=0 def3=3 def5=2]; 2x[o=60 dt=2 r=0 a=7 def2=2 def3=1 def5=0]; 34x[o=60 dt=3 r=2 a=3 def2=0 def3=0 def5=0]; 4x[o=60 dt=3 r=2 a=3 def2=0 def3=0 def5=1]; 4x[o=60 dt=3 r=2 a=3 def2=0 def3=1 def5=0]; 24x[o=60 dt=3 r=2 a=3 def2=1 def3=0 def5=0]; 2x[o=60 dt=3 r=2 a=3 def2=1 def3=0 def5=1]; 4x[o=60 dt=3 r=2 a=3 def2=1 def3=1 def5=0]; 10x[o=60 dt=3 r=2 a=3 def2=1 def3=1 def5=1]; 8x[o=60 dt=3 r=2 a=3 def2=2 def3=0 def5=0]; 2x[o=60 dt=3 r=2 a=3 def2=2 def3=1 def5=0]; 2x[o=60 dt=3 r=2 a=3 def2=2 def3=1 def5=1]
+2 x count=23536 : 2x[o=10 dt=1 r=-2 a=11 def2=2 def3=2 def5=2]; 2x[o=10 dt=2 r=0 a=7 def2=0 def3=0 def5=1]; 8x[o=10 dt=2 r=0 a=7 def2=0 def3=2 def5=1]; 4x[o=10 dt=2 r=0 a=7 def2=2 def3=0 def5=0]; 2x[o=10 dt=2 r=0 a=7 def2=2 def3=2 def5=2]; 6x[o=10 dt=3 r=2 a=3 def2=0 def3=0 def5=0]; 2x[o=10 dt=3 r=2 a=3 def2=0 def3=2 def5=0]; 2x[o=10 dt=3 r=2 a=3 def2=2 def3=0 def5=0]; 2x[o=10 dt=3 r=2 a=3 def2=4 def3=0 def5=0]; 2x[o=60 dt=1 r=-2 a=11 def2=0 def3=4 def5=2]; 6x[o=60 dt=1 r=-2 a=11 def2=1 def3=4 def5=3]; 2x[o=60 dt=2 r=0 a=7 def2=1 def3=1 def5=1]; 4x[o=60 dt=2 r=0 a=7 def2=1 def3=2 def5=1]; 2x[o=60 dt=2 r=0 a=7 def2=2 def3=2 def5=0]; 4x[o=60 dt=2 r=0 a=7 def2=2 def3=2 def5=1]; 2x[o=60 dt=2 r=0 a=7 def2=2 def3=2 def5=2]; 46x[o=60 dt=3 r=2 a=3 def2=0 def3=0 def5=0]; 18x[o=60 dt=3 r=2 a=3 def2=0 def3=0 def5=1]; 2x[o=60 dt=3 r=2 a=3 def2=0 def3=1 def5=0]; 46x[o=60 dt=3 r=2 a=3 def2=0 def3=1 def5=1]; 44x[o=60 dt=3 r=2 a=3 def2=1 def3=0 def5=0]; 10x[o=60 dt=3 r=2 a=3 def2=1 def3=0 def5=1]; 10x[o=60 dt=3 r=2 a=3 def2=1 def3=1 def5=0]; 78x[o=60 dt=3 r=2 a=3 def2=1 def3=1 def5=1]; 18x[o=60 dt=3 r=2 a=3 def2=1 def3=1 def5=2]; 24x[o=60 dt=3 r=2 a=3 def2=1 def3=2 def5=1]; 14x[o=60 dt=3 r=2 a=3 def2=2 def3=0 def5=0]; 4x[o=60 dt=3 r=2 a=3 def2=2 def3=1 def5=1]; 4x[o=60 dt=3 r=2 a=3 def2=2 def3=2 def5=1]; 4x[o=60 dt=3 r=2 a=3 def2=2 def3=2 def5=2]; 4x[o=60 dt=3 r=2 a=3 def2=3 def3=0 def5=0]; 2x[o=60 dt=3 r=2 a=3 def2=3 def3=1 def5=1]
+1 x count=33376 : 4x[o=10 dt=1 r=-2 a=11 def2=2 def3=2 def5=2]; 4x[o=10 dt=2 r=0 a=7 def2=0 def3=0 def5=2]; 20x[o=10 dt=2 r=0 a=7 def2=2 def3=2 def5=2]; 2x[o=10 dt=2 r=0 a=7 def2=4 def3=0 def5=0]; 2x[o=10 dt=3 r=2 a=3 def2=0 def3=0 def5=0]; 10x[o=10 dt=3 r=2 a=3 def2=4 def3=0 def5=0]; 12x[o=60 dt=2 r=0 a=7 def2=0 def3=1 def5=0]; 2x[o=60 dt=2 r=0 a=7 def2=0 def3=2 def5=0]; 56x[o=60 dt=2 r=0 a=7 def2=2 def3=2 def5=2]; 2x[o=60 dt=2 r=0 a=7 def2=2 def3=3 def5=2]; 2x[o=60 dt=2 r=0 a=7 def2=3 def3=2 def5=2]; 48x[o=60 dt=3 r=2 a=3 def2=0 def3=0 def5=0]; 2x[o=60 dt=3 r=2 a=3 def2=0 def3=0 def5=1]; 6x[o=60 dt=3 r=2 a=3 def2=0 def3=0 def5=2]; 4x[o=60 dt=3 r=2 a=3 def2=0 def3=1 def5=0]; 38x[o=60 dt=3 r=2 a=3 def2=1 def3=0 def5=0]; 2x[o=60 dt=3 r=2 a=3 def2=1 def3=0 def5=1]; 2x[o=60 dt=3 r=2 a=3 def2=1 def3=1 def5=0]; 2x[o=60 dt=3 r=2 a=3 def2=1 def3=1 def5=1]; 2x[o=60 dt=3 r=2 a=3 def2=2 def3=0 def5=0]; 2x[o=60 dt=3 r=2 a=3 def2=2 def3=1 def5=0]; 262x[o=60 dt=3 r=2 a=3 def2=2 def3=2 def5=2]; 10x[o=60 dt=3 r=2 a=3 def2=2 def3=3 def5=2]; 26x[o=60 dt=3 r=2 a=3 def2=3 def3=2 def5=2]; 2x[o=60 dt=3 r=2 a=3 def2=3 def3=3 def5=3]; 20x[o=60 dt=3 r=2 a=3 def2=4 def3=0 def5=0]
+
+## side computation: |Hom(<x,y | r^e1, s^e2>, A5)| for R107 = (xxxxyXy, xyyyyxYYY) (q3/r107_sq.py in the scratch directory)
+relators r^1, s^1: |Hom| = 1, by image order: [(1, 1)]
+relators r^2, s^1: |Hom| = 16, by image order: [(1, 1), (2, 15)]
+relators r^1, s^2: |Hom| = 136, by image order: [(1, 1), (2, 15), (10, 120)]
+relators r^2, s^2: |Hom| = 376, by image order: [(1, 1), (2, 45), (4, 30), (6, 60), (10, 240)]

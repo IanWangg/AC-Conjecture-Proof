@@ -1,0 +1,559 @@
+# Round 40 stable, research/round-40-stable.md section 5: greedy vs lookahead residuals, cores (computed)
+# Regenerate: experiments/round40_stable_runs.sh part q2.  residual = total relator length (untwisted relators + twisted
+# roots, reduced) + alive non-involution generators; greedy = Round 39's round39_stable_resid.cpp (resid39 resid);
+# lookahead = least residual over the search of round38_stable_freeproof.prove() (experiments/round40_stable_lookahead.py,
+# budget 3 s per class).  A FREE verdict is a proof of freeness; a positive residual proves nothing by itself.
+
+== Calibration: B3's 313 free classes (Round 38 freeness certificates) with positive greedy residual (Round 39, cap 5)
+greedy residual: n=313 min=14 median=19 max=35
+lookahead:     313 FREE in 79 s, max 1.4 s per class
+
+== Samples (fixed seeds, runs.sh): b3_313_s40 = 40 of the 313; r107_tw2_s30 = lines 101-130 of the 300 random tw=2
+   members of R107's walk (section 4); c4_tw2_s20, v22_tw3_s15, e562_tw4_s15 = random members of Round 39's final test
+   sets f_c4 / f_v22 / f_e562 (all certified non-free in Round 39; R107's: section 3)
+b3_313_s40     n=40 greedy(min/med/max)=14/19/34 lookahead best=0/0/0 drop=14/19/34 verdicts={'FREE': 40}
+r107_tw2_s30   n=30 greedy(min/med/max)=23/23/39 lookahead best=23/23/39 drop=-12/0/12 verdicts={'UNPROVED': 26, 'TIMEOUT': 4}
+c4_tw2_s20     n=20 greedy(min/med/max)=20/20/41 lookahead best=20/20.5/28 drop=-3/0/13 verdicts={'UNPROVED': 20}
+v22_tw3_s15    n=15 greedy(min/med/max)=32/33/41 lookahead best=32/33/50 drop=-17/0/9 verdicts={'TIMEOUT': 15}
+e562_tw4_s15   n=15 greedy(min/med/max)=50/54/78 lookahead best=50/57/75 drop=-14/0/26 verdicts={'TIMEOUT': 15}
+(drop = greedy - lookahead per class; the two start from different elimination orders, so drop can be negative)
+
+== Least lookahead residual, by value
+r107_tw2_s30: 23 x17, 25 x1, 26 x6, 27 x1, 28 x1, 35 x3, 39 x1, 
+c4_tw2_s20: 20 x10, 21 x6, 22 x1, 24 x1, 25 x1, 28 x1, 
+v22_tw3_s15: 32 x6, 33 x2, 34 x3, 37 x1, 39 x2, 50 x1, 
+e562_tw4_s15: 50 x2, 52 x4, 54 x1, 57 x2, 59 x2, 61 x1, 62 x1, 66 x1, 75 x1, 
+
+== Cores (state of least residual; shape = (alive generators, involutions, untwisted relator lengths, twisted root
+   lengths); canon = hash of the canonical form up to renaming / inverting generators and cyclic permutation / inversion
+   of relators), counted by (least residual, shape, canon)
+-- r107_tw2_s30
+     17 best_residual=23 shape=(3,0,(11,),(4,5)) canon=bf7c2d75ab57
+      1 best_residual=25 shape=(3,0,(13,),(4,5)) canon=a858a5405e00
+      1 best_residual=26 shape=(3,1,(16,),(8,)) canon=62b868f8a077
+      1 best_residual=26 shape=(3,1,(16,),(8,)) canon=81b793509fb5
+      1 best_residual=26 shape=(3,1,(16,),(8,)) canon=e2b3a54c135d
+      1 best_residual=26 shape=(4,2,(9,15),()) canon=80fa7ca3e3ea
+      2 best_residual=26 shape=(3,1,(16,),(8,)) canon=aba1cbac4b28
+      1 best_residual=27 shape=(4,1,(9,10),(5,)) canon=70352c1e9d69
+      1 best_residual=28 shape=(4,1,(8,9),(8,)) canon=1df9255485a4
+      1 best_residual=35 shape=(3,0,(17,),(2,13)) canon=bb742763c12d
+      1 best_residual=35 shape=(3,0,(17,),(5,10)) canon=1f205bf3221f
+      1 best_residual=35 shape=(3,1,(18,),(15,)) canon=dd35d95c60c8
+      1 best_residual=39 shape=(3,1,(18,),(19,)) canon=3396a7a70124
+-- c4_tw2_s20
+      1 best_residual=20 shape=(3,0,(8,),(3,6)) canon=108c022b0fcf
+      9 best_residual=20 shape=(3,0,(8,),(4,5)) canon=e24005e4adc6
+      1 best_residual=21 shape=(3,1,(11,),(8,)) canon=4b63b99e66b7
+      1 best_residual=21 shape=(3,1,(11,),(8,)) canon=94bf9f834684
+      2 best_residual=21 shape=(3,1,(11,),(8,)) canon=be850c78f1ac
+      2 best_residual=21 shape=(3,1,(11,),(8,)) canon=f8c1ae5e9660
+      1 best_residual=22 shape=(3,0,(8,),(5,6)) canon=b572504f2ff5
+      1 best_residual=24 shape=(3,0,(9,),(6,6)) canon=a1c7fd6eec04
+      1 best_residual=25 shape=(4,2,(11,12),()) canon=17f937df097e
+      1 best_residual=28 shape=(4,2,(13,13),()) canon=e1164379744d
+-- v22_tw3_s15
+      1 best_residual=32 shape=(4,1,(12,),(6,11)) canon=3f5a3e2ba988
+      1 best_residual=32 shape=(4,1,(12,),(6,11)) canon=aa0c9fc22eb1
+      2 best_residual=32 shape=(4,1,(12,),(6,11)) canon=3c5f382e70da
+      2 best_residual=32 shape=(4,1,(12,),(6,11)) canon=c7af8cedcc02
+      2 best_residual=33 shape=(4,0,(10,),(3,4,12)) canon=b45ecb734e7d
+      1 best_residual=34 shape=(4,1,(12,),(8,11)) canon=06b35161a06c
+      1 best_residual=34 shape=(4,1,(14,),(8,9)) canon=926458b5f720
+      1 best_residual=34 shape=(4,1,(14,),(8,9)) canon=e3aac73e2f36
+      1 best_residual=37 shape=(4,0,(10,),(3,4,16)) canon=1398cc31e15c
+      1 best_residual=39 shape=(4,0,(12,),(3,6,14)) canon=a73d13e57fc6
+      1 best_residual=39 shape=(4,0,(14,),(3,6,12)) canon=73ae31fb6426
+      1 best_residual=50 shape=(4,1,(14,),(7,26)) canon=4d1f289a3875
+-- e562_tw4_s15
+      2 best_residual=50 shape=(5,0,(17,),(4,7,7,10)) canon=0b8e1ea3a063
+      4 best_residual=52 shape=(5,0,(20,),(4,6,8,9)) canon=4865ff51fb88
+      1 best_residual=54 shape=(5,0,(17,),(4,7,8,13)) canon=122718cdea74
+      2 best_residual=57 shape=(5,0,(19,),(4,9,10,10)) canon=1adca95942f7
+      1 best_residual=59 shape=(5,0,(27,),(2,2,10,13)) canon=c40b2defe7ea
+      1 best_residual=59 shape=(5,0,(27,),(3,3,9,12)) canon=903a16f8aba8
+      1 best_residual=61 shape=(5,1,(21,),(6,14,16)) canon=b0fb38c65cff
+      1 best_residual=62 shape=(5,0,(18,),(5,7,13,14)) canon=d06a1097606a
+      1 best_residual=66 shape=(5,0,(20,),(8,10,11,12)) canon=c1ea10ef6e91
+      1 best_residual=75 shape=(5,1,(46,),(4,5,16)) canon=5dc20deaf0f4
+
+== Per-class output with cores (tw V verdict best_residual start_residual secs; core line)
+-- r107_tw2_s30
+2 13 UNPROVED best_residual=23 start_residual=28 secs=2.1
+core shape=(3,0,(11,),(4,5)) canon=bf7c2d75ab57 gens=7,12,13 inv=- U=12.7.-12.-13.7.13.-7.-13.-7.13.7 W=-13.-13.7.13.-12;-13.12.13.7
+2 13 UNPROVED best_residual=23 start_residual=29 secs=1.6
+core shape=(3,0,(11,),(4,5)) canon=bf7c2d75ab57 gens=4,7,12 inv=- U=12.7.-12.-4.7.4.-7.-4.-7.4.7 W=4.7.-4.12;-4.-7.4.4.12
+2 12 UNPROVED best_residual=39 start_residual=44 secs=1.5
+core shape=(3,1,(18,),(19,)) canon=3396a7a70124 gens=5,6,11 inv=5 U=-11.5.6.-11.-6.11.5.11.6.-11.-6.5.-11.6.11.-6.5.-6 W=6.5.6.-11.5.6.-11.-6.11.5.6.11.-6.-11.6.11.-6.5.11
+2 12 UNPROVED best_residual=26 start_residual=48 secs=2.6
+core shape=(3,1,(16,),(8,)) canon=e2b3a54c135d gens=5,7,13 inv=13 U=-7.-5.-7.5.5.-7.-5.7.7.7.-5.13.-5.7.13.5 W=-7.-7.-7.5.7.13.5.-7
+2 15 UNPROVED best_residual=25 start_residual=30 secs=1.7
+core shape=(3,0,(13,),(4,5)) canon=a858a5405e00 gens=5,6,15 inv=- U=15.5.-15.-6.5.15.6.5.-6.5.-15.-5.-6 W=-6.-15.-15.-5.15;6.15.-5.-15
+2 12 UNPROVED best_residual=23 start_residual=38 secs=2.0
+core shape=(3,0,(11,),(4,5)) canon=bf7c2d75ab57 gens=4,6,13 inv=- U=-6.-4.6.4.6.-4.-6.13.-6.-13.4 W=-4.13.4.6.-4;-4.-6.4.13
+2 15 UNPROVED best_residual=23 start_residual=29 secs=1.8
+core shape=(3,0,(11,),(4,5)) canon=bf7c2d75ab57 gens=7,13,14 inv=- U=-14.13.-14.-13.-7.-14.7.14.-7.14.7 W=-13.-7.-7.-14.7;7.14.-7.-13
+2 13 UNPROVED best_residual=35 start_residual=48 secs=1.8
+core shape=(3,0,(17,),(2,13)) canon=bb742763c12d gens=7,12,13 inv=- U=-12.-13.-7.13.7.13.12.-13.-12.-7.12.13.-12.-13.7.12.13 W=7.13.12.-13.-12.-7.-7.13.12.-13.-12.7.12;-7.12
+2 13 UNPROVED best_residual=28 start_residual=29 secs=3.0
+core shape=(4,1,(8,9),(8,)) canon=1df9255485a4 gens=5,7,11,14 inv=14 U=-7.-5.7.5.14.5.11.14.11;-5.-11.5.11.7.5.11.-7 W=7.14.-5.-7.-11.7.-11.14
+2 13 UNPROVED best_residual=26 start_residual=31 secs=1.3
+core shape=(3,1,(16,),(8,)) canon=aba1cbac4b28 gens=6,13,14 inv=6 U=-14.-13.14.13.13.13.14.6.14.13.6.-14.-13.14.-13.-14 W=-13.14.13.13.13.13.14.6
+2 15 UNPROVED best_residual=23 start_residual=41 secs=1.9
+core shape=(3,0,(11,),(4,5)) canon=bf7c2d75ab57 gens=6,7,14 inv=- U=-6.7.6.14.6.-14.-7.6.7.-6.-7 W=6.-7.14.7;-14.-7.-7.6.7
+2 13 UNPROVED best_residual=26 start_residual=39 secs=1.9
+core shape=(3,1,(16,),(8,)) canon=81b793509fb5 gens=6,7,14 inv=6 U=-7.-14.6.7.14.6.14.7.7.7.14.-7.-14.-14.-7.14 W=-14.-7.-7.-7.-7.-14.6.7
+2 13 TIMEOUT best_residual=23 start_residual=31 secs=3.0
+core shape=(3,0,(11,),(4,5)) canon=bf7c2d75ab57 gens=5,6,7 inv=- U=7.-5.6.5.-6.-5.-6.5.6.-7.6 W=-5.6.5.7.-5;5.-6.-5.7
+2 15 UNPROVED best_residual=23 start_residual=26 secs=1.8
+core shape=(3,0,(11,),(4,5)) canon=bf7c2d75ab57 gens=5,14,15 inv=- U=-5.-15.5.14.-15.-14.-15.-5.15.5.15 W=-5.-15.5.5.14;15.-5.14.5
+2 12 UNPROVED best_residual=23 start_residual=40 secs=1.9
+core shape=(3,0,(11,),(4,5)) canon=bf7c2d75ab57 gens=5,6,7 inv=- U=5.6.5.-6.-5.7.-5.-7.6.-5.-6 W=-6.7.6.5.-6;-7.-6.5.6
+2 12 TIMEOUT best_residual=23 start_residual=30 secs=3.0
+core shape=(3,0,(11,),(4,5)) canon=bf7c2d75ab57 gens=4,6,7 inv=- U=-6.-7.6.7.-6.7.6.-7.-4.-7.4 W=6.7.-6.4;4.-6.-6.-7.6
+2 15 TIMEOUT best_residual=26 start_residual=35 secs=3.0
+core shape=(3,1,(16,),(8,)) canon=62b868f8a077 gens=13,14,15 inv=15 U=15.-14.-13.14.14.15.-13.-13.-13.14.13.-14.-14.13.14.13 W=13.13.15.-14.-13.-14.13.13
+2 13 UNPROVED best_residual=26 start_residual=32 secs=1.2
+core shape=(3,1,(16,),(8,)) canon=aba1cbac4b28 gens=1,13,14 inv=1 U=-14.-13.14.13.13.13.14.1.14.13.1.-14.-13.14.-13.-14 W=13.13.14.1.-13.14.13.13
+2 15 UNPROVED best_residual=23 start_residual=32 secs=1.9
+core shape=(3,0,(11,),(4,5)) canon=bf7c2d75ab57 gens=6,11,15 inv=- U=-6.-15.6.15.-6.15.6.-15.11.-15.-11 W=11.-6.15.6.6;-6.11.6.-15
+2 15 UNPROVED best_residual=23 start_residual=26 secs=1.5
+core shape=(3,0,(11,),(4,5)) canon=bf7c2d75ab57 gens=6,11,15 inv=- U=6.15.-6.-11.15.11.-15.-11.-15.11.15 W=6.-11.-15.11.11;11.-15.-11.-6
+2 13 UNPROVED best_residual=23 start_residual=30 secs=1.5
+core shape=(3,0,(11,),(4,5)) canon=bf7c2d75ab57 gens=7,12,14 inv=- U=-7.-12.-14.-7.14.-7.12.7.-12.7.12 W=-12.14.12.12.7;-12.7.12.-14
+2 13 UNPROVED best_residual=23 start_residual=30 secs=1.6
+core shape=(3,0,(11,),(4,5)) canon=bf7c2d75ab57 gens=5,7,14 inv=- U=-5.7.-5.-7.-14.-5.14.5.-14.5.14 W=7.14.-5.-14;-14.-14.-5.14.-7
+2 15 UNPROVED best_residual=23 start_residual=26 secs=1.7
+core shape=(3,0,(11,),(4,5)) canon=bf7c2d75ab57 gens=7,14,15 inv=- U=-14.-7.-15.7.15.-7.15.7.-15.14.-15 W=-7.15.7.7.14;-7.-14.7.15
+2 12 UNPROVED best_residual=26 start_residual=30 secs=1.5
+core shape=(4,2,(9,15),()) canon=80fa7ca3e3ea gens=5,6,11,12 inv=11,12 U=6.5.12.11.-6.5.6.6.6;12.-6.-5.11.-6.5.6.-5.6.5.5.6.-5.6.5 W=-
+2 13 UNPROVED best_residual=23 start_residual=30 secs=1.5
+core shape=(3,0,(11,),(4,5)) canon=bf7c2d75ab57 gens=3,13,14 inv=- U=-14.-13.3.-14.-3.-14.13.14.-13.14.13 W=3.-13.14.13;-13.-3.13.13.14
+2 15 UNPROVED best_residual=23 start_residual=33 secs=2.0
+core shape=(3,0,(11,),(4,5)) canon=bf7c2d75ab57 gens=6,14,15 inv=- U=-15.-6.15.6.15.-6.-15.6.-14.-15.14 W=-14.6.15.-6;-14.-6.-15.6.6
+2 13 UNPROVED best_residual=35 start_residual=42 secs=1.9
+core shape=(3,0,(17,),(5,10)) canon=1f205bf3221f gens=5,7,14 inv=- U=-5.-7.14.7.-14.5.-7.-5.14.-7.-14.7.5.-14.-7.14.7 W=-7.-14.7.5.-14;-5.-7.14.7.-14.5.5.7.-5.14
+2 12 UNPROVED best_residual=35 start_residual=36 secs=1.2
+core shape=(3,1,(18,),(15,)) canon=dd35d95c60c8 gens=2,5,7 inv=7 U=2.5.-2.7.5.2.-5.-2.7.-2.5.7.2.5.-2.-5.7.-5 W=-5.7.2.-5.-2.5.7.5.7.5.2.-5.-2.7.-5
+2 15 TIMEOUT best_residual=27 start_residual=31 secs=3.0
+core shape=(4,1,(9,10),(5,)) canon=70352c1e9d69 gens=7,10,15,16 inv=15 U=-10.15.-16.10.-7.-16.10.-16.-7;10.-7.-16.7.16.15.7.-10.16.15 W=-16.-7.16.-10.7
+2 13 UNPROVED best_residual=23 start_residual=25 secs=1.7
+core shape=(3,0,(11,),(4,5)) canon=bf7c2d75ab57 gens=7,11,13 inv=- U=-7.-13.7.-13.-7.13.11.13.-11.7.13 W=-11.7.7.13.-7;11.-7.13.7
+-- c4_tw2_s20
+2 13 UNPROVED best_residual=20 start_residual=30 secs=1.4
+core shape=(3,0,(8,),(4,5)) canon=e24005e4adc6 gens=11,13,14 inv=- U=13.-11.14.-13.-14.-11.13.11 W=13.14.-13.-13.11;13.-11.-13.14
+2 10 UNPROVED best_residual=24 start_residual=43 secs=1.1
+core shape=(3,0,(9,),(6,6)) canon=a1c7fd6eec04 gens=4,6,7 inv=- U=-7.-7.-7.-4.7.6.4.-6.-4 W=-6.-4.-7.4.-7.-4;-4.7.-6.-7.4.7
+2 12 UNPROVED best_residual=20 start_residual=29 secs=1.1
+core shape=(3,0,(8,),(4,5)) canon=e24005e4adc6 gens=6,11,13 inv=- U=-11.6.11.13.-6.-13.11.6 W=13.6.11.-6;-6.-11.6.13.-6
+2 12 UNPROVED best_residual=20 start_residual=30 secs=1.0
+core shape=(3,0,(8,),(3,6)) canon=108c022b0fcf gens=4,5,13 inv=- U=-13.5.-4.13.4.5.-13.-5 W=-5.13.13.13.4.-13;13.5.4
+2 12 UNPROVED best_residual=21 start_residual=26 secs=0.7
+core shape=(3,1,(11,),(8,)) canon=f8c1ae5e9660 gens=5,7,12 inv=12 U=-5.-7.-5.7.7.12.5.12.-7.-5.7 W=-5.-7.5.5.5.5.12.-7
+2 11 UNPROVED best_residual=21 start_residual=26 secs=1.2
+core shape=(3,1,(11,),(8,)) canon=f8c1ae5e9660 gens=6,7,12 inv=7 U=-12.6.12.6.-12.6.12.12.7.-6.7 W=-6.7.-12.6.-12.-6.-6.-6
+2 12 UNPROVED best_residual=25 start_residual=47 secs=1.0
+core shape=(4,2,(11,12),()) canon=17f937df097e gens=5,6,10,11 inv=10,11 U=11.-6.-5.6.-5.-6.-5.11.6.5.-6;11.10.6.5.5.5.6.6.5.-6.5.6 W=-
+2 11 UNPROVED best_residual=28 start_residual=53 secs=2.0
+core shape=(4,2,(13,13),()) canon=e1164379744d gens=5,11,12,13 inv=12,13 U=5.-11.13.-11.5.11.11.12.5.13.5.-11.13;12.-11.-5.11.13.11.-5.-11.5.11.-5.13.-5 W=-
+2 12 UNPROVED best_residual=20 start_residual=32 secs=1.1
+core shape=(3,0,(8,),(4,5)) canon=e24005e4adc6 gens=6,7,11 inv=- U=-11.6.11.7.-6.-7.-6.7 W=6.11.-6.-7.6;-7.-6.-11.6
+2 12 UNPROVED best_residual=20 start_residual=23 secs=1.2
+core shape=(3,0,(8,),(4,5)) canon=e24005e4adc6 gens=6,12,13 inv=- U=-6.-13.-6.13.12.6.-12.13 W=-6.-13.6.-12;-13.-6.12.6.6
+2 12 UNPROVED best_residual=21 start_residual=26 secs=1.2
+core shape=(3,1,(11,),(8,)) canon=4b63b99e66b7 gens=4,6,13 inv=6 U=-4.6.13.6.4.-13.-4.-13.4.-13.-4 W=-13.-13.-13.-4.13.-4.6.-13
+2 12 UNPROVED best_residual=20 start_residual=24 secs=1.0
+core shape=(3,0,(8,),(4,5)) canon=e24005e4adc6 gens=3,6,7 inv=- U=-7.-6.7.-3.6.3.6.-3 W=6.-3.-6.-7.6;-6.-3.6.7
+2 12 UNPROVED best_residual=20 start_residual=21 secs=1.0
+core shape=(3,0,(8,),(4,5)) canon=e24005e4adc6 gens=7,10,13 inv=- U=10.13.7.-13.7.13.-10.-7 W=10.7.-13.-7;7.10.-7.13.7
+2 12 UNPROVED best_residual=21 start_residual=22 secs=0.6
+core shape=(3,1,(11,),(8,)) canon=94bf9f834684 gens=6,7,13 inv=13 U=7.-6.-7.-6.7.-6.13.-7.6.7.13 W=-6.-6.-6.7.13.6.7.-6
+2 10 UNPROVED best_residual=21 start_residual=32 secs=1.0
+core shape=(3,1,(11,),(8,)) canon=be850c78f1ac gens=3,4,5 inv=5 U=5.3.-4.-3.5.4.3.4.-3.4.3 W=-4.5.3.4.4.4.4.3
+2 12 UNPROVED best_residual=20 start_residual=27 secs=1.1
+core shape=(3,0,(8,),(4,5)) canon=e24005e4adc6 gens=5,6,7 inv=- U=5.-6.-5.-6.5.-7.6.7 W=-6.-5.6.7;6.-5.-6.-7.6
+2 12 UNPROVED best_residual=20 start_residual=20 secs=1.1
+core shape=(3,0,(8,),(4,5)) canon=e24005e4adc6 gens=4,7,13 inv=- U=-4.7.-13.4.13.7.-4.-7 W=13.4.7.-4.-4;13.-4.-7.4
+2 12 UNPROVED best_residual=21 start_residual=28 secs=2.1
+core shape=(3,1,(11,),(8,)) canon=be850c78f1ac gens=4,6,7 inv=6 U=7.4.7.-4.7.4.6.4.-7.-4.6 W=-7.6.4.7.7.7.7.4
+2 12 UNPROVED best_residual=22 start_residual=34 secs=1.3
+core shape=(3,0,(8,),(5,6)) canon=b572504f2ff5 gens=4,7,13 inv=- U=-13.7.-4.-7.4.13.13.7 W=13.-7.13.7.7.4;13.-7.-13.-4.7
+2 12 UNPROVED best_residual=20 start_residual=20 secs=1.0
+core shape=(3,0,(8,),(4,5)) canon=e24005e4adc6 gens=6,7,12 inv=- U=-7.6.7.-12.-6.12.7.6 W=6.12.-6.7;-6.12.6.-7.-6
+-- v22_tw3_s15
+3 17 TIMEOUT best_residual=32 start_residual=47 secs=3.0
+core shape=(4,1,(12,),(6,11)) canon=3c5f382e70da gens=5,7,8,14 inv=14 U=8.14.5.-8.-7.-7.5.5.5.5.14.-7 W=8.-5.14.-8.-5.7;-7.-7.5.7.5.-7.-7.5.7.5.8
+3 15 TIMEOUT best_residual=39 start_residual=54 secs=3.0
+core shape=(4,0,(12,),(3,6,14)) canon=a73d13e57fc6 gens=7,12,14,15 inv=- U=-15.-7.-15.-12.-14.15.14.7.14.15.12.-15 W=-14.15.15.15.-12.-15;-14.15.-7.-12.14.-15.-12.-14.15.14.-12.14.-15.-12;12.15.-14
+3 18 TIMEOUT best_residual=32 start_residual=107 secs=3.0
+core shape=(4,1,(12,),(6,11)) canon=c7af8cedcc02 gens=7,12,14,15 inv=14 U=-15.7.-12.15.7.14.15.-7.-7.-7.12.14 W=15.7.-15.-15.7.15.7.-15.-15.7.12;14.-12.-7.12.-7.15
+3 16 TIMEOUT best_residual=50 start_residual=71 secs=3.0
+core shape=(4,1,(14,),(7,26)) canon=4d1f289a3875 gens=6,7,15,17 inv=7 U=17.15.7.15.7.15.7.15.6.15.17.6.17.6 W=17.15.7.-17.15.17.6;-17.-6.-17.-15.-6.-15.7.6.15.17.7.17.7.-15.-17.-6.-17.-15.-6.-15.7.6.15.17.7.-15
+3 18 TIMEOUT best_residual=37 start_residual=86 secs=3.0
+core shape=(4,0,(10,),(3,4,16)) canon=1398cc31e15c gens=4,10,13,15 inv=- U=-15.10.4.10.-15.4.4.-13.-13.-13 W=-15.10.13;13.-4.10.13.-15.10.4.10.-15.13.4.13.-4.-4.13.4;-15.4.-13.10
+3 18 TIMEOUT best_residual=32 start_residual=49 secs=3.0
+core shape=(4,1,(12,),(6,11)) canon=3c5f382e70da gens=6,9,13,15 inv=15 U=-9.15.-6.9.-13.-13.-6.-6.-6.-6.15.-13 W=-9.6.15.9.6.13;-13.-13.-6.13.-6.-13.-13.-6.13.-6.-9
+3 18 TIMEOUT best_residual=32 start_residual=61 secs=3.0
+core shape=(4,1,(12,),(6,11)) canon=c7af8cedcc02 gens=1,7,12,14 inv=1 U=12.1.7.-12.-12.-12.-14.1.-7.12.14.7 W=-12.7.7.-12.-7.-12.7.7.-12.-7.14;-12.-14.-12.7.1.14
+3 16 TIMEOUT best_residual=34 start_residual=61 secs=3.0
+core shape=(4,1,(14,),(8,9)) canon=926458b5f720 gens=7,11,14,15 inv=11 U=-15.-7.-7.-7.-7.-7.-15.14.-7.-15.11.-14.7.11 W=-15.-7.-7.-7.-7.-15.7.11;-15.-7.15.-7.-15.-15.-7.15.-14
+3 18 TIMEOUT best_residual=33 start_residual=51 secs=3.0
+core shape=(4,0,(10,),(3,4,12)) canon=b45ecb734e7d gens=3,12,15,19 inv=- U=-3.12.19.19.19.15.15.-3.15.-12 W=-12.19.-15.19.15.15.19.-15.19.15.15.19;12.19.-12.3;-15.-19.3
+3 18 TIMEOUT best_residual=34 start_residual=44 secs=3.0
+core shape=(4,1,(14,),(8,9)) canon=e3aac73e2f36 gens=5,7,15,19 inv=7 U=5.15.7.-5.-15.-19.-5.19.-5.-19.7.5.5.5 W=5.-19.-19.-15.5.-19.-19.5.19;-5.-5.-5.-5.7.19.5.19
+3 16 TIMEOUT best_residual=34 start_residual=55 secs=3.0
+core shape=(4,1,(12,),(8,11)) canon=06b35161a06c gens=5,7,10,15 inv=15 U=-5.-7.15.10.5.5.5.7.15.-5.7.-10 W=-5.-7.5.15.-7.-5.-5.-5;10.-5.-7.-7.-5.7.-5.-7.-7.-5.7
+3 18 TIMEOUT best_residual=39 start_residual=76 secs=3.0
+core shape=(4,0,(14,),(3,6,12)) canon=73ae31fb6426 gens=5,9,13,14 inv=- U=-9.13.14.-13.-14.13.13.13.-5.14.-9.5.-9.14 W=-14.-13.9.-14.9.13.-9.-14.-13.5.13.-9;-9.13.14;-13.-14.13.13.13.-9
+3 16 TIMEOUT best_residual=33 start_residual=70 secs=3.0
+core shape=(4,0,(10,),(3,4,12)) canon=b45ecb734e7d gens=7,11,12,15 inv=- U=-15.11.11.-7.11.-12.-7.12.-15.-15 W=-15.-12.7.12;-11.-11.15.11.15.12.15.-11.-11.15.11.15;-11.15.7
+3 18 TIMEOUT best_residual=32 start_residual=64 secs=3.0
+core shape=(4,1,(12,),(6,11)) canon=aa0c9fc22eb1 gens=6,7,14,15 inv=15 U=-14.7.6.15.14.-7.-7.-7.-6.15.7.-6 W=7.6.6.7.-6.7.6.6.7.-6.14;-14.15.-6.-7.14.-7
+3 17 TIMEOUT best_residual=32 start_residual=48 secs=3.0
+core shape=(4,1,(12,),(6,11)) canon=3f5a3e2ba988 gens=5,6,15,18 inv=5 U=6.-15.5.6.15.15.15.-18.5.-6.-15.18 W=18.15.6.6.15.-6.15.6.6.15.-6;5.-6.-15.18.-15.-18
+-- e562_tw4_s15
+4 25 TIMEOUT best_residual=52 start_residual=126 secs=3.0
+core shape=(5,0,(20,),(4,6,8,9)) canon=4865ff51fb88 gens=15,16,21,23,26 inv=- U=23.-15.16.15.-21.23.15.-16.-26.-23.-16.-26.-23.-16.-26.-23.-16.26.26.21 W=15.23.-21.23;-15.-23.-26.21.26.16;-21.-26.21.23.-15.16.16.15;15.23.-15.16.15.-21.-26.21.23
+4 25 TIMEOUT best_residual=59 start_residual=82 secs=3.0
+core shape=(5,0,(27,),(3,3,9,12)) canon=903a16f8aba8 gens=6,15,21,22,23 inv=- U=-15.22.-21.15.-6.-6.-6.-23.15.22.-21.22.15.15.23.-22.-15.23.6.6.6.-15.21.-22.21.-22.6 W=-23.15.21;-6.-21.23;-21.22.15.15.23.-6.15.15.23;-6.-6.-6.-23.15.22.15.15.23.-6.-21.15
+4 22 TIMEOUT best_residual=66 start_residual=102 secs=3.0
+core shape=(5,0,(20,),(8,10,11,12)) canon=c1ea10ef6e91 gens=11,13,15,17,23 inv=- U=-13.15.15.15.-23.-17.-23.-11.23.-15.-11.23.-15.-11.23.13.-17.11.17.-23 W=-17.11.17.-23.-13.15.15.15;13.-17.11.17.-23.-13.15.15.-13.-23.11.15;11.17.-23.-13.-23.11.15.13.-17.11;-13.-23.11.15.13.-17.11.17.-23.-17.-23
+4 25 TIMEOUT best_residual=52 start_residual=70 secs=3.0
+core shape=(5,0,(20,),(4,6,8,9)) canon=4865ff51fb88 gens=13,20,22,23,26 inv=- U=-13.23.13.20.22.13.-23.-26.-22.-23.-26.-22.-23.-26.-22.-23.26.26.-20.22 W=20.22.13.22;-22.-13.-22.20.26.-20.-13.-23.13;23.13.20.-26.-20.22.-13.23;22.13.-23.-26.20.26
+4 24 TIMEOUT best_residual=52 start_residual=92 secs=3.0
+core shape=(5,0,(20,),(4,6,8,9)) canon=4865ff51fb88 gens=13,15,20,22,23 inv=- U=-15.-13.23.22.15.23.22.15.23.22.15.23.-22.-22.-20.-15.13.-23.-13.20 W=-15.-13.-15.20;22.-20.-22.-23.13.15;-23.-23.-13.20.22.-20.-15.13;13.15.20.-22.-20.13.23.-13.15
+4 25 TIMEOUT best_residual=62 start_residual=128 secs=3.1
+core shape=(5,0,(18,),(5,7,13,14)) canon=d06a1097606a gens=7,12,15,19,23 inv=- U=-15.-23.7.12.7.-12.-7.19.23.23.23.15.15.15.15.-12.-19.-7 W=12.-7.-12.-7.19;-7.-12.-7.19.-23.12.-15;-15.-23.-23.-23.-19.-12.-7.19.-23.12.-15.-15.-15;23.15.15.15.15.-12.-19.23.15.7.19.23.23.23
+4 24 TIMEOUT best_residual=50 start_residual=67 secs=3.0
+core shape=(5,0,(17,),(4,7,7,10)) canon=0b8e1ea3a063 gens=11,14,15,21,23 inv=- U=-14.-21.-21.-11.-15.23.-14.23.-11.-21.-14.21.-23.15.11.21.-15 W=11.11.11.21.21.14.23;11.11.-15.21.11.11.11.21.21.23;-14.21.-14.23.11.11.-15;21.11.-23.14
+4 23 TIMEOUT best_residual=59 start_residual=133 secs=3.0
+core shape=(5,0,(27,),(2,2,10,13)) canon=c40b2defe7ea gens=6,7,15,20,21 inv=- U=6.-20.15.15.15.-7.-20.6.6.7.15.-7.-20.-6.20.7.-15.-15.-15.20.-6.-6.-21.-7.20.20.21 W=-21.20;-20.-20.7.21.6.-21.-20.-20.7.15;-21.15;-20.15.15.15.-7.-20.-21.15.-20.-20.7.21.6
+4 25 TIMEOUT best_residual=61 start_residual=88 secs=3.0
+core shape=(5,1,(21,),(6,14,16)) canon=b0fb38c65cff gens=4,5,6,7,23 inv=4 U=-6.-6.7.-6.5.6.6.-7.6.4.-5.-23.-5.-23.-5.-23.-5.23.23.-7.4 W=-6.7.-6.-6.-5.-6.-5.6.-7.6.6.4.7.23.-7.4;-6.7.-6.-6.-5.6.-7.6.7.4.7.23.-7.4;7.-23.-7.4.23.5
+4 25 TIMEOUT best_residual=75 start_residual=112 secs=3.0
+core shape=(5,1,(46,),(4,5,16)) canon=5dc20deaf0f4 gens=13,15,20,21,23 inv=20 U=-13.20.-15.20.-15.23.-15.13.21.-23.-21.-23.15.-23.21.23.-13.15.20.13.-21.-23.15.-23.21.23.-13.15.20.13.-21.-23.15.-23.21.23.-13.15.20.13.-21.-23.15.-23.21.23 W=-21.-13.-21.23;-15.-21.23.20.23;-21.-13.20.-15.13.-23.-21.23.-15.23.21.23.-21.-13.15.20
+4 22 TIMEOUT best_residual=57 start_residual=76 secs=3.0
+core shape=(5,0,(19,),(4,9,10,10)) canon=1adca95942f7 gens=6,13,15,20,23 inv=- U=-6.-20.13.23.20.-13.20.13.20.-6.-23.-15.-23.-15.-23.-15.-23.15.15 W=-6.20.13.20;15.-6.20.13.20.-6.-23.-15.6;23.20.-13.6.-15.-6.-20.13.23.20;15.-6.13.-20.-23.-13.20.13.20.6
+4 25 TIMEOUT best_residual=52 start_residual=84 secs=3.0
+core shape=(5,0,(20,),(4,6,8,9)) canon=4865ff51fb88 gens=12,14,15,22,23 inv=- U=-12.22.-23.-22.-15.-12.-22.23.14.12.23.14.12.23.14.12.23.-14.-14.15 W=15.12.22.12;-14.-23.22.12.14.15;-23.-22.-15.14.15.-12.22.-23;-12.-22.-12.22.-23.-22.-15.14.15
+4 22 TIMEOUT best_residual=50 start_residual=94 secs=3.0
+core shape=(5,0,(17,),(4,7,7,10)) canon=0b8e1ea3a063 gens=7,13,15,17,23 inv=- U=-23.-23.-7.17.-15.13.-15.-7.-23.13.23.15.-17.7.23.17.13 W=-13.-15.7.7.7.23.23;-7.-7.-23.-17.-7.-7.15.-23.-23.-7;15.-13.23.7;-15.7.7.17.13.23.13
+4 22 TIMEOUT best_residual=54 start_residual=98 secs=3.0
+core shape=(5,0,(17,),(4,7,8,13)) canon=122718cdea74 gens=7,13,15,20,21 inv=- U=-21.15.-20.7.-13.-15.-13.7.-13.-21.20.-15.21.21.21.7.20 W=-13.-15.-13.7;20.15.15.-13.7.-15.-15.-15.21.21.21.7.13;-7.13.-15.-15.-20.-7.21.13;-15.-15.-15.21.21.21.7
+4 22 TIMEOUT best_residual=57 start_residual=88 secs=3.0
+core shape=(5,0,(19,),(4,9,10,10)) canon=1adca95942f7 gens=6,7,15,22,23 inv=- U=-6.-15.-7.6.15.6.-15.6.22.7.-23.7.-23.7.-23.7.23.23.22 W=-15.6.22.6;-22.23.22.-15.-6.7.-6.7.15.6;-15.6.22.7.-23.-22.23.22.6;-15.6.-22.23.22.-15.-6.7.15.6
+
+== Calibration per class (b3_313.look)
+2 5 FREE best_residual=0 start_residual=22 secs=0.0
+2 5 FREE best_residual=0 start_residual=22 secs=0.0
+2 5 FREE best_residual=0 start_residual=19 secs=0.0
+2 5 FREE best_residual=0 start_residual=19 secs=0.0
+2 5 FREE best_residual=0 start_residual=18 secs=0.1
+2 5 FREE best_residual=0 start_residual=21 secs=0.1
+2 5 FREE best_residual=0 start_residual=21 secs=0.1
+3 5 FREE best_residual=0 start_residual=19 secs=0.0
+3 5 FREE best_residual=0 start_residual=35 secs=0.6
+3 5 FREE best_residual=0 start_residual=33 secs=0.4
+4 5 FREE best_residual=0 start_residual=19 secs=1.2
+4 5 FREE best_residual=0 start_residual=19 secs=1.1
+3 5 FREE best_residual=0 start_residual=19 secs=0.0
+3 5 FREE best_residual=0 start_residual=19 secs=0.0
+3 5 FREE best_residual=0 start_residual=30 secs=0.2
+2 5 FREE best_residual=0 start_residual=19 secs=0.0
+2 5 FREE best_residual=0 start_residual=29 secs=0.0
+2 5 FREE best_residual=0 start_residual=19 secs=0.0
+2 5 FREE best_residual=0 start_residual=29 secs=0.0
+2 3 FREE best_residual=0 start_residual=19 secs=0.0
+3 5 FREE best_residual=0 start_residual=19 secs=0.0
+3 5 FREE best_residual=0 start_residual=19 secs=0.0
+3 5 FREE best_residual=0 start_residual=30 secs=0.2
+4 5 FREE best_residual=0 start_residual=19 secs=0.6
+4 5 FREE best_residual=0 start_residual=19 secs=0.6
+2 5 FREE best_residual=0 start_residual=26 secs=0.2
+3 5 FREE best_residual=0 start_residual=14 secs=0.1
+3 5 FREE best_residual=0 start_residual=14 secs=0.1
+3 5 FREE best_residual=0 start_residual=27 secs=0.2
+3 5 FREE best_residual=0 start_residual=27 secs=0.2
+3 5 FREE best_residual=0 start_residual=25 secs=0.2
+3 5 FREE best_residual=0 start_residual=35 secs=0.2
+2 5 FREE best_residual=0 start_residual=14 secs=0.1
+2 5 FREE best_residual=0 start_residual=19 secs=0.0
+2 5 FREE best_residual=0 start_residual=19 secs=0.0
+2 5 FREE best_residual=0 start_residual=19 secs=0.0
+3 5 FREE best_residual=0 start_residual=15 secs=0.1
+2 5 FREE best_residual=0 start_residual=14 secs=0.1
+2 5 FREE best_residual=0 start_residual=19 secs=0.0
+2 5 FREE best_residual=0 start_residual=19 secs=0.0
+3 5 FREE best_residual=0 start_residual=15 secs=0.1
+2 5 FREE best_residual=0 start_residual=26 secs=0.1
+2 5 FREE best_residual=0 start_residual=19 secs=0.0
+2 5 FREE best_residual=0 start_residual=19 secs=0.0
+2 5 FREE best_residual=0 start_residual=21 secs=0.0
+2 5 FREE best_residual=0 start_residual=19 secs=0.0
+2 5 FREE best_residual=0 start_residual=23 secs=0.0
+2 5 FREE best_residual=0 start_residual=26 secs=0.0
+4 5 FREE best_residual=0 start_residual=18 secs=0.4
+4 5 FREE best_residual=0 start_residual=18 secs=0.3
+4 5 FREE best_residual=0 start_residual=18 secs=0.3
+4 5 FREE best_residual=0 start_residual=18 secs=0.3
+4 5 FREE best_residual=0 start_residual=18 secs=0.2
+4 5 FREE best_residual=0 start_residual=18 secs=0.5
+4 5 FREE best_residual=0 start_residual=19 secs=0.2
+4 5 FREE best_residual=0 start_residual=17 secs=0.5
+4 5 FREE best_residual=0 start_residual=19 secs=1.2
+4 5 FREE best_residual=0 start_residual=19 secs=1.2
+4 5 FREE best_residual=0 start_residual=18 secs=0.3
+4 5 FREE best_residual=0 start_residual=18 secs=0.3
+4 4 FREE best_residual=0 start_residual=17 secs=0.5
+4 4 FREE best_residual=0 start_residual=17 secs=0.5
+2 4 FREE best_residual=0 start_residual=29 secs=0.0
+3 4 FREE best_residual=0 start_residual=25 secs=0.2
+3 4 FREE best_residual=0 start_residual=25 secs=0.2
+3 4 FREE best_residual=0 start_residual=18 secs=0.1
+4 4 FREE best_residual=0 start_residual=16 secs=0.5
+4 4 FREE best_residual=0 start_residual=16 secs=0.3
+4 4 FREE best_residual=0 start_residual=17 secs=0.4
+4 4 FREE best_residual=0 start_residual=17 secs=0.4
+4 4 FREE best_residual=0 start_residual=16 secs=0.5
+3 5 FREE best_residual=0 start_residual=19 secs=0.0
+3 5 FREE best_residual=0 start_residual=19 secs=0.0
+4 5 FREE best_residual=0 start_residual=21 secs=0.8
+4 5 FREE best_residual=0 start_residual=19 secs=0.4
+4 5 FREE best_residual=0 start_residual=19 secs=0.6
+4 5 FREE best_residual=0 start_residual=21 secs=0.9
+4 5 FREE best_residual=0 start_residual=19 secs=0.4
+4 5 FREE best_residual=0 start_residual=19 secs=0.5
+4 5 FREE best_residual=0 start_residual=17 secs=0.5
+4 5 FREE best_residual=0 start_residual=21 secs=0.5
+4 5 FREE best_residual=0 start_residual=21 secs=0.6
+2 5 FREE best_residual=0 start_residual=19 secs=0.0
+4 5 FREE best_residual=0 start_residual=18 secs=0.5
+3 5 FREE best_residual=0 start_residual=26 secs=0.2
+3 5 FREE best_residual=0 start_residual=28 secs=0.2
+3 5 FREE best_residual=0 start_residual=26 secs=0.2
+3 5 FREE best_residual=0 start_residual=28 secs=0.2
+2 5 FREE best_residual=0 start_residual=16 secs=0.3
+2 5 FREE best_residual=0 start_residual=16 secs=0.3
+2 5 FREE best_residual=0 start_residual=19 secs=0.3
+2 5 FREE best_residual=0 start_residual=19 secs=0.3
+3 5 FREE best_residual=0 start_residual=19 secs=0.0
+3 5 FREE best_residual=0 start_residual=19 secs=0.0
+3 5 FREE best_residual=0 start_residual=19 secs=0.0
+3 5 FREE best_residual=0 start_residual=18 secs=0.1
+4 5 FREE best_residual=0 start_residual=19 secs=0.2
+4 5 FREE best_residual=0 start_residual=17 secs=0.5
+4 5 FREE best_residual=0 start_residual=18 secs=0.1
+4 5 FREE best_residual=0 start_residual=19 secs=0.5
+4 5 FREE best_residual=0 start_residual=16 secs=0.3
+4 5 FREE best_residual=0 start_residual=17 secs=0.5
+4 5 FREE best_residual=0 start_residual=17 secs=0.4
+2 5 FREE best_residual=0 start_residual=19 secs=0.0
+2 5 FREE best_residual=0 start_residual=14 secs=0.1
+2 5 FREE best_residual=0 start_residual=14 secs=0.1
+2 5 FREE best_residual=0 start_residual=25 secs=0.2
+3 3 FREE best_residual=0 start_residual=14 secs=0.1
+3 5 FREE best_residual=0 start_residual=14 secs=0.1
+3 5 FREE best_residual=0 start_residual=14 secs=0.1
+3 5 FREE best_residual=0 start_residual=14 secs=0.1
+2 5 FREE best_residual=0 start_residual=22 secs=0.0
+3 5 FREE best_residual=0 start_residual=14 secs=0.1
+3 5 FREE best_residual=0 start_residual=14 secs=0.1
+3 5 FREE best_residual=0 start_residual=14 secs=0.1
+2 5 FREE best_residual=0 start_residual=22 secs=0.0
+3 5 FREE best_residual=0 start_residual=28 secs=0.2
+3 5 FREE best_residual=0 start_residual=28 secs=0.2
+3 5 FREE best_residual=0 start_residual=14 secs=0.2
+3 5 FREE best_residual=0 start_residual=18 secs=0.0
+3 5 FREE best_residual=0 start_residual=30 secs=0.6
+3 5 FREE best_residual=0 start_residual=31 secs=0.2
+3 5 FREE best_residual=0 start_residual=28 secs=0.4
+3 5 FREE best_residual=0 start_residual=28 secs=0.5
+3 5 FREE best_residual=0 start_residual=28 secs=0.2
+3 5 FREE best_residual=0 start_residual=26 secs=0.5
+3 5 FREE best_residual=0 start_residual=31 secs=0.2
+3 5 FREE best_residual=0 start_residual=31 secs=0.2
+3 5 FREE best_residual=0 start_residual=26 secs=0.4
+3 5 FREE best_residual=0 start_residual=26 secs=0.5
+3 5 FREE best_residual=0 start_residual=26 secs=0.3
+3 5 FREE best_residual=0 start_residual=16 secs=0.1
+3 5 FREE best_residual=0 start_residual=18 secs=0.0
+3 5 FREE best_residual=0 start_residual=30 secs=0.3
+3 5 FREE best_residual=0 start_residual=30 secs=0.3
+4 5 FREE best_residual=0 start_residual=14 secs=0.6
+4 5 FREE best_residual=0 start_residual=14 secs=0.5
+4 5 FREE best_residual=0 start_residual=18 secs=0.4
+3 5 FREE best_residual=0 start_residual=18 secs=0.2
+3 5 FREE best_residual=0 start_residual=18 secs=0.2
+4 5 FREE best_residual=0 start_residual=14 secs=0.5
+4 5 FREE best_residual=0 start_residual=14 secs=0.5
+4 5 FREE best_residual=0 start_residual=18 secs=0.4
+3 5 FREE best_residual=0 start_residual=30 secs=0.5
+3 5 FREE best_residual=0 start_residual=28 secs=0.5
+4 5 FREE best_residual=0 start_residual=19 secs=0.4
+4 5 FREE best_residual=0 start_residual=19 secs=0.4
+3 5 FREE best_residual=0 start_residual=28 secs=0.5
+4 5 FREE best_residual=0 start_residual=19 secs=0.4
+4 5 FREE best_residual=0 start_residual=19 secs=0.4
+3 5 FREE best_residual=0 start_residual=19 secs=0.1
+3 5 FREE best_residual=0 start_residual=19 secs=0.1
+2 5 FREE best_residual=0 start_residual=16 secs=0.1
+2 5 FREE best_residual=0 start_residual=14 secs=0.1
+2 5 FREE best_residual=0 start_residual=16 secs=0.1
+2 5 FREE best_residual=0 start_residual=14 secs=0.1
+3 5 FREE best_residual=0 start_residual=15 secs=0.1
+4 5 FREE best_residual=0 start_residual=19 secs=0.5
+4 5 FREE best_residual=0 start_residual=19 secs=0.4
+3 5 FREE best_residual=0 start_residual=28 secs=0.2
+3 5 FREE best_residual=0 start_residual=28 secs=0.2
+3 5 FREE best_residual=0 start_residual=28 secs=0.2
+3 5 FREE best_residual=0 start_residual=28 secs=0.2
+3 5 FREE best_residual=0 start_residual=28 secs=0.2
+3 5 FREE best_residual=0 start_residual=26 secs=0.2
+3 5 FREE best_residual=0 start_residual=28 secs=0.2
+3 5 FREE best_residual=0 start_residual=26 secs=0.2
+3 5 FREE best_residual=0 start_residual=28 secs=0.2
+3 5 FREE best_residual=0 start_residual=28 secs=0.2
+1 5 FREE best_residual=0 start_residual=20 secs=0.0
+1 5 FREE best_residual=0 start_residual=18 secs=0.0
+1 5 FREE best_residual=0 start_residual=18 secs=0.0
+3 5 FREE best_residual=0 start_residual=28 secs=0.4
+3 5 FREE best_residual=0 start_residual=28 secs=0.4
+3 5 FREE best_residual=0 start_residual=28 secs=0.2
+3 5 FREE best_residual=0 start_residual=31 secs=0.2
+1 5 FREE best_residual=0 start_residual=23 secs=0.0
+3 5 FREE best_residual=0 start_residual=17 secs=0.0
+3 5 FREE best_residual=0 start_residual=17 secs=0.0
+2 5 FREE best_residual=0 start_residual=26 secs=0.0
+2 5 FREE best_residual=0 start_residual=26 secs=0.0
+4 4 FREE best_residual=0 start_residual=17 secs=0.4
+2 4 FREE best_residual=0 start_residual=25 secs=0.0
+2 4 FREE best_residual=0 start_residual=18 secs=0.0
+3 4 FREE best_residual=0 start_residual=25 secs=0.2
+3 4 FREE best_residual=0 start_residual=24 secs=0.1
+3 4 FREE best_residual=0 start_residual=24 secs=0.2
+3 4 FREE best_residual=0 start_residual=24 secs=0.2
+3 4 FREE best_residual=0 start_residual=24 secs=0.2
+3 4 FREE best_residual=0 start_residual=16 secs=0.2
+3 4 FREE best_residual=0 start_residual=19 secs=0.1
+3 4 FREE best_residual=0 start_residual=17 secs=0.0
+2 4 FREE best_residual=0 start_residual=26 secs=0.0
+3 5 FREE best_residual=0 start_residual=24 secs=0.2
+3 5 FREE best_residual=0 start_residual=26 secs=0.4
+3 5 FREE best_residual=0 start_residual=26 secs=0.5
+2 5 FREE best_residual=0 start_residual=22 secs=0.0
+2 5 FREE best_residual=0 start_residual=22 secs=0.0
+3 5 FREE best_residual=0 start_residual=25 secs=0.2
+3 5 FREE best_residual=0 start_residual=28 secs=0.2
+3 5 FREE best_residual=0 start_residual=28 secs=0.2
+3 5 FREE best_residual=0 start_residual=28 secs=0.1
+3 5 FREE best_residual=0 start_residual=28 secs=0.1
+2 5 FREE best_residual=0 start_residual=20 secs=0.0
+3 5 FREE best_residual=0 start_residual=19 secs=0.0
+3 5 FREE best_residual=0 start_residual=19 secs=0.0
+3 5 FREE best_residual=0 start_residual=19 secs=0.0
+3 5 FREE best_residual=0 start_residual=19 secs=0.0
+3 5 FREE best_residual=0 start_residual=19 secs=0.0
+3 5 FREE best_residual=0 start_residual=19 secs=0.0
+3 5 FREE best_residual=0 start_residual=19 secs=0.0
+3 5 FREE best_residual=0 start_residual=19 secs=0.0
+3 5 FREE best_residual=0 start_residual=28 secs=0.1
+3 5 FREE best_residual=0 start_residual=19 secs=0.0
+3 5 FREE best_residual=0 start_residual=19 secs=0.0
+3 5 FREE best_residual=0 start_residual=28 secs=0.2
+3 5 FREE best_residual=0 start_residual=23 secs=0.2
+3 5 FREE best_residual=0 start_residual=33 secs=0.7
+3 5 FREE best_residual=0 start_residual=29 secs=0.6
+3 5 FREE best_residual=0 start_residual=19 secs=0.0
+3 5 FREE best_residual=0 start_residual=19 secs=0.0
+3 5 FREE best_residual=0 start_residual=19 secs=0.0
+4 5 FREE best_residual=0 start_residual=14 secs=0.4
+2 5 FREE best_residual=0 start_residual=22 secs=0.0
+2 5 FREE best_residual=0 start_residual=22 secs=0.0
+2 5 FREE best_residual=0 start_residual=27 secs=0.0
+2 5 FREE best_residual=0 start_residual=34 secs=0.0
+5 5 FREE best_residual=0 start_residual=22 secs=0.9
+5 5 FREE best_residual=0 start_residual=22 secs=0.9
+4 5 FREE best_residual=0 start_residual=14 secs=0.5
+4 5 FREE best_residual=0 start_residual=14 secs=0.5
+3 5 FREE best_residual=0 start_residual=34 secs=0.7
+3 5 FREE best_residual=0 start_residual=38 secs=0.2
+3 5 FREE best_residual=0 start_residual=24 secs=0.3
+3 5 FREE best_residual=0 start_residual=34 secs=0.7
+3 5 FREE best_residual=0 start_residual=38 secs=0.2
+3 5 FREE best_residual=0 start_residual=24 secs=0.3
+4 5 FREE best_residual=0 start_residual=14 secs=0.4
+4 5 FREE best_residual=0 start_residual=14 secs=0.4
+4 5 FREE best_residual=0 start_residual=18 secs=0.5
+4 5 FREE best_residual=0 start_residual=14 secs=0.4
+4 5 FREE best_residual=0 start_residual=14 secs=0.4
+4 5 FREE best_residual=0 start_residual=18 secs=0.5
+3 5 FREE best_residual=0 start_residual=22 secs=0.2
+3 5 FREE best_residual=0 start_residual=22 secs=0.2
+3 5 FREE best_residual=0 start_residual=14 secs=0.1
+3 5 FREE best_residual=0 start_residual=14 secs=0.1
+3 5 FREE best_residual=0 start_residual=14 secs=0.1
+3 5 FREE best_residual=0 start_residual=16 secs=0.1
+3 5 FREE best_residual=0 start_residual=14 secs=0.1
+3 5 FREE best_residual=0 start_residual=16 secs=0.1
+2 5 FREE best_residual=0 start_residual=22 secs=0.0
+2 5 FREE best_residual=0 start_residual=22 secs=0.0
+2 5 FREE best_residual=0 start_residual=17 secs=0.0
+2 5 FREE best_residual=0 start_residual=17 secs=0.0
+3 5 FREE best_residual=0 start_residual=28 secs=0.6
+3 5 FREE best_residual=0 start_residual=28 secs=0.7
+4 5 FREE best_residual=0 start_residual=19 secs=0.5
+4 5 FREE best_residual=0 start_residual=19 secs=0.4
+3 5 FREE best_residual=0 start_residual=16 secs=0.3
+3 5 FREE best_residual=0 start_residual=16 secs=0.3
+3 5 FREE best_residual=0 start_residual=19 secs=0.2
+3 5 FREE best_residual=0 start_residual=19 secs=0.3
+4 5 FREE best_residual=0 start_residual=14 secs=0.4
+4 5 FREE best_residual=0 start_residual=14 secs=0.5
+4 5 FREE best_residual=0 start_residual=14 secs=0.4
+2 5 FREE best_residual=0 start_residual=18 secs=0.0
+4 5 FREE best_residual=0 start_residual=21 secs=1.1
+4 5 FREE best_residual=0 start_residual=21 secs=0.8
+4 5 FREE best_residual=0 start_residual=23 secs=0.5
+3 5 FREE best_residual=0 start_residual=20 secs=0.0
+3 5 FREE best_residual=0 start_residual=20 secs=0.0
+3 5 FREE best_residual=0 start_residual=16 secs=0.0
+3 5 FREE best_residual=0 start_residual=24 secs=0.3
+2 5 FREE best_residual=0 start_residual=25 secs=0.2
+4 5 FREE best_residual=0 start_residual=23 secs=1.4
+4 5 FREE best_residual=0 start_residual=21 secs=0.2
+4 5 FREE best_residual=0 start_residual=23 secs=0.4
+2 5 FREE best_residual=0 start_residual=20 secs=0.0
+2 5 FREE best_residual=0 start_residual=20 secs=0.1
+2 5 FREE best_residual=0 start_residual=16 secs=0.0
+2 5 FREE best_residual=0 start_residual=31 secs=0.0
+3 5 FREE best_residual=0 start_residual=25 secs=0.2
+3 5 FREE best_residual=0 start_residual=36 secs=0.7
+3 5 FREE best_residual=0 start_residual=34 secs=0.3
+3 5 FREE best_residual=0 start_residual=36 secs=0.7
+2 4 FREE best_residual=0 start_residual=22 secs=0.0
+3 4 FREE best_residual=0 start_residual=23 secs=0.3
+3 4 FREE best_residual=0 start_residual=22 secs=0.2
+2 5 FREE best_residual=0 start_residual=20 secs=0.1
+3 5 FREE best_residual=0 start_residual=31 secs=0.2
+3 5 FREE best_residual=0 start_residual=30 secs=0.5
+3 5 FREE best_residual=0 start_residual=30 secs=0.4
+3 5 FREE best_residual=0 start_residual=30 secs=0.1
+3 5 FREE best_residual=0 start_residual=20 secs=0.1
+3 5 FREE best_residual=0 start_residual=28 secs=0.2
+3 5 FREE best_residual=0 start_residual=30 secs=0.0
+3 5 FREE best_residual=0 start_residual=26 secs=0.2
+3 5 FREE best_residual=0 start_residual=29 secs=0.1
+3 5 FREE best_residual=0 start_residual=29 secs=0.1
+3 5 FREE best_residual=0 start_residual=24 secs=0.3
+3 5 FREE best_residual=0 start_residual=22 secs=0.1
+4 5 FREE best_residual=0 start_residual=22 secs=0.9
+4 5 FREE best_residual=0 start_residual=20 secs=0.5
+4 5 FREE best_residual=0 start_residual=20 secs=0.3
+4 5 FREE best_residual=0 start_residual=14 secs=0.4
+4 5 FREE best_residual=0 start_residual=14 secs=0.5
+4 5 FREE best_residual=0 start_residual=14 secs=0.4
+4 5 FREE best_residual=0 start_residual=14 secs=0.5
+4 5 FREE best_residual=0 start_residual=14 secs=0.6
+4 5 FREE best_residual=0 start_residual=14 secs=0.4
+4 5 FREE best_residual=0 start_residual=14 secs=0.5
+3 5 FREE best_residual=0 start_residual=20 secs=0.0

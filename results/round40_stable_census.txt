@@ -1,0 +1,85 @@
+# Round 40 stable, Section 1: census of all (connected) special polyhedra with V <= 5 vertices (research/round-40-stable.md)
+# ./enum40 V census/enum_vV.txt  (experiments/round40_stable_enum.cpp); output lines of enum_vV.txt: 'tw V T|U code' for chi = 1, |det| = 1
+# (T: pi_1 = 1 by Tietze; U: undecided -> GAP, experiments/round40_stable_census_gap.py)
+
+## V = 1
+V=1 nodes=313 complete=11 canonical(classes)=11 time=0.0s
+faces: F1:2 F2:5 F3:3 F4:1
+chi=1: 5  |det|=1: 2  Tietze-trivial (contractible): 2  undecided: 0
+contractible by (V,tw): (1,0):1 (1,1):1
+undecided by (V,tw):
+
+## V = 2
+V=2 nodes=3878 complete=173 canonical(classes)=173 time=0.0s
+faces: F1:36 F2:59 F3:51 F4:21 F5:5 F6:1
+chi=1: 51  |det|=1: 17  Tietze-trivial (contractible): 17  undecided: 0
+contractible by (V,tw): (2,0):3 (2,1):6 (2,2):6 (2,3):2
+undecided by (V,tw):
+
+## V = 3
+V=3 nodes=65123 complete=5929 canonical(classes)=5929 time=0.1s
+faces: F1:1179 F2:2131 F3:1632 F4:740 F5:209 F6:34 F7:4
+chi=1: 740  |det|=1: 239  Tietze-trivial (contractible): 239  undecided: 0
+contractible by (V,tw): (3,0):20 (3,1):55 (3,2):89 (3,3):62 (3,4):13
+undecided by (V,tw):
+
+## V = 4
+V=4 nodes=3905204 complete=405607 canonical(classes)=405607 time=7.0s
+faces: F1:74665 F2:141577 F3:115732 F4:53814 F5:16092 F6:3252 F7:438 F8:34 F9:3
+chi=1: 16092  |det|=1: 4676  Tietze-trivial (contractible): 4667  undecided: 9
+contractible by (V,tw): (4,0):128 (4,1):608 (4,2):1464 (4,3):1560 (4,4):751 (4,5):156
+undecided by (V,tw): (4,1):2 (4,2):4 (4,3):3
+
+## V = 5
+V=5 nodes=334628199 complete=39115002 canonical(classes)=39115002 time=507.2s
+faces: F1:6488526 F2:12997961 F3:11402395 F4:5810593 F5:1912350 F6:428156 F7:67142 F8:7322 F9:531 F10:24 F11:2
+chi=1: 428156  |det|=1: 111460  Tietze-trivial (contractible): 111225  undecided: 235
+contractible by (V,tw): (5,0):1297 (5,1):8142 (5,2):24123 (5,3):36030 (5,4):28450 (5,5):11424 (5,6):1759
+undecided by (V,tw): (5,0):1 (5,1):17 (5,2):47 (5,3):79 (5,4):72 (5,5):18 (5,6):1
+
+## GAP on the undecided classes (line numbers of enum_v4.txt / enum_v5.txt)
+# V = 4
+4123 TRIVIAL
+4300 TRIVIAL
+4301 TRIVIAL
+4304 TRIVIAL
+4308 TRIVIAL
+4383 TRIVIAL
+4389 TRIVIAL
+4393 TRIVIAL
+4605 TRIVIAL
+# V = 5 (234 TRIVIAL, 1 NONTRIVIAL)
+111460 NONTRIVIAL order 120
+# V = 5 undecided by twist, all TRIVIAL except the (5,0) class (pi_1 of order 120: Poincare homology sphere spine)
+
+## contractible classes by (V, tw) (Tietze + GAP)
+V=1: (1,0):1 (1,1):1
+V=2: (2,0):3 (2,1):6 (2,2):6 (2,3):2
+V=3: (3,0):20 (3,1):55 (3,2):89 (3,3):62 (3,4):13
+V=4: (4,0):128 (4,1):610 (4,2):1468 (4,3):1563 (4,4):751 (4,5):156
+V=5: (5,0):1297 (5,1):8159 (5,2):24170 (5,3):36109 (5,4):28522 (5,5):11442 (5,6):1760
+
+## comparison with B3's components (Round 39 scratch: b3cap5.lt, b3cap6_bfs.out, b3cap6_tw67.txt)
+V<=4 census classes: 4934; in B3's cap-5 component: 4735 (codes compared); not in it: 199 = (4,0):35 (4,1):64 (4,2):60 (4,3):32 (4,4):8
+B3 cap-6 component counts per (V,tw), V<=4: identical to the census => all 4934 are in the cap-6 component
+V=5: census 111459 contractible; cap-6 component 109080 (1100/7577/23387/35523/28314/11419/1760 at tw 0..6); not reached at cap 6: 2379 = tw0 197, tw1 582, tw2 783, tw3 586, tw4 208, tw5 23, tw6 0
+all-twisted V=5: the 1760 census codes = the 1760 (5,6) codes of b3cap6_tw67.txt (comm: 1760 common, 0 / 0 exclusive)
+
+## all-twisted layers, battery (round37_stable_exact test --kv4 7 --ka5 0 --ks4 6 --k3 9) and certcheck
+V<=4 (171): idx2 146, idx3 25, flagged 0; certcheck 171/171 accepted, negctl 0/171
+V=5 (1760): idx2 1465, idx3 268, idx4 27, flagged 0; certcheck 1760/1760 accepted, negctl 0 of the first 1000
+certificates: certificates/round40_stable_alltwisted_V1to4.txt, certificates/round40_stable_alltwisted_V5.txt.gz; class list: results/round40_stable_census_alltwisted.lt.gz
+
+## cell lengths of the 171 all-twisted classes with V <= 4 (experiments/round40_stable_cellstats.py)
+classes 171 with a monogon 142
+by (V, shortest cell): [((2, 1), 1), ((2, 2), 1), ((3, 1), 12), ((3, 2), 1), ((4, 1), 129), ((4, 2), 26), ((4, 3), 1)]
+most common length vectors: [((1, 1, 2, 6, 14), 11), ((1, 1, 2, 4, 16), 8), ((1, 1, 4, 4, 14), 8), ((1, 1, 3, 4, 15), 7), ((1, 1, 2, 3, 17), 7), ((1, 1, 1, 4, 17), 7), ((1, 2, 2, 7, 12), 7), ((1, 1, 2, 2, 18), 7)]
+
+## brute-force check (experiments/round40_stable_bruteval.cpp)
+V=1 labelled connected=108 classes=11
+V=2 labelled connected=124416 classes=173
+
+## cell lengths of the 1760 all-twisted classes with V = 5
+classes 1760 with a monogon 1614
+by (V, shortest cell): [((5, 1), 1614), ((5, 2), 139), ((5, 3), 7)]
+most common length vectors: [((1, 1, 1, 3, 4, 20), 38), ((1, 1, 1, 3, 6, 18), 33), ((1, 1, 1, 2, 3, 22), 31), ((1, 1, 2, 2, 3, 21), 27), ((1, 1, 1, 2, 6, 19), 27), ((1, 1, 1, 3, 8, 16), 26), ((1, 1, 2, 3, 4, 19), 25), ((1, 1, 1, 2, 4, 21), 25)]

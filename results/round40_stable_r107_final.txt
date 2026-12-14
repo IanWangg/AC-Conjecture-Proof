@@ -1,0 +1,56 @@
+# Round 40 stable, research/round-40-stable.md section 3: R107's final test, completed (computed)
+# Regenerate: experiments/round40_stable_runs.sh part r107 (scratch dir with the binaries of section 6; S39 = Round 39's scratch).
+# Input: Round 39's R107 walk dump, tw <= 4 ($S39/final/f_r107.lt): 136,671 classes (tw 2: 80,222; 3: 5,567; 4: 50,882).
+# Tested in Round 39 (inputs of its three battery runs f_r107, f_r107b, f_r107c): 23,302 distinct classes
+#   (23,327 lines: 2,334 'countA5' verdicts without line certificate, 20,993 line certificates).
+# Untested, tested here: 113,369 (tw 2: 57,669; tw 3: 5,118; tw 4: 50,582).
+
+== Battery: round37_stable_exact test --ks4 6 --ka5 0 --k3 9 --kv4 8 --cert ...
+tw=4 (u4.lt, 50,582): tested 50582 in 1845.5s   tw=4 FLAGGED: 1421   tw=4 idx2: 44822   tw=4 idx3: 4339 
+tw=3 (u3.lt, 5,118):  tested 5118 in 546.7s   tw=3 FLAGGED: 4588   tw=3 idx2: 530 
+tw=2 (u2.lt, 57,669): first 14,393 classes run, verdicts:   14393 FLAGGED (stopped; all tw=2 classes go to the A5 stage)
+
+== A5 stage: round40_stable_a5 a5 FILE [--tietze 0|1] [--maxcount 300000] --cert ... (every homomorphism Gamma -> A5;
+   Lemma 1.1 of round-37-stable at degree 5 for every k; first deviation written as an idx5 line certificate)
+tw=4 battery-flagged (b4_flag.lt, 1,421): lines 1-933 (--tietze 0, no cap; the run was stopped at line 934, whose
+   enumeration is very long without a cap): idx5 933; lines 934-1,421 (b4_rest.lt, 488; --tietze 0 --maxcount 300000): tested 488 in 80.8s   tw=4 idx5: 488 
+tw=3 battery-flagged (b3_flag.lt, 4,588; --tietze 1): tested 4588 in 33.9s   tw=3 idx5: 4588 
+tw=2 all (u2.lt, 57,669; --tietze 1): tested 57669 in 195.9s   tw=2 idx5: 57669 
+Round 39's countA5 verdicts (r39_countA5.lt, 2,334; --tietze 1 --maxcount 300000): tested 2334 in 4.6s   tw=2 idx5: 2329   tw=4 idx5: 5 
+deviating prime of the first deviation (idx5 certificates):
+  a_u2: 57669 classes;   46309  p=2   11360  p=3 
+  a_b3_flag: 4588 classes;    3666  p=2     922  p=3 
+  a_b4_part1: 933 classes;     290  p=2     642  p=3       1  p=5 
+  a_b4_rest: 488 classes;      98  p=2     390  p=3 
+  a_r39_countA5: 2334 classes;    1897  p=2     437  p=3 
+
+== Totals for the 113,369 untested classes: battery idx2 45,352 (tw4 44,822 + tw3 530), idx3 4,339 (tw4), A5 stage idx5 63,678
+   (tw4 1,421 + tw3 4,588 + tw2 57,669); open 0. With Round 39's 20,993 line certificates and the 2,334 idx5
+   certificates replacing its countA5 verdicts: every one of the 136,671 tw <= 4 classes of R107's walk dump has a line
+   certificate of non-freeness.
+
+== Certificate checks: experiments/round37_stable_certcheck.py (and --negctl on the first <= 1000 lines)
+b4_cert.txt: 49161 certificate lines, 49161 accepted; accepted by kind {'idx2': 44822, 'idx3': 4339}
+negctl(first 1000 of r107/b4_cert.txt): neg.txt: 1000 certificate lines, 0 accepted (NEGATIVE CONTROL); accepted by kind {}
+b3_cert.txt: 530 certificate lines, 530 accepted; accepted by kind {'idx2': 530}
+negctl(first 1000 of r107/b3_cert.txt): neg.txt: 530 certificate lines, 0 accepted (NEGATIVE CONTROL); accepted by kind {}
+a_b4_part1_cert.txt: 933 certificate lines, 933 accepted; accepted by kind {'idx5': 933}
+negctl(first 1000 of r107/a_b4_part1_cert.txt): neg.txt: 933 certificate lines, 0 accepted (NEGATIVE CONTROL); accepted by kind {}
+a_b3_flag_cert.txt: 4588 certificate lines, 4588 accepted; accepted by kind {'idx5': 4588}
+negctl(first 1000 of r107/a_b3_flag_cert.txt): neg.txt: 1000 certificate lines, 0 accepted (NEGATIVE CONTROL); accepted by kind {}
+a_u2_cert.txt: 57669 certificate lines, 57669 accepted; accepted by kind {'idx5': 57669}
+negctl(first 1000 of r107/a_u2_cert.txt): neg.txt: 1000 certificate lines, 0 accepted (NEGATIVE CONTROL); accepted by kind {}
+a_r39_countA5_cert.txt: 2334 certificate lines, 2334 accepted; accepted by kind {'idx5': 2334}
+negctl(first 1000 of r107/a_r39_countA5_cert.txt): neg.txt: 1000 certificate lines, 0 accepted (NEGATIVE CONTROL); accepted by kind {}
+a_b4_rest_cert.txt: 488 certificate lines, 488 accepted; accepted by kind {'idx5': 488}
+a_b4_rest_cert.txt --negctl: 488 certificate lines, 0 accepted (NEGATIVE CONTROL)
+codes: the certificate codes of b4_cert + b3_cert + a_b4_part1 + a_b4_rest + a_b3_flag + a_u2 are exactly the 113,369 codes of u2/u3/u4
+       (sorted-set comparison, 0 missing, 0 extra); a_r39_countA5 codes = the 2,334 countA5 inputs exactly.
+
+== Certificates in the repository: certificates/round40_stable_r107_battery.txt.gz (b4_cert + b3_cert, 49,691 lines),
+   certificates/round40_stable_r107_idx5.txt.gz (a_b4_part1 + a_b4_rest + a_b3_flag + a_u2 + a_r39_countA5, 66,012 lines).
+   Check: zcat FILE > x.txt; python3 -B experiments/round37_stable_certcheck.py x.txt
+
+== Re-check of the packaged repository files (zcat FILE > x.txt; round37_stable_certcheck.py x.txt):
+round40_stable_r107_battery.txt.gz: 49691 certificate lines, 49691 accepted; accepted by kind {'idx2': 45352, 'idx3': 4339}
+round40_stable_r107_idx5.txt.gz: 66012 certificate lines, 66012 accepted; accepted by kind {'idx5': 66012}
