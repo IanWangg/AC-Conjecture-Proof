@@ -1,0 +1,334 @@
+# Round 36 coordinator: separations of the 323 cross-family cases that results/round36_torus_famsep.txt lists as UNDECIDED.
+# Each case (W, u, v) asks whether u ~ v^{+-1} in G_W = <x,y | W>; a line below proves NOT, by a finite quotient of G_W.
+# Check every line: python3 experiments/round36_coord_sepcheck.py results/round36_coord_torus_undecided.txt
+# Line types:
+#   FTHREE cls W u v FILE : same case (canonical keys of W and of {u, v}) as a SEP line of certificates/FILE (track fthree); the checker re-verifies that line.
+#   MAT cls W u v K p a b : K = S (SL(2,p): W(a,b) = I, u not conj to v^{+-1} in SL(2,p)), P (PSL(2,p): W(a,b) = +-I, u not conj to +-v^{+-1}),
+#                           G (GL(2,p): W(a,b) = I, u not conj to v^{+-1} in GL(2,p)); a, b = 2x2 matrices a11,a12,a21,a22 over F_p (p prime).
+#   PERM cls W u v n ximg yimg : transitive action on 0..n-1 (i -> i^g, letters left to right), W acts trivially, u not conj to v^{+-1} in <x,y>.
+# Search: experiments/round36_coord_sepsearch.c (a over class representatives, b over the whole group; exhaustive per group),
+#   groups in the order PSL, SL, GL(2,5), (2,7), (2,11), (2,13), then PSL, SL(2,p) for 17 <= p <= 43; experiments/round36_coord_lowidx.g; see research/round-36.md.
+# Totals: FTHREE 141, MAT G11 1, MAT G13 2, MAT G5 76, MAT G7 2, MAT P11 24, MAT P13 6, MAT P17 1, MAT P19 1, MAT P29 1, MAT P31 3, MAT P43 3, MAT P5 12, MAT P7 3, MAT S11 3, MAT S23 1, MAT S5 36, MAT S7 2, PERM 5
+MAT U18a xxxxyyXYYXXXyxYXyyXYY xxxxYxxxyyxYY xxxxxxxxxyyxYYxy S 23 0,22,1,7 0,5,9,13
+MAT U18a xxxxxyXYYYXyyXXXYYXyy xxxxxyXXXYYXyy xxxYxxxYYxyyyxY P 31 0,30,1,13 1,11,6,5
+MAT U18a xxxxxyXYYYXyyXXXYYXyy xxxxxyXXXYYXyy xxxxxxYYXyyxxxxxy P 31 0,30,1,13 1,11,6,5
+MAT U18a xxxxxyXYYYXyyXXXYYXyy xxxYxxxYYxyyyxY xxxxxxYYXyyxxxxxy P 31 0,30,1,13 1,11,6,5
+MAT U18a xxxyXXYXyyyXYxxxyXXYY xxxyXXYXyyyXYYYY xxxyXXyyyyyXyyyXY P 29 0,28,1,6 1,18,7,11
+MAT U18a xxxxyXYYYxyyXXXXYYxyy xxxxYYXyyyxYXXXY xxxxyxxxYYxyy P 43 0,42,1,7 3,15,23,15
+MAT U18a xxxxyXYYYxyyXXXXYYxyy xxxxYYXyyyxYXXXY xxxxxxxxxxYYYxyy P 43 0,42,1,7 3,15,23,15
+MAT U18a xxxxyXYYYxyyXXXXYYxyy xxxxyxxxYYxyy xxxxxxxxxxYYYxyy P 43 0,42,1,7 3,15,23,15
+MAT U18a xxxxxxyXXXXYYYXYXyyXy xxxxxxyXXXXYYYXyyy xxxxxxxxxxYYxyyy S 5 0,4,1,0 1,2,1,3
+MAT V20b xxxxxxyXXXXXYXyyXXXXXY xxxxxYxxxxxYXyyXXXXXY xxxxxxxyXXXXXYXyXYxxxxxYxxxxxYxxxxxxY S 5 0,4,1,1 2,1,3,2
+MAT V20b xxxxxxyXXXXXYXyyXXXXXY xxxxxxYxxxxxYXyXXXXXXyxxxxxYY xxxxxxxxxxYYxxxxxxYxxxxxY S 5 0,4,1,1 2,1,3,2
+MAT V20b xxxxxxyXXXXXYXyyXXXXXY xxxxxxYxxxxxYXyXXXXXXyxxxxxYY xxxxxxyXXXXXYxxxxxYxxxxxYxxxxxY S 5 0,4,1,1 2,1,3,2
+MAT V20b xxxxxxyXXXXXYXyyXXXXXY xxxxxxYxxxxxYXyXXXXXXyxxxxxYY xxxxxxYxyxxxxxYXYxxxxxYxxxxxY S 5 0,4,1,1 2,1,3,2
+MAT V20b xxxxxxyXXXXXYXyyXXXXXY xxxxxxYxxxxxYXyXXXXXXyxxxxxYY xxxxxxYxxxxxxYxxxxxYxxxxxYXyyXXXXXY S 5 0,4,1,1 2,1,3,2
+MAT V20b xxxxxxyXXXXXYXyyXXXXXY xxxxxxYxxxxxYXyXXXXXXyxxxxxYY xxxxxxxyXXXXXYXyXYxxxxxYxxxxxYxxxxxxY S 5 0,4,1,1 2,1,3,2
+MAT V20b xxxxxxyXXXXXYXyyXXXXXY xxxxxxxyXXXXXYXyXXXXXXyXXXXXyxY xxxxxxxxxxYYxxxxxxYxxxxxY S 5 0,4,1,1 2,1,3,2
+MAT V20b xxxxxxyXXXXXYXyyXXXXXY xxxxxxxyXXXXXYXyXXXXXXyXXXXXyxY xxxxxxyXXXXXYxxxxxYxxxxxYxxxxxY S 5 0,4,1,1 2,1,3,2
+MAT V20b xxxxxxyXXXXXYXyyXXXXXY xxxxxxxyXXXXXYXyXXXXXXyXXXXXyxY xxxxxxYxyxxxxxYXYxxxxxYxxxxxY S 5 0,4,1,1 2,1,3,2
+MAT V20b xxxxxxyXXXXXYXyyXXXXXY xxxxxxxyXXXXXYXyXXXXXXyXXXXXyxY xxxxxxYxxxxxxYxxxxxYxxxxxYXyyXXXXXY S 5 0,4,1,1 2,1,3,2
+MAT V20b xxxxxxyXXXXXYXyyXXXXXY xxxxxxxyXXXXXYXyXXXXXXyXXXXXyxY xxxxxxxyXXXXXYXyXYxxxxxYxxxxxYxxxxxxY S 5 0,4,1,1 2,1,3,2
+MAT V20b xxxxxxyXXXXXYXyyXXXXXY xxxxxxxxxxYYxxxxxxYxxxxxY xxxxxxxYxyXXXXXyXXXXXXyXXXXXXyxxxxxYY S 5 0,4,1,1 2,1,3,2
+MAT V20b xxxxxxyXXXXXYXyyXXXXXY xxxxxxyXXXXXYxxxxxYxxxxxYxxxxxY xxxxxxxYxyXXXXXyXXXXXXyXXXXXXyxxxxxYY S 5 0,4,1,1 2,1,3,2
+MAT V20b xxxxxxyXXXXXYXyyXXXXXY xxxxxxYxyxxxxxYXYxxxxxYxxxxxY xxxxxxxYxyXXXXXyXXXXXXyXXXXXXyxxxxxYY S 5 0,4,1,1 2,1,3,2
+MAT V20b xxxxxxyXXXXXYXyyXXXXXY xxxxxxxYxyXXXXXyXXXXXXyXXXXXXyxxxxxYY xxxxxxYxxxxxxYxxxxxYxxxxxYXyyXXXXXY S 5 0,4,1,1 2,1,3,2
+MAT V20b xxxxxxyXXXXXYXyyXXXXXY xxxxxxxYxyXXXXXyXXXXXXyXXXXXXyxxxxxYY xxxxxxxyXXXXXYXyXYxxxxxYxxxxxYxxxxxxY S 5 0,4,1,1 2,1,3,2
+MAT V20b xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxxxxxxYxyxYXXXXXXyXXXXXXY P 11 0,10,1,2 0,2,5,7
+MAT V20b xxxxxxyxYYYXyxxxxxyy xxxxxxxxxxxxxxxxyxxxxxy xxxxxxxxxxxxxxxxxyxxxxxxy P 11 0,10,1,3 1,1,3,4
+MAT V20b xxxxxxyxyXXXXYxYXyXyXYYY xxxxxxyXXXXYxYY xxxxxyXXXXYxYXyXyXyXy G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyyyXyyXXXXYxYYYY xxxxxxyXyyXXXXY xxxxxyXyyXXXXXy S 5 0,4,1,2 2,1,1,1
+MAT V20b xxxxxxyxyXXXXYxYYYXyXyXY xxxxxxyXXXXYxYY xxxxxxyXXXXXyXyXyXY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyxyXXXXYxyXyXYYYXy xxxxxyXXXXYxyXy xxxxxyXXXXYxYYYYXy S 5 0,4,1,0 1,2,3,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxxxYxYxxYXyXyxYXXXXYYxxY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxxxYxYxxYXyXYxYXXXXXyyxY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxxxYxYxxYxyXYxYXXXXXyyXY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxxyXyxYxYxYxYxYXXXXXyxYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxxyXyXyXyXXyXyxYXXXXYYxY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxyXYxYxYxYxxYxyXyxYXXXXY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyxYXXXXXYxxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyxxYXXXXXYxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyxxxYXXXXXYxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyxxxxYXXXXXYxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxxxxxxyXyxYXXXXYXXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyxxxxyXyxYXXXXYYXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyxYXXXXXYxxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyxxYXXXXXYxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyxxxYXXXXXYxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyxxxxYXXXXXYxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxxxxxxyXyxYXXXXYXXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyxxxxyXyxYXXXXYYXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyxxxxyXyxYXXXXYXyxYXXXXY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyxYXXXXXYxxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyxxYXXXXXYxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyxxxYXXXXXYxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyxxxxYXXXXXYxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxxxxxxyXyxYXXXXYXXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyxxxxyXyxYXXXXYYXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyxxxxyXyxYXXXXYXyxYXXXXY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyxYXXXXXYxxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyxxYXXXXXYxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyxxxYXXXXXYxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyxxxxYXXXXXYxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxxxxxxyXyxYXXXXYXXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyxxxxyXyxYXXXXYYXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyxxxxyXyxYXXXXYXyxYXXXXY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyxYXXXXXYxxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyxxYXXXXXYxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyxxxYXXXXXYxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyxxxxYXXXXXYxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxxxxxxyXyxYXXXXYXXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyxxxxyXyxYXXXXYYXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyxxxxyXyxYXXXXYXyxYXXXXY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyxYXXXXXYxxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyxxYXXXXXYxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyxxxYXXXXXYxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyxxxxYXXXXXYxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxxxxxxyXyxYXXXXYXXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyxxxxyXyxYXXXXYYXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyxxxxyXyxYXXXXYXyxYXXXXY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyxYXXXXXYxxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyxxYXXXXXYxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyxxxYXXXXXYxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyxxxxYXXXXXYxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxxxxxxyXyxYXXXXYXXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyxxxxyXyxYXXXXYYXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyxxxxyXyxYXXXXYXyxYXXXXY G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxyXyxYxyXyxYXXXXYYXy xxxxxyXyxYXXXXy xxxxyXyxYXXXXyyXy G 5 0,2,1,1 0,1,4,1
+MAT V20b xxxxxyxYxyXXXXXYYXyXYYXy xxxxxxyXXXXYxyy xxxxxyxyxyxyXXXXXYYXy P 11 0,10,1,1 0,3,7,9
+MAT V20b xxxxxyxYxYXXXXXyyXYXyyXY xxxxxxYXXXXyxYY xxxxxyXyXyXyXXXXXyxYY S 5 0,4,1,2 0,1,4,2
+MAT V20b xxxxxyxyXXXXYxYYYXyXyXy xxxxxyXXXXYxyXy xxxxxyXXXXYxYYYYXy S 5 0,4,1,1 2,0,4,3
+MAT V20b xxxxxyxYYYXyXXXXXyxyyXY xxxxxYXXXXyxYXY xxxxxyxyyXXXXXyxyXY G 13 0,11,1,1 0,8,8,12
+MAT V20b xxxxyXXYXYxYXXXXYxYxyyy xxxxyXXYxYXXXXY xxxxyXXYxYXXXXyyyy S 5 0,4,1,0 1,2,3,2
+MAT V20b xxxyXXYYxxYXXYxyXy xxxxyXXYxxYXXXY xxxyXXyxxYXXXYxYXyXXyXyXyXy G 5 0,3,1,0 1,0,1,2
+MAT V20b xxxxyXXyXYYYxyxxYXXXXyy xxxxyXXYxYXXXXY xxxxyXXyXyyxxYXXXXy G 5 0,2,1,1 1,2,1,3
+MAT V20b xxxxyxyxYYYXXXXyxyXyXXY xxxxyXXXXyxyXXY xxxxyyyyXXXXyxxYXY S 5 0,4,1,1 1,3,1,4
+MAT V20b xxxxxyXyXYYxyyxYXXXXXYY xxxxxyXYYYXXXXXy xxxxxyXyXyyyxYXXXXXY S 5 0,4,1,2 2,1,1,1
+MAT V20b xxxyXyxyyXYxYXXXyxYYYXy xxxxyXyxyXYxYXXXy xxxyXyxyXYxYXXXyyXy G 5 0,2,1,1 0,2,2,4
+MAT V20b xxxxyxyXXXYxYXXyXYYxyXy xxxxyXXXYxYXyxyXy xxxxyXXXYxYXYYYYxyXy S 5 0,4,1,0 1,2,3,2
+MAT V20b xxxyXXyxYXyXYYxxYXXXyy xxxyXXyxYYxxYXXXY xxxyXXyxYxYxYxxYxyXYxxYXXXY S 5 0,4,1,1 0,2,2,4
+MAT V20b xxxyXXyxYXyXYYxxYXXXyy xxxyXXyxYxYxYxYYxxYXXXy xxxyXXyxYXyXXyxYxyXYxxYXXXy S 5 0,4,1,1 0,2,2,4
+MAT V20b xxxyXXyxYXyXYYxxYXXXyy xxxyXXyxYXyXXyxYxyXYxxYXXXy xxxyXXyxYxYxYxxYxyXYxxYXXXY S 5 0,4,1,1 0,2,2,4
+MAT V20b xxxxyXyxyyXYxYXXXyyXYYY xxxxyXyxyXYxYXXXy xxxyXyxyXYxYXXXyyXy G 5 0,2,1,1 0,2,2,4
+MAT V20b xxxyXXyxYxyyyXXYYYXyXYY xyyxYxyyyxYYYXyXY xxYxyxYxyyyxYYYXyXY G 5 0,4,1,4 0,1,2,4
+MAT V20b xxxyXXyxyyXYxxYXXYXyXY xxxyXXyxYXYxxYXXY xxxyXXyxyXYxxYXXXyXyXyXXyXY P 13 0,12,1,3 1,3,5,3
+MAT V20b xxxyXXyxyyXYxxYXXYXyXY xxxyXXyxyXYxxYXXYxYxYxY xxxyXXyxyXYxxYXXXyxYxyXXyXY P 13 0,12,1,3 1,3,5,3
+MAT V20b xxxyXXyxyyXYxxYXXYXyXY xxxyXXyxyXYxxYXXXyxYxyXXyXY xxxyXXyxyXYxxYXXXyXyXyXXyXY P 13 0,12,1,3 1,3,5,3
+MAT V20b xxxxyxYYXXXyxyXXyXyxYXY xxxyXXXyxyXXyxYXY xxxyyyyXXXyxyXYxxYXY S 5 0,4,1,0 1,2,3,2
+MAT V20b xxxyXyxyXYYYxyXYxYXXXyy xxxyXyxxyXYxYXXXy xxxyXyxyXyyXYxYXXXy G 5 0,2,1,1 0,2,2,4
+MAT V20b xxxyXXyXYYYXyXXYxyyyxYY xyyXYYYXyxYxyyyxY xxYxyXYYYXyxYxyyyxY G 11 0,10,1,4 1,2,4,4
+MAT V20b xxyXXyxxyXYXyXYxxYXXYY xxyXXyxxyXYxxYXXy xxyxyxyxxyxYXXYxxYXXyxxyXXy P 13 0,12,1,3 0,1,12,11
+MAT V20b xxyXXyxxyXYXyXYxxYXXYY xxyxyxyxyXYxxYXXYxxyXXy xxyxYXXYxxYXXyxxyXXyxxyXYXy P 13 0,12,1,3 0,1,12,11
+MAT V20b xxyXXyxxyXYXyXYxxYXXYY xxyxYXXYxxYXXyxxyXXyxxyXYXy xxyxyxyxxyxYXXYxxYXXyxxyXXy P 13 0,12,1,3 0,1,12,11
+MAT V20b xxxyXXyXYYxYXXXYxxyxyXy xxxyXyxYXXXYxxyXy xxxyXyyyyxYXXXYxYXXy P 7 0,6,1,2 0,1,6,3
+MAT V20b xxxyXyxYYYXyxYXXXYxyyXy xxxyXXYxYXXXYxYXy xxxyXyyXyxYXXXYxyXy P 17 0,16,1,8 1,4,12,15
+MAT V20b xxxyXYYxyxYYXXyyXYXyyXY xyxYYxyyXYXyyxYYY xxyxYYxyxYYxyyXYXyy G 13 0,12,1,12 0,1,2,7
+MAT V20b xxxyxyXXYxYXXXyXYYxxyXy xxxyXXYxYXXyxxyXy xxxyXXYxYXXYYYYxxyXy P 19 0,18,1,7 1,5,11,18
+MAT V20b xxyXXyxxyyXXYxxYXYXyXY xxyXXyxxYXXYxxYXY xxyXXyxxyXXYxxYXXyXyXyXXyXY S 11 0,10,1,4 0,5,2,1
+MAT V20b xxyXXyxxyyXXYxxYXYXyXY xxyXXyxxyXXYxxYXYxYxYxY xxyXXyxxyXXYxxYXXyxYxyXXyXY S 11 0,10,1,4 0,5,2,1
+MAT V20b xxyXXyxxyyXXYxxYXYXyXY xxyXXyxxyXXYxxYXXyxYxyXXyXY xxyXXyxxyXXYxxYXXyXyXyXXyXY S 11 0,10,1,4 0,5,2,1
+MAT V20b xxxyXXyyxYxyyXXYYXyXYYY xyyxYYXyXYYxyyyxY xxYxyyxYxyyxYYXyXYY S 5 0,4,1,3 1,3,1,4
+MAT V20b xxxxxyXXYXXYYYYYXXyyyyy xxxxYXXYYYYYXyyyyy xxxxxyXYYYYYXyyyyy S 7 0,6,1,5 0,1,6,0
+MAT V20b xxxxxyXyyxyXyyXXXXYYYYY xxxxxyXyyXXXXXYYYY xxxxxyXyyXXXXYxYYYYY S 5 0,4,1,0 1,2,3,2
+MAT V20b xxxxxyyyyXYXyXXYXyXYYYY XXXXyyyyxYxyxYYYYY xxxxyyyyXYXyXYYYYY P 5 0,4,1,2 0,1,4,2
+MAT V20b xxxxxyyyyXYXyXXYXyXYYYY xxxxyyyyXYXyXYYYYY xxxxxyyyyXYXyXYYYYXy P 5 0,4,1,2 0,1,4,2
+MAT V20b xxxxxyyyyXYXyXXYXyXYYYY xxxxyyyyXYXyXYYYYY xxxxxxyyyyXYXyXYYYYY P 5 0,4,1,2 0,1,4,2
+MAT V20b xxxxxyyyyXYXyXXYXyXYYYY XXXXyyyyxYxyxYYYYY xxxxxxyyyyXYXyXYYYYY S 5 0,4,1,3 0,1,4,1
+MAT V20b xxxxxyyyyXYXyXXYXyXYYYY xxxxyyyyXYXyXYYYYY xxxxxyyyyXYXyXYYYYxy S 5 0,4,1,3 0,1,4,1
+MAT V20b xxxxxyyyyXYXyXXYXyXYYYY XXXXyyyyxYxyxYYYYY xxxxxyyyyXYXyXYYYYxy P 5 0,4,1,2 0,1,4,2
+MAT V20b xxxxxyyyyXYXyXXYXyXYYYY XXXXXyyyyxYxyxYYYYxy xxxxxyyyyXYXyXYYYYXy P 5 0,4,1,2 0,1,4,2
+MAT V20b xxxxxyyyyXYXyXXYXyXYYYY xxxxxyyyyXYXyXYYYYXy xxxxxxyyyyXYXyXYYYYY S 5 0,4,1,3 0,1,4,1
+MAT V20b xxxxxyyyyXYXyXXYXyXYYYY XXXXXyyyyxYxyxYYYYxy xxxxxxyyyyXYXyXYYYYY P 5 0,4,1,2 0,1,4,2
+MAT V20b xxxxxyyyyXYXyXXYXyXYYYY xxxxxyyyyXYXyXYYYYXy xxxxxyyyyXYXyXYYYYxy P 5 0,4,1,2 0,1,4,2
+MAT V20b xxxxxyyyyXYXyXXYXyXYYYY XXXXXyyyyxYxyxYYYYxy xxxxxyyyyXYXyXYYYYxy S 5 0,4,1,3 0,1,4,1
+MAT V20b xxxxxyyyyXYXyXXYXyXYYYY XXXXXXyyyyxYxyxYYYYY xxxxxxyyyyXYXyXYYYYY P 5 0,4,1,2 0,1,4,2
+MAT V20b xxxxxyyyyXYXyXXYXyXYYYY xxxxxxyyyyXYXyXYYYYY xxxxxyyyyXYXyXYYYYxy P 5 0,4,1,2 0,1,4,2
+MAT V20b xxxxxyyyyXYXyXXYXyXYYYY XXXXXyyyyxYxyxYYYYXy xxxxxyyyyXYXyXYYYYxy P 5 0,4,1,2 0,1,4,2
+MAT V20b xxxxxxyxyXXXXXXyXYY xxxxxxyXXXXXYYYY xxxxxxYXYxxxxyXXXXXyXXXXyyxY G 5 0,2,1,1 1,2,1,3
+MAT V20b xxxxxxyxyXXXXXXyXYY xxxxxxyXXXXXYYYY xxxxxxyxyXXXXXXyXXXXXXyxxxxxxY G 5 0,2,1,1 1,2,1,3
+MAT V20b xxxxxxyxyXXXXXXyXYY xxxxxxyXXXXXYYYY xxxxxxyXXXXXXyXYxyXXXXXXyXYYxxxxxxY G 5 0,2,1,1 1,2,1,3
+MAT V20b xxxxxxyxyyXYYYYXXXXXXyy xxxxxxyxYYYXXXXXXy xxxxxxyyXYYYYXXXXXXy P 11 0,10,1,4 0,3,7,5
+MAT V20b xxxxxxyxyyXYYYYXXXXXXyy xxxxxxyxYYYXXXXXXy xxxxxxyyyyXXXXXY G 5 0,2,1,1 1,3,4,3
+MAT V20b xxxxxxyxyyXYYYYXXXXXXyy xxxxxxyxYYYXXXXXXy xxxxxxyxYYYYYXXXXXXy G 5 0,2,1,1 1,3,4,3
+MAT V20b xxxxxxyxyyXYYYYXXXXXXyy xxxxxxyyXYYYYXXXXXXy xxxxxxyyyyXXXXXY G 5 0,2,1,1 1,3,4,3
+MAT V20b xxxxxxyxyyXYYYYXXXXXXyy xxxxxxyyXYYYYXXXXXXy xxxxxxyxYYYYYXXXXXXy G 5 0,2,1,1 1,3,4,3
+MAT V20b xxxxxxyxyyXYYYYXXXXXXyy xxxxxxyyyyXXXXXY xxxxxxyxYYYYYXXXXXXy G 5 0,2,1,1 1,3,4,3
+MAT V20b xxxxyXXYXyxYYYYXXyyyyXY xxxYXyxYYYYXyyyyXY xxxxyyxYYYYXyyyyXY P 5 0,4,1,1 0,1,4,1
+MAT V20b xxxxyXXYXyyyyXYXXyxYYYY xxxYXyyyyXYXyxYYYY xxxxyyyyyXYXyxYYYY P 7 0,6,1,1 1,1,4,5
+MAT V20b xxxxxxyXYXyXXXXXYY xxxxxxyxyXYXyXXXXXY xxxxxYxyxxyxyxyxyXYXyXXXXXY P 11 0,10,1,2 0,2,5,7
+MAT V20b xxxxxxyXYXyXXXXXYY xxxxxxyxyXYXyXXXXXY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy P 11 0,10,1,2 0,2,5,7
+MAT V20b xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxYxyxYxxxxyXXXXXyXXXXyy P 11 0,10,1,2 0,2,5,7
+MAT V20b xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxyXXXXXyXXXXXyyxxxxxYxyxY P 11 0,10,1,2 0,2,5,7
+MAT V20b xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxxyxxxxyXYXyXXXXXYYXXXy P 11 0,10,1,2 0,2,5,7
+MAT V20b xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxxyxxxxxyXYXyXXXXXYYXXXXy P 11 0,10,1,2 0,2,5,7
+MAT V20b xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxxyXYXyXXXyXXXXXyxxxxYY P 11 0,10,1,2 0,2,5,7
+MAT V20b xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxxyXXXYxyxYXXXXXXyyxxxy P 11 0,10,1,2 0,2,5,7
+MAT V20b xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxYxyxYxxxxyXXXXXyXXXXyy P 11 0,10,1,2 0,2,5,7
+MAT V20b xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxyXXXXXyXXXXXyyxxxxxYxyxY P 11 0,10,1,2 0,2,5,7
+MAT V20b xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxxyxxxxyXYXyXXXXXYYXXXy P 11 0,10,1,2 0,2,5,7
+MAT V20b xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxxyxxxxxyXYXyXXXXXYYXXXXy P 11 0,10,1,2 0,2,5,7
+MAT V20b xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxxyXYXyXXXyXXXXXyxxxxYY P 11 0,10,1,2 0,2,5,7
+MAT V20b xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxxyXXXYxyxYXXXXXXyyxxxy P 11 0,10,1,2 0,2,5,7
+MAT V20b xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxYxyxYxxxxyXXXXXyXXXXyy P 11 0,10,1,2 0,2,5,7
+MAT V20b xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxyXXXXXyXXXXXyyxxxxxYxyxY P 11 0,10,1,2 0,2,5,7
+MAT V20b xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxxyxxxxyXYXyXXXXXYYXXXy P 11 0,10,1,2 0,2,5,7
+MAT V20b xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxxyxxxxxyXYXyXXXXXYYXXXXy P 11 0,10,1,2 0,2,5,7
+MAT V20b xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxxyXYXyXXXyXXXXXyxxxxYY P 11 0,10,1,2 0,2,5,7
+MAT V20b xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxxyXXXYxyxYXXXXXXyyxxxy P 11 0,10,1,2 0,2,5,7
+MAT V20b xxxxxyXyXYXYYxYXXXXYxyy xxxxxyXyXYYxYXXXXXY xxxxxyXyXYYxYXXXXYxYY G 5 0,3,1,0 0,1,4,4
+MAT V20b xxxyXyyXXYXYxYYxYXXYxyy xxxyXyyXXYxYYxYXXXY xxxyXyyXXYxYYxYXXYxYY G 5 0,3,1,0 0,1,4,4
+MAT V20b xxyXXyyxxYXXYYXXYxyxYxyy xxyXXyxxYXXYYXyxxyy xxyXXyxxYXXYYXXYXYXYXYxyy S 5 0,4,1,1 2,1,3,2
+MAT V20b xxyXyxxyXYxyxYYXXYxYXXyy xxyXyxxyXYYXXYxYXXY xxyXyxxyXYXYXYXYYXXYxYXXy G 7 0,2,1,1 2,2,2,0
+FTHREE F3 xxxyXYYYxyXXXyy xxxYXYYYYYXXXY xxxyXyyyyyXXXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyXYYYxyXXXyy xxxyXyyyyyXXXy xxxyXYYYYYYYYXXXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyXYYYxyXXXyy xxxYXyyyyyyyyXXXY xxxyXYYYYYYYYXXXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyyXXXyyXYYY xxxyXXXyyXy xxxxyXXXyyyyyy round36_fthree_f3re_permsep.txt
+FTHREE F3 xxxxyyXXXYYYXyy xxxxyXXXYYYY xxxyXXXYYYXYYYY round36_fthree_f3re_permsep.txt
+FTHREE F3 xxxyXYYxyXXYXyyXY xyxYXyyxYYY xxxxxxxyxYYxyxYXyy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyXYYxyXXYXyyXY xxyxYYxyxYXyy xxxxxxxyxYYxyxYXyy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyXYYxyXXYXyyXY xxxxxYYxyxYXyyxY xxxxxxxyxYYxyxYXyy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyXyxyyxYxyxYYXy xyxYYXyyyxY xxyxxyxxyxxyxxyxyxy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyXyxyXYYxyxYxyy xyxYxyyyXYY xxyxxyxxyxxyxxyxyxy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyXYxyyXXYYXyXY xyyxYYXyyxY xxxxxxxYxyyxYYXyxY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyXYxyyXXYYXyXY xxYxyyxYYXyxY xxxxxxxYxyyxYYXyxY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyXYxyyXXYYXyXY xxxxxyxYxyyxYYXy xxxxxxxYxyyxYYXyxY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXYXyyyXXYYY xxyyyxYYYxy xxxxxyyyxYYYxy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXYXyyyXXYYY xxyyyxYYYxy xxxxxxxxYXyyyXYYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXYXyyyXXYYY xxxYXyyyXYYY xxxxxyyyxYYYxy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXYXyyyXXYYY xxxYXyyyXYYY xxxxxxxxYXyyyXYYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXYXyyyXXYYY xxxxyXXyyyXYYY xxxxxyyyxYYYxy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXYXyyyXXYYY xxxxyXXyyyXYYY xxxxxxxxYXyyyXYYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXYXyyyXXYYY xxxxxYXyyyXYYY xxxxxyyyxYYYxy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXYXyyyXXYYY xxxxxYXyyyXYYY xxxxxxxxYXyyyXYYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXYXyyyXXYYY xxxxxyyyxYYYxy xxxxxxxxYXyyyXYYY round36_fthree_all_sl2sep.txt
+MAT F3 xxyxYxyxYXyyXyxyXy xxYYxYXyyXyxyXy xyxyxyyxyyxyyxyyxyy P 5 0,4,1,0 0,1,4,2
+FTHREE F3 xxyxYxyyXYxyXyxyXy xxYXYxyXyxyXy xyxyxyyxyyxyyxyyxyy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXXyyyXYXYYY xxxxyXXyyyXYYY xxxxyxxxyyyXYYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyxYYYXyXXXXyy xxxxyxyyXXXXy xxxxyxyyyyyXXXXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyxYYYXyXXXXyy xxxxYxYYXXXXY xxxxyxyyyyyXXXXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyxYYYXyXXXXyy xxxxyxYYYXXXXy xxxxyxyyyyyXXXXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyxYYYXyXXXXyy xxxxYxyyyXXXXY xxxxyxyyyyyXXXXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyxYYYXyXXXXyy xxxxyxYYYYYXXXXy xxxxyxyyyyyXXXXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyxYYYXyXXXXyy xxxxYxyyyyyXXXXY xxxxyxyyyyyXXXXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyxYYYXyXXXXyy xxxxYxYYYYYXXXXY xxxxyxyyyyyXXXXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyXYXyXYXyxYYxYY xxxyXYXYYYYxYYxYY xYxYYYYYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyXXyXXyXYXXYYXY xxxxxxxxyxy xxxxxxxxxyxxy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyXyyXYYXyyxYY xxxxyXy xxyyyyyxYYxyyyyyxYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyXyyXYYXyyxYY xyyxYYxyyXY xxyyyyyxYYxyyyyyxYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXXYXyyXXXY xxxxxxYXY xxxxxYxxxxYxxxYxxxYXyXXXXyxxxYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXXYXyyXXXY xxxxxxYYxxxxYxxxY xxxxxYxxxxYxxxYXyXXXXXyXXXXyxxxYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXXYXyyXXXY xxxxxxYYxxxxYxxxY xxxxxyXXXYXyXXXXXyXYxxxYxxxxY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXXYXyyXXXY xxxxxYxyXXXyXXXXyXXXXyxxxYY xxxxxYxxxxYxxxYxxxYXyXXXXyxxxYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXXYXyyXXXY xxxxxYxxxxYxxxYxxxYXyXXXXyxxxYY xxxxxYxxxxYxxxYXyXXXXXyXXXXyxxxYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXXYXyyXXXY xxxxxYxxxxYxxxYxxxYXyXXXXyxxxYY xxxxxyXXXYXyXXXXXyXYxxxYxxxxY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXXYXyyXXXY xxxxxyXXXYXyXYxxxYxxxYxxxxY xxxxxYxxxxYxxxYXyXXXXXyXXXXyxxxYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXXYXyyXXXY xxxxxyXXXYXyXYxxxYxxxYxxxxY xxxxxyXXXYXyXXXXXyXYxxxYxxxxY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyxyXXXXyXYY xxxxyXXXYYYY xxxxyXXXXyXYxyXXXXyXYYxxxxY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXXYxxxxyXXXYY xxxxyXXYxxYxY xxxxyXXXXyXXyXXyXY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyxyXXYxYXyXyXYYY xxxxyXXYxYY xxxxyXXYxYYYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyxYYXXYXXXYXyyy xxyyXYYYYxy xxyyyxYYYxy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXXyXYXXyXYYY xxYYXyyyyxY xxYYYxyyyxY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXXyXYXXyXYYY xxYYXyyyyxY xxxxxyyyxYxxYYXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXXyXYXXyXYYY xxYYYxyyyxY xxxxxyyyxYxxYYXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyxyXXYxYYYXyXyXY xxxxyXXYxYY xxxxyXXYxYYYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyXXXXYYxyxYxyy xxxxxyXXXXYxxyxxxxy xxxxxyxxyxYxyxYxyy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyxyXXYxyXyXYYYXy xxxyXXYxyXy xxxyXXYxyXyXyXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyXXXyxYYXXXyxyXY xxxYXYxxyXY xxxyXXXyxYYxxY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXYYXyXXXYYXy xxxxyyxxYXy xxxxxxxyxxxxyxxxyxxxyXYXXXXYxyy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXYYXyXXXYYXy xxxxyyxxYXy xxxxxyXXYYXyXYXyxxxyxxxyxxxxy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXYYXyXXXYYXy xxxxxxyxxxyxxxxyy xxxxxxxyxxxxyxxxyXYXXXXXYXXXXYxyy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXYYXyXXXYYXy xxxxxxxyxYXXXYXXXXYXXXXYxyy xxxxxxxyxxxxyxxxyxxxyXYXXXXYxyy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXYYXyXXXYYXy xxxxxxxyxYXXXYXXXXYXXXXYxyy xxxxxyXXYYXyXYXyxxxyxxxyxxxxy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXYYXyXXXYYXy xxxxxxxyxxxxyxxxyxxxyXYXXXXYxyy xxxxxxxyxxxxyxxxyXYXXXXXYXXXXYxyy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXYYXyXXXYYXy xxxxxyXXYYXyXYXyxxxyxxxyxxxxy xxxxxxxyxxxxyxxxyXYXXXXXYXXXXYxyy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxyXyxYxyXyxYXXYYXy xxxyXyxYXXy xxyXyxYXXyyXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyXYYXXYxyXYxxyyy xxxyXYxxyXy xxxyxxyyxYXXXY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyXXYYYXyXXYxyy xyyXYYYXyXY xxxxxxxxxYYYXyXYxyy round36_fthree_f3b21_permsep.txt
+FTHREE F3 xxxyXXYYYXyXXYxyy xxxxYYYXyXYxyy xxxxxxxxxYYYXyXYxyy round36_fthree_f3b21_permsep.txt
+FTHREE F3 xxxyXXYYYXyXXYxyy xxxyXYYYXXYxyy xxxxxxxxxYYYXyXYxyy round36_fthree_f3b21_permsep.txt
+FTHREE F3 xxxyXXYYYXyXXYxyy xxxxYYXyXYxyyxxxy xxxxxxxxxYYYXyXYxyy round36_fthree_f3b21_permsep.txt
+FTHREE F3 xxxyxYxyXXXYYXyXYYXy xxxxyXXYxyy xxxyxyxyxyXXXYYXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyxYxYXXXyyXYXyyXY xxxxYXXyxYY xxxyXyXyXyXXXyxYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxyXYxyXXyxYYxxyXYY xxxYXYxxyXY xxxYxxYxxxYYxxyXY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxyXYxyXXyxYYxxyXYY xxxYXYxxyXY xxxYxyXXyxYYxxyXXYxxYxxYxxY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxyXYxyXXyxYYxxyXYY xxxYXYxxyXY xxxYxxYxxYxxYXYxxyXYxyXXyxY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyxyXXYxYYYXyXyXy xxxyXXYxyXy xxxyXXYxyXyXyXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyXXyyxYXXyXYYY xyXYYxyyyxY xxxxxxyyxYxyXYYxxY round36_fthree_f3b21_permsep.txt
+FTHREE F3 xxxyXXyyxYXXyXYYY xxYxyyxYxyXYY xxxxxxyyxYxyXYYxxY round36_fthree_f3b21_permsep.txt
+FTHREE F3 xxxyXXyyxYXXyXYYY xxxxxxyyyxYxyXYY xxxxxxyyxYxyXYYxxY round36_fthree_f3b21_permsep.txt
+FTHREE F3 xxxyxYYYXyXXXyxyyXY xxxYXXyxYXY xxxyxyyXXXyxyXY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyxYYYXyXXXyxyyXY xxxYXXyxYXY xxxyyyyyXyXXXyxyXY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyxYYYXyXXXyxyyXY xxxyxyyXXXyxyXY xxxyyyyyXyXXXyxyXY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXYXyyxYXXyXYY xyXYYxyyyxY xxxxxYXyyxYXyXYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXYXyyxYXXyXYY xyXYYxyyyxY xxxxxyyxYxyXYYxy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXYXyyxYXXyXYY xxxxxYXyyxYXyXYY xxxxxyyxYxyXYYxy round36_fthree_all_sl2sep.txt
+MAT F3 xxxxxyXXXyXYYYXYXyy xyXYYxyyyxY xxxxxyxxxyXYYYXyy G 7 0,6,1,5 0,1,2,4
+FTHREE F3 xxxxxyyXYXyXXYXyXYY XyXYYxyyyXY xyxYYXyyyxY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY xyxYYXyyyxY xyxYYxyyyxY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY XyXYYxyyyXY xyxYYxyyyxY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY xyxYYXyyyxY xxxxyyXYXyXYYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY xyxYYXyyyxY xxxxxxyyXYXyXYYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY XyXYYxyyyXY xxxxxxyyXYXyXYYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY xyxYYXyyyxY xxxxxyyxYxyxYYXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY XyXYYxyyyXY xxxxxyyxYxyxYYXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY xyxYYXyyyxY xxxxxyyxYxyxYYxy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY XyXYYxyyyXY xxxxxyyxYxyxYYxy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY XyXYYXyyyXY xyxYYxyyyxY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY xyxYYxyyyxY xxxxyyXYXyXYYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY XyXYYXyyyXY xxxxyyXYXyXYYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY xyxYYxyyyxY xxxxxxyyXYXyXYYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY xyxYYxyyyxY xxxxxyyxYxyxYYXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY XyXYYXyyyXY xxxxxyyxYxyxYYXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY xyxYYxyyyxY xxxxxyyxYxyxYYxy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY XyXYYXyyyXY xxxxxyyxYxyxYYxy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY XXXXyyxYxyxYYY xxxxyyXYXyXYYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY xxxxyyXYXyXYYY xxxxxxyyXYXyXYYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY XXXXyyxYxyxYYY xxxxxxyyXYXyXYYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY xxxxyyXYXyXYYY xxxxxyyxYxyxYYXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY XXXXyyxYxyxYYY xxxxxyyxYxyxYYXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY xxxxyyXYXyXYYY xxxxxyyxYxyxYYxy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY XXXXyyxYxyxYYY xxxxxyyxYxyxYYxy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY XXXXXXyyxYxyxYYY xxxxxxyyXYXyXYYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY xxxxxxyyXYXyXYYY xxxxxyyxYxyxYYXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY XXXXXXyyxYxyxYYY xxxxxyyxYxyxYYXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY xxxxxxyyXYXyXYYY xxxxxyyxYxyxYYxy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY XXXXXXyyxYxyxYYY xxxxxyyxYxyxYYxy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY XXXXXyyXYXyXYYxy xxxxxyyxYxyxYYXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY xxxxxyyxYxyxYYXy xxxxxyyxYxyxYYxy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY XXXXXyyXYXyXYYxy xxxxxyyxYxyxYYxy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxxyyXYXyXXYXyXYY XXXXXyyXYXyXYYXy xxxxxyyxYxyxYYxy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxyXXYxyXyxYYxxyXXYY xxxYXXyyXXy xxyXXYxxYxYxxYY round36_fthree_all_sl2sep.txt
+MAT F3 xxxxxxyXYXyyxyxYxyy xyyxYYXyyxY xxyxxyxxyxxyxxyxyxy P 7 0,6,1,2 0,1,6,0
+FTHREE F3 xxxyXXYYxyyXXYYXy xyyxYYXyyxY xxxxxxxxxYYxyyXYYXy round36_fthree_f3b21_permsep.txt
+FTHREE F3 xxxyXXYYxyyXXYYXy xxxxYYxyyXYYXy xxxxxxxxxYYxyyXYYXy round36_fthree_f3b21_permsep.txt
+FTHREE F3 xxxyXXYYxyyXXYYXy xxxxYxyyXYYXyxxxy xxxxxxxxxYYxyyXYYXy round36_fthree_f3b21_permsep.txt
+FTHREE F3 xxxyXyXYYXyXYXYYxyy xyyxYYXyyxY xyyxYxYxYYXyyxY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyyxYYXyXYXyxYYXyy xyyxYYXyyxY xxyxyxyxyxxyyxYYXyy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyXXyXYYXXyyxYY xyyxYxyyXYY xxxxxxyXYYxyyxYxxY round36_fthree_f3b21_permsep.txt
+FTHREE F3 xxxyXXyXYYXXyyxYY xxYxyXYYxyyxY xxxxxxyXYYxyyxYxxY round36_fthree_f3b21_permsep.txt
+FTHREE F3 xxxyXXyXYYXXyyxYY xxxxxxyyXYYxyyxY xxxxxxyXYYxyyxYxxY round36_fthree_f3b21_permsep.txt
+FTHREE F3 xxxyXyyxYYXXyyXYYXY xyxYYxyyXYY xxyxyyxYYxyyXYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyXyyxYYXXyyXYYXY xyxYYxyyXYY xxxxxyyxYYxyyXYYxY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyXyyxYYXXyyXYYXY xxyxyyxYYxyyXYY xxxxxyyxYYxyyXYYxY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyXyXyyxYYXYXyXYY xyyxYxyyXYY xyyxYxyyXYYxYxY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyxYYXXyyXYXyXXY xyxYYxyyXYY xxxxxyxYYXyyXYXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyxYYXXyyXYXyXXY xyxYYxyyXYY xxxxxYxyxYYxyyXY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyxYYXXyyXYXyXXY xxxxxyxYYXyyXYXy xxxxxYxyxYYxyyXY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXXyyxYYXYXyXY xyyxYxyyXYY xxxxyxxxyyxYYXyXY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxxyXXyxYXYYxyXYXy xyxYXyxyXYXyXY xxYxxYxyxYXyxyXY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyxYxyXXYXyXYYXXy xyxYXyXYxyyxY xxxxyxxxyxYxyXYXyXY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyxYxyXXYXyXYYXXy xyxYXyXYxyyxY xxxxyxYxyXYXyXYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyxYxyXXYXyXYYXXy xxxxyxxxyxYxyXYXyXY xxxxyxYxyXYXyXYY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxyxyXYxYXXyXYYxyXy xxyXYxYXyxyXy xxyXYxYXYYYYxyXy round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyXXyxYxyXXYXyXYY xyxYXyXYxyyxY xxYxyxYxyxYXyXY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyXXyxYxyXXYXyXYY xyxYXyXYxyyxY xxxxxxyyxYxyxYXyXY round36_fthree_all_sl2sep.txt
+FTHREE F3 xxxyXXyxYxyXXYXyXYY xyxYXyXYxyyxY xxxxxxyxYxyxYXyXYxxY round36_fthree_all_sl2sep.txt
+PERM V20c xxxxxxyXXXXXyyXXYYY xxxxxYxxxxyyxYY xxxxxxxxxxxxyyyxYY 7 0,1,3,5,2,6,4 1,2,0,6,5,3,4   # GAP LowIndexSubgroupsFpGroup coset action
+PERM V20c xxxxxxyXXXXXYYYXXyy xxxxxxxxxxYYYXyy xxxxxxxYYXyyxxxxxxy 9 0,2,5,1,4,7,6,3,8 1,4,0,3,5,8,2,6,7   # GAP LowIndexSubgroupsFpGroup coset action
+PERM V20c xxxxxxyXXXXyyyXXYYYXY xxxxxyyyxYYYxxxxY xxxxxxxxxxxyxyyyxYYY 10 0,2,5,1,9,6,3,8,7,4 1,4,0,7,2,8,9,6,3,5   # round33_bridge4_lowindex 11 + round36_fthree_coversep (cycle types)
+MAT V20c xxxxyXXXXyyxYYYXyyxYY xyyxYYY xxxxxyyxYYxxxxy S 7 0,6,1,2 0,2,3,5
+PERM V20c xxxxxxyyXYYXXXXXyyXYY XXXXXyyXYYXXXXy xxxxxxxxxxxyyxYYxy 9 0,2,5,1,4,7,6,3,8 1,4,0,6,7,5,2,8,3   # GAP LowIndexSubgroupsFpGroup coset action
+PERM V20c xxxxxxyyXYYXXXXXyyXYY xxxxxxxxxxxyyxYYxy xxxxxxxxxxyyXYYY 9 0,2,5,1,4,7,6,3,8 1,4,0,6,7,5,2,8,3   # GAP LowIndexSubgroupsFpGroup coset action
+MAT V20c xxxxxxxyXXXXXYXyyXXYY xyyyxYY xxxxxxxxxxxYXyyXYY G 5 0,4,1,4 1,0,1,2
+MAT V20c xxxxxxxyXXXXXYXyyXXYY xyyyxYY xxxxxxxxxxxyyxYYxy G 5 0,4,1,4 1,0,1,2
+MAT V20c xxxxxxxyXXXXXYXyyXXYY xxxxxxxxxxxYXyyXYY xxxxxxxxxxxyyxYYxy G 5 0,4,1,4 1,0,1,2
