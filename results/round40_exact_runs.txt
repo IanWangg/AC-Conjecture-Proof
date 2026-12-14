@@ -1,0 +1,989 @@
+# Round 40, track exact: run summaries and checks (research/round-40-exact.md). Reproduction: experiments/round40_exact_runs.sh.
+# source md5: 713d2ff4db24595e0a638d4b80272a01 experiments/round40_exact_open.cpp; c1423b7b714792ef95500738d1d54942 experiments/round39_undirected_open.cpp
+
+######## Q2: undirected reruns (open39 = round39_undirected_open.cpp, --symbfs --symconnect --descend)
+=== run v20a_b22_L32_u
+# round36_torus_open exacttorus=1 wl<=21 bwl<=22 L=32 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/v20a_f0_c30.seeds seeds/v20a_f1_c32.seeds
+# seeds 1884: torus partners skipped 30, partner WL > 21 skipped 0; seed T(2,P) reflections checked 1884 (outside D: 0); seed frame coincidences outside D 0; start nodes 405 (classes 337)
+# exact torus family 1: key 7,2:x1y1x3y1x3y1x3y1x3y1x3y1x1y1x4y1x4y1|1, start (xxxxxxxyy, xxxxxxxyxxyxxxxyxyxxxyxxxyxxxyxxxyxxxyxYxxy), frame 1,-3,0,-1 (D-coset 1,-4,-3,11), depth 3, words 85
+# exact torus family 2: key 9,2:x1y1x3y1x3y1x3y1x1y1x6y1x6y1|1, start (xxxxxxxxxyy, xxxxxxxxxxyxxxxxxyxxxxxxyxyxxxyxxxyxxxy), frame 0,1,1,-6 (D-coset 0,1,-1,3), depth 3, words 1013652
+# nodes 1817 (by depth: 1:405 2:872 3:335 4:130 5:61 6:8 7:6; by kind: plain:1545 torus-reentry:272), classes 755, frozen-family searches 768 (hit budget: 0; skipped as explored components: 1049), states 1309958, recorded states 294196
+# torus states met: T(2,7):355 T(2,9):486
+# torus re-entry nodes created 272 (hub partners 0): T(2,7):160 T(2,9):112
+# hub classes met 1; hub nodes 1; Lemma-S T(2,.) partner tests 1: R in D 0, R outside D 1 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 1, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 146914, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 0, directed fallback 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 1, shortened 1, to length <= L 1, plateau steps 0, descended word in an explored component (not re-explored) 1
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 0), words 1013737, block sequences 1087375; re-entries into a known family skipped 270, spawns into a known family 163, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 1; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 841, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 22.0s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 768 (budget-full 0), classes with a component 755, (class, double coset D F Stab(W)) pairs 767, distinct T(2,.) end states 840, nodes not processed (depth/maxnodes) 0
+# family test (cap 36, budget 100000): classes 755 (Stab infinite/large: 0), (component pair, tau) triples 798, with g outside D 12: connected (FAMESC) 0, not connected (FAMOPEN) 12, skipped by --famtestmax 0; 0.4s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 12, connected 0, fallbacks to the directed search (words > 60) 0
+--- sig md5 a4a3d1cbd83f525026b26c15b40f0911
+=== run v20c_b22_L28_u
+# round36_torus_open exacttorus=1 wl<=21 bwl<=22 L=28 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/v20c_f0_c28.seeds seeds/v20c_f1_c28.seeds
+# seeds 1562: torus partners skipped 22, partner WL > 21 skipped 0; seed T(2,P) reflections checked 1562 (outside D: 0); seed frame coincidences outside D 0; start nodes 368 (classes 368)
+# exact torus family 1: key 11,2:x1y1x4y1x4y1x1y1x7y1|1, start (xxxxxxxxxxxyy, xxxxxxxyxyxxxxyxxxxyxY), frame 0,1,-1,4 (D-coset 0,1,-1,4), depth 2, words 226894
+# exact torus family 2: key 5,2:x1y1x2y1x2y1x2y1x2y1x2y1x2y1x1y1x3y1x3y1x3y1|1, start (xxxxxyy, xxyxxyxxyxxyxxyxxyxYXXYXXYXXYxy), frame 1,-2,0,-1 (D-coset 1,-3,-3,8), depth 3, words 1
+# nodes 3919 (by depth: 1:368 2:1911 3:1290 4:213 5:79 6:22 7:9 8:9 9:3 10:5 11:3 12:6 13:1; by kind: plain:3403 torus-reentry:516), classes 1670, frozen-family searches 1722 (hit budget: 0; skipped as explored components: 2197), states 341791, recorded states 109776
+# torus states met: T(2,11):840 T(2,5):901
+# torus re-entry nodes created 516 (hub partners 0): T(2,11):60 T(2,5):456
+# hub classes met 1; hub nodes 1; Lemma-S T(2,.) partner tests 1: R in D 0, R outside D 1 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 1, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 15629, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 0, directed fallback 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 25, shortened 25, to length <= L 25, plateau steps 2, descended word in an explored component (not re-explored) 23
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 1), words 226895, block sequences 240294; re-entries into a known family skipped 514, spawns into a known family 830, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 1; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 1741, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 9.0s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 1722 (budget-full 0), classes with a component 1670, (class, double coset D F Stab(W)) pairs 1697, distinct T(2,.) end states 1716, nodes not processed (depth/maxnodes) 0
+# family test (cap 32, budget 100000): classes 1670 (Stab infinite/large: 0), (component pair, tau) triples 1850, with g outside D 53: connected (FAMESC) 0, not connected (FAMOPEN) 53, skipped by --famtestmax 0; 0.3s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 53, connected 0, fallbacks to the directed search (words > 60) 0
+--- sig md5 081304bc12c8363f82c39e649e8973d4
+=== run v20c_b22_L30_u
+# round36_torus_open exacttorus=1 wl<=21 bwl<=22 L=30 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/v20c_f0_c28.seeds seeds/v20c_f1_c28.seeds
+# seeds 1562: torus partners skipped 22, partner WL > 21 skipped 0; seed T(2,P) reflections checked 1562 (outside D: 0); seed frame coincidences outside D 0; start nodes 368 (classes 368)
+# exact torus family 1: key 11,2:x1y1x4y1x4y1x1y1x7y1|1, start (xxxxxxxxxxxyy, xxxxxxxyxyxxxxyxxxxyxY), frame 0,1,-1,4 (D-coset 0,1,-1,4), depth 2, words 1931981
+# exact torus family 2: key 5,2:x1y1x2y1x2y1x2y1x2y1x2y1x2y1x1y1x3y1x3y1x3y1|1, start (xxxxxyy, xxyxxyxxyxxyxxyxxyxYXXYXXYXXYxy), frame 1,-2,0,-1 (D-coset 1,-3,-3,8), depth 3, words 1
+# nodes 3968 (by depth: 1:368 2:1918 3:1336 4:226 5:69 6:16 7:12 8:5 9:3 10:5 11:3 12:6 13:1; by kind: plain:3452 torus-reentry:516), classes 1685, frozen-family searches 1733 (hit budget: 0; skipped as explored components: 2235), states 2249491, recorded states 310395
+# torus states met: T(2,11):853 T(2,5):894
+# torus re-entry nodes created 516 (hub partners 0): T(2,11):60 T(2,5):456
+# hub classes met 1; hub nodes 1; Lemma-S T(2,.) partner tests 1: R in D 0, R outside D 1 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 1, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 139607, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 0, directed fallback 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 19, shortened 19, to length <= L 19, plateau steps 2, descended word in an explored component (not re-explored) 19
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 1), words 1931982, block sequences 2137581; re-entries into a known family skipped 514, spawns into a known family 844, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 1; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 1747, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 28.1s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 1733 (budget-full 0), classes with a component 1685, (class, double coset D F Stab(W)) pairs 1712, distinct T(2,.) end states 1730, nodes not processed (depth/maxnodes) 0
+# family test (cap 34, budget 100000): classes 1685 (Stab infinite/large: 0), (component pair, tau) triples 1879, with g outside D 53: connected (FAMESC) 0, not connected (FAMOPEN) 53, skipped by --famtestmax 0; 0.9s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 53, connected 0, fallbacks to the directed search (words > 60) 0
+--- sig md5 9fc1fb89d21e964096227029279a7836
+=== run u18a_b22_L28_u
+# round36_torus_open exacttorus=1 wl<=20 bwl<=22 L=28 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/u18a_f0_c30.seeds seeds/u18a_f1_c32.seeds
+# seeds 59010: torus partners skipped 54, partner WL > 20 skipped 43566; seed T(2,P) reflections checked 59010 (outside D: 0); seed frame coincidences outside D 0; start nodes 1835 (classes 1729)
+# exact torus family 1: key 5,2:x1y1x2y1x2y1x2y1x2y1x2y1x1y1x3y1x3y1|1, start (xxxxxyy, xxxxxyyxxxyxxxyxxxyxxxyxxxyxxxxyXXXYXXXYXy), frame 1,-3,0,-1 (D-coset 1,-3,0,-1), depth 3, words 23218
+# exact torus family 2: key 9,2:x1y1x3y1x3y1x1y1x6y1|1, start (xxxxxxxxxyy, xxxxxxxxyXXXYXXXYXYXXXXXXy), frame 0,1,1,-3 (D-coset 0,1,-1,6), depth 3, words 3996990
+# nodes 27579 (by depth: 1:1835 2:9971 3:9841 4:5432 5:379 6:57 7:25 8:13 9:10 10:7 11:3 12:3 13:1 14:2; by kind: plain:22851 torus-reentry:4728), classes 12740, frozen-family searches 12979 (hit budget: 0; skipped as explored components: 14600), states 4755250, recorded states 677866
+# torus states met: T(2,5):5099 T(2,9):7750
+# torus re-entry nodes created 4728 (hub partners 0): T(2,5):3249 T(2,9):1479
+# hub classes met 1; hub nodes 1; Lemma-S T(2,.) partner tests 1: R in D 0, R outside D 1 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 1, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 129769, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 0, directed fallback 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 233, shortened 162, to length <= L 160, plateau steps 1, descended word in an explored component (not re-explored) 139
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 0), words 4020208, block sequences 5113087; re-entries into a known family skipped 4726, spawns into a known family 6151, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 1; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 12849, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 96.6s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 12979 (budget-full 0), classes with a component 12740, (class, double coset D F Stab(W)) pairs 12821, distinct T(2,.) end states 12716, nodes not processed (depth/maxnodes) 0
+# family test (cap 32, budget 100000): classes 12740 (Stab infinite/large: 0), (component pair, tau) triples 13687, with g outside D 129: connected (FAMESC) 0, not connected (FAMOPEN) 129, skipped by --famtestmax 0; 1.6s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 129, connected 0, fallbacks to the directed search (words > 60) 0
+--- sig md5 bc62be0f6ef2d3df449b32e763edda54
+=== run u18a_b20_L30_u
+# round36_torus_open exacttorus=1 wl<=20 bwl<=20 L=30 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/u18a_f0_c30.seeds seeds/u18a_f1_c32.seeds
+# seeds 59010: torus partners skipped 54, partner WL > 20 skipped 43566; seed T(2,P) reflections checked 59010 (outside D: 0); seed frame coincidences outside D 0; start nodes 1835 (classes 1729)
+# exact torus family 1: key 5,2:x1y1x2y1x2y1x2y1x2y1x2y1x1y1x3y1x3y1|1, start (xxxxxyy, xxxxxxxyXXXyXXXXyXXyXXyxYxxYxxYxxY), frame 1,-2,0,1 (D-coset 1,-3,0,-1), depth 3, words 385375
+# exact torus family 2: key 9,2:x1y1x3y1x3y1x1y1x6y1|1, start (xxxxxxxxxyy, xxxxxxxxyxxxYXyXXXyXXXY), frame 0,1,1,-3 (D-coset 0,1,-1,6), depth 3, words 29087765
+# nodes 4576 (by depth: 1:1835 2:2320 3:191 4:194 5:28 6:5 7:3; by kind: plain:4504 torus-reentry:72), classes 2082, frozen-family searches 2132 (hit budget: 0; skipped as explored components: 2444), states 30343524, recorded states 852786
+# torus states met: T(2,5):892 T(2,9):1243
+# torus re-entry nodes created 72 (hub partners 0): T(2,5):40 T(2,9):32
+# hub classes met 1; hub nodes 1; Lemma-S T(2,.) partner tests 1: R in D 0, R outside D 1 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 1, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 547983, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 0, directed fallback 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 17, shortened 15, to length <= L 15, plateau steps 0, descended word in an explored component (not re-explored) 13
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 0), words 29473140, block sequences 39698339; re-entries into a known family skipped 70, spawns into a known family 215, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 1; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 2135, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 213.0s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 2132 (budget-full 0), classes with a component 2082, (class, double coset D F Stab(W)) pairs 2109, distinct T(2,.) end states 2123, nodes not processed (depth/maxnodes) 0
+# family test (cap 34, budget 100000): classes 2082 (Stab infinite/large: 0), (component pair, tau) triples 2269, with g outside D 53: connected (FAMESC) 0, not connected (FAMOPEN) 53, skipped by --famtestmax 0; 2.8s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 53, connected 0, fallbacks to the directed search (words > 60) 0
+--- sig md5 74c9cf5957b75f15c58157deda8eb008
+
+######## Q2: sigcompare (directed Round 36 vs undirected Round 40)
+=== v20a_b22_L32
+|D| = 12
+OLD ../torus36/runs/sig_v20a_b22_L32.txt: components 768, classes 755, states 767, T(2,.) end states 840
+NEW runs/sig_v20a_b22_L32_u.txt: components 768, classes 755, states 767, T(2,.) end states 840
+classes: new not old 0, old not new 0
+states: new not old 0, old not new 0
+end states: new not old 0, old not new 0
+NEW end states with reflection outside D: 0
+new end states by (type, R): 
+=== v20c_b22_L28
+|D| = 12
+OLD ../torus36/runs/sig_v20c_b22_L28.txt: components 1722, classes 1670, states 1697, T(2,.) end states 1716
+NEW runs/sig_v20c_b22_L28_u.txt: components 1722, classes 1670, states 1697, T(2,.) end states 1716
+classes: new not old 0, old not new 0
+states: new not old 0, old not new 0
+end states: new not old 0, old not new 0
+NEW end states with reflection outside D: 0
+new end states by (type, R): 
+=== v20c_b22_L30
+|D| = 12
+OLD ../torus36/runs/sig_v20c_b22_L30.txt: components 1733, classes 1685, states 1712, T(2,.) end states 1730
+NEW runs/sig_v20c_b22_L30_u.txt: components 1733, classes 1685, states 1712, T(2,.) end states 1730
+classes: new not old 0, old not new 0
+states: new not old 0, old not new 0
+end states: new not old 0, old not new 0
+NEW end states with reflection outside D: 0
+new end states by (type, R): 
+=== u18a_b22_L28
+|D| = 12
+OLD ../torus36/runs/sig_u18a_b22_L28.txt: components 12989, classes 12740, states 12821, T(2,.) end states 12716
+NEW runs/sig_u18a_b22_L28_u.txt: components 12979, classes 12740, states 12821, T(2,.) end states 12716
+classes: new not old 0, old not new 0
+states: new not old 0, old not new 0
+end states: new not old 0, old not new 0
+NEW end states with reflection outside D: 0
+new end states by (type, R): 
+=== u18a_b20_L30
+|D| = 12
+OLD ../torus36/runs/sig_u18a_b20_L30.txt: components 2135, classes 2082, states 2109, T(2,.) end states 2123
+NEW runs/sig_u18a_b20_L30_u.txt: components 2132, classes 2082, states 2109, T(2,.) end states 2123
+classes: new not old 0, old not new 0
+states: new not old 0, old not new 0
+end states: new not old 0, old not new 0
+NEW end states with reflection outside D: 0
+new end states by (type, R): 
+
+######## Q2: separation pipeline log (experiments/round40_exact_process.sh)
+##### v20a_b22_L32 12:33:22
+== v20a_b22_L32 (v20a_b22_L32_u)
+# nodes 1817 (by depth: 1:405 2:872 3:335 4:130 5:61 6:8 7:6; by kind: plain:1545 torus-reentry:272), classes 755, frozen-family searches 768 (hit budget: 0; skipped as explored components: 1049), states 1309958, recorded states 294196
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 146914, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 0, directed fallback 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 1, shortened 1, to length <= L 1, plateau steps 0, descended word in an explored component (not re-explored) 1
+# T(2,P) end states: reflection in D 841, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 22.0s
+# signature: components 768 (budget-full 0), classes with a component 755, (class, double coset D F Stab(W)) pairs 767, distinct T(2,.) end states 840, nodes not processed (depth/maxnodes) 0
+# family test (cap 36, budget 100000): classes 755 (Stab infinite/large: 0), (component pair, tau) triples 798, with g outside D 12: connected (FAMESC) 0, not connected (FAMOPEN) 12, skipped by --famtestmax 0; 0.4s
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 12, connected 0, fallbacks to the directed search (words > 60) 0
+FAMOPEN lines: 12
+FAMESC lines: 0
+ESCAPE, HUBESC or COINCIDENCE lines: 0
+# v20a_b22_L32: 12 FAMOPEN lines, 12 distinct cases (keys: W up to rotation/inversion, {u, v} up to rotation/inversion)
+# reuse: FTHREE 12, copied MAT/PERM 0, new 0
+sepsearch: 0 separated, 0 not found
+perm: 0 PERM, 0 NOSEP
+# lines by type: {'FTHREE': 12}; undecided 0
+12 FTHREE OK
+ALL OK
+no INFSTAB blocks in runs/inf_v20a_b22_L32_u.txt
+HUBOPEN lines 0
+##### v20c_b22_L28 12:33:22
+== v20c_b22_L28 (v20c_b22_L28_u)
+# nodes 3919 (by depth: 1:368 2:1911 3:1290 4:213 5:79 6:22 7:9 8:9 9:3 10:5 11:3 12:6 13:1; by kind: plain:3403 torus-reentry:516), classes 1670, frozen-family searches 1722 (hit budget: 0; skipped as explored components: 2197), states 341791, recorded states 109776
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 15629, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 0, directed fallback 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 25, shortened 25, to length <= L 25, plateau steps 2, descended word in an explored component (not re-explored) 23
+# T(2,P) end states: reflection in D 1741, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 9.0s
+# signature: components 1722 (budget-full 0), classes with a component 1670, (class, double coset D F Stab(W)) pairs 1697, distinct T(2,.) end states 1716, nodes not processed (depth/maxnodes) 0
+# family test (cap 32, budget 100000): classes 1670 (Stab infinite/large: 0), (component pair, tau) triples 1850, with g outside D 53: connected (FAMESC) 0, not connected (FAMOPEN) 53, skipped by --famtestmax 0; 0.3s
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 53, connected 0, fallbacks to the directed search (words > 60) 0
+FAMOPEN lines: 53
+FAMESC lines: 0
+ESCAPE, HUBESC or COINCIDENCE lines: 0
+# v20c_b22_L28: 53 FAMOPEN lines, 53 distinct cases (keys: W up to rotation/inversion, {u, v} up to rotation/inversion)
+# reuse: FTHREE 3, copied MAT/PERM 9, new 41
+sepsearch: 41 separated, 0 not found
+perm: 0 PERM, 0 NOSEP
+# lines by type: {'FTHREE': 3, 'MAT': 45, 'PERM': 5}; undecided 0
+3 FTHREE OK
+45 MAT OK
+5 PERM OK
+ALL OK
+no INFSTAB blocks in runs/inf_v20c_b22_L28_u.txt
+HUBOPEN lines 0
+##### v20c_b22_L30 12:33:47
+== v20c_b22_L30 (v20c_b22_L30_u)
+# nodes 3968 (by depth: 1:368 2:1918 3:1336 4:226 5:69 6:16 7:12 8:5 9:3 10:5 11:3 12:6 13:1; by kind: plain:3452 torus-reentry:516), classes 1685, frozen-family searches 1733 (hit budget: 0; skipped as explored components: 2235), states 2249491, recorded states 310395
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 139607, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 0, directed fallback 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 19, shortened 19, to length <= L 19, plateau steps 2, descended word in an explored component (not re-explored) 19
+# T(2,P) end states: reflection in D 1747, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 28.1s
+# signature: components 1733 (budget-full 0), classes with a component 1685, (class, double coset D F Stab(W)) pairs 1712, distinct T(2,.) end states 1730, nodes not processed (depth/maxnodes) 0
+# family test (cap 34, budget 100000): classes 1685 (Stab infinite/large: 0), (component pair, tau) triples 1879, with g outside D 53: connected (FAMESC) 0, not connected (FAMOPEN) 53, skipped by --famtestmax 0; 0.9s
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 53, connected 0, fallbacks to the directed search (words > 60) 0
+FAMOPEN lines: 53
+FAMESC lines: 0
+ESCAPE, HUBESC or COINCIDENCE lines: 0
+# v20c_b22_L30: 53 FAMOPEN lines, 53 distinct cases (keys: W up to rotation/inversion, {u, v} up to rotation/inversion)
+# reuse: FTHREE 3, copied MAT/PERM 9, new 41
+sepsearch: 41 separated, 0 not found
+perm: 0 PERM, 0 NOSEP
+# lines by type: {'FTHREE': 3, 'MAT': 45, 'PERM': 5}; undecided 0
+3 FTHREE OK
+45 MAT OK
+5 PERM OK
+ALL OK
+no INFSTAB blocks in runs/inf_v20c_b22_L30_u.txt
+HUBOPEN lines 0
+##### u18a_b22_L28 12:34:16
+== u18a_b22_L28 (u18a_b22_L28_u)
+# nodes 27579 (by depth: 1:1835 2:9971 3:9841 4:5432 5:379 6:57 7:25 8:13 9:10 10:7 11:3 12:3 13:1 14:2; by kind: plain:22851 torus-reentry:4728), classes 12740, frozen-family searches 12979 (hit budget: 0; skipped as explored components: 14600), states 4755250, recorded states 677866
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 129769, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 0, directed fallback 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 233, shortened 162, to length <= L 160, plateau steps 1, descended word in an explored component (not re-explored) 139
+# T(2,P) end states: reflection in D 12849, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 96.6s
+# signature: components 12979 (budget-full 0), classes with a component 12740, (class, double coset D F Stab(W)) pairs 12821, distinct T(2,.) end states 12716, nodes not processed (depth/maxnodes) 0
+# family test (cap 32, budget 100000): classes 12740 (Stab infinite/large: 0), (component pair, tau) triples 13687, with g outside D 129: connected (FAMESC) 0, not connected (FAMOPEN) 129, skipped by --famtestmax 0; 1.6s
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 129, connected 0, fallbacks to the directed search (words > 60) 0
+FAMOPEN lines: 129
+FAMESC lines: 0
+ESCAPE, HUBESC or COINCIDENCE lines: 0
+# u18a_b22_L28: 129 FAMOPEN lines, 128 distinct cases (keys: W up to rotation/inversion, {u, v} up to rotation/inversion)
+# reuse: FTHREE 51, copied MAT/PERM 9, new 68
+sepsearch: 65 separated, 3 not found
+# xxxxxyXXXXyyXXYYY counts 1 1 1 1 1 1 1 2 nodes 56951 complete
+# xxxyXXXYxyyxYYXXyyxYY counts 1 1 1 1 6 16 24 70 nodes 104895 complete
+# xxxyXXyxxYXXXyxYY counts 1 1 1 2 3 3 1 4 nodes 55363 complete
+# classes 3, representations of degree 3..8 printed 139, classes with incomplete search (budget) 0
+perm: 1 PERM, 2 NOSEP
+# lines by type: {'FTHREE': 51, 'MAT': 74, 'PERM': 1}; undecided 2
+51 FTHREE OK
+74 MAT OK
+1 PERM OK
+ALL OK
+no INFSTAB blocks in runs/inf_u18a_b22_L28_u.txt
+HUBOPEN lines 0
+##### u18a_b20_L30 12:37:56
+== u18a_b20_L30 (u18a_b20_L30_u)
+# nodes 4576 (by depth: 1:1835 2:2320 3:191 4:194 5:28 6:5 7:3; by kind: plain:4504 torus-reentry:72), classes 2082, frozen-family searches 2132 (hit budget: 0; skipped as explored components: 2444), states 30343524, recorded states 852786
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 547983, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 0, directed fallback 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 17, shortened 15, to length <= L 15, plateau steps 0, descended word in an explored component (not re-explored) 13
+# T(2,P) end states: reflection in D 2135, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 213.0s
+# signature: components 2132 (budget-full 0), classes with a component 2082, (class, double coset D F Stab(W)) pairs 2109, distinct T(2,.) end states 2123, nodes not processed (depth/maxnodes) 0
+# family test (cap 34, budget 100000): classes 2082 (Stab infinite/large: 0), (component pair, tau) triples 2269, with g outside D 53: connected (FAMESC) 0, not connected (FAMOPEN) 53, skipped by --famtestmax 0; 2.8s
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 53, connected 0, fallbacks to the directed search (words > 60) 0
+FAMOPEN lines: 53
+FAMESC lines: 0
+ESCAPE, HUBESC or COINCIDENCE lines: 0
+# u18a_b20_L30: 53 FAMOPEN lines, 53 distinct cases (keys: W up to rotation/inversion, {u, v} up to rotation/inversion)
+# reuse: FTHREE 51, copied MAT/PERM 0, new 2
+sepsearch: 0 separated, 2 not found
+# xxxxxyXXXXyyXXYYY counts 1 1 1 1 1 1 1 2 nodes 56951 complete
+# xxxyXXyxxYXXXyxYY counts 1 1 1 2 3 3 1 4 nodes 55363 complete
+# classes 2, representations of degree 3..8 printed 21, classes with incomplete search (budget) 0
+perm: 0 PERM, 2 NOSEP
+# lines by type: {'FTHREE': 51}; undecided 2
+51 FTHREE OK
+ALL OK
+no INFSTAB blocks in runs/inf_u18a_b20_L30_u.txt
+HUBOPEN lines 0
+ALLDONE 12:40:16
+
+######## Q2: sepcheck of the final certificates
+=== certificates/round40_exact_v20a_b22_L32_sep.txt
+12 FTHREE OK
+ALL OK
+=== certificates/round40_exact_v20c_b22_L28_sep.txt
+3 FTHREE OK
+45 MAT OK
+5 PERM OK
+ALL OK
+=== certificates/round40_exact_v20c_b22_L30_sep.txt
+3 FTHREE OK
+45 MAT OK
+5 PERM OK
+ALL OK
+=== certificates/round40_exact_u18a_b22_L28_sep.txt
+51 FTHREE OK
+74 MAT OK
+3 PERM OK
+ALL OK
+=== certificates/round40_exact_u18a_b20_L30_sep.txt
+51 FTHREE OK
+2 PERM OK
+ALL OK
+
+######## Q2: the two cases open since Round 35: degree <= 8 representations (all conjugate), coverperm output, GAP check
+--- sepcheck on the 21 low-index representations (brute force finds u ~ v^{+-1} in every image):
+21 PERM conjugate
+--- experiments/round40_exact_coverperm.py cover2.in:
+# u18a_hard_1: n 8 ell 5 rank(M) 2  I(u) [(1, (3, 0)), (3, (1, 4)), (4, (3, 2))]  I(v) [(1, (4, 4)), (3, (2, 2)), (4, (2, 3))]
+PERM u18a_hard_1 xxxxxyXXXXyyXXYYY xxxxYxxxyyxYY xxxxxxxxxxyyyxYY 40 1,16,19,5,14,7,2,4,9,24,27,13,22,15,10,12,17,32,35,21,30,23,18,20,25,0,3,29,38,31,26,28,33,8,11,37,6,39,34,36 2,4,27,0,6,1,5,15,10,12,35,8,14,9,13,23,18,20,3,16,22,17,21,31,26,28,11,24,30,25,29,39,34,36,19,32,38,33,37,7  # phi 0,1
+# u18a_hard_2: n 5 ell 2 rank(M) 2  I(u) [(1, (1, 1)), (4, (0, 1))]  I(v) [(1, (1, 0)), (4, (0, 0))]
+PERM u18a_hard_2 xxxyXXyxxYXXXyxYY xxxyXXyxYxxYXXXY xxxxxxyxyXYxxxyXY 10 1,3,0,4,2,6,8,5,9,7 5,4,3,1,7,0,9,8,6,2  # phi 0,1
+--- GAP (grp2check.g, grp2.g):
+u18a_hard_1 W trivial true, transitive true, cycles(u) 
+[ ,,,,,,,,,,,,, 1,,,,, 1 ], cycles(v) [ ,,, 1,,,,,,,,,, 1,,,,, 1 ], |G| 
+15750000000
+u18a_hard_2 W trivial true, transitive true, cycles(u) 
+[ 1,,,,,, 1 ], cycles(v) [ ,, 2 ], |G| 320
+u18a_hard_1 
+15750000000 C5 x ((C5 x C5 x C5 x C5 x C5 x C5 x C5) : S8) transitive true
+u18a_hard_2 320 (C2 x C2 x C2 x C2) : (C5 : C4) transitive true
+--- all 133 Round 36 cover separations as PERM lines (certificates/round40_exact_coverperm_r36.txt):
+133 PERM OK
+ALL OK
+GAP check of the coverperm lines: OK 133 BAD 0
+
+######## Q3: E562 (open40)
+=== run e562_b30_L32_r
+# round36_torus_open exacttorus=1 wl<=22 bwl<=30 L=32 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/e562_A_c30.seeds seeds/e562_B_c29.seeds
+# seeds 68: torus partners skipped 20, partner WL > 22 skipped 0; seed T(2,P) reflections checked 68 (outside D: 0); seed frame coincidences outside D 0; start nodes 12 (classes 12)
+# exact torus family 1: key 5,2:x1y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x1y1x2y1x3y1x3y1x2y1x3y1x3y1x2y1|1, start (xxxxxyy, xxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYxxyxyxxyxxy), frame 1,-2,-3,7 (D-coset 1,-3,-3,8), depth 2, words 1
+# exact torus family 2: key 7,2:x1y1x3y1x3y1x4y1x3y1x3y1x1y1x3y1x4y1x4y1x3y1|1, start (xxxxxxxyy, xxxxxxxyyxxxyxxxyxxxxyxxxyxxxyxYXXXXYXXXYXXXYxxxyxy), frame 1,-3,0,-1 (D-coset 1,-4,-3,11), depth 3, words 1
+# nodes 42663 (by depth: 1:12 2:2561 3:12401 4:13976 5:6796 6:3430 7:1725 8:892 9:407 10:261 11:65 12:18 13:24 14:24 15:38 16:10 17:12 18:8 19:3; by kind: plain:40244 torus-reentry:2419), classes 19124, frozen-family searches 19557 (hit budget: 0; skipped as explored components: 23106), states 279457, recorded states 216542
+# torus states met: T(2,5):2752 T(2,7):17343
+# torus re-entry nodes created 2419 (hub partners 0): T(2,5):4 T(2,7):2415
+# hub classes met 2; hub nodes 2; Lemma-S T(2,.) partner tests 2: R in D 0, R outside D 2 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 2, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxyy(1) xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 43212, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 0, directed fallback 0
+# Round 40: greedy descent steps on start words longer than 60 letters: 0; nodes with a start word longer than 120 letters (--mcap 120) 0 (longest 0): descended to length <= L 0, to length L+1..60 0, longest descended word 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 445, shortened 445, to length <= L 445, plateau steps 0, descended word in an explored component (not re-explored) 431
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 2), words 2, block sequences 0; re-entries into a known family skipped 2417, spawns into a known family 17153, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 2; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 20095, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 17; time 74.5s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 19557 (budget-full 0), classes with a component 19124, (class, double coset D F Stab(W)) pairs 19124, distinct T(2,.) end states 19605, nodes not processed (depth/maxnodes) 0
+# family test (cap 36, budget 100000): classes 19124 (Stab infinite/large: 0), (component pair, tau) triples 34092, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 0, connected 0, fallbacks to the directed search (words > 60) 0
+--- sig md5 713b1cb57630f75032641551d4bb12c3
+=== run e562_b30_L32_m
+# round36_torus_open exacttorus=1 wl<=22 bwl<=30 L=32 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/e562_A_c30.seeds seeds/e562_B_c29.seeds
+# seeds 68: torus partners skipped 20, partner WL > 22 skipped 0; seed T(2,P) reflections checked 68 (outside D: 0); seed frame coincidences outside D 0; start nodes 12 (classes 12)
+# exact torus family 1: key 5,2:x1y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x1y1x2y1x3y1x3y1x2y1x3y1x3y1x2y1|1, start (xxxxxyy, xxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYxxyxyxxyxxy), frame 1,-2,-3,7 (D-coset 1,-3,-3,8), depth 2, words 1
+# exact torus family 2: key 7,2:x1y1x3y1x3y1x4y1x3y1x3y1x1y1x3y1x4y1x4y1x3y1|1, start (xxxxxxxyy, xxxxxxxyyxxxyxxxyxxxxyxxxyxxxyxYXXXXYXXXYXXXYxxxyxy), frame 1,-3,0,-1 (D-coset 1,-4,-3,11), depth 3, words 1
+# nodes 42663 (by depth: 1:12 2:2561 3:12401 4:13976 5:6796 6:3430 7:1725 8:892 9:407 10:261 11:65 12:18 13:24 14:24 15:38 16:10 17:12 18:8 19:3; by kind: plain:40244 torus-reentry:2419), classes 19124, frozen-family searches 19557 (hit budget: 0; skipped as explored components: 23106), states 279457, recorded states 216542
+# torus states met: T(2,5):2752 T(2,7):17343
+# torus re-entry nodes created 2419 (hub partners 0): T(2,5):4 T(2,7):2415
+# hub classes met 2; hub nodes 2; Lemma-S T(2,.) partner tests 2: R in D 0, R outside D 2 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 2, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxyy(1) xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 43212, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 0, directed fallback 0
+# Round 40: greedy descent steps on start words longer than 60 letters: 0; nodes with a start word longer than 120 letters (--mcap 100000) 0 (longest 0): descended to length <= L 0, to length L+1..60 0, longest descended word 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 445, shortened 445, to length <= L 445, plateau steps 0, descended word in an explored component (not re-explored) 431
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 2), words 2, block sequences 0; re-entries into a known family skipped 2417, spawns into a known family 17170, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 2; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 20095, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 100000 in the new frame) 0; time 73.3s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 19557 (budget-full 0), classes with a component 19124, (class, double coset D F Stab(W)) pairs 19124, distinct T(2,.) end states 19605, nodes not processed (depth/maxnodes) 0
+# family test (cap 36, budget 100000): classes 19124 (Stab infinite/large: 0), (component pair, tau) triples 34092, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 0, connected 0, fallbacks to the directed search (words > 60) 0
+--- sig md5 713b1cb57630f75032641551d4bb12c3
+=== run e562_b32_L32_m
+# round36_torus_open exacttorus=1 wl<=22 bwl<=32 L=32 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/e562_A_c30.seeds seeds/e562_B_c29.seeds
+# seeds 68: torus partners skipped 20, partner WL > 22 skipped 0; seed T(2,P) reflections checked 68 (outside D: 0); seed frame coincidences outside D 0; start nodes 12 (classes 12)
+# exact torus family 1: key 5,2:x1y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x1y1x2y1x3y1x3y1x2y1x3y1x3y1x2y1|1, start (xxxxxyy, xxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYxxyxyxxyxxy), frame 1,-2,-3,7 (D-coset 1,-3,-3,8), depth 2, words 1
+# exact torus family 2: key 7,2:x1y1x3y1x3y1x4y1x3y1x3y1x1y1x3y1x4y1x4y1x3y1|1, start (xxxxxxxyy, xxxxxxxyyxxxyxxxyxxxxyxxxyxxxyxYXXXXYXXXYXXXYxxxyxy), frame 1,-3,0,-1 (D-coset 1,-4,-3,11), depth 3, words 1
+# nodes 226714 (by depth: 1:12 2:7347 3:44336 4:70426 5:43997 6:27424 7:14293 8:8300 9:4517 10:2606 11:1325 12:734 13:514 14:387 15:274 16:182 17:26 18:14; by kind: plain:219647 torus-reentry:7067), classes 95167, frozen-family searches 103131 (hit budget: 0; skipped as explored components: 123583), states 927570, recorded states 535685
+# torus states met: T(2,5):14563 T(2,7):90342
+# torus re-entry nodes created 7067 (hub partners 0): T(2,5):4 T(2,7):7063
+# hub classes met 2; hub nodes 2; Lemma-S T(2,.) partner tests 2: R in D 0, R outside D 2 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 2, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxyy(1) xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 155451, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 0, directed fallback 0
+# Round 40: greedy descent steps on start words longer than 60 letters: 0; nodes with a start word longer than 120 letters (--mcap 100000) 0 (longest 0): descended to length <= L 0, to length L+1..60 0, longest descended word 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 8066, shortened 8066, to length <= L 8066, plateau steps 0, descended word in an explored component (not re-explored) 7960
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 2), words 2, block sequences 0; re-entries into a known family skipped 7065, spawns into a known family 89313, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 2; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 104905, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 100000 in the new frame) 0; time 434.1s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 103131 (budget-full 0), classes with a component 95167, (class, double coset D F Stab(W)) pairs 95167, distinct T(2,.) end states 96400, nodes not processed (depth/maxnodes) 0
+# family test (cap 36, budget 100000): classes 95167 (Stab infinite/large: 0), (component pair, tau) triples 256056, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.1s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 0, connected 0, fallbacks to the directed search (words > 60) 0
+--- sig md5 080a304e98446ca93b15ff39c868fd4d
+=== run e562_b34_L32_m
+# round36_torus_open exacttorus=1 wl<=22 bwl<=34 L=32 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/e562_A_c30.seeds seeds/e562_B_c29.seeds
+# seeds 68: torus partners skipped 20, partner WL > 22 skipped 0; seed T(2,P) reflections checked 68 (outside D: 0); seed frame coincidences outside D 0; start nodes 12 (classes 12)
+# exact torus family 1: key 5,2:x1y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x1y1x2y1x3y1x3y1x2y1x3y1x3y1x2y1|1, start (xxxxxyy, xxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYxxyxyxxyxxy), frame 1,-2,-3,7 (D-coset 1,-3,-3,8), depth 2, words 1
+# exact torus family 2: key 7,2:x1y1x3y1x3y1x4y1x3y1x3y1x1y1x3y1x4y1x4y1x3y1|1, start (xxxxxxxyy, xxxxxxxyyxxxyxxxyxxxxyxxxyxxxyxYXXXXYXXXYXXXYxxxyxy), frame 1,-3,0,-1 (D-coset 1,-4,-3,11), depth 3, words 1
+# nodes 226714 (by depth: 1:12 2:7347 3:44336 4:70426 5:43997 6:27424 7:14293 8:8300 9:4517 10:2606 11:1325 12:734 13:514 14:387 15:274 16:182 17:26 18:14; by kind: plain:219647 torus-reentry:7067), classes 95167, frozen-family searches 103131 (hit budget: 0; skipped as explored components: 123583), states 927570, recorded states 535685
+# torus states met: T(2,5):14563 T(2,7):90342
+# torus re-entry nodes created 7067 (hub partners 0): T(2,5):4 T(2,7):7063
+# hub classes met 2; hub nodes 2; Lemma-S T(2,.) partner tests 2: R in D 0, R outside D 2 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 2, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxyy(1) xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 155451, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 0, directed fallback 0
+# Round 40: greedy descent steps on start words longer than 60 letters: 0; nodes with a start word longer than 120 letters (--mcap 100000) 0 (longest 0): descended to length <= L 0, to length L+1..60 0, longest descended word 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 8066, shortened 8066, to length <= L 8066, plateau steps 0, descended word in an explored component (not re-explored) 7960
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 2), words 2, block sequences 0; re-entries into a known family skipped 7065, spawns into a known family 89313, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 2; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 104905, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 100000 in the new frame) 0; time 575.5s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 103131 (budget-full 0), classes with a component 95167, (class, double coset D F Stab(W)) pairs 95167, distinct T(2,.) end states 96400, nodes not processed (depth/maxnodes) 0
+# family test (cap 36, budget 100000): classes 95167 (Stab infinite/large: 0), (component pair, tau) triples 256056, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.1s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 0, connected 0, fallbacks to the directed search (words > 60) 0
+--- sig md5 14ed08075ce9105bbdb66dcbd334b975
+=== run e562_b30_L32_f
+# round36_torus_open exacttorus=1 wl<=22 bwl<=30 L=32 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/e562_A_c30.seeds seeds/e562_B_c29.seeds
+# seeds 68: torus partners skipped 20, partner WL > 22 skipped 0; seed T(2,P) reflections checked 68 (outside D: 0); seed frame coincidences outside D 0; start nodes 12 (classes 12)
+# exact torus family 1: key 5,2:x1y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x1y1x2y1x3y1x3y1x2y1x3y1x3y1x2y1|1, start (xxxxxyy, xxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYxxyxyxxyxxy), frame 1,-2,-3,7 (D-coset 1,-3,-3,8), depth 2, words 1
+# exact torus family 2: key 7,2:x1y1x3y1x3y1x4y1x3y1x3y1x1y1x3y1x4y1x4y1x3y1|1, start (xxxxxxxyy, xxxxxxxyyxxxyxxxyxxxxyxxxyxxxyxYXXXXYXXXYXXXYxxxyxy), frame 1,-3,0,-1 (D-coset 1,-4,-3,11), depth 3, words 1
+# nodes 42663 (by depth: 1:12 2:2561 3:12401 4:13976 5:6796 6:3430 7:1725 8:892 9:407 10:261 11:65 12:18 13:24 14:24 15:38 16:10 17:12 18:8 19:3; by kind: plain:40244 torus-reentry:2419), classes 19124, frozen-family searches 19557 (hit budget: 0; skipped as explored components: 23106), states 279457, recorded states 216542
+# torus states met: T(2,5):2752 T(2,7):17343
+# torus re-entry nodes created 2419 (hub partners 0): T(2,5):4 T(2,7):2415
+# hub classes met 2; hub nodes 2; Lemma-S T(2,.) partner tests 2: R in D 0, R outside D 2 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 2, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxyy(1) xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 43212, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 0, directed fallback 0
+# Round 40: greedy descent steps on start words longer than 60 letters: 0; nodes with a start word longer than 120 letters (--mcap 120) 0 (longest 0): descended to length <= L 0, to length L+1..60 0, longest descended word 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 445, shortened 445, to length <= L 445, plateau steps 0, descended word in an explored component (not re-explored) 431
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 2), words 2, block sequences 0; re-entries into a known family skipped 2417, spawns into a known family 17153, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 2; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 20095, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 17; time 96.6s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 19557 (budget-full 0), classes with a component 19124, (class, double coset D F Stab(W)) pairs 19124, distinct T(2,.) end states 19605, nodes not processed (depth/maxnodes) 0
+# family test (cap 36, budget 100000): classes 19124 (Stab infinite/large: 0), (component pair, tau) triples 34092, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 0, connected 0, fallbacks to the directed search (words > 60) 0
+--- sig md5 713b1cb57630f75032641551d4bb12c3
+=== run e562_b34_L34_n350k
+# round36_torus_open exacttorus=1 wl<=22 bwl<=34 L=34 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/e562_A_c30.seeds seeds/e562_B_c29.seeds
+# seeds 68: torus partners skipped 20, partner WL > 22 skipped 0; seed T(2,P) reflections checked 68 (outside D: 0); seed frame coincidences outside D 0; start nodes 12 (classes 12)
+# exact torus family 1: key 5,2:x1y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x1y1x2y1x3y1x3y1x2y1x3y1x3y1x2y1|1, start (xxxxxyy, xxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYxxyxyxxyxxy), frame 1,-2,-3,7 (D-coset 1,-3,-3,8), depth 2, words 1
+# exact torus family 2: key 7,2:x1y1x3y1x3y1x4y1x3y1x3y1x1y1x3y1x4y1x4y1x3y1|1, start (xxxxxxxyy, xxxxxxxyyxxxyxxxyxxxxyxxxyxxxyxYXXXXYXXXYXXXYxxxyxy), frame 1,-3,0,-1 (D-coset 1,-4,-3,11), depth 3, words 1
+# nodes 350000 (by depth: 1:12 2:22320 3:162640 4:165028; by kind: plain:328528 torus-reentry:21472), classes 162683, frozen-family searches 163851 (hit budget: 0; skipped as explored components: 186149), states 1474106, recorded states 1179301
+# torus states met: T(2,5):10619 T(2,7):154926
+# torus re-entry nodes created 21472 (hub partners 0): T(2,5):4 T(2,7):21468
+# hub classes met 2; hub nodes 2; Lemma-S T(2,.) partner tests 2: R in D 0, R outside D 2 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 2, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxyy(1) xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 350000 was reached: 682056 (NOT A CLOSURE)
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 274186, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 1, directed fallback 1
+# Round 40: greedy descent steps on start words longer than 60 letters: 2; nodes with a start word longer than 120 letters (--mcap 100000) 0 (longest 0): descended to length <= L 0, to length L+1..60 0, longest descended word 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 1324, shortened 1324, to length <= L 1324, plateau steps 0, descended word in an explored component (not re-explored) 1166
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 2), words 2, block sequences 0; re-entries into a known family skipped 21470, spawns into a known family 37321, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 2; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 165545, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 100000 in the new frame) 0; time 752.0s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 163851 (budget-full 0), classes with a component 162683, (class, double coset D F Stab(W)) pairs 162683, distinct T(2,.) end states 164353, nodes not processed (depth/maxnodes) 0
+# family test (cap 38, budget 100000): classes 162683 (Stab infinite/large: 0), (component pair, tau) triples 172628, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.1s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 0, connected 0, fallbacks to the directed search (words > 60) 0
+--- sig md5 84d490dcad14f7f8ab0d33efdf209b83
+=== run e562_b30_L32_h
+# round36_torus_open exacttorus=1 wl<=22 bwl<=30 L=32 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/e562_A_c30.seeds seeds/e562_B_c29.seeds
+# seeds 68: torus partners skipped 20, partner WL > 22 skipped 0; seed T(2,P) reflections checked 68 (outside D: 0); seed frame coincidences outside D 0; start nodes 12 (classes 12)
+# exact torus family 1: key 5,2:x1y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x1y1x2y1x3y1x3y1x2y1x3y1x3y1x2y1|1, start (xxxxxyy, xxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYxxyxyxxyxxy), frame 1,-2,-3,7 (D-coset 1,-3,-3,8), depth 2, words 1
+# exact torus family 2: key 7,2:x1y1x3y1x3y1x4y1x3y1x3y1x1y1x3y1x4y1x4y1x3y1|1, start (xxxxxxxyy, xxxxxxxyyxxxyxxxyxxxxyxxxyxxxyxYXXXXYXXXYXXXYxxxyxy), frame 1,-3,0,-1 (D-coset 1,-4,-3,11), depth 3, words 1
+# nodes 42663 (by depth: 1:12 2:2561 3:12401 4:13976 5:6796 6:3430 7:1725 8:892 9:407 10:261 11:65 12:18 13:24 14:24 15:38 16:10 17:12 18:8 19:3; by kind: plain:40244 torus-reentry:2419), classes 19124, frozen-family searches 19557 (hit budget: 0; skipped as explored components: 23106), states 279457, recorded states 216542
+# torus states met: T(2,5):2752 T(2,7):17343
+# torus re-entry nodes created 2419 (hub partners 0): T(2,5):4 T(2,7):2415
+# hub classes met 2; hub nodes 2; Lemma-S T(2,.) partner tests 2: R in D 0, R outside D 2 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 2, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxyy(1) xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 43212, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 0, directed fallback 0
+# Round 40: greedy descent steps on start words longer than 60 letters: 0; nodes with a start word longer than 120 letters (--mcap 120) 0 (longest 0): descended to length <= L 0, to length L+1..60 0, longest descended word 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 445, shortened 445, to length <= L 445, plateau steps 0, descended word in an explored component (not re-explored) 431
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 2), words 2, block sequences 0; re-entries into a known family skipped 2417, spawns into a known family 17153, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 2; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 20095, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 17; time 64.2s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 19557 (budget-full 0), classes with a component 19124, (class, double coset D F Stab(W)) pairs 19124, distinct T(2,.) end states 19605, nodes not processed (depth/maxnodes) 0
+# family test (cap 36, budget 100000): classes 19124 (Stab infinite/large: 0), (component pair, tau) triples 34092, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 0, connected 0, fallbacks to the directed search (words > 60) 0
+--- sig md5 713b1cb57630f75032641551d4bb12c3
+--- Round 39 sig md5: 713b1cb57630f75032641551d4bb12c3 sig_e562_b30_L32_u.txt, 080a304e98446ca93b15ff39c868fd4d sig_e562_b32_L32_u.txt
+
+######## Q1: census (experiments/round40_exact_p3caps.py census)
+../undirected39/runs/f3x.sig: component lines {'lines': 81020, 'budget-full lines': 293, 'no proved cap': 54604, "C'(1/6)": 8109, "P3, not C'(1/6)": 18307}
+../undirected39/runs/f3x.sig: classes {'classes': 77727, "C'(1/6)": 8033, "P3, not C'(1/6)": 18199}
+  C'(1/6): lines by cap max(L0,|s|)+E (Theorem 1'/2): 30:6, 32:4, 33:2, 35:4585, 36:1214, 37:2298
+  C'(1/6): lines by cap max(L0,|s|)+Estar (Theorem 3):  30:6, 32:245, 33:2059, 34:544, 35:3810, 36:591, 37:854
+  P3, not C'(1/6): lines by cap max(L0,|s|)+E (Theorem 1'/2): 38:229, 40:319, 42:22, 44:8, 48:14029, 50:1078, 52:1273, 54:19, 56:21, >60:1309
+  P3, not C'(1/6): lines by cap max(L0,|s|)+Estar (Theorem 3):  32:13, 33:38, 34:208, 35:1062, 36:395, 37:5833, 38:715, 39:7738, 40:78, 41:1835, 42:5, 43:268, 44:1, 45:94, 47:8, 49:16
+  lines by (kind, m, |W|, E, Estar): C'( m2 n13 E7 E*7:2; C'( m2 n14 E6 E*6:4; C'( m2 n18 E4 E*4:6; C'( m3 n19 E11 E*6:20; C'( m3 n19 E11 E*7:274; C'( m3 n19 E11 E*9:1150; C'( m3 n19 E11 E*11:854; C'( m3 n20 E10 E*6:79; C'( m3 n20 E10 E*8:544; C'( m3 n20 E10 E*10:591; C'( m3 n21 E9 E*6:142; C'( m3 n21 E9 E*7:1783; C'( m3 n21 E9 E*9:2660; P3, m3 n15 E18 E*9:8; P3, m3 n16 E16 E*8:20; P3, m3 n16 E16 E*10:2; P3, m3 n17 E14 E*7:38; P3, m3 n17 E14 E*9:163; P3, m3 n17 E14 E*11:118; P3, m3 n18 E12 E*6:13; P3, m3 n18 E12 E*8:123; P3, m3 n18 E12 E*10:93; P3, m4 n17 E30 E*11:3; P3, m4 n17 E30 E*13:9; P3, m4 n17 E30 E*15:9; P3, m4 n18 E28 E*10:5; P3, m4 n18 E28 E*12:12; P3, m4 n18 E28 E*14:2; P3, m4 n19 E26 E*9:32; P3, m4 n19 E26 E*11:438; P3, m4 n19 E26 E*13:697; P3, m4 n19 E26 E*15:106; P3, m4 n20 E24 E*8:16; P3, m4 n20 E24 E*10:295; P3, m4 n20 E24 E*12:702; P3, m4 n20 E24 E*14:65; P3, m4 n21 E22 E*8:49; P3, m4 n21 E22 E*9:859; P3, m4 n21 E22 E*11:5270; P3, m4 n21 E22 E*13:6855; P3, m4 n21 E22 E*15:996; P3, m5 n19 E42 E*13:5; P3, m5 n19 E42 E*15:11; P3, m5 n19 E42 E*17:5; P3, m5 n19 E42 E*19:10; P3, m5 n20 E40 E*12:1; P3, m5 n20 E40 E*14:11; P3, m5 n20 E40 E*16:5; P3, m5 n20 E40 E*18:1; P3, m5 n21 E38 E*11:4; P3, m5 n21 E38 E*13:172; P3, m5 n21 E38 E*15:711; P3, m5 n21 E38 E*17:263; P3, m5 n21 E38 E*19:79; P3, m6 n21 E54 E*15:2; P3, m6 n21 E54 E*19:5; P3, m6 n21 E54 E*21:8; P3, m6 n21 E54 E*23:16
+../undirected39/runs/sig_v20b_b25_L26_u.txt: component lines {'lines': 212740, 'budget-full lines': 0, 'no proved cap': 130071, "P3, not C'(1/6)": 58057, "C'(1/6)": 24612}
+../undirected39/runs/sig_v20b_b25_L26_u.txt: classes {'classes': 174745, "P3, not C'(1/6)": 51301, "C'(1/6)": 22999}
+  C'(1/6): lines by cap max(L0,|s|)+E (Theorem 1'/2): 32:866, 33:427, 34:44, 35:40, 36:8, 37:19, 41:23208
+  C'(1/6): lines by cap max(L0,|s|)+Estar (Theorem 3):  32:895, 33:417, 34:1836, 35:7930, 37:8438, 39:4131, 41:965
+  P3, not C'(1/6): lines by cap max(L0,|s|)+E (Theorem 1'/2): 40:41, 42:5157, 44:8252, 46:744, 48:1384, 50:43, 52:47, 56:28039, 58:2660, 60:4563, >60:7127
+  P3, not C'(1/6): lines by cap max(L0,|s|)+Estar (Theorem 3):  34:642, 35:1170, 36:2478, 37:5782, 38:2868, 39:12448, 40:2128, 41:17188, 42:783, 43:8928, 44:176, 45:2413, 46:57, 47:622, 48:17, 49:260, 50:1, 51:46, 52:1, 53:32, 55:2, 57:15
+  lines by (kind, m, |W|, E, Estar): C'( m3 n19 E11 E*7:1; C'( m3 n19 E11 E*11:18; C'( m3 n20 E10 E*6:1; C'( m3 n20 E10 E*8:7; C'( m3 n21 E9 E*7:5; C'( m3 n21 E9 E*9:35; C'( m3 n22 E8 E*6:12; C'( m3 n22 E8 E*8:32; C'( m3 n23 E7 E*6:16; C'( m3 n23 E7 E*7:411; C'( m3 n24 E6 E*6:198; C'( m3 n25 E6 E*6:668; C'( m4 n25 E15 E*8:1797; C'( m4 n25 E15 E*9:7895; C'( m4 n25 E15 E*11:8420; C'( m4 n25 E15 E*13:4131; C'( m4 n25 E15 E*15:965; P3, m3 n17 E14 E*11:41; P3, m4 n19 E26 E*13:38; P3, m4 n19 E26 E*15:9; P3, m4 n20 E24 E*10:12; P3, m4 n20 E24 E*12:31; P3, m4 n21 E22 E*9:13; P3, m4 n21 E22 E*11:344; P3, m4 n21 E22 E*13:774; P3, m4 n21 E22 E*15:253; P3, m4 n22 E20 E*8:36; P3, m4 n22 E20 E*10:302; P3, m4 n22 E20 E*12:353; P3, m4 n22 E20 E*14:53; P3, m4 n23 E18 E*8:37; P3, m4 n23 E18 E*9:1157; P3, m4 n23 E18 E*11:3497; P3, m4 n23 E18 E*13:2868; P3, m4 n23 E18 E*15:693; P3, m4 n24 E16 E*8:569; P3, m4 n24 E16 E*10:2075; P3, m4 n24 E16 E*12:1991; P3, m4 n24 E16 E*14:522; P3, m5 n19 E42 E*15:3; P3, m5 n20 E40 E*12:1; P3, m5 n20 E40 E*16:5; P3, m5 n20 E40 E*18:4; P3, m5 n21 E38 E*11:1; P3, m5 n21 E38 E*13:33; P3, m5 n21 E38 E*15:199; P3, m5 n21 E38 E*17:103; P3, m5 n21 E38 E*19:31; P3, m5 n22 E36 E*10:3; P3, m5 n22 E36 E*12:18; P3, m5 n22 E36 E*14:73; P3, m5 n22 E36 E*16:30; P3, m5 n22 E36 E*18:3; P3, m5 n23 E34 E*10:1; P3, m5 n23 E34 E*11:54; P3, m5 n23 E34 E*13:1056; P3, m5 n23 E34 E*15:2469; P3, m5 n23 E34 E*17:834; P3, m5 n23 E34 E*19:149; P3, m5 n24 E32 E*10:15; P3, m5 n24 E32 E*12:471; P3, m5 n24 E32 E*14:1461; P3, m5 n24 E32 E*16:643; P3, m5 n24 E32 E*18:70; P3, m5 n25 E30 E*10:70; P3, m5 n25 E30 E*11:1845; P3, m5 n25 E30 E*13:7586; P3, m5 n25 E30 E*15:12614; P3, m5 n25 E30 E*17:5298; P3, m5 n25 E30 E*19:626; P3, m6 n21 E54 E*17:7; P3, m6 n21 E54 E*19:4; P3, m6 n21 E54 E*23:6; P3, m6 n22 E52 E*14:2; P3, m6 n22 E52 E*16:1; P3, m6 n22 E52 E*18:6; P3, m6 n22 E52 E*20:4; P3, m6 n22 E52 E*22:1; P3, m6 n23 E50 E*13:1; P3, m6 n23 E50 E*15:64; P3, m6 n23 E50 E*17:277; P3, m6 n23 E50 E*19:205; P3, m6 n23 E50 E*21:45; P3, m6 n23 E50 E*23:31; P3, m6 n24 E48 E*12:1; P3, m6 n24 E48 E*14:17; P3, m6 n24 E48 E*16:104; P3, m6 n24 E48 E*18:92; P3, m6 n24 E48 E*20:53; P3, m6 n24 E48 E*22:14; P3, m6 n25 E46 E*12:2; P3, m6 n25 E46 E*13:92; P3, m6 n25 E46 E*15:884; P3, m6 n25 E46 E*17:2355; P3, m6 n25 E46 E*19:1243; P3, m6 n25 E46 E*21:511; P3, m6 n25 E46 E*23:135; P3, m7 n23 E66 E*17:10; P3, m7 n23 E66 E*19:8; P3, m7 n23 E66 E*21:2; P3, m7 n23 E66 E*27:5; P3, m7 n24 E64 E*18:1; P3, m7 n24 E64 E*22:2; P3, m7 n24 E64 E*24:1; P3, m7 n24 E64 E*26:1; P3, m7 n25 E62 E*17:44; P3, m7 n25 E62 E*19:147; P3, m7 n25 E62 E*21:63; P3, m7 n25 E62 E*23:87; P3, m7 n25 E62 E*25:46; P3, m7 n25 E62 E*27:27; P3, m8 n25 E78 E*21:1; P3, m8 n25 E78 E*23:1; P3, m8 n25 E78 E*29:2; P3, m8 n25 E78 E*31:15
+--- Q4 census of the classes without P3 by C(k) (round40_exact_p3caps.py ccensus):
+../undirected39/runs/f3x.sig: component lines by condition: P3: 26416, not P3, C(2): 5, not P3, C(3): 137, not P3, C(4): 808, not P3, C(5): 5866, not P3, C(6): 17610, not P3, C(7) or better: 30178
+../undirected39/runs/f3x.sig: classes by condition: P3: 26232, not P3, C(2): 2, not P3, C(3): 38, not P3, C(4): 510, not P3, C(5): 4634, not P3, C(6): 16648, not P3, C(7) or better: 29663
+../undirected39/runs/sig_v20b_b25_L26_u.txt: component lines by condition: P3: 82669, not P3, C(3): 142, not P3, C(4): 2795, not P3, C(5): 11342, not P3, C(6): 33949, not P3, C(7) or better: 81843
+../undirected39/runs/sig_v20b_b25_L26_u.txt: classes by condition: P3: 74300, not P3, C(3): 10, not P3, C(4): 753, not P3, C(5): 6291, not P3, C(6): 24237, not P3, C(7) or better: 69154
+
+######## Q1: piece data, C++ (open40 --pieceinfo) against Python (round40_exact_p3caps.py check)
+F3 bwl 21 classes: # check: 77727 classes, mismatches 0
+V20b bwl 25 classes: # check: 174745 classes, mismatches 0
+
+######## Q1: ball_packed against frozen_family_sym (open40 --ballcheck)
+BALLCHECK W xxyxY s xy cap 11: sym 919 packed 919 same
+BALLCHECK W xxyxY s xxy cap 12: sym 2464 packed 2464 same
+BALLCHECK W xxyXYY s xy cap 12: sym 644 packed 644 same
+BALLCHECK W xyXYxY s xxy cap 12: sym 964 packed 964 same
+BALLCHECK W xxxyXYxyy s xy cap 12: sym 82 packed 82 same
+BALLCHECK W xxyyXY s xy cap 12: sym 675 packed 675 same
+BALLCHECK W xxyXyy s xy cap 12: sym 640 packed 640 same
+BALLCHECK W xxxyy s xy cap 12: sym 998 packed 998 same
+BALLCHECK W xxxxyxyXyxxxyyXYXyXYY s xxxxyXy cap 26: sym 51 packed 51 same
+BALLCHECK W xxxxxyxyxYxyyXYXyyXY s xxxxyXy cap 26: sym 48 packed 48 same
+BALLCHECK W xxxxxyxYXXyXyXYYxxYYY s xxxYxYxYxYxY cap 26: sym 6 packed 6 same
+BALLCHECK W xxxyxYYXXYxyyxYxyXyXy s xxxyxyxyxyxy cap 26: sym 2 packed 2 same
+BALLCHECK W xxxxyXXYYXYXyXyXYYY s xyxyxyxyxyyy cap 26: sym 8 packed 8 same
+BALLCHECK W xxxyxyXYYYXyyXYXYxYxy s xxxxYXY cap 26: sym 51 packed 51 same
+BALLCHECK W xxxxyyxxYxYXYYYXyxxYY s xyyyxYYYY cap 26: sym 23 packed 23 same
+BALLCHECK W xxxxyxxYXyyxYxYYYxYXY s xyxYXyyxYYY cap 26: sym 9 packed 9 same
+BALLCHECK W xxxxyxyxYYXyyyyXYYXY s xxxxxxyxy cap 26: sym 21 packed 21 same
+BALLCHECK W xxxxxyXXYXXyXYXYYxYXY s xyxyyyyyy cap 26: sym 15 packed 15 same
+BALLCHECK W xxxxyXXyXYXYYxyxxyy s xyxyxyxyxY cap 26: sym 24 packed 24 same
+BALLCHECK W xxxxxyxYxyyxyXyxxYXyy s xxxxyXy cap 26: sym 50 packed 50 same
+BALLCHECK W xxxxxyxyxYYYxYXYxYY s xyxYxYxYxY cap 26: sym 22 packed 22 same
+BALLCHECK W xxxxxyXXYYXyyyXyXYXyy s xYxYYYYYY cap 26: sym 23 packed 23 same
+BALLCHECK W xxxyXyxyxyXXXYYxyyXYY s xyxyxyxyXy cap 26: sym 7 packed 7 same
+BALLCHECK W xxxxxyXyxYxyyXYYYXyXy s xyxyxyxyxY cap 26: sym 4 packed 4 same
+BALLCHECK W xxxyyxYXXYXXYxYXXyXYY s xyxyxyxyXy cap 26: sym 6 packed 6 same
+BALLCHECK W xxxyxyXYYXXYYXyXYxYXy s xxyyyyy cap 26: sym 52 packed 52 same
+BALLCHECK W xxxyxyXYxyyyxYYxYXYXy s xxxxxxyxy cap 26: sym 19 packed 19 same
+BALLCHECK W xxxyxyxYYXyyXYYXyXy s xyxyxyxyXy cap 26: sym 27 packed 27 same
+BALLCHECK W xxxxxyXXyXYXYXyXYYYXy s xyxyxyxyxY cap 26: sym 7 packed 7 same
+BALLCHECK W xxxyXyxYYXXYYxyXyXYXY s xxyyyyy cap 26: sym 54 packed 54 same
+BALLCHECK W xxxyxyyXyXYXXyxyXYxYY s xyyyyxY cap 26: sym 51 packed 51 same
+BALLCHECK W xxxxyXXyyXyXYYYXyXY s xyxYxYxYxY cap 26: sym 25 packed 25 same
+BALLCHECK W xxxyxyxyxYYYXXyyXXy s xyxyxyxyxyyy cap 26: sym 9 packed 9 same
+BALLCHECK W xxxxyyxYYXYYXXXyyyxYY s xxxyyxYXYYY cap 26: sym 11 packed 11 same
+BALLCHECK W xxxyXyXYYXYXyxxyXyxyy s xyxyyyyyy cap 26: sym 22 packed 22 same
+BALLCHECK W xxxxyXXXYYYXyyxYXXYXY s xyxyxyxyXy cap 26: sym 7 packed 7 same
+BALLCHECK W xxxyxYYXyXYxyxYxxYXY s xxxxYXY cap 26: sym 53 packed 53 same
+BALLCHECK W xxxxxyXXYYYXXyXyyXyyy s xYxYYYYYY cap 26: sym 22 packed 22 same
+BALLCHECK W xxxxxyXyxYXYXYXyXyy s xyyyyxY cap 26: sym 143 packed 143 same
+BALLCHECK W xxxxyXyXYXyXXYYXY s xyxyxyxyxY cap 26: sym 58 packed 58 same
+BALLCHECK W xxxxyXYxYXXyXYYYXXYXy s xyxyxyxyXy cap 26: sym 7 packed 7 same
+BALLCHECK W xxxxxyyXyxxxxyyxYYXyy s xxxxyXy cap 26: sym 50 packed 50 same
+BALLCHECK W xxxxyxyyyxYYYXYXYXyXY s xxxxxYY cap 26: sym 53 packed 53 same
+BALLCHECK W xxxxyxxyyyXYYYXXyXy s xyxyxyxyXy cap 26: sym 24 packed 24 same
+BALLCHECK W xxxyXyxyXXyyyxYXYXXYY s xyxYYYY cap 26: sym 50 packed 50 same
+BALLCHECK W xxxxyxyyXYXXXXyxYYYXy s xxxxyxyXYXXXXyxyy cap 26: sym 5 packed 5 same
+BALLCHECK W xxxxyXYXyXYxyxYYXXYY s xxxYXXY cap 26: sym 49 packed 49 same
+BALLCHECK W xxxxyXXyyXXXXyxYYXy s xyXyXyXyXy cap 26: sym 26 packed 26 same
+BALLCHECK W xxxxxxyXXXXYxyXYXyxYY s xxxxYXY cap 26: sym 49 packed 49 same
+BALLCHECK W xxxyxxyyxYXXYYYXyxyXy s xxxyxyxyxyxy cap 26: sym 3 packed 3 same
+BALLCHECK W xxxxyXYxyyyxYYYXYXYXy s xxxxxYY cap 26: sym 53 packed 53 same
+BALLCHECK W xxxyxyXYxxYXyyXYYXyXy s xyxyxyxyXy cap 26: sym 8 packed 8 same
+BALLCHECK W xxxyXXYXYYXYYxyXyxYXY s xyxyyyyyy cap 26: sym 21 packed 21 same
+BALLCHECK W xxxxyXXXYxyyXYYXyXyXy s xYxYxYxYxYYY cap 26: sym 6 packed 6 same
+BALLCHECK W xxxxyXXyXXyXYYxyyyxYY s xyyyyxY cap 26: sym 49 packed 49 same
+BALLCHECK W xxxxyxyxYXXYXyyXXYYYY s xyxYYYY cap 26: sym 49 packed 49 same
+BALLCHECK W xxyxyXXyyxxyyXYxxYY s xxxyxyxyxyxy cap 26: sym 8 packed 8 same
+BALLCHECK W xxxxyxyyxYYXYXXyyyyxY s xxxyxyxyxyxy cap 26: sym 9 packed 9 same
+BALLCHECK W xxxyXXYxyyyXXYXyyyXXY s xyxYYYY cap 26: sym 49 packed 49 same
+BALLCHECK W xxxxxyyyxyXyXYXXyXYYY s xyyyyxY cap 26: sym 49 packed 49 same
+BALLCHECK W xxxxyXXXyyXYxyxyxyXYY s xyxyxyxyxyyy cap 26: sym 6 packed 6 same
+BALLCHECK W xxxxyXXXyXYXXYYxyXY s xyxyxyxyxY cap 26: sym 23 packed 23 same
+BALLCHECK W xxxxxxxyxyXYYYYXyyxY s xxxxxxxxxYxxxxY cap 26: sym 9 packed 9 same
+BALLCHECK W xxxxxxyxxyXYxxYXYYYYY s xxxxYXY cap 26: sym 48 packed 48 same
+BALLCHECK W xxxxxyXXXYXyyyXyXyXYY s xYxYxYxYxYYY cap 26: sym 7 packed 7 same
+BALLCHECK W xxxxxyXYXyXYXXXyXYY s xyxyxyxyxY cap 26: sym 22 packed 22 same
+BALLCHECK W xxxxxyXYXyyyxxyxYYYXy s xxyxxyxxyxYxy cap 26: sym 6 packed 6 same
+BALLCHECK W xxxxyXXXYXYxYXYYYXyyy s xyxyxyxyXy cap 26: sym 9 packed 9 same
+BALLCHECK W xxxyXyxyXYYxYxxYY s xxYxxYxxYxyxY cap 26: sym 32 packed 32 same
+BALLCHECK W xxxxyxYYYXyyxYXXYXY s xyXyXyXyXy cap 26: sym 22 packed 22 same
+BALLCHECK W xxyXXyyXXyyXY s xxyXXyXXyXyXXyyXyXyXyXyxYxxYxY cap 26: sym 1 packed 1 same
+BALLCHECK W xxyxyXXyXYXyxYYXyXY s xxxxYXY cap 26: sym 131 packed 131 same
+BALLCHECK W xxxyxxyXyxYYYxxyXyxy s xxxxxxyXy cap 26: sym 22 packed 22 same
+BALLCHECK W xxxxyxYxYXyXyxyyXXYXY s xxxxxyy cap 26: sym 54 packed 54 same
+BALLCHECK W xxxxyXXXYXyXyXXyyxYYY s xyxYxYxYxY cap 26: sym 7 packed 7 same
+BALLCHECK W xxxyxYxyyyxYXXYYXXy s xyxyxyxyxY cap 26: sym 29 packed 29 same
+BALLCHECK W xxxyXXyXYXyyxYxyyxxYY s xyxyxyxyxY cap 26: sym 6 packed 6 same
+BALLCHECK W xxxxyxyXXyyxxxYYXyyXY s xxxyxyxyxyxy cap 26: sym 6 packed 6 same
+BALLCHECK W xxxxyXyxyxxxYxyXXYYXy s xxxYxyyxxyxxy cap 26: sym 5 packed 5 same
+BALLCHECK W xxxyXyxyXyxyXYXyxxyyy s xxyyyyy cap 26: sym 56 packed 56 same
+BALLCHECK W xxxyxxyyyxyXXYXXXyxYY s xyxyxyxyXy cap 26: sym 12 packed 12 same
+BALLCHECK W xxxyxyXyyyxxyxYYXYXYY s xxxxxxyxy cap 26: sym 20 packed 20 same
+BALLCHECK W xxxyxYYXXyyXYxxyy s xyxyxyxyxY cap 26: sym 60 packed 60 same
+BALLCHECK W xxxxxyXyXXYYxYXYYYXy s xYxYYYYYY cap 26: sym 18 packed 18 same
+BALLCHECK W xxxyxYYXyxxxYYXyXXY s xyxYxYxYxY cap 26: sym 23 packed 23 same
+BALLCHECK W xxxyxyXyXYxyxYxyXXYY s xxxxxyy cap 26: sym 53 packed 53 same
+BALLCHECK W xxxxxyXyxyyyxyyxYXyXy s xyyyyxY cap 26: sym 50 packed 50 same
+BALLCHECK W xxxxxyxyXYYXXXXyyyxYY s xxxxyXy cap 26: sym 48 packed 48 same
+BALLCHECK W xxxyxYxyyxYXXYYXyxyXy s xxxyxyxyxyxy cap 26: sym 2 packed 2 same
+BALLCHECK W xxxxxxyXYXYXYYxYXyy s xyxyxYYYYYXyy cap 26: sym 10 packed 10 same
+BALLCHECK W xxxyxyyXyXYXyyXXXYYXY s xyxYxYxYxY cap 26: sym 6 packed 6 same
+BALLCHECK W xxxyxyyXyxxyXXYXYYxyy s xyxyxyxyxyyy cap 26: sym 9 packed 9 same
+BALLCHECK W xxxxyXXyyxYxYYYXXyXyy s xyyyyxY cap 26: sym 49 packed 49 same
+BALLCHECK W xxxxxyyyxyXyXyyyXyyy s xxyyyyyyy cap 26: sym 25 packed 25 same
+BALLCHECK W xxxyXXYxyyyXYxYxyXYXy s xyyyyxY cap 26: sym 51 packed 51 same
+BALLCHECK W xxxxyXyyxYXXYXyXYXyXY s xxxxxYXXY cap 26: sym 24 packed 24 same
+BALLCHECK W xxxxxyxyyXyxYxyxYxyXy s xyxyxyxyxY cap 26: sym 10 packed 10 same
+BALLCHECK W xxxxyXYXyyXYXyxyXXXYY s xxxxYXY cap 26: sym 51 packed 51 same
+BALLCHECK W xxxyxYxYxYxyyXXXYYXXY s xYxYxYxYxYYY cap 26: sym 7 packed 7 same
+BALLCHECK W xxxxxyXXYYY s xyxYxYxYxY cap 26: sym 2626 packed 2626 same
+BALLCHECK W xxxxxyXXYYYXyXyXyXyyy s xYxYYYYYY cap 26: sym 19 packed 19 same
+BALLCHECK W xxxyxxYxYXXYYxxYXyyXY s xxxYxYxYxYxY cap 26: sym 6 packed 6 same
+BALLCHECK W xxxxxyXyyxYXyXYXyXYY s xxxxyXy cap 26: sym 52 packed 52 same
+BALLCHECK W xxxyxxyyXyxxYXyxxxYxy s xxxyxxxyxxyxxyxxyxxyxxy cap 26: sym 2 packed 2 same
+BALLCHECK W xxxyXyXYXYXyxYYYXXyyy s xyxYxYxYxY cap 26: sym 7 packed 7 same
+BALLCHECK W xxxxyxxxYYYxxxYXYXy s xxxxxxYXY cap 26: sym 55 packed 55 same
+BALLCHECK W xxxyxyxxYxYXyyyxYYxyy s xxxyxxxyxxxyxxxyxy cap 26: sym 2 packed 2 same
+BALLCHECK W xxxxxxyxxxYXYxyyyyyxY s xxxxxxyxy cap 26: sym 23 packed 23 same
+BALLCHECK W xxxxyxYXyyyyXXXXYYXY s xyxYYYY cap 30: sym 483 packed 483 same
+BALLCHECK W xxxxyXYYxyXXXyxYY s xxxxYXY cap 30: sym 3494 packed 3494 same
+BALLCHECK W xxxyXXYxyXyXXyyxYXYXY s xyxYxYxYxY cap 30: sym 66 packed 66 same
+BALLCHECK W xxxyyxYXyXXyXYYxyy s xyyyyyyxY cap 30: sym 506 packed 506 same
+BALLCHECK W xxyxYYxxYYxyXXYxYXy s xxxYxYxYxYxY cap 30: sym 70 packed 70 same
+BALLCHECK W xxxxxxxxxyXyyyyyxYYXy s xxxxyXy cap 30: sym 480 packed 480 same
+BALLCHECK W xxxyyxyXXYxyy s xyxyxyxyxyyy cap 30: sym 2784 packed 2784 same
+BALLCHECK W xxxxyXYxyxYXyyXyXXYY s xxxxyXy cap 30: sym 432 packed 432 same
+BALLCHECK W xxyxxyXYxYYXXYxyXXyxY s xxxxxYXXY cap 30: sym 175 packed 175 same
+BALLCHECK W xxxxxyxyyyxYYXYXXyyXy s xyxyxyxyxyyy cap 30: sym 29 packed 29 same
+BALLCHECK W xxxxxyXyXYXYxYYXyXyyy s xyyyyxY cap 30: sym 439 packed 439 same
+BALLCHECK W xxxyXYYxyxxYxyxYY s xxYxyxYYXyyxY cap 30: sym 318 packed 318 same
+BALLCHECK W xxxyxYxyxxxyXyyXXXYYY s xxxxxxxyy cap 30: sym 175 packed 175 same
+BALLCHECK W xxxyxYxxYXXXyyxxYxxYY s xxxyxYxxxYxxxYxxxyXXYY cap 30: sym 7 packed 7 same
+BALLCHECK W xxxxxxyyxyXyyXYXXYY s xyxyxyxyxY cap 30: sym 193 packed 193 same
+BALLCHECK W xxxxyxYXYXXyyyxYYXXY s xxxxYXY cap 30: sym 434 packed 434 same
+BALLCHECK W xxxxyxYxyyyXYxyXXXyXY s xxxxyXXXy cap 30: sym 176 packed 176 same
+BALLCHECK W xxxxyyxyXXyyyxYxYXYYY s xxxxyyyyXYYY cap 30: sym 61 packed 61 same
+BALLCHECK W xxxxxyXyxYYXXYXyyXYY s xxxxYXY cap 30: sym 431 packed 431 same
+BALLCHECK W xxxxyxxyyyxYYYxyyXyxy s xxxxyXy cap 30: sym 440 packed 440 same
+BALLCHECK W xxxyXXYxyxYYXYxYxYYXy s xYxYxYxYxYYY cap 30: sym 33 packed 33 same
+BALLCHECK W xxxyxxyxyXyxxYxYXyyxY s xxxxxxyXy cap 30: sym 176 packed 176 same
+BALLCHECK W xxxyXyxYxyxYxYxyxyy s xxxxxyy cap 30: sym 1229 packed 1229 same
+BALLCHECK W xxxxyXXXyXyXYXyyxYYXY s xyxYxYxYxY cap 30: sym 74 packed 74 same
+BALLCHECK W xxxxyXYYYXYXyXXyyXYYY s xyxyxyxyxyyy cap 30: sym 29 packed 29 same
+BALLCHECK W xxxxyyXyXXYxYXYXyXyyy s xYxYYYYYY cap 30: sym 195 packed 195 same
+BALLCHECK W xxxyXYxYXyxyXyxYXXYYY s xxYYYYY cap 30: sym 467 packed 467 same
+BALLCHECK W xxxxyXyxYYYYXXYXXXyXY s xyxyxyxyXy cap 30: sym 76 packed 76 same
+BALLCHECK W xxxxxyXXYXYYXyyyyXXY s xyxYYYY cap 30: sym 445 packed 445 same
+BALLCHECK W xxxxxxxyXXyXXYXYYxYYY s xYxYxYxYxYYY cap 30: sym 25 packed 25 same
+BALLCHECK W xxxxxyxyXYXYxyxYxYxYY s xxxxxYY cap 30: sym 461 packed 461 same
+BALLCHECK W xxxxyXXXyxYYYXXyyyyXY s xyxYYYY cap 30: sym 486 packed 486 same
+BALLCHECK W xxxxxxyXyXYYYxxYxyyy s xxxxxxxxxyxxxxy cap 30: sym 17 packed 17 same
+BALLCHECK W xxxxyxyyyyxYYXyXY s xxxyxyxyxyxy cap 30: sym 238 packed 238 same
+BALLCHECK W xxyxxyXXyyxxyXXYxYYXy s xyxyxyxyXy cap 30: sym 68 packed 68 same
+BALLCHECK W xxxxyyxYXXXyyxYxyyXYY s xyxyxyxyxY cap 30: sym 81 packed 81 same
+BALLCHECK W xxxxyXXXYxyyXYYXXYYXY s xyxyxyxyXy cap 30: sym 70 packed 70 same
+BALLCHECK W xxxyXXyxYxyyXXXyyXYXy s xxxYXXY cap 30: sym 454 packed 454 same
+BALLCHECK W xxxxyxyxYYXyXXYYxyyXy s xyyxYxyyXYY cap 30: sym 81 packed 81 same
+BALLCHECK W xxxyxxxyxyxYXXyyXXYYY s xxxxxxxyy cap 30: sym 175 packed 175 same
+BALLCHECK W xxxxyXyXyXYXYxyyyxYYY s xxxxxyy cap 30: sym 439 packed 439 same
+BALLCHECK W xxxyxxYxYxxYYYXyyXXXY s xxxYxYxYxYxY cap 30: sym 32 packed 32 same
+BALLCHECK W xxxxxxxyXyyXYXYYXyy s xyxyxyxyxY cap 30: sym 213 packed 213 same
+BALLCHECK W xxxyXYYXYxYYxxyXyyXyy s xxxxxxyXy cap 30: sym 195 packed 195 same
+BALLCHECK W xxxxxxyyXXYXYYXyxyyyy s xyxyxyxyxyyy cap 30: sym 30 packed 30 same
+BALLCHECK W xxxxxxyyXYXYYYYXyyyyy s xyxyxyxyxY cap 30: sym 81 packed 81 same
+BALLCHECK W xxxyxyyXYXYxYxyxYYXyy s xxxxxxyxy cap 30: sym 196 packed 196 same
+BALLCHECK W xxxyXYxxYxyxYxyy s xxxxxxxxxyxxxxy cap 30: sym 89 packed 89 same
+BALLCHECK W xxxyXXYYYxyxxyXyXYXY s xyxYYYY cap 30: sym 419 packed 419 same
+BALLCHECK W xxxxyxyXXXYYXyyxYxyxY s xxxxxxyxy cap 30: sym 178 packed 178 same
+# ballcheck: 158 lines, 30699 words, mismatches 0, time frozen_family_sym 0.50s, ball_packed 0.34s
+BALLCHECK W xxxxxyXXXYXYYXyyyyXY s xyxYYYY cap 36: sym 12198 packed 12198 same
+BALLCHECK W xxxxxyXXXYxyxYYYYXYY s xyxYYYY cap 36: sym 12202 packed 12202 same
+BALLCHECK W xxxxxyXXXyXyxYYYYXyy s xxxxyXy cap 36: sym 11846 packed 11846 same
+BALLCHECK W xxxxxyXXXyXyxxyyxYXy s xyyyyxY cap 36: sym 11485 packed 11485 same
+BALLCHECK W xxxxxxyXyyxxYxyxyyyXY s xyxyxyxyxY cap 37: sym 5730 packed 5730 same
+BALLCHECK W xxxxxxyxYxYXYYxxYYYXy s xyxYxYxYxY cap 37: sym 5733 packed 5733 same
+BALLCHECK W xxxxxxyxYxYYYXYYxxYXy s xyxYxYxYxY cap 37: sym 5732 packed 5732 same
+BALLCHECK W xxxxxxyxxYYXYYYxYxyXY s xyxYxYxYxY cap 37: sym 5697 packed 5697 same
+BALLCHECK W xxxxxxyXXXyxYYYYxyyXy s xxxxxxyxy cap 39: sym 18522 packed 18522 same
+BALLCHECK W xxxxxxyXXYXXyXyyyXyXY s xYxYYYYYY cap 39: sym 16199 packed 16199 same
+BALLCHECK W xxxxyXXXYXXYYXyyxYYXY s xyxyxyxyXy cap 35: sym 1892 packed 1892 same
+BALLCHECK W xxxxyXXXYXXYYYXyyxYXY s xyxyxyxyXy cap 35: sym 1895 packed 1895 same
+# ballcheck: 12 lines, 109131 words, mismatches 0, time frozen_family_sym 3.91s, ball_packed 1.24s
+
+######## Q1: Theorem 3 falsification test (open40 --thm3check; lines W s EXTRA budget)
+--- 300 random P3 classes, EXTRA 4 (first version, without the excess column):
+# thm3check: 300 lines, words tested 307, violations 0, budget 0
+--- 300 random P3 classes, EXTRA 12:
+# thm3check: 300 lines, words tested 574, violations 0, budget 0; lines whose largest observed excess exceeds 2m: 0 (max of excess - 2m: -6)
+--- 30 F3 classes with the largest partner sets, caps up to 34:
+THM3CHECK W xxxyXXXyxyxYxyyy s xyyyyxY m 3 P4 9 Estar 8 caps 15..34: ball 42047, words tested 470, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxyxYxyyyxyXXXy s xyyyyxY m 3 P4 9 Estar 8 caps 15..34: ball 42034, words tested 469, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxxyXXyyxYxyyXy s xyyyyxY m 3 P4 9 Estar 8 caps 15..34: ball 41446, words tested 466, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxyxYYYXyxyXXXY s xyxYYYY m 3 P4 9 Estar 8 caps 15..34: ball 34228, words tested 391, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxyXXyyxYxyxyXy s xyyyyxY m 3 P4 9 Estar 8 caps 15..34: ball 33944, words tested 389, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxxyXyyXXyxYxyy s xyyyyxY m 3 P4 9 Estar 8 caps 15..34: ball 34086, words tested 389, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxyxYxyyXXyxyXy s xyyyyxY m 3 P4 9 Estar 8 caps 15..34: ball 33923, words tested 388, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxyxyXyxxYYYXyyy s xxxxyXy m 3 P4 10 Estar 9 caps 16..34: ball 31686, words tested 127, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxyXXXyxYYXYXyyy s xyxYYYY m 3 P4 9 Estar 7 caps 14..34: ball 31530, words tested 378, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxyxxyXyxYYYXyyy s xxxxyXy m 3 P4 10 Estar 9 caps 16..34: ball 31792, words tested 128, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxxyXXyXYYXYxyyy s xyyyyxY m 3 P4 10 Estar 9 caps 16..34: ball 31038, words tested 123, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxxyXXYxyyyXyXYY s xyyyyxY m 3 P4 9 Estar 7 caps 14..34: ball 30785, words tested 367, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxxyxyXyxyyyXYYY s xxxxyXy m 3 P4 10 Estar 9 caps 16..34: ball 30958, words tested 125, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxyxxyXyyyxYYYXy s xxxxyXy m 3 P4 10 Estar 9 caps 16..34: ball 31313, words tested 125, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxxyXXYxYYXyXyyy s xyyyyxY m 3 P4 10 Estar 9 caps 16..34: ball 30423, words tested 124, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxyxyXXYYxyyXYYY s xxxxYXY m 3 P4 10 Estar 9 caps 16..34: ball 30403, words tested 124, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxyXXyyXYXYYxyXy s xyxYYYY m 3 P4 10 Estar 9 caps 16..34: ball 30358, words tested 123, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxyxyXXYYYxyyXYY s xxxxYXY m 3 P4 10 Estar 9 caps 16..34: ball 30392, words tested 123, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxxyXXYxyyXYXYYY s xyxYYYY m 3 P4 9 Estar 7 caps 14..34: ball 30397, words tested 362, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxxyXXYxYYYXYXyy s xyxYYYY m 3 P4 10 Estar 9 caps 16..34: ball 30389, words tested 123, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxyXyxxYYXyXyyXY s xyyyyxY m 3 P4 10 Estar 9 caps 16..34: ball 30245, words tested 123, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxyXyxxYXyyXyXYY s xyyyyxY m 3 P4 10 Estar 9 caps 16..34: ball 30236, words tested 123, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxyXXyxYYXYXyyXy s xyxYYYY m 3 P4 10 Estar 9 caps 16..34: ball 30353, words tested 123, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxyXXXyyXYXYYxyy s xyxYYYY m 3 P4 10 Estar 9 caps 16..34: ball 30444, words tested 124, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxyXXyxyyXYXYYXy s xyxYYYY m 3 P4 10 Estar 9 caps 16..34: ball 30243, words tested 124, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxyxyXyxYYYXyXYY s xxxxYXY m 3 P4 9 Estar 7 caps 14..34: ball 29956, words tested 357, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxyxyXyxYYXyXYYY s xxxxYXY m 3 P4 10 Estar 9 caps 16..34: ball 29956, words tested 124, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxyXXyXYYXYxYXy s xyyyyxY m 3 P4 9 Estar 8 caps 15..34: ball 31233, words tested 354, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxxyxYxyXXyyyXy s xxxxyXXXy m 3 P4 9 Estar 8 caps 17..34: ball 17742, words tested 192, violations 0, largest observed excess 0 (2m = 6)
+THM3CHECK W xxxxyxyXyxYYYYXyy s xxxxxxyxy m 3 P4 10 Estar 9 caps 18..34: ball 14769, words tested 53, violations 0, largest observed excess 0 (2m = 6)
+# thm3check: 30 lines, words tested 7011, violations 0, budget 0; lines whose largest observed excess exceeds 2m: 0 (max of excess - 2m: -6)
+--- Q4 heuristic: 120 random non-P3 F3 classes, THM3_ANY=1 (Estar := 0; a violation = a partner t whose least cap exceeds max(|s|,|t|)):
+THM3CHECK W xxxxxxyxxYYYxyxxyyyy s xxxxxxyxy m 5 P4 16 Estar 0 caps 9..30: ball 240, words tested 240, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxxxyyxxxyXyxyyyXYY s xxxxyXy m 5 P4 15 Estar 0 caps 7..30: ball 464, words tested 152, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxyxYXyyXXYxYYxyXYY s xyxYXyyXYxYYxyXY m 7 P4 18 Estar 0 caps 16..30: ball 34, words tested 29, violations 0, largest observed excess 0 (2m = 14)
+THM3CHECK W xxxxyXXYXYXYYxyxxyyyy s xyxyxyxyxY m 4 P4 14 Estar 0 caps 10..30: ball 64, words tested 64, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxyxyXXyXXyyyxYxxYY s xxxyxyxyxyxy m 5 P4 14 Estar 0 caps 12..30: ball 22, words tested 21, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxxyXyxYYYxYxyxYYYY s xyxYxYxYxY m 5 P4 15 Estar 0 caps 10..30: ball 75, words tested 70, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxyXXyxyxYYXYYYXYXy s xyxYYYY m 4 P4 14 Estar 0 caps 7..30: ball 439, words tested 151, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxyXXYXYYYXXYYXyy s xyxyxyxyXy m 4 P4 13 Estar 0 caps 10..30: ball 191, words tested 191, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxxxyXXYXyXyyyyXYY s xyxyyyyyy m 5 P4 13 Estar 0 caps 9..30: ball 191, words tested 191, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxyXYxyyyXyyXyxxYYY s xxxxyXy m 4 P4 13 Estar 0 caps 7..30: ball 444, words tested 156, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxyxxyXyxYXXXyyyXYxy s xxxyXyxxxyXyxYXXXYXy m 4 P4 14 Estar 0 caps 20..30: ball 6, words tested 6, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxyXXyXyXYxxYYXYXYXy s xxxxxyXXy m 4 P4 15 Estar 0 caps 9..30: ball 179, words tested 71, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxyxxyxYxYxYxyxyXyy s xxxxxxyXy m 5 P4 15 Estar 0 caps 9..30: ball 524, words tested 172, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxxyxxxxyyXXyxxxyXY s xxyxxyxxyxxyXYxxYXXy m 5 P4 17 Estar 0 caps 20..30: ball 2, words tested 2, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxyxxYXXYYxyXXyyxxyy s xxxyxyxyxyxy m 6 P4 17 Estar 0 caps 12..30: ball 42, words tested 41, violations 0, largest observed excess 0 (2m = 12)
+THM3CHECK W xxxxyXyxxyXYXXYxyyyXY s xyxyxyxyXy m 5 P4 14 Estar 0 caps 10..30: ball 68, words tested 68, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxyxYXYYxYXXXYxxyy s xyxYxYxYxY m 5 P4 16 Estar 0 caps 10..30: ball 193, words tested 191, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxyxxyyXXYxyXYYYXXY s xxyXXYxyXXy m 5 P4 15 Estar 0 caps 11..30: ball 83, words tested 83, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxyxYxyxYxyyXXXYYXXy s xyxyxyxyxY m 6 P4 16 Estar 0 caps 10..30: ball 70, words tested 68, violations 0, largest observed excess 0 (2m = 12)
+THM3CHECK W xxxxxyXyxyxYXYYxyXy s xxyxxyxxyxYxy m 5 P4 15 Estar 0 caps 13..30: ball 79, words tested 39, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxxyXYXyXXXXYYXyy s xxxxYXY m 6 P4 16 Estar 0 caps 7..30: ball 1223, words tested 452, violations 0, largest observed excess 0 (2m = 12)
+THM3CHECK W xxxxyxxxxyxyyyyxYXyXY s xxxxyXy m 6 P4 17 Estar 0 caps 7..30: ball 458, words tested 146, violations 0, largest observed excess 0 (2m = 12)
+THM3CHECK W xxxyXXXyyXYxYYXyXYXYY s xyxyxyxyxY m 5 P4 13 Estar 0 caps 10..30: ball 78, words tested 76, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxyXyyxxxyXYxxYxyyy s xxxxyXy m 5 P4 15 Estar 0 caps 7..30: ball 455, words tested 143, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxyxxYXYxxyyxyXyxY s xxyxxyxxyxxyxxyxxyXYxYXY m 4 P4 13 Estar 0 caps 24..30: ball 3, words tested 3, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxyXYYXyXXyxYxyyyXY s xyyyyxY m 5 P4 17 Estar 0 caps 7..30: ball 449, words tested 161, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxyXYxyxYXYxYXXyyy s xxxxyXy m 4 P4 12 Estar 0 caps 7..30: ball 1234, words tested 442, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxyxyyyxYXyyxYxyXYYY s xyxyxyxYxyXYYYXy m 7 P4 18 Estar 0 caps 16..30: ball 10, words tested 10, violations 0, largest observed excess 0 (2m = 14)
+THM3CHECK W xxxyxYYXXXyxyxYYXyxyy s xyxyxyxyxY m 6 P4 15 Estar 0 caps 10..30: ball 63, words tested 62, violations 0, largest observed excess 0 (2m = 12)
+THM3CHECK W xxxxxyxYYYxYYYXXYxYXY s xyxYYYY m 4 P4 14 Estar 0 caps 7..30: ball 440, words tested 152, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxyxYYxyXXXyxYXXY s xxxxYXY m 5 P4 14 Estar 0 caps 7..30: ball 1228, words tested 460, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxyxYxyxYYxYYXXXyxY s xxxxxYxYYXXXy m 5 P4 14 Estar 0 caps 13..30: ball 39, words tested 39, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxyxxxyxyxYYYXXyyXXY s xxxxxxxyy m 5 P4 14 Estar 0 caps 9..30: ball 176, words tested 57, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxyxyXyyxYxyXYxYXXY s xxxxxxyXy m 4 P4 14 Estar 0 caps 9..30: ball 172, words tested 172, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxyxxyyyxYYYXXXXYXY s xxxxYXY m 5 P4 16 Estar 0 caps 7..30: ball 460, words tested 148, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxyXXYXyyxYXXyyXyXYY s xyxYxYxYxY m 5 P4 16 Estar 0 caps 10..30: ball 68, words tested 68, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxyxYYXXYYXXyyXYYXy s xyxyxyxyxY m 4 P4 14 Estar 0 caps 10..30: ball 192, words tested 191, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxyXYYYXXyXyXXyyy s xyXyXyXyXy m 4 P4 13 Estar 0 caps 10..30: ball 196, words tested 191, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxyxxyyxxyyXYYxyXXY s xxxyxyxyxyxy m 5 P4 14 Estar 0 caps 12..30: ball 69, words tested 68, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxyxYxxyyXyXYXYXXXy s xyyyyxY m 5 P4 16 Estar 0 caps 7..30: ball 428, words tested 164, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxyxyXyXXyyyxYxxYY s xxxxyXy m 4 P4 13 Estar 0 caps 7..30: ball 433, words tested 433, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxxxyyXXyXXyxxxyXYY s xxxxyXy m 5 P4 15 Estar 0 caps 7..30: ball 469, words tested 133, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxyXYYXXyXYYYXyXyyy s xyxYxYxYxY m 4 P4 14 Estar 0 caps 10..30: ball 77, words tested 76, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxyXXyXYYxyyxYxYXYXY s xyXyXyXyXy m 5 P4 14 Estar 0 caps 10..30: ball 67, words tested 66, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxyxyXYxxYxyyXXyyxY s xxxyxyxyxyxy m 4 P4 13 Estar 0 caps 12..30: ball 82, words tested 81, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxyXyyxYxYYxYXXYYY s xYxYxYxYxYYY m 6 P4 16 Estar 0 caps 12..30: ball 77, words tested 71, violations 0, largest observed excess 0 (2m = 12)
+THM3CHECK W xxxxyxxxYYYXyyyXXyy s xxxxyXy m 5 P4 13 Estar 0 caps 7..30: ball 1235, words tested 443, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxyXXYXYXyXyyxxyXy s xYxYYYYYY m 4 P4 13 Estar 0 caps 9..30: ball 501, words tested 189, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxxyXXYYxyyXYYY s xyxYxYxYxY m 4 P4 12 Estar 0 caps 10..30: ball 520, words tested 512, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxyXXyXYxYxYYXXXYxyy s xxxxYXXXY m 5 P4 15 Estar 0 caps 9..30: ball 179, words tested 68, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxyxYxYYYXYXyXyXy s xxxxxYY m 4 P4 13 Estar 0 caps 7..30: ball 1208, words tested 416, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxyXXYxYYXXXyyxYxxYY s xyXyXyXyXy m 6 P4 16 Estar 0 caps 10..30: ball 70, words tested 70, violations 0, largest observed excess 0 (2m = 12)
+THM3CHECK W xxxxyXyxyXyxYYYYXXXyy s xyxyxyxyXy m 5 P4 16 Estar 0 caps 10..30: ball 76, words tested 76, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxxxyXXXyyxYYYYYXXy s xxxxYXY m 5 P4 14 Estar 0 caps 7..30: ball 452, words tested 140, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxyxYYYXXyyyyXYXXXy s xyxYYYY m 8 P4 21 Estar 0 caps 7..30: ball 469, words tested 180, violations 0, largest observed excess 0 (2m = 16)
+THM3CHECK W xxxxxyXyXYYxYYYXY s xYxYxYxYxYYY m 4 P4 12 Estar 0 caps 12..30: ball 240, words tested 217, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxyXXXXyxxYxYXXYYY s xYxYYYYYY m 5 P4 15 Estar 0 caps 9..30: ball 211, words tested 211, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxyxyXyXYxyyXYXyxYYxY s xxxxyXy m 5 P4 15 Estar 0 caps 7..30: ball 439, words tested 151, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxyXYYYXXYYYXyyxyy s xyyyxYYYY m 5 P4 17 Estar 0 caps 9..30: ball 191, words tested 191, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxxyxYxyxYXyXYxyxYY s xxxxxxxxxxYxxxxxY m 5 P4 16 Estar 0 caps 17..30: ball 12, words tested 8, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxyxxyXXyXYYXyXYXXyXy s xxxYxYxYxYxY m 4 P4 15 Estar 0 caps 12..30: ball 27, words tested 27, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxyxyXXyXYYYYxyXXy s xxxxyXy m 5 P4 15 Estar 0 caps 7..30: ball 499, words tested 499, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxyxyXYYxyXyxyXXy s xyxyxyxyxyyy m 4 P4 14 Estar 0 caps 12..30: ball 70, words tested 70, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxyXXYXYXYXyXyXyxxYY s xyxyxyxyxY m 5 P4 14 Estar 0 caps 10..30: ball 96, words tested 71, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxyXXyxYxyyxYXXyxYxyy s xyyyyxY m 9 P4 21 Estar 0 caps 7..30: ball 526, words tested 225, violations 0, largest observed excess 0 (2m = 18)
+THM3VIOLATION W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy t xxxxyXYxxxyxxxyxyxxxYXyyxy cap 26 (least cap 27)
+THM3VIOLATION W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy t xxxyxxxyxyxxYYxyyxxxyyxYXy cap 26 (least cap 27)
+THM3VIOLATION W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy t xxxxyXYxxxyxyxxxyxxxYXyyxy cap 26 (least cap 27)
+THM3CHECK W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy m 8 P4 17 Estar 0 caps 18..30: ball 49, words tested 41, violations 11, largest observed excess 3 (2m = 16)
+THM3CHECK W xxxxyXXyyyXyyXYXyXYXY s xyxYYYY m 4 P4 13 Estar 0 caps 7..30: ball 441, words tested 153, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxxxyXXyXyxyyyxYYY s xxxxyXy m 5 P4 13 Estar 0 caps 7..30: ball 434, words tested 434, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxxxyxyyXXyyyXYYY s xxxyxyxyxyxy m 5 P4 15 Estar 0 caps 12..30: ball 88, words tested 86, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxyXXXyXYxYYXXyyyXy s xYxYxYxYxYYY m 5 P4 16 Estar 0 caps 12..30: ball 29, words tested 29, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxyxYYYxyxyXXXXy s xxyxxyxxyxYxy m 4 P4 11 Estar 0 caps 13..30: ball 78, words tested 78, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxyxyxxYXyyXYYXXXyy s xyxyxyxyXy m 4 P4 14 Estar 0 caps 10..30: ball 70, words tested 70, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxyyXXyxYXXyxyXXyXYY s xyXyXyXyXy m 4 P4 14 Estar 0 caps 10..30: ball 68, words tested 68, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxxxxyXXXXXYxyXYYYY s xxxxxYXXYYYY m 6 P4 16 Estar 0 caps 12..30: ball 73, words tested 49, violations 0, largest observed excess 0 (2m = 12)
+THM3CHECK W xxxxyxyxYXyyxYYXyy s xxxyxyxxyxyxxyxyxxyxy m 5 P4 14 Estar 0 caps 21..30: ball 5, words tested 5, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxyXXyyyxYXYxxYYXY s xxxxxxYXY m 5 P4 15 Estar 0 caps 9..30: ball 542, words tested 189, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxyXXyyXYXyxyXYXYY s xyxYYYY m 4 P4 14 Estar 0 caps 7..30: ball 423, words tested 423, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxyyXyXXXyyyxxxxYYY s xxxxyXy m 6 P4 18 Estar 0 caps 7..30: ball 458, words tested 146, violations 0, largest observed excess 0 (2m = 12)
+THM3CHECK W xxxxyyyXXXYYYXyXYXYYY s xyxyxyxyxyyy m 4 P4 14 Estar 0 caps 12..30: ball 27, words tested 27, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxyxyyXyxyyxYXXXYYxy s xyxyxyxyxyyy m 5 P4 15 Estar 0 caps 12..30: ball 35, words tested 35, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxxyxYxyxYYXyy s xxxxxxxxxyxxxxy m 4 P4 15 Estar 0 caps 15..30: ball 138, words tested 138, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxyxyyXXYxxYxyxyXY s xxyxxyxxyxYxy m 4 P4 15 Estar 0 caps 13..30: ball 79, words tested 34, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxyXYYYxyxyXyXyXYYY s xxxxxYY m 6 P4 19 Estar 0 caps 7..30: ball 446, words tested 158, violations 0, largest observed excess 0 (2m = 12)
+THM3CHECK W xxxyXYxYxYxyyXYYXy s xxxxxxYxY m 4 P4 13 Estar 0 caps 9..30: ball 498, words tested 498, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxyXyXXYYYXyXXYYxyy s xyyyxYYYY m 6 P4 16 Estar 0 caps 9..30: ball 197, words tested 63, violations 0, largest observed excess 0 (2m = 12)
+THM3CHECK W xxxyXXyXYYXXyXYYXYxYY s xyyyyxY m 7 P4 18 Estar 0 caps 7..30: ball 444, words tested 156, violations 0, largest observed excess 0 (2m = 14)
+THM3CHECK W xxxxyxYYXXXXyyyXyXyXY s xYxYxYxYxYYY m 6 P4 19 Estar 0 caps 12..30: ball 43, words tested 30, violations 0, largest observed excess 0 (2m = 12)
+THM3CHECK W xxxxxyXyxxxYXyyyxYxyy s xxxxyXy m 4 P4 14 Estar 0 caps 7..30: ball 461, words tested 149, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxyXXXyxxYYXXXYXyXY s xyxyxyxyxY m 5 P4 15 Estar 0 caps 10..30: ball 78, words tested 76, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxyxxyyyXYYXYXXyy s xyxyxyxyXy m 4 P4 13 Estar 0 caps 10..30: ball 191, words tested 191, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxyXXXYYxyxyXXYxyyy s xyxyxyxyXy m 5 P4 16 Estar 0 caps 10..30: ball 72, words tested 71, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxyXYxYXYYYxyxYXyyy s xxxxYYYYXyyy m 6 P4 16 Estar 0 caps 12..30: ball 37, words tested 28, violations 0, largest observed excess 0 (2m = 12)
+THM3CHECK W xxxyXyxYYYXXXYxYxxYY s xxxxYXXXY m 4 P4 13 Estar 0 caps 9..30: ball 176, words tested 176, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxxxyyXYYYXXyyy s xyxyxyxyxY m 5 P4 15 Estar 0 caps 10..30: ball 544, words tested 518, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxxyXyXYxyyyXXYYYXy s xyyyyxY m 6 P4 18 Estar 0 caps 7..30: ball 444, words tested 156, violations 0, largest observed excess 0 (2m = 12)
+THM3CHECK W xxxxyxxxYYXXYXyyXYYxY s xxxYxYxYxYxY m 4 P4 14 Estar 0 caps 12..30: ball 29, words tested 29, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxxxxxyxYxYxYXYXXYY s xyxYxYxYxY m 7 P4 15 Estar 0 caps 10..30: ball 102, words tested 90, violations 0, largest observed excess 0 (2m = 14)
+THM3CHECK W xxxxxyXyyyyXYXYYYYxyy s xyxyxyxyxY m 5 P4 14 Estar 0 caps 10..30: ball 80, words tested 79, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxyxYYXyyXYxxxYXYXY s xxxxYXY m 5 P4 16 Estar 0 caps 7..30: ball 462, words tested 150, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxyxxyXyXXXyyXYYYY s xxxxyXy m 5 P4 13 Estar 0 caps 7..30: ball 436, words tested 436, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxyyxyXyXyyXYYxYY s xxxxyyyyyxYY m 4 P4 14 Estar 0 caps 12..30: ball 153, words tested 104, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxyXXXyyxyyyxyxYYXY s xyxyxyxyxyyy m 4 P4 14 Estar 0 caps 12..30: ball 30, words tested 26, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxyXyxyXyXYYXYXyxxyy s xyxyyyyyy m 4 P4 15 Estar 0 caps 9..30: ball 195, words tested 63, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxyxYxYxyxyxYxYYXXY s xxxxxYY m 6 P4 17 Estar 0 caps 7..30: ball 455, words tested 143, violations 0, largest observed excess 0 (2m = 12)
+THM3CHECK W xxxyXXYXyyxxYXyXYXyXY s xyxYxYxYxY m 5 P4 16 Estar 0 caps 10..30: ball 70, words tested 67, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxyXYYxxyXyxxYXyyy s xxxxyXy m 4 P4 13 Estar 0 caps 7..30: ball 1281, words tested 487, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxyyxYxxyxyyxYXyy s xxxyyxxYXXy m 5 P4 15 Estar 0 caps 11..30: ball 234, words tested 234, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxyXXyyyXYXYXyXYXyy s xyxYYYY m 4 P4 14 Estar 0 caps 7..30: ball 444, words tested 156, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxyXyyxYxYXYYXYxYY s xYxYxYxYxYYY m 4 P4 12 Estar 0 caps 12..30: ball 70, words tested 70, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxxyyxYxYYXXXyXyy s xyxyxyxyxY m 5 P4 16 Estar 0 caps 10..30: ball 192, words tested 191, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxyxxyXYxyxYXXYYxYxY s xxxxxYXXY m 6 P4 17 Estar 0 caps 9..30: ball 174, words tested 174, violations 0, largest observed excess 0 (2m = 12)
+THM3CHECK W xxxxyxxxyyXYYXyyXXyxY s xxxyxyxyxyxy m 4 P4 13 Estar 0 caps 12..30: ball 32, words tested 32, violations 0, largest observed excess 0 (2m = 8)
+THM3CHECK W xxxxyyxYYYxxYXyyyXyy s xyyyyxYYY m 5 P4 15 Estar 0 caps 9..30: ball 187, words tested 187, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxyXyxYXYXyyxYXYXyXy s xyxYYYY m 7 P4 20 Estar 0 caps 7..30: ball 444, words tested 156, violations 0, largest observed excess 0 (2m = 14)
+THM3CHECK W xxxyxyxYXXXyyyxxxYXYY s xxxxxxxxyxy m 6 P4 18 Estar 0 caps 11..30: ball 70, words tested 33, violations 0, largest observed excess 0 (2m = 12)
+THM3CHECK W xxxxyXyyXXYYXyXYxYxyy s xyyyyxY m 7 P4 17 Estar 0 caps 7..30: ball 445, words tested 157, violations 0, largest observed excess 0 (2m = 14)
+THM3CHECK W xxxxxyxxxyxyyxYYYxyy s xxxxxxyxy m 5 P4 15 Estar 0 caps 9..30: ball 183, words tested 183, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxyxyyXXXXYYXYXyy s xyxYYYY m 6 P4 19 Estar 0 caps 7..30: ball 1242, words tested 424, violations 0, largest observed excess 0 (2m = 12)
+THM3CHECK W xxyxYxyXYxYXXYxxyXyy s xxxxxxyXy m 5 P4 16 Estar 0 caps 9..30: ball 176, words tested 176, violations 0, largest observed excess 0 (2m = 10)
+THM3CHECK W xxxxyxyyxxYXXYYYXyyyy s xxxyxyxyxyxy m 5 P4 13 Estar 0 caps 12..30: ball 35, words tested 35, violations 0, largest observed excess 0 (2m = 10)
+# thm3check: 120 lines, words tested 17992, violations 11, budget 0; lines whose largest observed excess exceeds 2m: 0 (max of excess - 2m: -8)
+--- the class with observed excess 3 (round40_exact_runs.sh nonp3): partners of length <= L0 in the balls of caps L0 and C (--p3scan), then --ballcheck caps 24..30:
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 18 cap 18 tag x: partners<=L0 1 (cap L0) 1 (cap 18), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 18 cap 19 tag x: partners<=L0 1 (cap L0) 1 (cap 19), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 18 cap 20 tag x: partners<=L0 1 (cap L0) 1 (cap 20), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 18 cap 21 tag x: partners<=L0 1 (cap L0) 1 (cap 21), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 18 cap 22 tag x: partners<=L0 1 (cap L0) 1 (cap 22), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 18 cap 23 tag x: partners<=L0 1 (cap L0) 1 (cap 23), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 18 cap 24 tag x: partners<=L0 1 (cap L0) 1 (cap 24), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 18 cap 25 tag x: partners<=L0 1 (cap L0) 1 (cap 25), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 18 cap 26 tag x: partners<=L0 1 (cap L0) 1 (cap 26), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 18 cap 27 tag x: partners<=L0 1 (cap L0) 1 (cap 27), only at cap 0; balls 1 25; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 18 cap 28 tag x: partners<=L0 1 (cap L0) 1 (cap 28), only at cap 0; balls 1 36; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 18 cap 29 tag x: partners<=L0 1 (cap L0) 1 (cap 29), only at cap 0; balls 1 41; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 18 cap 30 tag x: partners<=L0 1 (cap L0) 1 (cap 30), only at cap 0; balls 1 49; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 19 cap 19 tag x: partners<=L0 1 (cap L0) 1 (cap 19), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 19 cap 20 tag x: partners<=L0 1 (cap L0) 1 (cap 20), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 19 cap 21 tag x: partners<=L0 1 (cap L0) 1 (cap 21), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 19 cap 22 tag x: partners<=L0 1 (cap L0) 1 (cap 22), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 19 cap 23 tag x: partners<=L0 1 (cap L0) 1 (cap 23), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 19 cap 24 tag x: partners<=L0 1 (cap L0) 1 (cap 24), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 19 cap 25 tag x: partners<=L0 1 (cap L0) 1 (cap 25), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 19 cap 26 tag x: partners<=L0 1 (cap L0) 1 (cap 26), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 19 cap 27 tag x: partners<=L0 1 (cap L0) 1 (cap 27), only at cap 0; balls 1 25; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 19 cap 28 tag x: partners<=L0 1 (cap L0) 1 (cap 28), only at cap 0; balls 1 36; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 19 cap 29 tag x: partners<=L0 1 (cap L0) 1 (cap 29), only at cap 0; balls 1 41; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 19 cap 30 tag x: partners<=L0 1 (cap L0) 1 (cap 30), only at cap 0; balls 1 49; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 20 cap 20 tag x: partners<=L0 1 (cap L0) 1 (cap 20), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 20 cap 21 tag x: partners<=L0 1 (cap L0) 1 (cap 21), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 20 cap 22 tag x: partners<=L0 1 (cap L0) 1 (cap 22), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 20 cap 23 tag x: partners<=L0 1 (cap L0) 1 (cap 23), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 20 cap 24 tag x: partners<=L0 1 (cap L0) 1 (cap 24), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 20 cap 25 tag x: partners<=L0 1 (cap L0) 1 (cap 25), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 20 cap 26 tag x: partners<=L0 1 (cap L0) 1 (cap 26), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 20 cap 27 tag x: partners<=L0 1 (cap L0) 1 (cap 27), only at cap 0; balls 1 25; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 20 cap 28 tag x: partners<=L0 1 (cap L0) 1 (cap 28), only at cap 0; balls 1 36; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 20 cap 29 tag x: partners<=L0 1 (cap L0) 1 (cap 29), only at cap 0; balls 1 41; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 20 cap 30 tag x: partners<=L0 1 (cap L0) 1 (cap 30), only at cap 0; balls 1 49; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 21 cap 21 tag x: partners<=L0 1 (cap L0) 1 (cap 21), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 21 cap 22 tag x: partners<=L0 1 (cap L0) 1 (cap 22), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 21 cap 23 tag x: partners<=L0 1 (cap L0) 1 (cap 23), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 21 cap 24 tag x: partners<=L0 1 (cap L0) 1 (cap 24), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 21 cap 25 tag x: partners<=L0 1 (cap L0) 1 (cap 25), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 21 cap 26 tag x: partners<=L0 1 (cap L0) 1 (cap 26), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 21 cap 27 tag x: partners<=L0 1 (cap L0) 1 (cap 27), only at cap 0; balls 1 25; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 21 cap 28 tag x: partners<=L0 1 (cap L0) 1 (cap 28), only at cap 0; balls 1 36; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 21 cap 29 tag x: partners<=L0 1 (cap L0) 1 (cap 29), only at cap 0; balls 1 41; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 21 cap 30 tag x: partners<=L0 1 (cap L0) 1 (cap 30), only at cap 0; balls 1 49; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 22 cap 22 tag x: partners<=L0 1 (cap L0) 1 (cap 22), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 22 cap 23 tag x: partners<=L0 1 (cap L0) 1 (cap 23), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 22 cap 24 tag x: partners<=L0 1 (cap L0) 1 (cap 24), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 22 cap 25 tag x: partners<=L0 1 (cap L0) 1 (cap 25), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 22 cap 26 tag x: partners<=L0 1 (cap L0) 1 (cap 26), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 22 cap 27 tag x: partners<=L0 1 (cap L0) 1 (cap 27), only at cap 0; balls 1 25; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 22 cap 28 tag x: partners<=L0 1 (cap L0) 1 (cap 28), only at cap 0; balls 1 36; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 22 cap 29 tag x: partners<=L0 1 (cap L0) 1 (cap 29), only at cap 0; balls 1 41; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 22 cap 30 tag x: partners<=L0 1 (cap L0) 1 (cap 30), only at cap 0; balls 1 49; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 23 cap 23 tag x: partners<=L0 1 (cap L0) 1 (cap 23), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 23 cap 24 tag x: partners<=L0 1 (cap L0) 1 (cap 24), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 23 cap 25 tag x: partners<=L0 1 (cap L0) 1 (cap 25), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 23 cap 26 tag x: partners<=L0 1 (cap L0) 1 (cap 26), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 23 cap 27 tag x: partners<=L0 1 (cap L0) 1 (cap 27), only at cap 0; balls 1 25; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 23 cap 28 tag x: partners<=L0 1 (cap L0) 1 (cap 28), only at cap 0; balls 1 36; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 23 cap 29 tag x: partners<=L0 1 (cap L0) 1 (cap 29), only at cap 0; balls 1 41; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 23 cap 30 tag x: partners<=L0 1 (cap L0) 1 (cap 30), only at cap 0; balls 1 49; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 24 cap 24 tag x: partners<=L0 1 (cap L0) 1 (cap 24), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 24 cap 25 tag x: partners<=L0 1 (cap L0) 1 (cap 25), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 24 cap 26 tag x: partners<=L0 1 (cap L0) 1 (cap 26), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 24 cap 27 tag x: partners<=L0 1 (cap L0) 2 (cap 27), only at cap 1; balls 1 25; 0.00s DIFFERENT
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 24 cap 28 tag x: partners<=L0 1 (cap L0) 2 (cap 28), only at cap 1; balls 1 36; 0.00s DIFFERENT
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 24 cap 29 tag x: partners<=L0 1 (cap L0) 2 (cap 29), only at cap 1; balls 1 41; 0.00s DIFFERENT
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 24 cap 30 tag x: partners<=L0 1 (cap L0) 2 (cap 30), only at cap 1; balls 1 49; 0.00s DIFFERENT
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 25 cap 25 tag x: partners<=L0 1 (cap L0) 1 (cap 25), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 25 cap 26 tag x: partners<=L0 1 (cap L0) 1 (cap 26), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 25 cap 27 tag x: partners<=L0 1 (cap L0) 2 (cap 27), only at cap 1; balls 1 25; 0.00s DIFFERENT
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 25 cap 28 tag x: partners<=L0 1 (cap L0) 5 (cap 28), only at cap 4; balls 1 36; 0.00s DIFFERENT
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 25 cap 29 tag x: partners<=L0 1 (cap L0) 5 (cap 29), only at cap 4; balls 1 41; 0.00s DIFFERENT
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 25 cap 30 tag x: partners<=L0 1 (cap L0) 5 (cap 30), only at cap 4; balls 1 49; 0.00s DIFFERENT
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 26 cap 26 tag x: partners<=L0 1 (cap L0) 1 (cap 26), only at cap 0; balls 1 1; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 26 cap 27 tag x: partners<=L0 1 (cap L0) 9 (cap 27), only at cap 8; balls 1 25; 0.00s DIFFERENT
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 26 cap 28 tag x: partners<=L0 1 (cap L0) 12 (cap 28), only at cap 11; balls 1 36; 0.00s DIFFERENT
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 26 cap 29 tag x: partners<=L0 1 (cap L0) 12 (cap 29), only at cap 11; balls 1 41; 0.00s DIFFERENT
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 26 cap 30 tag x: partners<=L0 1 (cap L0) 12 (cap 30), only at cap 11; balls 1 49; 0.00s DIFFERENT
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 27 cap 27 tag x: partners<=L0 25 (cap L0) 25 (cap 27), only at cap 0; balls 25 25; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 27 cap 28 tag x: partners<=L0 25 (cap L0) 28 (cap 28), only at cap 3; balls 25 36; 0.00s DIFFERENT
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 27 cap 29 tag x: partners<=L0 25 (cap L0) 28 (cap 29), only at cap 3; balls 25 41; 0.00s DIFFERENT
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 27 cap 30 tag x: partners<=L0 25 (cap L0) 28 (cap 30), only at cap 3; balls 25 49; 0.00s DIFFERENT
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 28 cap 28 tag x: partners<=L0 36 (cap L0) 36 (cap 28), only at cap 0; balls 36 36; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 28 cap 29 tag x: partners<=L0 36 (cap L0) 36 (cap 29), only at cap 0; balls 36 41; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 28 cap 30 tag x: partners<=L0 36 (cap L0) 36 (cap 30), only at cap 0; balls 36 49; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 29 cap 29 tag x: partners<=L0 41 (cap L0) 41 (cap 29), only at cap 0; balls 41 41; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 29 cap 30 tag x: partners<=L0 41 (cap L0) 41 (cap 30), only at cap 0; balls 41 49; 0.00s SAME
+P3SCAN W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy L0 30 cap 30 tag x: partners<=L0 49 (cap L0) 49 (cap 30), only at cap 0; balls 49 49; 0.00s SAME
+# p3scan: 91 lines, SAME 76, DIFFERENT 15, BUDGET 0, ball words 2240, 0.0s (add calls 42294, forward-move pairs examined 42294, B-move words built 0; words with every move examined: short 0, long segment 0)
+BALLCHECK W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy cap 24: sym 1 packed 1 same
+BALLCHECK W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy cap 25: sym 1 packed 1 same
+BALLCHECK W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy cap 26: sym 1 packed 1 same
+BALLCHECK W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy cap 27: sym 25 packed 25 same
+BALLCHECK W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy cap 28: sym 36 packed 36 same
+BALLCHECK W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy cap 29: sym 41 packed 41 same
+BALLCHECK W xxxxyXYYxyyxxxxyy s xxxyxxxyxxxyxxxyxy cap 30: sym 49 packed 49 same
+# ballcheck: 7 lines, 154 words, mismatches 0, time frozen_family_sym 0.00s, ball_packed 0.00s
+
+######## Q1: Theorem 3 stage algebra (experiments/round40_exact_stagecheck.py)
+stage checks 219760 violations 0
+
+######## Q1: P3 scans (open40 --p3scan); full outputs in results/round40_exact_scan_*.txt.gz
+=== scan_f3_p3.out: lines 8701; by status:    8701 SAME ; by cap:      13 32      38 33     206 34    1050 35     394 36    5799 37     715 38     486 39 
+=== scan_f3_p3b.out: lines 9446; by status:    9446 SAME ; by cap:    7226 39      78 40    1830 41       5 42     268 43       1 44      38 45 
+# p3scan: time limit reached
+# p3scan: 9446 lines, SAME 9446, DIFFERENT 0, BUDGET 0, ball words 375517970, 2261.4s (add calls 8836932581, forward-move pairs examined 8473900635, B-move words built 364582236; words with every move examined: short 18512, long segment 1895)
+=== scan_v20b25.out: lines 37573; by status:   37573 SAME ; by cap:     832 32     345 33    2341 34    8327 35    2322 36   12494 37    2714 38    8198 39 
+# p3scan: time limit reached
+# p3scan: 37573 lines, SAME 37573, DIFFERENT 0, BUDGET 0, ball words 53181573, 600.0s (add calls 1405645381, forward-move pairs examined 1367271310, B-move words built 44681404; words with every move examined: short 33817, long segment 7486)
