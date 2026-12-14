@@ -1,0 +1,108 @@
+# Round 37, track census: coset enumerations (own enumerator experiments/round37_census_tc.c, Felsch and HLT+lookahead; GAP 4.12 CosetTableFromGensAndRels)
+# All own runs: nice -n 10, ulimit -v 3000000, --max as stated (120,000,000 cosets = the 3 GB limit at 16+4 bytes per coset).
+# 'RESULT index=k ... verify_bad=0' = complete coset table, every relator closes at every coset (checked after the run).
+# 'RESULT fail' = the coset limit was reached (no conclusion).
+
+## 1. E(n) over <x>, GAP (experiments/round37_census_En.g; max 3,000,000), and L/<<b^(2n-1)>> (R35 section 4: = 1 implies E(n) = 1)
+E(3) 2n-1=5 over <x>: failed (3e6)  3589 ms
+E(4) 2n-1=7 over <x>: index 1  135 ms
+E(5) 2n-1=9 over <x>: index 1  66 ms
+E(6) 2n-1=11 over <x>: index 1  98 ms
+E(7) 2n-1=13 over <x>: index 1  194 ms
+E(8) 2n-1=15 over <x>: failed (3e6)  4164 ms
+E(9) 2n-1=17 over <x>: index 1  644 ms
+E(10) 2n-1=19 over <x>: index 1  1362 ms
+E(11) 2n-1=21 over <x>: index 1  2443 ms
+E(12) 2n-1=23 over <x>: failed (3e6)  2995 ms
+E(13) 2n-1=25 over <x>: failed (3e6)  2945 ms
+E(14) 2n-1=27 over <x>: failed (3e6)  3006 ms
+E(15) 2n-1=29 over <x>: failed (3e6)  3052 ms
+E(16) 2n-1=31 over <x>: failed (3e6)  3019 ms
+E(17) 2n-1=33 over <x>: failed (3e6)  3150 ms
+E(18) 2n-1=35 over <x>: failed (3e6)  3030 ms
+E(19) 2n-1=37 over <x>: failed (3e6)  3224 ms
+E(20) 2n-1=39 over <x>: failed (3e6)  3181 ms
+L/<<b^5>> (n=3): failed (3e6)  4050 ms
+L/<<b^7>> (n=4): order 1  120 ms
+L/<<b^9>> (n=5): order 1  84 ms
+L/<<b^11>> (n=6): order 1  152 ms
+L/<<b^13>> (n=7): order 1  104 ms
+L/<<b^15>> (n=8): failed (3e6)  4738 ms
+L/<<b^17>> (n=9): order 1  196 ms
+L/<<b^19>> (n=10): order 1  103 ms
+L/<<b^21>> (n=11): order 1  150 ms
+L/<<b^23>> (n=12): order 1  163 ms
+L/<<b^25>> (n=13): failed (3e6)  4562 ms
+L/<<b^27>> (n=14): order 1  207 ms
+L/<<b^29>> (n=15): order 1  103 ms
+L/<<b^31>> (n=16): order 1  162 ms
+L/<<b^33>> (n=17): order 1  164 ms
+L/<<b^35>> (n=18): failed (3e6)  4594 ms
+L/<<b^37>> (n=19): order 1  203 ms
+L/<<b^39>> (n=20): order 1  108 ms
+
+## 2. E(n) over <x>, own Felsch enumerator, max 100,000,000 (experiments/round37_census_En_tc.sh)
+E(4) 2n-1=7: RESULT index=1 maxlive=59375 totaldef=59385 time=0.0s verify_bad=0
+E(5) 2n-1=9: RESULT index=1 maxlive=122041 totaldef=124475 time=0.0s verify_bad=0
+E(6) 2n-1=11: RESULT index=1 maxlive=164018 totaldef=164047 time=0.0s verify_bad=0
+E(7) 2n-1=13: RESULT index=1 maxlive=265959 totaldef=266011 time=0.0s verify_bad=0
+E(8) 2n-1=15: RESULT fail max=100000000 maxlive=99181775 totaldef=136993169 live=99181775 time=26.6s
+E(9) 2n-1=17: RESULT index=1 maxlive=864404 totaldef=864689 time=0.2s verify_bad=0
+E(10) 2n-1=19: RESULT index=1 maxlive=1472046 totaldef=1472914 time=0.3s verify_bad=0
+E(11) 2n-1=21: RESULT index=1 maxlive=2655623 totaldef=2656822 time=0.5s verify_bad=0
+E(12) 2n-1=23: RESULT index=1 maxlive=4477603 totaldef=4480483 time=0.8s verify_bad=0
+E(13) 2n-1=25: RESULT fail max=100000000 maxlive=99096415 totaldef=141721946 live=99096415 time=27.5s
+E(14) 2n-1=27: RESULT index=1 maxlive=13474331 totaldef=13483204 time=2.6s verify_bad=0
+E(15) 2n-1=29: RESULT index=1 maxlive=18569005 totaldef=18579842 time=3.5s verify_bad=0
+E(16) 2n-1=31: RESULT index=1 maxlive=40403430 totaldef=40430321 time=8.0s verify_bad=0
+E(17) 2n-1=33: RESULT index=1 maxlive=55637295 totaldef=55669914 time=10.9s verify_bad=0
+E(18) 2n-1=35: RESULT fail max=100000000 maxlive=99955868 totaldef=100000000 live=99955868 time=20.1s
+E(19) 2n-1=37: RESULT fail max=100000000 maxlive=99943262 totaldef=100000000 live=99943262 time=20.2s
+E(20) 2n-1=39: RESULT fail max=100000000 maxlive=99941320 totaldef=100000000 live=99941320 time=20.7s
+
+## 3. C1, C2: H1 = <x,y | x^7, y^11, (x^-3 y)^2, (y^-4 x)^2>, H2 = <x,y | x^7, y^13, (x^-2 y)^2, (y^-6 x)^2>,
+##    triangle forms T1 = <a,c | a^7, c^11, (ac)^2, (a^2 c^-4)^2> (a = x^-3), T2 = <a,c | a^7, c^13, (ac)^2, (a^3 c^-6)^2> (a = x^-2); max 120,000,000
+H1 sub=x --felsch: RESULT fail max=120000000 maxlive=119780498 totaldef=120000000 live=119780498 time=14.0s
+H1 sub=x --hlt: RESULT fail max=120000000 maxlive=119564914 totaldef=120000000 live=119562096 time=12.2s
+H1 sub=y --felsch: RESULT fail max=120000000 maxlive=119772579 totaldef=120000000 live=119772579 time=14.2s
+H1 sub=y --hlt: RESULT fail max=120000000 maxlive=119556386 totaldef=120000000 live=119553955 time=12.7s
+H1 sub=1 --felsch: RESULT fail max=120000000 maxlive=119789714 totaldef=120000000 live=119789714 time=13.9s
+H1 sub=1 --hlt: RESULT fail max=120000000 maxlive=119580611 totaldef=120000000 live=119577966 time=11.6s
+T1 sub=a --felsch: RESULT fail max=120000000 maxlive=119833825 totaldef=120000000 live=119833825 time=15.8s
+T1 sub=a --hlt: RESULT fail max=120000000 maxlive=119045748 totaldef=120000000 live=118664463 time=13.1s
+T1 sub=c --felsch: RESULT fail max=120000000 maxlive=119834011 totaldef=120000000 live=119834011 time=16.1s
+T1 sub=c --hlt: RESULT fail max=120000000 maxlive=119035483 totaldef=120000000 live=118654652 time=12.8s
+H2 sub=x --felsch: RESULT fail max=120000000 maxlive=118279464 totaldef=134295291 live=118279464 time=25.4s
+H2 sub=x --hlt: RESULT fail max=120000000 maxlive=116348966 totaldef=120000000 live=115801677 time=14.2s
+H2 sub=y --felsch: RESULT fail max=120000000 maxlive=118385292 totaldef=134118192 live=118385292 time=27.9s
+H2 sub=y --hlt: RESULT fail max=120000000 maxlive=116200133 totaldef=120000000 live=115624060 time=14.7s
+H2 sub=1 --felsch: RESULT fail max=120000000 maxlive=118429448 totaldef=133906624 live=118429448 time=24.3s
+H2 sub=1 --hlt: RESULT fail max=120000000 maxlive=116533129 totaldef=120000000 live=116028396 time=13.5s
+T2 sub=a --felsch: RESULT fail max=120000000 maxlive=117784461 totaldef=136261191 live=117784461 time=40.4s
+T2 sub=a --hlt: RESULT fail max=120000000 maxlive=119773944 totaldef=128642226 live=119586556 time=31.2s
+T2 sub=c --felsch: RESULT fail max=120000000 maxlive=117721120 totaldef=136349335 live=117721120 time=43.2s
+T2 sub=c --hlt: RESULT fail max=120000000 maxlive=119757816 totaldef=128669270 live=119552952 time=27.7s
+
+## 4. C1, C2 over dihedral subgroups <u,v> (u, v involutions of H; index 1 would give H solvable and perfect, so H = 1); max 120,000,000
+H1 sub=XXXy,YYYYx --felsch: RESULT fail max=120000000 maxlive=119771138 totaldef=120000000 live=119771138 time=13.8s
+H1 sub=XXXy,YYYYx --hlt: RESULT fail max=120000000 maxlive=119561463 totaldef=120000000 live=119559047 time=13.8s
+H1 sub=XXXy,XXyX --felsch: RESULT fail max=120000000 maxlive=119782721 totaldef=120000000 live=119782721 time=17.7s
+H1 sub=XXXy,XXyX --hlt: RESULT fail max=120000000 maxlive=119562058 totaldef=120000000 live=119559693 time=13.1s
+H1 sub=XXXy,yXXX --felsch: RESULT fail max=120000000 maxlive=119670407 totaldef=120000000 live=119670407 time=14.6s
+H1 sub=XXXy,yXXX --hlt: RESULT fail max=120000000 maxlive=119326490 totaldef=120000000 live=119324349 time=12.0s
+H1 sub=YYYYx,xYYYY --felsch: RESULT fail max=120000000 maxlive=119769445 totaldef=120000000 live=119769445 time=14.0s
+H1 sub=YYYYx,xYYYY --hlt: RESULT fail max=120000000 maxlive=119546718 totaldef=120000000 live=119543894 time=11.9s
+H2 sub=XXy,YYYYYYx --felsch: RESULT fail max=120000000 maxlive=118276340 totaldef=134324088 live=118276340 time=26.3s
+H2 sub=XXy,YYYYYYx --hlt: RESULT fail max=120000000 maxlive=116239494 totaldef=120000000 live=115681179 time=19.8s
+H2 sub=XXy,XyX --felsch: RESULT fail max=120000000 maxlive=118264462 totaldef=134269636 live=118264462 time=34.6s
+H2 sub=XXy,XyX --hlt: RESULT fail max=120000000 maxlive=116228909 totaldef=120000000 live=115657338 time=21.1s
+H2 sub=XXy,yXX --felsch: RESULT fail max=120000000 maxlive=118253834 totaldef=134337792 live=118253834 time=36.3s
+H2 sub=XXy,yXX --hlt: RESULT fail max=120000000 maxlive=116215507 totaldef=120000000 live=115644579 time=19.8s
+H2 sub=YYYYYYx,xYYYYYY --felsch: RESULT fail max=120000000 maxlive=118271940 totaldef=134881515 live=118271940 time=37.1s
+H2 sub=YYYYYYx,xYYYYYY --hlt: RESULT fail max=120000000 maxlive=115815591 totaldef=120000000 live=115204512 time=22.4s
+
+## 5. Note added after the screens (results/round37_census_screen.txt): C2 maps onto 3D4(2) (order 211341312;
+##    certificates/round37_census_C2_3D4_2.txt), so |H2 : <x>| >= 211341312/7 = 30191616 and |H2 : <y>| >= 16257024;
+##    the failures of the H2/T2 enumerations at 1.2e8 cosets are therefore expected. The planned enumerations of the
+##    original presentations G1, G2 (x, y, both modes) were not run: they are equivalent to the H runs (G = 1 iff H = 1)
+##    and C2 is decided.

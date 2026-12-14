@@ -1,0 +1,112 @@
+# Round 37, track census: finite-quotient screens of C1 = (x^4yx^-3y, xy^7xy^-4) and C2 = (x^5yx^-2y, xy^7xy^-6)
+# All screens are exhaustive for the group S named (every hom with x of order 7, up to conjugacy); 'solutions' counts
+# pairs (x-class representative, involution s) with y = x^b s satisfying y^q = 1 and (y^-d x)^2 = 1.
+# C1: b=3, q=11, d=4.  C2: b=2, q=13, d=6.  Control (4,3,8,5) = (x^4yx^-3y, xy^8xy^-5) -> PSL(2,13).
+
+## 1. GAP involution screen, batch 1 (experiments/round37_census_invscreen_run.g; stopped by me after PSp(6,3),
+##    since C2 was decided; PSU(4,5), PSp(4,13), Ree(27) were therefore not screened)
+## reproduce: cd REPO; nice -n 10 bash -c 'ulimit -v 3000000; gap -q -o 2500m experiments/round37_census_invscreen_run.g < /dev/null'
+  HIT (4,3,8,5) -> PSL(2,13) [control]: original relators trivial: true  |<x,y>| = 1092
+(4,3,8,5) -> PSL(2,13) [control]: |S| = 1092, order-7 classes 3, involutions 91, solutions 14  (0 s)
+C1 -> PSL(3,11): |S| = 212427600, order-7 classes 2, involutions 16093, solutions 0  (0 s)
+C1 -> J1: |S| = 175560, order-7 classes 1, involutions 1463, solutions 0  (0 s)
+C1 -> HS: |S| = 44352000, order-7 classes 1, involutions 21175, solutions 0  (1 s)
+C1 -> McL: |S| = 898128000, order-7 classes 2, involutions 22275, solutions 0  (1 s)
+C1 -> PSU(6,2): |S| = 9196830720, order-7 classes 1, involutions 312543, solutions 0  (48 s)
+C1 -> Co3: |S| = 495766656000, order-7 classes 1, involutions 2778975, solutions 0  (546 s)
+C2 -> PSL(3,9): |S| = 42456960, order-7 classes 2, involutions 7371, solutions 0  (0 s)
+C2 -> PSL(3,13): |S| = 270178272, order-7 classes 3, involutions 30927, solutions 0  (0 s)
+C2 -> PSU(3,13): |S| = 811273008, order-7 classes 11, involutions 26533, solutions 0  (307 s)
+C2 -> PSL(3,16): |S| = 1425715200, order-7 classes 2, involutions 69615, solutions 0  (1 s)
+C2 -> Sz(8): |S| = 29120, order-7 classes 3, involutions 455, solutions 0  (0 s)
+C2 -> G2(3): |S| = 4245696, order-7 classes 1, involutions 7371, solutions 0  (0 s)
+  HIT C2 -> 3D4(2) [permutations: certificates/round37_census_C2_3D4_2.txt]: original relators trivial: true  |<x,y>| = 211341312
+C2 -> 3D4(2): |S| = 211341312, order-7 classes 4, involutions 69615, solutions 147  (22 s)
+C2 -> G2(4): |S| = 251596800, order-7 classes 1, involutions 69615, solutions 0  (8 s)
+C2 -> PSp(6,3): |S| = 4585351680, order-7 classes 1, involutions 196911, solutions 0  (42 s)
+
+## 2. GAP involution screen, batch 2 (experiments/round37_census_invscreen_run2.g; also writes the exports for section 4)
+C1 -> M23: |S| = 10200960, order-7 classes 2, involutions 3795, solutions 0  (0 s)
+C1 -> M24: |S| = 244823040, order-7 classes 2, involutions 43263, solutions 0  (0 s)
+exported 3D4(2)
+exported Co3
+exported Suz
+exported Co2
+exported Fi22
+
+## 3. GAP check of the C2 certificate and two small screens (experiments/round37_census_c2ident.g)
+orders 7 13
+x^5 y x^-2 y = 1: true; x y^7 x y^-6 = 1: true
+|<X,Y>| = 211341312, simple: true, type: rec(name := "3D(4,2)", parameter := 2, series := "3D", shortname := "3D4(2)" )
+homomorphism C2 -> <X,Y> defined: true, surjective: true
+C1 -> M22: |S| = 443520, order-7 classes 2, involutions 1155, solutions 0 (0 s)
+C2 -> PSL(2,13): |S| = 1092, order-7 classes 3, involutions 91, solutions 0 (0 s)
+
+## 4. Compiled exhaustive scanner (experiments/round37_census_scan.c), controls reproducing the GAP numbers
+## build: gcc -O2 -march=native -o scan experiments/round37_census_scan.c ; run: ./scan EXPORT b q d
+### control: C2 -> 3D4(2) (expect 147 solutions, as GAP)
+HIT class 0 element 1068 x-rep 3: original relators trivial 1 1
+HIT class 0 element 1116 x-rep 3: original relators trivial 1 1
+HIT class 0 element 1153 x-rep 3: original relators trivial 1 1
+class 0: size 68796, enumerated 68796 (complete), solutions 147
+class 1: size 819, enumerated 819 (complete), solutions 0
+SUMMARY n=819 k7=4 involution classes 2, involutions scanned 69615, all classes complete: yes, solutions 147
+### control: C1 -> Co3 (expect 0 solutions over 2778975 involutions, as GAP)
+class 0: size 2608200, enumerated 2608200 (complete), solutions 0
+class 1: size 170775, enumerated 170775 (complete), solutions 0
+SUMMARY n=276 k7=1 involution classes 2, involutions scanned 2778975, all classes complete: yes, solutions 0
+
+## 5. PGL(3, Fbar_l) for every prime l (experiments/round37_census_pgl3char3.py; char-free defect entries)
+## reproduce: python3 -B experiments/round37_census_pgl3char3.py C1 ; ... C2 ; ... 5,4,7,4
+C1: 1575 hypergeometric triples, 28 Galois orbits, N = 462
+C1: orbits 28, orbits with gcd != 1: 0, gcd divisible by 3: 0
+C2: 2310 hypergeometric triples, 42 Galois orbits, N = 546
+C2: orbits 42, orbits with gcd != 1: 0, gcd divisible by 3: 0
+control 5,4,7,4: 3780 hypergeometric triples, 52 Galois orbits, N = 594
+  orbit ((0, 66, 132), (39, 93, 363)) (size 30): gcd = 2812664781782894485727281  (divisible by 3: False)
+  orbit ((0, 66, 528), (27, 297, 567)) (size 15): gcd = 2812664781782894485727281  (divisible by 3: False)
+  orbit ((66, 132, 198), (51, 213, 429)) (size 30): gcd = 2812664781782894485727281  (divisible by 3: False)
+  orbit ((66, 132, 396), (45, 99, 153)) (size 30): gcd = 2812664781782894485727281  (divisible by 3: False)
+  orbit ((66, 198, 528), (39, 93, 363)) (size 30): gcd = 2812664781782894485727281  (divisible by 3: False)
+control 5,4,7,4: orbits 52, orbits with gcd != 1: 5, gcd divisible by 3: 0
+
+## 6. Independent (non-GAP) verification of the C2 certificate
+## reproduce: python3 -B experiments/round37_census_c2cert.py verify certificates/round37_census_C2_3D4_2.txt --order
+degree 819; order(X) = 7, order(Y) = 13
+relator x^5 y x^-2 y trivial: True; relator x y^7 x y^-6 trivial: True
+(x^-2 y)^2 trivial: True; (y^-6 x)^2 trivial: True; X non-trivial: True
+<X,Y> transitive on 819 points: True
+CERTIFICATE VALID: C2 has a non-trivial permutation image, hence C2 != 1
+|<X,Y>| (sympy Schreier-Sims) = 211341312  (|3D4(2)| = 211341312)
+## character table check: smallest non-trivial degree of 3D4(2) is 26 (ctbllib: degrees 1, 26, 52, 196, ...)
+
+## 7. Epimorphisms C2 ->> 3D4(2) (experiments/round37_census_c2epi.g)
+per order-7 class [|C(x)|, solutions, generating]: [ [ 1176, 0, 0 ], [ 1176, 0, 0 ], [ 1176, 0, 0 ], [ 49, 147, 147 ] ]
+epimorphisms up to inner automorphisms: 3
+
+## 8. Compiled scanner, C1 against Suz, Co2, Fi22 (exports from experiments/round37_census_invscreen_run2.g)
+## reproduce: ./scan exp_Suz.txt 3 11 4 ; ./scan exp_Co2.txt 3 11 4 ; ./scan exp_Fi22.txt 3 11 4
+=== C1 -> Suz (b=3, q=11, d=4) start 06:20:48
+class 0: size 2779920, enumerated 2779920 (complete), solutions 0
+class 1: size 135135, enumerated 135135 (complete), solutions 0
+SUMMARY n=1782 k7=1 involution classes 2, involutions scanned 2915055, all classes complete: yes, solutions 0
+=== end 06:21:30
+=== C1 -> Co2 (b=3, q=11, d=4) start 06:21:30
+class 0: size 1024650, enumerated 1024650 (complete), solutions 0
+class 1: size 28690200, enumerated 28690200 (complete), solutions 0
+class 2: size 56925, enumerated 56925 (complete), solutions 0
+SUMMARY n=2300 k7=1 involution classes 3, involutions scanned 29771775, all classes complete: yes, solutions 0
+=== end 06:32:29
+=== C1 -> Fi22 (b=3, q=11, d=4) start 06:32:29
+class 0: size 1216215, enumerated 1216215 (complete), solutions 0
+class 1: size 36486450, enumerated 36486450 (complete), solutions 0
+class 2: size 3510, enumerated 3510 (complete), solutions 0
+SUMMARY n=3510 k7=1 involution classes 3, involutions scanned 37706175, all classes complete: yes, solutions 0
+=== end 06:54:13
+
+## 9. PSL(5,4) (experiments/round37_census_invscreen_run3.g writes the export; then ./scan exp_L5_4.txt 3 11 4)
+PSL(5,4): |S| = 258492255436800, degree 341, classes 335, order-7 classes 2, involution classes 2 of sizes [ 86955, 21912660 ]
+exported PSL(5,4)
+class 0: size 86955, enumerated 86955 (complete), solutions 0
+class 1: size 21912660, enumerated 21912660 (complete), solutions 0
+SUMMARY n=341 k7=2 involution classes 2, involutions scanned 21999615, all classes complete: yes, solutions 0
