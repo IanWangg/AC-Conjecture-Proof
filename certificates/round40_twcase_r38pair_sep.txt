@@ -1,0 +1,4 @@
+# Round 40 twcase: R38's open (K_adj) pair (decided in R39 by a degree-30 action) re-separated by the holonomy separator: a 3-layer (degree 24) over a degree-8 base action
+# reproduce: printf 'XXXXYYxYXyyyXyyyXYxxxxy XXXyxxy XXXXyxxxy\nXXXXYYxYXyyyXyyyXYxxxxy XXXyxxy XYxYYYxYXyyyXyyy\n' | ./hol 8 200 5,7,11,13 2,3,5,7  (hol = gcc -O2 -o hol experiments/round40_twcase_hol.c)
+PERM twcase40 XXXXYYxYXyyyXyyyXYxxxxy XXXyxxy XXXXyxxxy 24 2,0,1,6,7,8,9,10,11,15,16,17,3,4,5,18,19,20,21,22,23,13,14,12 3,4,5,9,10,11,13,14,12,7,8,6,15,16,17,19,20,18,0,1,2,21,22,23  # base degree 8, p = 3, dim H^ab/p = 2
+PERM twcase40 XXXXYYxYXyyyXyyyXYxxxxy XXXyxxy XYxYYYxYXyyyXyyy 24 2,0,1,6,7,8,9,10,11,15,16,17,3,4,5,18,19,20,21,22,23,13,14,12 3,4,5,9,10,11,13,14,12,7,8,6,15,16,17,19,20,18,0,1,2,21,22,23  # base degree 8, p = 3, dim H^ab/p = 2

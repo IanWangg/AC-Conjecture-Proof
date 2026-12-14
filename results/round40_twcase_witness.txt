@@ -1,0 +1,14 @@
+# (TW-inf) case-1 witness, normal frame P = 5 (round40_twcase_witness.py)
+T = xxxxxyy ; t = XYYYXyy ; phi = (x -> yxx, y -> x), phi(t) ~ T^-1
+|m1| = 715, |m2| = 629, |w| = 658
+key(5, w) == KEY[5]: True
+key(5, phi(w)) == KEY[5]: True
+frame difference mu(theta_5)^-1 mu(phi) mu(theta_5) = (5, -2, 7, -3); left D-coset (2, -1, -1, 0) vs D = (1, -1, 0, -1)
+Whitehead-minimal length of w: 658 (a T(2,5) or T(2,7) word has minimal length 7 or 9)
+ab(w) = (-7, -3), ab(t) = (-2, -1), det = 1
+w = xxxxxxxyyXYYYxyyXYYYXXXyyXYYYxyyXYYYXXXXXXyyXYYYxxxxxyyyxYYXyyyxYYXXXyyXYYYxxxxxyyyxYYXyyyxYYXXXyyXYYYXyyXYYYxxxxxyyyxYYXyyyxYYXXXyyXYYYxxxxxyyyxYYXyyyxYYXXXyyXYYYXyyXYYYxxxxxyyyxYYXyyyxYYXXXyyXYYYxxxxxyyyxYYXyyyxYYXXXyyXYYYxxyyXYYYxyyXYYYXXXXXyyyxYYxyyyxYYxxxyyXYYYxyyXYYYXXXXXyyyxYYxxxyyXYYYxyyXYYYXXXXXyyyxYYxyyyxYYxxxyyXYYYxyyXYYYXXXXXyyyxYYxxxyyXYYYxyyXYYYXXXXXyyyxYYxyyyxYYxxxxxxyyyxYYXyyyxYYXXXyyXYYYxxyyXYYYxyyXYYYXXXXXXyyXYYYXyyXYYYxxyyXYYYxyyXYYYXXXXXXyyXYYYXyyXYYYxxyyXYYYxyyXYYYXXXXXyyyxYYxxxxxxyyyxYYXyyyxYYXXyyyxYYxyyyxYYxxxxxxyyyxYYXyyyxYYXXyyyxYYxyyyxYYxxxxxxyyyxYYXyyyxYYXXyyyxYYxxxyyXYYYxyyXYYYXXXXXXyyXYYYXXXXXyXYXYXXYXYXXYXYXyxxyxyxxyxyxx
+# python3 experiments/round40_twcase_wpartners.py 30  (independent re-test with the R38 partner code: all torus partners of w)
+partner 5 XXXXXYY 7 frame (1, -1, 0, -1)
+partner 5 XYYYXyy 7 frame (2, -1, -1, 0)
+# type 5 tested 8 torus words of length <= 30
+# type 7 tested 5 torus words of length <= 30
