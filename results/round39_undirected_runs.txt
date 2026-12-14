@@ -1,0 +1,943 @@
+# Round 39, track undirected: run log (research/round-39-undirected.md). All heavy runs: nice -n 10, ulimit -v 3000000, shared 4 vCPU machine.
+# Build: g++ -O2 -march=native -std=c++17 -o open39 experiments/round39_undirected_open.cpp   (source md5 c1423b7b714792ef95500738d1d54942)
+# Closure runs: WD=. experiments/round39_undirected_run.sh ./open39 TAG CLASS BWL L [--symbfs --symconnect --descend]  (TAG suffix _d = directed default mode, _u = undirected)
+# Every output line of each run except the FAMOPEN lines (their cases are in the certificates named in the report) and the exact-torus family lines.
+
+## Part 1. Validation of the undirected frozen_connect: ./open39 --conncheck conncheck.in   (input md5 a1654a268cdf8a27f11a0b6a2eaed4e3)
+# input: xxyxY xyy 11 40
+# input: xxyXYY xxy 11 40
+# input: xyXYxY xxxy 11 40
+# input: xxxyXYxyy xy 12 40
+# input: xxyyXY xxxy 11 40
+# input: xxyXyy xxy 11 40
+# input: xxxyy xyxY 12 40
+# input: xxxyXYYXyxxYY xYxYxYxYxy 22 30
+# input: xxxyXXyyxYYYXy xxxxyXy 24 30
+# input: xxxxyXXYxyy xyxyxyxyxY 22 30
+CONNCHECK W xxyxY s xyy cap 11: ball 828
+CONNCHECK W xxyXYY s xxy cap 11: ball 388
+CONNCHECK W xyXYxY s xxxy cap 11: ball 190
+CONNCHECK W xxxyXYxyy s xy cap 12: ball 82
+CONNCHECK W xxyyXY s xxxy cap 11: ball 104
+CONNCHECK W xxyXyy s xxy cap 11: ball 219
+CONNCHECK W xxxyy s xyxY cap 12: ball 547
+CONNCHECK W xxxyXYYXyxxYY s xYxYxYxYxy cap 22: ball 47
+CONNCHECK W xxxyXXyyxYYYXy s xxxxyXy cap 24: ball 397
+CONNCHECK W xxxxyXXYxyy s xyxyxyxyxY cap 22: ball 221
+# conncheck: positives 370 connected 370 (paths checked 919 steps, bad paths 0); negatives 360 not connected 360
+
+## Part 2. Run v22_b24_L28_d
+# round36_torus_open exacttorus=1 wl<=21 bwl<=24 L=28 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/v22_f0_c28.seeds seeds/v22_f1_c28.seeds
+# seeds 1426: torus partners skipped 20, partner WL > 21 skipped 0; seed T(2,P) reflections checked 1426 (outside D: 0); seed frame coincidences outside D 0; start nodes 337 (classes 337)
+HUBOPEN xxxxxxxyXXXXXXYYYY xYxYYYYYY xxxxxxYXXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,11) t A,B,e,a=7,-6,4,-5 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 28)
+HUBOPEN xxxxxxxyXXXXXXYYYY xYxYYYYYY xxYYYYY R 1,1,0,-1 F 2,1,1,0 T(2,5) t' A,B,e,a=7,-6,4,-5 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 28)
+HUBOPEN xxxxxxxyXXXXXXYYYY xYxYYYYYY xxxxxxxxYXXXXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,15) t A,B,e,a=6,-7,4,-8 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 28)
+# nodes 20698 (by depth: 1:337 2:5106 3:8747 4:3539 5:1813 6:571 7:219 8:150 9:72 10:44 11:31 12:22 13:21 14:7 15:3 16:4 17:2 18:4 19:1 20:2 21:1 22:2; by kind: plain:16869 torus-reentry:3829), classes 11562, frozen-family searches 12002 (hit budget: 0; skipped as explored components: 8696), states 216696, recorded states 186784
+# torus states met: T(2,13):349 T(2,5):11513
+# torus re-entry nodes created 3829 (hub partners 0): T(2,13):19 T(2,5):3810
+# hub classes met 4; hub nodes 4; Lemma-S T(2,.) partner tests 9: R in D 6, R outside D 3 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 3; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxxyXXXXXYYYYYY(2) xxxxxxxxyXXXXXyyyy(3) xxxxxxxyXXXXXXYYYY(3) xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 0), words 19509, block sequences 19507; re-entries into a known family skipped 3827, spawns into a known family 7348, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 0; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 11862, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 15.9s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 12002 (budget-full 0), classes with a component 11562, (class, double coset D F Stab(W)) pairs 11597, distinct T(2,.) end states 11516, nodes not processed (depth/maxnodes) 0
+# family test (cap 32, budget 100000): classes 11562 (Stab infinite/large: 0), (component pair, tau) triples 14129, with g outside D 53: connected (FAMESC) 0, not connected (FAMOPEN) 53, skipped by --famtestmax 0; 0.4s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+EXIT 0
+# sig md5 f5ad5e315a0bab3c9d717c073881ba4b
+# cls md5 749f14eec735e3af24b25f05b4458806
+# stderr (last 2 lines):
+# node 20000 / 20234, 16s
+# node 20500 / 20576, 16s
+
+## Part 3. Run v22_b24_L28_u
+# round36_torus_open exacttorus=1 wl<=21 bwl<=24 L=28 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/v22_f0_c28.seeds seeds/v22_f1_c28.seeds
+# seeds 1426: torus partners skipped 20, partner WL > 21 skipped 0; seed T(2,P) reflections checked 1426 (outside D: 0); seed frame coincidences outside D 0; start nodes 337 (classes 337)
+HUBOPEN xxxxxxxyXXXXXXYYYY xYxYYYYYY xxxxxxYXXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,11) t A,B,e,a=7,-6,4,-5 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 28)
+HUBOPEN xxxxxxxyXXXXXXYYYY xYxYYYYYY xxYYYYY R 1,1,0,-1 F 2,1,1,0 T(2,5) t' A,B,e,a=7,-6,4,-5 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 28)
+HUBOPEN xxxxxxxyXXXXXXYYYY xYxYYYYYY xxxxxxxxYXXXXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,15) t A,B,e,a=6,-7,4,-8 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 28)
+# nodes 20698 (by depth: 1:337 2:5106 3:8747 4:3539 5:1813 6:571 7:219 8:150 9:72 10:44 11:31 12:22 13:21 14:7 15:3 16:4 17:2 18:4 19:1 20:2 21:1 22:2; by kind: plain:16869 torus-reentry:3829), classes 11562, frozen-family searches 12002 (hit budget: 0; skipped as explored components: 8696), states 217256, recorded states 187154
+# torus states met: T(2,13):349 T(2,5):11513
+# torus re-entry nodes created 3829 (hub partners 0): T(2,13):19 T(2,5):3810
+# hub classes met 4; hub nodes 4; Lemma-S T(2,.) partner tests 9: R in D 6, R outside D 3 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 3; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxxyXXXXXYYYYYY(2) xxxxxxxxyXXXXXyyyy(3) xxxxxxxyXXXXXXYYYY(3) xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 612, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 8, directed fallback 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 505, shortened 500, to length <= L 444, plateau steps 0, descended word in an explored component (not re-explored) 357
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 0), words 19509, block sequences 19507; re-entries into a known family skipped 3827, spawns into a known family 7348, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 0; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 11862, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 29.5s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 12002 (budget-full 0), classes with a component 11562, (class, double coset D F Stab(W)) pairs 11597, distinct T(2,.) end states 11516, nodes not processed (depth/maxnodes) 0
+# family test (cap 32, budget 100000): classes 11562 (Stab infinite/large: 0), (component pair, tau) triples 14129, with g outside D 53: connected (FAMESC) 0, not connected (FAMOPEN) 53, skipped by --famtestmax 0; 0.1s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 53, connected 0, fallbacks to the directed search (words > 60) 0
+EXIT 0
+# sig md5 85ec7cf58e21f1ca16d91e736a1d32e3
+# cls md5 749f14eec735e3af24b25f05b4458806
+# stderr (last 2 lines):
+# node 20000 / 20234, 28s
+# node 20500 / 20576, 29s
+
+## Part 4. Run v20b_b25_L26_d
+# round36_torus_open exacttorus=1 wl<=21 bwl<=25 L=26 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/v20b_f0_c28.seeds seeds/v20b_f1_c28.seeds
+# seeds 7154: torus partners skipped 20, partner WL > 21 skipped 0; seed T(2,P) reflections checked 7154 (outside D: 0); seed frame coincidences outside D 0; start nodes 1681 (classes 1681)
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxxxxYXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,9) t A,B,e,a=6,-5,4,-4 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxYYYYY R 1,1,0,-1 F 2,1,1,0 T(2,5) t' A,B,e,a=6,-5,4,-4 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxxxxxxYXXXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,13) t A,B,e,a=5,-6,4,-7 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+# nodes 327856 (by depth: 1:1681 2:48862 3:125537 4:83027 5:38387 6:14987 7:7144 8:4368 9:1780 10:975 11:476 12:346 13:145 14:95 15:10 16:22 17:4 18:4 19:3 20:3; by kind: plain:292800 torus-reentry:35056), classes 174671, frozen-family searches 212958 (hit budget: 0; skipped as explored components: 114898), states 1614339, recorded states 860262
+# torus states met: T(2,11):4153 T(2,5):205978
+# torus re-entry nodes created 35056 (hub partners 0): T(2,11):63 T(2,5):34993
+# hub classes met 4; hub nodes 148; Lemma-S T(2,.) partner tests 441: R in D 438, R outside D 3 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 3; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxyXXXXYYYYYY(2) xxxxxxxyXXXXyyyy(3) xxxxxxyXXXXXYYYY(3) xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 0), words 47959, block sequences 47957; re-entries into a known family skipped 35054, spawns into a known family 135718, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 0; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 210131, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 266.5s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 212958 (budget-full 0), classes with a component 174671, (class, double coset D F Stab(W)) pairs 174926, distinct T(2,.) end states 172461, nodes not processed (depth/maxnodes) 0
+# family test (cap 30, budget 100000): classes 174671 (Stab infinite/large: 0), (component pair, tau) triples 635075, with g outside D 901: connected (FAMESC) 0, not connected (FAMOPEN) 901, skipped by --famtestmax 0; 11.3s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+EXIT 0
+# sig md5 090069603fb4f0f9a1d98108070d3d6d
+# cls md5 d56c4e2345d98007550e7bb3c40bfb94
+# stderr (last 2 lines):
+# node 327000 / 327455, 266s
+# node 327500 / 327648, 266s
+
+## Part 5. Run v20b_b25_L26_u
+# round36_torus_open exacttorus=1 wl<=21 bwl<=25 L=26 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/v20b_f0_c28.seeds seeds/v20b_f1_c28.seeds
+# seeds 7154: torus partners skipped 20, partner WL > 21 skipped 0; seed T(2,P) reflections checked 7154 (outside D: 0); seed frame coincidences outside D 0; start nodes 1681 (classes 1681)
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxxxxYXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,9) t A,B,e,a=6,-5,4,-4 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxYYYYY R 1,1,0,-1 F 2,1,1,0 T(2,5) t' A,B,e,a=6,-5,4,-4 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxxxxxxYXXXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,13) t A,B,e,a=5,-6,4,-7 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+# nodes 328259 (by depth: 1:1681 2:49200 3:126163 4:82833 5:38100 6:14928 7:7136 8:4357 9:1778 10:975 11:476 12:346 13:145 14:95 15:10 16:22 17:4 18:4 19:3 20:3; by kind: plain:292893 torus-reentry:35366), classes 174745, frozen-family searches 212740 (hit budget: 0; skipped as explored components: 115519), states 1528778, recorded states 860662
+# torus states met: T(2,11):3856 T(2,5):205761
+# torus re-entry nodes created 35366 (hub partners 0): T(2,11):63 T(2,5):35303
+# hub classes met 4; hub nodes 6; Lemma-S T(2,.) partner tests 15: R in D 12, R outside D 3 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 3; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxyXXXXYYYYYY(2) xxxxxxxyXXXXyyyy(3) xxxxxxyXXXXXYYYY(3) xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 4128, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 16, directed fallback 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 50672, shortened 50655, to length <= L 50338, plateau steps 0, descended word in an explored component (not re-explored) 37490
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 0), words 47959, block sequences 47957; re-entries into a known family skipped 35364, spawns into a known family 135482, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 0; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 209617, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 564.9s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 212740 (budget-full 0), classes with a component 174745, (class, double coset D F Stab(W)) pairs 175000, distinct T(2,.) end states 172535, nodes not processed (depth/maxnodes) 0
+# family test (cap 30, budget 100000): classes 174745 (Stab infinite/large: 0), (component pair, tau) triples 611491, with g outside D 901: connected (FAMESC) 0, not connected (FAMOPEN) 901, skipped by --famtestmax 0; 2.1s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 901, connected 0, fallbacks to the directed search (words > 60) 0
+EXIT 0
+# sig md5 545b6efb35320215c96984e47e47fcb4
+# cls md5 7354622fdd4797ed8dad6d8bd6d52479
+# stderr (last 2 lines):
+# node 327500 / 327921, 563s
+# node 328000 / 328138, 564s
+
+## Part 6. Run e562_b30_L32_d
+# round36_torus_open exacttorus=1 wl<=22 bwl<=30 L=32 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/e562_A_c30.seeds seeds/e562_B_c29.seeds
+# seeds 68: torus partners skipped 20, partner WL > 22 skipped 0; seed T(2,P) reflections checked 68 (outside D: 0); seed frame coincidences outside D 0; start nodes 12 (classes 12)
+HUBSEP xxxxxyy xxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYxxyxyxxyxxy xyxyxY R 3,1,-8,-3 T(2,3): family keys differ (exact, Lemma K)
+HUBSEP xxxxxxxyy xxxxxxxyyxxxyxxxyxxxxyxxxyxxxyxYXXXXYXXXYXXXYxxxyxy xyxyxY R 1,0,1,-1 T(2,3): family keys differ (exact, Lemma K)
+# nodes 42327 (by depth: 1:12 2:2265 3:11764 4:13657 5:7093 6:3895 7:1879 8:892 9:407 10:261 11:65 12:18 13:24 14:24 15:38 16:10 17:12 18:8 19:3; by kind: plain:40204 torus-reentry:2123), classes 19086, frozen-family searches 19779 (hit budget: 0; skipped as explored components: 22548), states 328755, recorded states 211684
+# torus states met: T(2,5):3010 T(2,7):17565
+# torus re-entry nodes created 2123 (hub partners 0): T(2,5):4 T(2,7):2119
+# hub classes met 2; hub nodes 2; Lemma-S T(2,.) partner tests 2: R in D 0, R outside D 2 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 2, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxyy(1) xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 2), words 2, block sequences 0; re-entries into a known family skipped 2121, spawns into a known family 17407, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 2; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 20575, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 17; time 31.9s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 19779 (budget-full 0), classes with a component 19086, (class, double coset D F Stab(W)) pairs 19086, distinct T(2,.) end states 19563, nodes not processed (depth/maxnodes) 0
+# family test (cap 36, budget 100000): classes 19086 (Stab infinite/large: 0), (component pair, tau) triples 75051, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+EXIT 0
+# sig md5 e9c0d1a977d5a48dd2ca0c7c595d77a4
+# cls md5 2f042f614cc78d3636215a20b1d0e790
+# stderr (last 2 lines):
+# node 41000 / 41687, 31s
+# node 42000 / 42145, 32s
+
+## Part 7. Run e562_b30_L32_u
+# round36_torus_open exacttorus=1 wl<=22 bwl<=30 L=32 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/e562_A_c30.seeds seeds/e562_B_c29.seeds
+# seeds 68: torus partners skipped 20, partner WL > 22 skipped 0; seed T(2,P) reflections checked 68 (outside D: 0); seed frame coincidences outside D 0; start nodes 12 (classes 12)
+HUBSEP xxxxxyy xxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYxxyxyxxyxxy xyxyxY R 3,1,-8,-3 T(2,3): family keys differ (exact, Lemma K)
+HUBSEP xxxxxxxyy xxxxxxxyyxxxyxxxyxxxxyxxxyxxxyxYXXXXYXXXYXXXYxxxyxy xyxyxY R 1,0,1,-1 T(2,3): family keys differ (exact, Lemma K)
+# nodes 42663 (by depth: 1:12 2:2561 3:12401 4:13976 5:6796 6:3430 7:1725 8:892 9:407 10:261 11:65 12:18 13:24 14:24 15:38 16:10 17:12 18:8 19:3; by kind: plain:40244 torus-reentry:2419), classes 19124, frozen-family searches 19557 (hit budget: 0; skipped as explored components: 23106), states 279457, recorded states 216542
+# torus states met: T(2,5):2752 T(2,7):17343
+# torus re-entry nodes created 2419 (hub partners 0): T(2,5):4 T(2,7):2415
+# hub classes met 2; hub nodes 2; Lemma-S T(2,.) partner tests 2: R in D 0, R outside D 2 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 2, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxyy(1) xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 43212, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 0, directed fallback 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 445, shortened 445, to length <= L 445, plateau steps 0, descended word in an explored component (not re-explored) 431
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 2), words 2, block sequences 0; re-entries into a known family skipped 2417, spawns into a known family 17153, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 2; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 20095, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 17; time 84.0s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 19557 (budget-full 0), classes with a component 19124, (class, double coset D F Stab(W)) pairs 19124, distinct T(2,.) end states 19605, nodes not processed (depth/maxnodes) 0
+# family test (cap 36, budget 100000): classes 19124 (Stab infinite/large: 0), (component pair, tau) triples 34092, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 0, connected 0, fallbacks to the directed search (words > 60) 0
+EXIT 0
+# sig md5 713b1cb57630f75032641551d4bb12c3
+# cls md5 e6bb3e367d635182ee57f98b40f39161
+# stderr (last 2 lines):
+# node 38500 / 40604, 75s
+# node 42000 / 42392, 82s
+
+## Part 8. Run e562_b32_L32_u
+# round36_torus_open exacttorus=1 wl<=22 bwl<=32 L=32 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/e562_A_c30.seeds seeds/e562_B_c29.seeds
+# seeds 68: torus partners skipped 20, partner WL > 22 skipped 0; seed T(2,P) reflections checked 68 (outside D: 0); seed frame coincidences outside D 0; start nodes 12 (classes 12)
+HUBSEP xxxxxyy xxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYxxyxyxxyxxy xyxyxY R 3,1,-8,-3 T(2,3): family keys differ (exact, Lemma K)
+HUBSEP xxxxxxxyy xxxxxxxyyxxxyxxxyxxxxyxxxyxxxyxYXXXXYXXXYXXXYxxxyxy xyxyxY R 1,0,1,-1 T(2,3): family keys differ (exact, Lemma K)
+# nodes 226714 (by depth: 1:12 2:7347 3:44336 4:70426 5:43997 6:27424 7:14293 8:8300 9:4517 10:2606 11:1325 12:734 13:514 14:387 15:274 16:182 17:26 18:14; by kind: plain:219647 torus-reentry:7067), classes 95167, frozen-family searches 103131 (hit budget: 0; skipped as explored components: 123583), states 927570, recorded states 535685
+# torus states met: T(2,5):14563 T(2,7):90342
+# torus re-entry nodes created 7067 (hub partners 0): T(2,5):4 T(2,7):7063
+# hub classes met 2; hub nodes 2; Lemma-S T(2,.) partner tests 2: R in D 0, R outside D 2 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 2, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxyy(1) xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 155451, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 0, directed fallback 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 8066, shortened 8066, to length <= L 8066, plateau steps 0, descended word in an explored component (not re-explored) 7960
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 2), words 2, block sequences 0; re-entries into a known family skipped 7065, spawns into a known family 89179, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 2; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 104905, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 134; time 538.9s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 103131 (budget-full 0), classes with a component 95167, (class, double coset D F Stab(W)) pairs 95167, distinct T(2,.) end states 96400, nodes not processed (depth/maxnodes) 0
+# family test (cap 36, budget 100000): classes 95167 (Stab infinite/large: 0), (component pair, tau) triples 256056, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.1s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 0, connected 0, fallbacks to the directed search (words > 60) 0
+EXIT 0
+# sig md5 080a304e98446ca93b15ff39c868fd4d
+# cls md5 227431b3cb6fcac66739d18958a544f2
+# stderr (last 2 lines):
+# node 226000 / 226350, 537s
+# node 226500 / 226675, 538s
+
+## Part 9. Run v20b_b26_L26_u
+# round36_torus_open exacttorus=1 wl<=21 bwl<=26 L=26 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/v20b_f0_c28.seeds seeds/v20b_f1_c28.seeds
+# seeds 7154: torus partners skipped 20, partner WL > 21 skipped 0; seed T(2,P) reflections checked 7154 (outside D: 0); seed frame coincidences outside D 0; start nodes 1681 (classes 1681)
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxxxxYXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,9) t A,B,e,a=6,-5,4,-4 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxYYYYY R 1,1,0,-1 F 2,1,1,0 T(2,5) t' A,B,e,a=6,-5,4,-4 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxxxxxxYXXXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,13) t A,B,e,a=5,-6,4,-7 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxxxyXXXXXYYYY xxxxxxyXXyXXXXXyXyXyxxxYYYY xxxxxYXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,9) t A,B,e,a=6,-5,4,-4 depth 3 <D,R> infinite(>200) (not found: partner cap 31, budget 30000)
+HUBOPEN xxxxxxyXXXXXYYYY xxxxxxyXXyXXXXXyXyXyxxxYYYY xxYYYYY R 1,1,0,-1 F 2,1,1,0 T(2,5) t' A,B,e,a=6,-5,4,-4 depth 3 <D,R> infinite(>200) (not found: partner cap 31, budget 30000)
+HUBOPEN xxxxxxyXXXXXYYYY xxxxxxyXXyXXXXXyXyXyxxxYYYY xxxxxxxYXXXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,13) t A,B,e,a=5,-6,4,-7 depth 3 <D,R> infinite(>200) (not found: partner cap 31, budget 30000)
+HUBOPEN xxxxxxyXXXXXYYYY xxxxxYxxxyXXXXXyXyXyXXXyyyy xxxxxYXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,9) t A,B,e,a=6,-5,4,-4 depth 3 <D,R> infinite(>200) (not found: partner cap 31, budget 30000)
+HUBOPEN xxxxxxyXXXXXYYYY xxxxxYxxxyXXXXXyXyXyXXXyyyy xxYYYYY R 1,1,0,-1 F 2,1,1,0 T(2,5) t' A,B,e,a=6,-5,4,-4 depth 3 <D,R> infinite(>200) (not found: partner cap 31, budget 30000)
+HUBOPEN xxxxxxyXXXXXYYYY xxxxxYxxxyXXXXXyXyXyXXXyyyy xxxxxxxYXXXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,13) t A,B,e,a=5,-6,4,-7 depth 3 <D,R> infinite(>200) (not found: partner cap 31, budget 30000)
+# nodes 568077 (by depth: 1:1681 2:62143 3:214138 4:162459 5:67407 6:30187 7:15669 8:7268 9:3299 10:1735 11:960 12:637 13:259 14:135 15:38 16:29 17:22 18:11; by kind: plain:521161 torus-reentry:46916), classes 269358, frozen-family searches 378975 (hit budget: 0; skipped as explored components: 189102), states 2820008, recorded states 1261407
+# torus states met: T(2,11):8302 T(2,5):366488
+# torus re-entry nodes created 46916 (hub partners 0): T(2,11):63 T(2,5):46853
+# hub classes met 4; hub nodes 9; Lemma-S T(2,.) partner tests 24: R in D 15, R outside D 9 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 9; extra membership searches 6; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxyXXXXYYYYYY(2) xxxxxxxyXXXXyyyy(3) xxxxxxyXXXXXYYYY(3) xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 6563, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 119, directed fallback 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 125158, shortened 125140, to length <= L 124633, plateau steps 1, descended word in an explored component (not re-explored) 108928
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 0), words 47959, block sequences 47957; re-entries into a known family skipped 46914, spawns into a known family 217941, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 0; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 374790, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 872.7s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 378975 (budget-full 0), classes with a component 269358, (class, double coset D F Stab(W)) pairs 269693, distinct T(2,.) end states 266544, nodes not processed (depth/maxnodes) 0
+# family test (cap 30, budget 100000): classes 269358 (Stab infinite/large: 0), (component pair, tau) triples 2286786, with g outside D 1424: connected (FAMESC) 0, not connected (FAMOPEN) 1424, skipped by --famtestmax 0; 3.0s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 1430, connected 0, fallbacks to the directed search (words > 60) 0
+EXIT 0
+# sig md5 26e9f07f70ff00b5445fe7329048ae25
+# cls md5 2d2fb146d4e830e4735d1b476d1c82f6
+# stderr (last 2 lines):
+# node 567500 / 567797, 871s
+# node 568000 / 568033, 873s
+
+## Part 10. Signature comparisons: python3 experiments/round38_coverage_sigcompare.py REF directed.sig undirected.sig
+|D| = 12
+OLD runs/sig_v22_b24_L28_d.txt: components 12002, classes 11562, states 11597, T(2,.) end states 11516
+NEW runs/sig_v22_b24_L28_u.txt: components 12002, classes 11562, states 11597, T(2,.) end states 11516
+classes: new not old 0, old not new 0
+states: new not old 0, old not new 0
+end states: new not old 0, old not new 0
+NEW end states with reflection outside D: 0
+new end states by (type, R): 
+|D| = 12
+OLD runs/sig_v20b_b25_L26_d.txt: components 212958, classes 174671, states 174926, T(2,.) end states 172461
+NEW runs/sig_v20b_b25_L26_u.txt: components 212740, classes 174745, states 175000, T(2,.) end states 172535
+classes: new not old 74, old not new 0
+states: new not old 74, old not new 0
+end states: new not old 74, old not new 0
+NEW end states with reflection outside D: 0
+new end states by (type, R): T(2,5) 1,3,0,-1 x74
+NEW STATE xxxxxxxxyXXXXYXyxyXYYxyXy 0,1,-1,1
+NEW STATE xxxxxxxxyXXXXYXyxyyxYYXXy 0,1,-1,1
+NEW STATE xxxxxxxxyxYYxyyXXYXyXXXXy 0,1,-1,1
+NEW STATE xxxxxxxxyxYYxyyXXyXYXXXXy 0,1,-1,1
+NEW STATE xxxxxxxxyxYYxyyXyxyxyXXXy 0,1,-1,1
+|D| = 12
+OLD runs/sig_e562_b30_L32_d.txt: components 19779, classes 19086, states 19086, T(2,.) end states 19563
+NEW runs/sig_e562_b30_L32_u.txt: components 19557, classes 19124, states 19124, T(2,.) end states 19605
+classes: new not old 38, old not new 0
+states: new not old 38, old not new 0
+end states: new not old 42, old not new 0
+NEW end states with reflection outside D: 0
+new end states by (type, R): T(2,7) 1,1,0,-1 x38, T(2,5) 2,1,-3,-2 x4
+NEW STATE xxxxxxxxyXXXyXyXXyyyxyyyxYXYYY 1,-1,-3,2
+NEW STATE xxxxxxxyXXXXyXYXXYYYxYYYxyXyyy 1,0,-3,-1
+NEW STATE xxxxxxxyXXXyXYXXXyyyxyXYYYXYYY 1,-1,-3,2
+NEW STATE xxxxxxyXXXXyXyXXXYYYxYXyyyXyyy 1,0,-3,-1
+NEW STATE xxxxxyxxyyyXyyyXYxYYYXXXXYXXXY 1,0,-3,-1
+|D| = 12
+OLD runs/sig_e562_b30_L32_u.txt: components 19557, classes 19124, states 19124, T(2,.) end states 19605
+NEW runs/sig_e562_b32_L32_u.txt: components 103131, classes 95167, states 95167, T(2,.) end states 96400
+classes: new not old 76043, old not new 0
+states: new not old 76043, old not new 0
+end states: new not old 76795, old not new 0
+NEW end states with reflection outside D: 0
+new end states by (type, R): T(2,7) 1,1,0,-1 x67150, T(2,5) 2,1,-3,-2 x9623, T(2,5) 1,0,-3,-1 x22
+NEW STATE xxxxxxxxxxxxyyXXXYXXXyyXXyyyxyyy 1,-1,-3,2
+NEW STATE xxxxxxxxxxxyXXXXYYXXYYxYxYYXXYYY 1,0,-3,-1
+NEW STATE xxxxxxxxxxxyXXyxyyXXyyyxyyyXXyyy 1,-1,-3,2
+NEW STATE xxxxxxxxxxxyXXyyXXyyyxyyyXXyyxyy 1,-1,-3,2
+NEW STATE xxxxxxxxxxxyXXyyyXXyyxyxyyXXyyyy 1,-1,-3,2
+|D| = 12
+OLD runs/sig_v20b_b25_L26_u.txt: components 212740, classes 174745, states 175000, T(2,.) end states 172535
+NEW runs/sig_v20b_b26_L26_u.txt: components 378975, classes 269358, states 269693, T(2,.) end states 266544
+classes: new not old 94613, old not new 0
+states: new not old 94693, old not new 0
+end states: new not old 94009, old not new 0
+NEW end states with reflection outside D: 0
+new end states by (type, R): T(2,5) 1,3,0,-1 x90358, T(2,11) 1,0,-1,-1 x3651
+NEW STATE xxxxxxxxxxxxxyXYYXyyyyyyyy 1,-3,-1,2
+NEW STATE xxxxxxxxxxxyXXXXYXXXXYYYYY 0,1,-1,-1
+NEW STATE xxxxxxxxxxxyXXXXYYYYXXXXYY 0,1,-1,-1
+NEW STATE xxxxxxxxxxxyXXXYXXXXYYYYXY 0,1,-1,-1
+NEW STATE xxxxxxxxxxxyXXXYYYYXXXXYXY 0,1,-1,-1
+|D| = 12
+OLD ../coverage38/runs/u26.sig: components 81015, classes 77725, states 78103, T(2,.) end states 74198
+NEW runs/f3x.sig: components 81020, classes 77727, states 78105, T(2,.) end states 74200
+classes: new not old 2, old not new 0
+states: new not old 2, old not new 0
+end states: new not old 2, old not new 0
+NEW end states with reflection outside D: 0
+new end states by (type, R): T(2,5) 1,-3,0,-1 x2
+NEW STATE xxxxyXXYYXyXYxxxxYXy 0,1,-1,-3
+NEW STATE xxxxyXXYYxxxxYXyXYXy 0,1,-1,-3
+
+## Part 11. F3 bwl 21 L 26 with descent and exact caps: WD=. experiments/round38_coverage_run.sh ./open39 f3x --symconnect --descend --c16exact --e1prime
+# round36_torus_open exacttorus=0 wl<=16 bwl<=21 L=26 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=0 redepth=1000 twl=40 files: seeds/f3_A_c28.seeds seeds/f3_B_c30.seeds
+# seeds 230522: torus partners skipped 62, partner WL > 16 skipped 216842; seed T(2,P) reflections checked 230522 (outside D: 0); seed frame coincidences outside D 0; start nodes 896 (classes 854)
+HUBOPEN xxxxxxyyxyy xxyxxyxxyxxyxxyxyxy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxyXXXYYYY xYxYYYYYY xxxYXXY R 1,0,-1,-1 F 2,1,-1,0 T(2,5) t A,B,e,a=4,-3,4,-2 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxyXXXYYYY xYxYYYYYY xxYYYYY R 1,-1,0,-1 F 2,1,-1,0 T(2,5) t' A,B,e,a=4,-3,4,-2 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxyXXXYYYY xYxYYYYYY xxxxxYXXXXY R 1,0,-1,-1 F 2,1,-1,0 T(2,9) t A,B,e,a=3,-4,4,-5 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxxxyyxyy xxxxxyxyxxyxxyxxyxxyxxyxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 3 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxyxyxyxxyxxyxxyxxyxyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 3 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxyxxyxyxyxxyxxyxxyxyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 3 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxyxxyxxyxxyxxyxxyxyxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 3 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxyxxyxxyxxyxxyxxyxyxxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 3 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxyxyxxyxxyxxyxxyxxyxxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 3 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxyxxyxxyxxyxxyxyxyxyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 3 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxxyxxyxxyxxyxxyxYXXXXXyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 3 <D,R> infinite(>200) (not found: partner cap 35, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxxxxyyxyXXYXXYXXYXXYXy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 3 <D,R> infinite(>200) (not found: partner cap 33, budget 30000)
+HUBOPEN xxxxxxyyxyy xxyxxyxxyxxyxxyxxyxYXYYXyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 4 <D,R> infinite(>200) (not found: partner cap 33, budget 30000)
+HUBOPEN xxxxxxyyxyy xxyxxyxxyxxyxyxYXYYxyyxyyxy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 4 <D,R> infinite(>200) (not found: partner cap 31, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxyxxyxxyxxyxyxyxxyxyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 4 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxyxxyxxyxyxyxxyxxyxyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 4 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+# nodes 137993 (by depth: 1:896 2:30832 3:60878 4:29092 5:9588 6:3550 7:1383 8:666 9:370 10:261 11:157 12:97 13:74 14:56 15:33 16:17 17:7 18:8 19:5 20:6 21:5 22:4 23:2 24:4 25:2; by kind: plain:137993), classes 77727, frozen-family searches 81020 (hit budget: 293; skipped as explored components: 56973), states 3641404, recorded states 2588538
+# torus states met: T(2,5):70176 T(2,7):6508
+# hub classes met 9; hub nodes 24; Lemma-S T(2,.) partner tests 36: R in D 19, R outside D 17 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 17; extra membership searches 13; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxxxyXYYYYYY(1) xxxxxxxxyXXXXXXYYYY(2) xxxxxxxxyxxxYYYYYYYY(2) xxxxxxxxyxxxyyyyyy(2) xxxxxxyyXYYYYY(2) xxxxxxyyxyy(1) xxxxxxyyyyXyyyy(1) xxxxxyXXyyyy(3) xxxxyXXXYYYY(3)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: --bfscap 0, --c16exact 1: non-torus frozen families searched inside larger balls (C'(1/6) components at cap L+4m-1: 8109), words of length <= 26 processed; ball states 49168989, balls at the budget 290 (NOT EXHAUSTIVE AT THE CAP)
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 48694111, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 0, directed fallback 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 3181, shortened 3155, to length <= L 3121, plateau steps 0, descended word in an explored component (not re-explored) 2769
+# Round 39: --c16exact caps with E(W) of Theorem 1'; C'(1/6) components searched at cap max(L, |start|) + E: 8109 (start word longer than L: 0); C'(1/6) components whose cap would exceed 60 (searched at the default cap, not exact): 0
+# T(2,P) end states: reflection in D 76684, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 1478.3s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 81020 (budget-full 293), classes with a component 77727, (class, double coset D F Stab(W)) pairs 78105, distinct T(2,.) end states 74200, nodes not processed (depth/maxnodes) 0
+INFSTAB class xxxyXYxyxYXXyXYXyXY (WL 19, 3 components, 2 Stab generators): not enumerable by the family test, written for round37_exact_infstab.py
+INFSTAB class xxxxyXXYXyxYxyXXYXyXY (WL 21, 2 components, 2 Stab generators): not enumerable by the family test, written for round37_exact_infstab.py
+INFSTAB class xxxxxyxYXyXYXXyXYXyXY (WL 21, 3 components, 2 Stab generators): not enumerable by the family test, written for round37_exact_infstab.py
+INFSTAB class xxxxyxYxyXXYXyXYXyXXY (WL 21, 2 components, 2 Stab generators): not enumerable by the family test, written for round37_exact_infstab.py
+# family test (cap 30, budget 100000): classes 77727 (Stab infinite/large: 4), (component pair, tau) triples 129565, with g outside D 916: connected (FAMESC) 0, not connected (FAMOPEN) 916, skipped by --famtestmax 0; 4.2s
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 929, connected 0, fallbacks to the directed search (words > 60) 0
+EXIT 0
+# sig md5 acfc049f8b9d1047c00d48cf558ad858
+# infstab md5 488194ffb8094b971350908b4e57b82e
+# runs/f3x.sig: component lines {'lines': 81020, 'budget-full': 293, "C'(1/6)": 8109, "C'(1/6), budget-full": 293, "P3, not C'(1/6)": 18307}
+# budget-full component lines of f3x.sig: 293 lines, 287 distinct (class word, minimal word) pairs; pairs not among the (W, s) of results/round38_coverage_c16scan.txt: 0
+
+## Part 12. Post-processing (experiments/round39_undirected_process.sh) outputs
+# proc_f3b21x.txt
+== f3b21x (f3x)
+# nodes 137993 (by depth: 1:896 2:30832 3:60878 4:29092 5:9588 6:3550 7:1383 8:666 9:370 10:261 11:157 12:97 13:74 14:56 15:33 16:17 17:7 18:8 19:5 20:6 21:5 22:4 23:2 24:4 25:2; by kind: plain:137993), classes 77727, frozen-family searches 81020 (hit budget: 293; skipped as explored components: 56973), states 3641404, recorded states 2588538
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: --bfscap 0, --c16exact 1: non-torus frozen families searched inside larger balls (C'(1/6) components at cap L+4m-1: 8109), words of length <= 26 processed; ball states 49168989, balls at the budget 290 (NOT EXHAUSTIVE AT THE CAP)
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 48694111, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 0, directed fallback 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 3181, shortened 3155, to length <= L 3121, plateau steps 0, descended word in an explored component (not re-explored) 2769
+# Round 39: --c16exact caps with E(W) of Theorem 1'; C'(1/6) components searched at cap max(L, |start|) + E: 8109 (start word longer than L: 0); C'(1/6) components whose cap would exceed 60 (searched at the default cap, not exact): 0
+# T(2,P) end states: reflection in D 76684, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 1478.3s
+# signature: components 81020 (budget-full 293), classes with a component 77727, (class, double coset D F Stab(W)) pairs 78105, distinct T(2,.) end states 74200, nodes not processed (depth/maxnodes) 0
+# family test (cap 30, budget 100000): classes 77727 (Stab infinite/large: 4), (component pair, tau) triples 129565, with g outside D 916: connected (FAMESC) 0, not connected (FAMOPEN) 916, skipped by --famtestmax 0; 4.2s
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 929, connected 0, fallbacks to the directed search (words > 60) 0
+FAMOPEN lines: 916
+FAMESC lines: 0
+ESCAPE, HUBESC or COINCIDENCE lines: 0
+# f3b21x: 916 FAMOPEN lines, 916 distinct cases (keys: W up to rotation/inversion, {u, v} up to rotation/inversion)
+# reuse: FTHREE 912, copied MAT/PERM 4, new 0
+sepsearch: 0 separated, 0 not found
+perm: 0 PERM, 0 NOSEP
+# lines by type: {'FTHREE': 912, 'MAT': 4}; undecided 0
+912 FTHREE OK
+4 MAT OK
+ALL OK
+wrote 4 normalised class words to runs/f3x_infcls.txt
+# xxxyXYxyxYXXyXYXyXY counts 1 1 2 1 2 3 20 nodes 18043 complete
+# xxxxyXXYXyxYxyXXYXyXY counts 1 1 1 1 2 1 9 nodes 19911 complete
+# xxxxxyxYXyXYXXyXYXyXY counts 1 1 2 1 7 18 35 nodes 21702 complete
+# xxxxyxYxyXXYXyXYXyXXY counts 1 1 1 1 2 1 2 nodes 19506 complete
+# classes 4, representations of degree 3..7 printed 112, classes with incomplete search (budget) 0
+RESULT xxxyXYxyxYXXyXYXyXY : DECIDED: no element outside D
+RESULT xxxxyXXYXyxYxyXXYXyXY : DECIDED: no element outside D
+RESULT xxxxxyxYXyXYXXyXYXyXY : DECIDED: no element outside D
+RESULT xxxxyxYxyXXYXyXYXyXXY : DECIDED: no element outside D
+ALL CHECKS PASSED
+8
+HUBOPEN lines 17: tenth-hub type 14, Lemma-H type 3, not covered 0
+# proc_hubcheck.txt
+# python3 experiments/round36_fthree_hubcheck.py runs/v22_b24_L28_u.hubopen (3 lines)
+HUBOPEN lines 3: tenth-hub type 0, Lemma-H type 3, not covered 0
+# python3 experiments/round36_fthree_hubcheck.py runs/v20b_b25_L26_u.hubopen (3 lines)
+HUBOPEN lines 3: tenth-hub type 0, Lemma-H type 3, not covered 0
+# python3 experiments/round36_fthree_hubcheck.py runs/f3x.hubopen (17 lines)
+HUBOPEN lines 17: tenth-hub type 14, Lemma-H type 3, not covered 0
+# proc_sepcheck.txt
+# python3 experiments/round36_coord_sepcheck.py certificates/round39_undirected_v22b24u_sep.txt
+49 FTHREE OK
+4 MAT OK
+ALL OK
+# python3 experiments/round36_coord_sepcheck.py certificates/round39_undirected_v20b25u_sep.txt
+57 FTHREE OK
+842 MAT OK
+2 PERM OK
+ALL OK
+# python3 experiments/round36_coord_sepcheck.py certificates/round39_undirected_f3b21x_sep.txt
+912 FTHREE OK
+4 MAT OK
+ALL OK
+# proc_v20b26u.txt
+== v20b26u (v20b_b26_L26_u)
+# nodes 568077 (by depth: 1:1681 2:62143 3:214138 4:162459 5:67407 6:30187 7:15669 8:7268 9:3299 10:1735 11:960 12:637 13:259 14:135 15:38 16:29 17:22 18:11; by kind: plain:521161 torus-reentry:46916), classes 269358, frozen-family searches 378975 (hit budget: 0; skipped as explored components: 189102), states 2820008, recorded states 1261407
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 6563, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 119, directed fallback 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 125158, shortened 125140, to length <= L 124633, plateau steps 1, descended word in an explored component (not re-explored) 108928
+# T(2,P) end states: reflection in D 374790, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 872.7s
+# signature: components 378975 (budget-full 0), classes with a component 269358, (class, double coset D F Stab(W)) pairs 269693, distinct T(2,.) end states 266544, nodes not processed (depth/maxnodes) 0
+# family test (cap 30, budget 100000): classes 269358 (Stab infinite/large: 0), (component pair, tau) triples 2286786, with g outside D 1424: connected (FAMESC) 0, not connected (FAMOPEN) 1424, skipped by --famtestmax 0; 3.0s
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 1430, connected 0, fallbacks to the directed search (words > 60) 0
+FAMOPEN lines: 1424
+FAMESC lines: 0
+ESCAPE, HUBESC or COINCIDENCE lines: 0
+# v20b26u: 1424 FAMOPEN lines, 1424 distinct cases (keys: W up to rotation/inversion, {u, v} up to rotation/inversion)
+# reuse: FTHREE 57, copied MAT/PERM 841, new 526
+sepsearch: 525 separated, 1 not found
+# xxxxxyxYxYXXXXYYXyyXYXyyXy counts 1 1 2 1 2 5 2 3 nodes 154410 complete
+# classes 1, representations of degree 3..8 printed 15, classes with incomplete search (budget) 0
+perm: 0 PERM, 1 NOSEP
+# lines by type: {'FTHREE': 57, 'MAT': 1364, 'PERM': 2}; undecided 1
+57 FTHREE OK
+1364 MAT OK
+2 PERM OK
+ALL OK
+no INFSTAB blocks in runs/inf_v20b_b26_L26_u.txt
+HUBOPEN lines 9: tenth-hub type 0, Lemma-H type 3, not covered 6
+# proc_v20b26u_extra.txt
+# Extra separations for v20b_b26_L26_u (after experiments/round39_undirected_process.sh):
+# (1) the FAMOPEN case left undecided by the pipeline: ./sepsearch P47 S47 G47 P53 S53 G53 P59 S59 P61 S61 P67 S67 P71 S71 P73 S73 P79 S79 P83 S83 P89 S89 P97 S97 G17 G19 G23 < sep/fam1382.new
+v20b26u_1382 X xxxxxyxYxYXXXXYYXyyXYXyyXy xxxxxYXXXXYxYYxyy xxxxxyyXyXXXXXYYXyyXy
+v20b26u_1382 P47 SEPARATED a=[0,46,1,16] b=[0,10,14,23] W=-I
+# (2) the 6 HUBOPEN lines not covered by Lemma H (state s of length 27): ./sepsearch P5 S5 G5 ... P43 S43 < sep/hub26.new
+hub26_4 X xxxxxxyXXXXXYYYY xxxxxxyXXyXXXXXyXyXyxxxYYYY xxxxxYXXXXY
+hub26_5 X xxxxxxyXXXXXYYYY xxxxxxyXXyXXXXXyXyXyxxxYYYY xxYYYYY
+hub26_6 X xxxxxxyXXXXXYYYY xxxxxxyXXyXXXXXyXyXyxxxYYYY xxxxxxxYXXXXXXY
+hub26_7 X xxxxxxyXXXXXYYYY xxxxxYxxxyXXXXXyXyXyXXXyyyy xxxxxYXXXXY
+hub26_8 X xxxxxxyXXXXXYYYY xxxxxYxxxyXXXXXyXyXyXXXyyyy xxYYYYY
+hub26_9 X xxxxxxyXXXXXYYYY xxxxxYxxxyXXXXXyXyXyXXXyyyy xxxxxxxYXXXXXXY
+hub26_4 P11 SEPARATED a=[0,10,1,2] b=[1,2,1,3] W=I
+hub26_5 P11 SEPARATED a=[0,10,1,2] b=[1,2,1,3] W=I
+hub26_6 P11 SEPARATED a=[0,10,1,2] b=[1,2,1,3] W=I
+hub26_7 P11 SEPARATED a=[0,10,1,2] b=[1,2,1,3] W=I
+hub26_8 P11 SEPARATED a=[0,10,1,2] b=[1,2,1,3] W=I
+hub26_9 P11 SEPARATED a=[0,10,1,2] b=[1,2,1,3] W=I
+# both added as MAT lines to certificates/round39_undirected_v20b26u_sep.txt; python3 experiments/round36_coord_sepcheck.py certificates/round39_undirected_v20b26u_sep.txt:
+57 FTHREE OK
+1371 MAT OK
+2 PERM OK
+ALL OK
+
+## Part 13. Censuses (experiments/round39_undirected_t4.py, experiments/round39_undirected_p3.py census)
+# census_fraction_f3x.txt
+runs/f3x.sig: component lines {'lines': 81020, 'budget-full': 293, "C'(1/6)": 8109, "C'(1/6), budget-full": 293, "P3, not C'(1/6)": 18307}
+# census_gaining.txt
+results/round38_coverage_scan30.txt: DIFFERENT lines 495: {'not C(7)': 487, 'C(7)': 8}
+# census_p3_f3x.txt
+runs/f3x.sig: lines {'all': 81020, "C'(1/6)": 8109, 'P3': 26416, 'C(7)': 56594, "P3, not C'(1/6)": 18307}
+runs/f3x.sig: classes {'classes': 77727, "C'(1/6)": 8033, 'P3': 26232, "P3, not C'(1/6)": 18199, 'C(7)': 55895}
+runs/f3x.sig: P3 classes that are not C'(1/6), by (m, |W|, E(W)): (3, 15, 18):8, (3, 16, 16):19, (3, 17, 14):308, (3, 18, 12):229, (4, 17, 30):18, (4, 18, 28):19, (4, 19, 26):1217, (4, 20, 24):1078, (4, 21, 22):14006, (5, 19, 42):25, (5, 20, 40):18, (5, 21, 38):1229, (6, 21, 54):25
+# census_p3_larger.txt
+runs/sig_v20b_b26_L26_u.txt: lines {'all': 378975, 'C(7)': 293882, 'P3': 145991, "P3, not C'(1/6)": 98028, "C'(1/6)": 47963}
+runs/sig_v20b_b26_L26_u.txt: classes {'classes': 269358, "C'(1/6)": 44708, 'P3': 123441, "P3, not C'(1/6)": 78733, 'C(7)': 229636}
+runs/sig_v20b_b26_L26_u.txt: P3 classes that are not C'(1/6), by (m, |W|, E(W)): (3, 17, 14):1, (4, 19, 26):13, (4, 20, 24):22, (4, 21, 22):716, (4, 22, 20):673, (4, 23, 18):6451, (4, 24, 16):4927, (5, 19, 42):1, (5, 20, 40):5, (5, 21, 38):167, (5, 22, 36):124, (5, 23, 34):3640, (5, 24, 32):2571, (5, 25, 30):27093, (5, 26, 28):22169, (6, 21, 54):9, (6, 22, 52):11, (6, 23, 50):501, (6, 24, 48):266, (6, 25, 46):4961, (6, 26, 44):3717, (7, 23, 66):20, (7, 24, 64):5, (7, 25, 62):406, (7, 26, 60):250, (8, 25, 78):11, (8, 26, 76):3
+runs/sig_e562_b32_L32_u.txt: lines {'all': 103131, 'C(7)': 97732, 'P3': 70042, "P3, not C'(1/6)": 39048, "C'(1/6)": 30994}
+runs/sig_e562_b32_L32_u.txt: classes {'classes': 95167, "C'(1/6)": 30662, 'P3': 66438, "P3, not C'(1/6)": 35776, 'C(7)': 91012}
+runs/sig_e562_b32_L32_u.txt: P3 classes that are not C'(1/6), by (m, |W|, E(W)): (4, 21, 22):1, (4, 23, 18):5, (4, 24, 16):5, (5, 21, 38):1, (5, 23, 34):6, (5, 24, 32):4, (5, 25, 30):44, (5, 26, 28):64, (5, 27, 26):337, (5, 28, 24):557, (5, 29, 22):1978, (5, 30, 20):3163, (6, 25, 46):5, (6, 26, 44):10, (6, 27, 42):106, (6, 28, 40):156, (6, 29, 38):950, (6, 30, 36):1786, (6, 31, 34):7402, (6, 32, 32):13536, (7, 25, 62):1, (7, 26, 60):1, (7, 27, 58):8, (7, 28, 56):14, (7, 29, 54):141, (7, 30, 52):196, (7, 31, 50):1489, (7, 32, 48):3132, (8, 29, 70):14, (8, 30, 68):17, (8, 31, 66):233, (8, 32, 64):346, (9, 29, 86):1, (9, 31, 82):24, (9, 32, 80):43
+done
+# census_p3_undirected.txt
+runs/sig_v22_b24_L28_u.txt: lines {'all': 12002, 'C(7)': 7114, 'P3': 1306, "P3, not C'(1/6)": 1306}
+runs/sig_v22_b24_L28_u.txt: classes {'classes': 11562, "C'(1/6)": 0, 'P3': 1304, "P3, not C'(1/6)": 1304, 'C(7)': 7047}
+runs/sig_v22_b24_L28_u.txt: P3 classes that are not C'(1/6), by (m, |W|, E(W)): (4, 21, 22):25, (4, 22, 20):27, (4, 23, 18):142, (4, 24, 16):277, (5, 21, 38):2, (5, 22, 36):10, (5, 23, 34):275, (5, 24, 32):396, (6, 21, 54):1, (6, 22, 52):2, (6, 23, 50):46, (6, 24, 48):87, (7, 23, 66):6, (7, 24, 64):8
+runs/sig_v20b_b25_L26_u.txt: lines {'all': 212740, 'C(7)': 164512, 'P3': 82669, "P3, not C'(1/6)": 58057, "C'(1/6)": 24612}
+runs/sig_v20b_b25_L26_u.txt: classes {'classes': 174745, "C'(1/6)": 22999, 'P3': 74300, "P3, not C'(1/6)": 51301, 'C(7)': 143454}
+runs/sig_v20b_b25_L26_u.txt: P3 classes that are not C'(1/6), by (m, |W|, E(W)): (3, 17, 14):1, (4, 19, 26):13, (4, 20, 24):22, (4, 21, 22):714, (4, 22, 20):673, (4, 23, 18):6357, (4, 24, 16):4908, (5, 19, 42):1, (5, 20, 40):5, (5, 21, 38):165, (5, 22, 36):124, (5, 23, 34):3571, (5, 24, 32):2533, (5, 25, 30):26162, (6, 21, 54):9, (6, 22, 52):11, (6, 23, 50):496, (6, 24, 48):262, (6, 25, 46):4848, (7, 23, 66):20, (7, 24, 64):5, (7, 25, 62):390, (8, 25, 78):11
+runs/sig_e562_b30_L32_u.txt: lines {'all': 19557, 'C(7)': 18060, 'P3': 11523, "P3, not C'(1/6)": 9745, "C'(1/6)": 1778}
+runs/sig_e562_b30_L32_u.txt: classes {'classes': 19124, "C'(1/6)": 1778, 'P3': 11291, "P3, not C'(1/6)": 9513, 'C(7)': 17720}
+runs/sig_e562_b30_L32_u.txt: P3 classes that are not C'(1/6), by (m, |W|, E(W)): (4, 21, 22):1, (4, 23, 18):5, (4, 24, 16):5, (5, 21, 38):1, (5, 23, 34):6, (5, 24, 32):4, (5, 25, 30):44, (5, 26, 28):64, (5, 27, 26):337, (5, 28, 24):557, (5, 29, 22):1946, (5, 30, 20):3158, (6, 25, 46):5, (6, 26, 44):10, (6, 27, 42):106, (6, 28, 40):156, (6, 29, 38):934, (6, 30, 36):1781, (7, 25, 62):1, (7, 26, 60):1, (7, 27, 58):8, (7, 28, 56):14, (7, 29, 54):141, (7, 30, 52):196, (8, 29, 70):14, (8, 30, 68):17, (9, 29, 86):1
+done
+# census_t4_f3x.txt
+runs/f3x.cls: lines {'all': 77727, "C'(1/4)": 59668, "C'(1/4), not C'(1/6)": 51635, "C'(1/6)": 8033, 'T(4)': 6}
+runs/f3x.cls: classes {'classes': 77727, 'T(4)': 6, "C'(1/6)": 8033, "C'(1/4)": 59668, "C'(1/4)-T(4)": 0}; brute force = criterion on all 77727 classes
+runs/f3x.cls: T(4) classes (first 20): ['xxxxxxyyxyy', 'xxxxxxxxxyxxyyy', 'xxxxxxxxyxxxyyyyyy', 'xxxxxyxxxyxxxyyyyy', 'xxxxxyyxxxyxxxyyyy', 'xxxxxyyyxxxyxxxyyy']
+# census_t4_larger.txt
+runs/cls_v20b_b26_L26_u.txt: lines {'all': 269358, "C'(1/4)": 212343, "C'(1/4), not C'(1/6)": 167635, "C'(1/6)": 44708, 'T(4)': 3}
+runs/cls_v20b_b26_L26_u.txt: classes {'classes': 269358, 'T(4)': 3, "C'(1/6)": 44708, "C'(1/4)": 212343, "C'(1/4)-T(4)": 0}; brute force = criterion on all 269358 classes
+runs/cls_v20b_b26_L26_u.txt: T(4) classes (first 20): ['xxxxxxxxxyyxxyy', 'xxxxxxxxxxxyy', 'xxxxxyy']
+runs/cls_e562_b32_L32_u.txt: lines {'all': 95167, "C'(1/4)": 83280, "C'(1/4), not C'(1/6)": 52618, "C'(1/6)": 30662, 'T(4)': 2}
+runs/cls_e562_b32_L32_u.txt: classes {'classes': 95167, 'T(4)': 2, "C'(1/6)": 30662, "C'(1/4)": 83280, "C'(1/4)-T(4)": 0}; brute force = criterion on all 95167 classes
+runs/cls_e562_b32_L32_u.txt: T(4) classes (first 20): ['xxxxxyy', 'xxxxxxxyy']
+# census_t4_undirected.txt
+runs/cls_v22_b24_L28_u.txt: lines {'all': 11562, "C'(1/4)": 4213, "C'(1/4), not C'(1/6)": 4213, 'T(4)': 3}
+runs/cls_v22_b24_L28_u.txt: classes {'classes': 11562, 'T(4)': 3, "C'(1/6)": 0, "C'(1/4)": 4213, "C'(1/4)-T(4)": 0}; brute force = criterion on all 11562 classes
+runs/cls_v22_b24_L28_u.txt: T(4) classes (first 20): ['xxxxxxxxxyyxxxxyy', 'xxxxxxxxxxxxxyy', 'xxxxxyy']
+runs/cls_v20b_b25_L26_u.txt: lines {'all': 174745, "C'(1/4)": 131407, "C'(1/4), not C'(1/6)": 108408, "C'(1/6)": 22999, 'T(4)': 3}
+runs/cls_v20b_b25_L26_u.txt: classes {'classes': 174745, 'T(4)': 3, "C'(1/6)": 22999, "C'(1/4)": 131407, "C'(1/4)-T(4)": 0}; brute force = criterion on all 174745 classes
+runs/cls_v20b_b25_L26_u.txt: T(4) classes (first 20): ['xxxxxxxxxyyxxyy', 'xxxxxxxxxxxyy', 'xxxxxyy']
+runs/cls_e562_b30_L32_u.txt: lines {'all': 19124, "C'(1/4)": 16633, "C'(1/4), not C'(1/6)": 14855, "C'(1/6)": 1778, 'T(4)': 2}
+runs/cls_e562_b30_L32_u.txt: classes {'classes': 19124, 'T(4)': 2, "C'(1/6)": 1778, "C'(1/4)": 16633, "C'(1/4)-T(4)": 0}; brute force = criterion on all 19124 classes
+runs/cls_e562_b30_L32_u.txt: T(4) classes (first 20): ['xxxxxyy', 'xxxxxxxyy']
+
+## Part 14. famballs2 check of the Theorem 2 caps on P3 components (V22 and F3): ./open39 --symbfs --famballs2 p3scan_v22_run.in
+# inputs: python3 experiments/round39_undirected_p3.py scan runs/sig_v22_b24_L28_u.txt 28 > p3scan_v22.in (md5 f89c303a7fe2ca34959769f530b42e6a), all 277 lines with cap 44 -> p3scan_v22_c44.in (md5 e70a93352778c5c6166bfc387a5ecdb0);
+#   python3 experiments/round39_undirected_p3.py scan runs/f3x.sig 26 > p3scan_f3.in (md5 711412d077a65fe7c8e7ad3e651e6b1e); grep ' 38 3000000$' | shuf --random-source=<(yes 39) -n 60 -> p3scan_f3_c38s.in (md5 4809f45f9e8e95dd9a02cd10973091b3); grep ' 40 3000000$' | shuf --random-source=<(yes 40) -n 60 -> p3scan_f3_c40s.in (md5 5dd545ca6d382f95111b2a8dae9d6058)
+#   cat p3scan_v22_c44.in p3scan_f3_c38s.in p3scan_f3_c40s.in > p3scan_v22_run.in (md5 9aef6bbb2359711d9bcb268f538eb46b); 397 lines 'W s L CAP 3000000'
+# summary: ('F3', 38) lines 60 different 0 budget 0 largest ball 113476 total ball words 6220174 partners<=L0 (sum) 8220
+# summary: ('F3', 40) lines 60 different 0 budget 0 largest ball 887473 total ball words 24037117 partners<=L0 (sum) 10166
+# summary: ('V22', 44) lines 277 different 0 budget 0 largest ball 123954 total ball words 29162610 partners<=L0 (sum) 4148
+FAMBALLS(undirected) W xxxxxyXXXXYXyXYYYXXXYxYY s xyyyyxY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123954
+FAMBALLS(undirected) W xxxxxyXXXXYYXyXYYXXXYxYY s xyyyyxY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123951
+FAMBALLS(undirected) W xxxxxyXXXXYYYXyXYXXXYxYY s xyyyyxY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123951
+FAMBALLS(undirected) W xxxxxyXXXyxYxyyyXXXXYxYY s xyyyyxY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 123927
+FAMBALLS(undirected) W xxxxxyXXXXYYYYXyXXXYxYXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123928
+FAMBALLS(undirected) W xxxxxyXXXYYYYXyXXXXYxYXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123931
+FAMBALLS(undirected) W xxxxxyXXXXYXyXYYYXXYxYXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123900
+FAMBALLS(undirected) W xxxxxyXXXYXyXYYYXXXYxYXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123896
+FAMBALLS(undirected) W xxxxxyXXXXYYXyXYYXXYxYXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123902
+FAMBALLS(undirected) W xxxxxyXXXYYXyXYYXXXYxYXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123897
+FAMBALLS(undirected) W xxxxxyXXXXYYYXyXYXXYxYXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123901
+FAMBALLS(undirected) W xxxxxyXXXYYYXyXYXXXYxYXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123894
+FAMBALLS(undirected) W xxxxxyXXyyyxYxyXXXXYxYXY s xyyyyxY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123898
+FAMBALLS(undirected) W xxxxxyXXyyxYxyyXXXXYxYXY s xyyyyxY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 123860
+FAMBALLS(undirected) W xxxxxyXXXyyxYxyyXXXYxYXY s xyyyyxY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 123858
+FAMBALLS(undirected) W xxxxxyXXyxYxyyyXXXXYxYXY s xyyyyxY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123895
+FAMBALLS(undirected) W xxxxxyXXXXYYYxyxYXXyxyXY s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123939
+FAMBALLS(undirected) W xxxxxyXXXXYYxyxYYXXyxyXY s xyxYYYY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 123896
+FAMBALLS(undirected) W xxxxxyXXXXYxyxYYYXXyxyXY s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123916
+FAMBALLS(undirected) W xxxxxyXXXXYYYYXyXXYxYXXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123915
+FAMBALLS(undirected) W xxxxxyXXyxyXXXXYXyyyyXXY s xyxYYYY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123917
+FAMBALLS(undirected) W xxxxxyXXXXYXyXYYYXYxYXXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123921
+FAMBALLS(undirected) W xxxxxyXXyxyXXXyyyXYXyXXY s xyxYYYY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123908
+FAMBALLS(undirected) W xxxxxyXXXYYYxyxYXXYxxYXY s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123882
+FAMBALLS(undirected) W xxxxxyXXXXYYXyXYYXYxYXXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123913
+FAMBALLS(undirected) W xxxxxyXXyxyXXXyyXYXyyXXY s xyxYYYY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123908
+FAMBALLS(undirected) W xxxxxyXXYYxyxYYXXXYxxYXY s xyxYYYY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 123874
+FAMBALLS(undirected) W xxxxxyXXXYYxyxYYXXYxxYXY s xyxYYYY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 123853
+FAMBALLS(undirected) W xxxxxyXXXXYYYXyXYXYxYXXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123919
+FAMBALLS(undirected) W xxxxxyXXyxyXXXyXYXyyyXXY s xyxYYYY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123909
+FAMBALLS(undirected) W xxxxxyXXXYxyxYYYXXYxxYXY s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123880
+FAMBALLS(undirected) W xxxxxyXXXXYXyyyyXXYxxYXY s xyxYYYY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123916
+FAMBALLS(undirected) W xxxxxyXXYXyyyyXXXXYxxYXY s xyxYYYY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123916
+FAMBALLS(undirected) W xxxxxyXXXyXYXyyyXXYxxYXY s xyxYYYY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123909
+FAMBALLS(undirected) W xxxxxyXyxxyXXXXYYYXyXYXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123919
+FAMBALLS(undirected) W xxxxxyXXyxyXXXYxyxYYYXXY s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123881
+FAMBALLS(undirected) W xxxxxyXyxxyXXXXYYXyXYYXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123914
+FAMBALLS(undirected) W xxxxxyXXyxyXXXYYxyxYYXXY s xyxYYYY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 123853
+FAMBALLS(undirected) W xxxxxyXXXyyyXYXyXXYxxYXY s xyxYYYY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123907
+FAMBALLS(undirected) W xxxxxyXyxxyXXXXYXyXYYYXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123922
+FAMBALLS(undirected) W xxxxxyXXyxyXXXYYYxyxYXXY s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123882
+FAMBALLS(undirected) W xxxxxyXXXXYXyyyyXXyxyXXY s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123930
+FAMBALLS(undirected) W xxxxxyXXXyXYXyyyXXyxyXXY s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123925
+FAMBALLS(undirected) W xxxxxyXXXyyyxYxyXXYxxyXy s xyyyyxY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 123888
+FAMBALLS(undirected) W xxxxxyXXXXyyyxYxyXYxxyXy s xyyyyxY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123910
+FAMBALLS(undirected) W xxxxxyXXXyyxYxyyXXYxxyXy s xyyyyxY L0 28 cap 44: partners<=L0 17 (cap L0) 17 (cap 44); balls 17 123858
+FAMBALLS(undirected) W xxxxxyXXXXyyxYxyyXYxxyXy s xyyyyxY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 123894
+FAMBALLS(undirected) W xxxxxyXXXyyyXYXyXXyxyXXY s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123919
+FAMBALLS(undirected) W xxxxxyXXXyxYxyyyXXYxxyXy s xyyyyxY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 123887
+FAMBALLS(undirected) W xxxxxyXXXXyXYYYYXXYxxyXy s xyyyyxY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123931
+FAMBALLS(undirected) W xxxxxyXXXYYYxyxYXXyxyXXY s xyxYYYY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 123889
+FAMBALLS(undirected) W xxxxxyXXXXYYYxyxYXyxyXXY s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123907
+FAMBALLS(undirected) W xxxxxyXXXYYxyxYYXXyxyXXY s xyxYYYY L0 28 cap 44: partners<=L0 17 (cap L0) 17 (cap 44); balls 17 123859
+FAMBALLS(undirected) W xxxxxyXXXXYYxyxYYXyxyXXY s xyxYYYY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 123894
+FAMBALLS(undirected) W xxxxxyXXXYxyxYYYXXyxyXXY s xyxYYYY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 123889
+FAMBALLS(undirected) W xxxxxyXXXXYxYXyxYxyyyXXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123905
+FAMBALLS(undirected) W xxxxxyXXXXYxYXXyyxYxyyXY s xyyyyxY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123886
+FAMBALLS(undirected) W xxxxxyXXXXYxYXyyxYxyyXXY s xyyyyxY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123888
+FAMBALLS(undirected) W xxxxxyXXXXYxYXXyyyxYxyXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123906
+FAMBALLS(undirected) W xxxxxyXXXXYxYXXyXYYYYXXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123919
+FAMBALLS(undirected) W xxxxxyXXXXYxYXXYYYYXyXXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123919
+FAMBALLS(undirected) W xxxxxyXXXXYxYXYYYXyXYXXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123921
+FAMBALLS(undirected) W xxxxxyXXXXYxYXXYYYXyXYXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123917
+FAMBALLS(undirected) W xxxxxyXXXXYxYXYYXyXYYXXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123917
+FAMBALLS(undirected) W xxxxxyXXXXYxYXXYYXyXYYXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123918
+FAMBALLS(undirected) W xxxxxyXXXXYxYXYXyXYYYXXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123918
+FAMBALLS(undirected) W xxxxxyXXXXYxYXXYXyXYYYXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123921
+FAMBALLS(undirected) W xxxxxyXXXYxYXXyxYxyyyXXY s xyyyyxY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123883
+FAMBALLS(undirected) W xxxxxyXXXYxYXXyyxYxyyXXY s xyyyyxY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 123851
+FAMBALLS(undirected) W xxxxxyXXXYxYXXyyyxYxyXXY s xyyyyxY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123884
+FAMBALLS(undirected) W xxxxyXXXyyyyxYXXYxYYxYXy s xyyyyxY L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 123047
+FAMBALLS(undirected) W xxxxyXXXXyxYXYYXYxYXyyyy s xyxYYYY L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 123037
+FAMBALLS(undirected) W xxxxxyXyxYYYYXXyxxYXYYXY s xyxYYYY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 123036
+FAMBALLS(undirected) W xxxxxyXXyxYYYYXyxxYXYYXY s xyxYYYY L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 123057
+FAMBALLS(undirected) W xxxxxyXyyXyxxYXXYxyyyyXY s xyyyyxY L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 123059
+FAMBALLS(undirected) W xxxxxyXXXYYYYxyyxxYXYYXY s xyxYYYY L0 28 cap 44: partners<=L0 22 (cap L0) 22 (cap 44); balls 22 123089
+FAMBALLS(undirected) W xxxxxyXXXXYYxyxYxxYXYYXY s xyxYYYY L0 28 cap 44: partners<=L0 17 (cap L0) 17 (cap 44); balls 17 123026
+FAMBALLS(undirected) W xxxxxyXXXXYxyxYYxxYXYYXY s xyxYYYY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 123037
+FAMBALLS(undirected) W xxxxyXXyyyyxYXXYxYYxYXXy s xyyyyxY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 123085
+FAMBALLS(undirected) W xxxxyXXXyyyyxYXYxYYxYXXy s xyyyyxY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 123009
+FAMBALLS(undirected) W xxxxxyXXXXyxxYXYYXXYXyyy s xyxYYYY L0 28 cap 44: partners<=L0 17 (cap L0) 17 (cap 44); balls 17 123046
+FAMBALLS(undirected) W xxxxxyXXXXyxxYXYYXyXYXyy s xyxYYYY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 123030
+FAMBALLS(undirected) W xxxxxyXXXXyxxYXYYXyyXYXy s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123080
+FAMBALLS(undirected) W xxxxyXyyXyxxxYXXYxyyyyXY s xyyyyxY L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 123039
+FAMBALLS(undirected) W xxxxyXXYYYYxyXyxxxYXYYXY s xyxYYYY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 123011
+FAMBALLS(undirected) W xxxxyXyxYYYYXXyxxxYXYYXY s xyxYYYY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 123013
+FAMBALLS(undirected) W xxxxyXXyxYYYYXyxxxYXYYXY s xyxYYYY L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 123039
+FAMBALLS(undirected) W xxxxxyXyyXXXXYxYXyyXYYYY s xyyyyxY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 123139
+FAMBALLS(undirected) W xxxxyXyxYXYxyyyyXXXXYxYY s xyyyyxY L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 123049
+FAMBALLS(undirected) W xxxxyXyxYXXYxyyyyXXXYxYY s xyyyyxY L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 123059
+FAMBALLS(undirected) W xxxxyXXXYxYXXyyXyxyXYYYY s xyyyyxY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 123045
+FAMBALLS(undirected) W xxxxxyXXXYxYXXyyXyyXYYYY s xyyyyxY L0 28 cap 44: partners<=L0 22 (cap L0) 22 (cap 44); balls 22 123088
+FAMBALLS(undirected) W xxxxyXXXXYxYXyyXyxyXYYYY s xyyyyxY L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 123048
+FAMBALLS(undirected) W xxxxxyXXXXYxYXyyXyyXYYYY s xyyyyxY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 123118
+FAMBALLS(undirected) W xxxxyXXXXyxYXYxYXYYXyyyy s xyxYYYY L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 123048
+FAMBALLS(undirected) W xxxxxyXXXXyxYXYxYXXYXyyy s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123038
+FAMBALLS(undirected) W xxxxxyXXXXyxYXYxYXyXYXyy s xyxYYYY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123016
+FAMBALLS(undirected) W xxxxxyXXXXyxYXYxYXyyXYXy s xyxYYYY L0 28 cap 44: partners<=L0 13 (cap L0) 13 (cap 44); balls 13 123046
+FAMBALLS(undirected) W xxxxyXXXyyyyxYYxYXYxYXXy s xyyyyxY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 123026
+FAMBALLS(undirected) W xxxxyXXXXyxxYXYxYXXYXyyy s xyxYYYY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 123012
+FAMBALLS(undirected) W xxxxyXXXXyxxYXYxYXyXYXyy s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 122983
+FAMBALLS(undirected) W xxxxyXXXXyxxYXYxYXyyXYXy s xyxYYYY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123035
+FAMBALLS(undirected) W xxxxxyXyxyXXXXyxYxyyxYXy s xyyyyxY L0 28 cap 44: partners<=L0 13 (cap L0) 13 (cap 44); balls 13 123050
+FAMBALLS(undirected) W xxxxxyXyxyXXXXyyxYxyxYXy s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123018
+FAMBALLS(undirected) W xxxxxyXyxyXXXXyyyxYxxYXy s xyyyyxY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123044
+FAMBALLS(undirected) W xxxxxyXyxyXXXyyyyxYYxYXy s xyyyyxY L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 123048
+FAMBALLS(undirected) W xxxxxyXXYxyyxYxyXXXyxyXy s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123025
+FAMBALLS(undirected) W xxxxxyXXYxyxYxyyXXXyxyXy s xyyyyxY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 122981
+FAMBALLS(undirected) W xxxxxyXXYxxYxyyyXXXyxyXy s xyyyyxY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 123008
+FAMBALLS(undirected) W xxxxxyXXyyyyxYYxYXXyxyXy s xyyyyxY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 123052
+FAMBALLS(undirected) W xxxxxyXXXyyxYxyxYXXyxyXy s xyyyyxY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 122984
+FAMBALLS(undirected) W xxxxxyXXXyxYxyyxYXXyxyXy s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123029
+FAMBALLS(undirected) W xxxxyXXXYxYXXyxyXyyXYYYY s xyyyyxY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 123029
+FAMBALLS(undirected) W xxxxxyXXXYxYXXyxyXXyXYYY s xyyyyxY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 123011
+FAMBALLS(undirected) W xxxxxyXXXYxYXXyxyXYXyXYY s xyyyyxY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 122981
+FAMBALLS(undirected) W xxxxxyXXXYxYXXyxyXYYXyXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123032
+FAMBALLS(undirected) W xxxxxyXXXyyyyxYYxYXyxyXy s xyyyyxY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 123052
+FAMBALLS(undirected) W xxxxxyXXXXyyyxYxxYXyxyXy s xyyyyxY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 123054
+FAMBALLS(undirected) W xxxxxyXXXXyyxYxyxYXyxyXy s xyyyyxY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123026
+FAMBALLS(undirected) W xxxxxyXXXXyxYxyyxYXyxyXy s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123057
+FAMBALLS(undirected) W xxxxyXXXXYxYXyxyXyyXYYYY s xyyyyxY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 123054
+FAMBALLS(undirected) W xxxxxyXXXXYxYXyxyXXyXYYY s xyyyyxY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 123048
+FAMBALLS(undirected) W xxxxxyXXXXYxYXyxyXYXyXYY s xyyyyxY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123025
+FAMBALLS(undirected) W xxxxxyXXXXYxYXyxyXYYXyXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123054
+FAMBALLS(undirected) W xxxxxyxyxYXXXYYYYxyXXXXy s xyxYYYY L0 28 cap 44: partners<=L0 13 (cap L0) 13 (cap 44); balls 13 123097
+FAMBALLS(undirected) W xxxxyXXXyyyyxYYxYXyxxyXy s xyyyyxY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 123066
+FAMBALLS(undirected) W xxxxyXXXXyxyXXyxYXXYXyyy s xyxYYYY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 123041
+FAMBALLS(undirected) W xxxxyXXXXyxyXXyxYXyXYXyy s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123012
+FAMBALLS(undirected) W xxxxyXXXXyxyXXyxYXyyXYXy s xyxYYYY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123049
+FAMBALLS(undirected) W xxxxyXXXYYYYxyyxyXXyxYXY s xyxYYYY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 123065
+FAMBALLS(undirected) W xxxxyXXXXYxYXyxxyXYXyXYY s xyyyyxY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123017
+FAMBALLS(undirected) W xxxxyXXXXYxyxYYxyXXyxYXY s xyxYYYY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123049
+FAMBALLS(undirected) W xxxxyXXyxyXXXXyxYXyyXYXy s xyxYYYY L0 28 cap 44: partners<=L0 13 (cap L0) 13 (cap 44); balls 13 123043
+FAMBALLS(undirected) W xxxxyXXyxyXXXXyxYXyXYXyy s xyxYYYY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123006
+FAMBALLS(undirected) W xxxxyXXyxyXXXXyxYXXYXyyy s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123035
+FAMBALLS(undirected) W xxxxyXXyXYxyyyyxYxyyxYYY s xxxxyXy L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 123062
+FAMBALLS(undirected) W xxxxyXXXyyyyxYYxYXXYxYXy s xyyyyxY L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 123059
+FAMBALLS(undirected) W xxxxyXXXXyxYXYxxYXyXYXyy s xyxYYYY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123011
+FAMBALLS(undirected) W xxxxyXXXXyxYxyyxYXXYxYXy s xyyyyxY L0 28 cap 44: partners<=L0 13 (cap L0) 13 (cap 44); balls 13 123043
+FAMBALLS(undirected) W xxxxyXXXyyxYxyxYXXYxYXXy s xyyyyxY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123017
+FAMBALLS(undirected) W xxxxyXXYxyyxYxyXXXyxxyXy s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123063
+FAMBALLS(undirected) W xxxxyXXYxyxYxyyXXXyxxyXy s xyyyyxY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 123017
+FAMBALLS(undirected) W xxxxyXXXyyxYxyxYXXyxxyXy s xyyyyxY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 123021
+FAMBALLS(undirected) W xxxxyXXXYxYXXyxxyXYXyXYY s xyyyyxY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 123022
+FAMBALLS(undirected) W xxxxyxyxxYXXXYYYYxyXXXXy s xyxYYYY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123051
+FAMBALLS(undirected) W xxxxxyXXXXyXyXXYxxYYYYXy s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123055
+FAMBALLS(undirected) W xxxxxyXXyXyXXXXYxxyXYYYY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123052
+FAMBALLS(undirected) W xxxxxyXXXXYXYXXYxxyyyyXY s xyxYYYY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 123053
+FAMBALLS(undirected) W xxxxxyXXXXYxyyyxxxyyXyXY s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 122882
+FAMBALLS(undirected) W xxxxxyXXXXYYYYxxyxyyXXXY s xyxYYYY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 122856
+FAMBALLS(undirected) W xxxxxyXXXXyxYxYYXXXYxyyy s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 122881
+FAMBALLS(undirected) W xxxxxyXXXXYYxYxxyyyyXXXY s xyyyyxY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 122857
+FAMBALLS(undirected) W xxxxxyXyxyXXXYYXYYXyyyXY s xyxYYYY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 122882
+FAMBALLS(undirected) W xxxxxyXXyxyXXYYXYYXyyyXY s xyxYYYY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 122930
+FAMBALLS(undirected) W xxxxxyXyyXYYYXyyXXXXYxYY s xyyyyxY L0 28 cap 44: partners<=L0 22 (cap L0) 22 (cap 44); balls 22 122999
+FAMBALLS(undirected) W xxxxyXyyXXXXYxyyyxYXYxYY s xyyyyxY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 122880
+FAMBALLS(undirected) W xxxxxyXyxyXXXYYXyyyXYYXY s xyxYYYY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 122913
+FAMBALLS(undirected) W xxxxyXXyxyXXYYXYxYXyyyXY s xyxYYYY L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 122904
+FAMBALLS(undirected) W xxxxxyXXyxYYYxyXYxYXYYXY s xyxYYYY L0 28 cap 44: partners<=L0 19 (cap L0) 19 (cap 44); balls 19 122917
+FAMBALLS(undirected) W xxxxyXXyxyXXYxYXYYXyyyXY s xyxYYYY L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 122906
+FAMBALLS(undirected) W xxxxxyXXyxyXXYxYXyyXYXXY s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 122807
+FAMBALLS(undirected) W xxxxxyXXyxyXXYxYXXYXyyXY s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 122807
+FAMBALLS(undirected) W xxxxxyXyyXyxyXXXYxyyyxYY s xyyyyxY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 122881
+FAMBALLS(undirected) W xxxxxyXXyXYYXyxyXXXXYxYY s xyyyyxY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 122829
+FAMBALLS(undirected) W xxxxyxYxyyyyXYXyXXyXYYYY s xxxxyXy L0 28 cap 44: partners<=L0 22 (cap L0) 22 (cap 44); balls 22 122817
+FAMBALLS(undirected) W xxxxxyXYYXyXXyxyXXXXYxYY s xyyyyxY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 122799
+FAMBALLS(undirected) W xxxxxyXXYxyyyxYXYxyXyyXy s xyyyyxY L0 28 cap 44: partners<=L0 19 (cap L0) 19 (cap 44); balls 19 122917
+FAMBALLS(undirected) W xxxxxyXXyXYYXyxYXXYxYXXy s xyyyyxY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 122828
+FAMBALLS(undirected) W xxxxyXyxyXYYYXyyXXXXYxYY s xyyyyxY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 122910
+FAMBALLS(undirected) W xxxxyXyyXXXYxyyyxYXXYxYY s xyyyyxY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 122901
+FAMBALLS(undirected) W xxxyXyxyXXXYxyyyxYXXYxYY s xyyyyxY L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 122906
+FAMBALLS(undirected) W xxxxyXyxYYYxyXXYxxYXYYXY s xyxYYYY L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 122884
+FAMBALLS(undirected) W xxxxyXyyXyxxyXXXYxyyyxYY s xyyyyxY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 122904
+FAMBALLS(undirected) W xxxxyXyxyXXXYxxYXXYXyyXY s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 122791
+FAMBALLS(undirected) W xxxxyXyxYYYxyyxyXXXXYYXY s xyxYYYY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 122885
+FAMBALLS(undirected) W xxxxyXXyxxyxYYxyXXXXYYXY s xyxYYYY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 122798
+FAMBALLS(undirected) W xxxxxyxYYxyXXXXYxxYXYYXY s xyxYYYY L0 28 cap 44: partners<=L0 16 (cap L0) 16 (cap 44); balls 16 122840
+FAMBALLS(undirected) W xxxxyXXYxyyyxYXYxxyXyyXy s xyyyyxY L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 122886
+FAMBALLS(undirected) W xxxyXXyxYYYxyyxyXXXYxYXY s xyxYYYY L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 122907
+FAMBALLS(undirected) W xxxxyXXyxYYYxyyxyXXXYYXY s xyxYYYY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 122908
+FAMBALLS(undirected) W xxxxyXyxyXXyxYYYxyXXYYXY s xyxYYYY L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 122903
+FAMBALLS(undirected) W xxxxyXXyxYYYxyXyxyXXYYXY s xyxYYYY L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 122903
+FAMBALLS(undirected) W xxxxxyXXXYXYXXXyxyXXyyyy s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 122825
+FAMBALLS(undirected) W xxxxxyXXXXyxyXXYXYXXyyyy s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 122825
+FAMBALLS(undirected) W xxxxxyXXXXyxyXYXYXXXyyyy s xyxYYYY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 122879
+FAMBALLS(undirected) W xxxxxyXYXYXXXyxyXXXXyyyy s xyxYYYY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 122878
+FAMBALLS(undirected) W xxxxxyxyxYXXXyxyXXXXYYYY s xyxYYYY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 122879
+FAMBALLS(undirected) W xxxxxyXXXXYXYXXyyyyxxYXY s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 122827
+FAMBALLS(undirected) W xxxxxyXXXXYXYXyxxYXyyyXY s xyxYYYY L0 28 cap 44: partners<=L0 12 (cap L0) 12 (cap 44); balls 12 122948
+FAMBALLS(undirected) W xxxxxyXXYXYXXXyxyXXXyyyy s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 122827
+FAMBALLS(undirected) W xxxxxyXXyxyXXXYXYXXXyyyy s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 122821
+FAMBALLS(undirected) W xxxxxyXXYXYXXyxyXXXXyyyy s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 122823
+FAMBALLS(undirected) W xxxxxyXXYXYXXyxYYYxxxYXY s xyxYYYY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 122817
+FAMBALLS(undirected) W xxxxyxyxxYXXXyxyXXXXYYYY s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 122821
+FAMBALLS(undirected) W xxxxxyXXXYXYXXXyyyyxxYXY s xyxYYYY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 122823
+FAMBALLS(undirected) W xxxxxyXXXYXYXXyxxYXyyyXY s xyxYYYY L0 28 cap 44: partners<=L0 13 (cap L0) 13 (cap 44); balls 13 122895
+FAMBALLS(undirected) W xxxxxyXyxxYXXyXyXXXXYYYY s xyyyyxY L0 28 cap 44: partners<=L0 15 (cap L0) 15 (cap 44); balls 15 122826
+FAMBALLS(undirected) W xxxxxyXXXXYxyXyXyyyxYXXY s xYxYYYYYY L0 28 cap 44: partners<=L0 7 (cap L0) 7 (cap 44); balls 7 52934
+FAMBALLS(undirected) W xxxxxyXXXXYxyyXyXyyxYXXY s xYxYYYYYY L0 28 cap 44: partners<=L0 4 (cap L0) 4 (cap 44); balls 4 52904
+FAMBALLS(undirected) W xxxxxyXXXXYxyyyXyXyxYXXY s xYxYYYYYY L0 28 cap 44: partners<=L0 7 (cap L0) 7 (cap 44); balls 7 52934
+FAMBALLS(undirected) W xxxxxyXXXyxYXYXyXXXXyyyy s xyxYYYY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 122874
+FAMBALLS(undirected) W xxxxxyXXXXyxYXYXyXXXyyyy s xyxYYYY L0 28 cap 44: partners<=L0 14 (cap L0) 14 (cap 44); balls 14 122874
+FAMBALLS(undirected) W xxxxxyXYxYXyyyyyXXXXYxYY s xyyyyxY L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 122810
+FAMBALLS(undirected) W xxxxxyXXXXYxYXyyyyyXYxYY s xyyyyxY L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 122816
+FAMBALLS(undirected) W xxxxxyXXXXYYYYYXyxyyxyXY s xyxYYYY L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 122801
+FAMBALLS(undirected) W xxxxxyXXXYYYYYXyxyyxyXXY s xyxYYYY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 122760
+FAMBALLS(undirected) W xxxxxyXXXXYxYYxYXyyyyyXY s xyyyyxY L0 28 cap 44: partners<=L0 20 (cap L0) 20 (cap 44); balls 20 122808
+FAMBALLS(undirected) W xxxxxyXXXYxYXXyyyyyXYxYY s xyyyyxY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 122792
+FAMBALLS(undirected) W xxxxxyXXXYxYYxYXXyyyyyXY s xyyyyxY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 122762
+FAMBALLS(undirected) W xxxxxyXXXYxyxYxyyXYxYXXY s xxYxxYxxYxyxY L0 28 cap 44: partners<=L0 2 (cap L0) 2 (cap 44); balls 2 8472
+FAMBALLS(undirected) W xxxxxyXXXXYxYXyyyxYxxYXY s xxYxxYxxYxyxY L0 28 cap 44: partners<=L0 4 (cap L0) 4 (cap 44); balls 4 8494
+FAMBALLS(undirected) W xxxxxyXXXXYxYXyyxYxyxYXY s xxYxxYxxYxyxY L0 28 cap 44: partners<=L0 2 (cap L0) 2 (cap 44); balls 2 8474
+FAMBALLS(undirected) W xxxxxyXXXXYxyxYxyyXYxYXY s xxYxxYxxYxyxY L0 28 cap 44: partners<=L0 2 (cap L0) 2 (cap 44); balls 2 8474
+FAMBALLS(undirected) W xxxxxyXXXXYxxYxyyyXYxYXY s xxYxxYxxYxyxY L0 28 cap 44: partners<=L0 4 (cap L0) 4 (cap 44); balls 4 8495
+FAMBALLS(undirected) W xxxxxyXXXXYYxyxYxyXyxyXY s xxyxxyxxyxYxy L0 28 cap 44: partners<=L0 2 (cap L0) 2 (cap 44); balls 2 8475
+FAMBALLS(undirected) W xxxxxyXXXXYYYxyxxyXyxyXY s xxyxxyxxyxYxy L0 28 cap 44: partners<=L0 4 (cap L0) 4 (cap 44); balls 4 8493
+FAMBALLS(undirected) W xxxxxyXXXYxYXyyxYxyxYXXY s xxYxxYxxYxyxY L0 28 cap 44: partners<=L0 2 (cap L0) 2 (cap 44); balls 2 8473
+FAMBALLS(undirected) W xxxxxyXXXYYxyxYxyXXyxyXY s xxyxxyxxyxYxy L0 28 cap 44: partners<=L0 2 (cap L0) 2 (cap 44); balls 2 8472
+FAMBALLS(undirected) W xxxxxyXYxYXXyyyyyXXXYxYY s xyyyyxY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 122795
+FAMBALLS(undirected) W xxxxxyXXXYYYYYXXyxyyxyXY s xyxYYYY L0 28 cap 44: partners<=L0 21 (cap L0) 21 (cap 44); balls 21 122765
+FAMBALLS(undirected) W xxxxxyyxYYYYxyxYxyxxyyyy s xxxxxxyxy L0 28 cap 44: partners<=L0 12 (cap L0) 12 (cap 44); balls 12 52918
+FAMBALLS(undirected) W xxxxxyyxYYYYxyxxyxYxyyyy s xxxxxxyxy L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52924
+FAMBALLS(undirected) W xxxxxyXXXXyxYXYYXYxyyyyy s xyxyyyyyy L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52942
+FAMBALLS(undirected) W xxxxxyXXXXYxYXyyXyxYYYYY s xYxYYYYYY L0 28 cap 44: partners<=L0 12 (cap L0) 12 (cap 44); balls 12 52936
+FAMBALLS(undirected) W xxxxxyyxYYYxyxxyxYYxyyyy s xxxxxxyxy L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52919
+FAMBALLS(undirected) W xxxxxyyxYxyxxyxYYYYxyyyy s xxxxxxyxy L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52925
+FAMBALLS(undirected) W xxxxxyyXYxyxYYYYXXYXyyyy s xxxxxxyxy L0 28 cap 44: partners<=L0 12 (cap L0) 12 (cap 44); balls 12 52927
+FAMBALLS(undirected) W xxxxxyyxYYxyxxyxYYYxyyyy s xxxxxxyxy L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52919
+FAMBALLS(undirected) W xxxxxyyxYxyxYYYYxyxxyyyy s xxxxxxyxy L0 28 cap 44: partners<=L0 12 (cap L0) 12 (cap 44); balls 12 52920
+FAMBALLS(undirected) W xxxxxyXyyXXXXyyyyyXXyyXy s xYxYYYYYY L0 28 cap 44: partners<=L0 13 (cap L0) 13 (cap 44); balls 13 52967
+FAMBALLS(undirected) W xxxxxyyxxyxYxyxYYYYxyyyy s xxxxxxyxy L0 28 cap 44: partners<=L0 12 (cap L0) 12 (cap 44); balls 12 52920
+FAMBALLS(undirected) W xxxxxyyxxyxYYYYxyxYxyyyy s xxxxxxyxy L0 28 cap 44: partners<=L0 12 (cap L0) 12 (cap 44); balls 12 52922
+FAMBALLS(undirected) W xxxxyXyxyXYYYYxyXXXXYxYY s xYxYYYYYY L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52630
+FAMBALLS(undirected) W xxxxxyXYYYYxyXyyXXXXYxYY s xYxYYYYYY L0 28 cap 44: partners<=L0 12 (cap L0) 12 (cap 44); balls 12 52689
+FAMBALLS(undirected) W xxxxxyXyyXYYYYxyXXXXYxYY s xYxYYYYYY L0 28 cap 44: partners<=L0 12 (cap L0) 12 (cap 44); balls 12 52688
+FAMBALLS(undirected) W xxxxxyXyxyXXXYYXYxyyyyXY s xyxyyyyyy L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52634
+FAMBALLS(undirected) W xxxxxyXyxyXXXYxyyyyXYYXY s xyxyyyyyy L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52635
+FAMBALLS(undirected) W xxxxxyXXXYxYXXyyXyxYYYYY s xYxYYYYYY L0 28 cap 44: partners<=L0 12 (cap L0) 12 (cap 44); balls 12 52919
+FAMBALLS(undirected) W xxxxxyXXyxyXXYYXYxyyyyXY s xyxyyyyyy L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52636
+FAMBALLS(undirected) W xxxxyXyyXXXXYxyyyyXXYxYY s xYxYYYYYY L0 28 cap 44: partners<=L0 12 (cap L0) 12 (cap 44); balls 12 52673
+FAMBALLS(undirected) W xxxxyXyxyXXXYYXYxxyyyyXY s xyxyyyyyy L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52625
+FAMBALLS(undirected) W xxxxxyXXyxyXXYYXYxYXyyyy s xyxyyyyyy L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52627
+FAMBALLS(undirected) W xxxxxyXXXyxyXYYXYxYXyyyy s xyxyyyyyy L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52626
+FAMBALLS(undirected) W xxxxyXyxyXXYYYYxyXXXYYXY s xyxyyyyyy L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52624
+FAMBALLS(undirected) W xxxxxyyXYXXYXyxYYYYxyyyy s xxxxxxyxy L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52931
+FAMBALLS(undirected) W xxxxxyyXYXXYXyyxYYYYxyyy s xxxxxxyxy L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52917
+FAMBALLS(undirected) W xxxxxyXYXXYXyyxYYYYxyyyy s xxxxxxyxy L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52922
+FAMBALLS(undirected) W xxxxyXXYYYYxyXyxyXXXYYXY s xyxyyyyyy L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52625
+FAMBALLS(undirected) W xxxxyXXXYYYYxyXyxyXXYYXY s xyxyyyyyy L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52624
+FAMBALLS(undirected) W xxxxyXXXXYxYYxyXyxyXYYYY s xYxYYYYYY L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52627
+FAMBALLS(undirected) W xxxxxyXyxyyxyXXXyxyXyyyy s xyxyyyyyy L0 28 cap 44: partners<=L0 12 (cap L0) 12 (cap 44); balls 12 52664
+FAMBALLS(undirected) W xxxxyXyxYYYYXyxyXXXXYxYY s xYxYYYYYY L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52630
+FAMBALLS(undirected) W xxxxyXXyXYYYYxxYxyyyyXYY s xxxxxxYxY L0 28 cap 44: partners<=L0 12 (cap L0) 12 (cap 44); balls 12 52672
+FAMBALLS(undirected) W xxxxyXyxyXYYYYxyXXXXYYXY s xyxyyyyyy L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52632
+FAMBALLS(undirected) W xxxxyXXyXYYYYxyxYxyyyXYY s xxxxxxYxY L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52626
+FAMBALLS(undirected) W xxxxxyXXXyxyXYxYXYYXyyyy s xyxyyyyyy L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52630
+FAMBALLS(undirected) W xxxxyXyxyXXXYYYYxyXXYYXY s xyxyyyyyy L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52625
+FAMBALLS(undirected) W xxxxyXXyxYYYYXyxyXXXYYXY s xyxyyyyyy L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52631
+FAMBALLS(undirected) W xxxxyXXXyxyXYxxYXYYXyyyy s xyxyyyyyy L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52625
+FAMBALLS(undirected) W xxxxyXyyXXXXYxYYxxyXYYYY s xYxYYYYYY L0 28 cap 44: partners<=L0 12 (cap L0) 12 (cap 44); balls 12 52670
+FAMBALLS(undirected) W xxxxyXyyXXXYxYXYxxyXYYYY s xYxYYYYYY L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52623
+FAMBALLS(undirected) W xxxxyXyxyXXXXYxYYxyXYYYY s xYxYYYYYY L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52626
+FAMBALLS(undirected) W xxxxxyXyxyXXXyxyyxyXyyyy s xyxyyyyyy L0 28 cap 44: partners<=L0 12 (cap L0) 12 (cap 44); balls 12 52667
+FAMBALLS(undirected) W xxxxyXXXXYxYYxxyXyyXYYYY s xYxYYYYYY L0 28 cap 44: partners<=L0 12 (cap L0) 12 (cap 44); balls 12 52673
+FAMBALLS(undirected) W xxxxyXXXYxYXYxxyXyyXYYYY s xYxYYYYYY L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52624
+FAMBALLS(undirected) W xxxxxyXyyXXXXYxYYxyXYYYY s xYxYYYYYY L0 28 cap 44: partners<=L0 12 (cap L0) 12 (cap 44); balls 12 52686
+FAMBALLS(undirected) W xxxxxyXyyXXXYxYXYxyXYYYY s xYxYYYYYY L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52628
+FAMBALLS(undirected) W xxxxxyXXXXYxYYxyXyyXYYYY s xYxYYYYYY L0 28 cap 44: partners<=L0 12 (cap L0) 12 (cap 44); balls 12 52691
+FAMBALLS(undirected) W xxxxxyXXXYxYXYxyXyyXYYYY s xYxYYYYYY L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52632
+FAMBALLS(undirected) W xxxxxyXXYxYXXYxyXyyXYYYY s xYxYYYYYY L0 28 cap 44: partners<=L0 11 (cap L0) 11 (cap 44); balls 11 52631
+FAMBALLS(undirected) W xxxxxyXXyyyyyXXXYxYXYxYY s xyyyyxY L0 28 cap 44: partners<=L0 22 (cap L0) 22 (cap 44); balls 22 122763
+FAMBALLS(undirected) W xxxxxyXXyyyyyXXXYxYYxYXY s xyyyyxY L0 28 cap 44: partners<=L0 22 (cap L0) 22 (cap 44); balls 22 122727
+FAMBALLS(undirected) W xxxxxyXXXyyyyyXXYxYYxYXY s xyyyyxY L0 28 cap 44: partners<=L0 22 (cap L0) 22 (cap 44); balls 22 122749
+FAMBALLS(undirected) W xxxxxyXXyxyyxyXXYYYYYXXY s xyxYYYY L0 28 cap 44: partners<=L0 22 (cap L0) 22 (cap 44); balls 22 122768
+FAMBALLS(undirected) W xxxxxyXXXXYXYXyxxxyyyyXY s xyxyyyyyy L0 28 cap 44: partners<=L0 8 (cap L0) 8 (cap 44); balls 8 52674
+FAMBALLS(undirected) W xxxxxyXXYXYXXXyxxxYXyyyy s xyxyyyyyy L0 28 cap 44: partners<=L0 8 (cap L0) 8 (cap 44); balls 8 52660
+FAMBALLS(undirected) W xxxxxyXXXXyxxxYYXYXXyyyy s xyxyyyyyy L0 28 cap 44: partners<=L0 8 (cap L0) 8 (cap 44); balls 8 52706
+FAMBALLS(undirected) W xxxxyXyyyXXyXYYYXy s xyXyyXyyXyyXy L0 26 cap 38: partners<=L0 9 (cap L0) 9 (cap 38); balls 9 6574
+FAMBALLS(undirected) W xxxxyxYxyyyXYYxyXy s xxxxyXy L0 26 cap 38: partners<=L0 144 (cap L0) 144 (cap 38); balls 144 111076
+FAMBALLS(undirected) W xxxyXXYYYxyxYYxYXY s xyxYYYY L0 26 cap 38: partners<=L0 146 (cap L0) 146 (cap 38); balls 146 111046
+FAMBALLS(undirected) W xxxxyxYYYYxyXXYYXY s xyxYYYY L0 26 cap 38: partners<=L0 149 (cap L0) 149 (cap 38); balls 149 111064
+FAMBALLS(undirected) W xxxxyXXYYXYYYxyxYY s xyxYYYY L0 26 cap 38: partners<=L0 149 (cap L0) 149 (cap 38); balls 149 111297
+FAMBALLS(undirected) W xxxyxYxyyyXYYxxyXy s xxxxyXy L0 26 cap 38: partners<=L0 146 (cap L0) 146 (cap 38); balls 146 111406
+FAMBALLS(undirected) W xxxxyXXYYYYxyxYYXY s xyxYYYY L0 26 cap 38: partners<=L0 149 (cap L0) 149 (cap 38); balls 149 111059
+FAMBALLS(undirected) W xxxxyXyXYYxxYxyyyy s xxxxyXy L0 26 cap 38: partners<=L0 148 (cap L0) 148 (cap 38); balls 148 111430
+FAMBALLS(undirected) W xxxxyxYYYYXyXXyyXy s xxxxyXy L0 26 cap 38: partners<=L0 149 (cap L0) 149 (cap 38); balls 149 111290
+FAMBALLS(undirected) W xxxxyXyyyXYYxxYxyy s xxxxyXy L0 26 cap 38: partners<=L0 149 (cap L0) 149 (cap 38); balls 149 111290
+FAMBALLS(undirected) W xxxxyXyxYYYYXyXXyy s xxxxyXy L0 26 cap 38: partners<=L0 149 (cap L0) 149 (cap 38); balls 149 111067
+FAMBALLS(undirected) W xxxyxYxyyyxYXXyyXy s xyyyyxY L0 26 cap 38: partners<=L0 150 (cap L0) 150 (cap 38); balls 150 112918
+FAMBALLS(undirected) W xxxxyXXyXYYYYxyyXy s xxxxyXy L0 26 cap 38: partners<=L0 149 (cap L0) 149 (cap 38); balls 149 111058
+FAMBALLS(undirected) W xxxyXyxyyXYYxxYxyy s xxxxyXy L0 26 cap 38: partners<=L0 148 (cap L0) 148 (cap 38); balls 148 111452
+FAMBALLS(undirected) W xxxxyXXYYXYYxyxYYY s xyxYYYY L0 26 cap 38: partners<=L0 149 (cap L0) 149 (cap 38); balls 149 111654
+FAMBALLS(undirected) W xxxxyXyyXXYYXyXYYY s xyyyyxY L0 26 cap 38: partners<=L0 149 (cap L0) 149 (cap 38); balls 149 111297
+FAMBALLS(undirected) W xxxxyXyyXYYxxYxyyy s xxxxyXy L0 26 cap 38: partners<=L0 149 (cap L0) 149 (cap 38); balls 149 111287
+FAMBALLS(undirected) W xxxxyxYxxYYXyyyyXy s xxxxyXy L0 26 cap 38: partners<=L0 149 (cap L0) 149 (cap 38); balls 149 111270
+FAMBALLS(undirected) W xxxyxYYYXyyxYxxYXY s xxxxYXY L0 26 cap 38: partners<=L0 146 (cap L0) 146 (cap 38); balls 146 111046
+FAMBALLS(undirected) W xxxxyXyXyxYxyyyxYY s xxxxyXy L0 26 cap 38: partners<=L0 145 (cap L0) 145 (cap 38); balls 145 112139
+FAMBALLS(undirected) W xxxyXyyxYxxYxyyyXY s xxxxyXy L0 26 cap 38: partners<=L0 133 (cap L0) 133 (cap 38); balls 133 101529
+FAMBALLS(undirected) W xxxxyxYYYYXyyxxYXY s xxxxYXY L0 26 cap 38: partners<=L0 149 (cap L0) 149 (cap 38); balls 149 111067
+FAMBALLS(undirected) W xxxxyXyxyyXXyXYYYY s xxxxyXy L0 26 cap 38: partners<=L0 149 (cap L0) 149 (cap 38); balls 149 111296
+FAMBALLS(undirected) W xxxyXyxyxYXyXYYYXy s xxxxyXy L0 26 cap 38: partners<=L0 147 (cap L0) 147 (cap 38); balls 147 113476
+FAMBALLS(undirected) W xxxxyxxYYXyyyyxYXy s xxxxyXy L0 26 cap 38: partners<=L0 149 (cap L0) 149 (cap 38); balls 149 111778
+FAMBALLS(undirected) W xxxyXyxyXYYxxYxyyy s xxxxyXy L0 26 cap 38: partners<=L0 149 (cap L0) 149 (cap 38); balls 149 111606
+FAMBALLS(undirected) W xxxyXyyXXyxYxyXYYY s xxxxyXy L0 26 cap 38: partners<=L0 132 (cap L0) 132 (cap 38); balls 132 101760
+FAMBALLS(undirected) W xxxyXyyXXYxYYXyXYY s xyyyyxY L0 26 cap 38: partners<=L0 147 (cap L0) 147 (cap 38); balls 147 111160
+FAMBALLS(undirected) W xxxyXyxyyxYxyxYYXy s xxxxyXy L0 26 cap 38: partners<=L0 148 (cap L0) 148 (cap 38); balls 148 113234
+FAMBALLS(undirected) W xxxyXyxYYxyyXXyXYY s xxxxyXy L0 26 cap 38: partners<=L0 148 (cap L0) 148 (cap 38); balls 148 111309
+FAMBALLS(undirected) W xxxxyXYXyXyxyyXYYY s xxxxyXy L0 26 cap 38: partners<=L0 132 (cap L0) 132 (cap 38); balls 132 102079
+FAMBALLS(undirected) W xxxxyXXyyxYYYYXyXy s xxxxyXy L0 26 cap 38: partners<=L0 149 (cap L0) 149 (cap 38); balls 149 111071
+FAMBALLS(undirected) W xxxxyxyyXXyXYYYYXy s xxxxyXy L0 26 cap 38: partners<=L0 147 (cap L0) 147 (cap 38); balls 147 111410
+FAMBALLS(undirected) W xxxyxYxyXYYxyyxyXy s xxxxyXy L0 26 cap 38: partners<=L0 143 (cap L0) 143 (cap 38); balls 143 112021
+FAMBALLS(undirected) W xxxxyXyXYXyyyXYYXY s xyxYYYY L0 26 cap 38: partners<=L0 150 (cap L0) 150 (cap 38); balls 150 112905
+FAMBALLS(undirected) W xxxyXXYxYXYYxyxYYY s xyxYYYY L0 26 cap 38: partners<=L0 146 (cap L0) 146 (cap 38); balls 146 111400
+FAMBALLS(undirected) W xxxyxYXyXYYYXyxyXy s xxxxyXy L0 26 cap 38: partners<=L0 145 (cap L0) 145 (cap 38); balls 145 112129
+FAMBALLS(undirected) W xxxxyxYxyXYYxyyyXy s xxxxyXy L0 26 cap 38: partners<=L0 144 (cap L0) 144 (cap 38); balls 144 111394
+FAMBALLS(undirected) W xxxxyXyyyXYYXyXYXy s xyXyyXyyXyyXy L0 26 cap 38: partners<=L0 9 (cap L0) 9 (cap 38); balls 9 6578
+FAMBALLS(undirected) W xxxyxYYYxyxxyXYYXY s xxxxYXY L0 26 cap 38: partners<=L0 133 (cap L0) 133 (cap 38); balls 133 101570
+FAMBALLS(undirected) W xxxxyXyxYxyxYYXyyy s xxxxyXy L0 26 cap 38: partners<=L0 144 (cap L0) 144 (cap 38); balls 144 111081
+FAMBALLS(undirected) W xxxyXyxyyxYxxYYXyy s xxxxyXy L0 26 cap 38: partners<=L0 148 (cap L0) 148 (cap 38); balls 148 111461
+FAMBALLS(undirected) W xxxyXYxYXyyXYXyXYY s xyyyyxY L0 26 cap 38: partners<=L0 134 (cap L0) 134 (cap 38); balls 134 101915
+FAMBALLS(undirected) W xxxyXyxYXYYXXYXyyy s xyxYYYY L0 26 cap 38: partners<=L0 133 (cap L0) 133 (cap 38); balls 133 101575
+FAMBALLS(undirected) W xxxyXyyXyxyxYxyyXY s xyyyyxY L0 26 cap 38: partners<=L0 134 (cap L0) 134 (cap 38); balls 134 101479
+FAMBALLS(undirected) W xxxxyXyyXXYYYXyXYY s xyyyyxY L0 26 cap 38: partners<=L0 149 (cap L0) 149 (cap 38); balls 149 111646
+FAMBALLS(undirected) W xxxxyXXYYXYXyyyyXY s xyxYYYY L0 26 cap 38: partners<=L0 149 (cap L0) 149 (cap 38); balls 149 111069
+FAMBALLS(undirected) W xxxxyXyyyxYxxYYXyy s xxxxyXy L0 26 cap 38: partners<=L0 149 (cap L0) 149 (cap 38); balls 149 111339
+FAMBALLS(undirected) W xxxxyxYXyXYYYXyyXy s xxxxyXy L0 26 cap 38: partners<=L0 144 (cap L0) 144 (cap 38); balls 144 111392
+FAMBALLS(undirected) W xxxyxYYXXYXyyyxYXY s xxxxYXY L0 26 cap 38: partners<=L0 147 (cap L0) 147 (cap 38); balls 147 111480
+FAMBALLS(undirected) W xxxxyxxYxYXyyyyxYY s xxxxxxxxxyxxxxy L0 26 cap 38: partners<=L0 8 (cap L0) 8 (cap 38); balls 8 3153
+FAMBALLS(undirected) W xxxxyXXYYYxyxYYYXY s xyxYYYY L0 26 cap 38: partners<=L0 149 (cap L0) 149 (cap 38); balls 149 111068
+FAMBALLS(undirected) W xxxyXyxyxYxyXYYxyy s xxxxyXy L0 26 cap 38: partners<=L0 144 (cap L0) 144 (cap 38); balls 144 112068
+FAMBALLS(undirected) W xxxxyXyyxYxxYYXyyy s xxxxyXy L0 26 cap 38: partners<=L0 149 (cap L0) 149 (cap 38); balls 149 111346
+FAMBALLS(undirected) W xxxxyxyyyyxYXyyXXY s xyyyyxY L0 26 cap 38: partners<=L0 148 (cap L0) 148 (cap 38); balls 148 111383
+FAMBALLS(undirected) W xxxyXyyXyxyyxYxyXY s xyyyyxY L0 26 cap 38: partners<=L0 134 (cap L0) 134 (cap 38); balls 134 101696
+FAMBALLS(undirected) W xxxyxYxyyXYYYxxYXY s xxxxYXY L0 26 cap 38: partners<=L0 146 (cap L0) 146 (cap 38); balls 146 111037
+FAMBALLS(undirected) W xxxyXyyxYxyxYXyyXy s xyyyyxY L0 26 cap 38: partners<=L0 134 (cap L0) 134 (cap 38); balls 134 101736
+FAMBALLS(undirected) W xxxyxyxYXyyyxYYXXY s xxxxxxyxy L0 26 cap 38: partners<=L0 58 (cap L0) 58 (cap 38); balls 58 47162
+FAMBALLS(undirected) W xxxxyXyyXYXyXYYYXY s xyyyyxY L0 26 cap 38: partners<=L0 149 (cap L0) 149 (cap 38); balls 149 111596
+FAMBALLS(undirected) W xxxxyXyXYXyXXXYYY s xyxyxyxyxY L0 26 cap 40: partners<=L0 64 (cap L0) 64 (cap 40); balls 64 155595
+FAMBALLS(undirected) W xxxyxyxYxYXyyXXXY s xyxyxyxyxY L0 26 cap 40: partners<=L0 82 (cap L0) 82 (cap 40); balls 82 209911
+FAMBALLS(undirected) W xxxyxyXXYxYXXyyxY s xxxyXYxxyXy L0 26 cap 40: partners<=L0 85 (cap L0) 85 (cap 40); balls 85 203801
+FAMBALLS(undirected) W xxxyxxxYxyxYxYXYY s xxxxxxYXY L0 26 cap 40: partners<=L0 139 (cap L0) 139 (cap 40); balls 139 360034
+FAMBALLS(undirected) W xxxxyxYYXYYYxYXXy s xYxYxYxYxYYY L0 26 cap 40: partners<=L0 19 (cap L0) 19 (cap 40); balls 19 57912
+FAMBALLS(undirected) W xxxxyxYYxyXXXYYYY s xyxYYYY L0 26 cap 40: partners<=L0 373 (cap L0) 373 (cap 40); balls 373 871068
+FAMBALLS(undirected) W xxxyXYXXyyxYYXYXy s xyyxYxyyXYY L0 26 cap 40: partners<=L0 69 (cap L0) 69 (cap 40); balls 69 171216
+FAMBALLS(undirected) W xxxyxyXXYYYxyyXYY s xxxxYXY L0 26 cap 40: partners<=L0 362 (cap L0) 362 (cap 40); balls 362 846313
+FAMBALLS(undirected) W xxxxyXXYxyyXYXYYY s xyxYYYY L0 26 cap 40: partners<=L0 362 (cap L0) 362 (cap 40); balls 362 846589
+FAMBALLS(undirected) W xxxyXyxxYYXyXyyXY s xyyyyxY L0 26 cap 40: partners<=L0 361 (cap L0) 361 (cap 40); balls 361 841664
+FAMBALLS(undirected) W xxxxyxyXyxyyxYYYY s xxxxxxxxxyxxxxy L0 26 cap 40: partners<=L0 12 (cap L0) 12 (cap 40); balls 12 23757
+FAMBALLS(undirected) W xxxyXyxxYXyyXyXYY s xyyyyxY L0 26 cap 40: partners<=L0 361 (cap L0) 361 (cap 40); balls 361 841571
+FAMBALLS(undirected) W xxxyxyXYxyyXYXyyy s xyXyxyyxyyxyy L0 26 cap 40: partners<=L0 34 (cap L0) 34 (cap 40); balls 34 56260
+FAMBALLS(undirected) W xxxxyXXYXyyxYxYYY s xyxYYxyyXYY L0 26 cap 40: partners<=L0 72 (cap L0) 72 (cap 40); balls 72 170684
+FAMBALLS(undirected) W xxxxyXXYYXyXyXYXY s xyxyxyxyxY L0 26 cap 40: partners<=L0 63 (cap L0) 63 (cap 40); balls 63 167897
+FAMBALLS(undirected) W xxxxyxyXyxyyyXYYY s xxxxyXy L0 26 cap 40: partners<=L0 366 (cap L0) 366 (cap 40); balls 366 862548
+FAMBALLS(undirected) W xxxxyXyyXXYXYXyXY s xyxYxYxYxY L0 26 cap 40: partners<=L0 59 (cap L0) 59 (cap 40); balls 59 153111
+FAMBALLS(undirected) W xxxyXXXyyXYXYYxyy s xyxYYYY L0 26 cap 40: partners<=L0 361 (cap L0) 361 (cap 40); balls 361 848089
+FAMBALLS(undirected) W xxxyxyxYxYXXyyXXY s xyxyxyxyxY L0 26 cap 40: partners<=L0 80 (cap L0) 80 (cap 40); balls 80 210055
+FAMBALLS(undirected) W xxxxyXXYYXyXYXYYY s xyxyyyyyy L0 26 cap 40: partners<=L0 165 (cap L0) 165 (cap 40); balls 165 372725
+FAMBALLS(undirected) W xxxyXXyyyXXYXyyXY s xyxYYYY L0 26 cap 40: partners<=L0 364 (cap L0) 364 (cap 40); balls 364 858178
+FAMBALLS(undirected) W xxxxyxyXYYXyyyyXy s xxxyxyXYXYXYXYXY L0 26 cap 40: partners<=L0 9 (cap L0) 9 (cap 40); balls 9 16062
+FAMBALLS(undirected) W xxxxyXyXYXyyXXYYY s xyxYYXyyxYY L0 26 cap 40: partners<=L0 71 (cap L0) 71 (cap 40); balls 71 170652
+FAMBALLS(undirected) W xxxyXyxYXYXyXYYXy s xyXyxYxyXyxYXY L0 26 cap 40: partners<=L0 24 (cap L0) 24 (cap 40); balls 24 55113
+FAMBALLS(undirected) W xxxxyXYXYXyyyXXYY s xyyyyxYYY L0 26 cap 40: partners<=L0 165 (cap L0) 165 (cap 40); balls 165 379230
+FAMBALLS(undirected) W xxxxyXXXYXYYYXyXY s xyxyxyxyxyyy L0 26 cap 40: partners<=L0 31 (cap L0) 31 (cap 40); balls 31 78430
+FAMBALLS(undirected) W xxxxyxxYYYYxYxyXY s xyyyxYYYY L0 26 cap 40: partners<=L0 165 (cap L0) 165 (cap 40); balls 165 374234
+FAMBALLS(undirected) W xxxyxyXyxYYYXyyxY s xxxxxxyxy L0 26 cap 40: partners<=L0 164 (cap L0) 164 (cap 40); balls 164 370199
+FAMBALLS(undirected) W xxxxyXXyyXYYxyxyy s xyxyxyxyxyyy L0 26 cap 40: partners<=L0 26 (cap L0) 26 (cap 40); balls 26 60658
+FAMBALLS(undirected) W xxxyxxyXyxYYYXyyy s xxxxyXy L0 26 cap 40: partners<=L0 377 (cap L0) 377 (cap 40); balls 377 887473
+FAMBALLS(undirected) W xxxyXXXyxYYXYXyyy s xyxYYYY L0 26 cap 40: partners<=L0 378 (cap L0) 378 (cap 40); balls 378 879959
+FAMBALLS(undirected) W xxxyXXYxyXYYxyxyy s xyxyxyxyxY L0 26 cap 40: partners<=L0 54 (cap L0) 54 (cap 40); balls 54 155705
+FAMBALLS(undirected) W xxxyxyXYxxxYxYYXy s xxxxxxxxxxYxxxY L0 26 cap 40: partners<=L0 19 (cap L0) 19 (cap 40); balls 19 22923
+FAMBALLS(undirected) W xxxyxyXXYYXyyxYYY s xxxxYXY L0 26 cap 40: partners<=L0 363 (cap L0) 363 (cap 40); balls 363 846488
+FAMBALLS(undirected) W xxxyXYXyyxxYxyyXY s xyyxYxyyXYY L0 26 cap 40: partners<=L0 70 (cap L0) 70 (cap 40); balls 70 168132
+FAMBALLS(undirected) W xxxyxxYxyyyxyxYXy s xyyXYYYXyXY L0 26 cap 40: partners<=L0 70 (cap L0) 70 (cap 40); balls 70 171720
+FAMBALLS(undirected) W xxxyxYYXyxYXXyxyy s xyxyxyxyxY L0 26 cap 40: partners<=L0 50 (cap L0) 50 (cap 40); balls 50 148789
+FAMBALLS(undirected) W xxxyXXYxYXyyxYxYY s xyxYxYxYxY L0 26 cap 40: partners<=L0 52 (cap L0) 52 (cap 40); balls 52 156020
+FAMBALLS(undirected) W xxxyxyXXYxyyyxYYY s xxxxxxyxy L0 26 cap 40: partners<=L0 164 (cap L0) 164 (cap 40); balls 164 371750
+FAMBALLS(undirected) W xxxyxYYXyxyyxYXXy s xyxyxyxyxY L0 26 cap 40: partners<=L0 50 (cap L0) 50 (cap 40); balls 50 148762
+FAMBALLS(undirected) W xxxyxyyXYxyyxyXXY s xyxyxyxyxyyy L0 26 cap 40: partners<=L0 30 (cap L0) 30 (cap 40); balls 30 62431
+FAMBALLS(undirected) W xxxxyXXXYYYXYXyXY s xyxyxyxyxyyy L0 26 cap 40: partners<=L0 30 (cap L0) 30 (cap 40); balls 30 78628
+FAMBALLS(undirected) W xxxxyXXYYXYXyXyXY s xyxyxyxyxY L0 26 cap 40: partners<=L0 60 (cap L0) 60 (cap 40); balls 60 168653
+FAMBALLS(undirected) W xxxyxYYXYxyyxyXXy s xyxyxyxyxY L0 26 cap 40: partners<=L0 51 (cap L0) 51 (cap 40); balls 51 149323
+FAMBALLS(undirected) W xxxyxyXYxyyXYYYxy s xxxxxxyxy L0 26 cap 40: partners<=L0 165 (cap L0) 165 (cap 40); balls 165 378233
+FAMBALLS(undirected) W xxxyxyXyxyyxYYYXy s xxxxyXy L0 26 cap 40: partners<=L0 364 (cap L0) 364 (cap 40); balls 364 866512
+FAMBALLS(undirected) W xxxxyxyyyyXXXYxYY s xyxyxyxyxY L0 26 cap 40: partners<=L0 66 (cap L0) 66 (cap 40); balls 66 147875
+FAMBALLS(undirected) W xxxxyXXXyXyXYYYXy s xyxYxYxYxY L0 26 cap 40: partners<=L0 66 (cap L0) 66 (cap 40); balls 66 177040
+FAMBALLS(undirected) W xxxyxyXyxxYYYXyyy s xxxxyXy L0 26 cap 40: partners<=L0 379 (cap L0) 379 (cap 40); balls 379 884621
+FAMBALLS(undirected) W xxxyXXyyXYXYYxyXy s xyxYYYY L0 26 cap 40: partners<=L0 363 (cap L0) 363 (cap 40); balls 363 845710
+FAMBALLS(undirected) W xxxxyxyXyxYYYYXyy s xxxxxxyxy L0 26 cap 40: partners<=L0 181 (cap L0) 181 (cap 40); balls 181 413174
+FAMBALLS(undirected) W xxxyxxyXyyyxYYYXy s xxxxyXy L0 26 cap 40: partners<=L0 365 (cap L0) 365 (cap 40); balls 365 872766
+FAMBALLS(undirected) W xxxxyXXYYYXyXyyXY s xyyyxYYYY L0 26 cap 40: partners<=L0 163 (cap L0) 163 (cap 40); balls 163 374598
+FAMBALLS(undirected) W xxxxyXYXyyXXYYYXy s xyxYxyyyxYY L0 26 cap 40: partners<=L0 73 (cap L0) 73 (cap 40); balls 73 171048
+FAMBALLS(undirected) W xxxxyXXYxYYXyXyyy s xyyyyxY L0 26 cap 40: partners<=L0 364 (cap L0) 364 (cap 40); balls 364 847544
+FAMBALLS(undirected) W xxxxyXXyXYYXYxyyy s xyyyyxY L0 26 cap 40: partners<=L0 369 (cap L0) 369 (cap 40); balls 369 865210
+FAMBALLS(undirected) W xxxyxyXXYYxyyyxYY s xxxxxxyxy L0 26 cap 40: partners<=L0 166 (cap L0) 166 (cap 40); balls 166 371944
+FAMBALLS(undirected) W xxxxyXXYxYYYXYXyy s xyxYYYY L0 26 cap 40: partners<=L0 362 (cap L0) 362 (cap 40); balls 362 846374
+FAMBALLS(undirected) W xxxyXXyxYYXYXyyXy s xyxYYYY L0 26 cap 40: partners<=L0 361 (cap L0) 361 (cap 40); balls 361 845489
+FAMBALLS(undirected) W xxxxyXXXYXyXyyyXY s xYxYxYxYxYYY L0 26 cap 40: partners<=L0 33 (cap L0) 33 (cap 40); balls 33 78667
+# famballs2: 397 lines, partner sets different 0, budget hit 0
+EXIT 0
