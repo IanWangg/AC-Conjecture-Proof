@@ -1,0 +1,30 @@
+# Round 36 orbifold track: Proposition 5.2 (dihedral counts = homology of double covers), checks (research/round-36-orbifold.md section 5.2)
+
+## B^3 component, cap 4 (round35_stable_mm --dumptw 5), against exact backtracking counts of round36_orbifold_mm orbtest
+b3cap4.lt: 2104 classes (tw <= 4), primes [3, 5]
+  (tw, all h_J = 0 for these primes) -> count: {(0, True): 50, (1, True): 254, (2, False): 59, (2, True): 597, (3, False): 249, (3, True): 501, (4, False): 246, (4, True): 148}
+  checks: {'D5 agree': 1585, 'D5 compared': 1585, 'S3 agree': 2104, 'S3 compared': 2104}
+
+## C4 component sample (cap 11, 400 classes each at tw = 2, 3, 4)
+c4s.lt: 1200 classes (tw <= 4), primes [3, 5]
+  (tw, all h_J = 0 for these primes) -> count: {(2, False): 387, (2, True): 13, (3, False): 400, (4, False): 400}
+  checks: {'D5 agree': 400, 'D5 compared': 400, 'S3 agree': 1200, 'S3 compared': 1200}
+
+## B^3 cap-4 cascade passes: integral index-2 test
+  line 1428: tw 2 V 4: double covers deviating from free (|J|, H_1): [(1, (0, (2, 14))), (1, (0, (2, 14)))]
+  line 1429: tw 2 V 4: double covers deviating from free (|J|, H_1): [(1, (0, (2, 14))), (1, (0, (2, 14)))]
+b3cap4_pass.lt: 1464 classes (tw <= 4), primes [3]
+  (tw, all h_J = 0 for these primes) -> count: {(0, True): 50, (1, True): 254, (2, True): 592, (3, True): 466, (4, True): 102}
+  checks: {'integral: NOT FREE certified': 2, 'integral: consistent with free': 1462}
+
+## the 182 candidate classes that passed S3, D5, S4 (section 4.3): primes 3,5,7,11,13 and integral test
+allpass182.lt: 182 classes (tw <= 4), primes [3, 5, 7, 11, 13]
+  (tw, all h_J = 0 for these primes) -> count: {(4, False): 106, (4, True): 76}
+  checks: {'integral: NOT FREE certified': 106, 'integral: consistent with free': 76}
+
+## R137 rerun (research/round-36-orbifold.md section 4.4): the 2 classes undecided at A5, integral index-2 test
+## python3 -B experiments/round36_orbifold_dncover.py r137u2.lt --primes 3,5,7,11,13 --integral --verbose
+r137u2.lt: 2 classes (tw <= 4), primes [3, 5, 7, 11, 13]
+  (tw, all h_J = 0 for these primes) -> count: {(4, True): 2}
+  checks: {'integral: consistent with free': 2}
+  (both are certified not free by A5 counts at node limit 4e9 and by GAP; see results/round36_orbifold_searches.txt)

@@ -1,0 +1,269 @@
+# Round 36 orbifold track: King's tv~_{2,1} state sum modulo the Biedenharn-Elliott ideal as a T-invariant (research/round-36-orbifold.md section 3.2)
+# experiments/round36_orbifold_tvtclass.py; input lists from round35_stable_mm --dumptw 5 at cap 4 (b3cap4.lt) and round36_orbifold_tclass.py
+
+## tw = 0 (special spines of B^3 at cap 4; one line per class)
+b3_tw0.lt: 50 polyhedra in 50 groups; 12 BE generators
+groups with more than one normal form (would contradict T-invariance): 0
+distinct normal forms among the groups: 2
+  NF #0: groups line1,line2,line3,line4,line5,line6,line7,line8,line9,line10,line11,line12,line13,line14,line15,line16,line17,line18,line19,line20,line21,line22,line24,line25,line26,line27,line28,line29,line30,line31,line32,line33,line34,line35,line36,line37,line38,line39,line40,line41,line42,line43,line44,line45,line46,line47,line48,line49,line50 (members 49, marked 0)
+      D^2*w2^3-C^2+C*D+1
+  NF #1: groups line23 (members 1, marked 0)
+      D*w2^2+C*w2+1
+
+## tw = 1 (all 254 classes at cap 4; one line per class)
+b3_tw1.lt: 254 polyhedra in 254 groups; 12 BE generators
+groups with more than one normal form (would contradict T-invariance): 0
+distinct normal forms among the groups: 5
+  NF #0: groups line1,line2,line3,line4,line5,line6,line7,line8,line9,line10,line11,line12,line13,line14,line15,line16,line17,line18,line19,line20,line21,line22,line23,line24,line25,line26,line27,line28,line29,line30,line31,line32,line33,line34,line35,line36,line37,line38,line39,line40,line41,line42,line43,line44,line45,line46,line47,line48,line49,line50,line51,line52,line53,line54,line55,line56,line58,line60,line61,line62,line63,line64,line65,line66,line67,line68,line69,line70,line71,line72,line73,line74,line75,line76,line77,line78,line79,line80,line81,line82,line83,line84,line86,line87,line88,line89,line90,line91,line92,line93,line94,line95,line96,line101,line102,line103,line104,line105,line106,line107,line108,line109,line110,line111,line112,line113,line114,line115,line116,line117,line118,line119,line120,line121,line122,line123,line124,line125,line126,line127,line128,line129,line130,line131,line132,line133,line134,line135,line136,line137,line138,line139,line140,line141,line142,line143,line144,line145,line146,line147,line150,line151,line152,line153,line154,line155,line156,line157,line158,line159,line160,line161,line162,line163,line164,line165,line166,line167,line168,line169,line170,line171,line172,line173,line175,line176,line177,line178,line179,line180,line181,line182,line183,line184,line185,line186,line187,line188,line189,line190,line191,line192,line193,line194,line195,line196,line197,line198,line199,line200,line201,line202,line209,line210,line212,line214,line215,line216,line217,line218,line220,line221,line222,line223,line224,line225,line226,line227,line228,line229,line230,line231,line232,line233,line234,line235,line236,line237,line238,line239,line240,line241,line242,line243,line244,line245,line246,line247,line248,line249,line250,line251,line252,line253,line254 (members 235, marked 0)
+      D^2*w2^3*t2-C^2*t2+C*D*t2+t1
+  NF #1: groups line85,line148,line203,line204,line205,line206,line207,line208,line211 (members 9, marked 0)
+      D^2*w2^3*t2-C^2*t1+C*D*t1+2*C^2*t2-C*D*t2+t1
+  NF #2: groups line57,line97,line98,line99,line100,line149,line213,line219 (members 8, marked 0)
+      D^2*w2^3*t2+C^2*t1-3*C^2*t2+2*C*D*t2+t1
+  NF #3: groups line59 (members 1, marked 0)
+      D*w2^2*t2+C*w2*t2+t1
+  NF #4: groups line174 (members 1, marked 0)
+      D^2*w2^3*t2+C*D*t1+t1
+
+## tw = 1 T-class representatives (tc_b3_tw1_reps.lt, ordered by T-class size 235, 9, 8, 1 (V = 1), 1)
+tc_b3_tw1_reps.lt: 5 polyhedra in 5 groups; 12 BE generators
+groups with more than one normal form (would contradict T-invariance): 0
+distinct normal forms among the groups: 5
+  NF #0: groups line1 (members 1, marked 0)
+      D^2*w2^3*t2-C^2*t2+C*D*t2+t1
+  NF #1: groups line2 (members 1, marked 0)
+      D^2*w2^3*t2-C^2*t1+C*D*t1+2*C^2*t2-C*D*t2+t1
+  NF #2: groups line3 (members 1, marked 0)
+      D^2*w2^3*t2+C^2*t1-3*C^2*t2+2*C*D*t2+t1
+  NF #3: groups line4 (members 1, marked 0)
+      D*w2^2*t2+C*w2*t2+t1
+  NF #4: groups line5 (members 1, marked 0)
+      D^2*w2^3*t2+C*D*t1+t1
+
+## tw = 1 representatives: |Gamma| by GAP coset enumeration (gap/tw1size.g)
+c0 V=4 gens=5 |Gamma| = 2
+c1 V=2 gens=3 |Gamma| = 2
+c2 V=3 gens=4 |Gamma| = 2
+c3 V=1 gens=2 |Gamma| = 2
+c4 V=4 gens=5 |Gamma| = 2
+
+## tw = 2 (656 classes grouped by their T-class at T-cap 6; marked = the 590 FREE classes)
+tc_b3_tw2_members.txt: 656 polyhedra in 47 groups; 12 BE generators
+groups with more than one normal form (would contradict T-invariance): 0
+distinct normal forms among the groups: 21
+  NF #0: groups 0 (members 476, marked 476)
+      D^2*w2^3*t2^2-C^2*t2^2+C*D*t2^2+t1^2
+  NF #1: groups 20,45 (members 30, marked 0)
+      D^2*w2^3*t2^2+4*C^2*t1*t2-2*C*D*t1*t2+t1^2
+  NF #2: groups 5,6,16,17,18,29,30,34,35,36,40,41,42 (members 26, marked 26)
+      D^2*w2^3*t2^2-C^2*t1^2+2*C^2*t1*t2+t1^2
+  NF #3: groups 7,46 (members 19, marked 0)
+      D^2*w2^3*t2^2+C^2*t1^2-C*D*t1^2+C^2*t1*t2+t1^2
+  NF #4: groups 1 (members 17, marked 17)
+      D^2*w2^3*t2^2-C^2*t1*t2+C*D*t1*t2+2*C^2*t2^2-C*D*t2^2+t1^2
+  NF #5: groups 9,25,26 (members 16, marked 16)
+      D^2*w2^3*t2^2+C^2*t1*t2-3*C^2*t2^2+2*C*D*t2^2+t1^2
+  NF #6: groups 12,14 (members 16, marked 16)
+      D^2*w2^3*t2^2-C^2*t1^2+C^2*t1*t2+2*C^2*t2^2-C*D*t2^2+t1^2
+  NF #7: groups 2,3,4 (members 12, marked 12)
+      D^2*w2^3*t2^2-C^2*t1^2+3*C^2*t1*t2-C*D*t1*t2-3*C^2*t2^2+2*C*D*t2^2+t1^2
+  NF #8: groups 13 (members 12, marked 12)
+      D^2*w2^3*t2^2-C^2*t1^2+C*D*t1^2+3*C^2*t1*t2-2*C*D*t1*t2-C^2*t2^2+C*D*t2^2+t1^2
+  NF #9: groups 15,28,33,44 (members 8, marked 8)
+      D^2*w2^3*t2^2+C*D*t1*t2+t1^2
+  NF #10: groups 8 (members 4, marked 0)
+      D^2*w2^3*t2^2+2*C^2*t1^2-C*D*t1^2-3*C^2*t2^2+2*C*D*t2^2+t1^2
+  NF #11: groups 24 (members 4, marked 0)
+      D^2*w2^3*t2^2-2*C^2*t1*t2+2*C*D*t1*t2-2*C^2*t2^2+C*D*t2^2+t1^2
+  NF #12: groups 10 (members 3, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2+C*D*t1*t2-2*C^2*t2^2+C*D*t2^2+t1^2
+  NF #13: groups 22,31,32 (members 3, marked 0)
+      D^2*w2^3*t2^2+2*C^2*t1*t2-C^2*t2^2+t1^2
+  NF #14: groups 37,38,39 (members 3, marked 3)
+      D^2*w2^3*t2^2-C*D*t1^2-C^2*t1*t2+2*C*D*t1*t2+t1^2
+  NF #15: groups 27 (members 2, marked 2)
+      D^2*w2^3*t2^2-C^2*t1^2+C*D*t1^2+2*C^2*t1*t2-C*D*t1*t2+2*C^2*t2^2-C*D*t2^2+t1^2
+  NF #16: groups 11 (members 1, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2+C*D*t1^2+t1^2
+  NF #17: groups 19 (members 1, marked 1)
+      D^2*w2^3*t2^2-C^2*t1^2+C^2*t1*t2+C*D*t1*t2+3*C^2*t2^2-2*C*D*t2^2+t1^2
+  NF #18: groups 21 (members 1, marked 0)
+      D^2*w2^3*t2^2+C^2*t1*t2+C^2*t2^2-C*D*t2^2+t1^2
+  NF #19: groups 23 (members 1, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2+4*C^2*t1*t2-C*D*t1*t2-C^2*t2^2+t1^2
+  NF #20: groups 43 (members 1, marked 1)
+      D^2*w2^3*t2^2-C^2*t1^2+3*C^2*t1*t2-2*C^2*t2^2+C*D*t2^2+t1^2
+
+## tw = 1 (254 classes grouped by their T-class at T-cap 6, tc_b3_tw1_members.txt)
+tc_b3_tw1_members.txt: 254 polyhedra in 5 groups; 12 BE generators
+groups with more than one normal form (would contradict T-invariance): 0
+distinct normal forms among the groups: 5
+  NF #0: groups 0 (members 235, marked 0)
+      D^2*w2^3*t2-C^2*t2+C*D*t2+t1
+  NF #1: groups 3 (members 9, marked 0)
+      D^2*w2^3*t2-C^2*t1+C*D*t1+2*C^2*t2-C*D*t2+t1
+  NF #2: groups 1 (members 8, marked 0)
+      D^2*w2^3*t2+C^2*t1-3*C^2*t2+2*C*D*t2+t1
+  NF #3: groups 2 (members 1, marked 0)
+      D*w2^2*t2+C*w2*t2+t1
+  NF #4: groups 4 (members 1, marked 0)
+      D^2*w2^3*t2+C*D*t1+t1
+
+## candidates' tw = 2 members (research/round-36-orbifold.md section 3.2, 'Candidates'): normal forms and comparison with B^3's 21 tw = 2 normal forms at cap 4
+## dumps: round35_stable_mm search FILE NAME CAP T,Tinv,N,Ninv --maxtw 5 --dumptw 2 --dumpfile F (R107small cap 13, 120 s, time limit; R137small cap 12, exhausted; C4 cap 12, 60 s, time limit)
+## inputs: R107 tw=2 classes with V <= 12 (1,729); R137 all tw=2 classes at cap 12 (407); C4 tw=2 classes with V <= 11 (318)
+### tv_r107_tw2_v12_nf.txt
+r107_tw2_v12.lt: 1729 polyhedra in 1729 groups; 12 BE generators
+groups with more than one normal form (would contradict T-invariance): 0
+distinct normal forms among the groups: 27
+  NF #0: (members 1292, marked 0)
+      D^2*w2^3*t2^2+C^2*t1^2-2*C*D*t1^2+4*C^2*t1*t2+2*C*D*t1*t2+C^2*t2^2-3*C*D*t2^2+t1^2
+  NF #1: (members 206, marked 0)
+      D^2*w2^3*t2^2-2*C*D*t1^2+6*C^2*t1*t2+2*C*D*t1*t2+2*C^2*t2^2-4*C*D*t2^2+t1^2
+  NF #2: (members 44, marked 0)
+      D^2*w2^3*t2^2+C^2*t1^2-2*C*D*t1^2+6*C^2*t1*t2+3*C*D*t1*t2-2*C^2*t2^2-2*C*D*t2^2+t1^2
+  NF #3: (members 35, marked 0)
+      D^2*w2^3*t2^2+C^2*t1^2-2*C*D*t1^2+2*C^2*t1*t2+4*C*D*t1*t2+7*C^2*t2^2-7*C*D*t2^2+t1^2
+  NF #4: (members 23, marked 0)
+      D^2*w2^3*t2^2-3*C*D*t1^2+6*C^2*t1*t2+2*C*D*t1*t2-C^2*t2^2-2*C*D*t2^2+t1^2
+  NF #5: (members 21, marked 0)
+      D^2*w2^3*t2^2-2*C*D*t1^2+9*C^2*t1*t2+3*C*D*t1*t2-3*C^2*t2^2-2*C*D*t2^2+t1^2
+  NF #6: (members 21, marked 0)
+      D^2*w2^3*t2^2-3*C*D*t1^2+7*C^2*t1*t2+4*C*D*t1*t2-C^2*t2^2-3*C*D*t2^2+t1^2
+  NF #7: (members 15, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2-5*C*D*t1^2+8*C^2*t1*t2+7*C*D*t1*t2-C^2*t2^2-4*C*D*t2^2+t1^2
+  NF #8: (members 11, marked 0)
+      D^2*w2^3*t2^2-2*C*D*t1^2+2*C^2*t1*t2+4*C*D*t1*t2+C^2*t2^2-3*C*D*t2^2+t1^2
+  NF #9: (members 10, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2-6*C*D*t1^2+8*C^2*t1*t2+8*C*D*t1*t2-3*C^2*t2^2-3*C*D*t2^2+t1^2
+  NF #10: (members 10, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2-4*C*D*t1^2+8*C^2*t1*t2+4*C*D*t1*t2-C^2*t2^2-3*C*D*t2^2+t1^2
+  NF #11: (members 6, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2-4*C*D*t1^2+6*C^2*t1*t2+4*C*D*t1*t2+3*C^2*t2^2-5*C*D*t2^2+t1^2
+  NF #12: (members 5, marked 0)
+      D^2*w2^3*t2^2+2*C^2*t1^2-2*C*D*t1^2-2*C^2*t1*t2+4*C*D*t1*t2+6*C^2*t2^2-5*C*D*t2^2+t1^2
+  NF #13: (members 5, marked 0)
+      D^2*w2^3*t2^2-2*C*D*t1^2+6*C^2*t1*t2-4*C^2*t2^2+C*D*t2^2+t1^2
+  NF #14: (members 3, marked 0)
+      D^2*w2^3*t2^2-2*C^2*t1^2-4*C*D*t1^2+8*C^2*t1*t2+4*C*D*t1*t2+4*C^2*t2^2-6*C*D*t2^2+t1^2
+  NF #15: (members 3, marked 0)
+      D^2*w2^3*t2^2-2*C^2*t1^2-6*C*D*t1^2+10*C^2*t1*t2+8*C*D*t1*t2-2*C^2*t2^2-4*C*D*t2^2+t1^2
+  NF #16: (members 3, marked 0)
+      D^2*w2^3*t2^2-3*C^2*t1^2-6*C*D*t1^2+12*C^2*t1*t2+7*C*D*t1*t2-2*C^2*t2^2-4*C*D*t2^2+t1^2
+  NF #17: (members 3, marked 0)
+      D^2*w2^3*t2^2-2*C^2*t1^2-6*C*D*t1^2+10*C^2*t1*t2+7*C*D*t1*t2-3*C^2*t2^2-3*C*D*t2^2+t1^2
+  NF #18: (members 3, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2-5*C*D*t1^2+6*C^2*t1*t2+5*C*D*t1*t2+C^2*t2^2-4*C*D*t2^2+t1^2
+  NF #19: (members 3, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2-4*C*D*t1^2+7*C^2*t1*t2+3*C*D*t1*t2-3*C*D*t2^2+t1^2
+  NF #20: (members 1, marked 0)
+      D^2*w2^3*t2^2-2*C^2*t1^2-6*C*D*t1^2+9*C^2*t1*t2+6*C*D*t1*t2-2*C^2*t2^2-3*C*D*t2^2+t1^2
+  NF #21: (members 1, marked 0)
+      D^2*w2^3*t2^2-2*C^2*t1^2-4*C*D*t1^2+11*C^2*t1*t2+4*C*D*t1*t2-2*C^2*t2^2-3*C*D*t2^2+t1^2
+  NF #22: (members 1, marked 0)
+      D^2*w2^3*t2^2-2*C^2*t1^2-6*C*D*t1^2+11*C^2*t1*t2+8*C*D*t1*t2-4*C^2*t2^2-3*C*D*t2^2+t1^2
+  NF #23: (members 1, marked 0)
+      D^2*w2^3*t2^2+C^2*t1^2-3*C*D*t1^2+2*C^2*t1*t2+4*C*D*t1*t2+4*C^2*t2^2-5*C*D*t2^2+t1^2
+  NF #24: (members 1, marked 0)
+      D^2*w2^3*t2^2-2*C*D*t1^2+8*C^2*t1*t2+C*D*t1*t2-3*C^2*t2^2-C*D*t2^2+t1^2
+  NF #25: (members 1, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2-5*C*D*t1^2+9*C^2*t1*t2+7*C*D*t1*t2-3*C^2*t2^2-3*C*D*t2^2+t1^2
+  NF #26: (members 1, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2-C*D*t1^2+6*C^2*t1*t2-3*C^2*t2^2+t1^2
+  compare: B3 tw=2 normal forms: 21 ; candidate normal forms: 27 ; candidate classes: 1729
+  compare: candidate classes whose NF occurs among B3 tw=2 NFs: 0
+### tv_r137_tw2_nf.txt
+r137_tw2.lt: 407 polyhedra in 407 groups; 12 BE generators
+groups with more than one normal form (would contradict T-invariance): 0
+distinct normal forms among the groups: 23
+  NF #0: (members 148, marked 0)
+      D^2*w2^3*t2^2-2*C^2*t1^2-2*C*D*t1^2+3*C^2*t1*t2+7*C*D*t1*t2-5*C^2*t2^2-2*C*D*t2^2+t1^2
+  NF #1: (members 56, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2-3*C*D*t1^2+2*C^2*t1*t2+8*C*D*t1*t2+C^2*t2^2-6*C*D*t2^2+t1^2
+  NF #2: (members 41, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2-C*D*t1^2+2*C^2*t1*t2+6*C*D*t1*t2-6*C^2*t2^2-C*D*t2^2+t1^2
+  NF #3: (members 26, marked 0)
+      D^2*w2^3*t2^2-2*C^2*t1^2-C*D*t1^2+3*C^2*t1*t2+4*C*D*t1*t2-6*C^2*t2^2+C*D*t2^2+t1^2
+  NF #4: (members 25, marked 0)
+      D^2*w2^3*t2^2-2*C^2*t1^2-C*D*t1^2+5*C^2*t1*t2+7*C*D*t1*t2-6*C^2*t2^2-2*C*D*t2^2+t1^2
+  NF #5: (members 25, marked 0)
+      D^2*w2^3*t2^2-2*C^2*t1^2-2*C*D*t1^2+4*C^2*t1*t2+8*C*D*t1*t2-6*C^2*t2^2-2*C*D*t2^2+t1^2
+  NF #6: (members 15, marked 0)
+      D^2*w2^3*t2^2-2*C^2*t1^2-2*C*D*t1^2+2*C^2*t1*t2+10*C*D*t1*t2-6*C*D*t2^2+t1^2
+  NF #7: (members 15, marked 0)
+      D^2*w2^3*t2^2-3*C^2*t1^2-4*C*D*t1^2+4*C^2*t1*t2+10*C*D*t1*t2-5*C^2*t2^2-3*C*D*t2^2+t1^2
+  NF #8: (members 12, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2-2*C*D*t1^2+6*C^2*t1*t2+6*C*D*t1*t2-6*C^2*t2^2-2*C*D*t2^2+t1^2
+  NF #9: (members 12, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2-2*C*D*t1^2+6*C^2*t1*t2+8*C*D*t1*t2-4*C^2*t2^2-4*C*D*t2^2+t1^2
+  NF #10: (members 11, marked 0)
+      D^2*w2^3*t2^2-3*C^2*t1^2-3*C*D*t1^2+4*C^2*t1*t2+8*C*D*t1*t2-4*C^2*t2^2-3*C*D*t2^2+t1^2
+  NF #11: (members 4, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2-C*D*t1^2+4*C*D*t1*t2-5*C^2*t2^2+C*D*t2^2+t1^2
+  NF #12: (members 3, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2+C^2*t1*t2+3*C*D*t1*t2-5*C^2*t2^2+C*D*t2^2+t1^2
+  NF #13: (members 2, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2-2*C*D*t1^2+5*C^2*t1*t2+7*C*D*t1*t2-3*C^2*t2^2-4*C*D*t2^2+t1^2
+  NF #14: (members 2, marked 0)
+      D^2*w2^3*t2^2-2*C^2*t1^2-2*C*D*t1^2+3*C^2*t1*t2+8*C*D*t1*t2-4*C^2*t2^2-3*C*D*t2^2+t1^2
+  NF #15: (members 2, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2-C*D*t1^2+9*C*D*t1*t2+C^2*t2^2-6*C*D*t2^2+t1^2
+  NF #16: (members 2, marked 0)
+      D^2*w2^3*t2^2-3*C^2*t1^2-3*C*D*t1^2+5*C^2*t1*t2+9*C*D*t1*t2-6*C^2*t2^2-C*D*t2^2+t1^2
+  NF #17: (members 1, marked 0)
+      D^2*w2^3*t2^2-4*C^2*t1^2-3*C*D*t1^2+6*C^2*t1*t2+7*C*D*t1*t2-5*C^2*t2^2-C*D*t2^2+t1^2
+  NF #18: (members 1, marked 0)
+      D^2*w2^3*t2^2-3*C^2*t1^2-3*C*D*t1^2+2*C^2*t1*t2+8*C*D*t1*t2-C^2*t2^2-3*C*D*t2^2+t1^2
+  NF #19: (members 1, marked 0)
+      D^2*w2^3*t2^2-2*C^2*t1^2-C*D*t1^2+2*C^2*t1*t2+5*C*D*t1*t2-3*C^2*t2^2-C*D*t2^2+t1^2
+  NF #20: (members 1, marked 0)
+      D^2*w2^3*t2^2-2*C^2*t1^2-4*C*D*t1^2+6*C^2*t1*t2+8*C*D*t1*t2-5*C^2*t2^2-3*C*D*t2^2+t1^2
+  NF #21: (members 1, marked 0)
+      D^2*w2^3*t2^2-3*C^2*t1^2-6*C*D*t1^2+6*C^2*t1*t2+12*C*D*t1*t2-2*C^2*t2^2-6*C*D*t2^2+t1^2
+  NF #22: (members 1, marked 0)
+      D^2*w2^3*t2^2-6*C^2*t1^2-9*C*D*t1^2+6*C^2*t1*t2+16*C*D*t1*t2-3*C^2*t2^2-6*C*D*t2^2+t1^2
+  compare: B3 tw=2 normal forms: 21 ; candidate normal forms: 23 ; candidate classes: 407
+  compare: candidate classes whose NF occurs among B3 tw=2 NFs: 0
+### tv_c4_tw2_v11_nf.txt
+c4_tw2_v11.lt: 318 polyhedra in 318 groups; 12 BE generators
+groups with more than one normal form (would contradict T-invariance): 0
+distinct normal forms among the groups: 15
+  NF #0: (members 115, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2+2*C*D*t1*t2+3*C^2*t2^2-3*C*D*t2^2+t1^2
+  NF #1: (members 58, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2+C^2*t1*t2+2*C*D*t1*t2+C^2*t2^2-2*C*D*t2^2+t1^2
+  NF #2: (members 58, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2-C*D*t1^2+C^2*t1*t2+3*C*D*t1*t2-C^2*t2^2-C*D*t2^2+t1^2
+  NF #3: (members 58, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2+2*C^2*t1*t2+2*C*D*t1*t2-C^2*t2^2-C*D*t2^2+t1^2
+  NF #4: (members 7, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2-2*C*D*t1^2+5*C*D*t1*t2-2*C*D*t2^2+t1^2
+  NF #5: (members 4, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2-C*D*t1^2+4*C*D*t1*t2+2*C^2*t2^2-3*C*D*t2^2+t1^2
+  NF #6: (members 4, marked 0)
+      D^2*w2^3*t2^2-2*C*D*t1^2-2*C^2*t1*t2+6*C*D*t1*t2-2*C*D*t2^2+t1^2
+  NF #7: (members 4, marked 0)
+      D^2*w2^3*t2^2+C^2*t1^2-C*D*t1^2+2*C*D*t1*t2+C^2*t2^2-2*C*D*t2^2+t1^2
+  NF #8: (members 2, marked 0)
+      D^2*w2^3*t2^2-C*D*t1^2+4*C^2*t1*t2+C*D*t1*t2-3*C^2*t2^2+t1^2
+  NF #9: (members 2, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2-2*C*D*t1^2+4*C^2*t1*t2+3*C*D*t1*t2+C^2*t2^2-3*C*D*t2^2+t1^2
+  NF #10: (members 2, marked 0)
+      D^2*w2^3*t2^2+C^2*t1^2-C*D*t1^2+C^2*t1*t2+2*C*D*t1*t2-C^2*t2^2-C*D*t2^2+t1^2
+  NF #11: (members 1, marked 0)
+      D^2*w2^3*t2^2-C*D*t1^2+4*C^2*t1*t2+4*C*D*t1*t2+C^2*t2^2-5*C*D*t2^2+t1^2
+  NF #12: (members 1, marked 0)
+      D^2*w2^3*t2^2-2*C*D*t1^2+2*C^2*t1*t2+4*C*D*t1*t2+C^2*t2^2-3*C*D*t2^2+t1^2
+  NF #13: (members 1, marked 0)
+      D^2*w2^3*t2^2-C^2*t1^2-2*C*D*t1^2+4*C^2*t1*t2+4*C*D*t1*t2+2*C^2*t2^2-4*C*D*t2^2+t1^2
+  NF #14: (members 1, marked 0)
+      D^2*w2^3*t2^2-2*C^2*t1^2-2*C*D*t1^2+6*C^2*t1*t2+4*C*D*t1*t2+3*C^2*t2^2-5*C*D*t2^2+t1^2
+  compare: B3 tw=2 normal forms: 21 ; candidate normal forms: 15 ; candidate classes: 318
+  compare: candidate classes whose NF occurs among B3 tw=2 NFs: 0
+### normal forms shared between candidates: R107-R137 0, R137-C4 0, R107-C4 1:
+    D^2*w2^3*t2^2-2*C*D*t1^2+2*C^2*t1*t2+4*C*D*t1*t2+C^2*t2^2-3*C*D*t2^2+t1^2 (11 R107 classes, V 12; 1 C4 class, V 11)
+    hom counts (orbtest): all 12 have S3 = 16, D5 = 36, S4 > 100 (fail S4)
+    GAP low-index fingerprint of Gamma (subgroups of index <= 4 with abelian invariants, gap/fp.g):
+      R107 (all 11): index 2: [0], [2,2,7], [2,2,7]; index 3: [2,2,2,2]; index 4: [0,7,7], [2,2,2,2,2] x3, [2,2,7] x2
+      C4  (1):      index 2: [0], [2,2], [2,2];   index 3: [2,2,2,2]; index 4: [0], [2,2,2,2,2] x3, [2,2,3,3] x2
+    -> Gamma differs, so the shared normal form is a coincidence: no R107 member here is T-equivalent to the C4 member

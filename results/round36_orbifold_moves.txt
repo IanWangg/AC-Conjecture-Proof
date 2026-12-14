@@ -1,0 +1,75 @@
+# Round 36 orbifold track: how N and L~ act (research/round-36-orbifold.md section 2)
+# experiments/round36_orbifold_mm.cpp mode nstudy.  Formula check = Prop 2.1(a) presentation vs Gamma(N_v P) (exact |Hom(.,S3)|, |Hom(.,D5)|).
+# --negctl 2 = negative control (y on sheets a,b; a wrong formula); --negctl 1 = y on a,f (same group, other tree).
+# Runs before the final build used the pre-registered guess 'L~ flips nothing' as L~ predicate (their 'L moves ... rule violations' count that guess);
+# the sheet-set solver output ('sheet sets S ...') is the test of the rules; the final build uses Prop 2.1(b) as predicate.
+
+## formula checks with negative control (build of 03:45)
+03:46:17
+R107small: R107small: sample 1 polyhedra; N moves 30, rule violations 0; L moves 60, rule violations 120
+R107small:   Gamma(N_v P) formula (Prop 2.1a) against Gamma computed from N_v P: 60 hom-count comparisons (S3, D5), 0 mismatches
+R107small: R107small: sample 1 polyhedra; N moves 30, rule violations 0; L moves 60, rule violations 120
+R107small:   Gamma(N_v P) formula (Prop 2.1a) against Gamma computed from N_v P: 60 hom-count comparisons (S3, D5), 36 mismatches [NEGATIVE CONTROL: y on sheets a, b]
+V20csmall: V20csmall: sample 1 polyhedra; N moves 30, rule violations 0; L moves 60, rule violations 120
+V20csmall:   Gamma(N_v P) formula (Prop 2.1a) against Gamma computed from N_v P: 60 hom-count comparisons (S3, D5), 3 mismatches
+V20csmall: V20csmall: sample 1 polyhedra; N moves 30, rule violations 0; L moves 60, rule violations 120
+V20csmall:   Gamma(N_v P) formula (Prop 2.1a) against Gamma computed from N_v P: 60 hom-count comparisons (S3, D5), 44 mismatches [NEGATIVE CONTROL: y on sheets a, b]
+R137small: R137small: sample 1 polyhedra; N moves 27, rule violations 0; L moves 54, rule violations 108
+R137small:   Gamma(N_v P) formula (Prop 2.1a) against Gamma computed from N_v P: 54 hom-count comparisons (S3, D5), 0 mismatches
+R137small: R137small: sample 1 polyhedra; N moves 27, rule violations 0; L moves 54, rule violations 108
+R137small:   Gamma(N_v P) formula (Prop 2.1a) against Gamma computed from N_v P: 54 hom-count comparisons (S3, D5), 37 mismatches [NEGATIVE CONTROL: y on sheets a, b]
+Bing: Bing: sample 31 polyhedra; N moves 357, rule violations 0; L moves 714, rule violations 1204
+Bing:   Gamma(N_v P) formula (Prop 2.1a) against Gamma computed from N_v P: 714 hom-count comparisons (S3, D5), 0 mismatches
+Bing: Bing: sample 31 polyhedra; N moves 357, rule violations 0; L moves 714, rule violations 1204
+Bing:   Gamma(N_v P) formula (Prop 2.1a) against Gamma computed from N_v P: 714 hom-count comparisons (S3, D5), 161 mismatches [NEGATIVE CONTROL: y on sheets a, b]
+03:50:12
+
+[exited with code 0]
+
+## final binary (Prop 2.1 rules as predicates; 'aborted' = node limit of a hom count), nstudy_final.sh
+== nstudy Bing depth 2 formula S3D5 04:29:31
+  N: sheet sets S with flip(f) = #(corners on S) mod 2 on every move: {abcfed} 
+     created cells (10*#created + #twisted among them): 11: 261, 
+  L: sheet sets S with flip(f) = #(corners on S) mod 2 on every move: {c} 
+     created cells (10*#created + #twisted among them): 21: 522, 
+Bing: sample 31 polyhedra; N moves 357, rule violations 0; L moves 714, rule violations 0
+  Gamma(N_v P) formula (Prop 2.1a) against Gamma computed from N_v P: 714 hom-count comparisons (S3, D5), 0 mismatches, 0 aborted
+  N: delta tw histogram {-3: 18, -1: 81, 1: 177, 3: 60, 5: 21, }
+  L: delta tw histogram {0: 387, 2: 327, }
+== nstudy C4 depth 1 formula none 04:29:32
+  N: sheet sets S with flip(f) = #(corners on S) mod 2 on every move: {abcfed} 
+     created cells (10*#created + #twisted among them): 11: 1104, 
+  L: sheet sets S with flip(f) = #(corners on S) mod 2 on every move: {c} 
+     created cells (10*#created + #twisted among them): 21: 2208, 
+C4: sample 41 polyhedra; N moves 1104, rule violations 0; L moves 2208, rule violations 0
+  Gamma(N_v P) formula (Prop 2.1a) against Gamma computed from N_v P: 0 hom-count comparisons (S3), 0 mismatches, 0 aborted
+  N: delta tw histogram {-3: 48, -1: 240, 1: 438, 3: 327, 5: 51, }
+  L: delta tw histogram {0: 1066, 2: 1142, }
+== nstudy R107small depth 1 formula none 04:29:32
+  N: sheet sets S with flip(f) = #(corners on S) mod 2 on every move: {abcfed} 
+     created cells (10*#created + #twisted among them): 11: 1680, 
+  L: sheet sets S with flip(f) = #(corners on S) mod 2 on every move: {c} 
+     created cells (10*#created + #twisted among them): 21: 3360, 
+R107small: sample 51 polyhedra; N moves 1680, rule violations 0; L moves 3360, rule violations 0
+  Gamma(N_v P) formula (Prop 2.1a) against Gamma computed from N_v P: 0 hom-count comparisons (S3), 0 mismatches, 0 aborted
+  N: delta tw histogram {-5: 18, -3: 180, -1: 267, 1: 588, 3: 477, 5: 120, 7: 30, }
+  L: delta tw histogram {0: 1586, 2: 1774, }
+== nstudy V20csmall depth 0 formula S3D5 04:29:32
+  N: sheet sets S with flip(f) = #(corners on S) mod 2 on every move: {abcfed} 
+     created cells (10*#created + #twisted among them): 11: 30, 
+  L: sheet sets S with flip(f) = #(corners on S) mod 2 on every move: {c} 
+     created cells (10*#created + #twisted among them): 21: 60, 
+V20csmall: sample 1 polyhedra; N moves 30, rule violations 0; L moves 60, rule violations 0
+  Gamma(N_v P) formula (Prop 2.1a) against Gamma computed from N_v P: 60 hom-count comparisons (S3, D5), 0 mismatches, 3 aborted
+  N: delta tw histogram {1: 6, 3: 21, 5: 3, }
+  L: delta tw histogram {0: 26, 2: 34, }
+== nstudy R137small depth 0 formula S3D5 04:30:31
+  N: sheet sets S with flip(f) = #(corners on S) mod 2 on every move: {abcfed} 
+     created cells (10*#created + #twisted among them): 11: 27, 
+  L: sheet sets S with flip(f) = #(corners on S) mod 2 on every move: {c} 
+     created cells (10*#created + #twisted among them): 21: 54, 
+R137small: sample 1 polyhedra; N moves 27, rule violations 0; L moves 54, rule violations 0
+  Gamma(N_v P) formula (Prop 2.1a) against Gamma computed from N_v P: 54 hom-count comparisons (S3, D5), 0 mismatches, 0 aborted
+  N: delta tw histogram {1: 3, 3: 24, }
+  L: delta tw histogram {0: 18, 2: 36, }
+== done 04:30:35
