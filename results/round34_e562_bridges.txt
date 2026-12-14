@@ -1,0 +1,237 @@
+# Round 34, track e562: bridge tests on E562 (all computed; refutations of OPEN1 halves proved per half by certificates)
+# REF (Round 33 frame of E562 = (xxxxYXXXY, xyXyyyXyxYYYxYYY)) = -2,-1,3,1;-2,-1,3,2;-1,-1,0,1;-1,-1,3,2;-1,0,0,-1;-1,0,3,1;1,0,-3,-1;1,0,0,1;1,1,-3,-2;1,1,0,-1;2,1,-3,-2;2,1,-3,-1
+# Seeds: e562_f0_c30.seeds (58 lines) + e562_f1_c29.seeds (10) = Round 33 Theorem-T teleports (famenum, caps 30/29);
+#        ck37.seeds / ck40.seeds = every orbit of canonical length 25..37 / 25..40 of the Round 33 cap-44 closure
+#        checkpoint e562_c44.ckpt, written by experiments/round34_e562_ckptseeds.py (two orientations per orbit).
+
+## 1. Lemma D, FL1 (double partners; experiments/round30_bridgelemma_doublepartner.py --ref REF SEEDS)
+teleport seeds: 68 seeds, 120 distinct partners, 8 with >= 2 torus relators, all torus -> BRIDGE CANDIDATES 0
+teleports+ck37: # seeds 8190 (x8 signed permutations); distinct partners 32376; partners with >= 2 torus relators: 12, of which non-torus: 0; |D| (mod +-I) = 6
+teleports+ck37: BRIDGE CANDIDATES (double non-torus partner, frame ratio outside D): 0
+
+## 2. Open-end frozen closure (experiments/round33_bridge4_open.cpp)
+--- open_e562_tele_d4.txt
+# round33_bridge4_open wl<=22 bwl<=22 L=28 budget=20000 depth=4 |ref|=12 files: e562_f0_c30.seeds e562_f1_c29.seeds
+# seeds 68: torus partners skipped 20, partner WL > 22 skipped 0; seed T(2,P) reflections checked 68 (outside D: 0); seed frame coincidences outside D 0; start nodes 12 (classes 12)
+# nodes 35 (by depth: 1:12 2:21 3:2), classes 24, frozen-family searches 35 (hit budget: 0), states 1591, recorded states 1105
+# torus states met: T(2,5):4 T(2,7):35
+# T(2,P) end states: reflection in D 39, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 0.7s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+--- open_e562_ck37_d3.txt
+# round33_bridge4_open wl<=24 bwl<=24 L=28 budget=20000 depth=3 |ref|=12 files: e562_f0_c30.seeds e562_f1_c29.seeds ck37.seeds
+# seeds 8190: torus partners skipped 4082, partner WL > 24 skipped 3912; seed T(2,P) reflections checked 4130 (outside D: 0); seed frame coincidences outside D 0; start nodes 148 (classes 131)
+# nodes 310 (by depth: 1:148 2:162), classes 132, frozen-family searches 310 (hit budget: 0), states 6503, recorded states 2784
+# torus states met: T(2,5):65 T(2,7):285
+# T(2,P) end states: reflection in D 350, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 1.7s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+--- open_e562_ck40_d3.txt (stopped at MAXNODES = 200000: all 44,335 depth-1 nodes, 155,665 depth-2 nodes)
+# round33_bridge4_open wl<=32 bwl<=32 L=32 budget=50000 depth=3 |ref|=12 files: e562_f0_c30.seeds e562_f1_c29.seeds ck40.seeds
+# seeds 109660: torus partners skipped 54816, partner WL > 32 skipped 10461; seed T(2,P) reflections checked 54864 (outside D: 0); seed frame coincidences outside D 0; start nodes 44335 (classes 44167)
+# nodes 200000 (by depth: 1:44335 2:155665), classes 81808, frozen-family searches 200000 (hit budget: 0), states 1561582, recorded states 483012
+# torus states met: T(2,5):20253 T(2,7):182800
+# T(2,P) end states: reflection in D 203053, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 693.8s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+
+## 3. FL1-open (experiments/round33_bridge4_fl2.cpp --open 30 --openonly --decide 26 --budget 100000; wl 24, primes <= 61, nmax 6)
+# S_3: 3 non-abelian transitive pair classes
+# S_4: 19 non-abelian transitive pair classes
+# S_5: 91 non-abelian transitive pair classes
+# S_6: 612 non-abelian transitive pair classes
+# round31_bridge2_fl2 wl<=24 ulen<=10 nmax=6 |ref|=12 files: e562_f0_c30.seeds e562_f1_c29.seeds ck37.seeds
+# seeds 8190, torus partners (junctions) skipped 4082, partners with WL > 24 skipped 3912; classes 131 (with nontrivial stabiliser 4), torus partners (closed) 148
+# classes by WL: 19:1 20:3 21:8 22:13 23:52 24:54
+# non-abelian homomorphism classes: S_n transitive (n = 3..6) and irreducible SL(2,p) (p in { 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 }): 946501
+# FL1-open: 2202 T(2,P) cyclic words of length <= 30; reflection cross-check on 400 words: 0 mismatches
+# homomorphisms killing the class representative: total 29524 (average 225.4 per class); SL(2,p) pairs with rho(W) = -I normalised to +I (Lemma 1.1): 14336
+# classes by number of non-abelian homomorphisms killing W (50 = 50 or more): 6:1 8:1 14:1 16:1 18:1 21:1 24:1 25:1 26:1 33:1 35:1 37:1 38:2 41:2 44:1 46:1 48:2 49:1 50:110
+# FL1-open: (class, T(2,P) word) pairs with det +-1: 15329; (seed, word) pairs passing C1': 600; R in D: 290; R OUTSIDE D (OPEN1 candidates): 310, distinct halves 310; frozen search |s| <= 26: VERIFIED 0, undecided 310
+# OPEN1 candidates with R = 0,1,1,0 : 15
+# OPEN1 candidates with R = 1,-1,0,-1 : 21
+# OPEN1 candidates with R = 1,-11,0,-1 : 3
+# OPEN1 candidates with R = 1,-13,0,-1 : 2
+# OPEN1 candidates with R = 1,-17,0,-1 : 2
+# OPEN1 candidates with R = 1,-19,0,-1 : 2
+# OPEN1 candidates with R = 1,-23,0,-1 : 2
+# OPEN1 candidates with R = 1,-5,0,-1 : 2
+# OPEN1 candidates with R = 1,-7,0,-1 : 2
+# OPEN1 candidates with R = 1,11,0,-1 : 3
+# OPEN1 candidates with R = 1,13,0,-1 : 2
+# OPEN1 candidates with R = 1,17,0,-1 : 2
+# OPEN1 candidates with R = 1,19,0,-1 : 2
+# OPEN1 candidates with R = 1,23,0,-1 : 2
+# OPEN1 candidates with R = 1,5,0,-1 : 2
+# OPEN1 candidates with R = 1,7,0,-1 : 2
+# OPEN1 candidates with R = 10,-1,99,-10 : 2
+# OPEN1 candidates with R = 10,-11,9,-10 : 2
+# OPEN1 candidates with R = 10,-3,33,-10 : 2
+# OPEN1 candidates with R = 10,1,-99,-10 : 2
+# OPEN1 candidates with R = 10,9,-11,-10 : 2
+# OPEN1 candidates with R = 11,-1,120,-11 : 4
+# OPEN1 candidates with R = 11,1,-120,-11 : 2
+# OPEN1 candidates with R = 11,5,-24,-11 : 2
+# OPEN1 candidates with R = 12,-1,143,-12 : 2
+# OPEN1 candidates with R = 12,-11,13,-12 : 2
+# OPEN1 candidates with R = 12,-13,11,-12 : 2
+# OPEN1 candidates with R = 12,1,-143,-12 : 2
+# OPEN1 candidates with R = 13,-1,168,-13 : 2
+# OPEN1 candidates with R = 13,1,-168,-13 : 4
+# OPEN1 candidates with R = 14,-1,195,-14 : 2
+# OPEN1 candidates with R = 14,1,-195,-14 : 2
+# OPEN1 candidates with R = 14,3,-65,-14 : 2
+# OPEN1 candidates with R = 14,5,-39,-14 : 2
+# OPEN1 candidates with R = 15,-1,224,-15 : 2
+# OPEN1 candidates with R = 15,1,-224,-15 : 2
+# OPEN1 candidates with R = 15,7,-32,-15 : 2
+# OPEN1 candidates with R = 16,-1,255,-16 : 2
+# OPEN1 candidates with R = 16,1,-255,-16 : 2
+# OPEN1 candidates with R = 16,3,-85,-16 : 2
+# OPEN1 candidates with R = 16,5,-51,-16 : 2
+# OPEN1 candidates with R = 17,-1,288,-17 : 4
+# OPEN1 candidates with R = 17,-3,96,-17 : 2
+# OPEN1 candidates with R = 17,-9,32,-17 : 2
+# OPEN1 candidates with R = 17,1,-288,-17 : 2
+# OPEN1 candidates with R = 17,3,-96,-17 : 2
+# OPEN1 candidates with R = 17,9,-32,-17 : 2
+# OPEN1 candidates with R = 18,-1,323,-18 : 2
+# OPEN1 candidates with R = 18,1,-323,-18 : 2
+# OPEN1 candidates with R = 19,-1,360,-19 : 2
+# OPEN1 candidates with R = 19,-3,120,-19 : 2
+# OPEN1 candidates with R = 19,-5,72,-19 : 2
+# OPEN1 candidates with R = 19,1,-360,-19 : 4
+# OPEN1 candidates with R = 19,3,-120,-19 : 2
+# OPEN1 candidates with R = 19,5,-72,-19 : 2
+# OPEN1 candidates with R = 2,-1,3,-2 : 10
+# OPEN1 candidates with R = 2,3,-1,-2 : 6
+# OPEN1 candidates with R = 20,-1,399,-20 : 2
+# OPEN1 candidates with R = 20,-3,133,-20 : 2
+# OPEN1 candidates with R = 20,1,-399,-20 : 2
+# OPEN1 candidates with R = 20,7,-57,-20 : 2
+# OPEN1 candidates with R = 21,-1,440,-21 : 2
+# OPEN1 candidates with R = 21,1,-440,-21 : 2
+# OPEN1 candidates with R = 22,-1,483,-22 : 2
+# OPEN1 candidates with R = 22,-3,161,-22 : 2
+# OPEN1 candidates with R = 22,1,-483,-22 : 2
+# OPEN1 candidates with R = 23,-1,528,-23 : 4
+# OPEN1 candidates with R = 23,1,-528,-23 : 2
+# OPEN1 candidates with R = 24,-1,575,-24 : 2
+# OPEN1 candidates with R = 24,1,-575,-24 : 2
+# OPEN1 candidates with R = 25,1,-624,-25 : 2
+# OPEN1 candidates with R = 26,1,-675,-26 : 2
+# OPEN1 candidates with R = 3,-1,8,-3 : 8
+# OPEN1 candidates with R = 3,1,-8,-3 : 8
+# OPEN1 candidates with R = 4,-1,15,-4 : 6
+# OPEN1 candidates with R = 4,-3,5,-4 : 1
+# OPEN1 candidates with R = 4,-5,3,-4 : 2
+# OPEN1 candidates with R = 4,1,-15,-4 : 7
+# OPEN1 candidates with R = 4,3,-5,-4 : 6
+# OPEN1 candidates with R = 4,5,-3,-4 : 6
+# OPEN1 candidates with R = 5,-1,24,-5 : 8
+# OPEN1 candidates with R = 5,-3,8,-5 : 4
+# OPEN1 candidates with R = 5,1,-24,-5 : 8
+# OPEN1 candidates with R = 5,3,-8,-5 : 6
+# OPEN1 candidates with R = 6,-1,35,-6 : 4
+# OPEN1 candidates with R = 6,-5,7,-6 : 2
+# OPEN1 candidates with R = 6,-7,5,-6 : 2
+# OPEN1 candidates with R = 6,1,-35,-6 : 6
+# OPEN1 candidates with R = 7,-1,48,-7 : 2
+# OPEN1 candidates with R = 7,-3,16,-7 : 2
+# OPEN1 candidates with R = 7,1,-48,-7 : 4
+# OPEN1 candidates with R = 7,3,-16,-7 : 2
+# OPEN1 candidates with R = 8,-1,63,-8 : 2
+# OPEN1 candidates with R = 8,-3,21,-8 : 2
+# OPEN1 candidates with R = 8,-7,9,-8 : 2
+# OPEN1 candidates with R = 8,1,-63,-8 : 4
+# OPEN1 candidates with R = 8,9,-7,-8 : 2
+# OPEN1 candidates with R = 9,-1,80,-9 : 2
+# OPEN1 candidates with R = 9,1,-80,-9 : 2
+
+## 3b. Exact separation of the 310 OPEN1 halves
+index <= 9 permutation representations (lowindex 9, 153 reps on 7 relators): 266 separated, 44 not
+index 10 representations of the 3 remaining relators (lowindex 10, 79 reps): 20 separated, 24 not
+SL(2,p), p <= 199 (round32_conj_sl2sep): 24 separated, 0 not
+checkers (WL <= 24 version of the files): round31_bridge2_check.py sep -> 286 valid, 0 invalid; round32_conj_sl2check.py -> 24 valid, 0 invalid.
+(The certificate files were then replaced by the WL <= 26 versions of section 3c, which contain all 310 WL <= 24 halves: comm check, 0 missing.)
+SURVIVORS: 0 of 310 (no OPEN1 half was verified by the frozen search |s| <= 26, and every one is refuted)
+
+low-index counts (number of transitive representations of degree 1..9 / 1..10) of the W_d relators:
+# xxxxyXXXXYxyyyxyyyxYXYY counts 1 1 1 1 1 1 1 3 1 nodes 748970 complete
+# xxxxyyxYXYXYXXXyyyxYXYY counts 1 1 1 1 3 1 1 4 2 nodes 711982 complete
+# xxxyxYXXXyxYYYxyyXXXYxy counts 1 1 1 2 2 3 3 6 2 nodes 788511 complete
+# xxxyxYXXXyyyxYYYXXYxy counts 1 1 1 2 4 6 1 11 2 nodes 633116 complete
+# xxxyxxxyXYXXXyyyxYY counts 1 1 2 3 3 8 7 12 20 nodes 429045 complete
+# xxxyxxyyyXYYYXYXXXYXy counts 1 1 1 1 4 3 3 2 5 nodes 653242 complete
+# xxxyyxxxYYxyXyyXXXYYXXYY counts 1 1 1 1 2 2 1 3 1 nodes 831915 complete
+# xxxyxYXXXyxYYYxyyXXXYxy counts 1 1 1 2 2 3 3 6 2 8 nodes 5224957 complete
+# xxxyxYXXXyyyxYYYXXYxy counts 1 1 1 2 4 6 1 11 2 11 nodes 3976947 complete
+# xxxyyxxxYYxyXyyXXXYYXXYY counts 1 1 1 1 2 2 1 3 1 3 nodes 5753073 complete
+
+## 3c. FL1-open with partner WL <= 26 (superset of section 3; same seeds, same reference set REF)
+# fl4 = g++ -O2 -o fl4 experiments/round33_bridge4_fl2.cpp
+# ./fl4 --ref "$REF" --wl 26 --ulen 10 --nmax 6 --primes 5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61 --open 30 --openonly --decide 26 --budget 100000 \
+#       e562_f0_c30.seeds e562_f1_c29.seeds ck37.seeds          (nice -n 10, ulimit -v 3000000, timeout 2400; finished well within the timeout)
+# seeds 8190, torus partners (junctions) skipped 4082, partners with WL > 26 skipped 3284; classes 744 (with nontrivial stabiliser 11), torus partners (closed) 776
+# classes by WL: 19:1 20:3 21:8 22:13 23:52 24:54 25:227 26:386
+# FL1-open: 2202 T(2,P) cyclic words of length <= 30; reflection cross-check on 400 words: 0 mismatches
+# FL1-open: (class, T(2,P) word) pairs with det +-1: 90800; (seed, word) pairs passing C1': 1527; R in D: 1079; R OUTSIDE D (OPEN1 candidates): 448, distinct halves 448; frozen search |s| <= 26: VERIFIED 0, undecided 448
+# the 448 halves lie on 20 relators W_d (list: results below); every half has t1 = a torus relator of E562 (xxxxyXXXy or its frame image)
+
+Exact separation of the 448 halves (each half "is t' conjugate to t1^{+-1} in G_{W_d}?" answered NO by a finite quotient):
+  index <= 9 transitive permutation representations (experiments/round33_bridge4_lowindex.cpp, 20 relators, 395 reps, all searches complete): 302 separated, 146 left
+  index 10 (5 relators, 101 reps, complete): 45 separated, 101 left
+  SL(2,p), p <= 199 (experiments/round32_conj_sl2sep.cpp): 30 separated, 71 left
+  the 71 remaining halves all lie on W_d = xxxxyXXXyxyyyxyyyxYXYYYXY (G^ab = Z; exactly one transitive representation of each degree 1..10, i.e. only the cyclic ones;
+      no irreducible SL(2,p) representation for p <= 199; GAP GQuotients onto A5..A8, S7, PSL(2,q) (q = 7..32), M11, PSL(3,3), PSU(3,3), PSL(3,4): none)
+  index 11 on that relator (complete, 56,919,415 nodes; 3 transitive degree-11 representations): 70 separated, 1 left
+  index 12 on that relator (budget 2*10^8 nodes, search incomplete; 5 degree-12 representations found): the last half is separated:
+      W_d = xxxxyXXXyxyyyxyyyxYXYYYXY, t' = xyXYYYXYYYXyxyy, t1 = xxxxyXXXy, R = 7,3,-16,-7 (outside D); separating representation of degree 12
+  (frozen searches on the 71 hard halves before separation: L = 40 budget 2*10^6: 71 NOTFOUND; on the last half L = 44 and L = 50 (budget 3*10^6): NOTFOUND)
+checkers: python3 -B experiments/round31_bridge2_check.py sep certificates/round34_e562_open1_sep_perm.txt -> 418 valid, 0 invalid
+          python3 -B experiments/round32_conj_sl2check.py certificates/round34_e562_open1_sep_sl2.txt     -> 30 valid, 0 invalid
+          distinct (W, t', t1) keys over both files: 448 = all OPEN1 halves of the WL <= 26 run
+SURVIVORS: 0 of 448.  Every FL1-open escape route of E562 with partner WL <= 26 (seeds: teleports + all cap-44 orbits of length <= 37) is refuted.
+low-index counts (degree 1..9) of the 20 relators: see experiments output wd26_9.err (copied):
+# xxxxyXXXXYxyyyxyyyxYXYY counts 1 1 1 1 1 1 1 3 1
+# xxxxyXXXYYxyXyXyyxxxYYXXYY counts 1 1 1 1 1 3 2 4 3
+# xxxxyXXXyxyyyxyyyxYXYYYXY counts 1 1 1 1 1 1 1 1 1   (degree 10: 1, degree 11: 3)
+# xxxxyXyXyyxxxYYXXYYXXXyyXy counts 1 1 1 1 1 1 3 4 1
+# xxxxyXyxxxYxYYYXXYYXXXyyXy counts 1 1 2 2 2 6 1 8 8
+# xxxxyxYYYXYYYXyxyyyXXXYXXy counts 1 1 1 1 5 3 2 1 2
+# xxxxyxxxyXYXXYYYxxyyxyyyy counts 1 1 1 1 2 1 3 5 3
+# xxxxyxxyyXXXYYXXXyyXYxYYY counts 1 1 1 2 2 3 2 6 3
+# xxxxyyXXXYYxxYYXXXXyyxyXYY counts 1 1 1 1 1 1 3 2 5
+# xxxxyyxYXYXYXXXyyyxYXYY counts 1 1 1 1 3 1 1 4 2
+# xxxyxYXXXyxYYYxyyXXXYxy counts 1 1 1 2 2 3 3 6 2
+# xxxyxYXXXyyyxYYYXXYxy counts 1 1 1 2 4 6 1 11 2
+# xxxyxYXyyyXXYXyxxYYYXXYXy counts 1 1 1 1 2 1 3 5 6
+# xxxyxxxyXYXXXyyyxYY counts 1 1 2 3 3 8 7 12 20
+# xxxyxxyyyXYYYXYXXXYXy counts 1 1 1 1 4 3 3 2 5
+# xxxyxxyyyXyxyyyXYYYxyxxYY counts 1 1 1 1 2 2 3 4 3
+# xxxyxyXXXYxxYYXYXYYXyXXXYY counts 1 1 2 1 2 3 1 4 4
+# xxxyxyxyXYXXXyyyXXXYxxYYY counts 1 1 2 2 1 5 1 8 16
+# xxxyxyyXYxYYYxYXyyXXXYYXy counts 1 1 1 2 2 5 4 7 7
+# xxxyyxxxYYxyXyyXXXYYXXYY counts 1 1 1 1 2 2 1 3 1
+
+Side record (not used by any certificate): GAP 4.12, G := F/[W_d] with W_d = xxxxyXXXyxyyyxyyyxYXYYYXY (F free on x, y), Length(GQuotients(G, H)) for
+H = A5, A6, A7, S7, PSL(2,7), PSL(2,8), PSL(2,11), PSL(2,13), PSL(2,16), PSL(2,17), PSL(2,19), PSL(2,23), PSL(2,25), PSL(2,27), M11, PSL(3,3), PSU(3,3), A8, PSL(3,4),
+PSL(2,29), PSL(2,31), PSL(2,32): 0 epimorphism classes for every H (gap -q -o 2g; output kept as lastsep.out in the track scratch directory).
+
+## 3d. FL1-open with partner WL <= 27 (superset of 3c; same seeds and REF)
+# ./fl4 --ref "$REF" --wl 27 --ulen 10 --nmax 6 --primes 5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61 --open 30 --openonly --decide 26 --budget 100000 \
+#       e562_f0_c30.seeds e562_f1_c29.seeds ck37.seeds          (nice -n 10, ulimit -v 3000000; real 10m21s)
+# seeds 8190, torus partners (junctions) skipped 4082, partners with WL > 27 skipped 2332; classes 1690 (with nontrivial stabiliser 17), torus partners (closed) 1728
+# classes by WL: 19:1 20:3 21:8 22:13 23:52 24:54 25:227 26:386 27:946
+# FL1-open: 2202 T(2,P) cyclic words of length <= 30; reflection cross-check on 400 words: 0 mismatches
+# FL1-open: (class, T(2,P) word) pairs with det +-1: 206709; (seed, word) pairs passing C1': 2817; R in D: 2247; R OUTSIDE D (OPEN1 candidates): 570, distinct halves 570; frozen search |s| <= 26: VERIFIED 0, undecided 570
+# the 570 halves lie on 35 relators W_d; they contain all 448 halves of section 3c (comm check: 0 missing); 122 halves are new (16 relators)
+Exact separation of the 122 new halves (run together with the last half of 3c, which is certified there by a degree-12 representation; 123 questions):
+  index <= 9 (16 relators, 275 representations, complete): 78 separated, 45 left (44 on W = xxxxyXXXyyxyyyxyyyxYXYYYXYY, 1 = the last half of 3c)
+  index 10 (2 relators, complete): 40 separated, 5 left (4 new + the last half of 3c)
+  SL(2,p), p <= 199: 0 separated (no irreducible representation for either relator)
+  index 11 on W = xxxxyXXXyyxyyyxyyyxYXYYYXYY (complete, 74,100,769 nodes; one transitive degree-11 representation): 0 separated
+  index 12 on that relator (budget 2*10^8 nodes, incomplete; 6 degree-12 representations found, 2m54s): the last 4 separated
+checkers: python3 -B experiments/round31_bridge2_check.py sep certificates/round34_e562_open1_sep_perm.txt -> 540 valid, 0 invalid
+          python3 -B experiments/round32_conj_sl2check.py certificates/round34_e562_open1_sep_sl2.txt     -> 30 valid, 0 invalid
+          distinct (W, t', t1) keys over both files: 570 = all OPEN1 halves of the WL <= 27 run
+SURVIVORS: 0 of 570.  Every FL1-open escape route of E562 with partner WL <= 27 (seeds: teleports + all cap-44 orbits of length <= 37) is refuted.
+Partner WL 28 (1841 more classes): the same command with --wl 28 was started at 00:13:45 UTC and stopped by me at 00:33:35 UTC (about 20 minutes), still in the
+partner-class enumeration (no summary line yet), to stay within the time budget; no result. The WL <= 27 run took 10m21s.

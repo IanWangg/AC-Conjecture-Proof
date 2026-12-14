@@ -1,0 +1,392 @@
+# Round 34, track e562: census of det +-1 torus-word pairs, T(2,.)-only classes (no T(p,p+1) family), total length <= 32,
+# and the group-theoretic structure of the family E(n) = (x^n y x^(1-n) y, W), W = xyXYYYXYYYXyxyyy (E562 = E(4)).
+# Labels: computed unless stated.  'order' = order of the certified local group (0 = the two hidden reflections
+# generate an infinite group: not a candidate).  'trivial' = coset enumeration (GAP) gives index 1 over 1, <x> or <y>.
+
+## Commands
+python3 -B experiments/round27_newcand_enum.py --engine ./r25orb --lmax 25 --lmin 29 --ltot 30 --only-t2 --finite-only --out enum_29_30.jsonl
+python3 -B experiments/round27_newcand_enum.py --engine ./r25orb --lmax 27 --lmin 31 --ltot 32 --only-t2 --finite-only --out enum_31_32.jsonl
+python3 -B experiments/round34_e562_censustriv.py enum_29_30.jsonl   (and enum_31_32.jsonl; re-test of results/round32_mech2_census_25_28.jsonl.gz)
+  (round27_newcand_enum's own GAP step enumerates over the trivial subgroup with 300000 cosets and fails on most classes;
+   round34_e562_censustriv.py re-tests every T(2,.)-only class over <x> and <y> with 2,000,000 cosets)
+
+## Census 29-30 (round27_newcand_enum.py log)
+torus types: 76  words: 3386  (1.0s)
+pairs with det +-1: 6672  (1.2s)
+Aut-classes: 943  (1.3s)
+merged (frozen-move) classes: 664  (212.3s)
+merged classes with finite certified group: 479
+GAP done (360.6s)
+merged classes by (trivial, |certified group|): {(True, 12): 13, (True, 4): 89, (False, 4): 356, (False, 12): 21}
+
+## Census 31-32 (round27_newcand_enum.py log)
+torus types: 89  words: 4168  (1.7s)
+pairs with det +-1: 8520  (1.9s)
+Aut-classes: 1185  (2.3s)
+merged (frozen-move) classes: 849  (600.5s)
+merged classes with finite certified group: 626
+GAP done (963.0s)
+merged classes by (trivial, |certified group|): {(True, 12): 14, (True, 4): 90, (False, 4): 495, (False, 12): 27}
+
+## T(2,.)-only classes: census_25_28_t2only.txt
+1100 enum_25_28_r32.jsonl
+T2ONLY minlen 16 order 12 nAut 1 types [(2, 5), (2, 7)] canon xxxxyXy,xyyyyxYYY known ['R107'] : trivial (index 1 over 1)
+T2ONLY minlen 16 order 12 nAut 1 types [(2, 5), (2, 7)] canon xxxyXXy,xyyyyyxYY known ['R137'] : trivial (index 1 over 1)
+T2ONLY minlen 18 order  0 nAut 1 types [(2, 7)] canon xxxxxxyXy,xyyyyxYYY known [] : trivial (index 1 over 1)
+T2ONLY minlen 18 order 12 nAut 1 types [(2, 7)] canon xxxxxyXXy,xyyyyxYYY known [] : NONTRIVIAL (|G| = 2184)
+T2ONLY minlen 18 order 12 nAut 1 types [(2, 5), (2, 9)] canon xxxxyXy,xyyyyyxYYYY known [] : NONTRIVIAL (|G| = 120)
+T2ONLY minlen 18 order 12 nAut 1 types [(2, 5), (2, 9)] canon xxxyXXy,xyyyyyyxYYY known ['U18a'] : trivial (index 1 over 1)
+T2ONLY minlen 18 order  0 nAut 1 types [(2, 5), (2, 9)] canon xxxyXXy,xyyyyyyyxYY known [] : trivial (index 1 over 1)
+T2ONLY minlen 20 order  0 nAut 1 types [(2, 7), (2, 9)] canon xxxxxxyXy,xyyyyyxYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 20 order 12 nAut 1 types [(2, 7), (2, 9)] canon xxxxxyXXy,xyyyyyxYYYY known [] : NONTRIVIAL (|G| = 504)
+T2ONLY minlen 20 order 12 nAut 1 types [(2, 7), (2, 9)] canon xxxxyXXXy,xyyyyyyxYYY known [] : trivial (index 1 over 1)
+T2ONLY minlen 20 order  0 nAut 1 types [(2, 7), (2, 9)] canon xxxxyXXXy,xyyyyyyyxYY known [] : NONTRIVIAL (|G| = 504)
+T2ONLY minlen 20 order 12 nAut 1 types [(2, 5), (2, 11)] canon xxxxyXy,xyyyyyyxYYYYY known [] : trivial (index 1 over 1)
+T2ONLY minlen 20 order 12 nAut 1 types [(2, 5), (2, 11)] canon xxxyXXy,xyyyyyyyxYYYY known [] : trivial (index 1 over 1)
+T2ONLY minlen 20 order  0 nAut 1 types [(2, 5), (2, 11)] canon xxxyXXy,xyyyyyyyyxYYY known [] : trivial (index 1 over 1)
+T2ONLY minlen 22 order  0 nAut 1 types [(2, 7), (2, 11)] canon xxxxxxyXy,xyyyyyyxYYYYY known [] : trivial (index 1 over 1)
+T2ONLY minlen 22 order 12 nAut 1 types [(2, 7), (2, 11)] canon xxxxxyXXy,xyyyyyyxYYYYY known [] : NONTRIVIAL (|G| = 79464)
+T2ONLY minlen 22 order 12 nAut 1 types [(2, 7), (2, 11)] canon xxxxyXXXy,xyyyyyyyxYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 22 order  0 nAut 1 types [(2, 7), (2, 11)] canon xxxxyXXXy,xyyyyyyyyxYYY known [] : trivial (index 1 over <x> or <y>: 1/1)
+T2ONLY minlen 22 order 12 nAut 1 types [(2, 5), (2, 13)] canon xxxxyXy,xyyyyyyyxYYYYYY known [] : trivial (index 1 over 1)
+T2ONLY minlen 22 order 12 nAut 1 types [(2, 5), (2, 13)] canon xxxyXXy,xyyyyyyyyxYYYYY known [] : NONTRIVIAL (|G| = 15600)
+T2ONLY minlen 22 order  0 nAut 1 types [(2, 5), (2, 13)] canon xxxyXXy,xyyyyyyyyyxYYYY known [] : trivial (index 1 over 1)
+T2ONLY minlen 23 order  0 nAut 1 types [(2, 5)] canon xxxxyXy,xyXYYYXYYYXyxyyy known [] : trivial (index 1 over 1)
+T2ONLY minlen 23 order 12 nAut 1 types [(2, 5)] canon xxxyXXy,xyXYYYXYYYXyxyyy known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 24 order 12 nAut 1 types [(2, 5), (2, 15)] canon xxxxyXy,xyyyyyyyyxYYYYYYY known [] : NONTRIVIAL (|G| = 120)
+T2ONLY minlen 24 order 12 nAut 1 types [(2, 5), (2, 15)] canon xxxyXXy,xyyyyyyyyyxYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 20532 6844)
+T2ONLY minlen 24 order  0 nAut 1 types [(2, 5), (2, 15)] canon xxxyXXy,xyyyyyyyyyyxYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 2976 992)
+T2ONLY minlen 25 order  0 nAut 1 types [(2, 5), (2, 7)] canon xxxxxyXXy,xyXYYYXYYYXyxyyy known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 25 order  0 nAut 1 types [(2, 5), (2, 7)] canon xxxxyXXXy,xyXYYYXYYYXYYYXy known [] : trivial (index 1 over 1)
+T2ONLY minlen 25 order 12 nAut 1 types [(2, 5), (2, 7)] canon xxxxyXXXy,xyXYYYXYYYXyxyyy known [] : trivial (index 1 over 1)
+T2ONLY minlen 26 order  0 nAut 1 types [(2, 11)] canon xxxxxxxxyXXXy,xyyyyyyxYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 26 order 12 nAut 1 types [(2, 11)] canon xxxxxxxyXXXXy,xyyyyyyxYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 26 order  0 nAut 1 types [(2, 9), (2, 13)] canon xxxxxxxyXXy,xyyyyyyyxYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 26 order 12 nAut 1 types [(2, 9), (2, 13)] canon xxxxxxyXXXy,xyyyyyyyxYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 26 order  0 nAut 1 types [(2, 7), (2, 15)] canon xxxxxxyXy,xyyyyyyyyxYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 26 order 12 nAut 1 types [(2, 9), (2, 13)] canon xxxxxyXXXXy,xyyyyyyyyxYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 26 order  0 nAut 1 types [(2, 9), (2, 13)] canon xxxxxyXXXXy,xyyyyyyyyyxYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 26 order 12 nAut 1 types [(2, 7), (2, 15)] canon xxxxxyXXy,xyyyyyyyyxYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 26 order 12 nAut 1 types [(2, 7), (2, 15)] canon xxxxyXXXy,xyyyyyyyyyxYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 26 order  0 nAut 1 types [(2, 7), (2, 15)] canon xxxxyXXXy,xyyyyyyyyyyxYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 26 order 12 nAut 1 types [(2, 5), (2, 17)] canon xxxxyXy,xyyyyyyyyyxYYYYYYYY known [] : trivial (index 1 over 1)
+T2ONLY minlen 26 order 12 nAut 1 types [(2, 5), (2, 17)] canon xxxyXXy,xyyyyyyyyyyxYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 816 240)
+T2ONLY minlen 26 order  0 nAut 1 types [(2, 5), (2, 17)] canon xxxyXXy,xyyyyyyyyyyyxYYYYYY known [] : trivial (index 1 over 1)
+T2ONLY minlen 26 order  0 nAut 1 types [(2, 5)] canon xxyxxyXYXXYXy,xyXyyXyxYYxYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 26 order  0 nAut 1 types [(2, 5)] canon xxyxxyxYXXYxy,xyXyyXyxYYxYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 27 order  0 nAut 1 types [(2, 5), (2, 9)] canon xxxxxxyXXXy,xyXYYYXYYYXyxyyy known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 27 order  0 nAut 1 types [(2, 5), (2, 9)] canon xxxxxyXXXXy,xyXYYYXYYYXYYYXy known [] : trivial (index 1 over <x> or <y>: 1/1)
+T2ONLY minlen 27 order 12 nAut 1 types [(2, 5), (2, 9)] canon xxxxxyXXXXy,xyXYYYXYYYXyxyyy known [] : trivial (index 1 over <x> or <y>: 1/1)
+T2ONLY minlen 28 order  0 nAut 1 types [(2, 11), (2, 13)] canon xxxxxxxxyXXXy,xyyyyyyyxYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 28 order 12 nAut 1 types [(2, 11), (2, 13)] canon xxxxxxxyXXXXy,xyyyyyyyxYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 28 order  0 nAut 1 types [(2, 9), (2, 15)] canon xxxxxxxyXXy,xyyyyyyyyxYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 28 order 12 nAut 1 types [(2, 11), (2, 13)] canon xxxxxxyXXXXXy,xyyyyyyyyxYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 28 order  0 nAut 1 types [(2, 11), (2, 13)] canon xxxxxxyXXXXXy,xyyyyyyyyyxYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 28 order 12 nAut 1 types [(2, 9), (2, 15)] canon xxxxxxyXXXy,xyyyyyyyyxYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 28 order  0 nAut 1 types [(2, 7), (2, 17)] canon xxxxxxyXy,xyyyyyyyyyxYYYYYYYY known [] : trivial (index 1 over 1)
+T2ONLY minlen 28 order 12 nAut 1 types [(2, 9), (2, 15)] canon xxxxxyXXXXy,xyyyyyyyyyxYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 28 order  0 nAut 1 types [(2, 9), (2, 15)] canon xxxxxyXXXXy,xyyyyyyyyyyxYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 28 order 12 nAut 1 types [(2, 7), (2, 17)] canon xxxxxyXXy,xyyyyyyyyyxYYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 28 order 12 nAut 1 types [(2, 7), (2, 17)] canon xxxxyXXXy,xyyyyyyyyyyxYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 28 order  0 nAut 1 types [(2, 7), (2, 17)] canon xxxxyXXXy,xyyyyyyyyyyyxYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 28 order 12 nAut 1 types [(2, 5), (2, 19)] canon xxxxyXy,xyyyyyyyyyyxYYYYYYYYY known [] : trivial (index 1 over 1)
+T2ONLY minlen 28 order 12 nAut 1 types [(2, 5), (2, 19)] canon xxxyXXy,xyyyyyyyyyyyxYYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 316020)
+T2ONLY minlen 28 order  0 nAut 1 types [(2, 5), (2, 19)] canon xxxyXXy,xyyyyyyyyyyyyxYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 1200876 316020)
+
+real	2m10.557s
+user	1m59.750s
+sys	0m0.367s
+
+[exited with code 0]
+
+## T(2,.)-only classes: census_29_30_t2only.txt
+T2ONLY minlen 16 order 12 nAut 1 types [(2, 5), (2, 7)] canon xxxxyXy,xyyyyxYYY known ['R107'] : trivial (index 1 over 1)
+T2ONLY minlen 16 order 12 nAut 1 types [(2, 5), (2, 7)] canon xxxyXXy,xyyyyyxYY known ['R137'] : trivial (index 1 over 1)
+T2ONLY minlen 18 order 12 nAut 1 types [(2, 5), (2, 9)] canon xxxxyXy,xyyyyyxYYYY known [] : NONTRIVIAL (|G| = 120)
+T2ONLY minlen 18 order 12 nAut 1 types [(2, 5), (2, 9)] canon xxxyXXy,xyyyyyyxYYY known ['U18a'] : trivial (index 1 over 1)
+T2ONLY minlen 20 order 12 nAut 1 types [(2, 7), (2, 9)] canon xxxxxyXXy,xyyyyyxYYYY known [] : NONTRIVIAL (|G| = 504)
+T2ONLY minlen 20 order 12 nAut 1 types [(2, 7), (2, 9)] canon xxxxyXXXy,xyyyyyyxYYY known [] : trivial (index 1 over 1)
+T2ONLY minlen 20 order 12 nAut 1 types [(2, 5), (2, 11)] canon xxxxyXy,xyyyyyyxYYYYY known [] : trivial (index 1 over 1)
+T2ONLY minlen 20 order 12 nAut 1 types [(2, 5), (2, 11)] canon xxxyXXy,xyyyyyyyxYYYY known [] : trivial (index 1 over 1)
+T2ONLY minlen 22 order 12 nAut 1 types [(2, 9)] canon xxxxxxyXXXy,xyyyyyxYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 23 order 12 nAut 1 types [(2, 5)] canon xxxyXXy,xyXYYYXYYYXyxyyy known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 24 order 12 nAut 1 types [(2, 7), (2, 13)] canon xxxxxyXXy,xyyyyyyyxYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 24 order 12 nAut 1 types [(2, 7), (2, 13)] canon xxxxyXXXy,xyyyyyyyyxYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 24 order 12 nAut 1 types [(2, 5), (2, 15)] canon xxxxyXy,xyyyyyyyyxYYYYYYY known [] : NONTRIVIAL (|G| = 120)
+T2ONLY minlen 24 order 12 nAut 1 types [(2, 5), (2, 15)] canon xxxyXXy,xyyyyyyyyyxYYYYYY known [] : NONTRIVIAL (|G| = 205320)
+T2ONLY minlen 25 order 12 nAut 1 types [(2, 5), (2, 7)] canon xxxxyXXXy,xyXYYYXYYYXyxyyy known [] : trivial (index 1 over 1)
+T2ONLY minlen 26 order 12 nAut 1 types [(2, 5), (2, 17)] canon xxxxyXy,xyyyyyyyyyxYYYYYYYY known [] : trivial (index 1 over 1)
+T2ONLY minlen 26 order 12 nAut 1 types [(2, 5), (2, 17)] canon xxxyXXy,xyyyyyyyyyyxYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 816 240)
+T2ONLY minlen 27 order 12 nAut 1 types [(2, 5), (2, 9)] canon xxxxxyXXXXy,xyXYYYXYYYXyxyyy known [] : trivial (index 1 over <x> or <y>: 1/1)
+T2ONLY minlen 29 order 12 nAut 1 types [(2, 5), (2, 11)] canon xxxxxxyXXXXXy,xyXYYYXYYYXyxyyy known [] : trivial (index 1 over <x> or <y>: 1/1)
+T2ONLY minlen 30 order 12 nAut 1 types [(2, 13)] canon xxxxxxxxyXXXXXy,xyyyyyyyxYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 30 order 12 nAut 1 types [(2, 11), (2, 15)] canon xxxxxxxyXXXXy,xyyyyyyyyxYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 30 order 12 nAut 1 types [(2, 11), (2, 15)] canon xxxxxxyXXXXXy,xyyyyyyyyyxYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 30 order 12 nAut 1 types [(2, 9), (2, 17)] canon xxxxxxyXXXy,xyyyyyyyyyxYYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 30 order 12 nAut 1 types [(2, 9), (2, 17)] canon xxxxxyXXXXy,xyyyyyyyyyyxYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 30 order 12 nAut 1 types [(2, 7), (2, 19)] canon xxxxxyXXy,xyyyyyyyyyyxYYYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 30 order 12 nAut 1 types [(2, 7), (2, 19)] canon xxxxyXXXy,xyyyyyyyyyyyxYYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 30 order 12 nAut 1 types [(2, 5), (2, 21)] canon xxxxyXy,xyyyyyyyyyyyxYYYYYYYYYY known [] : NONTRIVIAL (|G| = 120)
+T2ONLY minlen 30 order 12 nAut 1 types [(2, 5), (2, 21)] canon xxxyXXy,xyyyyyyyyyyyyxYYYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+
+## T(2,.)-only classes: census_31_32_t2only.txt
+T2ONLY minlen 16 order 12 nAut 1 types [(2, 5), (2, 7)] canon xxxxyXy,xyyyyxYYY known ['R107'] : trivial (index 1 over 1)
+T2ONLY minlen 16 order 12 nAut 1 types [(2, 5), (2, 7)] canon xxxyXXy,xyyyyyxYY known ['R137'] : trivial (index 1 over 1)
+T2ONLY minlen 18 order 12 nAut 1 types [(2, 5), (2, 9)] canon xxxxyXy,xyyyyyxYYYY known [] : NONTRIVIAL (|G| = 120)
+T2ONLY minlen 18 order 12 nAut 1 types [(2, 5), (2, 9)] canon xxxyXXy,xyyyyyyxYYY known ['U18a'] : trivial (index 1 over 1)
+T2ONLY minlen 20 order 12 nAut 1 types [(2, 5), (2, 11)] canon xxxxyXy,xyyyyyyxYYYYY known [] : trivial (index 1 over 1)
+T2ONLY minlen 20 order 12 nAut 1 types [(2, 5), (2, 11)] canon xxxyXXy,xyyyyyyyxYYYY known [] : trivial (index 1 over 1)
+T2ONLY minlen 22 order 12 nAut 1 types [(2, 7), (2, 11)] canon xxxxxyXXy,xyyyyyyxYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 5676 3612)
+T2ONLY minlen 22 order 12 nAut 1 types [(2, 7), (2, 11)] canon xxxxyXXXy,xyyyyyyyxYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 22 order 12 nAut 1 types [(2, 5), (2, 13)] canon xxxxyXy,xyyyyyyyxYYYYYY known [] : trivial (index 1 over 1)
+T2ONLY minlen 22 order 12 nAut 1 types [(2, 5), (2, 13)] canon xxxyXXy,xyyyyyyyyxYYYYY known [] : NONTRIVIAL (|G| = 15600)
+T2ONLY minlen 23 order 12 nAut 1 types [(2, 5)] canon xxxyXXy,xyXYYYXYYYXyxyyy known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 24 order 12 nAut 1 types [(2, 9), (2, 11)] canon xxxxxxyXXXy,xyyyyyyxYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 24 order 12 nAut 1 types [(2, 9), (2, 11)] canon xxxxxyXXXXy,xyyyyyyyxYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 25 order 12 nAut 1 types [(2, 5), (2, 7)] canon xxxxyXXXy,xyXYYYXYYYXyxyyy known [] : trivial (index 1 over <x> or <y>: 1/1)
+T2ONLY minlen 26 order 12 nAut 1 types [(2, 7), (2, 15)] canon xxxxxyXXy,xyyyyyyyyxYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 26 order 12 nAut 1 types [(2, 7), (2, 15)] canon xxxxyXXXy,xyyyyyyyyyxYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 26 order 12 nAut 1 types [(2, 5), (2, 17)] canon xxxxyXy,xyyyyyyyyyxYYYYYYYY known [] : trivial (index 1 over 1)
+T2ONLY minlen 26 order 12 nAut 1 types [(2, 5), (2, 17)] canon xxxyXXy,xyyyyyyyyyyxYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 816 240)
+T2ONLY minlen 27 order 12 nAut 1 types [(2, 5), (2, 9)] canon xxxxxyXXXXy,xyXYYYXYYYXyxyyy known [] : trivial (index 1 over <x> or <y>: 1/1)
+T2ONLY minlen 28 order 12 nAut 1 types [(2, 5), (2, 19)] canon xxxxyXy,xyyyyyyyyyyxYYYYYYYYY known [] : trivial (index 1 over 1)
+T2ONLY minlen 28 order 12 nAut 1 types [(2, 5), (2, 19)] canon xxxyXXy,xyyyyyyyyyyyxYYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 316020)
+T2ONLY minlen 29 order 12 nAut 1 types [(2, 5), (2, 11)] canon xxxxxxyXXXXXy,xyXYYYXYYYXyxyyy known [] : trivial (index 1 over <x> or <y>: 1/1)
+T2ONLY minlen 31 order 12 nAut 1 types [(2, 5), (2, 13)] canon xxxxxxxyXXXXXXy,xyXYYYXYYYXyxyyy known [] : trivial (index 1 over <x> or <y>: 1/-1)
+T2ONLY minlen 32 order 12 nAut 1 types [(2, 13), (2, 15)] canon xxxxxxxxyXXXXXy,xyyyyyyyyxYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 32 order 12 nAut 1 types [(2, 13), (2, 15)] canon xxxxxxxyXXXXXXy,xyyyyyyyyyxYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 32 order 12 nAut 1 types [(2, 11), (2, 17)] canon xxxxxxxyXXXXy,xyyyyyyyyyxYYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 32 order 12 nAut 1 types [(2, 11), (2, 17)] canon xxxxxxyXXXXXy,xyyyyyyyyyyxYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 32 order 12 nAut 1 types [(2, 9), (2, 19)] canon xxxxxxyXXXy,xyyyyyyyyyyxYYYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 32 order 12 nAut 1 types [(2, 9), (2, 19)] canon xxxxxyXXXXy,xyyyyyyyyyyyxYYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 32 order 12 nAut 1 types [(2, 7), (2, 21)] canon xxxxxyXXy,xyyyyyyyyyyyxYYYYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 32 order 12 nAut 1 types [(2, 7), (2, 21)] canon xxxxyXXXy,xyyyyyyyyyyyyxYYYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+T2ONLY minlen 32 order 12 nAut 1 types [(2, 5), (2, 23)] canon xxxxyXy,xyyyyyyyyyyyyxYYYYYYYYYYY known [] : trivial (index 1 over 1)
+T2ONLY minlen 32 order 12 nAut 1 types [(2, 5), (2, 23)] canon xxxyXXy,xyyyyyyyyyyyyyxYYYYYYYYYY known [] : undecided (indices over 1, <x>, <y>: -1 -1 -1)
+
+## Order-12, trivial-group, T(2,.)-only classes of canonical length <= 32 (all three lists)
+16 R107 = (xxxxyXy, xyyyyxYYY)          = F_3 of the F family (x^4yXy, y^(c+1)xY^cx)   [known]
+16 R137 = (xxxyXXy, xyyyyyxYY)          (x^3yX^2y, x y^a x Y^b) family               [known]
+18 U18a = (xxxyXXy, xyyyyyyxYYY)        (x^3yX^2y, ...) family                       [known]
+20 (xxxxyXXXy, xyyyyyyxYYY), (xxxxyXy, xyyyyyyxYYYYY) = F_5, (xxxyXXy, xyyyyyyyxYYYY): the three length-20 classes V20a-c [known]
+22 (xxxxyXy, xyyyyyyyxYYYYYY)  = F_6;  26 F_8;  28 F_9;  32 F_11  (F family, Lean FamilyF.F_family)
+25 E(4) = E562 = (xxxxyXXXy, xyXYYYXYYYXyxyyy)   T(2,7)+T(2,5)
+27 E(5) = (xxxxxyXXXXy, xyXYYYXYYYXyxyyy)        T(2,9)+T(2,5)    NEW (missed by Round 32: its GAP step failed)
+29 E(6) = (xxxxxxyXXXXXy, xyXYYYXYYYXyxyyy)      T(2,11)+T(2,5)   NEW
+31 E(7) = (xxxxxxxyXXXXXXy, xyXYYYXYYYXyxyyy)    T(2,13)+T(2,5)   NEW
+So every new order-12 candidate found at total length 26-32 outside the F family is a member of the E family.
+Undecided order-12 classes (group triviality not decided): see the lists above and section 'quotients' below.
+
+## The family E(n): group structure
+Reduction (proved): z = x^(2n-1) = (x^(1-n) y)^(-2) is central in G_n = <x,y | E(n)> and G_n^ab = 1 (det 1 for all n), so
+G_n = 1 iff P_n := G_n/<z> = 1.  With b = x^(n-1), a = x^(1-n) y (inverse: x = b^-2, y = b a, valid since b^(2n-1) = 1):
+   P_n = < b, a | b^(2n-1), a^2, W(b^-2, b a) >,   W(b^-2, ba) = b^-1 a b^2 a b^-1 a b^-1 a b a b^-1 a b^-1 a b^2 a b^-1 a b a b a,
+a fixed word: P_n = K / <<b^(2n-1)>> with K = <b, a | a^2, W(b^-2, ba)> independent of n.
+Coset enumeration of P_n over the trivial subgroup (GAP, max 2,000,000 cosets; gap/pn.g):
+n=2 m=3 m mod 5=3 : |P_n| = 1
+n=3 m=5 m mod 5=0 : |P_n| enumeration failed (2e6)
+n=4 m=7 m mod 5=2 : |P_n| = 1
+n=5 m=9 m mod 5=4 : |P_n| = 1
+n=6 m=11 m mod 5=1 : |P_n| = 1
+n=7 m=13 m mod 5=3 : |P_n| = 1
+n=8 m=15 m mod 5=0 : |P_n| enumeration failed (2e6)
+n=9 m=17 m mod 5=2 : |P_n| = 1
+n=10 m=19 m mod 5=4 : |P_n| = 1
+n=11 m=21 m mod 5=1 : |P_n| = 1
+n=12 m=23 m mod 5=3 : |P_n| = 1
+n=13 m=25 m mod 5=0 : |P_n| enumeration failed (2e6)
+n=14 m=27 m mod 5=2 : |P_n| = 1
+n=15 m=29 m mod 5=4 : |P_n| = 1
+n=16 m=31 m mod 5=1 : |P_n| = 1
+n=17 m=33 m mod 5=3 : |P_n| = 1
+n=18 m=35 m mod 5=0 : |P_n| enumeration failed (2e6)
+n=19 m=37 m mod 5=2 : |P_n| = 1
+n=20 m=39 m mod 5=4 : |P_n| = 1
+n=21 m=41 m mod 5=1 : |P_n| = 1
+n=22 m=43 m mod 5=3 : |P_n| = 1
+n=23 m=45 m mod 5=0 : |P_n| enumeration failed (2e6)
+n=24 m=47 m mod 5=2 : |P_n| = 1
+n=25 m=49 m mod 5=4 : |P_n| enumeration failed (2e6)
+n=26 m=51 m mod 5=1 : |P_n| enumeration failed (2e6)
+n=27 m=53 m mod 5=3 : |P_n| enumeration failed (2e6)
+n=28 m=55 m mod 5=0 : |P_n| enumeration failed (2e6)
+n=29 m=57 m mod 5=2 : |P_n| enumeration failed (2e6)
+n=30 m=59 m mod 5=4 : |P_n| enumeration failed (2e6)
+n=31 m=61 m mod 5=1 : |P_n| enumeration failed (2e6)
+n=32 m=63 m mod 5=3 : |P_n| enumeration failed (2e6)
+n=33 m=65 m mod 5=0 : |P_n| enumeration failed (2e6)
+n=34 m=67 m mod 5=2 : |P_n| enumeration failed (2e6)
+n=35 m=69 m mod 5=4 : |P_n| enumeration failed (2e6)
+n=36 m=71 m mod 5=1 : |P_n| enumeration failed (2e6)
+n=37 m=73 m mod 5=3 : |P_n| enumeration failed (2e6)
+n=38 m=75 m mod 5=0 : |P_n| enumeration failed (2e6)
+n=39 m=77 m mod 5=2 : |P_n| enumeration failed (2e6)
+n=40 m=79 m mod 5=4 : |P_n| enumeration failed (2e6)
+Non-triviality for 5 | 2n-1 (Lean ACResearch.Round34.E562Family.E_nontrivial): x -> (1 4 2 5 3), y -> (0 2 4 5 1) in A_6 kills
+both relators when n = 3 mod 5.  Further quotients of E(3), E(8): PSL(2,q), q = 9 (2 classes), 11, 16, 19 (2), 25, 29 (2), 41 (2).
+K: abelian invariants [2]; K/<<b^k>> has order 1 (k = 1,3,7,9), 2 (k = 2,4,6,8), enumeration fails for k = 5,10,15,20,30.
+Transitive quotients of K of degree <= 16 (19 subgroups): image orders 1, 2, 360 (b of order 5), 660 (5), 720 (b of order 10).
+Conjecture: E(n) presents the trivial group iff 5 does not divide 2n-1 (computed for n <= 24; non-triviality proved, Lean).
+Re-run of all of the above with the consolidated script: gap -q -o 2g experiments/round34_e562_groups.g < /dev/null (67 lines of output):
+the P_n table is identical (n = 2..40), K abelian invariants [2], K/<<b^k>> orders identical, LowIndexSubgroupsFpGroup(K, 16): 19 subgroups, image data
+[index, |image|, order of b]: [1,1,1] x1, [2,2,2] x1, [6,360,5] x4, [10,360,5] x2, [11,660,5] x2, [12,660,5] x1, [12,720,10] x4, [15,360,5] x4;
+degree-6 images of E(3): A_6 (|image| = 360), x of order 5.
+
+## E(n), n = 2..14 (earlier run, GAP max 4,000,000 cosets): index 1 over <x> for n = 2,4,5,6,7,9,10,11; n = 3,8,12,13,14 undecided
+## by that method (n = 12, 14 now decided trivial through P_n).
+
+## Corrected labels (index > 1 over <x> or <y> in a completed enumeration = non-trivial transitive action)
+T2ONLY minlen 24 order 12 nAut 1 types [(2, 5), (2, 15)] canon xxxyXXy,xyyyyyyyyyxYYYYYY known [] : NONTRIVIAL (index over <x>, <y>: 20532 6844)
+T2ONLY minlen 24 order  0 nAut 1 types [(2, 5), (2, 15)] canon xxxyXXy,xyyyyyyyyyyxYYYYY known [] : NONTRIVIAL (index over <x>, <y>: 2976 992)
+T2ONLY minlen 26 order 12 nAut 1 types [(2, 5), (2, 17)] canon xxxyXXy,xyyyyyyyyyyxYYYYYYY known [] : NONTRIVIAL (index over <x>, <y>: 816 240)
+T2ONLY minlen 28 order 12 nAut 1 types [(2, 5), (2, 19)] canon xxxyXXy,xyyyyyyyyyyyxYYYYYYYY known [] : NONTRIVIAL (index over <x>, <y>: -1 316020)
+T2ONLY minlen 28 order  0 nAut 1 types [(2, 5), (2, 19)] canon xxxyXXy,xyyyyyyyyyyyyxYYYYYYY known [] : NONTRIVIAL (index over <x>, <y>: 1200876 316020)
+T2ONLY minlen 26 order 12 nAut 1 types [(2, 5), (2, 17)] canon xxxyXXy,xyyyyyyyyyyxYYYYYYY known [] : NONTRIVIAL (index over <x>, <y>: 816 240)
+T2ONLY minlen 22 order 12 nAut 1 types [(2, 7), (2, 11)] canon xxxxxyXXy,xyyyyyyxYYYYY known [] : NONTRIVIAL (index over <x>, <y>: 5676 3612)
+T2ONLY minlen 26 order 12 nAut 1 types [(2, 5), (2, 17)] canon xxxyXXy,xyyyyyyyyyyxYYYYYYY known [] : NONTRIVIAL (index over <x>, <y>: 816 240)
+T2ONLY minlen 28 order 12 nAut 1 types [(2, 5), (2, 19)] canon xxxyXXy,xyyyyyyyyyyyxYYYYYYYY known [] : NONTRIVIAL (index over <x>, <y>: -1 316020)
+
+## Re-test of the 56 classes still undecided (gap/lowq.g: LowIndexSubgroupsFpGroup(G, 10), then enumeration over <x>, 3,000,000 cosets)
+## ('index over <x>: false' = the enumeration completed with index > 1, hence NON-TRIVIAL; 'true' = enumeration failed)
+xxxxxxxxyXXXXXy,xyyyyyyyxYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxxxxyXXXXXy,xyyyyyyyyxYYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxxxxyXXXy,xyyyyyyxYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxxxxyXXXy,xyyyyyyyxYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxxxyXXXXXXy,xyyyyyyyyyxYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxxxyXXXXy,xyyyyyyxYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxxxyXXXXy,xyyyyyyyxYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxxxyXXXXy,xyyyyyyyyxYYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxxxyXXXXy,xyyyyyyyyyxYYYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxxxyXXy,xyyyyyyyxYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxxxyXXy,xyyyyyyyyxYYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxxyXXXXXy,xyyyyyyyyxYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxxyXXXXXy,xyyyyyyyyyxYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxxyXXXXXy,xyyyyyyyyyxYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxxyXXXXXy,xyyyyyyyyyyxYYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxxyXXXy,xyXYYYXYYYXyxyyy : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxxyXXXy,xyyyyyxYYYY : NONTRIVIAL (transitive rep of degree 9, image order 504, x -> (1,2,5,9,7,4,8,6,3), y -> (1,2,5,8,3,7,6,9,4))
+xxxxxxyXXXy,xyyyyyyxYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxxyXXXy,xyyyyyyyxYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxxyXXXy,xyyyyyyyyxYYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxxyXXXy,xyyyyyyyyyxYYYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxxyXXXy,xyyyyyyyyyyxYYYYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxxyXy,xyyyyyxYYYY : NONTRIVIAL (transitive rep of degree 9, image order 504, x -> (2,4,6,8,7,5,3), y -> (1,2,3)(4,6,5)(7,8,9))
+xxxxxxyXy,xyyyyyyyyxYYYYYYY : NONTRIVIAL (transitive rep of degree 9, image order 504, x -> (2,4,6,8,7,5,3), y -> (1,2,3)(4,6,5)(7,8,9))
+xxxxxyXXXXy,xyyyyyyyxYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxyXXXXy,xyyyyyyyyxYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxyXXXXy,xyyyyyyyyyxYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxyXXXXy,xyyyyyyyyyxYYYYYY : NONTRIVIAL (transitive rep of degree 5, image order 60, x -> (2,4,3), y -> (1,2,4,5,3))
+xxxxxyXXXXy,xyyyyyyyyyyxYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxyXXXXy,xyyyyyyyyyyxYYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxyXXXXy,xyyyyyyyyyyyxYYYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxyXXy,xyXYYYXYYYXyxyyy : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxyXXy,xyyyyyyxYYYYY : undecided (no quotient of degree <= 10; index over <x>: false)
+xxxxxyXXy,xyyyyyyyxYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxyXXy,xyyyyyyyyxYYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxyXXy,xyyyyyyyyyxYYYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxyXXy,xyyyyyyyyyyxYYYYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxxyXXy,xyyyyyyyyyyyxYYYYYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxyXXXy,xyyyyyyyxYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxyXXXy,xyyyyyyyyxYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxyXXXy,xyyyyyyyyyxYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxyXXXy,xyyyyyyyyyyxYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxyXXXy,xyyyyyyyyyyxYYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxyXXXy,xyyyyyyyyyyyxYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxyXXXy,xyyyyyyyyyyyxYYYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxxyXXXy,xyyyyyyyyyyyyxYYYYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxyXXy,xyXYYYXYYYXyxyyy : NONTRIVIAL (transitive rep of degree 6, image order 360, x -> (2,4,6,3,5), y -> (1,2,4,3)(5,6))
+xxxyXXy,xyyyyyyyyyxYYYYYY : undecided (no quotient of degree <= 10; index over <x>: false)
+xxxyXXy,xyyyyyyyyyyxYYYYY : undecided (no quotient of degree <= 10; index over <x>: false)
+xxxyXXy,xyyyyyyyyyyxYYYYYYY : undecided (no quotient of degree <= 10; index over <x>: false)
+xxxyXXy,xyyyyyyyyyyyxYYYYYYYY : undecided (no quotient of degree <= 10; index over <x>: false)
+xxxyXXy,xyyyyyyyyyyyyxYYYYYYY : undecided (no quotient of degree <= 10; index over <x>: false)
+xxxyXXy,xyyyyyyyyyyyyxYYYYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxxyXXy,xyyyyyyyyyyyyyxYYYYYYYYYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxyxxyXYXXYXy,xyXyyXyxYYxYY : undecided (no quotient of degree <= 10; index over <x>: true)
+xxyxxyxYXXYxy,xyXyyXyxYYxYY : NONTRIVIAL (transitive rep of degree 10, image order 360, x -> (2,4,8,5)(3,6,9,7), y -> ( 1, 2, 4, 3)( 5, 9, 7,10))
+## One-centre reduction P = <x, s | x^p, s^2, r2(x, x^b s)> for the 50 classes without a decision (gap/pq.g, 2,000,000 cosets)
+xxxxxxxxyXXXXXy,xyyyyyyyxYYYYYY : P enumeration failed
+xxxxxxxxyXXXXXy,xyyyyyyyyxYYYYYYY : P enumeration failed
+xxxxxxxxyXXXy,xyyyyyyxYYYYY : P enumeration failed
+xxxxxxxxyXXXy,xyyyyyyyxYYYYYY : P enumeration failed
+xxxxxxxyXXXXXXy,xyyyyyyyyyxYYYYYY : P enumeration failed
+xxxxxxxyXXXXy,xyyyyyyxYYYYY : P enumeration failed
+xxxxxxxyXXXXy,xyyyyyyyxYYYYYY : P enumeration failed
+xxxxxxxyXXXXy,xyyyyyyyyxYYYYYYY : P enumeration failed
+xxxxxxxyXXXXy,xyyyyyyyyyxYYYYYYYY : P enumeration failed
+xxxxxxxyXXy,xyyyyyyyxYYYYYY : P enumeration failed
+xxxxxxxyXXy,xyyyyyyyyxYYYYYYY : P enumeration failed
+xxxxxxyXXXXXy,xyyyyyyyyxYYYYY : P enumeration failed
+xxxxxxyXXXXXy,xyyyyyyyyyxYYYY : P enumeration failed
+xxxxxxyXXXXXy,xyyyyyyyyyxYYYYYY : P enumeration failed
+xxxxxxyXXXXXy,xyyyyyyyyyyxYYYYYYY : P enumeration failed
+xxxxxxyXXXy,xyXYYYXYYYXyxyyy : P enumeration failed
+xxxxxxyXXXy,xyyyyyyxYYYYY : P enumeration failed
+xxxxxxyXXXy,xyyyyyyyxYYYYYY : P enumeration failed
+xxxxxxyXXXy,xyyyyyyyyxYYYYYYY : P enumeration failed
+xxxxxxyXXXy,xyyyyyyyyyxYYYYYYYY : P enumeration failed
+xxxxxxyXXXy,xyyyyyyyyyyxYYYYYYYYY : P enumeration failed
+xxxxxyXXXXy,xyyyyyyyxYYYY : P enumeration failed
+xxxxxyXXXXy,xyyyyyyyyxYYYYY : P enumeration failed
+xxxxxyXXXXy,xyyyyyyyyyxYYYY : P enumeration failed
+xxxxxyXXXXy,xyyyyyyyyyyxYYYYY : P enumeration failed
+xxxxxyXXXXy,xyyyyyyyyyyxYYYYYYY : P enumeration failed
+xxxxxyXXXXy,xyyyyyyyyyyyxYYYYYYYY : P enumeration failed
+xxxxxyXXy,xyXYYYXYYYXyxyyy : P enumeration failed
+xxxxxyXXy,xyyyyyyxYYYYY : NONTRIVIAL (|P| = 39732)
+xxxxxyXXy,xyyyyyyyxYYYYYY : P enumeration failed
+xxxxxyXXy,xyyyyyyyyxYYYYYYY : P enumeration failed
+xxxxxyXXy,xyyyyyyyyyxYYYYYYYY : P enumeration failed
+xxxxxyXXy,xyyyyyyyyyyxYYYYYYYYY : P enumeration failed
+xxxxxyXXy,xyyyyyyyyyyyxYYYYYYYYYY : P enumeration failed
+xxxxyXXXy,xyyyyyyyxYYYY : P enumeration failed
+xxxxyXXXy,xyyyyyyyyxYYYYY : P enumeration failed
+xxxxyXXXy,xyyyyyyyyyxYYYYYY : P enumeration failed
+xxxxyXXXy,xyyyyyyyyyyxYYYYY : P enumeration failed
+xxxxyXXXy,xyyyyyyyyyyxYYYYYYY : P enumeration failed
+
+## Summary: 44 classes undecided (32 with order-12 local group, all of shape (x^a y x^-b y, x y^c x y^-d), types T(2,p)+T(2,q), p,q >= 7):
+  len 22 order 12 xxxxyXXXy,xyyyyyyyxYYYY
+  len 24 order 12 xxxxxxyXXXy,xyyyyyyxYYYYY
+  len 24 order 12 xxxxxyXXXXy,xyyyyyyyxYYYY
+  len 24 order 12 xxxxxyXXy,xyyyyyyyxYYYYYY
+  len 24 order 12 xxxxyXXXy,xyyyyyyyyxYYYYY
+  len 25 order 0 xxxxxyXXy,xyXYYYXYYYXyxyyy
+  len 26 order 0 xxxxxxxxyXXXy,xyyyyyyxYYYYY
+  len 26 order 0 xxxxxxxyXXy,xyyyyyyyxYYYYYY
+  len 26 order 0 xxxxxyXXXXy,xyyyyyyyyyxYYYY
+  len 26 order 0 xxxxyXXXy,xyyyyyyyyyyxYYYYY
+  len 26 order 0 xxyxxyXYXXYXy,xyXyyXyxYYxYY
+  len 26 order 12 xxxxxxxyXXXXy,xyyyyyyxYYYYY
+  len 26 order 12 xxxxxxyXXXy,xyyyyyyyxYYYYYY
+  len 26 order 12 xxxxxyXXXXy,xyyyyyyyyxYYYYY
+  len 26 order 12 xxxxxyXXy,xyyyyyyyyxYYYYYYY
+  len 26 order 12 xxxxyXXXy,xyyyyyyyyyxYYYYYY
+  len 27 order 0 xxxxxxyXXXy,xyXYYYXYYYXyxyyy
+  len 28 order 0 xxxxxxxxyXXXy,xyyyyyyyxYYYYYY
+  len 28 order 0 xxxxxxxyXXy,xyyyyyyyyxYYYYYYY
+  len 28 order 0 xxxxxxyXXXXXy,xyyyyyyyyyxYYYY
+  len 28 order 0 xxxxxyXXXXy,xyyyyyyyyyyxYYYYY
+  len 28 order 0 xxxxyXXXy,xyyyyyyyyyyyxYYYYYY
+  len 28 order 12 xxxxxxxyXXXXy,xyyyyyyyxYYYYYY
+  len 28 order 12 xxxxxxyXXXXXy,xyyyyyyyyxYYYYY
+  len 28 order 12 xxxxxxyXXXy,xyyyyyyyyxYYYYYYY
+  len 28 order 12 xxxxxyXXy,xyyyyyyyyyxYYYYYYYY
+  len 28 order 12 xxxxyXXXy,xyyyyyyyyyyxYYYYYYY
+  len 30 order 12 xxxxxxxxyXXXXXy,xyyyyyyyxYYYYYY
+  len 30 order 12 xxxxxxxyXXXXy,xyyyyyyyyxYYYYYYY
+  len 30 order 12 xxxxxxyXXXXXy,xyyyyyyyyyxYYYYYY
+  len 30 order 12 xxxxxxyXXXy,xyyyyyyyyyxYYYYYYYY
+  len 30 order 12 xxxxxyXXXXy,xyyyyyyyyyyxYYYYYYY
+  len 30 order 12 xxxxxyXXy,xyyyyyyyyyyxYYYYYYYYY
+  len 30 order 12 xxxxyXXXy,xyyyyyyyyyyyxYYYYYYYY
+  len 30 order 12 xxxyXXy,xyyyyyyyyyyyyxYYYYYYYYY
+  len 32 order 12 xxxxxxxxyXXXXXy,xyyyyyyyyxYYYYYYY
+  len 32 order 12 xxxxxxxyXXXXXXy,xyyyyyyyyyxYYYYYY
+  len 32 order 12 xxxxxxxyXXXXy,xyyyyyyyyyxYYYYYYYY
+  len 32 order 12 xxxxxxyXXXXXy,xyyyyyyyyyyxYYYYYYY
+  len 32 order 12 xxxxxxyXXXy,xyyyyyyyyyyxYYYYYYYYY
+  len 32 order 12 xxxxxyXXXXy,xyyyyyyyyyyyxYYYYYYYY
+  len 32 order 12 xxxxxyXXy,xyyyyyyyyyyyxYYYYYYYYYY
+  len 32 order 12 xxxxyXXXy,xyyyyyyyyyyyyxYYYYYYYYY
+  len 32 order 12 xxxyXXy,xyyyyyyyyyyyyyxYYYYYYYYYY

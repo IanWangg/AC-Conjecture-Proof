@@ -1,0 +1,217 @@
+# Round 34 e562: torus layers of E562 and of the family E(n) = (x^n y x^(1-n) y, W), W = xyXYYYXYYYXyxyyy
+# E562 family file: results/round34_e562_families.fam (Round 33 form (xxxxYXXXY, xyXyyyXyxYYYxYYY); REF = Round 33 reference group)
+
+## 1. exact T(2,.) junctions (Round 28 Theorem A + R27 Thm 4.6): python3 -B experiments/round28_finiteness_gsol.py results/round34_e562_families.fam --ref REF
+FAMILY E562_f0_T2_7 type (7,2) |cbar|=22 H0=38 proper_power=False slopes_in_F=212 tests=8712 max_B_window=16
+  SOL E562_f0_T2_7 u=(10,-3) A=-3 B=2 n=-5 v=(4,-1) signs=[1]
+  SOL E562_f0_T2_7 u=(10,-3) A=2 B=-3 n=5 v=(4,-1) signs=[1]
+  SOL E562_f0_T2_7 u=(10,3) A=-3 B=2 n=-5 v=(4,1) signs=[1]
+  SOL E562_f0_T2_7 u=(10,3) A=2 B=-3 n=5 v=(4,1) signs=[1]
+  LIFT E562_f0_T2_7 partner slope (10,3) Rsrc=[[-2, -1], [3, 2]] [in ref]
+  LIFT E562_f0_T2_7 partner slope (11,3) Rsrc=[[1, 0], [-3, -1]] [in ref]
+  lifts E562_f0_T2_7: chi0=1 partner slopes [(10, 3), (11, 3)]
+  summary E562_f0_T2_7: solutions=4 at slopes [(10, -3), (10, 3)]; cusp residue classes=0
+FAMILY E562_f1_T2_5 type (5,2) |cbar|=34 H0=42 proper_power=False slopes_in_F=290 tests=12768 max_B_window=22
+  SOL E562_f1_T2_5 u=(7,-3) A=-4 B=3 n=-7 v=(3,-1) signs=[-1]
+  SOL E562_f1_T2_5 u=(7,-3) A=3 B=-4 n=7 v=(3,-1) signs=[-1]
+  SOL E562_f1_T2_5 u=(7,3) A=-4 B=3 n=-7 v=(3,1) signs=[-1]
+  SOL E562_f1_T2_5 u=(7,3) A=3 B=-4 n=7 v=(3,1) signs=[-1]
+  LIFT E562_f1_T2_5 partner slope (7,3) Rsrc=[[1, 0], [-3, -1]] [in ref]
+  LIFT E562_f1_T2_5 partner slope (8,3) Rsrc=[[1, 1], [0, -1]] [in ref]
+  lifts E562_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E562_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+
+## 2. exact T(m,.) junctions, m >= 3 (Round 29 Theorem A_m): python3 -B experiments/round29_bridges_tmsol.py results/round34_e562_families.fam
+FAMILY E562_f0_T2_7 T(2,7) L=22 chi0=1 rep=xYXXXXYXXXYXXXYXXXXYxyxxxyxxxyxxxxyxxxyxxxy m=3..13
+  summary E562_f0_T2_7: slopes 214 (F, 2min<=L*1, plus 2 cusps), tests 88707, Zbar-solutions with |n|>=3, m>=3: 0 in F, 0 cusp classes; partner slopes (chi-lifts): 0
+FAMILY E562_f1_T2_5 T(2,5) L=34 chi0=-1 rep=yxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyXYXXYXXXYXXXYXXYXXXYXXXYXXYX m=3..19
+  summary E562_f1_T2_5: slopes 292 (F, 2min<=L*1, plus 2 cusps), tests 208221, Zbar-solutions with |n|>=3, m>=3: 0 in F, 0 cusp classes; partner slopes (chi-lifts): 0
+TOTAL Zbar-solutions 0 partner slopes 0
+
+## 3. primitive / proper-power junctions: python3 -B experiments/round29_bridges_primcheck.py results/round34_e562_families.fam
+E562_f0_T2_7 L=22: slopes tested 26, primitive/power Zbar-solutions []
+E562_f1_T2_5 L=34: slopes tested 36, primitive/power Zbar-solutions []
+
+## 4. second implementation: C++ engine experiments/round29_bridges_mslopes.cpp --H 3..19:200,2:500 --depth 2 --verify 2000 (H >= H0 = 38, 42; m <= L/2+2)
+# round29_bridges_mslopes H=3:200,4:200,5:200,6:200,7:200,8:200,9:200,10:200,11:200,12:200,13:200,14:200,15:200,16:200,17:200,18:200,19:200,2:500 ref=-2,-1,3,1;-2,-1,3,2;-1,-1,0,1;-1,-1,3,2;-1,0,0,-1;-1,0,3,1;1,0,-3,-1;1,0,0,1;1,1,-3,-2;1,1,0,-1;2,1,-3,-2;2,1,-3,-1 |ref|=12 depth=2 maxfam=300 verify=2000
+FAMILY E562_f0_T2_7 T(2,7) depth 0 parent - chi0=1 |cbar|=22 key 7,2,2,-1,3,1,3,1,4,1,6,1,4,1,4,1,3,1,4,1,4,1,6,1,4,1 frame [[1,-3],[0,-1]] rep xYXXXXYXXXYXXXYXXXXYxyxxxyxxxyxxxxyxxxyxxxy
+  [m=5] SLOPE u=(23,7) eps=+1 N=-2 hyperbolic solutions: s=0(n=-2)
+    s=0 n=-2: T(2,5) word (covered by the m=2 search at its own twist slope)
+  [m=5] SLOPE u=(26,7) eps=+1 N=-3 hyperbolic solutions: s=-1(n=2)
+    s=-1 n=2: T(2,5) word (covered by the m=2 search at its own twist slope)
+  [m=5] SLOPE u=(27,8) eps=+1 N=-3 hyperbolic solutions: s=-1(n=2)
+    s=-1 n=2: T(2,5) word (covered by the m=2 search at its own twist slope)
+  [m=5] SLOPE u=(29,8) eps=+1 N=-2 hyperbolic solutions: s=0(n=-2)
+    s=0 n=-2: T(2,5) word (covered by the m=2 search at its own twist slope)
+  summary E562_f0_T2_7 m=5 H=200: slopes 408, admissible 494 (elliptic 4, hyperbolic 490), undecided 0, max window 6, partner slopes 4, outside ref 0, primitive 0, new families 0, time 0.1s
+  [m=2] SLOPE u=(10,3) eps=+1 N=-1 hyperbolic Rstd=[[-11,40],[-3,11]] Rsrc=[[2,1],[-3,-2]] [in ref] solutions: s=2(n=-5) s=-3(n=5)
+    WORD s=2 n=-5 |w|=43 key ok type (5,2) VERIFIED w=YXXXXYXXXYXXXYXXXXYxyxxxyxxxyxxxxyxxxyxxxyx
+  FRAMECMP E562_f0_T2_7>m2(10,3)s2 = E562_f1_T2_5 : Phi_new Phi_old^-1 = [[1,0],[0,1]] [in ref]
+    WORD s=-3 n=5 |w|=43 key ok type (5,2) VERIFIED w=xyxxxyxxxyxxxxyxxxyxxxyxYXXXXYXXXYXXXYXXXXY
+  FRAMECMP E562_f0_T2_7>m2(10,3)s-3 = E562_f1_T2_5 : Phi_new Phi_old^-1 = [[2,1],[-3,-2]] [in ref]
+  [m=2] SLOPE u=(11,3) eps=+1 N=-1 hyperbolic Rstd=[[10,-33],[3,-10]] Rsrc=[[1,0],[-3,-1]] [in ref] solutions: s=2(n=-5) s=-3(n=5)
+    WORD s=2 n=-5 |w|=46 key ok type (5,2) VERIFIED w=YXXXXYXXXXYXXXYXXXXYXXXXYxyxxxyxxxxyxxxxyxxxyx
+  FRAMECMP E562_f0_T2_7>m2(11,3)s2 = E562_f1_T2_5 : Phi_new Phi_old^-1 = [[1,1],[-3,-2]] [in ref]
+    WORD s=-3 n=5 |w|=46 key ok type (5,2) VERIFIED w=xyxxxyxxxxyxxxxyxxxyxYXXXXYXXXXYXXXYXXXXYXXXXY
+  FRAMECMP E562_f0_T2_7>m2(11,3)s-3 = E562_f1_T2_5 : Phi_new Phi_old^-1 = [[1,1],[0,-1]] [in ref]
+  summary E562_f0_T2_7 m=2 H=500: slopes 796, admissible 937 (elliptic 0, hyperbolic 937), undecided 0, max window 9, partner slopes 2, outside ref 0, primitive 0, new families 0, time 0.1s
+FAMILY E562_f1_T2_5 T(2,5) depth 0 parent - chi0=-1 |cbar|=34 key 5,2,2,-1,2,1,2,1,3,1,2,1,2,1,3,1,4,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,4,1,3,1 frame [[-1,3],[3,-8]] rep yxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyXYXXYXXXYXXXYXXYXXXYXXXYXXYX
+  [m=7] SLOPE u=(23,10) eps=-1 N=-2 hyperbolic solutions: s=0(n=-2)
+    s=0 n=-2: T(2,7) word (covered by the m=2 search at its own twist slope)
+  [m=7] SLOPE u=(26,11) eps=-1 N=-5 hyperbolic solutions: s=-1(n=2)
+    s=-1 n=2: T(2,7) word (covered by the m=2 search at its own twist slope)
+  [m=7] SLOPE u=(27,10) eps=-1 N=-5 hyperbolic solutions: s=-1(n=2)
+    s=-1 n=2: T(2,7) word (covered by the m=2 search at its own twist slope)
+  [m=7] SLOPE u=(29,11) eps=-1 N=-2 hyperbolic solutions: s=0(n=-2)
+    s=0 n=-2: T(2,7) word (covered by the m=2 search at its own twist slope)
+  summary E562_f1_T2_5 m=7 H=200: slopes 661, admissible 781 (elliptic 10, hyperbolic 771), undecided 0, max window 6, partner slopes 4, outside ref 0, primitive 0, new families 0, time 0.1s
+  [m=2] SLOPE u=(7,3) eps=-1 N=-1 hyperbolic Rstd=[[-8,21],[-3,8]] Rsrc=[[1,0],[-3,-1]] [in ref] solutions: s=3(n=-7) s=-4(n=7)
+    WORD s=3 n=-7 |w|=54 key ok type (7,2) VERIFIED w=YXXXYXXYXXYXXXYXXYXXYXXXYxyxxyxxyxxxyxxyxxyxxxyxxyxxyx
+  FRAMECMP E562_f1_T2_5>m2(7,3)s3 = E562_f0_T2_7 : Phi_new Phi_old^-1 = [[2,1],[-3,-1]] [in ref]
+    WORD s=-4 n=7 |w|=54 key ok type (7,2) VERIFIED w=xyxxyxxyxxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYXXXY
+  FRAMECMP E562_f1_T2_5>m2(7,3)s-4 = E562_f0_T2_7 : Phi_new Phi_old^-1 = [[2,1],[-3,-2]] [in ref]
+  [m=2] SLOPE u=(8,3) eps=-1 N=-1 hyperbolic Rstd=[[7,-16],[3,-7]] Rsrc=[[1,1],[0,-1]] [in ref] solutions: s=3(n=-7) s=-4(n=7)
+    WORD s=3 n=-7 |w|=59 key ok type (7,2) VERIFIED w=YXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYxyxxyxxxyxxxyxxyxxxyxxxyxxyx
+  FRAMECMP E562_f1_T2_5>m2(8,3)s3 = E562_f0_T2_7 : Phi_new Phi_old^-1 = [[1,0],[0,1]] [in ref]
+    WORD s=-4 n=7 |w|=59 key ok type (7,2) VERIFIED w=xyxxyxxxyxxxyxxyxxxyxxxyxxyxYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXY
+  FRAMECMP E562_f1_T2_5>m2(8,3)s-4 = E562_f0_T2_7 : Phi_new Phi_old^-1 = [[1,1],[0,-1]] [in ref]
+  summary E562_f1_T2_5 m=2 H=500: slopes 1189, admissible 1388 (elliptic 2, hyperbolic 1386), undecided 0, max window 12, partner slopes 2, outside ref 0, primitive 0, new families 0, time 0.1s
+TOTAL families-explored 2 partner-slopes 12 outside-ref 0 primitive 0 new-families 0 verified 8 verify-failures 0
+ESCAPES 0
+
+real	0m4.856s
+user	0m3.573s
+sys	0m0.105s
+# (summary lines of m = 3..19 with 0 partner slopes, 0 undecided, 0 outside ref omitted; full output reproducible)
+
+## 5. the family E(n), n = 4..7 (canonical forms (x^n y X^(n-1) y, W); REFC = <(1,-1,0,-1), (-2,1,-3,2), -I>, the same for every n)
+# family data from r25orb closures (cap base+4) and r26junc SEEDFAM lines:
+FAMILY E4_T2_7 7 2 xyXYXXXYXXXYXXXXYXXXYXXXYXyxxxxyxxxyxxxyxxx 1,-3,0,1 7,2,2,-1,3,1,3,1,4,1,6,1,4,1,4,1,3,1,4,1,4,1,6,1,4,1
+FAMILY E4_T2_5 5 2 xyxxyxxyxxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYXXXY 1,-2,3,-7 5,2,2,-1,2,1,2,1,3,1,2,1,2,1,3,1,4,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,4,1,3,1
+FAMILY E5_T2_9 9 2 xyXYXXXXYXXXXYXXXXXYXXXXYXXXXYXyxxxxxyxxxxyxxxxyxxxx 1,-4,0,1 9,2,2,-1,4,1,4,1,5,1,8,1,5,1,5,1,4,1,5,1,5,1,8,1,5,1
+FAMILY E5_T2_5 5 2 xyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXY 1,-2,3,-7 5,2,2,-1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,4,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,4,1,3,1
+FAMILY E6_T2_11 11 2 xyXYXXXXXYXXXXXYXXXXXXYXXXXXYXXXXXYXyxxxxxxyxxxxxyxxxxxyxxxxx 1,-5,0,1 11,2,2,-1,5,1,5,1,6,1,10,1,6,1,6,1,5,1,6,1,6,1,10,1,6,1
+FAMILY E6_T2_5 5 2 xyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXY 1,-2,3,-7 5,2,2,-1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,4,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,4,1,3,1
+FAMILY E7_T2_13 13 2 xyXYXXXXXXYXXXXXXYXXXXXXXYXXXXXXYXXXXXXYXyxxxxxxxyxxxxxxyxxxxxxyxxxxxx 1,-6,0,1 13,2,2,-1,6,1,6,1,7,1,12,1,7,1,7,1,6,1,7,1,7,1,12,1,7,1
+FAMILY E7_T2_5 5 2 xyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXY 1,-2,3,-7 5,2,2,-1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,4,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,4,1,3,1
+
+=== E(4)
+FAMILY E4_T2_7 type (7,2) |cbar|=22 H0=38 proper_power=False slopes_in_F=212 tests=8712 max_B_window=16
+  LIFT E4_T2_7 partner slope (10,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E4_T2_7 partner slope (11,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  summary E4_T2_7: solutions=4 at slopes [(10, -3), (10, 3)]; cusp residue classes=0
+FAMILY E4_T2_5 type (5,2) |cbar|=34 H0=42 proper_power=False slopes_in_F=290 tests=12768 max_B_window=22
+  LIFT E4_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E4_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  summary E4_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+=== E(5)
+FAMILY E5_T2_9 type (9,2) |cbar|=22 H0=49 proper_power=False slopes_in_F=296 tests=11996 max_B_window=16
+  LIFT E5_T2_9 partner slope (13,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E5_T2_9 partner slope (14,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  summary E5_T2_9: solutions=4 at slopes [(13, -3), (13, 3)]; cusp residue classes=0
+FAMILY E5_T2_5 type (5,2) |cbar|=46 H0=57 proper_power=False slopes_in_F=518 tests=23520 max_B_window=28
+  LIFT E5_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E5_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  summary E5_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+=== E(6)
+FAMILY E6_T2_11 type (11,2) |cbar|=22 H0=60 proper_power=False slopes_in_F=380 tests=15280 max_B_window=16
+  LIFT E6_T2_11 partner slope (16,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E6_T2_11 partner slope (17,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  summary E6_T2_11: solutions=4 at slopes [(16, -3), (16, 3)]; cusp residue classes=0
+FAMILY E6_T2_5 type (5,2) |cbar|=58 H0=72 proper_power=False slopes_in_F=812 tests=37512 max_B_window=34
+  LIFT E6_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E6_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  summary E6_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+=== E(7)
+FAMILY E7_T2_13 type (13,2) |cbar|=22 H0=71 proper_power=False slopes_in_F=464 tests=18564 max_B_window=16
+  LIFT E7_T2_13 partner slope (19,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E7_T2_13 partner slope (20,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  summary E7_T2_13: solutions=4 at slopes [(19, -3), (19, 3)]; cusp residue classes=0
+FAMILY E7_T2_5 type (5,2) |cbar|=70 H0=87 proper_power=False slopes_in_F=1154 tests=55292 max_B_window=40
+  LIFT E7_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E7_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  summary E7_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+
+## 6. T(m,.) junctions (m >= 3) and primitive junctions of E(5), E(6), E(7) (round29_bridges_tmsol.py, round29_bridges_primcheck.py on en5/en6/en7.fam, timeout 900 s each)
+=== E(5)
+  summary E5_T2_9: slopes 298 (F, 2min<=L*1, plus 2 cusps), tests 121691, Zbar-solutions with |n|>=3, m>=3: 0 in F, 0 cusp classes; partner slopes (chi-lifts): 0
+  summary E5_T2_5: slopes 520 (F, 2min<=L*1, plus 2 cusps), tests 520147, Zbar-solutions with |n|>=3, m>=3: 0 in F, 0 cusp classes; partner slopes (chi-lifts): 0
+TOTAL Zbar-solutions 0 partner slopes 0
+E5_T2_9 L=22: slopes tested 28, primitive/power Zbar-solutions []
+E5_T2_5 L=46: slopes tested 48, primitive/power Zbar-solutions []
+=== E(6)
+  summary E6_T2_11: slopes 382 (F, 2min<=L*1, plus 2 cusps), tests 154763, Zbar-solutions with |n|>=3, m>=3: 0 in F, 0 cusp classes; partner slopes (chi-lifts): 0
+  summary E6_T2_5: slopes 814 (F, 2min<=L*1, plus 2 cusps), tests 1063221, Zbar-solutions with |n|>=3, m>=3: 0 in F, 0 cusp classes; partner slopes (chi-lifts): 0
+TOTAL Zbar-solutions 0 partner slopes 0
+E6_T2_11 L=22: slopes tested 30, primitive/power Zbar-solutions []
+E6_T2_5 L=58: slopes tested 60, primitive/power Zbar-solutions []
+=== E(7)
+  summary E7_T2_13: slopes 466 (F, 2min<=L*1, plus 2 cusps), tests 187923, Zbar-solutions with |n|>=3, m>=3: 0 in F, 0 cusp classes; partner slopes (chi-lifts): 0
+E7_T2_13 L=22: slopes tested 32, primitive/power Zbar-solutions []
+E7_T2_5 L=70: slopes tested 82, primitive/power Zbar-solutions []
+# E(7): the tmsol run on the T(2,5) family (L = 70) did not finish within 900 s (no summary line); its T(2,13) family has 0 solutions; primcheck: none.
+
+## 7. en5.fam / en6.fam / en7.fam (canonical frame)
+# en5.fam
+FAMILY E5_T2_9 9 2 xyXYXXXXYXXXXYXXXXXYXXXXYXXXXYXyxxxxxyxxxxyxxxxyxxxx 1,-4,0,1 9,2,2,-1,4,1,4,1,5,1,8,1,5,1,5,1,4,1,5,1,5,1,8,1,5,1
+FAMILY E5_T2_5 5 2 xyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXY 1,-2,3,-7 5,2,2,-1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,4,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,4,1,3,1
+# en6.fam
+FAMILY E6_T2_11 11 2 xyXYXXXXXYXXXXXYXXXXXXYXXXXXYXXXXXYXyxxxxxxyxxxxxyxxxxxyxxxxx 1,-5,0,1 11,2,2,-1,5,1,5,1,6,1,10,1,6,1,6,1,5,1,6,1,6,1,10,1,6,1
+FAMILY E6_T2_5 5 2 xyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXY 1,-2,3,-7 5,2,2,-1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,4,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,4,1,3,1
+# en7.fam
+FAMILY E7_T2_13 13 2 xyXYXXXXXXYXXXXXXYXXXXXXXYXXXXXXYXXXXXXYXyxxxxxxxyxxxxxxyxxxxxxyxxxxxx 1,-6,0,1 13,2,2,-1,6,1,6,1,7,1,12,1,7,1,7,1,6,1,7,1,7,1,12,1,7,1
+FAMILY E7_T2_5 5 2 xyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXY 1,-2,3,-7 5,2,2,-1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,4,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,4,1,3,1
+
+## 8. (E_n) for n = 9..12: exact T(2,.) junctions (round28_finiteness_gsol.py en{n}.fam --ref REFC); family data from r25orb (cap base+4) + r26junc
+=== E(9)
+  LIFT E9_T2_17 partner slope (25,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E9_T2_17 partner slope (26,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E9_T2_17: chi0=1 partner slopes [(25, 3), (26, 3)]
+  summary E9_T2_17: solutions=4 at slopes [(25, -3), (25, 3)]; cusp residue classes=0
+  LIFT E9_T2_5 partner slope (7,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  LIFT E9_T2_5 partner slope (8,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  lifts E9_T2_5: chi0=1 partner slopes [(7, 3), (8, 3)]
+  summary E9_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+real	0m22.343s
+=== E(10)
+  LIFT E10_T2_19 partner slope (28,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E10_T2_19 partner slope (29,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E10_T2_19: chi0=1 partner slopes [(28, 3), (29, 3)]
+  summary E10_T2_19: solutions=4 at slopes [(28, -3), (28, 3)]; cusp residue classes=0
+  LIFT E10_T2_5 partner slope (7,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  LIFT E10_T2_5 partner slope (8,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  lifts E10_T2_5: chi0=1 partner slopes [(7, 3), (8, 3)]
+  summary E10_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+real	0m27.833s
+=== E(11)
+  LIFT E11_T2_21 partner slope (31,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E11_T2_21 partner slope (32,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E11_T2_21: chi0=1 partner slopes [(31, 3), (32, 3)]
+  summary E11_T2_21: solutions=4 at slopes [(31, -3), (31, 3)]; cusp residue classes=0
+  LIFT E11_T2_5 partner slope (7,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  LIFT E11_T2_5 partner slope (8,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  lifts E11_T2_5: chi0=1 partner slopes [(7, 3), (8, 3)]
+  summary E11_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+real	0m39.787s
+=== E(12)
+  LIFT E12_T2_23 partner slope (34,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E12_T2_23 partner slope (35,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E12_T2_23: chi0=1 partner slopes [(34, 3), (35, 3)]
+  summary E12_T2_23: solutions=4 at slopes [(34, -3), (34, 3)]; cusp residue classes=0
+  LIFT E12_T2_5 partner slope (7,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  LIFT E12_T2_5 partner slope (8,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  lifts E12_T2_5: chi0=1 partner slopes [(7, 3), (8, 3)]
+  summary E12_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+real	0m37.351s
+# en9.fam
+FAMILY E9_T2_17 17 2 yxxxxxxxxyxxxxxxxxyxxxxxxxxxyxxxxxxxxyxxxxxxxxyxYXXXXXXXXXYXXXXXXXXYXXXXXXXXYXXXXXXXXXYx 1,-8,0,1 17,2,2,-1,8,1,8,1,9,1,16,1,9,1,9,1,8,1,9,1,9,1,16,1,9,1
+FAMILY E9_T2_5 5 2 xYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxy 1,-3,3,-8 5,2,2,-1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,4,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,4,1,3,1
+# en10.fam
+FAMILY E10_T2_19 19 2 yxxxxxxxxxyxxxxxxxxxyxxxxxxxxxxyxxxxxxxxxyxxxxxxxxxyxYXXXXXXXXXXYXXXXXXXXXYXXXXXXXXXYXXXXXXXXXXYx 1,-9,0,1 19,2,2,-1,9,1,9,1,10,1,18,1,10,1,10,1,9,1,10,1,10,1,18,1,10,1
+FAMILY E10_T2_5 5 2 xYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxy 1,-3,3,-8 5,2,2,-1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,4,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,4,1,3,1
+# en11.fam
+FAMILY E11_T2_21 21 2 yxxxxxxxxxxyxxxxxxxxxxyxxxxxxxxxxxyxxxxxxxxxxyxxxxxxxxxxyxYXXXXXXXXXXXYXXXXXXXXXXYXXXXXXXXXXYXXXXXXXXXXXYx 1,-10,0,1 21,2,2,-1,10,1,10,1,11,1,20,1,11,1,11,1,10,1,11,1,11,1,20,1,11,1
+FAMILY E11_T2_5 5 2 xYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxy 1,-3,3,-8 5,2,2,-1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,4,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,4,1,3,1
+# en12.fam
+FAMILY E12_T2_23 23 2 yxxxxxxxxxxxyxxxxxxxxxxxyxxxxxxxxxxxxyxxxxxxxxxxxyxxxxxxxxxxxyxYXXXXXXXXXXXXYXXXXXXXXXXXYXXXXXXXXXXXYXXXXXXXXXXXXYx 1,-11,0,1 23,2,2,-1,11,1,11,1,12,1,22,1,12,1,12,1,11,1,12,1,12,1,22,1,12,1
+FAMILY E12_T2_5 5 2 xYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxy 1,-3,3,-8 5,2,2,-1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,2,1,2,1,3,1,4,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,2,1,3,1,3,1,4,1,3,1

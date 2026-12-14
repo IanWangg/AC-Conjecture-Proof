@@ -1,0 +1,71 @@
+# Round 34, track e562: stable side for E562 (computed)
+## 1. Certified special spine (experiments/round34_e562_spine.py: Round 31 builder + certifier; results/round34_e562_spine.json)
+E562   P=7 strips=02101061012 fan=4 V=29 F=30 chi=1 H=(0, [], 0) tw=10 verified=True (attempts 1) rels2=['aBABABabab', 'ABaaBaaBaaBAbAAbAAb'] auto={1: 'vUvvv', 2: 'UvvvvUvvv'} 560.6s
+
+## 2. Fib5 on the 29-vertex spine (round31_spines_run.py eval --inp results/round34_e562_spine.json --only E562 --points Fib5)
+refs: {'V2_2_thick': {'Fib5': '2'}, 'Bing': {'Fib5': '2'}, 'abalone': {'Fib5': '2'}}
+E562: {'V': 29, 'F': 30, 'homology': '(0, [], 0)', 'twisted': 10, 'Z': {'Fib5': '2'}, 'Z2': {'Fib5': '2'}, 'equal_B3': {'Fib5': True}, 'evaluators_agree': True, 'verified_spine': True}
+
+## 3. Matveev-move descent (experiments/round33_stable_mm.cpp: MM descend SLOTS E562 2 T,Tinv,N,Ninv --order Vtw --tw0 1 --timelimit 100)
+# path: certificates/round34_e562_stable_path.txt (slot encoding, 97 moves, V 29 -> 20)
+E562: V=29 descend maxslack=2 moves=T,Tinv,N,Ninv
+  from V=29 tw=10 slack 1: status=better states=308 expanded=147 minV=28 secs=0.1 byV={28: 1, 29: 19, 30: 288} minTw=10
+    moves: T Tinv Ninv
+  from V=28 tw=13 slack 1: status=better states=1720 expanded=153 minV=27 secs=0.2 byV={27: 1, 28: 16, 29: 1703} minTw=10
+    moves: T Tinv Tinv
+  from V=27 tw=13 slack 1: status=better states=601 expanded=140 minV=26 secs=0.1 byV={26: 1, 27: 16, 28: 584} minTw=10
+    moves: T Tinv Tinv
+  from V=26 tw=13 slack 1: status=better states=190 expanded=132 minV=25 secs=0.1 byV={25: 1, 26: 9, 27: 180} minTw=10
+    moves: T Tinv Tinv
+  from V=25 tw=13 slack 1: status=better states=1354 expanded=624 minV=25 secs=0.3 byV={25: 12, 26: 1342} minTw=10
+    moves: T Tinv T Tinv T Ninv
+  from V=25 tw=12 slack 1: status=better states=128 expanded=3 minV=25 secs=0.0 byV={25: 4, 26: 124} minTw=9
+    moves: T Ninv
+  from V=25 tw=11 slack 1: status=better states=51 expanded=1 minV=24 secs=0.0 byV={24: 1, 25: 1, 26: 49} minTw=11
+    moves: Tinv
+  from V=24 tw=11 slack 1: status=better states=402 expanded=123 minV=23 secs=0.1 byV={23: 1, 24: 5, 25: 396} minTw=10
+    moves: T Tinv Tinv
+  from V=23 tw=11 slack 1: status=better states=569 expanded=140 minV=23 secs=0.1 byV={23: 11, 24: 558} minTw=10
+    moves: T Tinv T Ninv
+  from V=23 tw=10 slack 1: status=better states=236 expanded=116 minV=22 secs=0.0 byV={22: 1, 23: 9, 24: 226} minTw=9
+    moves: T Tinv Ninv
+  from V=22 tw=13 slack 1: status=better states=3730 expanded=2370 minV=22 secs=0.7 byV={22: 39, 23: 3691} minTw=8
+    moves: T Ninv T Ninv T Tinv T Tinv T Ninv
+  from V=22 tw=12 slack 1: status=better states=223 expanded=111 minV=21 secs=0.1 byV={21: 1, 22: 6, 23: 216} minTw=11
+    moves: T Tinv Ninv
+  from V=21 tw=13 slack 1: status=exhausted states=105 expanded=105 minV=21 secs=0.0 byV={21: 1, 22: 104} minTw=10
+  from V=21 tw=13 slack 2: status=better states=148564 expanded=125986 minV=21 secs=44.1 byV={21: 5, 22: 2376, 23: 146183} minTw=5
+    moves: T T Tinv T Ninv T Tinv T Tinv T Ninv T Tinv T Tinv Tinv
+  from V=21 tw=11 slack 1: status=better states=521 expanded=214 minV=21 secs=0.1 byV={21: 8, 22: 513} minTw=10
+    moves: T Tinv T Ninv
+  from V=21 tw=10 slack 1: status=better states=6319 expanded=2400 minV=21 secs=1.1 byV={21: 63, 22: 6256} minTw=7
+    moves: T Ninv T Ninv T Tinv T Ninv
+  from V=21 tw=9 slack 1: status=better states=10465 expanded=7234 minV=21 secs=2.0 byV={21: 121, 22: 10344} minTw=6
+    moves: T Ninv T Tinv T Ninv T Ninv T Ninv
+  from V=21 tw=7 slack 1: status=better states=6201 expanded=4629 minV=20 secs=1.4 byV={20: 1, 21: 152, 22: 6048} minTw=7
+    moves: T Ninv T Tinv T Tinv Ninv
+  from V=20 tw=15 slack 1: status=better states=298 expanded=202 minV=20 secs=0.1 byV={20: 4, 21: 294} minTw=10
+    moves: T Tinv T Ninv
+  from V=20 tw=12 slack 1: status=better states=706 expanded=304 minV=20 secs=0.1 byV={20: 18, 21: 688} minTw=7
+    moves: T Ninv T Ninv
+  from V=20 tw=8 slack 1: status=exhausted states=4596 expanded=4596 minV=20 secs=1.3 byV={20: 48, 21: 4548} minTw=7
+  from V=20 tw=8 slack 2: status=timelimit states=299801 expanded=235520 minV=20 secs=100.0 byV={20: 38, 21: 7513, 22: 292250} minTw=4
+final V=20 tw=8 after 97 moves
+
+## 4. Independent check of the path (experiments/round34_e562_pathverify.py = round33_stable_pathverify.py with the E562 spine JSON)
+path: 97 moves, every step confirmed in both directions; V 29 -> 20; kinds T Tinv Ninv T Tinv Tinv T Tinv Tinv T Tinv Tinv T Tinv T Tinv T Ninv T Ninv Tinv T Tinv Tinv T Tinv T Ninv T Tinv Ninv T Ninv T Ninv T Tinv T Tinv T Ninv T Tinv Ninv T T Tinv T Ninv T Tinv T Tinv T Ninv T Tinv T Tinv Tinv T Tinv T Ninv T Ninv T Ninv T Tinv T Ninv T Ninv T Tinv T Ninv T Ninv T Ninv T Ninv T Tinv T Tinv Ninv T Tinv T Ninv T Ninv T Ninv
+end polyhedron: {'V': 20, 'E': 40, 'F': 21, 'chi': 1, 'H1': 0, 'tors': (), 'H2': 0, 'tw': 8}
+Round 31 certifier on start (V=29): verified=True attempts=1 rels2=['AAbaBaaBBBAbbbaBBBabbbAAbA', 'aBBBBabbb'] auto={1: 'uVVV', 2: 'v'}
+Round 31 certifier on end (V=20): verified=True attempts=4 rels2=['BBAbbABBB', 'bbaBBabbbABBBababbbABABabbaBBBAbbbaBBBABAb'] auto={1: 'Uvv', 2: 'v'}
+
+## 5. Fib5 and Ver7 on the 20-vertex end polyhedron (round31_spines_run.py eval --points Fib5,Ver7)
+refs: {'V2_2_thick': {'Fib5': '2', 'Ver7': '1'}, 'Bing': {'Fib5': '2', 'Ver7': '1'}, 'abalone': {'Fib5': '2', 'Ver7': '1'}}
+E562small: {'V': 20, 'F': 21, 'homology': '(0, [], 0)', 'twisted': 8, 'Z': {'Fib5': '2', 'Ver7': '1'}, 'Z2': {'Fib5': '2', 'Ver7': '1'}, 'equal_B3': {'Fib5': True, 'Ver7': True}, 'evaluators_agree': True, 'secs': {'Fib5': 0.05, 'Ver7': 9.17}}
+# end polyhedron Matveev code (faces):
+[[2, -5, -1], [3, 10, 24, -16, -6, -1], [4, 13, -9, 8, -7, -1], [3, 11, 27, -34, -19, -8, -2], [4, 14, 31, -30, -22, -9, -2], [4, 15, -12, -3], [6, 17, -21, -9, -5], [7, 19, -20, -8, -5], [7, 20, 35, -38, -30, -14, 15, -18, -6], [11, 26, -23, -10], [12, 29, -23, 24, -25, -10], [12, -18, 17, -28, -11], [14, -22, -13], [15, 29, -26, 28, -21, -13], [17, 33, -36, -23, 25, -16], [18, 29, 36, -37, -32, -16], [20, 34, 37, 40, -38, 39, -35, -19], [22, 31, 39, -40, -33, -21], [25, 32, -34, 35, -40, -36, -26, 27, -32, -24], [28, 33, -37, -27], [31, 38, -39, -30]]
+
+## 6. Second descent from the 20-vertex end (MM descend e562s_slots.txt E562small 3 T,Tinv,N,Ninv --order Vtw --tw0 1 --timelimit 240)
+# slack 3 was stopped by hand after the slack-2 search (to free the machine); no smaller polyhedron was found
+E562small: V=20 descend maxslack=3 moves=T,Tinv,N,Ninv
+  from V=20 tw=8 slack 1: status=exhausted states=4596 expanded=4596 minV=20 secs=1.6 byV={20: 48, 21: 4548} minTw=7
+  from V=20 tw=8 slack 2: status=timelimit states=639769 expanded=487168 minV=20 secs=240.1 byV={20: 50, 21: 10572, 22: 629147} minTw=4
