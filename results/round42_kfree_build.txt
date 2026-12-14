@@ -1,0 +1,143 @@
+# Round 42 kfree: build logs of the certificates (scratch runs of the same code as experiments/round42_kfree_*.py)
+# seeds: points found by experiments/round42_kfree_find.py (random starts; found indices Q8 0, Q9 0, Q107 6) -> certificates/round42_kfree_seeds.json
+## grid Q8: round42_kfree_grid.py Q.json 8 certificates/round42_kfree_seeds.json 0.1 32 g8.json
+centers done 57.8s
+boxes done 110.3s, failures 0
+## repair Q8: round42_kfree_repair.py g8.json certificates/round42_kfree_q8_grid.json
+initial images done True
+gluing repair round 0 changed 12
+gluing repair round 1 changed 0
+## grid Q9: round42_kfree_grid.py Q.json 9 certificates/round42_kfree_seeds.json 0.1 32 g9.json
+centers done 50.5s
+boxes done 88.4s, failures 0
+## repair Q9: round42_kfree_repair.py g9.json certificates/round42_kfree_q9_grid.json
+initial images done True
+gluing repair round 0 changed 23
+gluing repair round 1 changed 0
+## grid Q107: round42_kfree_grid.py Q.json 107 certificates/round42_kfree_seeds.json 0.1 32 g107.json
+centers done 65.8s
+boxes done 121.3s, failures 0
+## repair Q107: round42_kfree_repair.py g107.json certificates/round42_kfree_q107_grid.json
+initial images done True
+gluing repair round 0 changed 330
+gluing repair round 1 changed 0
+## points Q8: round42_kfree_pointsolve.py Q.json 8 2,3,...,40 400 pts.jsonl
+Q8 K=2 NOT FOUND (400 starts, 9.5s)
+Q8 K=3 certified (start 56, 1.4s) d1lb 0.666 d2lb 0.598
+Q8 K=4 certified (start 57, 0.9s) d1lb 1.407 d2lb 1.310
+Q8 K=5 certified (start 15, 0.4s) d1lb 0.908 d2lb 0.392
+Q8 K=6 certified (start 5, 0.2s) d1lb 1.495 d2lb 1.154
+Q8 K=7 certified (start 6, 0.1s) d1lb 1.041 d2lb 1.531
+Q8 K=8 certified (start 26, 0.2s) d1lb 0.469 d2lb 0.088
+Q8 K=9 certified (start 69, 1.5s) d1lb 3.072 d2lb 3.076
+Q8 K=10 certified (start 35, 0.8s) d1lb 0.563 d2lb 0.784
+Q8 K=11 certified (start 125, 2.6s) d1lb 0.899 d2lb 0.426
+Q8 K=12 certified (start 6, 0.2s) d1lb 1.294 d2lb 1.215
+Q8 K=13 certified (start 25, 0.6s) d1lb 1.428 d2lb 0.880
+Q8 K=14 certified (start 8, 0.3s) d1lb 1.761 d2lb 0.168
+Q8 K=15 certified (start 191, 4.6s) d1lb 0.807 d2lb 1.190
+Q8 K=16 certified (start 60, 1.1s) d1lb 1.921 d2lb 2.105
+Q8 K=17 certified (start 60, 1.3s) d1lb 2.339 d2lb 2.592
+Q8 K=18 certified (start 53, 1.3s) d1lb 0.930 d2lb 1.264
+Q8 K=19 certified (start 13, 0.3s) d1lb 1.127 d2lb 1.244
+Q8 K=20 certified (start 20, 0.5s) d1lb 0.986 d2lb 1.100
+Q8 K=21 certified (start 23, 0.7s) d1lb 0.165 d2lb 1.076
+Q8 K=22 certified (start 15, 0.3s) d1lb 1.080 d2lb 1.046
+Q8 K=23 certified (start 9, 0.3s) d1lb 1.305 d2lb 1.041
+Q8 K=24 certified (start 28, 0.6s) d1lb 1.071 d2lb 1.293
+Q8 K=25 certified (start 42, 0.9s) d1lb 0.863 d2lb 0.438
+Q8 K=26 certified (start 34, 0.6s) d1lb 1.725 d2lb 1.153
+Q8 K=27 certified (start 0, 0.2s) d1lb 0.738 d2lb 0.410
+Q8 K=28 certified (start 2, 0.2s) d1lb 0.741 d2lb 0.290
+Q8 K=29 certified (start 1, 0.1s) d1lb 0.854 d2lb 1.273
+Q8 K=30 certified (start 7, 0.2s) d1lb 1.179 d2lb 1.154
+Q8 K=31 certified (start 29, 0.7s) d1lb 1.254 d2lb 0.533
+Q8 K=32 certified (start 39, 0.7s) d1lb 0.412 d2lb 1.487
+Q8 K=33 certified (start 7, 0.2s) d1lb 0.101 d2lb 2.069
+Q8 K=34 certified (start 111, 2.6s) d1lb 0.971 d2lb 1.171
+Q8 K=35 certified (start 73, 1.5s) d1lb 2.009 d2lb 0.368
+Q8 K=36 certified (start 33, 0.6s) d1lb 0.689 d2lb 0.595
+Q8 K=37 certified (start 86, 1.7s) d1lb 1.621 d2lb 0.499
+Q8 K=38 certified (start 51, 1.1s) d1lb 0.702 d2lb 0.392
+Q8 K=39 certified (start 166, 3.8s) d1lb 1.525 d2lb 1.664
+Q8 K=40 certified (start 72, 2.0s) d1lb 1.474 d2lb 1.733
+## points Q9: round42_kfree_pointsolve.py Q.json 9 2,3,...,40 400 pts.jsonl
+Q9 K=2 NOT FOUND (400 starts, 5.7s)
+Q9 K=3 certified (start 42, 0.8s) d1lb 2.164 d2lb 2.277
+Q9 K=4 certified (start 66, 1.7s) d1lb 2.706 d2lb 2.864
+Q9 K=5 certified (start 77, 1.7s) d1lb 0.796 d2lb 1.040
+Q9 K=6 certified (start 94, 1.5s) d1lb 1.023 d2lb 0.855
+Q9 K=7 certified (start 46, 1.3s) d1lb 1.593 d2lb 0.653
+Q9 K=8 certified (start 80, 1.5s) d1lb 1.350 d2lb 0.309
+Q9 K=9 certified (start 120, 2.2s) d1lb 0.903 d2lb 0.875
+Q9 K=10 certified (start 41, 0.9s) d1lb 0.391 d2lb 1.013
+Q9 K=11 certified (start 69, 1.5s) d1lb 0.495 d2lb 0.321
+Q9 K=12 certified (start 12, 0.2s) d1lb 0.696 d2lb 0.848
+Q9 K=13 certified (start 35, 0.7s) d1lb 1.168 d2lb 1.012
+Q9 K=14 certified (start 43, 0.7s) d1lb 0.977 d2lb 1.026
+Q9 K=15 certified (start 44, 0.6s) d1lb 3.418 d2lb 3.314
+Q9 K=16 certified (start 53, 0.9s) d1lb 1.127 d2lb 1.244
+Q9 K=17 certified (start 37, 0.5s) d1lb 2.462 d2lb 2.650
+Q9 K=18 certified (start 44, 1.1s) d1lb 0.422 d2lb 0.462
+Q9 K=19 certified (start 31, 0.6s) d1lb 0.481 d2lb 0.656
+Q9 K=20 certified (start 6, 0.2s) d1lb 0.026 d2lb 1.912
+Q9 K=21 certified (start 57, 1.2s) d1lb 0.309 d2lb 0.854
+Q9 K=22 certified (start 105, 2.1s) d1lb 0.474 d2lb 0.668
+Q9 K=23 certified (start 63, 0.9s) d1lb 0.487 d2lb 0.359
+Q9 K=24 certified (start 71, 1.3s) d1lb 1.264 d2lb 0.106
+Q9 K=25 certified (start 26, 0.5s) d1lb 1.371 d2lb 1.349
+Q9 K=26 certified (start 94, 1.7s) d1lb 1.860 d2lb 0.451
+Q9 K=27 certified (start 36, 0.4s) d1lb 0.687 d2lb 0.719
+Q9 K=28 certified (start 13, 0.2s) d1lb 0.221 d2lb 0.165
+Q9 K=29 certified (start 10, 0.2s) d1lb 1.292 d2lb 1.180
+Q9 K=30 certified (start 15, 0.5s) d1lb 1.000 d2lb 0.950
+Q9 K=31 certified (start 8, 0.3s) d1lb 3.041 d2lb 3.117
+Q9 K=32 certified (start 111, 2.0s) d1lb 0.626 d2lb 1.722
+Q9 K=33 certified (start 11, 0.3s) d1lb 0.052 d2lb 0.180
+Q9 K=34 certified (start 13, 0.4s) d1lb 0.826 d2lb 0.956
+Q9 K=35 certified (start 22, 0.7s) d1lb 1.605 d2lb 2.133
+Q9 K=36 certified (start 56, 0.8s) d1lb 0.859 d2lb 0.296
+Q9 K=37 certified (start 10, 0.1s) d1lb 1.370 d2lb 1.155
+Q9 K=38 certified (start 15, 0.3s) d1lb 0.535 d2lb 0.921
+Q9 K=39 certified (start 3, 0.2s) d1lb 2.809 d2lb 2.866
+Q9 K=40 certified (start 39, 0.9s) d1lb 1.217 d2lb 1.362
+## points Q107: round42_kfree_pointsolve.py Q.json 107 2,3,...,40 400 pts.jsonl
+Q107 K=2 certified (start 0, 0.1s) d1lb 0.524 d2lb 0.537
+Q107 K=3 certified (start 33, 1.0s) d1lb 0.663 d2lb 1.124
+Q107 K=4 certified (start 9, 0.3s) d1lb 0.681 d2lb 0.743
+Q107 K=5 certified (start 4, 0.2s) d1lb 0.862 d2lb 0.520
+Q107 K=6 certified (start 22, 0.7s) d1lb 1.597 d2lb 1.082
+Q107 K=7 certified (start 85, 2.4s) d1lb 0.715 d2lb 0.462
+Q107 K=8 certified (start 23, 0.5s) d1lb 0.519 d2lb 0.425
+Q107 K=9 certified (start 71, 1.4s) d1lb 0.833 d2lb 0.843
+Q107 K=10 certified (start 47, 0.8s) d1lb 1.325 d2lb 0.390
+Q107 K=11 certified (start 22, 0.4s) d1lb 0.384 d2lb 0.952
+Q107 K=12 certified (start 184, 4.5s) d1lb 1.872 d2lb 1.710
+Q107 K=13 certified (start 31, 0.6s) d1lb 0.876 d2lb 0.817
+Q107 K=14 certified (start 22, 0.6s) d1lb 1.075 d2lb 1.025
+Q107 K=15 certified (start 4, 0.1s) d1lb 0.772 d2lb 1.004
+Q107 K=16 certified (start 0, 0.1s) d1lb 0.247 d2lb 1.592
+Q107 K=17 certified (start 69, 1.6s) d1lb 0.825 d2lb 1.070
+Q107 K=18 certified (start 60, 1.3s) d1lb 0.632 d2lb 0.985
+Q107 K=19 certified (start 4, 0.2s) d1lb 0.480 d2lb 0.916
+Q107 K=20 certified (start 30, 0.7s) d1lb 0.548 d2lb 1.627
+Q107 K=21 certified (start 41, 1.2s) d1lb 2.458 d2lb 2.399
+Q107 K=22 certified (start 18, 0.5s) d1lb 0.070 d2lb 1.805
+Q107 K=23 certified (start 10, 0.3s) d1lb 0.948 d2lb 0.988
+Q107 K=24 certified (start 1, 0.1s) d1lb 1.280 d2lb 1.534
+Q107 K=25 certified (start 93, 2.0s) d1lb 0.919 d2lb 0.738
+Q107 K=26 certified (start 28, 1.0s) d1lb 2.493 d2lb 2.362
+Q107 K=27 certified (start 28, 1.0s) d1lb 1.118 d2lb 1.245
+Q107 K=28 certified (start 9, 0.1s) d1lb 0.882 d2lb 0.414
+Q107 K=29 certified (start 0, 0.1s) d1lb 1.200 d2lb 1.201
+Q107 K=30 certified (start 47, 1.3s) d1lb 0.098 d2lb 0.737
+Q107 K=31 certified (start 4, 0.2s) d1lb 0.962 d2lb 0.202
+Q107 K=32 certified (start 7, 0.3s) d1lb 0.428 d2lb 0.984
+Q107 K=33 certified (start 6, 0.1s) d1lb 0.197 d2lb 0.055
+Q107 K=34 certified (start 48, 1.0s) d1lb 0.868 d2lb 0.787
+Q107 K=35 certified (start 0, 0.1s) d1lb 1.089 d2lb 0.337
+Q107 K=36 certified (start 83, 2.0s) d1lb 0.659 d2lb 0.795
+Q107 K=37 certified (start 31, 0.6s) d1lb 1.180 d2lb 0.145
+Q107 K=38 certified (start 17, 0.5s) d1lb 1.433 d2lb 0.644
+Q107 K=39 certified (start 10, 0.2s) d1lb 0.226 d2lb 0.549
+Q107 K=40 certified (start 1, 0.1s) d1lb 1.079 d2lb 1.733

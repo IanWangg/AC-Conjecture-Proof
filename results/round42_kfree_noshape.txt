@@ -1,0 +1,1856 @@
+# Round 42 kfree: the eight two-K NOSHAPE shapes (Round 41 Question 3), 18 cases
+## cases: python3 experiments/round42_kfree_noshape8.py noshape8.json   (run from the repository root)
+## lifts: python3 experiments/round42_kfree_nslift.py noshape8.json nslift.json
+## columns: shape K W u v; W: lifted relator matches the case relator in the canonical frame; u, v: [matches case u, matches case v]
+2 6 zTXtXtzXttxTZxT zTZttxTZxT ZZxTT W True u [False, True] v [True, False]
+0 6 zTXTXtzXTTxtZxt zXTzXTXTXtzXTTxt ZZxtt W True u [False, True] v [True, False]
+3 6 zTXtXtxttzXTZxT zTXtXtxttzXXtzXT ZZxTT W True u [False, True] v [True, False]
+4 6 zTXTXtxTTzXtZxt zXTzXTXTXtxTTzXt ZZxtt W True u [False, True] v [True, False]
+5 6 zTZxTXtXtzXttxT zTZxTZttxT ZZxTT W True u [False, True] v [True, False]
+1 6 zTXTXtZxtzXTTxt zTXTXtzXTzXXTTxt ZZxtt W True u [False, True] v [True, False]
+6 6 zTzXttxtXtXTZxT zXTzXttxtXtXTzXt ZZxTT W True u [False, True] v [True, False]
+7 6 zTzXttxTZxTXtXt zTzXtttzXTXtXt ZZxTT W True u [False, True] v [True, False]
+2 4 zTXtXtzXttxTZxT zTXtXtzXtttzXT zTXtXtZxTZxT W True u [False, True] v [True, False]
+0 4 zTXTXtzXTTxtZxt zTXTXtZxtZxt zXTzXTXtXTXtzXTTxtZxtxT W True u [True, False] v [False, True]
+0 4 zTXTXtzXTTxtZxt zTXTXtZxtZxt zXTzXTXttZxT W True u [False, True] v [True, False]
+3 4 zTXtXtxttzXTZxT zTZXXttzXTZxT zTXtXtZxTZxT W True u [False, True] v [True, False]
+4 4 zTXTXtxTTzXtZxt zTXTXtZxtZxt zXTzXTZxttXT W True u [False, True] v [True, False]
+5 4 zTZxTXtXtzXttxT zTZxTZttxT zTZxTXtXtZxT W True u [False, True] v [True, False]
+1 4 zTXTXtZxtzXTTxt zTXTXtZxtZxt zXTzXTXtXTXtZxtzXTTxtxT W True u [True, False] v [False, True]
+1 4 zTXTXtZxtzXTTxt zTXTXtZxtZxt zXTzXTXttZxT W True u [False, True] v [True, False]
+6 4 zTzXttxtXtXTZxT zTzXttZXXTZxT zTZxtXtXTZxT W True u [False, True] v [True, False]
+7 4 zTzXttxTZxTXtXt zTZxTZxTXtXt zXtzXtXTTZxt W True u [False, True] v [True, False]
+## heuristic SU(3) K-free scan: python3 experiments/round42_kfree_nsscan.py nslift.json 120 5
+shape 2 K=6 W=zTXtXtzXttxTZxT u=zTZttxTZxT v=ZZxTT: 7 surface points, 6 separating, 5 separating with regular chart (best min(sep, smin) 0.352)
+shape 0 K=6 W=zTXTXtzXTTxtZxt u=zXTzXTXTXtzXTTxt v=ZZxtt: 12 surface points, 12 separating, 7 separating with regular chart (best min(sep, smin) 0.385)
+shape 3 K=6 W=zTXtXtxttzXTZxT u=zTXtXtxttzXXtzXT v=ZZxTT: 14 surface points, 10 separating, 4 separating with regular chart (best min(sep, smin) 0.549)
+shape 4 K=6 W=zTXTXtxTTzXtZxt u=zXTzXTXTXtxTTzXt v=ZZxtt: 10 surface points, 9 separating, 2 separating with regular chart (best min(sep, smin) 0.259)
+shape 5 K=6 W=zTZxTXtXtzXttxT u=zTZxTZttxT v=ZZxTT: 11 surface points, 11 separating, 5 separating with regular chart (best min(sep, smin) 0.347)
+shape 1 K=6 W=zTXTXtZxtzXTTxt u=zTXTXtzXTzXXTTxt v=ZZxtt: 10 surface points, 9 separating, 4 separating with regular chart (best min(sep, smin) 0.686)
+shape 6 K=6 W=zTzXttxtXtXTZxT u=zXTzXttxtXtXTzXt v=ZZxTT: 8 surface points, 7 separating, 3 separating with regular chart (best min(sep, smin) 0.542)
+shape 7 K=6 W=zTzXttxTZxTXtXt u=zTzXtttzXTXtXt v=ZZxTT: 7 surface points, 6 separating, 3 separating with regular chart (best min(sep, smin) 0.307)
+shape 2 K=4 W=zTXtXtzXttxTZxT u=zTXtXtzXtttzXT v=zTXtXtZxTZxT: 13 surface points, 13 separating, 12 separating with regular chart (best min(sep, smin) 0.875)
+shape 0 K=4 W=zTXTXtzXTTxtZxt u=zTXTXtZxtZxt v=zXTzXTXtXTXtzXTTxtZxtxT: 9 surface points, 9 separating, 2 separating with regular chart (best min(sep, smin) 0.317)
+shape 0 K=4 W=zTXTXtzXTTxtZxt u=zTXTXtZxtZxt v=zXTzXTXttZxT: 6 surface points, 5 separating, 4 separating with regular chart (best min(sep, smin) 0.412)
+shape 3 K=4 W=zTXtXtxttzXTZxT u=zTZXXttzXTZxT v=zTXtXtZxTZxT: 14 surface points, 14 separating, 6 separating with regular chart (best min(sep, smin) 0.417)
+shape 4 K=4 W=zTXTXtxTTzXtZxt u=zTXTXtZxtZxt v=zXTzXTZxttXT: 14 surface points, 11 separating, 4 separating with regular chart (best min(sep, smin) 0.407)
+shape 5 K=4 W=zTZxTXtXtzXttxT u=zTZxTZttxT v=zTZxTXtXtZxT: 7 surface points, 7 separating, 6 separating with regular chart (best min(sep, smin) 0.664)
+shape 1 K=4 W=zTXTXtZxtzXTTxt u=zTXTXtZxtZxt v=zXTzXTXtXTXtZxtzXTTxtxT: 17 surface points, 12 separating, 7 separating with regular chart (best min(sep, smin) 0.446)
+shape 1 K=4 W=zTXTXtZxtzXTTxt u=zTXTXtZxtZxt v=zXTzXTXttZxT: 16 surface points, 11 separating, 3 separating with regular chart (best min(sep, smin) 0.343)
+shape 6 K=4 W=zTzXttxtXtXTZxT u=zTzXttZXXTZxT v=zTZxtXtXTZxT: 8 surface points, 8 separating, 3 separating with regular chart (best min(sep, smin) 0.941)
+shape 7 K=4 W=zTzXttxTZxTXtXt u=zTZxTZxTXtXt v=zXtzXtXTTZxt: 21 surface points, 19 separating, 12 separating with regular chart (best min(sep, smin) 0.694)
+## full pipeline: experiments/round42_kfree_nsrun.sh in a work directory holding nsQ.json (= certificates/round42_kfree_ns_questions.json)
+##   families 0 and 8: NS_GRID='0.1 32' NS_RANKS='0' (rectangle theta_seed +- 0.1, 32 x 32 boxes);
+##   all other families: defaults NS_GRID='0.05 16' NS_RANKS='0 1 2' (rectangle theta_seed +- 0.05, 16 x 16 boxes, seed ranks 0..2).
+##   The first driver version (0.1/32 for every family) failed on families 1, 9 (grid TypeError: Newton failure at a box corner)
+##   and 2 (36 failed boxes); it was stopped and the remaining families were run with the 0.05/16 settings.
+##   Retry pass (after the 0.05/16 run): NS_GRID='0.025 16' NS_RANKS='0 1' for the families still without a certified grid:
+##   families 4, 14, 15, 1 were certified this way; family 9 was not (it stays open). Family 15 first had no seed
+##   (round42_kfree_find.py crashed on a singular chart; fixed to skip such points, then re-run in the retry pass).
+##   The jet code got the K*theta rounding fix (cerr) at about 17:41 UTC; points certified before it were all re-checked:
+##   every point line below passed ivcheck (independent), and the jet replay at the end uses the fixed code.
+##   The first 'family 0' line below (ivcheck: AssertionError) came from a pointsolve version without chart re-centring;
+##   it is superseded by the later 'family 0' line (same grid, points recomputed with the current pointsolve).
+##   Lines 'family i (after ptfix: n replaced)' come from the repair step (round42_kfree_ptfix.py, then ivcheck again);
+##   their count n is one too high (it also counts the final 'rewrote' line); the per-family fix logs below give the replaced K.
+## run log (summary.txt):
+family 0: K0=35; SU(3) points certified: 33 (ivcheck: AssertionError); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 8: K0=33; SU(3) points certified: 31 (ivcheck: ALL OK (31 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 1: grid failed (TypeError: unsupported operand type(s) for -: 'NoneType' and 'float')
+family 9: grid failed (TypeError: unsupported operand type(s) for -: 'NoneType' and 'float')
+--- nsrun2 stopped at 17:34:51 during family 2 pmcheck (36 failed boxes in the 0.1/32 grid); restarted as nsrun3 (0.05/16 grids, seed-rank retries)
+family 0: K0=35; SU(3) points certified: 33 (ivcheck: ALL OK (33 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 2: K0=67; SU(3) points certified: 65 (ivcheck: FAILURES 1 (65 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 11: grid (seed rank 0) not certified (boxes 256 failed 73 min trace-separation lower bound 0.2626 gluing (either direction): worst ratio 0.9876 (must be < 1) )
+family 11: K0=66; SU(3) points certified: 64 (ivcheck: FAILURES 4 (64 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 3: grid (seed rank 0) not certified (boxes 256 failed 251 min trace-separation lower bound 1.8514 gluing (either direction): worst ratio 0.9997 (must be < 1) )
+family 3: grid (seed rank 1) failed (TypeError: unsupported operand type(s) for -: 'NoneType' and 'float')
+family 3: K0=66; SU(3) points certified: 64 (ivcheck: FAILURES 1 (64 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 12: K0=65; SU(3) points certified: 63 (ivcheck: ALL OK (63 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 4: grid (seed rank 0) not certified ()
+family 4: grid (seed rank 1) not certified ()
+family 4: grid (seed rank 2) not certified ()
+family 13: K0=64; SU(3) points certified: 62 (ivcheck: FAILURES 1 (62 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 5: K0=64; SU(3) points certified: 62 (ivcheck: FAILURES 1 (62 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 14: grid (seed rank 0) not certified (boxes 256 failed 4 min trace-separation lower bound 2.0536 gluing (either direction): worst ratio 0.9993 (must be < 1) )
+family 14: grid (seed rank 1) not certified (boxes 256 failed 256 min trace-separation lower bound -468762.7123 gluing (either direction): worst ratio 2144.1732 (must be < 1) )
+family 14: grid (seed rank 2) failed (TypeError: unsupported operand type(s) for -: 'NoneType' and 'float')
+family 6: K0=66; SU(3) points certified: 64 (ivcheck: FAILURES 1 (64 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 16: grid (seed rank 0) not certified (boxes 256 failed 24 min trace-separation lower bound -26011026695468533046126202093834338304.0000 gluing (either direction): worst ratio 0.9985 (must be < 1) )
+family 16: K0=64; SU(3) points certified: 62 (ivcheck: FAILURES 1 (62 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 7: grid (seed rank 0) not certified (boxes 256 failed 1 min trace-separation lower bound 0.9041 gluing (either direction): worst ratio 0.9947 (must be < 1) )
+family 7: grid (seed rank 1) not certified (boxes 256 failed 9 min trace-separation lower bound 1.0676 gluing (either direction): worst ratio 0.9979 (must be < 1) )
+family 7: K0=65; SU(3) points certified: 63 (ivcheck: ALL OK (63 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 17: grid (seed rank 0) not certified (boxes 256 failed 35 min trace-separation lower bound 0.6292 gluing (either direction): worst ratio 0.9961 (must be < 1) )
+family 17: K0=64; SU(3) points certified: 62 (ivcheck: ALL OK (62 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 10: K0=64; SU(3) points certified: 62 (ivcheck: FAILURES 2 (62 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 15: no seed of rank 0
+family 1: grid (seed rank 0) not certified ()
+family 1: grid (seed rank 1) not certified ()
+--- nsrun3 stopped at 18:05:21 during family 1 (seed rank 2); family 9 not re-run with 0.05/16 (time)
+post started 18:05:28
+family 2 (after ptfix: 2 replaced): K0=67; SU(3) point certificates: 65 (ivcheck: ALL OK (65 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 3 (after ptfix: 2 replaced): K0=66; SU(3) point certificates: 64 (ivcheck: ALL OK (64 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 5 (after ptfix: 2 replaced): K0=64; SU(3) point certificates: 62 (ivcheck: ALL OK (62 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 6 (after ptfix: 2 replaced): K0=66; SU(3) point certificates: 64 (ivcheck: ALL OK (64 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 10 (after ptfix: 3 replaced): K0=64; SU(3) point certificates: 62 (ivcheck: ALL OK (62 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 11 (after ptfix: 5 replaced): K0=66; SU(3) point certificates: 64 (ivcheck: ALL OK (64 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 13 (after ptfix: 2 replaced): K0=64; SU(3) point certificates: 62 (ivcheck: ALL OK (62 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 16 (after ptfix: 2 replaced): K0=64; SU(3) point certificates: 62 (ivcheck: ALL OK (62 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+--- retry pass (NS_GRID='0.025 16' NS_RANKS='0 1', experiments/round42_kfree_nsrun.sh) for families without a certified grid
+family 4: grid (seed rank 0) not certified (boxes 256 failed 8 min trace-separation lower bound 0.3196 gluing (either direction): worst ratio 0.9996 (must be < 1) )
+family 4: K0=128; SU(3) point certificates: 126 (ivcheck: ALL OK (126 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 14: K0=128; SU(3) point certificates: 126 (ivcheck: ALL OK (126 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 15: K0=128; SU(3) point certificates: 126 (ivcheck: ALL OK (126 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 1: K0=129; SU(3) point certificates: 127 (ivcheck: ALL OK (127 lines)); no SU(3) point at K = none; PERM found at K = none (sepcheck: )
+family 9: grid (seed rank 0) not certified (boxes 256 failed 51 min trace-separation lower bound -3.2478 gluing (either direction): worst ratio 0.9992 (must be < 1) )
+family 9: grid (seed rank 1) not certified (boxes 256 failed 36 min trace-separation lower bound 0.7708 gluing (either direction): worst ratio 2.1147 (must be < 1) )
+collect done 18:21:28
+post done 18:22:02
+## coverage table: python3 experiments/round42_kfree_nscollect.py WORK REPO
+family 0 (shape 2, case K = 6): grid for every K >= 35; SU(3) points at 33 values of K in [2, 35) (ivcheck ALL OK); PERM at K = -; uncovered K >= 2: none -> SEPARATED FOR EVERY K >= 2
+family 1 (shape 0, case K = 6): grid for every K >= 129; SU(3) points at 127 values of K in [2, 129) (ivcheck ALL OK); PERM at K = -; uncovered K >= 2: none -> SEPARATED FOR EVERY K >= 2
+family 2 (shape 3, case K = 6): grid for every K >= 67; SU(3) points at 65 values of K in [2, 67) (ivcheck ALL OK); PERM at K = -; uncovered K >= 2: none -> SEPARATED FOR EVERY K >= 2
+family 3 (shape 4, case K = 6): grid for every K >= 66; SU(3) points at 64 values of K in [2, 66) (ivcheck ALL OK); PERM at K = -; uncovered K >= 2: none -> SEPARATED FOR EVERY K >= 2
+family 4 (shape 5, case K = 6): grid for every K >= 128; SU(3) points at 126 values of K in [2, 128) (ivcheck ALL OK); PERM at K = -; uncovered K >= 2: none -> SEPARATED FOR EVERY K >= 2
+family 5 (shape 1, case K = 6): grid for every K >= 64; SU(3) points at 62 values of K in [2, 64) (ivcheck ALL OK); PERM at K = -; uncovered K >= 2: none -> SEPARATED FOR EVERY K >= 2
+family 6 (shape 6, case K = 6): grid for every K >= 66; SU(3) points at 64 values of K in [2, 66) (ivcheck ALL OK); PERM at K = -; uncovered K >= 2: none -> SEPARATED FOR EVERY K >= 2
+family 7 (shape 7, case K = 6): grid for every K >= 65; SU(3) points at 63 values of K in [2, 65) (ivcheck ALL OK); PERM at K = -; uncovered K >= 2: none -> SEPARATED FOR EVERY K >= 2
+family 8 (shape 2, case K = 4): grid for every K >= 33; SU(3) points at 31 values of K in [2, 33) (ivcheck ALL OK); PERM at K = -; uncovered K >= 2: none -> SEPARATED FOR EVERY K >= 2
+family 9 (shape 0, case K = 4): grid not certified -> uniform status OPEN
+family 10 (shape 0, case K = 4): grid for every K >= 64; SU(3) points at 62 values of K in [2, 64) (ivcheck ALL OK); PERM at K = -; uncovered K >= 2: none -> SEPARATED FOR EVERY K >= 2
+family 11 (shape 3, case K = 4): grid for every K >= 66; SU(3) points at 64 values of K in [2, 66) (ivcheck ALL OK); PERM at K = -; uncovered K >= 2: none -> SEPARATED FOR EVERY K >= 2
+family 12 (shape 4, case K = 4): grid for every K >= 65; SU(3) points at 63 values of K in [2, 65) (ivcheck ALL OK); PERM at K = -; uncovered K >= 2: none -> SEPARATED FOR EVERY K >= 2
+family 13 (shape 5, case K = 4): grid for every K >= 64; SU(3) points at 62 values of K in [2, 64) (ivcheck ALL OK); PERM at K = -; uncovered K >= 2: none -> SEPARATED FOR EVERY K >= 2
+family 14 (shape 1, case K = 4): grid for every K >= 128; SU(3) points at 126 values of K in [2, 128) (ivcheck ALL OK); PERM at K = -; uncovered K >= 2: none -> SEPARATED FOR EVERY K >= 2
+family 15 (shape 1, case K = 4): grid for every K >= 128; SU(3) points at 126 values of K in [2, 128) (ivcheck ALL OK); PERM at K = -; uncovered K >= 2: none -> SEPARATED FOR EVERY K >= 2
+family 16 (shape 6, case K = 4): grid for every K >= 64; SU(3) points at 62 values of K in [2, 64) (ivcheck ALL OK); PERM at K = -; uncovered K >= 2: none -> SEPARATED FOR EVERY K >= 2
+family 17 (shape 7, case K = 4): grid for every K >= 64; SU(3) points at 62 values of K in [2, 64) (ivcheck ALL OK); PERM at K = -; uncovered K >= 2: none -> SEPARATED FOR EVERY K >= 2
+## sha256 of the repository grid certificates and of the work-directory grids that pmcheck checked
+51d69635fa375e7ab4b2df0e685ec2d4db07c09536aabe5d87b35e21443eaa5a  round42_kfree_ns0_grid.json
+3e46ba07191d050302b7df37ddb3f4f06c5edcb85ed51efa7eb9a053c682efaa  round42_kfree_ns10_grid.json
+02905ded01d89675cfa28ba19f2b90741cb08d6298f352ea2d9d70990890c461  round42_kfree_ns11_grid.json
+b9d1750a7dc0e9fb397e6f8eb2d9a00360191c61b61e0cd3853fe7529b5aeb51  round42_kfree_ns12_grid.json
+1f9eeeddf66dce642ae7baf84d00ac585d3aef6a7631dc3d80a2bcb6425350e0  round42_kfree_ns13_grid.json
+b56d3ffb6973fba3c72a2425190e9d4825b752dc9cbe19a50a8a327fc0af58dd  round42_kfree_ns14_grid.json
+df82994efb48a53f6ed75fe2f2df918e9ca2ba32ace53feab2c05fa63f58f576  round42_kfree_ns15_grid.json
+bcce1a13efd8face8f48ae8a63ee4e5f2a27625eab205cbdf2b9fef240e79749  round42_kfree_ns16_grid.json
+c724b5dc2fc05186e5e87101ccdfbb8f37babba655f4958dbaa58ced0b3b2087  round42_kfree_ns17_grid.json
+777d0cdef77a79987a73c9c7cb7fdb3c0cbea18dad371cf1170c3cb526a91b37  round42_kfree_ns1_grid.json
+e2166236035fee9b235331750b8e6d548134a9f2fd7664be24a733c508cd6046  round42_kfree_ns2_grid.json
+0f1a59ccdf592eb23ce32a59874b6445b9be9834589c01326c2236d4b6f9b127  round42_kfree_ns3_grid.json
+887d1029ab6c222f8b3e2930889a3f6fe0f241c5553a2f4bddc4b4465e0378d8  round42_kfree_ns4_grid.json
+642f6695cbbd9e5e91bae8c5942533f34227a708f4322766522252f392d57d1e  round42_kfree_ns5_grid.json
+5aa1c83d76c8474c53a327b3d4028a403065d84b9918ec62ab2a14fec8888b32  round42_kfree_ns6_grid.json
+e2535018bf589bcb65fb6a9fd9768ee275120f42615726a2bda890a7fc54d91f  round42_kfree_ns7_grid.json
+b81ed8cb87d5f27abd4ff32f381447afcdaaf43dd4df2c02fa9745f352e2c469  round42_kfree_ns8_grid.json
+51d69635fa375e7ab4b2df0e685ec2d4db07c09536aabe5d87b35e21443eaa5a  gr_0.json
+3e46ba07191d050302b7df37ddb3f4f06c5edcb85ed51efa7eb9a053c682efaa  gr_10.json
+02905ded01d89675cfa28ba19f2b90741cb08d6298f352ea2d9d70990890c461  gr_11.json
+b9d1750a7dc0e9fb397e6f8eb2d9a00360191c61b61e0cd3853fe7529b5aeb51  gr_12.json
+1f9eeeddf66dce642ae7baf84d00ac585d3aef6a7631dc3d80a2bcb6425350e0  gr_13.json
+b56d3ffb6973fba3c72a2425190e9d4825b752dc9cbe19a50a8a327fc0af58dd  gr_14.json
+df82994efb48a53f6ed75fe2f2df918e9ca2ba32ace53feab2c05fa63f58f576  gr_15.json
+bcce1a13efd8face8f48ae8a63ee4e5f2a27625eab205cbdf2b9fef240e79749  gr_16.json
+c724b5dc2fc05186e5e87101ccdfbb8f37babba655f4958dbaa58ced0b3b2087  gr_17.json
+777d0cdef77a79987a73c9c7cb7fdb3c0cbea18dad371cf1170c3cb526a91b37  gr_1.json
+e2166236035fee9b235331750b8e6d548134a9f2fd7664be24a733c508cd6046  gr_2.json
+0f1a59ccdf592eb23ce32a59874b6445b9be9834589c01326c2236d4b6f9b127  gr_3.json
+887d1029ab6c222f8b3e2930889a3f6fe0f241c5553a2f4bddc4b4465e0378d8  gr_4.json
+642f6695cbbd9e5e91bae8c5942533f34227a708f4322766522252f392d57d1e  gr_5.json
+5aa1c83d76c8474c53a327b3d4028a403065d84b9918ec62ab2a14fec8888b32  gr_6.json
+e2535018bf589bcb65fb6a9fd9768ee275120f42615726a2bda890a7fc54d91f  gr_7.json
+b81ed8cb87d5f27abd4ff32f381447afcdaaf43dd4df2c02fa9745f352e2c469  gr_8.json
+## per-family logs
+### family 0: seed index 11 dmin 1.230 smin 0.565 |V| 2.37
+centers done 42.3s
+boxes done 147.7s, failures 0
+initial images done True
+gluing repair round 0 changed 17
+gluing repair round 1 changed 0
+question 0: W = zTXtXtzXttxTZxT, u = zTZttxTZxT, v = ZZxTT (tokens z = x^K, Z = x^-K, t = y, T = y^-1)
+boxes 1024 failed 0 min trace-separation lower bound 0.8921
+gluing (either direction): worst ratio 0.9988 (must be < 1)
+phi1: min on left face -1.465351, max on right face -1.031456; phi2: min bottom 0.350975, max top 0.992824
+rectangle widths 0.200000 0.200000 -> K0 = 35
+CERTIFIED: for every K >= 35, u is not conjugate to v or v^-1 in G_K
+Q0 K=2 certified (start 43, 1.3s) d1lb 0.480 d2lb 0.653
+Q0 K=3 certified (start 36, 1.0s) d1lb 1.849 d2lb 1.795
+Q0 K=4 certified (start 17, 0.7s) d1lb 0.523 d2lb 0.938
+Q0 K=5 certified (start 40, 1.5s) d1lb 2.236 d2lb 1.414
+Q0 K=6 certified (start 10, 0.4s) d1lb 0.246 d2lb 0.415
+Q0 K=7 certified (start 37, 1.2s) d1lb 1.084 d2lb 1.340
+Q0 K=8 certified (start 35, 1.1s) d1lb 1.594 d2lb 1.409
+Q0 K=9 certified (start 18, 0.7s) d1lb 2.974 d2lb 2.557
+Q0 K=10 certified (start 3, 0.2s) d1lb 1.239 d2lb 0.818
+Q0 K=11 certified (start 2, 0.2s) d1lb 1.906 d2lb 0.924
+Q0 K=12 certified (start 17, 0.5s) d1lb 1.719 d2lb 1.709
+Q0 K=13 certified (start 6, 0.2s) d1lb 0.406 d2lb 1.625
+Q0 K=14 certified (start 1, 0.1s) d1lb 0.102 d2lb 2.400
+Q0 K=15 certified (start 16, 0.7s) d1lb 1.436 d2lb 0.610
+Q0 K=16 certified (start 0, 0.0s) d1lb 1.409 d2lb 1.401
+Q0 K=17 certified (start 14, 0.4s) d1lb 0.197 d2lb 0.041
+Q0 K=18 certified (start 3, 0.2s) d1lb 1.435 d2lb 1.506
+Q0 K=19 certified (start 24, 1.2s) d1lb 1.361 d2lb 2.651
+Q0 K=20 certified (start 46, 1.6s) d1lb 1.934 d2lb 2.182
+Q0 K=21 certified (start 22, 0.5s) d1lb 1.629 d2lb 1.081
+Q0 K=22 certified (start 9, 0.7s) d1lb 1.191 d2lb 0.957
+Q0 K=23 certified (start 4, 0.2s) d1lb 3.441 d2lb 0.206
+Q0 K=24 certified (start 0, 0.0s) d1lb 1.002 d2lb 1.087
+Q0 K=25 certified (start 32, 0.6s) d1lb 0.238 d2lb 2.897
+Q0 K=26 certified (start 2, 0.1s) d1lb 0.562 d2lb 1.143
+Q0 K=27 certified (start 3, 0.1s) d1lb 1.663 d2lb 0.281
+Q0 K=28 certified (start 0, 0.1s) d1lb 3.757 d2lb 0.023
+Q0 K=29 certified (start 15, 0.2s) d1lb 0.552 d2lb 0.547
+Q0 K=30 certified (start 8, 0.5s) d1lb 0.877 d2lb 0.730
+Q0 K=31 certified (start 1, 0.1s) d1lb 0.297 d2lb 1.400
+Q0 K=32 certified (start 11, 0.4s) d1lb 1.037 d2lb 1.059
+Q0 K=33 certified (start 14, 0.7s) d1lb 1.244 d2lb 1.832
+Q0 K=34 certified (start 32, 1.7s) d1lb 0.266 d2lb 1.193
+ivcheck: ALL OK (33 lines)
+### family 8: seed index 15 dmin 1.427 smin 0.956 |V| 1.28
+centers done 48.5s
+boxes done 103.1s, failures 0
+initial images done True
+gluing repair round 0 changed 0
+question 8: W = zTXtXtzXttxTZxT, u = zTXtXtzXtttzXT, v = zTXtXtZxTZxT (tokens z = x^K, Z = x^-K, t = y, T = y^-1)
+boxes 1024 failed 0 min trace-separation lower bound 1.2465
+gluing (either direction): worst ratio 0.8236 (must be < 1)
+phi1: min on left face -1.701278, max on right face -1.403886; phi2: min bottom 0.212205, max top 0.477787
+rectangle widths 0.200000 0.200000 -> K0 = 33
+CERTIFIED: for every K >= 33, u is not conjugate to v or v^-1 in G_K
+Q8 K=2 certified (start 76, 1.8s) d1lb 1.313 d2lb 1.379
+Q8 K=3 certified (start 7, 0.2s) d1lb 0.734 d2lb 1.289
+Q8 K=4 certified (start 46, 0.9s) d1lb 0.374 d2lb 0.079
+Q8 K=5 certified (start 26, 0.8s) d1lb 1.414 d2lb 1.414
+Q8 K=6 certified (start 2, 0.3s) d1lb 0.811 d2lb 0.646
+Q8 K=7 certified (start 27, 0.6s) d1lb 0.943 d2lb 2.753
+Q8 K=8 certified (start 17, 0.4s) d1lb 2.431 d2lb 2.465
+Q8 K=9 certified (start 28, 0.8s) d1lb 0.713 d2lb 1.543
+Q8 K=10 certified (start 21, 0.3s) d1lb 0.432 d2lb 1.421
+Q8 K=11 certified (start 4, 0.2s) d1lb 0.693 d2lb 0.705
+Q8 K=12 certified (start 1, 0.2s) d1lb 1.507 d2lb 1.658
+Q8 K=13 certified (start 29, 0.8s) d1lb 1.950 d2lb 1.912
+Q8 K=14 certified (start 31, 0.9s) d1lb 0.497 d2lb 1.905
+Q8 K=15 certified (start 1, 0.1s) d1lb 1.510 d2lb 1.889
+Q8 K=16 certified (start 0, 0.0s) d1lb 0.163 d2lb 4.482
+Q8 K=17 certified (start 20, 0.3s) d1lb 2.547 d2lb 2.337
+Q8 K=18 certified (start 6, 0.3s) d1lb 0.856 d2lb 1.971
+Q8 K=19 certified (start 20, 1.0s) d1lb 1.427 d2lb 0.184
+Q8 K=20 certified (start 6, 0.4s) d1lb 0.198 d2lb 1.456
+Q8 K=21 certified (start 14, 0.4s) d1lb 0.911 d2lb 1.039
+Q8 K=22 certified (start 23, 0.3s) d1lb 2.750 d2lb 2.585
+Q8 K=23 certified (start 18, 0.5s) d1lb 1.325 d2lb 1.364
+Q8 K=24 certified (start 3, 0.2s) d1lb 1.287 d2lb 0.687
+Q8 K=25 certified (start 10, 0.2s) d1lb 0.891 d2lb 0.293
+Q8 K=26 certified (start 6, 0.2s) d1lb 1.528 d2lb 1.543
+Q8 K=27 certified (start 37, 0.6s) d1lb 0.186 d2lb 0.311
+Q8 K=28 certified (start 15, 0.5s) d1lb 1.587 d2lb 1.749
+Q8 K=29 certified (start 5, 0.1s) d1lb 1.660 d2lb 1.290
+Q8 K=30 certified (start 9, 0.4s) d1lb 0.438 d2lb 1.393
+Q8 K=31 certified (start 15, 0.4s) d1lb 0.888 d2lb 0.803
+Q8 K=32 certified (start 4, 0.1s) d1lb 1.303 d2lb 0.610
+ivcheck: ALL OK (31 lines)
+### family 1: seed index 3 (rank 0) dmin 0.442 smin 0.283 |V| 2.11
+centers done 7.5s
+boxes done 21.9s, failures 0
+initial images done True
+gluing repair round 0 changed 23
+gluing repair round 1 changed 0
+question 1: W = zTXTXtzXTTxtZxt, u = zXTzXTXTXtzXTTxt, v = ZZxtt (tokens z = x^K, Z = x^-K, t = y, T = y^-1)
+boxes 256 failed 0 min trace-separation lower bound 0.3959
+gluing (either direction): worst ratio 0.9988 (must be < 1)
+phi1: min on left face 0.387194, max on right face 0.357677; phi2: min bottom 2.407992, max top 2.565658
+rectangle widths 0.050000 0.050000 -> K0 = 129
+CERTIFIED: for every K >= 129, u is not conjugate to v or v^-1 in G_K
+Q1 K=2 certified (start 47, 0.9s) d1lb 1.757 d2lb 1.842
+Q1 K=3 certified (start 48, 1.1s) d1lb 0.618 d2lb 0.618
+Q1 K=4 certified (start 11, 0.2s) d1lb 0.251 d2lb 1.789
+Q1 K=5 certified (start 5, 0.1s) d1lb 1.066 d2lb 1.080
+Q1 K=6 certified (start 7, 0.2s) d1lb 0.076 d2lb 0.151
+Q1 K=7 certified (start 2, 0.1s) d1lb 0.382 d2lb 0.382
+Q1 K=8 certified (start 14, 0.2s) d1lb 1.610 d2lb 1.273
+Q1 K=9 certified (start 47, 0.9s) d1lb 0.036 d2lb 4.165
+Q1 K=10 certified (start 19, 0.3s) d1lb 0.297 d2lb 2.518
+Q1 K=11 certified (start 10, 0.1s) d1lb 2.006 d2lb 2.003
+Q1 K=12 certified (start 1, 0.1s) d1lb 0.754 d2lb 2.325
+Q1 K=13 certified (start 26, 0.6s) d1lb 0.922 d2lb 1.007
+Q1 K=14 certified (start 5, 0.2s) d1lb 0.384 d2lb 0.703
+Q1 K=15 certified (start 7, 0.1s) d1lb 0.713 d2lb 0.969
+Q1 K=16 certified (start 6, 0.1s) d1lb 0.734 d2lb 0.864
+Q1 K=17 certified (start 17, 0.2s) d1lb 0.785 d2lb 0.881
+Q1 K=18 certified (start 18, 0.3s) d1lb 0.034 d2lb 1.606
+Q1 K=19 certified (start 53, 0.7s) d1lb 1.714 d2lb 2.507
+Q1 K=20 certified (start 16, 0.4s) d1lb 0.412 d2lb 0.271
+Q1 K=21 certified (start 16, 0.4s) d1lb 0.919 d2lb 0.615
+Q1 K=22 certified (start 71, 0.9s) d1lb 1.563 d2lb 1.551
+Q1 K=23 certified (start 4, 0.1s) d1lb 0.040 d2lb 1.643
+Q1 K=24 certified (start 9, 0.7s) d1lb 0.203 d2lb 0.277
+Q1 K=25 certified (start 22, 0.6s) d1lb 0.375 d2lb 0.355
+Q1 K=26 certified (start 10, 0.3s) d1lb 0.534 d2lb 1.174
+Q1 K=27 certified (start 23, 0.9s) d1lb 0.533 d2lb 1.595
+Q1 K=28 certified (start 2, 0.4s) d1lb 0.884 d2lb 1.017
+Q1 K=29 certified (start 24, 0.8s) d1lb 1.630 d2lb 3.536
+Q1 K=30 certified (start 0, 0.1s) d1lb 1.318 d2lb 1.447
+Q1 K=31 certified (start 78, 2.4s) d1lb 2.247 d2lb 0.626
+Q1 K=32 certified (start 2, 0.1s) d1lb 0.474 d2lb 1.877
+Q1 K=33 certified (start 15, 0.3s) d1lb 1.086 d2lb 1.767
+Q1 K=34 certified (start 24, 1.0s) d1lb 0.505 d2lb 0.629
+Q1 K=35 certified (start 9, 0.2s) d1lb 0.600 d2lb 0.688
+Q1 K=36 certified (start 7, 0.3s) d1lb 0.139 d2lb 0.319
+Q1 K=37 certified (start 7, 0.2s) d1lb 1.199 d2lb 3.876
+Q1 K=38 certified (start 1, 0.1s) d1lb 0.031 d2lb 0.031
+Q1 K=39 certified (start 25, 1.0s) d1lb 0.323 d2lb 1.823
+Q1 K=40 certified (start 8, 0.3s) d1lb 0.162 d2lb 1.665
+Q1 K=41 certified (start 4, 0.5s) d1lb 0.277 d2lb 0.288
+Q1 K=42 certified (start 22, 1.2s) d1lb 0.860 d2lb 1.112
+Q1 K=43 certified (start 29, 1.1s) d1lb 1.262 d2lb 1.296
+Q1 K=44 certified (start 22, 2.1s) d1lb 0.713 d2lb 0.738
+Q1 K=45 certified (start 36, 1.2s) d1lb 2.861 d2lb 2.880
+Q1 K=46 certified (start 18, 1.7s) d1lb 0.543 d2lb 0.521
+Q1 K=47 certified (start 0, 0.3s) d1lb 0.542 d2lb 0.909
+Q1 K=48 certified (start 13, 0.7s) d1lb 0.459 d2lb 1.555
+Q1 K=49 certified (start 23, 0.8s) d1lb 0.316 d2lb 0.406
+Q1 K=50 certified (start 5, 0.2s) d1lb 0.781 d2lb 1.973
+Q1 K=51 certified (start 20, 1.2s) d1lb 0.556 d2lb 0.917
+Q1 K=52 certified (start 94, 4.0s) d1lb 1.868 d2lb 3.056
+Q1 K=53 certified (start 52, 0.9s) d1lb 1.513 d2lb 2.541
+Q1 K=54 certified (start 4, 0.3s) d1lb 0.263 d2lb 3.379
+Q1 K=55 certified (start 3, 0.2s) d1lb 2.718 d2lb 2.725
+Q1 K=56 certified (start 5, 0.2s) d1lb 0.537 d2lb 0.852
+Q1 K=57 certified (start 1, 0.0s) d1lb 0.105 d2lb 4.166
+Q1 K=58 certified (start 17, 1.0s) d1lb 0.045 d2lb 1.262
+Q1 K=59 certified (start 37, 1.1s) d1lb 0.189 d2lb 2.355
+Q1 K=60 certified (start 7, 0.4s) d1lb 0.462 d2lb 2.572
+Q1 K=61 certified (start 23, 1.4s) d1lb 0.497 d2lb 0.467
+Q1 K=62 certified (start 4, 0.5s) d1lb 0.676 d2lb 0.676
+Q1 K=63 certified (start 3, 0.2s) d1lb 0.090 d2lb 3.607
+Q1 K=64 certified (start 17, 0.7s) d1lb 0.114 d2lb 1.878
+Q1 K=65 certified (start 34, 1.5s) d1lb 0.209 d2lb 4.398
+Q1 K=66 certified (start 0, 0.1s) d1lb 3.307 d2lb 3.337
+Q1 K=67 certified (start 29, 0.4s) d1lb 0.881 d2lb 1.927
+Q1 K=68 certified (start 7, 0.2s) d1lb 0.712 d2lb 3.886
+Q1 K=69 certified (start 21, 0.6s) d1lb 0.042 d2lb 4.110
+Q1 K=70 certified (start 6, 0.3s) d1lb 0.374 d2lb 1.644
+Q1 K=71 certified (start 0, 0.1s) d1lb 2.730 d2lb 2.305
+Q1 K=72 certified (start 12, 0.6s) d1lb 0.563 d2lb 1.087
+Q1 K=73 certified (start 7, 0.3s) d1lb 2.726 d2lb 2.736
+Q1 K=74 certified (start 0, 0.4s) d1lb 0.940 d2lb 0.307
+Q1 K=75 certified (start 10, 1.0s) d1lb 0.175 d2lb 2.295
+Q1 K=76 certified (start 3, 0.2s) d1lb 0.645 d2lb 0.622
+Q1 K=77 certified (start 8, 0.7s) d1lb 0.616 d2lb 1.129
+Q1 K=78 certified (start 21, 0.8s) d1lb 0.768 d2lb 0.552
+Q1 K=79 certified (start 1, 0.2s) d1lb 0.684 d2lb 1.544
+Q1 K=80 certified (start 0, 0.2s) d1lb 1.053 d2lb 0.991
+Q1 K=81 certified (start 4, 0.1s) d1lb 0.802 d2lb 2.419
+Q1 K=82 certified (start 10, 0.4s) d1lb 0.094 d2lb 0.132
+Q1 K=83 certified (start 31, 1.5s) d1lb 1.362 d2lb 0.830
+Q1 K=84 certified (start 0, 0.1s) d1lb 1.680 d2lb 1.680
+Q1 K=85 certified (start 10, 0.8s) d1lb 0.195 d2lb 4.549
+Q1 K=86 certified (start 8, 0.2s) d1lb 0.481 d2lb 0.514
+Q1 K=87 certified (start 18, 0.4s) d1lb 0.112 d2lb 3.298
+Q1 K=88 certified (start 0, 0.1s) d1lb 0.144 d2lb 4.164
+Q1 K=89 certified (start 5, 0.2s) d1lb 0.504 d2lb 2.112
+Q1 K=90 certified (start 0, 0.1s) d1lb 0.218 d2lb 1.623
+Q1 K=91 certified (start 65, 1.7s) d1lb 0.239 d2lb 0.414
+Q1 K=92 certified (start 3, 0.1s) d1lb 1.171 d2lb 1.056
+Q1 K=93 certified (start 18, 0.7s) d1lb 2.445 d2lb 2.473
+Q1 K=94 certified (start 7, 0.2s) d1lb 0.427 d2lb 1.268
+Q1 K=95 certified (start 10, 0.3s) d1lb 0.933 d2lb 2.969
+Q1 K=96 certified (start 1, 0.0s) d1lb 0.314 d2lb 0.314
+Q1 K=97 certified (start 9, 0.2s) d1lb 0.526 d2lb 1.279
+Q1 K=98 certified (start 4, 0.2s) d1lb 1.640 d2lb 2.655
+Q1 K=99 certified (start 42, 1.2s) d1lb 1.729 d2lb 1.720
+Q1 K=100 certified (start 0, 0.2s) d1lb 1.333 d2lb 1.609
+Q1 K=101 certified (start 10, 0.4s) d1lb 1.791 d2lb 1.800
+Q1 K=102 certified (start 13, 0.5s) d1lb 0.414 d2lb 2.354
+Q1 K=103 certified (start 40, 1.2s) d1lb 0.520 d2lb 2.671
+Q1 K=104 certified (start 8, 0.3s) d1lb 0.270 d2lb 0.265
+Q1 K=105 certified (start 20, 0.5s) d1lb 0.778 d2lb 1.011
+Q1 K=106 certified (start 4, 0.2s) d1lb 0.779 d2lb 0.659
+Q1 K=107 certified (start 76, 1.9s) d1lb 0.485 d2lb 2.576
+Q1 K=108 certified (start 49, 1.2s) d1lb 1.389 d2lb 2.962
+Q1 K=109 certified (start 47, 1.1s) d1lb 0.480 d2lb 3.430
+Q1 K=110 certified (start 5, 0.2s) d1lb 0.160 d2lb 1.689
+Q1 K=111 certified (start 6, 0.3s) d1lb 1.408 d2lb 1.409
+Q1 K=112 certified (start 7, 0.2s) d1lb 1.607 d2lb 1.406
+Q1 K=113 certified (start 0, 0.1s) d1lb 3.385 d2lb 1.379
+Q1 K=114 certified (start 37, 1.1s) d1lb 2.984 d2lb 1.866
+Q1 K=115 certified (start 1, 0.2s) d1lb 1.689 d2lb 1.720
+Q1 K=116 certified (start 0, 0.2s) d1lb 0.152 d2lb 0.262
+Q1 K=117 certified (start 17, 1.0s) d1lb 2.059 d2lb 2.069
+Q1 K=118 certified (start 10, 0.3s) d1lb 1.049 d2lb 1.236
+Q1 K=119 certified (start 3, 0.2s) d1lb 0.200 d2lb 1.093
+Q1 K=120 certified (start 0, 0.1s) d1lb 1.451 d2lb 1.137
+Q1 K=121 certified (start 40, 0.8s) d1lb 0.501 d2lb 2.670
+Q1 K=122 certified (start 9, 0.5s) d1lb 2.857 d2lb 2.874
+Q1 K=123 certified (start 6, 0.2s) d1lb 2.136 d2lb 1.264
+Q1 K=124 certified (start 13, 0.7s) d1lb 0.707 d2lb 2.978
+Q1 K=125 certified (start 24, 0.7s) d1lb 0.378 d2lb 0.763
+Q1 K=126 certified (start 81, 2.5s) d1lb 1.205 d2lb 0.625
+Q1 K=127 certified (start 6, 0.2s) d1lb 0.398 d2lb 1.020
+Q1 K=128 certified (start 18, 0.5s) d1lb 0.731 d2lb 2.550
+ivcheck before ptfix: Q1 K=38 FAIL (Krawczyk ratio 1.18, sep True True, W=I True) Q1 K=71 FAIL (Krawczyk ratio 1.34, sep True True, W=I True) Q1 K=73 FAIL (Krawczyk ratio 2.22, sep True True, W=I True) Q1 K=74 FAIL (Krawczyk ratio 31.9, sep True True, W=I True) Q1 K=80 FAIL (Krawczyk ratio 10.7, sep True True, W=I True) Q1 K=108 FAIL (Krawczyk ratio 2.46, sep True True, W=I True) Q1 K=109 FAIL (Krawczyk ratio 1.83, sep True True, W=I True) Q1 K=110 FAIL (Krawczyk ratio 25.3, sep True True, W=I True) FAILURES 8 (127 lines) 
+Q1 K=38 replaced (start 1, 0.5s, r 1e-10) d1lb 0.860 d2lb 1.830
+Q1 K=71 replaced (start 1, 0.4s, r 1e-10) d1lb 1.373 d2lb 0.836
+Q1 K=73 replaced (start 7, 0.6s, r 1e-10) d1lb 0.433 d2lb 2.358
+Q1 K=74 replaced (start 9, 0.6s, r 1e-10) d1lb 1.087 d2lb 1.263
+Q1 K=80 replaced (start 18, 0.6s, r 1e-10) d1lb 0.233 d2lb 2.015
+Q1 K=108 replaced (start 23, 1.6s, r 1e-10) d1lb 0.899 d2lb 0.508
+Q1 K=109 replaced (start 46, 1.9s, r 1e-10) d1lb 0.568 d2lb 0.462
+Q1 K=110 replaced (start 2, 0.7s, r 1e-10) d1lb 0.223 d2lb 2.528
+rewrote pts_1.jsonl: 127 lines (8 replaced, 0 removed)
+ivcheck: ALL OK (127 lines)
+### family 9: seed index 6 (rank 1) dmin 0.940 smin 0.295 |V| 2.69
+centers done 10.4s
+FAIL box 0 0 contr 41.417 normB 1.245 d1 0.878 d2 1.045
+FAIL box 0 1 contr 41.369 normB 1.186 d1 0.879 d2 1.036
+FAIL box 0 2 contr 41.327 normB 1.133 d1 0.881 d2 1.027
+FAIL box 0 3 contr 41.291 normB 1.083 d1 0.882 d2 1.018
+FAIL box 0 4 contr 41.260 normB 1.038 d1 0.883 d2 1.010
+FAIL box 0 5 contr 41.235 normB 0.996 d1 0.884 d2 1.001
+FAIL box 0 6 contr 41.213 normB 0.957 d1 0.885 d2 0.993
+FAIL box 0 7 contr 41.196 normB 0.921 d1 0.886 d2 0.984
+FAIL box 0 8 contr 41.183 normB 0.887 d1 0.887 d2 0.976
+FAIL box 0 9 contr 41.175 normB 0.856 d1 0.887 d2 0.968
+FAIL box 0 10 contr 41.169 normB 0.826 d1 0.888 d2 0.960
+FAIL box 0 11 contr 41.167 normB 0.799 d1 0.888 d2 0.953
+FAIL box 0 12 contr 1.434 normB 0.916 d1 0.884 d2 0.940
+FAIL box 0 13 contr 2.034 normB 0.827 d1 0.886 d2 0.935
+FAIL box 1 0 contr 41.713 normB 1.099 d1 0.888 d2 1.030
+FAIL box 1 1 contr 41.671 normB 1.053 d1 0.889 d2 1.022
+FAIL box 1 2 contr 41.635 normB 1.011 d1 0.890 d2 1.013
+FAIL box 1 3 contr 41.603 normB 0.972 d1 0.891 d2 1.005
+FAIL box 1 4 contr 41.576 normB 0.936 d1 0.892 d2 0.996
+FAIL box 1 5 contr 41.553 normB 0.902 d1 0.893 d2 0.988
+FAIL box 1 6 contr 41.535 normB 0.870 d1 0.893 d2 0.980
+FAIL box 1 7 contr 41.520 normB 0.840 d1 0.894 d2 0.972
+FAIL box 1 8 contr 41.509 normB 0.813 d1 0.894 d2 0.964
+FAIL box 1 9 contr 1.079 normB 1.039 d1 0.886 d2 0.948
+FAIL box 1 10 contr 2.039 normB 0.842 d1 0.892 d2 0.946
+FAIL box 1 11 contr 2.030 normB 0.813 d1 0.893 d2 0.939
+FAIL box 2 0 contr 42.017 normB 0.986 d1 0.897 d2 1.016
+FAIL box 2 1 contr 41.979 normB 0.949 d1 0.898 d2 1.008
+FAIL box 2 2 contr 41.945 normB 0.915 d1 0.899 d2 1.000
+FAIL box 2 3 contr 41.917 normB 0.883 d1 0.899 d2 0.991
+FAIL box 2 4 contr 41.892 normB 0.853 d1 0.900 d2 0.984
+FAIL box 2 5 contr 41.872 normB 0.825 d1 0.900 d2 0.976
+FAIL box 2 6 contr 41.855 normB 0.799 d1 0.901 d2 0.968
+FAIL box 2 7 contr 1.433 normB 0.915 d1 0.896 d2 0.956
+FAIL box 2 8 contr 2.035 normB 0.828 d1 0.899 d2 0.950
+FAIL box 3 0 contr 42.322 normB 0.896 d1 0.905 d2 1.003
+FAIL box 3 1 contr 42.287 normB 0.866 d1 0.906 d2 0.995
+FAIL box 3 2 contr 42.256 normB 0.837 d1 0.906 d2 0.987
+FAIL box 3 3 contr 42.230 normB 0.811 d1 0.907 d2 0.979
+FAIL box 3 4 contr 1.076 normB 1.034 d1 0.899 d2 0.964
+FAIL box 3 5 contr 2.039 normB 0.842 d1 0.905 d2 0.962
+FAIL box 3 6 contr 2.031 normB 0.814 d1 0.905 d2 0.954
+FAIL box 4 0 contr 42.627 normB 0.822 d1 0.913 d2 0.990
+FAIL box 4 1 contr 42.594 normB 0.797 d1 0.913 d2 0.983
+FAIL box 4 2 contr 1.431 normB 0.912 d1 0.909 d2 0.971
+FAIL box 4 3 contr 2.035 normB 0.827 d1 0.911 d2 0.965
+FAIL box 5 0 contr 2.040 normB 0.839 d1 0.917 d2 0.976
+FAIL box 5 1 contr 2.032 normB 0.812 d1 0.917 d2 0.969
+boxes done 48.5s, failures 48
+initial images done False
+repair failed at (0, 0)
+repair failed at (0, 1)
+repair failed at (0, 2)
+repair failed at (0, 3)
+repair failed at (0, 4)
+repair failed at (0, 5)
+repair failed at (0, 6)
+repair failed at (0, 7)
+repair failed at (0, 8)
+repair failed at (1, 9)
+repair failed at (0, 9)
+repair failed at (1, 10)
+repair failed at (0, 11)
+repair failed at (1, 12)
+repair failed at (0, 12)
+repair failed at (1, 0)
+repair failed at (1, 1)
+repair failed at (1, 2)
+repair failed at (1, 3)
+repair failed at (1, 4)
+repair failed at (1, 5)
+repair failed at (2, 6)
+repair failed at (1, 6)
+repair failed at (2, 7)
+repair failed at (1, 7)
+repair failed at (2, 8)
+repair failed at (2, 0)
+repair failed at (2, 1)
+repair failed at (2, 2)
+repair failed at (2, 3)
+repair failed at (3, 4)
+repair failed at (2, 4)
+repair failed at (3, 5)
+repair failed at (3, 0)
+repair failed at (4, 1)
+repair failed at (3, 1)
+repair failed at (4, 2)
+repair failed at (3, 2)
+repair failed at (4, 3)
+repair failed at (5, 0)
+gluing repair round 0 changed 81
+repair failed at (0, 0)
+repair failed at (0, 1)
+repair failed at (0, 2)
+repair failed at (0, 3)
+repair failed at (0, 4)
+repair failed at (0, 5)
+repair failed at (0, 6)
+repair failed at (0, 7)
+repair failed at (0, 8)
+repair failed at (1, 0)
+repair failed at (1, 1)
+repair failed at (1, 2)
+repair failed at (1, 3)
+repair failed at (1, 4)
+repair failed at (1, 5)
+repair failed at (1, 6)
+repair failed at (2, 0)
+repair failed at (2, 1)
+repair failed at (2, 2)
+repair failed at (2, 3)
+repair failed at (3, 0)
+repair failed at (3, 1)
+gluing repair round 1 changed 28
+repair failed at (0, 0)
+repair failed at (0, 1)
+repair failed at (0, 2)
+repair failed at (0, 3)
+repair failed at (0, 4)
+repair failed at (0, 5)
+repair failed at (0, 6)
+repair failed at (0, 8)
+repair failed at (1, 0)
+repair failed at (1, 1)
+repair failed at (1, 2)
+repair failed at (1, 3)
+repair failed at (1, 5)
+repair failed at (2, 0)
+repair failed at (2, 1)
+repair failed at (2, 3)
+gluing repair round 2 changed 16
+repair failed at (0, 0)
+repair failed at (0, 1)
+repair failed at (0, 2)
+repair failed at (0, 2)
+repair failed at (0, 4)
+repair failed at (0, 5)
+repair failed at (1, 0)
+repair failed at (1, 1)
+repair failed at (1, 3)
+repair failed at (2, 0)
+gluing repair round 3 changed 10
+repair failed at (0, 0)
+repair failed at (0, 2)
+repair failed at (0, 3)
+repair failed at (0, 3)
+repair failed at (0, 4)
+repair failed at (1, 0)
+repair failed at (1, 3)
+gluing repair round 4 changed 7
+repair failed at (0, 3)
+gluing repair round 5 changed 1
+question 9: W = zTXTXtzXTTxtZxt, u = zTXTXtZxtZxt, v = zXTzXTXtXTXtzXTTxtZxtxT (tokens z = x^K, Z = x^-K, t = y, T = y^-1)
+boxes 256 failed 36 min trace-separation lower bound 0.7708
+gluing (either direction): worst ratio 2.1147 (must be < 1)
+phi1: min on left face -3.111951, max on right face -2.906466; phi2: min bottom 0.779295, max top 0.878518
+rectangle widths 0.050000 0.050000 -> K0 = 130
+NOT CERTIFIED
+### family 2: seed index 10 (rank 0) dmin 0.668 smin 0.687 |V| 2.04
+centers done 16.6s
+boxes done 31.3s, failures 0
+initial images done True
+gluing repair round 0 changed 0
+question 2: W = zTXtXtxttzXTZxT, u = zTXtXtxttzXXtzXT, v = ZZxTT (tokens z = x^K, Z = x^-K, t = y, T = y^-1)
+boxes 256 failed 0 min trace-separation lower bound 0.4910
+gluing (either direction): worst ratio 0.9151 (must be < 1)
+phi1: min on left face 0.246463, max on right face 0.345485; phi2: min bottom 1.798416, max top 2.130283
+rectangle widths 0.100000 0.100000 -> K0 = 67
+CERTIFIED: for every K >= 67, u is not conjugate to v or v^-1 in G_K
+Q2 K=2 certified (start 7, 0.3s) d1lb 1.313 d2lb 1.197
+Q2 K=3 certified (start 21, 0.3s) d1lb 0.701 d2lb 0.303
+Q2 K=4 certified (start 31, 0.8s) d1lb 1.208 d2lb 2.135
+Q2 K=5 certified (start 3, 0.1s) d1lb 0.286 d2lb 0.371
+Q2 K=6 certified (start 9, 0.3s) d1lb 1.273 d2lb 0.699
+Q2 K=7 certified (start 8, 0.3s) d1lb 0.296 d2lb 0.826
+Q2 K=8 certified (start 31, 1.1s) d1lb 0.407 d2lb 0.308
+Q2 K=9 certified (start 1, 0.1s) d1lb 0.086 d2lb 1.175
+Q2 K=10 certified (start 11, 0.1s) d1lb 2.966 d2lb 2.965
+Q2 K=11 certified (start 7, 0.1s) d1lb 0.091 d2lb 0.361
+Q2 K=12 certified (start 4, 0.1s) d1lb 0.087 d2lb 2.080
+Q2 K=13 certified (start 0, 0.2s) d1lb 0.897 d2lb 2.626
+Q2 K=14 certified (start 49, 1.2s) d1lb 1.027 d2lb 1.300
+Q2 K=15 certified (start 33, 1.6s) d1lb 1.464 d2lb 1.112
+Q2 K=16 certified (start 1, 0.2s) d1lb 0.713 d2lb 0.198
+Q2 K=17 certified (start 2, 0.2s) d1lb 0.778 d2lb 1.347
+Q2 K=18 certified (start 0, 0.1s) d1lb 1.327 d2lb 1.413
+Q2 K=19 certified (start 33, 1.0s) d1lb 0.912 d2lb 1.778
+Q2 K=20 certified (start 6, 0.3s) d1lb 1.281 d2lb 0.448
+Q2 K=21 certified (start 9, 0.3s) d1lb 0.040 d2lb 0.042
+Q2 K=22 certified (start 67, 2.0s) d1lb 0.845 d2lb 0.621
+Q2 K=23 certified (start 29, 1.0s) d1lb 0.552 d2lb 3.634
+Q2 K=24 certified (start 9, 0.2s) d1lb 1.018 d2lb 1.901
+Q2 K=25 certified (start 38, 0.7s) d1lb 1.266 d2lb 0.635
+Q2 K=26 certified (start 2, 0.1s) d1lb 0.365 d2lb 1.034
+Q2 K=27 certified (start 18, 0.5s) d1lb 0.667 d2lb 0.678
+Q2 K=28 certified (start 7, 0.3s) d1lb 0.776 d2lb 1.739
+Q2 K=29 certified (start 12, 0.7s) d1lb 1.394 d2lb 0.400
+Q2 K=30 certified (start 3, 0.3s) d1lb 0.218 d2lb 0.286
+Q2 K=31 certified (start 25, 0.7s) d1lb 0.108 d2lb 0.100
+Q2 K=32 certified (start 5, 0.3s) d1lb 0.731 d2lb 0.849
+Q2 K=33 certified (start 14, 0.2s) d1lb 0.387 d2lb 0.473
+Q2 K=34 certified (start 19, 0.4s) d1lb 0.849 d2lb 0.141
+Q2 K=35 certified (start 36, 1.5s) d1lb 0.238 d2lb 0.279
+Q2 K=36 certified (start 22, 0.5s) d1lb 0.575 d2lb 0.573
+Q2 K=37 certified (start 17, 0.7s) d1lb 1.653 d2lb 2.720
+Q2 K=38 certified (start 24, 1.4s) d1lb 1.413 d2lb 1.228
+Q2 K=39 certified (start 1, 0.1s) d1lb 1.112 d2lb 0.576
+Q2 K=40 certified (start 13, 0.4s) d1lb 0.487 d2lb 0.432
+Q2 K=41 certified (start 6, 0.2s) d1lb 1.123 d2lb 1.370
+Q2 K=42 certified (start 11, 0.6s) d1lb 1.453 d2lb 1.160
+Q2 K=43 certified (start 15, 0.4s) d1lb 2.599 d2lb 2.774
+Q2 K=44 certified (start 6, 0.4s) d1lb 0.995 d2lb 0.968
+Q2 K=45 certified (start 14, 0.4s) d1lb 0.252 d2lb 0.350
+Q2 K=46 certified (start 29, 0.9s) d1lb 0.445 d2lb 0.664
+Q2 K=47 certified (start 4, 0.3s) d1lb 1.153 d2lb 1.228
+Q2 K=48 certified (start 1, 0.1s) d1lb 0.486 d2lb 0.860
+Q2 K=49 certified (start 10, 0.2s) d1lb 0.091 d2lb 4.619
+Q2 K=50 certified (start 10, 0.1s) d1lb 0.034 d2lb 0.045
+Q2 K=51 certified (start 33, 1.1s) d1lb 0.554 d2lb 0.719
+Q2 K=52 certified (start 21, 1.1s) d1lb 0.979 d2lb 0.562
+Q2 K=53 certified (start 3, 0.3s) d1lb 1.972 d2lb 1.410
+Q2 K=54 certified (start 21, 0.7s) d1lb 0.031 d2lb 0.548
+Q2 K=55 certified (start 46, 1.4s) d1lb 1.622 d2lb 3.365
+Q2 K=56 certified (start 32, 0.7s) d1lb 0.750 d2lb 0.542
+Q2 K=57 certified (start 4, 0.2s) d1lb 0.334 d2lb 0.667
+Q2 K=58 certified (start 9, 0.4s) d1lb 0.165 d2lb 0.939
+Q2 K=59 certified (start 6, 0.1s) d1lb 2.233 d2lb 0.649
+Q2 K=60 certified (start 55, 1.7s) d1lb 1.473 d2lb 3.587
+Q2 K=61 certified (start 3, 0.2s) d1lb 0.614 d2lb 1.212
+Q2 K=62 certified (start 8, 0.4s) d1lb 0.027 d2lb 4.738
+Q2 K=63 certified (start 9, 0.4s) d1lb 2.165 d2lb 0.334
+Q2 K=64 certified (start 1, 0.2s) d1lb 0.317 d2lb 4.289
+Q2 K=65 certified (start 11, 0.4s) d1lb 0.039 d2lb 2.976
+Q2 K=66 certified (start 15, 0.4s) d1lb 1.018 d2lb 0.642
+ivcheck before ptfix: Q2 K=65 FAIL (Krawczyk ratio 3.24, sep True True, W=I True) FAILURES 1 (65 lines) 
+Q2 K=65 replaced (start 3, 0.2s, r 1e-10) d1lb 2.771 d2lb 2.445
+rewrote pts_2.jsonl: 65 lines (1 replaced, 0 removed)
+ivcheck: ALL OK (65 lines)
+### family 11: seed index 2 (rank 1) dmin 0.530 smin 0.498 |V| 1.43
+centers done 7.5s
+boxes done 18.7s, failures 0
+initial images done True
+gluing repair round 0 changed 83
+gluing repair round 1 changed 0
+question 11: W = zTXtXtxttzXTZxT, u = zTZXXttzXTZxT, v = zTXtXtZxTZxT (tokens z = x^K, Z = x^-K, t = y, T = y^-1)
+boxes 256 failed 0 min trace-separation lower bound 0.4604
+gluing (either direction): worst ratio 0.9958 (must be < 1)
+phi1: min on left face -2.166271, max on right face -1.948265; phi2: min bottom -3.128561, max top -3.104677
+rectangle widths 0.100000 0.100000 -> K0 = 66
+CERTIFIED: for every K >= 66, u is not conjugate to v or v^-1 in G_K
+Q11 K=2 certified (start 42, 0.8s) d1lb 1.717 d2lb 1.777
+Q11 K=3 certified (start 2, 0.0s) d1lb 5.105 d2lb 5.105
+Q11 K=4 certified (start 1, 0.0s) d1lb 1.450 d2lb 1.392
+Q11 K=5 certified (start 42, 0.6s) d1lb 0.098 d2lb 5.060
+Q11 K=6 certified (start 4, 0.2s) d1lb 1.667 d2lb 1.573
+Q11 K=7 certified (start 5, 0.1s) d1lb 1.183 d2lb 1.391
+Q11 K=8 certified (start 15, 0.1s) d1lb 2.538 d2lb 3.443
+Q11 K=9 certified (start 1, 0.1s) d1lb 1.842 d2lb 2.125
+Q11 K=10 certified (start 16, 0.3s) d1lb 1.914 d2lb 1.897
+Q11 K=11 certified (start 21, 0.6s) d1lb 1.109 d2lb 0.827
+Q11 K=12 certified (start 10, 0.2s) d1lb 1.448 d2lb 1.033
+Q11 K=13 certified (start 6, 0.1s) d1lb 2.423 d2lb 2.417
+Q11 K=14 certified (start 1, 0.1s) d1lb 1.501 d2lb 1.671
+Q11 K=15 certified (start 91, 1.9s) d1lb 2.310 d2lb 2.445
+Q11 K=16 certified (start 58, 1.2s) d1lb 0.626 d2lb 0.632
+Q11 K=17 certified (start 10, 0.2s) d1lb 3.848 d2lb 3.074
+Q11 K=18 certified (start 48, 0.6s) d1lb 4.050 d2lb 4.150
+Q11 K=19 certified (start 42, 0.6s) d1lb 2.877 d2lb 2.782
+Q11 K=20 certified (start 22, 0.4s) d1lb 2.046 d2lb 1.978
+Q11 K=21 certified (start 52, 0.9s) d1lb 1.743 d2lb 0.875
+Q11 K=22 certified (start 5, 0.1s) d1lb 0.183 d2lb 4.222
+Q11 K=23 certified (start 10, 0.1s) d1lb 0.740 d2lb 0.798
+Q11 K=24 certified (start 1, 0.1s) d1lb 5.021 d2lb 5.014
+Q11 K=25 certified (start 14, 0.3s) d1lb 2.659 d2lb 3.905
+Q11 K=26 certified (start 16, 0.2s) d1lb 3.228 d2lb 0.442
+Q11 K=27 certified (start 8, 0.2s) d1lb 1.425 d2lb 0.906
+Q11 K=28 certified (start 23, 0.7s) d1lb 1.386 d2lb 0.889
+Q11 K=29 certified (start 7, 0.1s) d1lb 1.218 d2lb 0.514
+Q11 K=30 certified (start 5, 0.2s) d1lb 1.584 d2lb 1.507
+Q11 K=31 certified (start 18, 0.5s) d1lb 1.866 d2lb 1.884
+Q11 K=32 certified (start 0, 0.0s) d1lb 0.372 d2lb 0.456
+Q11 K=33 certified (start 18, 0.4s) d1lb 0.602 d2lb 0.765
+Q11 K=34 certified (start 15, 0.4s) d1lb 4.308 d2lb 0.221
+Q11 K=35 certified (start 6, 0.2s) d1lb 1.751 d2lb 1.653
+Q11 K=36 certified (start 2, 0.1s) d1lb 0.652 d2lb 0.757
+Q11 K=37 certified (start 20, 0.4s) d1lb 1.866 d2lb 1.079
+Q11 K=38 certified (start 33, 0.4s) d1lb 1.206 d2lb 0.671
+Q11 K=39 certified (start 3, 0.1s) d1lb 0.804 d2lb 0.346
+Q11 K=40 certified (start 7, 0.2s) d1lb 1.316 d2lb 1.061
+Q11 K=41 certified (start 10, 0.2s) d1lb 1.837 d2lb 1.486
+Q11 K=42 certified (start 17, 0.2s) d1lb 1.440 d2lb 0.661
+Q11 K=43 certified (start 20, 0.5s) d1lb 3.018 d2lb 2.209
+Q11 K=44 certified (start 10, 0.2s) d1lb 1.801 d2lb 1.790
+Q11 K=45 certified (start 12, 0.2s) d1lb 2.014 d2lb 1.999
+Q11 K=46 certified (start 4, 0.1s) d1lb 3.554 d2lb 3.543
+Q11 K=47 certified (start 3, 0.1s) d1lb 1.478 d2lb 1.889
+Q11 K=48 certified (start 42, 0.7s) d1lb 1.647 d2lb 1.670
+Q11 K=49 certified (start 0, 0.1s) d1lb 0.884 d2lb 0.880
+Q11 K=50 certified (start 4, 0.1s) d1lb 3.993 d2lb 4.035
+Q11 K=51 certified (start 4, 0.1s) d1lb 0.538 d2lb 0.507
+Q11 K=52 certified (start 11, 0.1s) d1lb 1.074 d2lb 1.197
+Q11 K=53 certified (start 1, 0.1s) d1lb 1.495 d2lb 1.752
+Q11 K=54 certified (start 4, 0.2s) d1lb 0.915 d2lb 1.511
+Q11 K=55 certified (start 10, 0.2s) d1lb 0.468 d2lb 0.835
+Q11 K=56 certified (start 16, 0.3s) d1lb 1.494 d2lb 2.112
+Q11 K=57 certified (start 13, 0.4s) d1lb 0.947 d2lb 0.948
+Q11 K=58 certified (start 22, 0.4s) d1lb 1.159 d2lb 1.526
+Q11 K=59 certified (start 9, 0.2s) d1lb 0.991 d2lb 0.998
+Q11 K=60 certified (start 28, 0.6s) d1lb 1.325 d2lb 1.355
+Q11 K=61 certified (start 30, 0.6s) d1lb 3.152 d2lb 0.523
+Q11 K=62 certified (start 4, 0.2s) d1lb 0.219 d2lb 0.369
+Q11 K=63 certified (start 33, 1.4s) d1lb 1.647 d2lb 4.086
+Q11 K=64 certified (start 9, 0.2s) d1lb 1.238 d2lb 1.179
+Q11 K=65 certified (start 4, 0.1s) d1lb 2.553 d2lb 2.772
+ivcheck before ptfix: Q11 K=5 FAIL (Krawczyk ratio 49.2, sep True True, W=I True) Q11 K=45 FAIL (Krawczyk ratio 2.39, sep True True, W=I True) Q11 K=50 FAIL (Krawczyk ratio 2.29, sep True True, W=I True) Q11 K=63 FAIL (Krawczyk ratio 90.1, sep True True, W=I True) FAILURES 4 (64 lines) 
+Q11 K=5 replaced (start 22, 0.6s, r 1e-10) d1lb 2.376 d2lb 1.787
+Q11 K=45 replaced (start 11, 0.3s, r 1e-10) d1lb 2.181 d2lb 2.249
+Q11 K=50 replaced (start 2, 0.3s, r 1e-10) d1lb 2.285 d2lb 1.581
+Q11 K=63 replaced (start 27, 0.5s, r 1e-10) d1lb 2.523 d2lb 2.523
+rewrote pts_11.jsonl: 64 lines (4 replaced, 0 removed)
+ivcheck: ALL OK (64 lines)
+### family 3: seed index 6 (rank 2) dmin 1.270 smin 0.288 |V| 1.82
+centers done 7.7s
+boxes done 36.0s, failures 0
+initial images done True
+gluing repair round 0 changed 3
+gluing repair round 1 changed 0
+question 3: W = zTXTXtxTTzXtZxt, u = zXTzXTXTXtxTTzXt, v = ZZxtt (tokens z = x^K, Z = x^-K, t = y, T = y^-1)
+boxes 256 failed 0 min trace-separation lower bound 0.8362
+gluing (either direction): worst ratio 0.9862 (must be < 1)
+phi1: min on left face 2.016912, max on right face 1.939152; phi2: min bottom -2.055417, max top -1.772839
+rectangle widths 0.100000 0.100000 -> K0 = 66
+CERTIFIED: for every K >= 66, u is not conjugate to v or v^-1 in G_K
+Q3 K=2 certified (start 50, 0.6s) d1lb 0.248 d2lb 1.006
+Q3 K=3 certified (start 6, 0.1s) d1lb 0.528 d2lb 0.527
+Q3 K=4 certified (start 0, 0.0s) d1lb 2.028 d2lb 1.947
+Q3 K=5 certified (start 24, 0.3s) d1lb 0.406 d2lb 1.641
+Q3 K=6 certified (start 5, 0.1s) d1lb 0.625 d2lb 1.390
+Q3 K=7 certified (start 21, 0.4s) d1lb 0.188 d2lb 1.845
+Q3 K=8 certified (start 5, 0.1s) d1lb 0.565 d2lb 0.651
+Q3 K=9 certified (start 2, 0.1s) d1lb 2.322 d2lb 2.617
+Q3 K=10 certified (start 12, 0.2s) d1lb 0.496 d2lb 0.767
+Q3 K=11 certified (start 51, 0.8s) d1lb 0.125 d2lb 0.127
+Q3 K=12 certified (start 8, 0.3s) d1lb 0.578 d2lb 0.618
+Q3 K=13 certified (start 13, 0.3s) d1lb 1.408 d2lb 1.313
+Q3 K=14 certified (start 21, 0.4s) d1lb 0.025 d2lb 4.899
+Q3 K=15 certified (start 14, 0.2s) d1lb 0.375 d2lb 0.361
+Q3 K=16 certified (start 6, 0.2s) d1lb 0.234 d2lb 3.548
+Q3 K=17 certified (start 20, 0.3s) d1lb 1.099 d2lb 1.778
+Q3 K=18 certified (start 5, 0.1s) d1lb 0.186 d2lb 0.291
+Q3 K=19 certified (start 58, 0.8s) d1lb 0.354 d2lb 0.841
+Q3 K=20 certified (start 48, 0.7s) d1lb 0.557 d2lb 1.512
+Q3 K=21 certified (start 5, 0.2s) d1lb 0.410 d2lb 0.682
+Q3 K=22 certified (start 25, 0.4s) d1lb 1.340 d2lb 2.363
+Q3 K=23 certified (start 0, 0.1s) d1lb 0.025 d2lb 0.025
+Q3 K=24 certified (start 22, 0.3s) d1lb 2.038 d2lb 2.558
+Q3 K=25 certified (start 38, 0.4s) d1lb 0.814 d2lb 0.628
+Q3 K=26 certified (start 18, 0.3s) d1lb 0.538 d2lb 1.280
+Q3 K=27 certified (start 41, 0.5s) d1lb 0.106 d2lb 0.438
+Q3 K=28 certified (start 6, 0.2s) d1lb 0.999 d2lb 1.289
+Q3 K=29 certified (start 0, 0.0s) d1lb 0.341 d2lb 0.666
+Q3 K=30 certified (start 40, 0.7s) d1lb 0.613 d2lb 3.575
+Q3 K=31 certified (start 39, 0.7s) d1lb 0.154 d2lb 0.423
+Q3 K=32 certified (start 16, 0.3s) d1lb 1.006 d2lb 1.227
+Q3 K=33 certified (start 14, 0.2s) d1lb 1.048 d2lb 1.789
+Q3 K=34 certified (start 4, 0.1s) d1lb 0.340 d2lb 3.333
+Q3 K=35 certified (start 103, 1.6s) d1lb 0.145 d2lb 1.005
+Q3 K=36 certified (start 8, 0.3s) d1lb 0.338 d2lb 1.801
+Q3 K=37 certified (start 52, 0.7s) d1lb 1.151 d2lb 1.961
+Q3 K=38 certified (start 77, 1.1s) d1lb 1.710 d2lb 1.092
+Q3 K=39 certified (start 3, 0.1s) d1lb 0.564 d2lb 0.563
+Q3 K=40 certified (start 0, 0.0s) d1lb 0.039 d2lb 1.440
+Q3 K=41 certified (start 22, 0.4s) d1lb 2.045 d2lb 2.056
+Q3 K=42 certified (start 15, 0.3s) d1lb 0.217 d2lb 1.808
+Q3 K=43 certified (start 39, 0.6s) d1lb 0.263 d2lb 3.809
+Q3 K=44 certified (start 46, 0.5s) d1lb 0.930 d2lb 0.908
+Q3 K=45 certified (start 35, 0.5s) d1lb 1.792 d2lb 2.829
+Q3 K=46 certified (start 9, 0.2s) d1lb 0.492 d2lb 0.493
+Q3 K=47 certified (start 6, 0.2s) d1lb 1.365 d2lb 1.205
+Q3 K=48 certified (start 0, 0.0s) d1lb 0.329 d2lb 3.354
+Q3 K=49 certified (start 0, 0.1s) d1lb 1.980 d2lb 2.061
+Q3 K=50 certified (start 10, 0.3s) d1lb 0.691 d2lb 2.408
+Q3 K=51 certified (start 16, 0.3s) d1lb 1.442 d2lb 1.438
+Q3 K=52 certified (start 7, 0.2s) d1lb 0.108 d2lb 4.039
+Q3 K=53 certified (start 24, 0.4s) d1lb 0.204 d2lb 0.208
+Q3 K=54 certified (start 25, 0.4s) d1lb 2.283 d2lb 2.430
+Q3 K=55 certified (start 15, 0.3s) d1lb 0.422 d2lb 0.420
+Q3 K=56 certified (start 4, 0.1s) d1lb 0.929 d2lb 1.445
+Q3 K=57 certified (start 1, 0.1s) d1lb 0.167 d2lb 3.924
+Q3 K=58 certified (start 9, 0.2s) d1lb 0.847 d2lb 1.076
+Q3 K=59 certified (start 5, 0.2s) d1lb 0.163 d2lb 0.167
+Q3 K=60 certified (start 33, 1.0s) d1lb 0.204 d2lb 0.888
+Q3 K=61 certified (start 48, 1.2s) d1lb 0.975 d2lb 1.171
+Q3 K=62 certified (start 2, 0.1s) d1lb 0.024 d2lb 4.839
+Q3 K=63 certified (start 1, 0.1s) d1lb 0.445 d2lb 4.055
+Q3 K=64 certified (start 3, 0.1s) d1lb 1.187 d2lb 1.256
+Q3 K=65 certified (start 6, 0.2s) d1lb 0.167 d2lb 3.908
+ivcheck before ptfix: Q3 K=23 FAIL (Krawczyk ratio 2.53, sep True True, W=I True) FAILURES 1 (64 lines) 
+Q3 K=23 replaced (start 34, 0.7s, r 1e-10) d1lb 0.453 d2lb 1.970
+rewrote pts_3.jsonl: 64 lines (1 replaced, 0 removed)
+ivcheck: ALL OK (64 lines)
+### family 12: seed index 1 (rank 0) dmin 2.274 smin 0.471 |V| 0.94
+centers done 7.6s
+boxes done 24.2s, failures 0
+initial images done True
+gluing repair round 0 changed 14
+gluing repair round 1 changed 0
+question 12: W = zTXTXtxTTzXtZxt, u = zTXTXtZxtZxt, v = zXTzXTZxttXT (tokens z = x^K, Z = x^-K, t = y, T = y^-1)
+boxes 256 failed 0 min trace-separation lower bound 2.1516
+gluing (either direction): worst ratio 0.9973 (must be < 1)
+phi1: min on left face -1.215193, max on right face -1.097618; phi2: min bottom 1.596745, max top 1.772044
+rectangle widths 0.100000 0.100000 -> K0 = 65
+CERTIFIED: for every K >= 65, u is not conjugate to v or v^-1 in G_K
+Q12 K=2 certified (start 44, 0.5s) d1lb 0.131 d2lb 1.481
+Q12 K=3 certified (start 19, 0.3s) d1lb 0.278 d2lb 0.196
+Q12 K=4 certified (start 15, 0.1s) d1lb 0.058 d2lb 1.418
+Q12 K=5 certified (start 27, 0.4s) d1lb 0.718 d2lb 1.058
+Q12 K=6 certified (start 6, 0.2s) d1lb 1.975 d2lb 2.396
+Q12 K=7 certified (start 27, 0.4s) d1lb 0.073 d2lb 0.181
+Q12 K=8 certified (start 5, 0.1s) d1lb 0.323 d2lb 0.616
+Q12 K=9 certified (start 4, 0.1s) d1lb 0.745 d2lb 0.681
+Q12 K=10 certified (start 57, 1.0s) d1lb 0.291 d2lb 1.029
+Q12 K=11 certified (start 7, 0.2s) d1lb 1.477 d2lb 1.633
+Q12 K=12 certified (start 14, 0.2s) d1lb 0.119 d2lb 0.306
+Q12 K=13 certified (start 26, 0.6s) d1lb 0.546 d2lb 0.495
+Q12 K=14 certified (start 68, 1.3s) d1lb 0.144 d2lb 1.730
+Q12 K=15 certified (start 49, 0.6s) d1lb 0.584 d2lb 0.615
+Q12 K=16 certified (start 34, 0.5s) d1lb 0.239 d2lb 2.620
+Q12 K=17 certified (start 1, 0.1s) d1lb 0.249 d2lb 0.321
+Q12 K=18 certified (start 17, 0.5s) d1lb 0.458 d2lb 0.675
+Q12 K=19 certified (start 3, 0.1s) d1lb 0.446 d2lb 0.285
+Q12 K=20 certified (start 24, 0.4s) d1lb 0.309 d2lb 0.363
+Q12 K=21 certified (start 50, 0.6s) d1lb 0.409 d2lb 0.900
+Q12 K=22 certified (start 11, 0.2s) d1lb 0.289 d2lb 0.997
+Q12 K=23 certified (start 13, 0.3s) d1lb 0.871 d2lb 1.410
+Q12 K=24 certified (start 5, 0.1s) d1lb 0.846 d2lb 2.307
+Q12 K=25 certified (start 12, 0.2s) d1lb 2.102 d2lb 1.493
+Q12 K=26 certified (start 4, 0.1s) d1lb 2.114 d2lb 0.728
+Q12 K=27 certified (start 18, 0.4s) d1lb 0.568 d2lb 0.136
+Q12 K=28 certified (start 19, 0.3s) d1lb 1.715 d2lb 2.169
+Q12 K=29 certified (start 9, 0.1s) d1lb 0.840 d2lb 0.717
+Q12 K=30 certified (start 1, 0.1s) d1lb 0.830 d2lb 1.838
+Q12 K=31 certified (start 30, 0.4s) d1lb 0.518 d2lb 0.677
+Q12 K=32 certified (start 13, 0.2s) d1lb 0.033 d2lb 0.033
+Q12 K=33 certified (start 0, 0.0s) d1lb 0.525 d2lb 0.804
+Q12 K=34 certified (start 35, 0.4s) d1lb 0.095 d2lb 0.275
+Q12 K=35 certified (start 23, 0.2s) d1lb 2.100 d2lb 2.087
+Q12 K=36 certified (start 8, 0.1s) d1lb 0.799 d2lb 2.969
+Q12 K=37 certified (start 1, 0.1s) d1lb 0.764 d2lb 2.084
+Q12 K=38 certified (start 11, 0.2s) d1lb 0.178 d2lb 3.789
+Q12 K=39 certified (start 1, 0.1s) d1lb 1.057 d2lb 1.162
+Q12 K=40 certified (start 20, 0.3s) d1lb 0.479 d2lb 1.443
+Q12 K=41 certified (start 4, 0.1s) d1lb 0.251 d2lb 1.630
+Q12 K=42 certified (start 1, 0.1s) d1lb 0.939 d2lb 1.568
+Q12 K=43 certified (start 25, 0.5s) d1lb 0.308 d2lb 2.441
+Q12 K=44 certified (start 44, 0.8s) d1lb 2.706 d2lb 2.789
+Q12 K=45 certified (start 42, 0.9s) d1lb 0.387 d2lb 0.514
+Q12 K=46 certified (start 2, 0.1s) d1lb 0.726 d2lb 0.730
+Q12 K=47 certified (start 1, 0.1s) d1lb 0.782 d2lb 3.853
+Q12 K=48 certified (start 95, 1.4s) d1lb 1.722 d2lb 1.905
+Q12 K=49 certified (start 41, 0.7s) d1lb 0.112 d2lb 0.187
+Q12 K=50 certified (start 42, 0.7s) d1lb 1.426 d2lb 1.212
+Q12 K=51 certified (start 11, 0.3s) d1lb 0.159 d2lb 3.038
+Q12 K=52 certified (start 77, 1.6s) d1lb 0.493 d2lb 0.493
+Q12 K=53 certified (start 23, 0.5s) d1lb 0.026 d2lb 0.033
+Q12 K=54 certified (start 66, 1.0s) d1lb 0.091 d2lb 4.399
+Q12 K=55 certified (start 46, 0.7s) d1lb 0.194 d2lb 0.193
+Q12 K=56 certified (start 27, 0.4s) d1lb 0.360 d2lb 0.735
+Q12 K=57 certified (start 10, 0.3s) d1lb 1.195 d2lb 1.195
+Q12 K=58 certified (start 106, 2.4s) d1lb 0.152 d2lb 2.411
+Q12 K=59 certified (start 25, 0.5s) d1lb 2.651 d2lb 2.520
+Q12 K=60 certified (start 53, 1.0s) d1lb 0.496 d2lb 0.730
+Q12 K=61 certified (start 7, 0.1s) d1lb 2.459 d2lb 1.422
+Q12 K=62 certified (start 5, 0.2s) d1lb 0.163 d2lb 4.422
+Q12 K=63 certified (start 0, 0.0s) d1lb 0.865 d2lb 1.563
+Q12 K=64 certified (start 46, 0.7s) d1lb 0.481 d2lb 0.918
+ivcheck: ALL OK (63 lines)
+### family 4: seed index 7 (rank 1) dmin 1.767 smin 0.355 |V| 1.44
+centers done 7.7s
+boxes done 17.9s, failures 0
+initial images done True
+gluing repair round 0 changed 25
+gluing repair round 1 changed 0
+question 4: W = zTZxTXtXtzXttxT, u = zTZxTZttxT, v = ZZxTT (tokens z = x^K, Z = x^-K, t = y, T = y^-1)
+boxes 256 failed 0 min trace-separation lower bound 1.6940
+gluing (either direction): worst ratio 0.9982 (must be < 1)
+phi1: min on left face -1.654979, max on right face -1.586283; phi2: min bottom 2.784616, max top 2.843554
+rectangle widths 0.050000 0.050000 -> K0 = 128
+CERTIFIED: for every K >= 128, u is not conjugate to v or v^-1 in G_K
+Q4 K=2 certified (start 16, 0.5s) d1lb 0.680 d2lb 0.899
+Q4 K=3 certified (start 25, 1.0s) d1lb 1.057 d2lb 1.292
+Q4 K=4 certified (start 36, 1.1s) d1lb 1.898 d2lb 0.978
+Q4 K=5 certified (start 23, 0.6s) d1lb 1.807 d2lb 0.676
+Q4 K=6 certified (start 17, 0.4s) d1lb 1.696 d2lb 0.592
+Q4 K=7 certified (start 47, 1.1s) d1lb 4.105 d2lb 0.195
+Q4 K=8 certified (start 2, 0.1s) d1lb 1.644 d2lb 2.084
+Q4 K=9 certified (start 4, 0.1s) d1lb 0.746 d2lb 0.620
+Q4 K=10 certified (start 33, 0.7s) d1lb 0.623 d2lb 0.785
+Q4 K=11 certified (start 13, 0.3s) d1lb 1.437 d2lb 0.445
+Q4 K=12 certified (start 12, 0.3s) d1lb 0.136 d2lb 0.605
+Q4 K=13 certified (start 3, 0.1s) d1lb 1.294 d2lb 1.383
+Q4 K=14 certified (start 36, 0.5s) d1lb 0.872 d2lb 0.929
+Q4 K=15 certified (start 15, 0.4s) d1lb 1.316 d2lb 1.151
+Q4 K=16 certified (start 6, 0.1s) d1lb 2.006 d2lb 2.139
+Q4 K=17 certified (start 23, 0.4s) d1lb 0.674 d2lb 1.452
+Q4 K=18 certified (start 9, 0.3s) d1lb 0.933 d2lb 1.533
+Q4 K=19 certified (start 6, 0.1s) d1lb 0.848 d2lb 0.617
+Q4 K=20 certified (start 13, 0.5s) d1lb 1.291 d2lb 1.316
+Q4 K=21 certified (start 50, 0.9s) d1lb 1.662 d2lb 1.642
+Q4 K=22 certified (start 2, 0.1s) d1lb 1.495 d2lb 1.414
+Q4 K=23 certified (start 32, 0.8s) d1lb 2.253 d2lb 2.325
+Q4 K=24 certified (start 1, 0.1s) d1lb 2.147 d2lb 0.368
+Q4 K=25 certified (start 0, 0.1s) d1lb 1.132 d2lb 1.310
+Q4 K=26 certified (start 15, 0.7s) d1lb 0.968 d2lb 1.568
+Q4 K=27 certified (start 26, 0.7s) d1lb 1.021 d2lb 0.895
+Q4 K=28 certified (start 2, 0.1s) d1lb 3.412 d2lb 0.081
+Q4 K=29 certified (start 5, 0.2s) d1lb 0.527 d2lb 0.546
+Q4 K=30 certified (start 18, 0.5s) d1lb 2.430 d2lb 1.555
+Q4 K=31 certified (start 15, 0.4s) d1lb 2.809 d2lb 1.967
+Q4 K=32 certified (start 36, 1.3s) d1lb 2.044 d2lb 1.946
+Q4 K=33 certified (start 7, 0.1s) d1lb 1.478 d2lb 2.030
+Q4 K=34 certified (start 71, 1.9s) d1lb 1.173 d2lb 1.129
+Q4 K=35 certified (start 9, 0.2s) d1lb 1.492 d2lb 0.236
+Q4 K=36 certified (start 6, 0.1s) d1lb 2.981 d2lb 2.383
+Q4 K=37 certified (start 42, 0.9s) d1lb 0.244 d2lb 0.294
+Q4 K=38 certified (start 25, 0.8s) d1lb 0.536 d2lb 0.701
+Q4 K=39 certified (start 1, 0.1s) d1lb 2.189 d2lb 2.198
+Q4 K=40 certified (start 20, 0.5s) d1lb 0.329 d2lb 0.329
+Q4 K=41 certified (start 1, 0.3s) d1lb 3.016 d2lb 0.370
+Q4 K=42 certified (start 14, 0.7s) d1lb 1.519 d2lb 1.263
+Q4 K=43 certified (start 16, 0.4s) d1lb 1.018 d2lb 2.330
+Q4 K=44 certified (start 28, 1.1s) d1lb 1.422 d2lb 0.726
+Q4 K=45 certified (start 13, 0.6s) d1lb 0.865 d2lb 0.663
+Q4 K=46 certified (start 14, 0.4s) d1lb 0.790 d2lb 0.464
+Q4 K=47 certified (start 93, 2.0s) d1lb 4.506 d2lb 0.258
+Q4 K=48 certified (start 16, 0.5s) d1lb 1.986 d2lb 0.877
+Q4 K=49 certified (start 0, 0.0s) d1lb 3.693 d2lb 3.679
+Q4 K=50 certified (start 23, 0.5s) d1lb 0.501 d2lb 0.530
+Q4 K=51 certified (start 11, 0.3s) d1lb 0.976 d2lb 0.744
+Q4 K=52 certified (start 2, 0.1s) d1lb 0.399 d2lb 2.832
+Q4 K=53 certified (start 38, 0.6s) d1lb 2.199 d2lb 0.164
+Q4 K=54 certified (start 25, 0.5s) d1lb 0.188 d2lb 0.430
+Q4 K=55 certified (start 20, 0.8s) d1lb 1.941 d2lb 1.948
+Q4 K=56 certified (start 5, 0.1s) d1lb 1.280 d2lb 0.766
+Q4 K=57 certified (start 26, 0.4s) d1lb 0.812 d2lb 1.898
+Q4 K=58 certified (start 16, 0.4s) d1lb 1.558 d2lb 1.558
+Q4 K=59 certified (start 0, 0.1s) d1lb 3.081 d2lb 0.113
+Q4 K=60 certified (start 7, 0.1s) d1lb 0.155 d2lb 0.149
+Q4 K=61 certified (start 5, 0.2s) d1lb 0.344 d2lb 0.101
+Q4 K=62 certified (start 30, 0.6s) d1lb 1.342 d2lb 2.386
+Q4 K=63 certified (start 9, 0.5s) d1lb 2.554 d2lb 0.924
+Q4 K=64 certified (start 3, 0.1s) d1lb 1.337 d2lb 1.632
+Q4 K=65 certified (start 25, 0.4s) d1lb 4.687 d2lb 0.394
+Q4 K=66 certified (start 5, 0.1s) d1lb 1.895 d2lb 0.306
+Q4 K=67 certified (start 31, 0.7s) d1lb 0.947 d2lb 2.950
+Q4 K=68 certified (start 37, 0.7s) d1lb 1.113 d2lb 1.143
+Q4 K=69 certified (start 1, 0.1s) d1lb 1.409 d2lb 0.552
+Q4 K=70 certified (start 52, 0.9s) d1lb 0.387 d2lb 1.855
+Q4 K=71 certified (start 14, 0.3s) d1lb 0.632 d2lb 1.224
+Q4 K=72 certified (start 81, 1.5s) d1lb 2.453 d2lb 2.438
+Q4 K=73 certified (start 1, 0.1s) d1lb 0.925 d2lb 0.939
+Q4 K=74 certified (start 0, 0.1s) d1lb 1.507 d2lb 0.974
+Q4 K=75 certified (start 37, 0.4s) d1lb 0.607 d2lb 0.965
+Q4 K=76 certified (start 81, 1.4s) d1lb 2.113 d2lb 2.825
+Q4 K=77 certified (start 13, 0.3s) d1lb 3.045 d2lb 3.042
+Q4 K=78 certified (start 64, 1.2s) d1lb 0.516 d2lb 0.408
+Q4 K=79 certified (start 24, 0.3s) d1lb 1.776 d2lb 1.768
+Q4 K=80 certified (start 8, 0.2s) d1lb 0.395 d2lb 0.342
+Q4 K=81 certified (start 27, 0.7s) d1lb 1.300 d2lb 0.596
+Q4 K=82 certified (start 1, 0.1s) d1lb 0.360 d2lb 0.681
+Q4 K=83 certified (start 2, 0.1s) d1lb 0.427 d2lb 2.211
+Q4 K=84 certified (start 19, 0.4s) d1lb 0.924 d2lb 0.550
+Q4 K=85 certified (start 2, 0.1s) d1lb 3.032 d2lb 1.951
+Q4 K=86 certified (start 40, 1.2s) d1lb 1.785 d2lb 1.857
+Q4 K=87 certified (start 0, 0.1s) d1lb 2.096 d2lb 2.202
+Q4 K=88 certified (start 37, 0.7s) d1lb 0.997 d2lb 0.842
+Q4 K=89 certified (start 13, 0.4s) d1lb 0.628 d2lb 1.291
+Q4 K=90 certified (start 12, 0.2s) d1lb 0.461 d2lb 0.109
+Q4 K=91 certified (start 35, 0.5s) d1lb 4.123 d2lb 0.376
+Q4 K=92 certified (start 10, 0.2s) d1lb 0.365 d2lb 0.604
+Q4 K=93 certified (start 15, 0.4s) d1lb 3.629 d2lb 0.214
+Q4 K=94 certified (start 54, 1.0s) d1lb 1.873 d2lb 2.139
+Q4 K=95 certified (start 28, 0.5s) d1lb 1.090 d2lb 1.513
+Q4 K=96 certified (start 7, 0.2s) d1lb 1.850 d2lb 1.861
+Q4 K=97 certified (start 11, 0.2s) d1lb 0.609 d2lb 2.268
+Q4 K=98 certified (start 14, 0.3s) d1lb 2.061 d2lb 0.903
+Q4 K=99 certified (start 33, 0.7s) d1lb 1.359 d2lb 0.385
+Q4 K=100 certified (start 56, 1.0s) d1lb 1.727 d2lb 1.880
+Q4 K=101 certified (start 117, 2.5s) d1lb 1.970 d2lb 2.375
+Q4 K=102 certified (start 45, 1.4s) d1lb 2.414 d2lb 2.504
+Q4 K=103 certified (start 2, 0.2s) d1lb 1.679 d2lb 0.657
+Q4 K=104 certified (start 3, 0.3s) d1lb 1.585 d2lb 1.782
+Q4 K=105 certified (start 22, 0.7s) d1lb 1.374 d2lb 1.233
+Q4 K=106 certified (start 16, 0.3s) d1lb 0.545 d2lb 0.395
+Q4 K=107 certified (start 21, 0.5s) d1lb 0.427 d2lb 0.372
+Q4 K=108 certified (start 11, 0.3s) d1lb 1.514 d2lb 1.964
+Q4 K=109 certified (start 5, 0.1s) d1lb 0.900 d2lb 1.233
+Q4 K=110 certified (start 16, 0.4s) d1lb 1.474 d2lb 0.498
+Q4 K=111 certified (start 77, 1.8s) d1lb 1.379 d2lb 1.361
+Q4 K=112 certified (start 51, 1.7s) d1lb 0.828 d2lb 0.828
+Q4 K=113 certified (start 87, 2.3s) d1lb 1.369 d2lb 1.370
+Q4 K=114 certified (start 25, 1.0s) d1lb 1.922 d2lb 0.853
+Q4 K=115 certified (start 17, 1.0s) d1lb 2.452 d2lb 2.547
+Q4 K=116 certified (start 73, 1.2s) d1lb 1.937 d2lb 1.541
+Q4 K=117 certified (start 126, 2.1s) d1lb 1.329 d2lb 1.457
+Q4 K=118 certified (start 4, 0.2s) d1lb 0.458 d2lb 0.387
+Q4 K=119 certified (start 23, 0.6s) d1lb 3.155 d2lb 0.363
+Q4 K=120 certified (start 68, 1.9s) d1lb 2.282 d2lb 1.637
+Q4 K=121 certified (start 16, 0.3s) d1lb 1.394 d2lb 1.559
+Q4 K=122 certified (start 37, 1.1s) d1lb 2.115 d2lb 2.591
+Q4 K=123 certified (start 34, 0.6s) d1lb 1.654 d2lb 1.304
+Q4 K=124 certified (start 13, 0.7s) d1lb 2.706 d2lb 1.715
+Q4 K=125 certified (start 20, 0.3s) d1lb 1.034 d2lb 0.436
+Q4 K=126 certified (start 14, 0.5s) d1lb 0.692 d2lb 1.432
+Q4 K=127 certified (start 35, 1.0s) d1lb 2.315 d2lb 1.755
+ivcheck: ALL OK (126 lines)
+### family 13: seed index 5 (rank 0) dmin 0.574 smin 0.529 |V| 1.04
+centers done 8.4s
+boxes done 34.5s, failures 0
+initial images done True
+gluing repair round 0 changed 31
+gluing repair round 1 changed 0
+question 13: W = zTZxTXtXtzXttxT, u = zTZxTZttxT, v = zTZxTXtXtZxT (tokens z = x^K, Z = x^-K, t = y, T = y^-1)
+boxes 256 failed 0 min trace-separation lower bound 0.4756
+gluing (either direction): worst ratio 0.9983 (must be < 1)
+phi1: min on left face -0.305057, max on right face -0.262198; phi2: min bottom -1.358392, max top -1.267717
+rectangle widths 0.100000 0.100000 -> K0 = 64
+CERTIFIED: for every K >= 64, u is not conjugate to v or v^-1 in G_K
+Q13 K=2 certified (start 1, 0.0s) d1lb 0.705 d2lb 1.041
+Q13 K=3 certified (start 47, 0.7s) d1lb 2.887 d2lb 2.639
+Q13 K=4 certified (start 12, 0.2s) d1lb 2.472 d2lb 0.510
+Q13 K=5 certified (start 34, 0.5s) d1lb 0.609 d2lb 0.954
+Q13 K=6 certified (start 35, 0.4s) d1lb 1.933 d2lb 2.445
+Q13 K=7 certified (start 48, 0.7s) d1lb 2.141 d2lb 0.198
+Q13 K=8 certified (start 4, 0.1s) d1lb 0.981 d2lb 1.641
+Q13 K=9 certified (start 19, 0.3s) d1lb 3.404 d2lb 3.443
+Q13 K=10 certified (start 17, 0.3s) d1lb 1.868 d2lb 1.759
+Q13 K=11 certified (start 88, 1.6s) d1lb 1.307 d2lb 0.675
+Q13 K=12 certified (start 10, 0.2s) d1lb 4.478 d2lb 0.408
+Q13 K=13 certified (start 8, 0.1s) d1lb 1.477 d2lb 1.455
+Q13 K=14 certified (start 14, 0.3s) d1lb 0.835 d2lb 1.366
+Q13 K=15 certified (start 8, 0.1s) d1lb 1.646 d2lb 1.925
+Q13 K=16 certified (start 2, 0.1s) d1lb 1.500 d2lb 0.708
+Q13 K=17 certified (start 16, 0.3s) d1lb 3.235 d2lb 3.139
+Q13 K=18 certified (start 2, 0.1s) d1lb 1.148 d2lb 0.488
+Q13 K=19 certified (start 21, 0.2s) d1lb 2.109 d2lb 2.037
+Q13 K=20 certified (start 4, 0.1s) d1lb 1.457 d2lb 2.115
+Q13 K=21 certified (start 36, 0.6s) d1lb 0.770 d2lb 0.896
+Q13 K=22 certified (start 24, 0.4s) d1lb 1.335 d2lb 0.702
+Q13 K=23 certified (start 21, 0.4s) d1lb 1.389 d2lb 1.859
+Q13 K=24 certified (start 6, 0.2s) d1lb 1.254 d2lb 1.471
+Q13 K=25 certified (start 7, 0.1s) d1lb 0.869 d2lb 0.627
+Q13 K=26 certified (start 14, 0.2s) d1lb 1.655 d2lb 0.634
+Q13 K=27 certified (start 33, 0.4s) d1lb 1.074 d2lb 1.537
+Q13 K=28 certified (start 6, 0.2s) d1lb 1.836 d2lb 1.750
+Q13 K=29 certified (start 4, 0.1s) d1lb 1.404 d2lb 1.307
+Q13 K=30 certified (start 4, 0.1s) d1lb 3.026 d2lb 1.171
+Q13 K=31 certified (start 19, 0.3s) d1lb 0.477 d2lb 0.124
+Q13 K=32 certified (start 25, 0.3s) d1lb 1.850 d2lb 0.936
+Q13 K=33 certified (start 10, 0.2s) d1lb 0.588 d2lb 0.884
+Q13 K=34 certified (start 28, 0.3s) d1lb 0.965 d2lb 1.589
+Q13 K=35 certified (start 1, 0.0s) d1lb 1.426 d2lb 0.055
+Q13 K=36 certified (start 16, 0.2s) d1lb 0.722 d2lb 0.759
+Q13 K=37 certified (start 13, 0.3s) d1lb 1.713 d2lb 0.171
+Q13 K=38 certified (start 39, 0.5s) d1lb 0.560 d2lb 2.860
+Q13 K=39 certified (start 7, 0.2s) d1lb 1.535 d2lb 0.566
+Q13 K=40 certified (start 34, 0.4s) d1lb 0.414 d2lb 0.420
+Q13 K=41 certified (start 37, 0.4s) d1lb 0.993 d2lb 1.149
+Q13 K=42 certified (start 2, 0.0s) d1lb 0.899 d2lb 1.017
+Q13 K=43 certified (start 15, 0.4s) d1lb 0.484 d2lb 0.543
+Q13 K=44 certified (start 10, 0.1s) d1lb 1.155 d2lb 0.775
+Q13 K=45 certified (start 7, 0.2s) d1lb 1.557 d2lb 0.694
+Q13 K=46 certified (start 34, 0.5s) d1lb 0.554 d2lb 0.254
+Q13 K=47 certified (start 26, 0.2s) d1lb 0.721 d2lb 1.505
+Q13 K=48 certified (start 109, 1.2s) d1lb 1.262 d2lb 1.400
+Q13 K=49 certified (start 39, 0.7s) d1lb 1.209 d2lb 0.555
+Q13 K=50 certified (start 22, 0.3s) d1lb 2.604 d2lb 0.339
+Q13 K=51 certified (start 9, 0.1s) d1lb 0.501 d2lb 1.080
+Q13 K=52 certified (start 5, 0.4s) d1lb 2.610 d2lb 0.678
+Q13 K=53 certified (start 60, 0.7s) d1lb 0.530 d2lb 0.414
+Q13 K=54 certified (start 19, 0.2s) d1lb 0.435 d2lb 0.375
+Q13 K=55 certified (start 11, 0.1s) d1lb 0.823 d2lb 1.137
+Q13 K=56 certified (start 86, 1.2s) d1lb 1.357 d2lb 1.351
+Q13 K=57 certified (start 30, 0.5s) d1lb 1.881 d2lb 1.909
+Q13 K=58 certified (start 21, 0.4s) d1lb 1.983 d2lb 2.214
+Q13 K=59 certified (start 13, 0.2s) d1lb 2.659 d2lb 2.332
+Q13 K=60 certified (start 1, 0.1s) d1lb 1.295 d2lb 0.577
+Q13 K=61 certified (start 55, 0.8s) d1lb 4.698 d2lb 0.029
+Q13 K=62 certified (start 28, 0.3s) d1lb 0.384 d2lb 0.383
+Q13 K=63 certified (start 31, 0.6s) d1lb 1.332 d2lb 0.894
+ivcheck before ptfix: Q13 K=28 FAIL (Krawczyk ratio 1.61, sep True True, W=I True) FAILURES 1 (62 lines) 
+Q13 K=28 replaced (start 3, 0.3s, r 1e-10) d1lb 0.969 d2lb 1.385
+rewrote pts_13.jsonl: 62 lines (1 replaced, 0 removed)
+ivcheck: ALL OK (62 lines)
+### family 5: seed index 1 (rank 0) dmin 1.029 smin 0.950 |V| 0.42
+centers done 7.1s
+boxes done 13.1s, failures 0
+initial images done True
+gluing repair round 0 changed 0
+question 5: W = zTXTXtZxtzXTTxt, u = zTXTXtzXTzXXTTxt, v = ZZxtt (tokens z = x^K, Z = x^-K, t = y, T = y^-1)
+boxes 256 failed 0 min trace-separation lower bound 0.9640
+gluing (either direction): worst ratio 0.5364 (must be < 1)
+phi1: min on left face -1.858184, max on right face -1.829439; phi2: min bottom -0.021646, max top 0.014231
+rectangle widths 0.100000 0.100000 -> K0 = 64
+CERTIFIED: for every K >= 64, u is not conjugate to v or v^-1 in G_K
+Q5 K=2 certified (start 21, 0.4s) d1lb 2.149 d2lb 2.342
+Q5 K=3 certified (start 19, 0.4s) d1lb 0.943 d2lb 0.551
+Q5 K=4 certified (start 22, 0.2s) d1lb 0.789 d2lb 0.713
+Q5 K=5 certified (start 0, 0.0s) d1lb 0.155 d2lb 0.123
+Q5 K=6 certified (start 25, 0.4s) d1lb 0.821 d2lb 1.191
+Q5 K=7 certified (start 50, 0.7s) d1lb 0.473 d2lb 1.115
+Q5 K=8 certified (start 110, 1.6s) d1lb 2.099 d2lb 2.516
+Q5 K=9 certified (start 53, 0.8s) d1lb 0.032 d2lb 4.814
+Q5 K=10 certified (start 46, 0.8s) d1lb 1.239 d2lb 1.626
+Q5 K=11 certified (start 39, 0.6s) d1lb 0.070 d2lb 0.210
+Q5 K=12 certified (start 3, 0.1s) d1lb 0.745 d2lb 1.848
+Q5 K=13 certified (start 9, 0.1s) d1lb 0.272 d2lb 3.369
+Q5 K=14 certified (start 3, 0.2s) d1lb 0.423 d2lb 1.620
+Q5 K=15 certified (start 14, 0.4s) d1lb 0.122 d2lb 1.823
+Q5 K=16 certified (start 20, 0.5s) d1lb 1.019 d2lb 1.193
+Q5 K=17 certified (start 1, 0.1s) d1lb 0.222 d2lb 0.620
+Q5 K=18 certified (start 1, 0.1s) d1lb 1.028 d2lb 1.612
+Q5 K=19 certified (start 2, 0.1s) d1lb 2.095 d2lb 3.533
+Q5 K=20 certified (start 15, 0.4s) d1lb 1.997 d2lb 2.024
+Q5 K=21 certified (start 14, 0.2s) d1lb 0.255 d2lb 3.298
+Q5 K=22 certified (start 13, 0.3s) d1lb 2.395 d2lb 3.079
+Q5 K=23 certified (start 20, 0.3s) d1lb 0.954 d2lb 2.209
+Q5 K=24 certified (start 13, 0.2s) d1lb 1.739 d2lb 1.765
+Q5 K=25 certified (start 31, 0.7s) d1lb 1.166 d2lb 0.982
+Q5 K=26 certified (start 3, 0.1s) d1lb 0.710 d2lb 1.551
+Q5 K=27 certified (start 19, 0.4s) d1lb 0.549 d2lb 1.186
+Q5 K=28 certified (start 78, 1.4s) d1lb 1.982 d2lb 3.474
+Q5 K=29 certified (start 10, 0.1s) d1lb 0.575 d2lb 1.299
+Q5 K=30 certified (start 12, 0.3s) d1lb 0.454 d2lb 3.197
+Q5 K=31 certified (start 10, 0.3s) d1lb 0.056 d2lb 0.260
+Q5 K=32 certified (start 7, 0.1s) d1lb 0.765 d2lb 1.648
+Q5 K=33 certified (start 15, 0.2s) d1lb 0.408 d2lb 0.990
+Q5 K=34 certified (start 15, 0.2s) d1lb 0.742 d2lb 0.953
+Q5 K=35 certified (start 4, 0.2s) d1lb 2.226 d2lb 2.291
+Q5 K=36 certified (start 32, 0.6s) d1lb 1.775 d2lb 2.546
+Q5 K=37 certified (start 5, 0.1s) d1lb 1.633 d2lb 1.985
+Q5 K=38 certified (start 14, 0.3s) d1lb 0.824 d2lb 2.170
+Q5 K=39 certified (start 4, 0.1s) d1lb 0.423 d2lb 2.405
+Q5 K=40 certified (start 18, 0.4s) d1lb 0.622 d2lb 1.607
+Q5 K=41 certified (start 26, 0.3s) d1lb 2.009 d2lb 2.506
+Q5 K=42 certified (start 9, 0.1s) d1lb 0.836 d2lb 0.841
+Q5 K=43 certified (start 6, 0.1s) d1lb 0.585 d2lb 1.038
+Q5 K=44 certified (start 18, 0.2s) d1lb 0.894 d2lb 1.394
+Q5 K=45 certified (start 28, 0.3s) d1lb 1.854 d2lb 1.845
+Q5 K=46 certified (start 11, 0.1s) d1lb 0.125 d2lb 4.396
+Q5 K=47 certified (start 6, 0.1s) d1lb 0.462 d2lb 1.096
+Q5 K=48 certified (start 30, 0.5s) d1lb 0.433 d2lb 2.572
+Q5 K=49 certified (start 31, 0.4s) d1lb 0.158 d2lb 1.687
+Q5 K=50 certified (start 4, 0.1s) d1lb 3.375 d2lb 3.352
+Q5 K=51 certified (start 7, 0.2s) d1lb 0.247 d2lb 0.294
+Q5 K=52 certified (start 8, 0.3s) d1lb 3.460 d2lb 2.549
+Q5 K=53 certified (start 1, 0.0s) d1lb 0.931 d2lb 1.791
+Q5 K=54 certified (start 5, 0.1s) d1lb 0.188 d2lb 3.622
+Q5 K=55 certified (start 60, 0.9s) d1lb 0.100 d2lb 2.124
+Q5 K=56 certified (start 25, 0.3s) d1lb 0.500 d2lb 3.271
+Q5 K=57 certified (start 6, 0.1s) d1lb 0.485 d2lb 1.396
+Q5 K=58 certified (start 88, 1.3s) d1lb 0.559 d2lb 0.554
+Q5 K=59 certified (start 15, 0.2s) d1lb 0.707 d2lb 1.346
+Q5 K=60 certified (start 1, 0.1s) d1lb 1.293 d2lb 1.500
+Q5 K=61 certified (start 47, 0.9s) d1lb 0.481 d2lb 0.931
+Q5 K=62 certified (start 3, 0.1s) d1lb 0.530 d2lb 0.539
+Q5 K=63 certified (start 12, 0.3s) d1lb 0.200 d2lb 1.688
+ivcheck before ptfix: Q5 K=62 FAIL (Krawczyk ratio 6.1, sep True True, W=I True) FAILURES 1 (62 lines) 
+Q5 K=62 replaced (start 9, 0.3s, r 1e-10) d1lb 0.830 d2lb 0.862
+rewrote pts_5.jsonl: 62 lines (1 replaced, 0 removed)
+ivcheck: ALL OK (62 lines)
+### family 14: seed index 0 (rank 0) dmin 2.117 smin 0.359 |V| 1.26
+centers done 9.8s
+boxes done 20.3s, failures 0
+initial images done True
+gluing repair round 0 changed 0
+question 14: W = zTXTXtZxtzXTTxt, u = zTXTXtZxtZxt, v = zXTzXTXtXTXtZxtzXTTxtxT (tokens z = x^K, Z = x^-K, t = y, T = y^-1)
+boxes 256 failed 0 min trace-separation lower bound 2.0873
+gluing (either direction): worst ratio 0.6490 (must be < 1)
+phi1: min on left face -3.749875, max on right face -3.736039; phi2: min bottom -2.665546, max top -2.558203
+rectangle widths 0.050000 0.050000 -> K0 = 128
+CERTIFIED: for every K >= 128, u is not conjugate to v or v^-1 in G_K
+Q14 K=2 certified (start 18, 0.3s) d1lb 2.149 d2lb 2.155
+Q14 K=3 certified (start 18, 0.6s) d1lb 0.708 d2lb 2.357
+Q14 K=4 certified (start 39, 0.7s) d1lb 1.723 d2lb 3.348
+Q14 K=5 certified (start 3, 0.1s) d1lb 3.414 d2lb 1.450
+Q14 K=6 certified (start 33, 0.7s) d1lb 2.247 d2lb 1.495
+Q14 K=7 certified (start 40, 1.0s) d1lb 2.565 d2lb 2.581
+Q14 K=8 certified (start 28, 0.4s) d1lb 1.343 d2lb 2.532
+Q14 K=9 certified (start 16, 0.3s) d1lb 0.239 d2lb 0.238
+Q14 K=10 certified (start 35, 0.5s) d1lb 0.503 d2lb 1.146
+Q14 K=11 certified (start 22, 0.4s) d1lb 2.021 d2lb 2.960
+Q14 K=12 certified (start 38, 0.8s) d1lb 2.632 d2lb 2.649
+Q14 K=13 certified (start 25, 0.5s) d1lb 1.094 d2lb 0.971
+Q14 K=14 certified (start 33, 0.4s) d1lb 0.439 d2lb 0.453
+Q14 K=15 certified (start 14, 0.2s) d1lb 0.824 d2lb 1.166
+Q14 K=16 certified (start 5, 0.1s) d1lb 0.481 d2lb 2.035
+Q14 K=17 certified (start 10, 0.3s) d1lb 1.748 d2lb 3.333
+Q14 K=18 certified (start 2, 0.1s) d1lb 0.908 d2lb 1.844
+Q14 K=19 certified (start 20, 0.4s) d1lb 1.953 d2lb 2.076
+Q14 K=20 certified (start 7, 0.3s) d1lb 0.057 d2lb 4.445
+Q14 K=21 certified (start 4, 0.1s) d1lb 0.434 d2lb 0.188
+Q14 K=22 certified (start 10, 0.2s) d1lb 0.112 d2lb 4.143
+Q14 K=23 certified (start 30, 0.5s) d1lb 1.229 d2lb 0.627
+Q14 K=24 certified (start 24, 0.4s) d1lb 1.195 d2lb 1.158
+Q14 K=25 certified (start 0, 0.1s) d1lb 0.477 d2lb 1.316
+Q14 K=26 certified (start 35, 0.6s) d1lb 0.789 d2lb 0.797
+Q14 K=27 certified (start 35, 0.8s) d1lb 0.287 d2lb 4.572
+Q14 K=28 certified (start 0, 0.1s) d1lb 1.194 d2lb 1.365
+Q14 K=29 certified (start 9, 0.1s) d1lb 0.876 d2lb 0.767
+Q14 K=30 certified (start 9, 0.4s) d1lb 0.036 d2lb 0.685
+Q14 K=31 certified (start 9, 0.1s) d1lb 2.413 d2lb 2.539
+Q14 K=32 certified (start 72, 1.2s) d1lb 1.755 d2lb 1.913
+Q14 K=33 certified (start 21, 0.3s) d1lb 0.761 d2lb 1.375
+Q14 K=34 certified (start 4, 0.1s) d1lb 0.485 d2lb 0.126
+Q14 K=35 certified (start 5, 0.1s) d1lb 0.143 d2lb 4.663
+Q14 K=36 certified (start 0, 0.0s) d1lb 0.071 d2lb 0.071
+Q14 K=37 certified (start 61, 1.1s) d1lb 0.096 d2lb 1.322
+Q14 K=38 certified (start 8, 0.2s) d1lb 0.163 d2lb 0.243
+Q14 K=39 certified (start 8, 0.1s) d1lb 0.317 d2lb 2.896
+Q14 K=40 certified (start 14, 0.2s) d1lb 0.989 d2lb 0.948
+Q14 K=41 certified (start 21, 0.3s) d1lb 0.499 d2lb 0.771
+Q14 K=42 certified (start 53, 1.7s) d1lb 1.156 d2lb 1.256
+Q14 K=43 certified (start 2, 0.1s) d1lb 0.127 d2lb 0.128
+Q14 K=44 certified (start 17, 0.4s) d1lb 0.573 d2lb 2.831
+Q14 K=45 certified (start 11, 0.2s) d1lb 0.141 d2lb 1.034
+Q14 K=46 certified (start 6, 0.3s) d1lb 1.431 d2lb 2.185
+Q14 K=47 certified (start 9, 0.2s) d1lb 0.514 d2lb 1.268
+Q14 K=48 certified (start 15, 0.5s) d1lb 0.614 d2lb 1.509
+Q14 K=49 certified (start 1, 0.1s) d1lb 1.631 d2lb 1.676
+Q14 K=50 certified (start 26, 0.4s) d1lb 0.547 d2lb 3.562
+Q14 K=51 certified (start 26, 0.3s) d1lb 0.520 d2lb 1.837
+Q14 K=52 certified (start 14, 0.3s) d1lb 0.833 d2lb 2.068
+Q14 K=53 certified (start 27, 0.4s) d1lb 1.491 d2lb 0.207
+Q14 K=54 certified (start 12, 0.2s) d1lb 1.763 d2lb 1.989
+Q14 K=55 certified (start 10, 0.5s) d1lb 0.509 d2lb 0.617
+Q14 K=56 certified (start 7, 0.1s) d1lb 1.576 d2lb 1.323
+Q14 K=57 certified (start 20, 0.3s) d1lb 0.275 d2lb 1.748
+Q14 K=58 certified (start 3, 0.1s) d1lb 0.639 d2lb 1.205
+Q14 K=59 certified (start 21, 0.4s) d1lb 0.444 d2lb 0.582
+Q14 K=60 certified (start 9, 0.3s) d1lb 2.844 d2lb 0.630
+Q14 K=61 certified (start 46, 1.0s) d1lb 0.816 d2lb 1.337
+Q14 K=62 certified (start 0, 0.1s) d1lb 0.524 d2lb 1.153
+Q14 K=63 certified (start 28, 0.6s) d1lb 2.235 d2lb 1.591
+Q14 K=64 certified (start 4, 0.1s) d1lb 0.046 d2lb 4.260
+Q14 K=65 certified (start 39, 0.7s) d1lb 2.248 d2lb 1.275
+Q14 K=66 certified (start 2, 0.1s) d1lb 0.469 d2lb 0.941
+Q14 K=67 certified (start 3, 0.2s) d1lb 0.241 d2lb 3.948
+Q14 K=68 certified (start 28, 0.6s) d1lb 1.277 d2lb 1.277
+Q14 K=69 certified (start 2, 0.2s) d1lb 0.040 d2lb 4.770
+Q14 K=70 certified (start 39, 0.9s) d1lb 0.616 d2lb 0.604
+Q14 K=71 certified (start 21, 0.6s) d1lb 0.258 d2lb 2.426
+Q14 K=72 certified (start 19, 0.6s) d1lb 1.533 d2lb 1.316
+Q14 K=73 certified (start 6, 0.3s) d1lb 0.100 d2lb 3.925
+Q14 K=74 certified (start 22, 0.4s) d1lb 2.834 d2lb 1.119
+Q14 K=75 certified (start 13, 0.7s) d1lb 1.052 d2lb 1.034
+Q14 K=76 certified (start 14, 0.5s) d1lb 1.403 d2lb 2.529
+Q14 K=77 certified (start 9, 0.2s) d1lb 0.044 d2lb 2.760
+Q14 K=78 certified (start 17, 0.5s) d1lb 0.412 d2lb 1.506
+Q14 K=79 certified (start 19, 0.5s) d1lb 1.272 d2lb 1.633
+Q14 K=80 certified (start 19, 0.4s) d1lb 0.141 d2lb 1.352
+Q14 K=81 certified (start 32, 0.6s) d1lb 2.354 d2lb 2.768
+Q14 K=82 certified (start 21, 0.6s) d1lb 0.150 d2lb 2.511
+Q14 K=83 certified (start 20, 0.7s) d1lb 0.565 d2lb 0.728
+Q14 K=84 certified (start 6, 0.3s) d1lb 0.532 d2lb 2.072
+Q14 K=85 certified (start 0, 0.0s) d1lb 0.093 d2lb 0.086
+Q14 K=86 certified (start 8, 0.2s) d1lb 0.476 d2lb 0.361
+Q14 K=87 certified (start 17, 0.6s) d1lb 0.069 d2lb 4.668
+Q14 K=88 certified (start 21, 0.3s) d1lb 2.147 d2lb 2.236
+Q14 K=89 certified (start 64, 1.2s) d1lb 0.021 d2lb 0.697
+Q14 K=90 certified (start 40, 1.2s) d1lb 1.967 d2lb 2.170
+Q14 K=91 certified (start 22, 0.6s) d1lb 1.308 d2lb 0.498
+Q14 K=92 certified (start 41, 0.9s) d1lb 0.235 d2lb 3.869
+Q14 K=93 certified (start 12, 0.3s) d1lb 0.160 d2lb 0.434
+Q14 K=94 certified (start 5, 0.3s) d1lb 3.386 d2lb 3.428
+Q14 K=95 certified (start 10, 0.3s) d1lb 3.091 d2lb 1.290
+Q14 K=96 certified (start 39, 0.7s) d1lb 0.106 d2lb 4.477
+Q14 K=97 certified (start 3, 0.4s) d1lb 0.292 d2lb 0.876
+Q14 K=98 certified (start 19, 0.7s) d1lb 0.285 d2lb 1.126
+Q14 K=99 certified (start 3, 0.1s) d1lb 1.464 d2lb 1.435
+Q14 K=100 certified (start 32, 0.7s) d1lb 0.475 d2lb 0.928
+Q14 K=101 certified (start 41, 0.8s) d1lb 2.630 d2lb 2.137
+Q14 K=102 certified (start 9, 0.2s) d1lb 2.243 d2lb 0.394
+Q14 K=103 certified (start 18, 0.3s) d1lb 0.749 d2lb 1.331
+Q14 K=104 certified (start 28, 0.8s) d1lb 1.223 d2lb 1.262
+Q14 K=105 certified (start 10, 0.5s) d1lb 0.159 d2lb 4.585
+Q14 K=106 certified (start 9, 0.4s) d1lb 0.586 d2lb 1.866
+Q14 K=107 certified (start 27, 0.6s) d1lb 1.628 d2lb 1.429
+Q14 K=108 certified (start 5, 0.1s) d1lb 0.763 d2lb 0.849
+Q14 K=109 certified (start 0, 0.1s) d1lb 0.100 d2lb 1.253
+Q14 K=110 certified (start 3, 0.3s) d1lb 1.495 d2lb 1.556
+Q14 K=111 certified (start 25, 0.5s) d1lb 2.362 d2lb 1.258
+Q14 K=112 certified (start 10, 0.3s) d1lb 0.433 d2lb 1.494
+Q14 K=113 certified (start 32, 0.8s) d1lb 0.530 d2lb 0.802
+Q14 K=114 certified (start 13, 0.3s) d1lb 0.106 d2lb 2.517
+Q14 K=115 certified (start 0, 0.2s) d1lb 0.090 d2lb 0.429
+Q14 K=116 certified (start 18, 0.6s) d1lb 0.922 d2lb 2.147
+Q14 K=117 certified (start 33, 1.0s) d1lb 0.332 d2lb 0.611
+Q14 K=118 certified (start 87, 2.3s) d1lb 1.677 d2lb 1.800
+Q14 K=119 certified (start 8, 0.5s) d1lb 0.463 d2lb 0.708
+Q14 K=120 certified (start 1, 0.4s) d1lb 1.180 d2lb 0.637
+Q14 K=121 certified (start 57, 2.0s) d1lb 0.713 d2lb 1.603
+Q14 K=122 certified (start 13, 0.6s) d1lb 0.351 d2lb 1.134
+Q14 K=123 certified (start 7, 0.2s) d1lb 3.083 d2lb 2.546
+Q14 K=124 certified (start 5, 0.2s) d1lb 1.234 d2lb 0.193
+Q14 K=125 certified (start 20, 1.1s) d1lb 0.323 d2lb 0.223
+Q14 K=126 certified (start 14, 0.4s) d1lb 0.807 d2lb 2.803
+Q14 K=127 certified (start 17, 0.6s) d1lb 0.671 d2lb 1.716
+ivcheck before ptfix: Q14 K=55 FAIL (Krawczyk ratio 1.31, sep True True, W=I True) Q14 K=77 FAIL (Krawczyk ratio 2.43, sep True True, W=I True) Q14 K=101 FAIL (Krawczyk ratio 1.29, sep True True, W=I True) FAILURES 3 (126 lines) 
+Q14 K=55 replaced (start 24, 1.1s, r 1e-10) d1lb 2.459 d2lb 0.313
+Q14 K=77 replaced (start 84, 2.1s, r 1e-10) d1lb 0.233 d2lb 4.247
+Q14 K=101 replaced (start 41, 1.2s, r 1e-10) d1lb 1.011 d2lb 0.679
+rewrote pts_14.jsonl: 126 lines (3 replaced, 0 removed)
+ivcheck: ALL OK (126 lines)
+### family 6: seed index 8 (rank 0) dmin 0.585 smin 0.547 |V| 1.34
+centers done 8.0s
+boxes done 14.8s, failures 0
+initial images done True
+gluing repair round 0 changed 0
+question 6: W = zTzXttxtXtXTZxT, u = zXTzXttxtXtXTzXt, v = ZZxTT (tokens z = x^K, Z = x^-K, t = y, T = y^-1)
+boxes 256 failed 0 min trace-separation lower bound 0.4008
+gluing (either direction): worst ratio 0.9562 (must be < 1)
+phi1: min on left face -0.766500, max on right face -0.536126; phi2: min bottom -2.238623, max top -2.237271
+rectangle widths 0.100000 0.100000 -> K0 = 66
+CERTIFIED: for every K >= 66, u is not conjugate to v or v^-1 in G_K
+Q6 K=2 certified (start 3, 0.1s) d1lb 1.033 d2lb 1.427
+Q6 K=3 certified (start 24, 0.4s) d1lb 1.639 d2lb 1.470
+Q6 K=4 certified (start 4, 0.1s) d1lb 2.025 d2lb 0.169
+Q6 K=5 certified (start 3, 0.1s) d1lb 1.382 d2lb 4.059
+Q6 K=6 certified (start 0, 0.1s) d1lb 0.523 d2lb 0.983
+Q6 K=7 certified (start 33, 0.6s) d1lb 2.147 d2lb 2.147
+Q6 K=8 certified (start 1, 0.0s) d1lb 0.671 d2lb 3.467
+Q6 K=9 certified (start 9, 0.1s) d1lb 0.226 d2lb 2.703
+Q6 K=10 certified (start 42, 0.6s) d1lb 0.694 d2lb 1.289
+Q6 K=11 certified (start 8, 0.1s) d1lb 0.308 d2lb 1.622
+Q6 K=12 certified (start 72, 0.8s) d1lb 2.238 d2lb 1.328
+Q6 K=13 certified (start 41, 0.7s) d1lb 0.958 d2lb 0.309
+Q6 K=14 certified (start 3, 0.1s) d1lb 0.330 d2lb 2.744
+Q6 K=15 certified (start 11, 0.2s) d1lb 0.067 d2lb 4.922
+Q6 K=16 certified (start 33, 0.6s) d1lb 0.233 d2lb 0.599
+Q6 K=17 certified (start 27, 0.6s) d1lb 0.450 d2lb 0.166
+Q6 K=18 certified (start 3, 0.1s) d1lb 2.235 d2lb 2.340
+Q6 K=19 certified (start 17, 0.2s) d1lb 1.062 d2lb 1.657
+Q6 K=20 certified (start 10, 0.1s) d1lb 0.658 d2lb 3.537
+Q6 K=21 certified (start 6, 0.1s) d1lb 1.679 d2lb 1.646
+Q6 K=22 certified (start 40, 0.8s) d1lb 1.395 d2lb 0.862
+Q6 K=23 certified (start 35, 0.5s) d1lb 1.665 d2lb 1.543
+Q6 K=24 certified (start 9, 0.2s) d1lb 0.357 d2lb 3.578
+Q6 K=25 certified (start 44, 0.9s) d1lb 0.838 d2lb 0.834
+Q6 K=26 certified (start 97, 1.4s) d1lb 1.115 d2lb 0.806
+Q6 K=27 certified (start 3, 0.1s) d1lb 0.681 d2lb 0.622
+Q6 K=28 certified (start 6, 0.1s) d1lb 0.990 d2lb 2.024
+Q6 K=29 certified (start 107, 1.5s) d1lb 0.343 d2lb 3.683
+Q6 K=30 certified (start 29, 0.6s) d1lb 2.100 d2lb 1.499
+Q6 K=31 certified (start 1, 0.1s) d1lb 1.187 d2lb 0.847
+Q6 K=32 certified (start 0, 0.1s) d1lb 0.145 d2lb 1.770
+Q6 K=33 certified (start 29, 0.5s) d1lb 0.441 d2lb 4.004
+Q6 K=34 certified (start 36, 0.4s) d1lb 1.286 d2lb 1.131
+Q6 K=35 certified (start 5, 0.1s) d1lb 0.137 d2lb 0.137
+Q6 K=36 certified (start 9, 0.2s) d1lb 0.774 d2lb 3.090
+Q6 K=37 certified (start 14, 0.3s) d1lb 2.661 d2lb 0.412
+Q6 K=38 certified (start 9, 0.2s) d1lb 3.597 d2lb 0.956
+Q6 K=39 certified (start 37, 0.4s) d1lb 1.088 d2lb 1.738
+Q6 K=40 certified (start 18, 0.3s) d1lb 0.435 d2lb 1.083
+Q6 K=41 certified (start 27, 0.4s) d1lb 0.295 d2lb 1.875
+Q6 K=42 certified (start 11, 0.2s) d1lb 1.812 d2lb 0.975
+Q6 K=43 certified (start 5, 0.1s) d1lb 3.325 d2lb 3.326
+Q6 K=44 certified (start 31, 0.5s) d1lb 0.258 d2lb 2.073
+Q6 K=45 certified (start 11, 0.3s) d1lb 2.041 d2lb 1.232
+Q6 K=46 certified (start 11, 0.1s) d1lb 2.288 d2lb 2.475
+Q6 K=47 certified (start 1, 0.0s) d1lb 2.686 d2lb 2.521
+Q6 K=48 certified (start 26, 0.3s) d1lb 0.451 d2lb 1.504
+Q6 K=49 certified (start 26, 0.3s) d1lb 3.206 d2lb 3.221
+Q6 K=50 certified (start 9, 0.1s) d1lb 0.661 d2lb 0.579
+Q6 K=51 certified (start 14, 0.3s) d1lb 0.935 d2lb 0.974
+Q6 K=52 certified (start 11, 0.3s) d1lb 0.456 d2lb 3.732
+Q6 K=53 certified (start 5, 0.2s) d1lb 1.174 d2lb 0.448
+Q6 K=54 certified (start 8, 0.1s) d1lb 0.188 d2lb 3.935
+Q6 K=55 certified (start 75, 1.7s) d1lb 0.765 d2lb 3.412
+Q6 K=56 certified (start 8, 0.2s) d1lb 1.524 d2lb 1.062
+Q6 K=57 certified (start 6, 0.1s) d1lb 0.490 d2lb 0.485
+Q6 K=58 certified (start 12, 0.2s) d1lb 1.312 d2lb 1.118
+Q6 K=59 certified (start 23, 0.4s) d1lb 0.102 d2lb 1.081
+Q6 K=60 certified (start 50, 0.7s) d1lb 0.409 d2lb 2.783
+Q6 K=61 certified (start 14, 0.3s) d1lb 1.515 d2lb 0.777
+Q6 K=62 certified (start 16, 0.3s) d1lb 0.092 d2lb 4.938
+Q6 K=63 certified (start 18, 0.3s) d1lb 0.040 d2lb 1.693
+Q6 K=64 certified (start 83, 1.4s) d1lb 0.769 d2lb 0.698
+Q6 K=65 certified (start 11, 0.3s) d1lb 1.465 d2lb 3.126
+ivcheck before ptfix: Q6 K=54 FAIL (Krawczyk ratio 2.92, sep True True, W=I True) FAILURES 1 (64 lines) 
+Q6 K=54 replaced (start 21, 0.5s, r 1e-10) d1lb 0.427 d2lb 0.965
+rewrote pts_6.jsonl: 64 lines (1 replaced, 0 removed)
+ivcheck: ALL OK (64 lines)
+### family 16: seed index 6 (rank 1) dmin 1.270 smin 0.709 |V| 0.68
+centers done 7.4s
+boxes done 13.7s, failures 0
+initial images done True
+gluing repair round 0 changed 0
+question 16: W = zTzXttxtXtXTZxT, u = zTzXttZXXTZxT, v = zTZxtXtXTZxT (tokens z = x^K, Z = x^-K, t = y, T = y^-1)
+boxes 256 failed 0 min trace-separation lower bound 1.0131
+gluing (either direction): worst ratio 0.7619 (must be < 1)
+phi1: min on left face 2.098294, max on right face 2.156231; phi2: min bottom -1.487599, max top -1.457685
+rectangle widths 0.100000 0.100000 -> K0 = 64
+CERTIFIED: for every K >= 64, u is not conjugate to v or v^-1 in G_K
+Q16 K=2 certified (start 31, 0.7s) d1lb 1.365 d2lb 1.122
+Q16 K=3 certified (start 62, 1.4s) d1lb 1.742 d2lb 1.525
+Q16 K=4 certified (start 13, 0.2s) d1lb 0.676 d2lb 0.709
+Q16 K=5 certified (start 0, 0.0s) d1lb 2.109 d2lb 2.230
+Q16 K=6 certified (start 12, 0.4s) d1lb 1.313 d2lb 1.116
+Q16 K=7 certified (start 37, 0.5s) d1lb 1.010 d2lb 0.345
+Q16 K=8 certified (start 65, 0.9s) d1lb 1.524 d2lb 1.552
+Q16 K=9 certified (start 8, 0.3s) d1lb 1.315 d2lb 0.649
+Q16 K=10 certified (start 26, 0.5s) d1lb 0.813 d2lb 1.295
+Q16 K=11 certified (start 42, 0.6s) d1lb 0.463 d2lb 1.782
+Q16 K=12 certified (start 47, 1.1s) d1lb 4.515 d2lb 4.599
+Q16 K=13 certified (start 9, 0.1s) d1lb 3.386 d2lb 0.625
+Q16 K=14 certified (start 4, 0.1s) d1lb 3.027 d2lb 2.227
+Q16 K=15 certified (start 11, 0.1s) d1lb 0.538 d2lb 0.503
+Q16 K=16 certified (start 8, 0.1s) d1lb 1.039 d2lb 0.959
+Q16 K=17 certified (start 43, 0.5s) d1lb 0.928 d2lb 1.579
+Q16 K=18 certified (start 10, 0.3s) d1lb 1.210 d2lb 1.138
+Q16 K=19 certified (start 9, 0.2s) d1lb 1.322 d2lb 0.826
+Q16 K=20 certified (start 20, 0.6s) d1lb 0.697 d2lb 1.964
+Q16 K=21 certified (start 14, 0.3s) d1lb 1.620 d2lb 2.185
+Q16 K=22 certified (start 18, 0.7s) d1lb 4.127 d2lb 0.275
+Q16 K=23 certified (start 10, 0.2s) d1lb 2.803 d2lb 2.821
+Q16 K=24 certified (start 3, 0.1s) d1lb 0.339 d2lb 1.424
+Q16 K=25 certified (start 20, 0.2s) d1lb 0.804 d2lb 4.444
+Q16 K=26 certified (start 0, 0.0s) d1lb 1.621 d2lb 1.417
+Q16 K=27 certified (start 2, 0.0s) d1lb 3.245 d2lb 1.662
+Q16 K=28 certified (start 15, 0.1s) d1lb 1.605 d2lb 3.815
+Q16 K=29 certified (start 2, 0.1s) d1lb 2.023 d2lb 2.082
+Q16 K=30 certified (start 14, 0.3s) d1lb 3.841 d2lb 3.874
+Q16 K=31 certified (start 60, 0.7s) d1lb 1.966 d2lb 1.959
+Q16 K=32 certified (start 11, 0.2s) d1lb 3.975 d2lb 3.992
+Q16 K=33 certified (start 57, 0.6s) d1lb 0.076 d2lb 3.908
+Q16 K=34 certified (start 9, 0.2s) d1lb 0.627 d2lb 1.464
+Q16 K=35 certified (start 4, 0.2s) d1lb 0.962 d2lb 2.961
+Q16 K=36 certified (start 3, 0.2s) d1lb 0.646 d2lb 0.856
+Q16 K=37 certified (start 22, 0.4s) d1lb 1.980 d2lb 1.947
+Q16 K=38 certified (start 19, 0.4s) d1lb 1.456 d2lb 4.176
+Q16 K=39 certified (start 17, 0.3s) d1lb 2.271 d2lb 2.282
+Q16 K=40 certified (start 15, 0.2s) d1lb 1.851 d2lb 1.198
+Q16 K=41 certified (start 1, 0.1s) d1lb 2.504 d2lb 1.452
+Q16 K=42 certified (start 7, 0.1s) d1lb 1.410 d2lb 1.241
+Q16 K=43 certified (start 15, 0.4s) d1lb 1.968 d2lb 1.910
+Q16 K=44 certified (start 1, 0.1s) d1lb 0.970 d2lb 0.882
+Q16 K=45 certified (start 18, 0.5s) d1lb 0.946 d2lb 0.673
+Q16 K=46 certified (start 35, 0.7s) d1lb 1.388 d2lb 1.763
+Q16 K=47 certified (start 32, 0.5s) d1lb 2.391 d2lb 2.332
+Q16 K=48 certified (start 3, 0.1s) d1lb 2.521 d2lb 2.640
+Q16 K=49 certified (start 2, 0.0s) d1lb 2.791 d2lb 2.751
+Q16 K=50 certified (start 0, 0.0s) d1lb 1.576 d2lb 1.562
+Q16 K=51 certified (start 4, 0.3s) d1lb 0.462 d2lb 3.665
+Q16 K=52 certified (start 23, 0.5s) d1lb 4.075 d2lb 4.027
+Q16 K=53 certified (start 16, 0.3s) d1lb 1.984 d2lb 3.250
+Q16 K=54 certified (start 28, 0.6s) d1lb 1.510 d2lb 0.931
+Q16 K=55 certified (start 16, 0.2s) d1lb 1.609 d2lb 2.128
+Q16 K=56 certified (start 9, 0.2s) d1lb 0.156 d2lb 0.638
+Q16 K=57 certified (start 7, 0.2s) d1lb 1.728 d2lb 1.728
+Q16 K=58 certified (start 36, 0.5s) d1lb 1.568 d2lb 0.888
+Q16 K=59 certified (start 10, 0.2s) d1lb 0.732 d2lb 0.842
+Q16 K=60 certified (start 3, 0.1s) d1lb 0.540 d2lb 0.519
+Q16 K=61 certified (start 8, 0.4s) d1lb 0.188 d2lb 4.065
+Q16 K=62 certified (start 11, 0.4s) d1lb 2.212 d2lb 1.720
+Q16 K=63 certified (start 19, 0.4s) d1lb 1.057 d2lb 0.601
+ivcheck before ptfix: Q16 K=30 FAIL (Krawczyk ratio 1.38, sep True True, W=I True) FAILURES 1 (62 lines) 
+Q16 K=30 replaced (start 12, 0.5s, r 1e-10) d1lb 0.497 d2lb 0.849
+rewrote pts_16.jsonl: 62 lines (1 replaced, 0 removed)
+ivcheck: ALL OK (62 lines)
+### family 7: seed index 3 (rank 2) dmin 1.208 smin 0.407 |V| 1.02
+centers done 7.6s
+boxes done 19.0s, failures 0
+initial images done True
+gluing repair round 0 changed 10
+gluing repair round 1 changed 0
+question 7: W = zTzXttxTZxTXtXt, u = zTzXtttzXTXtXt, v = ZZxTT (tokens z = x^K, Z = x^-K, t = y, T = y^-1)
+boxes 256 failed 0 min trace-separation lower bound 1.0812
+gluing (either direction): worst ratio 0.9995 (must be < 1)
+phi1: min on left face 0.004998, max on right face -0.009546; phi2: min bottom 2.927033, max top 3.091008
+rectangle widths 0.100000 0.100000 -> K0 = 65
+CERTIFIED: for every K >= 65, u is not conjugate to v or v^-1 in G_K
+Q7 K=2 certified (start 114, 1.9s) d1lb 2.149 d2lb 2.032
+Q7 K=3 certified (start 9, 0.1s) d1lb 1.830 d2lb 1.829
+Q7 K=4 certified (start 4, 0.1s) d1lb 0.390 d2lb 2.689
+Q7 K=5 certified (start 20, 0.4s) d1lb 0.053 d2lb 0.053
+Q7 K=6 certified (start 4, 0.1s) d1lb 1.114 d2lb 2.383
+Q7 K=7 certified (start 26, 0.5s) d1lb 0.708 d2lb 1.266
+Q7 K=8 certified (start 12, 0.2s) d1lb 0.862 d2lb 0.903
+Q7 K=9 certified (start 34, 0.5s) d1lb 0.075 d2lb 2.380
+Q7 K=10 certified (start 4, 0.1s) d1lb 0.822 d2lb 3.281
+Q7 K=11 certified (start 44, 0.8s) d1lb 1.751 d2lb 0.340
+Q7 K=12 certified (start 0, 0.1s) d1lb 0.573 d2lb 1.599
+Q7 K=13 certified (start 6, 0.2s) d1lb 0.359 d2lb 2.025
+Q7 K=14 certified (start 2, 0.1s) d1lb 0.040 d2lb 0.632
+Q7 K=15 certified (start 24, 0.3s) d1lb 0.079 d2lb 2.953
+Q7 K=16 certified (start 3, 0.1s) d1lb 0.511 d2lb 1.167
+Q7 K=17 certified (start 25, 0.4s) d1lb 0.242 d2lb 1.515
+Q7 K=18 certified (start 26, 0.4s) d1lb 0.050 d2lb 0.718
+Q7 K=19 certified (start 33, 0.5s) d1lb 0.225 d2lb 2.018
+Q7 K=20 certified (start 22, 0.4s) d1lb 0.081 d2lb 0.228
+Q7 K=21 certified (start 9, 0.2s) d1lb 0.583 d2lb 0.552
+Q7 K=22 certified (start 51, 0.5s) d1lb 0.921 d2lb 0.938
+Q7 K=23 certified (start 7, 0.3s) d1lb 1.275 d2lb 2.470
+Q7 K=24 certified (start 7, 0.1s) d1lb 0.812 d2lb 0.874
+Q7 K=25 certified (start 122, 1.9s) d1lb 0.772 d2lb 1.098
+Q7 K=26 certified (start 13, 0.2s) d1lb 1.409 d2lb 0.992
+Q7 K=27 certified (start 3, 0.2s) d1lb 0.930 d2lb 0.941
+Q7 K=28 certified (start 0, 0.0s) d1lb 1.194 d2lb 2.322
+Q7 K=29 certified (start 22, 0.3s) d1lb 0.921 d2lb 0.932
+Q7 K=30 certified (start 0, 0.1s) d1lb 0.171 d2lb 3.171
+Q7 K=31 certified (start 15, 0.2s) d1lb 0.745 d2lb 2.939
+Q7 K=32 certified (start 17, 0.3s) d1lb 1.195 d2lb 0.597
+Q7 K=33 certified (start 5, 0.1s) d1lb 1.559 d2lb 1.561
+Q7 K=34 certified (start 108, 1.6s) d1lb 1.126 d2lb 1.080
+Q7 K=35 certified (start 39, 0.7s) d1lb 0.235 d2lb 1.375
+Q7 K=36 certified (start 7, 0.2s) d1lb 0.212 d2lb 0.235
+Q7 K=37 certified (start 20, 0.3s) d1lb 1.028 d2lb 1.028
+Q7 K=38 certified (start 1, 0.2s) d1lb 0.025 d2lb 3.388
+Q7 K=39 certified (start 8, 0.5s) d1lb 1.317 d2lb 1.428
+Q7 K=40 certified (start 20, 0.5s) d1lb 0.316 d2lb 1.627
+Q7 K=41 certified (start 13, 0.2s) d1lb 0.588 d2lb 0.313
+Q7 K=42 certified (start 11, 0.2s) d1lb 1.232 d2lb 2.831
+Q7 K=43 certified (start 1, 0.1s) d1lb 1.159 d2lb 0.467
+Q7 K=44 certified (start 9, 0.5s) d1lb 0.477 d2lb 1.069
+Q7 K=45 certified (start 68, 1.2s) d1lb 0.254 d2lb 0.432
+Q7 K=46 certified (start 20, 0.8s) d1lb 0.769 d2lb 2.988
+Q7 K=47 certified (start 6, 0.1s) d1lb 0.685 d2lb 2.096
+Q7 K=48 certified (start 1, 0.2s) d1lb 0.674 d2lb 3.292
+Q7 K=49 certified (start 2, 0.1s) d1lb 0.645 d2lb 1.078
+Q7 K=50 certified (start 0, 0.1s) d1lb 3.362 d2lb 3.411
+Q7 K=51 certified (start 14, 0.4s) d1lb 0.370 d2lb 2.456
+Q7 K=52 certified (start 46, 0.8s) d1lb 0.878 d2lb 0.897
+Q7 K=53 certified (start 15, 0.3s) d1lb 0.859 d2lb 0.876
+Q7 K=54 certified (start 4, 0.3s) d1lb 1.127 d2lb 1.165
+Q7 K=55 certified (start 11, 0.2s) d1lb 0.866 d2lb 0.844
+Q7 K=56 certified (start 72, 1.2s) d1lb 0.770 d2lb 0.710
+Q7 K=57 certified (start 0, 0.0s) d1lb 0.195 d2lb 2.861
+Q7 K=58 certified (start 0, 0.1s) d1lb 2.306 d2lb 1.632
+Q7 K=59 certified (start 23, 0.4s) d1lb 0.157 d2lb 2.981
+Q7 K=60 certified (start 30, 0.5s) d1lb 1.024 d2lb 1.177
+Q7 K=61 certified (start 7, 0.3s) d1lb 1.757 d2lb 1.920
+Q7 K=62 certified (start 11, 0.2s) d1lb 0.895 d2lb 0.841
+Q7 K=63 certified (start 12, 0.2s) d1lb 0.532 d2lb 0.531
+Q7 K=64 certified (start 19, 0.3s) d1lb 0.096 d2lb 2.228
+ivcheck: ALL OK (63 lines)
+### family 17: seed index 10 (rank 1) dmin 0.351 smin 0.709 |V| 0.61
+centers done 7.5s
+boxes done 14.0s, failures 0
+initial images done True
+gluing repair round 0 changed 0
+question 17: W = zTzXttxTZxTXtXt, u = zTZxTZxTXtXt, v = zXtzXtXTTZxt (tokens z = x^K, Z = x^-K, t = y, T = y^-1)
+boxes 256 failed 0 min trace-separation lower bound 0.2661
+gluing (either direction): worst ratio 0.7667 (must be < 1)
+phi1: min on left face -2.288828, max on right face -2.222929; phi2: min bottom 1.522302, max top 1.589635
+rectangle widths 0.100000 0.100000 -> K0 = 64
+CERTIFIED: for every K >= 64, u is not conjugate to v or v^-1 in G_K
+Q17 K=2 certified (start 37, 0.4s) d1lb 2.149 d2lb 2.032
+Q17 K=3 certified (start 56, 0.8s) d1lb 0.122 d2lb 3.549
+Q17 K=4 certified (start 19, 0.3s) d1lb 1.364 d2lb 0.670
+Q17 K=5 certified (start 5, 0.1s) d1lb 0.319 d2lb 3.068
+Q17 K=6 certified (start 1, 0.1s) d1lb 0.856 d2lb 0.650
+Q17 K=7 certified (start 25, 0.4s) d1lb 0.116 d2lb 0.989
+Q17 K=8 certified (start 3, 0.1s) d1lb 1.365 d2lb 1.480
+Q17 K=9 certified (start 41, 0.4s) d1lb 0.174 d2lb 2.849
+Q17 K=10 certified (start 11, 0.2s) d1lb 0.843 d2lb 1.165
+Q17 K=11 certified (start 31, 0.5s) d1lb 0.980 d2lb 0.986
+Q17 K=12 certified (start 20, 0.2s) d1lb 0.447 d2lb 0.068
+Q17 K=13 certified (start 9, 0.1s) d1lb 0.952 d2lb 0.951
+Q17 K=14 certified (start 7, 0.1s) d1lb 0.988 d2lb 0.771
+Q17 K=15 certified (start 0, 0.0s) d1lb 1.092 d2lb 0.776
+Q17 K=16 certified (start 10, 0.1s) d1lb 0.488 d2lb 0.278
+Q17 K=17 certified (start 1, 0.0s) d1lb 1.064 d2lb 1.214
+Q17 K=18 certified (start 120, 1.7s) d1lb 0.535 d2lb 2.637
+Q17 K=19 certified (start 3, 0.1s) d1lb 0.924 d2lb 1.299
+Q17 K=20 certified (start 5, 0.1s) d1lb 4.048 d2lb 3.967
+Q17 K=21 certified (start 41, 0.8s) d1lb 1.577 d2lb 3.379
+Q17 K=22 certified (start 46, 0.9s) d1lb 2.421 d2lb 2.364
+Q17 K=23 certified (start 36, 0.5s) d1lb 0.145 d2lb 0.475
+Q17 K=24 certified (start 3, 0.1s) d1lb 0.728 d2lb 2.195
+Q17 K=25 certified (start 3, 0.1s) d1lb 1.336 d2lb 0.848
+Q17 K=26 certified (start 4, 0.1s) d1lb 1.597 d2lb 0.747
+Q17 K=27 certified (start 0, 0.0s) d1lb 1.087 d2lb 1.126
+Q17 K=28 certified (start 48, 0.7s) d1lb 1.356 d2lb 1.730
+Q17 K=29 certified (start 8, 0.1s) d1lb 0.041 d2lb 1.150
+Q17 K=30 certified (start 11, 0.1s) d1lb 0.497 d2lb 0.623
+Q17 K=31 certified (start 9, 0.1s) d1lb 1.121 d2lb 0.652
+Q17 K=32 certified (start 25, 0.5s) d1lb 1.808 d2lb 1.708
+Q17 K=33 certified (start 7, 0.2s) d1lb 1.577 d2lb 3.076
+Q17 K=34 certified (start 5, 0.1s) d1lb 0.905 d2lb 1.641
+Q17 K=35 certified (start 30, 0.4s) d1lb 0.096 d2lb 1.134
+Q17 K=36 certified (start 18, 0.2s) d1lb 3.279 d2lb 3.504
+Q17 K=37 certified (start 15, 0.2s) d1lb 0.181 d2lb 1.138
+Q17 K=38 certified (start 32, 0.5s) d1lb 0.729 d2lb 3.329
+Q17 K=39 certified (start 9, 0.1s) d1lb 1.281 d2lb 2.463
+Q17 K=40 certified (start 24, 0.3s) d1lb 0.198 d2lb 2.133
+Q17 K=41 certified (start 0, 0.0s) d1lb 0.924 d2lb 0.946
+Q17 K=42 certified (start 3, 0.2s) d1lb 0.634 d2lb 1.073
+Q17 K=43 certified (start 8, 0.3s) d1lb 1.329 d2lb 1.337
+Q17 K=44 certified (start 5, 0.1s) d1lb 0.408 d2lb 2.362
+Q17 K=45 certified (start 42, 0.8s) d1lb 0.765 d2lb 0.714
+Q17 K=46 certified (start 11, 0.2s) d1lb 0.679 d2lb 2.061
+Q17 K=47 certified (start 18, 0.3s) d1lb 0.793 d2lb 1.452
+Q17 K=48 certified (start 13, 0.3s) d1lb 0.206 d2lb 1.495
+Q17 K=49 certified (start 6, 0.2s) d1lb 3.050 d2lb 3.039
+Q17 K=50 certified (start 0, 0.1s) d1lb 0.907 d2lb 2.782
+Q17 K=51 certified (start 58, 1.0s) d1lb 0.825 d2lb 1.941
+Q17 K=52 certified (start 13, 0.2s) d1lb 0.860 d2lb 1.140
+Q17 K=53 certified (start 28, 0.4s) d1lb 1.785 d2lb 2.432
+Q17 K=54 certified (start 14, 0.3s) d1lb 1.620 d2lb 3.345
+Q17 K=55 certified (start 2, 0.1s) d1lb 0.717 d2lb 0.626
+Q17 K=56 certified (start 41, 0.6s) d1lb 0.350 d2lb 0.139
+Q17 K=57 certified (start 14, 0.4s) d1lb 0.731 d2lb 2.272
+Q17 K=58 certified (start 8, 0.1s) d1lb 0.443 d2lb 0.444
+Q17 K=59 certified (start 23, 0.3s) d1lb 0.147 d2lb 3.296
+Q17 K=60 certified (start 7, 0.3s) d1lb 0.476 d2lb 0.851
+Q17 K=61 certified (start 15, 0.3s) d1lb 0.064 d2lb 1.835
+Q17 K=62 certified (start 12, 0.2s) d1lb 0.399 d2lb 0.950
+Q17 K=63 certified (start 27, 0.7s) d1lb 0.225 d2lb 0.223
+ivcheck: ALL OK (62 lines)
+### family 10: seed index 9 (rank 0) dmin 0.855 smin 0.837 |V| 0.51
+centers done 7.0s
+boxes done 13.1s, failures 0
+initial images done True
+gluing repair round 0 changed 0
+question 10: W = zTXTXtzXTTxtZxt, u = zTXTXtZxtZxt, v = zXTzXTXttZxT (tokens z = x^K, Z = x^-K, t = y, T = y^-1)
+boxes 256 failed 0 min trace-separation lower bound 0.8252
+gluing (either direction): worst ratio 0.6080 (must be < 1)
+phi1: min on left face -2.664465, max on right face -2.596084; phi2: min bottom 0.980546, max top 1.019324
+rectangle widths 0.100000 0.100000 -> K0 = 64
+CERTIFIED: for every K >= 64, u is not conjugate to v or v^-1 in G_K
+Q10 K=2 certified (start 52, 0.7s) d1lb 0.382 d2lb 1.414
+Q10 K=3 certified (start 6, 0.1s) d1lb 0.327 d2lb 0.334
+Q10 K=4 certified (start 64, 1.1s) d1lb 0.903 d2lb 0.496
+Q10 K=5 certified (start 8, 0.2s) d1lb 0.052 d2lb 0.483
+Q10 K=6 certified (start 20, 0.2s) d1lb 1.342 d2lb 0.992
+Q10 K=7 certified (start 11, 0.1s) d1lb 0.563 d2lb 2.216
+Q10 K=8 certified (start 31, 0.4s) d1lb 0.834 d2lb 1.263
+Q10 K=9 certified (start 54, 0.6s) d1lb 0.188 d2lb 0.282
+Q10 K=10 certified (start 9, 0.2s) d1lb 0.433 d2lb 1.922
+Q10 K=11 certified (start 1, 0.1s) d1lb 0.901 d2lb 0.395
+Q10 K=12 certified (start 14, 0.2s) d1lb 0.665 d2lb 0.458
+Q10 K=13 certified (start 14, 0.2s) d1lb 0.420 d2lb 1.582
+Q10 K=14 certified (start 0, 0.0s) d1lb 0.490 d2lb 0.696
+Q10 K=15 certified (start 5, 0.1s) d1lb 0.524 d2lb 3.030
+Q10 K=16 certified (start 36, 0.4s) d1lb 0.488 d2lb 0.496
+Q10 K=17 certified (start 9, 0.2s) d1lb 0.738 d2lb 0.485
+Q10 K=18 certified (start 31, 0.4s) d1lb 0.804 d2lb 0.878
+Q10 K=19 certified (start 11, 0.3s) d1lb 0.478 d2lb 2.917
+Q10 K=20 certified (start 19, 0.3s) d1lb 0.503 d2lb 1.615
+Q10 K=21 certified (start 4, 0.1s) d1lb 0.535 d2lb 1.705
+Q10 K=22 certified (start 42, 0.6s) d1lb 2.895 d2lb 2.672
+Q10 K=23 certified (start 41, 0.4s) d1lb 0.261 d2lb 0.307
+Q10 K=24 certified (start 1, 0.1s) d1lb 1.192 d2lb 0.751
+Q10 K=25 certified (start 76, 1.1s) d1lb 0.224 d2lb 1.388
+Q10 K=26 certified (start 36, 0.6s) d1lb 0.731 d2lb 0.708
+Q10 K=27 certified (start 9, 0.1s) d1lb 1.862 d2lb 0.367
+Q10 K=28 certified (start 23, 0.3s) d1lb 2.489 d2lb 2.669
+Q10 K=29 certified (start 3, 0.1s) d1lb 0.604 d2lb 1.152
+Q10 K=30 certified (start 30, 0.4s) d1lb 0.171 d2lb 4.879
+Q10 K=31 certified (start 53, 0.7s) d1lb 2.773 d2lb 0.570
+Q10 K=32 certified (start 63, 0.8s) d1lb 0.438 d2lb 1.445
+Q10 K=33 certified (start 16, 0.2s) d1lb 0.751 d2lb 0.905
+Q10 K=34 certified (start 3, 0.1s) d1lb 0.249 d2lb 3.413
+Q10 K=35 certified (start 8, 0.2s) d1lb 1.309 d2lb 1.381
+Q10 K=36 certified (start 10, 0.2s) d1lb 0.077 d2lb 0.105
+Q10 K=37 certified (start 39, 0.6s) d1lb 0.749 d2lb 1.986
+Q10 K=38 certified (start 0, 0.1s) d1lb 0.646 d2lb 0.728
+Q10 K=39 certified (start 11, 0.1s) d1lb 1.433 d2lb 0.654
+Q10 K=40 certified (start 2, 0.1s) d1lb 0.841 d2lb 1.820
+Q10 K=41 certified (start 8, 0.1s) d1lb 0.616 d2lb 2.757
+Q10 K=42 certified (start 2, 0.1s) d1lb 0.355 d2lb 2.732
+Q10 K=43 certified (start 7, 0.2s) d1lb 1.184 d2lb 1.224
+Q10 K=44 certified (start 12, 0.2s) d1lb 1.247 d2lb 0.172
+Q10 K=45 certified (start 10, 0.3s) d1lb 0.534 d2lb 0.557
+Q10 K=46 certified (start 4, 0.1s) d1lb 0.311 d2lb 0.959
+Q10 K=47 certified (start 11, 0.1s) d1lb 0.063 d2lb 4.478
+Q10 K=48 certified (start 19, 0.4s) d1lb 0.687 d2lb 0.716
+Q10 K=49 certified (start 16, 0.2s) d1lb 3.101 d2lb 1.127
+Q10 K=50 certified (start 37, 0.5s) d1lb 0.491 d2lb 0.822
+Q10 K=51 certified (start 4, 0.1s) d1lb 0.228 d2lb 0.945
+Q10 K=52 certified (start 4, 0.1s) d1lb 2.047 d2lb 2.531
+Q10 K=53 certified (start 55, 0.9s) d1lb 0.418 d2lb 1.883
+Q10 K=54 certified (start 0, 0.1s) d1lb 1.055 d2lb 0.679
+Q10 K=55 certified (start 30, 0.7s) d1lb 0.035 d2lb 0.040
+Q10 K=56 certified (start 22, 0.5s) d1lb 0.072 d2lb 4.637
+Q10 K=57 certified (start 64, 0.9s) d1lb 0.173 d2lb 3.480
+Q10 K=58 certified (start 9, 0.2s) d1lb 2.079 d2lb 0.545
+Q10 K=59 certified (start 4, 0.1s) d1lb 0.077 d2lb 3.665
+Q10 K=60 certified (start 13, 0.3s) d1lb 1.341 d2lb 0.480
+Q10 K=61 certified (start 3, 0.1s) d1lb 1.543 d2lb 1.824
+Q10 K=62 certified (start 24, 0.3s) d1lb 0.211 d2lb 1.392
+Q10 K=63 certified (start 17, 0.2s) d1lb 0.189 d2lb 0.197
+ivcheck before ptfix: Q10 K=58 FAIL (Krawczyk ratio 1.44, sep True True, W=I True) Q10 K=62 FAIL (Krawczyk ratio 15.4, sep True True, W=I True) FAILURES 2 (62 lines) 
+Q10 K=58 replaced (start 13, 0.5s, r 1e-10) d1lb 0.487 d2lb 1.382
+Q10 K=62 replaced (start 4, 0.3s, r 1e-10) d1lb 0.374 d2lb 2.583
+rewrote pts_10.jsonl: 62 lines (2 replaced, 0 removed)
+ivcheck: ALL OK (62 lines)
+### family 15: seed index 1 (rank 0) dmin 0.395 smin 0.259 |V| 0.73
+centers done 9.9s
+boxes done 18.9s, failures 0
+initial images done True
+gluing repair round 0 changed 0
+question 15: W = zTXTXtZxtzXTTxt, u = zTXTXtZxtZxt, v = zXTzXTXttZxT (tokens z = x^K, Z = x^-K, t = y, T = y^-1)
+boxes 256 failed 0 min trace-separation lower bound 0.2951
+gluing (either direction): worst ratio 0.7942 (must be < 1)
+phi1: min on left face -0.633212, max on right face -0.563318; phi2: min bottom 0.340215, max top 0.393223
+rectangle widths 0.050000 0.050000 -> K0 = 128
+CERTIFIED: for every K >= 128, u is not conjugate to v or v^-1 in G_K
+Q15 K=2 certified (start 68, 1.7s) d1lb 2.149 d2lb 2.155
+Q15 K=3 certified (start 28, 0.7s) d1lb 0.399 d2lb 0.836
+Q15 K=4 certified (start 19, 0.8s) d1lb 0.177 d2lb 4.583
+Q15 K=5 certified (start 23, 0.8s) d1lb 0.220 d2lb 3.722
+Q15 K=6 certified (start 18, 0.5s) d1lb 1.283 d2lb 1.224
+Q15 K=7 certified (start 15, 0.4s) d1lb 0.424 d2lb 0.960
+Q15 K=8 certified (start 18, 0.7s) d1lb 0.561 d2lb 0.270
+Q15 K=9 certified (start 26, 1.0s) d1lb 1.859 d2lb 2.040
+Q15 K=10 certified (start 19, 0.3s) d1lb 1.188 d2lb 1.063
+Q15 K=11 certified (start 18, 0.3s) d1lb 2.093 d2lb 1.052
+Q15 K=12 certified (start 62, 1.6s) d1lb 0.373 d2lb 0.677
+Q15 K=13 certified (start 5, 0.2s) d1lb 2.000 d2lb 1.211
+Q15 K=14 certified (start 22, 0.4s) d1lb 2.193 d2lb 2.678
+Q15 K=15 certified (start 15, 0.2s) d1lb 0.916 d2lb 1.029
+Q15 K=16 certified (start 14, 0.4s) d1lb 0.345 d2lb 3.350
+Q15 K=17 certified (start 36, 1.4s) d1lb 0.423 d2lb 1.212
+Q15 K=18 certified (start 11, 0.4s) d1lb 1.799 d2lb 1.891
+Q15 K=19 certified (start 19, 0.4s) d1lb 0.397 d2lb 0.980
+Q15 K=20 certified (start 32, 1.0s) d1lb 0.955 d2lb 0.655
+Q15 K=21 certified (start 4, 0.2s) d1lb 0.605 d2lb 1.473
+Q15 K=22 certified (start 48, 1.3s) d1lb 2.352 d2lb 2.588
+Q15 K=23 certified (start 21, 0.6s) d1lb 0.748 d2lb 0.189
+Q15 K=24 certified (start 28, 0.7s) d1lb 1.337 d2lb 0.658
+Q15 K=25 certified (start 8, 0.5s) d1lb 0.482 d2lb 0.615
+Q15 K=26 certified (start 26, 0.6s) d1lb 3.958 d2lb 3.797
+Q15 K=27 certified (start 15, 0.5s) d1lb 2.083 d2lb 0.597
+Q15 K=28 certified (start 10, 0.3s) d1lb 2.172 d2lb 2.232
+Q15 K=29 certified (start 0, 0.1s) d1lb 0.253 d2lb 2.397
+Q15 K=30 certified (start 24, 0.5s) d1lb 1.596 d2lb 1.571
+Q15 K=31 certified (start 4, 0.2s) d1lb 0.278 d2lb 4.556
+Q15 K=32 certified (start 14, 0.3s) d1lb 0.220 d2lb 2.326
+Q15 K=33 certified (start 57, 1.0s) d1lb 0.459 d2lb 1.315
+Q15 K=34 certified (start 6, 0.1s) d1lb 0.121 d2lb 1.380
+Q15 K=35 certified (start 3, 0.1s) d1lb 1.247 d2lb 0.750
+Q15 K=36 certified (start 18, 0.5s) d1lb 0.397 d2lb 0.864
+Q15 K=37 certified (start 4, 0.2s) d1lb 0.956 d2lb 0.934
+Q15 K=38 certified (start 29, 0.5s) d1lb 1.012 d2lb 0.899
+Q15 K=39 certified (start 26, 0.6s) d1lb 1.703 d2lb 1.706
+Q15 K=40 certified (start 33, 0.7s) d1lb 0.143 d2lb 1.108
+Q15 K=41 certified (start 2, 0.2s) d1lb 1.373 d2lb 1.416
+Q15 K=42 certified (start 71, 1.4s) d1lb 2.652 d2lb 0.853
+Q15 K=43 certified (start 6, 0.2s) d1lb 0.500 d2lb 0.511
+Q15 K=44 certified (start 3, 0.1s) d1lb 0.117 d2lb 4.319
+Q15 K=45 certified (start 37, 0.7s) d1lb 1.233 d2lb 2.646
+Q15 K=46 certified (start 8, 0.1s) d1lb 0.168 d2lb 3.947
+Q15 K=47 certified (start 36, 0.5s) d1lb 0.061 d2lb 4.222
+Q15 K=48 certified (start 14, 0.3s) d1lb 0.621 d2lb 1.672
+Q15 K=49 certified (start 12, 0.4s) d1lb 2.161 d2lb 2.694
+Q15 K=50 certified (start 3, 0.1s) d1lb 1.585 d2lb 0.845
+Q15 K=51 certified (start 9, 0.3s) d1lb 0.832 d2lb 1.977
+Q15 K=52 certified (start 9, 0.2s) d1lb 0.032 d2lb 1.921
+Q15 K=53 certified (start 2, 0.1s) d1lb 0.658 d2lb 0.529
+Q15 K=54 certified (start 7, 0.5s) d1lb 0.344 d2lb 2.637
+Q15 K=55 certified (start 83, 1.5s) d1lb 0.740 d2lb 1.467
+Q15 K=56 certified (start 0, 0.0s) d1lb 1.225 d2lb 1.211
+Q15 K=57 certified (start 14, 0.2s) d1lb 0.035 d2lb 0.321
+Q15 K=58 certified (start 9, 0.3s) d1lb 1.366 d2lb 1.385
+Q15 K=59 certified (start 15, 0.2s) d1lb 0.047 d2lb 1.608
+Q15 K=60 certified (start 14, 0.4s) d1lb 0.232 d2lb 3.626
+Q15 K=61 certified (start 5, 0.1s) d1lb 0.407 d2lb 1.254
+Q15 K=62 certified (start 1, 0.1s) d1lb 0.768 d2lb 0.928
+Q15 K=63 certified (start 19, 0.6s) d1lb 0.307 d2lb 1.091
+Q15 K=64 certified (start 5, 0.4s) d1lb 1.919 d2lb 3.387
+Q15 K=65 certified (start 10, 0.3s) d1lb 0.047 d2lb 0.379
+Q15 K=66 certified (start 19, 0.8s) d1lb 0.842 d2lb 1.739
+Q15 K=67 certified (start 7, 0.2s) d1lb 0.103 d2lb 1.728
+Q15 K=68 certified (start 1, 0.2s) d1lb 0.577 d2lb 2.976
+Q15 K=69 certified (start 5, 0.2s) d1lb 0.610 d2lb 0.607
+Q15 K=70 certified (start 8, 0.3s) d1lb 0.483 d2lb 0.963
+Q15 K=71 certified (start 10, 0.3s) d1lb 0.527 d2lb 2.114
+Q15 K=72 certified (start 10, 0.2s) d1lb 0.740 d2lb 1.331
+Q15 K=73 certified (start 35, 0.8s) d1lb 0.217 d2lb 1.736
+Q15 K=74 certified (start 23, 0.5s) d1lb 0.807 d2lb 0.419
+Q15 K=75 certified (start 12, 0.2s) d1lb 0.097 d2lb 0.770
+Q15 K=76 certified (start 7, 0.2s) d1lb 0.864 d2lb 0.831
+Q15 K=77 certified (start 23, 0.5s) d1lb 0.815 d2lb 0.697
+Q15 K=78 certified (start 30, 0.5s) d1lb 0.021 d2lb 0.429
+Q15 K=79 certified (start 4, 0.2s) d1lb 0.141 d2lb 4.015
+Q15 K=80 certified (start 1, 0.2s) d1lb 1.398 d2lb 1.245
+Q15 K=81 certified (start 19, 0.4s) d1lb 0.079 d2lb 0.121
+Q15 K=82 certified (start 11, 0.3s) d1lb 0.365 d2lb 3.977
+Q15 K=83 certified (start 2, 0.1s) d1lb 0.914 d2lb 0.945
+Q15 K=84 certified (start 4, 0.1s) d1lb 2.708 d2lb 2.746
+Q15 K=85 certified (start 0, 0.0s) d1lb 0.407 d2lb 2.182
+Q15 K=86 certified (start 36, 0.4s) d1lb 0.068 d2lb 2.987
+Q15 K=87 certified (start 5, 0.1s) d1lb 0.057 d2lb 0.093
+Q15 K=88 certified (start 8, 0.2s) d1lb 0.637 d2lb 3.012
+Q15 K=89 certified (start 10, 0.5s) d1lb 0.686 d2lb 2.536
+Q15 K=90 certified (start 16, 0.4s) d1lb 1.539 d2lb 2.005
+Q15 K=91 certified (start 15, 0.4s) d1lb 1.317 d2lb 1.100
+Q15 K=92 certified (start 4, 0.1s) d1lb 0.111 d2lb 0.678
+Q15 K=93 certified (start 30, 0.6s) d1lb 2.119 d2lb 1.541
+Q15 K=94 certified (start 18, 0.3s) d1lb 0.340 d2lb 0.337
+Q15 K=95 certified (start 41, 1.1s) d1lb 0.871 d2lb 1.797
+Q15 K=96 certified (start 2, 0.1s) d1lb 0.971 d2lb 1.271
+Q15 K=97 certified (start 7, 0.1s) d1lb 0.786 d2lb 2.590
+Q15 K=98 certified (start 25, 0.3s) d1lb 0.136 d2lb 1.227
+Q15 K=99 certified (start 42, 0.5s) d1lb 0.068 d2lb 0.083
+Q15 K=100 certified (start 7, 0.1s) d1lb 0.259 d2lb 0.323
+Q15 K=101 certified (start 9, 0.2s) d1lb 0.466 d2lb 2.036
+Q15 K=102 certified (start 0, 0.1s) d1lb 2.098 d2lb 2.201
+Q15 K=103 certified (start 10, 0.2s) d1lb 0.759 d2lb 0.982
+Q15 K=104 certified (start 0, 0.1s) d1lb 2.010 d2lb 1.767
+Q15 K=105 certified (start 1, 0.1s) d1lb 0.414 d2lb 1.811
+Q15 K=106 certified (start 10, 0.1s) d1lb 0.600 d2lb 0.620
+Q15 K=107 certified (start 6, 0.3s) d1lb 0.071 d2lb 1.998
+Q15 K=108 certified (start 0, 0.1s) d1lb 1.476 d2lb 2.062
+Q15 K=109 certified (start 12, 0.4s) d1lb 0.253 d2lb 3.945
+Q15 K=110 certified (start 44, 1.2s) d1lb 1.246 d2lb 1.431
+Q15 K=111 certified (start 4, 0.2s) d1lb 0.525 d2lb 2.657
+Q15 K=112 certified (start 14, 0.4s) d1lb 1.733 d2lb 1.778
+Q15 K=113 certified (start 19, 0.5s) d1lb 0.131 d2lb 1.107
+Q15 K=114 certified (start 0, 0.0s) d1lb 0.091 d2lb 0.149
+Q15 K=115 certified (start 15, 0.5s) d1lb 0.287 d2lb 0.286
+Q15 K=116 certified (start 19, 0.5s) d1lb 0.487 d2lb 1.208
+Q15 K=117 certified (start 2, 0.1s) d1lb 0.723 d2lb 1.215
+Q15 K=118 certified (start 13, 0.2s) d1lb 1.071 d2lb 0.806
+Q15 K=119 certified (start 25, 0.4s) d1lb 0.541 d2lb 1.192
+Q15 K=120 certified (start 24, 0.7s) d1lb 0.630 d2lb 1.114
+Q15 K=121 certified (start 1, 0.1s) d1lb 0.751 d2lb 0.466
+Q15 K=122 certified (start 0, 0.0s) d1lb 0.218 d2lb 2.312
+Q15 K=123 certified (start 0, 0.1s) d1lb 1.392 d2lb 1.646
+Q15 K=124 certified (start 4, 0.1s) d1lb 0.420 d2lb 0.460
+Q15 K=125 certified (start 10, 0.1s) d1lb 0.966 d2lb 1.573
+Q15 K=126 certified (start 18, 0.4s) d1lb 0.896 d2lb 0.903
+Q15 K=127 certified (start 18, 0.3s) d1lb 0.273 d2lb 2.762
+ivcheck before ptfix: Q15 K=116 FAIL (Krawczyk ratio 70.7, sep True True, W=I True) Q15 K=122 FAIL (Krawczyk ratio 2.04, sep True True, W=I True) Q15 K=126 FAIL (Krawczyk ratio 4.65, sep True True, W=I True) FAILURES 3 (126 lines) 
+Q15 K=116 replaced (start 4, 0.5s, r 1e-10) d1lb 0.197 d2lb 0.752
+Q15 K=122 replaced (start 0, 0.3s, r 1e-10) d1lb 1.187 d2lb 1.058
+Q15 K=126 replaced (start 4, 0.3s, r 1e-10) d1lb 0.744 d2lb 1.952
+rewrote pts_15.jsonl: 126 lines (3 replaced, 0 removed)
+ivcheck: ALL OK (126 lines)
+## replay: python3 experiments/round42_kfree_ivcheck.py certificates/round42_kfree_ns_points.jsonl
+Q17 K=62 OK (Krawczyk ratio 0.000533, sep True True, W=I True)
+Q17 K=63 OK (Krawczyk ratio 0.000466, sep True True, W=I True)
+ALL OK (1262 lines)
+## replay: python3 experiments/round42_kfree_pointcheck.py certificates/round42_kfree_ns_points.jsonl
+Q17 K=62 OK (contraction 0.135, sep lower bounds 0.399 0.950, Re tr W >= 3.0000)
+Q17 K=63 OK (contraction 0.0638, sep lower bounds 0.225 0.223, Re tr W >= 3.0000)
+ALL OK (1262 lines)
+## replay: python3 experiments/round36_coord_sepcheck.py certificates/round42_kfree_ns_perm.txt
+ALL OK
