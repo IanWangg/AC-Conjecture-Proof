@@ -1,0 +1,476 @@
+# Round 34 stable: cyclic covers and pi_1 of the branched orientation double cover P~ for classes with tw = 2
+# (experiments/round34_stable_alex.py; H_1 by Smith normal form; GAP 4.12 for pi_1)
+
+## B3 component, cap 4 (b3cap4.codes):  python3 -B experiments/round34_stable_alex.py b3cap4.codes --n 2,3,4,5
+b3cap4.codes: 656 classes with tw = 2
+    595  n=2: b0=1 b1=1 tors=()  n=3: b0=1 b1=1 tors=()  n=4: b0=1 b1=1 tors=()  n=5: b0=1 b1=1 tors=()
+     51  n=2: b0=1 b1=1 tors=(3, 3)  n=3: b0=1 b1=1 tors=(2, 2, 2, 2)  n=4: b0=1 b1=1 tors=(3, 3)  n=5: b0=1 b1=1 tors=()
+      8  n=2: b0=1 b1=1 tors=(5, 5)  n=3: b0=1 b1=1 tors=()  n=4: b0=1 b1=1 tors=(5, 5)  n=5: b0=1 b1=1 tors=(2, 2, 2, 2, 2, 2, 2, 2)
+      2  n=2: b0=1 b1=1 tors=(7, 7)  n=3: b0=1 b1=1 tors=()  n=4: b0=1 b1=1 tors=(7, 7)  n=5: b0=1 b1=1 tors=()
+
+## C4 component, cap 10 (c4cap10.codes):  --n 2,3,5
+c4cap10.codes: 168 classes with tw = 2
+    116  n=2: b0=1 b1=1 tors=(5, 5)  n=3: b0=1 b1=1 tors=()  n=5: b0=1 b1=1 tors=(2, 2, 2, 2, 2, 2, 2, 2)
+     43  n=2: b0=1 b1=1 tors=()  n=3: b0=1 b1=1 tors=(2, 2, 2, 2)  n=5: b0=1 b1=1 tors=()
+      9  n=2: b0=1 b1=1 tors=(3, 3)  n=3: b0=1 b1=1 tors=()  n=5: b0=1 b1=1 tors=(2, 2, 2, 2, 2, 2, 2, 2)
+
+## R107small component, cap 12 (r107cap12.codes):  --n 2,3 (all) and --n 2,3,5 --limit 300
+r107cap12.codes: 941 classes with tw = 2
+    941  n=2: b0=1 b1=1 tors=()  n=3: b0=1 b1=1 tors=()
+r107cap12.codes: 300 classes with tw = 2 (first 300)
+    300  n=2: b0=1 b1=1 tors=()  n=3: b0=1 b1=1 tors=()  n=5: b0=1 b1=1 tors=()
+
+## GAP: SimplifiedFpGroup of pi_1(P~) for the first 60 torsion-free tw=2 classes (--gap; script run.g below)
+B3 cap 4:          pi1 = Z (1 generator, 0 relators after Tietze): 60   not simplified to Z: 0
+R107small cap 12:  pi1 = Z (1 generator, 0 relators after Tietze): 0    not simplified to Z: 60 (3-4 generators, 2-3 relators of length ~70-110)
+
+## GAP: low-index subgroups (index <= 3) of pi_1(P~), R107small, first 30 classes: same counts as Z (inconclusive)
+class 0: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 1: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 2: 4 gens 3 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 3: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 4: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 5: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 6: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 7: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 8: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 9: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 10: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 11: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 12: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 13: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 14: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 15: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 16: 4 gens 3 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 17: 4 gens 3 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 18: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 19: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 20: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 21: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 22: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 23: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 24: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 25: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 26: 4 gens 3 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 27: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 28: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+class 29: 3 gens 2 rels; #subgroups of index <= 2..3: [ 2, 3 ]  -> false
+
+## GAP: GQuotients onto A5, PSL(2,7), S3, S4 (number of epimorphisms up to automorphisms of the image), R107small
+class 0: #epimorphisms (up to Aut) onto A5, PSL(2,7), S3, S4: [ 13, 14, 0, 0 ]
+class 1: #epimorphisms (up to Aut) onto A5, PSL(2,7), S3, S4: [ 13, 14, 0, 0 ]
+class 2: #epimorphisms (up to Aut) onto A5, PSL(2,7), S3, S4: [ 13, 14, 0, 0 ]
+class 3: #epimorphisms (up to Aut) onto A5, PSL(2,7), S3, S4: [ 13, 14, 0, 0 ]
+class 4: #epimorphisms (up to Aut) onto A5, PSL(2,7), S3, S4: [ 13, 14, 0, 0 ]
+class 5: #epimorphisms (up to Aut) onto A5, PSL(2,7), S3, S4: [ 13, 14, 0, 0 ]
+class 6: #epimorphisms (up to Aut) onto A5, PSL(2,7), S3, S4: [ 13, 14, 0, 0 ]
+class 7: #epimorphisms (up to Aut) onto A5, PSL(2,7), S3, S4: [ 13, 14, 0, 0 ]
+class 8: #epimorphisms (up to Aut) onto A5, PSL(2,7), S3, S4: [ 13, 14, 0, 0 ]
+class 9: #epimorphisms (up to Aut) onto A5, PSL(2,7), S3, S4: [ 13, 14, 0, 0 ]
+
+## GAP: GQuotients onto A5, R107small, classes in dump order (run5.g, stopped by the 420 s limit after 345 classes)
+class 0: A5 quotients 13   [running: 1 of 1 have an A5 quotient]
+class 1: A5 quotients 13   [running: 2 of 2 have an A5 quotient]
+class 2: A5 quotients 13   [running: 3 of 3 have an A5 quotient]
+class 3: A5 quotients 13   [running: 4 of 4 have an A5 quotient]
+class 4: A5 quotients 13   [running: 5 of 5 have an A5 quotient]
+class 5: A5 quotients 13   [running: 6 of 6 have an A5 quotient]
+class 6: A5 quotients 13   [running: 7 of 7 have an A5 quotient]
+class 7: A5 quotients 13   [running: 8 of 8 have an A5 quotient]
+class 8: A5 quotients 13   [running: 9 of 9 have an A5 quotient]
+class 9: A5 quotients 13   [running: 10 of 10 have an A5 quotient]
+class 10: A5 quotients 13   [running: 11 of 11 have an A5 quotient]
+class 11: A5 quotients 13   [running: 12 of 12 have an A5 quotient]
+class 12: A5 quotients 13   [running: 13 of 13 have an A5 quotient]
+class 13: A5 quotients 13   [running: 14 of 14 have an A5 quotient]
+class 14: A5 quotients 13   [running: 15 of 15 have an A5 quotient]
+class 15: A5 quotients 13   [running: 16 of 16 have an A5 quotient]
+class 16: A5 quotients 13   [running: 17 of 17 have an A5 quotient]
+class 17: A5 quotients 13   [running: 18 of 18 have an A5 quotient]
+class 18: A5 quotients 13   [running: 19 of 19 have an A5 quotient]
+class 19: A5 quotients 13   [running: 20 of 20 have an A5 quotient]
+class 20: A5 quotients 13   [running: 21 of 21 have an A5 quotient]
+class 21: A5 quotients 13   [running: 22 of 22 have an A5 quotient]
+class 22: A5 quotients 13   [running: 23 of 23 have an A5 quotient]
+class 23: A5 quotients 13   [running: 24 of 24 have an A5 quotient]
+class 24: A5 quotients 13   [running: 25 of 25 have an A5 quotient]
+class 25: A5 quotients 13   [running: 26 of 26 have an A5 quotient]
+class 26: A5 quotients 13   [running: 27 of 27 have an A5 quotient]
+class 27: A5 quotients 13   [running: 28 of 28 have an A5 quotient]
+class 28: A5 quotients 13   [running: 29 of 29 have an A5 quotient]
+class 29: A5 quotients 13   [running: 30 of 30 have an A5 quotient]
+class 30: A5 quotients 13   [running: 31 of 31 have an A5 quotient]
+class 31: A5 quotients 13   [running: 32 of 32 have an A5 quotient]
+class 32: A5 quotients 13   [running: 33 of 33 have an A5 quotient]
+class 33: A5 quotients 13   [running: 34 of 34 have an A5 quotient]
+class 34: A5 quotients 13   [running: 35 of 35 have an A5 quotient]
+class 35: A5 quotients 13   [running: 36 of 36 have an A5 quotient]
+class 36: A5 quotients 13   [running: 37 of 37 have an A5 quotient]
+class 37: A5 quotients 13   [running: 38 of 38 have an A5 quotient]
+class 38: A5 quotients 13   [running: 39 of 39 have an A5 quotient]
+class 39: A5 quotients 13   [running: 40 of 40 have an A5 quotient]
+class 40: A5 quotients 13   [running: 41 of 41 have an A5 quotient]
+class 41: A5 quotients 13   [running: 42 of 42 have an A5 quotient]
+class 42: A5 quotients 13   [running: 43 of 43 have an A5 quotient]
+class 43: A5 quotients 13   [running: 44 of 44 have an A5 quotient]
+class 44: A5 quotients 13   [running: 45 of 45 have an A5 quotient]
+class 45: A5 quotients 13   [running: 46 of 46 have an A5 quotient]
+class 46: A5 quotients 13   [running: 47 of 47 have an A5 quotient]
+class 47: A5 quotients 13   [running: 48 of 48 have an A5 quotient]
+class 48: A5 quotients 13   [running: 49 of 49 have an A5 quotient]
+class 49: A5 quotients 13   [running: 50 of 50 have an A5 quotient]
+class 50: A5 quotients 13   [running: 51 of 51 have an A5 quotient]
+class 51: A5 quotients 13   [running: 52 of 52 have an A5 quotient]
+class 52: A5 quotients 13   [running: 53 of 53 have an A5 quotient]
+class 53: A5 quotients 13   [running: 54 of 54 have an A5 quotient]
+class 54: A5 quotients 13   [running: 55 of 55 have an A5 quotient]
+class 55: A5 quotients 13   [running: 56 of 56 have an A5 quotient]
+class 56: A5 quotients 13   [running: 57 of 57 have an A5 quotient]
+class 57: A5 quotients 13   [running: 58 of 58 have an A5 quotient]
+class 58: A5 quotients 13   [running: 59 of 59 have an A5 quotient]
+class 59: A5 quotients 13   [running: 60 of 60 have an A5 quotient]
+class 60: A5 quotients 13   [running: 61 of 61 have an A5 quotient]
+class 61: A5 quotients 13   [running: 62 of 62 have an A5 quotient]
+class 62: A5 quotients 13   [running: 63 of 63 have an A5 quotient]
+class 63: A5 quotients 13   [running: 64 of 64 have an A5 quotient]
+class 64: A5 quotients 13   [running: 65 of 65 have an A5 quotient]
+class 65: A5 quotients 13   [running: 66 of 66 have an A5 quotient]
+class 66: A5 quotients 13   [running: 67 of 67 have an A5 quotient]
+class 67: A5 quotients 13   [running: 68 of 68 have an A5 quotient]
+class 68: A5 quotients 13   [running: 69 of 69 have an A5 quotient]
+class 69: A5 quotients 13   [running: 70 of 70 have an A5 quotient]
+class 70: A5 quotients 13   [running: 71 of 71 have an A5 quotient]
+class 71: A5 quotients 13   [running: 72 of 72 have an A5 quotient]
+class 72: A5 quotients 13   [running: 73 of 73 have an A5 quotient]
+class 73: A5 quotients 13   [running: 74 of 74 have an A5 quotient]
+class 74: A5 quotients 13   [running: 75 of 75 have an A5 quotient]
+class 75: A5 quotients 13   [running: 76 of 76 have an A5 quotient]
+class 76: A5 quotients 13   [running: 77 of 77 have an A5 quotient]
+class 77: A5 quotients 13   [running: 78 of 78 have an A5 quotient]
+class 78: A5 quotients 13   [running: 79 of 79 have an A5 quotient]
+class 79: A5 quotients 13   [running: 80 of 80 have an A5 quotient]
+class 80: A5 quotients 13   [running: 81 of 81 have an A5 quotient]
+class 81: A5 quotients 13   [running: 82 of 82 have an A5 quotient]
+class 82: A5 quotients 13   [running: 83 of 83 have an A5 quotient]
+class 83: A5 quotients 13   [running: 84 of 84 have an A5 quotient]
+class 84: A5 quotients 13   [running: 85 of 85 have an A5 quotient]
+class 85: A5 quotients 13   [running: 86 of 86 have an A5 quotient]
+class 86: A5 quotients 13   [running: 87 of 87 have an A5 quotient]
+class 87: A5 quotients 13   [running: 88 of 88 have an A5 quotient]
+class 88: A5 quotients 13   [running: 89 of 89 have an A5 quotient]
+class 89: A5 quotients 13   [running: 90 of 90 have an A5 quotient]
+class 90: A5 quotients 13   [running: 91 of 91 have an A5 quotient]
+class 91: A5 quotients 13   [running: 92 of 92 have an A5 quotient]
+class 92: A5 quotients 13   [running: 93 of 93 have an A5 quotient]
+class 93: A5 quotients 13   [running: 94 of 94 have an A5 quotient]
+class 94: A5 quotients 13   [running: 95 of 95 have an A5 quotient]
+class 95: A5 quotients 13   [running: 96 of 96 have an A5 quotient]
+class 96: A5 quotients 13   [running: 97 of 97 have an A5 quotient]
+class 97: A5 quotients 13   [running: 98 of 98 have an A5 quotient]
+class 98: A5 quotients 13   [running: 99 of 99 have an A5 quotient]
+class 99: A5 quotients 13   [running: 100 of 100 have an A5 quotient]
+class 100: A5 quotients 13   [running: 101 of 101 have an A5 quotient]
+class 101: A5 quotients 13   [running: 102 of 102 have an A5 quotient]
+class 102: A5 quotients 13   [running: 103 of 103 have an A5 quotient]
+class 103: A5 quotients 13   [running: 104 of 104 have an A5 quotient]
+class 104: A5 quotients 13   [running: 105 of 105 have an A5 quotient]
+class 105: A5 quotients 13   [running: 106 of 106 have an A5 quotient]
+class 106: A5 quotients 13   [running: 107 of 107 have an A5 quotient]
+class 107: A5 quotients 13   [running: 108 of 108 have an A5 quotient]
+class 108: A5 quotients 13   [running: 109 of 109 have an A5 quotient]
+class 109: A5 quotients 13   [running: 110 of 110 have an A5 quotient]
+class 110: A5 quotients 13   [running: 111 of 111 have an A5 quotient]
+class 111: A5 quotients 13   [running: 112 of 112 have an A5 quotient]
+class 112: A5 quotients 13   [running: 113 of 113 have an A5 quotient]
+class 113: A5 quotients 13   [running: 114 of 114 have an A5 quotient]
+class 114: A5 quotients 13   [running: 115 of 115 have an A5 quotient]
+class 115: A5 quotients 13   [running: 116 of 116 have an A5 quotient]
+class 116: A5 quotients 13   [running: 117 of 117 have an A5 quotient]
+class 117: A5 quotients 13   [running: 118 of 118 have an A5 quotient]
+class 118: A5 quotients 13   [running: 119 of 119 have an A5 quotient]
+class 119: A5 quotients 13   [running: 120 of 120 have an A5 quotient]
+class 120: A5 quotients 13   [running: 121 of 121 have an A5 quotient]
+class 121: A5 quotients 13   [running: 122 of 122 have an A5 quotient]
+class 122: A5 quotients 13   [running: 123 of 123 have an A5 quotient]
+class 123: A5 quotients 13   [running: 124 of 124 have an A5 quotient]
+class 124: A5 quotients 13   [running: 125 of 125 have an A5 quotient]
+class 125: A5 quotients 13   [running: 126 of 126 have an A5 quotient]
+class 126: A5 quotients 13   [running: 127 of 127 have an A5 quotient]
+class 127: A5 quotients 13   [running: 128 of 128 have an A5 quotient]
+class 128: A5 quotients 13   [running: 129 of 129 have an A5 quotient]
+class 129: A5 quotients 13   [running: 130 of 130 have an A5 quotient]
+class 130: A5 quotients 13   [running: 131 of 131 have an A5 quotient]
+class 131: A5 quotients 13   [running: 132 of 132 have an A5 quotient]
+class 132: A5 quotients 13   [running: 133 of 133 have an A5 quotient]
+class 133: A5 quotients 13   [running: 134 of 134 have an A5 quotient]
+class 134: A5 quotients 13   [running: 135 of 135 have an A5 quotient]
+class 135: A5 quotients 13   [running: 136 of 136 have an A5 quotient]
+class 136: A5 quotients 13   [running: 137 of 137 have an A5 quotient]
+class 137: A5 quotients 13   [running: 138 of 138 have an A5 quotient]
+class 138: A5 quotients 13   [running: 139 of 139 have an A5 quotient]
+class 139: A5 quotients 13   [running: 140 of 140 have an A5 quotient]
+class 140: A5 quotients 13   [running: 141 of 141 have an A5 quotient]
+class 141: A5 quotients 13   [running: 142 of 142 have an A5 quotient]
+class 142: A5 quotients 13   [running: 143 of 143 have an A5 quotient]
+class 143: A5 quotients 13   [running: 144 of 144 have an A5 quotient]
+class 144: A5 quotients 13   [running: 145 of 145 have an A5 quotient]
+class 145: A5 quotients 13   [running: 146 of 146 have an A5 quotient]
+class 146: A5 quotients 13   [running: 147 of 147 have an A5 quotient]
+class 147: A5 quotients 13   [running: 148 of 148 have an A5 quotient]
+class 148: A5 quotients 13   [running: 149 of 149 have an A5 quotient]
+class 149: A5 quotients 13   [running: 150 of 150 have an A5 quotient]
+class 150: A5 quotients 13   [running: 151 of 151 have an A5 quotient]
+class 151: A5 quotients 13   [running: 152 of 152 have an A5 quotient]
+class 152: A5 quotients 13   [running: 153 of 153 have an A5 quotient]
+class 153: A5 quotients 13   [running: 154 of 154 have an A5 quotient]
+class 154: A5 quotients 13   [running: 155 of 155 have an A5 quotient]
+class 155: A5 quotients 13   [running: 156 of 156 have an A5 quotient]
+class 156: A5 quotients 13   [running: 157 of 157 have an A5 quotient]
+class 157: A5 quotients 13   [running: 158 of 158 have an A5 quotient]
+class 158: A5 quotients 13   [running: 159 of 159 have an A5 quotient]
+class 159: A5 quotients 13   [running: 160 of 160 have an A5 quotient]
+class 160: A5 quotients 13   [running: 161 of 161 have an A5 quotient]
+class 161: A5 quotients 13   [running: 162 of 162 have an A5 quotient]
+class 162: A5 quotients 13   [running: 163 of 163 have an A5 quotient]
+class 163: A5 quotients 13   [running: 164 of 164 have an A5 quotient]
+class 164: A5 quotients 13   [running: 165 of 165 have an A5 quotient]
+class 165: A5 quotients 13   [running: 166 of 166 have an A5 quotient]
+class 166: A5 quotients 13   [running: 167 of 167 have an A5 quotient]
+class 167: A5 quotients 13   [running: 168 of 168 have an A5 quotient]
+class 168: A5 quotients 13   [running: 169 of 169 have an A5 quotient]
+class 169: A5 quotients 13   [running: 170 of 170 have an A5 quotient]
+class 170: A5 quotients 13   [running: 171 of 171 have an A5 quotient]
+class 171: A5 quotients 13   [running: 172 of 172 have an A5 quotient]
+class 172: A5 quotients 13   [running: 173 of 173 have an A5 quotient]
+class 173: A5 quotients 13   [running: 174 of 174 have an A5 quotient]
+class 174: A5 quotients 13   [running: 175 of 175 have an A5 quotient]
+class 175: A5 quotients 13   [running: 176 of 176 have an A5 quotient]
+class 176: A5 quotients 13   [running: 177 of 177 have an A5 quotient]
+class 177: A5 quotients 13   [running: 178 of 178 have an A5 quotient]
+class 178: A5 quotients 13   [running: 179 of 179 have an A5 quotient]
+class 179: A5 quotients 13   [running: 180 of 180 have an A5 quotient]
+class 180: A5 quotients 13   [running: 181 of 181 have an A5 quotient]
+class 181: A5 quotients 13   [running: 182 of 182 have an A5 quotient]
+class 182: A5 quotients 13   [running: 183 of 183 have an A5 quotient]
+class 183: A5 quotients 13   [running: 184 of 184 have an A5 quotient]
+class 184: A5 quotients 13   [running: 185 of 185 have an A5 quotient]
+class 185: A5 quotients 13   [running: 186 of 186 have an A5 quotient]
+class 186: A5 quotients 13   [running: 187 of 187 have an A5 quotient]
+class 187: A5 quotients 13   [running: 188 of 188 have an A5 quotient]
+class 188: A5 quotients 13   [running: 189 of 189 have an A5 quotient]
+class 189: A5 quotients 13   [running: 190 of 190 have an A5 quotient]
+class 190: A5 quotients 13   [running: 191 of 191 have an A5 quotient]
+class 191: A5 quotients 13   [running: 192 of 192 have an A5 quotient]
+class 192: A5 quotients 13   [running: 193 of 193 have an A5 quotient]
+class 193: A5 quotients 13   [running: 194 of 194 have an A5 quotient]
+class 194: A5 quotients 13   [running: 195 of 195 have an A5 quotient]
+class 195: A5 quotients 13   [running: 196 of 196 have an A5 quotient]
+class 196: A5 quotients 13   [running: 197 of 197 have an A5 quotient]
+class 197: A5 quotients 13   [running: 198 of 198 have an A5 quotient]
+class 198: A5 quotients 13   [running: 199 of 199 have an A5 quotient]
+class 199: A5 quotients 13   [running: 200 of 200 have an A5 quotient]
+class 200: A5 quotients 13   [running: 201 of 201 have an A5 quotient]
+class 201: A5 quotients 13   [running: 202 of 202 have an A5 quotient]
+class 202: A5 quotients 13   [running: 203 of 203 have an A5 quotient]
+class 203: A5 quotients 13   [running: 204 of 204 have an A5 quotient]
+class 204: A5 quotients 13   [running: 205 of 205 have an A5 quotient]
+class 205: A5 quotients 13   [running: 206 of 206 have an A5 quotient]
+class 206: A5 quotients 13   [running: 207 of 207 have an A5 quotient]
+class 207: A5 quotients 13   [running: 208 of 208 have an A5 quotient]
+class 208: A5 quotients 13   [running: 209 of 209 have an A5 quotient]
+class 209: A5 quotients 13   [running: 210 of 210 have an A5 quotient]
+class 210: A5 quotients 13   [running: 211 of 211 have an A5 quotient]
+class 211: A5 quotients 13   [running: 212 of 212 have an A5 quotient]
+class 212: A5 quotients 13   [running: 213 of 213 have an A5 quotient]
+class 213: A5 quotients 13   [running: 214 of 214 have an A5 quotient]
+class 214: A5 quotients 13   [running: 215 of 215 have an A5 quotient]
+class 215: A5 quotients 13   [running: 216 of 216 have an A5 quotient]
+class 216: A5 quotients 13   [running: 217 of 217 have an A5 quotient]
+class 217: A5 quotients 13   [running: 218 of 218 have an A5 quotient]
+class 218: A5 quotients 13   [running: 219 of 219 have an A5 quotient]
+class 219: A5 quotients 13   [running: 220 of 220 have an A5 quotient]
+class 220: A5 quotients 13   [running: 221 of 221 have an A5 quotient]
+class 221: A5 quotients 13   [running: 222 of 222 have an A5 quotient]
+class 222: A5 quotients 13   [running: 223 of 223 have an A5 quotient]
+class 223: A5 quotients 13   [running: 224 of 224 have an A5 quotient]
+class 224: A5 quotients 13   [running: 225 of 225 have an A5 quotient]
+class 225: A5 quotients 13   [running: 226 of 226 have an A5 quotient]
+class 226: A5 quotients 13   [running: 227 of 227 have an A5 quotient]
+class 227: A5 quotients 13   [running: 228 of 228 have an A5 quotient]
+class 228: A5 quotients 13   [running: 229 of 229 have an A5 quotient]
+class 229: A5 quotients 13   [running: 230 of 230 have an A5 quotient]
+class 230: A5 quotients 13   [running: 231 of 231 have an A5 quotient]
+class 231: A5 quotients 13   [running: 232 of 232 have an A5 quotient]
+class 232: A5 quotients 13   [running: 233 of 233 have an A5 quotient]
+class 233: A5 quotients 13   [running: 234 of 234 have an A5 quotient]
+class 234: A5 quotients 13   [running: 235 of 235 have an A5 quotient]
+class 235: A5 quotients 13   [running: 236 of 236 have an A5 quotient]
+class 236: A5 quotients 13   [running: 237 of 237 have an A5 quotient]
+class 237: A5 quotients 13   [running: 238 of 238 have an A5 quotient]
+class 238: A5 quotients 13   [running: 239 of 239 have an A5 quotient]
+class 239: A5 quotients 13   [running: 240 of 240 have an A5 quotient]
+class 240: A5 quotients 13   [running: 241 of 241 have an A5 quotient]
+class 241: A5 quotients 13   [running: 242 of 242 have an A5 quotient]
+class 242: A5 quotients 13   [running: 243 of 243 have an A5 quotient]
+class 243: A5 quotients 13   [running: 244 of 244 have an A5 quotient]
+class 244: A5 quotients 13   [running: 245 of 245 have an A5 quotient]
+class 245: A5 quotients 13   [running: 246 of 246 have an A5 quotient]
+class 246: A5 quotients 13   [running: 247 of 247 have an A5 quotient]
+class 247: A5 quotients 13   [running: 248 of 248 have an A5 quotient]
+class 248: A5 quotients 13   [running: 249 of 249 have an A5 quotient]
+class 249: A5 quotients 13   [running: 250 of 250 have an A5 quotient]
+class 250: A5 quotients 13   [running: 251 of 251 have an A5 quotient]
+class 251: A5 quotients 13   [running: 252 of 252 have an A5 quotient]
+class 252: A5 quotients 13   [running: 253 of 253 have an A5 quotient]
+class 253: A5 quotients 13   [running: 254 of 254 have an A5 quotient]
+class 254: A5 quotients 13   [running: 255 of 255 have an A5 quotient]
+class 255: A5 quotients 13   [running: 256 of 256 have an A5 quotient]
+class 256: A5 quotients 13   [running: 257 of 257 have an A5 quotient]
+class 257: A5 quotients 13   [running: 258 of 258 have an A5 quotient]
+class 258: A5 quotients 13   [running: 259 of 259 have an A5 quotient]
+class 259: A5 quotients 13   [running: 260 of 260 have an A5 quotient]
+class 260: A5 quotients 13   [running: 261 of 261 have an A5 quotient]
+class 261: A5 quotients 13   [running: 262 of 262 have an A5 quotient]
+class 262: A5 quotients 13   [running: 263 of 263 have an A5 quotient]
+class 263: A5 quotients 13   [running: 264 of 264 have an A5 quotient]
+class 264: A5 quotients 13   [running: 265 of 265 have an A5 quotient]
+class 265: A5 quotients 13   [running: 266 of 266 have an A5 quotient]
+class 266: A5 quotients 13   [running: 267 of 267 have an A5 quotient]
+class 267: A5 quotients 13   [running: 268 of 268 have an A5 quotient]
+class 268: A5 quotients 13   [running: 269 of 269 have an A5 quotient]
+class 269: A5 quotients 13   [running: 270 of 270 have an A5 quotient]
+class 270: A5 quotients 13   [running: 271 of 271 have an A5 quotient]
+class 271: A5 quotients 13   [running: 272 of 272 have an A5 quotient]
+class 272: A5 quotients 13   [running: 273 of 273 have an A5 quotient]
+class 273: A5 quotients 13   [running: 274 of 274 have an A5 quotient]
+class 274: A5 quotients 13   [running: 275 of 275 have an A5 quotient]
+class 275: A5 quotients 13   [running: 276 of 276 have an A5 quotient]
+class 276: A5 quotients 13   [running: 277 of 277 have an A5 quotient]
+class 277: A5 quotients 13   [running: 278 of 278 have an A5 quotient]
+class 278: A5 quotients 13   [running: 279 of 279 have an A5 quotient]
+class 279: A5 quotients 13   [running: 280 of 280 have an A5 quotient]
+class 280: A5 quotients 13   [running: 281 of 281 have an A5 quotient]
+class 281: A5 quotients 13   [running: 282 of 282 have an A5 quotient]
+class 282: A5 quotients 13   [running: 283 of 283 have an A5 quotient]
+class 283: A5 quotients 13   [running: 284 of 284 have an A5 quotient]
+class 284: A5 quotients 13   [running: 285 of 285 have an A5 quotient]
+class 285: A5 quotients 13   [running: 286 of 286 have an A5 quotient]
+class 286: A5 quotients 13   [running: 287 of 287 have an A5 quotient]
+class 287: A5 quotients 13   [running: 288 of 288 have an A5 quotient]
+class 288: A5 quotients 13   [running: 289 of 289 have an A5 quotient]
+class 289: A5 quotients 13   [running: 290 of 290 have an A5 quotient]
+class 290: A5 quotients 13   [running: 291 of 291 have an A5 quotient]
+class 291: A5 quotients 13   [running: 292 of 292 have an A5 quotient]
+class 292: A5 quotients 13   [running: 293 of 293 have an A5 quotient]
+class 293: A5 quotients 13   [running: 294 of 294 have an A5 quotient]
+class 294: A5 quotients 13   [running: 295 of 295 have an A5 quotient]
+class 295: A5 quotients 13   [running: 296 of 296 have an A5 quotient]
+class 296: A5 quotients 13   [running: 297 of 297 have an A5 quotient]
+class 297: A5 quotients 13   [running: 298 of 298 have an A5 quotient]
+class 298: A5 quotients 13   [running: 299 of 299 have an A5 quotient]
+class 299: A5 quotients 13   [running: 300 of 300 have an A5 quotient]
+class 300: A5 quotients 13   [running: 301 of 301 have an A5 quotient]
+class 301: A5 quotients 13   [running: 302 of 302 have an A5 quotient]
+class 302: A5 quotients 13   [running: 303 of 303 have an A5 quotient]
+class 303: A5 quotients 13   [running: 304 of 304 have an A5 quotient]
+class 304: A5 quotients 13   [running: 305 of 305 have an A5 quotient]
+class 305: A5 quotients 13   [running: 306 of 306 have an A5 quotient]
+class 306: A5 quotients 13   [running: 307 of 307 have an A5 quotient]
+class 307: A5 quotients 13   [running: 308 of 308 have an A5 quotient]
+class 308: A5 quotients 13   [running: 309 of 309 have an A5 quotient]
+class 309: A5 quotients 13   [running: 310 of 310 have an A5 quotient]
+class 310: A5 quotients 13   [running: 311 of 311 have an A5 quotient]
+class 311: A5 quotients 13   [running: 312 of 312 have an A5 quotient]
+class 312: A5 quotients 13   [running: 313 of 313 have an A5 quotient]
+class 313: A5 quotients 13   [running: 314 of 314 have an A5 quotient]
+class 314: A5 quotients 13   [running: 315 of 315 have an A5 quotient]
+class 315: A5 quotients 13   [running: 316 of 316 have an A5 quotient]
+class 316: A5 quotients 13   [running: 317 of 317 have an A5 quotient]
+class 317: A5 quotients 13   [running: 318 of 318 have an A5 quotient]
+class 318: A5 quotients 13   [running: 319 of 319 have an A5 quotient]
+class 319: A5 quotients 13   [running: 320 of 320 have an A5 quotient]
+class 320: A5 quotients 13   [running: 321 of 321 have an A5 quotient]
+class 321: A5 quotients 13   [running: 322 of 322 have an A5 quotient]
+class 322: A5 quotients 13   [running: 323 of 323 have an A5 quotient]
+class 323: A5 quotients 13   [running: 324 of 324 have an A5 quotient]
+class 324: A5 quotients 13   [running: 325 of 325 have an A5 quotient]
+class 325: A5 quotients 13   [running: 326 of 326 have an A5 quotient]
+class 326: A5 quotients 13   [running: 327 of 327 have an A5 quotient]
+class 327: A5 quotients 13   [running: 328 of 328 have an A5 quotient]
+class 328: A5 quotients 13   [running: 329 of 329 have an A5 quotient]
+class 329: A5 quotients 13   [running: 330 of 330 have an A5 quotient]
+class 330: A5 quotients 13   [running: 331 of 331 have an A5 quotient]
+class 331: A5 quotients 13   [running: 332 of 332 have an A5 quotient]
+class 332: A5 quotients 13   [running: 333 of 333 have an A5 quotient]
+class 333: A5 quotients 13   [running: 334 of 334 have an A5 quotient]
+class 334: A5 quotients 13   [running: 335 of 335 have an A5 quotient]
+class 335: A5 quotients 13   [running: 336 of 336 have an A5 quotient]
+class 336: A5 quotients 13   [running: 337 of 337 have an A5 quotient]
+class 337: A5 quotients 13   [running: 338 of 338 have an A5 quotient]
+class 338: A5 quotients 13   [running: 339 of 339 have an A5 quotient]
+class 339: A5 quotients 13   [running: 340 of 340 have an A5 quotient]
+class 340: A5 quotients 13   [running: 341 of 341 have an A5 quotient]
+class 341: A5 quotients 13   [running: 342 of 342 have an A5 quotient]
+class 342: A5 quotients 13   [running: 343 of 343 have an A5 quotient]
+class 343: A5 quotients 13   [running: 344 of 344 have an A5 quotient]
+class 344: A5 quotients 13   [running: 345 of 345 have an A5 quotient]
+
+## GAP scripts
+### run.g
+Read(FILE);;
+cnt := [0, 0, 0];;
+for r in RES do
+  F := FreeGroup(r[2]);; g := GeneratorsOfGroup(F);;
+  rels := List(r[3], w -> Product(List(w, i -> g[AbsInt(i)]^SignInt(i))));;
+  G := F / rels;;
+  H := SimplifiedFpGroup(G);;
+  ng := Length(GeneratorsOfGroup(H));; nr := Length(RelatorsOfFpGroup(H));;
+  if ng = 1 and nr = 0 then cnt[1] := cnt[1] + 1;
+  else
+    cnt[2] := cnt[2] + 1;
+    Print("class ", r[1], ": simplified to ", ng, " generators, ", nr, " relators, lengths ",
+          List(RelatorsOfFpGroup(H), Length), " abelian invariants ", AbelianInvariants(G), "\n");
+  fi;
+od;
+Print("pi1 = Z (free of rank 1 after Tietze): ", cnt[1], "   not simplified to Z: ", cnt[2], "\n");
+QUIT;
+### run3.g
+Read(FILE);;
+for r in RES{[1..NMAX]} do
+  F := FreeGroup(r[2]);; gg := GeneratorsOfGroup(F);;
+  rels := List(r[3], w -> Product(List(w, i -> gg[AbsInt(i)]^SignInt(i))));;
+  G := F / rels;;
+  H := SimplifiedFpGroup(G);;
+  ng := Length(GeneratorsOfGroup(H));; nr := Length(RelatorsOfFpGroup(H));;
+  if ng = 1 and nr = 0 then Print("class ", r[1], ": Z\n");
+  else
+    L := List([2..MAXIDX], n -> Length(LowIndexSubgroupsFpGroup(H, n)));;
+    Print("class ", r[1], ": ", ng, " gens ", nr, " rels; #subgroups of index <= 2..", MAXIDX, ": ", L,
+          "  -> ", ForAny([1..Length(L)], k -> L[k] > k + 1), "\n");
+  fi;
+od;
+QUIT;
+### run4.g
+Read(FILE);;
+for r in RES{[1..NMAX]} do
+  F := FreeGroup(r[2]);; gg := GeneratorsOfGroup(F);;
+  rels := List(r[3], w -> Product(List(w, i -> gg[AbsInt(i)]^SignInt(i))));;
+  G := F / rels;;
+  H := SimplifiedFpGroup(G);;
+  q := List([AlternatingGroup(5), PSL(2,7), SymmetricGroup(3), SymmetricGroup(4)], Q -> Length(GQuotients(H, Q)));;
+  Print("class ", r[1], ": #epimorphisms (up to Aut) onto A5, PSL(2,7), S3, S4: ", q, "\n");
+od;
+QUIT;
+### run5.g
+Read(FILE);;
+cnt := 0;; tot := 0;;
+for r in RES{[1..Minimum(NMAX, Length(RES))]} do
+  F := FreeGroup(r[2]);; gg := GeneratorsOfGroup(F);;
+  rels := List(r[3], w -> Product(List(w, i -> gg[AbsInt(i)]^SignInt(i))));;
+  G := F / rels;;
+  H := SimplifiedFpGroup(G);;
+  q := Length(GQuotients(H, AlternatingGroup(5)));;
+  tot := tot + 1;; if q > 0 then cnt := cnt + 1; fi;
+  Print("class ", r[1], ": A5 quotients ", q, "   [running: ", cnt, " of ", tot, " have an A5 quotient]\n");
+od;
+QUIT;
