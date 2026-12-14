@@ -1,0 +1,89 @@
+# Research round 42
+
+2026-12-14. This is the nineteenth disproof-directed round ([plan](round-42-plan.md)). Five independent researchers (Opus, maximum effort) worked in one 4 vCPU / 15 GB workspace. **No disproof of the ordinary or stable Andrews–Curtis conjecture was found.**
+
+The round settled five things:
+- **Conjecture MB has an exact reformulation, the direct question is closed for g = 1, and Claim 7′ is proved on Γ** ([twfam](round-42-twfam.md)).
+  - Proposition MB′ (Lean): for a finite quotient K, some member v has K_v metabelian iff ⟨⟨πv⟩⟩ ⊇ [L, L], and K_v cyclic iff ⟨⟨πv⟩⟩ ⊇ L (L = [πN₁, πN₂]). Certification is upward-closed, so among central p-extensions only the relative p-central cover needs testing. Battery: E10 and its 2-, 3-, 5-covers, all 36 transitive actions of degree ≤ 4 and 47 of degree 5 with 332 relative covers and 811 second covers: **no certifying quotient**, and every K tested has a member with K_v cyclic (Conjecture MC, stronger than MB).
+  - The direct question "is t ~ T in G_w for a member w?": no word gTg⁻¹t⁻¹ is a member, for any g (certificate). If T = t in G_w (the case g = 1, and every g ∈ ⟨t⟩⟨T⟩), then w is primitive and E562 would be AC-trivial (proved, modulo the external structure theorem for one-relator groups with centre). A metabelian G_w is ℤ or BS(1, 2) (Moldavanskii, external), and the BS(1, 2) case with w an automorphic image of yxYXX is again AC-trivial.
+  - Claim 7′ (R40) holds on Γ = ⟨T_P, L₂, R_P⟩ for P = 5, 7: the only coincidences are I and R_P (window lemma and ping-pong; the inequalities and the algebra are in Lean). Whether μ(Σ) = Γ is open; it is now a question about Nielsen classes of generating pairs (x^A, y^B) of the torus knot group G_P. The first candidates outside Γ·(1, 1), e.g. (x⁶, y⁵), are not separated from (x, y) by any finite or SL₂ invariant tested.
+- **V20b bwl 27 L 27 is almost a certified closure; the conjectured ladder bound 2m − 1 is false** ([exact](round-42-exact.md)).
+  - A two-phase engine (`--famfromsig`) runs the family test from a finished signature (727 MB instead of > 3 GB). On bwl 27: 7,140,683 triples, FAMESC 0, FAMOPEN 2,432, all 2,432 separated by a certificate (57 FTHREE, 2,372 MAT over PSL/SL/GL(2, p ≤ 41), 3 PERM of degree 8); the INFSTAB class is decided (no element outside D); the HUBOPEN list is complete (3 lines, Lean `hub_sep`).
+  - Two gaps remain: the frame-coincidence checks of the last 23,992 of 2,366,492 BFS nodes (the rerun reached 99.0 % in 90 minutes), and **2 P3 components that are not exact at L = 27**: in each, a Dehn-reduced partner of length 25 or 27 is joined to the component's word only through words of length 28.
+  - Proposition E0 certifies 808,037 of the 808,468 P3 pairs without balls (|DR| = 1); no pair has a brick-wall partner.
+  - On 1,814 two-column ladders the least joining cap is exactly max(|u|, |v|) + |f₀| + |f₁|, and 32 lines reach excess **2m**, so "excess ≤ 2m − 1" (Round 42 plan, Question 3) is false. Proposition L′ says when 2m − 1 suffices (Lean core `ExactLadder`).
+- **Q8, Q9 and Q107 are separated for every K ≥ 2** ([kfree](round-42-kfree.md)).
+  - For each K there is ρ: G_K → SU(3) with tr ρ(u) ∉ {tr ρ(v), conj tr ρ(v)} (Lean `KFreeTrace.not_QC_of_trace` turns this into non-conjugacy), except Q8, Q9 at K = 2, which use permutation quotients. Small K: 115 point certificates (Krawczyk boxes, two independent interval checks). Large K (K ≥ 33 or 34): a K-free surface in SU(3) with a Poincaré–Miranda lemma on 3 × 1024 grid boxes (one implementation).
+  - The same pipeline separates 17 of the 18 lifted NOSHAPE families of Round 41 for every K ≥ 2 (family 9 is open).
+  - Q8 and Q9 are also periodically blind at the other residue (Lean `KFreePeriodic2`, BS(3,4), conjugator y⁻⁴¹), which is why the separating representations need ρ(x) of infinite order.
+  - This closes the three collapse questions Round 41 left open (Q8, Q9, Q107 uniformly in K); of Round 41's 18 lifted NOSHAPE families, only family 9 is open.
+- **H₄ cannot be decided by linear representations; C1 has no PGL(4) image in characteristic 0** ([en](round-42-en.md)).
+  - Theorem H (proved): in every characteristic-0 representation of H₄, ρ(q) is semisimple of odd order dividing lcm(2^j − 1 : j ≤ dim), and over every field ρ(q) has finite order. So the Round 41 invariant (ρ(q) non-semisimple) never exists, and if ord q = ∞ then H₄ is not linear over any field. The same holds for ⟨p, q | p^m q p^{−m} = q^r, w⟩ whenever w has non-zero exponent sum in p.
+  - C1 type (4,4,8), the last open type: the rigid subcase is excluded in every characteristic (exact norms, gcd 1 on all 28 orbits); Gröbner bases without gauge fixing or irreducibility give the unit ideal over ℚ(ζ₇₇) for all 8 Galois orbits and in characteristics 2, 3, 7, 11, 23, 43, 463, 617, 1000231, 1000847, 1003003. So **C1 has no non-trivial PGL(4, F) image when char F = 0** or char F is one of these 11 primes; only finitely many characteristics remain open, and which ones is not known.
+  - The B_n family test was not advanced.
+- **Stable route: R107 and C4 survive cap V + 2; the tw = 2 double cover is a knot exterior with square Alexander module** ([stable](round-42-stable.md)).
+  - C4's cap-11 component (1,801,776 classes, two engines) and R107small's cap-13 component (17,850,245 classes, one engine) are exhausted: no untwisted class, no greedy-free class among those with small twist, least residuals 20 and 23. Caps V + 3 are out of reach here.
+  - R107's cap-13 component has tw = 2 classes with eight different A₅ counts (976 to 2,416) and seven Alexander-module types; classes with (1,696, Φ₁₀) agree with B³'s type 1,696 in both, and C4's (1,456, Φ₆) classes with B³'s type 1,456 in every group invariant tested. None of these is a 3-deformation invariant, and nothing separates R107 or C4 from B³.
+  - Theorem 2.1 (proved): for contractible P with tw = k, H₂(P̃; F₂) = 0, H₁(M̃) = ℤ^{k−1} ⊕ (odd), ∂M̃ is connected of genus k − 1, and every index-2 subgroup has the F₂-homology of the free case, so index-2 non-freeness certificates always live at odd primes. Theorem 2.2 (proved): for tw = 2 the Alexander module is N ⊕ N up to an odd cyclotomic part; if H₁(ker w) = ℤ, M̃ is the exterior of a strongly positive amphicheiral knot in a homology sphere and Δ₁ = F² (this explains Round 41's squares).
+  - Conjecture 4.1 is equivalent to c_s(♮^k cone RP²) ≥ k (proved); the V = 6 census was not run.
+
+## Track reports
+
+| Track | Result |
+| --- | --- |
+| [Conjecture MB, the direct attack on W_t, Claim 7′](round-42-twfam.md) | **Lean** `Round42.TwFam.{mb_prime, mc_prime, mb_prime_quot, mc_prime_quot, RP_sq, RP_TP_RP, RP_L2_RP, chi_TP, chi_L2, chi_RP, claim7_window, slope_offset, …}`. **Proved**: Proposition MB′; upward closure of certification; reformulation of Q2 through J_g; no u_g is a member (certificate); the case g = 1 (modulo the structure theorem for one-relator groups with centre); metabelian members (Moldavanskii); Claim 7′ on Γ; μ(Σ) as Nielsen classes. **Computed**: central-cover battery (no certificate; MB′ 0 violations; MC in every K tested); the first (A, B) outside Γ·(1, 1). **Open**: Conjecture MB/MC, Q2 for general g, μ(Σ) = Γ, (K_adj) on V20b and V22. |
+| [V20b bwl 27, Dehn-reduced certification, ladder excess](round-42-exact.md) | **Lean** `Round42.ExactLadder.{strict_cycle_lemma, strict_cycle_pos, strict_cycle_unique, ladder_excess_strict}`. **Proved**: exactness of the two-phase split; Proposition L′. **Computed**: phase 2 on bwl 27 (FAMOPEN 2,432, all separated; INFSTAB decided; HUBOPEN complete); phase-1 rerun to 99.0 %; DR certificates for 808,037 P3 pairs; 2 P3 lines need cap 28; ladder excess 2m on 32 of 1,814 lines; brick-wall census. **Heuristic**: one-layer DR enumeration matches the balls on 360 C(7) ∖ P3 lines. |
+| [Q8, Q9, Q107 for every K; NOSHAPE families](round-42-kfree.md) | **Lean** `Round42.KFreeTrace.{not_QC_of_trace, not_QC_tokens, QC_classfn}`, `KFreePeriodic2` (Q8, Q9 blind at the second residue). **Proved**: Poincaré–Miranda lemma for the K-free surface; the W = I criterion in SU(3). **Computed**: point certificates (115 + 1,262), grid certificates for K ≥ 33/34 (Q8, Q9, Q107) and for 17 NOSHAPE families, PERM lines at K = 2, a sampled soundness test of the jet arithmetic. **Open**: NOSHAPE family 9; an independent replay of the grids; shape 7 in Lean. |
+| [H₄ in every dimension, C1 type (4,4,8)](round-42-en.md) | **Proved**: Theorem H and its generalisation; the type of g; the double-cover parametrisation; the rigid subcase in every characteristic (from exact norms). **Computed**: Gröbner bases for type (4,4,8) over ℚ(ζ₇₇) (all 8 orbits) and in 11 characteristics; the Sym³ sub-locus (norm 1); H₄ examples showing both hypotheses of Theorem H are needed. **Open**: the finitely many remaining characteristics for C1; B_n. |
+| [Cap growth, the double-cover knot, Conjecture 4.1](round-42-stable.md) | **Proved**: Theorem 2.1 (double-cover homology for every twist, index-2 subgroups); Theorem 2.2 (square Alexander module, knot in a homology sphere); the equivalence of Conjecture 4.1 with c_s(♮^k cone RP²) ≥ k. **Computed**: C4 cap 11 and R107small cap 13 exhausted; A₅ counts and Alexander modules on 1,415 classes and 155 L̃-children. **Open**: caps V + 3; a genuine 3-deformation invariant; the V = 6 census. |
+
+## Coordinator checks
+
+- **twfam.**
+  - `certificates/round42_twfam_u1_nonmember.txt`: `round36_coord_sepcheck.py` 2 PERM OK, ALL OK; `round39_kadj_permcheck.py` 2 OK. Own script: the line-1 word v is a rotation of c₅ = θ₁(r₀) (59 letters), the line-2 word a rotation of d = φ⁻¹(c₅) (29 letters), φ⁻¹(T) ~ t^{±1}, and T t⁻¹ ~ x⁷y³, so the certificate tests the right words. In G₁ every u_g equals t⁻¹ = u₁, so line 1 covers every g.
+  - Lean `Round42/TwFam.lean` compiles (linter warnings only); all 27 printed axiom lists ⊆ {propext, Classical.choice, Quot.sound}; no sorry.
+  - `round42_twfam_claim7.py 11` rerun: identical output.
+- **exact.**
+  - Lean `ExactLadder.lean` compiles; axioms ⊆ {propext, Classical.choice, Quot.sound}.
+  - `round36_coord_sepcheck.py` on `certificates/round42_exact_v20b27_sep.txt`: 57 FTHREE OK, 2,372 MAT OK, 3 PERM OK, ALL OK.
+  - Own phase-2 rerun (`round42_exact_open.cpp` built from the repository, on Round 41's signature and class dump, md5 d84f9bb7… / 8b35f186…): 7,140,683 triples, FAMESC 0, FAMOPEN 2,432. Its case keys (W, {u, v} up to rotation and inversion) equal the certificate's: 0 differences in either direction.
+  - Own breadth-first search (Round 41's from-scratch script) on the two cap-28 P3 classes: the ball has 2 words at cap 27 (partner not reached) and 4 at cap 28 (reached), in both classes. On the excess example W = YXYYYxxYYXYXXyxYXX, u = XXyxYXyyXXyy, v = yXXyyyXyxYXX: B₁₇(u) = {u} and v ∈ B₁₈(u), excess 6 = 2m for m = 3.
+- **kfree.**
+  - Lean `KFreeTrace` and `KFreePeriodic2` compile; axioms ⊆ {propext, Classical.choice, Quot.sound}; no sorry.
+  - Own numpy evaluation of every point certificate (ρ(W) and the traces at the stored points): `points.jsonl` 115 records, max ‖ρ(W) − I‖ 3.9·10⁻¹⁴, least trace gap 0.026; `spot.jsonl` 97 records, 5.2·10⁻¹⁰ and 0.60; `ns_points.jsonl` 1,262 records, 2·10⁻¹³ and 0.021. The W = I criterion (zero traceless anti-Hermitian part and Re tr W > 2.5 in SU(3)) was checked by hand.
+  - Track checkers rerun: `pmcheck` CERTIFIED for K ≥ 34 (Q8), K ≥ 33 (Q9), K ≥ 34 (Q107); `ivcheck` ALL OK on the 115 point certificates; `round36_coord_sepcheck.py` ALL OK on both PERM files.
+  - Not independently replayed: the 3 × 1024 grid boxes (one implementation; see the track's caveats).
+- **en.**
+  - Reran 5 of the 22 Singular inputs extracted from `certificates/round42_en_c1sing.txt.gz`: F₆₁₇ 150/150 UNIT, characteristic 11 5/5, characteristic 43 100/100, ℚ(ζ₇₇) orbits 4 and 7 UNIT (150 s and 164 s). The encoding was read: C = τA⁻¹S₀ with the characteristic polynomial imposed by principal minors, and A²(S₀A)⁴A² = ν(A⁻¹S₀)⁴ is equivalent to g² being scalar.
+  - Own independent encoding (written from scratch): p = 1000231, own primitive 77th root, random data; characteristic polynomial imposed as the coefficients of det(xE − τA⁻¹S₀) − ∏(x − γⱼ), and g² = λE imposed directly through M = (S₀A)⁴A². 26/26 random data give the unit ideal; the control without the g-relation is not the unit ideal (dimension 7 = 2 moduli + 3 torus + λ + x).
+  - `round42_en_h4examples.py` rerun: identical output. Theorem H's proof was read step by step.
+- **stable.**
+  - C4's cap-11 component with Round 35's engine (own build): 1,801,776 states, same (V) table. R107small cap 12 with the new engine: 26,479 classes (the Round 35/37 value). The cap-13 run (17,850,245 classes, one engine, about an hour) was not rerun.
+  - A₅ counts: own brute-force counters (Python over A₅³, C over A₅⁴; the presentations come from the repository's Python) agree with the track's counters on 35 sampled classes and on 10 classes with the rare counts 1,696, 1,336, 2,056, 736. A systematic every-20th sample (3,143 classes) contains all eight claimed counts.
+  - The proofs of Theorems 2.1 and 2.2 were read.
+
+## Corrections and clarifications to earlier rounds
+
+- **Round 42 plan (exact, Question 3).** The proposed bound "excess ≤ 2m − 1 for ladders" is false: 32 ladder lines need exactly 2m. Proposition L′ characterises the exceptional configurations (|u| = |v| and two cuts with sides of length m).
+- **Round 41 exact.** V20b bwl 27 L 27 is not only missing its family test: 2 of its P3 components are not exact at L = 27 (their Dehn-reduced partners join only at cap 28), independently of the BFS. Round 41's statement that every P3 line of the *listed* closures is exact (F₃ bwl 21, V20b bwl 25/26, V22 bwl 24, E562 bwl 32) is unaffected; bwl 27 was not among them.
+- **Rounds 35–41 stable.** "R107's tw = 2 classes have A₅ count 1,816" describes only its cap-12 component and the walk samples; at cap 13 its component has eight counts. Round 41 had already shown that the count is not an invariant.
+- **Round 41 en.** The three open H₄ Jordan types of dimension 7, and all higher dimensions, are closed by Theorem H; the approach itself (a non-semisimple ρ(q)) cannot succeed.
+
+## What is now ruled out, and what is left
+
+- **Chirality** (ordinary route).
+  - Cross-family cases: every case met so far is separated, including every (K_adj) pair of Round 39's enumeration and all 2,432 FAMOPEN cases of V20b bwl 27.
+  - Families: exact for torus classes (Lemma E), infinite-stabiliser classes (Round 37), every P3 component line of F₃ bwl 21, V20b bwl 25–26, V22 bwl 24 and E562 bwl 32 (Theorem DR), and 808,037 of 808,468 P3 pairs of V20b bwl 27 (Proposition E0).
+  - Statement (a) ⟸ (TW∞_fam) + (K_adj). (TW∞_fam) on W_t (t = XYYYXyy) is open; single finite quotients do not certify it in any case tested, and Conjecture MC says none does. A member w with t ~ T^{±1} in G_w would be an element of Ŝ(E562) ∖ D; the case "T = t in G_w" (g = 1) is excluded unless E562 is AC-trivial.
+  - Still open: V20b bwl 27 as a closure (the BFS tail and two P3 lines at cap 28); caps for non-P3 lines; the |t| bound (μ(Σ) = Γ); the B_n bridge lemma for all n.
+- **Collapse**: Q8, Q9, Q107 and shape 7 are separated for every K ≥ 2 (apart from the known conjugacy Q76 at K = 2); of the 18 lifted NOSHAPE families only family 9 is open. No new conjugacy was found.
+- **E(n)**: C1 has no PGL(n) image for n ≤ 4 in characteristic 0 and none of dimension 4 in 11 positive characteristics; finitely many characteristics remain for dimension 4. H₄'s ord q cannot be decided by any linear representation.
+- **Stable route**: every contractible special polyhedron with V ≤ 5 3-deforms to a point (Round 41). R107 and C4 remain candidates: they survive cap V + 2, and every invariant tested (A₅ counts, Alexander modules, double covers) either agrees with B³ on some class or varies inside one 3-deformation class. A separating invariant must be insensitive to exactly the moves that change these numbers.
+
+## Leads for Round 43
+
+- **twfam.** (1) Nielsen classes in G_P = ⟨x, y | x^P = y⁻²⟩: prove Zieschang-type peak reduction for the pairs (x z^i, y z^j) (giving μ(Σ) = Γ and Claim 7′), or find a Nielsen path from (x⁶, y⁵) or (x⁻⁴, y⁻³) to (x, y), a new (TW∞) coincidence. (2) Q2 beyond g = 1: one-relator quotients of J_g with H₁ = ℤ for |g| ≤ 3. (3) MB/MC: the central case of the chief-factor induction, or a search in non-central extensions with a member acting non-trivially.
+- **exact.** (1) Close V20b bwl 27: make the phase-1 BFS resumable (checkpointing) so it finishes within the time limit, and add cap 28 (or `--p3exact`) for the 2 P3 classes, then redo phase 2 and the separations for the new states. (2) Theorem DR beyond P3 via a curvature/area bound for multi-layer enumeration. (3) Brick-wall excess: synthetic brick walls through `--mincap`.
+- **kfree.** (1) An independent replay (mpmath/Arb) of the 3 × 1024 grid boxes and the 17 NOSHAPE grids. (2) NOSHAPE family 9 with finer boxes. (3) The shape-7 theorem in Lean.
+- **en.** (1) C1 (4,4,8) in every characteristic: an explicit certificate 1 = Σ cᵢfᵢ over ℚ(ζ₇₇) (Singular `lift`) or a Gröbner basis over ℤ with ζ₇₇ as a variable, bounding the exceptional primes, each then checked directly. (2) H₄: a non-linear argument for ord q (rewriting, an action on a tree or CAT(0) complex, small cancellation over the HNN structure), or a word proof that q has finite order. (3) B_n uniformly in n.
+- **stable.** (1) Bidirectional meeting searches at cap ≥ 12 between candidate tw = 2 classes and B³ classes with the same (A₅, module) type: C4's (1,456, Φ₆) and R107's (1,696, Φ₁₀). A meeting removes the candidate. (2) The shortest type-changing passages inside R107small's cap-13 component, described locally (Round 36 Prop. 2.1). (3) External-memory BFS for C4 at cap 12, and the V = 6 census as a dedicated job.
