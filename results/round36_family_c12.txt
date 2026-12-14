@@ -1,0 +1,33 @@
+# Round 36, track family: C1, C2 -- PGL(3) and rigid PGL(n) images
+# 1. python3 -B experiments/round36_family_hyper.py 7   (floating point; n = 3 complete for irreducible images, n = 4..7 rigid part)
+selftest ok: a^7, c^11, (ac)^2 scalar; eigenvalues of ac [-1.-0.j  1.+0.j  1.+0.j]
+control(C1 data, word y^-1 x^3) n=3: tested so far 17325; smallest defect 1.037e-15 at (3, (0, 3, 6), (2, 7, 8), 0)
+control(C1 data, word y^-1 x^3): total 17325 hypergeometric triples, hits with (y^-d x)^2 scalar: 17325
+C1 n=3: tested so far 17325; smallest defect 8.548e-02 at (3, (2, 4, 6), (1, 4, 9), 0)
+C1 n=4: tested so far 63525; smallest defect 8.548e-02 at (3, (2, 4, 6), (1, 4, 9), 0)
+C1 n=5: tested so far 112035; smallest defect 8.548e-02 at (3, (2, 4, 6), (1, 4, 9), 0)
+C1 n=6: tested so far 131439; smallest defect 8.548e-02 at (3, (2, 4, 6), (1, 4, 9), 0)
+C1 n=7: tested so far 133749; smallest defect 8.548e-02 at (3, (2, 4, 6), (1, 4, 9), 0)
+C1: total 133749 hypergeometric triples, hits with (y^-d x)^2 scalar: 0
+C2 n=3: tested so far 30030; smallest defect 9.842e-02 at (3, (0, 1, 2), (0, 6, 12), 0)
+C2 n=4: tested so far 130130; smallest defect 9.842e-02 at (3, (0, 1, 2), (0, 6, 12), 0)
+C2 n=5: tested so far 265265; smallest defect 9.842e-02 at (3, (0, 1, 2), (0, 6, 12), 0)
+C2 n=6: tested so far 337337; smallest defect 9.842e-02 at (3, (0, 1, 2), (0, 6, 12), 0)
+C2 n=7: tested so far 349349; smallest defect 9.842e-02 at (3, (0, 1, 2), (0, 6, 12), 0)
+C2: total 349349 hypergeometric triples, hits with (y^-d x)^2 scalar: 0
+
+# 2. python3 -B experiments/round36_family_hypernorm.py C1 500
+C1: 1575 hypergeometric triples, 28 Galois orbits, N = 462, |units| = 120
+C1: orbits with gcd != 1: 0; all gcd = 1: True
+# 3. python3 -B experiments/round36_family_hypernorm.py C2 800
+C2: 2310 hypergeometric triples, 42 Galois orbits, N = 546, |units| = 144
+C2: orbits with gcd != 1: 0; all gcd = 1: True
+# 4. positive control: python3 -B experiments/round36_family_hypernorm.py 5,4,7,4 600   (class with a PSL(2,109) image)
+control 5,4,7,4: 3780 hypergeometric triples, 52 Galois orbits, N = 594, |units| = 180
+  orbit ((0, 66, 132), (39, 93, 363)) (size 30): gcd of entry norms = 2812664781782894485727281
+  orbit ((0, 66, 528), (27, 297, 567)) (size 15): gcd of entry norms = 2812664781782894485727281
+  orbit ((66, 132, 198), (51, 213, 429)) (size 30): gcd of entry norms = 2812664781782894485727281
+  orbit ((66, 132, 396), (45, 99, 153)) (size 30): gcd of entry norms = 2812664781782894485727281
+  orbit ((66, 198, 528), (39, 93, 363)) (size 30): gcd of entry norms = 2812664781782894485727281
+control 5,4,7,4: orbits with gcd != 1: 5; all gcd = 1: False
+# 2812664781782894485727281 = 109^12 (sympy factorint)

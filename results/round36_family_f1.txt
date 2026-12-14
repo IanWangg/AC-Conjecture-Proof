@@ -1,0 +1,96 @@
+# Round 36, track family: (E_n), T(2,5) side (f1) -- second checks
+# 1. python3 -B experiments/round36_family_f1check.py --nk 60 --bch 100 --b2 12 --r2 22 --n2 12 --mm 7 --nu 14 --sm 8 --bm 7 --bng 40
+[key] n = 4..60: formula 4.(332)^(n-2).33.4.(322)^(n-2).3 matches the f1 representative; mismatches 0
+[christ] 1522 slopes 2 < a/b <= 5/2, 2 <= b <= 100: (C1),(F1),(F2),(R),(I),(T2),(G1),(G2) failures 0
+[brute2] 283500 words (b <= 12, |A|,|B| <= 22), n = 4..12: solutions per n {4: 4, 5: 4, 6: 4, 7: 4, 8: 4, 9: 4, 10: 4, 11: 4, 12: 4}; unexpected 0
+[bruteM] 114240 T(m>=3) words (b <= 7, m <= 7, 3 <= |nu| <= 14, |s| <= 8), n = 4..12: solutions 0
+[nongen] 41095 words p^-j q^m, p^nu q'^-m (2 < a/b <= 5/2, b <= 40), n = 4..12: solutions 0
+ALL CHECKS PASSED
+
+# 1b. earlier run with --only key,christ --nk 40 --bch 60: key n=4..40 ok; christ 551 slopes (b <= 60), 0 failures
+
+# 2. python3 -B experiments/round28_finiteness_gsol.py f1_4_18.fam --ref REFC  (f1, n = 4..18; reproduces R35; run stopped during n = 19)
+FAMILY E4_f1_T2_5 type (5,2) |cbar|=34 H0=42 proper_power=False slopes_in_F=290 tests=12768 max_B_window=22
+  LIFT E4_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E4_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E4_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E4_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+FAMILY E5_f1_T2_5 type (5,2) |cbar|=46 H0=57 proper_power=False slopes_in_F=518 tests=23520 max_B_window=28
+  LIFT E5_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E5_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E5_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E5_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+FAMILY E6_f1_T2_5 type (5,2) |cbar|=58 H0=72 proper_power=False slopes_in_F=812 tests=37512 max_B_window=34
+  LIFT E6_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E6_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E6_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E6_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+FAMILY E7_f1_T2_5 type (5,2) |cbar|=70 H0=87 proper_power=False slopes_in_F=1154 tests=55292 max_B_window=40
+  LIFT E7_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E7_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E7_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E7_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+FAMILY E8_f1_T2_5 type (5,2) |cbar|=82 H0=102 proper_power=False slopes_in_F=1592 tests=75936 max_B_window=46
+  LIFT E8_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E8_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E8_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E8_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+FAMILY E9_f1_T2_5 type (5,2) |cbar|=94 H0=117 proper_power=False slopes_in_F=2090 tests=100728 max_B_window=52
+  LIFT E9_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E9_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E9_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E9_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+FAMILY E10_f1_T2_5 type (5,2) |cbar|=106 H0=132 proper_power=False slopes_in_F=2648 tests=128432 max_B_window=58
+  LIFT E10_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E10_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E10_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E10_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+FAMILY E11_f1_T2_5 type (5,2) |cbar|=118 H0=147 proper_power=False slopes_in_F=3260 tests=160364 max_B_window=64
+  LIFT E11_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E11_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E11_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E11_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+FAMILY E12_f1_T2_5 type (5,2) |cbar|=130 H0=162 proper_power=False slopes_in_F=3926 tests=196184 max_B_window=70
+  LIFT E12_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E12_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E12_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E12_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+FAMILY E13_f1_T2_5 type (5,2) |cbar|=142 H0=177 proper_power=False slopes_in_F=4694 tests=234744 max_B_window=76
+  LIFT E13_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E13_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E13_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E13_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+FAMILY E14_f1_T2_5 type (5,2) |cbar|=154 H0=192 proper_power=False slopes_in_F=5498 tests=277928 max_B_window=82
+  LIFT E14_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E14_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E14_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E14_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+FAMILY E15_f1_T2_5 type (5,2) |cbar|=166 H0=207 proper_power=False slopes_in_F=6428 tests=323412 max_B_window=88
+  LIFT E15_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E15_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E15_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E15_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+FAMILY E16_f1_T2_5 type (5,2) |cbar|=178 H0=222 proper_power=False slopes_in_F=7370 tests=373008 max_B_window=94
+  LIFT E16_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E16_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E16_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E16_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+FAMILY E17_f1_T2_5 type (5,2) |cbar|=190 H0=237 proper_power=False slopes_in_F=8324 tests=428560 max_B_window=100
+  LIFT E17_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E17_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E17_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E17_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+FAMILY E18_f1_T2_5 type (5,2) |cbar|=202 H0=252 proper_power=False slopes_in_F=9434 tests=485088 max_B_window=106
+  LIFT E18_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E18_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E18_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E18_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+
+# 3. python3 -B experiments/round30_family_tmsol.py f1_4_8.fam --check   (f1, T(m>=3) layer with cusp lifting; stopped during n = 7)
+FAMILY E4_f1_T2_5 T(2,5) L=34 chi0=-1 frame=(-1, 2, -3, 7) rep=XYXXYXXYXXXYXXYXXYXXXYXXYXXYXyxxxyxxyxxyxxxyxxyxxyxxxy m=3..18 (F), 3..19 (cusps)
+  summary E4_f1_T2_5: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+FAMILY E5_f1_T2_5 T(2,5) L=46 chi0=-1 frame=(-1, 2, -3, 7) rep=XYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxy m=3..24 (F), 3..25 (cusps)
+  summary E5_f1_T2_5: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+FAMILY E6_f1_T2_5 T(2,5) L=58 chi0=-1 frame=(-1, 2, -3, 7) rep=XYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxy m=3..30 (F), 3..31 (cusps)
+  summary E6_f1_T2_5: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+FAMILY E7_f1_T2_5 T(2,5) L=70 chi0=-1 frame=(-1, 2, -3, 7) rep=XYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxy m=3..36 (F), 3..37 (cusps)
