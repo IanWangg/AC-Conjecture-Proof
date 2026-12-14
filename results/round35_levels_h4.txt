@@ -1,0 +1,75 @@
+# Round 35 levels: facts about H_m = <p,q | p^2 q p^-2 q^-2, (p^-1 q)^m> (local group of u' and of the 8 root coordinates)
+# reproduce: nice -n 10 bash -c 'ulimit -v 3000000; gap -q -o 2g experiments/round35_levels_h4.g < /dev/null'
+H_4^ab = [ 4 ]
+|H_4/<<q^3>>| = 108
+|H_4/<<q^7>>| = 4
+|H_4/<<q^9>>| = 972
+|H_4/<<q^15>>| = 108
+|H_4/<<q^21>>| = 108
+|H_4/<<q^27>>| = 972
+kernel of H_4 -> H_4/<<q^3>>: index 108, abelian invariants [ 3, 3 ]
+kernel of H_4 -> H_4/<<q^9>>: index 972, abelian invariants [  ]
+L_4 = H_4': index 4, abelian invariants [ 3, 3 ]
+subgroups of index <= 12: 8; indices [ 1, 9, 2, 6, 4, 12, 6, 12 
+ ]; abelian invariants [ [ 4 ], [ 3, 4 ], [ 2 ], [ 2, 3 ], [ 3, 3 ], 
+  [ 3, 3, 3 ], [ 2, 3 ], [ 3, 9 ] ]
+H_4/<<q^3>>: order 108, derived series sizes [ 108, 27, 3, 1 
+ ], ((C3 x C3) : C3) : C4
+H_6/<<q^3>>: order 720, derived series sizes [ 720, 120 ], C3 x (SL(2,5) : C2)
+|H_2| = 2, ord p = 2, ord q = 1
+|H_3| = 168, ord p = 6, ord q = 7
+Prop 2.5 presentation, m=2: order 2
+Prop 2.5 presentation, m=3: order 168
+Prop 2.5 presentation, m=4 with q^9: order 972
+|H4+/<<q^9,q'^9>>| = 486 (expect 486)
+|H4+/<<q^3,q'^3>>| = 54 (expect 54)
+
+# brute-force search for epimorphisms H_4 ->> S (S simple): pairs (P,Q) with P^2 Q P^-2 = Q^2, (P^-1 Q)^4 = 1 generating S
+# reproduce: experiments/round35_levels_h4simple.g ; result: no epimorphism for any S below (times in ms)
+PSL(2,5) |S|=60 generating pairs (ord p, ord q): [  ] time 3
+PSL(2,7) |S|=168 generating pairs (ord p, ord q): [  ] time 3
+PSL(2,8) |S|=504 generating pairs (ord p, ord q): [  ] time 47
+PSL(2,9) |S|=360 generating pairs (ord p, ord q): [  ] time 7
+PSL(2,11) |S|=660 generating pairs (ord p, ord q): [  ] time 34
+PSL(2,13) |S|=1092 generating pairs (ord p, ord q): [  ] time 53
+PSL(2,16) |S|=4080 generating pairs (ord p, ord q): [  ] time 140
+PSL(2,17) |S|=2448 generating pairs (ord p, ord q): [  ] time 76
+PSL(2,19) |S|=3420 generating pairs (ord p, ord q): [  ] time 109
+PSL(2,23) |S|=6072 generating pairs (ord p, ord q): [  ] time 179
+PSL(2,25) |S|=7800 generating pairs (ord p, ord q): [  ] time 259
+PSL(2,27) |S|=9828 generating pairs (ord p, ord q): [  ] time 331
+PSL(2,29) |S|=12180 generating pairs (ord p, ord q): [  ] time 366
+PSL(2,31) |S|=14880 generating pairs (ord p, ord q): [  ] time 460
+PSL(2,32) |S|=32736 generating pairs (ord p, ord q): [  ] time 1983
+A7 |S|=2520 generating pairs (ord p, ord q): [  ] time 24
+PSL(3,3) |S|=5616 generating pairs (ord p, ord q): [  ] time 94
+PSU(3,3) |S|=6048 generating pairs (ord p, ord q): [  ] time 198
+A8 |S|=20160 generating pairs (ord p, ord q): [  ] time 246
+PSL(3,4) |S|=20160 generating pairs (ord p, ord q): [  ] time 310
+PSL(2,37) |S|=25308 generating pairs (ord p, ord q): [  ] time 1152
+PSL(2,41) |S|=34440 generating pairs (ord p, ord q): [  ] time 1629
+PSL(2,43) |S|=39732 generating pairs (ord p, ord q): [  ] time 1901
+PSL(2,47) |S|=51888 generating pairs (ord p, ord q): [  ] time 2710
+PSL(2,49) |S|=58800 generating pairs (ord p, ord q): [  ] time 3117
+PSL(2,53) |S|=74412 generating pairs (ord p, ord q): [  ] time 4215
+PSL(2,59) |S|=102660 generating pairs (ord p, ord q): [  ] time 6955
+PSL(2,61) |S|=113460 generating pairs (ord p, ord q): [  ] time 8647
+PSL(2,64) |S|=262080 generating pairs (ord p, ord q): [  ] time 57232
+PSL(2,73) |S|=194472 generating pairs (ord p, ord q): [  ] time 19287
+done
+
+# Felsch (experiments/round33_levels_felsch.cpp): H_4/<<q^63>>, H_5/<<q^31>>, H_6/<<q^7>>, H_6/<<q^21>> exceed 1e6 cosets; H_4, H_5, H_6 exceed 2e6;
+# L_4 = <q0,q1 | Z q0 Z^-1 q0^-4, Z q1 Z^-1 q1^-4>, Z = q1^2 q0^2 q1 q0 (relators yyxxyxYXXYYXXXX, yyxxyxyXYXXYYYYYY with x=q0, y=q1)
+#   exceeds 3e6 cosets over the subgroups [], [x], [y], [yyxxyx], [xxx], [xxx,yyy]
+# GAP built-in Knuth-Bendix (IsomorphismFpMonoid + KnuthBendixRewritingSystem + MakeConfluent, shortlex p<P<q<Q) on H_4: no confluent system within 600 s
+
+# Felsch over cyclic subgroups (x = p, y = q), cap 3e7 (scratch bigenum.sh):
+#   subgroup [y] cap 30000000:
+#   OVERFLOW max 30000000: defs 29999998 live 29990570 maxlive 29990570 coinc 9428
+#   exit 0
+#   subgroup [x] cap 30000000:
+#   OVERFLOW max 30000000: defs 29999998 live 29990596 maxlive 29990596 coinc 9402
+#   exit 0
+#   subgroup [xx,y] cap 30000000:
+#   OVERFLOW max 30000000: defs 29999998 live 29990569 maxlive 29990569 coinc 9429
+#   exit 0

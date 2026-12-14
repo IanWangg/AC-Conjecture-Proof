@@ -1,0 +1,44 @@
+# Round 35 levels: decision of the 8 root coordinates at m=2..6 (Felsch cap 2e5; confirmation by direct enumeration)
+# reproduce: python3 -B experiments/round35_levels_rootdecide.py ./felsch rootscan.out towers.txt 2,3,4,5,6 200000 rootdecide.out
+#   (felsch = g++ -O2 -o felsch experiments/round33_levels_felsch.cpp)
+# [|V'_m|, (|V'_m|, ord e0, ord e1)] ; TRIVIAL = descent ends in 1 (K_m = 1, G_m cyclic); UNDECIDED = V'_m > cap
+L20_5 m=2 TRIVIAL n=2 eps=1 Re=XXyyxxY u=yXYYXyxyxx v=YXyxxyXYXXyxx alpha=(YYxYY,yyyXyy) [2, (2, 1, 2)] confirm[<x,y|u,R^m,y^1>:<x>]=1
+L20_5 m=3 TRIVIAL n=2 eps=1 Re=XXyyxxY u=yXYYXyxyxx v=YXyxxyXYXXyxx alpha=(YYxYY,yyyXyy) [168, (168, 7, 6)] confirm[<x,y|u,R^m,y^7>:<x>]=1
+L20_5 m=4 UNDECIDED n=2 eps=1 Re=XXyyxxY u=yXYYXyxyxx v=YXyxxyXYXXyxx alpha=(YYxYY,yyyXyy) None 
+L20_5 m=5 UNDECIDED n=2 eps=1 Re=XXyyxxY u=yXYYXyxyxx v=YXyxxyXYXXyxx alpha=(YYxYY,yyyXyy) None 
+L20_5 m=6 UNDECIDED n=2 eps=1 Re=XXyyxxY u=yXYYXyxyxx v=YXyxxyXYXXyxx alpha=(YYxYY,yyyXyy) None 
+L20_5 m=2 TRIVIAL n=2 eps=-1 Re=xxyyXXY u=XyxxyXYXYY v=xyXYYXyxyyXYY alpha=(YYxYY,yyyXyy) [2, (2, 1, 2)] confirm[<x,y|u,R^m,y^1>:<x>]=1
+L20_5 m=3 TRIVIAL n=2 eps=-1 Re=xxyyXXY u=XyxxyXYXYY v=xyXYYXyxyyXYY alpha=(YYxYY,yyyXyy) [168, (168, 7, 6)] confirm[<x,y|u,R^m,y^7>:<x>]=1
+L20_5 m=4 UNDECIDED n=2 eps=-1 Re=xxyyXXY u=XyxxyXYXYY v=xyXYYXyxyyXYY alpha=(YYxYY,yyyXyy) None 
+L20_5 m=5 UNDECIDED n=2 eps=-1 Re=xxyyXXY u=XyxxyXYXYY v=xyXYYXyxyyXYY alpha=(YYxYY,yyyXyy) None 
+L20_5 m=6 UNDECIDED n=2 eps=-1 Re=xxyyXXY u=XyxxyXYXYY v=xyXYYXyxyyXYY alpha=(YYxYY,yyyXyy) None 
+L24_53 m=2 TRIVIAL n=2 eps=-1 Re=XXyyxxY u=yXYXyxYxx v=yXYYxyyXyxYx alpha=(y,YYxYY) [2, (2, 1, 2)] confirm[<x,y|u,R^m,y^1>:<x>]=1
+L24_53 m=3 TRIVIAL n=2 eps=-1 Re=XXyyxxY u=yXYXyxYxx v=yXYYxyyXyxYx alpha=(y,YYxYY) [168, (168, 7, 6)] confirm[<x,y|u,R^m,y^7>:<x>]=1
+L24_53 m=4 UNDECIDED n=2 eps=-1 Re=XXyyxxY u=yXYXyxYxx v=yXYYxyyXyxYx alpha=(y,YYxYY) None 
+L24_53 m=5 UNDECIDED n=2 eps=-1 Re=XXyyxxY u=yXYXyxYxx v=yXYYxyyXyxYx alpha=(y,YYxYY) None 
+L24_53 m=6 UNDECIDED n=2 eps=-1 Re=XXyyxxY u=yXYXyxYxx v=yXYYxyyXyxYx alpha=(y,YYxYY) None 
+L24_53 m=2 TRIVIAL n=2 eps=1 Re=xxyyXXY u=yxYxyXYXX v=yxYYXyyxyXYX alpha=(y,YYxYY) [2, (2, 1, 2)] confirm[<x,y|u,R^m,y^1>:<x>]=1
+L24_53 m=3 TRIVIAL n=2 eps=1 Re=xxyyXXY u=yxYxyXYXX v=yxYYXyyxyXYX alpha=(y,YYxYY) [168, (168, 7, 6)] confirm[<x,y|u,R^m,y^7>:<x>]=1
+L24_53 m=4 UNDECIDED n=2 eps=1 Re=xxyyXXY u=yxYxyXYXX v=yxYYXyyxyXYX alpha=(y,YYxYY) None 
+L24_53 m=5 UNDECIDED n=2 eps=1 Re=xxyyXXY u=yxYxyXYXX v=yxYYXyyxyXYX alpha=(y,YYxYY) None 
+L24_53 m=6 UNDECIDED n=2 eps=1 Re=xxyyXXY u=yxYxyXYXX v=yxYYXyyxyXYX alpha=(y,YYxYY) None 
+L24_53 m=2 TRIVIAL n=2 eps=-1 Re=XXyyxxY u=XYxYXyxyy v=XYxxyXXYXyxy alpha=(YYxYY,y) [2, (2, 1, 2)] confirm[<x,y|u,R^m,y^1>:<x>]=1
+L24_53 m=3 TRIVIAL n=2 eps=-1 Re=XXyyxxY u=XYxYXyxyy v=XYxxyXXYXyxy alpha=(YYxYY,y) [168, (168, 7, 6)] confirm[<x,y|u,R^m,y^7>:<x>]=1
+L24_53 m=4 UNDECIDED n=2 eps=-1 Re=XXyyxxY u=XYxYXyxyy v=XYxxyXXYXyxy alpha=(YYxYY,y) None 
+L24_53 m=5 UNDECIDED n=2 eps=-1 Re=XXyyxxY u=XYxYXyxyy v=XYxxyXXYXyxy alpha=(YYxYY,y) None 
+L24_53 m=6 UNDECIDED n=2 eps=-1 Re=XXyyxxY u=XYxYXyxyy v=XYxxyXXYXyxy alpha=(YYxYY,y) None 
+L24_53 m=2 TRIVIAL n=2 eps=1 Re=xxyyXXY u=XyxyXYxYY v=XyxxYXXyXYxY alpha=(YYxYY,y) [2, (2, 1, 2)] confirm[<x,y|u,R^m,y^1>:<x>]=1
+L24_53 m=3 TRIVIAL n=2 eps=1 Re=xxyyXXY u=XyxyXYxYY v=XyxxYXXyXYxY alpha=(YYxYY,y) [168, (168, 7, 6)] confirm[<x,y|u,R^m,y^7>:<x>]=1
+L24_53 m=4 UNDECIDED n=2 eps=1 Re=xxyyXXY u=XyxyXYxYY v=XyxxYXXyXYxY alpha=(YYxYY,y) None 
+L24_53 m=5 UNDECIDED n=2 eps=1 Re=xxyyXXY u=XyxyXYxYY v=XyxxYXXyXYxY alpha=(YYxYY,y) None 
+L24_53 m=6 UNDECIDED n=2 eps=1 Re=xxyyXXY u=XyxyXYxYY v=XyxxYXXyXYxY alpha=(YYxYY,y) None 
+L24_53 m=2 TRIVIAL n=2 eps=1 Re=xxYYXXy u=yXYYXyxyxx v=YXyxxyXYXXyxx alpha=(YYxYY,yyyXyy) [2, (2, 1, 2)] confirm[<x,y|u,R^m,y^1>:<x>]=1
+L24_53 m=3 TRIVIAL n=2 eps=1 Re=xxYYXXy u=yXYYXyxyxx v=YXyxxyXYXXyxx alpha=(YYxYY,yyyXyy) [168, (168, 7, 6)] confirm[<x,y|u,R^m,y^7>:<x>]=1
+L24_53 m=4 UNDECIDED n=2 eps=1 Re=xxYYXXy u=yXYYXyxyxx v=YXyxxyXYXXyxx alpha=(YYxYY,yyyXyy) None 
+L24_53 m=5 UNDECIDED n=2 eps=1 Re=xxYYXXy u=yXYYXyxyxx v=YXyxxyXYXXyxx alpha=(YYxYY,yyyXyy) None 
+L24_53 m=6 UNDECIDED n=2 eps=1 Re=xxYYXXy u=yXYYXyxyxx v=YXyxxyXYXXyxx alpha=(YYxYY,yyyXyy) None 
+L24_53 m=2 TRIVIAL n=2 eps=-1 Re=XXYYxxy u=XyxxyXYXYY v=xyXYYXyxyyXYY alpha=(YYxYY,yyyXyy) [2, (2, 1, 2)] confirm[<x,y|u,R^m,y^1>:<x>]=1
+L24_53 m=3 TRIVIAL n=2 eps=-1 Re=XXYYxxy u=XyxxyXYXYY v=xyXYYXyxyyXYY alpha=(YYxYY,yyyXyy) [168, (168, 7, 6)] confirm[<x,y|u,R^m,y^7>:<x>]=1
+L24_53 m=4 UNDECIDED n=2 eps=-1 Re=XXYYxxy u=XyxxyXYXYY v=xyXYYXyxyyXYY alpha=(YYxYY,yyyXyy) None 
+L24_53 m=5 UNDECIDED n=2 eps=-1 Re=XXYYxxy u=XyxxyXYXYY v=xyXYYXyxyyXYY alpha=(YYxYY,yyyXyy) None 
+L24_53 m=6 UNDECIDED n=2 eps=-1 Re=XXYYxxy u=XyxxyXYXYY v=xyXYYXyxyyXYY alpha=(YYxYY,yyyXyy) None 
