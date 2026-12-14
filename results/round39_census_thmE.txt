@@ -1,0 +1,411 @@
+Round 39, track census: b^10 = 1 in L = <a,b | a^2, u^5, v^2> and Theorem E
+u = b^-1 a b a b a,  v = a B a B a b a B a B a b a B  (A = a^-1, B = b^-1)
+Machine: shared 4 vCPU; all non-Lean jobs run as nice -n 10 bash -c 'ulimit -v 3000000; ...'
+
+==================================================================================================
+1. Discovery (GAP 4.12): where b^10 = 1 becomes visible
+==================================================================================================
+--- gap -q -o 2g experiments/round39_census_kpres.g   (preimages in L of <b> and of 1 under L ->> PSL(2,11))
+index 132
+4 generators, 8 relators, lengths [ 10, 12, 12, 12, 12, 14, 16, 16 ]
+b^5 -> F1^5
+  F1^10
+  F2*F1^-5*F2^-1*F1^-5
+  F1^-1*F4*F1^-5*F4^-1*F1^-4
+  F1^-1*F3^-1*F1^5*F3*F1^-4
+  F3*F1*F4^-1*F1^-1*F2^-1*F1^-1*F2*F1*F4*F1^-1*F3^-1*F1
+  F4*F1^-1*F2^-1*F4*F1^-1*F3*F1^-4*F4*F1^-1*F3*F2^-1
+  F1^-1*F3*F2^-1*F4*F1^3*F3^-1*F1^-1*F3*F1*F4^-1*F1^-1*F2*F1^-1*F3^-1
+  F1*F2^-1*F1*F2*F3^-1*F1*F4^-1*F2^-1*F1^-4*F2*F1*F4*F3
+index 660
+11 generators, 23 relators, lengths [ 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 10, 
+  10, 12, 12, 12, 14, 14, 14, 14, 16, 18, 20 ]
+b^5 -> F1
+
+real	0m2.816s
+user	0m1.491s
+sys	0m0.063s
+
+--- gap -q -o 2g experiments/round39_census_idx12.g   (index-12 subgroups H with ord(b) = 5: H = preimage of the Borel 11:5)
+a -> [ 2, 1, 5, 7, 3, 9, 4, 11, 6, 12, 8, 10 ]
+b -> [ 1, 3, 6, 2, 5, 8, 10, 4, 7, 11, 12, 9 ]
+group order 660 PSL(2,11)
+[ F2^5*F1^5, F2^5*F1^-5, F1^-1*F2*F1*F2*F1^-1*F2^-1*F1*F2*F1*F2^-1 ]
+gen F1 = b
+gen F2 = (a*b)^2*a^-1*b^-1*a^-1
+
+real	0m1.830s
+user	0m1.336s
+sys	0m0.079s
+
+--- gap -q -o 2g experiments/round39_census_lowidx.g  (all subgroups of index <= 12, stabilisers of b-fixed points)
+15 subgroups
+Syntax warning: Unbound global variable in experiments/round39_census_lowidx.g\
+:10
+  fix := Filtered([1..n], i -> i^pb = i);;
+                                 ^^
+index 1: ord(b) = 1, b-fixed points [ 1 ]
+   point 1: 2 gens, 3 rels, lengths [ 2, 24, 28 ]; b -> F2
+      F1^2
+      (F2^-1*(F1*F2)^2*F1)^2*F2^-2*F1*F2*(F1*F2^-1)^2*F1*F2*F1*F2^-1
+      F2^-1*F1*F2*(F1*F2^-1)^2*F1*F2*F1*F2^-2*(F2^-1*F1*F2*F1*F2^-1*F1)^2*(F2^\
+-1*F1)^2
+index 6: ord(b) = 5, b-fixed points [ 5 ]
+   point 5: 3 gens, 6 rels, lengths [ 2, 2, 10, 12, 18, 20 ]; b -> F1
+      F2^2
+      F4^2
+      (F2*F1)^5
+      F1^-2*(F2*F1)^2*F2*F1^-1*(F1^-1*F2)^2
+      F4*(F1*F2*F1)^2*F4*F1^-1*F2*F1^-1*F4*(F1*F2*F1)^2
+      (F2*F4)^2*F1*(F1*F2)^2*F1^-2*F4*F2*F4*(F1*F2*F1)^2
+index 6: ord(b) = 5, b-fixed points [ 6 ]
+   point 6: 3 gens, 6 rels, lengths [ 2, 2, 10, 12, 16, 22 ]; b -> F1
+      F3^2
+      F5^2
+      (F3*F1)^5
+      (F3*F1)^2*F3*F1^-1*(F1^-1*F3)^2*F1^-2
+      F1^2*F5*(F1*F3*F1)^3*F5*F1^3
+      F5*F3*F5*F1*F3*F1*F5*F1^3*F3*F1^-1*F3*F1^2*F5*(F3*F1^-1)^2*F5*F3
+index 10: ord(b) = 5, b-fixed points [  ]
+index 6: ord(b) = 5, b-fixed points [ 6 ]
+   point 6: 3 gens, 6 rels, lengths [ 2, 10, 12, 18, 20, 26 ]; b -> F1
+      F2^2
+      (F2*F1)^5
+      (F2*F1)^2*F2*F1^-1*(F1^-1*F2)^2*F1^-2
+      F4^-1*F1*(F1*F2)^2*(F1*F4^-1)^2*F1*(F2*F1^-1)^2*F2*F4^-1*F1
+      F1*F2*F4*F1^-1*F2*F1^-1*(F2*F1^-1*F4^-1*(F2*F1)^2)^2
+      F4*(F2*F1^-1)^2*F4^-1*(F1*F2)^2*F4*(F1^-1*F2)^2*F1^-1*F4^-2*F1*(F2*F1^-1\
+)^2*F2*F4^-1*F1
+index 6: ord(b) = 5, b-fixed points [ 6 ]
+   point 6: 3 gens, 6 rels, lengths [ 2, 10, 10, 12, 15, 18 ]; b -> F1
+      F2^2
+      (F1*F2)^5
+      (F3*(F1^-1*F2)^2)^2
+      (F1^-1*(F1^-1*F2)^2*F1^-1)^2
+      F1*F2*F1*(F1*F3)^3*(F1*F2*F1)^2
+      F3*F2*F1*F3*F1*F2*F1*(F2*F1*F3)^2*(F2*F1^-1)^2*F2
+index 11: ord(b) = 5, b-fixed points [ 4 ]
+   point 4: 3 gens, 8 rels, lengths [ 12, 12, 12, 16, 18, 20, 25, 38 
+ ]; b -> F1
+      (F4*F2*F1^4)^2
+      F1^-4*F2^-1*F1^-5*F2*F1^-1
+      (F2*F1*F2^-1*F1^3)^2
+      F2^2*F1*F2^-1*F1^4*F2*F1^-3*F2*F1^-1*F2^-1*F1
+      F2*F1*F2^-1*F1^2*F2*F1^-1*F2^-1*F1^-1*(F1^-1*F2*F1^-1*F2^-1)^2*F1
+      (F2^2*F1*F2^-1*F1*F2*F1^-1*F2^-1*F1^2)^2
+      F1*F4*F1^4*F2*F1*F2^-1*F4*F2^2*F1^-1*F2^-1*F1*F2*F4*F1^-4*F2*F1^-1*F2^-1\
+*F1
+      F1^-1*F2*F4*F1*F2*F1^4*F2^-1*F1*F4*F1*F2*F1^-1*F2^-1*F1^-3*F2^-1*F4*F1*F\
+2*F1^-1*F2^-1*F1^-3*F4*F1^-1*F2*F1^2*F2*F1^-1*F2*F1*F2^-1
+index 11: ord(b) = 5, b-fixed points [ 11 ]
+   point 11: 3 gens, 8 rels, lengths [ 12, 12, 12, 12, 16, 16, 21, 23 
+ ]; b -> F1
+      (F4*F1^4*F2^-1)^2
+      (F1^3*F2*F1*F2^-1)^2
+      (F2*F1^-1*F2^-1*F1*F2*F1)^2
+      F2*F1^-5*F2^-1*F1^-5
+      F2*F1^3*F2*F1*F2^-1*F1^-1*F2^2*F1^-1*F2^-1*F1^-4
+      F2*F1^-1*F2^-1*F1*F2*F1^-4*F2^-1*F1*F2*F1^-1*F2^-1*F1^-2
+      F2*F1*F2^-1*F4^-1*F2^-1*F1*F2*F1^-1*F2^-1*F1*F2^-1*F4^-1*F2^2*F1^-4*F2^-\
+2*F4^-1
+      F1^-1*F2*F4^-1*F1^-4*F2*F1^-1*F2^-1*F4^-1*F1*F2*F1^4*F2^-1*F4^-1*F2^2*F1\
+*F2^-1
+index 10: ord(b) = 5, b-fixed points [  ]
+index 12: ord(b) = 5, b-fixed points [ 1, 5 ]
+   point 1: 2 gens, 3 rels, lengths [ 10, 10, 10 ]; b -> F1
+      F2^5*F1^5
+      F2^5*F1^-5
+      F1^-1*F2*F1*F2*F1^-1*F2^-1*F1*F2*F1*F2^-1
+   point 5: 2 gens, 3 rels, lengths [ 10, 10, 10 ]; b -> F1
+      F1^5*F2^-5
+      F2^10
+      F2^-1*F1^-1*F2*F1*F2^-1*F1^-1*F2^-1*F1*F2*F1^-1
+index 2: ord(b) = 2, b-fixed points [  ]
+index 12: ord(b) = 10, b-fixed points [  ]
+index 12: ord(b) = 10, b-fixed points [  ]
+index 12: ord(b) = 10, b-fixed points [  ]
+index 12: ord(b) = 10, b-fixed points [  ]
+
+real	0m2.196s
+user	0m1.302s
+sys	0m0.081s
+
+==================================================================================================
+2. The derivation (explicit product of conjugates of relators), SLP certificate
+==================================================================================================
+--- python3 -B experiments/round39_census_bderiv.py --free OUT.slp
+mode free, transversal order abB: index 12, 13 Schreier generators, 36 non-trivial rewritten relators
+Tietze moves: 41; generators [1, 4] (s(1,b) = S1), 4 relators
+    -S1 S4 S1 S4 -S1 -S4 S1 S4 S1 -S4   [proof size 3048]
+    S4 -S1 -S1 -S1 -S1 -S1 S4 S4 S4 S4   [proof size 54542]
+    -S4 -S4 -S4 -S4 -S4 -S4 -S4 -S4 -S4 -S4   [proof size 77370]
+    S4 S4 S4 S4 S1 S1 S1 S1 S1 S4   [proof size 77786]
+    S1 = b
+    S4 = ababABA
+expanded size of the derivation: 132328
+expanded certificate after adjacent cancellation: 132328 factors (a^2: 115441, u^5: 2598, v^2: 14289), total length 83076498, max conjugator length 879
+reduction of the product equals b^10: True
+SLP certificate with 566 nodes written to OUT.slp
+
+real	0m24.785s
+user	0m15.446s
+sys	0m0.189s
+exit 0
+IDENTICAL
+(IDENTICAL = the re-run reproduces certificates/round39_census_b10.slp byte for byte)
+sha256 certificates/round39_census_b10.slp: 6d3b7634b80b76850e5e7dcd34efe4695150354d29fe54105da838ecaf81f6d4
+
+--- independent checker: python3 -B experiments/round39_census_bcheck.py certificates/round39_census_b10.slp [--negative]
+    (rebuilds the relators itself, expands the SLP with an explicit stack, streams free reduction;
+     --negative replaces u^5 by u^4 and must fail)
+certificates/round39_census_b10.slp: mode free, 566 nodes, 132328 factors, 123572962 letters before reduction; reduced product = TARGET: True
+
+real	0m18.502s
+user	0m12.452s
+sys	0m0.016s
+exit 0
+certificates/round39_census_b10.slp: mode free, 566 nodes, 132328 factors, 123557374 letters before reduction; reduced product = TARGET: False   [negative control]
+
+real	0m19.325s
+user	0m12.707s
+sys	0m0.024s
+exit 1
+
+==================================================================================================
+3. Lean
+==================================================================================================
+--- python3 -B experiments/round39_census_b10lean.py certificates/round39_census_b10.slp lean/ACResearch/Round39/CensusB10.lean
+    (711 word definitions, 718 theorems; each node: FreeGroup.mk w ∈ NL by conj/inv/product steps + decide +kernel)
+--- cd lean; nice -n 5 lake env lean ACResearch/Round39/CensusB10.lean
+'ACResearch.Round39.CensusB10.b10_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round39.CensusB10.b10_of_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	2m13.844s
+user	0m58.518s
+sys	0m14.028s
+--- lake build ACResearch.Round39.CensusB10 ACResearch.Round34.E562Family
+⚠ [1881/1884] Built ACResearch.Round34.E562Family (13s)
+⚠ [1883/1884] Built ACResearch.Round39.CensusB10 (109s)
+Build completed successfully (1884 jobs).
+--- cd lean; nice -n 5 lake env lean ACResearch/Round39/CensusThmE.lean
+'ACResearch.Round39.CensusThmE.trivial_of_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round39.CensusThmE.E_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round39.CensusThmE.E_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round39.CensusThmE.E562_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round39.CensusThmE.orderOf_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m8.168s
+user	0m4.811s
+sys	0m0.670s
+
+==================================================================================================
+4. Sharpness and structure (finite images)
+==================================================================================================
+--- gap -q -o 2g experiments/round39_census_ord10.g   (degree-12 images with ord(b) = 10; used in Lean orderOf_b)
+order 720 C2 x A6; ord(b) = 10; [a,b^5] = 1: true; b^5 central: true
+a0 := [ 1, 0, 4, 6, 2, 7, 3, 5, 10, 11, 8, 9 ]
+b0 := [ 1, 3, 0, 7, 8, 2, 5, 10, 4, 6, 11, 9 ]
+order 720 C2 x A6; ord(b) = 10; [a,b^5] = 1: true; b^5 central: true
+a0 := [ 1, 0, 4, 6, 2, 7, 3, 5, 11, 10, 9, 8 ]
+b0 := [ 1, 3, 0, 7, 8, 2, 10, 4, 11, 5, 6, 9 ]
+order 720 C2 x A6; ord(b) = 10; [a,b^5] = 1: true; b^5 central: true
+a0 := [ 1, 0, 5, 6, 7, 2, 3, 4, 11, 10, 9, 8 ]
+b0 := [ 2, 3, 0, 7, 1, 6, 10, 11, 4, 5, 8, 9 ]
+order 720 C2 x A6; ord(b) = 10; [a,b^5] = 1: true; b^5 central: true
+a0 := [ 1, 0, 5, 6, 8, 2, 3, 10, 4, 11, 7, 9 ]
+b0 := [ 2, 3, 0, 7, 1, 9, 4, 11, 5, 10, 6, 8 ]
+
+--- gap -q -o 2g experiments/round39_census_conjtest.g
+    (images: all GQuotients onto A6, PSL(2,11), PSL(2,19), PSL(2,29), PSL(2,41), and all transitive
+     images of degree <= 12; per image: |G|, ord b, ord u, the k in 1..9 with u ~ b^k, whether [a,b^5] = 1)
+Syntax warning: Unbound global variable in experiments/round39_census_conjtest\
+.g:13
+  ks := Filtered([1..9], k -> IsConjugate(G, UU, B^k));
+                                          ^
+Syntax warning: Unbound global variable in experiments/round39_census_conjtest\
+.g:13
+  ks := Filtered([1..9], k -> IsConjugate(G, UU, B^k));
+                                             ^^
+Syntax warning: Unbound global variable in experiments/round39_census_conjtest\
+.g:13
+  ks := Filtered([1..9], k -> IsConjugate(G, UU, B^k));
+                                                 ^
+360: ord b = 5, ord u = 5, u ~ b^k for k in 
+[ 2, 3, 7, 8 ]; [a,b^5]=1: true; ord(ab) 5
+360: ord b = 5, ord u = 5, u ~ b^k for k in 
+[ 2, 3, 7, 8 ]; [a,b^5]=1: true; ord(ab) 4
+660: ord b = 5, ord u = 5, u ~ b^k for k in 
+[ 2, 3, 7, 8 ]; [a,b^5]=1: true; ord(ab) 6
+3420: ord b = 5, ord u = 5, u ~ b^k for k in 
+[ 2, 3, 7, 8 ]; [a,b^5]=1: true; ord(ab) 9
+3420: ord b = 5, ord u = 5, u ~ b^k for k in 
+[ 2, 3, 7, 8 ]; [a,b^5]=1: true; ord(ab) 10
+12180: ord b = 5, ord u = 5, u ~ b^k for k in 
+[ 2, 3, 7, 8 ]; [a,b^5]=1: true; ord(ab) 29
+12180: ord b = 5, ord u = 5, u ~ b^k for k in 
+[ 2, 3, 7, 8 ]; [a,b^5]=1: true; ord(ab) 7
+34440: ord b = 5, ord u = 5, u ~ b^k for k in 
+[ 2, 3, 7, 8 ]; [a,b^5]=1: true; ord(ab) 21
+34440: ord b = 5, ord u = 5, u ~ b^k for k in 
+[ 2, 3, 7, 8 ]; [a,b^5]=1: true; ord(ab) 20
+1: ord b = 1, ord u = 1, u ~ b^k for k in [ 1, 2, 3, 4, 5, 6, 7, 8, 9 
+ ]; [a,b^5]=1: true; ord(ab) 1
+360: ord b = 5, ord u = 5, u ~ b^k for k in 
+[ 2, 3, 7, 8 ]; [a,b^5]=1: true; ord(ab) 5
+360: ord b = 5, ord u = 5, u ~ b^k for k in 
+[ 2, 3, 7, 8 ]; [a,b^5]=1: true; ord(ab) 5
+360: ord b = 5, ord u = 5, u ~ b^k for k in 
+[ 2, 3, 7, 8 ]; [a,b^5]=1: true; ord(ab) 4
+360: ord b = 5, ord u = 5, u ~ b^k for k in 
+[ 2, 3, 7, 8 ]; [a,b^5]=1: true; ord(ab) 4
+360: ord b = 5, ord u = 5, u ~ b^k for k in 
+[ 2, 3, 7, 8 ]; [a,b^5]=1: true; ord(ab) 4
+660: ord b = 5, ord u = 5, u ~ b^k for k in 
+[ 2, 3, 7, 8 ]; [a,b^5]=1: true; ord(ab) 6
+660: ord b = 5, ord u = 5, u ~ b^k for k in 
+[ 2, 3, 7, 8 ]; [a,b^5]=1: true; ord(ab) 6
+360: ord b = 5, ord u = 5, u ~ b^k for k in 
+[ 2, 3, 7, 8 ]; [a,b^5]=1: true; ord(ab) 5
+660: ord b = 5, ord u = 5, u ~ b^k for k in 
+[ 2, 3, 7, 8 ]; [a,b^5]=1: true; ord(ab) 6
+2: ord b = 2, ord u = 1, u ~ b^k for k in 
+[ 2, 4, 6, 8 ]; [a,b^5]=1: true; ord(ab) 1
+720: ord b = 10, ord u = 5, u ~ b^k for k in 
+[ 2, 8 ]; [a,b^5]=1: true; ord(ab) 5
+720: ord b = 10, ord u = 5, u ~ b^k for k in 
+[ 2, 8 ]; [a,b^5]=1: true; ord(ab) 5
+720: ord b = 10, ord u = 5, u ~ b^k for k in 
+[ 2, 8 ]; [a,b^5]=1: true; ord(ab) 4
+720: ord b = 10, ord u = 5, u ~ b^k for k in 
+[ 2, 8 ]; [a,b^5]=1: true; ord(ab) 4
+
+real	0m3.620s
+user	0m2.298s
+sys	0m0.067s
+
+==================================================================================================
+5. Knuth-Bendix (kbmag 1.5.11, built in the scratch directory, not in the repository)
+==================================================================================================
+autgroup on L (generators a, b, B; a = a^-1), shortlex: both the default run and -large stop with
+Maximum number of word-differences exceeded. Cannot continue.
+#Knuth-Bendix program failed or was inconclusive. Giving up.
+  #463 eqns; total len: lhs, rhs = 5978, 5804; 1775 states; 0 secs.
+Maximum number of word-differences exceeded. Cannot continue.
+#Knuth-Bendix program failed or was inconclusive. Giving up.
+(no automatic structure found for this ordering; not pursued further once the RS/Tietze derivation succeeded)
+
+==================================================================================================
+6. b^5 is central in L: [a, b^5] = 1 (generalised tool experiments/round39_census_rsproof.py)
+==================================================================================================
+--- GAP hint (scratch script, same computation as experiments/round39_census_act330.g + IsomorphismSimplifiedFpGroup):
+    U = preimage of <abar> (index 330): 8 generators, 18 relators; a -> F1, b^5 -> F7*F3*F7^-1, and F3 commutes
+    with every generator (relators F3^2, (F3*F1)^2, [F3,F2], [F3,F4], [F3,F5], [F3,F6], [F3,F7], [F3,F8]).
+--- gap -q -o 2g experiments/round39_census_act330.g   (writes results/round39_census_act330.txt: the 330-point action)
+--- python3 -B experiments/round39_census_rsproof.py --use certificates/round39_census_b10.slp results/round39_census_act330.txt abbbbbABBBBB OUT.slp
+    (the relation b^10 = 1 enters with its proof from the b^10 certificate; relator listing truncated)
+using certificates/round39_census_b10.slp: bbbbbbbbbb = 1, rewritten 3 3
+index 330, 331 Schreier generators, 991 non-trivial rewritten relators; target abbbbbABBBBB -> goal of length 4
+  step 50: 281 generators, 353 relators, total length 3014, goal length 4
+  step 100: 231 generators, 303 relators, total length 2464, goal length 4
+  step 150: 181 generators, 253 relators, total length 2193, goal length 4
+  step 200: 131 generators, 203 relators, total length 2365, goal length 4
+  step 250: 81 generators, 153 relators, total length 2236, goal length 4
+  step 300: 31 generators, 103 relators, total length 3696, goal length 4
+Tietze moves: 302; 29 generators, 101 relators, goal length 4
+    goal: S1 S3 -S1 -S3
+    after involution normalisation: goal S1 S3 S1 S3 ; 101 relators
+expanded size of the derivation: 136960
+expanded certificate after adjacent cancellation: 136960 factors (a^2: 119488, u^5: 2750, v^2: 14722), total length 86460790, max conjugator length 886
+reduction of the product equals abbbbbABBBBB: True
+SLP certificate with 1680 nodes written to OUT.slp
+
+real	0m49.276s
+user	0m36.086s
+sys	0m0.797s
+    final presentation (first relators):
+    S1 S1   [proof size 1]
+    S19 S19   [proof size 1]
+    S24 S24   [proof size 1]
+    S156 S156   [proof size 1]
+    S3 S3   [proof size 132328]
+    -S62 -S1 -S188 -S75 S120 S3   [proof size 237]
+    S98 -S1 -S266 S98 -S1 -S266   [proof size 3131]
+    -S1 -S1 -S1 S3 S130 -S1 -S129 -S1 -S1 -S1   [proof size 8130]
+--- independent checker on certificates/round39_census_ab5.slp (+ negative control u^5 -> u^4)
+certificates/round39_census_ab5.slp: mode free, 1680 nodes, 136960 factors, 129135722 letters before reduction; reduced product = TARGET: True
+
+real	0m22.766s
+user	0m16.252s
+sys	0m0.016s
+exit 0
+certificates/round39_census_ab5.slp: mode free, 1680 nodes, 136960 factors, 129119222 letters before reduction; reduced product = TARGET: False   [negative control]
+
+real	0m21.774s
+user	0m16.704s
+sys	0m0.028s
+exit 1
+sha256 certificates/round39_census_ab5.slp: 7e8ceffd44c11eafa7b42ccfe0cfdb320e4be46a1aabf4336deef1e901b82865
+
+--- cross-check of b^10 = 1 by the generalised tool (growth-minimising eliminations; 12-point action):
+    python3 -B experiments/round39_census_rsproof.py results/round39_census_act12.txt bbbbbbbbbb OUT.slp   (the 12-point action of bderiv)
+index 12, 13 Schreier generators, 36 non-trivial rewritten relators; target bbbbbbbbbb -> goal of length 10
+  step 50: 3 generators, 6 relators, total length 84, goal length 10
+Tietze moves: 51; 3 generators, 6 relators, goal length 10
+    goal: S1 S1 S1 S1 S1 S1 S1 S1 S1 S1
+    after involution normalisation: goal S1 S1 S1 S1 S1 S1 S1 S1 S1 S1 ; 6 relators
+expanded size of the derivation: 10256
+expanded certificate after adjacent cancellation: 7378 factors (a^2: 6487, u^5: 354, v^2: 537), total length 2906854, max conjugator length 588
+reduction of the product equals bbbbbbbbbb: True
+SLP certificate with 486 nodes written to OUT.slp
+OUT.slp: mode free, 486 nodes, 10256 factors, 6357842 letters before reduction; reduced product = TARGET: True
+deterministic (identical to an earlier run)
+    (a second, 13 times smaller certificate of b^10 = 1 on a different Tietze path; not used in Lean)
+
+==================================================================================================
+7. u is conjugate to b^2 in L: g u g^-1 = b^2 with g = aBabaBBa
+==================================================================================================
+--- conjugator (python3 -I experiments/round39_census_ub2search.py): shortest g with g u g^-1 = b^2 in both degree-12 images (PSL(2,11) and
+    C2 x A6), breadth-first search over the image; T = g u g^-1 b^-2 freely reduced:
+    T = aBabaBBaBababbbABAbABB
+--- python3 -B experiments/round39_census_rsproof.py --use certificates/round39_census_b10.slp results/round39_census_act12.txt aBabaBBaBababbbABAbABB OUT.slp
+using certificates/round39_census_b10.slp: bbbbbbbbbb = 1, rewritten 1 1 1 1 1 1 1 1 1 1
+index 12, 13 Schreier generators, 37 non-trivial rewritten relators; target aBabaBBaBababbbABAbABB -> goal of length 11
+  step 50: 3 generators, 7 relators, total length 91, goal length 30
+Tietze moves: 51; 3 generators, 6 relators, goal length 30
+    goal: -S13 -S12 -S13 -S12 -S13 -S12 -S13 S1 S12 S13 S1 -S13 -S1 -S12 -S13 S1 S13 -S1 -S13 -S12 -S1 S13 S12 S13 S12 S13 S12 S13 -S1 -S1
+    after involution normalisation: goal -S13 -S12 -S13 -S12 -S13 -S12 -S13 S1 S12 S13 S1 -S13 -S1 -S12 -S13 S1 S13 -S1 -S13 -S12 -S1 S13 S12 S13 S12 S13 S12 S13 -S1 -S1 ; 6 relators
+expanded size of the derivation: 2553
+expanded certificate after adjacent cancellation: 1839 factors (a^2: 1617, u^5: 87, v^2: 135), total length 468312, max conjugator length 299
+reduction of the product equals aBabaBBaBababbbABAbABB: True
+SLP certificate with 383 nodes written to OUT.slp
+IDENTICAL
+    (IDENTICAL = the re-run reproduces certificates/round39_census_ub2.slp; the b^10 relation is offered but not used)
+--- independent checker (+ negative control)
+certificates/round39_census_ub2.slp: mode free, 383 nodes, 2553 factors, 1148968 letters before reduction; reduced product = TARGET: True
+exit 0
+certificates/round39_census_ub2.slp: mode free, 383 nodes, 2553 factors, 1148194 letters before reduction; reduced product = TARGET: False   [negative control]
+exit 1
+sha256 certificates/round39_census_ub2.slp: 980cfeadf672f79fab3fb5f1ed4e3232ff7687e1a7af422acf977f0a93b4a00b
+
+==================================================================================================
+8. Lean: CensusB5 and CensusUB2 (generated by experiments/round39_census_b10lean.py --ab5 / --ub2)
+==================================================================================================
+--- cd lean; nice -n 5 lake env lean ACResearch/Round39/CensusB5.lean   (1,115 of the 1,680 nodes; the b^10 node is closed by CensusB10.b10_mem)
+'ACResearch.Round39.CensusB5.ab5_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round39.CensusB5.b5_comm_of_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	2m5.047s
+user	0m56.747s
+sys	0m41.952s
+--- cd lean; nice -n 5 lake env lean ACResearch/Round39/CensusUB2.lean  (383 nodes)
+'ACResearch.Round39.CensusUB2.ub2_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round39.CensusUB2.u_conj_b2_of_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m31.001s
+user	0m21.366s
+sys	0m9.826s
+--- lake build ACResearch.Round39.CensusThmE ACResearch.Round39.CensusB5 ACResearch.Round39.CensusUB2
+⚠ [2435/2440] Built ACResearch.Round39.CensusThmE (32s)
+⚠ [2437/2440] Built ACResearch.Round39.CensusUB2 (52s)
+⚠ [2439/2440] Built ACResearch.Round39.CensusB5 (175s)
+Build completed successfully (2440 jobs).
