@@ -1,0 +1,13 @@
+# Round 43 twfam: python3 experiments/round43_twfam_sigma.py 80 20 200
+C1 Christoffel words: 3933 coprime (m, n) with 0 <= m, n <= 80: positive, ab = (m, n), primitive (Whitehead), isolated minority letter, runs in {floor, ceil}: OK
+C2 P=5: primitive (m, n), |m|, |n| <= 80: 708 reduce to +-e1/+-e2 (elliptic, type a^(+-1) resp. b), 15020 reduce into F (hyperbolic, cyclic syllable length 2|n0|): OK
+C3 P=5: 8168 matrices in GL2(Z) with entries <= 20; exact Sigma-membership (lift + Z/P*Z/2 test) = Gamma-membership by Theorem 1 reduction = BFS of Gamma: 102 matrices, 0 differences
+C4 P=5: (A, B) with A = 1 mod P, B odd, gcd = 1, |A|, |B| <= 200: 13582 pairs, 1636 in Gamma.(1,1) (ping-pong = BFS); first |A-B| = 1 pairs NOT Nielsen equivalent to (x, y): [(-4, -3), (-4, -5), (6, 5), (6, 7), (-14, -13), (-14, -15)]
+   (x^6, y^5) Nielsen-equivalent to (x, y) in G_5: False
+   (x^6, y^7) Nielsen-equivalent to (x, y) in G_5: False
+   (x^-4, y^-3) Nielsen-equivalent to (x, y) in G_5: False
+   (x^-4, y^-5) Nielsen-equivalent to (x, y) in G_5: False
+C2 P=7: primitive (m, n), |m|, |n| <= 80: 452 reduce to +-e1/+-e2 (elliptic, type a^(+-1) resp. b), 15276 reduce into F (hyperbolic, cyclic syllable length 2|n0|): OK
+C3 P=7: 8168 matrices in GL2(Z) with entries <= 20; exact Sigma-membership (lift + Z/P*Z/2 test) = Gamma-membership by Theorem 1 reduction = BFS of Gamma: 66 matrices, 0 differences
+C4 P=7: (A, B) with A = 1 mod P, B odd, gcd = 1, |A|, |B| <= 200: 9438 pairs, 958 in Gamma.(1,1) (ping-pong = BFS); first |A-B| = 1 pairs NOT Nielsen equivalent to (x, y): [(-6, -5), (-6, -7), (8, 7), (8, 9), (-20, -19), (-20, -21)]
+ALL CHECKS PASSED
