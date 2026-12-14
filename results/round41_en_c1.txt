@@ -1,0 +1,225 @@
+# Round 41, track en: C1 in PGL(4), types (4,6,8) and (6,4,8) in every characteristic (research/round-41-en.md, section 2)
+# build: g++ -O2 -march=native -std=c++17 -o c1norm experiments/round41_en_c1norm.cpp
+
+## 1. classification of the reduction choices (./c1norm 468 classify; ./c1norm 648 classify)
+type 468: enumerated 69300 (R40 count), distinct local data 6300
+type 468: data 6300, Galois orbits 105 (sizes: 2x10 2x15 9x20 19x30 4x40 49x60 20x120)
+  index of first valid choice (c = 4*sgnbit + k; -1 = none): -1:140 0:6160
+  data with no valid choice: 140 in 6 orbits
+       20  MC dimension != 4|MC dimension != 4|MC dimension != 4|lambda = 1|reducible rank-3 data|reducible rank-3 data|reducible rank-3 data|MC dimension != 4
+       15  MC dimension != 4|MC dimension != 4|lambda = 1|MC dimension != 4|reducible rank-3 data|reducible rank-3 data|MC dimension != 4|reducible rank-3 data
+       15  MC dimension != 4|lambda = 1|MC dimension != 4|MC dimension != 4|reducible rank-3 data|MC dimension != 4|reducible rank-3 data|reducible rank-3 data
+       20  MC dimension != 4|reducible rank-3 data|reducible rank-3 data|reducible rank-3 data|lambda = 1|MC dimension != 4|MC dimension != 4|MC dimension != 4
+       20  lambda = 1|MC dimension != 4|MC dimension != 4|MC dimension != 4|MC dimension != 4|reducible rank-3 data|reducible rank-3 data|reducible rank-3 data
+       15  reducible rank-3 data|MC dimension != 4|reducible rank-3 data|reducible rank-3 data|MC dimension != 4|lambda = 1|MC dimension != 4|MC dimension != 4
+       15  reducible rank-3 data|reducible rank-3 data|MC dimension != 4|reducible rank-3 data|MC dimension != 4|MC dimension != 4|lambda = 1|MC dimension != 4
+       20  reducible rank-3 data|reducible rank-3 data|reducible rank-3 data|MC dimension != 4|MC dimension != 4|MC dimension != 4|MC dimension != 4|lambda = 1
+  DEG orbit 27 size 10 rep a=(0,88,176,352) c=(0,0,56,560)
+  DEG orbit 29 size 10 rep a=(0,88,176,352) c=(308,308,364,252)
+  DEG orbit 42 size 30 rep a=(0,88,176,440) c=(132,132,188,76)
+  DEG orbit 44 size 30 rep a=(0,88,176,440) c=(440,440,496,384)
+  DEG orbit 88 size 30 rep a=(88,176,264,440) c=(220,220,276,164)
+  DEG orbit 89 size 30 rep a=(88,176,264,440) c=(528,528,584,472)
+type 648: enumerated 138600 (R40 count), distinct local data 12600
+type 648: data 12600, Galois orbits 216 (sizes: 4x15 74x30 104x60 34x120)
+  index of first valid choice (c = 4*sgnbit + k; -1 = none): -1:420 0:12180
+  data with no valid choice: 420 in 8 orbits
+       42  MC dimension != 4|MC dimension != 4|MC dimension != 4|lambda = 1|reducible rank-3 data|reducible rank-3 data|reducible rank-3 data|MC dimension != 4
+       63  MC dimension != 4|MC dimension != 4|lambda = 1|MC dimension != 4|reducible rank-3 data|reducible rank-3 data|MC dimension != 4|reducible rank-3 data
+       42  MC dimension != 4|lambda = 1|MC dimension != 4|MC dimension != 4|reducible rank-3 data|MC dimension != 4|reducible rank-3 data|reducible rank-3 data
+       63  MC dimension != 4|reducible rank-3 data|reducible rank-3 data|reducible rank-3 data|lambda = 1|MC dimension != 4|MC dimension != 4|MC dimension != 4
+       63  lambda = 1|MC dimension != 4|MC dimension != 4|MC dimension != 4|MC dimension != 4|reducible rank-3 data|reducible rank-3 data|reducible rank-3 data
+       42  reducible rank-3 data|MC dimension != 4|reducible rank-3 data|reducible rank-3 data|MC dimension != 4|lambda = 1|MC dimension != 4|MC dimension != 4
+       63  reducible rank-3 data|reducible rank-3 data|MC dimension != 4|reducible rank-3 data|MC dimension != 4|MC dimension != 4|lambda = 1|MC dimension != 4
+       42  reducible rank-3 data|reducible rank-3 data|reducible rank-3 data|MC dimension != 4|MC dimension != 4|MC dimension != 4|MC dimension != 4|lambda = 1
+  DEG orbit 31 size 30 rep a=(0,0,88,528) c=(196,252,308,476)
+  DEG orbit 32 size 30 rep a=(0,0,88,528) c=(504,560,0,168)
+  DEG orbit 42 size 60 rep a=(88,88,0,176) c=(108,164,220,388)
+  DEG orbit 44 size 60 rep a=(88,88,0,176) c=(416,472,528,80)
+  DEG orbit 174 size 60 rep a=(88,88,264,528) c=(108,164,220,388)
+  DEG orbit 176 size 60 rep a=(88,88,264,528) c=(416,472,528,80)
+  DEG orbit 186 size 60 rep a=(88,88,352,440) c=(108,164,220,388)
+  DEG orbit 188 size 60 rep a=(88,88,352,440) c=(416,472,528,80)
+
+## 2. explicit quotient verification at p = 1073734201 (./c1norm 468 verify 1; ./c1norm 648 verify 1)
+p = 1073734201: verified tuples 49280, failed checks 0, eps(V^2) != eps(quotient): 0; data with >= 2 valid choices 6160, all choices agree 6160
+p = 1073734201: verified tuples 97440, failed checks 0, eps(V^2) != eps(quotient): 0; data with >= 2 valid choices 12180, all choices agree 12180
+
+## 3. exact norms by CRT (./c1norm TYPE norms 300 normsTYPE.txt; python3 -B experiments/round41_en_c1crt.py --summary=orbsum.txt norms468.txt norms648.txt)
+norms468.txt: # type 468 data 6300 orbits 105; primes 300; orbits with a valid construction 99 of 105
+  largest |N| has 414 bits; orbits with all 8 norms zero: 0
+  gcd of the 8 norms per orbit: 1: 93, 23: 2, 12167: 4
+  orbit 19 size 20 rep (0, 88, 176, 352, 252, 252, 308, 420) gcd 23 factors ([], 23) bits [0, 0, 77, 77, 0, 77, 0, 75]
+  orbit 20 size 20 rep (0, 88, 176, 352, 560, 560, 0, 112) gcd 23 factors ([], 23) bits [0, 0, 77, 77, 0, 77, 0, 75]
+  orbit 33 size 60 rep (0, 88, 176, 440, 76, 76, 132, 244) gcd 12167 factors ([23, 23, 23], 1) bits [0, 0, 229, 229, 0, 229, 0, 223]
+  orbit 35 size 60 rep (0, 88, 176, 440, 384, 384, 440, 552) gcd 12167 factors ([23, 23, 23], 1) bits [0, 0, 229, 229, 0, 229, 0, 223]
+  orbit 79 size 60 rep (88, 176, 264, 440, 164, 164, 220, 332) gcd 12167 factors ([23, 23, 23], 1) bits [0, 0, 229, 229, 0, 229, 0, 223]
+  orbit 80 size 60 rep (88, 176, 264, 440, 472, 472, 528, 24) gcd 12167 factors ([23, 23, 23], 1) bits [0, 0, 229, 229, 0, 229, 0, 223]
+norms648.txt: # type 648 data 12600 orbits 216; primes 300; orbits with a valid construction 208 of 216
+  largest |N| has 430 bits; orbits with all 8 norms zero: 0
+  gcd of the 8 norms per orbit: 1: 173, 43: 14, 197: 14, 1849: 7
+  orbit 10 size 30 rep (0, 0, 88, 176, 284, 340, 452, 508) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  orbit 11 size 30 rep (0, 0, 88, 176, 592, 32, 144, 200) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  orbit 12 size 30 rep (0, 0, 88, 264, 136, 192, 248, 304) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  orbit 14 size 30 rep (0, 0, 88, 264, 444, 500, 556, 612) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  orbit 22 size 60 rep (0, 0, 88, 264, 262, 318, 430, 486) gcd 1849 factors ([43, 43], 1) bits [0, 0, 200, 236, 0, 200, 0, 213]
+  orbit 49 size 30 rep (88, 88, 0, 264, 268, 324, 380, 436) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  orbit 50 size 30 rep (88, 88, 0, 264, 576, 16, 72, 128) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  orbit 57 size 60 rep (88, 88, 0, 264, 86, 142, 254, 310) gcd 1849 factors ([43, 43], 1) bits [0, 0, 200, 236, 0, 200, 0, 213]
+  orbit 69 size 30 rep (88, 88, 0, 352, 64, 120, 232, 288) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  orbit 71 size 30 rep (88, 88, 0, 352, 372, 428, 540, 596) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  orbit 73 size 30 rep (88, 88, 0, 440, 224, 280, 336, 392) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  orbit 74 size 30 rep (88, 88, 0, 440, 532, 588, 28, 84) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  orbit 81 size 60 rep (88, 88, 0, 440, 42, 98, 210, 266) gcd 1849 factors ([43, 43], 1) bits [0, 0, 200, 236, 0, 200, 0, 213]
+  orbit 93 size 30 rep (88, 88, 0, 528, 20, 76, 188, 244) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  orbit 95 size 30 rep (88, 88, 0, 528, 328, 384, 496, 552) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  orbit 106 size 30 rep (88, 88, 176, 264, 196, 252, 364, 420) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  orbit 107 size 30 rep (88, 88, 176, 264, 504, 560, 56, 112) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  orbit 108 size 30 rep (88, 88, 176, 352, 48, 104, 160, 216) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  orbit 110 size 30 rep (88, 88, 176, 352, 356, 412, 468, 524) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  orbit 118 size 60 rep (88, 88, 176, 352, 174, 230, 342, 398) gcd 1849 factors ([43, 43], 1) bits [0, 0, 200, 236, 0, 200, 0, 213]
+  orbit 129 size 30 rep (88, 88, 176, 440, 152, 208, 320, 376) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  orbit 131 size 30 rep (88, 88, 176, 440, 460, 516, 12, 68) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  orbit 132 size 30 rep (88, 88, 176, 528, 4, 60, 116, 172) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  orbit 134 size 30 rep (88, 88, 176, 528, 312, 368, 424, 480) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  orbit 141 size 60 rep (88, 88, 176, 528, 130, 186, 298, 354) gcd 1849 factors ([43, 43], 1) bits [0, 0, 200, 236, 0, 200, 0, 213]
+  orbit 145 size 30 rep (88, 88, 264, 352, 180, 236, 292, 348) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  orbit 146 size 30 rep (88, 88, 264, 352, 488, 544, 600, 40) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  orbit 154 size 60 rep (88, 88, 264, 352, 306, 362, 474, 530) gcd 1849 factors ([43, 43], 1) bits [0, 0, 200, 236, 0, 200, 0, 213]
+  orbit 166 size 30 rep (88, 88, 264, 440, 284, 340, 452, 508) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  orbit 167 size 30 rep (88, 88, 264, 440, 592, 32, 144, 200) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  orbit 202 size 30 rep (88, 88, 352, 528, 240, 296, 408, 464) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  orbit 203 size 30 rep (88, 88, 352, 528, 548, 604, 100, 156) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  orbit 204 size 30 rep (88, 88, 440, 528, 92, 148, 204, 260) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  orbit 206 size 30 rep (88, 88, 440, 528, 400, 456, 512, 568) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  orbit 214 size 60 rep (88, 88, 440, 528, 218, 274, 386, 442) gcd 1849 factors ([43, 43], 1) bits [0, 0, 200, 236, 0, 200, 0, 213]
+
+## 4. direct check in characteristic l for every orbit whose gcd is not 1 (python3 -B experiments/round41_en_c1charl.py TYPE l REP)
+== orbit line:   orbit 19 size 20 rep (0, 88, 176, 352, 252, 252, 308, 420) gcd 23 factors ([], 23) bits [0, 0, 77, 77, 0, 77, 0, 75]
+  data 20, local data verified 20, absolutely irreducible 20; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 20 size 20 rep (0, 88, 176, 352, 560, 560, 0, 112) gcd 23 factors ([], 23) bits [0, 0, 77, 77, 0, 77, 0, 75]
+  data 20, local data verified 20, absolutely irreducible 20; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 33 size 60 rep (0, 88, 176, 440, 76, 76, 132, 244) gcd 12167 factors ([23, 23, 23], 1) bits [0, 0, 229, 229, 0, 229, 0, 223]
+  data 60, local data verified 60, absolutely irreducible 60; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 35 size 60 rep (0, 88, 176, 440, 384, 384, 440, 552) gcd 12167 factors ([23, 23, 23], 1) bits [0, 0, 229, 229, 0, 229, 0, 223]
+  data 60, local data verified 60, absolutely irreducible 60; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 79 size 60 rep (88, 176, 264, 440, 164, 164, 220, 332) gcd 12167 factors ([23, 23, 23], 1) bits [0, 0, 229, 229, 0, 229, 0, 223]
+  data 60, local data verified 60, absolutely irreducible 60; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 80 size 60 rep (88, 176, 264, 440, 472, 472, 528, 24) gcd 12167 factors ([23, 23, 23], 1) bits [0, 0, 229, 229, 0, 229, 0, 223]
+  data 60, local data verified 60, absolutely irreducible 60; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 10 size 30 rep (0, 0, 88, 176, 284, 340, 452, 508) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 11 size 30 rep (0, 0, 88, 176, 592, 32, 144, 200) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 12 size 30 rep (0, 0, 88, 264, 136, 192, 248, 304) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 14 size 30 rep (0, 0, 88, 264, 444, 500, 556, 612) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 22 size 60 rep (0, 0, 88, 264, 262, 318, 430, 486) gcd 1849 factors ([43, 43], 1) bits [0, 0, 200, 236, 0, 200, 0, 213]
+  data 60, local data verified 60, absolutely irreducible 60; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 49 size 30 rep (88, 88, 0, 264, 268, 324, 380, 436) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 50 size 30 rep (88, 88, 0, 264, 576, 16, 72, 128) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 57 size 60 rep (88, 88, 0, 264, 86, 142, 254, 310) gcd 1849 factors ([43, 43], 1) bits [0, 0, 200, 236, 0, 200, 0, 213]
+  data 60, local data verified 60, absolutely irreducible 60; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 69 size 30 rep (88, 88, 0, 352, 64, 120, 232, 288) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 71 size 30 rep (88, 88, 0, 352, 372, 428, 540, 596) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 73 size 30 rep (88, 88, 0, 440, 224, 280, 336, 392) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 74 size 30 rep (88, 88, 0, 440, 532, 588, 28, 84) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 81 size 60 rep (88, 88, 0, 440, 42, 98, 210, 266) gcd 1849 factors ([43, 43], 1) bits [0, 0, 200, 236, 0, 200, 0, 213]
+  data 60, local data verified 60, absolutely irreducible 60; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 93 size 30 rep (88, 88, 0, 528, 20, 76, 188, 244) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 95 size 30 rep (88, 88, 0, 528, 328, 384, 496, 552) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 106 size 30 rep (88, 88, 176, 264, 196, 252, 364, 420) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 107 size 30 rep (88, 88, 176, 264, 504, 560, 56, 112) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 108 size 30 rep (88, 88, 176, 352, 48, 104, 160, 216) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 110 size 30 rep (88, 88, 176, 352, 356, 412, 468, 524) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 118 size 60 rep (88, 88, 176, 352, 174, 230, 342, 398) gcd 1849 factors ([43, 43], 1) bits [0, 0, 200, 236, 0, 200, 0, 213]
+  data 60, local data verified 60, absolutely irreducible 60; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 129 size 30 rep (88, 88, 176, 440, 152, 208, 320, 376) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 131 size 30 rep (88, 88, 176, 440, 460, 516, 12, 68) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 132 size 30 rep (88, 88, 176, 528, 4, 60, 116, 172) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 134 size 30 rep (88, 88, 176, 528, 312, 368, 424, 480) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 141 size 60 rep (88, 88, 176, 528, 130, 186, 298, 354) gcd 1849 factors ([43, 43], 1) bits [0, 0, 200, 236, 0, 200, 0, 213]
+  data 60, local data verified 60, absolutely irreducible 60; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 145 size 30 rep (88, 88, 264, 352, 180, 236, 292, 348) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 146 size 30 rep (88, 88, 264, 352, 488, 544, 600, 40) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 154 size 60 rep (88, 88, 264, 352, 306, 362, 474, 530) gcd 1849 factors ([43, 43], 1) bits [0, 0, 200, 236, 0, 200, 0, 213]
+  data 60, local data verified 60, absolutely irreducible 60; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 166 size 30 rep (88, 88, 264, 440, 284, 340, 452, 508) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 167 size 30 rep (88, 88, 264, 440, 592, 32, 144, 200) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 202 size 30 rep (88, 88, 352, 528, 240, 296, 408, 464) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 203 size 30 rep (88, 88, 352, 528, 548, 604, 100, 156) gcd 43 factors ([], 43) bits [0, 0, 94, 93, 0, 94, 0, 97]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 204 size 30 rep (88, 88, 440, 528, 92, 148, 204, 260) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 206 size 30 rep (88, 88, 440, 528, 400, 456, 512, 568) gcd 197 factors ([], 197) bits [0, 0, 65, 75, 0, 65, 0, 82]
+  data 30, local data verified 30, absolutely irreducible 30; data in the orbit with (c^-4 a^2)^2 scalar: 0
+== orbit line:   orbit 214 size 60 rep (88, 88, 440, 528, 218, 274, 386, 442) gcd 1849 factors ([43, 43], 1) bits [0, 0, 200, 236, 0, 200, 0, 213]
+  data 60, local data verified 60, absolutely irreducible 60; data in the orbit with (c^-4 a^2)^2 scalar: 0
+
+## 5. characteristics 2, 7, 11 (python3 -B experiments/round41_en_c1small.py orbsum.txt)
+type 468: distinct data 6300, with a valid choice (char 0, formulas) 6160; signatures of the others:
+       20  MC dimension != 4|MC dimension != 4|MC dimension != 4|lambda = 1|reducible rank-3 data|reducible rank-3 data|reducible rank-3 data|MC dimension != 4
+       15  MC dimension != 4|MC dimension != 4|lambda = 1|MC dimension != 4|reducible rank-3 data|reducible rank-3 data|MC dimension != 4|reducible rank-3 data
+       15  MC dimension != 4|lambda = 1|MC dimension != 4|MC dimension != 4|reducible rank-3 data|MC dimension != 4|reducible rank-3 data|reducible rank-3 data
+       20  MC dimension != 4|reducible rank-3 data|reducible rank-3 data|reducible rank-3 data|lambda = 1|MC dimension != 4|MC dimension != 4|MC dimension != 4
+       20  lambda = 1|MC dimension != 4|MC dimension != 4|MC dimension != 4|MC dimension != 4|reducible rank-3 data|reducible rank-3 data|reducible rank-3 data
+       15  reducible rank-3 data|MC dimension != 4|reducible rank-3 data|reducible rank-3 data|MC dimension != 4|lambda = 1|MC dimension != 4|MC dimension != 4
+       15  reducible rank-3 data|reducible rank-3 data|MC dimension != 4|reducible rank-3 data|MC dimension != 4|MC dimension != 4|lambda = 1|MC dimension != 4
+       20  reducible rank-3 data|reducible rank-3 data|reducible rank-3 data|MC dimension != 4|MC dimension != 4|MC dimension != 4|MC dimension != 4|lambda = 1
+  characteristic 2 (z of order 77): local data 1575: excluded by a norm 1505, reducible by Scott 70, by MC + Scott in rank 3 0, open 0
+  characteristic 7 (z of order 88): local data 180: excluded by a norm 170, reducible by Scott 10, by MC + Scott in rank 3 0, open 0
+  characteristic 11 (z of order 56): local data 140: excluded by a norm 70, reducible by Scott 28, by MC + Scott in rank 3 42, open 0
+type 648: distinct data 12600, with a valid choice (char 0, formulas) 12180; signatures of the others:
+       42  MC dimension != 4|MC dimension != 4|MC dimension != 4|lambda = 1|reducible rank-3 data|reducible rank-3 data|reducible rank-3 data|MC dimension != 4
+       63  MC dimension != 4|MC dimension != 4|lambda = 1|MC dimension != 4|reducible rank-3 data|reducible rank-3 data|MC dimension != 4|reducible rank-3 data
+       42  MC dimension != 4|lambda = 1|MC dimension != 4|MC dimension != 4|reducible rank-3 data|MC dimension != 4|reducible rank-3 data|reducible rank-3 data
+       63  MC dimension != 4|reducible rank-3 data|reducible rank-3 data|reducible rank-3 data|lambda = 1|MC dimension != 4|MC dimension != 4|MC dimension != 4
+       63  lambda = 1|MC dimension != 4|MC dimension != 4|MC dimension != 4|MC dimension != 4|reducible rank-3 data|reducible rank-3 data|reducible rank-3 data
+       42  reducible rank-3 data|MC dimension != 4|reducible rank-3 data|reducible rank-3 data|MC dimension != 4|lambda = 1|MC dimension != 4|MC dimension != 4
+       63  reducible rank-3 data|reducible rank-3 data|MC dimension != 4|reducible rank-3 data|MC dimension != 4|MC dimension != 4|lambda = 1|MC dimension != 4
+       42  reducible rank-3 data|reducible rank-3 data|reducible rank-3 data|MC dimension != 4|MC dimension != 4|MC dimension != 4|MC dimension != 4|lambda = 1
+  characteristic 2 (z of order 77): local data 3150: excluded by a norm 2940, reducible by Scott 210, by MC + Scott in rank 3 0, open 0
+  characteristic 7 (z of order 88): local data 120: excluded by a norm 80, reducible by Scott 20, by MC + Scott in rank 3 20, open 0
+  characteristic 11 (z of order 56): local data 420: excluded by a norm 378, reducible by Scott 42, by MC + Scott in rank 3 0, open 0
+
+## 6. independent cross-check of the CRT norms mod l = 617, 3697 (round41_en_c1crt.py --modcheck vs round41_en_c1charl.py --norms)
+  MODCHECK orbit 0 l = 617: N_j mod l = [0, 0, 85, 4, 0, 85, 0, 546]
+  MODCHECK orbit 19 l = 617: N_j mod l = [0, 0, 90, 0, 0, 90, 0, 447]
+  MODCHECK orbit 33 l = 617: N_j mod l = [0, 0, 323, 0, 0, 323, 0, 171]
+  charl 468 l=617 rep 0 88 176 264 134 134 190 246: F_q: [(0,), (0,), (85,), (4,), (0,), (85,), (0,), (546,)]
+  charl 468 l=617 rep 0 88 176 352 252 252 308 420: F_q: [(0,), (0,), (90,), (0,), (0,), (90,), (0,), (447,)]
+  charl 468 l=617 rep 0 88 176 440 76 76 132 244: F_q: [(0,), (0,), (323,), (0,), (0,), (323,), (0,), (171,)]
+  MODCHECK orbit 0 l = 3697: N_j mod l = [0, 0, 1452, 1198, 0, 1452, 0, 781]
+  MODCHECK orbit 19 l = 3697: N_j mod l = [0, 0, 2228, 1293, 0, 2228, 0, 960]
+  MODCHECK orbit 33 l = 3697: N_j mod l = [0, 0, 3396, 2008, 0, 3396, 0, 3233]
+  charl 468 l=3697 rep 0 88 176 264 134 134 190 246: F_q: [(0,), (0,), (1452,), (1198,), (0,), (1452,), (0,), (781,)]
+  charl 468 l=3697 rep 0 88 176 352 252 252 308 420: F_q: [(0,), (0,), (2228,), (1293,), (0,), (2228,), (0,), (960,)]
+  charl 468 l=3697 rep 0 88 176 440 76 76 132 244: F_q: [(0,), (0,), (3396,), (2008,), (0,), (3396,), (0,), (3233,)]
+  MODCHECK orbit 0 l = 617: N_j mod l = [0, 0, 107, 449, 0, 107, 0, 538]
+  MODCHECK orbit 49 l = 617: N_j mod l = [0, 0, 125, 472, 0, 125, 0, 185]
+  MODCHECK orbit 57 l = 617: N_j mod l = [0, 0, 574, 133, 0, 574, 0, 41]
+  charl 648 l=617 rep 0 0 88 176 4 60 116 172: F_q: [(0,), (0,), (107,), (449,), (0,), (107,), (0,), (538,)]
+  charl 648 l=617 rep 88 88 0 264 268 324 380 436: F_q: [(0,), (0,), (125,), (472,), (0,), (125,), (0,), (185,)]
+  charl 648 l=617 rep 88 88 0 264 86 142 254 310: F_q: [(0,), (0,), (574,), (133,), (0,), (574,), (0,), (41,)]

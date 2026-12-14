@@ -1,0 +1,295 @@
+# Round 41, track en: H4 = <p, q | p^2 q p^-2 = q^2, (p^-1 q)^4>, representations with rho(q) not semisimple.
+# See research/round-41-en.md section 3.  Commands are run from the repository root.
+
+## 1. Exact checks for the dimension <= 4 theorem (proved in the report; this is the computed second check)
+## python3 -B experiments/round41_en_h4dim4.py
+PASS squaring orbits of roots of unity of order 1, 3, 5, 7, 15: 7 orbits
+dim 1: 1 types closed under squaring, 0 non-semisimple, 0 of them not unipotent: []
+PASS dim 1: every non-semisimple type is unipotent
+dim 2: 3 types closed under squaring, 1 non-semisimple, 0 of them not unipotent: []
+PASS dim 2: every non-semisimple type is unipotent
+dim 3: 6 types closed under squaring, 2 non-semisimple, 0 of them not unipotent: []
+PASS dim 3: every non-semisimple type is unipotent
+dim 4: 14 types closed under squaring, 6 non-semisimple, 2 of them not unipotent: ['1/3/2/3:(2,)', '0:(2,) + 1/3/2/3:(1,)']
+PASS dim 4: the non-semisimple non-unipotent types are exactly A and B
+PASS w^2 + w + 1 = 0
+PASS A: {T : T J = J^2 T} = {[[2d,b],[0,d]] + [[0,f],[g,0]]} (nullity 4)
+PASS A: char poly of T = (x - 2d)(x - d)(x^2 - fg)
+PASS A: U = <e1,e3,e4> is J- and T-invariant
+PASS A: on V/U, J acts by 1 and T by d
+PASS A: det J|U = 1, det T|U = -2dfg
+PASS A: J e1 = e1, T e1 = 2d e1
+PASS A: on V/<e1>, det J = 1 and det T = -dfg
+PASS A, case generic (h != d^2, 4d^2): (i)+(ii): Groebner basis [1]
+PASS A, case h = d^2: (ii)+(iii): Groebner basis [1]
+PASS A, case h = 4d^2: (i)+(iv): Groebner basis [1]
+PASS B: {T : T J = J^2 T} is the 4-parameter family (d, b, d', b') (nullity 4)
+PASS B: U = <e1,e3> is J- and T-invariant
+PASS B: char poly of T|U = x^2 - 4dd', of T on V/U = x^2 - dd'
+PASS B: resultant = 9 (dd')^2 != 0, so U is a sum of T-eigenspaces
+PASS B: det J|U = det J on V/U = 1
+PASS B: det T|U = -4dd', det T on V/U = -dd'
+PASS B: (4h)^2 = 1 and h^2 = 1 inconsistent: Groebner basis [1]
+dim 5: 5 non-semisimple non-unipotent Jordan types (4 up to Galois conjugation):
+    ord1:1 + ord3:2   (1)
+    ord1:2 + ord7:1   (2)
+    ord1:21 + ord3:1   (1)
+    ord1:3 + ord3:1   (1)
+dim 6: 18 non-semisimple non-unipotent Jordan types (14 up to Galois conjugation):
+    ord15:1 + ord1:2   (2)
+    ord1:11 + ord3:2   (1)
+    ord1:2 + ord3:11   (1)
+    ord1:2 + ord3:2   (1)
+    ord1:2 + ord5:1   (1)
+    ord1:21 + ord7:1   (2)
+    ord1:211 + ord3:1   (1)
+    ord1:22 + ord3:1   (1)
+    ord1:3 + ord7:1   (2)
+    ord1:31 + ord3:1   (1)
+    ord1:4 + ord3:1   (1)
+    ord3:21   (1)
+    ord3:3   (1)
+    ord7:2   (2)
+ALL CHECKS PASSED
+
+## 1b. Dimension 5 (and 4 again): python3 -B experiments/round41_en_h4dim5.py
+==== type 4A = J2(1) + w + w^2 [e1,e2; e3; e4]
+PASS 4A = J2(1) + w + w^2 [e1,e2; e3; e4]: {T : TJ = J^2 T} is the 4-parameter family (rank mod 43: 12)
+PASS 4A = J2(1) + w + w^2 [e1,e2; e3; e4]: S = [0] invariant under J and T; charpoly T|S = -2*d + x, T|V/S = (-d + x)*(-f*g + x**2); (det J)^4 = 1 on S and V/S
+PASS 4A = J2(1) + w + w^2 [e1,e2; e3; e4]: S = [0, 2, 3] invariant under J and T; charpoly T|S = (-2*d + x)*(-f*g + x**2), T|V/S = -d + x; (det J)^4 = 1 on S and V/S
+PASS 4A = J2(1) + w + w^2 [e1,e2; e3; e4], case fg != d^2, 4d^2: S = [0] is P-invariant (resultant non-zero)
+PASS 4A = J2(1) + w + w^2 [e1,e2; e3; e4], case fg != d^2, 4d^2: S = [0, 2, 3] is P-invariant (resultant non-zero)
+PASS 4A = J2(1) + w + w^2 [e1,e2; e3; e4], case fg != d^2, 4d^2: equations (b) [(2*d - 1)*(2*d + 1), (d - 1)*(d + 1)] on [([0], 'sub'), ([0, 2, 3], 'quot')] are inconsistent
+PASS 4A = J2(1) + w + w^2 [e1,e2; e3; e4], case fg = d^2: S = [0] is P-invariant (resultant non-zero)
+PASS 4A = J2(1) + w + w^2 [e1,e2; e3; e4], case fg = d^2: S = [0] is P-invariant (resultant non-zero)
+PASS 4A = J2(1) + w + w^2 [e1,e2; e3; e4], case fg = d^2: equations (b) [(2*d - 1)*(2*d + 1), (d*f*g - 1)*(d*f*g + 1)] on [([0], 'sub'), ([0], 'quot')] are inconsistent
+PASS 4A = J2(1) + w + w^2 [e1,e2; e3; e4], case fg = 4d^2: S = [0, 2, 3] is P-invariant (resultant non-zero)
+PASS 4A = J2(1) + w + w^2 [e1,e2; e3; e4], case fg = 4d^2: S = [0, 2, 3] is P-invariant (resultant non-zero)
+PASS 4A = J2(1) + w + w^2 [e1,e2; e3; e4], case fg = 4d^2: equations (b) [(d - 1)*(d + 1), (2*d*f*g - 1)*(2*d*f*g + 1)] on [([0, 2, 3], 'quot'), ([0, 2, 3], 'sub')] are inconsistent
+==== type 4B = J2(w) + J2(w^2) [e1,e2; e3,e4]
+PASS 4B = J2(w) + J2(w^2) [e1,e2; e3,e4]: {T : TJ = J^2 T} is the 4-parameter family (rank mod 43: 12)
+PASS 4B = J2(w) + J2(w^2) [e1,e2; e3,e4]: S = [0, 2] invariant under J and T; charpoly T|S = -4*d*dp + x**2, T|V/S = -d*dp + x**2; (det J)^4 = 1 on S and V/S
+PASS 4B = J2(w) + J2(w^2) [e1,e2; e3,e4], case all: S = [0, 2] is P-invariant (resultant non-zero)
+PASS 4B = J2(w) + J2(w^2) [e1,e2; e3,e4], case all: S = [0, 2] is P-invariant (resultant non-zero)
+PASS 4B = J2(w) + J2(w^2) [e1,e2; e3,e4], case all: equations (b) [(4*d*dp - 1)*(4*d*dp + 1), (d*dp - 1)*(d*dp + 1)] on [([0, 2], 'sub'), ([0, 2], 'quot')] are inconsistent
+==== type 5a = 1 + J2(w) + J2(w^2) [e0; e1,e2; e3,e4]
+PASS 5a = 1 + J2(w) + J2(w^2) [e0; e1,e2; e3,e4]: {T : TJ = J^2 T} is the 5-parameter family (rank mod 43: 20)
+PASS 5a = 1 + J2(w) + J2(w^2) [e0; e1,e2; e3,e4]: S = [0, 1, 3] invariant under J and T; charpoly T|S = (-c + x)*(-4*d*dp + x**2), T|V/S = -d*dp + x**2; (det J)^4 = 1 on S and V/S
+PASS 5a = 1 + J2(w) + J2(w^2) [e0; e1,e2; e3,e4]: S = [1, 3] invariant under J and T; charpoly T|S = -4*d*dp + x**2, T|V/S = (-c + x)*(-d*dp + x**2); (det J)^4 = 1 on S and V/S
+PASS 5a = 1 + J2(w) + J2(w^2) [e0; e1,e2; e3,e4], case c^2 != dd', 4dd': S = [1, 3] is P-invariant (resultant non-zero)
+PASS 5a = 1 + J2(w) + J2(w^2) [e0; e1,e2; e3,e4], case c^2 != dd', 4dd': S = [0, 1, 3] is P-invariant (resultant non-zero)
+PASS 5a = 1 + J2(w) + J2(w^2) [e0; e1,e2; e3,e4], case c^2 != dd', 4dd': equations (b) [(4*d*dp - 1)*(4*d*dp + 1), (d*dp - 1)*(d*dp + 1)] on [([1, 3], 'sub'), ([0, 1, 3], 'quot')] are inconsistent
+PASS 5a = 1 + J2(w) + J2(w^2) [e0; e1,e2; e3,e4], case c^2 = dd': S = [1, 3] is P-invariant (resultant non-zero)
+PASS 5a = 1 + J2(w) + J2(w^2) [e0; e1,e2; e3,e4], case c^2 = dd': S = [1, 3] is P-invariant (resultant non-zero)
+PASS 5a = 1 + J2(w) + J2(w^2) [e0; e1,e2; e3,e4], case c^2 = dd': equations (b) [(4*d*dp - 1)*(4*d*dp + 1), (c*d*dp - 1)*(c*d*dp + 1)] on [([1, 3], 'sub'), ([1, 3], 'quot')] are inconsistent
+PASS 5a = 1 + J2(w) + J2(w^2) [e0; e1,e2; e3,e4], case c^2 = 4dd': S = [0, 1, 3] is P-invariant (resultant non-zero)
+PASS 5a = 1 + J2(w) + J2(w^2) [e0; e1,e2; e3,e4], case c^2 = 4dd': S = [0, 1, 3] is P-invariant (resultant non-zero)
+PASS 5a = 1 + J2(w) + J2(w^2) [e0; e1,e2; e3,e4], case c^2 = 4dd': equations (b) [(4*c*d*dp - 1)*(4*c*d*dp + 1), (d*dp - 1)*(d*dp + 1)] on [([0, 1, 3], 'sub'), ([0, 1, 3], 'quot')] are inconsistent
+==== type 5b = J2(1) + z7^(1, 2, 4) [e1,e2; u1,u2,u4]
+PASS 5b = J2(1) + z7^(1, 2, 4) [e1,e2; u1,u2,u4]: {T : TJ = J^2 T} is the 5-parameter family (rank mod 43: 20)
+PASS 5b = J2(1) + z7^(1, 2, 4) [e1,e2; u1,u2,u4]: S = [0] invariant under J and T; charpoly T|S = -2*d + x, T|V/S = (-d + x)*(-al*be*ga + x**3); (det J)^4 = 1 on S and V/S
+PASS 5b = J2(1) + z7^(1, 2, 4) [e1,e2; u1,u2,u4]: S = [0, 2, 3, 4] invariant under J and T; charpoly T|S = (-2*d + x)*(-al*be*ga + x**3), T|V/S = -d + x; (det J)^4 = 1 on S and V/S
+PASS 5b = J2(1) + z7^(1, 2, 4) [e1,e2; u1,u2,u4], case d^3 != k, 8d^3 != k: S = [0] is P-invariant (resultant non-zero)
+PASS 5b = J2(1) + z7^(1, 2, 4) [e1,e2; u1,u2,u4], case d^3 != k, 8d^3 != k: S = [0, 2, 3, 4] is P-invariant (resultant non-zero)
+PASS 5b = J2(1) + z7^(1, 2, 4) [e1,e2; u1,u2,u4], case d^3 != k, 8d^3 != k: equations (b) [(2*d - 1)*(2*d + 1), (d - 1)*(d + 1)] on [([0], 'sub'), ([0, 2, 3, 4], 'quot')] are inconsistent
+PASS 5b = J2(1) + z7^(1, 2, 4) [e1,e2; u1,u2,u4], case d^3 = k: S = [0] is P-invariant (resultant non-zero)
+PASS 5b = J2(1) + z7^(1, 2, 4) [e1,e2; u1,u2,u4], case d^3 = k: S = [0] is P-invariant (resultant non-zero)
+PASS 5b = J2(1) + z7^(1, 2, 4) [e1,e2; u1,u2,u4], case d^3 = k: equations (b) [(2*d - 1)*(2*d + 1), (al*be*d*ga - 1)*(al*be*d*ga + 1)] on [([0], 'sub'), ([0], 'quot')] are inconsistent
+PASS 5b = J2(1) + z7^(1, 2, 4) [e1,e2; u1,u2,u4], case 8d^3 = k: S = [0, 2, 3, 4] is P-invariant (resultant non-zero)
+PASS 5b = J2(1) + z7^(1, 2, 4) [e1,e2; u1,u2,u4], case 8d^3 = k: S = [0, 2, 3, 4] is P-invariant (resultant non-zero)
+PASS 5b = J2(1) + z7^(1, 2, 4) [e1,e2; u1,u2,u4], case 8d^3 = k: equations (b) [(2*al*be*d*ga - 1)*(2*al*be*d*ga + 1), (d - 1)*(d + 1)] on [([0, 2, 3, 4], 'sub'), ([0, 2, 3, 4], 'quot')] are inconsistent
+==== type 5b = J2(1) + z7^(3, 6, 5) [e1,e2; u3,u6,u5]
+PASS 5b = J2(1) + z7^(3, 6, 5) [e1,e2; u3,u6,u5]: {T : TJ = J^2 T} is the 5-parameter family (rank mod 43: 20)
+PASS 5b = J2(1) + z7^(3, 6, 5) [e1,e2; u3,u6,u5]: S = [0] invariant under J and T; charpoly T|S = -2*d + x, T|V/S = (-d + x)*(-al*be*ga + x**3); (det J)^4 = 1 on S and V/S
+PASS 5b = J2(1) + z7^(3, 6, 5) [e1,e2; u3,u6,u5]: S = [0, 2, 3, 4] invariant under J and T; charpoly T|S = (-2*d + x)*(-al*be*ga + x**3), T|V/S = -d + x; (det J)^4 = 1 on S and V/S
+PASS 5b = J2(1) + z7^(3, 6, 5) [e1,e2; u3,u6,u5], case d^3 != k, 8d^3 != k: S = [0] is P-invariant (resultant non-zero)
+PASS 5b = J2(1) + z7^(3, 6, 5) [e1,e2; u3,u6,u5], case d^3 != k, 8d^3 != k: S = [0, 2, 3, 4] is P-invariant (resultant non-zero)
+PASS 5b = J2(1) + z7^(3, 6, 5) [e1,e2; u3,u6,u5], case d^3 != k, 8d^3 != k: equations (b) [(2*d - 1)*(2*d + 1), (d - 1)*(d + 1)] on [([0], 'sub'), ([0, 2, 3, 4], 'quot')] are inconsistent
+PASS 5b = J2(1) + z7^(3, 6, 5) [e1,e2; u3,u6,u5], case d^3 = k: S = [0] is P-invariant (resultant non-zero)
+PASS 5b = J2(1) + z7^(3, 6, 5) [e1,e2; u3,u6,u5], case d^3 = k: S = [0] is P-invariant (resultant non-zero)
+PASS 5b = J2(1) + z7^(3, 6, 5) [e1,e2; u3,u6,u5], case d^3 = k: equations (b) [(2*d - 1)*(2*d + 1), (al*be*d*ga - 1)*(al*be*d*ga + 1)] on [([0], 'sub'), ([0], 'quot')] are inconsistent
+PASS 5b = J2(1) + z7^(3, 6, 5) [e1,e2; u3,u6,u5], case 8d^3 = k: S = [0, 2, 3, 4] is P-invariant (resultant non-zero)
+PASS 5b = J2(1) + z7^(3, 6, 5) [e1,e2; u3,u6,u5], case 8d^3 = k: S = [0, 2, 3, 4] is P-invariant (resultant non-zero)
+PASS 5b = J2(1) + z7^(3, 6, 5) [e1,e2; u3,u6,u5], case 8d^3 = k: equations (b) [(2*al*be*d*ga - 1)*(2*al*be*d*ga + 1), (d - 1)*(d + 1)] on [([0, 2, 3, 4], 'sub'), ([0, 2, 3, 4], 'quot')] are inconsistent
+==== type 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4]
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4]: {T : TJ = J^2 T} is the 7-parameter family (rank mod 43: 18)
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4]: S = [0] invariant under J and T; charpoly T|S = -2*e + x, T|V/S = (-e + x)*(-i + x)*(-f*g + x**2); (det J)^4 = 1 on S and V/S
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4]: S = [0, 2] invariant under J and T; charpoly T|S = (-2*e + x)*(-i + x), T|V/S = (-e + x)*(-f*g + x**2); (det J)^4 = 1 on S and V/S
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4]: S = [0, 2, 3, 4] invariant under J and T; charpoly T|S = (-2*e + x)*(-i + x)*(-f*g + x**2), T|V/S = -e + x; (det J)^4 = 1 on S and V/S
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4]: S = [0, 3, 4] invariant under J and T; charpoly T|S = (-2*e + x)*(-f*g + x**2), T|V/S = (-e + x)*(-i + x); (det J)^4 = 1 on S and V/S
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case generic: S = [0] is P-invariant (resultant non-zero)
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case generic: S = [0, 2, 3, 4] is P-invariant (resultant non-zero)
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case generic: equations (b) [(2*e - 1)*(2*e + 1), (e - 1)*(e + 1)] on [([0], 'sub'), ([0, 2, 3, 4], 'quot')] are inconsistent
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 1a i=2e, fg != e^2,4e^2: S = [0, 2, 3, 4] is P-invariant (resultant non-zero)
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 1a i=2e, fg != e^2,4e^2: S = [0, 2] is P-invariant (resultant non-zero)
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 1a i=2e, fg != e^2,4e^2: equations (b) [(e - 1)*(e + 1), (2*e*i - 1)*(2*e*i + 1)] on [([0, 2, 3, 4], 'quot'), ([0, 2], 'sub')] are inconsistent
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 1b i=2e, fg = e^2: S = [0, 2] is P-invariant (resultant non-zero)
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 1b i=2e, fg = e^2: S = [0, 2] is P-invariant (resultant non-zero)
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 1b i=2e, fg = e^2: equations (b) [(2*e*i - 1)*(2*e*i + 1), (e*f*g - 1)*(e*f*g + 1)] on [([0, 2], 'sub'), ([0, 2], 'quot')] are inconsistent
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 1c i=2e, fg = 4e^2: S = [0, 2, 3, 4] is P-invariant (resultant non-zero)
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 1c i=2e, fg = 4e^2: S = [0, 2, 3, 4] is P-invariant (resultant non-zero)
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 1c i=2e, fg = 4e^2: equations (b) [(e - 1)*(e + 1), (2*e*f*g*i - 1)*(2*e*f*g*i + 1)] on [([0, 2, 3, 4], 'quot'), ([0, 2, 3, 4], 'sub')] are inconsistent
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 2a i=e, fg != e^2,4e^2: S = [0] is P-invariant (resultant non-zero)
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 2a i=e, fg != e^2,4e^2: S = [0, 3, 4] is P-invariant (resultant non-zero)
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 2a i=e, fg != e^2,4e^2: equations (b) [(2*e - 1)*(2*e + 1), (e*i - 1)*(e*i + 1)] on [([0], 'sub'), ([0, 3, 4], 'quot')] are inconsistent
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 2b i=e, fg = e^2: S = [0] is P-invariant (resultant non-zero)
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 2b i=e, fg = e^2: S = [0] is P-invariant (resultant non-zero)
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 2b i=e, fg = e^2: equations (b) [(2*e - 1)*(2*e + 1), (e*f*g*i - 1)*(e*f*g*i + 1)] on [([0], 'sub'), ([0], 'quot')] are inconsistent
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 2c i=e, fg = 4e^2: S = [0, 3, 4] is P-invariant (resultant non-zero)
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 2c i=e, fg = 4e^2: S = [0, 3, 4] is P-invariant (resultant non-zero)
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 2c i=e, fg = 4e^2: equations (b) [(e*i - 1)*(e*i + 1), (2*e*f*g - 1)*(2*e*f*g + 1)] on [([0, 3, 4], 'quot'), ([0, 3, 4], 'sub')] are inconsistent
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 3a fg = 4e^2, i != 2e,e,-2e: S = [0, 2, 3, 4] is P-invariant (resultant non-zero)
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 3a fg = 4e^2, i != 2e,e,-2e: S = [0, 3, 4] is P-invariant (resultant non-zero)
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 3a fg = 4e^2, i != 2e,e,-2e: equations (b) [(e - 1)*(e + 1), (2*e*f*g - 1)*(2*e*f*g + 1)] on [([0, 2, 3, 4], 'quot'), ([0, 3, 4], 'sub')] are inconsistent
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 3b fg = 4e^2, i = -2e: S = [0, 2, 3, 4] is P-invariant (resultant non-zero)
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 3b fg = 4e^2, i = -2e: S = [0, 2, 3, 4] is P-invariant (resultant non-zero)
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 3b fg = 4e^2, i = -2e: equations (b) [(e - 1)*(e + 1), (2*e*f*g*i - 1)*(2*e*f*g*i + 1)] on [([0, 2, 3, 4], 'quot'), ([0, 2, 3, 4], 'sub')] are inconsistent
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 4a fg = e^2, i != 2e,e,-e: S = [0] is P-invariant (resultant non-zero)
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 4a fg = e^2, i != 2e,e,-e: S = [0, 2] is P-invariant (resultant non-zero)
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 4a fg = e^2, i != 2e,e,-e: equations (b) [(2*e - 1)*(2*e + 1), (e*f*g - 1)*(e*f*g + 1)] on [([0], 'sub'), ([0, 2], 'quot')] are inconsistent
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 4b fg = e^2, i = -e: S = [0] is P-invariant (resultant non-zero)
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 4b fg = e^2, i = -e: S = [0] is P-invariant (resultant non-zero)
+PASS 5c = J2(1) + 1 + w + w^2 [e1,e2; e0; f3; f4], case 4b fg = e^2, i = -e: equations (b) [(2*e - 1)*(2*e + 1), (e*f*g*i - 1)*(e*f*g*i + 1)] on [([0], 'sub'), ([0], 'quot')] are inconsistent
+==== type 5d = J3(1) + w + w^2 [e1,e2,e3; f3; f4]
+PASS 5d = J3(1) + w + w^2 [e1,e2,e3; f3; f4]: {T : TJ = J^2 T} is the 5-parameter family (rank mod 43: 20)
+PASS 5d = J3(1) + w + w^2 [e1,e2,e3; f3; f4]: S = [0] invariant under J and T; charpoly T|S = -4*e + x, T|V/S = (-2*e + x)*(-e + x)*(-f*g + x**2); (det J)^4 = 1 on S and V/S
+PASS 5d = J3(1) + w + w^2 [e1,e2,e3; f3; f4]: S = [0, 1, 3, 4] invariant under J and T; charpoly T|S = (-4*e + x)*(-2*e + x)*(-f*g + x**2), T|V/S = -e + x; (det J)^4 = 1 on S and V/S
+PASS 5d = J3(1) + w + w^2 [e1,e2,e3; f3; f4]: S = [0, 3, 4] invariant under J and T; charpoly T|S = (-4*e + x)*(-f*g + x**2), T|V/S = (-2*e + x)*(-e + x); (det J)^4 = 1 on S and V/S
+PASS 5d = J3(1) + w + w^2 [e1,e2,e3; f3; f4], case fg != 16e^2, e^2: S = [0] is P-invariant (resultant non-zero)
+PASS 5d = J3(1) + w + w^2 [e1,e2,e3; f3; f4], case fg != 16e^2, e^2: S = [0, 1, 3, 4] is P-invariant (resultant non-zero)
+PASS 5d = J3(1) + w + w^2 [e1,e2,e3; f3; f4], case fg != 16e^2, e^2: equations (b) [(4*e - 1)*(4*e + 1), (e - 1)*(e + 1)] on [([0], 'sub'), ([0, 1, 3, 4], 'quot')] are inconsistent
+PASS 5d = J3(1) + w + w^2 [e1,e2,e3; f3; f4], case fg = 16e^2: S = [0, 1, 3, 4] is P-invariant (resultant non-zero)
+PASS 5d = J3(1) + w + w^2 [e1,e2,e3; f3; f4], case fg = 16e^2: S = [0, 3, 4] is P-invariant (resultant non-zero)
+PASS 5d = J3(1) + w + w^2 [e1,e2,e3; f3; f4], case fg = 16e^2: equations (b) [(e - 1)*(e + 1), (4*e*f*g - 1)*(4*e*f*g + 1)] on [([0, 1, 3, 4], 'quot'), ([0, 3, 4], 'sub')] are inconsistent
+PASS 5d = J3(1) + w + w^2 [e1,e2,e3; f3; f4], case fg = e^2: S = [0] is P-invariant (resultant non-zero)
+PASS 5d = J3(1) + w + w^2 [e1,e2,e3; f3; f4], case fg = e^2: S = [0] is P-invariant (resultant non-zero)
+PASS 5d = J3(1) + w + w^2 [e1,e2,e3; f3; f4], case fg = e^2: equations (b) [(4*e - 1)*(4*e + 1), (2*e**2*f*g - 1)*(2*e**2*f*g + 1)] on [([0], 'sub'), ([0], 'quot')] are inconsistent
+ALL CHECKS PASSED
+
+## 1c. Automatic case analysis, dimensions 4, 5, 6: python3 -B experiments/round41_en_h4auto.py 4 5 6 --normal   (about 30-50 s)
+==== dimension 4
+PASS ord3:2 [exps [1, 2]]: n = 4, M = 3, 4 parameters, 1 invariant coordinate subspaces, 2 atoms, 5 DPLL nodes
+PASS ord1:2 + ord3:1 [exps [0, 1, 2]]: n = 4, M = 3, 4 parameters, 4 invariant coordinate subspaces, 3 atoms, 9 DPLL nodes
+==== dimension 5
+PASS ord1:1 + ord3:2 [exps [0, 1, 2]]: n = 5, M = 3, 5 parameters, 4 invariant coordinate subspaces, 4 atoms, 19 DPLL nodes
+PASS ord1:2 + ord7:1 [exps [0, 3, 6, 5]]: n = 5, M = 7, 5 parameters, 4 invariant coordinate subspaces, 3 atoms, 9 DPLL nodes
+PASS ord1:2 + ord7:1 [exps [0, 1, 2, 4]]: n = 5, M = 7, 5 parameters, 4 invariant coordinate subspaces, 3 atoms, 9 DPLL nodes
+PASS ord1:3 + ord3:1 [exps [0, 1, 2]]: n = 5, M = 3, 5 parameters, 6 invariant coordinate subspaces, 4 atoms, 9 DPLL nodes
+PASS ord1:21 + ord3:1 [exps [0, 0, 1, 2]]: n = 5, M = 3, 7 parameters, 6 invariant coordinate subspaces, 6 atoms, 41 DPLL nodes
+==== dimension 6
+PASS ord7:2 [exps [3, 6, 5]]: n = 6, M = 7, 6 parameters, 1 invariant coordinate subspaces, 3 atoms, 7 DPLL nodes
+PASS ord7:2 [exps [1, 2, 4]]: n = 6, M = 7, 6 parameters, 1 invariant coordinate subspaces, 3 atoms, 7 DPLL nodes
+PASS ord3:3 [exps [1, 2]]: n = 6, M = 3, 6 parameters, 2 invariant coordinate subspaces, 2 atoms, 5 DPLL nodes
+PASS ord3:21 [exps [1, 1, 2, 2]]: n = 6, M = 3, 10 parameters, 2 invariant coordinate subspaces, 4 atoms, 11 DPLL nodes
+PASS ord1:2 + ord15:1 [exps [0, 7, 14, 13, 11]]: n = 6, M = 15, 6 parameters, 4 invariant coordinate subspaces, 3 atoms, 9 DPLL nodes
+PASS ord1:2 + ord15:1 [exps [0, 1, 2, 4, 8]]: n = 6, M = 15, 6 parameters, 4 invariant coordinate subspaces, 3 atoms, 9 DPLL nodes
+PASS ord1:2 + ord5:1 [exps [0, 1, 2, 4, 3]]: n = 6, M = 5, 6 parameters, 4 invariant coordinate subspaces, 3 atoms, 9 DPLL nodes
+PASS ord1:2 + ord3:2 [exps [0, 1, 2]]: n = 6, M = 3, 6 parameters, 7 invariant coordinate subspaces, 6 atoms, 19 DPLL nodes
+PASS ord1:2 + ord3:11 [exps [0, 1, 1, 2, 2]] (normal form [(4, 2, 1), (5, 3, 1), (4, 3, 0), (5, 2, 0), (3, 4, 0), (2, 5, 0)]): n = 6, M = 3, 4 parameters, 10 invariant coordinate subspaces, 6 atoms, 41 DPLL nodes
+PASS ord1:2 + ord3:11 [exps [0, 1, 1, 2, 2]] (normal form [(4, 2, 1), (5, 3, 1), (4, 3, 0), (5, 2, 0), (3, 4, 0), (2, 5, 1), (2, 4, 3, 5)]): n = 6, M = 3, 3 parameters, 4 invariant coordinate subspaces, 3 atoms, 9 DPLL nodes
+PASS ord1:11 + ord3:2 [exps [0, 0, 1, 2]] (normal form [(1, 0, 0), (0, 1, 0)]): n = 6, M = 3, 6 parameters, 10 invariant coordinate subspaces, 7 atoms, 93 DPLL nodes
+PASS ord1:11 + ord3:2 [exps [0, 0, 1, 2]] (normal form [(1, 0, 0), (0, 1, 1), (0, 0, 1, 1)]): n = 6, M = 3, 5 parameters, 4 invariant coordinate subspaces, 4 atoms, 19 DPLL nodes
+PASS ord1:3 + ord7:1 [exps [0, 3, 6, 5]]: n = 6, M = 7, 6 parameters, 6 invariant coordinate subspaces, 4 atoms, 9 DPLL nodes
+PASS ord1:3 + ord7:1 [exps [0, 1, 2, 4]]: n = 6, M = 7, 6 parameters, 6 invariant coordinate subspaces, 4 atoms, 9 DPLL nodes
+PASS ord1:21 + ord7:1 [exps [0, 0, 3, 6, 5]]: n = 6, M = 7, 8 parameters, 6 invariant coordinate subspaces, 6 atoms, 41 DPLL nodes
+PASS ord1:21 + ord7:1 [exps [0, 0, 1, 2, 4]]: n = 6, M = 7, 8 parameters, 6 invariant coordinate subspaces, 6 atoms, 41 DPLL nodes
+PASS ord1:4 + ord3:1 [exps [0, 1, 2]]: n = 6, M = 3, 6 parameters, 8 invariant coordinate subspaces, 5 atoms, 9 DPLL nodes
+PASS ord1:31 + ord3:1 [exps [0, 0, 1, 2]]: n = 6, M = 3, 8 parameters, 10 invariant coordinate subspaces, 8 atoms, 57 DPLL nodes
+PASS ord1:22 + ord3:1 [exps [0, 0, 1, 2]] (normal form [(3, 1, 0), (1, 3, 0)]): n = 6, M = 3, 8 parameters, 12 invariant coordinate subspaces, 9 atoms, 89 DPLL nodes
+PASS ord1:22 + ord3:1 [exps [0, 0, 1, 2]] (normal form [(3, 1, 0), (1, 3, 1), (1, 1, 3, 3)]): n = 6, M = 3, 7 parameters, 4 invariant coordinate subspaces, 3 atoms, 9 DPLL nodes
+PASS ord1:211 + ord3:1 [exps [0, 0, 0, 1, 2]] (normal form [(3, 2, 0), (2, 3, 0)]): n = 6, M = 3, 10 parameters, 10 invariant coordinate subspaces, 10 atoms, 253 DPLL nodes
+PASS ord1:211 + ord3:1 [exps [0, 0, 0, 1, 2]] (normal form [(3, 2, 0), (2, 3, 1), (2, 2, 3, 3)]): n = 6, M = 3, 9 parameters, 6 invariant coordinate subspaces, 6 atoms, 41 DPLL nodes
+ALL TYPES PASSED
+
+## 1d. Dimension 7 (partial): python3 -B experiments/round41_en_h4auto.py 7 --normal --per-type-timeout=150   (about 16 min)
+## 39 types (25 up to Galois conjugation); 36 closed; 3 types have a normal form that did not finish within 150 s (OPEN lines);
+## no open branch (FAIL) was found.  OPEN = gap of the computation, not a representation.
+==== dimension 7
+PASS ord3:2 + ord7:1 [exps [7, 14, 9, 18, 15]]: n = 7, M = 21, 7 parameters, 4 invariant coordinate subspaces, 4 atoms, 11 DPLL nodes
+PASS ord3:2 + ord7:1 [exps [7, 14, 3, 6, 12]]: n = 7, M = 21, 7 parameters, 4 invariant coordinate subspaces, 4 atoms, 11 DPLL nodes
+PASS ord1:1 + ord7:2 [exps [0, 3, 6, 5]]: n = 7, M = 7, 7 parameters, 4 invariant coordinate subspaces, 5 atoms, 25 DPLL nodes
+PASS ord1:1 + ord7:2 [exps [0, 1, 2, 4]]: n = 7, M = 7, 7 parameters, 4 invariant coordinate subspaces, 5 atoms, 25 DPLL nodes
+PASS ord1:1 + ord3:3 [exps [0, 1, 2]]: n = 7, M = 3, 7 parameters, 6 invariant coordinate subspaces, 5 atoms, 29 DPLL nodes
+PASS ord1:1 + ord3:21 [exps [0, 1, 1, 2, 2]]: n = 7, M = 3, 11 parameters, 6 invariant coordinate subspaces, 7 atoms, 71 DPLL nodes
+PASS ord1:2 + ord31:1 [exps [0, 15, 30, 29, 27, 23]]: n = 7, M = 31, 7 parameters, 4 invariant coordinate subspaces, 3 atoms, 9 DPLL nodes
+PASS ord1:2 + ord31:1 [exps [0, 11, 22, 13, 26, 21]]: n = 7, M = 31, 7 parameters, 4 invariant coordinate subspaces, 3 atoms, 9 DPLL nodes
+PASS ord1:2 + ord31:1 [exps [0, 7, 14, 28, 25, 19]]: n = 7, M = 31, 7 parameters, 4 invariant coordinate subspaces, 3 atoms, 9 DPLL nodes
+PASS ord1:2 + ord31:1 [exps [0, 5, 10, 20, 9, 18]]: n = 7, M = 31, 7 parameters, 4 invariant coordinate subspaces, 3 atoms, 9 DPLL nodes
+PASS ord1:2 + ord31:1 [exps [0, 3, 6, 12, 24, 17]]: n = 7, M = 31, 7 parameters, 4 invariant coordinate subspaces, 3 atoms, 9 DPLL nodes
+PASS ord1:2 + ord31:1 [exps [0, 1, 2, 4, 8, 16]]: n = 7, M = 31, 7 parameters, 4 invariant coordinate subspaces, 3 atoms, 9 DPLL nodes
+PASS ord1:2 + ord3:1 + ord7:1 [exps [0, 7, 14, 9, 18, 15]]: n = 7, M = 21, 7 parameters, 10 invariant coordinate subspaces, 6 atoms, 41 DPLL nodes
+PASS ord1:2 + ord3:1 + ord7:1 [exps [0, 7, 14, 3, 6, 12]]: n = 7, M = 21, 7 parameters, 10 invariant coordinate subspaces, 6 atoms, 41 DPLL nodes
+PASS ord1:3 + ord15:1 [exps [0, 7, 14, 13, 11]]: n = 7, M = 15, 7 parameters, 6 invariant coordinate subspaces, 4 atoms, 9 DPLL nodes
+PASS ord1:3 + ord15:1 [exps [0, 1, 2, 4, 8]]: n = 7, M = 15, 7 parameters, 6 invariant coordinate subspaces, 4 atoms, 9 DPLL nodes
+PASS ord1:3 + ord5:1 [exps [0, 1, 2, 4, 3]]: n = 7, M = 5, 7 parameters, 6 invariant coordinate subspaces, 4 atoms, 9 DPLL nodes
+PASS ord1:3 + ord3:2 [exps [0, 1, 2]]: n = 7, M = 3, 7 parameters, 10 invariant coordinate subspaces, 7 atoms, 21 DPLL nodes
+PASS ord1:3 + ord3:11 [exps [0, 1, 1, 2, 2]] (normal form [(5, 3, 1), (6, 4, 1), (5, 4, 0), (6, 3, 0), (4, 5, 0), (3, 6, 0)]): n = 7, M = 3, 5 parameters, 14 invariant coordinate subspaces, 8 atoms, 57 DPLL nodes
+PASS ord1:3 + ord3:11 [exps [0, 1, 1, 2, 2]] (normal form [(5, 3, 1), (6, 4, 1), (5, 4, 0), (6, 3, 0), (4, 5, 0), (3, 6, 1), (3, 5, 4, 6)]): n = 7, M = 3, 4 parameters, 6 invariant coordinate subspaces, 4 atoms, 9 DPLL nodes
+PASS ord1:21 + ord15:1 [exps [0, 0, 7, 14, 13, 11]]: n = 7, M = 15, 9 parameters, 6 invariant coordinate subspaces, 6 atoms, 41 DPLL nodes
+PASS ord1:21 + ord15:1 [exps [0, 0, 1, 2, 4, 8]]: n = 7, M = 15, 9 parameters, 6 invariant coordinate subspaces, 6 atoms, 41 DPLL nodes
+PASS ord1:21 + ord5:1 [exps [0, 0, 1, 2, 4, 3]]: n = 7, M = 5, 9 parameters, 6 invariant coordinate subspaces, 6 atoms, 41 DPLL nodes
+PASS ord1:21 + ord3:2 [exps [0, 0, 1, 2]]: n = 7, M = 3, 9 parameters, 10 invariant coordinate subspaces, 10 atoms, 105 DPLL nodes
+PASS ord1:21 + ord3:11 [exps [0, 0, 1, 1, 2, 2]] (normal form [(5, 3, 1), (6, 4, 1), (5, 4, 0), (6, 3, 0), (4, 5, 0), (3, 6, 0)]): n = 7, M = 3, 7 parameters, 14 invariant coordinate subspaces, 10 atoms, 261 DPLL nodes
+PASS ord1:21 + ord3:11 [exps [0, 0, 1, 1, 2, 2]] (normal form [(5, 3, 1), (6, 4, 1), (5, 4, 0), (6, 3, 0), (4, 5, 0), (3, 6, 1), (3, 5, 4, 6)]): n = 7, M = 3, 6 parameters, 6 invariant coordinate subspaces, 6 atoms, 41 DPLL nodes
+OPEN ord1:111 + ord3:2 (normal form [(1, 0, 0), (2, 0, 0), (2, 1, 0), (0, 1, 0), (0, 2, 0), (1, 2, 0)]): not finished within 150 s
+OPEN ord1:111 + ord3:2 (normal form [(1, 0, 0), (2, 0, 0), (2, 1, 0), (0, 1, 1), (0, 2, 0), (1, 2, 0), (0, 0, 1, 1)]): not finished within 150 s
+PASS ord1:111 + ord3:2 [exps [0, 0, 0, 1, 2]] (normal form [(1, 0, 0), (2, 0, 0), (2, 1, 0), (0, 1, 1), (1, 2, 1), (0, 2, 0), (0, 0, 1, 1), (1, 1, 2, 2)]): n = 7, M = 3, 5 parameters, 4 invariant coordinate subspaces, 4 atoms, 11 DPLL nodes
+PASS ord1:4 + ord7:1 [exps [0, 3, 6, 5]]: n = 7, M = 7, 7 parameters, 8 invariant coordinate subspaces, 5 atoms, 9 DPLL nodes
+PASS ord1:4 + ord7:1 [exps [0, 1, 2, 4]]: n = 7, M = 7, 7 parameters, 8 invariant coordinate subspaces, 5 atoms, 9 DPLL nodes
+PASS ord1:31 + ord7:1 [exps [0, 0, 3, 6, 5]]: n = 7, M = 7, 9 parameters, 10 invariant coordinate subspaces, 8 atoms, 57 DPLL nodes
+PASS ord1:31 + ord7:1 [exps [0, 0, 1, 2, 4]]: n = 7, M = 7, 9 parameters, 10 invariant coordinate subspaces, 8 atoms, 57 DPLL nodes
+PASS ord1:22 + ord7:1 [exps [0, 0, 3, 6, 5]] (normal form [(3, 1, 0), (1, 3, 0)]): n = 7, M = 7, 9 parameters, 12 invariant coordinate subspaces, 9 atoms, 89 DPLL nodes
+PASS ord1:22 + ord7:1 [exps [0, 0, 3, 6, 5]] (normal form [(3, 1, 0), (1, 3, 1), (1, 1, 3, 3)]): n = 7, M = 7, 8 parameters, 4 invariant coordinate subspaces, 3 atoms, 9 DPLL nodes
+PASS ord1:22 + ord7:1 [exps [0, 0, 1, 2, 4]] (normal form [(3, 1, 0), (1, 3, 0)]): n = 7, M = 7, 9 parameters, 12 invariant coordinate subspaces, 9 atoms, 89 DPLL nodes
+PASS ord1:22 + ord7:1 [exps [0, 0, 1, 2, 4]] (normal form [(3, 1, 0), (1, 3, 1), (1, 1, 3, 3)]): n = 7, M = 7, 8 parameters, 4 invariant coordinate subspaces, 3 atoms, 9 DPLL nodes
+PASS ord1:211 + ord7:1 [exps [0, 0, 0, 3, 6, 5]] (normal form [(3, 2, 0), (2, 3, 0)]): n = 7, M = 7, 11 parameters, 10 invariant coordinate subspaces, 10 atoms, 253 DPLL nodes
+PASS ord1:211 + ord7:1 [exps [0, 0, 0, 3, 6, 5]] (normal form [(3, 2, 0), (2, 3, 1), (2, 2, 3, 3)]): n = 7, M = 7, 10 parameters, 6 invariant coordinate subspaces, 6 atoms, 41 DPLL nodes
+PASS ord1:211 + ord7:1 [exps [0, 0, 0, 1, 2, 4]] (normal form [(3, 2, 0), (2, 3, 0)]): n = 7, M = 7, 11 parameters, 10 invariant coordinate subspaces, 10 atoms, 253 DPLL nodes
+PASS ord1:211 + ord7:1 [exps [0, 0, 0, 1, 2, 4]] (normal form [(3, 2, 0), (2, 3, 1), (2, 2, 3, 3)]): n = 7, M = 7, 10 parameters, 6 invariant coordinate subspaces, 6 atoms, 41 DPLL nodes
+PASS ord1:5 + ord3:1 [exps [0, 1, 2]]: n = 7, M = 3, 7 parameters, 10 invariant coordinate subspaces, 6 atoms, 9 DPLL nodes
+PASS ord1:41 + ord3:1 [exps [0, 0, 1, 2]]: n = 7, M = 3, 9 parameters, 14 invariant coordinate subspaces, 10 atoms, 69 DPLL nodes
+PASS ord1:32 + ord3:1 [exps [0, 0, 1, 2]]: n = 7, M = 3, 11 parameters, 10 invariant coordinate subspaces, 11 atoms, 125 DPLL nodes
+PASS ord1:311 + ord3:1 [exps [0, 0, 0, 1, 2]] (normal form [(4, 3, 0), (3, 4, 0)]): n = 7, M = 3, 11 parameters, 18 invariant coordinate subspaces, 13 atoms, 417 DPLL nodes
+PASS ord1:311 + ord3:1 [exps [0, 0, 0, 1, 2]] (normal form [(4, 3, 0), (3, 4, 1), (3, 3, 4, 4)]): n = 7, M = 3, 10 parameters, 10 invariant coordinate subspaces, 8 atoms, 57 DPLL nodes
+OPEN ord1:221 + ord3:1 (normal form [(3, 1, 0), (1, 3, 0)]): not finished within 150 s
+OPEN ord1:221 + ord3:1 (normal form [(3, 1, 0), (1, 3, 1), (1, 1, 3, 3)]): not finished within 150 s
+OPEN ord1:2111 + ord3:1 (normal form [(3, 2, 0), (4, 2, 0), (4, 3, 0), (2, 3, 0), (2, 4, 0), (3, 4, 0)]): not finished within 150 s
+PASS ord1:2111 + ord3:1 [exps [0, 0, 0, 0, 1, 2]] (normal form [(3, 2, 0), (4, 2, 0), (4, 3, 0), (2, 3, 1), (2, 4, 0), (3, 4, 0), (2, 2, 3, 3)]): n = 7, M = 3, 12 parameters, 10 invariant coordinate subspaces, 10 atoms, 253 DPLL nodes
+PASS ord1:2111 + ord3:1 [exps [0, 0, 0, 0, 1, 2]] (normal form [(3, 2, 0), (4, 2, 0), (4, 3, 0), (2, 3, 1), (3, 4, 1), (2, 4, 0), (2, 2, 3, 3), (3, 3, 4, 4)]): n = 7, M = 3, 11 parameters, 6 invariant coordinate subspaces, 6 atoms, 41 DPLL nodes
+SOME TYPE NOT CLOSED (an open branch is a gap of the method, not a representation)
+
+## 2. Numerical search (HEURISTIC; superseded by the theorem): python3 -B experiments/round41_en_h4num.py 3 1
+case A e = (0, 0, 0, 0): smallest residual 1.858e+00
+case A e = (0, 0, 0, 1): smallest residual 1.118e+00
+case A e = (0, 0, 0, 2): smallest residual 1.168e+00
+case A e = (0, 0, 0, 3): smallest residual 1.118e+00
+case A e = (0, 0, 1, 1): smallest residual 8.123e-01
+case A e = (0, 0, 1, 2): smallest residual 1.193e-02
+case A e = (0, 0, 1, 3): smallest residual 6.082e-03
+case A e = (0, 0, 2, 2): smallest residual 8.365e-01
+case A e = (0, 0, 2, 3): smallest residual 1.323e-02
+case A e = (0, 1, 2, 3): smallest residual 7.794e-03
+case B e = (0, 0, 0, 0): smallest residual 3.011e+00
+case B e = (0, 0, 0, 1): smallest residual 1.649e+00
+case B e = (0, 0, 0, 2): smallest residual 1.578e+00
+case B e = (0, 0, 0, 3): smallest residual 1.649e+00
+case B e = (0, 0, 1, 1): smallest residual 6.249e-01
+case B e = (0, 0, 1, 2): smallest residual 4.951e-01
+case B e = (0, 0, 1, 3): smallest residual 5.379e-01
+case B e = (0, 0, 2, 2): smallest residual 6.720e-01
+case B e = (0, 0, 2, 3): smallest residual 4.899e-01
+case B e = (0, 1, 2, 3): smallest residual 3.348e-03
+cases with residual < 1e-8: []
+
+## 3. Focused numerical follow-up (HEURISTIC): python3 -B experiments/round41_en_h4focus.py  (about 4 minutes)
+A (0, 0, 1, 3) best (residual, max|Q_ij|, cond Q): [('1.74e-03', '2.8e+02', '7.9e+04'), ('1.88e-03', '1.3e+02', '2.1e+04'), ('1.99e-03', '1.2e+02', '3.5e+04'), ('2.34e-03', '2.2e+02', '6.2e+04')]
+A (0, 1, 2, 3) best (residual, max|Q_ij|, cond Q): [('1.26e-03', '1.6e+02', '2.7e+04'), ('1.48e-03', '3.8e+02', '1.5e+05'), ('2.22e-03', '2.2e+02', '5.8e+04'), ('2.31e-03', '2.5e+02', '8.0e+04')]
+A (0, 0, 1, 2) best (residual, max|Q_ij|, cond Q): [('2.21e-03', '6.0e+01', '5.5e+03'), ('2.54e-03', '6.0e+01', '5.2e+03'), ('2.80e-03', '5.6e+01', '4.5e+03'), ('2.92e-03', '1.2e+02', '1.6e+04')]
+B (0, 1, 2, 3) best (residual, max|Q_ij|, cond Q): [('3.08e-04', '5.0e+01', '2.5e+03'), ('3.55e-04', '5.0e+01', '2.6e+03'), ('5.05e-04', '2.9e+02', '9.5e+04'), ('6.57e-04', '2.4e+02', '7.6e+04')]
+
+[exited with code 0]
+# Reading: residuals shrink only while max|Q_ij| and cond Q grow: minimising sequences escaping to infinity, no solution.
+
+## 4. Groebner attempt: python3 -B experiments/round41_en_h4rep.py writes 20 Singular files (formulation X = diag(i^e),
+## unknown Q, X^-1 Q X^-1 Q = Q^2 X^-1 Q X^-1, power sums, saturation by the entries of m(Q)); the first file (case A,
+## e = (0,1,2,3)) did not finish within a 120 s timeout, and the route was abandoned for the proof of section 3.
