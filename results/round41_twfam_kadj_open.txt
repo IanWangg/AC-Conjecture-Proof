@@ -1,0 +1,36 @@
+# Round 41 twfam: the 45 open (K_adj) pairs of results/round40_twcase_kadj_open.txt -- all 45 separated, 0 open (computed).
+# Certificates: certificates/round41_twfam_kadj_sep.txt (45 PERM lines, degrees 10-440, median 90);
+#   python3 experiments/round36_coord_sepcheck.py certificates/round41_twfam_kadj_sep.txt   -> 45 PERM OK, ALL OK
+#   python3 experiments/round39_kadj_permcheck.py certificates/round41_twfam_kadj_sep.txt   -> lines OK 45, FAIL 0
+# Runs (python3 experiments/round41_twfam_kadj_run.py SCRATCH OUT OPENOUT NI DEPTH MAXSUB DMAX TIMEOUT [PRIMES [INPUT]]):
+#  pass 1: NI=7 DEPTH=2 MAXSUB=40 DMAX=3000 TIMEOUT=100 PRIMES=2,3,5,7 on the 45 pairs -> 25 separated
+#    XXXYXYxxxyyxxyyXXXYYxYxYXyyxY 2 DONE base 10 actions 2304 errors 0 separated 2 open 0 cpu 471
+#    XXXYXXXyxxxyxxyyyXYxYYYXXXyxxyy 8 DONE base 9 actions 657 errors 0 separated 7 open 1 cpu 465
+#    XXXYXXYYxxYYXXyXYYxxyyXXyyxxyxY 11 DONE base 6 actions 126 errors 0 separated 0 open 11 cpu 200
+#    XXXYXXYYxyyXXXYxyxxxYYXyyxxYYXy 2 DONE base 6 actions 321 errors 0 separated 0 open 2 cpu 164
+#    XXXXXXXYXXXyxxyyyxxxYxYxYXyyxxxY 3 DONE base 7 actions 378 errors 0 separated 0 open 3 cpu 293
+#    XXXXYXXXXyyXYXXXyxxxxYxxxyyyxxyy 1 DONE base 7 actions 261 errors 0 separated 0 open 1 cpu 125
+#    XXXYXyxyXXXYxyXXXyxxYYYxxYYxxxyy 1 DONE base 10 actions 157 errors 0 separated 1 open 0 cpu 89
+#    XXXXXXYYXXyxxxyXXYXXYxxxyyyXyxYYY 3 DONE base 7 actions 67 errors 0 separated 3 open 0 cpu 89
+#    XXXXYYYxxYXXXyxxxYXXXXyxyXYYxxxxy 4 DONE base 9 actions 478 errors 0 separated 4 open 0 cpu 270
+#    XXXYXXXyyxYYxxxYxxYXYXXXyyxxxYxyy 3 DONE base 9 actions 1990 errors 0 separated 3 open 0 cpu 609
+#    XXXYXyyxxYYXyyxxxyyXYXXXYYxYxYxYY 1 DONE base 8 actions 539 errors 0 separated 1 open 0 cpu 183
+#    XXXXXXYxYYxyXXXXYxxxyyXyxxxYxyxxxY 2 DONE base 10 actions 248 errors 0 separated 2 open 0 cpu 116
+#    XXXYXXXYXyyXXXYYxyxxxYxxxyyxxxYYxy 2 DONE base 9 actions 2057 errors 0 separated 0 open 2 cpu 748
+#    XXXYXyyxxxyyXYYxxYxyXXyyxYYXXyyxYY 2 DONE base 10 actions 991 errors 0 separated 2 open 0 cpu 420
+#    separated 25 open 20
+#  pass 2: NI=8 DEPTH=2 MAXSUB=60 DMAX=5000 TIMEOUT=150 PRIMES=2,3,5,7,11,13 on the remaining 20 -> 16 separated
+#    XXXYXXXyxxxyxxyyyXYxYYYXXXyxxyy 1 DONE base 10 actions 1578 errors 0 separated 0 open 1 cpu 858
+#    XXXYXXYYxxYYXXyXYYxxyyXXyyxxyxY 11 DONE base 7 actions 407 errors 0 separated 11 open 0 cpu 1004
+#    XXXYXXYYxyyXXXYxyxxxYYXyyxxYYXy 2 DONE base 7 actions 2206 errors 0 separated 0 open 2 cpu 2082
+#    XXXXXXXYXXXyxxyyyxxxYxYxYXyyxxxY 3 DONE base 8 actions 2018 errors 0 separated 2 open 1 cpu 1604
+#    XXXXYXXXXyyXYXXXyxxxxYxxxyyyxxyy 1 DONE base 8 actions 1127 errors 0 separated 1 open 0 cpu 661
+#    XXXYXXXYXyyXXXYYxyxxxYxxxyyxxxYYxy 2 DONE base 10 actions 2929 errors 0 separated 2 open 0 cpu 1217
+#    separated 16 open 4
+#  pass 3: NI=10 DEPTH=2 MAXSUB=60 DMAX=8000 TIMEOUT=240 PRIMES=2..23 on the remaining 4 -> 4 separated
+#    XXXYXXXyxxxyxxyyyXYxYYYXXXyxxyy 1 DONE base 12 actions 12 errors 0 separated 1 open 0 cpu 9973
+#    XXXYXXYYxyyXXXYxyxxxYYXyyxxYYXy 2 DONE base 11 actions 23 errors 0 separated 2 open 0 cpu 10502
+#    XXXXXXXYXXXyxxyyyxxxYxYxYXyyxxxY 1 DONE base 1 actions 1 errors 0 separated 1 open 0 cpu 613
+#    separated 4 open 0
+# (each line: W, number of pairs, DONE base <#subgroups of index<=NI> actions <#actions tested> ... cpu <ms>)
+# open pairs: none

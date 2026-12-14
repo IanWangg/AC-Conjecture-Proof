@@ -1,0 +1,74 @@
+# Round 41 twfam: finite-quotient tests of (TW_fam) on W_t, t = XYYYXyy (P = P2 = 5); computed
+# (1) degree-10 action of certificates/round40_twcase_witness_famsep.txt   [cd experiments; gap -q -o 2g round41_twfam_e10.g < /dev/null]
+w trivial: true
+E10 exact: |K| = 320, idx N1 = 1, idx N2 = 1, |L| = 80, classes in pi(W_t) = 7, bad = 6
+E10 upper bound U: 11 classes, bad = 10
+# (2) battery: all transitive actions of F2 of degree 2..7 (4920 subgroup classes), exact test with sections   [cd experiments; gap -q -o 2g round41_twfam_battery.g < /dev/null]
+subgroups: 4921
+tested 4920 pass 0
+# (3) structure check (Proposition C, Conjecture MB pattern)   [cd experiments; gap -q -o 1g round41_twfam_struct.g < /dev/null]
+E10: L non-abelian (|L| = 80), 7 member classes, 6 bad, 6 with metabelian K_v, all 7 K_v solvable
+degree <= 5: 133 quotients; L abelian in 56, and in all 56 every member is bad with K_v metabelian (Prop C: 0 violations);
+             L non-abelian in 77, and in all 77 some member has metabelian K_v (hence is bad by Lemma M); every member bad in 106/133
+# (4) FamTest2 (sections found inside K/[N1,N2]) agrees with FamTest on all 88 degree<=5 quotients where it is exact; 45 use the bound U
+# (5) all 48 coincidences, every transitive action of F2 of degree 2..6 (757 actions), FamTest2 with early exit (exact set when
+#     N1-bar cap N2-bar = [N1-bar, N2-bar] in K, otherwise the upper bound U; both sound for certification):
+#     [cd experiments; python3 round41_twfam_alltdata.py round41_twfam_allt_data.g; gap -q -o 2g round41_twfam_allt.g < /dev/null]
+#     48 rows, 36336 tests, pass 0 (no action of degree <= 6 certifies (TW_fam) on any W_t), empty 0
+ROW 7 7 XXXXXXYxY size=28 tested 757 pass 0 empty 0
+ROW 7 7 XYYYYXyyy size=3 tested 757 pass 0 empty 0
+ROW 7 7 XXXXXXXXYXY size=28 tested 757 pass 0 empty 0
+ROW 7 7 XYXYXYXYXyxyxy size=1 tested 757 pass 0 empty 0
+ROW 7 7 XXXYXXXYXXXYXXXYXXXYXyXY size=1 tested 757 pass 0 empty 0
+ROW 7 5 XXXXXYY size=4 tested 757 pass 0 empty 0
+ROW 7 5 XYYYXyy size=3 tested 757 pass 0 empty 0
+ROW 7 5 XYXYXYXyxy size=1 tested 757 pass 0 empty 0
+ROW 7 5 XXXXXXXYXXY size=4 tested 757 pass 0 empty 0
+ROW 7 5 XXYXXYXXYXyXY size=5 tested 757 pass 0 empty 0
+ROW 7 5 XXYXXYXyxxyXY size=1 tested 757 pass 0 empty 0
+ROW 7 5 XXXYXXXYXXXYXyXY size=1 tested 757 pass 0 empty 0
+ROW 7 5 XXXYXXXYXyxxxyXY size=3 tested 757 pass 0 empty 0
+ROW 7 5 XXXXYXXXXYXXXXYxyxY size=1 tested 757 pass 0 empty 0
+ROW 7 5 XXXXYXXXXYxyxxxxyxY size=3 tested 757 pass 0 empty 0
+ROW 7 5 XXXXXYXXXXXYXXXXXYxyxY size=5 tested 757 pass 0 empty 0
+ROW 7 5 XXXXXYXXXXXYxyxxxxxyxY size=1 tested 757 pass 0 empty 0
+ROW 7 5 XXXXXYXXXYXXXYXXXYXXXY size=1 tested 757 pass 0 empty 0
+ROW 7 5 XXXXYXXXXYXXXXYXXXXYXXY size=1 tested 757 pass 0 empty 0
+ROW 5 7 XXXXXXXYY size=4 tested 757 pass 0 empty 0
+ROW 5 7 XXXXXYxxY size=4 tested 757 pass 0 empty 0
+ROW 5 7 XYYYYXyyy size=1 tested 757 pass 0 empty 0
+ROW 5 7 XYXYXYXYXYXyxy size=5 tested 757 pass 0 empty 0
+ROW 5 7 XYXYXYXYXyxyxy size=1 tested 757 pass 0 empty 0
+ROW 5 7 XYxYxYxYXyXyXy size=3 tested 757 pass 0 empty 0
+ROW 5 7 XXYXXYXXYXXYXXYXyXY size=1 tested 757 pass 0 empty 0
+ROW 5 7 XXYXXYXXYXXYXyxxyXY size=1 tested 757 pass 0 empty 0
+ROW 5 7 XXYXXYXXYXyxxyxxyXY size=3 tested 757 pass 0 empty 0
+ROW 5 7 XXXXYXXYXXYXXYXXYXXYXXY size=3 tested 757 pass 0 empty 0
+ROW 5 7 XXXYXXXYXXXYXXXYXXXYxyxY size=1 tested 757 pass 0 empty 0
+ROW 5 7 XXXYXXXYXXXYXXXYxyxxxyxY size=1 tested 757 pass 0 empty 0
+ROW 5 7 XXXYXXXYXXXYxyxxxyxxxyxY size=3 tested 757 pass 0 empty 0
+ROW 5 5 XXXXYxY size=20 tested 757 pass 0 empty 0
+ROW 5 5 XYYYXyy size=1 tested 757 pass 0 empty 0
+ROW 5 5 XXXXXXYXY size=20 tested 757 pass 0 empty 0
+ROW 5 5 XYXYXYXyxy size=1 tested 757 pass 0 empty 0
+ROW 5 5 XYxYxYXyXy size=3 tested 757 pass 0 empty 0
+ROW 5 5 XXYXXYXXYXyXY size=1 tested 757 pass 0 empty 0
+ROW 5 5 XXYXXYXyxxyXY size=360 tested 757 pass 0 empty 0
+ROW 5 5 XYYXYYXyxyyxy size=10 tested 757 pass 0 empty 0
+ROW 5 5 XXXYXXXYXXXYxyxY size=1 tested 757 pass 0 empty 0
+ROW 5 5 XXXYXXXYxyxxxyxY size=360 tested 757 pass 0 empty 0
+ROW 5 5 XXXXYXXYXXYXXYXXY size=1 tested 757 pass 0 empty 0
+ROW 5 5 XXXYXXXYXXXYXXXYXY size=1 tested 757 pass 0 empty 0
+ROW 5 5 XXXXYXXXXYxyxxxxyxY size=1 tested 757 pass 0 empty 0
+ROW 5 5 XXYXYXXYxyxyxxyxyxY size=10 tested 757 pass 0 empty 0
+ROW 5 5 XXXXXYXXXXXYxyxxxxxyxY size=1 tested 757 pass 0 empty 0
+ROW 5 5 XXXYXXXYXXYXXYXXYXXYXXY size=3 tested 757 pass 0 empty 0
+# (6) layers over the degree-10 action (round41_twfam_e10lift.g, BUDGET 600 s CPU, PRIMES [2, 3]): all 2047 non-zero F_2-labellings
+#     of the 11 non-tree Schreier edges (degree 20) and 447 random F_3-labellings (degree 30), exact test with sections:
+p 2 tested so far 2047 pass 0 cpu 186096
+p 3 tested so far 2494 pass 0 cpu 600302
+DONE tested 2494 pass 0 orders [ 320, 640, 5120, 10240, 20480, 77760, 163840, 233280, 327680, 6298560, 18895680 ]
+# (7) structure check at degree <= 6 [echo 'NMAX := 6;' > /tmp/n6.g; cd experiments; gap -q -o 2g /tmp/n6.g round41_twfam_struct.g < /dev/null]:
+degree <= 6: 757 quotients; L abelian in 140, and in all 140 every member is bad with K_v metabelian (0 violations);
+             L non-abelian in 617, and in all 617 some member has metabelian K_v; every member bad in 535/757
+=> Conjecture MB (some member with metabelian K_v) holds for every transitive action of degree <= 6 and for the degree-10 action

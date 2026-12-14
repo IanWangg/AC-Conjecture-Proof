@@ -1,0 +1,18 @@
+# Round 41 twfam: shorter members of W_t, t = XYYYXyy (P = P2 = 5), obtained from R40's witness (|w| = 658) by inserting
+# conjugates of [T^{+-1}, g t^{+-1} g^-1] (|g| <= 4) and cyclic reduction (round41_twfam_shorten.c); computed.
+# Membership by construction (W_t is a union of (N1 cap N2)-cosets, Lean mem_W_mul, and conjugation-invariant), and
+# independently by R38's Lemma K keys: python3 experiments/round41_twfam_checkW.py <file> 5 yxx,x 5
+# greedy (./shorten 1000, from the witness): |w| = 504; annealing walk (./shorten 2500 6 1, from the 504-word): |w| = 344
+# first word: the shortest found (344); second word: the greedy 504-word
+yyyXYYYXYYYXyyXYYYXXXyyXYYYxyyXYXyyXYXXYYYxyyyxyxxyxYYYYxyyyyxYYxyyXXXyxYYxyxyyXYXXYXYXXYXYXyxxyxyxxyxyxxxxxxxxxxxyyXYYXyyXXYYYXXyyXYYxYYXyyyxYYXXXyyXYYYXyyXYYxYYxyyxyyxYYxyxxxxyyXyyXYYxYYXyyyxYYXXXyyXYYYXyyXYYxYYxyyxyyxYYxyXXyyXYYxYYxyyxxxyXXyyXYYYxYxyyxYYXyyXyyxYYxyyyxYYXYYXyyXyxYYXYYXyyXYxxYYXyyxYYXyyXyyxYYxyyyxYYXYYXyyXyxYYxYYXXXyyXYYYXXX
+XXXXYYXyyXXYXYXXYXYXXYXYXyxxyxyxxyxyxxxxxxxxxyyXYYYxyyXYYYXXXyyXYYYxyyXYXyyXYYxYYXyyyxYYxxxyyXyyXYYxYYXyyyxYYXXXyyXYYYXyyXYYxYYxyyxxxyyyxYYxxxyyXyyXYYxYYXyyyxYYXXXyyXYYYXyyXYYxYYxyyxxxyyyxYYxxxyyXyyXYYxYYXyyyXYYXyyXYxYYYXXXYYXyyXyyxYYxyyyxYYxxxyyXYYYxyyXyyxYYxYYXXXyyXYYYXXXYYXyyXyyxYYxyyyxYYxxxyyXYYYxyyXyyxYYxYYXXXyyXYYYXXXYYXyyXyyxYYxyyyxYYYYxyyyyXYYXyyXYxYYYYXyyyyXYYYXyyXYYYYYXXXyyXYYYxyyXYXyyXYYYXyyXYYYxxyyXYYYxyyXyyxYYxyxYYXyyyxYYXXyyyxYYxyyyxYYYYxyyyyxYYxyyxxyyyxYYxyyyxYYYYxyyyyXyxYYxyyxYYYYXyy
+# checkW on the 344-word:
+#   |w| = 344 ab (-7, -3)
+#   w in C_P: True
+#   phi(w) in C_P2: True
+#   Whitehead-minimal length: 344
+# checkW on the 504-word:
+#   |w| = 504 ab (-7, -3)
+#   w in C_P: True
+#   phi(w) in C_P2: True
+#   Whitehead-minimal length: 504
