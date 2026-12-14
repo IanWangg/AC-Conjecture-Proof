@@ -1,0 +1,124 @@
+# Round 40 kfree: rigorous K-free certification of the 120 remaining questions (computed; see research/round-40-kfree.md §1.3)
+# python3 experiments/round40_kfree_certrun.py Q.json SCAN.json --plen 0.6 --maxboxes 400 --budget 120 --check 3 --out C.jsonl
+# (Q1, Q3: first run with --plen 0.12; certificates/round40_kfree_arcs.jsonl.gz holds all records with boxes)
+# replay: python3 experiments/round40_kfree_replay.py Q.json certificates/round40_kfree_arcs.jsonl.gz [--kmode]
+# columns: question, shape, kind, pair, cases, case K, status, certified arc [th0, th1], boxes, K0 (all K >= K0 by IVT),
+#          K < K0 by arc crossing / by K-mode Krawczyk, open K, second check (K-mode at K0..K0+2)
+# SUMMARY records 116: {'ALLK': 70, 'PARTIAL': 9, 'NOPIECE': 37}; ALLK 70 questions = 161 of 225 cases; SL(2)-blind [8, 9, 85, 107] (6 cases); not attempted []
+# NOPIECE = no arc certified (all 36 attempted shape-7 questions and Q54: degenerate real components, see report 1.6/1.7); they are closed by exact algebra (results/round40_kfree_s7.txt, results/round40_kfree_q54.txt), 8 of them with one PERM line, Q76 only for K >= 3. PARTIAL open K are closed by certificates/round40_kfree_smallK_sep.txt.
+Q0 shape 15 framed C1/C5 cases 1 K [4]: ALLK arc [2.02500, 2.60500] 224 boxes, K0 11; arc 7, K-mode 2, open []; check [11, 12, 13]; 20.6 s
+Q1 shape 22 framed C0/C1 cases 17 K [4, 6]: ALLK arc [2.48500, 2.53274] 400 boxes, K0 131; arc 66, K-mode 63, open []; check [131, 132, 133]; 88.6 s
+Q2 shape 24 framed C2/C3 cases 2 K [5, 6]: ALLK arc [2.02500, 2.60500] 224 boxes, K0 12; arc 6, K-mode 4, open []; check [12, 13, 14]; 25.6 s
+Q3 shape 72 framed C0/C1 cases 3 K [3, 5, 6]: ALLK arc [2.02500, 2.12500] 34 boxes, K0 62; arc 32, K-mode 28, open []; check [62, 63, 64]; 27.8 s
+Q4 shape 72 framed C0/C2 cases 1 K [3]: ALLK arc [0.59500, 0.79994] 40 boxes, K0 32; arc 16, K-mode 14, open []; check [32, 33, 34]; 12.0 s
+Q5 shape 72 framed C1/C2 cases 1 K [3]: ALLK arc [1.27500, 1.86500] 367 boxes, K0 10; arc 5, K-mode 3, open []; check [10, 11, 12]; 31.4 s
+Q6 shape 73 framed C0/C1 cases 5 K [4, 5]: ALLK arc [2.23500, 2.81500] 61 boxes, K0 12; arc 5, K-mode 5, open []; check [12, 13, 14]; 8.8 s
+Q7 shape 75 framed C0/C1 cases 5 K [4, 5]: ALLK arc [0.59500, 1.17500] 169 boxes, K0 13; arc 6, K-mode 5, open []; check [13, 14, 15]; 21.1 s
+Q10 shape 83 framed C0/C2 cases 3 K [5, 6]: ALLK arc [2.23048, 2.81048] 67 boxes, K0 11; arc 5, K-mode 4, open []; check [11, 12, 13]; 14.9 s
+Q11 shape 83 framed C1/C3 cases 1 K [6]: ALLK arc [2.25000, 2.83000] 72 boxes, K0 11; arc 6, K-mode 3, open []; check [11, 12, 13]; 9.4 s
+Q12 shape 88 framed C0/C1 cases 4 K [3, 5, 6]: ALLK arc [2.22500, 2.80500] 73 boxes, K0 11; arc 6, K-mode 3, open []; check [11, 12, 13]; 14.1 s
+Q13 shape 96 framed C0/C1 cases 2 K [4, 6]: ALLK arc [0.59500, 0.79994] 40 boxes, K0 31; arc 16, K-mode 13, open []; check [31, 32, 33]; 14.1 s
+Q14 shape 96 framed C0/C2 cases 1 K [4]: ALLK arc [0.59500, 0.79994] 40 boxes, K0 31; arc 16, K-mode 13, open []; check [31, 32, 33]; 10.7 s
+Q15 shape 96 framed C1/C2 cases 1 K [4]: ALLK arc [1.27500, 1.86500] 367 boxes, K0 12; arc 4, K-mode 6, open []; check [12, 13, 14]; 33.3 s
+Q16 shape 97 framed C0/C1 cases 2 K [4, 6]: ALLK arc [2.02500, 2.60500] 335 boxes, K0 11; arc 7, K-mode 2, open []; check [11, 12, 13]; 42.0 s
+Q17 shape 98 framed C0/C1 cases 2 K [3, 5]: ALLK arc [0.59500, 0.79593] 134 boxes, K0 32; arc 15, K-mode 15, open []; check [32, 33, 34]; 26.2 s
+Q18 shape 98 framed C0/C2 cases 1 K [3]: ALLK arc [0.59500, 0.79593] 134 boxes, K0 32; arc 15, K-mode 15, open []; check [32, 33, 34]; 20.8 s
+Q19 shape 98 framed C1/C2 cases 1 K [3]: ALLK arc [1.85500, 2.34543] 221 boxes, K0 14; arc 7, K-mode 5, open []; check [14, 15, 16]; 24.0 s
+Q20 shape 105 framed C0/C1 cases 3 K [3, 5, 6]: ALLK arc [1.58500, 2.16500] 289 boxes, K0 15; arc 5, K-mode 8, open []; check [15, 16, 17]; 45.0 s
+Q21 shape 118 framed C0/C1 cases 2 K [4]: ALLK arc [0.95500, 1.53500] 248 boxes, K0 11; arc 5, K-mode 4, open []; check [11, 12, 13]; 49.4 s
+Q22 shape 119 framed C0/C1 cases 2 K [4, 5]: ALLK arc [1.62500, 2.00500] 253 boxes, K0 17; arc 8, K-mode 7, open []; check [17, 18, 19]; 49.3 s
+Q23 shape 119 framed C1/C2 cases 1 K [4]: ALLK arc [1.62500, 2.00500] 253 boxes, K0 17; arc 8, K-mode 7, open []; check [17, 18, 19]; 26.7 s
+Q24 shape 139 framed C0/C1 cases 3 K [3, 5, 6]: ALLK arc [0.33500, 0.91500] 84 boxes, K0 12; arc 4, K-mode 6, open []; check [12, 13, 14]; 18.9 s
+Q25 shape 164 framed C0/C1 cases 3 K [3, 4]: ALLK arc [1.64500, 2.22500] 35 boxes, K0 12; arc 5, K-mode 5, open []; check [12, 13, 14]; 10.0 s
+Q26 shape 168 framed C0/C1 cases 3 K [4, 6, 7]: ALLK arc [0.59500, 1.17500] 47 boxes, K0 12; arc 5, K-mode 5, open []; check [12, 13, 14]; 10.8 s
+Q27 shape 169 framed C0/C1 cases 3 K [4, 6, 7]: ALLK arc [0.59500, 1.17500] 51 boxes, K0 12; arc 6, K-mode 4, open []; check [12, 13, 14]; 7.0 s
+Q28 shape 179 framed C0/C1 cases 2 K [3, 5]: ALLK arc [0.73500, 0.89750] 82 boxes, K0 40; arc 19, K-mode 19, open []; check [40, 41, 42]; 27.8 s
+Q29 shape 180 framed C0/C1 cases 2 K [3, 5]: ALLK arc [0.61500, 1.19500] 91 boxes, K0 10; arc 5, K-mode 3, open []; check [10, 11, 12]; 12.7 s
+Q30 shape 187 framed C0/C1 cases 2 K [4, 6]: ALLK arc [1.90500, 2.05893] 400 boxes, K0 42; arc 22, K-mode 18, open []; check [42, 43, 44]; 64.1 s
+Q31 shape 191 framed C0/C1 cases 2 K [3, 5]: ALLK arc [0.59500, 1.17500] 70 boxes, K0 11; arc 6, K-mode 3, open []; check [11, 12, 13]; 12.1 s
+Q32 shape 192 framed C0/C1 cases 2 K [4, 6]: ALLK arc [1.58500, 2.16500] 240 boxes, K0 13; arc 3, K-mode 8, open []; check [13, 14, 15]; 38.0 s
+Q33 shape 196 framed C0/C1 cases 2 K [4, 5]: ALLK arc [1.92563, 2.50563] 292 boxes, K0 14; arc 7, K-mode 5, open []; check [14, 15, 16]; 40.7 s
+Q34 shape 198 framed C0/C1 cases 2 K [4, 6]: PARTIAL arc [0.61500, 0.72955] 400 boxes, K0 56; arc 28, K-mode 25, open [2]; check [56, 57, 58]; 92.1 s
+Q35 shape 202 framed C0/C1 cases 2 K [4, 5]: ALLK arc [0.59500, 0.83700] 400 boxes, K0 30; arc 14, K-mode 14, open []; check [30, 31, 32]; 58.1 s
+Q36 shape 205 framed C0/C1 cases 2 K [4, 5]: ALLK arc [1.10500, 1.68500] 129 boxes, K0 12; arc 6, K-mode 4, open []; check [12, 13, 14]; 16.7 s
+Q37 shape 209 framed C0/C1 cases 2 K [4, 5]: ALLK arc [1.11500, 1.69500] 185 boxes, K0 11; arc 5, K-mode 4, open []; check [11, 12, 13]; 26.8 s
+Q38 shape 214 framed C0/C1 cases 2 K [4, 5]: ALLK arc [1.16500, 1.51786] 400 boxes, K0 19; arc 9, K-mode 8, open []; check [19, 20, 21]; 80.1 s
+Q39 shape 219 framed C0/C1 cases 2 K [5, 6]: ALLK arc [1.14500, 1.72500] 76 boxes, K0 12; arc 5, K-mode 5, open []; check [12, 13, 14]; 20.9 s
+Q40 shape 220 framed C0/C1 cases 2 K [5, 6]: ALLK arc [0.59500, 0.90606] 143 boxes, K0 20; arc 10, K-mode 8, open []; check [20, 21, 22]; 38.1 s
+Q41 shape 221 framed C0/C1 cases 2 K [4, 6]: ALLK arc [0.59500, 0.90573] 175 boxes, K0 21; arc 11, K-mode 8, open []; check [21, 22, 23]; 43.4 s
+Q42 shape 222 framed C0/C1 cases 2 K [4, 6]: ALLK arc [1.58500, 1.89546] 400 boxes, K0 24; arc 9, K-mode 13, open []; check [24, 25, 26]; 69.0 s
+Q43 shape 237 framed C0/C1 cases 2 K [4, 6]: ALLK arc [1.58500, 2.16500] 382 boxes, K0 11; arc 4, K-mode 5, open []; check [11, 12, 13]; 70.7 s
+Q44 shape 239 framed C0/C1 cases 2 K [3, 5]: ALLK arc [1.01500, 1.59500] 43 boxes, K0 11; arc 5, K-mode 4, open []; check [11, 12, 13]; 11.1 s
+Q45 shape 240 framed C0/C1 cases 2 K [3, 5]: ALLK arc [1.01500, 1.59500] 67 boxes, K0 11; arc 6, K-mode 3, open []; check [11, 12, 13]; 11.5 s
+Q46 shape 242 framed C0/C1 cases 2 K [3, 4]: ALLK arc [0.75500, 1.33500] 40 boxes, K0 12; arc 5, K-mode 5, open []; check [12, 13, 14]; 10.3 s
+Q47 shape 243 framed C0/C1 cases 2 K [4, 5]: ALLK arc [1.21500, 1.79500] 217 boxes, K0 13; arc 6, K-mode 5, open []; check [13, 14, 15]; 31.4 s
+Q48 shape 244 framed C0/C1 cases 2 K [3, 4]: ALLK arc [0.81500, 1.39500] 86 boxes, K0 12; arc 6, K-mode 4, open []; check [12, 13, 14]; 13.5 s
+Q49 shape 246 framed C0/C1 cases 2 K [3, 4]: ALLK arc [1.64500, 2.22500] 37 boxes, K0 11; arc 6, K-mode 3, open []; check [11, 12, 13]; 6.7 s
+Q50 shape 249 framed C0/C1 cases 2 K [4, 6]: ALLK arc [0.83500, 0.97292] 400 boxes, K0 45; arc 22, K-mode 21, open []; check [45, 46, 47]; 74.7 s
+Q51 shape 250 framed C0/C1 cases 2 K [5, 6]: ALLK arc [0.23500, 0.81500] 88 boxes, K0 13; arc 6, K-mode 5, open []; check [13, 14, 15]; 17.0 s
+Q52 shape 251 framed C0/C1 cases 2 K [4, 5]: ALLK arc [1.31500, 1.55500] 39 boxes, K0 26; arc 10, K-mode 14, open []; check [26, 27, 28]; 20.9 s
+Q53 shape 252 framed C0/C1 cases 2 K [5, 6]: ALLK arc [1.59500, 1.72587] 400 boxes, K0 49; arc 23, K-mode 24, open []; check [49, 50, 51]; 74.6 s
+Q54 shape 261 framed C0/C1 cases 2 K [3, 4]: NOPIECE
+Q55 shape 266 framed C0/C1 cases 2 K [3, 4]: ALLK arc [1.27500, 1.85500] 46 boxes, K0 12; arc 6, K-mode 4, open []; check [12, 13, 14]; 9.1 s
+Q56 shape 271 framed C0/C1 cases 1 K [5]: PARTIAL arc [1.59500, 2.17500] 377 boxes, K0 12; arc 4, K-mode 5, open [2]; check [12, 13, 14]; 31.8 s
+Q57 shape 271 framed C0/C2 cases 1 K [7]: PARTIAL arc [1.59500, 2.17500] 377 boxes, K0 12; arc 4, K-mode 5, open [2]; check [12, 13, 14]; 32.7 s
+Q58 shape 273 framed C0/C1 cases 2 K [3, 4]: ALLK arc [0.81500, 1.39500] 64 boxes, K0 12; arc 6, K-mode 4, open []; check [12, 13, 14]; 9.7 s
+Q59 shape 275 framed C0/C1 cases 2 K [3, 4]: ALLK arc [1.96500, 2.54500] 110 boxes, K0 12; arc 6, K-mode 4, open []; check [12, 13, 14]; 15.9 s
+Q60 shape 276 framed C0/C1 cases 2 K [4, 6]: ALLK arc [1.58500, 2.16500] 265 boxes, K0 11; arc 4, K-mode 5, open []; check [11, 12, 13]; 36.4 s
+Q61 shape 278 framed C0/C1 cases 2 K [4, 6]: ALLK arc [1.90500, 2.05964] 400 boxes, K0 42; arc 21, K-mode 19, open []; check [42, 43, 44]; 58.4 s
+Q62 shape 281 framed C0/C1 cases 2 K [3, 5]: ALLK arc [1.32500, 1.90500] 289 boxes, K0 11; arc 5, K-mode 4, open []; check [11, 12, 13]; 36.2 s
+Q63 shape 7 unframed C0/C1 cases 2 K [5, 6]: NOPIECE
+Q64 shape 7 unframed C1/C9 cases 1 K [6]: NOPIECE
+Q65 shape 7 unframed C11/C9 cases 1 K [6]: NOPIECE
+Q66 shape 7 unframed C1/C3 cases 1 K [5]: NOPIECE
+Q67 shape 7 unframed C1/C10 cases 1 K [5]: NOPIECE
+Q68 shape 7 unframed C0/C10 cases 1 K [5]: NOPIECE
+Q69 shape 7 unframed C0/C5 cases 2 K [5, 6]: NOPIECE
+Q70 shape 7 unframed C0/C4 cases 2 K [5, 6]: NOPIECE
+Q71 shape 7 unframed C0/C2 cases 2 K [5, 6]: NOPIECE
+Q72 shape 7 unframed C1/C2 cases 2 K [5, 6]: NOPIECE
+Q73 shape 7 unframed C3/C7 cases 1 K [5]: NOPIECE
+Q74 shape 7 unframed C10/C3 cases 1 K [5]: NOPIECE
+Q75 shape 7 unframed C3/C8 cases 1 K [5]: NOPIECE
+Q76 shape 7 unframed C3/C4 cases 1 K [5]: NOPIECE
+Q77 shape 7 unframed C3/C5 cases 1 K [5]: NOPIECE
+Q78 shape 7 unframed C3/C6 cases 1 K [5]: NOPIECE
+Q79 shape 7 unframed C2/C3 cases 1 K [5]: NOPIECE
+Q80 shape 7 unframed C10/C8 cases 1 K [5]: NOPIECE
+Q81 shape 7 unframed C10/C4 cases 1 K [5]: NOPIECE
+Q82 shape 7 unframed C10/C6 cases 1 K [5]: NOPIECE
+Q83 shape 7 unframed C10/C2 cases 1 K [5]: NOPIECE
+Q84 shape 7 unframed C4/C5 cases 2 K [5, 6]: NOPIECE
+Q86 shape 7 unframed C2/C4 cases 2 K [5, 6]: NOPIECE
+Q87 shape 7 unframed C2/C6 cases 2 K [5, 6]: NOPIECE
+Q88 shape 7 unframed C1/C13 cases 1 K [6]: NOPIECE
+Q89 shape 7 unframed C0/C13 cases 1 K [6]: NOPIECE
+Q90 shape 7 unframed C13/C9 cases 1 K [6]: NOPIECE
+Q91 shape 7 unframed C12/C9 cases 1 K [6]: NOPIECE
+Q92 shape 7 unframed C6/C9 cases 1 K [6]: NOPIECE
+Q93 shape 7 unframed C2/C9 cases 1 K [6]: NOPIECE
+Q94 shape 7 unframed C4/C9 cases 1 K [6]: NOPIECE
+Q95 shape 7 unframed C5/C9 cases 1 K [6]: NOPIECE
+Q96 shape 7 unframed C12/C13 cases 1 K [6]: NOPIECE
+Q97 shape 7 unframed C13/C6 cases 1 K [6]: NOPIECE
+Q98 shape 7 unframed C13/C4 cases 1 K [6]: NOPIECE
+Q99 shape 7 unframed C13/C2 cases 1 K [6]: NOPIECE
+Q100 shape 63 unframed C0/C2 cases 1 K [5]: ALLK arc [0.00500, 0.46500] 172 boxes, K0 16; arc 7, K-mode 7, open []; check [16, 17, 18]; 13.7 s
+Q101 shape 63 unframed C0/C1 cases 2 K [5, 6]: ALLK arc [0.14000, 0.46892] 167 boxes, K0 22; arc 13, K-mode 7, open []; check [22, 23, 24]; 15.9 s
+Q102 shape 63 unframed C1/C2 cases 1 K [5]: PARTIAL arc [0.00500, 0.35500] 123 boxes, K0 20; arc 9, K-mode 8, open [5]; check [20, 21, 22]; 12.8 s
+Q103 shape 63 unframed C0/C3 cases 1 K [6]: ALLK arc [0.00500, 0.41500] 139 boxes, K0 18; arc 8, K-mode 8, open []; check [18, 19, 20]; 14.5 s
+Q104 shape 63 unframed C1/C3 cases 1 K [6]: PARTIAL arc [0.33500, 0.39500] 57 boxes, K0 101; arc 53, K-mode 45, open [6]; check [101, 102, 103]; 23.6 s
+Q105 shape 66 unframed C0/C2 cases 2 K [5, 6]: PARTIAL arc [0.14000, 0.46885] 186 boxes, K0 18; arc 12, K-mode 3, open [3]; check [18, 19, 20]; 14.4 s
+Q106 shape 66 unframed C0/C1 cases 2 K [5, 6]: PARTIAL arc [0.14000, 0.46885] 186 boxes, K0 18; arc 5, K-mode 10, open [3]; check [18, 19, 20]; 15.9 s
+Q108 shape 138 unframed C0/C1 cases 3 K [3, 5, 6]: ALLK arc [1.25500, 1.83500] 73 boxes, K0 11; arc 5, K-mode 4, open []; check [11, 12, 13]; 9.0 s
+Q109 shape 162 unframed C2/C3 cases 1 K [4]: PARTIAL arc [1.63500, 2.07500] 78 boxes, K0 15; arc 8, K-mode 4, open [2]; check [15, 16, 17]; 9.2 s
+Q110 shape 162 unframed C0/C1 cases 2 K [4, 5]: ALLK arc [1.49500, 2.07500] 96 boxes, K0 11; arc 4, K-mode 5, open []; check [11, 12, 13]; 9.4 s
+Q111 shape 166 unframed C0/C1 cases 2 K [4]: ALLK arc [1.73500, 2.07500] 83 boxes, K0 20; arc 7, K-mode 11, open []; check [20, 21, 22]; 13.7 s
+Q112 shape 166 unframed C2/C3 cases 1 K [6]: PARTIAL arc [1.77500, 2.07500] 78 boxes, K0 22; arc 7, K-mode 12, open [5]; check [22, 23, 24]; 13.4 s
+Q113 shape 170 unframed C0/C1 cases 3 K [4, 6, 7]: ALLK arc [1.25500, 1.83500] 73 boxes, K0 11; arc 5, K-mode 4, open []; check [11, 12, 13]; 8.9 s
+Q114 shape 188 unframed C0/C1 cases 2 K [3, 5]: ALLK arc [2.07500, 2.65500] 139 boxes, K0 12; arc 4, K-mode 6, open []; check [12, 13, 14]; 18.8 s
+Q115 shape 241 unframed C0/C1 cases 2 K [3, 5]: ALLK arc [1.79500, 1.96844] 400 boxes, K0 37; arc 17, K-mode 18, open []; check [37, 38, 39]; 55.0 s
+Q116 shape 259 unframed C0/C1 cases 2 K [3, 4]: ALLK arc [0.65500, 1.23500] 119 boxes, K0 11; arc 5, K-mode 4, open []; check [11, 12, 13]; 12.2 s
+Q117 shape 265 unframed C0/C1 cases 2 K [6, 7]: ALLK arc [0.04500, 0.63500] 306 boxes, K0 8; arc 6, K-mode 0, open []; check [8, 9, 10]; 20.8 s
+Q118 shape 269 unframed C0/C1 cases 2 K [4, 5]: ALLK arc [0.04500, 0.63500] 234 boxes, K0 15; arc 6, K-mode 7, open []; check [15, 16, 17]; 19.9 s
+Q119 shape 279 unframed C0/C1 cases 2 K [4, 5]: ALLK arc [0.59500, 1.17500] 85 boxes, K0 12; arc 6, K-mode 4, open []; check [12, 13, 14]; 9.9 s

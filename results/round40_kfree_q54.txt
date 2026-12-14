@@ -1,0 +1,6 @@
+# Round 40 kfree: question Q54 (shape 261) for every K >= 2 on an A-free family (exact, sympy) + numeric second check
+# python3 experiments/round40_kfree_q54.py Q.json
+Q54 261 framed C0 C1 W zTZTTTXttzTZxtt u TZxTz v TZxttttttttz case K [3, 4]
+exact: W(A, C, T) = I for all a
+exact: tr u - tr v = -2*I*(a - 1)*(a + 1)/a
+numeric check K = 2..40, all K-th roots a of c: max |W - I| = 1.29e-13, min |tr u - tr v| = 0.081

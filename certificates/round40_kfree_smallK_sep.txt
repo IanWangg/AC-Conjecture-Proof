@@ -1,0 +1,22 @@
+# Round 40 kfree: finite permutation separations at the single K left open by the K-free methods
+# (9 PARTIAL arc questions: the open K of results/round40_kfree_cert.txt; 8 shape-7 questions: the BAD K of results/round40_kfree_s7.txt)
+# python3 experiments/round40_kfree_permsep.py Q.json 34:2,56:2,57:2,102:5,104:6,105:3,106:3,109:2,112:5,65:4,67:2,73:3,76:2,78:2,80:3,83:5,96:4,99:6 --index 9
+# GAP LowIndexSubgroupsFpGroup (index <= 9), coset action; words in x, y (y = t), z expanded as x^K; check: python3 experiments/round36_coord_sepcheck.py certificates/round40_kfree_smallK_sep.txt
+# Q76 at K = 2: no separating quotient up to index 14 (open): python3 experiments/round40_kfree_permsep.py Q.json 76:2 --index 14 prints "# NONE Q76_K2 up to index 14" (5 min)
+PERM R40Q34_K2 xxYXYXyyyyXYXXxYxxY yxxXyxyxyXX yxxXYYYYxyxyXX 8 0,1,3,5,2,7,4,6 1,2,0,3,4,7,5,6   # Q34 K2, GAP LowIndexSubgroupsFpGroup coset action
+PERM R40Q56_K2 xxYxYXYXXyXXxYxyy YxxyXyXXYYYYxx YxxyXyXXYYXyXYxx 7 0,1,4,2,5,6,3 1,3,0,6,5,2,4   # Q56 K2, GAP LowIndexSubgroupsFpGroup coset action
+PERM R40Q57_K2 xxYxYXYXXyXXxYxyy YxxyXyXXYYYYxx YxxyXyXXxYxyXyxxX 7 0,1,4,2,5,6,3 1,3,0,6,5,2,4   # Q57 K2, GAP LowIndexSubgroupsFpGroup coset action
+PERM R40Q102_K5 xxxxxYXXXXXxYYXXyyy YYYxyyxxxxxxxxxx yxxxYYxyyxxxxxX 9 0,2,5,1,4,7,6,3,8 1,4,0,3,5,8,2,6,7   # Q102 K5, GAP LowIndexSubgroupsFpGroup coset action
+PERM R40Q104_K6 xxxxxxYXXXXXXxYYXXyyy YYYxyyxxxxxxxxxxxx yxxxxYYxyyxxxxxxX 7 0,1,3,5,2,6,4 1,2,0,5,6,4,3   # Q104 K6, GAP LowIndexSubgroupsFpGroup coset action
+PERM R40Q105_K3 xxxYXXXxyyyXXYY YYYxyyx yyyXYYxxxxxxXX 5 0,1,3,4,2 1,2,0,4,3   # Q105 K3, GAP LowIndexSubgroupsFpGroup coset action
+PERM R40Q106_K3 xxxYXXXxyyyXXYY YYYxyyx yyXYYxxxYxxxx 5 0,1,3,4,2 1,2,0,4,3   # Q106 K3, GAP LowIndexSubgroupsFpGroup coset action
+PERM R40Q109_K2 xxYXXxYYYXyXyyy YXXYYYXyyyxx YxxXYYYXyyyxx 9 0,3,1,6,2,7,4,8,5 1,3,0,6,4,2,8,5,7   # Q109 K2, GAP LowIndexSubgroupsFpGroup coset action
+PERM R40Q112_K5 xxxxxYXXXXXxyyyXyXYYY yyxYYYxxxxxxxxxxXX YXXXXyyyXYYYxxxxx 4 0,2,3,1 1,0,2,3   # Q112 K5, GAP LowIndexSubgroupsFpGroup coset action
+PERM R40Q65_K4 xxxxYYXyyXXXXxYYXyy YYxyyxxxxYXXXX YYXyyXXXXYxxxx 9 0,1,3,5,2,7,4,8,6 1,2,0,3,7,6,4,8,5   # Q65 K4, GAP LowIndexSubgroupsFpGroup coset action
+PERM R40Q67_K2 xxYYXyyXXxYYXyy YYxyyyx YYxyyxxxYxxX 9 0,2,5,1,6,7,8,3,4 1,4,0,3,5,8,2,6,7   # Q67 K2, GAP LowIndexSubgroupsFpGroup coset action
+PERM R40Q73_K3 xxxYYXyyXXXxYYXyy YYXyyXXXYxxx YYxyyxxxYXXX 9 0,1,4,3,7,2,6,8,5 1,3,0,6,4,7,2,8,5   # Q73 K3, GAP LowIndexSubgroupsFpGroup coset action
+PERM R40Q78_K2 xxYYXyyXXxYYXyy YYXyyXXXYxx YYxyyxYxxxxX 9 0,2,5,1,8,7,4,3,6 1,4,0,3,5,8,2,6,7   # Q78 K2, GAP LowIndexSubgroupsFpGroup coset action
+PERM R40Q80_K3 xxxYYXyyXXXxYYXyy YYxyyxxxYxxxX YYXyyXXXYXXXx 9 0,1,4,3,7,2,6,8,5 1,3,0,6,4,7,2,8,5   # Q80 K3, GAP LowIndexSubgroupsFpGroup coset action
+PERM R40Q83_K5 xxxxxYYXyyXXXXXxYYXyy YYxyyxxxYxxxxxX YYXyyXYXXXXXXXXXXx 8 0,2,4,1,7,6,3,5 1,0,4,6,5,2,7,3   # Q83 K5, GAP LowIndexSubgroupsFpGroup coset action
+PERM R40Q96_K4 xxxxYYXyyXXXXxYYXyy YYXyyXXXXYXXXXx YYxyyxxxxYxxxxX 9 0,1,3,5,2,7,4,8,6 1,2,0,3,7,6,4,8,5   # Q96 K4, GAP LowIndexSubgroupsFpGroup coset action
+PERM R40Q99_K6 xxxxxxYYXyyXXXXXXxYYXyy YYxyyxxxxYxxxxxxX YYXyyXYXXXXXXXXXXXXx 9 0,2,5,1,4,7,6,3,8 1,4,0,3,5,8,2,6,7   # Q99 K6, GAP LowIndexSubgroupsFpGroup coset action
