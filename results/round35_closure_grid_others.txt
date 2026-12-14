@@ -1,0 +1,35 @@
+# Round 35, track closure: stabilisation grid for V20a, V22, V20c (decisive question 1), run-A seeds as in Round 34.
+#   ./open35 --ref REF --wl 21 --bwl b --L L --budget 20000 --depth 40 --hub --hslack 4 --hbudget 30000 --reenter --twl 40 --sig sig_C_bb_LL.txt --famtest L+4 100000 --famtestmax 3000 SEEDS
+#   (grid script: CLASS=v20a|v22|v20c BWLS=.. LS=.. TO=240|200 ./grid.sh; seeds v20a_f0_c30/f1_c32, v22_f0_c28/f1_c28, v20c_f0_c28/f1_c28 from results/round30_bridgelemma_seeds.tar.gz)
+# Round 34 reference (results/round34_openend_candidates.txt): L 26 depth 20: V20a 1799 nodes / 691 classes, V22 2742 / 1273, V20c 3595 / 1287;
+#   runL28_v22 3287 / 1447, runL28_v20a 1823 / 706, runL30_v20a 1844 / 716 (identical to the runs below); runL30_v22, runL28_v20c: 300 s timeouts.
+
+== v20a_b22_L28 exit 0 time 17s
+# nodes 1823 (by depth: 1:405 2:872 3:335 4:66 5:64 6:53 7:16 8:12; by kind: plain:1469 torus-reentry:354), classes 706, frozen-family searches 1063 (hit budget: 0; skipped as explored components: 760), states 49997, recorded states 33688
+# T(2,P) end states: reflection in D 859, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 1063 (budget-full 0), classes with a component 706, (class, double coset D F Stab(W)) pairs 718, distinct T(2,.) end states 791, nodes not processed (depth/maxnodes) 0
+# family test (cap 32, budget 100000): classes 706 (Stab infinite/large: 0), (component pair, tau) triples 120251, with g outside D 12: connected (FAMESC) 0, not connected (FAMOPEN) 12, skipped by --famtestmax 0; 0.4s
+== v20a_b22_L30 exit 0 time 127s
+# nodes 1844 (by depth: 1:405 2:872 3:335 4:69 5:64 6:56 7:24 8:19; by kind: plain:1491 torus-reentry:353), classes 716, frozen-family searches 1063 (hit budget: 0; skipped as explored components: 781), states 395215, recorded states 93532
+# T(2,P) end states: reflection in D 864, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 1063 (budget-full 0), classes with a component 716, (class, double coset D F Stab(W)) pairs 728, distinct T(2,.) end states 801, nodes not processed (depth/maxnodes) 0
+# family test (cap 34, budget 100000): classes 716 (Stab infinite/large: 0), (component pair, tau) triples 114514, with g outside D 12: connected (FAMESC) 0, not connected (FAMOPEN) 12, skipped by --famtestmax 0; 1.3s
+== v20a_b22_L32 exit 124 time 200s
+== v20a_b24_L28 exit 0 time 41s
+# nodes 8659 (by depth: 1:405 2:3024 3:3546 4:1043 5:270 6:163 7:102 8:78 9:16 10:12; by kind: plain:5773 torus-reentry:2886), classes 3182, frozen-family searches 6063 (hit budget: 0; skipped as explored components: 2596), states 167232, recorded states 69893
+# T(2,P) end states: reflection in D 3797, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 6063 (budget-full 0), classes with a component 3182, (class, double coset D F Stab(W)) pairs 3204, distinct T(2,.) end states 3385, nodes not processed (depth/maxnodes) 0
+# family test (cap 32, budget 100000): classes 3182 (Stab infinite/large: 0), (component pair, tau) triples 8122255, with g outside D 29: connected (FAMESC) 0, not connected (FAMOPEN) 29, skipped by --famtestmax 0; 0.7s
+== v22_b22_L28 exit 0 time 26s
+# nodes 3287 (by depth: 1:337 2:1148 3:1005 4:410 5:77 6:71 7:51 8:39 9:26 10:30 11:25 12:30 13:26 14:11 15:1; by kind: plain:2280 torus-reentry:1007), classes 1447, frozen-family searches 2502 (hit budget: 0; skipped as explored components: 785), states 85016, recorded states 67279
+# T(2,P) end states: reflection in D 1552, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 2502 (budget-full 0), classes with a component 1447, (class, double coset D F Stab(W)) pairs 1456, distinct T(2,.) end states 1446, nodes not processed (depth/maxnodes) 0
+# family test (cap 32, budget 100000): classes 1447 (Stab infinite/large: 0), (component pair, tau) triples 1800199, with g outside D 16: connected (FAMESC) 0, not connected (FAMOPEN) 16, skipped by --famtestmax 0; 0.3s
+== v22_b22_L30 exit 124 time 200s
+== v20c_b22_L28 exit 124 time 200s
+== v20c_b22_L30 exit 124 time 200s
+== v22_b24_L26 exit 0 time 29s
+# nodes 14956 (by depth: 1:337 2:3101 3:5445 4:3390 5:783 6:394 7:245 8:256 9:192 10:158 11:132 12:108 13:77 14:59 15:53 16:47 17:41 18:38 19:32 20:25 21:20 22:12 23:7 24:3 25:1; by kind: plain:9063 torus-reentry:5893), classes 6302, frozen-family searches 13220 (hit budget: 0; skipped as explored c
+# T(2,P) end states: reflection in D 7262, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 13220 (budget-full 0), classes with a component 6302, (class, double coset D F Stab(W)) pairs 6333, distinct T(2,.) end states 6243, nodes not processed (depth/maxnodes) 0
+# family test (cap 30, budget 100000): classes 6302 (Stab infinite/large: 0), (component pair, tau) triples 63703033, with g outside D 56: connected (FAMESC) 0, not connected (FAMOPEN) 56, skipped by --famtestmax 0; 1.7s

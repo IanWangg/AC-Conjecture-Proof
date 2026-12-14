@@ -1,0 +1,60 @@
+# Round 35, track closure: the non-closing classes V20b, U18a, F3 (decisive question 4).
+# All runs: nice -n 10 bash -c 'ulimit -v 3000000; ...'; seeds as in Round 34 (results/round30_bridgelemma_seeds.tar.gz; F3: Round 33 f3_A_c28 / f3_B_c30, md5 98ce2843ae07...).
+
+## V20b without torus re-entry, depth limit 60 (Round 34: depth 20, 19 new nodes at depth 20)
+# ./open35 --ref 1,3,0,-1;-1,0,1,1;-1,0,0,-1 --wl 21 --bwl 22 --L 26 --budget 20000 --depth 60 --hub --hslack 4 --hbudget 30000 --twl 40 --sig sig_v20b_Z60.txt seeds/v20b_f0_c28.seeds seeds/v20b_f1_c28.seeds
+# round35_closure_open wl<=21 bwl<=22 L=26 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=0 redepth=1000 twl=40 files: seeds/v20b_f0_c28.seeds seeds/v20b_f1_c28.seeds
+# nodes 11976 (by depth: 1:1681 2:6489 3:2481 4:404 5:153 6:97 7:93 8:59 9:62 10:57 11:45 12:37 13:31 14:41 15:28 16:23 17:19 18:45 19:35 20:19 21:21 22:15 23:17 24:11 25:7 26:3 27:3; by kind: plain:11976), classes 7413, frozen-family searches 7789 (hit budget: 0; skipped as explored components: 4187), states 138935, recorded states 127842
+# hub classes met 3; hub nodes 3; Lemma-S T(2,.) partner tests 8: R in D 5, R outside D 3 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 3; extra membership searches 0; hub reading checks failed 0
+# T(2,P) end states: reflection in D 7666, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 7789 (budget-full 0), classes with a component 7413, (class, double coset D F Stab(W)) pairs 7444, distinct T(2,.) end states 7372, nodes not processed (depth/maxnodes) 0
+# => closes at depth 27 (no node beyond depth 27, nothing unprocessed, no budget hit). Structure of the deepest chain (WL, partner length):
+#   [(19, 12), (22, 19), (21, 25), (22, 23), (21, 25), (22, 21), (21, 25), (22, 23), (21, 25), (22, 21), (21, 25), (22, 23), (21, 25), (22, 21), (21, 25), (22, 23), (21, 25), (22, 21), (21, 25), (20, 23), (21, 23), (20, 23), (21, 20), (22, 21), (21, 23), (22, 25), (21, 23)]
+#     1 xxxxxyyxyXXXYYXyxyy xyxyxyxyxyyy
+#     2 xxxxyxxyxYYYXXYXyyyyXY xxyxYYYYxyxxyyyXYXy
+#     3 xxxxxyyxyXXXYYXYxyyyy xxxxxyyxyXXXYYXYYXYXYXYXy
+#     4 xxxxyXyyXXXYxYYxyXYYYY xxxxyXyyXXXYxYYxyXyXyXy
+#     5 xxxxyyxyXXXYYXYxyyxyy xxxxyyxyXXXYYXYxyXYXYXYXY
+#     6 xxxxyXYYYXyXXyyyxYxxYY xxYxyXXyXYYYxxYxyyyxY
+#     7 xxxxyyxyXXXYYXYxxyyyy xxxxyyxyXXXYYXYxYXYXYXYXy
+#     8 xxxxyXYYxxYxyyyXXyXYYY xxYxyyyXXyXYYYXyXyXyXYY
+#     9 xxxyXyyXXXyyXyyXXYxYY xxxyXyyXXXYxYxYxYxyXXYxYY
+#     10 xxxxyXYYXyXXyyyxYxxYYY xxYxyyxYxxYxyyXXyXYYY
+#     11 xxxxyyyxxyxYYYXXYXyyy xxyxYYYXXYXyyXYXYXYXYxyyy
+#     12 xxxxyXYYYxxYxyyyXXyXYY xxYxyyyXXyXYYXyXyXyXYYY
+#     13 xxxyXyyXXXYxYYxxYYxYY xxxyXyyXXXYxYYxxyXyXyXyXY
+#     14 xxxxyXYXyXXyyyxYxxYYYY xxYxyxYxxYxyyyXXyXYYY
+#     15 xxxxyXyyXXXYxYYxxYYYY xxxyXyyXXXYxYYxxYXyXyXyXy
+#     16 xxxxyXYXXYYYxyxxyyyyXY xxyxYxyxyxyxYYYYXXYXyyy
+#     17 xxxxyXyyXXXYxYYxYYxYY xxxxyXyyXXXYxYYxyXyXyXyXY
+#     18 xxxxxyyxyXXXYYXYYXyyyy xxxxyyxyXXXYYXYYXYYXY
+#     19 xxxxxyXyyXXXYxYYxYYYY xxxxyXyyXXXYxYYxYXyXyXyXy
+#     20 xxxxxyXYYYXyyXXXYxYY xxxxxyXyXyXyyXyyXXXYxYY
+#     21 xxxxxyXyyXXXYxYYYYxYY xxxxxyXyyXXXYxYXyXyXyXY
+#     22 xxxxxyXyyXYYYXXXYxYY xxxxxyXyyXyXyXyyXXXYxYY
+#     23 xxxxxxyyxyXXXyyyXyyyy xxxxxyyxyXXXyyyXYYXY
+#     24 xxxxxxyXyXyXYYYXXXYxYY xxxxxxYYYYXYYYXXXYxYY
+#     25 xxxxxxyXyyXXXYYYxYYYY xxxxxxyXyyXXXXyXyXyXYYY
+#     26 xxxxxxyXYYYXyXyXXXYxYY xxxxxxyXyXyXyyXyXyXXXYxYY
+#     27 xxxxxxyXyyXXXYYYYYxYY xxxxxxyXyyXXXYYXyXyXyXY
+
+## V20b with torus re-entry (twl 30), depth 60
+# ./open35 ... --reenter --twl 30 (otherwise as above): exit 124 (timeout 300 s), not finished.
+
+## U18a, budget raised from 20000 to 100000, depth 40 (Round 34 run Z: 19 budget hits at 20000)
+# ./open35 --ref 1,-1,0,-1;-1,0,-3,1 --wl 20 --bwl 20 --L 26 --budget 100000 --depth 40 --hub --hslack 4 --hbudget 30000 --reenter --twl 40 --sig sig_u18a_Z40_b100k.txt seeds/u18a_f0_c30.seeds seeds/u18a_f1_c32.seeds
+# round35_closure_open wl<=20 bwl<=20 L=26 budget=100000 depth=40 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/u18a_f0_c30.seeds seeds/u18a_f1_c32.seeds
+# nodes 4501 (by depth: 1:1835 2:2311 3:190 4:97 5:27 6:24 7:6 8:2 9:2 10:2 11:3 12:2; by kind: plain:4373 torus-reentry:128), classes 1975, frozen-family searches 2156 (hit budget: 16; skipped as explored components: 2345), states 1698219, recorded states 223413
+# hub classes met 1; hub nodes 44; Lemma-S T(2,.) partner tests 44: R in D 0, R outside D 44 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 44, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# T(2,P) end states: reflection in D 2086, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 2156 (budget-full 16), classes with a component 1975, (class, double coset D F Stab(W)) pairs 2002, distinct T(2,.) end states 2013, nodes not processed (depth/maxnodes) 0
+# budget-full components (all 16 are the same torus family, re-entered 16 times):
+     16 #    xxxxxxxxxyy xxxYxxxYxyXXXyxy
+# classes in more than one double coset (not family-tested):
+# classes 1975 multi-double-coset classes 21
+# WL of multi classes [(15, 1), (17, 8), (19, 11), (20, 1)]
+# components per multi class [(2, 15), (3, 5), (5, 1)]
+
+## F3 with torus re-entry, depth 40 (Round 34: F3 closes WITHOUT re-entry at depth 6, run Z)
+# ./open35 --ref 1,-3,0,-1;-1,0,-1,1;-1,0,0,-1 --wl 16 --bwl 18 --L 26 --budget 20000 --depth 40 --hub --hslack 4 --hbudget 30000 --reenter --twl 40 f3_A_c28.seeds f3_B_c30.seeds
+# exit 124 (timeout 300 s), not finished.

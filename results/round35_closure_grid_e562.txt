@@ -1,0 +1,261 @@
+# Round 35, track closure: E562 stabilisation grid (decisive question 1).
+# For bwl in 22 24 26 28, L in 26 28 30 32 34:
+#   ./open35 --ref E562REF --wl 22 --bwl $bwl --L $L --budget 20000 --depth 40 --hub --hslack 4 --hbudget 30000 --reenter --twl 40 \
+#            --sig sig_e562_b${bwl}_L${L}.txt --famtest $((L+4)) 100000 --famtestmax 3000 e562_A_c30.seeds e562_B_c29.seeds
+#   (grid script: CLASS=e562 BWLS='22 24 26 28' LS='26 28 30 32 34' ./grid.sh; E562REF = the 12 elements of D in the Round 33 frame, see round-35-closure.md)
+# Every run: exit 0, budget hits 0, nodes not processed 0 (depth 40 never reached), no escape, no coincidence outside D, no HUBESC,
+# and the cross-component family test has no triple with g outside D (frame rigidity: F mu(Stab W) F^-1 in D for every class).
+
+== e562_b22_L26 exit 0 time 0s
+# nodes 51 [depth 1:12 2:25 3:13 4:1; plain:35 torus-reentry:16], classes 26, frozen-family searches 40 (hit budget: 0; skipped as explored components: 11), states 418, recorded states 414
+# T(2,P) end states: reflection in D 28, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 40 (budget-full 0), classes with a component 26, (class, double coset D F Stab(W)) pairs 26, distinct T(2,.) end states 28, nodes not processed (depth/maxnodes) 0
+# family test (cap 30, budget 100000): classes 26 (Stab infinite/large: 0), (component pair, tau) triples 377, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+== e562_b22_L28 exit 0 time 0s
+# nodes 51 [depth 1:12 2:25 3:13 4:1; plain:35 torus-reentry:16], classes 26, frozen-family searches 40 (hit budget: 0; skipped as explored components: 11), states 1134, recorded states 1121
+# T(2,P) end states: reflection in D 28, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 40 (budget-full 0), classes with a component 26, (class, double coset D F Stab(W)) pairs 26, distinct T(2,.) end states 28, nodes not processed (depth/maxnodes) 0
+# family test (cap 32, budget 100000): classes 26 (Stab infinite/large: 0), (component pair, tau) triples 377, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+== e562_b22_L30 exit 0 time 1s
+# nodes 51 [depth 1:12 2:25 3:13 4:1; plain:35 torus-reentry:16], classes 26, frozen-family searches 40 (hit budget: 0; skipped as explored components: 11), states 3018, recorded states 2988
+# T(2,P) end states: reflection in D 28, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 40 (budget-full 0), classes with a component 26, (class, double coset D F Stab(W)) pairs 26, distinct T(2,.) end states 28, nodes not processed (depth/maxnodes) 0
+# family test (cap 34, budget 100000): classes 26 (Stab infinite/large: 0), (component pair, tau) triples 377, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+== e562_b22_L32 exit 0 time 2s
+# nodes 51 [depth 1:12 2:25 3:13 4:1; plain:35 torus-reentry:16], classes 26, frozen-family searches 40 (hit budget: 0; skipped as explored components: 11), states 4922, recorded states 4822
+# T(2,P) end states: reflection in D 28, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 40 (budget-full 0), classes with a component 26, (class, double coset D F Stab(W)) pairs 26, distinct T(2,.) end states 28, nodes not processed (depth/maxnodes) 0
+# family test (cap 36, budget 100000): classes 26 (Stab infinite/large: 0), (component pair, tau) triples 377, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+== e562_b22_L34 exit 0 time 2s
+# nodes 51 [depth 1:12 2:25 3:13 4:1; plain:35 torus-reentry:16], classes 26, frozen-family searches 40 (hit budget: 0; skipped as explored components: 11), states 5867, recorded states 5765
+# T(2,P) end states: reflection in D 28, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 40 (budget-full 0), classes with a component 26, (class, double coset D F Stab(W)) pairs 26, distinct T(2,.) end states 28, nodes not processed (depth/maxnodes) 0
+# family test (cap 38, budget 100000): classes 26 (Stab infinite/large: 0), (component pair, tau) triples 377, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+== e562_b24_L26 exit 0 time 0s
+# nodes 273 [depth 1:12 2:85 3:121 4:45 5:8 6:2; plain:169 torus-reentry:104], classes 107, frozen-family searches 210 (hit budget: 0; skipped as explored components: 63), states 1049, recorded states 1016
+# T(2,P) end states: reflection in D 117, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 210 (budget-full 0), classes with a component 107, (class, double coset D F Stab(W)) pairs 107, distinct T(2,.) end states 116, nodes not processed (depth/maxnodes) 0
+# family test (cap 30, budget 100000): classes 107 (Stab infinite/large: 0), (component pair, tau) triples 16610, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+== e562_b24_L28 exit 0 time 1s
+# nodes 273 [depth 1:12 2:86 3:120 4:45 5:8 6:2; plain:169 torus-reentry:104], classes 107, frozen-family searches 209 (hit budget: 0; skipped as explored components: 64), states 2518, recorded states 2484
+# T(2,P) end states: reflection in D 116, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 209 (budget-full 0), classes with a component 107, (class, double coset D F Stab(W)) pairs 107, distinct T(2,.) end states 116, nodes not processed (depth/maxnodes) 0
+# family test (cap 32, budget 100000): classes 107 (Stab infinite/large: 0), (component pair, tau) triples 16608, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+== e562_b24_L30 exit 0 time 2s
+# nodes 275 [depth 1:12 2:87 3:121 4:45 5:8 6:2; plain:170 torus-reentry:105], classes 108, frozen-family searches 211 (hit budget: 0; skipped as explored components: 64), states 6530, recorded states 6453
+# T(2,P) end states: reflection in D 117, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 211 (budget-full 0), classes with a component 108, (class, double coset D F Stab(W)) pairs 108, distinct T(2,.) end states 117, nodes not processed (depth/maxnodes) 0
+# family test (cap 34, budget 100000): classes 108 (Stab infinite/large: 0), (component pair, tau) triples 16969, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+== e562_b24_L32 exit 0 time 5s
+# nodes 275 [depth 1:12 2:87 3:121 4:45 5:8 6:2; plain:170 torus-reentry:105], classes 108, frozen-family searches 211 (hit budget: 0; skipped as explored components: 64), states 15008, recorded states 14774
+# T(2,P) end states: reflection in D 117, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 211 (budget-full 0), classes with a component 108, (class, double coset D F Stab(W)) pairs 108, distinct T(2,.) end states 117, nodes not processed (depth/maxnodes) 0
+# family test (cap 36, budget 100000): classes 108 (Stab infinite/large: 0), (component pair, tau) triples 16969, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+== e562_b24_L34 exit 0 time 7s
+# nodes 275 [depth 1:12 2:87 3:121 4:45 5:8 6:2; plain:170 torus-reentry:105], classes 108, frozen-family searches 211 (hit budget: 0; skipped as explored components: 64), states 23431, recorded states 23120
+# T(2,P) end states: reflection in D 117, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 211 (budget-full 0), classes with a component 108, (class, double coset D F Stab(W)) pairs 108, distinct T(2,.) end states 117, nodes not processed (depth/maxnodes) 0
+# family test (cap 38, budget 100000): classes 108 (Stab infinite/large: 0), (component pair, tau) triples 16969, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+== e562_b26_L26 exit 0 time 2s
+# nodes 1801 [depth 1:12 2:272 3:635 4:534 5:223 6:91 7:22 8:7 9:4 10:1; plain:1076 torus-reentry:725], classes 680, frozen-family searches 1438 (hit budget: 0; skipped as explored components: 363), states 3882, recorded states 3592
+# T(2,P) end states: reflection in D 772, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 1438 (budget-full 0), classes with a component 680, (class, double coset D F Stab(W)) pairs 680, distinct T(2,.) end states 737, nodes not processed (depth/maxnodes) 0
+# family test (cap 30, budget 100000): classes 680 (Stab infinite/large: 0), (component pair, tau) triples 818414, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+== e562_b26_L28 exit 0 time 2s
+# nodes 1897 [depth 1:12 2:281 3:685 4:574 5:233 6:78 7:17 8:8 9:7 10:2; plain:1142 torus-reentry:755], classes 713, frozen-family searches 1478 (hit budget: 0; skipped as explored components: 419), states 7291, recorded states 7113
+# T(2,P) end states: reflection in D 779, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 1478 (budget-full 0), classes with a component 713, (class, double coset D F Stab(W)) pairs 713, distinct T(2,.) end states 767, nodes not processed (depth/maxnodes) 0
+# family test (cap 32, budget 100000): classes 713 (Stab infinite/large: 0), (component pair, tau) triples 854268, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+== e562_b26_L30 exit 0 time 6s
+# nodes 1902 [depth 1:12 2:285 3:698 4:566 5:231 6:76 7:17 8:8 9:7 10:2; plain:1145 torus-reentry:757], classes 715, frozen-family searches 1478 (hit budget: 0; skipped as explored components: 424), states 17372, recorded states 17055
+# T(2,P) end states: reflection in D 777, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 1478 (budget-full 0), classes with a component 715, (class, double coset D F Stab(W)) pairs 715, distinct T(2,.) end states 769, nodes not processed (depth/maxnodes) 0
+# family test (cap 34, budget 100000): classes 715 (Stab infinite/large: 0), (component pair, tau) triples 857277, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+== e562_b26_L32 exit 0 time 16s
+# nodes 1902 [depth 1:12 2:288 3:702 4:563 5:230 6:77 7:16 8:5 9:7 10:2; plain:1145 torus-reentry:757], classes 715, frozen-family searches 1474 (hit budget: 0; skipped as explored components: 428), states 42258, recorded states 41569
+# T(2,P) end states: reflection in D 773, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 1474 (budget-full 0), classes with a component 715, (class, double coset D F Stab(W)) pairs 715, distinct T(2,.) end states 769, nodes not processed (depth/maxnodes) 0
+# family test (cap 36, budget 100000): classes 715 (Stab infinite/large: 0), (component pair, tau) triples 857257, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+== e562_b26_L34 exit 0 time 37s
+# nodes 1902 [depth 1:12 2:291 3:707 4:555 5:230 6:77 7:16 8:5 9:7 10:2; plain:1145 torus-reentry:757], classes 715, frozen-family searches 1471 (hit budget: 0; skipped as explored components: 431), states 94763, recorded states 93618
+# T(2,P) end states: reflection in D 770, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 1471 (budget-full 0), classes with a component 715, (class, double coset D F Stab(W)) pairs 715, distinct T(2,.) end states 769, nodes not processed (depth/maxnodes) 0
+# family test (cap 38, budget 100000): classes 715 (Stab infinite/large: 0), (component pair, tau) triples 857248, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+== e562_b28_L26 exit 0 time 1s
+# nodes 1801 [depth 1:12 2:272 3:635 4:534 5:223 6:91 7:22 8:7 9:4 10:1; plain:1076 torus-reentry:725], classes 680, frozen-family searches 1438 (hit budget: 0; skipped as explored components: 363), states 3882, recorded states 3592
+# T(2,P) end states: reflection in D 772, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 1438 (budget-full 0), classes with a component 680, (class, double coset D F Stab(W)) pairs 680, distinct T(2,.) end states 737, nodes not processed (depth/maxnodes) 0
+# family test (cap 30, budget 100000): classes 680 (Stab infinite/large: 0), (component pair, tau) triples 818414, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+== e562_b28_L28 exit 0 time 9s
+# nodes 10398 [depth 1:12 2:813 3:2906 4:3287 5:1875 6:787 7:343 8:186 9:108 10:54 11:18 12:9; plain:6642 torus-reentry:3756], classes 3623, frozen-family searches 7563 (hit budget: 0; skipped as explored components: 2835), states 24095, recorded states 20792
+# T(2,P) end states: reflection in D 3961, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 7563 (budget-full 0), classes with a component 3623, (class, double coset D F Stab(W)) pairs 3623, distinct T(2,.) end states 3768, nodes not processed (depth/maxnodes) 0
+# family test (cap 32, budget 100000): classes 3623 (Stab infinite/large: 0), (component pair, tau) triples 22276940, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.4s
+== e562_b28_L30 exit 0 time 16s
+# nodes 10779 [depth 1:12 2:827 3:3058 4:3474 5:1952 6:797 7:339 8:172 9:96 10:43 11:9; plain:6928 torus-reentry:3851], classes 3719, frozen-family searches 7632 (hit budget: 0; skipped as explored components: 3147), states 45338, recorded states 41735
+# T(2,P) end states: reflection in D 3934, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 7632 (budget-full 0), classes with a component 3719, (class, double coset D F Stab(W)) pairs 3719, distinct T(2,.) end states 3863, nodes not processed (depth/maxnodes) 0
+# family test (cap 34, budget 100000): classes 3719 (Stab infinite/large: 0), (component pair, tau) triples 22632208, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.4s
+== e562_b28_L32 exit 0 time 38s
+# nodes 10794 [depth 1:12 2:849 3:3099 4:3467 5:1938 6:776 7:334 8:171 9:96 10:43 11:9; plain:6939 torus-reentry:3855], classes 3723, frozen-family searches 7623 (hit budget: 0; skipped as explored components: 3171), states 99390, recorded states 96778
+# T(2,P) end states: reflection in D 3914, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 7623 (budget-full 0), classes with a component 3723, (class, double coset D F Stab(W)) pairs 3723, distinct T(2,.) end states 3867, nodes not processed (depth/maxnodes) 0
+# family test (cap 36, budget 100000): classes 3723 (Stab infinite/large: 0), (component pair, tau) triples 22662696, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.4s
+== e562_b28_L34 exit 0 time 101s
+# nodes 10823 [depth 1:12 2:885 3:3175 4:3419 5:1919 6:763 7:331 8:171 9:96 10:43 11:9; plain:6958 torus-reentry:3865], classes 3733, frozen-family searches 7613 (hit budget: 0; skipped as explored components: 3210), states 229527, recorded states 226837
+# T(2,P) end states: reflection in D 3894, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 7613 (budget-full 0), classes with a component 3733, (class, double coset D F Stab(W)) pairs 3733, distinct T(2,.) end states 3877, nodes not processed (depth/maxnodes) 0
+# family test (cap 38, budget 100000): classes 3733 (Stab infinite/large: 0), (component pair, tau) triples 22739444, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.4s
+GRIDDONE 01:04:12
+
+## Signature comparison (L 34): python3 experiments/round35_closure_sigcmp.py sig_e562_b22_L34.txt sig_e562_b24_L34.txt sig_e562_b26_L34.txt sig_e562_b28_L34.txt
+sig_e562_b22_L34.txt: bwl 22 L 34 | classes 26 (by WL 7:1 9:1 19:1 20:3 21:8 22:12) | components 40 | (class, double coset) 26, classes with >1 double coset 0 | end states 28 | max depth 4
+sig_e562_b24_L34.txt: bwl 24 L 34 | classes 108 (by WL 7:1 9:1 19:1 20:3 21:8 22:13 23:33 24:48) | components 211 | (class, double coset) 108, classes with >1 double coset 0 | end states 117 | max depth 6
+sig_e562_b26_L34.txt: bwl 26 L 34 | classes 715 (by WL 7:1 9:1 19:1 20:3 21:8 22:13 23:52 24:53 25:196 26:387) | components 1471 | (class, double coset) 715, classes with >1 double coset 0 | end states 769 | max depth 10
+sig_e562_b28_L34.txt: bwl 28 L 34 | classes 3733 (by WL 7:1 9:1 19:1 20:3 21:8 22:13 23:52 24:55 25:233 26:390 27:1040 28:1936) | components 7613 | (class, double coset) 3733, classes with >1 double coset 0 | end states 3877 | max depth 11
+  sig_e562_b22_L34.txt -> sig_e562_b24_L34.txt: classes of WL <= 22 in the larger run: 27, of them new (not in the smaller run): 1; classes lost: 0; end states in families of WL <= 22: 28 vs 29 (new 1); common classes with different double cosets: 0
+     new low class xxxyxyxyXYXXXyyyxyXYYY 22
+  sig_e562_b24_L34.txt -> sig_e562_b26_L34.txt: classes of WL <= 24 in the larger run: 132, of them new (not in the smaller run): 24; classes lost: 0; end states in families of WL <= 24: 117 vs 153 (new 36); common classes with different double cosets: 0
+     new low class xxxxyXXyyyxYXYYYXYxyyyy 23
+     new low class xxxxyXXyyyxyXYYYXYYYXyy 23
+     new low class xxxxyXyXYYYXYYYXyxyyyXy 23
+     new low class xxxxyXyyyxYXYYYXYxyyyXy 23
+     new low class xxxxyXyyyxyyyxYXYYYXYXy 23
+     new low class xxxxyxYXXXYXXXYxYYxyyyy 23
+     new low class xxxxyxxxyXYXXXYXYYxyyyy 23
+     new low class xxxyxYXXXyxYYYxyyXXXYxy 23
+  sig_e562_b26_L34.txt -> sig_e562_b28_L34.txt: classes of WL <= 26 in the larger run: 757, of them new (not in the smaller run): 42; classes lost: 0; end states in families of WL <= 26: 769 vs 835 (new 66); common classes with different double cosets: 0
+     new low class xxxyxxyyXyXyxYYXXYXXyxyy 24
+     new low class xxyxxyyXyxYxYYXXYXXyxYXY 24
+     new low class xxxxyXXXyxYXYYYXYxyyyxyyy 25
+     new low class xxxxyXXXyxyXYYYXYYYXyxyyy 25
+     new low class xxxxyXXXyxyyyxYXYYYXYxyyy 25
+     new low class xxxxyXXXyxyyyxyXYYYXYYYXy 25
+     new low class xxxxyXXXyyxYXYYYXYxyyyxyy 25
+     new low class xxxxyXXXyyxyXYYYXYYYXyxyy 25
+
+## WL peaks along the BFS-tree chains (experiments/round35_closure_peak.py SIG_SMALL SIG_BIG b): new classes of WL <= b in the bwl b+2 run and the max WL on their chain
+new classes of WL <= 22 : 1
+22 xxxyxyxyXYXXXyyyxyXYYY min over nodes of max WL along chain 23 chain (WL,kind,depth): [(19, 0, 1), (22, 0, 2), (23, 0, 3), (22, 0, 4)]
+new classes of WL <= 24 : 24
+23 xxxyxxyyXyXyxYxYYXXYXXy min over nodes of max WL along chain 26 chain (WL,kind,depth): [(21, 0, 1), (26, 0, 2), (23, 0, 3)]
+23 xxxyxxyxxyXYXXXyXyyyxxY min over nodes of max WL along chain 25 chain (WL,kind,depth): [(19, 0, 1), (23, 0, 2), (25, 0, 3), (23, 0, 4)]
+23 xxxxyxxxyXYXXXYXYYxyyyy min over nodes of max WL along chain 26 chain (WL,kind,depth): [(19, 0, 1), (26, 0, 2), (23, 0, 3)]
+23 xxxyxxxyXYXXXYXYYXyyyXY min over nodes of max WL along chain 26 chain (WL,kind,depth): [(19, 0, 1), (26, 0, 2), (23, 0, 3)]
+23 xxxyxxxyXyxYYYxyyXXXYXy min over nodes of max WL along chain 26 chain (WL,kind,depth): [(19, 0, 1), (26, 0, 2), (23, 0, 3)]
+23 xxxxyXyyyxYXYYYXYxyyyXy min over nodes of max WL along chain 26 chain (WL,kind,depth): [(19, 0, 1), (26, 0, 2), (23, 0, 3)]
+23 xxxyxxxyXYXXXYXYXyyyXYY min over nodes of max WL along chain 26 chain (WL,kind,depth): [(19, 0, 1), (26, 0, 2), (23, 0, 3)]
+23 xxxyxxYYxYYxYXyyXXYXYxY min over nodes of max WL along chain 26 chain (WL,kind,depth): [(21, 0, 1), (26, 0, 2), (25, 0, 3), (23, 0, 4), (23, 0, 5)]
+23 xxxyxYXXXyxYYYxyyXXXYxy min over nodes of max WL along chain 26 chain (WL,kind,depth): [(19, 0, 1), (26, 0, 2), (23, 0, 3)]
+23 xxxxyxYXXXYXXXYxYYxyyyy min over nodes of max WL along chain 26 chain (WL,kind,depth): [(19, 0, 1), (26, 0, 2), (23, 0, 3)]
+23 xxxxyXyXYYYXYYYXyxyyyXy min over nodes of max WL along chain 26 chain (WL,kind,depth): [(19, 0, 1), (26, 0, 2), (23, 0, 3)]
+23 xxxyxxyxyXyXXyxyyxyyxxY min over nodes of max WL along chain 25 chain (WL,kind,depth): [(19, 0, 1), (23, 0, 2), (25, 0, 3), (23, 0, 4), (25, 0, 5), (25, 0, 6), (23, 0, 7), (25, 0, 8), (23, 0, 9)]
+23 xxxyxxyxxyXXyXyyyxyyxxY min over nodes of max WL along chain 25 chain (WL,kind,depth): [(19, 0, 1), (23, 0, 2), (25, 0, 3), (23, 0, 4), (25, 0, 5), (25, 0, 6), (23, 0, 7)]
+23 xxxxyXXyyyxyXYYYXYYYXyy min over nodes of max WL along chain 26 chain (WL,kind,depth): [(19, 0, 1), (26, 0, 2), (23, 0, 3)]
+23 xxxxyXyyyxyyyxYXYYYXYXy min over nodes of max WL along chain 26 chain (WL,kind,depth): [(19, 0, 1), (26, 0, 2), (23, 0, 3)]
+23 xxxxyXXyyyxYXYYYXYxyyyy min over nodes of max WL along chain 26 chain (WL,kind,depth): [(19, 0, 1), (26, 0, 2), (23, 0, 3)]
+23 xxxyxxyyXyXYXyxyyxyyxxY min over nodes of max WL along chain 26 chain (WL,kind,depth): [(21, 0, 1), (26, 0, 2), (25, 0, 3), (23, 0, 4), (23, 0, 5), (25, 0, 6), (23, 0, 7)]
+23 xxxyxxYYxYYxYXyyXyXYXYY min over nodes of max WL along chain 26 chain (WL,kind,depth): [(21, 0, 1), (26, 0, 2), (25, 0, 3), (23, 0, 4)]
+23 xxxyxxxyXyyxYYYxyXXXYXy min over nodes of max WL along chain 26 chain (WL,kind,depth): [(19, 0, 1), (26, 0, 2), (23, 0, 3)]
+24 xxyxxyyXyXYxYxYXYXXYXyXY min over nodes of max WL along chain 26 chain (WL,kind,depth): [(21, 0, 1), (26, 0, 2), (23, 0, 3), (24, 0, 4)]
+24 xxxyxxyyyXyxyyyXXYYYxxYY min over nodes of max WL along chain 25 chain (WL,kind,depth): [(20, 0, 1), (25, 0, 2), (24, 0, 3)]
+24 xxxyxxyyXyXyxYxYXYXXYXyy min over nodes of max WL along chain 26 chain (WL,kind,depth): [(21, 0, 1), (26, 0, 2), (23, 0, 3), (24, 0, 4)]
+24 xxxyyxxxYYxyXyyXXXYYXXYY min over nodes of max WL along chain 25 chain (WL,kind,depth): [(21, 0, 1), (23, 0, 2), (22, 0, 3), (25, 0, 4), (24, 0, 5)]
+24 xxxxxxyxYYYxYYYXXYYXXXyy min over nodes of max WL along chain 25 chain (WL,kind,depth): [(20, 0, 1), (25, 0, 2), (24, 0, 3)]
+new classes of WL <= 26 : 42
+24 xxxyxxyyXyXyxYYXXYXXyxyy min over nodes of max WL along chain 27 chain (WL,kind,depth): [(21, 0, 1), (26, 0, 2), (23, 0, 3), (24, 0, 4), (27, 0, 5), (24, 0, 6)]
+24 xxyxxyyXyxYxYYXXYXXyxYXY min over nodes of max WL along chain 27 chain (WL,kind,depth): [(21, 0, 1), (26, 0, 2), (25, 0, 3), (23, 0, 4), (27, 0, 5), (24, 0, 6)]
+25 xxxxyXXXyyxyyyxYXYYYXYxyy min over nodes of max WL along chain 28 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3)]
+25 xxxyxxyxYXXXyXyyyxyyxYYxY min over nodes of max WL along chain 27 chain (WL,kind,depth): [(19, 0, 1), (27, 0, 2), (27, 0, 3), (25, 0, 4), (27, 0, 5), (27, 0, 6), (25, 0, 7)]
+25 xxxxyxyXYYYXYYYXyxyyyXXXy min over nodes of max WL along chain 28 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3)]
+25 xxxxyXXYYXyxyyyxyXYYYXYXy min over nodes of max WL along chain 28 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3)]
+25 xxxyxxyyXyXyxYXYXXYXyyxyy min over nodes of max WL along chain 27 chain (WL,kind,depth): [(21, 0, 1), (26, 0, 2), (23, 0, 3), (24, 0, 4), (27, 0, 5), (24, 0, 6), (25, 0, 7)]
+25 xxxyxyXyXXYxyyxyyxyyxYYxY min over nodes of max WL along chain 27 chain (WL,kind,depth): [(19, 0, 1), (26, 0, 2), (23, 0, 3), (25, 0, 4), (27, 0, 5), (25, 0, 6), (25, 0, 7)]
+25 xxxyxyXyXXyxyyxyyxyXYYYxY min over nodes of max WL along chain 27 chain (WL,kind,depth): [(19, 0, 1), (26, 0, 2), (23, 0, 3), (25, 0, 4), (27, 0, 5), (25, 0, 6), (25, 0, 7)]
+25 xxxxyXXYYXYYYXyxyyyxyXYXy min over nodes of max WL along chain 28 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3)]
+25 xxxxyXXYYXYxyyyxyyyxYXYXy min over nodes of max WL along chain 28 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3)]
+25 xxxxyxyyyxyXYYYXYYYXyXXXy min over nodes of max WL along chain 28 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3)]
+25 xxxxyXXYXyxyyyxyXYYYXYYXy min over nodes of max WL along chain 28 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3)]
+25 xxyxxyyXyxYYXXYXXyxyyxYXY min over nodes of max WL along chain 27 chain (WL,kind,depth): [(21, 0, 1), (26, 0, 2), (25, 0, 3), (23, 0, 4), (23, 0, 5), (27, 0, 6), (25, 0, 7), (25, 0, 8)]
+25 xxxxyXXyyxyyyxYXYYYXYxyXy min over nodes of max WL along chain 28 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3)]
+25 xxyxxyyXyxYxYXYXXYXyyxYXY min over nodes of max WL along chain 27 chain (WL,kind,depth): [(21, 0, 1), (26, 0, 2), (25, 0, 3), (23, 0, 4), (27, 0, 5), (24, 0, 6), (25, 0, 7)]
+25 xxxxyXXXyyxYXYYYXYxyyyxyy min over nodes of max WL along chain 28 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3)]
+25 xxxxyXXXyxyyyxYXYYYXYxyyy min over nodes of max WL along chain 27 chain (WL,kind,depth): [(19, 0, 1), (27, 0, 2), (25, 0, 3)]
+25 xxxyxyyyXXYXYxYXyXXyXXyXY min over nodes of max WL along chain 27 chain (WL,kind,depth): [(19, 0, 1), (26, 0, 2), (23, 0, 3), (25, 0, 4), (27, 0, 5), (25, 0, 6)]
+25 xxxxyXXYXYYYXyxyyyxyXYYXy min over nodes of max WL along chain 28 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3)]
+25 xxxyxxxyXYXXYYXyyyXYYXYXy min over nodes of max WL along chain 28 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3)]
+25 xxyxxyXYXYxYxxyyxyXYXyXyy min over nodes of max WL along chain 27 chain (WL,kind,depth): [(21, 0, 1), (23, 0, 2), (27, 0, 3), (24, 0, 4), (25, 0, 5), (27, 0, 6), (25, 0, 7)]
+25 xxxxyXXXyxYXYYYXYxyyyxyyy min over nodes of max WL along chain 28 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3)]
+25 xxxxyXXXyyxyXYYYXYYYXyxyy min over nodes of max WL along chain 28 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3)]
+25 xxxyxyyxYYxYYxYYxyXyXYXYY min over nodes of max WL along chain 27 chain (WL,kind,depth): [(19, 0, 1), (26, 0, 2), (23, 0, 3), (25, 0, 4), (27, 0, 5), (25, 0, 6)]
+25 xxxyxxyXYXXXyXyyyxyXYYYxY min over nodes of max WL along chain 27 chain (WL,kind,depth): [(19, 0, 1), (27, 0, 2), (27, 0, 3), (25, 0, 4), (27, 0, 5), (27, 0, 6), (25, 0, 7)]
+25 xxyxxyXYYxYxyxyyxyXYXyXyy min over nodes of max WL along chain 27 chain (WL,kind,depth): [(21, 0, 1), (23, 0, 2), (27, 0, 3), (24, 0, 4), (25, 0, 5), (27, 0, 6), (25, 0, 7), (25, 0, 8)]
+25 xxxxyXXyyxyXYYYXYYYXyxyXy min over nodes of max WL along chain 28 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3)]
+25 xxyxxyyXyXYxYXYXXYXyyxyXY min over nodes of max WL along chain 27 chain (WL,kind,depth): [(21, 0, 1), (26, 0, 2), (25, 0, 3), (23, 0, 4), (23, 0, 5), (27, 0, 6), (25, 0, 7)]
+25 xxxxyXXYYYXyxyyyxyXYYYXXy min over nodes of max WL along chain 28 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3)]
+25 xxxxyxYXYYYXYxyyyxyyyXXXy min over nodes of max WL along chain 28 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3)]
+25 xxxyxxyxYXXYXXXyXyyyxYYxY min over nodes of max WL along chain 27 chain (WL,kind,depth): [(19, 0, 1), (27, 0, 2), (27, 0, 3), (25, 0, 4)]
+25 xxxxyXXXyxyXYYYXYYYXyxyyy min over nodes of max WL along chain 28 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3)]
+25 xxxxyxyyyxYXYYYXYxyyyXXXy min over nodes of max WL along chain 28 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3)]
+25 xxxyxxyyxYYYxyyxyXYXXXYXy min over nodes of max WL along chain 28 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3)]
+25 xxxxyXXXyxyyyxyXYYYXYYYXy min over nodes of max WL along chain 28 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3)]
+25 xxxyxyyxYYYxyyxxyXYXXXYXy min over nodes of max WL along chain 28 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3)]
+25 xxxxyXXYXYxyyyxyyyxYXYYXy min over nodes of max WL along chain 28 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3)]
+25 xxxxyXXyyxYXYYYXYxyyyxyXy min over nodes of max WL along chain 28 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3)]
+26 xxxyxxxYYXyXXXYYXYYXXXyXYY min over nodes of max WL along chain 27 chain (WL,kind,depth): [(21, 0, 1), (26, 0, 2), (27, 0, 3), (26, 0, 4)]
+26 xxxxxxyxYYYXXXXXXYYYxyXyyy min over nodes of max WL along chain 27 chain (WL,kind,depth): [(19, 0, 1), (22, 0, 2), (27, 0, 3), (22, 0, 4), (27, 0, 5), (26, 0, 6), (27, 0, 7), (26, 0, 8)]
+26 xxxxxxyyXXXYXyXXXYYYxYXyyy min over nodes of max WL along chain 27 chain (WL,kind,depth): [(19, 0, 1), (22, 0, 2), (27, 0, 3), (22, 0, 4), (27, 0, 5), (26, 0, 6)]
+
+## bwl 30, L 32 (seq7.sh): ./open35 --ref E562REF --wl 22 --bwl 30 --L 32 --budget 20000 --depth 40 --hub --hslack 4 --hbudget 30000 --reenter --twl 40 --sig sig_e562_b30_L32.txt --famtest 36 100000 --famtestmax 20000 --famshow 100000 e562_A_c30.seeds e562_B_c29.seeds
+# round35_closure_open wl<=22 bwl<=30 L=32 budget=20000 depth=40 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: e562_A_c30.seeds e562_B_c29.seeds
+# nodes 59734 (by depth: 1:12 2:2265 3:11812 4:18398 5:12998 6:7178 7:3673 8:1665 9:817 10:463 11:196 12:56 13:35 14:40 15:51 16:32 17:15 18:20 19:7 20:1; by kind: plain:40204 torus-reentry:19530), classes 19086, frozen-family searches 39307 (hit budget: 0; skipped as explored components: 20427), states 348283, recorded states 231214
+# hub classes met 2; hub nodes 19530; Lemma-S T(2,.) partner tests 19530: R in D 0, R outside D 19530 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 19530, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# T(2,P) end states: reflection in D 20575, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; 
+# signature: components 39307 (budget-full 0), classes with a component 19086, (class, double coset D F Stab(W)) pairs 19086, distinct T(2,.) end states 19563, nodes not processed (depth/maxnodes) 0
+# family test (cap 36, budget 100000): classes 19086 (Stab infinite/large: 0), (component pair, tau) triples 589586779, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 10.6s
+## sigcmp b28 L32 -> b30 L32
+sig_e562_b28_L32.txt: bwl 28 L 32 | classes 3723 (by WL 7:1 9:1 19:1 20:3 21:8 22:13 23:52 24:55 25:233 26:390 27:1040 28:1926) | components 7623 | (class, double coset) 3723, classes with >1 double coset 0 | end states 3867 | max depth 11
+sig_e562_b30_L32.txt: bwl 30 L 32 | classes 19086 (by WL 7:1 9:1 19:1 20:3 21:8 22:13 23:52 24:55 25:233 26:390 27:1057 28:1941 29:5558 30:9773) | components 39307 | (class, double coset) 19086, classes with >1 double coset 0 | end states 19563 | max depth 20
+  sig_e562_b28_L32.txt -> sig_e562_b30_L32.txt: classes of WL <= 28 in the larger run: 3755, of them new (not in the smaller run): 32; classes lost: 0; end states in families of WL <= 28: 3867 vs 3914 (new 47); common classes with different double cosets: 0
+     new low class xxxxyXXYYYYXyxyyyxyXYYYXyXy 27
+     new low class xxxxyXXYYxyyyxyyyxYXYYYXyXy 27
+     new low class xxxxyXXyXYYYXYxyyyxyyyxYYXy 27
+     new low class xxxxyXXyXYYYXyxyyyxyXYYYYXy 27
+     new low class xxxxyXXyyyyxYXYYYXYxyyyxYXy 27
+     new low class xxxxyXYXXXYXyxxxyXyyxYYYxyy 27
+     new low class xxxxyxYXXXYXXXYxyXYxyyyyxYY 27
+     new low class xxxxyxYXXXYXXXYxyXyXYYYYXyy 27
+## peaks b28 -> b30 (L 32)
+new classes of WL <= 28 : 32
+27 xxxxyXXYYxyyyxyyyxYXYYYXyXy min over nodes of max WL along chain 29 chain (WL,kind,depth): [(19, 0, 1), (26, 0, 2), (25, 0, 3), (29, 0, 4), (27, 0, 5)]
+27 xxxxyxxxyXYXXXYXyXYxyyyyxYY min over nodes of max WL along chain 30 chain (WL,kind,depth): [(19, 0, 1), (30, 0, 2), (27, 0, 3)]
+27 xxxxyXXYYYYXyxyyyxyXYYYXyXy min over nodes of max WL along chain 30 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3), (30, 0, 4), (27, 0, 5)]
+27 xxxxyxxxyXYXXXYXyXyyXYYYYXy min over nodes of max WL along chain 30 chain (WL,kind,depth): [(19, 0, 1), (24, 0, 2), (25, 0, 3), (30, 0, 4), (27, 0, 5)]
+27 xxxxyxYXXXYXXXYxyXyyxYYYxyy min over nodes of max WL along chain 30 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3), (30, 0, 4), (27, 0, 5)]
+27 xxxxyXXyXYYYXyxyyyxyXYYYYXy min over nodes of max WL along chain 30 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3), (30, 0, 4), (27, 0, 5)]
+27 xxxxyxYXXXYXXXYxyXyXYYYYXyy min over nodes of max WL along chain 30 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3), (30, 0, 4), (27, 0, 5)]
+27 xxxxyXYXXXYXyxxxyXyyxYYYxyy min over nodes of max WL along chain 30 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3), (30, 0, 4), (27, 0, 5)]
+27 xxxyxxxyXXYYXyyyXYYxYXXXYXy min over nodes of max WL along chain 29 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3), (29, 0, 4), (27, 0, 5)]
+27 xxxxyxYXXXYXXXYxyXYxyyyyxYY min over nodes of max WL along chain 30 chain (WL,kind,depth): [(19, 0, 1), (30, 0, 2), (27, 0, 3)]
+27 xxxxyXXyXYYYXYxyyyxyyyxYYXy min over nodes of max WL along chain 29 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3), (29, 0, 4), (27, 0, 5)]
+27 xxxxyxxxyXYXXXYXyXyyxYYYxyy min over nodes of max WL along chain 30 chain (WL,kind,depth): [(19, 0, 1), (24, 0, 2), (29, 0, 3), (30, 0, 4), (27, 0, 5)]
+27 xxxyxxYYxYYxxyxxxYYXYXXYXYY min over nodes of max WL along chain 29 chain (WL,kind,depth): [(21, 0, 1), (26, 0, 2), (25, 0, 3), (29, 0, 4), (29, 0, 5), (27, 0, 6), (29, 0, 7), (27, 0, 8)]
+27 xxxxyxxxyXYXXXYXyXyXYYYYXyy min over nodes of max WL along chain 30 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (25, 0, 3), (30, 0, 4), (27, 0, 5)]
+27 xxxyxxYYYXYXXXyyxyyyXXYXYxY min over nodes of max WL along chain 29 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (23, 0, 3), (27, 0, 4), (27, 0, 5), (29, 0, 6), (27, 0, 7)]
+27 xxxxyXXyyyyxYXYYYXYxyyyxYXy min over nodes of max WL along chain 30 chain (WL,kind,depth): [(19, 0, 1), (30, 0, 2), (27, 0, 3)]
+27 xxxxyxYXXXYXXXYxyXyyXYYYYXy min over nodes of max WL along chain 30 chain (WL,kind,depth): [(19, 0, 1), (22, 0, 2), (25, 0, 3), (30, 0, 4), (27, 0, 5)]
+28 xxxyxxxyxxxyXYXXYYxyyXXXyyxY min over nodes of max WL along chain 29 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (29, 0, 3), (28, 0, 4)]
+28 xxxxyxYYYxYYYxYYYXYYXXyyXyyy min over nodes of max WL along chain 30 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (23, 0, 3), (29, 0, 4), (29, 0, 5), (23, 0, 6), (29, 0, 7), (29, 0, 8), (30, 0, 9), (29, 0, 10), (28, 0, 11)]
+28 xxxxyXXyXXXYXYYYxxYYXYXYYXyy min over nodes of max WL along chain 29 chain (WL,kind,depth): [(20, 0, 1), (29, 0, 2), (28, 0, 3)]
+28 xxxyxxyyXXyXXYYxxYYXXYXXXYxy min over nodes of max WL along chain 29 chain (WL,kind,depth): [(21, 0, 1), (26, 0, 2), (25, 0, 3), (29, 0, 4), (27, 0, 5), (24, 0, 6), (29, 0, 7), (28, 0, 8)]
+28 xxxyxxxyxYXXXyyxYYXXYXXXyXYY min over nodes of max WL along chain 29 chain (WL,kind,depth): [(19, 0, 1), (26, 0, 2), (29, 0, 3), (28, 0, 4)]
+28 xxxxyXyXXXYXYYYxxYYXYXYYXyXy min over nodes of max WL along chain 29 chain (WL,kind,depth): [(20, 0, 1), (29, 0, 2), (28, 0, 3)]
+28 xxxyxxxyxYXXXYXXYYxyyXXXyXYY min over nodes of max WL along chain 29 chain (WL,kind,depth): [(19, 0, 1), (26, 0, 2), (29, 0, 3), (28, 0, 4)]
+28 xxxyxxyyXXyXXXyXYxxYYXXYYxxY min over nodes of max WL along chain 30 chain (WL,kind,depth): [(21, 0, 1), (23, 0, 2), (27, 0, 3), (24, 0, 4), (25, 0, 5), (27, 0, 6), (25, 0, 7), (25, 0, 8), (29, 0, 9), (29, 0, 10), (30, 0, 11), (29, 0, 12), (28, 0, 13)]
+28 xxxxyyXXYYXYYYxYYYxYYYxyXyyy min over nodes of max WL along chain 29 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (23, 0, 3), (29, 0, 4), (28, 0, 5)]
+28 xxxyxxxyxxyyXyxyyXXXYXXYYxxY min over nodes of max WL along chain 30 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (23, 0, 3), (29, 0, 4), (30, 0, 5), (29, 0, 6), (29, 0, 7), (23, 0, 8), (29, 0, 9), (29, 0, 10), (30, 0, 11), (29, 0, 12), (28, 0, 13)]
+28 xxxyxxYXXXYxyxYYxYxYYXXYYYxY min over nodes of max WL along chain 29 chain (WL,kind,depth): [(20, 0, 1), (29, 0, 2), (28, 0, 3)]
+28 xxxyxxxyxYXXYYxyyXXXYXXXyXYY min over nodes of max WL along chain 29 chain (WL,kind,depth): [(19, 0, 1), (28, 0, 2), (29, 0, 3), (28, 0, 4)]
+28 xxxyxxxyxxxyXyyxYYXXYXXXyyxY min over nodes of max WL along chain 29 chain (WL,kind,depth): [(19, 0, 1), (26, 0, 2), (23, 0, 3), (25, 0, 4), (29, 0, 5), (28, 0, 6)]
+28 xxxyxyyyXXyyxyxyyxYxxyXXXyxY min over nodes of max WL along chain 29 chain (WL,kind,depth): [(20, 0, 1), (29, 0, 2), (28, 0, 3)]
+28 xxxxyXXyXYYXYXYYxxYYYXYXXXyy min over nodes of max WL along chain 29 chain (WL,kind,depth): [(20, 0, 1), (29, 0, 2), (28, 0, 3)]
