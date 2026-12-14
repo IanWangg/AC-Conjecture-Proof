@@ -1,0 +1,117 @@
+# Round 36, track torus: validation of the exact torus-family enumerator (experiments/round36_torus_open.cpp, Lemma E).
+# Build: g++ -O2 -march=native -std=c++17 -o open36 experiments/round36_torus_open.cpp
+# All runs: nice -n 10 bash -c 'ulimit -v 3000000; ...'
+
+## 1. Exact slice vs brute force over all cyclically reduced cyclic words of length <= L (key test by Lemma K)
+# ./open36 --torusbrute 9,2,xxxYxxxYxyXXXyxy,16 --torusbrute 5,2,xyxyxY,13 --torusbrute 7,2,xxyXy,14 --torusbrute 4,3,xxyXXyyXy,13
+TORUSFAM P 9 Q 2 s xxxYxxxYxyXXXyxy L 16 key 9,2:x1y1x3y1x3y1x1y1x6y1|1: exact slice 10 words (ok 1, block sequences 10) 0.00s; by length: 16:10
+  key check of every listed word: 0 bad
+  brute force (all cyclic words <= 16 with the key): 10; missing from the exact slice 0; extra in the exact slice 0
+TORUSFAM P 5 Q 2 s xyxyxY L 13 key 5,2:x1y1x1y1x1y1|1: exact slice 185 words (ok 1, block sequences 691) 0.00s; by length: 6:1 8:1 9:3 10:10 11:16 12:52 13:102
+  key check of every listed word: 0 bad
+  brute force (all cyclic words <= 13 with the key): 185; missing from the exact slice 0; extra in the exact slice 0
+TORUSFAM P 7 Q 2 s xxyXy L 14 key 7,2:x1y1x5y1|12: exact slice 935 words (ok 1, block sequences 1846) 0.00s; by length: 5:1 7:4 8:2 9:11 10:8 11:75 12:60 13:401 14:373
+  key check of every listed word: 0 bad
+  brute force (all cyclic words <= 14 with the key): 935; missing from the exact slice 0; extra in the exact slice 0
+TORUSFAM P 4 Q 3 s xxyXXyyXy L 13 key 4,3:x1y1x2y2x2y2|19: exact slice 76 words (ok 1, block sequences 1922) 0.00s; by length: 8:1 9:2 10:2 11:9 12:17 13:45
+  key check of every listed word: 0 bad
+  brute force (all cyclic words <= 13 with the key): 76; missing from the exact slice 0; extra in the exact slice 0
+
+## 2. Exact slice vs the complete BFS ball (frozen_family), U18a's Round 35 budget family Fam(x^9y^2, [xxxYxxxYxyXXXyxy]) at L 20..26, and three other families
+#    SAMPLES=400 CONNECTN=40 CONNECTSLACK=4: sample lines for the independent checker and explicit frozen paths (cap L+4) for exact words outside the BFS ball
+# SAMPLES=400 CONNECTN=40 CONNECTSLACK=4 ./open36 --torusfam 9,2,xxxYxxxYxyXXXyxy,20,3000000 --torusfam 5,2,xyxyxY,16 --torusfam 7,2,xxyXy,18 --torusfam 4,3,xxyXXyyXy,16
+TORUSFAM P 9 Q 2 s xxxYxxxYxyXXXyxy L 20 key 9,2:x1y1x3y1x3y1x1y1x6y1|1: exact slice 1121 words (ok 1, block sequences 1121) 0.01s; by length: 16:10 18:115 19:25 20:971
+  key check of every listed word: 0 bad
+  BFS ball (frozen_family, budget 3000000): 13 words (complete) 0.00s; BFS words in the exact slice: 13 / 13; exact words not in the BFS ball: 1108
+  exact slice: T(2,.) words 1, other torus words 0; non-torus words by WL: 13:7 14:8 15:16 16:15 17:69 18:79 19:181 20:745
+  explicit frozen paths (cap L+4, budget 2e6) for 40 exact words outside the BFS ball: connected 37
+TORUSFAM P 5 Q 2 s xyxyxY L 16 key 5,2:x1y1x1y1x1y1|1: exact slice 3132 words (ok 1, block sequences 15359) 0.03s; by length: 6:1 8:1 9:3 10:10 11:16 12:52 13:102 14:318 15:671 16:1958
+  key check of every listed word: 0 bad
+  BFS ball (frozen_family, budget 20000000): 2519 words (complete) 0.18s; BFS words in the exact slice: 2519 / 2519; exact words not in the BFS ball: 613
+  exact slice: T(2,.) words 2, other torus words 6; non-torus words by WL: 8:4 9:10 10:21 11:78 12:68 13:352 14:315 15:1268 16:1008
+  explicit frozen paths (cap L+4, budget 2e6) for 40 exact words outside the BFS ball: connected 40
+TORUSFAM P 7 Q 2 s xxyXy L 18 key 7,2:x1y1x5y1|12: exact slice 35415 words (ok 1, block sequences 65458) 0.11s; by length: 5:1 7:4 8:2 9:11 10:8 11:75 12:60 13:401 14:373 15:2332 16:2466 17:13514 18:16168
+  key check of every listed word: 0 bad
+  BFS ball (frozen_family, budget 20000000): 25642 words (complete) 2.20s; BFS words in the exact slice: 25642 / 25642; exact words not in the BFS ball: 9773
+  exact slice: T(2,.) words 5, other torus words 0; non-torus words by WL: 5:2 7:8 8:5 9:34 10:67 11:161 12:259 13:539 14:1436 15:2378 16:5841 17:9209 18:15471
+  explicit frozen paths (cap L+4, budget 2e6) for 40 exact words outside the BFS ball: connected 40
+TORUSFAM P 4 Q 3 s xxyXXyyXy L 16 key 4,3:x1y1x2y2x2y2|19: exact slice 1038 words (ok 1, block sequences 66598) 0.01s; by length: 8:1 9:2 10:2 11:9 12:17 13:45 14:107 15:238 16:617
+  key check of every listed word: 0 bad
+  BFS ball (frozen_family, budget 20000000): 1033 words (complete) 0.06s; BFS words in the exact slice: 1033 / 1033; exact words not in the BFS ball: 5
+  exact slice: T(2,.) words 0, other torus words 0; non-torus words by WL: 6:3 8:1 9:4 10:8 11:19 12:26 13:79 14:114 15:291 16:493
+  explicit frozen paths (cap L+4, budget 2e6) for 5 exact words outside the BFS ball: connected 5
+# ./open36 --torusfam 9,2,xxxYxxxYxyXXXyxy,L,3000000 for L = 22, 24, 26
+TORUSFAM P 9 Q 2 s xxxYxxxYxyXXXyxy L 22 key 9,2:x1y1x3y1x3y1x1y1x6y1|1: exact slice 9139 words (ok 1, block sequences 9659) 0.06s; by length: 16:10 18:115 19:25 20:971 21:449 22:7569
+  key check of every listed word: 0 bad
+  BFS ball (frozen_family, budget 3000000): 273 words (complete) 0.05s; BFS words in the exact slice: 273 / 273; exact words not in the BFS ball: 8866
+  exact slice: T(2,.) words 1, other torus words 0; non-torus words by WL: 13:7 14:10 15:18 16:23 17:71 18:142 19:337 20:1013 21:1209 22:6308
+TORUSFAM P 9 Q 2 s xxxYxxxYxyXXXyxy L 24 key 9,2:x1y1x3y1x3y1x1y1x6y1|1: exact slice 71656 words (ok 1, block sequences 90515) 0.14s; by length: 16:10 18:115 19:25 20:971 21:449 22:7569 23:4795 24:57722
+  key check of every listed word: 0 bad
+  BFS ball (frozen_family, budget 3000000): 14917 words (complete) 2.42s; BFS words in the exact slice: 14917 / 14917; exact words not in the BFS ball: 56739
+  exact slice: T(2,.) words 1, other torus words 0; non-torus words by WL: 13:7 14:14 15:22 16:23 17:81 18:164 19:379 20:1129 21:2088 22:7533 23:10554 24:49661
+TORUSFAM P 9 Q 2 s xxxYxxxYxyXXXyxy L 26 key 9,2:x1y1x3y1x3y1x1y1x6y1|1: exact slice 540996 words (ok 1, block sequences 738791) 1.47s; by length: 16:10 18:115 19:25 20:971 21:449 22:7569 23:4795 24:57722 25:43229 26:426111
+  key check of every listed word: 0 bad
+  BFS ball (frozen_family, budget 3000000): 137705 words (complete) 26.10s; BFS words in the exact slice: 137705 / 137705; exact words not in the BFS ball: 403291
+  exact slice: T(2,.) words 2, other torus words 0; non-torus words by WL: 13:8 14:16 15:22 16:36 17:93 18:172 19:424 20:1233 21:2354 22:8327 23:15333 24:55183 25:74876 26:382917
+
+## 3. Independent key check (experiments/round36_torus_keycheck.py, own code) on the sample lines of section 2
+# cat samples_*.txt | python3 experiments/round36_torus_keycheck.py
+  1038 samples_4_3_16.txt
+   896 samples_5_2_16.txt
+   806 samples_7_2_18.txt
+  1122 samples_9_2_20.txt
+  3862 total
+checked 3862 words: members 1931, non-members 1931, mismatches with the expectation 0
+
+## 4. Torus family keys of the seed families (SEEDKEYS=1 ./open36 SEEDFILES)
+SEEDKEY e562_A_c30.seeds 7,2:x1y1x3y1x3y1x4y1x3y1x3y1x1y1x3y1x4y1x4y1x3y1|1 : 58 seed states
+SEEDKEY e562_B_c29.seeds 5,2:x1y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x1y1x2y1x3y1x3y1x2y1x3y1x3y1x2y1|1 : 10 seed states
+SEEDKEY f3_A_c28.seeds 5,2:x1y1x1y1x1y1x1y1x1y1x4y1x4y1|1 : 190630 seed states
+SEEDKEY f3_B_c30.seeds 7,2:x1y1x1y1x3y1x3y1x3y1|1 : 39892 seed states
+SEEDKEY seeds/u18a_f0_c30.seeds 5,2:x1y1x2y1x2y1x2y1x2y1x2y1x1y1x3y1x3y1|1 : 46450 seed states
+SEEDKEY seeds/u18a_f1_c32.seeds 9,2:x1y1x3y1x3y1x1y1x6y1|1 : 12560 seed states
+SEEDKEY seeds/v20a_f0_c30.seeds 7,2:x1y1x3y1x3y1x3y1x3y1x3y1x1y1x4y1x4y1|1 : 840 seed states
+SEEDKEY seeds/v20a_f1_c32.seeds 9,2:x1y1x3y1x3y1x3y1x1y1x6y1x6y1|1 : 1044 seed states
+SEEDKEY seeds/v20b_f0_c28.seeds 5,2:x1y1x1y1x1y1x1y1x1y1x1y1x1y1x4y1x4y1x4y1x4y1|1 : 7140 seed states
+SEEDKEY seeds/v20b_f1_c28.seeds 11,2:x1y1x1y1x5y1x5y1x5y1|1 : 14 seed states
+SEEDKEY seeds/v20c_f0_c28.seeds 5,2:x1y1x2y1x2y1x2y1x2y1x2y1x2y1x1y1x3y1x3y1x3y1|1 : 1548 seed states
+SEEDKEY seeds/v20c_f1_c28.seeds 11,2:x1y1x4y1x4y1x1y1x7y1|1 : 14 seed states
+SEEDKEY seeds/v22_f0_c28.seeds 5,2:x1y1x1y1x1y1x1y1x1y1x1y1x1y1x1y1x4y1x4y1x4y1x4y1x4y1|1 : 1416 seed states
+SEEDKEY seeds/v22_f1_c28.seeds 13,2:x1y1x1y1x6y1x6y1x6y1|1 : 10 seed states
+## 5. Lower bound for the length of a partner in each seed torus family: sum over the syllables x^r, y^r of N of min(r, m-r) (m = P or Q); a block of value r has length >= min(r, m-r)
+MINLEN e562_A_c30.seeds             x^7y^2 syllables  22 min partner length 40
+MINLEN e562_B_c29.seeds             x^5y^2 syllables  34 min partner length 49
+MINLEN f3_A_c28.seeds               x^5y^2 syllables  14 min partner length 14
+MINLEN f3_B_c30.seeds               x^7y^2 syllables  10 min partner length 16
+MINLEN seeds/u18a_f0_c30.seeds      x^5y^2 syllables  18 min partner length 25
+MINLEN seeds/u18a_f1_c32.seeds      x^9y^2 syllables  10 min partner length 16
+MINLEN seeds/v20a_f0_c30.seeds      x^7y^2 syllables  18 min partner length 32
+MINLEN seeds/v20a_f1_c32.seeds      x^9y^2 syllables  14 min partner length 24
+MINLEN seeds/v20b_f0_c28.seeds      x^5y^2 syllables  22 min partner length 22
+MINLEN seeds/v20b_f1_c28.seeds      x^11y^2 syllables  10 min partner length 22
+MINLEN seeds/v20c_f0_c28.seeds      x^5y^2 syllables  22 min partner length 31
+MINLEN seeds/v20c_f1_c28.seeds      x^11y^2 syllables  10 min partner length 19
+MINLEN seeds/v22_f0_c28.seeds       x^5y^2 syllables  26 min partner length 26
+MINLEN seeds/v22_f1_c28.seeds       x^13y^2 syllables  10 min partner length 25
+
+## 6. Complete agreement check: BFS ball at cap L' (explicit frozen paths) by length versus the exact slice by length (scratch valbfs.sh)
+TORUSFAM P 9 Q 2 s xxxYxxxYxyXXXyxy L 26 key 9,2:x1y1x3y1x3y1x1y1x6y1|1: exact slice 540996 words (ok 1, block sequences 648276) 0.69s; by length: 16:10 18:115 19:25 20:971 21:449 22:7569 23:4795 24:57722 25:43229 26:426111
+  key check of every listed word: 0 bad
+  BFS ball (frozen_family, budget 3000000): 137705 words (complete) 11.19s; BFS words in the exact slice: 137705 / 137705; exact words not in the BFS ball: 403291
+  BFS ball by length: 16:10 18:115 19:25 20:946 21:449 22:5851 23:4733 24:25872 25:35378 26:64326
+  exact slice: T(2,.) words 2, other torus words 0; non-torus words by WL: 13:8 14:16 15:22 16:36 17:93 18:172 19:424 20:1233 21:2354 22:8327 23:15333 24:55183 25:74876 26:382917
+TORUSFAM P 5 Q 2 s xyxyxY L 20 key 5,2:x1y1x1y1x1y1|1: exact slice 131124 words (ok 1, block sequences 1336218) 0.57s; by length: 6:1 8:1 9:3 10:10 11:16 12:52 13:102 14:318 15:671 16:1958 17:4462 18:12528 19:29634 20:81368
+  key check of every listed word: 0 bad
+  BFS ball (frozen_family, budget 20000000): 113352 words (complete) 4.24s; BFS words in the exact slice: 113352 / 113352; exact words not in the BFS ball: 17772
+  BFS ball by length: 6:1 8:1 9:3 10:10 11:16 12:52 13:102 14:318 15:671 16:1958 17:4462 18:12368 19:29299 20:64091
+  exact slice: T(2,.) words 2, other torus words 8; non-torus words by WL: 8:4 9:10 10:27 11:92 12:80 13:476 14:584 15:2572 16:2400 17:12583 18:12044 19:46560 20:53682
+TORUSFAM P 4 Q 3 s xxyXXyyXy L 20 key 4,3:x1y1x2y2x2y2|19: exact slice 35421 words (ok 1, block sequences 1377873) 0.04s; by length: 8:1 9:2 10:2 11:9 12:17 13:45 14:107 15:238 16:617 17:1462 18:3465 19:8446 20:21010
+  key check of every listed word: 0 bad
+  BFS ball (frozen_family, budget 20000000): 34717 words (complete) 1.35s; BFS words in the exact slice: 34717 / 34717; exact words not in the BFS ball: 704
+  BFS ball by length: 8:1 9:2 10:2 11:9 12:17 13:45 14:107 15:238 16:617 17:1462 18:3465 19:8413 20:20339
+  exact slice: T(2,.) words 0, other torus words 0; non-torus words by WL: 6:4 8:2 9:8 10:14 11:23 12:46 13:102 14:178 15:460 16:882 17:2231 18:3869 19:9770 20:17832
+TORUSFAM P 7 Q 2 s xxyXy L 21 key 7,2:x1y1x5y1|12: exact slice 722979 words (ok 1, block sequences 2606208) 1.41s; by length: 5:1 7:4 8:2 9:11 10:8 11:75 12:60 13:401 14:373 15:2332 16:2466 17:13514 18:16168 19:81819 20:107116 21:498629
+  key check of every listed word: 0 bad
+  BFS ball (frozen_family, budget 20000000): 357768 words (complete) 17.53s; BFS words in the exact slice: 357768 / 357768; exact words not in the BFS ball: 365211
+  BFS ball by length: 5:1 7:4 8:2 9:11 10:8 11:75 12:60 13:401 14:373 15:2332 16:2466 17:13342 18:15976 19:57619 20:94391 21:170707
+  exact slice: T(2,.) words 7, other torus words 0; non-torus words by WL: 5:4 7:10 8:5 9:44 10:67 11:210 12:329 13:880 14:1920 15:4479 16:9601 17:17304 18:50363 19:77257 20:190664 21:369835

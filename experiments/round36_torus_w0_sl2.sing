@@ -1,0 +1,44 @@
+// Round 36, track torus: irreducible SL(2,C) representations of G_W0 = <x,y | W0>, W0 = xxxyXYxyxYXXyXYXyXY (F3 class of §4.2).
+// Part 1: slice X = [[a,-1],[1,0]], Y = [[0,z],[-w,b]], zw = 1 (covers every irreducible pair with tr X <> +-2, up to conjugation);
+//         saturated by tr[X,Y] - 2 (irreducibility); result: 0-dimensional, elimination ideal in a = tr X is <a+1>.
+// Part 2/3: X = +-[[1,1],[0,1]] (parabolic), Y general, saturated by Y[2,1] = u (irreducibility); result: no solution (G = <1>).
+// Run: Singular -q experiments/round36_torus_w0_sl2.sing < /dev/null
+LIB "elim.lib";
+
+ring rs = 0, (a, b, z, w), dp;
+matrix X[2][2] = a, -1, 1, 0;
+matrix Xi[2][2] = 0, 1, -1, a;
+matrix Y[2][2] = 0, z, -w, b;
+matrix Yi[2][2] = b, -z, w, 0;
+matrix M[2][2] = X*X*X*Y*Xi*Yi*X*Y*X*Yi*Xi*Xi*Y*Xi*Yi*Xi*Y*Xi*Yi;
+ideal I = M[1,1]-1, M[1,2], M[2,1], M[2,2]-1, z*w-1;
+poly c = z + w;
+poly comm = a^2 + b^2 + c^2 - a*b*c - 4;   // tr[X,Y] - 2
+def S = sat(I, comm); ideal J; if (typeof(S) == "list") { J = S[1]; } else { J = S; }
+ideal G = std(J);
+print("dim, vdim:"); dim(G); vdim(G);
+ideal E = eliminate(G, b*z*w);
+print("elimination ideal in a:"); E;
+print(factorize(E[1]));
+ring r1 = 0, (p, q, u, s), dp;
+matrix X[2][2] = 1, 1, 0, 1;
+matrix Xi[2][2] = 1, -1, 0, 1;
+matrix Y[2][2] = p, q, u, s;
+matrix Yi[2][2] = s, -q, -u, p;
+matrix M[2][2] = X*X*X*Y*Xi*Yi*X*Y*X*Yi*Xi*Xi*Y*Xi*Yi*Xi*Y*Xi*Yi;
+ideal I = M[1,1]-1, M[1,2], M[2,1], M[2,2]-1, p*s-q*u-1;
+def S = sat(I, u); ideal J; if (typeof(S) == "list") { J = S[1]; } else { J = S; }
+ideal G = std(J);
+print("par_p: dim"); dim(G);
+G;
+ring r2 = 0, (p, q, u, s), dp;
+matrix X[2][2] = -1, -1, 0, -1;
+matrix Xi[2][2] = -1, 1, 0, -1;
+matrix Y[2][2] = p, q, u, s;
+matrix Yi[2][2] = s, -q, -u, p;
+matrix M[2][2] = X*X*X*Y*Xi*Yi*X*Y*X*Yi*Xi*Xi*Y*Xi*Yi*Xi*Y*Xi*Yi;
+ideal I = M[1,1]-1, M[1,2], M[2,1], M[2,2]-1, p*s-q*u-1;
+def S = sat(I, u); ideal J; if (typeof(S) == "list") { J = S[1]; } else { J = S; }
+ideal G = std(J);
+print("par_m: dim"); dim(G);
+G;

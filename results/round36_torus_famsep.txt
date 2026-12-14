@@ -1,0 +1,1450 @@
+# Round 36, track torus: cross-family test (--famtest L+4 100000) of the exact-mode closures.
+# FAMOPEN = pair of components of one class with g outside D, not connected inside the family-test cap: undecided by the program.
+# Each case is (W, u, v): u and v^{+-1} must be separated up to conjugacy in G_W = <x,y | W> (then the pair is not a family coincidence).
+# Step 1: experiments/round36_torus_famnew.py splits the cases into cases of results/round35_closure_famsep.txt (decided or recorded
+#         there) and new cases.  Step 2: GAP experiments/round33_e977_quotsep.g on the new cases.  Step 3: experiments/round33_e977_permcheck.py.
+
+## u18a_b20: runs runs/run_u18a_b20_L26.txt runs/run_u18a_b20_L28.txt runs/run_u18a_b20_L30.txt
+#   run_u18a_b20_L26.txt: 53 FAMOPEN lines
+#   run_u18a_b20_L28.txt: 53 FAMOPEN lines
+#   run_u18a_b20_L30.txt: 53 FAMOPEN lines
+#   FAMOPEN lines 159 distinct cases 53 already in Round 35 53 new 0
+#      old cases from ## run_u18a_Z40_ft: FAMOPEN lines : 53
+## u18a_b22: runs runs/run_u18a_b22_L26.txt runs/run_u18a_b22_L28.txt
+#   run_u18a_b22_L26.txt: 129 FAMOPEN lines
+#   run_u18a_b22_L28.txt: 129 FAMOPEN lines
+#   FAMOPEN lines 258 distinct cases 129 already in Round 35 53 new 76
+#      old cases from ## run_u18a_Z40_ft: FAMOPEN lines : 53
+## v20b: runs runs/run_v20b_b22_L26.txt runs/run_v20b_b22_L28.txt runs/run_v20b_b24_L26.txt
+#   run_v20b_b22_L26.txt: 59 FAMOPEN lines
+#   run_v20b_b22_L28.txt: 80 FAMOPEN lines
+#   run_v20b_b24_L26.txt: 200 FAMOPEN lines
+#   FAMOPEN lines 339 distinct cases 224 already in Round 35 57 new 167
+#      old cases from ## run_v20b_Z60_ft: FAMOPEN lines : 57
+## f3: runs runs/run_f3_b18_L26.txt runs/run_f3_b18_L28.txt runs/run_f3_b20_L26.txt
+#   run_f3_b18_L26.txt: 130 FAMOPEN lines
+#   run_f3_b18_L28.txt: 129 FAMOPEN lines
+#   run_f3_b20_L26.txt: 200 FAMOPEN lines
+#   FAMOPEN lines 459 distinct cases 243 already in Round 35 76 new 167
+#      old cases from ## F3 FAMOPEN lines : 76
+## v20c: runs runs/run_v20c_b22_L28.txt runs/run_v20c_b22_L30.txt
+#   run_v20c_b22_L28.txt: 53 FAMOPEN lines
+#   run_v20c_b22_L30.txt: 53 FAMOPEN lines
+#   FAMOPEN lines 106 distinct cases 53 already in Round 35 0 new 53
+## v22: runs runs/run_v22_b22_L30.txt runs/run_v22_b24_L28.txt
+#   run_v22_b22_L30.txt: 19 FAMOPEN lines
+#   run_v22_b24_L28.txt: 53 FAMOPEN lines
+#   FAMOPEN lines 72 distinct cases 53 already in Round 35 49 new 4
+#      old cases from ## V22 cap 30: FAMOPEN lines : 44
+#      old cases from ## V22 cap 32 FAMOPEN lines : 2
+#      old cases from ## run_v22_b22_L28: FAMOPEN lines : 2
+#      old cases from ## run_v22_b24_L26: FAMOPEN lines : 1
+## v20a: runs runs/run_v20a_b22_L32.txt
+#   run_v20a_b22_L32.txt: 12 FAMOPEN lines
+#   FAMOPEN lines 12 distinct cases 12 already in Round 35 12 new 0
+#      old cases from ## V20a cap 34: FAMOPEN lines : 11
+#      old cases from ## run_v20a_b22_L28: FAMOPEN lines : 1
+
+## GAP quotient separation: case file cases_f3_L28extra.g, output gap_f3_L28extra.out
+#   cases in file: 3; SEPARATED: 3; 'no separation in the target list': 0
+  run_f3_b18_L28_54: SEPARATED by SL(2,7) (1 epis); orders u,v: 48 48
+  run_f3_b18_L28_55: SEPARATED by PSL(2,8) (1 epis); orders u,v: 7 9
+  run_f3_b18_L28_56: SEPARATED by SL(2,5) (1 epis); orders u,v: 24 4
+#   permutation re-check (experiments/round33_e977_permcheck.py):
+#   (re-check of the cases with a SEPARATED block; cases without one are listed above as no separation, or were not reached before the timeout)
+  run_f3_b18_L28_54: |<a,b>| = 2016, H(a,b) = 1: True, ord u = 48, ord v = 48, |class(u)| = 42, v or v^-1 conjugate to u: False  => separated: True
+  run_f3_b18_L28_55: |<a,b>| = 504, H(a,b) = 1: True, ord u = 7, ord v = 9, |class(u)| = 72, v or v^-1 conjugate to u: False  => separated: True
+  run_f3_b18_L28_56: |<a,b>| = 480, H(a,b) = 1: True, ord u = 24, ord v = 4, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+
+## GAP quotient separation: case file cases_f3_first17.g, output gap_f3_first17.out
+#   cases in file: 17; SEPARATED: 17; 'no separation in the target list': 0
+  run_f3_b18_L26_0: SEPARATED by PSL(2,8) (1 epis); orders u,v: 9 3
+  run_f3_b18_L26_1: SEPARATED by PSL(2,11) (1 epis); orders u,v: 6 5
+  run_f3_b18_L26_2: SEPARATED by PSL(2,11) (1 epis); orders u,v: 6 5
+  run_f3_b18_L26_3: SEPARATED by PSL(2,11) (1 epis); orders u,v: 6 5
+  run_f3_b18_L26_4: SEPARATED by PSL(2,11) (1 epis); orders u,v: 6 5
+  run_f3_b18_L26_5: SEPARATED by SL(2,11) (1 epis); orders u,v: 10 10
+  run_f3_b18_L26_6: SEPARATED by SL(2,11) (1 epis); orders u,v: 10 10
+  run_f3_b18_L26_7: SEPARATED by SL(2,11) (1 epis); orders u,v: 10 10
+  run_f3_b18_L26_8: SEPARATED by SL(2,11) (1 epis); orders u,v: 10 10
+  run_f3_b18_L26_9: SEPARATED by SL(2,11) (1 epis); orders u,v: 10 10
+  run_f3_b18_L26_10: SEPARATED by SL(2,11) (1 epis); orders u,v: 10 10
+  run_f3_b18_L26_11: SEPARATED by SL(2,11) (1 epis); orders u,v: 10 10
+  run_f3_b18_L26_12: SEPARATED by SL(2,11) (1 epis); orders u,v: 10 10
+  run_f3_b18_L26_13: SEPARATED by PSL(2,11) (1 epis); orders u,v: 6 5
+  run_f3_b18_L26_14: SEPARATED by PSL(2,11) (1 epis); orders u,v: 6 5
+  run_f3_b18_L26_15: SEPARATED by PSL(2,11) (1 epis); orders u,v: 6 5
+  run_f3_b18_L26_16: SEPARATED by PSL(2,11) (1 epis); orders u,v: 6 5
+#   permutation re-check (experiments/round33_e977_permcheck.py):
+#   (re-check of the cases with a SEPARATED block; cases without one are listed above as no separation, or were not reached before the timeout)
+  run_f3_b18_L26_0: |<a,b>| = 504, H(a,b) = 1: True, ord u = 9, ord v = 3, |class(u)| = 56, v or v^-1 conjugate to u: False  => separated: True
+  run_f3_b18_L26_1: |<a,b>| = 660, H(a,b) = 1: True, ord u = 6, ord v = 5, |class(u)| = 110, v or v^-1 conjugate to u: False  => separated: True
+  run_f3_b18_L26_2: |<a,b>| = 660, H(a,b) = 1: True, ord u = 6, ord v = 5, |class(u)| = 110, v or v^-1 conjugate to u: False  => separated: True
+  run_f3_b18_L26_3: |<a,b>| = 660, H(a,b) = 1: True, ord u = 6, ord v = 5, |class(u)| = 110, v or v^-1 conjugate to u: False  => separated: True
+  run_f3_b18_L26_4: |<a,b>| = 660, H(a,b) = 1: True, ord u = 6, ord v = 5, |class(u)| = 110, v or v^-1 conjugate to u: False  => separated: True
+  run_f3_b18_L26_5: |<a,b>| = 13200, H(a,b) = 1: True, ord u = 10, ord v = 10, |class(u)| = 132, v or v^-1 conjugate to u: False  => separated: True
+  run_f3_b18_L26_6: |<a,b>| = 13200, H(a,b) = 1: True, ord u = 10, ord v = 10, |class(u)| = 132, v or v^-1 conjugate to u: False  => separated: True
+  run_f3_b18_L26_7: |<a,b>| = 13200, H(a,b) = 1: True, ord u = 10, ord v = 10, |class(u)| = 132, v or v^-1 conjugate to u: False  => separated: True
+  run_f3_b18_L26_8: |<a,b>| = 13200, H(a,b) = 1: True, ord u = 10, ord v = 10, |class(u)| = 132, v or v^-1 conjugate to u: False  => separated: True
+  run_f3_b18_L26_9: |<a,b>| = 13200, H(a,b) = 1: True, ord u = 10, ord v = 10, |class(u)| = 132, v or v^-1 conjugate to u: False  => separated: True
+  run_f3_b18_L26_10: |<a,b>| = 13200, H(a,b) = 1: True, ord u = 10, ord v = 10, |class(u)| = 132, v or v^-1 conjugate to u: False  => separated: True
+  run_f3_b18_L26_11: |<a,b>| = 13200, H(a,b) = 1: True, ord u = 10, ord v = 10, |class(u)| = 132, v or v^-1 conjugate to u: False  => separated: True
+  run_f3_b18_L26_12: |<a,b>| = 13200, H(a,b) = 1: True, ord u = 10, ord v = 10, |class(u)| = 132, v or v^-1 conjugate to u: False  => separated: True
+  run_f3_b18_L26_13: |<a,b>| = 660, H(a,b) = 1: True, ord u = 6, ord v = 5, |class(u)| = 110, v or v^-1 conjugate to u: False  => separated: True
+  run_f3_b18_L26_14: |<a,b>| = 660, H(a,b) = 1: True, ord u = 6, ord v = 5, |class(u)| = 110, v or v^-1 conjugate to u: False  => separated: True
+  run_f3_b18_L26_15: |<a,b>| = 660, H(a,b) = 1: True, ord u = 6, ord v = 5, |class(u)| = 110, v or v^-1 conjugate to u: False  => separated: True
+  run_f3_b18_L26_16: |<a,b>| = 660, H(a,b) = 1: True, ord u = 6, ord v = 5, |class(u)| = 110, v or v^-1 conjugate to u: False  => separated: True
+
+## GAP quotient separation: case file cases_f3_hubnew.g, output gap_f3_hubnew.out
+#   cases in file: 4; SEPARATED: 4; 'no separation in the target list': 0
+  f3hub_new0: SEPARATED by A5 (2 epis); orders u,v: 5 1
+  f3hub_new1: SEPARATED by A5 (2 epis); orders u,v: 5 1
+  f3hub_new2: SEPARATED by A5 (2 epis); orders u,v: 5 1
+  f3hub_new3: SEPARATED by A5 (2 epis); orders u,v: 5 1
+#   permutation re-check (experiments/round33_e977_permcheck.py):
+#   (re-check of the cases with a SEPARATED block; cases without one are listed above as no separation, or were not reached before the timeout)
+  f3hub_new0: |<a,b>| = 60, H(a,b) = 1: True, ord u = 5, ord v = 1, |class(u)| = 12, v or v^-1 conjugate to u: False  => separated: True
+  f3hub_new1: |<a,b>| = 60, H(a,b) = 1: True, ord u = 5, ord v = 1, |class(u)| = 12, v or v^-1 conjugate to u: False  => separated: True
+  f3hub_new2: |<a,b>| = 60, H(a,b) = 1: True, ord u = 5, ord v = 1, |class(u)| = 12, v or v^-1 conjugate to u: False  => separated: True
+  f3hub_new3: |<a,b>| = 60, H(a,b) = 1: True, ord u = 5, ord v = 1, |class(u)| = 12, v or v^-1 conjugate to u: False  => separated: True
+
+## GAP quotient separation: case file cases_f3_rest37.g, output gap_f3_rest37.out
+#   cases in file: 37; SEPARATED: 3; 'no separation in the target list': 5
+  run_f3_b18_L26_17: no separation in the target list
+  run_f3_b18_L26_18: no separation in the target list
+  run_f3_b18_L26_19: no separation in the target list
+  run_f3_b18_L26_20: SEPARATED by SL(2,5) (1 epis); orders u,v: 24 4
+  run_f3_b18_L26_21: no separation in the target list
+  run_f3_b18_L26_22: SEPARATED by SL(2,7) (2 epis); orders u,v: 48 48
+  run_f3_b18_L26_23: no separation in the target list
+  run_f3_b18_L26_24: SEPARATED by PSL(2,7) (3 epis); orders u,v: 3 2
+#   permutation re-check (experiments/round33_e977_permcheck.py):
+#   (re-check of the cases with a SEPARATED block; cases without one are listed above as no separation, or were not reached before the timeout)
+  run_f3_b18_L26_20: |<a,b>| = 480, H(a,b) = 1: True, ord u = 24, ord v = 4, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  run_f3_b18_L26_22: |<a,b>| = 2016, H(a,b) = 1: True, ord u = 48, ord v = 48, |class(u)| = 42, v or v^-1 conjugate to u: False  => separated: True
+  run_f3_b18_L26_24: |<a,b>| = 168, H(a,b) = 1: True, ord u = 3, ord v = 2, |class(u)| = 56, v or v^-1 conjugate to u: False  => separated: True
+
+## GAP quotient separation: case file cases_f3_stab12.g, output gap_f3_stab12.out
+#   cases in file: 12; SEPARATED: 12; 'no separation in the target list': 4
+  f3stab_c1_k1: SEPARATED by PSL(2,7) (3 epis); orders u,v: 3 4
+  f3stab_c1_k-1: SEPARATED by PSL(2,7) (3 epis); orders u,v: 3 7
+  f3stab_c1_k2: SEPARATED by PSL(2,7) (3 epis); orders u,v: 3 7
+  f3stab_c1_k-2: SEPARATED by PSL(2,7) (3 epis); orders u,v: 3 4
+  f3stab_c1_k3: no separation in the target list
+  f3stab_c1_k-3: no separation in the target list
+  f3stab_c2_k1: SEPARATED by PSL(2,7) (3 epis); orders u,v: 3 4
+  f3stab_c2_k-1: SEPARATED by PSL(2,7) (3 epis); orders u,v: 3 7
+  f3stab_c2_k2: SEPARATED by PSL(2,7) (3 epis); orders u,v: 3 7
+  f3stab_c2_k-2: SEPARATED by PSL(2,7) (3 epis); orders u,v: 3 4
+  f3stab_c2_k3: no separation in the target list
+  f3stab_c2_k-3: no separation in the target list
+  f3stab_c3_k1: SEPARATED by PSL(2,7) (3 epis); orders u,v: 7 3
+  f3stab_c3_k-1: SEPARATED by PSL(2,7) (3 epis); orders u,v: 7 4
+  f3stab_c3_k2: SEPARATED by PSL(2,7) (3 epis); orders u,v: 7 4
+  f3stab_c3_k-2: SEPARATED by PSL(2,7) (3 epis); orders u,v: 7 3
+#   permutation re-check (experiments/round33_e977_permcheck.py):
+#   (re-check of the cases with a SEPARATED block; cases without one are listed above as no separation, or were not reached before the timeout)
+  f3stab_c1_k1: |<a,b>| = 168, H(a,b) = 1: True, ord u = 3, ord v = 4, |class(u)| = 56, v or v^-1 conjugate to u: False  => separated: True
+  f3stab_c1_k-1: |<a,b>| = 168, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 56, v or v^-1 conjugate to u: False  => separated: True
+  f3stab_c1_k2: |<a,b>| = 168, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 56, v or v^-1 conjugate to u: False  => separated: True
+  f3stab_c1_k-2: |<a,b>| = 168, H(a,b) = 1: True, ord u = 3, ord v = 4, |class(u)| = 56, v or v^-1 conjugate to u: False  => separated: True
+  f3stab_c2_k1: |<a,b>| = 168, H(a,b) = 1: True, ord u = 3, ord v = 4, |class(u)| = 56, v or v^-1 conjugate to u: False  => separated: True
+  f3stab_c2_k-1: |<a,b>| = 168, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 56, v or v^-1 conjugate to u: False  => separated: True
+  f3stab_c2_k2: |<a,b>| = 168, H(a,b) = 1: True, ord u = 3, ord v = 7, |class(u)| = 56, v or v^-1 conjugate to u: False  => separated: True
+  f3stab_c2_k-2: |<a,b>| = 168, H(a,b) = 1: True, ord u = 3, ord v = 4, |class(u)| = 56, v or v^-1 conjugate to u: False  => separated: True
+  f3stab_c3_k1: |<a,b>| = 168, H(a,b) = 1: True, ord u = 7, ord v = 3, |class(u)| = 24, v or v^-1 conjugate to u: False  => separated: True
+  f3stab_c3_k-1: |<a,b>| = 168, H(a,b) = 1: True, ord u = 7, ord v = 4, |class(u)| = 24, v or v^-1 conjugate to u: False  => separated: True
+  f3stab_c3_k2: |<a,b>| = 168, H(a,b) = 1: True, ord u = 7, ord v = 4, |class(u)| = 24, v or v^-1 conjugate to u: False  => separated: True
+  f3stab_c3_k-2: |<a,b>| = 168, H(a,b) = 1: True, ord u = 7, ord v = 3, |class(u)| = 24, v or v^-1 conjugate to u: False  => separated: True
+
+## GAP quotient separation: case file cases_rest.g, output gap_rest.out
+#   cases in file: 372; SEPARATED: 62; 'no separation in the target list': 10
+  rest_V20c_v20c_b22_L28_0: SEPARATED by PSL(2,23) (42 epis); orders u,v: 11 3
+  rest_V20c_v20c_b22_L28_1: SEPARATED by PSL(2,23) (42 epis); orders u,v: 3 11
+  rest_V20c_v20c_b22_L28_2: SEPARATED by SL(2,5) (1 epis); orders u,v: 4 24
+  rest_V20c_v20c_b22_L28_3: SEPARATED by SL(2,5) (1 epis); orders u,v: 4 24
+  rest_V20c_v20c_b22_L28_4: SEPARATED by SL(2,5) (1 epis); orders u,v: 4 24
+  rest_V20c_v20c_b22_L28_5: SEPARATED by SL(2,5) (1 epis); orders u,v: 4 24
+  rest_V20c_v20c_b22_L28_6: SEPARATED by SL(2,5) (1 epis); orders u,v: 4 24
+  rest_V20c_v20c_b22_L28_7: SEPARATED by SL(2,5) (1 epis); orders u,v: 4 24
+  rest_V20c_v20c_b22_L28_8: SEPARATED by PSL(2,23) (42 epis); orders u,v: 3 11
+  rest_V20c_v20c_b22_L28_9: SEPARATED by SL(2,5) (1 epis); orders u,v: 4 24
+  rest_V20c_v20c_b22_L28_10: SEPARATED by SL(2,5) (1 epis); orders u,v: 4 24
+  rest_V20c_v20c_b22_L28_11: SEPARATED by SL(2,5) (1 epis); orders u,v: 4 24
+  rest_V20c_v20c_b22_L28_12: SEPARATED by SL(2,5) (1 epis); orders u,v: 4 24
+  rest_V20c_v20c_b22_L28_13: SEPARATED by SL(2,5) (1 epis); orders u,v: 4 24
+  rest_V20c_v20c_b22_L28_14: SEPARATED by SL(2,5) (1 epis); orders u,v: 4 24
+  rest_V20c_v20c_b22_L28_15: SEPARATED by PSL(2,23) (42 epis); orders u,v: 11 3
+  rest_V20c_v20c_b22_L28_16: SEPARATED by PSL(2,23) (42 epis); orders u,v: 3 11
+  rest_V20c_v20c_b22_L28_17: no separation in the target list
+  rest_V20c_v20c_b22_L28_18: SEPARATED by PSL(2,23) (42 epis); orders u,v: 3 11
+  rest_V20c_v20c_b22_L28_19: SEPARATED by PSL(2,23) (42 epis); orders u,v: 3 11
+  rest_V20c_v20c_b22_L28_20: no separation in the target list
+  rest_V20c_v20c_b22_L28_21: SEPARATED by PSL(2,23) (42 epis); orders u,v: 3 11
+  rest_V20c_v20c_b22_L28_22: SEPARATED by PSL(2,23) (42 epis); orders u,v: 3 11
+  rest_V20c_v20c_b22_L28_23: SEPARATED by SL(2,5) (1 epis); orders u,v: 4 24
+  rest_V20c_v20c_b22_L28_24: no separation in the target list
+  rest_V20c_v20c_b22_L28_25: no separation in the target list
+  rest_V20c_v20c_b22_L28_26: no separation in the target list
+  rest_U18a_u18a_b22_L26_0: no separation in the target list
+  rest_U18a_u18a_b22_L26_1: SEPARATED by SL(2,5) (1 epis); orders u,v: 24 24
+  rest_U18a_u18a_b22_L26_2: SEPARATED by SL(2,5) (1 epis); orders u,v: 24 24
+  rest_U18a_u18a_b22_L26_3: SEPARATED by SL(2,5) (1 epis); orders u,v: 24 4
+  rest_U18a_u18a_b22_L26_4: SEPARATED by SL(2,5) (1 epis); orders u,v: 24 4
+  rest_U18a_u18a_b22_L26_5: SEPARATED by SL(2,5) (1 epis); orders u,v: 24 24
+  rest_U18a_u18a_b22_L26_6: SEPARATED by SL(2,5) (2 epis); orders u,v: 24 24
+  rest_U18a_u18a_b22_L26_7: SEPARATED by SL(2,5) (2 epis); orders u,v: 24 24
+  rest_U18a_u18a_b22_L26_8: SEPARATED by PSL(2,19) (6 epis); orders u,v: 5 10
+  rest_U18a_u18a_b22_L26_9: SEPARATED by SL(2,7) (1 epis); orders u,v: 48 48
+  rest_U18a_u18a_b22_L26_10: SEPARATED by SL(2,7) (1 epis); orders u,v: 48 48
+  rest_U18a_u18a_b22_L26_11: SEPARATED by SL(2,7) (1 epis); orders u,v: 48 48
+  rest_U18a_u18a_b22_L26_12: no separation in the target list
+  rest_U18a_u18a_b22_L26_13: no separation in the target list
+  rest_U18a_u18a_b22_L26_14: no separation in the target list
+  rest_U18a_u18a_b22_L26_15: SEPARATED by SL(2,9) (1 epis); orders u,v: 80 8
+  rest_U18a_u18a_b22_L26_16: SEPARATED by PSL(2,8) (2 epis); orders u,v: 9 9
+  rest_U18a_u18a_b22_L26_17: SEPARATED by A5 (2 epis); orders u,v: 5 3
+  rest_U18a_u18a_b22_L26_18: SEPARATED by SL(2,11) (1 epis); orders u,v: 10 120
+  rest_U18a_u18a_b22_L26_19: SEPARATED by A5 (1 epis); orders u,v: 3 5
+  rest_U18a_u18a_b22_L26_20: SEPARATED by SL(2,5) (1 epis); orders u,v: 4 4
+  rest_U18a_u18a_b22_L26_21: SEPARATED by A5 (4 epis); orders u,v: 5 3
+  rest_U18a_u18a_b22_L26_22: SEPARATED by A5 (4 epis); orders u,v: 5 3
+  rest_U18a_u18a_b22_L26_23: SEPARATED by A5 (4 epis); orders u,v: 5 2
+  rest_U18a_u18a_b22_L26_24: SEPARATED by A5 (4 epis); orders u,v: 5 2
+  rest_U18a_u18a_b22_L26_25: SEPARATED by A5 (4 epis); orders u,v: 3 2
+  rest_U18a_u18a_b22_L26_26: SEPARATED by SL(2,7) (2 epis); orders u,v: 48 48
+  rest_U18a_u18a_b22_L26_27: SEPARATED by SL(2,9) (1 epis); orders u,v: 8 8
+  rest_U18a_u18a_b22_L26_28: SEPARATED by SL(2,5) (2 epis); orders u,v: 4 24
+  rest_U18a_u18a_b22_L26_29: SEPARATED by SL(2,5) (2 epis); orders u,v: 4 8
+  rest_U18a_u18a_b22_L26_30: SEPARATED by SL(2,5) (2 epis); orders u,v: 24 8
+  rest_U18a_u18a_b22_L26_31: SEPARATED by PSL(2,11) (1 epis); orders u,v: 2 6
+  rest_U18a_u18a_b22_L26_32: SEPARATED by PSL(2,11) (1 epis); orders u,v: 2 6
+  rest_U18a_u18a_b22_L26_33: SEPARATED by PSL(2,23) (1 epis); orders u,v: 11 11
+  rest_U18a_u18a_b22_L26_34: SEPARATED by A5 (1 epis); orders u,v: 5 3
+  rest_U18a_u18a_b22_L26_35: no separation in the target list
+  rest_U18a_u18a_b22_L26_36: SEPARATED by SL(2,7) (1 epis); orders u,v: 48 48
+  rest_U18a_u18a_b22_L26_37: SEPARATED by PSL(2,16) (2 epis); orders u,v: 3 15
+  rest_U18a_u18a_b22_L26_38: SEPARATED by PSL(2,7) (1 epis); orders u,v: 4 7
+  rest_U18a_u18a_b22_L26_39: SEPARATED by A5 (2 epis); orders u,v: 3 5
+  rest_U18a_u18a_b22_L26_40: SEPARATED by A5 (2 epis); orders u,v: 5 3
+  rest_U18a_u18a_b22_L26_41: SEPARATED by A5 (2 epis); orders u,v: 5 3
+  rest_U18a_u18a_b22_L26_42: SEPARATED by A5 (2 epis); orders u,v: 3 5
+  rest_U18a_u18a_b22_L26_43: SEPARATED by SL(2,5) (1 epis); orders u,v: 8 4
+  rest_U18a_u18a_b22_L28_44: SEPARATED by SL(2,9) (1 epis); orders u,v: 8 8
+#   permutation re-check (experiments/round33_e977_permcheck.py):
+#   (re-check of the cases with a SEPARATED block; cases without one are listed above as no separation, or were not reached before the timeout)
+  rest_V20c_v20c_b22_L28_0: |<a,b>| = 6072, H(a,b) = 1: True, ord u = 11, ord v = 3, |class(u)| = 552, v or v^-1 conjugate to u: False  => separated: True
+  rest_V20c_v20c_b22_L28_1: |<a,b>| = 6072, H(a,b) = 1: True, ord u = 3, ord v = 11, |class(u)| = 506, v or v^-1 conjugate to u: False  => separated: True
+  rest_V20c_v20c_b22_L28_2: |<a,b>| = 480, H(a,b) = 1: True, ord u = 4, ord v = 24, |class(u)| = 30, v or v^-1 conjugate to u: False  => separated: True
+  rest_V20c_v20c_b22_L28_3: |<a,b>| = 480, H(a,b) = 1: True, ord u = 4, ord v = 24, |class(u)| = 30, v or v^-1 conjugate to u: False  => separated: True
+  rest_V20c_v20c_b22_L28_4: |<a,b>| = 480, H(a,b) = 1: True, ord u = 4, ord v = 24, |class(u)| = 30, v or v^-1 conjugate to u: False  => separated: True
+  rest_V20c_v20c_b22_L28_5: |<a,b>| = 480, H(a,b) = 1: True, ord u = 4, ord v = 24, |class(u)| = 30, v or v^-1 conjugate to u: False  => separated: True
+  rest_V20c_v20c_b22_L28_6: |<a,b>| = 480, H(a,b) = 1: True, ord u = 4, ord v = 24, |class(u)| = 30, v or v^-1 conjugate to u: False  => separated: True
+  rest_V20c_v20c_b22_L28_7: |<a,b>| = 480, H(a,b) = 1: True, ord u = 4, ord v = 24, |class(u)| = 30, v or v^-1 conjugate to u: False  => separated: True
+  rest_V20c_v20c_b22_L28_8: |<a,b>| = 6072, H(a,b) = 1: True, ord u = 3, ord v = 11, |class(u)| = 506, v or v^-1 conjugate to u: False  => separated: True
+  rest_V20c_v20c_b22_L28_9: |<a,b>| = 480, H(a,b) = 1: True, ord u = 4, ord v = 24, |class(u)| = 30, v or v^-1 conjugate to u: False  => separated: True
+  rest_V20c_v20c_b22_L28_10: |<a,b>| = 480, H(a,b) = 1: True, ord u = 4, ord v = 24, |class(u)| = 30, v or v^-1 conjugate to u: False  => separated: True
+  rest_V20c_v20c_b22_L28_11: |<a,b>| = 480, H(a,b) = 1: True, ord u = 4, ord v = 24, |class(u)| = 30, v or v^-1 conjugate to u: False  => separated: True
+  rest_V20c_v20c_b22_L28_12: |<a,b>| = 480, H(a,b) = 1: True, ord u = 4, ord v = 24, |class(u)| = 30, v or v^-1 conjugate to u: False  => separated: True
+  rest_V20c_v20c_b22_L28_13: |<a,b>| = 480, H(a,b) = 1: True, ord u = 4, ord v = 24, |class(u)| = 30, v or v^-1 conjugate to u: False  => separated: True
+  rest_V20c_v20c_b22_L28_14: |<a,b>| = 480, H(a,b) = 1: True, ord u = 4, ord v = 24, |class(u)| = 30, v or v^-1 conjugate to u: False  => separated: True
+  rest_V20c_v20c_b22_L28_15: |<a,b>| = 6072, H(a,b) = 1: True, ord u = 11, ord v = 3, |class(u)| = 552, v or v^-1 conjugate to u: False  => separated: True
+  rest_V20c_v20c_b22_L28_16: |<a,b>| = 6072, H(a,b) = 1: True, ord u = 3, ord v = 11, |class(u)| = 506, v or v^-1 conjugate to u: False  => separated: True
+  rest_V20c_v20c_b22_L28_18: |<a,b>| = 6072, H(a,b) = 1: True, ord u = 3, ord v = 11, |class(u)| = 506, v or v^-1 conjugate to u: False  => separated: True
+  rest_V20c_v20c_b22_L28_19: |<a,b>| = 6072, H(a,b) = 1: True, ord u = 3, ord v = 11, |class(u)| = 506, v or v^-1 conjugate to u: False  => separated: True
+  rest_V20c_v20c_b22_L28_21: |<a,b>| = 6072, H(a,b) = 1: True, ord u = 3, ord v = 11, |class(u)| = 506, v or v^-1 conjugate to u: False  => separated: True
+  rest_V20c_v20c_b22_L28_22: |<a,b>| = 6072, H(a,b) = 1: True, ord u = 3, ord v = 11, |class(u)| = 506, v or v^-1 conjugate to u: False  => separated: True
+  rest_V20c_v20c_b22_L28_23: |<a,b>| = 480, H(a,b) = 1: True, ord u = 4, ord v = 24, |class(u)| = 30, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_1: |<a,b>| = 480, H(a,b) = 1: True, ord u = 24, ord v = 24, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_2: |<a,b>| = 480, H(a,b) = 1: True, ord u = 24, ord v = 24, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_3: |<a,b>| = 480, H(a,b) = 1: True, ord u = 24, ord v = 4, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_4: |<a,b>| = 480, H(a,b) = 1: True, ord u = 24, ord v = 4, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_5: |<a,b>| = 480, H(a,b) = 1: True, ord u = 24, ord v = 24, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_6: |<a,b>| = 480, H(a,b) = 1: True, ord u = 24, ord v = 24, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_7: |<a,b>| = 480, H(a,b) = 1: True, ord u = 24, ord v = 24, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_8: |<a,b>| = 3420, H(a,b) = 1: True, ord u = 5, ord v = 10, |class(u)| = 342, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_9: |<a,b>| = 2016, H(a,b) = 1: True, ord u = 48, ord v = 48, |class(u)| = 42, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_10: |<a,b>| = 2016, H(a,b) = 1: True, ord u = 48, ord v = 48, |class(u)| = 42, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_11: |<a,b>| = 2016, H(a,b) = 1: True, ord u = 48, ord v = 48, |class(u)| = 42, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_15: |<a,b>| = 5760, H(a,b) = 1: True, ord u = 80, ord v = 8, |class(u)| = 72, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_16: |<a,b>| = 504, H(a,b) = 1: True, ord u = 9, ord v = 9, |class(u)| = 56, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_17: |<a,b>| = 60, H(a,b) = 1: True, ord u = 5, ord v = 3, |class(u)| = 12, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_18: |<a,b>| = 13200, H(a,b) = 1: True, ord u = 10, ord v = 120, |class(u)| = 132, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_19: |<a,b>| = 60, H(a,b) = 1: True, ord u = 3, ord v = 5, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_20: |<a,b>| = 480, H(a,b) = 1: True, ord u = 4, ord v = 4, |class(u)| = 30, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_21: |<a,b>| = 60, H(a,b) = 1: True, ord u = 5, ord v = 3, |class(u)| = 12, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_22: |<a,b>| = 60, H(a,b) = 1: True, ord u = 5, ord v = 3, |class(u)| = 12, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_23: |<a,b>| = 60, H(a,b) = 1: True, ord u = 5, ord v = 2, |class(u)| = 12, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_24: |<a,b>| = 60, H(a,b) = 1: True, ord u = 5, ord v = 2, |class(u)| = 12, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_25: |<a,b>| = 60, H(a,b) = 1: True, ord u = 3, ord v = 2, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_26: |<a,b>| = 2016, H(a,b) = 1: True, ord u = 48, ord v = 48, |class(u)| = 42, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_27: |<a,b>| = 5760, H(a,b) = 1: True, ord u = 8, ord v = 8, |class(u)| = 90, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_28: |<a,b>| = 480, H(a,b) = 1: True, ord u = 4, ord v = 24, |class(u)| = 30, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_29: |<a,b>| = 480, H(a,b) = 1: True, ord u = 4, ord v = 8, |class(u)| = 30, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_30: |<a,b>| = 480, H(a,b) = 1: True, ord u = 24, ord v = 8, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_31: |<a,b>| = 660, H(a,b) = 1: True, ord u = 2, ord v = 6, |class(u)| = 55, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_32: |<a,b>| = 660, H(a,b) = 1: True, ord u = 2, ord v = 6, |class(u)| = 55, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_33: |<a,b>| = 6072, H(a,b) = 1: True, ord u = 11, ord v = 11, |class(u)| = 552, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_34: |<a,b>| = 60, H(a,b) = 1: True, ord u = 5, ord v = 3, |class(u)| = 12, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_36: |<a,b>| = 2016, H(a,b) = 1: True, ord u = 48, ord v = 48, |class(u)| = 42, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_37: |<a,b>| = 4080, H(a,b) = 1: True, ord u = 3, ord v = 15, |class(u)| = 272, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_38: |<a,b>| = 168, H(a,b) = 1: True, ord u = 4, ord v = 7, |class(u)| = 42, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_39: |<a,b>| = 60, H(a,b) = 1: True, ord u = 3, ord v = 5, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_40: |<a,b>| = 60, H(a,b) = 1: True, ord u = 5, ord v = 3, |class(u)| = 12, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_41: |<a,b>| = 60, H(a,b) = 1: True, ord u = 5, ord v = 3, |class(u)| = 12, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_42: |<a,b>| = 60, H(a,b) = 1: True, ord u = 3, ord v = 5, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L26_43: |<a,b>| = 480, H(a,b) = 1: True, ord u = 8, ord v = 4, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  rest_U18a_u18a_b22_L28_44: |<a,b>| = 5760, H(a,b) = 1: True, ord u = 8, ord v = 8, |class(u)| = 90, v or v^-1 conjugate to u: False  => separated: True
+
+## GAP quotient separation: case file cases_u18a_b22.g, output gap_u18a_b22.out
+#   cases in file: 76; SEPARATED: 27; 'no separation in the target list': 4
+  run_u18a_b22_L26_0: SEPARATED by SL(2,7) (2 epis); orders u,v: 48 48
+  run_u18a_b22_L26_1: SEPARATED by SL(2,7) (2 epis); orders u,v: 48 48
+  run_u18a_b22_L26_2: SEPARATED by PSL(2,11) (1 epis); orders u,v: 3 11
+  run_u18a_b22_L26_3: SEPARATED by A5 (2 epis); orders u,v: 3 5
+  run_u18a_b22_L26_4: SEPARATED by SL(2,5) (2 epis); orders u,v: 24 24
+  run_u18a_b22_L26_5: SEPARATED by SL(2,5) (2 epis); orders u,v: 24 24
+  run_u18a_b22_L26_6: SEPARATED by PSL(2,17) (12 epis); orders u,v: 9 17
+  run_u18a_b22_L26_7: SEPARATED by A5 (1 epis); orders u,v: 5 3
+  run_u18a_b22_L26_8: SEPARATED by SL(2,11) (1 epis); orders u,v: 10 10
+  run_u18a_b22_L26_9: SEPARATED by PSL(2,23) (1 epis); orders u,v: 23 11
+  run_u18a_b22_L26_10: SEPARATED by PSL(2,23) (1 epis); orders u,v: 23 11
+  run_u18a_b22_L26_11: no separation in the target list
+  run_u18a_b22_L26_12: SEPARATED by SL(2,7) (1 epis); orders u,v: 48 6
+  run_u18a_b22_L26_13: SEPARATED by SL(2,7) (1 epis); orders u,v: 48 48
+  run_u18a_b22_L26_14: SEPARATED by SL(2,7) (1 epis); orders u,v: 6 48
+  run_u18a_b22_L26_15: SEPARATED by SL(2,5) (2 epis); orders u,v: 24 24
+  run_u18a_b22_L26_16: SEPARATED by SL(2,5) (2 epis); orders u,v: 24 24
+  run_u18a_b22_L26_17: SEPARATED by A7 (11 epis); orders u,v: 5 3
+  run_u18a_b22_L26_18: SEPARATED by SL(2,5) (1 epis); orders u,v: 24 24
+  run_u18a_b22_L26_19: SEPARATED by SL(2,5) (1 epis); orders u,v: 24 4
+  run_u18a_b22_L26_20: SEPARATED by SL(2,5) (1 epis); orders u,v: 24 4
+  run_u18a_b22_L26_21: SEPARATED by A6 (1 epis); orders u,v: 3 5
+  run_u18a_b22_L26_22: SEPARATED by A6 (1 epis); orders u,v: 3 4
+  run_u18a_b22_L26_23: SEPARATED by A6 (1 epis); orders u,v: 5 4
+  run_u18a_b22_L26_24: no separation in the target list
+  run_u18a_b22_L26_25: no separation in the target list
+  run_u18a_b22_L26_26: no separation in the target list
+  run_u18a_b22_L26_27: SEPARATED by A5 (1 epis); orders u,v: 5 3
+  run_u18a_b22_L26_28: SEPARATED by SL(2,9) (1 epis); orders u,v: 16 8
+  run_u18a_b22_L26_29: SEPARATED by PSL(2,7) (1 epis); orders u,v: 4 7
+  run_u18a_b22_L26_30: SEPARATED by SL(2,5) (1 epis); orders u,v: 24 24
+#   permutation re-check (experiments/round33_e977_permcheck.py):
+#   (re-check of the cases with a SEPARATED block; cases without one are listed above as no separation, or were not reached before the timeout)
+  run_u18a_b22_L26_0: |<a,b>| = 2016, H(a,b) = 1: True, ord u = 48, ord v = 48, |class(u)| = 42, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_1: |<a,b>| = 2016, H(a,b) = 1: True, ord u = 48, ord v = 48, |class(u)| = 42, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_2: |<a,b>| = 660, H(a,b) = 1: True, ord u = 3, ord v = 11, |class(u)| = 110, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_3: |<a,b>| = 60, H(a,b) = 1: True, ord u = 3, ord v = 5, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_4: |<a,b>| = 480, H(a,b) = 1: True, ord u = 24, ord v = 24, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_5: |<a,b>| = 480, H(a,b) = 1: True, ord u = 24, ord v = 24, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_6: |<a,b>| = 2448, H(a,b) = 1: True, ord u = 9, ord v = 17, |class(u)| = 272, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_7: |<a,b>| = 60, H(a,b) = 1: True, ord u = 5, ord v = 3, |class(u)| = 12, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_8: |<a,b>| = 13200, H(a,b) = 1: True, ord u = 10, ord v = 10, |class(u)| = 132, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_9: |<a,b>| = 6072, H(a,b) = 1: True, ord u = 23, ord v = 11, |class(u)| = 264, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_10: |<a,b>| = 6072, H(a,b) = 1: True, ord u = 23, ord v = 11, |class(u)| = 264, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_12: |<a,b>| = 2016, H(a,b) = 1: True, ord u = 48, ord v = 6, |class(u)| = 42, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_13: |<a,b>| = 2016, H(a,b) = 1: True, ord u = 48, ord v = 48, |class(u)| = 42, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_14: |<a,b>| = 2016, H(a,b) = 1: True, ord u = 6, ord v = 48, |class(u)| = 56, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_15: |<a,b>| = 480, H(a,b) = 1: True, ord u = 24, ord v = 24, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_16: |<a,b>| = 480, H(a,b) = 1: True, ord u = 24, ord v = 24, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_17: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 5, ord v = 3, |class(u)| = 504, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_18: |<a,b>| = 480, H(a,b) = 1: True, ord u = 24, ord v = 24, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_19: |<a,b>| = 480, H(a,b) = 1: True, ord u = 24, ord v = 4, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_20: |<a,b>| = 480, H(a,b) = 1: True, ord u = 24, ord v = 4, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_21: |<a,b>| = 360, H(a,b) = 1: True, ord u = 3, ord v = 5, |class(u)| = 40, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_22: |<a,b>| = 360, H(a,b) = 1: True, ord u = 3, ord v = 4, |class(u)| = 40, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_23: |<a,b>| = 360, H(a,b) = 1: True, ord u = 5, ord v = 4, |class(u)| = 72, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_27: |<a,b>| = 60, H(a,b) = 1: True, ord u = 5, ord v = 3, |class(u)| = 12, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_28: |<a,b>| = 5760, H(a,b) = 1: True, ord u = 16, ord v = 8, |class(u)| = 72, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_29: |<a,b>| = 168, H(a,b) = 1: True, ord u = 4, ord v = 7, |class(u)| = 42, v or v^-1 conjugate to u: False  => separated: True
+  run_u18a_b22_L26_30: |<a,b>| = 480, H(a,b) = 1: True, ord u = 24, ord v = 24, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+
+## GAP quotient separation: case file cases_v20b_L26.g, output gap_v20b_L26.out
+#   cases in file: 2; SEPARATED: 2; 'no separation in the target list': 0
+  run_v20b_b22_L26_0: SEPARATED by PSL(2,13) (1 epis); orders u,v: 2 6
+  run_v20b_b22_L26_1: SEPARATED by PSL(2,37) (2 epis); orders u,v: 19 19
+#   permutation re-check (experiments/round33_e977_permcheck.py):
+#   (re-check of the cases with a SEPARATED block; cases without one are listed above as no separation, or were not reached before the timeout)
+  run_v20b_b22_L26_0: |<a,b>| = 1092, H(a,b) = 1: True, ord u = 2, ord v = 6, |class(u)| = 91, v or v^-1 conjugate to u: False  => separated: True
+  run_v20b_b22_L26_1: |<a,b>| = 25308, H(a,b) = 1: True, ord u = 19, ord v = 19, |class(u)| = 1332, v or v^-1 conjugate to u: False  => separated: True
+
+## GAP quotient separation: case file cases_v20b_L28.g, output gap_v20b_L28.out
+#   cases in file: 24; SEPARATED: 4; 'no separation in the target list': 0
+  run_v20b_b22_L28_0: SEPARATED by SL(2,13) (1 epis); orders u,v: 168 12
+  run_v20b_b22_L28_1: SEPARATED by SL(2,13) (1 epis); orders u,v: 168 12
+  run_v20b_b22_L28_2: SEPARATED by SL(2,13) (1 epis); orders u,v: 168 12
+  run_v20b_b22_L28_3: SEPARATED by SL(2,13) (1 epis); orders u,v: 168 12
+#   permutation re-check (experiments/round33_e977_permcheck.py):
+#   (re-check of the cases with a SEPARATED block; cases without one are listed above as no separation, or were not reached before the timeout)
+  run_v20b_b22_L28_0: |<a,b>| = 26208, H(a,b) = 1: True, ord u = 168, ord v = 12, |class(u)| = 156, v or v^-1 conjugate to u: False  => separated: True
+  run_v20b_b22_L28_1: |<a,b>| = 26208, H(a,b) = 1: True, ord u = 168, ord v = 12, |class(u)| = 156, v or v^-1 conjugate to u: False  => separated: True
+  run_v20b_b22_L28_2: |<a,b>| = 26208, H(a,b) = 1: True, ord u = 168, ord v = 12, |class(u)| = 156, v or v^-1 conjugate to u: False  => separated: True
+  run_v20b_b22_L28_3: |<a,b>| = 26208, H(a,b) = 1: True, ord u = 168, ord v = 12, |class(u)| = 156, v or v^-1 conjugate to u: False  => separated: True
+
+## GAP quotient separation: case file cases_v20c_L28.g, output gap_v20c_L28.out
+#   cases in file: 53; SEPARATED: 22; 'no separation in the target list': 4
+  run_v20c_b22_L28_0: SEPARATED by A5 (1 epis); orders u,v: 5 3
+  run_v20c_b22_L28_1: SEPARATED by A5 (1 epis); orders u,v: 5 3
+  run_v20c_b22_L28_2: SEPARATED by SL(2,9) (1 epis); orders u,v: 8 8
+  run_v20c_b22_L28_3: SEPARATED by SL(2,5) (1 epis); orders u,v: 4 24
+  run_v20c_b22_L28_4: SEPARATED by SL(2,5) (1 epis); orders u,v: 24 4
+  run_v20c_b22_L28_5: SEPARATED by PSL(2,7) (1 epis); orders u,v: 7 2
+  run_v20c_b22_L28_6: SEPARATED by SL(2,5) (1 epis); orders u,v: 4 24
+  run_v20c_b22_L28_7: SEPARATED by SL(2,5) (1 epis); orders u,v: 4 24
+  run_v20c_b22_L28_8: no separation in the target list
+  run_v20c_b22_L28_9: SEPARATED by SL(2,5) (1 epis); orders u,v: 24 4
+  run_v20c_b22_L28_10: SEPARATED by SL(2,5) (1 epis); orders u,v: 24 4
+  run_v20c_b22_L28_11: no separation in the target list
+  run_v20c_b22_L28_12: SEPARATED by SL(2,5) (2 epis); orders u,v: 4 8
+  run_v20c_b22_L28_13: SEPARATED by SL(2,5) (2 epis); orders u,v: 4 24
+  run_v20c_b22_L28_14: SEPARATED by SL(2,5) (2 epis); orders u,v: 8 24
+  run_v20c_b22_L28_15: SEPARATED by SL(2,5) (1 epis); orders u,v: 4 24
+  run_v20c_b22_L28_16: SEPARATED by SL(2,5) (1 epis); orders u,v: 24 4
+  run_v20c_b22_L28_17: SEPARATED by SL(2,5) (1 epis); orders u,v: 24 4
+  run_v20c_b22_L28_18: SEPARATED by SL(2,5) (1 epis); orders u,v: 24 4
+  run_v20c_b22_L28_19: no separation in the target list
+  run_v20c_b22_L28_20: SEPARATED by A5 (1 epis); orders u,v: 5 3
+  run_v20c_b22_L28_21: SEPARATED by SL(2,13) (1 epis); orders u,v: 12 12
+  run_v20c_b22_L28_22: SEPARATED by SL(2,5) (1 epis); orders u,v: 4 24
+  run_v20c_b22_L28_23: SEPARATED by PSL(2,13) (1 epis); orders u,v: 7 6
+  run_v20c_b22_L28_24: no separation in the target list
+  run_v20c_b22_L28_25: SEPARATED by A5 (1 epis); orders u,v: 5 3
+#   permutation re-check (experiments/round33_e977_permcheck.py):
+#   (re-check of the cases with a SEPARATED block; cases without one are listed above as no separation, or were not reached before the timeout)
+  run_v20c_b22_L28_0: |<a,b>| = 60, H(a,b) = 1: True, ord u = 5, ord v = 3, |class(u)| = 12, v or v^-1 conjugate to u: False  => separated: True
+  run_v20c_b22_L28_1: |<a,b>| = 60, H(a,b) = 1: True, ord u = 5, ord v = 3, |class(u)| = 12, v or v^-1 conjugate to u: False  => separated: True
+  run_v20c_b22_L28_2: |<a,b>| = 5760, H(a,b) = 1: True, ord u = 8, ord v = 8, |class(u)| = 90, v or v^-1 conjugate to u: False  => separated: True
+  run_v20c_b22_L28_3: |<a,b>| = 480, H(a,b) = 1: True, ord u = 4, ord v = 24, |class(u)| = 30, v or v^-1 conjugate to u: False  => separated: True
+  run_v20c_b22_L28_4: |<a,b>| = 480, H(a,b) = 1: True, ord u = 24, ord v = 4, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  run_v20c_b22_L28_5: |<a,b>| = 168, H(a,b) = 1: True, ord u = 7, ord v = 2, |class(u)| = 24, v or v^-1 conjugate to u: False  => separated: True
+  run_v20c_b22_L28_6: |<a,b>| = 480, H(a,b) = 1: True, ord u = 4, ord v = 24, |class(u)| = 30, v or v^-1 conjugate to u: False  => separated: True
+  run_v20c_b22_L28_7: |<a,b>| = 480, H(a,b) = 1: True, ord u = 4, ord v = 24, |class(u)| = 30, v or v^-1 conjugate to u: False  => separated: True
+  run_v20c_b22_L28_9: |<a,b>| = 480, H(a,b) = 1: True, ord u = 24, ord v = 4, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  run_v20c_b22_L28_10: |<a,b>| = 480, H(a,b) = 1: True, ord u = 24, ord v = 4, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  run_v20c_b22_L28_12: |<a,b>| = 480, H(a,b) = 1: True, ord u = 4, ord v = 8, |class(u)| = 30, v or v^-1 conjugate to u: False  => separated: True
+  run_v20c_b22_L28_13: |<a,b>| = 480, H(a,b) = 1: True, ord u = 4, ord v = 24, |class(u)| = 30, v or v^-1 conjugate to u: False  => separated: True
+  run_v20c_b22_L28_14: |<a,b>| = 480, H(a,b) = 1: True, ord u = 8, ord v = 24, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  run_v20c_b22_L28_15: |<a,b>| = 480, H(a,b) = 1: True, ord u = 4, ord v = 24, |class(u)| = 30, v or v^-1 conjugate to u: False  => separated: True
+  run_v20c_b22_L28_16: |<a,b>| = 480, H(a,b) = 1: True, ord u = 24, ord v = 4, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  run_v20c_b22_L28_17: |<a,b>| = 480, H(a,b) = 1: True, ord u = 24, ord v = 4, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  run_v20c_b22_L28_18: |<a,b>| = 480, H(a,b) = 1: True, ord u = 24, ord v = 4, |class(u)| = 20, v or v^-1 conjugate to u: False  => separated: True
+  run_v20c_b22_L28_20: |<a,b>| = 60, H(a,b) = 1: True, ord u = 5, ord v = 3, |class(u)| = 12, v or v^-1 conjugate to u: False  => separated: True
+  run_v20c_b22_L28_21: |<a,b>| = 26208, H(a,b) = 1: True, ord u = 12, ord v = 12, |class(u)| = 182, v or v^-1 conjugate to u: False  => separated: True
+  run_v20c_b22_L28_22: |<a,b>| = 480, H(a,b) = 1: True, ord u = 4, ord v = 24, |class(u)| = 30, v or v^-1 conjugate to u: False  => separated: True
+  run_v20c_b22_L28_23: |<a,b>| = 1092, H(a,b) = 1: True, ord u = 7, ord v = 6, |class(u)| = 156, v or v^-1 conjugate to u: False  => separated: True
+  run_v20c_b22_L28_25: |<a,b>| = 60, H(a,b) = 1: True, ord u = 5, ord v = 3, |class(u)| = 12, v or v^-1 conjugate to u: False  => separated: True
+
+## GAP quotient separation: case file cases_v22Z.g, output gap_v22Z.out
+#   cases in file: 1; SEPARATED: 1; 'no separation in the target list': 0
+  regrZ_v22_36x_0: SEPARATED by PSL(2,8) (1 epis); orders u,v: 3 2
+#   permutation re-check (experiments/round33_e977_permcheck.py):
+#   (re-check of the cases with a SEPARATED block; cases without one are listed above as no separation, or were not reached before the timeout)
+  regrZ_v22_36x_0: |<a,b>| = 504, H(a,b) = 1: True, ord u = 3, ord v = 2, |class(u)| = 56, v or v^-1 conjugate to u: False  => separated: True
+
+## GAP quotient separation: case file cases_v22_L30.g, output gap_v22_L30.out
+#   cases in file: 1; SEPARATED: 1; 'no separation in the target list': 0
+  run_v22_b22_L30_0: SEPARATED by PSL(2,8) (1 epis); orders u,v: 3 2
+#   permutation re-check (experiments/round33_e977_permcheck.py):
+#   (re-check of the cases with a SEPARATED block; cases without one are listed above as no separation, or were not reached before the timeout)
+  run_v22_b22_L30_0: |<a,b>| = 504, H(a,b) = 1: True, ord u = 3, ord v = 2, |class(u)| = 56, v or v^-1 conjugate to u: False  => separated: True
+
+## GAP quotient separation: case file cases_v22_b24.g, output gap_v22_b24.out
+#   cases in file: 4; SEPARATED: 4; 'no separation in the target list': 0
+  run_v22_b24_L28_0: SEPARATED by PSL(2,8) (1 epis); orders u,v: 3 2
+  run_v22_b24_L28_1: SEPARATED by A7 (1 epis); orders u,v: 2 4
+  run_v22_b24_L28_2: SEPARATED by PSL(2,16) (2 epis); orders u,v: 17 17
+  run_v22_b24_L28_3: SEPARATED by SL(2,9) (1 epis); orders u,v: 80 80
+#   permutation re-check (experiments/round33_e977_permcheck.py):
+#   (re-check of the cases with a SEPARATED block; cases without one are listed above as no separation, or were not reached before the timeout)
+  run_v22_b24_L28_0: |<a,b>| = 504, H(a,b) = 1: True, ord u = 3, ord v = 2, |class(u)| = 56, v or v^-1 conjugate to u: False  => separated: True
+  run_v22_b24_L28_1: |<a,b>| = 2520, H(a,b) = 1: True, ord u = 2, ord v = 4, |class(u)| = 105, v or v^-1 conjugate to u: False  => separated: True
+  run_v22_b24_L28_2: |<a,b>| = 4080, H(a,b) = 1: True, ord u = 17, ord v = 17, |class(u)| = 240, v or v^-1 conjugate to u: False  => separated: True
+  run_v22_b24_L28_3: |<a,b>| = 5760, H(a,b) = 1: True, ord u = 80, ord v = 80, |class(u)| = 72, v or v^-1 conjugate to u: False  => separated: True
+
+## Status of every distinct FAMOPEN case (experiments/round36_torus_famstatus.py)
+U18a bwl 20 (L 26, 28, 30): distinct FAMOPEN 53; Round 35 cases 53 ({'run_u18a_Z40_ft: FAMOPEN lines': 53}); new 0: 
+U18a bwl 22 (L 26, 28): distinct FAMOPEN 129; Round 35 cases 53 ({'run_u18a_Z40_ft: FAMOPEN lines': 53}); new 76: 20 separated by SL(2,5), 15 separated by A5, 10 separated by SL(2,7), 9 no separation in the GAP target list (open), 4 separated by SL(2,9), 3 separated by PSL(2,11), 3 separated by PSL(2,23), 3 separated by A6, 2 separated by SL(2,11), 2 separated by PSL(2,7), 1 separated by PSL(2,17), 1 separated by A7, 1 separated by PSL(2,19), 1 separated by PSL(2,8), 1 separated by PSL(2,16)
+   separating groups: SL(2,5) 20, A5 15, SL(2,7) 10, SL(2,9) 4, PSL(2,11) 3, PSL(2,23) 3, A6 3, SL(2,11) 2, PSL(2,7) 2, PSL(2,17) 1, A7 1, PSL(2,19) 1, PSL(2,8) 1, PSL(2,16) 1
+V20b (bwl 22 L 26, 28; bwl 24 L 26): distinct FAMOPEN 224; Round 35 cases 57 ({'run_v20b_Z60_ft: FAMOPEN lines': 57}); new 167: 161 not processed (time), 4 separated by SL(2,13), 1 separated by PSL(2,13), 1 separated by PSL(2,37)
+   separating groups: SL(2,13) 4, PSL(2,13) 1, PSL(2,37) 1
+F3 (bwl 18 L 26, 28; bwl 20 L 26): distinct FAMOPEN 243; Round 35 cases 76 ({'F3 FAMOPEN lines': 76}); new 167: 139 not processed (time), 8 separated by PSL(2,11), 8 separated by SL(2,11), 5 no separation in the GAP target list (open), 2 separated by PSL(2,8), 2 separated by SL(2,5), 2 separated by SL(2,7), 1 separated by PSL(2,7)
+   separating groups: PSL(2,11) 8, SL(2,11) 8, PSL(2,8) 2, SL(2,5) 2, SL(2,7) 2, PSL(2,7) 1
+V22 depth 20 (regression run, exact mode): distinct FAMOPEN 20; Round 35 cases 19 ({'V22 cap 30: FAMOPEN lines': 15, 'run_v22_b24_L26: FAMOPEN lines': 1, 'V22 cap 32 FAMOPEN lines': 1, 'run_v22_b22_L28: FAMOPEN lines': 2}); new 1: 1 separated by PSL(2,8)
+   separating groups: PSL(2,8) 1
+V20c: distinct FAMOPEN 53; Round 35 cases 0 ({}); new 53: 27 separated by SL(2,5), 9 no separation in the GAP target list (open), 9 separated by PSL(2,23), 4 separated by A5, 1 separated by SL(2,9), 1 separated by PSL(2,7), 1 separated by SL(2,13), 1 separated by PSL(2,13)
+   separating groups: SL(2,5) 27, PSL(2,23) 9, A5 4, SL(2,9) 1, PSL(2,7) 1, SL(2,13) 1, PSL(2,13) 1
+V22: distinct FAMOPEN 53; Round 35 cases 49 ({'V22 cap 30: FAMOPEN lines': 44, 'V22 cap 32 FAMOPEN lines': 2, 'run_v22_b22_L28: FAMOPEN lines': 2, 'run_v22_b24_L26: FAMOPEN lines': 1}); new 4: 1 separated by PSL(2,8), 1 separated by A7, 1 separated by PSL(2,16), 1 separated by SL(2,9)
+   separating groups: PSL(2,8) 1, A7 1, PSL(2,16) 1, SL(2,9) 1
+V20a: distinct FAMOPEN 12; Round 35 cases 12 ({'run_v20a_b22_L28: FAMOPEN lines': 1, 'V20a cap 34: FAMOPEN lines': 11}); new 0: 
+
+# New FAMOPEN cases not separated in Round 36 (W, u, v, run): 323
+UNDECIDED [U18a bwl 22 (L 26, 28)] no separation in the GAP target list (open): W xxxxyyXYYXXXyxYXyyXYY u xxxxYxxxyyxYY v xxxxxxxxxyyxYYxy (run u18a_b22_L26)
+UNDECIDED [U18a bwl 22 (L 26, 28)] no separation in the GAP target list (open): W xxxxxyXYYYXyyXXXYYXyy u xxxxxyXXXYYXyy v xxxYxxxYYxyyyxY (run u18a_b22_L26)
+UNDECIDED [U18a bwl 22 (L 26, 28)] no separation in the GAP target list (open): W xxxxxyXYYYXyyXXXYYXyy u xxxxxyXXXYYXyy v xxxxxxYYXyyxxxxxy (run u18a_b22_L26)
+UNDECIDED [U18a bwl 22 (L 26, 28)] no separation in the GAP target list (open): W xxxxxyXYYYXyyXXXYYXyy u xxxYxxxYYxyyyxY v xxxxxxYYXyyxxxxxy (run u18a_b22_L26)
+UNDECIDED [U18a bwl 22 (L 26, 28)] no separation in the GAP target list (open): W xxxyXXYXyyyXYxxxyXXYY u xxxyXXYXyyyXYYYY v xxxyXXyyyyyXyyyXY (run u18a_b22_L26)
+UNDECIDED [U18a bwl 22 (L 26, 28)] no separation in the GAP target list (open): W xxxxyXYYYxyyXXXXYYxyy u xxxxYYXyyyxYXXXY v xxxxyxxxYYxyy (run u18a_b22_L26)
+UNDECIDED [U18a bwl 22 (L 26, 28)] no separation in the GAP target list (open): W xxxxyXYYYxyyXXXXYYxyy u xxxxYYXyyyxYXXXY v xxxxxxxxxxYYYxyy (run u18a_b22_L26)
+UNDECIDED [U18a bwl 22 (L 26, 28)] no separation in the GAP target list (open): W xxxxyXYYYxyyXXXXYYxyy u xxxxyxxxYYxyy v xxxxxxxxxxYYYxyy (run u18a_b22_L26)
+UNDECIDED [U18a bwl 22 (L 26, 28)] no separation in the GAP target list (open): W xxxxxxyXXXXYYYXYXyyXy u xxxxxxyXXXXYYYXyyy v xxxxxxxxxxYYxyyy (run u18a_b22_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXXXXXYXyyXXXXXY u xxxxxYxxxxxYXyyXXXXXY v xxxxxxxyXXXXXYXyXYxxxxxYxxxxxYxxxxxxY (run v20b_b22_L28)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXXXXXYXyyXXXXXY u xxxxxxYxxxxxYXyXXXXXXyxxxxxYY v xxxxxxxxxxYYxxxxxxYxxxxxY (run v20b_b22_L28)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXXXXXYXyyXXXXXY u xxxxxxYxxxxxYXyXXXXXXyxxxxxYY v xxxxxxyXXXXXYxxxxxYxxxxxYxxxxxY (run v20b_b22_L28)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXXXXXYXyyXXXXXY u xxxxxxYxxxxxYXyXXXXXXyxxxxxYY v xxxxxxYxyxxxxxYXYxxxxxYxxxxxY (run v20b_b22_L28)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXXXXXYXyyXXXXXY u xxxxxxYxxxxxYXyXXXXXXyxxxxxYY v xxxxxxYxxxxxxYxxxxxYxxxxxYXyyXXXXXY (run v20b_b22_L28)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXXXXXYXyyXXXXXY u xxxxxxYxxxxxYXyXXXXXXyxxxxxYY v xxxxxxxyXXXXXYXyXYxxxxxYxxxxxYxxxxxxY (run v20b_b22_L28)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXXXXXYXyyXXXXXY u xxxxxxxyXXXXXYXyXXXXXXyXXXXXyxY v xxxxxxxxxxYYxxxxxxYxxxxxY (run v20b_b22_L28)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXXXXXYXyyXXXXXY u xxxxxxxyXXXXXYXyXXXXXXyXXXXXyxY v xxxxxxyXXXXXYxxxxxYxxxxxYxxxxxY (run v20b_b22_L28)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXXXXXYXyyXXXXXY u xxxxxxxyXXXXXYXyXXXXXXyXXXXXyxY v xxxxxxYxyxxxxxYXYxxxxxYxxxxxY (run v20b_b22_L28)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXXXXXYXyyXXXXXY u xxxxxxxyXXXXXYXyXXXXXXyXXXXXyxY v xxxxxxYxxxxxxYxxxxxYxxxxxYXyyXXXXXY (run v20b_b22_L28)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXXXXXYXyyXXXXXY u xxxxxxxyXXXXXYXyXXXXXXyXXXXXyxY v xxxxxxxyXXXXXYXyXYxxxxxYxxxxxYxxxxxxY (run v20b_b22_L28)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXXXXXYXyyXXXXXY u xxxxxxxxxxYYxxxxxxYxxxxxY v xxxxxxxYxyXXXXXyXXXXXXyXXXXXXyxxxxxYY (run v20b_b22_L28)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXXXXXYXyyXXXXXY u xxxxxxyXXXXXYxxxxxYxxxxxYxxxxxY v xxxxxxxYxyXXXXXyXXXXXXyXXXXXXyxxxxxYY (run v20b_b22_L28)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXXXXXYXyyXXXXXY u xxxxxxYxyxxxxxYXYxxxxxYxxxxxY v xxxxxxxYxyXXXXXyXXXXXXyXXXXXXyxxxxxYY (run v20b_b22_L28)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXXXXXYXyyXXXXXY u xxxxxxxYxyXXXXXyXXXXXXyXXXXXXyxxxxxYY v xxxxxxYxxxxxxYxxxxxYxxxxxYXyyXXXXXY (run v20b_b22_L28)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXXXXXYXyyXXXXXY u xxxxxxxYxyXXXXXyXXXXXXyXXXXXXyxxxxxYY v xxxxxxxyXXXXXYXyXYxxxxxYxxxxxYxxxxxxY (run v20b_b22_L28)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXYXyXXXXXYY u xxxxxxyxyxyxyXXXXXY v xxxxxxxxxxYxyxYXXXXXXyXXXXXXY (run v20b_b22_L28)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyxYYYXyxxxxxyy u xxxxxxxxxxxxxxxxyxxxxxy v xxxxxxxxxxxxxxxxxyxxxxxxy (run v20b_b22_L28)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyxyXXXXYxYXyXyXYYY u xxxxxxyXXXXYxYY v xxxxxyXXXXYxYXyXyXyXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyyyXyyXXXXYxYYYY u xxxxxxyXyyXXXXY v xxxxxyXyyXXXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyxyXXXXYxYYYXyXyXY u xxxxxxyXXXXYxYY v xxxxxxyXXXXXyXyXyXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyxyXXXXYxyXyXYYYXy u xxxxxyXXXXYxyXy v xxxxxyXXXXYxYYYYXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxyXXyxYXXXXy v xxxxxxYxYxxYXyXyxYXXXXYYxxY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxyXXyxYXXXXy v xxxxxxYxYxxYXyXYxYXXXXXyyxY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxyXXyxYXXXXy v xxxxxxYxYxxYxyXYxYXXXXXyyXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxyXXyxYXXXXy v xxxxxyXyxYxYxYxYxYXXXXXyxYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxyXXyxYXXXXy v xxxxxyXyXyXyXXyXyxYXXXXYYxY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxyXXyxYXXXXy v xxxxyXYxYxYxYxxYxyXyxYXXXXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYXXXXY v xxxxxyxYXXXXXYxxxxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYXXXXY v xxxxxyxxYXXXXXYxxxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYXXXXY v xxxxxyxxxYXXXXXYxxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYXXXXY v xxxxxyxxxxYXXXXXYxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYXXXXY v xxxxxxxxxxyXyxYXXXXYXXXXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYXXXXY v xxxxxyxxxxyXyxYXXXXYYXXXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYXyXyxYXXXXYYxxY v xxxxxyxYXXXXXYxxxxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYXyXyxYXXXXYYxxY v xxxxxyxxYXXXXXYxxxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYXyXyxYXXXXYYxxY v xxxxxyxxxYXXXXXYxxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYXyXyxYXXXXYYxxY v xxxxxyxxxxYXXXXXYxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYXyXyxYXXXXYYxxY v xxxxxxxxxxyXyxYXXXXYXXXXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYXyXyxYXXXXYYxxY v xxxxxyxxxxyXyxYXXXXYYXXXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYXyXyxYXXXXYYxxY v xxxxxyxxxxyXyxYXXXXYXyxYXXXXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYXyXYxYXXXXXyyxY v xxxxxyxYXXXXXYxxxxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYXyXYxYXXXXXyyxY v xxxxxyxxYXXXXXYxxxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYXyXYxYXXXXXyyxY v xxxxxyxxxYXXXXXYxxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYXyXYxYXXXXXyyxY v xxxxxyxxxxYXXXXXYxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYXyXYxYXXXXXyyxY v xxxxxxxxxxyXyxYXXXXYXXXXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYXyXYxYXXXXXyyxY v xxxxxyxxxxyXyxYXXXXYYXXXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYXyXYxYXXXXXyyxY v xxxxxyxxxxyXyxYXXXXYXyxYXXXXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYxyXYxYXXXXXyyXY v xxxxxyxYXXXXXYxxxxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYxyXYxYXXXXXyyXY v xxxxxyxxYXXXXXYxxxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYxyXYxYXXXXXyyXY v xxxxxyxxxYXXXXXYxxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYxyXYxYXXXXXyyXY v xxxxxyxxxxYXXXXXYxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYxyXYxYXXXXXyyXY v xxxxxxxxxxyXyxYXXXXYXXXXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYxyXYxYXXXXXyyXY v xxxxxyxxxxyXyxYXXXXYYXXXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxxYxYxxYxyXYxYXXXXXyyXY v xxxxxyxxxxyXyxYXXXXYXyxYXXXXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxyXyxYxYxYxYxYXXXXXyxYY v xxxxxyxYXXXXXYxxxxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxyXyxYxYxYxYxYXXXXXyxYY v xxxxxyxxYXXXXXYxxxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxyXyxYxYxYxYxYXXXXXyxYY v xxxxxyxxxYXXXXXYxxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxyXyxYxYxYxYxYXXXXXyxYY v xxxxxyxxxxYXXXXXYxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxyXyxYxYxYxYxYXXXXXyxYY v xxxxxxxxxxyXyxYXXXXYXXXXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxyXyxYxYxYxYxYXXXXXyxYY v xxxxxyxxxxyXyxYXXXXYYXXXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxyXyxYxYxYxYxYXXXXXyxYY v xxxxxyxxxxyXyxYXXXXYXyxYXXXXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxyXyXyXyXXyXyxYXXXXYYxY v xxxxxyxYXXXXXYxxxxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxyXyXyXyXXyXyxYXXXXYYxY v xxxxxyxxYXXXXXYxxxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxyXyXyXyXXyXyxYXXXXYYxY v xxxxxyxxxYXXXXXYxxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxyXyXyXyXXyXyxYXXXXYYxY v xxxxxyxxxxYXXXXXYxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxyXyXyXyXXyXyxYXXXXYYxY v xxxxxxxxxxyXyxYXXXXYXXXXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxyXyXyXyXXyXyxYXXXXYYxY v xxxxxyxxxxyXyxYXXXXYYXXXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxxyXyXyXyXXyXyxYXXXXYYxY v xxxxxyxxxxyXyxYXXXXYXyxYXXXXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxyXYxYxYxYxxYxyXyxYXXXXY v xxxxxyxYXXXXXYxxxxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxyXYxYxYxYxxYxyXyxYXXXXY v xxxxxyxxYXXXXXYxxxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxyXYxYxYxYxxYxyXyxYXXXXY v xxxxxyxxxYXXXXXYxxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxyXYxYxYxYxxYxyXyxYXXXXY v xxxxxyxxxxYXXXXXYxyxYXXXXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxyXYxYxYxYxxYxyXyxYXXXXY v xxxxxxxxxxyXyxYXXXXYXXXXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxyXYxYxYxYxxYxyXyxYXXXXY v xxxxxyxxxxyXyxYXXXXYYXXXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyxYXXXXYY u xxxxyXYxYxYxYxxYxyXyxYXXXXY v xxxxxyxxxxyXyxYXXXXYXyxYXXXXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxyXyxYxyXyxYXXXXYYXy u xxxxxyXyxYXXXXy v xxxxyXyxYXXXXyyXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyxYxyXXXXXYYXyXYYXy u xxxxxxyXXXXYxyy v xxxxxyxyxyxyXXXXXYYXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyxYxYXXXXXyyXYXyyXY u xxxxxxYXXXXyxYY v xxxxxyXyXyXyXXXXXyxYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyxyXXXXYxYYYXyXyXy u xxxxxyXXXXYxyXy v xxxxxyXXXXYxYYYYXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyxYYYXyXXXXXyxyyXY u xxxxxYXXXXyxYXY v xxxxxyxyyXXXXXyxyXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxyXXYXYxYXXXXYxYxyyy u xxxxyXXYxYXXXXY v xxxxyXXYxYXXXXyyyy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxyXXYYxxYXXYxyXy u xxxxyXXYxxYXXXY v xxxyXXyxxYXXXYxYXyXXyXyXyXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxyXXyXYYYxyxxYXXXXyy u xxxxyXXYxYXXXXY v xxxxyXXyXyyxxYXXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxyxyxYYYXXXXyxyXyXXY u xxxxyXXXXyxyXXY v xxxxyyyyXXXXyxxYXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyXYYxyyxYXXXXXYY u xxxxxyXYYYXXXXXy v xxxxxyXyXyyyxYXXXXXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxyXyxyyXYxYXXXyxYYYXy u xxxxyXyxyXYxYXXXy v xxxyXyxyXYxYXXXyyXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxyxyXXXYxYXXyXYYxyXy u xxxxyXXXYxYXyxyXy v xxxxyXXXYxYXYYYYxyXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxyXXyxYXyXYYxxYXXXyy u xxxyXXyxYYxxYXXXY v xxxyXXyxYxYxYxxYxyXYxxYXXXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxyXXyxYXyXYYxxYXXXyy u xxxyXXyxYxYxYxYYxxYXXXy v xxxyXXyxYXyXXyxYxyXYxxYXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxyXXyxYXyXYYxxYXXXyy u xxxyXXyxYXyXXyxYxyXYxxYXXXy v xxxyXXyxYxYxYxxYxyXYxxYXXXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxyXyxyyXYxYXXXyyXYYY u xxxxyXyxyXYxYXXXy v xxxyXyxyXYxYXXXyyXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxyXXyxYxyyyXXYYYXyXYY u xyyxYxyyyxYYYXyXY v xxYxyxYxyyyxYYYXyXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxyXXyxyyXYxxYXXYXyXY u xxxyXXyxYXYxxYXXY v xxxyXXyxyXYxxYXXXyXyXyXXyXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxyXXyxyyXYxxYXXYXyXY u xxxyXXyxyXYxxYXXYxYxYxY v xxxyXXyxyXYxxYXXXyxYxyXXyXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxyXXyxyyXYxxYXXYXyXY u xxxyXXyxyXYxxYXXXyxYxyXXyXY v xxxyXXyxyXYxxYXXXyXyXyXXyXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxyxYYXXXyxyXXyXyxYXY u xxxyXXXyxyXXyxYXY v xxxyyyyXXXyxyXYxxYXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxyXyxyXYYYxyXYxYXXXyy u xxxyXyxxyXYxYXXXy v xxxyXyxyXyyXYxYXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxyXXyXYYYXyXXYxyyyxYY u xyyXYYYXyxYxyyyxY v xxYxyXYYYXyxYxyyyxY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxyXXyxxyXYXyXYxxYXXYY u xxyXXyxxyXYxxYXXy v xxyxyxyxxyxYXXYxxYXXyxxyXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxyXXyxxyXYXyXYxxYXXYY u xxyxyxyxyXYxxYXXYxxyXXy v xxyxYXXYxxYXXyxxyXXyxxyXYXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxyXXyxxyXYXyXYxxYXXYY u xxyxYXXYxxYXXyxxyXXyxxyXYXy v xxyxyxyxxyxYXXYxxYXXyxxyXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxyXXyXYYxYXXXYxxyxyXy u xxxyXyxYXXXYxxyXy v xxxyXyyyyxYXXXYxYXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxyXyxYYYXyxYXXXYxyyXy u xxxyXXYxYXXXYxYXy v xxxyXyyXyxYXXXYxyXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxyXYYxyxYYXXyyXYXyyXY u xyxYYxyyXYXyyxYYY v xxyxYYxyxYYxyyXYXyy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxyxyXXYxYXXXyXYYxxyXy u xxxyXXYxYXXyxxyXy v xxxyXXYxYXXYYYYxxyXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxyXXyxxyyXXYxxYXYXyXY u xxyXXyxxYXXYxxYXY v xxyXXyxxyXXYxxYXXyXyXyXXyXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxyXXyxxyyXXYxxYXYXyXY u xxyXXyxxyXXYxxYXYxYxYxY v xxyXXyxxyXXYxxYXXyxYxyXXyXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxyXXyxxyyXXYxxYXYXyXY u xxyXXyxxyXXYxxYXXyxYxyXXyXY v xxyXXyxxyXXYxxYXXyXyXyXXyXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxyXXyyxYxyyXXYYXyXYYY u xyyxYYXyXYYxyyyxY v xxYxyyxYxyyxYYXyXYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXXYXXYYYYYXXyyyyy u xxxxYXXYYYYYXyyyyy v xxxxxyXYYYYYXyyyyy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyyxyXyyXXXXYYYYY u xxxxxyXyyXXXXXYYYY v xxxxxyXyyXXXXYxYYYYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyyyyXYXyXXYXyXYYYY u XXXXyyyyxYxyxYYYYY v xxxxyyyyXYXyXYYYYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyyyyXYXyXXYXyXYYYY u xxxxyyyyXYXyXYYYYY v xxxxxyyyyXYXyXYYYYXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyyyyXYXyXXYXyXYYYY u xxxxyyyyXYXyXYYYYY v xxxxxxyyyyXYXyXYYYYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyyyyXYXyXXYXyXYYYY u XXXXyyyyxYxyxYYYYY v xxxxxxyyyyXYXyXYYYYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyyyyXYXyXXYXyXYYYY u xxxxyyyyXYXyXYYYYY v xxxxxyyyyXYXyXYYYYxy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyyyyXYXyXXYXyXYYYY u XXXXyyyyxYxyxYYYYY v xxxxxyyyyXYXyXYYYYxy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyyyyXYXyXXYXyXYYYY u XXXXXyyyyxYxyxYYYYxy v xxxxxyyyyXYXyXYYYYXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyyyyXYXyXXYXyXYYYY u xxxxxyyyyXYXyXYYYYXy v xxxxxxyyyyXYXyXYYYYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyyyyXYXyXXYXyXYYYY u XXXXXyyyyxYxyxYYYYxy v xxxxxxyyyyXYXyXYYYYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyyyyXYXyXXYXyXYYYY u xxxxxyyyyXYXyXYYYYXy v xxxxxyyyyXYXyXYYYYxy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyyyyXYXyXXYXyXYYYY u XXXXXyyyyxYxyxYYYYxy v xxxxxyyyyXYXyXYYYYxy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyyyyXYXyXXYXyXYYYY u XXXXXXyyyyxYxyxYYYYY v xxxxxxyyyyXYXyXYYYYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyyyyXYXyXXYXyXYYYY u xxxxxxyyyyXYXyXYYYYY v xxxxxyyyyXYXyXYYYYxy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyyyyXYXyXXYXyXYYYY u XXXXXyyyyxYxyxYYYYXy v xxxxxyyyyXYXyXYYYYxy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyxyXXXXXXyXYY u xxxxxxyXXXXXYYYY v xxxxxxYXYxxxxyXXXXXyXXXXyyxY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyxyXXXXXXyXYY u xxxxxxyXXXXXYYYY v xxxxxxyxyXXXXXXyXXXXXXyxxxxxxY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyxyXXXXXXyXYY u xxxxxxyXXXXXYYYY v xxxxxxyXXXXXXyXYxyXXXXXXyXYYxxxxxxY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyxyyXYYYYXXXXXXyy u xxxxxxyxYYYXXXXXXy v xxxxxxyyXYYYYXXXXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyxyyXYYYYXXXXXXyy u xxxxxxyxYYYXXXXXXy v xxxxxxyyyyXXXXXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyxyyXYYYYXXXXXXyy u xxxxxxyxYYYXXXXXXy v xxxxxxyxYYYYYXXXXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyxyyXYYYYXXXXXXyy u xxxxxxyyXYYYYXXXXXXy v xxxxxxyyyyXXXXXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyxyyXYYYYXXXXXXyy u xxxxxxyyXYYYYXXXXXXy v xxxxxxyxYYYYYXXXXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyxyyXYYYYXXXXXXyy u xxxxxxyyyyXXXXXY v xxxxxxyxYYYYYXXXXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxyXXYXyxYYYYXXyyyyXY u xxxYXyxYYYYXyyyyXY v xxxxyyxYYYYXyyyyXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxyXXYXyyyyXYXXyxYYYY u xxxYXyyyyXYXyxYYYY v xxxxyyyyyXYXyxYYYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXYXyXXXXXYY u xxxxxxyxyXYXyXXXXXY v xxxxxYxyxxyxyxyxyXYXyXXXXXY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXYXyXXXXXYY u xxxxxxyxyXYXyXXXXXY v xxxxxxyXYXXYXYXYXYxyxYXXXXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXYXyXXXXXYY u xxxxxxyxyxyxyXXXXXY v xxxxxYxyxYxxxxyXXXXXyXXXXyy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXYXyXXXXXYY u xxxxxxyxyxyxyXXXXXY v xxxxxyXXXXXyXXXXXyyxxxxxYxyxY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXYXyXXXXXYY u xxxxxxyxyxyxyXXXXXY v xxxxxxyxxxxyXYXyXXXXXYYXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXYXyXXXXXYY u xxxxxxyxyxyxyXXXXXY v xxxxxxyxxxxxyXYXyXXXXXYYXXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXYXyXXXXXYY u xxxxxxyxyxyxyXXXXXY v xxxxxxyXYXyXXXyXXXXXyxxxxYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXYXyXXXXXYY u xxxxxxyxyxyxyXXXXXY v xxxxxxyXXXYxyxYXXXXXXyyxxxy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXYXyXXXXXYY u xxxxxYxyxxyxyxyxyXYXyXXXXXY v xxxxxYxyxYxxxxyXXXXXyXXXXyy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXYXyXXXXXYY u xxxxxYxyxxyxyxyxyXYXyXXXXXY v xxxxxyXXXXXyXXXXXyyxxxxxYxyxY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXYXyXXXXXYY u xxxxxYxyxxyxyxyxyXYXyXXXXXY v xxxxxxyxxxxyXYXyXXXXXYYXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXYXyXXXXXYY u xxxxxYxyxxyxyxyxyXYXyXXXXXY v xxxxxxyxxxxxyXYXyXXXXXYYXXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXYXyXXXXXYY u xxxxxYxyxxyxyxyxyXYXyXXXXXY v xxxxxxyXYXyXXXyXXXXXyxxxxYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXYXyXXXXXYY u xxxxxYxyxxyxyxyxyXYXyXXXXXY v xxxxxxyXXXYxyxYXXXXXXyyxxxy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXYXyXXXXXYY u xxxxxxyXYXXYXYXYXYxyxYXXXXXXy v xxxxxYxyxYxxxxyXXXXXyXXXXyy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXYXyXXXXXYY u xxxxxxyXYXXYXYXYXYxyxYXXXXXXy v xxxxxyXXXXXyXXXXXyyxxxxxYxyxY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXYXyXXXXXYY u xxxxxxyXYXXYXYXYXYxyxYXXXXXXy v xxxxxxyxxxxyXYXyXXXXXYYXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXYXyXXXXXYY u xxxxxxyXYXXYXYXYXYxyxYXXXXXXy v xxxxxxyxxxxxyXYXyXXXXXYYXXXXy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXYXyXXXXXYY u xxxxxxyXYXXYXYXYXYxyxYXXXXXXy v xxxxxxyXYXyXXXyXXXXXyxxxxYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxxyXYXyXXXXXYY u xxxxxxyXYXXYXYXYXYxyxYXXXXXXy v xxxxxxyXXXYxyxYXXXXXXyyxxxy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxxxyXyXYXYYxYXXXXYxyy u xxxxxyXyXYYxYXXXXXY v xxxxxyXyXYYxYXXXXYxYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxxyXyyXXYXYxYYxYXXYxyy u xxxyXyyXXYxYYxYXXXY v xxxyXyyXXYxYYxYXXYxYY (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxyXXyyxxYXXYYXXYxyxYxyy u xxyXXyxxYXXYYXyxxyy v xxyXXyxxYXXYYXXYXYXYXYxyy (run v20b_b24_L26)
+UNDECIDED [V20b (bwl 22 L 26, 28; bwl 24 L 26)] not processed (time): W xxyXyxxyXYxyxYYXXYxYXXyy u xxyXyxxyXYYXXYxYXXY v xxyXyxxyXYXYXYXYYXXYxYXXy (run v20b_b24_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] no separation in the GAP target list (open): W xxxyXYYYxyXXXyy u xxxYXYYYYYXXXY v xxxyXyyyyyXXXy (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] no separation in the GAP target list (open): W xxxyXYYYxyXXXyy u xxxyXyyyyyXXXy v xxxyXYYYYYYYYXXXy (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] no separation in the GAP target list (open): W xxxyXYYYxyXXXyy u xxxYXyyyyyyyyXXXY v xxxyXYYYYYYYYXXXy (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] no separation in the GAP target list (open): W xxxxyyXXXyyXYYY u xxxyXXXyyXy v xxxxyXXXyyyyyy (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] no separation in the GAP target list (open): W xxxxyyXXXYYYXyy u xxxxyXXXYYYY v xxxyXXXYYYXYYYY (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXYYxyXXYXyyXY u xyxYXyyxYYY v xxxxxxxyxYYxyxYXyy (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXYYxyXXYXyyXY u xxyxYYxyxYXyy v xxxxxxxyxYYxyxYXyy (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXYYxyXXYXyyXY u xxxxxYYxyxYXyyxY v xxxxxxxyxYYxyxYXyy (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXyxyyxYxyxYYXy u xyxYYXyyyxY v xxyxxyxxyxxyxxyxyxy (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXyxyXYYxyxYxyy u xyxYxyyyXYY v xxyxxyxxyxxyxxyxyxy (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXYxyyXXYYXyXY u xyyxYYXyyxY v xxxxxxxYxyyxYYXyxY (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXYxyyXXYYXyXY u xxYxyyxYYXyxY v xxxxxxxYxyyxYYXyxY (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXYxyyXXYYXyXY u xxxxxyxYxyyxYYXy v xxxxxxxYxyyxYYXyxY (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXYXyyyXXYYY u xxyyyxYYYxy v xxxxxyyyxYYYxy (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXYXyyyXXYYY u xxyyyxYYYxy v xxxxxxxxYXyyyXYYY (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXYXyyyXXYYY u xxxYXyyyXYYY v xxxxxyyyxYYYxy (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXYXyyyXXYYY u xxxYXyyyXYYY v xxxxxxxxYXyyyXYYY (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXYXyyyXXYYY u xxxxyXXyyyXYYY v xxxxxyyyxYYYxy (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXYXyyyXXYYY u xxxxyXXyyyXYYY v xxxxxxxxYXyyyXYYY (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXYXyyyXXYYY u xxxxxYXyyyXYYY v xxxxxyyyxYYYxy (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXYXyyyXXYYY u xxxxxYXyyyXYYY v xxxxxxxxYXyyyXYYY (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXYXyyyXXYYY u xxxxxyyyxYYYxy v xxxxxxxxYXyyyXYYY (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxyxYxyxYXyyXyxyXy u xxYYxYXyyXyxyXy v xyxyxyyxyyxyyxyyxyy (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxyxYxyyXYxyXyxyXy u xxYXYxyXyxyXy v xyxyxyyxyyxyyxyyxyy (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXXyyyXYXYYY u xxxxyXXyyyXYYY v xxxxyxxxyyyXYYY (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyxYYYXyXXXXyy u xxxxyxyyXXXXy v xxxxyxyyyyyXXXXy (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyxYYYXyXXXXyy u xxxxYxYYXXXXY v xxxxyxyyyyyXXXXy (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyxYYYXyXXXXyy u xxxxyxYYYXXXXy v xxxxyxyyyyyXXXXy (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyxYYYXyXXXXyy u xxxxYxyyyXXXXY v xxxxyxyyyyyXXXXy (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyxYYYXyXXXXyy u xxxxyxYYYYYXXXXy v xxxxyxyyyyyXXXXy (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyxYYYXyXXXXyy u xxxxYxyyyyyXXXXY v xxxxyxyyyyyXXXXy (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyxYYYXyXXXXyy u xxxxYxYYYYYXXXXY v xxxxyxyyyyyXXXXy (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXYXyXYXyxYYxYY u xxxyXYXYYYYxYYxYY v xYxYYYYYY (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXXyXXyXYXXYYXY u xxxxxxxxyxy v xxxxxxxxxyxxy (run f3_b18_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXyyXYYXyyxYY u xxxxyXy v xxyyyyyxYYxyyyyyxYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXyyXYYXyyxYY u xyyxYYxyyXY v xxyyyyyxYYxyyyyyxYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXXYXyyXXXY u xxxxxxYXY v xxxxxYxxxxYxxxYxxxYXyXXXXyxxxYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXXYXyyXXXY u xxxxxxYYxxxxYxxxY v xxxxxYxxxxYxxxYXyXXXXXyXXXXyxxxYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXXYXyyXXXY u xxxxxxYYxxxxYxxxY v xxxxxyXXXYXyXXXXXyXYxxxYxxxxY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXXYXyyXXXY u xxxxxYxyXXXyXXXXyXXXXyxxxYY v xxxxxYxxxxYxxxYxxxYXyXXXXyxxxYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXXYXyyXXXY u xxxxxYxxxxYxxxYxxxYXyXXXXyxxxYY v xxxxxYxxxxYxxxYXyXXXXXyXXXXyxxxYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXXYXyyXXXY u xxxxxYxxxxYxxxYxxxYXyXXXXyxxxYY v xxxxxyXXXYXyXXXXXyXYxxxYxxxxY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXXYXyyXXXY u xxxxxyXXXYXyXYxxxYxxxYxxxxY v xxxxxYxxxxYxxxYXyXXXXXyXXXXyxxxYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXXYXyyXXXY u xxxxxyXXXYXyXYxxxYxxxYxxxxY v xxxxxyXXXYXyXXXXXyXYxxxYxxxxY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyxyXXXXyXYY u xxxxyXXXYYYY v xxxxyXXXXyXYxyXXXXyXYYxxxxY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXXYxxxxyXXXYY u xxxxyXXYxxYxY v xxxxyXXXXyXXyXXyXY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyxyXXYxYXyXyXYYY u xxxxyXXYxYY v xxxxyXXYxYYYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyxYYXXYXXXYXyyy u xxyyXYYYYxy v xxyyyxYYYxy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXXyXYXXyXYYY u xxYYXyyyyxY v xxYYYxyyyxY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXXyXYXXyXYYY u xxYYXyyyyxY v xxxxxyyyxYxxYYXy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXXyXYXXyXYYY u xxYYYxyyyxY v xxxxxyyyxYxxYYXy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyxyXXYxYYYXyXyXY u xxxxyXXYxYY v xxxxyXXYxYYYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyXXXXYYxyxYxyy u xxxxxyXXXXYxxyxxxxy v xxxxxyxxyxYxyxYxyy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyxyXXYxyXyXYYYXy u xxxyXXYxyXy v xxxyXXYxyXyXyXy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXXXyxYYXXXyxyXY u xxxYXYxxyXY v xxxyXXXyxYYxxY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXYYXyXXXYYXy u xxxxyyxxYXy v xxxxxxxyxxxxyxxxyxxxyXYXXXXYxyy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXYYXyXXXYYXy u xxxxyyxxYXy v xxxxxyXXYYXyXYXyxxxyxxxyxxxxy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXYYXyXXXYYXy u xxxxxxyxxxyxxxxyy v xxxxxxxyxxxxyxxxyXYXXXXXYXXXXYxyy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXYYXyXXXYYXy u xxxxxxxyxYXXXYXXXXYXXXXYxyy v xxxxxxxyxxxxyxxxyxxxyXYXXXXYxyy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXYYXyXXXYYXy u xxxxxxxyxYXXXYXXXXYXXXXYxyy v xxxxxyXXYYXyXYXyxxxyxxxyxxxxy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXYYXyXXXYYXy u xxxxxxxyxxxxyxxxyxxxyXYXXXXYxyy v xxxxxxxyxxxxyxxxyXYXXXXXYXXXXYxyy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXYYXyXXXYYXy u xxxxxyXXYYXyXYXyxxxyxxxyxxxxy v xxxxxxxyxxxxyxxxyXYXXXXXYXXXXYxyy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxyXyxYxyXyxYXXYYXy u xxxyXyxYXXy v xxyXyxYXXyyXy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXYYXXYxyXYxxyyy u xxxyXYxxyXy v xxxyxxyyxYXXXY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXXYYYXyXXYxyy u xyyXYYYXyXY v xxxxxxxxxYYYXyXYxyy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXXYYYXyXXYxyy u xxxxYYYXyXYxyy v xxxxxxxxxYYYXyXYxyy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXXYYYXyXXYxyy u xxxyXYYYXXYxyy v xxxxxxxxxYYYXyXYxyy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXXYYYXyXXYxyy u xxxxYYXyXYxyyxxxy v xxxxxxxxxYYYXyXYxyy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyxYxyXXXYYXyXYYXy u xxxxyXXYxyy v xxxyxyxyxyXXXYYXy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyxYxYXXXyyXYXyyXY u xxxxYXXyxYY v xxxyXyXyXyXXXyxYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxyXYxyXXyxYYxxyXYY u xxxYXYxxyXY v xxxYxxYxxxYYxxyXY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxyXYxyXXyxYYxxyXYY u xxxYXYxxyXY v xxxYxyXXyxYYxxyXXYxxYxxYxxY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxyXYxyXXyxYYxxyXYY u xxxYXYxxyXY v xxxYxxYxxYxxYXYxxyXYxyXXyxY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyxyXXYxYYYXyXyXy u xxxyXXYxyXy v xxxyXXYxyXyXyXy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXXyyxYXXyXYYY u xyXYYxyyyxY v xxxxxxyyxYxyXYYxxY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXXyyxYXXyXYYY u xxYxyyxYxyXYY v xxxxxxyyxYxyXYYxxY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXXyyxYXXyXYYY u xxxxxxyyyxYxyXYY v xxxxxxyyxYxyXYYxxY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyxYYYXyXXXyxyyXY u xxxYXXyxYXY v xxxyxyyXXXyxyXY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyxYYYXyXXXyxyyXY u xxxYXXyxYXY v xxxyyyyyXyXXXyxyXY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyxYYYXyXXXyxyyXY u xxxyxyyXXXyxyXY v xxxyyyyyXyXXXyxyXY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXYXyyxYXXyXYY u xyXYYxyyyxY v xxxxxYXyyxYXyXYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXYXyyxYXXyXYY u xyXYYxyyyxY v xxxxxyyxYxyXYYxy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXYXyyxYXXyXYY u xxxxxYXyyxYXyXYY v xxxxxyyxYxyXYYxy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyXXXyXYYYXYXyy u xyXYYxyyyxY v xxxxxyxxxyXYYYXyy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u XyXYYxyyyXY v xyxYYXyyyxY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u xyxYYXyyyxY v xyxYYxyyyxY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u XyXYYxyyyXY v xyxYYxyyyxY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u xyxYYXyyyxY v xxxxyyXYXyXYYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u xyxYYXyyyxY v xxxxxxyyXYXyXYYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u XyXYYxyyyXY v xxxxxxyyXYXyXYYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u xyxYYXyyyxY v xxxxxyyxYxyxYYXy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u XyXYYxyyyXY v xxxxxyyxYxyxYYXy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u xyxYYXyyyxY v xxxxxyyxYxyxYYxy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u XyXYYxyyyXY v xxxxxyyxYxyxYYxy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u XyXYYXyyyXY v xyxYYxyyyxY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u xyxYYxyyyxY v xxxxyyXYXyXYYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u XyXYYXyyyXY v xxxxyyXYXyXYYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u xyxYYxyyyxY v xxxxxxyyXYXyXYYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u xyxYYxyyyxY v xxxxxyyxYxyxYYXy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u XyXYYXyyyXY v xxxxxyyxYxyxYYXy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u xyxYYxyyyxY v xxxxxyyxYxyxYYxy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u XyXYYXyyyXY v xxxxxyyxYxyxYYxy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u XXXXyyxYxyxYYY v xxxxyyXYXyXYYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u xxxxyyXYXyXYYY v xxxxxxyyXYXyXYYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u XXXXyyxYxyxYYY v xxxxxxyyXYXyXYYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u xxxxyyXYXyXYYY v xxxxxyyxYxyxYYXy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u XXXXyyxYxyxYYY v xxxxxyyxYxyxYYXy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u xxxxyyXYXyXYYY v xxxxxyyxYxyxYYxy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u XXXXyyxYxyxYYY v xxxxxyyxYxyxYYxy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u XXXXXXyyxYxyxYYY v xxxxxxyyXYXyXYYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u xxxxxxyyXYXyXYYY v xxxxxyyxYxyxYYXy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u XXXXXXyyxYxyxYYY v xxxxxyyxYxyxYYXy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u xxxxxxyyXYXyXYYY v xxxxxyyxYxyxYYxy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u XXXXXXyyxYxyxYYY v xxxxxyyxYxyxYYxy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u XXXXXyyXYXyXYYxy v xxxxxyyxYxyxYYXy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u xxxxxyyxYxyxYYXy v xxxxxyyxYxyxYYxy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u XXXXXyyXYXyXYYxy v xxxxxyyxYxyxYYxy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxyyXYXyXXYXyXYY u XXXXXyyXYXyXYYXy v xxxxxyyxYxyxYYxy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxyXXYxyXyxYYxxyXXYY u xxxYXXyyXXy v xxyXXYxxYxYxxYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxxxyXYXyyxyxYxyy u xyyxYYXyyxY v xxyxxyxxyxxyxxyxyxy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXXYYxyyXXYYXy u xyyxYYXyyxY v xxxxxxxxxYYxyyXYYXy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXXYYxyyXXYYXy u xxxxYYxyyXYYXy v xxxxxxxxxYYxyyXYYXy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXXYYxyyXXYYXy u xxxxYxyyXYYXyxxxy v xxxxxxxxxYYxyyXYYXy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXyXYYXyXYXYYxyy u xyyxYYXyyxY v xyyxYxYxYYXyyxY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyyxYYXyXYXyxYYXyy u xyyxYYXyyxY v xxyxyxyxyxxyyxYYXyy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXXyXYYXXyyxYY u xyyxYxyyXYY v xxxxxxyXYYxyyxYxxY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXXyXYYXXyyxYY u xxYxyXYYxyyxY v xxxxxxyXYYxyyxYxxY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXXyXYYXXyyxYY u xxxxxxyyXYYxyyxY v xxxxxxyXYYxyyxYxxY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXyyxYYXXyyXYYXY u xyxYYxyyXYY v xxyxyyxYYxyyXYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXyyxYYXXyyXYYXY u xyxYYxyyXYY v xxxxxyyxYYxyyXYYxY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXyyxYYXXyyXYYXY u xxyxyyxYYxyyXYY v xxxxxyyxYYxyyXYYxY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXyXyyxYYXYXyXYY u xyyxYxyyXYY v xyyxYxyyXYYxYxY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyxYYXXyyXYXyXXY u xyxYYxyyXYY v xxxxxyxYYXyyXYXy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyxYYXXyyXYXyXXY u xyxYYxyyXYY v xxxxxYxyxYYxyyXY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyxYYXXyyXYXyXXY u xxxxxyxYYXyyXYXy v xxxxxYxyxYYxyyXY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXXyyxYYXYXyXY u xyyxYxyyXYY v xxxxyxxxyyxYYXyXY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxxyXXyxYXYYxyXYXy u xyxYXyxyXYXyXY v xxYxxYxyxYXyxyXY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyxYxyXXYXyXYYXXy u xyxYXyXYxyyxY v xxxxyxxxyxYxyXYXyXY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyxYxyXXYXyXYYXXy u xyxYXyXYxyyxY v xxxxyxYxyXYXyXYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyxYxyXXYXyXYYXXy u xxxxyxxxyxYxyXYXyXY v xxxxyxYxyXYXyXYY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxyxyXYxYXXyXYYxyXy u xxyXYxYXyxyXy v xxyXYxYXYYYYxyXy (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXXyxYxyXXYXyXYY u xyxYXyXYxyyxY v xxYxyxYxyxYXyXY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXXyxYxyXXYXyXYY u xyxYXyXYxyyxY v xxxxxxyyxYxyxYXyXY (run f3_b20_L26)
+UNDECIDED [F3 (bwl 18 L 26, 28; bwl 20 L 26)] not processed (time): W xxxyXXyxYxyXXYXyXYY u xyxYXyXYxyyxY v xxxxxxyxYxyxYXyXYxxY (run f3_b20_L26)
+UNDECIDED [V20c] no separation in the GAP target list (open): W xxxxxxyXXXXXyyXXYYY u xxxxxYxxxxyyxYY v xxxxxxxxxxxxyyyxYY (run v20c_b22_L28)
+UNDECIDED [V20c] no separation in the GAP target list (open): W xxxxxxyXXXXXYYYXXyy u xxxxxxxxxxYYYXyy v xxxxxxxYYXyyxxxxxxy (run v20c_b22_L28)
+UNDECIDED [V20c] no separation in the GAP target list (open): W xxxxxxyXXXXyyyXXYYYXY u xxxxxyyyxYYYxxxxY v xxxxxxxxxxxyxyyyxYYY (run v20c_b22_L28)
+UNDECIDED [V20c] no separation in the GAP target list (open): W xxxxyXXXXyyxYYYXyyxYY u xyyxYYY v xxxxxyyxYYxxxxy (run v20c_b22_L28)
+UNDECIDED [V20c] no separation in the GAP target list (open): W xxxxxxyyXYYXXXXXyyXYY u XXXXXyyXYYXXXXy v xxxxxxxxxxxyyxYYxy (run v20c_b22_L28)
+UNDECIDED [V20c] no separation in the GAP target list (open): W xxxxxxyyXYYXXXXXyyXYY u xxxxxxxxxxxyyxYYxy v xxxxxxxxxxyyXYYY (run v20c_b22_L28)
+UNDECIDED [V20c] no separation in the GAP target list (open): W xxxxxxxyXXXXXYXyyXXYY u xyyyxYY v xxxxxxxxxxxYXyyXYY (run v20c_b22_L28)
+UNDECIDED [V20c] no separation in the GAP target list (open): W xxxxxxxyXXXXXYXyyXXYY u xyyyxYY v xxxxxxxxxxxyyxYYxy (run v20c_b22_L28)
+UNDECIDED [V20c] no separation in the GAP target list (open): W xxxxxxxyXXXXXYXyyXXYY u xxxxxxxxxxxYXyyXYY v xxxxxxxxxxxyyxYYxy (run v20c_b22_L28)
+
+## New case files (GAP format): name, W, u, v
+### cases_f3_L28extra.g
+CASES := [
+  ["run_f3_b18_L28_54", "xxxxxyXYXyxYxyyy", "xxxxyXy", "xxxyxyxxyxyxxyxyxxyxy"],
+  ["run_f3_b18_L28_55", "xxxxxyXYXyyxYxyy", "xxxxyXy", "xxxyxyxxyxyxxyxyxxyxy"],
+  ["run_f3_b18_L28_56", "xxxxxyyxYxyXYXyy", "xxxxyXy", "xxxyxyxxyxyxxyxyxxyxy"]
+];;
+### cases_f3_first17.g
+CASES := [
+  ["run_f3_b18_L26_0", "xxxyXXyXYXyyyXXy", "xyxYYYY", "xYxYxYYxYYxYYxYYxYY"],
+  ["run_f3_b18_L26_1", "xxxyXYYYxyXXXyy", "xxxxyXXXy", "xxxyXyyyyyXXXy"],
+  ["run_f3_b18_L26_2", "xxxyXYYYxyXXXyy", "xxxxYXXXY", "xxxyXyyyyyXXXy"],
+  ["run_f3_b18_L26_3", "xxxyXYYYxyXXXyy", "xxxxyXXXy", "xxxyXYYYYYYYYXXXy"],
+  ["run_f3_b18_L26_4", "xxxyXYYYxyXXXyy", "xxxxYXXXY", "xxxyXYYYYYYYYXXXy"],
+  ["run_f3_b18_L26_5", "xxxyXYYYxyXXXyy", "xxxyXyyXXXy", "xxxyXyyyyyXXXy"],
+  ["run_f3_b18_L26_6", "xxxyXYYYxyXXXyy", "xxxYXYYXXXY", "xxxyXyyyyyXXXy"],
+  ["run_f3_b18_L26_7", "xxxyXYYYxyXXXyy", "xxxyXyyXXXy", "xxxyXYYYYYYYYXXXy"],
+  ["run_f3_b18_L26_8", "xxxyXYYYxyXXXyy", "xxxYXYYXXXY", "xxxyXYYYYYYYYXXXy"],
+  ["run_f3_b18_L26_9", "xxxyXYYYxyXXXyy", "xxxyXYYYYYXXXy", "xxxyXyyyyyXXXy"],
+  ["run_f3_b18_L26_10", "xxxyXYYYxyXXXyy", "xxxYXyyyyyXXXY", "xxxyXyyyyyXXXy"],
+  ["run_f3_b18_L26_11", "xxxyXYYYxyXXXyy", "xxxyXYYYYYXXXy", "xxxyXYYYYYYYYXXXy"],
+  ["run_f3_b18_L26_12", "xxxyXYYYxyXXXyy", "xxxYXyyyyyXXXY", "xxxyXYYYYYYYYXXXy"],
+  ["run_f3_b18_L26_13", "xxxyXYYYxyXXXyy", "xxxyXYXyyyxYXXXY", "xxxyXyyyyyXXXy"],
+  ["run_f3_b18_L26_14", "xxxyXYYYxyXXXyy", "xxxYXyXYYYxyXXXy", "xxxyXyyyyyXXXy"],
+  ["run_f3_b18_L26_15", "xxxyXYYYxyXXXyy", "xxxyXYXyyyxYXXXY", "xxxyXYYYYYYYYXXXy"],
+  ["run_f3_b18_L26_16", "xxxyXYYYxyXXXyy", "xxxYXyXYYYxyXXXy", "xxxyXYYYYYYYYXXXy"]
+];;
+### cases_f3_hubnew.g
+CASES := [
+  ["f3hub_new0", "xxxxxxyyxyy", "xxxxxyxyxxyxxyxxyxxyxxyxxyyxyy", "xyyxY"],
+  ["f3hub_new1", "xxxxxxyyxyy", "xxxxxyxxyxxyxxyxxyxxyxyxxyyxyy", "xyyxY"],
+  ["f3hub_new2", "xxxxxxyyxyy", "xxxxyxxyxxyxxyxxyxxyxyxxxyyxyy", "xyyxY"],
+  ["f3hub_new3", "xxxxxxyyxyy", "xxxxyxyxxyxxyxxyxxyxxyxxxyyxyy", "xyyxY"]
+];;
+### cases_f3_rest37.g
+CASES := [
+  ["run_f3_b18_L26_17", "xxxyXYYYxyXXXyy", "xxxYXYYYYYXXXY", "xxxyXyyyyyXXXy"],
+  ["run_f3_b18_L26_18", "xxxyXYYYxyXXXyy", "xxxyXyyyyyXXXy", "xxxyXYYYYYYYYXXXy"],
+  ["run_f3_b18_L26_19", "xxxyXYYYxyXXXyy", "xxxYXyyyyyyyyXXXY", "xxxyXYYYYYYYYXXXy"],
+  ["run_f3_b18_L26_20", "xxxxyyXXXyyXYYY", "xxxxyXXXy", "xxxxyXXXyyyyyy"],
+  ["run_f3_b18_L26_21", "xxxxyyXXXyyXYYY", "xxxyXXXyyXy", "xxxxyXXXyyyyyy"],
+  ["run_f3_b18_L26_22", "xxxxyyXXXYYYXyy", "xxxxyXXXy", "xxxyXXXYYYXYYYY"],
+  ["run_f3_b18_L26_23", "xxxxyyXXXYYYXyy", "xxxxyXXXYYYY", "xxxyXXXYYYXYYYY"],
+  ["run_f3_b18_L26_24", "xxxxxxyXYYxyxyyyy", "xyXYYxyyyxY", "xxyxxyxxyxxyxxyxyxy"],
+  ["run_f3_b18_L26_25", "xxxyXYYxyXXYXyyXY", "xyxYXyyxYYY", "xxxxxxxyxYYxyxYXyy"],
+  ["run_f3_b18_L26_26", "xxxyXYYxyXXYXyyXY", "xxyxYYxyxYXyy", "xxxxxxxyxYYxyxYXyy"],
+  ["run_f3_b18_L26_27", "xxxyXYYxyXXYXyyXY", "xxxxxYYxyxYXyyxY", "xxxxxxxyxYYxyxYXyy"],
+  ["run_f3_b18_L26_28", "xxxyXyxyyxYxyxYYXy", "xyxYYXyyyxY", "xxyxxyxxyxxyxxyxyxy"],
+  ["run_f3_b18_L26_29", "xxxyXyxyXYYxyxYxyy", "xyxYxyyyXYY", "xxyxxyxxyxxyxxyxyxy"],
+  ["run_f3_b18_L26_30", "xxxyXYxyyXXYYXyXY", "xyyxYYXyyxY", "xxxxxxxYxyyxYYXyxY"],
+  ["run_f3_b18_L26_31", "xxxyXYxyyXXYYXyXY", "xxYxyyxYYXyxY", "xxxxxxxYxyyxYYXyxY"],
+  ["run_f3_b18_L26_32", "xxxyXYxyyXXYYXyXY", "xxxxxyxYxyyxYYXy", "xxxxxxxYxyyxYYXyxY"],
+  ["run_f3_b18_L26_33", "xxxxyXXYXyyyXXYYY", "xxyyyxYYYxy", "xxxxxyyyxYYYxy"],
+  ["run_f3_b18_L26_34", "xxxxyXXYXyyyXXYYY", "xxyyyxYYYxy", "xxxxxxxxYXyyyXYYY"],
+  ["run_f3_b18_L26_35", "xxxxyXXYXyyyXXYYY", "xxxYXyyyXYYY", "xxxxxyyyxYYYxy"],
+  ["run_f3_b18_L26_36", "xxxxyXXYXyyyXXYYY", "xxxYXyyyXYYY", "xxxxxxxxYXyyyXYYY"],
+  ["run_f3_b18_L26_37", "xxxxyXXYXyyyXXYYY", "xxxxyXXyyyXYYY", "xxxxxyyyxYYYxy"],
+  ["run_f3_b18_L26_38", "xxxxyXXYXyyyXXYYY", "xxxxyXXyyyXYYY", "xxxxxxxxYXyyyXYYY"],
+  ["run_f3_b18_L26_39", "xxxxyXXYXyyyXXYYY", "xxxxxYXyyyXYYY", "xxxxxyyyxYYYxy"],
+  ["run_f3_b18_L26_40", "xxxxyXXYXyyyXXYYY", "xxxxxYXyyyXYYY", "xxxxxxxxYXyyyXYYY"],
+  ["run_f3_b18_L26_41", "xxxxyXXYXyyyXXYYY", "xxxxxyyyxYYYxy", "xxxxxxxxYXyyyXYYY"],
+  ["run_f3_b18_L26_42", "xxyxYxyxYXyyXyxyXy", "xxYYxYXyyXyxyXy", "xyxyxyyxyyxyyxyyxyy"],
+  ["run_f3_b18_L26_43", "xxyxYxyyXYxyXyxyXy", "xxYXYxyXyxyXy", "xyxyxyyxyyxyyxyyxyy"],
+  ["run_f3_b18_L26_44", "xxxxyXXXyyyXYXYYY", "xxxxyXXyyyXYYY", "xxxxyxxxyyyXYYY"],
+  ["run_f3_b18_L26_45", "xxxxyxYYYXyXXXXyy", "xxxxyxyyXXXXy", "xxxxyxyyyyyXXXXy"],
+  ["run_f3_b18_L26_46", "xxxxyxYYYXyXXXXyy", "xxxxYxYYXXXXY", "xxxxyxyyyyyXXXXy"],
+  ["run_f3_b18_L26_47", "xxxxyxYYYXyXXXXyy", "xxxxyxYYYXXXXy", "xxxxyxyyyyyXXXXy"],
+  ["run_f3_b18_L26_48", "xxxxyxYYYXyXXXXyy", "xxxxYxyyyXXXXY", "xxxxyxyyyyyXXXXy"],
+  ["run_f3_b18_L26_49", "xxxxyxYYYXyXXXXyy", "xxxxyxYYYYYXXXXy", "xxxxyxyyyyyXXXXy"],
+  ["run_f3_b18_L26_50", "xxxxyxYYYXyXXXXyy", "xxxxYxyyyyyXXXXY", "xxxxyxyyyyyXXXXy"],
+  ["run_f3_b18_L26_51", "xxxxyxYYYXyXXXXyy", "xxxxYxYYYYYXXXXY", "xxxxyxyyyyyXXXXy"],
+  ["run_f3_b18_L26_52", "xxxyXYXyXYXyxYYxYY", "xxxyXYXYYYYxYYxYY", "xYxYYYYYY"],
+  ["run_f3_b18_L26_53", "xxxyXXyXXyXYXXYYXY", "xxxxxxxxyxy", "xxxxxxxxxyxxy"]
+];;
+### cases_f3_stab12.g
+CASES := [
+  ["f3stab_c1_k1", "xxxyXYxyxYXXyXYXyXY", "xyxYxyXYXyxYY", "xyxYxyXYXyxYXY"],
+  ["f3stab_c1_k-1", "xxxyXYxyxYXXyXYXyXY", "xyxYxyXYXyxYY", "xyxYxyXYXyxYxY"],
+  ["f3stab_c1_k2", "xxxyXYxyxYXXyXYXyXY", "xyxYxyXYXyxYY", "xyxYxyXYXyxYXXY"],
+  ["f3stab_c1_k-2", "xxxyXYxyxYXXyXYXyXY", "xyxYxyXYXyxYY", "xyxYxyXYXyxYxxY"],
+  ["f3stab_c2_k1", "xxxyXYxyxYXXyXYXyXY", "xyxYxyXYXyyxY", "xyxYxyXYXyxyxY"],
+  ["f3stab_c2_k-1", "xxxyXYxyxYXXyXYXyXY", "xyxYxyXYXyyxY", "xyxYxyXYXyXyxY"],
+  ["f3stab_c2_k2", "xxxyXYxyxYXXyXYXyXY", "xyxYxyXYXyyxY", "xyxYxyXYXyxxyxY"],
+  ["f3stab_c2_k-2", "xxxyXYxyxYXXyXYXyXY", "xyxYxyXYXyyxY", "xyxYxyXYXyXXyxY"],
+  ["f3stab_c3_k1", "xxxyXYxyxYXXyXYXyXY", "xyxYxyXYXyxYxY", "xyxYxyXYXyxYY"],
+  ["f3stab_c3_k-1", "xxxyXYxyxYXXyXYXyXY", "xyxYxyXYXyxYxY", "xyxYxyXYXyxYxxY"],
+  ["f3stab_c3_k2", "xxxyXYxyxYXXyXYXyXY", "xyxYxyXYXyxYxY", "xyxYxyXYXyxYXY"],
+  ["f3stab_c3_k-2", "xxxyXYxyxYXXyXYXyXY", "xyxYxyXYXyxYxY", "xyxYxyXYXyxYxxxY"]
+];;
+### cases_rest.g
+CASES := [
+  ["rest_V20c_v20c_b22_L28_0", "xxxxxxyyXYYXXXXXyyXYY", "XyyXYYY", "xyyxYYY"],
+  ["rest_V20c_v20c_b22_L28_1", "xxxxxxyyXYYXXXXXyyXYY", "xyyxYYY", "xxxxxxyyXYYXXXXy"],
+  ["rest_V20c_v20c_b22_L28_2", "xxxxxxyyXYYXXXXXyyXYY", "xyyxYYY", "xxxxxyyxYYxxxxy"],
+  ["rest_V20c_v20c_b22_L28_3", "xxxxxxyyXYYXXXXXyyXYY", "XyyXYYY", "xxxxxyyxYYxxxxy"],
+  ["rest_V20c_v20c_b22_L28_4", "xxxxxxyyXYYXXXXXyyXYY", "xyyxYYY", "xxxxxxxxxxxyyxYYxy"],
+  ["rest_V20c_v20c_b22_L28_5", "xxxxxxyyXYYXXXXXyyXYY", "XyyXYYY", "xxxxxxxxxxxyyxYYxy"],
+  ["rest_V20c_v20c_b22_L28_6", "xxxxxxyyXYYXXXXXyyXYY", "xyyxYYY", "xxxxxxxxxxyyXYYY"],
+  ["rest_V20c_v20c_b22_L28_7", "xxxxxxyyXYYXXXXXyyXYY", "XyyXYYY", "xxxxxxxxxxyyXYYY"],
+  ["rest_V20c_v20c_b22_L28_8", "xxxxxxyyXYYXXXXXyyXYY", "XXXXXXyyxYYxxxxy", "xxxxxxyyXYYXXXXy"],
+  ["rest_V20c_v20c_b22_L28_9", "xxxxxxyyXYYXXXXXyyXYY", "xxxxxxyyXYYXXXXy", "xxxxxyyxYYxxxxy"],
+  ["rest_V20c_v20c_b22_L28_10", "xxxxxxyyXYYXXXXXyyXYY", "XXXXXXyyxYYxxxxy", "xxxxxyyxYYxxxxy"],
+  ["rest_V20c_v20c_b22_L28_11", "xxxxxxyyXYYXXXXXyyXYY", "xxxxxxyyXYYXXXXy", "xxxxxxxxxxxyyxYYxy"],
+  ["rest_V20c_v20c_b22_L28_12", "xxxxxxyyXYYXXXXXyyXYY", "XXXXXXyyxYYxxxxy", "xxxxxxxxxxxyyxYYxy"],
+  ["rest_V20c_v20c_b22_L28_13", "xxxxxxyyXYYXXXXXyyXYY", "xxxxxxyyXYYXXXXy", "xxxxxxxxxxyyXYYY"],
+  ["rest_V20c_v20c_b22_L28_14", "xxxxxxyyXYYXXXXXyyXYY", "XXXXXXyyxYYxxxxy", "xxxxxxxxxxyyXYYY"],
+  ["rest_V20c_v20c_b22_L28_15", "xxxxxxyyXYYXXXXXyyXYY", "XXXXXyyXYYXXXXy", "xxxxxyyxYYxxxxy"],
+  ["rest_V20c_v20c_b22_L28_16", "xxxxxxyyXYYXXXXXyyXYY", "xxxxxyyxYYxxxxy", "xxxxxxxxxxxyyxYYxy"],
+  ["rest_V20c_v20c_b22_L28_17", "xxxxxxyyXYYXXXXXyyXYY", "XXXXXyyXYYXXXXy", "xxxxxxxxxxxyyxYYxy"],
+  ["rest_V20c_v20c_b22_L28_18", "xxxxxxyyXYYXXXXXyyXYY", "xxxxxyyxYYxxxxy", "xxxxxxxxxxyyXYYY"],
+  ["rest_V20c_v20c_b22_L28_19", "xxxxxxyyXYYXXXXXyyXYY", "XXXXXXXXXXXyyXYYXy", "xxxxxxxxxxxyyxYYxy"],
+  ["rest_V20c_v20c_b22_L28_20", "xxxxxxyyXYYXXXXXyyXYY", "xxxxxxxxxxxyyxYYxy", "xxxxxxxxxxyyXYYY"],
+  ["rest_V20c_v20c_b22_L28_21", "xxxxxxyyXYYXXXXXyyXYY", "XXXXXXXXXXXyyXYYXy", "xxxxxxxxxxyyXYYY"],
+  ["rest_V20c_v20c_b22_L28_22", "xxxxxxyyXYYXXXXXyyXYY", "XXXXXXXXXXyyxYYY", "xxxxxxxxxxyyXYYY"],
+  ["rest_V20c_v20c_b22_L28_23", "xxxxxxyXYYXyXXXXyyXYY", "xyyxYYY", "xxxxxxxxxxxYxyyxYY"],
+  ["rest_V20c_v20c_b22_L28_24", "xxxxxxxyXXXXXYXyyXXYY", "xyyyxYY", "xxxxxxxxxxxYXyyXYY"],
+  ["rest_V20c_v20c_b22_L28_25", "xxxxxxxyXXXXXYXyyXXYY", "xyyyxYY", "xxxxxxxxxxxyyxYYxy"],
+  ["rest_V20c_v20c_b22_L28_26", "xxxxxxxyXXXXXYXyyXXYY", "xxxxxxxxxxxYXyyXYY", "xxxxxxxxxxxyyxYYxy"],
+  ["rest_U18a_u18a_b22_L26_0", "xxxyXXYXyyyXYxxxyXXYY", "xxxyXXYXyyyXYYYY", "xxxyXXyyyyyXyyyXY"],
+  ["rest_U18a_u18a_b22_L26_1", "xxxyXXYxxxyXXYXyyyXYY", "xxxyXXYXyyyXYYYY", "xxxyXXYYYYYYYY"],
+  ["rest_U18a_u18a_b22_L26_2", "xxxxyXXXXyyXYYxyyXYYY", "xxxxyXXXyxyyXYYY", "xxxxYxxxyyxYY"],
+  ["rest_U18a_u18a_b22_L26_3", "xxxxyXXXXyyXYYxyyXYYY", "xxxxyXXXyxyyXYYY", "xxxxxxxxxxyyyxYY"],
+  ["rest_U18a_u18a_b22_L26_4", "xxxxyXXXXyyXYYxyyXYYY", "xxxxYxxxyyxYY", "xxxxxxxxxxyyyxYY"],
+  ["rest_U18a_u18a_b22_L26_5", "xxxyXXyyxYYYXyyxYYYXy", "xxxyXXyyxYYYXXXy", "xxxxxyyxYYYXyxxxy"],
+  ["rest_U18a_u18a_b22_L26_6", "xxxxyXXXYYYxyyXXYYxyy", "xxxyXXXYYYxyyXXy", "xxxxyxxxYYxyy"],
+  ["rest_U18a_u18a_b22_L26_7", "xxxxyXXXYYYxyyXXYYxyy", "xxxyXXXYYYxyyXXy", "xxxxxxxxxxYYYxyy"],
+  ["rest_U18a_u18a_b22_L26_8", "xxxxyXXXYYYxyyXXYYxyy", "xxxxyxxxYYxyy", "xxxxxxxxxxYYYxyy"],
+  ["rest_U18a_u18a_b22_L26_9", "xxxxyXXYYYxyyXXXYYxyy", "xxxyXXYYYxyyXXXy", "xxxxyxxxYYxyy"],
+  ["rest_U18a_u18a_b22_L26_10", "xxxxyXXYYYxyyXXXYYxyy", "xxxyXXYYYxyyXXXy", "xxxxxxxxxxYYYxyy"],
+  ["rest_U18a_u18a_b22_L26_11", "xxxxyXXYYYxyyXXXYYxyy", "xxxxyxxxYYxyy", "xxxxxxxxxxYYYxyy"],
+  ["rest_U18a_u18a_b22_L26_12", "xxxxyXYYYxyyXXXXYYxyy", "xxxxYYXyyyxYXXXY", "xxxxyxxxYYxyy"],
+  ["rest_U18a_u18a_b22_L26_13", "xxxxyXYYYxyyXXXXYYxyy", "xxxxYYXyyyxYXXXY", "xxxxxxxxxxYYYxyy"],
+  ["rest_U18a_u18a_b22_L26_14", "xxxxyXYYYxyyXXXXYYxyy", "xxxxyxxxYYxyy", "xxxxxxxxxxYYYxyy"],
+  ["rest_U18a_u18a_b22_L26_15", "xxxxyyXYXyxYYXXXyyXYY", "xxxxyyXYXyxYYXXy", "xxxxxxxxyyXYYY"],
+  ["rest_U18a_u18a_b22_L26_16", "xxxyxyXYXXXyxyyxYYYXY", "xxxyXXyxyxYYYXY", "xxxyxyxyxYXYxxxyxyxyxYYXY"],
+  ["rest_U18a_u18a_b22_L26_17", "xxxxxyyXyyyXXXXYYYXYY", "XXXXXyyxyyyxxxYYYY", "xxxxxyyXyyyXXXYYYY"],
+  ["rest_U18a_u18a_b22_L26_18", "xxxxyxYYYXXXyyyXXyXYY", "xxxxyxYYYXXyyXyXYY", "xxxxxxxxyyyXYY"],
+  ["rest_U18a_u18a_b22_L26_19", "xxxxyyXyxYYXXXyyXXYYY", "xxxxyyXyxYYXXyyyXYYY", "xxxxxxxxyyXYYY"],
+  ["rest_U18a_u18a_b22_L26_20", "xxxxxxyXXXyXXyyXYXYYY", "xxxxxxyXXXyXyyXYYY", "xxxYxxyyyxYYxxY"],
+  ["rest_U18a_u18a_b22_L26_21", "xxxxxxyXYYXyXXXyXYYXy", "xxxxxxyXYYXyXXXY", "xxxyxxxYxyyxY"],
+  ["rest_U18a_u18a_b22_L26_22", "xxxxxxyXYYXyXXXyXYYXy", "XXXXXXYxyyxYxxxy", "xxxyxxxYxyyxY"],
+  ["rest_U18a_u18a_b22_L26_23", "xxxxxxyXYYXyXXXyXYYXy", "xxxxxxyXYYXyXXXY", "xxxxxxxxxYxyyxYY"],
+  ["rest_U18a_u18a_b22_L26_24", "xxxxxxyXYYXyXXXyXYYXy", "XXXXXXYxyyxYxxxy", "xxxxxxxxxYxyyxYY"],
+  ["rest_U18a_u18a_b22_L26_25", "xxxxxxyXYYXyXXXyXYYXy", "xxxyxxxYxyyxY", "xxxxxxxxxYxyyxYY"],
+  ["rest_U18a_u18a_b22_L26_26", "xxxxxxyXYYXyXXXXYYXyy", "xxxxxxyXYYXyXXXY", "xxxyxxxYxyyxY"],
+  ["rest_U18a_u18a_b22_L26_27", "xxxxxxyXXXXyyXYXYYYXy", "xxxxxxyXXXXyyXYY", "xxxxxxxxxxyyyxYY"],
+  ["rest_U18a_u18a_b22_L26_28", "xxxxxyXXXyxYYXXyyXYXY", "xxxxxyXXXyxYYXyyXY", "xxxxyxYYxyyXYxxxY"],
+  ["rest_U18a_u18a_b22_L26_29", "xxxxxyXXXyxYYXXyyXYXY", "xxxxxyXXXyxYYXyyXY", "xxxxxxxxxyxyxYYxyyXY"],
+  ["rest_U18a_u18a_b22_L26_30", "xxxxxyXXXyxYYXXyyXYXY", "xxxxyxYYxyyXYxxxY", "xxxxxxxxxyxyxYYxyyXY"],
+  ["rest_U18a_u18a_b22_L26_31", "xxxxxxyXXXXYXYYYXXyyy", "xxxxxxyXXXXYYYXyyy", "xxxxxxxxxYXYYYXyyy"],
+  ["rest_U18a_u18a_b22_L26_32", "xxxxxxyXXXXYXYYYXXyyy", "xxxxxxyXXXXYYYXyyy", "xxxxxxyxxxxxYYYXyyy"],
+  ["rest_U18a_u18a_b22_L26_33", "xxxxxxyXXXXYXYYYXXyyy", "xxxxxxxxxYXYYYXyyy", "xxxxxxyxxxxxYYYXyyy"],
+  ["rest_U18a_u18a_b22_L26_34", "xxxxxxyXXXXXYYYXYXyyy", "xxxxxxyXXXXYYYXyyy", "xxxxxxxxxxYYxyyy"],
+  ["rest_U18a_u18a_b22_L26_35", "xxxxxxyXXXXYYYXYXyyXy", "xxxxxxyXXXXYYYXyyy", "xxxxxxxxxxYYxyyy"],
+  ["rest_U18a_u18a_b22_L26_36", "xxxxxxyXXXYYYXYXyyXXy", "xxxxxxyXXXYYYXyyXy", "xxxxxxxxxxYYxyyy"],
+  ["rest_U18a_u18a_b22_L26_37", "xxxxxxyXXXyyXYXYYYXXy", "xxxxxxyXXyyXYYYXXy", "xxxxxxxxxxyyyxYY"],
+  ["rest_U18a_u18a_b22_L26_38", "xxxxxxyXXXyXXYYYXYXyy", "xxxxxxyXXXyXYYYXyy", "xxxYxxYYxyyyxxY"],
+  ["rest_U18a_u18a_b22_L26_39", "xxxxxyyyXyyXXXXYYXYYY", "XXXXXyyyxyyxxxYYYYYY", "xxxxxyyyXyyXXXYYYYYY"],
+  ["rest_U18a_u18a_b22_L26_40", "xxxxxyyyXyyXXXXYYXYYY", "xxxxxyyyXyyXXXYYYYYY", "xxxxxxyyyXyyXXXXYYYY"],
+  ["rest_U18a_u18a_b22_L26_41", "xxxxxyyyXyyXXXXYYXYYY", "XXXXXXyyyxyyxxxxYYYY", "xxxxxxyyyXyyXXXXYYYY"],
+  ["rest_U18a_u18a_b22_L26_42", "xxxxxyyXYYXXXXyyXyyy", "xxxxxyyXYYXXXYYYY", "xxxxxyyXYYXXXXYxYYYYY"],
+  ["rest_U18a_u18a_b22_L26_43", "xxxyxyxYXXXyxYYXXXyxY", "xxxyXXyxYXXXyxY", "xxxxxxyxyXYxxxyXY"],
+  ["rest_U18a_u18a_b22_L28_44", "xxxxxxyXXXXyyXYXYYYXy", "xxxxxxyXXXXyyXYY", "xxxxxxyxxxxxxyyXYYYXy"],
+  ["rest_V20b_v20b_b22_L28_0", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxYxxxxxYXyyXXXXXY", "xxxxxxxyXXXXXYXyXYxxxxxYxxxxxYxxxxxxY"],
+  ["rest_V20b_v20b_b22_L28_1", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxYxxxxxYXyXXXXXXyxxxxxYY", "xxxxxxxxxxYYxxxxxxYxxxxxY"],
+  ["rest_V20b_v20b_b22_L28_2", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxYxxxxxYXyXXXXXXyxxxxxYY", "xxxxxxyXXXXXYxxxxxYxxxxxYxxxxxY"],
+  ["rest_V20b_v20b_b22_L28_3", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxYxxxxxYXyXXXXXXyxxxxxYY", "xxxxxxYxyxxxxxYXYxxxxxYxxxxxY"],
+  ["rest_V20b_v20b_b22_L28_4", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxYxxxxxYXyXXXXXXyxxxxxYY", "xxxxxxYxxxxxxYxxxxxYxxxxxYXyyXXXXXY"],
+  ["rest_V20b_v20b_b22_L28_5", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxYxxxxxYXyXXXXXXyxxxxxYY", "xxxxxxxyXXXXXYXyXYxxxxxYxxxxxYxxxxxxY"],
+  ["rest_V20b_v20b_b22_L28_6", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxxyXXXXXYXyXXXXXXyXXXXXyxY", "xxxxxxxxxxYYxxxxxxYxxxxxY"],
+  ["rest_V20b_v20b_b22_L28_7", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxxyXXXXXYXyXXXXXXyXXXXXyxY", "xxxxxxyXXXXXYxxxxxYxxxxxYxxxxxY"],
+  ["rest_V20b_v20b_b22_L28_8", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxxyXXXXXYXyXXXXXXyXXXXXyxY", "xxxxxxYxyxxxxxYXYxxxxxYxxxxxY"],
+  ["rest_V20b_v20b_b22_L28_9", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxxyXXXXXYXyXXXXXXyXXXXXyxY", "xxxxxxYxxxxxxYxxxxxYxxxxxYXyyXXXXXY"],
+  ["rest_V20b_v20b_b22_L28_10", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxxyXXXXXYXyXXXXXXyXXXXXyxY", "xxxxxxxyXXXXXYXyXYxxxxxYxxxxxYxxxxxxY"],
+  ["rest_V20b_v20b_b22_L28_11", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxxxxxYYxxxxxxYxxxxxY", "xxxxxxxYxyXXXXXyXXXXXXyXXXXXXyxxxxxYY"],
+  ["rest_V20b_v20b_b22_L28_12", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxyXXXXXYxxxxxYxxxxxYxxxxxY", "xxxxxxxYxyXXXXXyXXXXXXyXXXXXXyxxxxxYY"],
+  ["rest_V20b_v20b_b22_L28_13", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxYxyxxxxxYXYxxxxxYxxxxxY", "xxxxxxxYxyXXXXXyXXXXXXyXXXXXXyxxxxxYY"],
+  ["rest_V20b_v20b_b22_L28_14", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxxYxyXXXXXyXXXXXXyXXXXXXyxxxxxYY", "xxxxxxYxxxxxxYxxxxxYxxxxxYXyyXXXXXY"],
+  ["rest_V20b_v20b_b22_L28_15", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxxYxyXXXXXyXXXXXXyXXXXXXyxxxxxYY", "xxxxxxxyXXXXXYXyXYxxxxxYxxxxxYxxxxxxY"],
+  ["rest_V20b_v20b_b22_L28_16", "xxxxxxyXYXyXXXXXYY", "xxxxxxyxyxyxyXXXXXY", "xxxxxxxxxxYxyxYXXXXXXyXXXXXXY"],
+  ["rest_V20b_v20b_b22_L28_17", "xxxxxxyxYYYXyxxxxxyy", "xxxxxxxxxxxxxxxxyxxxxxy", "xxxxxxxxxxxxxxxxxyxxxxxxy"],
+  ["rest_V20b_v20b_b24_L26_18", "xxxxxxyxyXXXXYxYXyXyXYYY", "xxxxxxyXXXXYxYY", "xxxxxyXXXXYxYXyXyXyXy"],
+  ["rest_V20b_v20b_b24_L26_19", "xxxxxyXyyyXyyXXXXYxYYYY", "xxxxxxyXyyXXXXY", "xxxxxyXyyXXXXXy"],
+  ["rest_V20b_v20b_b24_L26_20", "xxxxxxyxyXXXXYxYYYXyXyXY", "xxxxxxyXXXXYxYY", "xxxxxxyXXXXXyXyXyXY"],
+  ["rest_V20b_v20b_b24_L26_21", "xxxxxyxyXXXXYxyXyXYYYXy", "xxxxxyXXXXYxyXy", "xxxxxyXXXXYxYYYYXy"],
+  ["rest_V20b_v20b_b24_L26_22", "xxxxxyXyxYXXXXYY", "xxxxyXXyxYXXXXy", "xxxxxxYxYxxYXyXyxYXXXXYYxxY"],
+  ["rest_V20b_v20b_b24_L26_23", "xxxxxyXyxYXXXXYY", "xxxxyXXyxYXXXXy", "xxxxxxYxYxxYXyXYxYXXXXXyyxY"],
+  ["rest_V20b_v20b_b24_L26_24", "xxxxxyXyxYXXXXYY", "xxxxyXXyxYXXXXy", "xxxxxxYxYxxYxyXYxYXXXXXyyXY"],
+  ["rest_V20b_v20b_b24_L26_25", "xxxxxyXyxYXXXXYY", "xxxxyXXyxYXXXXy", "xxxxxyXyxYxYxYxYxYXXXXXyxYY"],
+  ["rest_V20b_v20b_b24_L26_26", "xxxxxyXyxYXXXXYY", "xxxxyXXyxYXXXXy", "xxxxxyXyXyXyXXyXyxYXXXXYYxY"],
+  ["rest_V20b_v20b_b24_L26_27", "xxxxxyXyxYXXXXYY", "xxxxyXXyxYXXXXy", "xxxxyXYxYxYxYxxYxyXyxYXXXXY"],
+  ["rest_V20b_v20b_b24_L26_28", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYXXXXY", "xxxxxyxYXXXXXYxxxxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_29", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYXXXXY", "xxxxxyxxYXXXXXYxxxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_30", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYXXXXY", "xxxxxyxxxYXXXXXYxxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_31", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYXXXXY", "xxxxxyxxxxYXXXXXYxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_32", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYXXXXY", "xxxxxxxxxxyXyxYXXXXYXXXXXXy"],
+  ["rest_V20b_v20b_b24_L26_33", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYXXXXY", "xxxxxyxxxxyXyxYXXXXYYXXXXXy"],
+  ["rest_V20b_v20b_b24_L26_34", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYXyXyxYXXXXYYxxY", "xxxxxyxYXXXXXYxxxxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_35", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYXyXyxYXXXXYYxxY", "xxxxxyxxYXXXXXYxxxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_36", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYXyXyxYXXXXYYxxY", "xxxxxyxxxYXXXXXYxxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_37", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYXyXyxYXXXXYYxxY", "xxxxxyxxxxYXXXXXYxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_38", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYXyXyxYXXXXYYxxY", "xxxxxxxxxxyXyxYXXXXYXXXXXXy"],
+  ["rest_V20b_v20b_b24_L26_39", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYXyXyxYXXXXYYxxY", "xxxxxyxxxxyXyxYXXXXYYXXXXXy"],
+  ["rest_V20b_v20b_b24_L26_40", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYXyXyxYXXXXYYxxY", "xxxxxyxxxxyXyxYXXXXYXyxYXXXXY"],
+  ["rest_V20b_v20b_b24_L26_41", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYXyXYxYXXXXXyyxY", "xxxxxyxYXXXXXYxxxxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_42", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYXyXYxYXXXXXyyxY", "xxxxxyxxYXXXXXYxxxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_43", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYXyXYxYXXXXXyyxY", "xxxxxyxxxYXXXXXYxxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_44", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYXyXYxYXXXXXyyxY", "xxxxxyxxxxYXXXXXYxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_45", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYXyXYxYXXXXXyyxY", "xxxxxxxxxxyXyxYXXXXYXXXXXXy"],
+  ["rest_V20b_v20b_b24_L26_46", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYXyXYxYXXXXXyyxY", "xxxxxyxxxxyXyxYXXXXYYXXXXXy"],
+  ["rest_V20b_v20b_b24_L26_47", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYXyXYxYXXXXXyyxY", "xxxxxyxxxxyXyxYXXXXYXyxYXXXXY"],
+  ["rest_V20b_v20b_b24_L26_48", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYxyXYxYXXXXXyyXY", "xxxxxyxYXXXXXYxxxxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_49", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYxyXYxYXXXXXyyXY", "xxxxxyxxYXXXXXYxxxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_50", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYxyXYxYXXXXXyyXY", "xxxxxyxxxYXXXXXYxxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_51", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYxyXYxYXXXXXyyXY", "xxxxxyxxxxYXXXXXYxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_52", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYxyXYxYXXXXXyyXY", "xxxxxxxxxxyXyxYXXXXYXXXXXXy"],
+  ["rest_V20b_v20b_b24_L26_53", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYxyXYxYXXXXXyyXY", "xxxxxyxxxxyXyxYXXXXYYXXXXXy"],
+  ["rest_V20b_v20b_b24_L26_54", "xxxxxyXyxYXXXXYY", "xxxxxxYxYxxYxyXYxYXXXXXyyXY", "xxxxxyxxxxyXyxYXXXXYXyxYXXXXY"],
+  ["rest_V20b_v20b_b24_L26_55", "xxxxxyXyxYXXXXYY", "xxxxxyXyxYxYxYxYxYXXXXXyxYY", "xxxxxyxYXXXXXYxxxxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_56", "xxxxxyXyxYXXXXYY", "xxxxxyXyxYxYxYxYxYXXXXXyxYY", "xxxxxyxxYXXXXXYxxxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_57", "xxxxxyXyxYXXXXYY", "xxxxxyXyxYxYxYxYxYXXXXXyxYY", "xxxxxyxxxYXXXXXYxxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_58", "xxxxxyXyxYXXXXYY", "xxxxxyXyxYxYxYxYxYXXXXXyxYY", "xxxxxyxxxxYXXXXXYxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_59", "xxxxxyXyxYXXXXYY", "xxxxxyXyxYxYxYxYxYXXXXXyxYY", "xxxxxxxxxxyXyxYXXXXYXXXXXXy"],
+  ["rest_V20b_v20b_b24_L26_60", "xxxxxyXyxYXXXXYY", "xxxxxyXyxYxYxYxYxYXXXXXyxYY", "xxxxxyxxxxyXyxYXXXXYYXXXXXy"],
+  ["rest_V20b_v20b_b24_L26_61", "xxxxxyXyxYXXXXYY", "xxxxxyXyxYxYxYxYxYXXXXXyxYY", "xxxxxyxxxxyXyxYXXXXYXyxYXXXXY"],
+  ["rest_V20b_v20b_b24_L26_62", "xxxxxyXyxYXXXXYY", "xxxxxyXyXyXyXXyXyxYXXXXYYxY", "xxxxxyxYXXXXXYxxxxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_63", "xxxxxyXyxYXXXXYY", "xxxxxyXyXyXyXXyXyxYXXXXYYxY", "xxxxxyxxYXXXXXYxxxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_64", "xxxxxyXyxYXXXXYY", "xxxxxyXyXyXyXXyXyxYXXXXYYxY", "xxxxxyxxxYXXXXXYxxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_65", "xxxxxyXyxYXXXXYY", "xxxxxyXyXyXyXXyXyxYXXXXYYxY", "xxxxxyxxxxYXXXXXYxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_66", "xxxxxyXyxYXXXXYY", "xxxxxyXyXyXyXXyXyxYXXXXYYxY", "xxxxxxxxxxyXyxYXXXXYXXXXXXy"],
+  ["rest_V20b_v20b_b24_L26_67", "xxxxxyXyxYXXXXYY", "xxxxxyXyXyXyXXyXyxYXXXXYYxY", "xxxxxyxxxxyXyxYXXXXYYXXXXXy"],
+  ["rest_V20b_v20b_b24_L26_68", "xxxxxyXyxYXXXXYY", "xxxxxyXyXyXyXXyXyxYXXXXYYxY", "xxxxxyxxxxyXyxYXXXXYXyxYXXXXY"],
+  ["rest_V20b_v20b_b24_L26_69", "xxxxxyXyxYXXXXYY", "xxxxyXYxYxYxYxxYxyXyxYXXXXY", "xxxxxyxYXXXXXYxxxxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_70", "xxxxxyXyxYXXXXYY", "xxxxyXYxYxYxYxxYxyXyxYXXXXY", "xxxxxyxxYXXXXXYxxxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_71", "xxxxxyXyxYXXXXYY", "xxxxyXYxYxYxYxxYxyXyxYXXXXY", "xxxxxyxxxYXXXXXYxxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_72", "xxxxxyXyxYXXXXYY", "xxxxyXYxYxYxYxxYxyXyxYXXXXY", "xxxxxyxxxxYXXXXXYxyxYXXXXYY"],
+  ["rest_V20b_v20b_b24_L26_73", "xxxxxyXyxYXXXXYY", "xxxxyXYxYxYxYxxYxyXyxYXXXXY", "xxxxxxxxxxyXyxYXXXXYXXXXXXy"],
+  ["rest_V20b_v20b_b24_L26_74", "xxxxxyXyxYXXXXYY", "xxxxyXYxYxYxYxxYxyXyxYXXXXY", "xxxxxyxxxxyXyxYXXXXYYXXXXXy"],
+  ["rest_V20b_v20b_b24_L26_75", "xxxxxyXyxYXXXXYY", "xxxxyXYxYxYxYxxYxyXyxYXXXXY", "xxxxxyxxxxyXyxYXXXXYXyxYXXXXY"],
+  ["rest_V20b_v20b_b24_L26_76", "xxxxyXyxYxyXyxYXXXXYYXy", "xxxxxyXyxYXXXXy", "xxxxyXyxYXXXXyyXy"],
+  ["rest_V20b_v20b_b24_L26_77", "xxxxxyxYxyXXXXXYYXyXYYXy", "xxxxxxyXXXXYxyy", "xxxxxyxyxyxyXXXXXYYXy"],
+  ["rest_V20b_v20b_b24_L26_78", "xxxxxyxYxYXXXXXyyXYXyyXY", "xxxxxxYXXXXyxYY", "xxxxxyXyXyXyXXXXXyxYY"],
+  ["rest_V20b_v20b_b24_L26_79", "xxxxxyxyXXXXYxYYYXyXyXy", "xxxxxyXXXXYxyXy", "xxxxxyXXXXYxYYYYXy"],
+  ["rest_V20b_v20b_b24_L26_80", "xxxxxyxYYYXyXXXXXyxyyXY", "xxxxxYXXXXyxYXY", "xxxxxyxyyXXXXXyxyXY"],
+  ["rest_V20b_v20b_b24_L26_81", "xxxxyXXYXYxYXXXXYxYxyyy", "xxxxyXXYxYXXXXY", "xxxxyXXYxYXXXXyyyy"],
+  ["rest_V20b_v20b_b24_L26_82", "xxxyXXYYxxYXXYxyXy", "xxxxyXXYxxYXXXY", "xxxyXXyxxYXXXYxYXyXXyXyXyXy"],
+  ["rest_V20b_v20b_b24_L26_83", "xxxxyXXyXYYYxyxxYXXXXyy", "xxxxyXXYxYXXXXY", "xxxxyXXyXyyxxYXXXXy"],
+  ["rest_V20b_v20b_b24_L26_84", "xxxxyxyxYYYXXXXyxyXyXXY", "xxxxyXXXXyxyXXY", "xxxxyyyyXXXXyxxYXY"],
+  ["rest_V20b_v20b_b24_L26_85", "xxxxxyXyXYYxyyxYXXXXXYY", "xxxxxyXYYYXXXXXy", "xxxxxyXyXyyyxYXXXXXY"],
+  ["rest_V20b_v20b_b24_L26_86", "xxxyXyxyyXYxYXXXyxYYYXy", "xxxxyXyxyXYxYXXXy", "xxxyXyxyXYxYXXXyyXy"],
+  ["rest_V20b_v20b_b24_L26_87", "xxxxyxyXXXYxYXXyXYYxyXy", "xxxxyXXXYxYXyxyXy", "xxxxyXXXYxYXYYYYxyXy"],
+  ["rest_V20b_v20b_b24_L26_88", "xxxyXXyxYXyXYYxxYXXXyy", "xxxyXXyxYYxxYXXXY", "xxxyXXyxYxYxYxxYxyXYxxYXXXY"],
+  ["rest_V20b_v20b_b24_L26_89", "xxxyXXyxYXyXYYxxYXXXyy", "xxxyXXyxYxYxYxYYxxYXXXy", "xxxyXXyxYXyXXyxYxyXYxxYXXXy"],
+  ["rest_V20b_v20b_b24_L26_90", "xxxyXXyxYXyXYYxxYXXXyy", "xxxyXXyxYXyXXyxYxyXYxxYXXXy", "xxxyXXyxYxYxYxxYxyXYxxYXXXY"],
+  ["rest_V20b_v20b_b24_L26_91", "xxxxyXyxyyXYxYXXXyyXYYY", "xxxxyXyxyXYxYXXXy", "xxxyXyxyXYxYXXXyyXy"],
+  ["rest_V20b_v20b_b24_L26_92", "xxxyXXyxYxyyyXXYYYXyXYY", "xyyxYxyyyxYYYXyXY", "xxYxyxYxyyyxYYYXyXY"],
+  ["rest_V20b_v20b_b24_L26_93", "xxxyXXyxyyXYxxYXXYXyXY", "xxxyXXyxYXYxxYXXY", "xxxyXXyxyXYxxYXXXyXyXyXXyXY"],
+  ["rest_V20b_v20b_b24_L26_94", "xxxyXXyxyyXYxxYXXYXyXY", "xxxyXXyxyXYxxYXXYxYxYxY", "xxxyXXyxyXYxxYXXXyxYxyXXyXY"],
+  ["rest_V20b_v20b_b24_L26_95", "xxxyXXyxyyXYxxYXXYXyXY", "xxxyXXyxyXYxxYXXXyxYxyXXyXY", "xxxyXXyxyXYxxYXXXyXyXyXXyXY"],
+  ["rest_V20b_v20b_b24_L26_96", "xxxxyxYYXXXyxyXXyXyxYXY", "xxxyXXXyxyXXyxYXY", "xxxyyyyXXXyxyXYxxYXY"],
+  ["rest_V20b_v20b_b24_L26_97", "xxxyXyxyXYYYxyXYxYXXXyy", "xxxyXyxxyXYxYXXXy", "xxxyXyxyXyyXYxYXXXy"],
+  ["rest_V20b_v20b_b24_L26_98", "xxxyXXyXYYYXyXXYxyyyxYY", "xyyXYYYXyxYxyyyxY", "xxYxyXYYYXyxYxyyyxY"],
+  ["rest_V20b_v20b_b24_L26_99", "xxyXXyxxyXYXyXYxxYXXYY", "xxyXXyxxyXYxxYXXy", "xxyxyxyxxyxYXXYxxYXXyxxyXXy"],
+  ["rest_V20b_v20b_b24_L26_100", "xxyXXyxxyXYXyXYxxYXXYY", "xxyxyxyxyXYxxYXXYxxyXXy", "xxyxYXXYxxYXXyxxyXXyxxyXYXy"],
+  ["rest_V20b_v20b_b24_L26_101", "xxyXXyxxyXYXyXYxxYXXYY", "xxyxYXXYxxYXXyxxyXXyxxyXYXy", "xxyxyxyxxyxYXXYxxYXXyxxyXXy"],
+  ["rest_V20b_v20b_b24_L26_102", "xxxyXXyXYYxYXXXYxxyxyXy", "xxxyXyxYXXXYxxyXy", "xxxyXyyyyxYXXXYxYXXy"],
+  ["rest_V20b_v20b_b24_L26_103", "xxxyXyxYYYXyxYXXXYxyyXy", "xxxyXXYxYXXXYxYXy", "xxxyXyyXyxYXXXYxyXy"],
+  ["rest_V20b_v20b_b24_L26_104", "xxxyXYYxyxYYXXyyXYXyyXY", "xyxYYxyyXYXyyxYYY", "xxyxYYxyxYYxyyXYXyy"],
+  ["rest_V20b_v20b_b24_L26_105", "xxxyxyXXYxYXXXyXYYxxyXy", "xxxyXXYxYXXyxxyXy", "xxxyXXYxYXXYYYYxxyXy"],
+  ["rest_V20b_v20b_b24_L26_106", "xxyXXyxxyyXXYxxYXYXyXY", "xxyXXyxxYXXYxxYXY", "xxyXXyxxyXXYxxYXXyXyXyXXyXY"],
+  ["rest_V20b_v20b_b24_L26_107", "xxyXXyxxyyXXYxxYXYXyXY", "xxyXXyxxyXXYxxYXYxYxYxY", "xxyXXyxxyXXYxxYXXyxYxyXXyXY"],
+  ["rest_V20b_v20b_b24_L26_108", "xxyXXyxxyyXXYxxYXYXyXY", "xxyXXyxxyXXYxxYXXyxYxyXXyXY", "xxyXXyxxyXXYxxYXXyXyXyXXyXY"],
+  ["rest_V20b_v20b_b24_L26_109", "xxxyXXyyxYxyyXXYYXyXYYY", "xyyxYYXyXYYxyyyxY", "xxYxyyxYxyyxYYXyXYY"],
+  ["rest_V20b_v20b_b24_L26_110", "xxxxxyXXYXXYYYYYXXyyyyy", "xxxxYXXYYYYYXyyyyy", "xxxxxyXYYYYYXyyyyy"],
+  ["rest_V20b_v20b_b24_L26_111", "xxxxxyXyyxyXyyXXXXYYYYY", "xxxxxyXyyXXXXXYYYY", "xxxxxyXyyXXXXYxYYYYY"],
+  ["rest_V20b_v20b_b24_L26_112", "xxxxxyyyyXYXyXXYXyXYYYY", "XXXXyyyyxYxyxYYYYY", "xxxxyyyyXYXyXYYYYY"],
+  ["rest_V20b_v20b_b24_L26_113", "xxxxxyyyyXYXyXXYXyXYYYY", "xxxxyyyyXYXyXYYYYY", "xxxxxyyyyXYXyXYYYYXy"],
+  ["rest_V20b_v20b_b24_L26_114", "xxxxxyyyyXYXyXXYXyXYYYY", "xxxxyyyyXYXyXYYYYY", "xxxxxxyyyyXYXyXYYYYY"],
+  ["rest_V20b_v20b_b24_L26_115", "xxxxxyyyyXYXyXXYXyXYYYY", "XXXXyyyyxYxyxYYYYY", "xxxxxxyyyyXYXyXYYYYY"],
+  ["rest_V20b_v20b_b24_L26_116", "xxxxxyyyyXYXyXXYXyXYYYY", "xxxxyyyyXYXyXYYYYY", "xxxxxyyyyXYXyXYYYYxy"],
+  ["rest_V20b_v20b_b24_L26_117", "xxxxxyyyyXYXyXXYXyXYYYY", "XXXXyyyyxYxyxYYYYY", "xxxxxyyyyXYXyXYYYYxy"],
+  ["rest_V20b_v20b_b24_L26_118", "xxxxxyyyyXYXyXXYXyXYYYY", "XXXXXyyyyxYxyxYYYYxy", "xxxxxyyyyXYXyXYYYYXy"],
+  ["rest_V20b_v20b_b24_L26_119", "xxxxxyyyyXYXyXXYXyXYYYY", "xxxxxyyyyXYXyXYYYYXy", "xxxxxxyyyyXYXyXYYYYY"],
+  ["rest_V20b_v20b_b24_L26_120", "xxxxxyyyyXYXyXXYXyXYYYY", "XXXXXyyyyxYxyxYYYYxy", "xxxxxxyyyyXYXyXYYYYY"],
+  ["rest_V20b_v20b_b24_L26_121", "xxxxxyyyyXYXyXXYXyXYYYY", "xxxxxyyyyXYXyXYYYYXy", "xxxxxyyyyXYXyXYYYYxy"],
+  ["rest_V20b_v20b_b24_L26_122", "xxxxxyyyyXYXyXXYXyXYYYY", "XXXXXyyyyxYxyxYYYYxy", "xxxxxyyyyXYXyXYYYYxy"],
+  ["rest_V20b_v20b_b24_L26_123", "xxxxxyyyyXYXyXXYXyXYYYY", "XXXXXXyyyyxYxyxYYYYY", "xxxxxxyyyyXYXyXYYYYY"],
+  ["rest_V20b_v20b_b24_L26_124", "xxxxxyyyyXYXyXXYXyXYYYY", "xxxxxxyyyyXYXyXYYYYY", "xxxxxyyyyXYXyXYYYYxy"],
+  ["rest_V20b_v20b_b24_L26_125", "xxxxxyyyyXYXyXXYXyXYYYY", "XXXXXyyyyxYxyxYYYYXy", "xxxxxyyyyXYXyXYYYYxy"],
+  ["rest_V20b_v20b_b24_L26_126", "xxxxxxyxyXXXXXXyXYY", "xxxxxxyXXXXXYYYY", "xxxxxxYXYxxxxyXXXXXyXXXXyyxY"],
+  ["rest_V20b_v20b_b24_L26_127", "xxxxxxyxyXXXXXXyXYY", "xxxxxxyXXXXXYYYY", "xxxxxxyxyXXXXXXyXXXXXXyxxxxxxY"],
+  ["rest_V20b_v20b_b24_L26_128", "xxxxxxyxyXXXXXXyXYY", "xxxxxxyXXXXXYYYY", "xxxxxxyXXXXXXyXYxyXXXXXXyXYYxxxxxxY"],
+  ["rest_V20b_v20b_b24_L26_129", "xxxxxxyxyyXYYYYXXXXXXyy", "xxxxxxyxYYYXXXXXXy", "xxxxxxyyXYYYYXXXXXXy"],
+  ["rest_V20b_v20b_b24_L26_130", "xxxxxxyxyyXYYYYXXXXXXyy", "xxxxxxyxYYYXXXXXXy", "xxxxxxyyyyXXXXXY"],
+  ["rest_V20b_v20b_b24_L26_131", "xxxxxxyxyyXYYYYXXXXXXyy", "xxxxxxyxYYYXXXXXXy", "xxxxxxyxYYYYYXXXXXXy"],
+  ["rest_V20b_v20b_b24_L26_132", "xxxxxxyxyyXYYYYXXXXXXyy", "xxxxxxyyXYYYYXXXXXXy", "xxxxxxyyyyXXXXXY"],
+  ["rest_V20b_v20b_b24_L26_133", "xxxxxxyxyyXYYYYXXXXXXyy", "xxxxxxyyXYYYYXXXXXXy", "xxxxxxyxYYYYYXXXXXXy"],
+  ["rest_V20b_v20b_b24_L26_134", "xxxxxxyxyyXYYYYXXXXXXyy", "xxxxxxyyyyXXXXXY", "xxxxxxyxYYYYYXXXXXXy"],
+  ["rest_V20b_v20b_b24_L26_135", "xxxxyXXYXyxYYYYXXyyyyXY", "xxxYXyxYYYYXyyyyXY", "xxxxyyxYYYYXyyyyXY"],
+  ["rest_V20b_v20b_b24_L26_136", "xxxxyXXYXyyyyXYXXyxYYYY", "xxxYXyyyyXYXyxYYYY", "xxxxyyyyyXYXyxYYYY"],
+  ["rest_V20b_v20b_b24_L26_137", "xxxxxxyXYXyXXXXXYY", "xxxxxxyxyXYXyXXXXXY", "xxxxxYxyxxyxyxyxyXYXyXXXXXY"],
+  ["rest_V20b_v20b_b24_L26_138", "xxxxxxyXYXyXXXXXYY", "xxxxxxyxyXYXyXXXXXY", "xxxxxxyXYXXYXYXYXYxyxYXXXXXXy"],
+  ["rest_V20b_v20b_b24_L26_139", "xxxxxxyXYXyXXXXXYY", "xxxxxxyxyxyxyXXXXXY", "xxxxxYxyxYxxxxyXXXXXyXXXXyy"],
+  ["rest_V20b_v20b_b24_L26_140", "xxxxxxyXYXyXXXXXYY", "xxxxxxyxyxyxyXXXXXY", "xxxxxyXXXXXyXXXXXyyxxxxxYxyxY"],
+  ["rest_V20b_v20b_b24_L26_141", "xxxxxxyXYXyXXXXXYY", "xxxxxxyxyxyxyXXXXXY", "xxxxxxyxxxxyXYXyXXXXXYYXXXy"],
+  ["rest_V20b_v20b_b24_L26_142", "xxxxxxyXYXyXXXXXYY", "xxxxxxyxyxyxyXXXXXY", "xxxxxxyxxxxxyXYXyXXXXXYYXXXXy"],
+  ["rest_V20b_v20b_b24_L26_143", "xxxxxxyXYXyXXXXXYY", "xxxxxxyxyxyxyXXXXXY", "xxxxxxyXYXyXXXyXXXXXyxxxxYY"],
+  ["rest_V20b_v20b_b24_L26_144", "xxxxxxyXYXyXXXXXYY", "xxxxxxyxyxyxyXXXXXY", "xxxxxxyXXXYxyxYXXXXXXyyxxxy"],
+  ["rest_V20b_v20b_b24_L26_145", "xxxxxxyXYXyXXXXXYY", "xxxxxYxyxxyxyxyxyXYXyXXXXXY", "xxxxxYxyxYxxxxyXXXXXyXXXXyy"],
+  ["rest_V20b_v20b_b24_L26_146", "xxxxxxyXYXyXXXXXYY", "xxxxxYxyxxyxyxyxyXYXyXXXXXY", "xxxxxyXXXXXyXXXXXyyxxxxxYxyxY"],
+  ["rest_V20b_v20b_b24_L26_147", "xxxxxxyXYXyXXXXXYY", "xxxxxYxyxxyxyxyxyXYXyXXXXXY", "xxxxxxyxxxxyXYXyXXXXXYYXXXy"],
+  ["rest_V20b_v20b_b24_L26_148", "xxxxxxyXYXyXXXXXYY", "xxxxxYxyxxyxyxyxyXYXyXXXXXY", "xxxxxxyxxxxxyXYXyXXXXXYYXXXXy"],
+  ["rest_V20b_v20b_b24_L26_149", "xxxxxxyXYXyXXXXXYY", "xxxxxYxyxxyxyxyxyXYXyXXXXXY", "xxxxxxyXYXyXXXyXXXXXyxxxxYY"],
+  ["rest_V20b_v20b_b24_L26_150", "xxxxxxyXYXyXXXXXYY", "xxxxxYxyxxyxyxyxyXYXyXXXXXY", "xxxxxxyXXXYxyxYXXXXXXyyxxxy"],
+  ["rest_V20b_v20b_b24_L26_151", "xxxxxxyXYXyXXXXXYY", "xxxxxxyXYXXYXYXYXYxyxYXXXXXXy", "xxxxxYxyxYxxxxyXXXXXyXXXXyy"],
+  ["rest_V20b_v20b_b24_L26_152", "xxxxxxyXYXyXXXXXYY", "xxxxxxyXYXXYXYXYXYxyxYXXXXXXy", "xxxxxyXXXXXyXXXXXyyxxxxxYxyxY"],
+  ["rest_V20b_v20b_b24_L26_153", "xxxxxxyXYXyXXXXXYY", "xxxxxxyXYXXYXYXYXYxyxYXXXXXXy", "xxxxxxyxxxxyXYXyXXXXXYYXXXy"],
+  ["rest_V20b_v20b_b24_L26_154", "xxxxxxyXYXyXXXXXYY", "xxxxxxyXYXXYXYXYXYxyxYXXXXXXy", "xxxxxxyxxxxxyXYXyXXXXXYYXXXXy"],
+  ["rest_V20b_v20b_b24_L26_155", "xxxxxxyXYXyXXXXXYY", "xxxxxxyXYXXYXYXYXYxyxYXXXXXXy", "xxxxxxyXYXyXXXyXXXXXyxxxxYY"],
+  ["rest_V20b_v20b_b24_L26_156", "xxxxxxyXYXyXXXXXYY", "xxxxxxyXYXXYXYXYXYxyxYXXXXXXy", "xxxxxxyXXXYxyxYXXXXXXyyxxxy"],
+  ["rest_V20b_v20b_b24_L26_157", "xxxxxyXyXYXYYxYXXXXYxyy", "xxxxxyXyXYYxYXXXXXY", "xxxxxyXyXYYxYXXXXYxYY"],
+  ["rest_V20b_v20b_b24_L26_158", "xxxyXyyXXYXYxYYxYXXYxyy", "xxxyXyyXXYxYYxYXXXY", "xxxyXyyXXYxYYxYXXYxYY"],
+  ["rest_V20b_v20b_b24_L26_159", "xxyXXyyxxYXXYYXXYxyxYxyy", "xxyXXyxxYXXYYXyxxyy", "xxyXXyxxYXXYYXXYXYXYXYxyy"],
+  ["rest_V20b_v20b_b24_L26_160", "xxyXyxxyXYxyxYYXXYxYXXyy", "xxyXyxxyXYYXXYxYXXY", "xxyXyxxyXYXYXYXYYXXYxYXXy"],
+  ["rest_F3_f3_b18_L26_0", "xxxyXYYxyXXYXyyXY", "xyxYXyyxYYY", "xxxxxxxyxYYxyxYXyy"],
+  ["rest_F3_f3_b18_L26_1", "xxxyXYYxyXXYXyyXY", "xxyxYYxyxYXyy", "xxxxxxxyxYYxyxYXyy"],
+  ["rest_F3_f3_b18_L26_2", "xxxyXYYxyXXYXyyXY", "xxxxxYYxyxYXyyxY", "xxxxxxxyxYYxyxYXyy"],
+  ["rest_F3_f3_b18_L26_3", "xxxyXyxyyxYxyxYYXy", "xyxYYXyyyxY", "xxyxxyxxyxxyxxyxyxy"],
+  ["rest_F3_f3_b18_L26_4", "xxxyXyxyXYYxyxYxyy", "xyxYxyyyXYY", "xxyxxyxxyxxyxxyxyxy"],
+  ["rest_F3_f3_b18_L26_5", "xxxyXYxyyXXYYXyXY", "xyyxYYXyyxY", "xxxxxxxYxyyxYYXyxY"],
+  ["rest_F3_f3_b18_L26_6", "xxxyXYxyyXXYYXyXY", "xxYxyyxYYXyxY", "xxxxxxxYxyyxYYXyxY"],
+  ["rest_F3_f3_b18_L26_7", "xxxyXYxyyXXYYXyXY", "xxxxxyxYxyyxYYXy", "xxxxxxxYxyyxYYXyxY"],
+  ["rest_F3_f3_b18_L26_8", "xxxxyXXYXyyyXXYYY", "xxyyyxYYYxy", "xxxxxyyyxYYYxy"],
+  ["rest_F3_f3_b18_L26_9", "xxxxyXXYXyyyXXYYY", "xxyyyxYYYxy", "xxxxxxxxYXyyyXYYY"],
+  ["rest_F3_f3_b18_L26_10", "xxxxyXXYXyyyXXYYY", "xxxYXyyyXYYY", "xxxxxyyyxYYYxy"],
+  ["rest_F3_f3_b18_L26_11", "xxxxyXXYXyyyXXYYY", "xxxYXyyyXYYY", "xxxxxxxxYXyyyXYYY"],
+  ["rest_F3_f3_b18_L26_12", "xxxxyXXYXyyyXXYYY", "xxxxyXXyyyXYYY", "xxxxxyyyxYYYxy"],
+  ["rest_F3_f3_b18_L26_13", "xxxxyXXYXyyyXXYYY", "xxxxyXXyyyXYYY", "xxxxxxxxYXyyyXYYY"],
+  ["rest_F3_f3_b18_L26_14", "xxxxyXXYXyyyXXYYY", "xxxxxYXyyyXYYY", "xxxxxyyyxYYYxy"],
+  ["rest_F3_f3_b18_L26_15", "xxxxyXXYXyyyXXYYY", "xxxxxYXyyyXYYY", "xxxxxxxxYXyyyXYYY"],
+  ["rest_F3_f3_b18_L26_16", "xxxxyXXYXyyyXXYYY", "xxxxxyyyxYYYxy", "xxxxxxxxYXyyyXYYY"],
+  ["rest_F3_f3_b18_L26_17", "xxyxYxyxYXyyXyxyXy", "xxYYxYXyyXyxyXy", "xyxyxyyxyyxyyxyyxyy"],
+  ["rest_F3_f3_b18_L26_18", "xxyxYxyyXYxyXyxyXy", "xxYXYxyXyxyXy", "xyxyxyyxyyxyyxyyxyy"],
+  ["rest_F3_f3_b18_L26_19", "xxxxyXXXyyyXYXYYY", "xxxxyXXyyyXYYY", "xxxxyxxxyyyXYYY"],
+  ["rest_F3_f3_b18_L26_20", "xxxxyxYYYXyXXXXyy", "xxxxyxyyXXXXy", "xxxxyxyyyyyXXXXy"],
+  ["rest_F3_f3_b18_L26_21", "xxxxyxYYYXyXXXXyy", "xxxxYxYYXXXXY", "xxxxyxyyyyyXXXXy"],
+  ["rest_F3_f3_b18_L26_22", "xxxxyxYYYXyXXXXyy", "xxxxyxYYYXXXXy", "xxxxyxyyyyyXXXXy"],
+  ["rest_F3_f3_b18_L26_23", "xxxxyxYYYXyXXXXyy", "xxxxYxyyyXXXXY", "xxxxyxyyyyyXXXXy"],
+  ["rest_F3_f3_b18_L26_24", "xxxxyxYYYXyXXXXyy", "xxxxyxYYYYYXXXXy", "xxxxyxyyyyyXXXXy"],
+  ["rest_F3_f3_b18_L26_25", "xxxxyxYYYXyXXXXyy", "xxxxYxyyyyyXXXXY", "xxxxyxyyyyyXXXXy"],
+  ["rest_F3_f3_b18_L26_26", "xxxxyxYYYXyXXXXyy", "xxxxYxYYYYYXXXXY", "xxxxyxyyyyyXXXXy"],
+  ["rest_F3_f3_b18_L26_27", "xxxyXYXyXYXyxYYxYY", "xxxyXYXYYYYxYYxYY", "xYxYYYYYY"],
+  ["rest_F3_f3_b18_L26_28", "xxxyXXyXXyXYXXYYXY", "xxxxxxxxyxy", "xxxxxxxxxyxxy"],
+  ["rest_F3_f3_b20_L26_29", "xxxyXyyXYYXyyxYY", "xxxxyXy", "xxyyyyyxYYxyyyyyxYY"],
+  ["rest_F3_f3_b20_L26_30", "xxxyXyyXYYXyyxYY", "xyyxYYxyyXY", "xxyyyyyxYYxyyyyyxYY"],
+  ["rest_F3_f3_b20_L26_31", "xxxxyXXXYXyyXXXY", "xxxxxxYXY", "xxxxxYxxxxYxxxYxxxYXyXXXXyxxxYY"],
+  ["rest_F3_f3_b20_L26_32", "xxxxyXXXYXyyXXXY", "xxxxxxYYxxxxYxxxY", "xxxxxYxxxxYxxxYXyXXXXXyXXXXyxxxYY"],
+  ["rest_F3_f3_b20_L26_33", "xxxxyXXXYXyyXXXY", "xxxxxxYYxxxxYxxxY", "xxxxxyXXXYXyXXXXXyXYxxxYxxxxY"],
+  ["rest_F3_f3_b20_L26_34", "xxxxyXXXYXyyXXXY", "xxxxxYxyXXXyXXXXyXXXXyxxxYY", "xxxxxYxxxxYxxxYxxxYXyXXXXyxxxYY"],
+  ["rest_F3_f3_b20_L26_35", "xxxxyXXXYXyyXXXY", "xxxxxYxxxxYxxxYxxxYXyXXXXyxxxYY", "xxxxxYxxxxYxxxYXyXXXXXyXXXXyxxxYY"],
+  ["rest_F3_f3_b20_L26_36", "xxxxyXXXYXyyXXXY", "xxxxxYxxxxYxxxYxxxYXyXXXXyxxxYY", "xxxxxyXXXYXyXXXXXyXYxxxYxxxxY"],
+  ["rest_F3_f3_b20_L26_37", "xxxxyXXXYXyyXXXY", "xxxxxyXXXYXyXYxxxYxxxYxxxxY", "xxxxxYxxxxYxxxYXyXXXXXyXXXXyxxxYY"],
+  ["rest_F3_f3_b20_L26_38", "xxxxyXXXYXyyXXXY", "xxxxxyXXXYXyXYxxxYxxxYxxxxY", "xxxxxyXXXYXyXXXXXyXYxxxYxxxxY"],
+  ["rest_F3_f3_b20_L26_39", "xxxxyxyXXXXyXYY", "xxxxyXXXYYYY", "xxxxyXXXXyXYxyXXXXyXYYxxxxY"],
+  ["rest_F3_f3_b20_L26_40", "xxxxyXXXYxxxxyXXXYY", "xxxxyXXYxxYxY", "xxxxyXXXXyXXyXXyXY"],
+  ["rest_F3_f3_b20_L26_41", "xxxxyxyXXYxYXyXyXYYY", "xxxxyXXYxYY", "xxxxyXXYxYYYY"],
+  ["rest_F3_f3_b20_L26_42", "xxxxyxYYXXYXXXYXyyy", "xxyyXYYYYxy", "xxyyyxYYYxy"],
+  ["rest_F3_f3_b20_L26_43", "xxxxxyyXXyXYXXyXYYY", "xxYYXyyyyxY", "xxYYYxyyyxY"],
+  ["rest_F3_f3_b20_L26_44", "xxxxxyyXXyXYXXyXYYY", "xxYYXyyyyxY", "xxxxxyyyxYxxYYXy"],
+  ["rest_F3_f3_b20_L26_45", "xxxxxyyXXyXYXXyXYYY", "xxYYYxyyyxY", "xxxxxyyyxYxxYYXy"],
+  ["rest_F3_f3_b20_L26_46", "xxxxyxyXXYxYYYXyXyXY", "xxxxyXXYxYY", "xxxxyXXYxYYYY"],
+  ["rest_F3_f3_b20_L26_47", "xxxxxyXXXXYYxyxYxyy", "xxxxxyXXXXYxxyxxxxy", "xxxxxyxxyxYxyxYxyy"],
+  ["rest_F3_f3_b20_L26_48", "xxxyxyXXYxyXyXYYYXy", "xxxyXXYxyXy", "xxxyXXYxyXyXyXy"],
+  ["rest_F3_f3_b20_L26_49", "xxxyXXXyxYYXXXyxyXY", "xxxYXYxxyXY", "xxxyXXXyxYYxxY"],
+  ["rest_F3_f3_b20_L26_50", "xxxxyXXYYXyXXXYYXy", "xxxxyyxxYXy", "xxxxxxxyxxxxyxxxyxxxyXYXXXXYxyy"],
+  ["rest_F3_f3_b20_L26_51", "xxxxyXXYYXyXXXYYXy", "xxxxyyxxYXy", "xxxxxyXXYYXyXYXyxxxyxxxyxxxxy"],
+  ["rest_F3_f3_b20_L26_52", "xxxxyXXYYXyXXXYYXy", "xxxxxxyxxxyxxxxyy", "xxxxxxxyxxxxyxxxyXYXXXXXYXXXXYxyy"],
+  ["rest_F3_f3_b20_L26_53", "xxxxyXXYYXyXXXYYXy", "xxxxxxxyxYXXXYXXXXYXXXXYxyy", "xxxxxxxyxxxxyxxxyxxxyXYXXXXYxyy"],
+  ["rest_F3_f3_b20_L26_54", "xxxxyXXYYXyXXXYYXy", "xxxxxxxyxYXXXYXXXXYXXXXYxyy", "xxxxxyXXYYXyXYXyxxxyxxxyxxxxy"],
+  ["rest_F3_f3_b20_L26_55", "xxxxyXXYYXyXXXYYXy", "xxxxxxxyxxxxyxxxyxxxyXYXXXXYxyy", "xxxxxxxyxxxxyxxxyXYXXXXXYXXXXYxyy"],
+  ["rest_F3_f3_b20_L26_56", "xxxxyXXYYXyXXXYYXy", "xxxxxyXXYYXyXYXyxxxyxxxyxxxxy", "xxxxxxxyxxxxyxxxyXYXXXXXYXXXXYxyy"],
+  ["rest_F3_f3_b20_L26_57", "xxyXyxYxyXyxYXXYYXy", "xxxyXyxYXXy", "xxyXyxYXXyyXy"],
+  ["rest_F3_f3_b20_L26_58", "xxxyXYYXXYxyXYxxyyy", "xxxyXYxxyXy", "xxxyxxyyxYXXXY"],
+  ["rest_F3_f3_b20_L26_59", "xxxyXXYYYXyXXYxyy", "xyyXYYYXyXY", "xxxxxxxxxYYYXyXYxyy"],
+  ["rest_F3_f3_b20_L26_60", "xxxyXXYYYXyXXYxyy", "xxxxYYYXyXYxyy", "xxxxxxxxxYYYXyXYxyy"],
+  ["rest_F3_f3_b20_L26_61", "xxxyXXYYYXyXXYxyy", "xxxyXYYYXXYxyy", "xxxxxxxxxYYYXyXYxyy"],
+  ["rest_F3_f3_b20_L26_62", "xxxyXXYYYXyXXYxyy", "xxxxYYXyXYxyyxxxy", "xxxxxxxxxYYYXyXYxyy"],
+  ["rest_F3_f3_b20_L26_63", "xxxyxYxyXXXYYXyXYYXy", "xxxxyXXYxyy", "xxxyxyxyxyXXXYYXy"],
+  ["rest_F3_f3_b20_L26_64", "xxxyxYxYXXXyyXYXyyXY", "xxxxYXXyxYY", "xxxyXyXyXyXXXyxYY"],
+  ["rest_F3_f3_b20_L26_65", "xxyXYxyXXyxYYxxyXYY", "xxxYXYxxyXY", "xxxYxxYxxxYYxxyXY"],
+  ["rest_F3_f3_b20_L26_66", "xxyXYxyXXyxYYxxyXYY", "xxxYXYxxyXY", "xxxYxyXXyxYYxxyXXYxxYxxYxxY"],
+  ["rest_F3_f3_b20_L26_67", "xxyXYxyXXyxYYxxyXYY", "xxxYXYxxyXY", "xxxYxxYxxYxxYXYxxyXYxyXXyxY"],
+  ["rest_F3_f3_b20_L26_68", "xxxyxyXXYxYYYXyXyXy", "xxxyXXYxyXy", "xxxyXXYxyXyXyXy"],
+  ["rest_F3_f3_b20_L26_69", "xxxyXXyyxYXXyXYYY", "xyXYYxyyyxY", "xxxxxxyyxYxyXYYxxY"],
+  ["rest_F3_f3_b20_L26_70", "xxxyXXyyxYXXyXYYY", "xxYxyyxYxyXYY", "xxxxxxyyxYxyXYYxxY"],
+  ["rest_F3_f3_b20_L26_71", "xxxyXXyyxYXXyXYYY", "xxxxxxyyyxYxyXYY", "xxxxxxyyxYxyXYYxxY"],
+  ["rest_F3_f3_b20_L26_72", "xxxyxYYYXyXXXyxyyXY", "xxxYXXyxYXY", "xxxyxyyXXXyxyXY"],
+  ["rest_F3_f3_b20_L26_73", "xxxyxYYYXyXXXyxyyXY", "xxxYXXyxYXY", "xxxyyyyyXyXXXyxyXY"],
+  ["rest_F3_f3_b20_L26_74", "xxxyxYYYXyXXXyxyyXY", "xxxyxyyXXXyxyXY", "xxxyyyyyXyXXXyxyXY"],
+  ["rest_F3_f3_b20_L26_75", "xxxxyXXYXyyxYXXyXYY", "xyXYYxyyyxY", "xxxxxYXyyxYXyXYY"],
+  ["rest_F3_f3_b20_L26_76", "xxxxyXXYXyyxYXXyXYY", "xyXYYxyyyxY", "xxxxxyyxYxyXYYxy"],
+  ["rest_F3_f3_b20_L26_77", "xxxxyXXYXyyxYXXyXYY", "xxxxxYXyyxYXyXYY", "xxxxxyyxYxyXYYxy"],
+  ["rest_F3_f3_b20_L26_78", "xxxxxyXXXyXYYYXYXyy", "xyXYYxyyyxY", "xxxxxyxxxyXYYYXyy"],
+  ["rest_F3_f3_b20_L26_79", "xxxxxyyXYXyXXYXyXYY", "XyXYYxyyyXY", "xyxYYXyyyxY"],
+  ["rest_F3_f3_b20_L26_80", "xxxxxyyXYXyXXYXyXYY", "xyxYYXyyyxY", "xyxYYxyyyxY"],
+  ["rest_F3_f3_b20_L26_81", "xxxxxyyXYXyXXYXyXYY", "XyXYYxyyyXY", "xyxYYxyyyxY"],
+  ["rest_F3_f3_b20_L26_82", "xxxxxyyXYXyXXYXyXYY", "xyxYYXyyyxY", "xxxxyyXYXyXYYY"],
+  ["rest_F3_f3_b20_L26_83", "xxxxxyyXYXyXXYXyXYY", "xyxYYXyyyxY", "xxxxxxyyXYXyXYYY"],
+  ["rest_F3_f3_b20_L26_84", "xxxxxyyXYXyXXYXyXYY", "XyXYYxyyyXY", "xxxxxxyyXYXyXYYY"],
+  ["rest_F3_f3_b20_L26_85", "xxxxxyyXYXyXXYXyXYY", "xyxYYXyyyxY", "xxxxxyyxYxyxYYXy"],
+  ["rest_F3_f3_b20_L26_86", "xxxxxyyXYXyXXYXyXYY", "XyXYYxyyyXY", "xxxxxyyxYxyxYYXy"],
+  ["rest_F3_f3_b20_L26_87", "xxxxxyyXYXyXXYXyXYY", "xyxYYXyyyxY", "xxxxxyyxYxyxYYxy"],
+  ["rest_F3_f3_b20_L26_88", "xxxxxyyXYXyXXYXyXYY", "XyXYYxyyyXY", "xxxxxyyxYxyxYYxy"],
+  ["rest_F3_f3_b20_L26_89", "xxxxxyyXYXyXXYXyXYY", "XyXYYXyyyXY", "xyxYYxyyyxY"],
+  ["rest_F3_f3_b20_L26_90", "xxxxxyyXYXyXXYXyXYY", "xyxYYxyyyxY", "xxxxyyXYXyXYYY"],
+  ["rest_F3_f3_b20_L26_91", "xxxxxyyXYXyXXYXyXYY", "XyXYYXyyyXY", "xxxxyyXYXyXYYY"],
+  ["rest_F3_f3_b20_L26_92", "xxxxxyyXYXyXXYXyXYY", "xyxYYxyyyxY", "xxxxxxyyXYXyXYYY"],
+  ["rest_F3_f3_b20_L26_93", "xxxxxyyXYXyXXYXyXYY", "xyxYYxyyyxY", "xxxxxyyxYxyxYYXy"],
+  ["rest_F3_f3_b20_L26_94", "xxxxxyyXYXyXXYXyXYY", "XyXYYXyyyXY", "xxxxxyyxYxyxYYXy"],
+  ["rest_F3_f3_b20_L26_95", "xxxxxyyXYXyXXYXyXYY", "xyxYYxyyyxY", "xxxxxyyxYxyxYYxy"],
+  ["rest_F3_f3_b20_L26_96", "xxxxxyyXYXyXXYXyXYY", "XyXYYXyyyXY", "xxxxxyyxYxyxYYxy"],
+  ["rest_F3_f3_b20_L26_97", "xxxxxyyXYXyXXYXyXYY", "XXXXyyxYxyxYYY", "xxxxyyXYXyXYYY"],
+  ["rest_F3_f3_b20_L26_98", "xxxxxyyXYXyXXYXyXYY", "xxxxyyXYXyXYYY", "xxxxxxyyXYXyXYYY"],
+  ["rest_F3_f3_b20_L26_99", "xxxxxyyXYXyXXYXyXYY", "XXXXyyxYxyxYYY", "xxxxxxyyXYXyXYYY"],
+  ["rest_F3_f3_b20_L26_100", "xxxxxyyXYXyXXYXyXYY", "xxxxyyXYXyXYYY", "xxxxxyyxYxyxYYXy"],
+  ["rest_F3_f3_b20_L26_101", "xxxxxyyXYXyXXYXyXYY", "XXXXyyxYxyxYYY", "xxxxxyyxYxyxYYXy"],
+  ["rest_F3_f3_b20_L26_102", "xxxxxyyXYXyXXYXyXYY", "xxxxyyXYXyXYYY", "xxxxxyyxYxyxYYxy"],
+  ["rest_F3_f3_b20_L26_103", "xxxxxyyXYXyXXYXyXYY", "XXXXyyxYxyxYYY", "xxxxxyyxYxyxYYxy"],
+  ["rest_F3_f3_b20_L26_104", "xxxxxyyXYXyXXYXyXYY", "XXXXXXyyxYxyxYYY", "xxxxxxyyXYXyXYYY"],
+  ["rest_F3_f3_b20_L26_105", "xxxxxyyXYXyXXYXyXYY", "xxxxxxyyXYXyXYYY", "xxxxxyyxYxyxYYXy"],
+  ["rest_F3_f3_b20_L26_106", "xxxxxyyXYXyXXYXyXYY", "XXXXXXyyxYxyxYYY", "xxxxxyyxYxyxYYXy"],
+  ["rest_F3_f3_b20_L26_107", "xxxxxyyXYXyXXYXyXYY", "xxxxxxyyXYXyXYYY", "xxxxxyyxYxyxYYxy"],
+  ["rest_F3_f3_b20_L26_108", "xxxxxyyXYXyXXYXyXYY", "XXXXXXyyxYxyxYYY", "xxxxxyyxYxyxYYxy"],
+  ["rest_F3_f3_b20_L26_109", "xxxxxyyXYXyXXYXyXYY", "XXXXXyyXYXyXYYxy", "xxxxxyyxYxyxYYXy"],
+  ["rest_F3_f3_b20_L26_110", "xxxxxyyXYXyXXYXyXYY", "xxxxxyyxYxyxYYXy", "xxxxxyyxYxyxYYxy"],
+  ["rest_F3_f3_b20_L26_111", "xxxxxyyXYXyXXYXyXYY", "XXXXXyyXYXyXYYxy", "xxxxxyyxYxyxYYxy"],
+  ["rest_F3_f3_b20_L26_112", "xxxxxyyXYXyXXYXyXYY", "XXXXXyyXYXyXYYXy", "xxxxxyyxYxyxYYxy"],
+  ["rest_F3_f3_b20_L26_113", "xxyXXYxyXyxYYxxyXXYY", "xxxYXXyyXXy", "xxyXXYxxYxYxxYY"],
+  ["rest_F3_f3_b20_L26_114", "xxxxxxyXYXyyxyxYxyy", "xyyxYYXyyxY", "xxyxxyxxyxxyxxyxyxy"],
+  ["rest_F3_f3_b20_L26_115", "xxxyXXYYxyyXXYYXy", "xyyxYYXyyxY", "xxxxxxxxxYYxyyXYYXy"],
+  ["rest_F3_f3_b20_L26_116", "xxxyXXYYxyyXXYYXy", "xxxxYYxyyXYYXy", "xxxxxxxxxYYxyyXYYXy"],
+  ["rest_F3_f3_b20_L26_117", "xxxyXXYYxyyXXYYXy", "xxxxYxyyXYYXyxxxy", "xxxxxxxxxYYxyyXYYXy"],
+  ["rest_F3_f3_b20_L26_118", "xxxyXyXYYXyXYXYYxyy", "xyyxYYXyyxY", "xyyxYxYxYYXyyxY"],
+  ["rest_F3_f3_b20_L26_119", "xxxyyxYYXyXYXyxYYXyy", "xyyxYYXyyxY", "xxyxyxyxyxxyyxYYXyy"],
+  ["rest_F3_f3_b20_L26_120", "xxxyXXyXYYXXyyxYY", "xyyxYxyyXYY", "xxxxxxyXYYxyyxYxxY"],
+  ["rest_F3_f3_b20_L26_121", "xxxyXXyXYYXXyyxYY", "xxYxyXYYxyyxY", "xxxxxxyXYYxyyxYxxY"],
+  ["rest_F3_f3_b20_L26_122", "xxxyXXyXYYXXyyxYY", "xxxxxxyyXYYxyyxY", "xxxxxxyXYYxyyxYxxY"],
+  ["rest_F3_f3_b20_L26_123", "xxxyXyyxYYXXyyXYYXY", "xyxYYxyyXYY", "xxyxyyxYYxyyXYY"],
+  ["rest_F3_f3_b20_L26_124", "xxxyXyyxYYXXyyXYYXY", "xyxYYxyyXYY", "xxxxxyyxYYxyyXYYxY"],
+  ["rest_F3_f3_b20_L26_125", "xxxyXyyxYYXXyyXYYXY", "xxyxyyxYYxyyXYY", "xxxxxyyxYYxyyXYYxY"],
+  ["rest_F3_f3_b20_L26_126", "xxxyXyXyyxYYXYXyXYY", "xyyxYxyyXYY", "xyyxYxyyXYYxYxY"],
+  ["rest_F3_f3_b20_L26_127", "xxxxyxYYXXyyXYXyXXY", "xyxYYxyyXYY", "xxxxxyxYYXyyXYXy"],
+  ["rest_F3_f3_b20_L26_128", "xxxxyxYYXXyyXYXyXXY", "xyxYYxyyXYY", "xxxxxYxyxYYxyyXY"],
+  ["rest_F3_f3_b20_L26_129", "xxxxyxYYXXyyXYXyXXY", "xxxxxyxYYXyyXYXy", "xxxxxYxyxYYxyyXY"],
+  ["rest_F3_f3_b20_L26_130", "xxxxyXXXyyxYYXYXyXY", "xyyxYxyyXYY", "xxxxyxxxyyxYYXyXY"],
+  ["rest_F3_f3_b20_L26_131", "xxxxyXXyxYXYYxyXYXy", "xyxYXyxyXYXyXY", "xxYxxYxyxYXyxyXY"],
+  ["rest_F3_f3_b20_L26_132", "xxxyxYxyXXYXyXYYXXy", "xyxYXyXYxyyxY", "xxxxyxxxyxYxyXYXyXY"],
+  ["rest_F3_f3_b20_L26_133", "xxxyxYxyXXYXyXYYXXy", "xyxYXyXYxyyxY", "xxxxyxYxyXYXyXYY"],
+  ["rest_F3_f3_b20_L26_134", "xxxyxYxyXXYXyXYYXXy", "xxxxyxxxyxYxyXYXyXY", "xxxxyxYxyXYXyXYY"],
+  ["rest_F3_f3_b20_L26_135", "xxyxyXYxYXXyXYYxyXy", "xxyXYxYXyxyXy", "xxyXYxYXYYYYxyXy"],
+  ["rest_F3_f3_b20_L26_136", "xxxyXXyxYxyXXYXyXYY", "xyxYXyXYxyyxY", "xxYxyxYxyxYXyXY"],
+  ["rest_F3_f3_b20_L26_137", "xxxyXXyxYxyXXYXyXYY", "xyxYXyXYxyyxY", "xxxxxxyyxYxyxYXyXY"],
+  ["rest_F3_f3_b20_L26_138", "xxxyXXyxYxyXXYXyXYY", "xyxYXyXYxyyxY", "xxxxxxyxYxyxYXyXYxxY"]
+];;
+### cases_u18a_b22.g
+CASES := [
+  ["run_u18a_b22_L26_0", "xxxxxyXXXYYXyyXYYYXyy", "xxxxxyXXXYYXyy", "xxxxYYxyyxxxY"],
+  ["run_u18a_b22_L26_1", "xxxxxyXXXYYXyyXYYYXyy", "xxxxxyXXXYYXyy", "xxxxxxxxxyxYYxyy"],
+  ["run_u18a_b22_L26_2", "xxxxxyXXXYYXyyXYYYXyy", "xxxxYYxyyxxxY", "xxxxxxxxxyxYYxyy"],
+  ["run_u18a_b22_L26_3", "xxxxxyyXYYXXXXYYYXyyy", "xxxxxyyXYYXXXy", "xxxxxYXXXYYYXyyy"],
+  ["run_u18a_b22_L26_4", "xxxxxyXXXYYYXyyXYYXyy", "xxxxxyXXXYYXyy", "xxxYxxxYxYYxyyy"],
+  ["run_u18a_b22_L26_5", "xxxxxyXXXYYYXyyXYYXyy", "xxxxxyXXXYYXyy", "xxxxxxYYXyyxxxxxy"],
+  ["run_u18a_b22_L26_6", "xxxxxyXXXYYYXyyXYYXyy", "xxxYxxxYxYYxyyy", "xxxxxxYYXyyxxxxxy"],
+  ["run_u18a_b22_L26_7", "xxxxxyXXYYXyyXYXYYXyy", "xxxxxyXXXYYXyy", "xxxxxxxxxyxYYxyy"],
+  ["run_u18a_b22_L26_8", "xxxxxyXYYXyyXYXXYYXyy", "xxxxxyXXXYYXyy", "xxxxxxxxxyxYYxyy"],
+  ["run_u18a_b22_L26_9", "xxxxyyXYYXXXyxYXyyXYY", "xxxxxyyXYYXXXy", "xxxxYxxxyyxYY"],
+  ["run_u18a_b22_L26_10", "xxxxyyXYYXXXyxYXyyXYY", "xxxxxyyXYYXXXy", "xxxxxxxxxyyxYYxy"],
+  ["run_u18a_b22_L26_11", "xxxxyyXYYXXXyxYXyyXYY", "xxxxYxxxyyxYY", "xxxxxxxxxyyxYYxy"],
+  ["run_u18a_b22_L26_12", "xxxyXXYxyyxYYXXXyyxYY", "xxxxxYXXXyyXYY", "xxxxyyxYYxxxy"],
+  ["run_u18a_b22_L26_13", "xxxyXXYxyyxYYXXXyyxYY", "xxxxxYXXXyyXYY", "xxxxxxxxxYxyyxYY"],
+  ["run_u18a_b22_L26_14", "xxxyXXYxyyxYYXXXyyxYY", "xxxxyyxYYxxxy", "xxxxxxxxxYxyyxYY"],
+  ["run_u18a_b22_L26_15", "xxxyXXXYxyyxYYXXyyxYY", "xxxxxYXXXyyXYY", "xxxxyyxYYxxxy"],
+  ["run_u18a_b22_L26_16", "xxxyXXXYxyyxYYXXyyxYY", "xxxxxYXXXyyXYY", "xxxxxxxxxYxyyxYY"],
+  ["run_u18a_b22_L26_17", "xxxyXXXYxyyxYYXXyyxYY", "xxxxyyxYYxxxy", "xxxxxxxxxYxyyxYY"],
+  ["run_u18a_b22_L26_18", "xxxxyXXXYYXyyxYYXyyXY", "xxxxxyXXXYYXyy", "xxxxYYxyyxxxY"],
+  ["run_u18a_b22_L26_19", "xxxxyXXXYYXyyxYYXyyXY", "xxxxxyXXXYYXyy", "xxxxxxxxxyxYYxyy"],
+  ["run_u18a_b22_L26_20", "xxxxyXXXYYXyyxYYXyyXY", "xxxxYYxyyxxxY", "xxxxxxxxxyxYYxyy"],
+  ["run_u18a_b22_L26_21", "xxxxxyXXYYYXyyXXYYXyy", "xxxxxyXXXYYXyy", "xxxYxxYYxyyyxxY"],
+  ["run_u18a_b22_L26_22", "xxxxxyXXYYYXyyXXYYXyy", "xxxxxyXXXYYXyy", "xxxxxxYYXyyxxxxxy"],
+  ["run_u18a_b22_L26_23", "xxxxxyXXYYYXyyXXYYXyy", "xxxYxxYYxyyyxxY", "xxxxxxYYXyyxxxxxy"],
+  ["run_u18a_b22_L26_24", "xxxxxyXYYYXyyXXXYYXyy", "xxxxxyXXXYYXyy", "xxxYxxxYYxyyyxY"],
+  ["run_u18a_b22_L26_25", "xxxxxyXYYYXyyXXXYYXyy", "xxxxxyXXXYYXyy", "xxxxxxYYXyyxxxxxy"],
+  ["run_u18a_b22_L26_26", "xxxxxyXYYYXyyXXXYYXyy", "xxxYxxxYYxyyyxY", "xxxxxxYYXyyxxxxxy"],
+  ["run_u18a_b22_L26_27", "xxxxxyyXYYXXXyXyyXYYY", "xxxxxyyXYYXXXy", "xxxxYxxxyyxYY"],
+  ["run_u18a_b22_L26_28", "xxxyXXXyyyXYxxxyXXYYY", "xxxyXXXyyyXYYYYY", "xxxyXXyyyyyXyyyXY"],
+  ["run_u18a_b22_L26_29", "xxxyXXXyyyXYYxxxyXXYY", "xxxyXXXyyyXYYYYY", "xxxyXXYYYYYYYY"],
+  ["run_u18a_b22_L26_30", "xxxyXXXyyyXYYYxxxyXXY", "xxxyXXXyyyXYYYYY", "xxxyXXYYYYYYYY"],
+  ["run_u18a_b22_L26_31", "xxxyXXYXyyyXYxxxyXXYY", "xxxyXXYXyyyXYYYY", "xxxyXXyyyyyXyyyXY"],
+  ["run_u18a_b22_L26_32", "xxxyXXYxxxyXXYXyyyXYY", "xxxyXXYXyyyXYYYY", "xxxyXXYYYYYYYY"],
+  ["run_u18a_b22_L26_33", "xxxxyXXXXyyXYYxyyXYYY", "xxxxyXXXyxyyXYYY", "xxxxYxxxyyxYY"],
+  ["run_u18a_b22_L26_34", "xxxxyXXXXyyXYYxyyXYYY", "xxxxyXXXyxyyXYYY", "xxxxxxxxxxyyyxYY"],
+  ["run_u18a_b22_L26_35", "xxxxyXXXXyyXYYxyyXYYY", "xxxxYxxxyyxYY", "xxxxxxxxxxyyyxYY"],
+  ["run_u18a_b22_L26_36", "xxxyXXyyxYYYXyyxYYYXy", "xxxyXXyyxYYYXXXy", "xxxxxyyxYYYXyxxxy"],
+  ["run_u18a_b22_L26_37", "xxxxyXXXYYYxyyXXYYxyy", "xxxyXXXYYYxyyXXy", "xxxxyxxxYYxyy"],
+  ["run_u18a_b22_L26_38", "xxxxyXXXYYYxyyXXYYxyy", "xxxyXXXYYYxyyXXy", "xxxxxxxxxxYYYxyy"],
+  ["run_u18a_b22_L26_39", "xxxxyXXXYYYxyyXXYYxyy", "xxxxyxxxYYxyy", "xxxxxxxxxxYYYxyy"],
+  ["run_u18a_b22_L26_40", "xxxxyXXYYYxyyXXXYYxyy", "xxxyXXYYYxyyXXXy", "xxxxyxxxYYxyy"],
+  ["run_u18a_b22_L26_41", "xxxxyXXYYYxyyXXXYYxyy", "xxxyXXYYYxyyXXXy", "xxxxxxxxxxYYYxyy"],
+  ["run_u18a_b22_L26_42", "xxxxyXXYYYxyyXXXYYxyy", "xxxxyxxxYYxyy", "xxxxxxxxxxYYYxyy"],
+  ["run_u18a_b22_L26_43", "xxxxyXYYYxyyXXXXYYxyy", "xxxxYYXyyyxYXXXY", "xxxxyxxxYYxyy"],
+  ["run_u18a_b22_L26_44", "xxxxyXYYYxyyXXXXYYxyy", "xxxxYYXyyyxYXXXY", "xxxxxxxxxxYYYxyy"],
+  ["run_u18a_b22_L26_45", "xxxxyXYYYxyyXXXXYYxyy", "xxxxyxxxYYxyy", "xxxxxxxxxxYYYxyy"],
+  ["run_u18a_b22_L26_46", "xxxxyyXYXyxYYXXXyyXYY", "xxxxyyXYXyxYYXXy", "xxxxxxxxyyXYYY"],
+  ["run_u18a_b22_L26_47", "xxxyxyXYXXXyxyyxYYYXY", "xxxyXXyxyxYYYXY", "xxxyxyxyxYXYxxxyxyxyxYYXY"],
+  ["run_u18a_b22_L26_48", "xxxxxyyXyyyXXXXYYYXYY", "XXXXXyyxyyyxxxYYYY", "xxxxxyyXyyyXXXYYYY"],
+  ["run_u18a_b22_L26_49", "xxxxyxYYYXXXyyyXXyXYY", "xxxxyxYYYXXyyXyXYY", "xxxxxxxxyyyXYY"],
+  ["run_u18a_b22_L26_50", "xxxxyyXyxYYXXXyyXXYYY", "xxxxyyXyxYYXXyyyXYYY", "xxxxxxxxyyXYYY"],
+  ["run_u18a_b22_L26_51", "xxxxxxyXXXyXXyyXYXYYY", "xxxxxxyXXXyXyyXYYY", "xxxYxxyyyxYYxxY"],
+  ["run_u18a_b22_L26_52", "xxxxxxyXYYXyXXXyXYYXy", "xxxxxxyXYYXyXXXY", "xxxyxxxYxyyxY"],
+  ["run_u18a_b22_L26_53", "xxxxxxyXYYXyXXXyXYYXy", "XXXXXXYxyyxYxxxy", "xxxyxxxYxyyxY"],
+  ["run_u18a_b22_L26_54", "xxxxxxyXYYXyXXXyXYYXy", "xxxxxxyXYYXyXXXY", "xxxxxxxxxYxyyxYY"],
+  ["run_u18a_b22_L26_55", "xxxxxxyXYYXyXXXyXYYXy", "XXXXXXYxyyxYxxxy", "xxxxxxxxxYxyyxYY"],
+  ["run_u18a_b22_L26_56", "xxxxxxyXYYXyXXXyXYYXy", "xxxyxxxYxyyxY", "xxxxxxxxxYxyyxYY"],
+  ["run_u18a_b22_L26_57", "xxxxxxyXYYXyXXXXYYXyy", "xxxxxxyXYYXyXXXY", "xxxyxxxYxyyxY"],
+  ["run_u18a_b22_L26_58", "xxxxxxyXXXXyyXYXYYYXy", "xxxxxxyXXXXyyXYY", "xxxxxxxxxxyyyxYY"],
+  ["run_u18a_b22_L26_59", "xxxxxyXXXyxYYXXyyXYXY", "xxxxxyXXXyxYYXyyXY", "xxxxyxYYxyyXYxxxY"],
+  ["run_u18a_b22_L26_60", "xxxxxyXXXyxYYXXyyXYXY", "xxxxxyXXXyxYYXyyXY", "xxxxxxxxxyxyxYYxyyXY"],
+  ["run_u18a_b22_L26_61", "xxxxxyXXXyxYYXXyyXYXY", "xxxxyxYYxyyXYxxxY", "xxxxxxxxxyxyxYYxyyXY"],
+  ["run_u18a_b22_L26_62", "xxxxxxyXXXXYXYYYXXyyy", "xxxxxxyXXXXYYYXyyy", "xxxxxxxxxYXYYYXyyy"],
+  ["run_u18a_b22_L26_63", "xxxxxxyXXXXYXYYYXXyyy", "xxxxxxyXXXXYYYXyyy", "xxxxxxyxxxxxYYYXyyy"],
+  ["run_u18a_b22_L26_64", "xxxxxxyXXXXYXYYYXXyyy", "xxxxxxxxxYXYYYXyyy", "xxxxxxyxxxxxYYYXyyy"],
+  ["run_u18a_b22_L26_65", "xxxxxxyXXXXXYYYXYXyyy", "xxxxxxyXXXXYYYXyyy", "xxxxxxxxxxYYxyyy"],
+  ["run_u18a_b22_L26_66", "xxxxxxyXXXXYYYXYXyyXy", "xxxxxxyXXXXYYYXyyy", "xxxxxxxxxxYYxyyy"],
+  ["run_u18a_b22_L26_67", "xxxxxxyXXXYYYXYXyyXXy", "xxxxxxyXXXYYYXyyXy", "xxxxxxxxxxYYxyyy"],
+  ["run_u18a_b22_L26_68", "xxxxxxyXXXyyXYXYYYXXy", "xxxxxxyXXyyXYYYXXy", "xxxxxxxxxxyyyxYY"],
+  ["run_u18a_b22_L26_69", "xxxxxxyXXXyXXYYYXYXyy", "xxxxxxyXXXyXYYYXyy", "xxxYxxYYxyyyxxY"],
+  ["run_u18a_b22_L26_70", "xxxxxyyyXyyXXXXYYXYYY", "XXXXXyyyxyyxxxYYYYYY", "xxxxxyyyXyyXXXYYYYYY"],
+  ["run_u18a_b22_L26_71", "xxxxxyyyXyyXXXXYYXYYY", "xxxxxyyyXyyXXXYYYYYY", "xxxxxxyyyXyyXXXXYYYY"],
+  ["run_u18a_b22_L26_72", "xxxxxyyyXyyXXXXYYXYYY", "XXXXXXyyyxyyxxxxYYYY", "xxxxxxyyyXyyXXXXYYYY"],
+  ["run_u18a_b22_L26_73", "xxxxxyyXYYXXXXyyXyyy", "xxxxxyyXYYXXXYYYY", "xxxxxyyXYYXXXXYxYYYYY"],
+  ["run_u18a_b22_L26_74", "xxxyxyxYXXXyxYYXXXyxY", "xxxyXXyxYXXXyxY", "xxxxxxyxyXYxxxyXY"],
+  ["run_u18a_b22_L28_75", "xxxxxxyXXXXyyXYXYYYXy", "xxxxxxyXXXXyyXYY", "xxxxxxyxxxxxxyyXYYYXy"]
+];;
+### cases_v20b_L26.g
+CASES := [
+  ["run_v20b_b22_L26_0", "xxyXyxyXYYXXYYXXYYxxyy", "xxyXXYxYXXYYXXYxxyy", "xxyxyxxYXXYYXXyxxyyxxyy"],
+  ["run_v20b_b22_L26_1", "xxxxxyXYYxyXYYXXXXXyy", "xxxxxxyXYYXXXXXyXXXXXY", "xxxxxxYxxxxxyyxYXXXXXY"]
+];;
+### cases_v20b_L28.g
+CASES := [
+  ["run_v20b_b22_L28_0", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxYxxxxxYXyyXXXXXY", "xxxxxxxxxxYYxxxxxxYxxxxxY"],
+  ["run_v20b_b22_L28_1", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxYxxxxxYXyyXXXXXY", "xxxxxxyXXXXXYxxxxxYxxxxxYxxxxxY"],
+  ["run_v20b_b22_L28_2", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxYxxxxxYXyyXXXXXY", "xxxxxxYxyxxxxxYXYxxxxxYxxxxxY"],
+  ["run_v20b_b22_L28_3", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxYxxxxxYXyyXXXXXY", "xxxxxxYxxxxxxYxxxxxYxxxxxYXyyXXXXXY"],
+  ["run_v20b_b22_L28_4", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxYxxxxxYXyyXXXXXY", "xxxxxxxyXXXXXYXyXYxxxxxYxxxxxYxxxxxxY"],
+  ["run_v20b_b22_L28_5", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxYxxxxxYXyXXXXXXyxxxxxYY", "xxxxxxxxxxYYxxxxxxYxxxxxY"],
+  ["run_v20b_b22_L28_6", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxYxxxxxYXyXXXXXXyxxxxxYY", "xxxxxxyXXXXXYxxxxxYxxxxxYxxxxxY"],
+  ["run_v20b_b22_L28_7", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxYxxxxxYXyXXXXXXyxxxxxYY", "xxxxxxYxyxxxxxYXYxxxxxYxxxxxY"],
+  ["run_v20b_b22_L28_8", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxYxxxxxYXyXXXXXXyxxxxxYY", "xxxxxxYxxxxxxYxxxxxYxxxxxYXyyXXXXXY"],
+  ["run_v20b_b22_L28_9", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxYxxxxxYXyXXXXXXyxxxxxYY", "xxxxxxxyXXXXXYXyXYxxxxxYxxxxxYxxxxxxY"],
+  ["run_v20b_b22_L28_10", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxxyXXXXXYXyXXXXXXyXXXXXyxY", "xxxxxxxxxxYYxxxxxxYxxxxxY"],
+  ["run_v20b_b22_L28_11", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxxyXXXXXYXyXXXXXXyXXXXXyxY", "xxxxxxyXXXXXYxxxxxYxxxxxYxxxxxY"],
+  ["run_v20b_b22_L28_12", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxxyXXXXXYXyXXXXXXyXXXXXyxY", "xxxxxxYxyxxxxxYXYxxxxxYxxxxxY"],
+  ["run_v20b_b22_L28_13", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxxyXXXXXYXyXXXXXXyXXXXXyxY", "xxxxxxYxxxxxxYxxxxxYxxxxxYXyyXXXXXY"],
+  ["run_v20b_b22_L28_14", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxxyXXXXXYXyXXXXXXyXXXXXyxY", "xxxxxxxyXXXXXYXyXYxxxxxYxxxxxYxxxxxxY"],
+  ["run_v20b_b22_L28_15", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxxxxxYYxxxxxxYxxxxxY", "xxxxxxxYxyXXXXXyXXXXXXyXXXXXXyxxxxxYY"],
+  ["run_v20b_b22_L28_16", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxyXXXXXYxxxxxYxxxxxYxxxxxY", "xxxxxxxYxyXXXXXyXXXXXXyXXXXXXyxxxxxYY"],
+  ["run_v20b_b22_L28_17", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxYxyxxxxxYXYxxxxxYxxxxxY", "xxxxxxxYxyXXXXXyXXXXXXyXXXXXXyxxxxxYY"],
+  ["run_v20b_b22_L28_18", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxxYxyXXXXXyXXXXXXyXXXXXXyxxxxxYY", "xxxxxxYxxxxxxYxxxxxYxxxxxYXyyXXXXXY"],
+  ["run_v20b_b22_L28_19", "xxxxxxyXXXXXYXyyXXXXXY", "xxxxxxxYxyXXXXXyXXXXXXyXXXXXXyxxxxxYY", "xxxxxxxyXXXXXYXyXYxxxxxYxxxxxYxxxxxxY"],
+  ["run_v20b_b22_L28_20", "xxxxxxyXYXyXXXXXYY", "xxxxxxyxyxyxyXXXXXY", "xxxxxxxxxxYxyxYXXXXXXyXXXXXXY"],
+  ["run_v20b_b22_L28_21", "xxyXyxyXYYXXYYXXYYxxyy", "xxyXXYxYXXYYXXYxxyy", "xxyxyxxYXXYYXXyxxyyxxyy"],
+  ["run_v20b_b22_L28_22", "xxxxxxyxYYYXyxxxxxyy", "xxxxxxxxxxxxxxxxyxxxxxy", "xxxxxxxxxxxxxxxxxyxxxxxxy"],
+  ["run_v20b_b22_L28_23", "xxxxxyXYYxyXYYXXXXXyy", "xxxxxxyXYYXXXXXyXXXXXY", "xxxxxxYxxxxxyyxYXXXXXY"]
+];;
+### cases_v20c_L28.g
+CASES := [
+  ["run_v20c_b22_L28_0", "xxxxxyXXXXYYXYXyy", "xyyyxYY", "xxxxxYYxyyxxxxY"],
+  ["run_v20c_b22_L28_1", "xxxxxyXXXXyyyXYXYYY", "xyyyxYY", "xxxxxxxxxxyyXYYY"],
+  ["run_v20c_b22_L28_2", "xxxxyXXXXyxyyXYXYYY", "xyyyxYY", "xxxxxxxxxxyyXYYY"],
+  ["run_v20c_b22_L28_3", "xxxxyXXXYYYxYxyyXXy", "xyyxYYY", "xxxxxxxxxxYYXyyy"],
+  ["run_v20c_b22_L28_4", "xxxxyXXXyyxYxYYYXXy", "xyyxYYY", "xxxxxxxyyxYYYXXyxxxxy"],
+  ["run_v20c_b22_L28_5", "xxxxyXXXXyxYYYXYXyy", "xyyyxYY", "xxxxxxYYxyyyXYxxxxY"],
+  ["run_v20c_b22_L28_6", "xxxxxxyXXXXXyyXXYYY", "xyyyxYY", "xxxxxYxxxxyyxYY"],
+  ["run_v20c_b22_L28_7", "xxxxxxyXXXXXyyXXYYY", "xyyyxYY", "xxxxxxxxxxxxyyyxYY"],
+  ["run_v20c_b22_L28_8", "xxxxxxyXXXXXyyXXYYY", "xxxxxYxxxxyyxYY", "xxxxxxxxxxxxyyyxYY"],
+  ["run_v20c_b22_L28_9", "xxxxxxyXXXXXYYYXXyy", "xyyyxYY", "xxxxxxxxxxYYYXyy"],
+  ["run_v20c_b22_L28_10", "xxxxxxyXXXXXYYYXXyy", "xyyyxYY", "xxxxxxxYYXyyxxxxxxy"],
+  ["run_v20c_b22_L28_11", "xxxxxxyXXXXXYYYXXyy", "xxxxxxxxxxYYYXyy", "xxxxxxxYYXyyxxxxxxy"],
+  ["run_v20c_b22_L28_12", "xxxxxxyXXXXYYXXyyXY", "xyyyxYY", "xxxxxYYxyyxxxxY"],
+  ["run_v20c_b22_L28_13", "xxxxxxyXXXXYYXXyyXY", "xyyyxYY", "xxxxxxxxxxxyxYYxyy"],
+  ["run_v20c_b22_L28_14", "xxxxxxyXXXXYYXXyyXY", "xxxxxYYxyyxxxxY", "xxxxxxxxxxxyxYYxyy"],
+  ["run_v20c_b22_L28_15", "xxxxxxyXXXXyXyyXYXYYY", "xyyyxYY", "xxxxyyyxYYxYxxxxY"],
+  ["run_v20c_b22_L28_16", "xxxxxxyXXXXyXYYYXYXyy", "xyyyxYY", "xxxxYxxxxYYxyyyxY"],
+  ["run_v20c_b22_L28_17", "xxxxxxyXXXXyyyXXYYYXY", "xyyyxYY", "xxxxxyyyxYYYxxxxY"],
+  ["run_v20c_b22_L28_18", "xxxxxxyXXXXyyyXXYYYXY", "xyyyxYY", "xxxxxxxxxxxyxyyyxYYY"],
+  ["run_v20c_b22_L28_19", "xxxxxxyXXXXyyyXXYYYXY", "xxxxxyyyxYYYxxxxY", "xxxxxxxxxxxyxyyyxYYY"],
+  ["run_v20c_b22_L28_20", "xxxxxyyXYYXXXXyyyXYYY", "xyyyxYY", "xxxxxYxxxxyyxYY"],
+  ["run_v20c_b22_L28_21", "xxxxyXyyxYYYXXXXyyxYY", "xyyxYYY", "xxxxxyyxYYxxxxy"],
+  ["run_v20c_b22_L28_22", "xxxxyXXyyxYYYXXXyyxYY", "xyyxYYY", "xxxxxyyxYYxxxxy"],
+  ["run_v20c_b22_L28_23", "xxxxyXXXyyxYYYXXyyxYY", "xyyxYYY", "xxxxxyyxYYxxxxy"],
+  ["run_v20c_b22_L28_24", "xxxxyXXXXyyxYYYXyyxYY", "xyyxYYY", "xxxxxyyxYYxxxxy"],
+  ["run_v20c_b22_L28_25", "xxxxxxxyXXXXXXyyXYXYY", "xyyyxYY", "xxxxxxxyxxxxxxyyXYY"],
+  ["run_v20c_b22_L28_26", "xxxxxxyyXYYXXXXXyyXYY", "XyyXYYY", "xyyxYYY"],
+  ["run_v20c_b22_L28_27", "xxxxxxyyXYYXXXXXyyXYY", "xyyxYYY", "xxxxxxyyXYYXXXXy"],
+  ["run_v20c_b22_L28_28", "xxxxxxyyXYYXXXXXyyXYY", "xyyxYYY", "xxxxxyyxYYxxxxy"],
+  ["run_v20c_b22_L28_29", "xxxxxxyyXYYXXXXXyyXYY", "XyyXYYY", "xxxxxyyxYYxxxxy"],
+  ["run_v20c_b22_L28_30", "xxxxxxyyXYYXXXXXyyXYY", "xyyxYYY", "xxxxxxxxxxxyyxYYxy"],
+  ["run_v20c_b22_L28_31", "xxxxxxyyXYYXXXXXyyXYY", "XyyXYYY", "xxxxxxxxxxxyyxYYxy"],
+  ["run_v20c_b22_L28_32", "xxxxxxyyXYYXXXXXyyXYY", "xyyxYYY", "xxxxxxxxxxyyXYYY"],
+  ["run_v20c_b22_L28_33", "xxxxxxyyXYYXXXXXyyXYY", "XyyXYYY", "xxxxxxxxxxyyXYYY"],
+  ["run_v20c_b22_L28_34", "xxxxxxyyXYYXXXXXyyXYY", "XXXXXXyyxYYxxxxy", "xxxxxxyyXYYXXXXy"],
+  ["run_v20c_b22_L28_35", "xxxxxxyyXYYXXXXXyyXYY", "xxxxxxyyXYYXXXXy", "xxxxxyyxYYxxxxy"],
+  ["run_v20c_b22_L28_36", "xxxxxxyyXYYXXXXXyyXYY", "XXXXXXyyxYYxxxxy", "xxxxxyyxYYxxxxy"],
+  ["run_v20c_b22_L28_37", "xxxxxxyyXYYXXXXXyyXYY", "xxxxxxyyXYYXXXXy", "xxxxxxxxxxxyyxYYxy"],
+  ["run_v20c_b22_L28_38", "xxxxxxyyXYYXXXXXyyXYY", "XXXXXXyyxYYxxxxy", "xxxxxxxxxxxyyxYYxy"],
+  ["run_v20c_b22_L28_39", "xxxxxxyyXYYXXXXXyyXYY", "xxxxxxyyXYYXXXXy", "xxxxxxxxxxyyXYYY"],
+  ["run_v20c_b22_L28_40", "xxxxxxyyXYYXXXXXyyXYY", "XXXXXXyyxYYxxxxy", "xxxxxxxxxxyyXYYY"],
+  ["run_v20c_b22_L28_41", "xxxxxxyyXYYXXXXXyyXYY", "XXXXXyyXYYXXXXy", "xxxxxyyxYYxxxxy"],
+  ["run_v20c_b22_L28_42", "xxxxxxyyXYYXXXXXyyXYY", "xxxxxyyxYYxxxxy", "xxxxxxxxxxxyyxYYxy"],
+  ["run_v20c_b22_L28_43", "xxxxxxyyXYYXXXXXyyXYY", "XXXXXyyXYYXXXXy", "xxxxxxxxxxxyyxYYxy"],
+  ["run_v20c_b22_L28_44", "xxxxxxyyXYYXXXXXyyXYY", "xxxxxyyxYYxxxxy", "xxxxxxxxxxyyXYYY"],
+  ["run_v20c_b22_L28_45", "xxxxxxyyXYYXXXXXyyXYY", "XXXXXXXXXXXyyXYYXy", "xxxxxxxxxxxyyxYYxy"],
+  ["run_v20c_b22_L28_46", "xxxxxxyyXYYXXXXXyyXYY", "xxxxxxxxxxxyyxYYxy", "xxxxxxxxxxyyXYYY"],
+  ["run_v20c_b22_L28_47", "xxxxxxyyXYYXXXXXyyXYY", "XXXXXXXXXXXyyXYYXy", "xxxxxxxxxxyyXYYY"],
+  ["run_v20c_b22_L28_48", "xxxxxxyyXYYXXXXXyyXYY", "XXXXXXXXXXyyxYYY", "xxxxxxxxxxyyXYYY"],
+  ["run_v20c_b22_L28_49", "xxxxxxyXYYXyXXXXyyXYY", "xyyxYYY", "xxxxxxxxxxxYxyyxYY"],
+  ["run_v20c_b22_L28_50", "xxxxxxxyXXXXXYXyyXXYY", "xyyyxYY", "xxxxxxxxxxxYXyyXYY"],
+  ["run_v20c_b22_L28_51", "xxxxxxxyXXXXXYXyyXXYY", "xyyyxYY", "xxxxxxxxxxxyyxYYxy"],
+  ["run_v20c_b22_L28_52", "xxxxxxxyXXXXXYXyyXXYY", "xxxxxxxxxxxYXyyXYY", "xxxxxxxxxxxyyxYYxy"]
+];;
+### cases_v22Z.g
+CASES := [
+  ["regrZ_v22_36x_0", "xxyXXyxxyXyxYXYxxYXXYY", "xxyXXyxyXXyxYXYxxYXXy", "xxxYxYxxYXYxxYXXYxxyXXy"]
+];;
+### cases_v22_L30.g
+CASES := [
+  ["run_v22_b22_L30_0", "xxyXXyxxyXyxYXYxxYXXYY", "xxxYXXYxxYXXYxxyXXy", "xxxYxYxxYXYxxYXXYxxyXXy"]
+];;
+### cases_v22_b24.g
+CASES := [
+  ["run_v22_b24_L28_0", "xxyXXyxxyXyxYXYxxYXXYY", "xxxYXXYxxYXXYxxyXXy", "xxxYxYxxYXYxxYXXYxxyXXy"],
+  ["run_v22_b24_L28_1", "xxxyXXyxxyyXXYxxYXXYXyXY", "xxxyXXyxxYXXYxxYXXY", "xxxyXXyxxyXXYxxYXXYxYxYxY"],
+  ["run_v22_b24_L28_2", "xxyXXyxyXYxYXXYYXXYYxxyy", "xxxYXXYYXXyxxyyxxyXXy", "xxxYXXYYXXyxxyyxxyXyxxyxy"],
+  ["run_v22_b24_L28_3", "xxyXyxxyXyxyXYYXXYxYXXYY", "xxyXXYxYXXYxYXXYxxyXy", "xxyxyxxYXXYxYXXyxxyXyxxyy"]
+];;

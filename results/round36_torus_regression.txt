@@ -1,0 +1,162 @@
+# Round 36, track torus: regression of experiments/round36_torus_open.cpp against experiments/round35_closure_open.cpp, and the positive controls in exact mode.
+# Build: g++ -O2 -march=native -std=c++17 -o open36 experiments/round36_torus_open.cpp ; g++ ... -o open35 experiments/round35_closure_open.cpp
+# Script (scratch regr.sh): every command is run three times: v35 = open35, v36 = open36 (default mode), v36x = open36 --exacttorus.
+# All runs: nice -n 10 bash -c 'ulimit -v 3000000; ...'.  E562REF and V22REF as in results/round35_closure_regression_controls.txt.
+
+# CMD[regrZ_e562]="--ref '$E562REF' --wl 22 --bwl 22 --L 26 --budget 20000 --depth 20 --hub --hslack 4 --hbudget 30000 --reenter --twl 40 --famtest 30 100000 e562_A_c30.seeds e562_B_c29.seeds"
+# CMD[regrZ_v22]="--ref '$V22REF' --wl 21 --bwl 22 --L 26 --budget 20000 --depth 20 --hub --hslack 4 --hbudget 30000 --reenter --twl 40 --famtest 30 100000 seeds/v22_f0_c28.seeds seeds/v22_f1_c28.seeds"
+# CMD[regr33_v22]="--ref '$V22REF' --wl 21 --bwl 21 --L 26 --budget 20000 --depth 3 seeds/v22_f0_c28.seeds seeds/v22_f1_c28.seeds"
+# CMD[ctl_e334esc1]="--ref 1,0,0,1 --node xYxYxyXyXyXXyXy,yXyxYxYxYxYxyXyXyXyXyXyXyxYxYxYXyXyXX,1,0,0,1 --L 24 --budget 3000000 --depth 1 --hub"
+# CMD[ctl_e977_c34]="--ref '-1,-3,0,1;1,3,0,-1' --nodes e977_c34_nodes.txt --wl 40 --bwl 26 --L 28 --budget 20000 --depth 4 --reenter --hub --hslack 4 --hbudget 30000"
+# for L in 19 20 22; do CMD[ctl_e334fam_L$L]="--ref 1,0,0,1 --node YxYxxYxYXyX,xYxxYYYYYYxYxyXyXy,1,0,0,1 --node yXyyXyxYYxYYxYYxYYxYYxYYxYYxyXyyX,XyyXyxYYxYYxYYxYYxyXyyX,1,0,0,1 --L $L --budget 3000000 --depth 1 --famtest 24 1000000"; done
+
+## regr33_v22
+# v35 vs v36 (default mode): IDENTICAL output (apart from the program-name line and timings)
+# -- v35
+# round35_closure_open wl<=21 bwl<=21 L=26 budget=20000 depth=3 |ref|=12 hub=0 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: seeds/v22_f0_c28.seeds seeds/v22_f1_c28.seeds
+# nodes 710 (by depth: 1:337 2:298 3:75; by kind: plain:710), classes 457, frozen-family searches 491 (hit budget: 0; skipped as explored components: 219), states 9396, recorded states 9106
+# T(2,P) end states: reflection in D 474, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 1.8s
+# -- v36x
+# round36_torus_open exacttorus=1 wl<=21 bwl<=21 L=26 budget=20000 depth=3 |ref|=12 hub=0 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: seeds/v22_f0_c28.seeds seeds/v22_f1_c28.seeds
+# nodes 710 (by depth: 1:337 2:298 3:75; by kind: plain:710), classes 457, frozen-family searches 491 (hit budget: 0; skipped as explored components: 219), states 9396, recorded states 9106
+# exact torus families (Round 36): enumerated 0 (start word longer than every partner bound: 0), words 0, block sequences 0; re-entries into a known family skipped 0, spawns into a known family 0, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 0; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 474, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 1.7s
+## regrZ_e562
+# v35 vs v36 (default mode): IDENTICAL output (apart from the program-name line and timings)
+# -- v35
+# round35_closure_open wl<=22 bwl<=22 L=26 budget=20000 depth=20 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: e562_A_c30.seeds e562_B_c29.seeds
+# nodes 51 (by depth: 1:12 2:25 3:13 4:1; by kind: plain:35 torus-reentry:16), classes 26, frozen-family searches 40 (hit budget: 0; skipped as explored components: 11), states 418, recorded states 414
+# hub classes met 2; hub nodes 16; Lemma-S T(2,.) partner tests 16: R in D 0, R outside D 16 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 16, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# T(2,P) end states: reflection in D 28, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 0.1s
+# family test (cap 30, budget 100000): classes 26 (Stab infinite/large: 0), (component pair, tau) triples 377, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+# -- v36x
+# round36_torus_open exacttorus=1 wl<=22 bwl<=22 L=26 budget=20000 depth=20 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: e562_A_c30.seeds e562_B_c29.seeds
+# nodes 50 (by depth: 1:12 2:25 3:13; by kind: plain:35 torus-reentry:15), classes 26, frozen-family searches 26 (hit budget: 0; skipped as explored components: 24), states 404, recorded states 398
+# hub classes met 2; hub nodes 2; Lemma-S T(2,.) partner tests 2: R in D 0, R outside D 2 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 2, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 2), words 2, block sequences 0; re-entries into a known family skipped 13, spawns into a known family 1, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 2; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 28, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 0.1s
+# family test (cap 30, budget 100000): classes 26 (Stab infinite/large: 0), (component pair, tau) triples 33, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+## regrZ_v22
+# v35 vs v36 (default mode): IDENTICAL output (apart from the program-name line and timings)
+# -- v35
+# round35_closure_open wl<=21 bwl<=22 L=26 budget=20000 depth=20 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/v22_f0_c28.seeds seeds/v22_f1_c28.seeds
+# nodes 2742 (by depth: 1:337 2:978 3:905 4:287 5:47 6:38 7:25 8:19 9:18 10:24 11:19 12:18 13:17 14:9 15:1; by kind: plain:1823 torus-reentry:919), classes 1273, frozen-family searches 2273 (hit budget: 0; skipped as explored components: 469), states 19831, recorded states 18252
+# hub classes met 4; hub nodes 861; Lemma-S T(2,.) partner tests 866: R in D 863, R outside D 3 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 3; extra membership searches 0; hub reading checks failed 0
+# T(2,P) end states: reflection in D 1349, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 3.9s
+# family test (cap 30, budget 100000): classes 1273 (Stab infinite/large: 0), (component pair, tau) triples 1482663, with g outside D 17: connected (FAMESC) 0, not connected (FAMOPEN) 17, skipped by --famtestmax 0; 0.1s
+# -- v36x
+# round36_torus_open exacttorus=1 wl<=21 bwl<=22 L=26 budget=20000 depth=20 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/v22_f0_c28.seeds seeds/v22_f1_c28.seeds
+# nodes 2523 (by depth: 1:337 2:978 3:886 4:102 5:103 6:83 7:13 8:7 9:3 10:3 11:3 12:3 13:2; by kind: plain:1984 torus-reentry:539), classes 1418, frozen-family searches 1506 (hit budget: 0; skipped as explored components: 1017), states 20504, recorded states 17900
+# hub classes met 4; hub nodes 4; Lemma-S T(2,.) partner tests 9: R in D 6, R outside D 3 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 3; extra membership searches 0; hub reading checks failed 0
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 0), words 1753, block sequences 1751; re-entries into a known family skipped 537, spawns into a known family 531, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 0; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 1458, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 3.9s
+# family test (cap 30, budget 100000): classes 1418 (Stab infinite/large: 0), (component pair, tau) triples 1701, with g outside D 20: connected (FAMESC) 0, not connected (FAMOPEN) 20, skipped by --famtestmax 0; 0.1s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+## ctl_e334esc1
+# v35 vs v36 (default mode): IDENTICAL output (apart from the program-name line and timings)
+# -- v35
+# round35_closure_open wl<=16 bwl<=16 L=24 budget=3000000 depth=1 |ref|=2 hub=1 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: node:xYxYxyXyXyXXyXy,yXyxYxYxYxYxyXyXyXyXyXyXyxYxYxYXyXyXX,1,0,0,1
+ESCAPE reflection 6,5,-7,-6 of xxxxxxxxxxxxxYXXY (T(2,15)) in family of W xxxyxxYY, depth 1, group <D,R> size 4; chain [W xxxyxxYY s xxxxxxxxxYXXXyyxxYXXY F 1,3,-1,-2] END xxxxxxxxxxxxxYXXY
+ESCAPE reflection 6,5,-7,-6 of xxxxxxxxxxxxxxYXXXY (T(2,17)) in family of W xxxyxxYY, depth 1, group <D,R> size 4; chain [W xxxyxxYY s xxxxxxxxxYXXXyyxxYXXY F 1,3,-1,-2] END xxxxxxxxxxxxxxYXXXY
+HUBESC reflection 6,5,-7,-6 of xxxxxxxxxxxxxYXXY (T(2,15), t A,B,e,a=3,2,2,13) in Fam(W xxxyxxYY, [s xxxxxxxxxYXXXyyxxYXXY]) frame 1,3,-1,-2, in BFS ball, depth 1, <D,R> 4; chain [W xxxyxxYY s xxxxxxxxxYXXXyyxxYXXY F 1,3,-1,-2]
+HUBESC reflection 6,5,-7,-6 of xxxxxxxxxxxxxxYXXXY (T(2,17), t A,B,e,a=-2,-3,2,-14) in Fam(W xxxyxxYY, [s xxxxxxxxxYXXXyyxxYXXY]) frame 1,3,-1,-2, in BFS ball, depth 1, <D,R> 4; chain [W xxxyxxYY s xxxxxxxxxYXXXyyxxYXXY F 1,3,-1,-2]
+# nodes 1 (by depth: 1:1; by kind: given:1), classes 1, frozen-family searches 1 (hit budget: 0; skipped as explored components: 0), states 1972, recorded states 1972
+# hub classes met 1; hub nodes 1; Lemma-S T(2,.) partner tests 4: R in D 0, R outside D 4 -> member (HUBESC) 2, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 2; extra membership searches 2; hub reading checks failed 0
+# T(2,P) end states: reflection in D 0, OUTSIDE D 2; T(m,n) (m,n>=3) end states 1; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 1.8s
+# -- v36x
+# round36_torus_open exacttorus=1 wl<=16 bwl<=16 L=24 budget=3000000 depth=1 |ref|=2 hub=1 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: node:xYxYxyXyXyXXyXy,yXyxYxYxYxYxyXyXyXyXyXyXyxYxYxYXyXyXX,1,0,0,1
+ESCAPE reflection 6,5,-7,-6 of xxxxxxxxxxxxxYXXY (T(2,15)) in family of W xxxyxxYY, depth 1, group <D,R> size 4; chain [W xxxyxxYY s xxxxxxxxxYXXXyyxxYXXY F 1,3,-1,-2] END xxxxxxxxxxxxxYXXY
+ESCAPE reflection 6,5,-7,-6 of xxxxxxxxxxxxxxYXXXY (T(2,17)) in family of W xxxyxxYY, depth 1, group <D,R> size 4; chain [W xxxyxxYY s xxxxxxxxxYXXXyyxxYXXY F 1,3,-1,-2] END xxxxxxxxxxxxxxYXXXY
+HUBESC reflection 6,5,-7,-6 of xxxxxxxxxxxxxYXXY (T(2,15), t A,B,e,a=3,2,2,13) in Fam(W xxxyxxYY, [s xxxxxxxxxYXXXyyxxYXXY]) frame 1,3,-1,-2, in BFS ball, depth 1, <D,R> 4; chain [W xxxyxxYY s xxxxxxxxxYXXXyyxxYXXY F 1,3,-1,-2]
+HUBESC reflection 6,5,-7,-6 of xxxxxxxxxxxxxxYXXXY (T(2,17), t A,B,e,a=-2,-3,2,-14) in Fam(W xxxyxxYY, [s xxxxxxxxxYXXXyyxxYXXY]) frame 1,3,-1,-2, in BFS ball, depth 1, <D,R> 4; chain [W xxxyxxYY s xxxxxxxxxYXXXyyxxYXXY F 1,3,-1,-2]
+# nodes 1 (by depth: 1:1; by kind: given:1), classes 1, frozen-family searches 1 (hit budget: 0; skipped as explored components: 0), states 1972, recorded states 1972
+# hub classes met 1; hub nodes 1; Lemma-S T(2,.) partner tests 4: R in D 0, R outside D 4 -> member (HUBESC) 2, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 2; extra membership searches 2; hub reading checks failed 0
+# exact torus families (Round 36): enumerated 0 (start word longer than every partner bound: 0), words 0, block sequences 0; re-entries into a known family skipped 0, spawns into a known family 0, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 0; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 0, OUTSIDE D 2; T(m,n) (m,n>=3) end states 1; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 1.9s
+## ctl_e334fam_L19
+# v35 vs v36 (default mode): IDENTICAL output (apart from the program-name line and timings)
+# -- v35
+# round35_closure_open wl<=16 bwl<=16 L=19 budget=3000000 depth=1 |ref|=2 hub=0 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: node:YxYxxYxYXyX,xYxxYYYYYYxYxyXyXy,1,0,0,1 node:yXyyXyxYYxYYxYYxYYxYYxYYxYYxyXyyX,XyyXyxYYxYYxYYxYYxyXyyX,1,0,0,1
+ESCAPE reflection 13,7,-24,-13 of xxxxxxxxxxxxYXXXY (T(2,15)) in family of W xxyxxYY, depth 1, group <D,R> size 4; chain [W xxyxxYY s xxxxxxxxYXXyXXXyXXY F 1,8,-2,-15] END xxxxxxxxxxxxYXXXY
+# nodes 2 (by depth: 1:2; by kind: given:2), classes 1, frozen-family searches 2 (hit budget: 0; skipped as explored components: 0), states 13, recorded states 8
+# T(2,P) end states: reflection in D 0, OUTSIDE D 1; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 0.0s
+FAMESC W xxyxxYY comps 0 1 tau - g 7,6,-13,-11 distance 6 (cap 24)
+FAMESC W xxyxxYY comps 0 1 tau 65 g 7,6,-13,-11 distance 6 (cap 24)
+# family test (cap 24, budget 1000000): classes 1 (Stab infinite/large: 0), (component pair, tau) triples 6, with g outside D 2: connected (FAMESC) 2, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+# -- v36x
+# round36_torus_open exacttorus=1 wl<=16 bwl<=16 L=19 budget=3000000 depth=1 |ref|=2 hub=0 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: node:YxYxxYxYXyX,xYxxYYYYYYxYxyXyXy,1,0,0,1 node:yXyyXyxYYxYYxYYxYYxYYxYYxYYxyXyyX,XyyXyxYYxYYxYYxYYxyXyyX,1,0,0,1
+ESCAPE reflection 13,7,-24,-13 of xxxxxxxxxxxxYXXXY (T(2,15)) in family of W xxyxxYY, depth 1, group <D,R> size 4; chain [W xxyxxYY s xxxxxxxxYXXyXXXyXXY F 1,8,-2,-15] END xxxxxxxxxxxxYXXXY
+# nodes 2 (by depth: 1:2; by kind: given:2), classes 1, frozen-family searches 2 (hit budget: 0; skipped as explored components: 0), states 13, recorded states 8
+# exact torus families (Round 36): enumerated 0 (start word longer than every partner bound: 0), words 0, block sequences 0; re-entries into a known family skipped 0, spawns into a known family 0, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 0; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 0, OUTSIDE D 1; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 0.0s
+FAMESC W xxyxxYY comps 0 1 tau - g 7,6,-13,-11 distance 6 (cap 24)
+FAMESC W xxyxxYY comps 0 1 tau 65 g 7,6,-13,-11 distance 6 (cap 24)
+# family test (cap 24, budget 1000000): classes 1 (Stab infinite/large: 0), (component pair, tau) triples 6, with g outside D 2: connected (FAMESC) 2, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+## ctl_e334fam_L20
+# v35 vs v36 (default mode): IDENTICAL output (apart from the program-name line and timings)
+# -- v35
+# round35_closure_open wl<=16 bwl<=16 L=20 budget=3000000 depth=1 |ref|=2 hub=0 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: node:YxYxxYxYXyX,xYxxYYYYYYxYxyXyXy,1,0,0,1 node:yXyyXyxYYxYYxYYxYYxYYxYYxYYxyXyyX,XyyXyxYYxYYxYYxYYxyXyyX,1,0,0,1
+ESCAPE reflection 13,7,-24,-13 of xxxxxxxxxxxxYXXXY (T(2,15)) in family of W xxyxxYY, depth 1, group <D,R> size 4; chain [W xxyxxYY s xxxxxxxxYXXyXXXyXXY F 1,8,-2,-15] END xxxxxxxxxxxxYXXXY
+# nodes 2 (by depth: 1:2; by kind: given:2), classes 1, frozen-family searches 2 (hit budget: 0; skipped as explored components: 0), states 93, recorded states 48
+# T(2,P) end states: reflection in D 0, OUTSIDE D 1; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 0.0s
+FAMESC W xxyxxYY comps 0 1 tau - g 7,6,-13,-11 distance 6 (cap 24)
+FAMESC W xxyxxYY comps 0 1 tau 65 g 7,6,-13,-11 distance 6 (cap 24)
+# family test (cap 24, budget 1000000): classes 1 (Stab infinite/large: 0), (component pair, tau) triples 6, with g outside D 2: connected (FAMESC) 2, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+# -- v36x
+# round36_torus_open exacttorus=1 wl<=16 bwl<=16 L=20 budget=3000000 depth=1 |ref|=2 hub=0 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: node:YxYxxYxYXyX,xYxxYYYYYYxYxyXyXy,1,0,0,1 node:yXyyXyxYYxYYxYYxYYxYYxYYxYYxyXyyX,XyyXyxYYxYYxYYxYYxyXyyX,1,0,0,1
+ESCAPE reflection 13,7,-24,-13 of xxxxxxxxxxxxYXXXY (T(2,15)) in family of W xxyxxYY, depth 1, group <D,R> size 4; chain [W xxyxxYY s xxxxxxxxYXXyXXXyXXY F 1,8,-2,-15] END xxxxxxxxxxxxYXXXY
+# nodes 2 (by depth: 1:2; by kind: given:2), classes 1, frozen-family searches 2 (hit budget: 0; skipped as explored components: 0), states 93, recorded states 48
+# exact torus families (Round 36): enumerated 0 (start word longer than every partner bound: 0), words 0, block sequences 0; re-entries into a known family skipped 0, spawns into a known family 0, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 0; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 0, OUTSIDE D 1; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 0.0s
+FAMESC W xxyxxYY comps 0 1 tau - g 7,6,-13,-11 distance 6 (cap 24)
+FAMESC W xxyxxYY comps 0 1 tau 65 g 7,6,-13,-11 distance 6 (cap 24)
+# family test (cap 24, budget 1000000): classes 1 (Stab infinite/large: 0), (component pair, tau) triples 6, with g outside D 2: connected (FAMESC) 2, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+## ctl_e334fam_L22
+# v35 vs v36 (default mode): IDENTICAL output (apart from the program-name line and timings)
+# -- v35
+# round35_closure_open wl<=16 bwl<=16 L=22 budget=3000000 depth=1 |ref|=2 hub=0 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: node:YxYxxYxYXyX,xYxxYYYYYYxYxyXyXy,1,0,0,1 node:yXyyXyxYYxYYxYYxYYxYYxYYxYYxyXyyX,XyyXyxYYxYYxYYxYYxyXyyX,1,0,0,1
+ESCAPE reflection 6,5,-7,-6 of xxxxxxxxxxxxYXXXY (T(2,15)) in family of W xxyxxYY, depth 1, group <D,R> size 4; chain [W xxyxxYY s xxxxYXXyXXyXXyXXyXXyXYY F 1,2,-1,-1] END xxxxxxxxxxxxYXXXY
+COINCIDENCE state (xxyxxYY, xxxxxxxxYXXyXXXyXXY) frames 1,2,-1,-1 vs 1,8,-2,-15 (recorded by node 1), depth 1; chain [W xxyxxYY s xxxxYXXyXXyXXyXXyXXyXYY F 1,2,-1,-1]
+# nodes 2 (by depth: 1:2; by kind: given:2), classes 1, frozen-family searches 1 (hit budget: 0; skipped as explored components: 1), states 847, recorded states 426
+# T(2,P) end states: reflection in D 0, OUTSIDE D 1; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 1; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 0.1s
+# family test (cap 24, budget 1000000): classes 1 (Stab infinite/large: 0), (component pair, tau) triples 2, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+# -- v36x
+# round36_torus_open exacttorus=1 wl<=16 bwl<=16 L=22 budget=3000000 depth=1 |ref|=2 hub=0 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: node:YxYxxYxYXyX,xYxxYYYYYYxYxyXyXy,1,0,0,1 node:yXyyXyxYYxYYxYYxYYxYYxYYxYYxyXyyX,XyyXyxYYxYYxYYxYYxyXyyX,1,0,0,1
+ESCAPE reflection 6,5,-7,-6 of xxxxxxxxxxxxYXXXY (T(2,15)) in family of W xxyxxYY, depth 1, group <D,R> size 4; chain [W xxyxxYY s xxxxYXXyXXyXXyXXyXXyXYY F 1,2,-1,-1] END xxxxxxxxxxxxYXXXY
+COINCIDENCE state (xxyxxYY, xxxxxxxxYXXyXXXyXXY) frames 1,2,-1,-1 vs 1,8,-2,-15 (recorded by node 1), depth 1; chain [W xxyxxYY s xxxxYXXyXXyXXyXXyXXyXYY F 1,2,-1,-1]
+# nodes 2 (by depth: 1:2; by kind: given:2), classes 1, frozen-family searches 1 (hit budget: 0; skipped as explored components: 1), states 847, recorded states 426
+# exact torus families (Round 36): enumerated 0 (start word longer than every partner bound: 0), words 0, block sequences 0; re-entries into a known family skipped 0, spawns into a known family 0, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 0; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 0, OUTSIDE D 1; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 1; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 0.1s
+# family test (cap 24, budget 1000000): classes 1 (Stab infinite/large: 0), (component pair, tau) triples 2, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+## ctl_e977_c34
+# v35 vs v36 (default mode): IDENTICAL output (apart from the program-name line and timings)
+# -- v35
+# round35_closure_open wl<=40 bwl<=26 L=28 budget=20000 depth=4 |ref|=4 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: (2118 given start states)
+ESCAPE reflection 13,24,-7,-13 of xxxxxxxxxxxxxxxxxxYXXXY (T(2,21)) in family of W xxxxyxxxYY, depth 4, group <D,R> size infinite(>200); chain [W xxxyxyxYxxYXXXyXYY s xxxyxyxyxYxYXYXYY F 2,1,-1,0] [W xxxyxYxxYXXXyxyXXyXYY s xxxyxyxYxxYXXXyXYY F 2,1,-1,0] [W xxxyxxxYXXXyXYXXXyXYY s xxxyXXXyyxYxxYXXXyXYY F 2,3,-1,-2] [W xxxxyxxxYY s xxxxxxYxyxxxYxyxxxYXXXyXXXY F 2,9,-1,-4] END xxxxxxxxxxxxxxxxxxYXXXY
+ESCAPE reflection 13,24,-7,-13 of xxxxxxxxxxxxxxxxxxxYXXXXY (T(2,23)) in family of W xxxxyxxxYY, depth 4, group <D,R> size infinite(>200); chain [W xxxyxyxYxxYXXXyXYY s xxxyxyxyxYxYXYXYY F 2,1,-1,0] [W xxxyxYxxYXXXyxyXXyXYY s xxxyxyxYxxYXXXyXYY F 2,1,-1,0] [W xxxyxxxYXXXyXYXXXyXYY s xxxyXXXyyxYxxYXXXyXYY F 2,3,-1,-2] [W xxxxyxxxYY s xxxxxxYxyxxxYxyxxxYXXXyXXXY F 2,9,-1,-4] END xxxxxxxxxxxxxxxxxxxYXXXXY
+HUBESC reflection 13,24,-7,-13 of xxxxxxxxxxxxxxxxxxYXXXY (T(2,21), t A,B,e,a=4,3,2,18) in Fam(W xxxxyxxxYY, [s xxxxxxYxyxxxYxyxxxYXXXyXXXY]) frame 2,9,-1,-4, in BFS ball, depth 4, <D,R> infinite(>200); chain [W xxxyxyxYxxYXXXyXYY s xxxyxyxyxYxYXYXYY F 2,1,-1,0] [W xxxyxYxxYXXXyxyXXyXYY s xxxyxyxYxxYXXXyXYY F 2,1,-1,0] [W xxxyxxxYXXXyXYXXXyXYY s xxxyXXXyyxYxxYXXXyXYY F 2,3,-1,-2] [W xxxxyxxxYY s xxxxxxYxyxxxYxyxxxYXXXyXXXY F 2,9,-1,-4]
+HUBESC reflection 13,24,-7,-13 of xxxxxxxxxxxxxxxxxxxYXXXXY (T(2,23), t A,B,e,a=-3,-4,2,-19) in Fam(W xxxxyxxxYY, [s xxxxxxYxyxxxYxyxxxYXXXyXXXY]) frame 2,9,-1,-4, in BFS ball, depth 4, <D,R> infinite(>200); chain [W xxxyxyxYxxYXXXyXYY s xxxyxyxyxYxYXYXYY F 2,1,-1,0] [W xxxyxYxxYXXXyxyXXyXYY s xxxyxyxYxxYXXXyXYY F 2,1,-1,0] [W xxxyxxxYXXXyXYXXXyXYY s xxxyXXXyyxYxxYXXXyXYY F 2,3,-1,-2] [W xxxxyxxxYY s xxxxxxYxyxxxYxyxxxYXXXyXXXY F 2,9,-1,-4]
+ESCAPE reflection 13,24,-7,-13 of xxxxxxxxxxxxxxxxxxxxYXXXY (T(2,23)) in family of W xxxxyxxxxYY, depth 4, group <D,R> size infinite(>200); chain [W xxxyxyxYxxYXXXyXYY s xxxyxyxyxYxYXYXYY F 2,1,-1,0] [W xxxxxyyyxyXXyyyxyXXyyy s xxYXYYYXyyyxyXYXYYY F 3,-2,-1,1] [W xxxxyyxxxYYYY s xxxYxyyxxxYxyyxxxYYYYY F 2,3,-1,-1] [W xxxxyxxxxYY s xxxxyXXXXyxxxYxxxxYxxxxYxxxxY F 2,11,-1,-5] END xxxxxxxxxxxxxxxxxxxxYXXXY
+# nodes 31000 (by depth: 1:2118 2:12066 3:12748 4:4068; by kind: plain:22315 torus-reentry:6567 given:2118), classes 12180, frozen-family searches 21675 (hit budget: 0; skipped as explored components: 9325), states 162310, recorded states 109332
+# hub classes met 11; hub nodes 11; Lemma-S T(2,.) partner tests 22: R in D 16, R outside D 6 -> member (HUBESC) 2, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 4; extra membership searches 4; hub reading checks failed 0
+# T(2,P) end states: reflection in D 7600, OUTSIDE D 3; T(m,n) (m,n>=3) end states 822; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 42.4s
+# -- v36x
+# round36_torus_open exacttorus=1 wl<=40 bwl<=26 L=28 budget=20000 depth=4 |ref|=4 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: (2118 given start states)
+ESCAPE reflection 13,24,-7,-13 of xxxxxxxxxxxxxxxxxxYXXXY (T(2,21)) in family of W xxxxyxxxYY, depth 4, group <D,R> size infinite(>200); chain [W xxxyxyxYxxYXXXyXYY s xxxyxyxyxYxYXYXYY F 2,1,-1,0] [W xxxyxYxxYXXXyxyXXyXYY s xxxyxyxYxxYXXXyXYY F 2,1,-1,0] [W xxxyxxxYXXXyXYXXXyXYY s xxxyXXXyyxYxxYXXXyXYY F 2,3,-1,-2] [W xxxxyxxxYY s xxxxxxYxyxxxYxyxxxYXXXyXXXY F 2,9,-1,-4] END xxxxxxxxxxxxxxxxxxYXXXY
+ESCAPE reflection 13,24,-7,-13 of xxxxxxxxxxxxxxxxxxxYXXXXY (T(2,23)) in family of W xxxxyxxxYY, depth 4, group <D,R> size infinite(>200); chain [W xxxyxyxYxxYXXXyXYY s xxxyxyxyxYxYXYXYY F 2,1,-1,0] [W xxxyxYxxYXXXyxyXXyXYY s xxxyxyxYxxYXXXyXYY F 2,1,-1,0] [W xxxyxxxYXXXyXYXXXyXYY s xxxyXXXyyxYxxYXXXyXYY F 2,3,-1,-2] [W xxxxyxxxYY s xxxxxxYxyxxxYxyxxxYXXXyXXXY F 2,9,-1,-4] END xxxxxxxxxxxxxxxxxxxYXXXXY
+HUBESC reflection 13,24,-7,-13 of xxxxxxxxxxxxxxxxxxYXXXY (T(2,21), t A,B,e,a=4,3,2,18) in Fam(W xxxxyxxxYY, [s xxxxxxYxyxxxYxyxxxYXXXyXXXY]) frame 2,9,-1,-4, in BFS ball, depth 4, <D,R> infinite(>200); chain [W xxxyxyxYxxYXXXyXYY s xxxyxyxyxYxYXYXYY F 2,1,-1,0] [W xxxyxYxxYXXXyxyXXyXYY s xxxyxyxYxxYXXXyXYY F 2,1,-1,0] [W xxxyxxxYXXXyXYXXXyXYY s xxxyXXXyyxYxxYXXXyXYY F 2,3,-1,-2] [W xxxxyxxxYY s xxxxxxYxyxxxYxyxxxYXXXyXXXY F 2,9,-1,-4]
+HUBESC reflection 13,24,-7,-13 of xxxxxxxxxxxxxxxxxxxYXXXXY (T(2,23), t A,B,e,a=-3,-4,2,-19) in Fam(W xxxxyxxxYY, [s xxxxxxYxyxxxYxyxxxYXXXyXXXY]) frame 2,9,-1,-4, in BFS ball, depth 4, <D,R> infinite(>200); chain [W xxxyxyxYxxYXXXyXYY s xxxyxyxyxYxYXYXYY F 2,1,-1,0] [W xxxyxYxxYXXXyxyXXyXYY s xxxyxyxYxxYXXXyXYY F 2,1,-1,0] [W xxxyxxxYXXXyXYXXXyXYY s xxxyXXXyyxYxxYXXXyXYY F 2,3,-1,-2] [W xxxxyxxxYY s xxxxxxYxyxxxYxyxxxYXXXyXXXY F 2,9,-1,-4]
+ESCAPE reflection 13,24,-7,-13 of xxxxxxxxxxxxxxxxxxxxYXXXY (T(2,23)) in family of W xxxxyxxxxYY, depth 4, group <D,R> size infinite(>200); chain [W xxxyxyxYxxYXXXyXYY s xxxyxyxyxYxYXYXYY F 2,1,-1,0] [W xxxxxyyyxyXXyyyxyXXyyy s xxYXYYYXyyyxyXYXYYY F 3,-2,-1,1] [W xxxxyyxxxYYYY s xxxYxyyxxxYxyyxxxYYYYY F 2,3,-1,-1] [W xxxxyxxxxYY s xxxxyXXXXyxxxYxxxxYxxxxYxxxxY F 2,11,-1,-5] END xxxxxxxxxxxxxxxxxxxxYXXXY
+# nodes 24439 (by depth: 1:2118 2:12071 3:8082 4:2168; by kind: plain:22320 torus-reentry:1 given:2118), classes 12185, frozen-family searches 14238 (hit budget: 0; skipped as explored components: 10201), states 156391, recorded states 99541
+# hub classes met 11; hub nodes 11; Lemma-S T(2,.) partner tests 22: R in D 16, R outside D 6 -> member (HUBESC) 2, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 4; extra membership searches 4; hub reading checks failed 0
+# exact torus families (Round 36): enumerated 3 (start word longer than every partner bound: 2), words 4755, block sequences 4777; re-entries into a known family skipped 881, spawns into a known family 6567, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 0; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 7600, OUTSIDE D 3; T(m,n) (m,n>=3) end states 827; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 39.7s
+
+## V22 depth 20: class sets (signatures; python comparison of the N lines and E lines)
+# R35 classes 1273, exact classes 1418, R35 minus exact 0, exact minus R35 145; T(2,.) end states (distinct class|word) R35 1262, exact 1407, R35 minus exact 0
+# exact torus family 1: key 13,2:x1y1x1y1x6y1x6y1x6y1|1, start (xxxxxxxxxxxxxyy, xxxxxxxxxxxxxxyxyxxxxxxyxxxxxxyxxxxxxy), frame 0,1,-1,6 (D-coset 0,1,-1,6), depth 2, words 36
+# exact torus family 2: key 5,2:x1y1x1y1x1y1x1y1x1y1x1y1x1y1x1y1x4y1x4y1x4y1x4y1x4y1|1, start (xxxxxyy, xxxYXYXYXYXYxYxyxyxyxyxyxyxyxyy), frame 1,-1,0,-1 (D-coset 1,-4,-1,3), depth 3, words 1717

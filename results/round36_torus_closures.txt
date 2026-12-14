@@ -1,0 +1,364 @@
+# Round 36, track torus: open-end closures with exact torus re-entry (experiments/round36_torus_open.cpp --exacttorus).
+# Command per run (scratch run.sh):
+#   nice -n 10 bash -c "ulimit -v 3000000; timeout ${TO:-1800} ./open36 --exacttorus --ref '$REF' --wl $WL --bwl $BWL --L $L --budget ${BUDGET:-20000} --depth ${DEPTH:-60} --hub --hslack 4 --hbudget 30000 --reenter --twl ${TWL:-40} --show 30 --hubshow 50 --sig runs/sig_$tag.txt --famtest $((L+${FT:-4})) ${FB:-100000} --famtestmax ${FTM:-5000} --famshow 200 --dumpclasses runs/cls_$tag.txt $EXTRA $FILES > runs/run_$tag.txt 2> runs/run_$tag.err"
+# REF (generators of D), WL and seed files per class:
+#    e562) REF="$E562REF"; WL=${WL:-22}; FILES="e562_A_c30.seeds e562_B_c29.seeds" ;;
+#    v22)  REF="1,3,0,-1;-1,0,1,1;-1,0,0,-1"; WL=${WL:-21}; FILES="seeds/v22_f0_c28.seeds seeds/v22_f1_c28.seeds" ;;
+#    v20a) REF="1,1,0,-1;-1,0,3,1;-1,0,0,-1"; WL=${WL:-21}; FILES="seeds/v20a_f0_c30.seeds seeds/v20a_f1_c32.seeds" ;;
+#    v20c) REF="1,1,0,-1;-1,0,3,1;-1,0,0,-1"; WL=${WL:-21}; FILES="seeds/v20c_f0_c28.seeds seeds/v20c_f1_c28.seeds" ;;
+#    v20b) REF="1,3,0,-1;-1,0,1,1;-1,0,0,-1"; WL=${WL:-21}; FILES="seeds/v20b_f0_c28.seeds seeds/v20b_f1_c28.seeds" ;;
+#    u18a) REF="1,-1,0,-1;-1,0,-3,1"; WL=${WL:-20}; FILES="seeds/u18a_f0_c30.seeds seeds/u18a_f1_c32.seeds" ;;
+#    f3)   REF="1,-3,0,-1;-1,0,-1,1;-1,0,0,-1"; WL=${WL:-16}; FILES="f3_A_c28.seeds f3_B_c30.seeds" ;;
+#    e977) REF="-1,-3,0,1;1,3,0,-1"; WL=${WL:-19}; FILES="e977_A_c30.seeds e977_B_c30.seeds" ;;
+#   E562REF = -2,-1,3,1;-2,-1,3,2;-1,-1,0,1;-1,-1,3,2;-1,0,0,-1;-1,0,3,1;1,0,-3,-1;1,0,0,1;1,1,-3,-2;1,1,0,-1;2,1,-3,-2;2,1,-3,-1 (the 12 elements of D)
+# Seed files: seeds/*.seeds (U18a, V20a, V20b, V20c, V22) are byte-identical to the files in results/round30_bridgelemma_seeds.tar.gz;
+#   the E562, F3 and E977 seed files (Round 33/34/35 scratch, as used in Round 35) are in results/round36_torus_seeds.tar.gz.
+# sha256 of the seed files:
+#   b12cb802e80ccf86ed234ae7ec293beecc14ad467ddcc71482e4a0756dc14901 *closure35/seeds/u18a_f0_c30.seeds
+#   9bbad553ff790f7aa11e78702e8645804b5b704f7f04c3bf1caa72210625b869 *closure35/seeds/u18a_f1_c32.seeds
+#   cf7e233aba1dc1821d339b87368cc29062e9841ef68905baf6607b9b87f0f1e5 *closure35/seeds/v20b_f0_c28.seeds
+#   8368c742aedc0602dd34888d37fdd2d58947036317d0b61acdcd142804f02b68 *closure35/seeds/v20b_f1_c28.seeds
+#   4bf45366f4372598b864ab8ec8049c9a716ddea4f125735b68006493ba88b372 *closure35/seeds/v20c_f0_c28.seeds
+#   cf69f22c8472c8d8805b53bf970fe5c13b6a15624f5159a5207f3ddef9fb582e *closure35/seeds/v20c_f1_c28.seeds
+#   c3f3dff79578c81169a5764987f004aae7ee93079bcb544faead08e0ef50544e *closure35/seeds/v22_f0_c28.seeds
+#   db6bbb84d03310ba26e7fdaf31b8181c2ac7723dd22dcd2dacf1283c6dd291cb *closure35/seeds/v22_f1_c28.seeds
+#   5bef38ca29482cc71b89f0af898caf9433ff3c34f6b5925bb17203575e746663 *closure35/seeds/v20a_f0_c30.seeds
+#   02f85fbf49d08691b6c703acb60fd196844e218722608af8999433be05de3285 *closure35/seeds/v20a_f1_c32.seeds
+#   5c4e26b95c94c1ffb257554a732230d380b6c82dfe42bfeffd38beee01a707ef *closure35/e562_A_c30.seeds
+#   96708f44f3ba6bedcd83b4fe0eb486daa5920ed15e16918188334b4b98a76222 *closure35/e562_B_c29.seeds
+#   2536edbbdd193f014f8ea7c993e87dc23b5eaa5ab1c20abf588c0612092e80de *closure35/f3_A_c28.seeds
+#   985b0ca000b79505616ddf92b60040a6081ba4491f2fb60e85e21e4bcbe828b7 *closure35/f3_B_c30.seeds
+#   57484091791500de0050e89853c859dedc1bf7b4c8349f6f896074897bccdaba *openend34/e977_A_c30.seeds
+#   529c8410dcf92ad76f1231f07b8a929999352abce03aaf55d196acf119b034a1 *openend34/e977_B_c30.seeds
+# A run is CLOSED when its output is complete and it has no budget hit, no unprocessed node, no reflection outside D, no frame or
+# torus-key coincidence outside D, and no ESCAPE/HUBESC/FAMESC/COINCIDENCE line.  'incomplete' = stopped by the timeout (no summary).
+
+=== f3_b18_L26
+  bounds wl 16 bwl 18 L 26 exact 1: CLOSED
+  nodes 11683 classes 5830 max depth 9 kinds plain:9878 torus-reentry:1805 family searches 6032 budget hits 0 unprocessed 0
+  T(2,.) end states: in D 5783 outside D 0; distinct 5669; T(m,n) 0; frame coincidences outside D 0; torus-key coincidences outside D 0
+  HUBOPEN 4; family test cap 30: g outside D 130, FAMESC 0, FAMOPEN 130, skipped 0; time 104.9 s
+  E lines (distinct T(2,.) end states) 5669; by (torus word, reflection R_U):
+    T(2,5)   1,-3,0,-1      5121
+    T(2,7)   1,0,1,-1       545
+    T(2,5)   2,-3,1,-2      3
+=== f3_b18_L28
+  bounds wl 16 bwl 18 L 28 exact 1: CLOSED
+  nodes 12010 classes 6126 max depth 9 kinds plain:10186 torus-reentry:1824 family searches 6283 budget hits 0 unprocessed 0
+  T(2,.) end states: in D 6035 outside D 0; distinct 5965; T(m,n) 0; frame coincidences outside D 0; torus-key coincidences outside D 0
+  HUBOPEN 4; family test cap 32: g outside D 129, FAMESC 0, FAMOPEN 129, skipped 0; time 465.7 s
+  torus family key 5,2:x1y1x1y1x1y1x1y1x1y1x4y1x4y1|1 start (xxxxxyy, xxxxxyxyxyxyXYXYxYxyy) depth 3 words 44568622
+  torus family key 7,2:x1y1x1y1x3y1x3y1x3y1|1 start (xxxxxxxyy, xxxxxxxyxxxyxxxyxxxyxxxyxxxyxYXXyxxxxy) depth 3 words 8114974
+  E lines (distinct T(2,.) end states) 5965; by (torus word, reflection R_U):
+    T(2,5)   1,-3,0,-1      5372
+    T(2,7)   1,0,1,-1       590
+    T(2,5)   2,-3,1,-2      3
+=== f3_b20_L26
+  bounds wl 16 bwl 20 L 26 exact 1: CLOSED
+  nodes 75999 classes 35922 max depth 12 kinds plain:68067 torus-reentry:7932 family searches 37307 budget hits 0 unprocessed 0
+  T(2,.) end states: in D 36046 outside D 0; distinct 35030; T(m,n) 0; frame coincidences outside D 0; torus-key coincidences outside D 0
+  HUBOPEN 8; family test cap 30: g outside D 391, FAMESC 0, FAMOPEN 391, skipped 0; time 391.1 s
+  torus family key 5,2:x1y1x1y1x1y1x1y1x1y1x4y1x4y1|1 start (xxxxxyy, xxxxxyxyxyxyXYXYxYxyy) depth 3 words 5907893
+  torus family key 7,2:x1y1x1y1x3y1x3y1x3y1|1 start (xxxxxxxyy, xxxxxxxyxyxxxxxyXYXyxxxxyxxxxyXYXy) depth 3 words 1058533
+  E lines (distinct T(2,.) end states) 35030; by (torus word, reflection R_U):
+    T(2,5)   1,-3,0,-1      31911
+    T(2,7)   1,0,1,-1       3113
+    T(2,5)   2,-3,1,-2      6
+=== u18a_b20_L26
+  bounds wl 20 bwl 20 L 26 exact 1: CLOSED
+  nodes 4464 classes 1995 max depth 11 kinds plain:4393 torus-reentry:71 family searches 2075 budget hits 0 unprocessed 0
+  T(2,.) end states: in D 2076 outside D 0; distinct 2033; T(m,n) 0; frame coincidences outside D 0; torus-key coincidences outside D 0
+  HUBOPEN 0; family test cap 30: g outside D 53, FAMESC 0, FAMOPEN 53, skipped 0; time 17.6 s
+  E lines (distinct T(2,.) end states) 2033; by (torus word, reflection R_U):
+    T(2,9)   1,0,3,-1       1179
+    T(2,5)   1,-1,0,-1      853
+    T(2,5)   2,-1,3,-2      1
+=== u18a_b20_L28
+  bounds wl 20 bwl 20 L 28 exact 1: CLOSED
+  nodes 4514 classes 2031 max depth 11 kinds plain:4443 torus-reentry:71 family searches 2101 budget hits 0 unprocessed 0
+  T(2,.) end states: in D 2104 outside D 0; distinct 2072; T(m,n) 0; frame coincidences outside D 0; torus-key coincidences outside D 0
+  HUBOPEN 0; family test cap 32: g outside D 53, FAMESC 0, FAMOPEN 53, skipped 0; time 71.4 s
+  torus family key 5,2:x1y1x2y1x2y1x2y1x2y1x2y1x1y1x3y1x3y1|1 start (xxxxxyy, xxxxxxxyXXXyXXXXyXXyXXyxYxxYxxYxxY) depth 3 words 23218
+  torus family key 9,2:x1y1x3y1x3y1x1y1x6y1|1 start (xxxxxxxxxyy, xxxxxxxxyxxxYXyXXXyXXXY) depth 3 words 3996990
+  E lines (distinct T(2,.) end states) 2072; by (torus word, reflection R_U):
+    T(2,9)   1,0,3,-1       1204
+    T(2,5)   1,-1,0,-1      867
+    T(2,5)   2,-1,3,-2      1
+=== u18a_b20_L30
+  bounds wl 20 bwl 20 L 30 exact 1: CLOSED
+  nodes 4576 classes 2082 max depth 7 kinds plain:4504 torus-reentry:72 family searches 2135 budget hits 0 unprocessed 0
+  T(2,.) end states: in D 2138 outside D 0; distinct 2123; T(m,n) 0; frame coincidences outside D 0; torus-key coincidences outside D 0
+  HUBOPEN 0; family test cap 34: g outside D 53, FAMESC 0, FAMOPEN 53, skipped 0; time 353.5 s
+  torus family key 5,2:x1y1x2y1x2y1x2y1x2y1x2y1x1y1x3y1x3y1|1 start (xxxxxyy, xxxxxxxyXXXyXXXXyXXyXXyxYxxYxxYxxY) depth 3 words 385375
+  torus family key 9,2:x1y1x3y1x3y1x1y1x6y1|1 start (xxxxxxxxxyy, xxxxxxxxyxxxYXyXXXyXXXY) depth 3 words 29087765
+  E lines (distinct T(2,.) end states) 2123; by (torus word, reflection R_U):
+    T(2,9)   1,0,3,-1       1231
+    T(2,5)   1,-1,0,-1      891
+    T(2,5)   2,-1,3,-2      1
+=== u18a_b22_L26
+  bounds wl 20 bwl 22 L 26 exact 1: CLOSED
+  nodes 26872 classes 12313 max depth 14 kinds plain:22168 torus-reentry:4704 family searches 12659 budget hits 0 unprocessed 0
+  T(2,.) end states: in D 12538 outside D 0; distinct 12281; T(m,n) 0; frame coincidences outside D 0; torus-key coincidences outside D 0
+  HUBOPEN 0; family test cap 30: g outside D 129, FAMESC 0, FAMOPEN 129, skipped 0; time 75.1 s
+  torus family key 5,2:x1y1x2y1x2y1x2y1x2y1x2y1x1y1x3y1x3y1|1 start (xxxxxyy, xxxxxyyxxxyxxxyxxxyxxxyxxxyxxxxyXXXYXXXYXy) depth 3 words 787
+  torus family key 9,2:x1y1x3y1x3y1x1y1x6y1|1 start (xxxxxxxxxyy, xxxxxxxxyXXXYXXXYXYXXXXXXy) depth 3 words 540996
+  E lines (distinct T(2,.) end states) 12281; by (torus word, reflection R_U):
+    T(2,9)   1,0,3,-1       7304
+    T(2,5)   1,-1,0,-1      4967
+    T(2,5)   2,-1,3,-2      9
+    T(2,9)   2,-1,3,-2      1
+=== u18a_b22_L28
+  bounds wl 20 bwl 22 L 28 exact 1: CLOSED
+  nodes 27579 classes 12740 max depth 14 kinds plain:22853 torus-reentry:4726 family searches 12989 budget hits 0 unprocessed 0
+  T(2,.) end states: in D 12863 outside D 0; distinct 12716; T(m,n) 0; frame coincidences outside D 0; torus-key coincidences outside D 0
+  HUBOPEN 0; family test cap 32: g outside D 129, FAMESC 0, FAMOPEN 129, skipped 0; time 149.9 s
+  torus family key 5,2:x1y1x2y1x2y1x2y1x2y1x2y1x1y1x3y1x3y1|1 start (xxxxxyy, xxxxxyyxxxyxxxyxxxyxxxyxxxyxxxxyXXXYXXXYXy) depth 3 words 23218
+  torus family key 9,2:x1y1x3y1x3y1x1y1x6y1|1 start (xxxxxxxxxyy, xxxxxxxxyXXXYXXXYXYXXXXXXy) depth 3 words 3996990
+  E lines (distinct T(2,.) end states) 12716; by (torus word, reflection R_U):
+    T(2,9)   1,0,3,-1       7621
+    T(2,5)   1,-1,0,-1      5092
+    T(2,9)   2,-1,3,-2      2
+    T(2,5)   2,-1,3,-2      1
+=== v20a_b22_L32
+  bounds wl 21 bwl 22 L 32 exact 1: CLOSED
+  nodes 1817 classes 755 max depth 7 kinds plain:1545 torus-reentry:272 family searches 768 budget hits 0 unprocessed 0
+  T(2,.) end states: in D 841 outside D 0; distinct 840; T(m,n) 0; frame coincidences outside D 0; torus-key coincidences outside D 0
+  HUBOPEN 0; family test cap 36: g outside D 12, FAMESC 0, FAMOPEN 12, skipped 0; time 44.1 s
+  torus family key 7,2:x1y1x3y1x3y1x3y1x3y1x3y1x1y1x4y1x4y1|1 start (xxxxxxxyy, xxxxxxxyxxyxxxxyxyxxxyxxxyxxxyxxxyxxxyxYxxy) depth 3 words 85
+  torus family key 9,2:x1y1x3y1x3y1x3y1x1y1x6y1x6y1|1 start (xxxxxxxxxyy, xxxxxxxxxxyxxxxxxyxxxxxxyxyxxxyxxxyxxxy) depth 3 words 1013652
+  E lines (distinct T(2,.) end states) 840; by (torus word, reflection R_U):
+    T(2,9)   1,0,-3,-1      485
+    T(2,7)   1,1,0,-1       354
+    T(2,7)   2,1,-3,-2      1
+=== v20b_b22_L26
+  bounds wl 21 bwl 22 L 26 exact 1: CLOSED
+  nodes 18122 classes 9497 max depth 9 kinds plain:15266 torus-reentry:2856 family searches 9940 budget hits 0 unprocessed 0
+  T(2,.) end states: in D 9812 outside D 0; distinct 9453; T(m,n) 0; frame coincidences outside D 0; torus-key coincidences outside D 0
+  HUBOPEN 3; family test cap 30: g outside D 59, FAMESC 0, FAMOPEN 59, skipped 0; time 30.1 s
+  E lines (distinct T(2,.) end states) 9453; by (torus word, reflection R_U):
+    T(2,5)   1,3,0,-1       9081
+    T(2,11)  1,0,-1,-1      368
+    T(2,5)   2,3,-1,-2      4
+=== v20b_b22_L28
+  bounds wl 21 bwl 22 L 28 exact 1: CLOSED
+  nodes 22943 classes 12144 max depth 8 kinds plain:19765 torus-reentry:3178 family searches 12403 budget hits 0 unprocessed 0
+  T(2,.) end states: in D 12295 outside D 0; distinct 12092; T(m,n) 0; frame coincidences outside D 0; torus-key coincidences outside D 0
+  HUBOPEN 3; family test cap 32: g outside D 80, FAMESC 0, FAMOPEN 80, skipped 0; time 169.5 s
+  torus family key 11,2:x1y1x1y1x5y1x5y1x5y1|1 start (xxxxxxxxxxxyy, xxxxxxxxxxxxyxyxxxxxyxxxxxyxxxxxy) depth 2 words 46411
+  torus family key 5,2:x1y1x1y1x1y1x1y1x1y1x1y1x1y1x4y1x4y1x4y1x4y1|1 start (xxxxxyy, xxxxxyxyxyxyxyxyXYXYXYXYxYxyy) depth 3 words 425294
+  E lines (distinct T(2,.) end states) 12092; by (torus word, reflection R_U):
+    T(2,5)   1,3,0,-1       11710
+    T(2,11)  1,0,-1,-1      379
+    T(2,5)   2,3,-1,-2      3
+=== v20b_b24_L26
+  bounds wl 21 bwl 24 L 26 exact 1: CLOSED
+  nodes 99812 classes 48734 max depth 16 kinds plain:85643 torus-reentry:14169 family searches 61383 budget hits 0 unprocessed 0
+  T(2,.) end states: in D 60528 outside D 0; distinct 48218; T(m,n) 0; frame coincidences outside D 0; torus-key coincidences outside D 0
+  HUBOPEN 3; family test cap 30: g outside D 234, FAMESC 0, FAMOPEN 234, skipped 0; time 155.5 s
+  torus family key 11,2:x1y1x1y1x5y1x5y1x5y1|1 start (xxxxxxxxxxxyy, xxxxxxxxxxxxyxyxxxxxyxxxxxyxxxxxy) depth 2 words 3738
+  torus family key 5,2:x1y1x1y1x1y1x1y1x1y1x1y1x1y1x4y1x4y1x4y1x4y1|1 start (xxxxxyy, xxxxxyxyxyxyxyxyXYXYXYXYxYxyy) depth 3 words 44221
+  E lines (distinct T(2,.) end states) 48218; by (torus word, reflection R_U):
+    T(2,5)   1,3,0,-1       46668
+    T(2,11)  1,0,-1,-1      1542
+    T(2,5)   2,3,-1,-2      8
+=== v20c_b22_L28
+  bounds wl 21 bwl 22 L 28 exact 1: CLOSED
+  nodes 3919 classes 1670 max depth 13 kinds plain:3403 torus-reentry:516 family searches 1722 budget hits 0 unprocessed 0
+  T(2,.) end states: in D 1741 outside D 0; distinct 1716; T(m,n) 0; frame coincidences outside D 0; torus-key coincidences outside D 0
+  HUBOPEN 0; family test cap 32: g outside D 53, FAMESC 0, FAMOPEN 53, skipped 0; time 21.2 s
+  torus family key 11,2:x1y1x4y1x4y1x1y1x7y1|1 start (xxxxxxxxxxxyy, xxxxxxxyxyxxxxyxxxxyxY) depth 2 words 226894
+  torus family key 5,2:x1y1x2y1x2y1x2y1x2y1x2y1x2y1x1y1x3y1x3y1x3y1|1 start (xxxxxyy, xxyxxyxxyxxyxxyxxyxYXXYXXYXXYxy) depth 3 words 1
+  E lines (distinct T(2,.) end states) 1716; by (torus word, reflection R_U):
+    T(2,5)   1,1,0,-1       891
+    T(2,11)  1,0,-3,-1      822
+    T(2,5)   2,1,-3,-2      3
+=== v20c_b22_L30
+  bounds wl 21 bwl 22 L 30 exact 1: CLOSED
+  nodes 3968 classes 1685 max depth 13 kinds plain:3452 torus-reentry:516 family searches 1733 budget hits 0 unprocessed 0
+  T(2,.) end states: in D 1747 outside D 0; distinct 1730; T(m,n) 0; frame coincidences outside D 0; torus-key coincidences outside D 0
+  HUBOPEN 0; family test cap 34: g outside D 53, FAMESC 0, FAMOPEN 53, skipped 0; time 51.5 s
+  torus family key 11,2:x1y1x4y1x4y1x1y1x7y1|1 start (xxxxxxxxxxxyy, xxxxxxxyxyxxxxyxxxxyxY) depth 2 words 1931981
+  torus family key 5,2:x1y1x2y1x2y1x2y1x2y1x2y1x2y1x1y1x3y1x3y1x3y1|1 start (xxxxxyy, xxyxxyxxyxxyxxyxxyxYXXYXXYXXYxy) depth 3 words 1
+  E lines (distinct T(2,.) end states) 1730; by (torus word, reflection R_U):
+    T(2,5)   1,1,0,-1       891
+    T(2,11)  1,0,-3,-1      836
+    T(2,5)   2,1,-3,-2      3
+=== v22_b22_L30
+  bounds wl 21 bwl 22 L 30 exact 1: CLOSED
+  nodes 4205 classes 2527 max depth 6 kinds plain:3587 torus-reentry:618 family searches 2577 budget hits 0 unprocessed 0
+  T(2,.) end states: in D 2564 outside D 0; distinct 2533; T(m,n) 0; frame coincidences outside D 0; torus-key coincidences outside D 0
+  HUBOPEN 3; family test cap 34: g outside D 19, FAMESC 0, FAMOPEN 19, skipped 0; time 58.4 s
+  torus family key 13,2:x1y1x1y1x6y1x6y1x6y1|1 start (xxxxxxxxxxxxxyy, xxxxxxxxxxxxxxyxyxxxxxxyxxxxxxyxxxxxxy) depth 2 words 18147
+  torus family key 5,2:x1y1x1y1x1y1x1y1x1y1x1y1x1y1x1y1x4y1x4y1x4y1x4y1x4y1|1 start (xxxxxyy, xxxYXYXYXYXYxYxyxyxyxyxyxyxyxyy) depth 3 words 215216
+  E lines (distinct T(2,.) end states) 2533; by (torus word, reflection R_U):
+    T(2,5)   1,3,0,-1       2435
+    T(2,13)  1,0,-1,-1      92
+    T(2,5)   2,3,-1,-2      6
+=== v22_b24_L28
+  bounds wl 21 bwl 24 L 28 exact 1: CLOSED
+  nodes 20698 classes 11562 max depth 22 kinds plain:16869 torus-reentry:3829 family searches 12002 budget hits 0 unprocessed 0
+  T(2,.) end states: in D 11862 outside D 0; distinct 11516; T(m,n) 0; frame coincidences outside D 0; torus-key coincidences outside D 0
+  HUBOPEN 3; family test cap 32: g outside D 53, FAMESC 0, FAMOPEN 53, skipped 0; time 53.0 s
+  torus family key 13,2:x1y1x1y1x6y1x6y1x6y1|1 start (xxxxxxxxxxxxxyy, xxxxxxxxxxxxxxyxyxxxxxxyxxxxxxyxxxxxxy) depth 2 words 1061
+  torus family key 5,2:x1y1x1y1x1y1x1y1x1y1x1y1x1y1x1y1x4y1x4y1x4y1x4y1x4y1|1 start (xxxxxyy, xxxxxyxyxyxyxyxyxyXYXYXYXYXYxYxyy) depth 3 words 18448
+  E lines (distinct T(2,.) end states) 11516; by (torus word, reflection R_U):
+    T(2,5)   1,3,0,-1       11172
+    T(2,13)  1,0,-1,-1      342
+    T(2,5)   2,3,-1,-2      2
+
+=== growth table: tag | bwl | L | status | nodes | classes | maxdepth | torus words | T2 end states (distinct) | HUBOPEN | FAMOPEN | time s
+f3_b18_L26 | 18 | 26 | closed | 11683 | 5830 | 9 | 6966426 | 5669 | 4 | 130 | 104.9
+f3_b18_L28 | 18 | 28 | closed | 12010 | 6126 | 9 | 52683596 | 5965 | 4 | 129 | 465.7
+f3_b20_L26 | 20 | 26 | closed | 75999 | 35922 | 12 | 6966426 | 35030 | 8 | 391 | 391.1
+u18a_b20_L26 | 20 | 26 | closed | 4464 | 1995 | 11 | 541783 | 2033 | 0 | 53 | 17.6
+u18a_b20_L28 | 20 | 28 | closed | 4514 | 2031 | 11 | 4020208 | 2072 | 0 | 53 | 71.4
+u18a_b20_L30 | 20 | 30 | closed | 4576 | 2082 | 7 | 29473140 | 2123 | 0 | 53 | 353.5
+u18a_b22_L26 | 22 | 26 | closed | 26872 | 12313 | 14 | 541783 | 12281 | 0 | 129 | 75.1
+u18a_b22_L28 | 22 | 28 | closed | 27579 | 12740 | 14 | 4020208 | 12716 | 0 | 129 | 149.9
+v20a_b22_L32 | 22 | 32 | closed | 1817 | 755 | 7 | 1013737 | 840 | 0 | 12 | 44.1
+v20b_b22_L26 | 22 | 26 | closed | 18122 | 9497 | 9 | 47959 | 9453 | 3 | 59 | 30.1
+v20b_b22_L28 | 22 | 28 | closed | 22943 | 12144 | 8 | 471705 | 12092 | 3 | 80 | 169.5
+v20b_b24_L26 | 24 | 26 | closed | 99812 | 48734 | 16 | 47959 | 48218 | 3 | 234 | 155.5
+v20c_b22_L28 | 22 | 28 | closed | 3919 | 1670 | 13 | 226895 | 1716 | 0 | 53 | 21.2
+v20c_b22_L30 | 22 | 30 | closed | 3968 | 1685 | 13 | 1931982 | 1730 | 0 | 53 | 51.5
+v22_b22_L30 | 22 | 30 | closed | 4205 | 2527 | 6 | 233363 | 2533 | 3 | 19 | 58.4
+v22_b24_L28 | 24 | 28 | closed | 20698 | 11562 | 22 | 19509 | 11516 | 3 | 53 | 53.0
+
+# Torus families enumerated in each run versus the keys of the class's two seed families (SEEDKEY lines of results/round36_torus_validation.txt):
+f3_b18_L26: torus families enumerated 0 (summary: 2; re-entries recognised 1803, switches into known families 2967, key coincidences outside D 0); keys not printed (run made with the first build, before the per-family line was added; the same class is rerun or run at larger bounds with the key lines)
+f3_b18_L28: torus families enumerated 2 (summary: 2; re-entries recognised 1822, switches into known families 3244, key coincidences outside D 0); keys = seed keys: yes
+f3_b20_L26: torus families enumerated 2 (summary: 2; re-entries recognised 7930, switches into known families 26199, key coincidences outside D 0); keys = seed keys: yes
+u18a_b20_L26: torus families enumerated 0 (summary: 2; re-entries recognised 69, switches into known families 126, key coincidences outside D 0); keys not printed (run made with the first build, before the per-family line was added; the same class is rerun or run at larger bounds with the key lines)
+u18a_b20_L28: torus families enumerated 2 (summary: 2; re-entries recognised 69, switches into known families 165, key coincidences outside D 0); keys = seed keys: yes
+u18a_b20_L30: torus families enumerated 2 (summary: 2; re-entries recognised 70, switches into known families 215, key coincidences outside D 0); keys = seed keys: yes
+u18a_b22_L26: torus families enumerated 2 (summary: 2; re-entries recognised 4702, switches into known families 5740, key coincidences outside D 0); keys = seed keys: yes
+u18a_b22_L28: torus families enumerated 2 (summary: 2; re-entries recognised 4724, switches into known families 6153, key coincidences outside D 0); keys = seed keys: yes
+v20a_b22_L32: torus families enumerated 2 (summary: 2; re-entries recognised 270, switches into known families 163, key coincidences outside D 0); keys = seed keys: yes
+v20b_b22_L26: torus families enumerated 0 (summary: 2; re-entries recognised 2854, switches into known families 4914, key coincidences outside D 0); keys not printed (run made with the first build, before the per-family line was added; the same class is rerun or run at larger bounds with the key lines)
+v20b_b22_L28: torus families enumerated 2 (summary: 2; re-entries recognised 3176, switches into known families 7231, key coincidences outside D 0); keys = seed keys: yes
+v20b_b24_L26: torus families enumerated 2 (summary: 2; re-entries recognised 14167, switches into known families 32364, key coincidences outside D 0); keys = seed keys: yes
+v20c_b22_L28: torus families enumerated 2 (summary: 2; re-entries recognised 514, switches into known families 830, key coincidences outside D 0); keys = seed keys: yes
+v20c_b22_L30: torus families enumerated 2 (summary: 2; re-entries recognised 514, switches into known families 844, key coincidences outside D 0); keys = seed keys: yes
+v22_b22_L30: torus families enumerated 2 (summary: 2; re-entries recognised 616, switches into known families 1577, key coincidences outside D 0); keys = seed keys: yes
+v22_b24_L28: torus families enumerated 2 (summary: 2; re-entries recognised 3827, switches into known families 7348, key coincidences outside D 0); keys = seed keys: yes
+
+# Comparison with Round 35 closures (class sets from the N lines, T(2,.) end states (class|word) from the E lines of the --sig files):
+#   Round 35 runs (results/round35_closure_nonclosing.txt): sig_v20b_Z60 = open35 V20b wl 21 bwl 22 L 26 depth 60 hub, no re-entry;
+#   sig_u18a_Z40_b100k = open35 U18a wl 20 bwl 20 L 26 budget 100000 depth 40 hub reenter (16 budget hits).
+V20b R35 no re-entry depth 60 vs exact bwl 22 L 26: classes R35 7413, exact 9497, R35 only 0, exact only 2084; T(2,.) end states (class|word) R35 7372, exact 9453, R35 only 0, exact only 2081
+U18a R35 budget 1e5 (16 budget hits) vs exact bwl 20 L 26: classes R35 1975, exact 1995, R35 only 0, exact only 20; T(2,.) end states (class|word) R35 2013, exact 2033, R35 only 0, exact only 20
+
+# Independent check of the reflection classes against D (experiments/round36_torus_dcheck.py REF SIG ...):
+|D| = 12
+runs/sig_u18a_b20_L26.txt: E lines 2033, distinct (torus word, R) 3, outside D 0: T(2,9) 1,0,3,-1 x1179, T(2,5) 1,-1,0,-1 x853, T(2,5) 2,-1,3,-2 x1
+runs/sig_u18a_b20_L28.txt: E lines 2072, distinct (torus word, R) 3, outside D 0: T(2,9) 1,0,3,-1 x1204, T(2,5) 1,-1,0,-1 x867, T(2,5) 2,-1,3,-2 x1
+runs/sig_u18a_b20_L30.txt: E lines 2123, distinct (torus word, R) 3, outside D 0: T(2,9) 1,0,3,-1 x1231, T(2,5) 1,-1,0,-1 x891, T(2,5) 2,-1,3,-2 x1
+runs/sig_u18a_b22_L26.txt: E lines 12281, distinct (torus word, R) 4, outside D 0: T(2,9) 1,0,3,-1 x7304, T(2,5) 1,-1,0,-1 x4967, T(2,5) 2,-1,3,-2 x9, T(2,9) 2,-1,3,-2 x1
+runs/sig_u18a_b22_L28.txt: E lines 12716, distinct (torus word, R) 4, outside D 0: T(2,9) 1,0,3,-1 x7621, T(2,5) 1,-1,0,-1 x5092, T(2,9) 2,-1,3,-2 x2, T(2,5) 2,-1,3,-2 x1
+|D| = 12
+runs/sig_v20b_b22_L26.txt: E lines 9453, distinct (torus word, R) 3, outside D 0: T(2,5) 1,3,0,-1 x9081, T(2,11) 1,0,-1,-1 x368, T(2,5) 2,3,-1,-2 x4
+runs/sig_v20b_b22_L28.txt: E lines 12092, distinct (torus word, R) 3, outside D 0: T(2,5) 1,3,0,-1 x11710, T(2,11) 1,0,-1,-1 x379, T(2,5) 2,3,-1,-2 x3
+runs/sig_v20b_b24_L26.txt: E lines 48218, distinct (torus word, R) 3, outside D 0: T(2,5) 1,3,0,-1 x46668, T(2,11) 1,0,-1,-1 x1542, T(2,5) 2,3,-1,-2 x8
+|D| = 12
+runs/sig_f3_b18_L26.txt: E lines 5669, distinct (torus word, R) 3, outside D 0: T(2,5) 1,-3,0,-1 x5121, T(2,7) 1,0,1,-1 x545, T(2,5) 2,-3,1,-2 x3
+runs/sig_f3_b18_L28.txt: E lines 5965, distinct (torus word, R) 3, outside D 0: T(2,5) 1,-3,0,-1 x5372, T(2,7) 1,0,1,-1 x590, T(2,5) 2,-3,1,-2 x3
+runs/sig_f3_b20_L26.txt: E lines 35030, distinct (torus word, R) 3, outside D 0: T(2,5) 1,-3,0,-1 x31911, T(2,7) 1,0,1,-1 x3113, T(2,5) 2,-3,1,-2 x6
+|D| = 12
+runs/sig_v20c_b22_L28.txt: E lines 1716, distinct (torus word, R) 3, outside D 0: T(2,5) 1,1,0,-1 x891, T(2,11) 1,0,-3,-1 x822, T(2,5) 2,1,-3,-2 x3
+runs/sig_v20c_b22_L30.txt: E lines 1730, distinct (torus word, R) 3, outside D 0: T(2,5) 1,1,0,-1 x891, T(2,11) 1,0,-3,-1 x836, T(2,5) 2,1,-3,-2 x3
+|D| = 12
+runs/sig_v22_b22_L30.txt: E lines 2533, distinct (torus word, R) 3, outside D 0: T(2,5) 1,3,0,-1 x2435, T(2,13) 1,0,-1,-1 x92, T(2,5) 2,3,-1,-2 x6
+runs/sig_v22_b24_L28.txt: E lines 11516, distinct (torus word, R) 3, outside D 0: T(2,5) 1,3,0,-1 x11172, T(2,13) 1,0,-1,-1 x342, T(2,5) 2,3,-1,-2 x2
+|D| = 12
+runs/sig_v20a_b22_L32.txt: E lines 840, distinct (torus word, R) 3, outside D 0: T(2,9) 1,0,-3,-1 x485, T(2,7) 1,1,0,-1 x354, T(2,7) 2,1,-3,-2 x1
+
+# Hub and torus-family lines of each run (every exact torus family enumerated, HUBOPEN cases):
+## f3_b18_L26
+HUBOPEN xxxxxxyyxyy xxyxxyxxyxxyxxyxyxy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxyXXXYYYY xYxYYYYYY xxxYXXY R 1,0,-1,-1 F 2,1,-1,0 T(2,5) t A,B,e,a=4,-3,4,-2 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxyXXXYYYY xYxYYYYYY xxYYYYY R 1,-1,0,-1 F 2,1,-1,0 T(2,5) t' A,B,e,a=4,-3,4,-2 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxyXXXYYYY xYxYYYYYY xxxxxYXXXXY R 1,0,-1,-1 F 2,1,-1,0 T(2,9) t A,B,e,a=3,-4,4,-5 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+# hub classes (first 30): xxxxxxxxxyXYYYYYY(1) xxxxxxxxyxxxyyyyyy(2) xxxxxxxyy(1) xxxxxxyyXYYYYY(2) xxxxxxyyxyy(1) xxxxxxyyyyXyyyy(1) xxxxxyXXyyyy(3) xxxxxyy(1) xxxxyXXXYYYY(3)
+## f3_b18_L28
+HUBOPEN xxxxxxyyxyy xxyxxyxxyxxyxxyxyxy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 28)
+HUBOPEN xxxxyXXXYYYY xYxYYYYYY xxxYXXY R 1,0,-1,-1 F 2,1,-1,0 T(2,5) t A,B,e,a=4,-3,4,-2 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 28)
+HUBOPEN xxxxyXXXYYYY xYxYYYYYY xxYYYYY R 1,-1,0,-1 F 2,1,-1,0 T(2,5) t' A,B,e,a=4,-3,4,-2 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 28)
+HUBOPEN xxxxyXXXYYYY xYxYYYYYY xxxxxYXXXXY R 1,0,-1,-1 F 2,1,-1,0 T(2,9) t A,B,e,a=3,-4,4,-5 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 28)
+# exact torus family 1: key 5,2:x1y1x1y1x1y1x1y1x1y1x4y1x4y1|1, start (xxxxxyy, xxxxxyxyxyxyXYXYxYxyy), frame 1,-1,0,1 (D-coset 1,-4,0,-1), depth 3, words 44568622
+# exact torus family 2: key 7,2:x1y1x1y1x3y1x3y1x3y1|1, start (xxxxxxxyy, xxxxxxxyxxxyxxxyxxxyxxxyxxxyxYXXyxxxxy), frame 0,1,1,-3 (D-coset 0,1,-1,4), depth 3, words 8114974
+# hub classes (first 30): xxxxxxxxxyXYYYYYY(1) xxxxxxxxyxxxyyyyyy(2) xxxxxxxyy(1) xxxxxxyyXYYYYY(2) xxxxxxyyxyy(1) xxxxxxyyyyXyyyy(1) xxxxxyXXyyyy(3) xxxxxyy(1) xxxxyXXXYYYY(3)
+## f3_b20_L26
+HUBOPEN xxxxxxyyxyy xxyxxyxxyxxyxxyxyxy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxyXXXYYYY xYxYYYYYY xxxYXXY R 1,0,-1,-1 F 2,1,-1,0 T(2,5) t A,B,e,a=4,-3,4,-2 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxyXXXYYYY xYxYYYYYY xxYYYYY R 1,-1,0,-1 F 2,1,-1,0 T(2,5) t' A,B,e,a=4,-3,4,-2 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxyXXXYYYY xYxYYYYYY xxxxxYXXXXY R 1,0,-1,-1 F 2,1,-1,0 T(2,9) t A,B,e,a=3,-4,4,-5 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+# exact torus family 1: key 5,2:x1y1x1y1x1y1x1y1x1y1x4y1x4y1|1, start (xxxxxyy, xxxxxyxyxyxyXYXYxYxyy), frame 1,-1,0,1 (D-coset 1,-4,0,-1), depth 3, words 5907893
+# exact torus family 2: key 7,2:x1y1x1y1x3y1x3y1x3y1|1, start (xxxxxxxyy, xxxxxxxyxyxxxxxyXYXyxxxxyxxxxyXYXy), frame 0,1,-1,4 (D-coset 0,1,-1,4), depth 3, words 1058533
+HUBOPEN xxxxxxyyxyy xxxxxyxyxxyxxyxxyxxyxxyxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 3 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxyxxyxxyxxyxxyxxyxyxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 3 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxyxxyxxyxxyxxyxxyxyxxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 3 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxyxyxxyxxyxxyxxyxxyxxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 3 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+# hub classes (first 30): xxxxxxxxxyXYYYYYY(1) xxxxxxxxyXXXXXXYYYY(2) xxxxxxxxyxxxYYYYYYYY(2) xxxxxxxxyxxxyyyyyy(2) xxxxxxxyy(1) xxxxxxyyXYYYYY(2) xxxxxxyyxyy(1) xxxxxxyyyyXyyyy(1) xxxxxyXXyyyy(3) xxxxxyy(1) xxxxyXXXYYYY(3)
+## u18a_b20_L26
+# hub classes (first 30): xxxxxyy(1)
+## u18a_b20_L28
+# exact torus family 1: key 5,2:x1y1x2y1x2y1x2y1x2y1x2y1x1y1x3y1x3y1|1, start (xxxxxyy, xxxxxxxyXXXyXXXXyXXyXXyxYxxYxxYxxY), frame 1,-2,0,1 (D-coset 1,-3,0,-1), depth 3, words 23218
+# exact torus family 2: key 9,2:x1y1x3y1x3y1x1y1x6y1|1, start (xxxxxxxxxyy, xxxxxxxxyxxxYXyXXXyXXXY), frame 0,1,1,-3 (D-coset 0,1,-1,6), depth 3, words 3996990
+# hub classes (first 30): xxxxxyy(1)
+## u18a_b20_L30
+# exact torus family 1: key 5,2:x1y1x2y1x2y1x2y1x2y1x2y1x1y1x3y1x3y1|1, start (xxxxxyy, xxxxxxxyXXXyXXXXyXXyXXyxYxxYxxYxxY), frame 1,-2,0,1 (D-coset 1,-3,0,-1), depth 3, words 385375
+# exact torus family 2: key 9,2:x1y1x3y1x3y1x1y1x6y1|1, start (xxxxxxxxxyy, xxxxxxxxyxxxYXyXXXyXXXY), frame 0,1,1,-3 (D-coset 0,1,-1,6), depth 3, words 29087765
+# hub classes (first 30): xxxxxyy(1)
+## u18a_b22_L26
+# exact torus family 1: key 5,2:x1y1x2y1x2y1x2y1x2y1x2y1x1y1x3y1x3y1|1, start (xxxxxyy, xxxxxyyxxxyxxxyxxxyxxxyxxxyxxxxyXXXYXXXYXy), frame 1,-3,0,-1 (D-coset 1,-3,0,-1), depth 3, words 787
+# exact torus family 2: key 9,2:x1y1x3y1x3y1x1y1x6y1|1, start (xxxxxxxxxyy, xxxxxxxxyXXXYXXXYXYXXXXXXy), frame 0,1,1,-3 (D-coset 0,1,-1,6), depth 3, words 540996
+# hub classes (first 30): xxxxxyy(1)
+## u18a_b22_L28
+# exact torus family 1: key 5,2:x1y1x2y1x2y1x2y1x2y1x2y1x1y1x3y1x3y1|1, start (xxxxxyy, xxxxxyyxxxyxxxyxxxyxxxyxxxyxxxxyXXXYXXXYXy), frame 1,-3,0,-1 (D-coset 1,-3,0,-1), depth 3, words 23218
+# exact torus family 2: key 9,2:x1y1x3y1x3y1x1y1x6y1|1, start (xxxxxxxxxyy, xxxxxxxxyXXXYXXXYXYXXXXXXy), frame 0,1,1,-3 (D-coset 0,1,-1,6), depth 3, words 3996990
+# hub classes (first 30): xxxxxyy(1)
+## v20a_b22_L32
+# exact torus family 1: key 7,2:x1y1x3y1x3y1x3y1x3y1x3y1x1y1x4y1x4y1|1, start (xxxxxxxyy, xxxxxxxyxxyxxxxyxyxxxyxxxyxxxyxxxyxxxyxYxxy), frame 1,-3,0,-1 (D-coset 1,-4,-3,11), depth 3, words 85
+# exact torus family 2: key 9,2:x1y1x3y1x3y1x3y1x1y1x6y1x6y1|1, start (xxxxxxxxxyy, xxxxxxxxxxyxxxxxxyxxxxxxyxyxxxyxxxyxxxy), frame 0,1,1,-6 (D-coset 0,1,-1,3), depth 3, words 1013652
+# hub classes (first 30): xxxxxxxyy(1)
+## v20b_b22_L26
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxxxxYXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,9) t A,B,e,a=6,-5,4,-4 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxYYYYY R 1,1,0,-1 F 2,1,1,0 T(2,5) t' A,B,e,a=6,-5,4,-4 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxxxxxxYXXXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,13) t A,B,e,a=5,-6,4,-7 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+# hub classes (first 30): xxxxxxxyXXXXYYYYYY(2) xxxxxxxyXXXXyyyy(3) xxxxxxyXXXXXYYYY(3) xxxxxyy(1)
+## v20b_b22_L28
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxxxxYXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,9) t A,B,e,a=6,-5,4,-4 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 28)
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxYYYYY R 1,1,0,-1 F 2,1,1,0 T(2,5) t' A,B,e,a=6,-5,4,-4 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 28)
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxxxxxxYXXXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,13) t A,B,e,a=5,-6,4,-7 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 28)
+# exact torus family 1: key 11,2:x1y1x1y1x5y1x5y1x5y1|1, start (xxxxxxxxxxxyy, xxxxxxxxxxxxyxyxxxxxyxxxxxyxxxxxy), frame 0,1,-1,5 (D-coset 0,1,-1,5), depth 2, words 46411
+# exact torus family 2: key 5,2:x1y1x1y1x1y1x1y1x1y1x1y1x1y1x4y1x4y1x4y1x4y1|1, start (xxxxxyy, xxxxxyxyxyxyxyxyXYXYXYXYxYxyy), frame 1,-1,0,-1 (D-coset 1,-4,-1,3), depth 3, words 425294
+# hub classes (first 30): xxxxxxxyXXXXYYYYYY(2) xxxxxxxyXXXXyyyy(3) xxxxxxyXXXXXYYYY(3) xxxxxyy(1)
+## v20b_b24_L26
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxxxxYXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,9) t A,B,e,a=6,-5,4,-4 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxYYYYY R 1,1,0,-1 F 2,1,1,0 T(2,5) t' A,B,e,a=6,-5,4,-4 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxxxxxxYXXXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,13) t A,B,e,a=5,-6,4,-7 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+# exact torus family 1: key 11,2:x1y1x1y1x5y1x5y1x5y1|1, start (xxxxxxxxxxxyy, xxxxxxxxxxxxyxyxxxxxyxxxxxyxxxxxy), frame 0,1,-1,5 (D-coset 0,1,-1,5), depth 2, words 3738
+# exact torus family 2: key 5,2:x1y1x1y1x1y1x1y1x1y1x1y1x1y1x4y1x4y1x4y1x4y1|1, start (xxxxxyy, xxxxxyxyxyxyxyxyXYXYXYXYxYxyy), frame 1,-1,0,-1 (D-coset 1,-4,-1,3), depth 3, words 44221
+# hub classes (first 30): xxxxxxxyXXXXYYYYYY(2) xxxxxxxyXXXXyyyy(3) xxxxxxyXXXXXYYYY(3) xxxxxyy(1)
+## v20c_b22_L28
+# exact torus family 1: key 11,2:x1y1x4y1x4y1x1y1x7y1|1, start (xxxxxxxxxxxyy, xxxxxxxyxyxxxxyxxxxyxY), frame 0,1,-1,4 (D-coset 0,1,-1,4), depth 2, words 226894
+# exact torus family 2: key 5,2:x1y1x2y1x2y1x2y1x2y1x2y1x2y1x1y1x3y1x3y1x3y1|1, start (xxxxxyy, xxyxxyxxyxxyxxyxxyxYXXYXXYXXYxy), frame 1,-2,0,-1 (D-coset 1,-3,-3,8), depth 3, words 1
+# hub classes (first 30): xxxxxyy(1)
+## v20c_b22_L30
+# exact torus family 1: key 11,2:x1y1x4y1x4y1x1y1x7y1|1, start (xxxxxxxxxxxyy, xxxxxxxyxyxxxxyxxxxyxY), frame 0,1,-1,4 (D-coset 0,1,-1,4), depth 2, words 1931981
+# exact torus family 2: key 5,2:x1y1x2y1x2y1x2y1x2y1x2y1x2y1x1y1x3y1x3y1x3y1|1, start (xxxxxyy, xxyxxyxxyxxyxxyxxyxYXXYXXYXXYxy), frame 1,-2,0,-1 (D-coset 1,-3,-3,8), depth 3, words 1
+# hub classes (first 30): xxxxxyy(1)
+## v22_b22_L30
+HUBOPEN xxxxxxxyXXXXXXYYYY xYxYYYYYY xxxxxxYXXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,11) t A,B,e,a=7,-6,4,-5 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 30)
+HUBOPEN xxxxxxxyXXXXXXYYYY xYxYYYYYY xxYYYYY R 1,1,0,-1 F 2,1,1,0 T(2,5) t' A,B,e,a=7,-6,4,-5 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 30)
+HUBOPEN xxxxxxxyXXXXXXYYYY xYxYYYYYY xxxxxxxxYXXXXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,15) t A,B,e,a=6,-7,4,-8 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 30)
+# exact torus family 1: key 13,2:x1y1x1y1x6y1x6y1x6y1|1, start (xxxxxxxxxxxxxyy, xxxxxxxxxxxxxxyxyxxxxxxyxxxxxxyxxxxxxy), frame 0,1,-1,6 (D-coset 0,1,-1,6), depth 2, words 18147
+# exact torus family 2: key 5,2:x1y1x1y1x1y1x1y1x1y1x1y1x1y1x1y1x4y1x4y1x4y1x4y1x4y1|1, start (xxxxxyy, xxxYXYXYXYXYxYxyxyxyxyxyxyxyxyy), frame 1,-1,0,-1 (D-coset 1,-4,-1,3), depth 3, words 215216
+# hub classes (first 30): xxxxxxxxyXXXXXYYYYYY(2) xxxxxxxxyXXXXXyyyy(3) xxxxxxxyXXXXXXYYYY(3) xxxxxyy(1)
+## v22_b24_L28
+HUBOPEN xxxxxxxyXXXXXXYYYY xYxYYYYYY xxxxxxYXXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,11) t A,B,e,a=7,-6,4,-5 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 28)
+HUBOPEN xxxxxxxyXXXXXXYYYY xYxYYYYYY xxYYYYY R 1,1,0,-1 F 2,1,1,0 T(2,5) t' A,B,e,a=7,-6,4,-5 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 28)
+HUBOPEN xxxxxxxyXXXXXXYYYY xYxYYYYYY xxxxxxxxYXXXXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,15) t A,B,e,a=6,-7,4,-8 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 28)
+# exact torus family 1: key 13,2:x1y1x1y1x6y1x6y1x6y1|1, start (xxxxxxxxxxxxxyy, xxxxxxxxxxxxxxyxyxxxxxxyxxxxxxyxxxxxxy), frame 0,1,-1,6 (D-coset 0,1,-1,6), depth 2, words 1061
+# exact torus family 2: key 5,2:x1y1x1y1x1y1x1y1x1y1x1y1x1y1x1y1x4y1x4y1x4y1x4y1x4y1|1, start (xxxxxyy, xxxxxyxyxyxyxyxyxyXYXYXYXYXYxYxyy), frame 1,-1,0,-1 (D-coset 1,-4,-1,3), depth 3, words 18448
+# hub classes (first 30): xxxxxxxxyXXXXXYYYYYY(2) xxxxxxxxyXXXXXyyyy(3) xxxxxxxyXXXXXXYYYY(3) xxxxxyy(1)
