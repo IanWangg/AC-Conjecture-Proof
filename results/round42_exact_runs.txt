@@ -1,0 +1,152 @@
+# Round 42, track exact: run summaries, validations, certificate checks and md5 sums (research/round-42-exact.md).
+# Reproduction: experiments/round42_exact_runs.sh STEP (steps build p1 p2val p2 sep infstab hub hubtail outbound drcert ladder c7test census lean).
+# Binaries: open40 = g++ -O2 -march=native -std=c++17 experiments/round40_exact_open.cpp (source md5 713d2ff4..., as Round 41);
+#           open42 = the same for experiments/round42_exact_open.cpp (with --famfromsig and --hubtail; md5 in Part 11); sepbatch = gcc -O2 experiments/round42_exact_sepbatch.c.
+
+## Part 1. Phase 2 (--famfromsig) validation on Round 39 closures (step p2val)
+# V22 bwl 24 L 28 (Round 39 signature sig_v22_b24_L28_u.txt):
+# signature read: components 12002, nodes 20698, end states 11516, classes with a component 11562 (class dump: 11562 classes); 0.0s
+# family test (cap 32, budget 100000): classes 11562 (Stab infinite/large: 0), (component pair, tau) triples 14129, with g outside D 53: connected (FAMESC) 0, not connected (FAMOPEN) 53, skipped by --famtestmax 0; 0.9s
+#   Round 39 one-pass run (results/round39_undirected_runs.txt line 75): triples 14129, g outside D 53, FAMESC 0, FAMOPEN 53  -> identical
+#   FAMOPEN cases (W, s1, tau, tau(s1), s2): identical list, identical order (only the printed g differs, by elements of D)
+# V20b bwl 26 L 26 (Round 39 signature sig_v20b_b26_L26_u.txt, md5 26e9f07f70ff00b5445fe7329048ae25):
+# signature read: components 378975, nodes 568077, end states 266544, classes with a component 269358 (class dump: 269358 classes); 1.2s
+# family test (cap 30, budget 100000): classes 269358 (Stab infinite/large: 0), (component pair, tau) triples 2286786, with g outside D 1424: connected (FAMESC) 0, not connected (FAMOPEN) 1424, skipped by --famtestmax 0; 22.5s
+#   Round 39 one-pass run (results/round39_undirected_runs.txt line 250): triples 2286786, g outside D 1424, FAMESC 0, FAMOPEN 1424 -> identical
+#   FAMOPEN cases: identical list, identical order; peak RSS 183 MB, 24 s
+
+## Part 2. Phase 2 on V20b bwl 27 L 27 (step p2; input = Round 41's signature and class dump)
+# md5 d84f9bb771bb5921625499e8e897f36b  sig_v20b_b27_L27_u.txt   (= results/round41_exact_runs.txt Part 5)
+# md5 8b35f18687be25a2cf8d950ff5f5c9c3  cls_v20b_b27_L27_u.txt   (= results/round41_exact_runs.txt Part 5)
+# signature read: components 1574991, nodes 2366492, end states 1318360, classes with a component 1327794 (class dump: 1327794 classes); 5.6s
+# family test (cap 31, budget 100000): classes 1327794 (Stab infinite/large: 1), (component pair, tau) triples 7140683, with g outside D 2432: connected (FAMESC) 0, not connected (FAMOPEN) 2432, skipped by --famtestmax 0; 106.4s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 2432, connected 0, fallbacks to the directed search (words > 60) 0
+# Round 42 famfromsig: classes with |Stab(W)| > 1: 612 (elements 1228); total 112.1s
+# INFSTAB class xxxyXYxyxYxyxYXXyXYXyXYXyXY (WL 27, 2 components, 2 Stab generators): written for round37_exact_infstab.py
+# peak RSS 727 MB (the one-pass Round 41 run exceeded 3 GB in this phase); output md5 f64e7d2b413009a22948cedafb32c717 (run_v20b_b27_L27_p2.txt)
+
+## Part 3. Separation of the 2,432 FAMOPEN cases (step sep) -> certificates/round42_exact_v20b27_sep.txt
+# v20b27: 2432 FAMOPEN lines, 2432 distinct cases (keys: W up to rotation/inversion, {u, v} up to rotation/inversion)
+# reuse: FTHREE 57, copied MAT/PERM 488, new 1887 (717 distinct W)
+# sepbatch (round42_exact_sepbatch.c, groups P5 S5 G5 P7 S7 G7 P11 S11 G11 P13 S13 G13 P17 S17 P19 S19 P23 S23 P29 S29 P31 S31 P37 S37 P41 S41 P43 S43), 7 min 35 s:
+#   1886 separated: G5 933, P11 275, S5 254, P7 96, P5 89, G7 61, G11 42, G13 40, P13 18, P17 16, S7 14, P29 9, P23 9, P19 9, S11 8, P37 6, P31 5, P41 2
+#   1 not found: v20b27_2089 W xxxxxyXyxyXXXyXYYYYXyyyyxYY -> lowindex 8 -> PERM degree 8 a 0,2,4,1,6,5,3,7 b 1,0,5,6,2,7,4,3
+# sepbatch = sepsearch check: Round 39's 526 bwl 26 cases (scratch undirected39/sep/v20b26u.new), same groups:
+#   ./sepbatch GROUPS < v20b26u.new > chk_v20b26u.batch; cmp chk_v20b26u.batch undirected39/sep/v20b26u.sepout (sepsearch's output): IDENTICAL (18:37:22-18:38:21)
+# assembled: lines by type: {'FTHREE': 57, 'MAT': 2372, 'PERM': 3}; undecided 0
+# python3 experiments/round36_coord_sepcheck.py certificates/round42_exact_v20b27_sep.txt:  57 FTHREE OK / 2372 MAT OK / 3 PERM OK / ALL OK
+# python3 experiments/round42_exact_sepcheck2.py certificates/round42_exact_v20b27_sep.txt: MAT OK 2372 (GL invariants 2351, SL(2,p) search 21), PERM OK 3, FTHREE counted 57: ALL OK
+# md5 6c5cf277c041b32ea7e8d1881bb15ff7  certificates/round42_exact_v20b27_sep.txt (final: the 3 HUBOPEN lines of Part 5 are covered by Lean hub_sep, no line added)
+
+## Part 4. INFSTAB (step infstab: experiments/round37_exact_infstab_pipeline.sh v20b_b27_L27_p2)
+# class xxxyXYxyxYxyxYXXyXYXyXYXyXY (WL 27), components 854513, 854689; McCool generators 1,1,0,1 and 1,-1,0,1
+# free-by-cyclic (M = 9); Delta(t) = -t^9 + t^8 - t^7 + t^5 + t^2 - t + 1 (no cyclotomic factor); K(s0) = K(s1) = {0} (Alexander obstruction)
+# SOLUTION pair (0,0) g = I; pair (0,1) tau = phi_-5, g = I; pair (1,1) g = I
+# RESULT xxxyXYxyxYxyxYXXyXYXyXYXyXY : DECIDED: no element outside D
+# round37_exact_infstab_check.py: ALL CHECKS PASSED
+# round37_exact_fpaths.py: pair (0,1) CONNECTED, path length 3
+
+## Part 5. Phase 1 rerun (step p1) and HUBOPEN (step hub)
+# command: WD=... bash experiments/round42_exact_runs.sh p1 (Round 41's open40 command with stdbuf -oL, without --famtest/--infstab), 16:35:02-18:05:02 UTC,
+# stopped by timeout 5400 (90 min) during the BFS; machine load 4-7. stdout (complete):
+# round36_torus_open exacttorus=1 wl<=21 bwl<=27 L=27 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/v20b_f0_c28.seeds seeds/v20b_f1_c28.seeds
+# seeds 7154: torus partners skipped 20, partner WL > 21 skipped 0; seed T(2,P) reflections checked 7154 (outside D: 0); seed frame coincidences outside D 0; start nodes 1681 (classes 1681)
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxxxxYXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,9) t A,B,e,a=6,-5,4,-4 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 27)
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxYYYYY R 1,1,0,-1 F 2,1,1,0 T(2,5) t' A,B,e,a=6,-5,4,-4 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 27)
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxxxxxxYXXXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,13) t A,B,e,a=5,-6,4,-7 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 27)
+# exact torus family 1: key 11,2:x1y1x1y1x5y1x5y1x5y1|1, start (xxxxxxxxxxxyy, xxxxxxxxxxxxyxyxxxxxyxxxxxyxxxxxy), frame 0,1,-1,5 (D-coset 0,1,-1,5), depth 2, words 13041
+# exact torus family 2: key 5,2:x1y1x1y1x1y1x1y1x1y1x1y1x1y1x4y1x4y1x4y1x4y1|1, start (xxxxxyy, xxxxxyxyxyxyxyxyXYXYXYXYxYxyy), frame 1,-1,0,-1 (D-coset 1,-4,-1,3), depth 3, words 111013
+EXIT 124   (line appended by the wrapper: exit status of timeout; the program's output after the seeds line is the 900 bytes above)
+# last progress lines (stderr):
+# node 2342000 / 2351189, 5397s
+# node 2342500 / 2351335, 5398s
+# -> nodes 0..2,342,499 processed (2,342,500 of 2,366,492 = 99.0 %): all 2,334,780 nodes of depth <= 10, 7,720 of the 11,547 of depth 11;
+#    not processed: 23,992 nodes 2,342,500..2,366,491 (3,827 of depth 11, 20,165 of depth 12-33; depths from the signature's N lines)
+# determinism: (node, queue length) of the '# node' progress lines, rerun vs Round 41 (scratch exact41/runs/run_v20b_b27_L27_u.err):
+#   grep '^# node ' ERR | awk '{print $3, $5}' -> 3082 common lines: IDENTICAL (last: 2342500 2351335); Round 41 reached node 2342500 at 5161s, the rerun at 5398s
+#   both: '# slow node 157787 (depth 3 kind 1) W xxxxxyy |s| 29 states 0' (8.5s / 8.3s)
+# step hub: grep HUBOPEN | round36_fthree_hubcheck.py:
+HUBOPEN lines 3: tenth-hub type 0, Lemma-H type 3, not covered 0
+
+# step hubtail (open42 --hubtail SIG NMIN; Lemma-S partners with R = r loc r^-1 outside D, r the signature's coset representative):
+# validation, Round 39 V20b bwl 26 L 26 signature, all nodes (1m33s):
+# hubtail: nodes >= 0: 568077; distinct classes 269358; hub classes 4; hub-class nodes 46866; with a partner R outside D 4; hub reading checks failed 0
+# hub class xxxxxxxyXXXXYYYYYY nodes 4
+# hub class xxxxxxxyXXXXyyyy nodes 5
+# hub class xxxxxxyXXXXXYYYY nodes 4
+# hub class xxxxxyy nodes 46853
+#   nodes with a partner R outside D:
+HUBTAIL node 1528 kind 0 depth 1 W xxxxxxyXXXXXYYYY s xYxYYYYYY coset 2,1,-3,-1 partners 3 outsideD 3
+HUBTAIL node 59002 kind 0 depth 2 W xxxxxxyXXXXXYYYY s xxxxxyXXXXXyyXy coset 2,1,-3,-1 partners 3 outsideD 3
+HUBTAIL node 262544 kind 0 depth 3 W xxxxxxyXXXXXYYYY s xxxxxxyXXyXXXXXyXyXyxxxYYYY coset 2,1,-3,-1 partners 3 outsideD 3
+HUBTAIL node 262545 kind 0 depth 3 W xxxxxxyXXXXXYYYY s xxxxxYxxxyXXXXXyXyXyXXXyyyy coset 2,1,-3,-1 partners 3 outsideD 3
+#   (Round 39's one-pass run: 4 hub classes; 9 HUBOPEN lines at nodes 1528, 262544, 262545; node 59002 lies in the explored component of node 1528)
+# V20b bwl 27 L 27 (Round 41's signature), nodes >= 1,400,000:
+HUBTAIL node 1565674 kind 0 depth 5 W xxxxxxxyXXXXyyyy s xxxxxxxyxxyxYXXYXXXXXXXYxyyyy coset 0,1,-1,0 partners 3 outsideD 0
+HUBTAIL node 1794875 kind 0 depth 5 W xxxxxxxyXXXXyyyy s xxxxYXXXYXXXYXXYxyxxxyxxxyXXXXY coset 0,1,-1,0 partners 3 outsideD 0
+# hubtail: nodes >= 1400000: 966492; distinct classes 728012; hub classes 1; hub-class nodes 2; with a partner R outside D 0; hub reading checks failed 0
+# hub class xxxxxxxyXXXXyyyy nodes 2
+
+# step outbound (experiments/round42_exact_outbound.py SIG 2342500 900; indirect bound on Round 41's lost stdout buffer):
+# signature: nodes 2366492 components 1574991 sum of component sizes 12095308 skipped nodes 791501 end states 1318360 types {'T(2,11)': 16458, 'T(2,5)': 1301902}
+# depths {1: 1681, 2: 156106, 3: 710790, 4: 566538, 5: 460193, 6: 195511, 7: 132082, 8: 60541, 9: 33435, 10: 17903, 11: 11547, 12: 6687, 13: 4574, 14: 2966, 15: 1863, 16: 1360, 17: 914, 18: 615, 19: 345, 20: 206, 21: 151, 22: 80, 23: 69, 24: 63, 25: 84, 26: 41, 27: 43, 28: 38, 29: 31, 30: 18, 31: 13, 32: 1, 33: 3} kinds {0: 2234969, 1: 131523}
+# tail nodes >= 2342500 : 23992 ; least chain_str 681 bytes at node 2342708 depth 11 ; least event line 790 bytes
+# summary block (without the "# signature" line) >= 2291 bytes; per-node output of nodes < 2342500 : 900 bytes; room 905 ; event lines of the tail that fit: 1
+
+## Part 6. DR certification of the P3 pairs of bwl 27 (step drcert)
+# full output: results/round42_exact_drcert.txt (counts, 431 DRFULL lines, 432 MINCAP lines, 432 MINCHECK lines)
+# 808,468 distinct P3 pairs (W, s) (808,239 P3 classes), 4 chunks, 18:05:13-18:37:19 UTC (32 min):
+#   |DR(s)| = 1: 808,037 (Proposition E0: the closure's component is the exact partner set for every L)
+#   |DR(s)| = 2: 430, |DR(s)| = 3: 1; partner shapes: u 431, ladder/beads 432, brick wall 0
+# open42 --mincap on the 432 (u0, v) pairs (0.7 s): least cap K: 13:380 15:5 17:1 19:8 21:4 22:3 23:21 24:5 26:3 28:2;
+#   K - max(|u0|,|v|): 0:412 1:15 2:2 3:3
+# python3 experiments/round41_exact_dr.py mincheck: {'agree': 432}
+# K <= 27 for 430 pairs; K = 28 > L = 27 with both words of length <= 27 for 2 pairs (the class has one closure component, 2 states):
+#   W xxxyXYYXYXXyXyxYYxyyxYxxyyy s xxxxxyyyxxxxxyyyxxxyXYYXyy: ladder/bead partner XXyXyxYYYXXyXyxYYxyyyxYYY (25) joined only at cap 28
+#   W xxxxxyxYXyyyXXXXXYYXYXyxyXy s xxxxxYYYxyXYYYYxyXYYYYxyXy: ladder/bead partner XXXXYxYXYxyxyxYXYxyxyxYXYxy (27) joined only at cap 28
+# -> V20b bwl 27 L 27 is not exact at these 2 P3 lines (the partners and what they spawn are not in the closure)
+
+## Part 7. Two-column ladders (step ladder; full table results/round42_exact_ladder.txt.gz)
+# python3 experiments/round42_exact_ladder2.py 2 1500 18 26 q3/l2b.in q3/l2b.data -> 1814 lines (1525 unordered pairs, 244 classes); rerun: identical files
+# ./open42 --mincap q3/l2b.in: least cap = max(|u|,|v|) + |f0| + |f1| on 1814/1814 lines
+# python3 experiments/round41_exact_dr.py mincheck: {'agree': 1814}
+# (m, excess): (2,2) 12, (2,4) 2, (3,2) 500, (3,3) 180, (3,4) 160, (3,5) 24, (3,6) 20, (4,2) 380, (4,3) 258, (4,4) 110, (4,5) 32, (4,6) 22, (4,8) 10, (5,2) 46, (5,3) 34, (5,4) 16, (5,5) 6, (5,6) 2
+# excess exactly 2m: 32 lines (24 unordered pairs, 15 classes)
+# from-scratch check (30-line Python BFS, forward moves, cyclic words up to rotation/inversion):
+#   W YXYYYxxYYXYXXyxYXX u XXyxYXyyXXyy v yXXyyyXyxYXX: caps 12..17 ball {u}; cap 18 ball 4 words, contains v  (m 3, excess 6)
+#   W xyxxyXYXXXYxxyyXYYXy u XYXXXYxyxyxxyX v YXYxyyxxYYXXyx: cap 19 ball {u}; cap 20 contains v           (m 3, excess 6)
+#   W yxyyXXXyyyxxyxYXyX u XYXXYYYYYYxxxY v yXyxyyXyxYXyXy: cap 17 ball {u}; cap 18 contains v               (m 2, excess 4)
+
+## Part 8. Question 2: C(7) \ P3 lines, one-layer enumeration vs balls (step c7test; heuristic)
+# pick: V20b bwl 26 (seed 7, 60 lines, L 26), Round 41's bwl 27 sample (seed 11, 300 lines, L 27); caps max(L,|s|) + 2m, budget 400000
+# c7_b26: {'lines': 60, 'u 3-reduced': 60, 'ball subset of enumeration': 60}; caps 34-44; Dehn-reduced partners <= L: 1 on 60 lines
+# c7_b27: {'lines': 300, 'u 3-reduced': 300, 'ball subset of enumeration': 300}; caps 35-47; 1 on 299 lines, 2 on 1 line; enumeration-only words 0
+# no ball reached its budget
+
+## Part 9. Brick-wall census (step census; open42 --pieceinfo; P3 classes, not proper powers; brick walls possible iff 2 P4 >= |W|)
+# V20b bwl 27: 808239 classes, 740611 with 2 P4 >= |W|
+# V20b bwl 26: 123441, 119890 ; V20b bwl 25: 74300, 71814 ; V22 bwl 24: 1304, 1303 ; E562 bwl 32: 66438, 57500 ; F3 bwl 21: 26232, 26012
+
+## Part 10. Lean (step lean)
+# lake env lean ACResearch/Round42/ExactLadder.lean (8.5 s; no sorry, no native_decide):
+# 'ACResearch.Round42.ExactLadder.strict_cycle_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+# 'ACResearch.Round42.ExactLadder.strict_cycle_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+# 'ACResearch.Round42.ExactLadder.strict_cycle_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+# 'ACResearch.Round42.ExactLadder.ladder_excess_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## Part 11. md5 sums of the files written
+# b859dd4179c4280353c9ac293020fd8c  research/round-42-exact.md
+# 3da89996fca9c914e7a1a90bdc552e0b  experiments/round42_exact_open.cpp
+# 52a1072f3d69c23abd583f2e8c91c6be  experiments/round42_exact_sepbatch.c
+# 77a45364c74840d6070d585f350f6e38  experiments/round42_exact_sepcheck2.py
+# 91b88c2363b11d1202310717819e6c8d  experiments/round42_exact_drcert.py
+# a10550c1f0bca5cd785a0d82eb1a0db7  experiments/round42_exact_ladder2.py
+# 4e72da51627ab6be84961f8540df0164  experiments/round42_exact_c7test.py
+# 2150d2567447787eacf348a5e7f2a496  experiments/round42_exact_outbound.py
+# a96ea0d325754690ebb8eaa8b16d11b0  experiments/round42_exact_runs.sh
+# 6c5cf277c041b32ea7e8d1881bb15ff7  certificates/round42_exact_v20b27_sep.txt
+# e65db03d85923c972d22902a0db840cd  results/round42_exact_ladder.txt.gz
+# 90334fa1aca1a095e4975e642c3c9ff5  results/round42_exact_drcert.txt
+# 86e3924258ced8a38037c2fdea868a54  lean/ACResearch/Round42/ExactLadder.lean
+# (research/round-42-exact.md as of the end of this round; this file itself is not listed)

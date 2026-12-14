@@ -1,0 +1,1313 @@
+# Round 42 exact: DR certification of the P3 pairs of V20b bwl 27 L 27 without balls (research/round-42-exact.md §1.6)
+# reproduce: WD=... bash experiments/round42_exact_runs.sh drcert   (pairs = (W, minimal word s) of the signature's C lines with W P3, not a proper power)
+# chunks: 18:05:13-18:37:19 UTC (4 chunks of experiments/round42_exact_drcert.py, one after another; nice 10, ulimit -v 3000000)
+# chunk # drcert: {'pairs': 203268, '|DR| = 1': 203137, '|DR| = 3': 1, '|DR| = 2': 130}
+# chunk # drcert: {'pairs': 202264, '|DR| = 1': 202154, '|DR| = 2': 110}
+# chunk # drcert: {'pairs': 201963, '|DR| = 1': 201866, '|DR| = 2': 97}
+# chunk # drcert: {'pairs': 200973, '|DR| = 1': 200880, '|DR| = 2': 93}
+# chunks finished 4 {'pairs': 808468, '|DR| = 1': 808037, '|DR| = 3': 1, '|DR| = 2': 430}
+# mincap lines 432 K {13: 380, 15: 5, 17: 1, 19: 8, 21: 4, 22: 3, 23: 21, 24: 5, 26: 3, 28: 2} excess {0: 412, 1: 15, 2: 2, 3: 3}
+# failing (partner <= L joined only above L): 2 distinct classes 2
+#    W xxxyXYYXYXXyXyxYYxyyxYxxyyy u XXyXyxYYYXXyXyxYYxyyyxYYY v XXXXXYYYXXXXXYYxyyxYXXXYYY max 26 mincap 28 excess 2 ball 4 | closure components of W: 1 xxxxxyyyxxxxxyyyxxxyXYYXyy size 2
+#    W xxxxxyxYXyyyXXXXXYYXYXyxyXy u XXXXXYxYXyyyyxYXyyyyxYXyyy v XXXXYxYXYxyxyxYXYxyxyxYXYxy max 27 mincap 28 excess 1 ball 4 | closure components of W: 1 xxxxxYYYxyXYYYYxyXYYYYxyXy size 2
+# # mincheck: {'agree': 432}
+# no 'brick-wall partner' key in any chunk: no pair has a brick-wall partner
+## DRFULL lines (|DR(s)| >= 2): DRFULL W s |DR| partner:shape ... (shape u = the Dehn reduction of s)
+DRFULL xxxxxxyxyxyXXXXXYXyXyyXyXY xxxxxxyXXXXXYXyXyyy 3 XXXXXXYYYxYxyxxxxxY:u XXXXXXyxYxYYYxxxxxY:ladder/beads XXXXXXyxYxyxxxxxYXY:ladder/beads
+DRFULL xxxxxxyXXXXyxyXyXYYYYYXYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyxyXYYYYYXyyyyyXYXYXY xxxxYXY 2 XXXXyxy:u XYYYYYXyyyyyy:ladder/beads
+DRFULL xxxxxyXXXXXyxYYXyyyyxYxxyy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyyxyXYYYYXXYYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXYYXyxYYYYxxyyXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXYYxyyyxYxyXyyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXyyXYYYYxyxxYYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXyyxYYYxyxYXYYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXXYYxYYYXyXYXyyXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyyXYYYYxyxxYYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyxYYYYYxyxyXYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxyXXXXyxxxyyXYXYXYXyXYYY xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxxyXXXYYxyxyxyxYxyyyXy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxyXyxYXYXYXXYxyyyxYXXYYY xxxyXyxxyXYxYXXXy 2 XXXYxxxyXyxYXXYxY:u XXYxxyXYYYXyxYXXYxyyyxY:ladder/beads
+DRFULL xxxxyXXXXyxxxYYxyxyxyxYxyyy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxyXYYXYXXyXyxYYxyyxYxxyyy xxxxxyyyxxxxxyyyxxxyXYYXyy 2 XXyXyxYYYXXyXyxYYxyyyxYYY:ladder/beads XXXXXYYYXXXXXYYxyyxYXXXYYY:u
+DRFULL xxxxxxxyXXyyyxyxyxyxYxYYXXy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxxyXXyyXyXYXYXYXYYYXXy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyxYYxyxyxYxyxyyy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxyxxyXXXYxYXyXyXyXYYYXy xxxxxyXXXYxYXyyXy 2 XXXXXYxYYxyXyxxxY:u XXXXXYxyyyxYYYYXyxxxY:ladder/beads
+DRFULL xxxxyXXYXYXYXYxyyyxYXXXYYYY xxxxyXXYxYXXXXY 2 XXXXYxxxxyXXYxY:u XXXYxxxyXYYYXXYxyyyxY:ladder/beads
+DRFULL xxxxxxyXXXXyxyyXYXYXYXyXYYY xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxxyxyXXXXXYXyXyXYxYYY xxxxxxxyXXXXXYYxYYY 2 XXXXXXXyyyXyyxxxxxY:u XXXXXXYxYxYxyxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyyxyXYYYYXXYYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyxxyXYYYYXXXYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyxyyyyyxYxYXYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyXyyyyyxYxYxYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyyxYXyXYYYXYYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyyXYXyXYYYxYYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyyXYYXyXYYxYYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyyxyxYxyyyXYYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyxxYYYXyXYXXYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyXXYYYXyXYxxYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyyxYYYYXyXXYYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyXYYYYYXyXyxYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyXYXYYYYXyyxYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyxxyXYYYYXXXYxyXXXXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxyyxYYYYxYXYXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXXyxxxYYYYxyXXYXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyxYXYYYYXyyXYxyXXXXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyxYxYxyyyyyXYxyXXXXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxYYxyyyxYxyXyy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxxYYxyxYYXXYXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXXyxYYxYYXyXYYXyy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxxYxyxYYYXXYXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyxxYXyXYYYXXYxyXXXXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxYYXyxYxyyyxyy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyxYxYYXXXXXYYYxyXXyyyy xxxxxyxYYXXXXXYYYYxyyyy 2 XXXXXYYYYXyyyyxxxxxyyXY:u XXXXXYYYxyXYXyyyxxxxxyyXY:ladder/beads
+DRFULL xxxxxxyXXXyyxYYXyXYYXYYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXYYxYxyxYYYXyyXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXyyyXyyyyXYYYYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXYxyxyyyyxYYXyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXYYxyyXYXyyXyyXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyyxYxYYYXXXXXYYxyXXyyy xxxxxyyxYYYXXXXXYYYxyyy 2 XXXXXYYYXyyyxxxxxyyyXYY:u XXXXXYYxyXYXyyxxxxxyyyXYY:ladder/beads
+DRFULL xxxxxyXXXXyyyyxYYYYxYYYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXyXXyyxYxyyxxYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXyxyXyyyyXYYXYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyyXyyyXYXyxYYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyxxYYxyxYYXXYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXyyxYYxyxYYXYYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXXYYYXYYYYXyyyyXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyyXXyyyyXYxYYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyyxyyyXYXyXYYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyxxYYYxyxYXXYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXyXyxxyXYXyXYXXXYY xxxxxxyXXyXyXXXXY 2 XXXXXXyxxxxYxYxxY:u XXXXXXyxxxyxYxyxY:ladder/beads
+DRFULL xxxxxxyXXXyyyxyyyyxYYYYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyyxyyxYxyyXYYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyyxyxYxyyyXYYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXYYxyyyyXYXXyyXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXYYXXyyyyXYxyyXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXYYXYYYxyxYxyyXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXYYXYYxyxYYxyyXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXYYXyyyXYXyxyyXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXYYYXYYYYXyyyyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyXYXYYYYXyyxYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXYYxxYxyyyyXyyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXYYXYYYXyXYxyyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyXXYYXyXYYxxYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXYYXYXyXYYYxyyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXyyxxyxYYYYXYYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXyyxyyyXYXyXYYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXyyxyyXYXyyXYYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXXYYxyyxYxyyXyyXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXYxYXYYYYXyyXyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXyxYYXyyyyXyXYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyyxxyxYYYYXYYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyyxYXyyyyXXYYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyyXXYXyyyyxYYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyyxyXYXyyyXYYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyxYxYYYYxyyXYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyxYYXyyyyXyXYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyxxyXYXyyyXXYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyxxyyyXYXyXXYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyxxyyxYxyyXXYxyXXXXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXyXYxYYYYxyyxYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXyxYXYXyyyyyXYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXyXYYYYYXyXyxYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyxxyXXXXyyyyyXyXyxYxY xxxxxxyXXXXyXyXXyxYxY 2 XXXXXXyXyXYxxYxYxxxxY:u XXXXXXyyyyxYYYYYxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyXYYYYYxyxyxYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxyXyxxyxyxyXYxyyyxYXXyyy xxxyXyxxyXYxYXXXy 2 XXXYxxxyXyxYXXYxY:u XXYxxyXYYYXyxYXXYxyyyxY:ladder/beads
+DRFULL xxxxxyxYxyXYxxYXXXXYXYYY xxxxxyxYXXXXYYY 2 XXXXXyyyxxxxyXY:u XXXXYxxxxyXYxxY:ladder/beads
+DRFULL xxxxxxyXXXyXyyyyyxYxYxYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxyxxxyXYYXyyxyxyxYxyyyxY xyXYYYXyyxYxyyyxY 2 XYYYXyXYYxyyyxYXy:u XXXYXyxxxyXYYXyXYYxyyxY:ladder/beads
+DRFULL xxxxxxyXXXyxxyxYxyyyXXYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyxYXyyyXXXXXYYXYXyxyXy xxxxxYYYxyXYYYYxyXYYYYxyXy 2 XXXXXYxYXyyyyxYXyyyyxYXyyy:u XXXXYxYXYxyxyxYXYxyxyxYXYxy:ladder/beads
+DRFULL xxxyxyxyXYxyyyxYXXyyyxxyXy xxxyXXYxYXXyxxyXy 2 XXXYxYXXYxxyXyxxY:u XXYxxyXYYYXyxYXXYxyyyxY:ladder/beads
+DRFULL xxxxxxyXXXYXyXyXYYYYYxyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXyXYXYXyyyyyxYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxyxyxyXXYxyyyxYXyyyxxyXy xxxyXXYxYXXyxxyXy 2 XXXYxYXXYxxyXyxxY:u XXXYxyyyxYXYxyXYYYXyxxY:ladder/beads
+DRFULL xxxxyxyxyXXXYxYXyyyyXYYYXy xxxxyXXXYxYXyxyXy 2 XXXXYxYXYxyXyxxxY:u XXXXYxyyyxYXYYYXyxxxY:ladder/beads
+DRFULL xxxxxxyXXXXYXyxyyyyxYYxyXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyyXyyyyxYxxYYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyxyXyXYYYYYXYxyXXXXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxYYXYYYXyXYxyy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyyxxxYYXyXYYxyxyxyyyy xyyxYYXyXYYxyyyxY 2 XYYXyXYYYXyyxYxyy:u XXXXXYYYYXyyyxxxxxyyXYY:ladder/beads
+DRFULL xxxxxxyXXXyXXYYYXyXYxxYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyxxyXXXXXyXyXYYxYYXY xxxxxxyXXXXXyXyXYXY 2 XXXXXXyxyxYxYxxxxxY:u XXXXXXyxyyXyXYxxxxY:ladder/beads
+DRFULL xxxxxxyxyXXXXYxYxYYXXyXYXy xxxxxxyXXXXXYXyXYXy 2 XXXXXXYxyxYxyxxxxxY:u XXXXXXYxyyXyXyxxxxY:ladder/beads
+DRFULL xxxxxyyxyxyxYXyXYYYxxxyyyy xyXYYXyXYYYXyyyxY 2 XYYXyXYYYXyyyxYxy:u XXXXXYYYYXyyyyxxxxxyXYY:ladder/beads
+DRFULL xxxxxxyXXXyyXyyyxYxyxYYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyyXyyxYxyyxYYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXYxyyXYYYYXYXyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyyXXyXYYYYxYYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXyXyXyXXyxYYYYXXXyyyy xxxxxxYXXXXXY 2 XXXXXXyxxxxxy:u XXXYxxxyyyyXYxxYXyxYYYY:ladder/beads
+DRFULL xxxxxyXXXXYYxYYxyxYYXyyXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyXXyyXYXyyxxYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXyXyxyyyyxYYxYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXyXyXyXXXyxYYYYXXyyyy xxxxxxYXXXXXY 2 XXXXXXyxxxxxy:u XXXyxYYYYXXyxxyyyyXYxxy:ladder/beads
+DRFULL xxxxxxyXXXXYYxYXyXYYYXyyXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyXXyxYYYYxxxYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyxxyyXYXYXYXyXYYY xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxyXYYXYYXYYYxyXXXXXyyyy xxxxxyXYYYXXXXXy 2 XXXXXYxxxxxyyyxY:u XXXXXYxxxxxYXyyyxYxy:ladder/beads
+DRFULL xxxxxxyXXXXyxYYYXYXyXYXYXyy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyxxYYYXYXyXYXYXyy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxyXXXXyxxxYYYXyXYXYXYXyy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXYYYXYXYxyxYXyyXy xyxyxyXYXy 2 XYXYXYxyxY:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyxxYYYXYXYXYXyXyy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyyXXyXYYYYxYYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyxxYYXyXYYXXYxyXXXXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxyXXXXyxxxyyXyXYXYXYXYYY xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyyyyXYYYYXYYYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyyxYYYYXyXXYYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXyyXXyyyyXYxYYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXyyxYxyxYYYXYYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXYXyyXyyXyyyXXXXXYY xxxxxYXyyyXXXXXY 2 XXXXXYxxxxxYXyyy:u XXXXXYxxxxxyXYXyyyxY:ladder/beads
+DRFULL xxxxxxyXXXYYxyXYXyxyxyyyXXy xyxyxyXYXy 2 XYXYXYxyxY:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxxyXXXYYYXYXYXYXyXyyXy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxyxxYYYYXyXXXYxyXXXXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXYXyyXYYYYXYxyXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyxYxyXXyxYXXXXyXYYY xxxxxyxYXXXXYYY 2 XXXXXyyyxxxxyXY:u XXXXYxxxxyXYxxY:ladder/beads
+DRFULL xxxxxyXyXyXyXyxYYYYXXXXyyyy xxxxxxYXXXXXY 2 XXXXXXyxxxxxy:u XXXXYxxxxyyyyXYxxYYYY:ladder/beads
+DRFULL xxxxxxyXXXXyxYYYXyXYXYXYXyy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXYXyyyyyxYxYxyXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyyxyyyxYxyXYYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyyXYYYXyXYxYYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXYYxyXYXyyyXyyXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXYYxYXyXYYYXyyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXYxyyyyyxYxYXyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXYYXYXyXYYYxyyXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXYYxyxYxyyyXyyXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXYxYYxyyyyxyXyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyyxYYYxyxYXYYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyyxyyXYXyyXYYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXyxYXYYYYXyyXYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyxYYYYxyyyyyxYYXYXYXY xxxxYXY 2 XXXXyxy:u XYYYYYXyyyyyy:ladder/beads
+DRFULL xxxxxxxyxxYxYxyxYxYXYYXXXXY xyxYxYxYxY 2 XYXyXyXyXy:u XXXXXXXyxxxxy:ladder/beads
+DRFULL xxxxxxyXXXXyyxxyyyyxYXYYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxYYXYxyyyyxxyy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyxyyXYYYYXYXYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyxxyyyxyxYxyxyxYY xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXYXyyXYYYYXYxyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxxyXXXYYxYxyxyxyxyyyXy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyxxYYxYxyxyxyxyyy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxxyXyXXXYxyyyyyyxYYYY xxxxyXy 2 XXXXYxY:u XYYYYYYXyyyyy:ladder/beads
+DRFULL xxxxxxyXXXyyXyxYxyyyxYYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyXYYxyyyyxyxYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyyXXYYYYXyxYYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyXYxYxyyyyyxYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXYYxyXYYYYXXyyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXyyXYxyxYYYxYYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXyyXYYxyxYYxYYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxxyXXyyXYXYXYXyXYYYXXy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyxxyyyxYxyxyxyxYY xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxYYXYYXyXYYxyy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyyyxyyyyxYYYYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxYxyyXYYYYXYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXYYXYxyxYYYxyyXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXyyyxyxyXYXyxYYXXy xyxyxyXYXy 2 XYXYXYxyxY:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyXYXYXyyyyyxYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyyxYYxyxYYXYYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxyxyxyXXYxyyyxYXyyyxyXy xxxxyXXXYxYXyxyXy 2 XXXXYxYXYxyXyxxxY:u XXXYxyyyxYXYxyXYYYXyxxY:ladder/beads
+DRFULL xxxyyxYxyyxYXXYXXYxyXYXyXYY xxxyXYYXyXYYXyyxYxyy 2 XXXYYXyXYYxyyxYxyyxY:u XXXYxyXYXyXYYxyyxYxyxY:ladder/beads
+DRFULL xxxxxyXXXXyXXYxyxYYYxxYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXYYYxYYYYxyyyyXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyxYXyXYxxYXXXXYxYYY xxxxxyxYXXXXYYY 2 XXXXXyyyxxxxyXY:u XXXXYxxxxyXYxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxYYXXYYYYXyxyy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXYxyXyXYYYYYXyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXYYYYXyyyyXyyyXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyyXyyXYXyyxYYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxxyXXXyyXYXYXyXYXYYYXy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxYYxyxYxyyyXyy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXyXyXyXXXXyxYYYYXyyyy xxxxxxYXXXXXY 2 XXXXXXyxxxxxy:u XXXXyxYYYYXyxyyyyXYxxxy:ladder/beads
+DRFULL xxxxxyXXXyXYYYYYxyxyxYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyxYxxyXXyxYXXXXyXXYYY xxxxxyxYXXXXYYY 2 XXXXXyyyxxxxyXY:u XXXXYxxxxyXYxxY:ladder/beads
+DRFULL xxxyxyxyXXXYxYXyyyxyXYYYXy xxxxyXXXYxYXyxyXy 2 XXXXYxYXYxyXyxxxY:u XXXYxyyyxYXYxyXYYYXyxxY:ladder/beads
+DRFULL xxxxxxyXXXXyXyyXYYYYXYxYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyXYYXyyyyXyxYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXXyxYYxYXyXYYYXyy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxYYxyyxYxyyXyy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxyXyyyyXYYXYXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxxyXXXYYxyxyxYxyxyyyXy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXYXYYxyyyyxyxyXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyXXYYxyxYYxxYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXXyxYYxYxyxyxyxyyy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyyXyyyxYxyxYYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxxyXXXyyXyXYXYXYXYYYXy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyyXyxYYYYxxYYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXYXYXYYXyXYYYXXXyyyy xyXYYXyXYYYXyyyxY 2 XYYXyXYYYXyyyxYxy:u XXXXXYYYYXyyyyxxxxxyXYY:ladder/beads
+DRFULL xxxxxxyXXXyyXyyyyxYxxYYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxxyXyXXXyyXYYYYYYXyyy xxxxyXy 2 XXXXYxY:u XYYYYYYXyyyyy:ladder/beads
+DRFULL xxxxxyXXXXyxyXyyyyXYYXYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXXYYxYYYYXyXXyyXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyxYYxyxYxyxyxyyy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxxyXXXyyyxyxyxyxYxYYXy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyxxyxYxyyyXXYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXYYxYYYXyXYXyyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyyxYYYXyXYXYYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxxYXyyyyXXXYXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyxxyyyxyxyxyxYxYY xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxyyXXXYXyXYYYYXYXYXyyy xyxYXyXYYYxyyyyxY 2 XYXyXYYYYXyyyxYxy:u XXXXXYYYYXyyyxxxxxyyXYY:ladder/beads
+DRFULL xxxxxxyXXXYYXYxyyyyxxyyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyxYYYXyyyyyXYYYXYXyXy xxxxyXy 2 XXXXYxY:u XYYYYYYXyyyyy:ladder/beads
+DRFULL xxxxxxyXXXXyxyyXyXYXYXYXYYY xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyyxYxyxYYYXYYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXXyxYxYxyyyyyXYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxxyXXXYYYXyXYXYXYXyyXy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyxYYxyyyyxyXYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyxYxYxyyyyyXYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXYYXXYYYYXyxyyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXYYxyyyxYxyXyyXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxyXXXXyxxxyyyxYxyxyxyxYY xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyyyxyxyXYXyxYYXy xyxyxyXYXy 2 XYXYXYxyxY:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxxyyXYXyyXXYXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxxyXXXyyXYXYXYXyXYYYXy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxyXXXyyXyyyXYXyxYYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxyXXXXyxxxYYxyxyxYxyxyyy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyyxxYxyyyyXYYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyXYYxyyyyxyxYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXyyXyxYYYYxxYYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyxYXYXyyyyyXYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyyyXyyyyXYYYYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXXyyXyxYxyyyxYYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyXyXyXYYYYYxYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyXyxyyyyxYYxYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyxxYXyXYYYXXYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxyXXYXYXYxyyyxYXXXYYY xxxxyXXYxYXXXXY 2 XXXXYxxxxyXXYxY:u XXXYxxxyXYYYXXYxyyyxY:ladder/beads
+DRFULL xxxxxyxyyXYYYYXYXYxyXXXXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXYYxxyxYYYYXyyXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXXyyXyyxYxyyxYYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyXYxYxyyyyyxYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyxxxYxyyyyXXYxyXXXXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxYYxYYYXyXYXyy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxxyXXyyyxyxYxyxyxYYXXy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyyxYYYXyXYXYYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyXXyxYxyyyxxYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyyXYxyyyyxxYYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxxyxyXXXXXYXyXyXYYYxY xxxxxxxyXXXXXYYYYxY 2 XXXXXXXyXyyyyxxxxxY:u XXXXXXYxYxYxyxxxxxY:ladder/beads
+DRFULL xxxxxyXXXyyxYXyyyyXXYYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyxxYYxyxyxYxyxyyy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyXYxYYYYxyyxYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXYYXyyyxYxyxyyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXyyXyXYXyyyxYYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXXyXyXyXYYYYYxYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXYYxyyxYxyyXyyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXYYXYYYXyXYxyyXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyxxYYxyxyxyxYxyyy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxyXXXXyxxxyyyxyxyxyxYxYY xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyxYYYYYXyXyXYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyxyyyxYYYYYxyyyXYXyXy xxxxyXy 2 XXXXYxY:u XYYYYYYXyyyyy:ladder/beads
+DRFULL xxxxxyxYYYYYxyyyyyxYXYXYXY xxxxYXY 2 XXXXyxy:u XYYYYYXyyyyyy:ladder/beads
+DRFULL xxxxxxyXXXXyyxxYxyyyyXYYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyxYYYYYXyXyXYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxxyXXyyXYXYXyXYXYYYXXy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXYXXYYXyXYYxxyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXYXyxyyyyxYYxyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyXyXyyyyXYYxYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXXyxyyXYXYXyXYXYYY xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyxxYYYXyXYXYXYXyy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyxxyyxYxyyXXYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyxxxYXyXYYYxyxyxyyyyy xyxYXyXYYYxyyyyxY 2 XYXyXYYYYXyyyxYxy:u XXXXXYYYYYXyyyyxxxxxyXY:ladder/beads
+DRFULL xxxxxyXXXXXyxYYxxyyyyxYXyy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyxxYYXyXYYXXYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXYxyXXXyyyyxyyyXYYY xxxxxxxyXXXyyyyxyyy 2 XXXXXXXYYYXYYYYxxxY:u XXXXXXXYYYxxxxxxyXY:ladder/beads
+DRFULL xxxxxxxyXXyyyxYxyxyxyxYYXXy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyxxYxyxYYYXXYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXYYxyxYxyyyXyyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyxxyyyxYxyXXYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyxYXYYYYXyyXYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyxYxYXYYXYYXyyXXXXXyyy xxxxxYYxyyyyXXXXXY 2 XXXXXYxxxxxYYxyyyy:u XXXXXYxxxxxyxYxyxyXyXY:ladder/beads
+DRFULL xxxxxyXXXXyyXyXYXyyyxYYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXyyXYXyXYYYxYYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXYYxxyyyyxYXyyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyyxyyxYxyyXYYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyyxxyyyyxYXYYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyxxyyXYXyyXXYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyxYxxyXYxxYXXXXYXXYYY xxxxxyxYXXXXYYY 2 XXXXXyyyxxxxyXY:u XXXXYxxxxyXYxxY:ladder/beads
+DRFULL xxxxxxyXXXXyxyyXYXyXYXYXYYY xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyxyxyyyyxYYXYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyxxYYYXyXYXXYxyXXXXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxYYXyyyxYxyxyy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxYYXXyXYYYYxyy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXYXYXYYYYXyyxyXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXYYXYYXyXYYxyyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyyXXXYYXyXYYYXYXYXyyy xyyxYYXyXYYxyyyxY 2 XYYXyXYYYXyyxYxyy:u XXXXXYYYYXyyyxxxxxyyXYY:ladder/beads
+DRFULL xxxxxxyXXXXyXXYXyXYYYxxYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXYYxYYXyXYYXyyXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxYYXYXyXYYYxyy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXYYXYYYYxyxxyyXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyxyyxYYYYxYXYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXyyyyxYYYYxYYYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXXyyXYxyxYXYXYYYXy xyxyxyXYXy 2 XYXYXYxyxY:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyXXyyyxYxyxxYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXYXXyyxYxyyxxyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyxYYYXYXYXyXYXyy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyyXYYYxyxYxYYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXXyxxYYXyXYYXXYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyyXYxyxYYYxYYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXXyyxyyyxYxyXYYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxYYxYYYYXyXXyy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxxyXYXyyyXXYXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxyXXyXyyXXyyxYxyxYXYXY xxxyXXyXyXYxxYXYxxYXY 2 XXXyxyXXyxyXXyxYxYxxY:u XXXyxyXXyxyXXyyxYxyxY:ladder/beads
+DRFULL xxxxxyXXXyyxyXYXyyyXYYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXyyXyyXYXyyxYYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxyXXXXyxxxyyXYXyXYXYXYYY xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxyXXXyyXXYXyyyyxYYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXYYXyxYxyyyxyyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXYYXYYXyXYYxyyXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyxyyXYYYYYXyyyyXYXYXY xxxxYXY 2 XXXXyxy:u XYYYYYXyyyyyy:ladder/beads
+DRFULL xxxxxxyxxyXXXyxyyyyXyyXyyyy xxxxxxyXXXXYYXyyyy 2 XXXXXXYYYYxyyxxxxY:u XXXXXyxyyxYYYYXYxxxY:ladder/beads
+DRFULL xxxxxyxYYYYYXyXyXYxyXXXXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXyXYYXyyyyXyxYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXyxYxYYYYxyyXYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXXyxyyyxYxyxyxyxYY xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyxyyyxyxYxyxyxYY xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXYYxYYXyXYYXyyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXyyXYYYxyxYxYYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyxYYxyyyyxyXYxyXXXXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyxxyyxYxyyXXYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyyXYYxyxYYxYYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyxxyyXyXYXYXYXYYY xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXYYXyyyyxYxxyyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyXXyyxYxyyxxYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXYYXXYXyyyyxyyXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyyxyyyyXYXXYYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXyXyXyyyyXYYxYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyXyyxYYYYxYxYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXXyXXyyyxYxyxxYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyyXYYYXyXYxYYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXYXyyyyyxYxYxyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxyXXXXyxxxyyyxyxyxYxyxYY xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXYYXXyXYYYYxyyXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxyxYYYxyxYxYxYYxxxYXyyXY xyxYYXyyyXYxyxYYY 2 XYXyxYYYxyyXYXyyy:u XXXyxYYxxxYXyyXYxyxYYxy:ladder/beads
+DRFULL xxxxxxyXXXXyyyyXYYYYXYYYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyXXYXyXYYYxxYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyXXYYXyXYYxxYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyxyyyyyxYxYXYxyXXXXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXYYYXYXYxyxYXyyXXy xyxyxyXYXy 2 XYXYXYxyxY:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXYxxYYXXXXXYYYXyXyyyy xxxxxyyxYYXXXXXYYYYxyyy 2 XXXXXYYYXyyyyxxxxxyyXYY:u XXXXXYYYXyyyyxxxxxyXYXyxY:ladder/beads
+DRFULL xxxxxxxyXXyyXYXyXYXYXYYYXXy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXYYXyyyxYxyxyyXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxyXXXXyxxxYYYXYXYXyXYXyy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxyxyxyyyyxYYXYxyXXXXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyxYYxyyyyxyXYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxxyXXXyyXYXyXYXYXYYYXy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxxyXXXYYxyxYxyxyxyyyXy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxYYxyXYYYYXXyy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxxyXXyyyxyxyxYxyxYYXXy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxYxyxyyyyxYYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXYYxxYxyyyyXyyXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxyxyxyXXYxYXXyyyxyXYYYXy xxxyXXYxYXXyxxyXy 2 XXXYxYXXYxxyXyxxY:u XXXYxyyyxYXYxyXYYYXyxxY:ladder/beads
+DRFULL xxxxxyXXXXyxxYYxyxYxyxyxyyy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxyXXXXyxxxYYxYxyxyxyxyyy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyxYYxyxyxyxYxyyy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxyXXXXYYXyyXYXyyxyyXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXYYxyyyXYXyXyyXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXYYxYYYxyxYXyyXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyyxxYYYYxyXYYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyxxyyXYXyXYXYXYYY xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxxyXXXYYYXYXyXYXYXyyXy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxyXYYXXXyyxYxyyXYXYXYYXy xyyxYxyyyxYYXyXYY 2 XYYXyyxYxyyXYYYXy:u XXXYxyXYYXyxxxyXYYXyyxY:ladder/beads
+DRFULL xxxxxyXXXyxyyxYYYYxYXYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXYYXyXYXyyyxyyXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyxyXXXXyyyyyXXyXXyXYXY xxxxxyXXXXyxyXyXYXY 2 XXXXXyxyxYxYXYxxxxY:u XXXXXyyyyxxYYYYYxxxxY:ladder/beads
+DRFULL xxxxxxxyXyXXXYYxyyyyyyxYYY xxxxyXy 2 XXXXYxY:u XYYYYYYXyyyyy:ladder/beads
+DRFULL xxxxxxyXXXXyxyyyxyxyxyxYxYY xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxYYXyyxYxyyxyy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxyXyxyXYYXYYXyxYYxYXXXyyy xxxyXyxyXYYYXYxYXXXy 2 XXXYxxxyXyxyyyxYXYxY:u XXXYxxxyXyyXYxyyyxYYxY:ladder/beads
+DRFULL xxxxxxyXXXyXyyXYYYYXYxYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxYYxxYxyyyyXyy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxYxyXyXYYYYYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXXyxxYYYxyxYXXYXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxyXXXXyxxxyyyxyxYxyxyxYY xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyxyyXYYYYXYXYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxxyXXXyyyxyxyxYxyxYYXy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXYXyXyXYYYYYxyXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyxxyyXYXYXyXYXYYY xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxyXXXyyxyyyyXYXXYYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXXYYXyxYxyyyxyyXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyyxYXyXYYYXYYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxyXXXXyxxxYYYXYXyXYXYXyy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXYYYYxyyyyxyyyXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXyyxxYYYYxyXYYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXXyxxyyyXYXyXXYXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyXXXXyxxYYYXYXYXyXYXyy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyyXYxyxYXYXYYYXXy xyxyxyXYXy 2 XYXYXYxyxY:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXyXyyxYYYYxYxYXXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxyxxyxYxyyyXXYxyXXXXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxxyXXXYYYXYXYXyXYXyyXy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyxxyXXXXXyXYXYYxYYXy xxxxxxyXXXXXyXYXYXy 2 XXXXXXYxyxyxYxxxxxY:u XXXXXXYxyyXyXyxxxxY:ladder/beads
+DRFULL xxxxxxyXXXyyXYYXyXYYxYYXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxxyXXXyyyxYxyxyxyxYYXy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyXXyxYxyyyxxYXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyxxyyyxyxyxYxyxYY xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxyxxxyyyyxYXXYxyXXXXXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxyXXXXyXXyyyXYXyxxYXXy xyxYYYY 2 XYXyyyy:u XXXXXXyxxxxxy:ladder/beads
+DRFULL xxxxxxyXXXXyxYYYXYXYXYXyXyy xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+DRFULL xxxxxxxyxyXYXyXyXyXXYYXXXXY xyxYxYxYxY 2 XYXyXyXyXy:u XXXXXXXyxxxxy:ladder/beads
+DRFULL xxxxxxyXXXXYYxyXYXyxyxyyyXy xyxyxyXYXy 2 XYXYXYxyxY:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXYYXyyxYxyyxyyXy xyyyyxY 2 XYYYYXy:u XXXXXXYxxxxxY:ladder/beads
+DRFULL xxxxxxyXXXXyxyyyxyxyxYxyxYY xyxyxyxyxY 2 XYXYXYXYXy:u XXXXXXXYxxxxY:ladder/beads
+## MINCAP lines (open42 --mincap q3/dr27.mc; input lines 'W u0 v max(|u0|,|v|)+E* 3000000')
+MINCAP W xxxxxxyxyxyXXXXXYXyXyyXyXY u XXXXXXYYYxYxyxxxxxY v XXXXXXyxYxYYYxxxxxY max 19 mincap 19 excess 0 ball 3
+MINCAP W xxxxxxyxyxyXXXXXYXyXyyXyXY u XXXXXXYYYxYxyxxxxxY v XXXXXXyxYxyxxxxxYXY max 19 mincap 19 excess 0 ball 3
+MINCAP W xxxxxxyXXXXyxyXyXYYYYYXYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxyXYYYYYXyyyyyXYXYXY u XXXXyxy v XYYYYYXyyyyyy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxYYXyyyyxYxxyy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyyxyXYYYYXXYYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXYYXyxYYYYxxyyXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYYxyyyxYxyXyyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyyXYYYYxyxxYYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyyxYYYxyxYXYYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXYYxYYYXyXYXyyXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyyXYYYYxyxxYYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxYYYYYxyxyXYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxyXXXXyxxxyyXYXYXYXyXYYY u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyXXXYYxyxyxyxYxyyyXy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxyXyxYXYXYXXYxyyyxYXXYYY u XXXYxxxyXyxYXXYxY v XXYxxyXYYYXyxYXXYxyyyxY max 23 mincap 23 excess 0 ball 3
+MINCAP W xxxxyXXXXyxxxYYxyxyxyxYxyyy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxyXYYXYXXyXyxYYxyyxYxxyyy u XXyXyxYYYXXyXyxYYxyyyxYYY v XXXXXYYYXXXXXYYxyyxYXXXYYY max 26 mincap 28 excess 2 ball 4
+MINCAP W xxxxxxxyXXyyyxyxyxyxYxYYXXy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyXXyyXyXYXYXYXYYYXXy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxYYxyxyxYxyxyyy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxxyXXXYxYXyXyXyXYYYXy u XXXXXYxYYxyXyxxxY v XXXXXYxyyyxYYYYXyxxxY max 21 mincap 22 excess 1 ball 3
+MINCAP W xxxxyXXYXYXYXYxyyyxYXXXYYYY u XXXXYxxxxyXXYxY v XXXYxxxyXYYYXXYxyyyxY max 21 mincap 24 excess 3 ball 3
+MINCAP W xxxxxxyXXXXyxyyXYXYXYXyXYYY u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyxyXXXXXYXyXyXYxYYY u XXXXXXXyyyXyyxxxxxY v XXXXXXYxYxYxyxxxxxY max 19 mincap 19 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyyxyXYYYYXXYYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxxyXYYYYXXXYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxyyyyyxYxYXYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyXyyyyyxYxYxYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyyxYXyXYYYXYYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyyXYXyXYYYxYYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyyXYYXyXYYxYYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyyxyxYxyyyXYYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxxYYYXyXYXXYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyXXYYYXyXYxxYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyyxYYYYXyXXYYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyXYYYYYXyXyxYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyXYXYYYYXyyxYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxxyXYYYYXXXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxyyxYYYYxYXYXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxxxYYYYxyXXYXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxYXYYYYXyyXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxYxYxyyyyyXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxYYxyyyxYxyXyy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxxYYxyxYYXXYXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxYYxYYXyXYYXyy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxxYxyxYYYXXYXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxxYXyXYYYXXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxYYXyxYxyyyxyy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxYxYYXXXXXYYYxyXXyyyy u XXXXXYYYYXyyyyxxxxxyyXY v XXXXXYYYxyXYXyyyxxxxxyyXY max 25 mincap 26 excess 1 ball 3
+MINCAP W xxxxxxyXXXyyxYYXyXYYXYYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXYYxYxyxYYYXyyXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyyyXyyyyXYYYYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYxyxyyyyxYYXyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXYYxyyXYXyyXyyXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyyxYxYYYXXXXXYYxyXXyyy u XXXXXYYYXyyyxxxxxyyyXYY v XXXXXYYxyXYXyyxxxxxyyyXYY max 25 mincap 26 excess 1 ball 3
+MINCAP W xxxxxyXXXXyyyyxYYYYxYYYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyXXyyxYxyyxxYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyxyXyyyyXYYXYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyyXyyyXYXyxYYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxxYYxyxYYXXYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyyxYYxyxYYXYYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXYYYXYYYYXyyyyXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyyXXyyyyXYxYYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyyxyyyXYXyXYYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxxYYYxyxYXXYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXyXyxxyXYXyXYXXXYY u XXXXXXyxxxxYxYxxY v XXXXXXyxxxyxYxyxY max 17 mincap 17 excess 0 ball 2
+MINCAP W xxxxxxyXXXyyyxyyyyxYYYYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyyxyyxYxyyXYYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyyxyxYxyyyXYYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXYYxyyyyXYXXyyXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXYYXXyyyyXYxyyXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXYYXYYYxyxYxyyXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXYYXYYxyxYYxyyXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXYYXyyyXYXyxyyXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYYYXYYYYXyyyyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyXYXYYYYXyyxYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYYxxYxyyyyXyyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYYXYYYXyXYxyyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyXXYYXyXYYxxYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYYXYXyXYYYxyyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyyxxyxYYYYXYYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyyxyyyXYXyXYYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyyxyyXYXyyXYYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXYYxyyxYxyyXyyXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYxYXYYYYXyyXyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyxYYXyyyyXyXYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyyxxyxYYYYXYYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyyxYXyyyyXXYYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyyXXYXyyyyxYYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyyxyXYXyyyXYYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxYxYYYYxyyXYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxYYXyyyyXyXYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxxyXYXyyyXXYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxxyyyXYXyXXYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxxyyxYxyyXXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyXYxYYYYxyyxYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyxYXYXyyyyyXYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyXYYYYYXyXyxYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyxxyXXXXyyyyyXyXyxYxY u XXXXXXyXyXYxxYxYxxxxY v XXXXXXyyyyxYYYYYxxxxY max 21 mincap 22 excess 1 ball 3
+MINCAP W xxxxxyXXXXyXYYYYYxyxyxYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxyXyxxyxyxyXYxyyyxYXXyyy u XXXYxxxyXyxYXXYxY v XXYxxyXYYYXyxYXXYxyyyxY max 23 mincap 23 excess 0 ball 3
+MINCAP W xxxxxyxYxyXYxxYXXXXYXYYY u XXXXXyyyxxxxyXY v XXXXYxxxxyXYxxY max 15 mincap 15 excess 0 ball 2
+MINCAP W xxxxxxyXXXyXyyyyyxYxYxYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxyxxxyXYYXyyxyxyxYxyyyxY u XYYYXyXYYxyyyxYXy v XXXYXyxxxyXYYXyXYYxyyxY max 23 mincap 23 excess 0 ball 3
+MINCAP W xxxxxxyXXXyxxyxYxyyyXXYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxYXyyyXXXXXYYXYXyxyXy u XXXXXYxYXyyyyxYXyyyyxYXyyy v XXXXYxYXYxyxyxYXYxyxyxYXYxy max 27 mincap 28 excess 1 ball 4
+MINCAP W xxxyxyxyXYxyyyxYXXyyyxxyXy u XXXYxYXXYxxyXyxxY v XXYxxyXYYYXyxYXXYxyyyxY max 23 mincap 23 excess 0 ball 3
+MINCAP W xxxxxxyXXXYXyXyXYYYYYxyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyXYXYXyyyyyxYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxyxyxyXXYxyyyxYXyyyxxyXy u XXXYxYXXYxxyXyxxY v XXXYxyyyxYXYxyXYYYXyxxY max 23 mincap 23 excess 0 ball 3
+MINCAP W xxxxyxyxyXXXYxYXyyyyXYYYXy u XXXXYxYXYxyXyxxxY v XXXXYxyyyxYXYYYXyxxxY max 21 mincap 23 excess 2 ball 3
+MINCAP W xxxxxxyXXXXYXyxyyyyxYYxyXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyyXyyyyxYxxYYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxyXyXYYYYYXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxYYXYYYXyXYxyy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyyxxxYYXyXYYxyxyxyyyy u XYYXyXYYYXyyxYxyy v XXXXXYYYYXyyyxxxxxyyXYY max 23 mincap 23 excess 0 ball 3
+MINCAP W xxxxxxyXXXyXXYYYXyXYxxYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyxxyXXXXXyXyXYYxYYXY u XXXXXXyxyxYxYxxxxxY v XXXXXXyxyyXyXYxxxxY max 19 mincap 19 excess 0 ball 2
+MINCAP W xxxxxxyxyXXXXYxYxYYXXyXYXy u XXXXXXYxyxYxyxxxxxY v XXXXXXYxyyXyXyxxxxY max 19 mincap 19 excess 0 ball 2
+MINCAP W xxxxxyyxyxyxYXyXYYYxxxyyyy u XYYXyXYYYXyyyxYxy v XXXXXYYYYXyyyyxxxxxyXYY max 23 mincap 23 excess 0 ball 3
+MINCAP W xxxxxxyXXXyyXyyyxYxyxYYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyyXyyxYxyyxYYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYxyyXYYYYXYXyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyyXXyXYYYYxYYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXyXyXyXXyxYYYYXXXyyyy u XXXXXXyxxxxxy v XXXYxxxyyyyXYxxYXyxYYYY max 23 mincap 24 excess 1 ball 3
+MINCAP W xxxxxyXXXXYYxYYxyxYYXyyXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyXXyyXYXyyxxYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyXyxyyyyxYYxYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXyXyXyXXXyxYYYYXXyyyy u XXXXXXyxxxxxy v XXXyxYYYYXXyxxyyyyXYxxy max 23 mincap 24 excess 1 ball 3
+MINCAP W xxxxxxyXXXXYYxYXyXYYYXyyXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyXXyxYYYYxxxYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxxyyXYXYXYXyXYYY u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXYYXYYXYYYxyXXXXXyyyy u XXXXXYxxxxxyyyxY v XXXXXYxxxxxYXyyyxYxy max 20 mincap 23 excess 3 ball 3
+MINCAP W xxxxxxyXXXXyxYYYXYXyXYXYXyy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxxYYYXYXyXYXYXyy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxyXXXXyxxxYYYXyXYXYXYXyy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXYYYXYXYxyxYXyyXy u XYXYXYxyxY v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxxYYYXYXYXYXyXyy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyyXXyXYYYYxYYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxxYYXyXYYXXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxyXXXXyxxxyyXyXYXYXYXYYY u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyyyyXYYYYXYYYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyyxYYYYXyXXYYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyyXXyyyyXYxYYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyyxYxyxYYYXYYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXYXyyXyyXyyyXXXXXYY u XXXXXYxxxxxYXyyy v XXXXXYxxxxxyXYXyyyxY max 20 mincap 21 excess 1 ball 3
+MINCAP W xxxxxxyXXXYYxyXYXyxyxyyyXXy u XYXYXYxyxY v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyXXXYYYXYXYXYXyXyyXy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxxYYYYXyXXXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXYXyyXYYYYXYxyXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxYxyXXyxYXXXXyXYYY u XXXXXyyyxxxxyXY v XXXXYxxxxyXYxxY max 15 mincap 15 excess 0 ball 2
+MINCAP W xxxxxyXyXyXyXyxYYYYXXXXyyyy u XXXXXXyxxxxxy v XXXXYxxxxyyyyXYxxYYYY max 21 mincap 24 excess 3 ball 3
+MINCAP W xxxxxxyXXXXyxYYYXyXYXYXYXyy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXYXyyyyyxYxYxyXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyyxyyyxYxyXYYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyyXYYYXyXYxYYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXYYxyXYXyyyXyyXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYYxYXyXYYYXyyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYxyyyyyxYxYXyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXYYXYXyXYYYxyyXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXYYxyxYxyyyXyyXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYxYYxyyyyxyXyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyyxYYYxyxYXYYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyyxyyXYXyyXYYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyxYXYYYYXyyXYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxYYYYxyyyyyxYYXYXYXY u XXXXyxy v XYYYYYXyyyyyy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyxxYxYxyxYxYXYYXXXXY u XYXyXyXyXy v XXXXXXXyxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyyxxyyyyxYXYYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxYYXYxyyyyxxyy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxyyXYYYYXYXYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxxyyyxyxYxyxyxYY u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYXyyXYYYYXYxyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyXXXYYxYxyxyxyxyyyXy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxxYYxYxyxyxyxyyy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyXyXXXYxyyyyyyxYYYY u XXXXYxY v XYYYYYYXyyyyy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyyXyxYxyyyxYYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyXYYxyyyyxyxYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyyXXYYYYXyxYYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyXYxYxyyyyyxYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYYxyXYYYYXXyyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyyXYxyxYYYxYYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyyXYYxyxYYxYYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyXXyyXYXYXYXyXYYYXXy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxxyyyxYxyxyxyxYY u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxYYXYYXyXYYxyy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyyyxyyyyxYYYYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxYxyyXYYYYXYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXYYXYxyxYYYxyyXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyyyxyxyXYXyxYYXXy u XYXYXYxyxY v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyXYXYXyyyyyxYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyyxYYxyxYYXYYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxyxyxyXXYxyyyxYXyyyxyXy u XXXXYxYXYxyXyxxxY v XXXYxyyyxYXYxyXYYYXyxxY max 23 mincap 23 excess 0 ball 3
+MINCAP W xxxyyxYxyyxYXXYXXYxyXYXyXYY u XXXYYXyXYYxyyxYxyyxY v XXXYxyXYXyXYYxyyxYxyxY max 22 mincap 23 excess 1 ball 3
+MINCAP W xxxxxyXXXXyXXYxyxYYYxxYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXYYYxYYYYxyyyyXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxYXyXYxxYXXXXYxYYY u XXXXXyyyxxxxyXY v XXXXYxxxxyXYxxY max 15 mincap 15 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxYYXXYYYYXyxyy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYxyXyXYYYYYXyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXYYYYXyyyyXyyyXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyyXyyXYXyyxYYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyXXXyyXYXYXyXYXYYYXy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxYYxyxYxyyyXyy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXyXyXyXXXXyxYYYYXyyyy u XXXXXXyxxxxxy v XXXXyxYYYYXyxyyyyXYxxxy max 23 mincap 24 excess 1 ball 3
+MINCAP W xxxxxyXXXyXYYYYYxyxyxYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxYxxyXXyxYXXXXyXXYYY u XXXXXyyyxxxxyXY v XXXXYxxxxyXYxxY max 15 mincap 15 excess 0 ball 2
+MINCAP W xxxyxyxyXXXYxYXyyyxyXYYYXy u XXXXYxYXYxyXyxxxY v XXXYxyyyxYXYxyXYYYXyxxY max 23 mincap 23 excess 0 ball 3
+MINCAP W xxxxxxyXXXXyXyyXYYYYXYxYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyXYYXyyyyXyxYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxYYxYXyXYYYXyy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxYYxyyxYxyyXyy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxyXyyyyXYYXYXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyXXXYYxyxyxYxyxyyyXy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXYXYYxyyyyxyxyXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyXXYYxyxYYxxYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxYYxYxyxyxyxyyy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyyXyyyxYxyxYYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyXXXyyXyXYXYXYXYYYXy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyyXyxYYYYxxYYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXYXYXYYXyXYYYXXXyyyy u XYYXyXYYYXyyyxYxy v XXXXXYYYYXyyyyxxxxxyXYY max 23 mincap 23 excess 0 ball 3
+MINCAP W xxxxxxyXXXyyXyyyyxYxxYYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyXyXXXyyXYYYYYYXyyy u XXXXYxY v XYYYYYYXyyyyy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxyXyyyyXYYXYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXYYxYYYYXyXXyyXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxYYxyxYxyxyxyyy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyXXXyyyxyxyxyxYxYYXy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxxyxYxyyyXXYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYYxYYYXyXYXyyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyyxYYYXyXYXYYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxxYXyyyyXXXYXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxxyyyxyxyxyxYxYY u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyyXXXYXyXYYYYXYXYXyyy u XYXyXYYYYXyyyxYxy v XXXXXYYYYXyyyxxxxxyyXYY max 23 mincap 23 excess 0 ball 3
+MINCAP W xxxxxxyXXXYYXYxyyyyxxyyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxYYYXyyyyyXYYYXYXyXy u XXXXYxY v XYYYYYYXyyyyy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxyyXyXYXYXYXYYY u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyyxYxyxYYYXYYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxYxYxyyyyyXYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyXXXYYYXyXYXYXYXyyXy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyxYYxyyyyxyXYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyxYxYxyyyyyXYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYYXXYYYYXyxyyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXYYxyyyxYxyXyyXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxyXXXXyxxxyyyxYxyxyxyxYY u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyyyxyxyXYXyxYYXy u XYXYXYxyxY v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxxyyXYXyyXXYXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyXXXyyXYXYXYXyXYYYXy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyyXyyyXYXyxYYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxyXXXXyxxxYYxyxyxYxyxyyy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyyxxYxyyyyXYYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyXYYxyyyyxyxYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyyXyxYYYYxxYYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxYXYXyyyyyXYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyyyXyyyyXYYYYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyyXyxYxyyyxYYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyXyXyXYYYYYxYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyXyxyyyyxYYxYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxxYXyXYYYXXYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxyXXYXYXYxyyyxYXXXYYY u XXXXYxxxxyXXYxY v XXXYxxxyXYYYXXYxyyyxY max 21 mincap 21 excess 0 ball 3
+MINCAP W xxxxxyxyyXYYYYXYXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXYYxxyxYYYYXyyXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyyXyyxYxyyxYYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyXYxYxyyyyyxYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxxxYxyyyyXXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxYYxYYYXyXYXyy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyXXyyyxyxYxyxyxYYXXy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyyxYYYXyXYXYYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyXXyxYxyyyxxYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyyXYxyyyyxxYYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyxyXXXXXYXyXyXYYYxY u XXXXXXXyXyyyyxxxxxY v XXXXXXYxYxYxyxxxxxY max 19 mincap 19 excess 0 ball 2
+MINCAP W xxxxxyXXXyyxYXyyyyXXYYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxxYYxyxyxYxyxyyy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyXYxYYYYxyyxYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYYXyyyxYxyxyyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyyXyXYXyyyxYYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyXyXyXYYYYYxYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYYxyyxYxyyXyyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXYYXYYYXyXYxyyXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxxYYxyxyxyxYxyyy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxyXXXXyxxxyyyxyxyxyxYxYY u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyxYYYYYXyXyXYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxyyyxYYYYYxyyyXYXyXy u XXXXYxY v XYYYYYYXyyyyy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxYYYYYxyyyyyxYXYXYXY u XXXXyxy v XYYYYYXyyyyyy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyyxxYxyyyyXYYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxYYYYYXyXyXYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyXXyyXYXYXyXYXYYYXXy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYXXYYXyXYYxxyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYXyxyyyyxYYxyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyXyXyyyyXYYxYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxyyXYXYXyXYXYYY u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxxYYYXyXYXYXYXyy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxxyyxYxyyXXYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxxxYXyXYYYxyxyxyyyyy u XYXyXYYYYXyyyxYxy v XXXXXYYYYYXyyyyxxxxxyXY max 23 mincap 23 excess 0 ball 3
+MINCAP W xxxxxyXXXXXyxYYxxyyyyxYXyy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyxxYYXyXYYXXYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXYxyXXXyyyyxyyyXYYY u XXXXXXXYYYXYYYYxxxY v XXXXXXXYYYxxxxxxyXY max 19 mincap 19 excess 0 ball 2
+MINCAP W xxxxxxxyXXyyyxYxyxyxyxYYXXy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxxYxyxYYYXXYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYYxyxYxyyyXyyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxxyyyxYxyXXYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxYXYYYYXyyXYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxYxYXYYXYYXyyXXXXXyyy u XXXXXYxxxxxYYxyyyy v XXXXXYxxxxxyxYxyxyXyXY max 22 mincap 23 excess 1 ball 3
+MINCAP W xxxxxyXXXXyyXyXYXyyyxYYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyyXYXyXYYYxYYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYYxxyyyyxYXyyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyyxyyxYxyyXYYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyyxxyyyyxYXYYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxxyyXYXyyXXYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxYxxyXYxxYXXXXYXXYYY u XXXXXyyyxxxxyXY v XXXXYxxxxyXYxxY max 15 mincap 15 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxyyXYXyXYXYXYYY u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxyxyyyyxYYXYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxxYYYXyXYXXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxYYXyyyxYxyxyy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxYYXXyXYYYYxyy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXYXYXYYYYXyyxyXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYYXYYXyXYYxyyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyyXXXYYXyXYYYXYXYXyyy u XYYXyXYYYXyyxYxyy v XXXXXYYYYXyyyxxxxxyyXYY max 23 mincap 23 excess 0 ball 3
+MINCAP W xxxxxxyXXXXyXXYXyXYYYxxYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXYYxYYXyXYYXyyXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxYYXYXyXYYYxyy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXYYXYYYYxyxxyyXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxyyxYYYYxYXYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyyyyxYYYYxYYYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyyXYxyxYXYXYYYXy u XYXYXYxyxY v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyXXyyyxYxyxxYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYXXyyxYxyyxxyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxYYYXYXYXyXYXyy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyyXYYYxyxYxYYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxxYYXyXYYXXYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyyXYxyxYYYxYYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyyxyyyxYxyXYYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxYYxYYYYXyXXyy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxxyXYXyyyXXYXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxyXXyXyyXXyyxYxyxYXYXY u XXXyxyXXyxyXXyxYxYxxY v XXXyxyXXyxyXXyyxYxyxY max 21 mincap 21 excess 0 ball 2
+MINCAP W xxxxxyXXXyyxyXYXyyyXYYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyyXyyXYXyyxYYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxyXXXXyxxxyyXYXyXYXYXYYY u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyyXXYXyyyyxYYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYYXyxYxyyyxyyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXYYXYYXyXYYxyyXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxyyXYYYYYXyyyyXYXYXY u XXXXyxy v XYYYYYXyyyyyy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyxxyXXXyxyyyyXyyXyyyy u XXXXXXYYYYxyyxxxxY v XXXXXyxyyxYYYYXYxxxY max 20 mincap 21 excess 1 ball 3
+MINCAP W xxxxxyxYYYYYXyXyXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyXYYXyyyyXyxYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyxYxYYYYxyyXYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxyyyxYxyxyxyxYY u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxyyyxyxYxyxyxYY u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYYxYYXyXYYXyyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyyXYYYxyxYxYYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxYYxyyyyxyXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyxxyyxYxyyXXYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyyXYYxyxYYxYYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxxyyXyXYXYXYXYYY u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYYXyyyyxYxxyyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyXXyyxYxyyxxYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXYYXXYXyyyyxyyXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyyxyyyyXYXXYYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyXyXyyyyXYYxYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyXyyxYYYYxYxYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyXXyyyxYxyxxYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyyXYYYXyXYxYYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYXyyyyyxYxYxyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxyXXXXyxxxyyyxyxyxYxyxYY u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYYXXyXYYYYxyyXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxyxYYYxyxYxYxYYxxxYXyyXY u XYXyxYYYxyyXYXyyy v XXXyxYYxxxYXyyXYxyxYYxy max 23 mincap 23 excess 0 ball 3
+MINCAP W xxxxxxyXXXXyyyyXYYYYXYYYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyXXYXyXYYYxxYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyXXYYXyXYYxxYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxyyyyyxYxYXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXYYYXYXYxyxYXyyXXy u XYXYXYxyxY v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXYxxYYXXXXXYYYXyXyyyy u XXXXXYYYXyyyyxxxxxyyXYY v XXXXXYYYXyyyyxxxxxyXYXyxY max 25 mincap 26 excess 1 ball 3
+MINCAP W xxxxxxxyXXyyXYXyXYXYXYYYXXy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXYYXyyyxYxyxyyXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxyXXXXyxxxYYYXYXYXyXYXyy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxyxyyyyxYYXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxYYxyyyyxyXYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyXXXyyXYXyXYXYXYYYXy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyXXXYYxyxYxyxyxyyyXy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxYYxyXYYYYXXyy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyXXyyyxyxyxYxyxYYXXy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxYxyxyyyyxYYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXYYxxYxyyyyXyyXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxyxyxyXXYxYXXyyyxyXYYYXy u XXXYxYXXYxxyXyxxY v XXXYxyyyxYXYxyXYYYXyxxY max 23 mincap 23 excess 0 ball 3
+MINCAP W xxxxxyXXXXyxxYYxyxYxyxyxyyy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxyXXXXyxxxYYxYxyxyxyxyyy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxYYxyxyxyxYxyyy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXYYXyyXYXyyxyyXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXYYxyyyXYXyXyyXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXYYxYYYxyxYXyyXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyyxxYYYYxyXYYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxxyyXYXyXYXYXYYY u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyXXXYYYXYXyXYXYXyyXy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxyXYYXXXyyxYxyyXYXYXYYXy u XYYXyyxYxyyXYYYXy v XXXYxyXYYXyxxxyXYYXyyxY max 23 mincap 23 excess 0 ball 3
+MINCAP W xxxxxyXXXyxyyxYYYYxYXYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXYYXyXYXyyyxyyXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxyXXXXyyyyyXXyXXyXYXY u XXXXXyxyxYxYXYxxxxY v XXXXXyyyyxxYYYYYxxxxY max 21 mincap 22 excess 1 ball 3
+MINCAP W xxxxxxxyXyXXXYYxyyyyyyxYYY u XXXXYxY v XYYYYYYXyyyyy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxyyyxyxyxyxYxYY u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxYYXyyxYxyyxyy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxyXyxyXYYXYYXyxYYxYXXXyyy u XXXYxxxyXyxyyyxYXYxY v XXXYxxxyXyyXYxyyyxYYxY max 22 mincap 23 excess 1 ball 3
+MINCAP W xxxxxxyXXXyXyyXYYYYXYxYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxYYxxYxyyyyXyy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxYxyXyXYYYYYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxxYYYxyxYXXYXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxyXXXXyxxxyyyxyxYxyxyxYY u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyxyyXYYYYXYXYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyXXXyyyxyxyxYxyxYYXy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXYXyXyXYYYYYxyXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxxyyXYXYXyXYXYYY u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyyxyyyyXYXXYYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXYYXyxYxyyyxyyXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyyxYXyXYYYXYYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxyXXXXyxxxYYYXYXyXYXYXyy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXYYYYxyyyyxyyyXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyyxxYYYYxyXYYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXXyxxyyyXYXyXXYXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxxYYYXYXYXyXYXyy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXyyXYxyxYXYXYYYXXy u XYXYXYxyxY v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyXyyxYYYYxYxYXXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxxyxYxyyyXXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyXXXYYYXYXYXyXYXyyXy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyxxyXXXXXyXYXYYxYYXy u XXXXXXYxyxyxYxxxxxY v XXXXXXYxyyXyXyxxxxY max 19 mincap 19 excess 0 ball 2
+MINCAP W xxxxxxyXXXyyXYYXyXYYxYYXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyXXXyyyxYxyxyxyxYYXy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyXXyxYxyyyxxYXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyxxyyyxyxyxYxyxYY u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyxxxyyyyxYXXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXXyXXyyyXYXyxxYXXy u XYXyyyy v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxYYYXYXYXYXyXyy u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyxyXYXyXyXyXXYYXXXXY u XYXyXyXyXy v XXXXXXXyxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXYYxyXYXyxyxyyyXy u XYXYXYxyxY v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXYYXyyxYxyyxyyXy u XYYYYXy v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyXXXXyxyyyxyxyxYxyxYY u XYXYXYXYXy v XXXXXXXYxxxxY max 13 mincap 13 excess 0 ball 2
+## mincheck (python3 experiments/round41_exact_dr.py mincheck q3/dr27_mincap.out; independent Python search, forward moves)
+MINCHECK W xxxxxxyxyxyXXXXXYXyXyyXyXY u XXXXXXYYYxYxyxxxxxY v XXXXXXyxYxYYYxxxxxY: least cap (Python, forward moves) 19, C++ 19 agree
+MINCHECK W xxxxxxyxyxyXXXXXYXyXyyXyXY u XXXXXXYYYxYxyxxxxxY v XXXXXXyxYxyxxxxxYXY: least cap (Python, forward moves) 19, C++ 19 agree
+MINCHECK W xxxxxxyXXXXyxyXyXYYYYYXYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxyXYYYYYXyyyyyXYXYXY u XXXXyxy v XYYYYYXyyyyyy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxYYXyyyyxYxxyy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyyxyXYYYYXXYYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXYYXyxYYYYxxyyXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYYxyyyxYxyXyyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyyXYYYYxyxxYYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyyxYYYxyxYXYYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXYYxYYYXyXYXyyXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyyXYYYYxyxxYYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxYYYYYxyxyXYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxyXXXXyxxxyyXYXYXYXyXYYY u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyXXXYYxyxyxyxYxyyyXy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxyXyxYXYXYXXYxyyyxYXXYYY u XXXYxxxyXyxYXXYxY v XXYxxyXYYYXyxYXXYxyyyxY: least cap (Python, forward moves) 23, C++ 23 agree
+MINCHECK W xxxxyXXXXyxxxYYxyxyxyxYxyyy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxyXYYXYXXyXyxYYxyyxYxxyyy u XXyXyxYYYXXyXyxYYxyyyxYYY v XXXXXYYYXXXXXYYxyyxYXXXYYY: least cap (Python, forward moves) 28, C++ 28 agree
+MINCHECK W xxxxxxxyXXyyyxyxyxyxYxYYXXy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyXXyyXyXYXYXYXYYYXXy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxYYxyxyxYxyxyyy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxxyXXXYxYXyXyXyXYYYXy u XXXXXYxYYxyXyxxxY v XXXXXYxyyyxYYYYXyxxxY: least cap (Python, forward moves) 22, C++ 22 agree
+MINCHECK W xxxxyXXYXYXYXYxyyyxYXXXYYYY u XXXXYxxxxyXXYxY v XXXYxxxyXYYYXXYxyyyxY: least cap (Python, forward moves) 24, C++ 24 agree
+MINCHECK W xxxxxxyXXXXyxyyXYXYXYXyXYYY u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyxyXXXXXYXyXyXYxYYY u XXXXXXXyyyXyyxxxxxY v XXXXXXYxYxYxyxxxxxY: least cap (Python, forward moves) 19, C++ 19 agree
+MINCHECK W xxxxxxyXXXXyyxyXYYYYXXYYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxxyXYYYYXXXYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxyyyyyxYxYXYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyXyyyyyxYxYxYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyyxYXyXYYYXYYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyyXYXyXYYYxYYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyyXYYXyXYYxYYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyyxyxYxyyyXYYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxxYYYXyXYXXYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyXXYYYXyXYxxYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyyxYYYYXyXXYYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyXYYYYYXyXyxYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyXYXYYYYXyyxYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxxyXYYYYXXXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxyyxYYYYxYXYXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxxxYYYYxyXXYXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxYXYYYYXyyXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxYxYxyyyyyXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxYYxyyyxYxyXyy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxxYYxyxYYXXYXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxYYxYYXyXYYXyy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxxYxyxYYYXXYXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxxYXyXYYYXXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxYYXyxYxyyyxyy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxYxYYXXXXXYYYxyXXyyyy u XXXXXYYYYXyyyyxxxxxyyXY v XXXXXYYYxyXYXyyyxxxxxyyXY: least cap (Python, forward moves) 26, C++ 26 agree
+MINCHECK W xxxxxxyXXXyyxYYXyXYYXYYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXYYxYxyxYYYXyyXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyyyXyyyyXYYYYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYxyxyyyyxYYXyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXYYxyyXYXyyXyyXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyyxYxYYYXXXXXYYxyXXyyy u XXXXXYYYXyyyxxxxxyyyXYY v XXXXXYYxyXYXyyxxxxxyyyXYY: least cap (Python, forward moves) 26, C++ 26 agree
+MINCHECK W xxxxxyXXXXyyyyxYYYYxYYYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyXXyyxYxyyxxYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyxyXyyyyXYYXYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyyXyyyXYXyxYYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxxYYxyxYYXXYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyyxYYxyxYYXYYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXYYYXYYYYXyyyyXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyyXXyyyyXYxYYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyyxyyyXYXyXYYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxxYYYxyxYXXYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXyXyxxyXYXyXYXXXYY u XXXXXXyxxxxYxYxxY v XXXXXXyxxxyxYxyxY: least cap (Python, forward moves) 17, C++ 17 agree
+MINCHECK W xxxxxxyXXXyyyxyyyyxYYYYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyyxyyxYxyyXYYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyyxyxYxyyyXYYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXYYxyyyyXYXXyyXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXYYXXyyyyXYxyyXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXYYXYYYxyxYxyyXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXYYXYYxyxYYxyyXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXYYXyyyXYXyxyyXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYYYXYYYYXyyyyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyXYXYYYYXyyxYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYYxxYxyyyyXyyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYYXYYYXyXYxyyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyXXYYXyXYYxxYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYYXYXyXYYYxyyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyyxxyxYYYYXYYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyyxyyyXYXyXYYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyyxyyXYXyyXYYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXYYxyyxYxyyXyyXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYxYXYYYYXyyXyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyxYYXyyyyXyXYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyyxxyxYYYYXYYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyyxYXyyyyXXYYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyyXXYXyyyyxYYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyyxyXYXyyyXYYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxYxYYYYxyyXYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxYYXyyyyXyXYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxxyXYXyyyXXYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxxyyyXYXyXXYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxxyyxYxyyXXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyXYxYYYYxyyxYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyxYXYXyyyyyXYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyXYYYYYXyXyxYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyxxyXXXXyyyyyXyXyxYxY u XXXXXXyXyXYxxYxYxxxxY v XXXXXXyyyyxYYYYYxxxxY: least cap (Python, forward moves) 22, C++ 22 agree
+MINCHECK W xxxxxyXXXXyXYYYYYxyxyxYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxyXyxxyxyxyXYxyyyxYXXyyy u XXXYxxxyXyxYXXYxY v XXYxxyXYYYXyxYXXYxyyyxY: least cap (Python, forward moves) 23, C++ 23 agree
+MINCHECK W xxxxxyxYxyXYxxYXXXXYXYYY u XXXXXyyyxxxxyXY v XXXXYxxxxyXYxxY: least cap (Python, forward moves) 15, C++ 15 agree
+MINCHECK W xxxxxxyXXXyXyyyyyxYxYxYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxyxxxyXYYXyyxyxyxYxyyyxY u XYYYXyXYYxyyyxYXy v XXXYXyxxxyXYYXyXYYxyyxY: least cap (Python, forward moves) 23, C++ 23 agree
+MINCHECK W xxxxxxyXXXyxxyxYxyyyXXYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxYXyyyXXXXXYYXYXyxyXy u XXXXXYxYXyyyyxYXyyyyxYXyyy v XXXXYxYXYxyxyxYXYxyxyxYXYxy: least cap (Python, forward moves) 28, C++ 28 agree
+MINCHECK W xxxyxyxyXYxyyyxYXXyyyxxyXy u XXXYxYXXYxxyXyxxY v XXYxxyXYYYXyxYXXYxyyyxY: least cap (Python, forward moves) 23, C++ 23 agree
+MINCHECK W xxxxxxyXXXYXyXyXYYYYYxyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyXYXYXyyyyyxYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxyxyxyXXYxyyyxYXyyyxxyXy u XXXYxYXXYxxyXyxxY v XXXYxyyyxYXYxyXYYYXyxxY: least cap (Python, forward moves) 23, C++ 23 agree
+MINCHECK W xxxxyxyxyXXXYxYXyyyyXYYYXy u XXXXYxYXYxyXyxxxY v XXXXYxyyyxYXYYYXyxxxY: least cap (Python, forward moves) 23, C++ 23 agree
+MINCHECK W xxxxxxyXXXXYXyxyyyyxYYxyXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyyXyyyyxYxxYYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxyXyXYYYYYXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxYYXYYYXyXYxyy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyyxxxYYXyXYYxyxyxyyyy u XYYXyXYYYXyyxYxyy v XXXXXYYYYXyyyxxxxxyyXYY: least cap (Python, forward moves) 23, C++ 23 agree
+MINCHECK W xxxxxxyXXXyXXYYYXyXYxxYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyxxyXXXXXyXyXYYxYYXY u XXXXXXyxyxYxYxxxxxY v XXXXXXyxyyXyXYxxxxY: least cap (Python, forward moves) 19, C++ 19 agree
+MINCHECK W xxxxxxyxyXXXXYxYxYYXXyXYXy u XXXXXXYxyxYxyxxxxxY v XXXXXXYxyyXyXyxxxxY: least cap (Python, forward moves) 19, C++ 19 agree
+MINCHECK W xxxxxyyxyxyxYXyXYYYxxxyyyy u XYYXyXYYYXyyyxYxy v XXXXXYYYYXyyyyxxxxxyXYY: least cap (Python, forward moves) 23, C++ 23 agree
+MINCHECK W xxxxxxyXXXyyXyyyxYxyxYYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyyXyyxYxyyxYYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYxyyXYYYYXYXyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyyXXyXYYYYxYYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXyXyXyXXyxYYYYXXXyyyy u XXXXXXyxxxxxy v XXXYxxxyyyyXYxxYXyxYYYY: least cap (Python, forward moves) 24, C++ 24 agree
+MINCHECK W xxxxxyXXXXYYxYYxyxYYXyyXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyXXyyXYXyyxxYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyXyxyyyyxYYxYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXyXyXyXXXyxYYYYXXyyyy u XXXXXXyxxxxxy v XXXyxYYYYXXyxxyyyyXYxxy: least cap (Python, forward moves) 24, C++ 24 agree
+MINCHECK W xxxxxxyXXXXYYxYXyXYYYXyyXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyXXyxYYYYxxxYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxxyyXYXYXYXyXYYY u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXYYXYYXYYYxyXXXXXyyyy u XXXXXYxxxxxyyyxY v XXXXXYxxxxxYXyyyxYxy: least cap (Python, forward moves) 23, C++ 23 agree
+MINCHECK W xxxxxxyXXXXyxYYYXYXyXYXYXyy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxxYYYXYXyXYXYXyy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxyXXXXyxxxYYYXyXYXYXYXyy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXYYYXYXYxyxYXyyXy u XYXYXYxyxY v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxxYYYXYXYXYXyXyy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyyXXyXYYYYxYYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxxYYXyXYYXXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxyXXXXyxxxyyXyXYXYXYXYYY u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyyyyXYYYYXYYYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyyxYYYYXyXXYYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyyXXyyyyXYxYYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyyxYxyxYYYXYYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXYXyyXyyXyyyXXXXXYY u XXXXXYxxxxxYXyyy v XXXXXYxxxxxyXYXyyyxY: least cap (Python, forward moves) 21, C++ 21 agree
+MINCHECK W xxxxxxyXXXYYxyXYXyxyxyyyXXy u XYXYXYxyxY v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyXXXYYYXYXYXYXyXyyXy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxxYYYYXyXXXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXYXyyXYYYYXYxyXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxYxyXXyxYXXXXyXYYY u XXXXXyyyxxxxyXY v XXXXYxxxxyXYxxY: least cap (Python, forward moves) 15, C++ 15 agree
+MINCHECK W xxxxxyXyXyXyXyxYYYYXXXXyyyy u XXXXXXyxxxxxy v XXXXYxxxxyyyyXYxxYYYY: least cap (Python, forward moves) 24, C++ 24 agree
+MINCHECK W xxxxxxyXXXXyxYYYXyXYXYXYXyy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXYXyyyyyxYxYxyXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyyxyyyxYxyXYYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyyXYYYXyXYxYYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXYYxyXYXyyyXyyXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYYxYXyXYYYXyyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYxyyyyyxYxYXyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXYYXYXyXYYYxyyXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXYYxyxYxyyyXyyXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYxYYxyyyyxyXyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyyxYYYxyxYXYYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyyxyyXYXyyXYYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyxYXYYYYXyyXYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxYYYYxyyyyyxYYXYXYXY u XXXXyxy v XYYYYYXyyyyyy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyxxYxYxyxYxYXYYXXXXY u XYXyXyXyXy v XXXXXXXyxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyyxxyyyyxYXYYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxYYXYxyyyyxxyy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxyyXYYYYXYXYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxxyyyxyxYxyxyxYY u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYXyyXYYYYXYxyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyXXXYYxYxyxyxyxyyyXy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxxYYxYxyxyxyxyyy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyXyXXXYxyyyyyyxYYYY u XXXXYxY v XYYYYYYXyyyyy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyyXyxYxyyyxYYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyXYYxyyyyxyxYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyyXXYYYYXyxYYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyXYxYxyyyyyxYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYYxyXYYYYXXyyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyyXYxyxYYYxYYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyyXYYxyxYYxYYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyXXyyXYXYXYXyXYYYXXy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxxyyyxYxyxyxyxYY u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxYYXYYXyXYYxyy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyyyxyyyyxYYYYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxYxyyXYYYYXYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXYYXYxyxYYYxyyXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyyyxyxyXYXyxYYXXy u XYXYXYxyxY v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyXYXYXyyyyyxYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyyxYYxyxYYXYYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxyxyxyXXYxyyyxYXyyyxyXy u XXXXYxYXYxyXyxxxY v XXXYxyyyxYXYxyXYYYXyxxY: least cap (Python, forward moves) 23, C++ 23 agree
+MINCHECK W xxxyyxYxyyxYXXYXXYxyXYXyXYY u XXXYYXyXYYxyyxYxyyxY v XXXYxyXYXyXYYxyyxYxyxY: least cap (Python, forward moves) 23, C++ 23 agree
+MINCHECK W xxxxxyXXXXyXXYxyxYYYxxYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXYYYxYYYYxyyyyXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxYXyXYxxYXXXXYxYYY u XXXXXyyyxxxxyXY v XXXXYxxxxyXYxxY: least cap (Python, forward moves) 15, C++ 15 agree
+MINCHECK W xxxxxyXXXXXyxYYXXYYYYXyxyy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYxyXyXYYYYYXyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXYYYYXyyyyXyyyXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyyXyyXYXyyxYYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyXXXyyXYXYXyXYXYYYXy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxYYxyxYxyyyXyy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXyXyXyXXXXyxYYYYXyyyy u XXXXXXyxxxxxy v XXXXyxYYYYXyxyyyyXYxxxy: least cap (Python, forward moves) 24, C++ 24 agree
+MINCHECK W xxxxxyXXXyXYYYYYxyxyxYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxYxxyXXyxYXXXXyXXYYY u XXXXXyyyxxxxyXY v XXXXYxxxxyXYxxY: least cap (Python, forward moves) 15, C++ 15 agree
+MINCHECK W xxxyxyxyXXXYxYXyyyxyXYYYXy u XXXXYxYXYxyXyxxxY v XXXYxyyyxYXYxyXYYYXyxxY: least cap (Python, forward moves) 23, C++ 23 agree
+MINCHECK W xxxxxxyXXXXyXyyXYYYYXYxYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyXYYXyyyyXyxYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxYYxYXyXYYYXyy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxYYxyyxYxyyXyy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxyXyyyyXYYXYXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyXXXYYxyxyxYxyxyyyXy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXYXYYxyyyyxyxyXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyXXYYxyxYYxxYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxYYxYxyxyxyxyyy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyyXyyyxYxyxYYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyXXXyyXyXYXYXYXYYYXy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyyXyxYYYYxxYYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXYXYXYYXyXYYYXXXyyyy u XYYXyXYYYXyyyxYxy v XXXXXYYYYXyyyyxxxxxyXYY: least cap (Python, forward moves) 23, C++ 23 agree
+MINCHECK W xxxxxxyXXXyyXyyyyxYxxYYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyXyXXXyyXYYYYYYXyyy u XXXXYxY v XYYYYYYXyyyyy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxyXyyyyXYYXYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXYYxYYYYXyXXyyXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxYYxyxYxyxyxyyy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyXXXyyyxyxyxyxYxYYXy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxxyxYxyyyXXYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYYxYYYXyXYXyyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyyxYYYXyXYXYYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxxYXyyyyXXXYXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxxyyyxyxyxyxYxYY u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyyXXXYXyXYYYYXYXYXyyy u XYXyXYYYYXyyyxYxy v XXXXXYYYYXyyyxxxxxyyXYY: least cap (Python, forward moves) 23, C++ 23 agree
+MINCHECK W xxxxxxyXXXYYXYxyyyyxxyyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxYYYXyyyyyXYYYXYXyXy u XXXXYxY v XYYYYYYXyyyyy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxyyXyXYXYXYXYYY u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyyxYxyxYYYXYYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxYxYxyyyyyXYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyXXXYYYXyXYXYXYXyyXy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyxYYxyyyyxyXYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyxYxYxyyyyyXYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYYXXYYYYXyxyyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXYYxyyyxYxyXyyXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxyXXXXyxxxyyyxYxyxyxyxYY u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyyyxyxyXYXyxYYXy u XYXYXYxyxY v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxxyyXYXyyXXYXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyXXXyyXYXYXYXyXYYYXy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyyXyyyXYXyxYYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxyXXXXyxxxYYxyxyxYxyxyyy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyyxxYxyyyyXYYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyXYYxyyyyxyxYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyyXyxYYYYxxYYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxYXYXyyyyyXYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyyyXyyyyXYYYYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyyXyxYxyyyxYYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyXyXyXYYYYYxYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyXyxyyyyxYYxYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxxYXyXYYYXXYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxyXXYXYXYxyyyxYXXXYYY u XXXXYxxxxyXXYxY v XXXYxxxyXYYYXXYxyyyxY: least cap (Python, forward moves) 21, C++ 21 agree
+MINCHECK W xxxxxyxyyXYYYYXYXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXYYxxyxYYYYXyyXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyyXyyxYxyyxYYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyXYxYxyyyyyxYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxxxYxyyyyXXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxYYxYYYXyXYXyy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyXXyyyxyxYxyxyxYYXXy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyyxYYYXyXYXYYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyXXyxYxyyyxxYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyyXYxyyyyxxYYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyxyXXXXXYXyXyXYYYxY u XXXXXXXyXyyyyxxxxxY v XXXXXXYxYxYxyxxxxxY: least cap (Python, forward moves) 19, C++ 19 agree
+MINCHECK W xxxxxyXXXyyxYXyyyyXXYYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxxYYxyxyxYxyxyyy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyXYxYYYYxyyxYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYYXyyyxYxyxyyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyyXyXYXyyyxYYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyXyXyXYYYYYxYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYYxyyxYxyyXyyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXYYXYYYXyXYxyyXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxxYYxyxyxyxYxyyy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxyXXXXyxxxyyyxyxyxyxYxYY u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyxYYYYYXyXyXYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxyyyxYYYYYxyyyXYXyXy u XXXXYxY v XYYYYYYXyyyyy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxYYYYYxyyyyyxYXYXYXY u XXXXyxy v XYYYYYXyyyyyy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyyxxYxyyyyXYYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxYYYYYXyXyXYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyXXyyXYXYXyXYXYYYXXy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYXXYYXyXYYxxyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYXyxyyyyxYYxyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyXyXyyyyXYYxYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxyyXYXYXyXYXYYY u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxxYYYXyXYXYXYXyy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxxyyxYxyyXXYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxxxYXyXYYYxyxyxyyyyy u XYXyXYYYYXyyyxYxy v XXXXXYYYYYXyyyyxxxxxyXY: least cap (Python, forward moves) 23, C++ 23 agree
+MINCHECK W xxxxxyXXXXXyxYYxxyyyyxYXyy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyxxYYXyXYYXXYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXYxyXXXyyyyxyyyXYYY u XXXXXXXYYYXYYYYxxxY v XXXXXXXYYYxxxxxxyXY: least cap (Python, forward moves) 19, C++ 19 agree
+MINCHECK W xxxxxxxyXXyyyxYxyxyxyxYYXXy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxxYxyxYYYXXYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYYxyxYxyyyXyyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxxyyyxYxyXXYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxYXYYYYXyyXYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxYxYXYYXYYXyyXXXXXyyy u XXXXXYxxxxxYYxyyyy v XXXXXYxxxxxyxYxyxyXyXY: least cap (Python, forward moves) 23, C++ 23 agree
+MINCHECK W xxxxxyXXXXyyXyXYXyyyxYYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyyXYXyXYYYxYYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYYxxyyyyxYXyyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyyxyyxYxyyXYYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyyxxyyyyxYXYYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxxyyXYXyyXXYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxYxxyXYxxYXXXXYXXYYY u XXXXXyyyxxxxyXY v XXXXYxxxxyXYxxY: least cap (Python, forward moves) 15, C++ 15 agree
+MINCHECK W xxxxxxyXXXXyxyyXYXyXYXYXYYY u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxyxyyyyxYYXYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxxYYYXyXYXXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxYYXyyyxYxyxyy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxYYXXyXYYYYxyy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXYXYXYYYYXyyxyXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYYXYYXyXYYxyyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyyXXXYYXyXYYYXYXYXyyy u XYYXyXYYYXyyxYxyy v XXXXXYYYYXyyyxxxxxyyXYY: least cap (Python, forward moves) 23, C++ 23 agree
+MINCHECK W xxxxxxyXXXXyXXYXyXYYYxxYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXYYxYYXyXYYXyyXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxYYXYXyXYYYxyy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXYYXYYYYxyxxyyXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxyyxYYYYxYXYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyyyyxYYYYxYYYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyyXYxyxYXYXYYYXy u XYXYXYxyxY v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyXXyyyxYxyxxYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYXXyyxYxyyxxyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxYYYXYXYXyXYXyy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyyXYYYxyxYxYYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxxYYXyXYYXXYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyyXYxyxYYYxYYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyyxyyyxYxyXYYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxYYxYYYYXyXXyy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxxyXYXyyyXXYXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxyXXyXyyXXyyxYxyxYXYXY u XXXyxyXXyxyXXyxYxYxxY v XXXyxyXXyxyXXyyxYxyxY: least cap (Python, forward moves) 21, C++ 21 agree
+MINCHECK W xxxxxyXXXyyxyXYXyyyXYYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyyXyyXYXyyxYYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxyXXXXyxxxyyXYXyXYXYXYYY u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyyXXYXyyyyxYYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYYXyxYxyyyxyyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXYYXYYXyXYYxyyXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxyyXYYYYYXyyyyXYXYXY u XXXXyxy v XYYYYYXyyyyyy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyxxyXXXyxyyyyXyyXyyyy u XXXXXXYYYYxyyxxxxY v XXXXXyxyyxYYYYXYxxxY: least cap (Python, forward moves) 21, C++ 21 agree
+MINCHECK W xxxxxyxYYYYYXyXyXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyXYYXyyyyXyxYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyxYxYYYYxyyXYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxyyyxYxyxyxyxYY u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxyyyxyxYxyxyxYY u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYYxYYXyXYYXyyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyyXYYYxyxYxYYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxYYxyyyyxyXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyxxyyxYxyyXXYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyyXYYxyxYYxYYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxxyyXyXYXYXYXYYY u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYYXyyyyxYxxyyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyXXyyxYxyyxxYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXYYXXYXyyyyxyyXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyyxyyyyXYXXYYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyXyXyyyyXYYxYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyXyyxYYYYxYxYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyXXyyyxYxyxxYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyyXYYYXyXYxYYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYXyyyyyxYxYxyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxyXXXXyxxxyyyxyxyxYxyxYY u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYYXXyXYYYYxyyXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxyxYYYxyxYxYxYYxxxYXyyXY u XYXyxYYYxyyXYXyyy v XXXyxYYxxxYXyyXYxyxYYxy: least cap (Python, forward moves) 23, C++ 23 agree
+MINCHECK W xxxxxxyXXXXyyyyXYYYYXYYYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyXXYXyXYYYxxYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyXXYYXyXYYxxYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxyyyyyxYxYXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXYYYXYXYxyxYXyyXXy u XYXYXYxyxY v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXYxxYYXXXXXYYYXyXyyyy u XXXXXYYYXyyyyxxxxxyyXYY v XXXXXYYYXyyyyxxxxxyXYXyxY: least cap (Python, forward moves) 26, C++ 26 agree
+MINCHECK W xxxxxxxyXXyyXYXyXYXYXYYYXXy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXYYXyyyxYxyxyyXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxyXXXXyxxxYYYXYXYXyXYXyy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxyxyyyyxYYXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxYYxyyyyxyXYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyXXXyyXYXyXYXYXYYYXy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyXXXYYxyxYxyxyxyyyXy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxYYxyXYYYYXXyy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyXXyyyxyxyxYxyxYYXXy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxYxyxyyyyxYYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXYYxxYxyyyyXyyXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxyxyxyXXYxYXXyyyxyXYYYXy u XXXYxYXXYxxyXyxxY v XXXYxyyyxYXYxyXYYYXyxxY: least cap (Python, forward moves) 23, C++ 23 agree
+MINCHECK W xxxxxyXXXXyxxYYxyxYxyxyxyyy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxyXXXXyxxxYYxYxyxyxyxyyy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxYYxyxyxyxYxyyy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXYYXyyXYXyyxyyXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXYYxyyyXYXyXyyXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXYYxYYYxyxYXyyXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyyxxYYYYxyXYYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxxyyXYXyXYXYXYYY u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyXXXYYYXYXyXYXYXyyXy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxyXYYXXXyyxYxyyXYXYXYYXy u XYYXyyxYxyyXYYYXy v XXXYxyXYYXyxxxyXYYXyyxY: least cap (Python, forward moves) 23, C++ 23 agree
+MINCHECK W xxxxxyXXXyxyyxYYYYxYXYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXYYXyXYXyyyxyyXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxyXXXXyyyyyXXyXXyXYXY u XXXXXyxyxYxYXYxxxxY v XXXXXyyyyxxYYYYYxxxxY: least cap (Python, forward moves) 22, C++ 22 agree
+MINCHECK W xxxxxxxyXyXXXYYxyyyyyyxYYY u XXXXYxY v XYYYYYYXyyyyy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxyyyxyxyxyxYxYY u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxYYXyyxYxyyxyy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxyXyxyXYYXYYXyxYYxYXXXyyy u XXXYxxxyXyxyyyxYXYxY v XXXYxxxyXyyXYxyyyxYYxY: least cap (Python, forward moves) 23, C++ 23 agree
+MINCHECK W xxxxxxyXXXyXyyXYYYYXYxYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxYYxxYxyyyyXyy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxYxyXyXYYYYYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxxYYYxyxYXXYXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxyXXXXyxxxyyyxyxYxyxyxYY u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyxyyXYYYYXYXYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyXXXyyyxyxyxYxyxYYXy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXYXyXyXYYYYYxyXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxxyyXYXYXyXYXYYY u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyyxyyyyXYXXYYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXYYXyxYxyyyxyyXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyyxYXyXYYYXYYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxyXXXXyxxxYYYXYXyXYXYXyy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXYYYYxyyyyxyyyXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyyxxYYYYxyXYYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXXyxxyyyXYXyXXYXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxxYYYXYXYXyXYXyy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXyyXYxyxYXYXYYYXXy u XYXYXYxyxY v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXyXyyxYYYYxYxYXXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxxyxYxyyyXXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyXXXYYYXYXYXyXYXyyXy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyxxyXXXXXyXYXYYxYYXy u XXXXXXYxyxyxYxxxxxY v XXXXXXYxyyXyXyxxxxY: least cap (Python, forward moves) 19, C++ 19 agree
+MINCHECK W xxxxxxyXXXyyXYYXyXYYxYYXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyXXXyyyxYxyxyxyxYYXy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyXXyxYxyyyxxYXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyxxyyyxyxyxYxyxYY u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyxxxyyyyxYXXYxyXXXXXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxyXXXXyXXyyyXYXyxxYXXy u XYXyyyy v XXXXXXyxxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxYYYXYXYXYXyXyy u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxxyxyXYXyXyXyXXYYXXXXY u XYXyXyXyXy v XXXXXXXyxxxxy: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXYYxyXYXyxyxyyyXy u XYXYXYxyxY v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXYYXyyxYxyyxyyXy u XYYYYXy v XXXXXXYxxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+MINCHECK W xxxxxxyXXXXyxyyyxyxyxYxyxYY u XYXYXYXYXy v XXXXXXXYxxxxY: least cap (Python, forward moves) 13, C++ 13 agree
+# mincheck: {'agree': 432}
