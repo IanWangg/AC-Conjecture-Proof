@@ -1,0 +1,22 @@
+# Round 35 track family: checks of Lemma H (hub separation for every k >= 1); report research/round-35-family.md section 1
+# Lean: ACResearch.Round35.FamilyHub.hub_sep / hub_not_conj, see results/round35_family_lean.txt
+
+## python3 -B experiments/round35_family_hubsep.py sym 7
+relator identity mod (mu^(2k+1)-1, tau^2-tau-1), k = 1..7: OK
+Y^5 (reduced mod tau^2 - eps tau - 1, eps^2 - 1) = Matrix([[-eps, 0], [0, -eps]]) (expected -eps I)
+tr s - formula = 0
+tr t1 - formula = 0
+tr t2 - formula = 0
+tr t3 - formula = 0
+
+## python3 -B experiments/round35_family_hubsep.py num 40
+num: 6560 representations, max |relator - I| = 8.34e-10, min |tr s - tr t_i| = 1.800e-03
+
+## python3 -B experiments/round32_conj_sl2check.py certificates/round35_family_hubsep_sl2.txt   (600 SEP lines, k = 1..200, written by: hubsep.py certs 200)
+round32_conj_sl2check: 600 valid, 0 invalid
+
+## first certificate lines
+# Round 35 track family: SL(2,F_p) separation certificates for the hub H_k = x^{k+1} y x^{-k} y^{-4}, k = 1..200.
+# Each line: SEP W u t p=P X=.. Y=..  (checker: experiments/round32_conj_sl2check.py).  u = x y^-1 x y^-6 (family partner),
+# t = the Lemma-S partners x^k y^-1 x^{1-k} y^-1, x^{k+2} y^-1 x^{-k-1} y^-1, x^2 y^-5.  rho_k reduced mod p (p = 1 mod 2k+1, p = +-1 mod 5).
+SEP xxyXYYYY xYxYYYYYY xYY p=19 X=7,0,0,11 Y=15,1,1,9 tru=2 trt=1

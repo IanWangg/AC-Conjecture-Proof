@@ -1,0 +1,397 @@
+# Round 35 track family: torus layers of the two base families of E(n) = (x^n y x^{1-n} y, W)  (report research/round-35-family.md section 2)
+# family files: python3 -B experiments/round35_family_efam.py 4 60 > efam.fam; grep _f0_ efam.fam > f0.fam; grep _f1_ efam.fam > f1.fam
+# REFC = the 12 elements of D: -2,1,-3,1;-2,1,-3,2;-1,0,-3,1;-1,0,0,-1;-1,1,-3,2;-1,1,0,1;1,-1,0,-1;1,-1,3,-2;1,0,0,1;1,0,3,-1;2,-1,3,-2;2,-1,3,-1
+
+## (1) f0 = T(2,2n-1) family, T(2,.) layer, n = 4..60: python3 -B experiments/round28_finiteness_gsol.py f0.fam --ref "$REFC"
+  LIFT E4_f0_T2_7 partner slope (10,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E4_f0_T2_7 partner slope (11,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E4_f0_T2_7: chi0=-1 partner slopes [(10, 3), (11, 3)]
+  summary E4_f0_T2_7: solutions=4 at slopes [(10, -3), (10, 3)]; cusp residue classes=0
+  LIFT E5_f0_T2_9 partner slope (13,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E5_f0_T2_9 partner slope (14,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E5_f0_T2_9: chi0=-1 partner slopes [(13, 3), (14, 3)]
+  summary E5_f0_T2_9: solutions=4 at slopes [(13, -3), (13, 3)]; cusp residue classes=0
+  LIFT E6_f0_T2_11 partner slope (16,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E6_f0_T2_11 partner slope (17,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E6_f0_T2_11: chi0=-1 partner slopes [(16, 3), (17, 3)]
+  summary E6_f0_T2_11: solutions=4 at slopes [(16, -3), (16, 3)]; cusp residue classes=0
+  LIFT E7_f0_T2_13 partner slope (19,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E7_f0_T2_13 partner slope (20,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E7_f0_T2_13: chi0=-1 partner slopes [(19, 3), (20, 3)]
+  summary E7_f0_T2_13: solutions=4 at slopes [(19, -3), (19, 3)]; cusp residue classes=0
+  LIFT E8_f0_T2_15 partner slope (22,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E8_f0_T2_15 partner slope (23,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E8_f0_T2_15: chi0=-1 partner slopes [(22, 3), (23, 3)]
+  summary E8_f0_T2_15: solutions=4 at slopes [(22, -3), (22, 3)]; cusp residue classes=0
+  LIFT E9_f0_T2_17 partner slope (25,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E9_f0_T2_17 partner slope (26,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E9_f0_T2_17: chi0=-1 partner slopes [(25, 3), (26, 3)]
+  summary E9_f0_T2_17: solutions=4 at slopes [(25, -3), (25, 3)]; cusp residue classes=0
+  LIFT E10_f0_T2_19 partner slope (28,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E10_f0_T2_19 partner slope (29,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E10_f0_T2_19: chi0=-1 partner slopes [(28, 3), (29, 3)]
+  summary E10_f0_T2_19: solutions=4 at slopes [(28, -3), (28, 3)]; cusp residue classes=0
+  LIFT E11_f0_T2_21 partner slope (31,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E11_f0_T2_21 partner slope (32,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E11_f0_T2_21: chi0=-1 partner slopes [(31, 3), (32, 3)]
+  summary E11_f0_T2_21: solutions=4 at slopes [(31, -3), (31, 3)]; cusp residue classes=0
+  LIFT E12_f0_T2_23 partner slope (34,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E12_f0_T2_23 partner slope (35,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E12_f0_T2_23: chi0=-1 partner slopes [(34, 3), (35, 3)]
+  summary E12_f0_T2_23: solutions=4 at slopes [(34, -3), (34, 3)]; cusp residue classes=0
+  LIFT E13_f0_T2_25 partner slope (37,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E13_f0_T2_25 partner slope (38,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E13_f0_T2_25: chi0=-1 partner slopes [(37, 3), (38, 3)]
+  summary E13_f0_T2_25: solutions=4 at slopes [(37, -3), (37, 3)]; cusp residue classes=0
+  LIFT E14_f0_T2_27 partner slope (40,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E14_f0_T2_27 partner slope (41,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E14_f0_T2_27: chi0=-1 partner slopes [(40, 3), (41, 3)]
+  summary E14_f0_T2_27: solutions=4 at slopes [(40, -3), (40, 3)]; cusp residue classes=0
+  LIFT E15_f0_T2_29 partner slope (43,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E15_f0_T2_29 partner slope (44,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E15_f0_T2_29: chi0=-1 partner slopes [(43, 3), (44, 3)]
+  summary E15_f0_T2_29: solutions=4 at slopes [(43, -3), (43, 3)]; cusp residue classes=0
+  LIFT E16_f0_T2_31 partner slope (46,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E16_f0_T2_31 partner slope (47,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E16_f0_T2_31: chi0=-1 partner slopes [(46, 3), (47, 3)]
+  summary E16_f0_T2_31: solutions=4 at slopes [(46, -3), (46, 3)]; cusp residue classes=0
+  LIFT E17_f0_T2_33 partner slope (49,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E17_f0_T2_33 partner slope (50,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E17_f0_T2_33: chi0=-1 partner slopes [(49, 3), (50, 3)]
+  summary E17_f0_T2_33: solutions=4 at slopes [(49, -3), (49, 3)]; cusp residue classes=0
+  LIFT E18_f0_T2_35 partner slope (52,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E18_f0_T2_35 partner slope (53,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E18_f0_T2_35: chi0=-1 partner slopes [(52, 3), (53, 3)]
+  summary E18_f0_T2_35: solutions=4 at slopes [(52, -3), (52, 3)]; cusp residue classes=0
+  LIFT E19_f0_T2_37 partner slope (55,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E19_f0_T2_37 partner slope (56,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E19_f0_T2_37: chi0=-1 partner slopes [(55, 3), (56, 3)]
+  summary E19_f0_T2_37: solutions=4 at slopes [(55, -3), (55, 3)]; cusp residue classes=0
+  LIFT E20_f0_T2_39 partner slope (58,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E20_f0_T2_39 partner slope (59,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E20_f0_T2_39: chi0=-1 partner slopes [(58, 3), (59, 3)]
+  summary E20_f0_T2_39: solutions=4 at slopes [(58, -3), (58, 3)]; cusp residue classes=0
+  LIFT E21_f0_T2_41 partner slope (61,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E21_f0_T2_41 partner slope (62,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E21_f0_T2_41: chi0=-1 partner slopes [(61, 3), (62, 3)]
+  summary E21_f0_T2_41: solutions=4 at slopes [(61, -3), (61, 3)]; cusp residue classes=0
+  LIFT E22_f0_T2_43 partner slope (64,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E22_f0_T2_43 partner slope (65,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E22_f0_T2_43: chi0=-1 partner slopes [(64, 3), (65, 3)]
+  summary E22_f0_T2_43: solutions=4 at slopes [(64, -3), (64, 3)]; cusp residue classes=0
+  LIFT E23_f0_T2_45 partner slope (67,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E23_f0_T2_45 partner slope (68,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E23_f0_T2_45: chi0=-1 partner slopes [(67, 3), (68, 3)]
+  summary E23_f0_T2_45: solutions=4 at slopes [(67, -3), (67, 3)]; cusp residue classes=0
+  LIFT E24_f0_T2_47 partner slope (70,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E24_f0_T2_47 partner slope (71,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E24_f0_T2_47: chi0=-1 partner slopes [(70, 3), (71, 3)]
+  summary E24_f0_T2_47: solutions=4 at slopes [(70, -3), (70, 3)]; cusp residue classes=0
+  LIFT E25_f0_T2_49 partner slope (73,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E25_f0_T2_49 partner slope (74,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E25_f0_T2_49: chi0=-1 partner slopes [(73, 3), (74, 3)]
+  summary E25_f0_T2_49: solutions=4 at slopes [(73, -3), (73, 3)]; cusp residue classes=0
+  LIFT E26_f0_T2_51 partner slope (76,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E26_f0_T2_51 partner slope (77,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E26_f0_T2_51: chi0=-1 partner slopes [(76, 3), (77, 3)]
+  summary E26_f0_T2_51: solutions=4 at slopes [(76, -3), (76, 3)]; cusp residue classes=0
+  LIFT E27_f0_T2_53 partner slope (79,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E27_f0_T2_53 partner slope (80,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E27_f0_T2_53: chi0=-1 partner slopes [(79, 3), (80, 3)]
+  summary E27_f0_T2_53: solutions=4 at slopes [(79, -3), (79, 3)]; cusp residue classes=0
+  LIFT E28_f0_T2_55 partner slope (82,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E28_f0_T2_55 partner slope (83,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E28_f0_T2_55: chi0=-1 partner slopes [(82, 3), (83, 3)]
+  summary E28_f0_T2_55: solutions=4 at slopes [(82, -3), (82, 3)]; cusp residue classes=0
+  LIFT E29_f0_T2_57 partner slope (85,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E29_f0_T2_57 partner slope (86,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E29_f0_T2_57: chi0=-1 partner slopes [(85, 3), (86, 3)]
+  summary E29_f0_T2_57: solutions=4 at slopes [(85, -3), (85, 3)]; cusp residue classes=0
+  LIFT E30_f0_T2_59 partner slope (88,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E30_f0_T2_59 partner slope (89,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E30_f0_T2_59: chi0=-1 partner slopes [(88, 3), (89, 3)]
+  summary E30_f0_T2_59: solutions=4 at slopes [(88, -3), (88, 3)]; cusp residue classes=0
+  LIFT E31_f0_T2_61 partner slope (91,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E31_f0_T2_61 partner slope (92,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E31_f0_T2_61: chi0=-1 partner slopes [(91, 3), (92, 3)]
+  summary E31_f0_T2_61: solutions=4 at slopes [(91, -3), (91, 3)]; cusp residue classes=0
+  LIFT E32_f0_T2_63 partner slope (94,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E32_f0_T2_63 partner slope (95,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E32_f0_T2_63: chi0=-1 partner slopes [(94, 3), (95, 3)]
+  summary E32_f0_T2_63: solutions=4 at slopes [(94, -3), (94, 3)]; cusp residue classes=0
+  LIFT E33_f0_T2_65 partner slope (97,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E33_f0_T2_65 partner slope (98,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E33_f0_T2_65: chi0=-1 partner slopes [(97, 3), (98, 3)]
+  summary E33_f0_T2_65: solutions=4 at slopes [(97, -3), (97, 3)]; cusp residue classes=0
+  LIFT E34_f0_T2_67 partner slope (100,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E34_f0_T2_67 partner slope (101,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E34_f0_T2_67: chi0=-1 partner slopes [(100, 3), (101, 3)]
+  summary E34_f0_T2_67: solutions=4 at slopes [(100, -3), (100, 3)]; cusp residue classes=0
+  LIFT E35_f0_T2_69 partner slope (103,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E35_f0_T2_69 partner slope (104,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E35_f0_T2_69: chi0=-1 partner slopes [(103, 3), (104, 3)]
+  summary E35_f0_T2_69: solutions=4 at slopes [(103, -3), (103, 3)]; cusp residue classes=0
+  LIFT E36_f0_T2_71 partner slope (106,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E36_f0_T2_71 partner slope (107,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E36_f0_T2_71: chi0=-1 partner slopes [(106, 3), (107, 3)]
+  summary E36_f0_T2_71: solutions=4 at slopes [(106, -3), (106, 3)]; cusp residue classes=0
+  LIFT E37_f0_T2_73 partner slope (109,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E37_f0_T2_73 partner slope (110,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E37_f0_T2_73: chi0=-1 partner slopes [(109, 3), (110, 3)]
+  summary E37_f0_T2_73: solutions=4 at slopes [(109, -3), (109, 3)]; cusp residue classes=0
+  LIFT E38_f0_T2_75 partner slope (112,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E38_f0_T2_75 partner slope (113,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E38_f0_T2_75: chi0=-1 partner slopes [(112, 3), (113, 3)]
+  summary E38_f0_T2_75: solutions=4 at slopes [(112, -3), (112, 3)]; cusp residue classes=0
+  LIFT E39_f0_T2_77 partner slope (115,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E39_f0_T2_77 partner slope (116,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E39_f0_T2_77: chi0=-1 partner slopes [(115, 3), (116, 3)]
+  summary E39_f0_T2_77: solutions=4 at slopes [(115, -3), (115, 3)]; cusp residue classes=0
+  LIFT E40_f0_T2_79 partner slope (118,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E40_f0_T2_79 partner slope (119,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E40_f0_T2_79: chi0=-1 partner slopes [(118, 3), (119, 3)]
+  summary E40_f0_T2_79: solutions=4 at slopes [(118, -3), (118, 3)]; cusp residue classes=0
+  LIFT E41_f0_T2_81 partner slope (121,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E41_f0_T2_81 partner slope (122,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E41_f0_T2_81: chi0=-1 partner slopes [(121, 3), (122, 3)]
+  summary E41_f0_T2_81: solutions=4 at slopes [(121, -3), (121, 3)]; cusp residue classes=0
+  LIFT E42_f0_T2_83 partner slope (124,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E42_f0_T2_83 partner slope (125,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E42_f0_T2_83: chi0=-1 partner slopes [(124, 3), (125, 3)]
+  summary E42_f0_T2_83: solutions=4 at slopes [(124, -3), (124, 3)]; cusp residue classes=0
+  LIFT E43_f0_T2_85 partner slope (127,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E43_f0_T2_85 partner slope (128,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E43_f0_T2_85: chi0=-1 partner slopes [(127, 3), (128, 3)]
+  summary E43_f0_T2_85: solutions=4 at slopes [(127, -3), (127, 3)]; cusp residue classes=0
+  LIFT E44_f0_T2_87 partner slope (130,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E44_f0_T2_87 partner slope (131,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E44_f0_T2_87: chi0=-1 partner slopes [(130, 3), (131, 3)]
+  summary E44_f0_T2_87: solutions=4 at slopes [(130, -3), (130, 3)]; cusp residue classes=0
+  LIFT E45_f0_T2_89 partner slope (133,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E45_f0_T2_89 partner slope (134,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E45_f0_T2_89: chi0=-1 partner slopes [(133, 3), (134, 3)]
+  summary E45_f0_T2_89: solutions=4 at slopes [(133, -3), (133, 3)]; cusp residue classes=0
+  LIFT E46_f0_T2_91 partner slope (136,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E46_f0_T2_91 partner slope (137,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E46_f0_T2_91: chi0=-1 partner slopes [(136, 3), (137, 3)]
+  summary E46_f0_T2_91: solutions=4 at slopes [(136, -3), (136, 3)]; cusp residue classes=0
+  LIFT E47_f0_T2_93 partner slope (139,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E47_f0_T2_93 partner slope (140,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E47_f0_T2_93: chi0=-1 partner slopes [(139, 3), (140, 3)]
+  summary E47_f0_T2_93: solutions=4 at slopes [(139, -3), (139, 3)]; cusp residue classes=0
+  LIFT E48_f0_T2_95 partner slope (142,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E48_f0_T2_95 partner slope (143,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E48_f0_T2_95: chi0=-1 partner slopes [(142, 3), (143, 3)]
+  summary E48_f0_T2_95: solutions=4 at slopes [(142, -3), (142, 3)]; cusp residue classes=0
+  LIFT E49_f0_T2_97 partner slope (145,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E49_f0_T2_97 partner slope (146,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E49_f0_T2_97: chi0=-1 partner slopes [(145, 3), (146, 3)]
+  summary E49_f0_T2_97: solutions=4 at slopes [(145, -3), (145, 3)]; cusp residue classes=0
+  LIFT E50_f0_T2_99 partner slope (148,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E50_f0_T2_99 partner slope (149,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E50_f0_T2_99: chi0=-1 partner slopes [(148, 3), (149, 3)]
+  summary E50_f0_T2_99: solutions=4 at slopes [(148, -3), (148, 3)]; cusp residue classes=0
+  LIFT E51_f0_T2_101 partner slope (151,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E51_f0_T2_101 partner slope (152,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E51_f0_T2_101: chi0=-1 partner slopes [(151, 3), (152, 3)]
+  summary E51_f0_T2_101: solutions=4 at slopes [(151, -3), (151, 3)]; cusp residue classes=0
+  LIFT E52_f0_T2_103 partner slope (154,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E52_f0_T2_103 partner slope (155,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E52_f0_T2_103: chi0=-1 partner slopes [(154, 3), (155, 3)]
+  summary E52_f0_T2_103: solutions=4 at slopes [(154, -3), (154, 3)]; cusp residue classes=0
+  LIFT E53_f0_T2_105 partner slope (157,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E53_f0_T2_105 partner slope (158,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E53_f0_T2_105: chi0=-1 partner slopes [(157, 3), (158, 3)]
+  summary E53_f0_T2_105: solutions=4 at slopes [(157, -3), (157, 3)]; cusp residue classes=0
+  LIFT E54_f0_T2_107 partner slope (160,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E54_f0_T2_107 partner slope (161,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E54_f0_T2_107: chi0=-1 partner slopes [(160, 3), (161, 3)]
+  summary E54_f0_T2_107: solutions=4 at slopes [(160, -3), (160, 3)]; cusp residue classes=0
+  LIFT E55_f0_T2_109 partner slope (163,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E55_f0_T2_109 partner slope (164,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E55_f0_T2_109: chi0=-1 partner slopes [(163, 3), (164, 3)]
+  summary E55_f0_T2_109: solutions=4 at slopes [(163, -3), (163, 3)]; cusp residue classes=0
+  LIFT E56_f0_T2_111 partner slope (166,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E56_f0_T2_111 partner slope (167,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E56_f0_T2_111: chi0=-1 partner slopes [(166, 3), (167, 3)]
+  summary E56_f0_T2_111: solutions=4 at slopes [(166, -3), (166, 3)]; cusp residue classes=0
+  LIFT E57_f0_T2_113 partner slope (169,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E57_f0_T2_113 partner slope (170,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E57_f0_T2_113: chi0=-1 partner slopes [(169, 3), (170, 3)]
+  summary E57_f0_T2_113: solutions=4 at slopes [(169, -3), (169, 3)]; cusp residue classes=0
+  LIFT E58_f0_T2_115 partner slope (172,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E58_f0_T2_115 partner slope (173,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E58_f0_T2_115: chi0=-1 partner slopes [(172, 3), (173, 3)]
+  summary E58_f0_T2_115: solutions=4 at slopes [(172, -3), (172, 3)]; cusp residue classes=0
+  LIFT E59_f0_T2_117 partner slope (175,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E59_f0_T2_117 partner slope (176,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E59_f0_T2_117: chi0=-1 partner slopes [(175, 3), (176, 3)]
+  summary E59_f0_T2_117: solutions=4 at slopes [(175, -3), (175, 3)]; cusp residue classes=0
+  LIFT E60_f0_T2_119 partner slope (178,3) Rsrc=[[-2, 1], [-3, 2]] [in ref]
+  LIFT E60_f0_T2_119 partner slope (179,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E60_f0_T2_119: chi0=-1 partner slopes [(178, 3), (179, 3)]
+  summary E60_f0_T2_119: solutions=4 at slopes [(178, -3), (178, 3)]; cusp residue classes=0
+
+## (2) f0, uniform T(2,.) analysis (R30 symbolic engine, key affine in c = n-1): python3 -B experiments/round35_family_ecsym.py
+types 1642; generic matches 0; special lines examined 1438
+SOLUTION FAMILY beta=3 r=1 (A,B)=(-3,2) k = 1*c + 0 for c in residue classes [(1, 0)]
+SOLUTION FAMILY beta=3 r=1 (A,B)=(2,-3) k = 1*c + 0 for c in residue classes [(1, 0)]
+uniform statement valid for c > C0 = 9
+
+## (3) f0, uniform T(m>=3,.) analysis: python3 -B experiments/round35_family_ecsym_m3.py
+m>=3 types 14046; generic matches 0; special lines examined 11775; line matches 0
+uniform statement valid for c > C0 = 28
+
+## (4) f1 = T(2,5) family, T(2,.) layer, n = 4..18 (run stopped after n = 18 to free the CPU): python3 -B experiments/round28_finiteness_gsol.py f1_4_18.fam --ref "$REFC"
+  SOL E4_f1_T2_5 u=(7,-3) A=-4 B=3 n=-7 v=(3,-1) signs=[-1]
+  SOL E4_f1_T2_5 u=(7,-3) A=3 B=-4 n=7 v=(3,-1) signs=[-1]
+  SOL E4_f1_T2_5 u=(7,3) A=-4 B=3 n=-7 v=(3,1) signs=[-1]
+  SOL E4_f1_T2_5 u=(7,3) A=3 B=-4 n=7 v=(3,1) signs=[-1]
+  LIFT E4_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E4_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E4_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E4_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+  SOL E5_f1_T2_5 u=(7,-3) A=-5 B=4 n=-9 v=(3,-1) signs=[-1]
+  SOL E5_f1_T2_5 u=(7,-3) A=4 B=-5 n=9 v=(3,-1) signs=[-1]
+  SOL E5_f1_T2_5 u=(7,3) A=-5 B=4 n=-9 v=(3,1) signs=[-1]
+  SOL E5_f1_T2_5 u=(7,3) A=4 B=-5 n=9 v=(3,1) signs=[-1]
+  LIFT E5_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E5_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E5_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E5_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+  SOL E6_f1_T2_5 u=(7,-3) A=-6 B=5 n=-11 v=(3,-1) signs=[-1]
+  SOL E6_f1_T2_5 u=(7,-3) A=5 B=-6 n=11 v=(3,-1) signs=[-1]
+  SOL E6_f1_T2_5 u=(7,3) A=-6 B=5 n=-11 v=(3,1) signs=[-1]
+  SOL E6_f1_T2_5 u=(7,3) A=5 B=-6 n=11 v=(3,1) signs=[-1]
+  LIFT E6_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E6_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E6_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E6_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+  SOL E7_f1_T2_5 u=(7,-3) A=-7 B=6 n=-13 v=(3,-1) signs=[-1]
+  SOL E7_f1_T2_5 u=(7,-3) A=6 B=-7 n=13 v=(3,-1) signs=[-1]
+  SOL E7_f1_T2_5 u=(7,3) A=-7 B=6 n=-13 v=(3,1) signs=[-1]
+  SOL E7_f1_T2_5 u=(7,3) A=6 B=-7 n=13 v=(3,1) signs=[-1]
+  LIFT E7_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E7_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E7_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E7_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+  SOL E8_f1_T2_5 u=(7,-3) A=-8 B=7 n=-15 v=(3,-1) signs=[-1]
+  SOL E8_f1_T2_5 u=(7,-3) A=7 B=-8 n=15 v=(3,-1) signs=[-1]
+  SOL E8_f1_T2_5 u=(7,3) A=-8 B=7 n=-15 v=(3,1) signs=[-1]
+  SOL E8_f1_T2_5 u=(7,3) A=7 B=-8 n=15 v=(3,1) signs=[-1]
+  LIFT E8_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E8_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E8_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E8_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+  SOL E9_f1_T2_5 u=(7,-3) A=-9 B=8 n=-17 v=(3,-1) signs=[-1]
+  SOL E9_f1_T2_5 u=(7,-3) A=8 B=-9 n=17 v=(3,-1) signs=[-1]
+  SOL E9_f1_T2_5 u=(7,3) A=-9 B=8 n=-17 v=(3,1) signs=[-1]
+  SOL E9_f1_T2_5 u=(7,3) A=8 B=-9 n=17 v=(3,1) signs=[-1]
+  LIFT E9_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E9_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E9_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E9_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+  SOL E10_f1_T2_5 u=(7,-3) A=-10 B=9 n=-19 v=(3,-1) signs=[-1]
+  SOL E10_f1_T2_5 u=(7,-3) A=9 B=-10 n=19 v=(3,-1) signs=[-1]
+  SOL E10_f1_T2_5 u=(7,3) A=-10 B=9 n=-19 v=(3,1) signs=[-1]
+  SOL E10_f1_T2_5 u=(7,3) A=9 B=-10 n=19 v=(3,1) signs=[-1]
+  LIFT E10_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E10_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E10_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E10_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+  SOL E11_f1_T2_5 u=(7,-3) A=-11 B=10 n=-21 v=(3,-1) signs=[-1]
+  SOL E11_f1_T2_5 u=(7,-3) A=10 B=-11 n=21 v=(3,-1) signs=[-1]
+  SOL E11_f1_T2_5 u=(7,3) A=-11 B=10 n=-21 v=(3,1) signs=[-1]
+  SOL E11_f1_T2_5 u=(7,3) A=10 B=-11 n=21 v=(3,1) signs=[-1]
+  LIFT E11_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E11_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E11_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E11_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+  SOL E12_f1_T2_5 u=(7,-3) A=-12 B=11 n=-23 v=(3,-1) signs=[-1]
+  SOL E12_f1_T2_5 u=(7,-3) A=11 B=-12 n=23 v=(3,-1) signs=[-1]
+  SOL E12_f1_T2_5 u=(7,3) A=-12 B=11 n=-23 v=(3,1) signs=[-1]
+  SOL E12_f1_T2_5 u=(7,3) A=11 B=-12 n=23 v=(3,1) signs=[-1]
+  LIFT E12_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E12_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E12_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E12_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+  SOL E13_f1_T2_5 u=(7,-3) A=-13 B=12 n=-25 v=(3,-1) signs=[-1]
+  SOL E13_f1_T2_5 u=(7,-3) A=12 B=-13 n=25 v=(3,-1) signs=[-1]
+  SOL E13_f1_T2_5 u=(7,3) A=-13 B=12 n=-25 v=(3,1) signs=[-1]
+  SOL E13_f1_T2_5 u=(7,3) A=12 B=-13 n=25 v=(3,1) signs=[-1]
+  LIFT E13_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E13_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E13_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E13_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+  SOL E14_f1_T2_5 u=(7,-3) A=-14 B=13 n=-27 v=(3,-1) signs=[-1]
+  SOL E14_f1_T2_5 u=(7,-3) A=13 B=-14 n=27 v=(3,-1) signs=[-1]
+  SOL E14_f1_T2_5 u=(7,3) A=-14 B=13 n=-27 v=(3,1) signs=[-1]
+  SOL E14_f1_T2_5 u=(7,3) A=13 B=-14 n=27 v=(3,1) signs=[-1]
+  LIFT E14_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E14_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E14_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E14_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+  SOL E15_f1_T2_5 u=(7,-3) A=-15 B=14 n=-29 v=(3,-1) signs=[-1]
+  SOL E15_f1_T2_5 u=(7,-3) A=14 B=-15 n=29 v=(3,-1) signs=[-1]
+  SOL E15_f1_T2_5 u=(7,3) A=-15 B=14 n=-29 v=(3,1) signs=[-1]
+  SOL E15_f1_T2_5 u=(7,3) A=14 B=-15 n=29 v=(3,1) signs=[-1]
+  LIFT E15_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E15_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E15_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E15_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+  SOL E16_f1_T2_5 u=(7,-3) A=-16 B=15 n=-31 v=(3,-1) signs=[-1]
+  SOL E16_f1_T2_5 u=(7,-3) A=15 B=-16 n=31 v=(3,-1) signs=[-1]
+  SOL E16_f1_T2_5 u=(7,3) A=-16 B=15 n=-31 v=(3,1) signs=[-1]
+  SOL E16_f1_T2_5 u=(7,3) A=15 B=-16 n=31 v=(3,1) signs=[-1]
+  LIFT E16_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E16_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E16_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E16_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+  SOL E17_f1_T2_5 u=(7,-3) A=-17 B=16 n=-33 v=(3,-1) signs=[-1]
+  SOL E17_f1_T2_5 u=(7,-3) A=16 B=-17 n=33 v=(3,-1) signs=[-1]
+  SOL E17_f1_T2_5 u=(7,3) A=-17 B=16 n=-33 v=(3,1) signs=[-1]
+  SOL E17_f1_T2_5 u=(7,3) A=16 B=-17 n=33 v=(3,1) signs=[-1]
+  LIFT E17_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E17_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E17_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E17_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+  SOL E18_f1_T2_5 u=(7,-3) A=-18 B=17 n=-35 v=(3,-1) signs=[-1]
+  SOL E18_f1_T2_5 u=(7,-3) A=17 B=-18 n=35 v=(3,-1) signs=[-1]
+  SOL E18_f1_T2_5 u=(7,3) A=-18 B=17 n=-35 v=(3,1) signs=[-1]
+  SOL E18_f1_T2_5 u=(7,3) A=17 B=-18 n=35 v=(3,1) signs=[-1]
+  LIFT E18_f1_T2_5 partner slope (7,3) Rsrc=[[1, -1], [0, -1]] [in ref]
+  LIFT E18_f1_T2_5 partner slope (8,3) Rsrc=[[1, 0], [3, -1]] [in ref]
+  lifts E18_f1_T2_5: chi0=-1 partner slopes [(7, 3), (8, 3)]
+  summary E18_f1_T2_5: solutions=4 at slopes [(7, -3), (7, 3)]; cusp residue classes=0
+
+## (5) f0, T(m>=3,.) layer, exact enumeration with cusp lifting and --check, n = 4..32 (run stopped after n = 32; the uniform analysis (3) covers n >= 30):
+##     head -37 f0.fam > f0_4_40.fam; python3 -B experiments/round30_family_tmsol.py f0_4_40.fam --check
+  summary E4_f0_T2_7: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E5_f0_T2_9: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E6_f0_T2_11: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E7_f0_T2_13: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E8_f0_T2_15: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E9_f0_T2_17: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E10_f0_T2_19: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E11_f0_T2_21: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E12_f0_T2_23: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E13_f0_T2_25: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E14_f0_T2_27: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E15_f0_T2_29: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E16_f0_T2_31: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E17_f0_T2_33: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E18_f0_T2_35: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E19_f0_T2_37: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E20_f0_T2_39: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E21_f0_T2_41: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E22_f0_T2_43: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E23_f0_T2_45: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E24_f0_T2_47: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E25_f0_T2_49: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E26_f0_T2_51: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E27_f0_T2_53: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E28_f0_T2_55: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E29_f0_T2_57: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E30_f0_T2_59: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E31_f0_T2_61: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0
+  summary E32_f0_T2_63: Zbar-solutions m>=3,|n|>=3: 0 in F, 0 cusp classes; partner slopes (m, slope): 0; max slope height 0; lift checks ok 0 failed 0

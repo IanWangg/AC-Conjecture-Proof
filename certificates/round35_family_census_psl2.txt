@@ -1,0 +1,42 @@
+# Round 35 track family: PSL(2,l) quotient certificates deciding 38 of the 44 undecided census classes of results/round34_e562_census.txt as NON-trivial groups.
+# Line: QUOT r1 r2 l=L X=a,b,c,d Y=e,f,g,h : X=[[a,b],[c,d]], Y=[[e,f],[g,h]] in SL(2,F_L); claim r1(X,Y) = +-I, r2(X,Y) = +-I, X Y X^-1 Y^-1 != +-I.
+# Then x -> X, y -> Y induces G = <x,y | r1, r2> -> PSL(2,L) with non-abelian image, so G != 1 (proved per line).  Checkers: experiments/round35_family_quotcheck.py (Python) and experiments/round35_family_quotcheck.g (GAP).
+# Found by experiments/round35_family_psl2.py (trace coordinates of H = <x,y | x^p, y^q, (x^-b y)^2, (y^-d x)^2>).
+QUOT xxxxxxyXXXy xyyyyyyxYYYYY l=307 X=86,306,1,0 Y=0,168,254,58   # census len 24, local group order 12
+QUOT xxxxxyXXXXy xyyyyyyyxYYYY l=109 X=18,108,1,0 Y=1,72,46,43   # census len 24, local group order 12
+QUOT xxxxyXXXy xyyyyyyyyxYYYYY l=13 X=6,12,1,0 Y=0,1,12,2   # census len 24, local group order 12
+QUOT xxxxxxxxyXXXy xyyyyyyxYYYYY l=43 X=9,42,1,0 Y=2,4,13,5   # census len 26, local group order 0
+QUOT xxxxxxxyXXy xyyyyyyyxYYYYYY l=181 X=46,180,1,0 Y=0,73,119,53   # census len 26, local group order 0
+QUOT xxxxxyXXXXy xyyyyyyyyyxYYYY l=181 X=46,180,1,0 Y=1,31,8,68   # census len 26, local group order 0
+QUOT xxxxyXXXy xyyyyyyyyyyxYYYYY l=29 X=11,28,1,0 Y=3,21,16,6   # census len 26, local group order 0
+QUOT xxxxxxxyXXXXy xyyyyyyxYYYYY l=23 X=6,22,1,0 Y=0,10,16,4   # census len 26, local group order 12
+QUOT xxxxxxyXXXy xyyyyyyyxYYYYYY l=1223 X=342,1222,1,0 Y=4,211,14,433   # census len 26, local group order 12
+QUOT xxxxxyXXXXy xyyyyyyyyxYYYYY l=467 X=69,466,1,0 Y=1,286,203,151   # census len 26, local group order 12
+QUOT xxxxxyXXy xyyyyyyyyxYYYYYYY l=419 X=63,418,1,0 Y=2,388,32,133   # census len 26, local group order 12
+QUOT xxxxyXXXy xyyyyyyyyyxYYYYYY l=631 X=79,630,1,0 Y=0,321,344,23   # census len 26, local group order 12
+QUOT xxxxxxxxyXXXy xyyyyyyyxYYYYYY l=727 X=305,726,1,0 Y=0,546,241,23   # census len 28, local group order 0
+QUOT xxxxxxxyXXy xyyyyyyyyxYYYYYYY l=2521 X=77,2520,1,0 Y=0,1338,1415,275   # census len 28, local group order 0
+QUOT xxxxxxyXXXXXy xyyyyyyyyyxYYYY l=857 X=279,856,1,0 Y=2,844,73,383   # census len 28, local group order 0
+QUOT xxxxxxxyXXXXy xyyyyyyyxYYYYYY l=131 X=33,130,1,0 Y=3,127,62,5   # census len 28, local group order 12
+QUOT xxxxxxyXXXXXy xyyyyyyyyxYYYYY l=1871 X=600,1870,1,0 Y=2,1679,984,22   # census len 28, local group order 12
+QUOT xxxxxxyXXXy xyyyyyyyyxYYYYYYY l=1531 X=635,1530,1,0 Y=0,1451,555,324   # census len 28, local group order 12
+QUOT xxxxxyXXy xyyyyyyyyyxYYYYYYYY l=307 X=40,306,1,0 Y=6,224,117,19   # census len 28, local group order 12
+QUOT xxxxyXXXy xyyyyyyyyyyxYYYYYYY l=239 X=6,238,1,0 Y=0,22,76,54   # census len 28, local group order 12
+QUOT xxxxxxxxyXXXXXy xyyyyyyyxYYYYYY l=79 X=31,78,1,0 Y=0,65,17,18   # census len 30, local group order 12
+QUOT xxxxxyXXXXy xyyyyyyyyyyxYYYYYYY l=2143 X=558,2142,1,0 Y=0,1812,505,836   # census len 30, local group order 12
+QUOT xxxxxyXXy xyyyyyyyyyyxYYYYYYYYY l=1483 X=343,1482,1,0 Y=4,452,1481,145   # census len 30, local group order 12
+QUOT xxxxyXXXy xyyyyyyyyyyyxYYYYYYYY l=797 X=262,796,1,0 Y=1,307,605,35   # census len 30, local group order 12
+QUOT xxxyXXy xyyyyyyyyyyyyxYYYYYYYYY l=251 X=118,250,1,0 Y=1,122,206,33   # census len 30, local group order 12
+QUOT xxxxxxxyXXXXXXy xyyyyyyyyyxYYYYYY l=389 X=81,388,1,0 Y=3,333,63,121   # census len 32, local group order 12
+QUOT xxxxxxxyXXXXy xyyyyyyyyyxYYYYYYYY l=67 X=19,66,1,0 Y=0,3,22,22   # census len 32, local group order 12
+QUOT xxxxxxyXXXXXy xyyyyyyyyyyxYYYYYYY l=67 X=17,66,1,0 Y=10,36,38,23   # census len 32, local group order 12
+QUOT xxxxxxyXXXy xyyyyyyyyyyxYYYYYYYYY l=37 X=5,36,1,0 Y=0,4,9,7   # census len 32, local group order 12
+QUOT xxxxxyXXy xyyyyyyyyyyyxYYYYYYYYYY l=13 X=3,12,1,0 Y=1,2,2,5   # census len 32, local group order 12
+QUOT xxxxyXXXy xyyyyyyyyyyyyxYYYYYYYYY l=13 X=6,12,1,0 Y=1,5,8,2   # census len 32, local group order 12
+QUOT xxxyXXy xyyyyyyyyyyyyyxYYYYYYYYYY l=139 X=64,138,1,0 Y=0,100,82,18   # census len 32, local group order 12
+QUOT xxxxxxxyXXXXy xyyyyyyyyxYYYYYYY l=14519 X=3775,14518,1,0 Y=2,12134,8940,3256   # census len 30, local group order 12
+QUOT xxxxxxyXXXy xyyyyyyyyyxYYYYYYYY l=3673 X=821,3672,1,0 Y=0,2236,3057,970   # census len 30, local group order 12
+QUOT xxxxxyXXXXy xyyyyyyyyyyxYYYYY l=4861 X=17,4860,1,0 Y=0,2028,4547,2342   # census len 28, local group order 0
+QUOT xxxxxxyXXXXXy xyyyyyyyyyxYYYYYY l=172171 X=11580,172170,1,0 Y=0,2905,8653,5748   # census len 30, local group order 12
+QUOT xxxxxyXXXXy xyyyyyyyyyyyxYYYYYYYY l=54377 X=15368,54376,1,0 Y=1,1305,23798,7124   # census len 32, local group order 12
+QUOT xxxxxxxxyXXXXXy xyyyyyyyyxYYYYYYY l=69239 X=31646,69238,1,0 Y=0,17861,55454,28066   # census len 32, local group order 12
