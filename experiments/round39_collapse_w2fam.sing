@@ -1,0 +1,18 @@
+// independent check (Singular) of the identity (A - r) X = B^-2 (A - r) on the curve of Theorem U
+ring s = 0, (d,L,Li), dp;
+ideal curve = d^2*(L+1)^2*(L^2+1)*(L^2-L+1) - (L^6+L^5+L^4+L^3+L^2+L+1), L*Li-1;
+curve = std(curve);
+matrix A[2][2] = d,1,d^2-1,d;
+matrix Ai[2][2] = d,-1,-(d^2-1),d;
+matrix B[2][2] = L,0,0,Li;
+matrix B3i[2][2] = Li^3,0,0,L^3;
+matrix B2i[2][2] = Li^2,0,0,L^2;
+matrix I2[2][2] = 1,0,0,1;
+matrix X = B*Ai*B3i*A*B;
+poly Dn = L^2*d*(L^3+1);                       // r = Nm / Dn
+poly Nm = d^2*(L^2-1)*(L^3+1) + 1;
+matrix C = Dn*A - Nm*I2;                        // Dn * (A - r)
+matrix M = C*X - B2i*C;
+"entries of Dn*((A - r)X - B^-2(A - r)) modulo the curve:";
+reduce(M[1,1],curve); reduce(M[1,2],curve); reduce(M[2,1],curve); reduce(M[2,2],curve);
+quit;

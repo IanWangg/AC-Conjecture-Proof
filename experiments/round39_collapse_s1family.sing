@@ -1,0 +1,29 @@
+// Round 39, track collapse: Theorem S1 (research/round-39-collapse.md §4.4), exact part.
+// Shape 1 (canonical frame): W = x^K y^-1 x^-1 y x^-1 y^-1 x^-K x y^2, roots C0 = y^-1 x^-K x y^-1 x^K,
+// C1 = y^-1 x y^-1 x y^-1 x y^-1 x^-K x y x^K, C2 = TXtXXtxTxtXtxTxtZTz (tokens: z = x^K, Z = x^-K, t = y, T = y^-1).
+// Sub-family x = -c^2, x^K = c (valid when c^{2K-1} = (-1)^K): W(A,B) = -R(C,B), R = C B^-1 C^-2 B C^-2 B^-1 C B^2.
+// Family: C = diag(n, 1/n), B = (b1 1; b1 b4 - 1 b4), G2(b4) = 0, b1 = -1 - n^-2 - n^-4 - b4 n^-4.
+// Run: Singular -q experiments/round39_collapse_s1family.sing
+ring r = 0, (b1,b4,n,ni), dp;
+poly G2 = b4^2*(n^2-1)^2*(n^2+1) + b4*(n^10-2*n^6+1) + n^4;
+poly L4 = b1 + 1 + ni^2 + ni^4 + b4*ni^4;
+ideal K0 = std(ideal(n*ni-1, G2, L4));
+matrix C[2][2] = n,0,0,ni;  matrix Ci[2][2] = ni,0,0,n;
+matrix B[2][2] = b1,1,b1*b4-1,b4;  matrix Bi[2][2] = b4,-1,-(b1*b4-1),b1;
+matrix A[2][2] = -n^2,0,0,-ni^2;  matrix Ai[2][2] = -ni^2,0,0,-n^2;
+matrix R = C*Bi*Ci*Ci*B*Ci*Ci*Bi*C*B*B;
+"1. R + I modulo <n ni - 1, G2, b1 + 1 + ni^2 + ni^4 + b4 ni^4> (all 0: every root of G2 gives R = -I):";
+reduce(R[1,1]+1, K0); reduce(R[1,2], K0); reduce(R[2,1], K0); reduce(R[2,2]+1, K0);
+matrix U = Bi*Ci*A*Bi*C;
+matrix V = Bi*A*Bi*A*Bi*A*Bi*Ci*A*B*C;
+matrix Wm = Bi*Ai*B*Ai*Ai*B*A*Bi*A*B*Ai*B*A*Bi*A*B*Ci*Bi*C;
+poly d01 = (U[1,1]+U[2,2]) - (V[1,1]+V[2,2]);
+poly d12 = (V[1,1]+V[2,2]) - (Wm[1,1]+Wm[2,2]);
+"2. tr C0 - tr C2 modulo the family ideal (0: d12 = -d01 on the family):"; reduce(d01 + d12, K0);
+poly e = subst(d01, b1, -1-ni^2-ni^4-b4*ni^4);
+poly P = resultant(resultant(e, G2, b4), n*ni-1, ni);
+"3. irreducible factors of P(n) = Res(Res(d01, G2, b4), n ni - 1, ni) (d01 = 0 at a point over n only if P(n) = 0):";
+factorize(P);
+poly q = subst(b1*b4-1, b1, -1-ni^2-ni^4-b4*ni^4);
+"4. factors of the resultant for b1 b4 = 1 (reducible pairs):"; factorize(resultant(resultant(q, G2, b4), n*ni-1, ni));
+quit;

@@ -1,0 +1,68 @@
+# Round 39, track collapse: SL(2,p) representations of G_k = <x,y | W2_k>, 7 <= p <= 199 (experiments/round39_collapse_w2sl2.c)
+# 1. independent re-check of every REP line: python3 experiments/round39_collapse_w2check.py results/round39_collapse_w2reps.txt
+   REP lines OK 2057 BAD 0
+     sym: 2057, 2u=st: 2057, odd_center_only: 1290, odd_empty: 0, even_empty: 689, even_nonempty: 0, degenerate: 78
+# 2. python3 experiments/round39_collapse_w2cover.py results/round39_collapse_w2reps.txt stats
+   reps 2057 primes [13, 17, 19, 23, 29, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199]
+   sym = 1: 2057    2u = st (mod p): 2057
+   odd n reps 1368  with U != {} and center -33/2 not in U: 0  odd n with U = {}: 0
+   even n reps 689  full split (U = {}): 689
+# 3. fixed k (the joint unsplit set of m; [] = every m separated): python3 experiments/round39_collapse_w2cover.py results/round39_collapse_w2reps.txt fixed 3,4,5,6,7,8,9,10
+   k=3: 28 applicable reps (n even: 16, full split: 16); joint unsplit residues of m mod 20: []
+      p=41 N=21 k0=3 n=20 nU=0 U=[] A=(1, 12, 21, 7) B=(0, 40, 1, 3)
+      p=41 N=42 k0=3 n=20 nU=0 U=[] A=(1, 22, 7, 32) B=(0, 40, 1, 3)
+      p=67 N=22 k0=3 n=34 nU=0 U=[] A=(0, 4, 50, 29) B=(0, 66, 1, 54)
+      p=67 N=11 k0=3 n=34 nU=0 U=[] A=(0, 50, 4, 38) B=(0, 66, 1, 54)
+      p=73 N=37 k0=3 n=36 nU=0 U=[] A=(0, 3, 24, 7) B=(0, 72, 1, 6)
+      p=73 N=74 k0=3 n=36 nU=0 U=[] A=(0, 24, 3, 66) B=(0, 72, 1, 6)
+   k=4: 73 applicable reps (n even: 10, full split: 10); joint unsplit residues of m mod 22: []
+      p=43 N=7 k0=4 n=22 nU=0 U=[] A=(2, 12, 20, 13) B=(0, 42, 1, 21)
+      p=43 N=14 k0=4 n=22 nU=0 U=[] A=(2, 22, 16, 26) B=(0, 42, 1, 21)
+      p=67 N=33 k0=4 n=34 nU=0 U=[] A=(1, 12, 52, 22) B=(0, 66, 1, 7)
+      p=67 N=66 k0=4 n=34 nU=0 U=[] A=(2, 2, 8, 42) B=(0, 66, 1, 7)
+      p=109 N=108 k0=4 n=54 nU=0 U=[] A=(0, 24, 59, 8) B=(0, 108, 1, 36)
+      p=109 N=108 k0=4 n=54 nU=0 U=[] A=(0, 59, 24, 101) B=(0, 108, 1, 36)
+   k=5: 38 applicable reps (n even: 12, full split: 12); joint unsplit residues of m mod 42: []
+      p=83 N=41 k0=5 n=42 nU=0 U=[] A=(1, 36, 11, 65) B=(0, 82, 1, 7)
+      p=83 N=82 k0=5 n=42 nU=0 U=[] A=(2, 36, 40, 15) B=(0, 82, 1, 7)
+      p=89 N=45 k0=5 n=22 nU=0 U=[] A=(0, 25, 32, 30) B=(0, 88, 1, 42)
+      p=89 N=90 k0=5 n=22 nU=0 U=[] A=(0, 32, 25, 59) B=(0, 88, 1, 42)
+      p=113 N=112 k0=5 n=28 nU=0 U=[] A=(0, 3, 75, 35) B=(0, 112, 1, 59)
+      p=113 N=112 k0=5 n=28 nU=0 U=[] A=(0, 75, 3, 78) B=(0, 112, 1, 59)
+   k=6: 65 applicable reps (n even: 8, full split: 8); joint unsplit residues of m mod 14: []
+      p=113 N=57 k0=6 n=14 nU=0 U=[] A=(1, 16, 90, 85) B=(0, 112, 1, 104)
+      p=113 N=114 k0=6 n=14 nU=0 U=[] A=(1, 68, 12, 26) B=(0, 112, 1, 104)
+      p=167 N=83 k0=6 n=14 nU=0 U=[] A=(0, 36, 51, 16) B=(0, 166, 1, 148)
+      p=167 N=166 k0=6 n=14 nU=0 U=[] A=(0, 51, 36, 151) B=(0, 166, 1, 148)
+      p=173 N=174 k0=6 n=86 nU=0 U=[] A=(2, 15, 5, 38) B=(0, 172, 1, 134)
+      p=173 N=87 k0=6 n=86 nU=0 U=[] A=(2, 66, 59, 131) B=(0, 172, 1, 134)
+   k=7: 26 applicable reps (n even: 14, full split: 14); joint unsplit residues of m mod 34: []
+      p=67 N=68 k0=7 n=34 nU=0 U=[] A=(0, 4, 50, 3) B=(0, 66, 1, 53)
+      p=67 N=68 k0=7 n=34 nU=0 U=[] A=(0, 50, 4, 64) B=(0, 66, 1, 53)
+      p=73 N=72 k0=7 n=36 nU=0 U=[] A=(1, 27, 5, 63) B=(0, 72, 1, 4)
+      p=73 N=72 k0=7 n=36 nU=0 U=[] A=(2, 24, 34, 7) B=(0, 72, 1, 4)
+      p=73 N=36 k0=7 n=12 nU=0 U=[] A=(0, 11, 53, 4) B=(0, 72, 1, 21)
+      p=73 N=36 k0=7 n=12 nU=0 U=[] A=(0, 53, 11, 69) B=(0, 72, 1, 21)
+   k=8: 61 applicable reps (n even: 6, full split: 6); joint unsplit residues of m mod 22: []
+      p=43 N=44 k0=8 n=22 nU=0 U=[] A=(2, 13, 17, 25) B=(0, 42, 1, 34)
+      p=43 N=44 k0=8 n=22 nU=0 U=[] A=(2, 22, 11, 14) B=(0, 42, 1, 34)
+      p=127 N=21 k0=8 n=32 nU=0 U=[] A=(0, 12, 74, 28) B=(0, 126, 1, 77)
+      p=127 N=42 k0=8 n=32 nU=0 U=[] A=(0, 74, 12, 99) B=(0, 126, 1, 77)
+      p=199 N=200 k0=8 n=20 nU=0 U=[] A=(0, 13, 153, 35) B=(0, 198, 1, 8)
+      p=199 N=200 k0=8 n=20 nU=0 U=[] A=(0, 153, 13, 164) B=(0, 198, 1, 8)
+   k=9: 28 applicable reps (n even: 4, full split: 4); joint unsplit residues of m mod 78: []
+      p=157 N=79 k0=9 n=78 nU=0 U=[] A=(1, 132, 8, 115) B=(0, 156, 1, 108)
+      p=157 N=158 k0=9 n=78 nU=0 U=[] A=(3, 40, 46, 38) B=(0, 156, 1, 108)
+      p=163 N=82 k0=9 n=82 nU=0 U=[] A=(0, 40, 110, 7) B=(0, 162, 1, 20)
+      p=163 N=41 k0=9 n=82 nU=0 U=[] A=(0, 110, 40, 156) B=(0, 162, 1, 20)
+      p=23 N=24 k0=9 n=11 nU=1 U=[0] A=(2, 2, 1, 13) B=(0, 22, 1, 4)
+      p=23 N=24 k0=9 n=11 nU=1 U=[0] A=(2, 17, 2, 6) B=(0, 22, 1, 4)
+   k=10: 57 applicable reps (n even: 8, full split: 8); joint unsplit residues of m mod 22: []
+      p=43 N=21 k0=10 n=22 nU=0 U=[] A=(0, 8, 16, 33) B=(0, 42, 1, 7)
+      p=43 N=42 k0=10 n=22 nU=0 U=[] A=(0, 16, 8, 10) B=(0, 42, 1, 7)
+      p=79 N=78 k0=10 n=20 nU=0 U=[] A=(0, 2, 39, 55) B=(0, 78, 1, 43)
+      p=79 N=39 k0=10 n=20 nU=0 U=[] A=(0, 39, 2, 24) B=(0, 78, 1, 43)
+      p=107 N=108 k0=10 n=54 nU=0 U=[] A=(0, 24, 49, 5) B=(0, 106, 1, 10)
+      p=107 N=108 k0=10 n=54 nU=0 U=[] A=(0, 49, 24, 102) B=(0, 106, 1, 10)
+# 4. all k at once: python3 experiments/round39_collapse_w2cover.py results/round39_collapse_w2reps.txt ktest 20000
+   k in [1,20000]: covered 19720, uncovered 280: [1, 2, 164, 198, 217, 362, 371, 393, 495, 573, 693, 812, 881, 917, 988, 1091, 1097, 1230, 1245, 1254, 1343, 1427, 1450, 1518, 1559, 1736, 1758, 1848, 1981, 2022, 2147, 2180, 2190, 2333, 2364, 2373, 2374, 2395, 2399, 2501]

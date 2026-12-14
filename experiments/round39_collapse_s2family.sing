@@ -1,0 +1,46 @@
+// Round 39, track collapse: shape 2 on the K-free curve (research/round-39-collapse.md §4.4), exact part.
+// Shape 2 (canonical frame): W = x^K y^-1 x^-(K-1) y x^-1 y^-2 x^-(K-1) y; C0 = y x^-1 y x^(2K-2), C1 = y^2 x^K y x^(K-1) y x^(2K-2).
+// K-free family: x -> A = diag(mu, 1/mu), x^K -> C = diag(nu, 1/nu), D = x^-(K-1) -> C^-1 A, F(mu,nu) = 0,
+// y -> B = (b1 1; b1 b4 - 1 b4) with b4 = N/Dn, b1 = -mu^2 b4, N = mu/nu - nu/mu^3, Dn = mu^2 + mu^-2 - nu^2 - nu^-2.
+// Part 0 derives F and the lift from the saturated ideal; part 1 checks W = I on the family; part 2 writes
+// Dn^4 (tr C0 - tr C1) modulo the family ideal to results/round39_collapse_s2Tn.txt.
+// Run (from the repository root): Singular -q experiments/round39_collapse_s2family.sing
+LIB "primdec.lib";
+ring r0 = 0, (b1,b4,mu,mi,nu,ni), (lp(2),dp(4));
+matrix A0[2][2] = mu,0,0,mi;  matrix C0m[2][2] = nu,0,0,ni;  matrix D0[2][2] = ni*mu,0,0,nu*mi;
+matrix B0[2][2] = b1,1,b1*b4-1,b4;  matrix B0i[2][2] = b4,-1,-(b1*b4-1),b1;
+// W = I  <=>  B^2 A B^-1 = D B C B^-1 D  (lower-degree form)
+matrix E0 = B0*B0*A0*B0i - D0*B0*C0m*B0i*D0;
+ideal I0 = E0[1,1],E0[1,2],E0[2,1],E0[2,2], mu*mi-1, nu*ni-1;
+def S0 = sat(I0, (b1*b4-1)*(mu^2-1)*(nu^2-1)); ideal J0; if (typeof(S0)=="list") {J0=S0[1];} else {J0=S0;}
+ideal G0 = std(J0);
+"0. dim of the saturated K-free ideal:"; dim(G0);
+ideal El = eliminate(J0, b1*b4);
+poly Fz = mu^10*nu^2-2*mu^8*nu^2+mu^6*nu^6-mu^6*nu^4+mu^6-mu^4*nu^8+mu^4*nu^4-mu^4*nu^2+2*mu^2*nu^6-nu^6;
+ideal Qz = std(ideal(Fz, mu*mi-1, nu*ni-1));
+int i; int okF = 1;
+for (i=1;i<=size(El);i++) { if (reduce(El[i],Qz)!=0) {okF=0;} }
+"   every generator of the elimination ideal is a multiple of F (1 = yes):"; okF;
+"   F lies in the elimination ideal (0 = yes):"; reduce(Fz, std(El));
+"   lift: b4*Dn - N and b1 + mu^2 b4 lie in the saturated ideal (0 0 = yes):";
+reduce(b4*(mu^2+mi^2-nu^2-ni^2) - (mu*ni - mi^3*nu), G0); reduce(b1 + mu^2*b4, G0);
+ring r = 0, (mu,mi,nu,ni), dp;
+poly F = mu^10*nu^2-2*mu^8*nu^2+mu^6*nu^6-mu^6*nu^4+mu^6-mu^4*nu^8+mu^4*nu^4-mu^4*nu^2+2*mu^2*nu^6-nu^6;
+ideal Q = std(ideal(F, mu*mi-1, nu*ni-1));
+poly Dn = mu^2+mi^2-nu^2-ni^2;
+poly N = mu*ni - mi^3*nu;
+// Bs = Dn * diag(1/Dn,1) B diag(Dn,1) = (-mu^2 N, 1; -mu^2 N^2 - Dn^2, N), det Bs = Dn^2; Bsi = adj(Bs) = Dn * (conj. of B^-1)
+matrix Bs[2][2] = -mu^2*N, 1, -mu^2*N*N - Dn^2, N;
+matrix Bsi[2][2] = N, -1, mu^2*N*N + Dn^2, -mu^2*N;
+"1. det(Bs) - Dn^2 (0):"; det(Bs) - Dn^2;
+matrix A[2][2] = mu,0,0,mi;  matrix Ai[2][2] = mi,0,0,mu;
+matrix C[2][2] = nu,0,0,ni;  matrix D[2][2] = ni*mu,0,0,nu*mi;
+matrix Wm = C*Bsi*D*Bs*Ai*Bsi*Bsi*D*Bs;   // = Dn^5 W  (3 factors B^-1, 2 factors B)
+"   Dn^5 (W - I) modulo <F, mu mi - 1, nu ni - 1> (0 0 0 0):";
+reduce(Wm[1,1]-Dn^5,Q); reduce(Wm[1,2],Q); reduce(Wm[2,1],Q); reduce(Wm[2,2]-Dn^5,Q);
+matrix U = Bs*Ai*Bs*C*C*Ai*Ai;               // Dn^2 C0  (C0 = t X t z z X X)
+matrix V = Bs*Bs*C*Bs*C*Ai*Bs*C*C*Ai*Ai;     // Dn^4 C1  (C1 = t t z t z X t z z X X)
+poly Tn = reduce(Dn^2*(U[1,1]+U[2,2]) - (V[1,1]+V[2,2]), Q);
+"2. Dn^4 (tr C0 - tr C1) modulo the family ideal: number of terms"; size(Tn);
+write(":w results/round39_collapse_s2Tn.txt", Tn);
+quit;

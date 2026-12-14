@@ -1,0 +1,1174 @@
+# Round 39, track collapse: python3 experiments/round39_collapse_mine.py --two --json results/round39_collapse_ids.json
+# multi-K shapes: 93, cases 1226; one-step scan in F2 at K1 = 13, lifted to H and checked exactly
+#
+SHAPE 0  x+K y-1 x-1 y-1 x1 y1 x-K-1 y2  K=3,5,6 cases=504 (bad frame 0)  relator(H)=zTXTxtZxtt
+  templates 70, pair templates 462, one-step identities 40 (non-uniform one-step matches 0), two-step 21, components 9, reduced questions 14, observed pairs inside one component: 0
+  T0   C0  K=3        n=2   tZtzx
+  T1   C0  K=5,6      n=22  TXXTxtZxTzX
+  T2   C0  K=6        n=2   TztZxtZxttz
+  T3   C1  K=3,5,6    n=60  txtxxtZxtzx
+  T4   C0  K=5,6      n=21  TXTxtZxtZXTzz
+  T5   C0  K=5        n=14  TTzXTXtxtZtZtzx
+  T6   C0  K=3        n=2   TZXTXTXtxtZTTzz
+  T7   C0  K=3        n=2   TZXTZttzTXTxtzx
+  T8   C0  K=5        n=14  TZtzTXTxtZxtXTz
+  T9   C0  K=5,6      n=21  TxtZtzXTxtZxttz
+  T10  C0  K=5        n=14  TxtZxttzTXtZtzx
+  T11  C0  K=5        n=14  TzXTXTxtZxttZTz
+  T12  C0  K=5        n=14  TzXTXtxtZTxtZtz
+  T13  C0  K=5,6      n=21  TzXtZtxTxtZxttz
+  T14  C2  K=3        n=2   tZTTxxTXtXtZtzz
+  T15  C0  K=5        n=14  tZtXTxtZxttzTzx
+  T16  C3  K=3        n=2   TTxxTXtxtZXtZtzzX
+  T17  C1  K=6        n=2   TXTxtxxtxtxtxtZtz
+  T18  C0  K=5        n=14  TXXtzTXTxtZxtZxTz
+  T19  C0  K=3        n=2   TZXTXTXTxtZxttzzx
+  T20  C0  K=3        n=2   TZXTXTzXTXtxtZTzx
+  T21  C0  K=3        n=2   TZXTXtzTXTxtZxtzx
+  T22  C0  K=3        n=2   TZXTZXTTzXTXtxtzx
+  T23  C0  K=5        n=14  TZxtzTXTxtZxtXXTz
+  T24  C0  K=3        n=2   TxtZxttzTZxtZtzzX
+  T25  C4  K=3        n=2   TxxTXtxtZTXtZtzzX
+  T26  C0  K=5,6      n=21  TxxtZtzXXTxtZxttz
+  T27  C0  K=3        n=2   TzXTXtxtZTXTZXTzx
+  T28  C0  K=5,6      n=21  TzXXtZtxxTxtZxttz
+  T29  C0  K=3        n=2   tZtZxTxtZxttzTzzX
+  T30  C0  K=3        n=2   tZtZxtxtZTTzXTzzX
+  T31  C0  K=3        n=2   tZtZxxtZTTzXTXtzz
+  T32  C0  K=3        n=2   tZtZxxtZxttzTXTzz
+  T33  C0  K=3        n=2   txxtZxttzTXTZXtzx
+  T34  C0  K=3        n=2   tzTXTxtZxtXTZXTzx
+  T35  C0  K=5        n=14  TXTxtXTXTZTxttxxttz
+  T36  C0  K=5        n=14  TXTxtXTXtxtxtZTxttz
+  T37  C0  K=5        n=14  TXTxtZxxtZxTzXTXXtz
+  T38  C1  K=5        n=29  TXTxttxtxtxtZTxxttz
+  T39  C0  K=5        n=14  TXTxtxTXTXtxtZTTXtz
+  T40  C0  K=5        n=14  TXTxtxTXtxtxtZTXttz
+  T41  C1  K=5,6      n=36  TXTxtxtxtxtxtZTxttz
+  T42  C5  K=3        n=2   TZxxTxtZxttXtZtzzzX
+  T43  C0  K=5        n=14  TZxxtzTXTxtZxtXXXTz
+  T44  C0  K=6        n=7   TxxxtZtzXXXTxtZxttz
+  T45  C0  K=5        n=14  TzXTXTxtZxtXTxtZxtz
+  T46  C0  K=3        n=2   tZtZxxTzXTXtxtZTzzX
+  T47  C0  K=3        n=2   tZtZxxtzTXTxtZxtzzX
+  T48  C6  K=3        n=2   tZxttzTZxxTXTZXTzzX
+  T49  C0  K=5        n=14  tZxxxtZTTzXTXtXXtzx
+  T50  C1  K=5        n=29  txtxtxtXTXtxtZTTTzx
+  T51  C1  K=5,6      n=36  txtxxtXTXtxtZTTxtzx
+  T52  C1  K=5,6      n=36  txtxxtxTXtxtZTTXtzx
+  T53  C7  K=3        n=2   tzTZxxTxtZxtXtZtzzX
+  T54  C1  K=5,6      n=36  TXTXTXTXXTXTxtZxttxtz
+  T55  C0  K=5        n=14  TXTXTxtXTXTxtZxttxxtz
+  T56  C0  K=5        n=14  TXTxtXTXTXTxtZxtxxttz
+  T57  C0  K=5        n=14  TXTxtxTXXTXTxtZxttxtz
+  T58  C1  K=5        n=29  TXTxtxxxtxtxtxtZTXttz
+  T59  C0  K=5        n=14  TzTXTxtZxtXTxtZxttXTz
+  T60  C1  K=5        n=29  txtxtxtXTXTxtZxttxTzx
+  T61  C1  K=5        n=29  txtxtxtxTXTxtZxttXTzx
+  T62  C1  K=5        n=29  txtxtxtxTXtxtZTTXXTzx
+  T63  C1  K=5,6      n=36  txtxxtXTXTxtZxttxxtzx
+  T64  C1  K=5        n=29  TXTXTXTXXXTXTxtZxttxxtz
+  T65  C0  K=5        n=14  TXtxtXTXXTxtxTXTxtZxTzX
+  T66  C1  K=5,6      n=36  TXtxtxtxtxxtxTXTxtZxtzX
+  T67  C0  K=5        n=14  TzXXTXTxtZxtXTxtZxttxTz
+  T68  C0  K=5        n=14  TzXXXTXTxtZxttxTxtZxTzX
+  T69  C8  K=3        n=23  TZxxTxtzXtxtxtxtXTXtxtZTz
+  EDGE T0 ~ T4  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=t g=ZXTzz
+  EDGE T0 ~ T8  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=tZtxt g=t
+  EDGE T0 ~ T12  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=tZtzt g=tZtz
+  EDGE T0 ~ T23  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=tZtxxt g=t
+  EDGE T27 ~ T0  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=TzXTXtxtZ g=ZXtzx
+  EDGE T34 ~ T0  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=t g=ZXtzx
+  EDGE T46 ~ T0  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=tZtZxxTzXTXtxtZ g=tZtzx
+  EDGE T1 ~ T37  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=TXXTzXTXtxtZ g=ZxtzXTzXXTXtxt
+  EDGE T2 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TztZxtZxtt g=Tz
+  EDGE T5 ~ T0  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=1 g=1
+  EDGE T6 ~ T0  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=TZXTXTXtxtZ g=T
+  EDGE T7 ~ T0  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=TZXTZtt g=T
+  EDGE T9 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TxtZtzXTxtZxtt g=TxtZtzx
+  EDGE T10 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TxtZxtt g=1
+  EDGE T11 ~ T0  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=TzXTXTxtZxtt g=T
+  EDGE T11 ~ T45  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=TzXTXTxtZxttZ g=1
+  EDGE T13 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TzXtZtxTxtZxtt g=TzXtZtzx
+  EDGE T15 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=tZtXTxtZxtt g=tZtzx
+  EDGE T18 ~ T0  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=TXXt g=T
+  EDGE T19 ~ T0  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=TZXTXTXTxtZxtt g=T
+  EDGE T20 ~ T0  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=TZXTXTzXTXtxtZ g=T
+  EDGE T21 ~ T0  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=TZXTXt g=T
+  EDGE T22 ~ T0  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=TZXTZX g=T
+  EDGE T24 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TxtZxtt g=Zxx
+  EDGE T26 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TxxtZtzXXTxtZxtt g=TxxtZtzx
+  EDGE T28 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TzXXtZtxxTxtZxtt g=TzXXtZtzx
+  EDGE T29 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=tZtZxTxtZxtt g=tZtzx
+  EDGE T30 ~ T0  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=tZtZxtxtZ g=tZtzx
+  EDGE T31 ~ T0  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=tZtZxxtZ g=tZtzx
+  EDGE T32 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=tZtZxxtZxtt g=tZtzx
+  EDGE T33 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=txxtZxtt g=1
+  EDGE T43 ~ T0  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=TZxxt g=T
+  EDGE T44 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TxxxtZtzXXXTxtZxtt g=TxxxtZtzx
+  EDGE T47 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=tZtZxxt g=tZtzx
+  EDGE T49 ~ T0  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=tZxxxtZ g=1
+  EDGE T51 ~ T3  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=txtxxtXTXtxtZ g=1
+  EDGE T52 ~ T3  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=txtxxtxTXtxtZ g=1
+  EDGE T59 ~ T5  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=TzTXTxtZxtXTxtZxtt g=TzTXTxtZxtt
+  EDGE T63 ~ T3  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=txtxxtXTXTxtZxtt g=1
+  EDGE T68 ~ T1  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TzXXXTXTxtZxtt g=1
+  EDGE T1 ~ T0  two-step  via M=zXTXtxtxtZT  [T1: W^-1 c=TXtxtZ g=Zxt] [T0: W^+1 c=tZt g=tZT]
+  EDGE T1 ~ T65  two-step  via M=TTTzXTXtxtXTXXTxtZx  [T1: W^+1 c=TXXTxtZxT g=TXXTxtZx] [T65: W^+1 c=TXtxtXTXXTxtxTXTxtZxtt g=TXtxtXTXXTxtZx]
+  EDGE T3 ~ T17  two-step  via M=zxtxtxtxtZT  [T3: W^+1 c=txtxxtZxtt g=ZX] [T17: W^+1 c=TXTxtxxtxtxtxtZt g=TXTxtxxtxtxtxtZT]
+  EDGE T3 ~ T66  two-step  via M=zxtxtxxtxTXTxtZxttt  [T3: W^-1 c=txtxxtZx g=ZX] [T66: W^-1 c=TXtxtZ g=Zxtt]
+  EDGE T35 ~ T0  two-step  via M=txtZTTXtz  [T35: W^+1 c=TXTxtXTXTZTxttxxtt g=TXTxtXTXT] [T0: W^+1 c=tZxtt g=X]
+  EDGE T36 ~ T0  two-step  via M=zXTXtxtxtZT  [T36: W^+1 c=TXTxtXTXtxtxtZTxtt g=TXTxtXTXtxtxtZT] [T0: W^+1 c=tZt g=tZT]
+  EDGE T36 ~ T40  two-step  via M=ttzTXTxtXTXtxtxtZTXttzTXTxtZxxx  [T36: W^-1 c=TXTxtXTXtxtxtZTzXXTXtxtZ g=ZTT] [T40: W^-1 c=TXTxtxxTXtxtZ g=TXTxtZxxx]
+  EDGE T36 ~ T55  two-step  via M=tzTXTXTxtZx  [T36: W^+1 c=TXTxtXTXtxtxtZTxtt g=TXTxtXTXtxtxtZT] [T55: W^+1 c=TXTXTxtXTXTxtZxtt g=TXTXTxtZx]
+  EDGE T38 ~ T3  two-step  via M=txtZTzxtxtx  [T38: W^+1 c=TXTxttxtxtxtZTxxtt g=TXTxttxtx] [T3: W^+1 c=txtxxtZxtt g=txtx]
+  EDGE T38 ~ T41  two-step  via M=txtxtxtZTzx  [T38: W^+1 c=TXTxttxtxtxtZTxxtt g=TXTxttxtxtxtZTzx] [T41: W^+1 c=TXTxtxtxtxtxtZTxtt g=TXTxtxtxtxtxtZTzx]
+  EDGE T38 ~ T54  two-step  via M=tzTXTXTXTZX  [T38: W^+1 c=TXTxttxtxtxtZTxxtt g=TXTxttxtxtxtZT] [T54: W^+1 c=TXTXTXTXXTXTxtZxtt g=TXTXTXTZX]
+  EDGE T38 ~ T58  two-step  via M=txtxtxtZTzx  [T38: W^+1 c=TXTxttxtxtxtZTxxtt g=TXTxttxtxtxtZTzx] [T58: W^+1 c=TXTxtxxxtxtxtxtZTXtt g=TXTxtxxxtxtxtxtZTzx]
+  EDGE T38 ~ T60  two-step  via M=ttzTXTxttxtxtxtXTXTxtZxttxTxx  [T38: W^-1 c=TXTxttxtxtxtZX g=ZTT] [T60: W^-1 c=TXtxtZ g=Zx]
+  EDGE T38 ~ T61  two-step  via M=ttzTXTxttxtxtxtxTXTxtZxttXTxx  [T38: W^-1 c=TXTxttxtxtxtZx g=ZTT] [T61: W^-1 c=TXtxtZ g=Zx]
+  EDGE T38 ~ T64  two-step  via M=XtxtZTTzXXXXTXTxtZxttxxtzTXTXTXTT  [T38: W^+1 c=TXTxttxtxtxtZTzXXTXTxtZxtt g=TXTx] [T64: W^+1 c=TXTXTXTZxtt g=TXTXTXTT]
+  EDGE T39 ~ T0  two-step  via M=ttzTXTxtxtZtx  [T39: W^+1 c=TXTxtxTXTXtxtZTTXt g=TXTxtxTXTXtxtZTT] [T0: W^-1 c=tZtzTXtxtZ g=tZtx]
+  EDGE T39 ~ T57  two-step  via M=TXtxtZTTzXXTXTxtZxttxtzTXTxtxTX  [T39: W^-1 c=TXTxtxTXTXtxtZTTXX g=TXTxtxTX] [T57: W^+1 c=TXTxtxTZtt g=TXTxtxTX]
+  EDGE T50 ~ T3  two-step  via M=txtZTzxtxtx  [T50: W^-1 c=txtxtxtXTXtxtZ g=txtx] [T3: W^+1 c=txtxxtZxtt g=txtx]
+  EDGE T50 ~ T62  two-step  via M=TzxtxtxtxtZ  [T50: W^-1 c=txtxtxtXTXtxtZ g=txtxtxtZ] [T62: W^-1 c=txtxtxtxTXtxtZ g=txtxtxtZ]
+  EDGE T56 ~ T0  two-step  via M=TXtxtZTTXXtzxtx  [T56: W^+1 c=TXTxtXTXTXTxtZxtt g=TXTxt] [T0: W^+1 c=tZxxtt g=tx]
+  EDGE T67 ~ T0  two-step  via M=TTzXTXtxtZxxtZtzX  [T67: W^+1 c=TzXXTXTxtZxtXTxtZxtt g=TzXXTXTxtZxtt] [T0: W^+1 c=tZtzX g=tZtzX]
+  QUESTION C0 vs C1 : 475 cases
+  QUESTION C0 vs C8 : 17 cases
+  QUESTION C1 vs C3 : 1 cases
+  QUESTION C1 vs C4 : 1 cases
+  QUESTION C1 vs C6 : 1 cases
+  QUESTION C1 vs C7 : 1 cases
+  QUESTION C1 vs C2 : 1 cases
+  QUESTION C1 vs C5 : 1 cases
+  QUESTION C6 vs C8 : 1 cases
+  QUESTION C2 vs C8 : 1 cases
+  QUESTION C7 vs C8 : 1 cases
+  QUESTION C5 vs C8 : 1 cases
+  QUESTION C4 vs C8 : 1 cases
+  QUESTION C3 vs C8 : 1 cases
+#
+SHAPE 1  x+K y-1 x-1 y1 x-1 y-1 x-K-1 y2  K=4,6,7 cases=173 (bad frame 0)  relator(H)=zTXtXTZxtt
+  templates 36, pair templates 161, one-step identities 32 (non-uniform one-step matches 0), two-step 1, components 3, reduced questions 2, observed pairs inside one component: 0
+  T0   C0  K=4,7      n=4   TZxTz
+  T1   C0  K=6,7      n=10  TxTXtXTZxtz
+  T2   C1  K=4,6,7    n=33  TxTxTxTZxtz
+  T3   C0  K=4        n=1   TzTZtxTxtZTTz
+  T4   C0  K=6        n=1   txTxtZTZtzzXX
+  T5   C0  K=4        n=1   TXtXTZxttZTzTzx
+  T6   C0  K=4        n=1   TZtzTXtXTZxtxTz
+  T7   C0  K=6        n=9   TzTXtXTZxttZxTz
+  T8   C0  K=4        n=1   TzXtxTxtZTXtZtz
+  T9   C0  K=4        n=1   ttzTXtXTZTZxTzx
+  T10  C0  K=6,7      n=12  TXXXtxTxtZTTxxxTz
+  T11  C0  K=6        n=9   TXtXTZxxTZxTzXttz
+  T12  C0  K=6        n=9   TXtzTXtXTZxtZxxTz
+  T13  C0  K=4        n=1   TZxTXtzTXtXTZxtzx
+  T14  C0  K=4        n=1   TZxTZXTTzXtxTxtzx
+  T15  C0  K=6        n=9   TZxTZxTTzXtxTxtzX
+  T16  C0  K=6        n=9   TZxxtzTXtXTZxtXTz
+  T17  C0  K=6        n=9   TzXTXtXTZxttZxxTz
+  T18  C0  K=6        n=9   TXXXXtxTxtZTTxxxxTz
+  T19  C0  K=6        n=9   TXXtzTXtXTZxtZxxxTz
+  T20  C0  K=6        n=9   TXtXTXXXTZxTxxxxttz
+  T21  C0  K=4,6      n=10  TXtXTZxtZxtzTXtXTzx
+  T22  C1  K=6        n=16  TXtXTxTxTxTxTZxtttz
+  T23  C1  K=6,7      n=22  TXtXXtXtXtXtxTxtZTz
+  T24  C2  K=6        n=9   TXtXXtxTxtXtxTxtZTz
+  T25  C0  K=6        n=9   TZxxxtzTXtXTZxtXXTz
+  T26  C1  K=6        n=16  TxTxTxTxTXtXTZxtttz
+  T27  C0  K=6,7      n=12  TxxxxTXtXTZxttXXXTz
+  T28  C1  K=6        n=16  TXtXTxxTxTxTxTZxtXttz
+  T29  C1  K=6        n=16  TxTxTxTxxTXtXTZxttXtz
+  T30  C0  K=7        n=3   TxxxxxTXtXTZxttXXXXTz
+  T31  C1  K=6        n=16  txTxtXTxTxTxTZxtxTTzX
+  T32  C1  K=6        n=16  txTxtxTxTxTxTZxtXTTzX
+  T33  C0  K=6,7      n=12  txTxtxxxxTZxTXXXXTTzX
+  T34  C1  K=6,7      n=22  txTxxTxTxTxTXtXTZxtzX
+  T35  C0  K=7        n=3   txTxtxxxxxTZxTXXXXXTTzX
+  EDGE T1 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TxTXtXTZxtt g=1
+  EDGE T3 ~ T0  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=TzTZtxTxtZ g=Tz
+  EDGE T4 ~ T0  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=txTxtZ g=ZZxxTz
+  EDGE T5 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TXtXTZxtt g=ZXt
+  EDGE T6 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TZt g=1
+  EDGE T7 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=T g=1
+  EDGE T8 ~ T0  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=TzXtxTxtZ g=ZTz
+  EDGE T9 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=tt g=X
+  EDGE T10 ~ T0  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=TXXXtxTxtZ g=1
+  EDGE T11 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TXtXTZxxTZxTzXtt g=TXtXTZxxTZxTz
+  EDGE T12 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TXt g=1
+  EDGE T13 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TZxTXt g=TZxTz
+  EDGE T14 ~ T0  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=TZxTZX g=TZxTz
+  EDGE T15 ~ T0  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=TZxTZx g=TZxTz
+  EDGE T16 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TZxxt g=1
+  EDGE T17 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TzXTXtXTZxtt g=1
+  EDGE T18 ~ T0  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=TXXXXtxTxtZ g=1
+  EDGE T19 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TXXt g=1
+  EDGE T20 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TXtXTXXXTZxTxxxxtt g=TXtXTXXXTZxTz
+  EDGE T22 ~ T2  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TXtXTxTxTxTxTZxttt g=TXtXTx
+  EDGE T22 ~ T23  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=TXtXTxTxTxTxTZxtt g=ZTz
+  EDGE T25 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TZxxxt g=1
+  EDGE T26 ~ T2  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TxTxTxTxTXtXTZxtt g=1
+  EDGE T26 ~ T34  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TxTxTxTxTXtXTZxttt g=TXtXT
+  EDGE T27 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TxxxxTXtXTZxtt g=1
+  EDGE T28 ~ T2  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TXtXTxxTxTxTxTZxtXtt g=TXtXTxxTxTxTxTZxtz
+  EDGE T29 ~ T2  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TxTxTxTxxTXtXTZxtt g=1
+  EDGE T30 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TxxxxxTXtXTZxtt g=1
+  EDGE T31 ~ T2  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=txTxtXTxTxTxTZxtx g=txTxtXTxTxTxTZxtz
+  EDGE T32 ~ T2  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=txTxtxTxTxTxTZxtX g=txTxtxTxTxTxTZxtz
+  EDGE T33 ~ T0  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=txTxtxxxxTZxTXXXX g=txTxtxxxxTZxTz
+  EDGE T35 ~ T0  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=txTxtxxxxxTZxTXXXXX g=txTxtxxxxxTZxTz
+  EDGE T21 ~ T0  two-step  via M=zTXtXTxTZxt  [T21: W^+1 c=TXtXTZxtZxtzTXtXTx g=TXtXTZxtZxt] [T0: W^-1 c=TZxTzXtxTxtZ g=TZxt]
+  QUESTION C0 vs C1 : 164 cases
+  QUESTION C1 vs C2 : 9 cases
+#
+SHAPE 2  x+K y-1 x-K-1 y1 x-1 y-2 x-K-1 y1  K=4,6 cases=86 (bad frame 0)  relator(H)=zTZxtXTTZxt
+  templates 23, pair templates 84, one-step identities 20 (non-uniform one-step matches 0), two-step 1, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4        n=6   tXtzzXX
+  T1   C1  K=4,6      n=15  ttztzXtzzXX
+  T2   C0  K=6        n=5   tzXtXTTZxtzX
+  T3   C0  K=6        n=5   tzXtXTZTzXttz
+  T4   C1  K=6        n=4   TZxtzXtzXtzXtz
+  T5   C0  K=6        n=5   TZxtXTZTZxTxtzx
+  T6   C1  K=6        n=4   txTzXtXtzXtzXtz
+  T7   C0  K=4,6      n=11  txTZxTZTZTzXttzx
+  T8   C1  K=6        n=4   tztzXtzXtXTTZxtz
+  T9   C1  K=4,6      n=15  TZxtXTXtzXtzXtztzx
+  T10  C0  K=4        n=6   TZxtXTZXTXtzXtztzx
+  T11  C0  K=4        n=6   tztzXtXTZXTZTzXttzx
+  T12  C1  K=4        n=11  tztzXtzXtXTZTzXttzx
+  T13  C0  K=4        n=6   tXXTZxtXTTZxtzxtzzXX
+  T14  C0  K=4        n=6   tXXTZxtzTZxtXTxtzzXX
+  T15  C0  K=4        n=6   txTZxtzTZxtXTXXtzzXX
+  T16  C1  K=4        n=11  tzXtZTzXttzxtzXtzzXX
+  T17  C0  K=4        n=6   TZxtXTTZxTZxtzXtzXtzX
+  T18  C1  K=4        n=11  TZxtXTZXTZTZxTZxTxtzx
+  T19  C0  K=4        n=6   TZxtXTZXTZTZxTxtzxtzx
+  T20  C1  K=4        n=11  tztzXtzXtXTZXTTZxtztzx
+  T21  C0  K=4        n=6   tzxtxTZxTZTZXTZTzXttzx
+  T22  C0  K=4        n=6   TZxtXTZXTZXTXtzXtztzxtzx
+  EDGE T1 ~ T4  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=ttxTzXtZ g=ZZxxTZxTZxTzXt
+  EDGE T2 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=tzXtXTTZxt g=tzzXX
+  EDGE T2 ~ T3  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=tzXtXTTZxtXTTZxt g=1
+  EDGE T6 ~ T4  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=txTzXtZ g=1
+  EDGE T7 ~ T3  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=txTZxTZTZ g=txTZxT
+  EDGE T7 ~ T11  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=txTZxTZTZTzXtZ g=txTZxTZT
+  EDGE T8 ~ T1  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=tztzXtzXtXTTZxt g=tztzXtzzXX
+  EDGE T8 ~ T12  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=tztzXtzXtXTTZxtXTTZxt g=1
+  EDGE T9 ~ T6  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TZxtXTXtzXtzXtztx g=TZxtXTXtzXtzXtz
+  EDGE T10 ~ T5  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=TZxtXTZXTXtzXtztx g=TZxtXT
+  EDGE T10 ~ T19  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=TZxt g=ZXTZTZxTxtzxtzx
+  EDGE T12 ~ T20  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=tztzXtzXtXTZTzXtZ g=1
+  EDGE T13 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=tXXTZxtXTTZxt g=1
+  EDGE T14 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=tXXTZxt g=1
+  EDGE T15 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=txTZxt g=1
+  EDGE T16 ~ T1  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=tzXtZ g=1
+  EDGE T17 ~ T2  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TZxtXTTZxt g=ZxTZxT
+  EDGE T18 ~ T9  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=TZxtXTZXTZTZxTZxTxtx g=TZxtXT
+  EDGE T21 ~ T11  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=tzxtxTZxTZTZXTZ g=tzxtxTZxTZT
+  EDGE T22 ~ T19  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=TZxtXTZXTZXTXtzXtztzxtx g=TZxtXT
+  EDGE T5 ~ T0  two-step  via M=tzTZxtXTXtzX  [T5: W^+1 c=TZxtXTZTZxTxtx g=TZxtXTZT] [T0: W^-1 c=ttxTzXtZ g=Zx]
+  QUESTION C0 vs C1 : 86 cases
+#
+SHAPE 4  x+K y-1 x-1 y3 x1 y-1 x-K y-2  K=3,5,6 cases=61 (bad frame 0)  relator(H)=zTXtttxTZTT
+  templates 14, pair templates 39, one-step identities 8 (non-uniform one-step matches 0), two-step 0, components 6, reduced questions 14, observed pairs inside one component: 0
+  T0   C0  K=3        n=1   TZTzx
+  T1   C1  K=3        n=10  tZtzx
+  T2   C2  K=3,5,6    n=21  TXTTZTz
+  T3   C3  K=3,5,6    n=4   tXttZtz
+  T4   C0  K=5,6      n=10  TXtttZTz
+  T5   C1  K=5,6      n=4   tXTTTZtz
+  T6   C4  K=3        n=8   TXTTTTTZTz
+  T7   C3  K=3,5,6    n=15  TXtttttZTz
+  T8   C2  K=3,5,6    n=10  tXTTTTTZtz
+  T9   C5  K=3        n=3   tXtttttZtz
+  T10  C1  K=3,5,6    n=17  TXtXTTTxtZtz
+  T11  C0  K=3,5,6    n=8   tXTXtttxTZTz
+  T12  C5  K=3        n=6   TXttttttttZTz
+  T13  C4  K=3        n=5   tXTTTTTTTTZtz
+  EDGE T4 ~ T0  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=TXtttZT g=TXtttx
+  EDGE T5 ~ T1  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=tXTTTxtZ g=ZTzx
+  EDGE T7 ~ T3  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TXtttttZT g=TXtttxT
+  EDGE T8 ~ T2  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=tXTTTxtZ g=ZTzttxt
+  EDGE T10 ~ T1  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=TXtXTTTxtZ g=T
+  EDGE T11 ~ T0  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=tXTXtttxTZTT g=t
+  EDGE T12 ~ T9  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TXttttttttZT g=TXtttxT
+  EDGE T13 ~ T6  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=tXTTTxtZ g=ZTztttttxt
+  QUESTION C1 vs C2 : 10 cases
+  QUESTION C0 vs C1 : 9 cases
+  QUESTION C2 vs C3 : 9 cases
+  QUESTION C0 vs C2 : 7 cases
+  QUESTION C1 vs C3 : 5 cases
+  QUESTION C1 vs C4 : 4 cases
+  QUESTION C1 vs C5 : 3 cases
+  QUESTION C2 vs C4 : 3 cases
+  QUESTION C4 vs C5 : 3 cases
+  QUESTION C2 vs C5 : 2 cases
+  QUESTION C3 vs C4 : 2 cases
+  QUESTION C0 vs C3 : 2 cases
+  QUESTION C3 vs C5 : 1 cases
+  QUESTION C0 vs C4 : 1 cases
+#
+SHAPE 7  x+K y-2 x-1 y2 x-K-1 y-2 x-1 y2  K=5,6 cases=46 (bad frame 0)  relator(H)=zTTXttZxTTXtt
+  templates 14, pair templates 37, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 14, reduced questions 37, observed pairs inside one component: 0
+  T0   C0  K=5,6      n=10  TTXtttX
+  T1   C1  K=5,6      n=8   TTxtttx
+  T2   C2  K=5,6      n=14  TTXttXTZZx
+  T3   C3  K=5        n=8   TTXttXXXTz
+  T4   C4  K=5,6      n=10  TTXtttzzXX
+  T5   C5  K=5,6      n=8   TTxtttZZxx
+  T6   C6  K=5,6      n=6   TTxttxTzzX
+  T7   C7  K=5        n=1   TTxttxxxTZ
+  T8   C8  K=5        n=2   TTXttXXXTZx
+  T9   C9  K=6        n=8   TTXttXXXXTz
+  T10  C10 K=5        n=7   TTxttxxxTzX
+  T11  C11 K=6        n=1   TTxttxxxxTZ
+  T12  C12 K=6        n=2   TTXttXXXXTZx
+  T13  C13 K=6        n=7   TTxttxxxxTzX
+  QUESTION C0 vs C1 : 2 cases
+  QUESTION C0 vs C5 : 2 cases
+  QUESTION C0 vs C4 : 2 cases
+  QUESTION C0 vs C2 : 2 cases
+  QUESTION C1 vs C2 : 2 cases
+  QUESTION C4 vs C5 : 2 cases
+  QUESTION C2 vs C5 : 2 cases
+  QUESTION C2 vs C4 : 2 cases
+  QUESTION C2 vs C6 : 2 cases
+  QUESTION C1 vs C9 : 1 cases
+  QUESTION C11 vs C9 : 1 cases
+  QUESTION C1 vs C3 : 1 cases
+  QUESTION C1 vs C10 : 1 cases
+  QUESTION C0 vs C10 : 1 cases
+  QUESTION C3 vs C7 : 1 cases
+  QUESTION C10 vs C3 : 1 cases
+  QUESTION C3 vs C8 : 1 cases
+  QUESTION C3 vs C4 : 1 cases
+  QUESTION C3 vs C5 : 1 cases
+  QUESTION C3 vs C6 : 1 cases
+  QUESTION C2 vs C3 : 1 cases
+  QUESTION C10 vs C8 : 1 cases
+  QUESTION C10 vs C4 : 1 cases
+  QUESTION C10 vs C6 : 1 cases
+  QUESTION C10 vs C2 : 1 cases
+  QUESTION C1 vs C13 : 1 cases
+  QUESTION C0 vs C13 : 1 cases
+  QUESTION C13 vs C9 : 1 cases
+  QUESTION C12 vs C9 : 1 cases
+  QUESTION C6 vs C9 : 1 cases
+  QUESTION C2 vs C9 : 1 cases
+  QUESTION C4 vs C9 : 1 cases
+  QUESTION C5 vs C9 : 1 cases
+  QUESTION C12 vs C13 : 1 cases
+  QUESTION C13 vs C6 : 1 cases
+  QUESTION C13 vs C4 : 1 cases
+  QUESTION C13 vs C2 : 1 cases
+#
+SHAPE 8  x+K y-1 x1 y3 x-1 y-1 x-K y-2  K=4,6,7 cases=45 (bad frame 0)  relator(H)=zTxtttXTZTT
+  templates 12, pair templates 29, one-step identities 4 (non-uniform one-step matches 0), two-step 2, components 6, reduced questions 14, observed pairs inside one component: 0
+  T0   C0  K=4,6,7    n=18  TxTTZTz
+  T1   C1  K=4,6,7    n=3   txttZtz
+  T2   C2  K=4,6,7    n=16  TxtttZTz
+  T3   C3  K=4,6,7    n=7   txTTTZtz
+  T4   C4  K=4        n=7   TxTTTTTZTz
+  T5   C1  K=4,6,7    n=13  TxtttttZTz
+  T6   C0  K=4,6,7    n=8   txTTTTTZtz
+  T7   C5  K=4        n=2   txtttttZtz
+  T8   C3  K=7        n=5   TxtxTTTXtZtz
+  T9   C2  K=7        n=2   txTxtttXTZTz
+  T10  C5  K=4        n=5   TxttttttttZTz
+  T11  C4  K=4        n=4   txTTTTTTTTZtz
+  EDGE T5 ~ T1  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TxtttttZT g=TxtttXT
+  EDGE T6 ~ T0  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=txTTTXtZ g=ZTzttXt
+  EDGE T10 ~ T7  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TxttttttttZT g=TxtttXT
+  EDGE T11 ~ T4  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=txTTTXtZ g=ZTztttttXt
+  EDGE T8 ~ T3  two-step  via M=xTTTXtZtttztxTT  [T8: W^+1 c=TxtxTTTXtZt g=Txt] [T3: W^+1 c=txTTTZTT g=txTT]
+  EDGE T9 ~ T2  two-step  via M=xtttXTZTTTzTxtt  [T9: W^-1 c=txTTTXtZ g=ZtztxTTTX] [T2: W^-1 c=TxtttZ g=Txtt]
+  QUESTION C0 vs C1 : 9 cases
+  QUESTION C0 vs C2 : 7 cases
+  QUESTION C0 vs C3 : 5 cases
+  QUESTION C2 vs C3 : 5 cases
+  QUESTION C1 vs C2 : 3 cases
+  QUESTION C0 vs C4 : 3 cases
+  QUESTION C4 vs C5 : 3 cases
+  QUESTION C0 vs C5 : 2 cases
+  QUESTION C2 vs C4 : 2 cases
+  QUESTION C1 vs C4 : 2 cases
+  QUESTION C3 vs C4 : 1 cases
+  QUESTION C2 vs C5 : 1 cases
+  QUESTION C1 vs C5 : 1 cases
+  QUESTION C1 vs C3 : 1 cases
+#
+SHAPE 15  x+K y-1 x1 y-2 x-1 y4 x-K y-2  K=4,6,7 cases=27 (bad frame 0)  relator(H)=zTxTTXttttZTT
+  templates 6, pair templates 15, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 6, reduced questions 15, observed pairs inside one component: 0
+  T0   C0  K=4,6,7    n=11  TTTTZxtz
+  T1   C1  K=4,6,7    n=11  TxtttZTz
+  T2   C2  K=4,6,7    n=11  TTXttttZTz
+  T3   C3  K=4,6,7    n=11  TxtttttZTz
+  T4   C4  K=4        n=5   TTTTxTTTZtz
+  T5   C5  K=4        n=5   TxttttttttZTz
+  QUESTION C0 vs C1 : 3 cases
+  QUESTION C0 vs C2 : 3 cases
+  QUESTION C0 vs C3 : 3 cases
+  QUESTION C1 vs C2 : 3 cases
+  QUESTION C1 vs C3 : 3 cases
+  QUESTION C2 vs C3 : 3 cases
+  QUESTION C0 vs C4 : 1 cases
+  QUESTION C0 vs C5 : 1 cases
+  QUESTION C1 vs C4 : 1 cases
+  QUESTION C1 vs C5 : 1 cases
+  QUESTION C2 vs C4 : 1 cases
+  QUESTION C2 vs C5 : 1 cases
+  QUESTION C3 vs C4 : 1 cases
+  QUESTION C3 vs C5 : 1 cases
+  QUESTION C4 vs C5 : 1 cases
+#
+SHAPE 20  x+K y-1 x-1 y-1 x-K y2 x1 y-1  K=4,6,7 cases=19 (bad frame 0)  relator(H)=zTXTZttxT
+  templates 14, pair templates 13, one-step identities 10 (non-uniform one-step matches 0), two-step 1, components 3, reduced questions 2, observed pairs inside one component: 0
+  T0   C0  K=4,7      n=2   tZxtz
+  T1   C0  K=6,7      n=2   tZtXTTTz
+  T2   C1  K=4,6,7    n=19  tZxTTTTz
+  T3   C0  K=6        n=1   txtZtZtzTz
+  T4   C0  K=6,7      n=2   TZxtZtXTTzzX
+  T5   C0  K=4,6,7    n=3   tZtXTxtZtXTTzTz
+  T6   C0  K=6        n=1   TXTzXtZxtZxttxTz
+  T7   C0  K=4        n=1   TztxtZtZXtXtxTzx
+  T8   C0  K=6        n=1   tXTzXTZxxtZtXTTz
+  T9   C0  K=6        n=1   tZxxTzXTXtZtXTTz
+  T10  C2  K=4        n=1   TzTXtxtZtZXtXTTzx
+  T11  C0  K=6        n=1   tXXTzXTZxxxtZtXTTz
+  T12  C0  K=6        n=1   tZxxxTzXTXXtZtXTTz
+  T13  C0  K=6,7      n=2   TXTxxxxtZxtXXXXttxTz
+  EDGE T1 ~ T0  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=tZ g=Ztz
+  EDGE T1 ~ T5  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=tZtXTTZttxT g=1
+  EDGE T3 ~ T0  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=txtZ g=Zt
+  EDGE T4 ~ T0  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=TZxtZ g=T
+  EDGE T6 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TXTzXtZxtZxttxT g=TXTzXtZxtz
+  EDGE T8 ~ T0  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=tXTzXTZxxtZ g=tXTzXT
+  EDGE T9 ~ T0  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=tZxxTzXTXtZ g=tZxxTzXT
+  EDGE T11 ~ T0  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=tXXTzXTZxxxtZ g=tXXTzXT
+  EDGE T12 ~ T0  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=tZxxxTzXTXXtZ g=tZxxxTzXT
+  EDGE T13 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TXTxxxxtZxtXXXXttxT g=TXTxxxxtZxtz
+  EDGE T1 ~ T7  two-step  via M=ZtXtxTzxt  [T1: W^-1 c=txtZ g=ZtttxTzxt] [T7: W^-1 c=TztxtZ g=t]
+  QUESTION C0 vs C1 : 18 cases
+  QUESTION C1 vs C2 : 1 cases
+#
+SHAPE 22  x+K y-1 x1 y3 x-1 y-1 x+K-1 y-2  K=4,6 cases=17 (bad frame 0)  relator(H)=zTxtttXTzXTT
+  templates 17, pair templates 16, one-step identities 15 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4,6      n=17  TzTzzzX
+  T1   C1  K=4,6      n=2   TzXTzzzXX
+  T2   C1  K=4        n=1   TTXtZttZxtxTzTzXTzzXX
+  T3   C1  K=4        n=1   TTXtZttZxtxTzXTzXTzzX
+  T4   C1  K=4        n=1   TXtZttZxtxTTzTzXTzzXX
+  T5   C1  K=4        n=1   TXtZttZxtxTTzXTzXTzzX
+  T6   C1  K=4        n=1   TzTxtttXTzXTzTzXTzzXX
+  T7   C1  K=4        n=1   TzTxtttXTzXTzXTzXTzzX
+  T8   C1  K=4        n=1   TzXTzTTXtZttZxtxTzzXX
+  T9   C1  K=4        n=1   TzXTzTXtZttZxtxTTzzXX
+  T10  C1  K=4        n=1   TzXTzTzTxtttXTzXTzzXX
+  T11  C1  K=4        n=1   TzXTzXTTXtZttZxtxTzzX
+  T12  C1  K=4        n=1   TzXTzXTXtZttZxtxTTzzX
+  T13  C1  K=4        n=1   TzXTzXTzTxtttXTzXTzzX
+  T14  C1  K=4        n=1   TzTxtttXTzXTzxTzXTzzXXX
+  T15  C1  K=4        n=1   TzXTzxTTXtZttZxtxTzzXXX
+  T16  C1  K=4        n=1   TzXTzxTXtZttZxtxTTzzXXX
+  EDGE T2 ~ T1  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=TTXtZ g=z
+  EDGE T3 ~ T1  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=TTXtZ g=zX
+  EDGE T4 ~ T1  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=TXtZ g=z
+  EDGE T5 ~ T1  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=TXtZ g=zX
+  EDGE T6 ~ T1  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=T g=z
+  EDGE T7 ~ T1  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=T g=zX
+  EDGE T8 ~ T1  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=TzXTzTTXtZ g=TzXTzzzXX
+  EDGE T9 ~ T1  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=TzXTzTXtZ g=TzXTzzzXX
+  EDGE T10 ~ T1  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TzXTzT g=TzXTzzzXX
+  EDGE T11 ~ T1  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=TzXTzXTTXtZ g=TzXTzzzXX
+  EDGE T12 ~ T1  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=TzXTzXTXtZ g=TzXTzzzXX
+  EDGE T13 ~ T1  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TzXTzXT g=TzXTzzzXX
+  EDGE T14 ~ T1  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=T g=zx
+  EDGE T15 ~ T1  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=TzXTzxTTXtZ g=TzXTzzzXX
+  EDGE T16 ~ T1  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=TzXTzxTXtZ g=TzXTzzzXX
+  QUESTION C0 vs C1 : 17 cases
+#
+SHAPE 24  x+K y-1 x-1 y-2 x1 y4 x-K y-2  K=5,6 cases=15 (bad frame 0)  relator(H)=zTXTTxttttZTT
+  templates 5, pair templates 9, one-step identities 1 (non-uniform one-step matches 0), two-step 0, components 4, reduced questions 6, observed pairs inside one component: 0
+  T0   C0  K=5,6      n=6   TXTTZTz
+  T1   C1  K=5,6      n=7   TXtttZTz
+  T2   C0  K=6        n=3   ttttZTzx
+  T3   C2  K=5,6      n=7   TTxttttZTz
+  T4   C3  K=5,6      n=7   TXtttttZTz
+  EDGE T2 ~ T0  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=ttttZTT g=ZXTz
+  QUESTION C0 vs C1 : 3 cases
+  QUESTION C0 vs C2 : 3 cases
+  QUESTION C0 vs C3 : 3 cases
+  QUESTION C1 vs C2 : 2 cases
+  QUESTION C1 vs C3 : 2 cases
+  QUESTION C2 vs C3 : 2 cases
+#
+SHAPE 44  x+K y-1 x-1 y-2 x1 y1 x-K y-1 x-1 y3 x1 y-1  K=3,5,6 cases=8 (bad frame 0)  relator(H)=zTXTTxtZTXtttxT
+  templates 4, pair templates 6, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 4, reduced questions 6, observed pairs inside one component: 0
+  T0   C0  K=3,5,6    n=5   tzXTXtxtZ
+  T1   C1  K=3,5,6    n=5   TXTTzTXTxtZ
+  T2   C2  K=3        n=3   TTTTTxTzTXTxtZ
+  T3   C3  K=3        n=3   TXTTTTTTTzTXTxtZ
+  QUESTION C0 vs C1 : 3 cases
+  QUESTION C0 vs C2 : 1 cases
+  QUESTION C1 vs C2 : 1 cases
+  QUESTION C0 vs C3 : 1 cases
+  QUESTION C1 vs C3 : 1 cases
+  QUESTION C2 vs C3 : 1 cases
+#
+SHAPE 46  x+K y-1 x-1 y-2 x1 y1 x-K-1 y3 x-1 y-2  K=5,6 cases=6 (bad frame 0)  relator(H)=zTXTTxtZxtttXTT
+  templates 3, pair templates 3, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 3, reduced questions 3, observed pairs inside one component: 0
+  T0   C0  K=5,6      n=4   TXTxtZxTz
+  T1   C1  K=5,6      n=4   TTxtZxtttXTz
+  T2   C2  K=5,6      n=4   TXTxtZxttttz
+  QUESTION C0 vs C2 : 2 cases
+  QUESTION C0 vs C1 : 2 cases
+  QUESTION C1 vs C2 : 2 cases
+#
+SHAPE 63  x+K y-1 x-K-1 y-2 x-2 y3  K=5,6 cases=6 (bad frame 0)  relator(H)=zTZxTTXXttt
+  templates 4, pair templates 5, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 4, reduced questions 5, observed pairs inside one component: 0
+  T0   C0  K=5,6      n=4   TTTxttx
+  T1   C1  K=5,6      n=4   TTTxttzz
+  T2   C2  K=5        n=2   txxxTTxttzX
+  T3   C3  K=6        n=2   txxxxTTxttzX
+  QUESTION C0 vs C1 : 2 cases
+  QUESTION C0 vs C2 : 1 cases
+  QUESTION C1 vs C2 : 1 cases
+  QUESTION C0 vs C3 : 1 cases
+  QUESTION C1 vs C3 : 1 cases
+#
+SHAPE 66  x+K y-1 x-K-1 y3 x-2 y-2  K=5,6 cases=6 (bad frame 0)  relator(H)=zTZxtttXXTT
+  templates 3, pair templates 3, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 3, reduced questions 3, observed pairs inside one component: 0
+  T0   C0  K=5,6      n=4   TTTxttx
+  T1   C1  K=5,6      n=4   ttXTTzTzx
+  T2   C2  K=5,6      n=4   tttXTTzzXX
+  QUESTION C0 vs C2 : 2 cases
+  QUESTION C0 vs C1 : 2 cases
+  QUESTION C1 vs C2 : 2 cases
+#
+SHAPE 68  x+K y-1 x1 y2 x-1 y1 x-K-1 y2 x-1 y-3  K=5,7 cases=6 (bad frame 0)  relator(H)=zTxttXtZxttXTTT
+  templates 4, pair templates 5, one-step identities 0 (non-uniform one-step matches 0), two-step 1, components 3, reduced questions 3, observed pairs inside one component: 0
+  T0   C0  K=5        n=2   TxTXtZtttxTz
+  T1   C1  K=5,7      n=4   TxttZxtXTTTz
+  T2   C2  K=5,7      n=4   TxTXtZxTxTTzX
+  T3   C0  K=7        n=2   TxTXtZxttttxTTzX
+  EDGE T3 ~ T0  two-step  via M=XtZxtzTxt  [T3: W^-1 c=TxTXtZxt g=TxT] [T0: W^-1 c=TxTXtZ g=Txt]
+  QUESTION C0 vs C2 : 2 cases
+  QUESTION C1 vs C2 : 2 cases
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 72  x+K y-1 x-1 y-1 x-1 y2 x1 y-2 x1 y1 x-K y2  K=3,5,6 cases=5 (bad frame 0)  relator(H)=zTXTXttxTTxtZtt
+  templates 3, pair templates 3, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 3, reduced questions 3, observed pairs inside one component: 0
+  T0   C0  K=3,5,6    n=4   TXtttZTz
+  T1   C1  K=3,5,6    n=4   TXTXTTTxtZtz
+  T2   C2  K=3        n=2   TXTTTTTxTTxtZtz
+  QUESTION C0 vs C1 : 3 cases
+  QUESTION C0 vs C2 : 1 cases
+  QUESTION C1 vs C2 : 1 cases
+#
+SHAPE 73  x+K y-1 x-1 y1 x-1 y-1 x-1 y1 x2 y1 x-K y-2  K=4,5 cases=5 (bad frame 0)  relator(H)=zTXtXTXtxxtZTT
+  templates 4, pair templates 4, one-step identities 1 (non-uniform one-step matches 0), two-step 1, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4,5      n=3   TXXTxtZTz
+  T1   C1  K=4,5      n=3   TXXTXTXTXTxtZtz
+  T2   C0  K=5        n=2   TXXTxtxxtXTXtxxtZtz
+  T3   C1  K=5        n=2   TXXTxtxxtxtxtxxtZtz
+  EDGE T3 ~ T1  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=TXXTxtxTxtZ g=ZTz
+  EDGE T2 ~ T0  two-step  via M=TXtxxtZTTTzTXXX  [T2: W^+1 c=TXXTxtxxtXTXtxxtZTT g=TXXTxt] [T0: W^-1 c=TXXTxtZ g=TXXX]
+  QUESTION C0 vs C1 : 5 cases
+#
+SHAPE 75  x+K y-1 x-1 y1 x-1 y-1 x-K-1 y-1 x2 y2 x-2 y1  K=4,5 cases=5 (bad frame 0)  relator(H)=zTXtXTZxTxxttXXt
+  templates 4, pair templates 4, one-step identities 1 (non-uniform one-step matches 0), two-step 1, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4,5      n=3   TxxtXXtzXtZ
+  T1   C1  K=4,5      n=3   TxxTXXtzXtXtXtXtZ
+  T2   C0  K=5        n=2   TxxTXXtzTXtXTxxTxtZ
+  T3   C1  K=5        n=2   TxxTXXtzTxTxTxxTxtZ
+  EDGE T1 ~ T3  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=TxxTXXtzXtxTxtZ g=zTxTxTxxTxtZ
+  EDGE T2 ~ T0  two-step  via M=txTxtZTxxTXXtzXtX  [T2: W^-1 c=1 g=zTXtXX] [T0: W^+1 c=TxxttXXt g=zX]
+  QUESTION C0 vs C1 : 5 cases
+#
+SHAPE 77  x+K y-2 x-1 y3 x-K-1 y-2  K=4,6,7 cases=5 (bad frame 0)  relator(H)=zTTXtttZxTT
+  templates 4, pair templates 4, one-step identities 1 (non-uniform one-step matches 0), two-step 0, components 3, reduced questions 3, observed pairs inside one component: 0
+  T0   C0  K=4        n=2   tzXtZ
+  T1   C1  K=4,6,7    n=4   tzXTTTTZ
+  T2   C0  K=6,7      n=2   tzXTTTxtZx
+  T3   C2  K=4        n=2   tzXTTTxTTTTZx
+  EDGE T2 ~ T0  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=tzXTTTxttZ g=T
+  QUESTION C0 vs C1 : 3 cases
+  QUESTION C0 vs C2 : 1 cases
+  QUESTION C1 vs C2 : 1 cases
+#
+SHAPE 78  x+K y-2 x-K-1 y-2 x-1 y3  K=4,6,7 cases=5 (bad frame 0)  relator(H)=zTTZxTTXttt
+  templates 4, pair templates 4, one-step identities 1 (non-uniform one-step matches 0), two-step 0, components 3, reduced questions 3, observed pairs inside one component: 0
+  T0   C0  K=4        n=2   TZxTz
+  T1   C1  K=4,6,7    n=4   TZxTTXTzX
+  T2   C2  K=4        n=2   TZxTTTTTTz
+  T3   C0  K=6,7      n=2   TZxTTXttttzX
+  EDGE T3 ~ T0  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=TZxTTXttt g=t
+  QUESTION C0 vs C1 : 3 cases
+  QUESTION C0 vs C2 : 1 cases
+  QUESTION C1 vs C2 : 1 cases
+#
+SHAPE 80  x+K y-1 x-1 y-1 x-1 y-1 x-1 y3 x1 y1 x-K-1 y-1 x1 y-1  K=3,5,6 cases=4 (bad frame 0)  relator(H)=zTXTXTXtttxtZxTxT
+  templates 4, pair templates 3, one-step identities 1 (non-uniform one-step matches 0), two-step 0, components 3, reduced questions 2, observed pairs inside one component: 0
+  T0   C0  K=3,5,6    n=3   tzXTXtxtZ
+  T1   C1  K=5,6      n=3   tzXTXTTTTxtZ
+  T2   C1  K=3        n=1   tzXTXtxtxtxtZ
+  T3   C2  K=5        n=1   tzXTXTXTXTxtxTTxtxtxtZ
+  EDGE T1 ~ T2  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=tzXTXTTTxtxtxtZ g=zTXtxtxtxtZ
+  QUESTION C0 vs C1 : 3 cases
+  QUESTION C1 vs C2 : 1 cases
+#
+SHAPE 82  x+K y-1 x-1 y-1 x1 y1 x1 y-1 x-1 y-1 x1 y1 x-K y2 x-1 y-1  K=2,4,5 cases=4 (bad frame 0)  relator(H)=zTXTxtxTXTxtZttXT
+  templates 3, pair templates 2, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 3, reduced questions 2, observed pairs inside one component: 0
+  T0   C0  K=2,4,5    n=3   TXTxtZTzx
+  T1   C1  K=2,4,5    n=4   TXTxtZTTXTz
+  T2   C2  K=4        n=1   TzXTXTxtZtxtZtxTTz
+  QUESTION C0 vs C1 : 3 cases
+  QUESTION C1 vs C2 : 1 cases
+#
+SHAPE 83  x+K y-1 x-1 y-2 x1 y-1 x-1 y-2 x-K-1 y5  K=5,6 cases=4 (bad frame 0)  relator(H)=zTXTTxTXTTZxttttt
+  templates 5, pair templates 3, one-step identities 0 (non-uniform one-step matches 0), two-step 1, components 4, reduced questions 2, observed pairs inside one component: 0
+  T0   C0  K=5,6      n=3   TXTTZttttz
+  T1   C1  K=6        n=1   TXTTZxttttzX
+  T2   C2  K=6        n=1   TXTTZxttttttzx
+  T3   C3  K=6        n=1   TXTTZxtttttxtz
+  T4   C2  K=5,6      n=2   TXTTZxtxtttttz
+  EDGE T2 ~ T4  two-step  via M=TXTTxTXTTZxttttttxtttttzTXTTx  [T2: W^-1 c=TXTTZxttttttzttxtXttxtZ g=Xttxt] [T4: W^-1 c=TXTTZx g=TXTTx]
+  QUESTION C0 vs C2 : 3 cases
+  QUESTION C1 vs C3 : 1 cases
+#
+SHAPE 88  x+K y-1 x-1 y1 x-1 y-1 x-K y-1 x1 y2 x1 y-1 x1 y2  K=3,5,6 cases=4 (bad frame 0)  relator(H)=zTXtXTZTxttxTxtt
+  templates 3, pair templates 2, one-step identities 0 (non-uniform one-step matches 0), two-step 1, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=3,5,6    n=3   tZxTxttzx
+  T1   C1  K=3,5,6    n=4   txtxtxtZTTXtz
+  T2   C0  K=3        n=1   tzTXtXTZTxtXTZTxttz
+  EDGE T0 ~ T2  two-step  via M=XtXTXTZTxttzT  [T0: W^+1 c=tZxTxttxTxtt g=ZTxttzT] [T2: W^+1 c=t g=T]
+  QUESTION C0 vs C1 : 4 cases
+#
+SHAPE 95  x+K y-1 x1 y-1 x-K-1 y-1 x-1 y-1 x-1 y3  K=4,6,7 cases=4 (bad frame 0)  relator(H)=zTxTZxTXTXttt
+  templates 5, pair templates 3, one-step identities 2 (non-uniform one-step matches 0), two-step 0, components 3, reduced questions 2, observed pairs inside one component: 0
+  T0   C0  K=6,7      n=3   TZTXtttz
+  T1   C1  K=6,7      n=2   TZxttttz
+  T2   C1  K=4        n=1   TZxTXTXTz
+  T3   C2  K=4        n=1   TZxTXTXTxtxtz
+  T4   C1  K=6        n=1   tXTxTZxTXTXtttxtxtxtzX
+  EDGE T1 ~ T2  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=TZxtttt g=Tx
+  EDGE T4 ~ T2  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=tXTxTZxTXTXttt g=t
+  QUESTION C0 vs C1 : 3 cases
+  QUESTION C1 vs C2 : 1 cases
+#
+SHAPE 96  x+K y-1 x1 y-1 x1 y2 x-1 y-2 x-1 y1 x-K y2  K=4,6 cases=4 (bad frame 0)  relator(H)=zTxTxttXTTXtZtt
+  templates 3, pair templates 3, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 3, reduced questions 3, observed pairs inside one component: 0
+  T0   C0  K=4,6      n=3   TxtttZTz
+  T1   C1  K=4,6      n=3   TxTxTTTXtZtz
+  T2   C2  K=4        n=2   TxTTTTTXTTXtZtz
+  QUESTION C0 vs C1 : 2 cases
+  QUESTION C0 vs C2 : 1 cases
+  QUESTION C1 vs C2 : 1 cases
+#
+SHAPE 97  x+K y-1 x1 y-1 x1 y3 x-1 y-1 x-1 y1 x-K y-2  K=4,6 cases=4 (bad frame 0)  relator(H)=zTxTxtttXTXtZTT
+  templates 3, pair templates 3, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 3, reduced questions 3, observed pairs inside one component: 0
+  T0   C0  K=4,6      n=3   TxTTXTXtZTz
+  T1   C1  K=4,6      n=3   TxtxTTTXtZtz
+  T2   C2  K=4        n=2   TxTxTTTTTXtZTz
+  QUESTION C0 vs C1 : 2 cases
+  QUESTION C0 vs C2 : 1 cases
+  QUESTION C1 vs C2 : 1 cases
+#
+SHAPE 98  x+K y-2 x-K y-2 x-1 y2 x-1 y-2 x1 y1 x1 y2  K=3,5 cases=4 (bad frame 0)  relator(H)=zTTZTTXttXTTxtxtt
+  templates 3, pair templates 3, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 3, reduced questions 3, observed pairs inside one component: 0
+  T0   C0  K=3,5      n=3   TTXttttzTZ
+  T1   C1  K=3,5      n=3   TTXTXTTTxttztZ
+  T2   C2  K=3        n=2   TTXTTTTTxTTxttztZ
+  QUESTION C0 vs C1 : 2 cases
+  QUESTION C0 vs C2 : 1 cases
+  QUESTION C1 vs C2 : 1 cases
+#
+SHAPE 105  x+K y-1 x-1 y-1 x-1 y1 x-1 y2 x1 y1 x-K-1 y1 x1 y-2  K=3,5,6 cases=3 (bad frame 0)  relator(H)=zTXTXtXttxtZxtxTT
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=3,5,6    n=3   TXTXttxtZtz
+  T1   C1  K=3,5,6    n=3   TXTXttxtZxtxttz
+  QUESTION C0 vs C1 : 3 cases
+#
+SHAPE 106  x+K y-1 x-1 y-1 x-1 y1 x-K y-1 x1 y2 x1 y-1 x1 y2  K=3,5,6 cases=3 (bad frame 0)  relator(H)=zTXTXtZTxttxTxtt
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=3,5,6    n=3   tZxTxttzx
+  T1   C1  K=3,5,6    n=3   TXTXTXTZTxttz
+  QUESTION C0 vs C1 : 3 cases
+#
+SHAPE 114  x+K y-1 x-1 y-1 x-1 y3 x-K-1 y-1 x1 y-1  K=4,6,7 cases=3 (bad frame 0)  relator(H)=zTXTXtttZxTxT
+  templates 3, pair templates 2, one-step identities 1 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=6,7      n=2   tzXTTTTZ
+  T1   C0  K=4        n=1   tzXtxtxtZ
+  T2   C1  K=4,6,7    n=3   tzXTTTxtZx
+  EDGE T0 ~ T1  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=tzXTTTxtxtZ g=ztxtxtZ
+  QUESTION C0 vs C1 : 3 cases
+#
+SHAPE 118  x+K y-1 x-1 y-1 x1 y-1 x-1 y3 x1 y-1 x-1 y1 x1 y1 x-K y-2  K=3,4 cases=3 (bad frame 0)  relator(H)=zTXTxTXtttxTXtxtZTT
+  templates 4, pair templates 3, one-step identities 1 (non-uniform one-step matches 0), two-step 0, components 3, reduced questions 2, observed pairs inside one component: 0
+  T0   C0  K=4        n=2   TXTxxTXtxtZTz
+  T1   C1  K=3,4      n=2   TXTxTXTTXtxtZTz
+  T2   C2  K=3        n=1   TZxxTzXTXtxtZTz
+  T3   C1  K=4        n=1   TXTxtXTTTTTXtxtZtz
+  EDGE T3 ~ T1  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=TXTxtXTTTxtXtxtZ g=ZTzTXTxttxtXtxt
+  QUESTION C0 vs C1 : 2 cases
+  QUESTION C1 vs C2 : 1 cases
+#
+SHAPE 119  x+K y-1 x-1 y-1 x1 y-1 x2 y1 x-K y-1 x-1 y-1 x-1 y3  K=4,5 cases=3 (bad frame 0)  relator(H)=zTXTxTxxtZTXTXttt
+  templates 3, pair templates 2, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 3, reduced questions 2, observed pairs inside one component: 0
+  T0   C0  K=4,5      n=2   TzTXTxxtZ
+  T1   C1  K=4,5      n=3   TTTTzTXXtxtZ
+  T2   C2  K=4        n=1   TXTXTxtxTTxtxtzTXXtxtZ
+  QUESTION C0 vs C1 : 2 cases
+  QUESTION C1 vs C2 : 1 cases
+#
+SHAPE 120  x+K y-1 x-1 y-1 x1 y3 x-1 y-1 x1 y1 x-K y1 x1 y-2 x-1 y-1  K=3,4 cases=3 (bad frame 0)  relator(H)=zTXTxtttXTxtZtxTTXT
+  templates 4, pair templates 3, one-step identities 1 (non-uniform one-step matches 0), two-step 0, components 3, reduced questions 2, observed pairs inside one component: 0
+  T0   C0  K=4        n=2   TXXtxtZtxtXTz
+  T1   C1  K=3,4      n=2   TXTTXTxtZtxTXTz
+  T2   C2  K=3        n=1   TZxtxtZtzXXtXTz
+  T3   C1  K=4        n=1   TXTxtttttxtZtxTXTz
+  EDGE T3 ~ T1  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=TXTxtttttxtZtxTXT g=TXTxtttttxt
+  QUESTION C0 vs C1 : 2 cases
+  QUESTION C1 vs C2 : 1 cases
+#
+SHAPE 138  x+K y-1 x-1 y2 x1 y-1 x-1 y2 x-K y-2  K=3,5,6 cases=3 (bad frame 0)  relator(H)=zTXttxTXttZTT
+  templates 4, pair templates 3, one-step identities 2 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=3        n=1   TzTXttZTz
+  T1   C0  K=5,6      n=2   TXttZTZtzx
+  T2   C1  K=3,5      n=2   tzTTxtZtzx
+  T3   C1  K=6        n=1   TXttZTzxtzx
+  EDGE T1 ~ T0  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=TXttZTT g=ZXTz
+  EDGE T3 ~ T2  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TXttZTT g=ZXT
+  QUESTION C0 vs C1 : 3 cases
+#
+SHAPE 139  x+K y-1 x-1 y3 x-1 y-1 x-1 y-1 x1 y1 x-K-1 y-1 x1 y-1  K=3,5,6 cases=3 (bad frame 0)  relator(H)=zTXtttXTXTxtZxTxT
+  templates 3, pair templates 2, one-step identities 1 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=3,5,6    n=3   tzXTXtxtZ
+  T1   C1  K=5,6      n=2   tzXTXTTTTxtZ
+  T2   C1  K=3        n=1   tzXTXtxtxtxtZ
+  EDGE T1 ~ T2  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=1 g=zTXttttxtZ
+  QUESTION C0 vs C1 : 3 cases
+#
+SHAPE 162  x+K y-1 x-K-1 y-3 x-1 y1 x-1 y3  K=4,5 cases=3 (bad frame 0)  relator(H)=zTZxTTTXtXttt
+  templates 4, pair templates 2, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 4, reduced questions 2, observed pairs inside one component: 0
+  T0   C0  K=4,5      n=2   TTTxttx
+  T1   C1  K=4,5      n=2   TTXtttzz
+  T2   C2  K=4        n=1   TXXTTTXtttz
+  T3   C3  K=4        n=1   TzXTTTXtttz
+  QUESTION C0 vs C1 : 2 cases
+  QUESTION C2 vs C3 : 1 cases
+#
+SHAPE 164  x+K y-1 x-K-1 y1 x-1 y-3 x+K-1 y-1 x-K-1 y3  K=3,4 cases=3 (bad frame 0)  relator(H)=zTZxtXTTTzXTZxttt
+  templates 3, pair templates 2, one-step identities 1 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=3,4      n=2   TZxTz
+  T1   C1  K=3,4      n=3   TZxTTTTXTTTzX
+  T2   C0  K=4        n=1   TZxtttttXTTTzX
+  EDGE T2 ~ T0  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=TZxttt g=ZxtttxTTz
+  QUESTION C0 vs C1 : 3 cases
+#
+SHAPE 166  x+K y-1 x-K-1 y3 x-1 y1 x-1 y-3  K=4,6 cases=3 (bad frame 0)  relator(H)=zTZxtttXtXTTT
+  templates 5, pair templates 3, one-step identities 1 (non-uniform one-step matches 0), two-step 0, components 4, reduced questions 2, observed pairs inside one component: 0
+  T0   C0  K=4        n=2   TTTTxtttx
+  T1   C1  K=4        n=1   ttttXTTTzz
+  T2   C2  K=6        n=1   ttxTTTzzXX
+  T3   C1  K=4        n=1   tttxTTTzXtz
+  T4   C3  K=6        n=1   TXXXXtttXTTTz
+  EDGE T1 ~ T3  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=ttttXTTT g=1
+  QUESTION C0 vs C1 : 2 cases
+  QUESTION C2 vs C3 : 1 cases
+#
+SHAPE 168  x+K y-1 x1 y-1 x-K-1 y-2 x-1 y-1 x-1 y4  K=4,6,7 cases=3 (bad frame 0)  relator(H)=zTxTZxTTXTXtttt
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4,6,7    n=3   TZxTTXTzX
+  T1   C1  K=4,6,7    n=3   TZxTXTXttttz
+  QUESTION C0 vs C1 : 3 cases
+#
+SHAPE 169  x+K y-1 x1 y-1 x-K-1 y4 x-1 y-1 x-1 y-2  K=4,6,7 cases=3 (bad frame 0)  relator(H)=zTxTZxttttXTXTT
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4,6,7    n=3   TZxttttz
+  T1   C1  K=4,6,7    n=3   TZxttttXTXTz
+  QUESTION C0 vs C1 : 3 cases
+#
+SHAPE 170  x+K y-1 x1 y2 x-1 y-1 x1 y2 x-K y-2  K=4,6,7 cases=3 (bad frame 0)  relator(H)=zTxttXTxttZTT
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4,6,7    n=3   TTXtZxTztz
+  T1   C1  K=4,6,7    n=3   TTXtZxTZxtz
+  QUESTION C0 vs C1 : 3 cases
+#
+SHAPE 179  x+K y-1 x+K y-1 x-1 y2 x-K y-1 x1 y1 x1 y1  K=3,5 cases=2 (bad frame 0)  relator(H)=zTzTXttZTxtxt
+  templates 4, pair templates 2, one-step identities 2 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=5        n=1   ttzzx
+  T1   C1  K=5        n=1   txtzzxx
+  T2   C1  K=3        n=1   tzTTxtZtzx
+  T3   C0  K=3        n=1   txtxtzTzTXttzx
+  EDGE T0 ~ T3  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=ttzTTxtZtZ g=1
+  EDGE T2 ~ T1  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=tzTTxtZtZ g=x
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 180  x+K y-1 x+K y-1 x-K y2 x-1 y-1 x1 y1 x1 y1  K=3,5 cases=2 (bad frame 0)  relator(H)=zTzTZttXTxtxt
+  templates 4, pair templates 2, one-step identities 2 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=5        n=1   ttzzx
+  T1   C1  K=5        n=1   txtzzxx
+  T2   C1  K=3        n=1   txTTztZtzx
+  T3   C0  K=3        n=1   ttXTxtxtzTztzx
+  EDGE T0 ~ T3  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=tZtZ g=Z
+  EDGE T2 ~ T1  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=txTTztZtZ g=x
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 187  x+K y-1 x-1 y-1 x-1 y-1 x-1 y4 x-K-1 y-1 x2 y-1  K=4,6 cases=2 (bad frame 0)  relator(H)=zTXTXTXttttZxTxxT
+  templates 3, pair templates 2, one-step identities 1 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=6        n=1   tzXTTTTZ
+  T1   C0  K=4        n=1   tzXtxtxtZ
+  T2   C1  K=4,6      n=2   tzXTTTTxtxtZ
+  EDGE T0 ~ T1  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=tzXTTTTxtxtxtZ g=zxtxtxtZ
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 188  x+K y-1 x-1 y-1 x-1 y-1 x1 y1 x-K-1 y2 x-1 y-1 x1 y2 x-1 y-1  K=3,5 cases=2 (bad frame 0)  relator(H)=zTXTXTxtZxttXTxttXT
+  templates 4, pair templates 2, one-step identities 2 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=3        n=1   TZtZxttXTz
+  T1   C1  K=3        n=1   tZxttXTzTzx
+  T2   C1  K=5        n=1   TXTXTZtZxttXTz
+  T3   C0  K=5        n=1   tZxttXTzTXTXTzx
+  EDGE T1 ~ T2  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=tZxttXTxttXT g=ZXtZxttXTz
+  EDGE T3 ~ T0  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=tZxttXT g=t
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 191  x+K y-1 x-1 y-1 x-1 y1 x-1 y2 x1 y1 x-K y-1 x1 y1 x1 y-1  K=3,5 cases=2 (bad frame 0)  relator(H)=zTXTXtXttxtZTxtxT
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=3,5      n=2   tzTXTXttxtZ
+  T1   C1  K=3,5      n=2   ttttzTXTTxtxtZ
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 192  x+K y-1 x-1 y-1 x-1 y1 x-1 y2 x1 y1 x-K-1 y-2 x1 y1  K=4,6 cases=2 (bad frame 0)  relator(H)=zTXTXtXttxtZxTTxt
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4,6      n=2   TzXTXTTxtxtZx
+  T1   C1  K=4,6      n=2   TTTTzXTXTXttxtZx
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 196  x+K y-1 x-1 y-1 x-1 y3 x-K y1 x2 y-1 x1 y-1 x-1 y-1  K=4,5 cases=2 (bad frame 0)  relator(H)=zTXTXtttZtxxTxTXT
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4,5      n=2   txxTXTzTZ
+  T1   C1  K=4,5      n=2   txxTXTzttttZ
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 197  x+K y-1 x-1 y-1 x-1 y3 x1 y-1 x1 y1 x-K y-2  K=5,6 cases=2 (bad frame 0)  relator(H)=zTXTXtttxTxtZTT
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=5,6      n=2   TXTTxTxtZTz
+  T1   C1  K=5,6      n=2   TXtXTTTxtZtz
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 198  x+K y-1 x-1 y-1 x-1 y4 x-1 y-1 x-K-1 y-1 x2 y-1  K=4,6 cases=2 (bad frame 0)  relator(H)=zTXTXttttXTZxTxxT
+  templates 3, pair templates 2, one-step identities 1 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4        n=1   tzXtxtxtZ
+  T1   C1  K=4,6      n=2   tzXTTTTxtxtZ
+  T2   C0  K=6        n=1   tzXXTXTTTTTxtxtZ
+  EDGE T2 ~ T0  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=1 g=zTXTXtttttxtZ
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 201  x+K y-1 x-1 y-1 x1 y-2 x-1 y1 x1 y1 x-K y-1 x1 y3 x-1 y-1  K=3,4 cases=2 (bad frame 0)  relator(H)=zTXTxTTXtxtZTxtttXT
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=3,4      n=2   TXTxTXtxtZTzx
+  T1   C1  K=3,4      n=2   TXTxTXtxtZTTXTz
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 202  x+K y-1 x-1 y-1 x1 y-2 x-1 y1 x1 y1 x-K-1 y-2 x-1 y3  K=4,5 cases=2 (bad frame 0)  relator(H)=zTXTxTTXtxtZxTTXttt
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4,5      n=2   TXTxTXtxtZxTz
+  T1   C1  K=4,5      n=2   TXTxTXtxtZxTTXTzX
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 203  x+K y-1 x-1 y-1 x1 y-2 x-1 y1 x1 y1 x-K-1 y3 x-1 y-2  K=4,5 cases=2 (bad frame 0)  relator(H)=zTXTxTTXtxtZxtttXTT
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4,5      n=2   TXTxTXtxtZxttttz
+  T1   C1  K=4,5      n=2   TXTxTXtxtZxtttXTzX
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 205  x+K y-1 x-1 y-1 x1 y1 x-1 y1 x-2 y1 x1 y1 x-K-1 y-2 x1 y1  K=4,5 cases=2 (bad frame 0)  relator(H)=zTXTxtXtXXtxtZxTTxt
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4,5      n=2   TzXTXTxxTXtxtZx
+  T1   C1  K=4,5      n=2   TTTTzXTXTxtXXtxtZx
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 206  x+K y-1 x-1 y-1 x1 y1 x-K y-1 x+K y-1 x-1 y2  K=3,5 cases=2 (bad frame 0)  relator(H)=zTXTxtZTzTXtt
+  templates 4, pair templates 2, one-step identities 2 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=5        n=1   txtZZ
+  T1   C1  K=3        n=1   txtZxTxtZ
+  T2   C0  K=3        n=1   TzTXttZxtZ
+  T3   C1  K=5        n=1   TTxtZttxtZxxtZ
+  EDGE T2 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TzTXtt g=zTX
+  EDGE T3 ~ T1  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=1 g=zTzXXTXT
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 209  x+K y-1 x-1 y-1 x1 y2 x-1 y-1 x-2 y1 x1 y1 x-K-1 y-1 x1 y-1  K=4,5 cases=2 (bad frame 0)  relator(H)=zTXTxttXTXXtxtZxTxT
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4,5      n=2   tzXTXTxtXtxtZ
+  T1   C1  K=4,5      n=2   tzXTXTxTTTTXtxtZ
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 211  x+K y-1 x-1 y-1 x1 y3 x-1 y-1 x1 y1 x-K y-2  K=4,5 cases=2 (bad frame 0)  relator(H)=zTXTxtttXTxtZTT
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4,5      n=2   TXXtxtZtz
+  T1   C1  K=4,5      n=2   TXTTXTxtZTz
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 212  x+K y-1 x-1 y-2 x+K y-1 x-1 y2 x-K-1 y1  K=3,5 cases=2 (bad frame 0)  relator(H)=zTXTTzTXttZxt
+  templates 4, pair templates 2, one-step identities 2 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=5        n=1   txtZZ
+  T1   C1  K=3        n=1   txtZxTxtZ
+  T2   C0  K=3        n=1   TzTXttZxtZ
+  T3   C1  K=5        n=1   tttzXTXTTzXTTxtZ
+  EDGE T2 ~ T0  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TzTXttZxt g=1
+  EDGE T3 ~ T1  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=tttzXTXT g=tttzXTXT
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 214  x+K y-1 x-1 y-2 x-1 y2 x-1 y1 x1 y1 x-K-1 y-1 x1 y-1  K=4,5 cases=2 (bad frame 0)  relator(H)=zTXTTXttXtxtZxTxT
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4,5      n=2   tzXTXTxtXtxtZ
+  T1   C1  K=4,5      n=2   tzXTXTxttxttxtZ
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 215  x+K y-1 x-1 y-2 x-1 y3 x2 y1 x-K y-2  K=4,5 cases=2 (bad frame 0)  relator(H)=zTXTTXtttxxtZTT
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4,5      n=2   TXXtxtZtz
+  T1   C1  K=4,5      n=2   TXTTXTxtZTz
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 218  x+K y-1 x-1 y-2 x1 y1 x-K y-1 x1 y3 x-1 y-1  K=4,5 cases=2 (bad frame 0)  relator(H)=zTXTTxtZTxtttXT
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4,5      n=2   TXTxtZTzx
+  T1   C1  K=4,5      n=2   TXTxtZTTXTz
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 219  x+K y-1 x-1 y-2 x1 y1 x-K-1 y-2 x-1 y3  K=5,6 cases=2 (bad frame 0)  relator(H)=zTXTTxtZxTTXttt
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=5,6      n=2   TXTxtZxTz
+  T1   C1  K=5,6      n=2   TXTxtZxTTXTzX
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 220  x+K y-1 x-1 y-3 x-1 y-2 x-K-1 y1 x1 y4  K=5,6 cases=2 (bad frame 0)  relator(H)=zTXTTTXTTZxtxtttt
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=5,6      n=2   TXTTZTz
+  T1   C1  K=5,6      n=2   TXTTZxtzx
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 221  x+K y-1 x-1 y-3 x-1 y-2 x-K-1 y4 x1 y1  K=4,6 cases=2 (bad frame 0)  relator(H)=zTXTTTXTTZxttttxt
+  templates 4, pair templates 2, one-step identities 2 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4        n=1   TzXTXTTZx
+  T1   C1  K=4        n=1   TzXXttxtZ
+  T2   C1  K=6        n=1   TTTTzXttxtZx
+  T3   C0  K=6        n=1   TXTTTTTzXttxtZ
+  EDGE T2 ~ T1  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=TTTTzXttxtttxtZ g=zXttxtZ
+  EDGE T3 ~ T0  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=1 g=zTXTTZxt
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 222  x+K y-1 x-1 y-3 x-1 y2 x-1 y-1 x-K-1 y1 x2 y1  K=4,6 cases=2 (bad frame 0)  relator(H)=zTXTTTXttXTZxtxxt
+  templates 3, pair templates 2, one-step identities 1 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4,6      n=2   TzXXttxtZ
+  T1   C1  K=6        n=1   TzXtxTTTZX
+  T2   C1  K=4        n=1   TzXtxtttxtZ
+  EDGE T1 ~ T2  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=TzXtxTTxtttxtZ g=zxtxtttxtZ
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 237  x+K y-1 x-1 y2 x-1 y-3 x-1 y-1 x-K-1 y1 x2 y1  K=4,6 cases=2 (bad frame 0)  relator(H)=zTXttXTTTXTZxtxxt
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4,6      n=2   TzXtxttZX
+  T1   C1  K=4,6      n=2   TzXXTTTxtZ
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 239  x+K y-1 x-1 y2 x-K y-1 x+K y-1 x1 y1 x1 y1  K=3,5 cases=2 (bad frame 0)  relator(H)=zTXttZTzTxtxt
+  templates 4, pair templates 2, one-step identities 2 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=5        n=1   TTZZX
+  T1   C1  K=5        n=1   TXTZZXX
+  T2   C1  K=3        n=1   TXttZTzTZX
+  T3   C0  K=3        n=1   TTxtZTXTXtZTZX
+  EDGE T0 ~ T3  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TzTxtxt g=z
+  EDGE T2 ~ T1  one-step  u = c W^+1 c^-1 . g v^+1 g^-1  c=TXttZTzTxtxt g=Z
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 240  x+K y-1 x-1 y2 x-K y-1 x+K y1 x1 y1 x1 y-1  K=3,5 cases=2 (bad frame 0)  relator(H)=zTXttZTztxtxT
+  templates 4, pair templates 2, one-step identities 2 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=5        n=1   ttzzx
+  T1   C1  K=5        n=1   txtzzxx
+  T2   C1  K=3        n=1   tzTTxtZtzx
+  T3   C0  K=3        n=1   tztxtxTzTXttzx
+  EDGE T0 ~ T3  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=ttzTTxtZ g=1
+  EDGE T2 ~ T1  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=tzTTxtZ g=z
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 241  x+K y-1 x-1 y2 x1 y-1 x-1 y2 x-K-1 y1 x-1 y-1 x-1 y-1 x1 y-1  K=3,5 cases=2 (bad frame 0)  relator(H)=zTXttxTXttZxtXTXTxT
+  templates 4, pair templates 2, one-step identities 2 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=3        n=1   tzTzXTTxtZ
+  T1   C1  K=3        n=1   TzXTTxtZtZX
+  T2   C1  K=5        n=1   tztxtxTzXTTxtZ
+  T3   C0  K=5        n=1   tXtxtZxTzXTTxtZ
+  EDGE T1 ~ T2  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=TzXTTxtZ g=T
+  EDGE T3 ~ T0  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=1 g=zTXttZx
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 242  x+K y-1 x-1 y3 x-1 y-1 x-K-1 y1 x+K y-2 x-K-1 y1  K=3,4 cases=2 (bad frame 0)  relator(H)=zTXtttXTZxtzTTZxt
+  templates 4, pair templates 2, one-step identities 2 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4        n=1   TzXTZ
+  T1   C1  K=4        n=1   TzXttttttttZ
+  T2   C0  K=3        n=1   TzXtxTTTxttttZ
+  T3   C1  K=3        n=1   TzXTTTTTxTTTxtZ
+  EDGE T1 ~ T3  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=TzXtxTTTxtZ g=zTTTTTTTxTTTxtZ
+  EDGE T2 ~ T0  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=TzXtxTTTxtZ g=zTTTZ
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 243  x+K y-1 x-1 y3 x-1 y-2 x2 y1 x-K y-2  K=4,5 cases=2 (bad frame 0)  relator(H)=zTXtttXTTxxtZTT
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4,5      n=2   TXXtxtZtz
+  T1   C1  K=4,5      n=2   TXXTTTTxtZtz
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 244  x+K y-1 x-1 y3 x-1 y-3 x-K-1 y1 x1 y1  K=3,4 cases=2 (bad frame 0)  relator(H)=zTXtttXTTTZxtxt
+  templates 3, pair templates 2, one-step identities 1 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=3,4      n=2   TzXTZ
+  T1   C1  K=4        n=1   TzXttttttttZ
+  T2   C1  K=3        n=1   TzXTTTTTxTTTxtZ
+  EDGE T1 ~ T2  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=TzXtttxTTTxtZ g=zTTTTTxTTTxtZ
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 246  x+K y-1 x-1 y3 x-K y1 x+K y-3 x-K-1 y1  K=3,4 cases=2 (bad frame 0)  relator(H)=zTXtttZtzTTTZxt
+  templates 4, pair templates 2, one-step identities 2 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4        n=1   TzXTZ
+  T1   C0  K=3        n=1   TzTTTxtttttZ
+  T2   C1  K=4        n=1   TzXttttttttZ
+  T3   C1  K=3        n=1   TzXTTTTTxTTTxtZ
+  EDGE T1 ~ T0  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=TzTTTxtZ g=zTTTTZ
+  EDGE T2 ~ T3  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=TzTTTxtZ g=zTTTTTTTTxTTTxtZ
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 248  x+K y-1 x-1 y3 x1 y-1 x-K y-1 x-1 y-2 x1 y1  K=4,6 cases=2 (bad frame 0)  relator(H)=zTXtttxTZTXTTxt
+  templates 3, pair templates 2, one-step identities 0 (non-uniform one-step matches 0), two-step 1, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4,6      n=2   TXTxtzTXTTZ
+  T1   C1  K=6        n=1   TXTxtzTXtttZ
+  T2   C1  K=4        n=1   TXTxtztXTXtttxTZ
+  EDGE T1 ~ T2  two-step  via M=xtzTXttXtttxTZTXTTT  [T1: W^-1 c=1 g=zTTTxtZTX] [T2: W^-1 c=TXTxtztXTTTxtZ g=TXTTT]
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 249  x+K y-1 x-1 y4 x-1 y-1 x-1 y-1 x-K-1 y-1 x2 y-1  K=4,6 cases=2 (bad frame 0)  relator(H)=zTXttttXTXTZxTxxT
+  templates 3, pair templates 2, one-step identities 1 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4        n=1   tzXtxtxtZ
+  T1   C0  K=6        n=1   tzXXTTTTTxtZ
+  T2   C1  K=4,6      n=2   tzXtxtxTTTTZ
+  EDGE T1 ~ T0  one-step  u = c W^-1 c^-1 . g v^-1 g^-1  c=1 g=zTXtttttZ
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 250  x+K y-1 x-2 y-1 x-1 y2 x1 y1 x-K-1 y-1 x1 y-1  K=5,6 cases=2 (bad frame 0)  relator(H)=zTXXTXttxtZxTxT
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=5,6      n=2   tzXTXtxtZ
+  T1   C1  K=5,6      n=2   tzXTXTTTTxtZ
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 251  x+K y-1 x-2 y-1 x-1 y3 x1 y-1 x2 y1 x-K y-2  K=4,5 cases=2 (bad frame 0)  relator(H)=zTXXTXtttxTxxtZTT
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4,5      n=2   TXXtxtZtz
+  T1   C1  K=4,5      n=2   TXXTXTTxxtZTz
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 252  x+K y-1 x-2 y1 x-1 y1 x1 y1 x-K-1 y-2 x1 y1  K=5,6 cases=2 (bad frame 0)  relator(H)=zTXXtXtxtZxTTxt
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=5,6      n=2   TzXTXTxxtZx
+  T1   C1  K=5,6      n=2   TTTTzXTXXtxtZx
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 259  x+K y-1 x-K y-2 x1 y3 x-1 y-2 x1 y2  K=3,4 cases=2 (bad frame 0)  relator(H)=zTZTTxtttXTTxtt
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=3,4      n=2   TTxtttx
+  T1   C1  K=3,4      n=2   TTxttzTzx
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 261  x+K y-1 x-K y-3 x-1 y2 x+K y-1 x-K-1 y2  K=3,4 cases=2 (bad frame 0)  relator(H)=zTZTTTXttzTZxtt
+  templates 3, pair templates 2, one-step identities 1 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4        n=1   TZxTz
+  T1   C0  K=3        n=1   TZTTTXtttttz
+  T2   C1  K=3,4      n=2   TZxttttttttz
+  EDGE T1 ~ T0  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=TZTTTXttttt g=TZTTTXttz
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 262  x+K y-1 x-K y-3 x-1 y3 x+K y-1 x-K-1 y1  K=3,4 cases=2 (bad frame 0)  relator(H)=zTZTTTXtttzTZxt
+  templates 3, pair templates 2, one-step identities 1 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4        n=1   TZxTz
+  T1   C0  K=3        n=1   TZTTTXtttttz
+  T2   C1  K=3,4      n=2   TZxttttttttz
+  EDGE T1 ~ T0  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=TZTTTXttttt g=TZTTTXtttz
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 265  x+K y-1 x-K-1 y-2 x-1 y1 x-1 y2  K=6,7 cases=2 (bad frame 0)  relator(H)=zTZxTTXtXtt
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=6,7      n=2   TTTxttx
+  T1   C1  K=6,7      n=2   TzXTTXttz
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 266  x+K y-1 x-K-1 y1 x+K y-1 x-K-1 y1 x-1 y-3 x-1 y2  K=3,4 cases=2 (bad frame 0)  relator(H)=zTZxtzTZxtXTTTXtt
+  templates 3, pair templates 2, one-step identities 1 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4        n=1   TZxTz
+  T1   C1  K=3,4      n=2   TZxttttttttz
+  T2   C0  K=3        n=1   TZxtXTTTXttttz
+  EDGE T2 ~ T0  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=TZxtXTTTXtt g=ZTTz
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 269  x+K y-1 x-K-1 y2 x-1 y1 x-1 y-2  K=4,5 cases=2 (bad frame 0)  relator(H)=zTZxttXtXTT
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4,5      n=2   TTTxttx
+  T1   C1  K=4,5      n=2   ttxTTzXtz
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 271  x+K y-1 x1 y-1 x-1 y-1 x-2 y1 x-K-1 y-1 x1 y2  K=5,7 cases=2 (bad frame 0)  relator(H)=zTxTXTXXtZxTxtt
+  templates 4, pair templates 2, one-step identities 1 (non-uniform one-step matches 0), two-step 0, components 3, reduced questions 2, observed pairs inside one component: 0
+  T0   C0  K=7        n=1   TxxtXtZTTTTz
+  T1   C0  K=5        n=1   TxTXXtZxTxTTz
+  T2   C1  K=5        n=1   TxxtXtZTTXtXTz
+  T3   C2  K=7        n=1   TxxtXtZxTxtXtzX
+  EDGE T0 ~ T1  one-step  u = c W^-1 c^-1 . g v^+1 g^-1  c=TxxtXtZ g=1
+  QUESTION C0 vs C1 : 1 cases
+  QUESTION C0 vs C2 : 1 cases
+#
+SHAPE 273  x+K y-1 x1 y-1 x-K-1 y1 x-1 y-3 x-1 y3  K=3,4 cases=2 (bad frame 0)  relator(H)=zTxTZxtXTTTXttt
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=3,4      n=2   TZxTz
+  T1   C1  K=3,4      n=2   TZxttttttttz
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 275  x+K y-1 x1 y-1 x-K-1 y2 x-1 y-3 x-1 y2  K=3,4 cases=2 (bad frame 0)  relator(H)=zTxTZxttXTTTXtt
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=3,4      n=2   TZxTz
+  T1   C1  K=3,4      n=2   TZxttttttttz
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 276  x+K y-1 x1 y-2 x-1 y-1 x-1 y1 x-1 y1 x-K-1 y-1 x1 y2  K=4,6 cases=2 (bad frame 0)  relator(H)=zTxTTXTXtXtZxTxtt
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4,6      n=2   TxTxttXtZtz
+  T1   C1  K=4,6      n=2   TxTTXtXtZxTxTTz
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 277  x+K y-1 x1 y2 x-1 y1 x-K-1 y-3 x-1 y2  K=5,7 cases=2 (bad frame 0)  relator(H)=zTxttXtZxTTTXtt
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=5,7      n=2   TxtXtZxTTTTz
+  T1   C1  K=5,7      n=2   TxTXtZxTxtttzX
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 278  x+K y-1 x2 y-1 x-K-1 y-1 x-1 y-1 x-1 y-1 x-1 y4  K=4,6 cases=2 (bad frame 0)  relator(H)=zTxxTZxTXTXTXtttt
+  templates 3, pair templates 2, one-step identities 1 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=6        n=1   TZxttttz
+  T1   C0  K=4        n=1   TZxTXTXTz
+  T2   C1  K=4,6      n=2   TZxTXTXttttz
+  EDGE T0 ~ T1  one-step  u = c W^+1 c^-1 . g v^-1 g^-1  c=TZxtttt g=Txx
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 279  x+K y-2 x-1 y2 x-K-1 y-3 x-1 y3  K=4,5 cases=2 (bad frame 0)  relator(H)=zTTXttZxTTTXttt
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=4,5      n=2   TTTxttx
+  T1   C1  K=4,5      n=2   tzXTTxttz
+  QUESTION C0 vs C1 : 2 cases
+#
+SHAPE 281  x+K y-2 x1 y-2 x-1 y-1 x-1 y1 x-1 y2 x-K-1 y-1 x1 y2  K=3,5 cases=2 (bad frame 0)  relator(H)=zTTxTTXTXtXttZxTxtt
+  templates 2, pair templates 1, one-step identities 0 (non-uniform one-step matches 0), two-step 0, components 2, reduced questions 1, observed pairs inside one component: 0
+  T0   C0  K=3,5      n=2   TTxTxttXttZtz
+  T1   C1  K=3,5      n=2   TTxTTXtXttZxTxTTz
+  QUESTION C0 vs C1 : 2 cases
+#
+# TOTAL {'shapes': 93, 'cases': 1226, 'templates': 456, 'components': 247, 'pairtemplates': 1028, 'questions': 226, 'onestep': 177, 'twostep': 32, 'same': 0} time 47.4s

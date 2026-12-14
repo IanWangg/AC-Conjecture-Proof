@@ -1,0 +1,32 @@
+// Round 39, track collapse: the k-free W2 curve.  B = diag(L, 1/L), A = (a 1; ad-1 d) (irreducible pairs, normalised), and C = al*A - be*I
+// commuting with A replaces A^k: C X C^-1 = B^-2 with X = B A^-1 B^-3 A B.  rank[E1 | E2] <= 1 (E1 = A X - B^-2 A, E2 = X - B^-2), saturated by the
+// excluded loci; minimal associated primes over Q.  Run: Singular -q experiments/round39_collapse_w2kfree.sing
+LIB "primdec.lib";
+ring r = 0, (a,d,L,Li), dp;
+matrix A[2][2] = a,1,a*d-1,d;
+matrix Ai[2][2] = d,-1,-(a*d-1),a;
+matrix B[2][2] = L,0,0,Li;
+matrix B3i[2][2] = Li^3,0,0,L^3;
+matrix B2i[2][2] = Li^2,0,0,L^2;
+matrix X = B*Ai*B3i*A*B;
+matrix E1 = A*X - B2i*A;
+matrix E2 = X - B2i;
+list P = list(1,1), list(1,2), list(2,1), list(2,2);
+ideal I = L*Li-1;
+int i; int j;
+for (i=1; i<=4; i++) { for (j=i+1; j<=4; j++) {
+  I = I + (E1[P[i][1],P[i][2]]*E2[P[j][1],P[j][2]] - E1[P[j][1],P[j][2]]*E2[P[i][1],P[i][2]]);
+}}
+// exclude: L^2 = 1 (B = +-I), reducible (a*d = 1 i.e. c = 0), tr B = -1 (ord 3)
+poly bad = (L^2-1)*(a*d-1)*(L+Li+1)*(L+Li-1)*(L*L+1);
+def S = sat(I, bad); ideal J; if (typeof(S) == "list") { J = S[1]; } else { J = S; }
+"generators of I:"; size(I);
+J = std(J);
+"dim J:"; dim(J);
+"a-d in radical?"; 
+ideal R = radical(J);
+reduce(a-d, std(R));
+list pd = minAssGTZ(J);
+"number of components:"; size(pd);
+for (i=1; i<=size(pd); i++) { "component", i, " dim", dim(std(pd[i])), " a-d reduces to:"; reduce(a-d, std(pd[i])); "  generators:"; pd[i]; }
+quit;
