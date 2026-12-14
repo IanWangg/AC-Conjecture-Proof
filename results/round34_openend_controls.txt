@@ -1,0 +1,75 @@
+# Round 34 openend: controls of experiments/round34_openend_open.cpp (final binary: g++ -O2 -std=c++17 -o open34new experiments/round34_openend_open.cpp)
+# E977 controls: results/round34_openend_e977.txt ; E334 escape 2: results/round34_openend_e334.txt
+
+## (1) regression against Round 33 (V22 run a): round33_bridge4_open (open33) vs round34_openend_open (final binary), same seeds and parameters
+# open33 --ref '1,3,0,-1;-1,0,1,1;-1,0,0,-1' --wl 21 --bwl 21 --L 26 --budget 20000 --depth 3 seeds/v22_f0_c28.seeds seeds/v22_f1_c28.seeds
+# round33_bridge4_open wl<=21 bwl<=21 L=26 budget=20000 depth=3 |ref|=12 files: seeds/v22_f0_c28.seeds seeds/v22_f1_c28.seeds
+# seeds 1426: torus partners skipped 20, partner WL > 21 skipped 0; seed T(2,P) reflections checked 1426 (outside D: 0); seed frame coincidences outside D 0; start nodes 337 (classes 337)
+# nodes 710 (by depth: 1:337 2:298 3:75), classes 457, frozen-family searches 710 (hit budget: 0), states 16406, recorded states 9106
+# torus states met: T(2,13):52 T(2,5):618
+# T(2,P) end states: reflection in D 670, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 5.6s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# open34new (same arguments)
+# round34_openend_open wl<=21 bwl<=21 L=26 budget=20000 depth=3 |ref|=12 hub=0 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: seeds/v22_f0_c28.seeds seeds/v22_f1_c28.seeds
+# seeds 1426: torus partners skipped 20, partner WL > 21 skipped 0; seed T(2,P) reflections checked 1426 (outside D: 0); seed frame coincidences outside D 0; start nodes 337 (classes 337)
+# nodes 710 (by depth: 1:337 2:298 3:75; by kind: plain:710), classes 457, frozen-family searches 491 (hit budget: 0; skipped as explored components: 219), states 9396, recorded states 9106
+# torus states met: T(2,13):32 T(2,5):442
+# torus tests stopped at the level cap (non-torus): 0
+# T(2,P) end states: reflection in D 474, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 2.1s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# identical: nodes by depth 337/298/75, classes 457, recorded states 9106, no reflection outside D, no coincidence.
+# (the new program does 491 frozen BFS instead of 710: 219 start words lie in components explored already, and their end states are not counted twice)
+
+## (2) E334 escape 1 at its hub o8 = xxxyxxYY = H(3,2,2): certificate state 86 of certificates/round28_finiteness_e334_escape_1.json (experiments/round33_bridge4_replay.py), frame I
+# open34new --ref 1,0,0,1 --node 'xYxYxyXyXyXXyXy,yXyxYxYxYxYxyXyXyXyXyXyXyxYxYxYXyXyXX,1,0,0,1' --L 24 --budget 3000000 --depth 1 --hub --hubshow 50
+== e334esc1 23:53:30
+# round34_openend_open wl<=16 bwl<=16 L=24 budget=3000000 depth=1 |ref|=2 hub=1 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: node:xYxYxyXyXyXXyXy,yXyxYxYxYxYxyXyXyXyXyXyXyxYxYxYXyXyXX,1,0,0,1
+# seeds 1: torus partners skipped 0, partner WL > 16 skipped 0; seed T(2,P) reflections checked 0 (outside D: 0); seed frame coincidences outside D 0; start nodes 1 (classes 1)
+ESCAPE reflection 6,5,-7,-6 of xxxxxxxxxxxxxYXXY (T(2,15)) in family of W xxxyxxYY, depth 1, group <D,R> size 4; chain [W xxxyxxYY s xxxxxxxxxYXXXyyxxYXXY F 1,3,-1,-2] END xxxxxxxxxxxxxYXXY
+ESCAPE reflection 6,5,-7,-6 of xxxxxxxxxxxxxxYXXXY (T(2,17)) in family of W xxxyxxYY, depth 1, group <D,R> size 4; chain [W xxxyxxYY s xxxxxxxxxYXXXyyxxYXXY F 1,3,-1,-2] END xxxxxxxxxxxxxxYXXXY
+HUBOPEN xxxyxxYY xxxxxxxxxYXXXyyxxYXXY xxxxxxxxxxxYXXY R 4,3,-5,-4 F 1,3,-1,-2 T(2,13) t A,B,e,a=3,2,2,11 depth 1 <D,R> 4 (not found: partner cap 25, budget 100000)
+HUBESC reflection 6,5,-7,-6 of xxxxxxxxxxxxxYXXY (T(2,15), t A,B,e,a=3,2,2,13) in Fam(W xxxyxxYY, [s xxxxxxxxxYXXXyyxxYXXY]) frame 1,3,-1,-2, in BFS ball, depth 1, <D,R> 4; chain [W xxxyxxYY s xxxxxxxxxYXXXyyxxYXXY F 1,3,-1,-2]
+HUBESC reflection 6,5,-7,-6 of xxxxxxxxxxxxxxYXXXY (T(2,17), t A,B,e,a=-2,-3,2,-14) in Fam(W xxxyxxYY, [s xxxxxxxxxYXXXyyxxYXXY]) frame 1,3,-1,-2, in BFS ball, depth 1, <D,R> 4; chain [W xxxyxxYY s xxxxxxxxxYXXXyyxxYXXY F 1,3,-1,-2]
+HUBOPEN xxxyxxYY xxxxxxxxxYXXXyyxxYXXY xxxxxxxxxxxxYXXXY R 4,3,-5,-4 F 1,3,-1,-2 T(2,15) t A,B,e,a=-2,-3,2,-12 depth 1 <D,R> 4 (not found: partner cap 25, budget 100000)
+# nodes 1 (by depth: 1:1; by kind: given:1), classes 1, frozen-family searches 1 (hit budget: 0; skipped as explored components: 0), states 1972, recorded states 1972
+# torus states met: T(2,15):1 T(2,17):1 T(3,16):1
+# hub classes met 1; hub nodes 1; Lemma-S T(2,.) partner tests 4: R in D 0, R outside D 4 -> member (HUBESC) 2, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 2; extra membership searches 2; hub reading checks failed 0
+# hub classes (first 30): xxxyxxYY(4)
+# torus tests stopped at the level cap (non-torus): 0
+# T(2,P) end states: reflection in D 0, OUTSIDE D 2; T(m,n) (m,n>=3) end states 1; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 2.0s
+# escapes with reflection 6,5,-7,-6 : 4
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# group generated by D and the first 1 elements found (escape reflections, coincidence elements): finite, order 4
+   exit 0 time 2s
+
+## (3) E334 from its base-family teleports (famenum seeds A c28: 712 lines, B c28: 14 lines), wl 18, L 26, budget 50000, depth 2, hub
+# open34 --ref 1,0,0,1 --wl 18 --bwl 18 --L 26 --budget 50000 --depth 2 --hub e334_A_c28.seeds e334_B_c28.seeds
+# round34_openend_open wl<=18 bwl<=18 L=26 budget=50000 depth=2 |ref|=2 hub=1 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: e334_A_c28.seeds e334_B_c28.seeds
+# seeds 726: torus partners skipped 12, partner WL > 18 skipped 300; seed T(2,P) reflections checked 0 (outside D: 0); seed frame coincidences outside D 0; start nodes 79 (classes 79)
+HUBOPEN xxxxxxxyxyyyy xyyxyyxYY xxxxxxxyXXXXy R 1,0,-3,-1 F 0,1,-1,0 T(2,11) t A,B,e,a=-1,-7,-4,-4 depth 1 <D,R> 4 (not found: partner cap 17, budget 100000)
+HUBOPEN xxxxxxyxxyyyy xyyxyyxYY xxxxxxyXXXy R 1,0,-3,-1 F 0,1,-1,0 T(2,9) t A,B,e,a=-2,-6,-4,-3 depth 1 <D,R> 4 (not found: partner cap 15, budget 100000)
+HUBOPEN xxxxxyxxxyyyy xyyxyyxYY xxxyy R 1,0,-3,-1 F 0,1,-1,0 T(2,3) t A,B,e,a=5,3,-4,0 depth 1 <D,R> 4 (not found: partner cap 13, budget 100000)
+HUBOPEN xxxxxyxxxyyyy xyyxyyxYY xxxxxyXXy R 1,0,-3,-1 F 0,1,-1,0 T(2,7) t A,B,e,a=-3,-5,-4,-2 depth 1 <D,R> 4 (not found: partner cap 13, budget 100000)
+HUBOPEN xxxxyxxxxyyyy xyyxyyxYY xxxxyXy R 1,0,-3,-1 F 0,1,-1,0 T(2,5) t A,B,e,a=4,4,-4,1 depth 1 <D,R> 4 (not found: partner cap 13, budget 100000)
+HUBOPEN xxxxxxxxxyXyyyy xyyxyyxYY xxxxyXy R 1,0,-3,-1 F 0,1,-1,0 T(2,5) t A,B,e,a=9,-1,-4,-4 depth 1 <D,R> 4 (not found: partner cap 13, budget 100000)
+HUBOPEN xxxxxxxxxyXyyyy xyyxyyxYY xxxxxxxxxyXXXXXXy R 1,0,-3,-1 F 0,1,-1,0 T(2,15) t A,B,e,a=1,-9,-4,-6 depth 1 <D,R> 4 (not found: partner cap 21, budget 100000)
+HUBOPEN xxxxxxxxxxyXXyyyy xyyxyyxYY xxxxxyXXy R 1,0,-3,-1 F 0,1,-1,0 T(2,7) t A,B,e,a=10,-2,-4,-5 depth 1 <D,R> 4 (not found: partner cap 13, budget 100000)
+HUBOPEN xxxxxxxxxxyXXyyyy xyyxyyxYY xxxxxxxxxxyXXXXXXXy R 1,0,-3,-1 F 0,1,-1,0 T(2,17) t A,B,e,a=2,-10,-4,-7 depth 1 <D,R> 4 (not found: partner cap 23, budget 100000)
+HUBOPEN xxxxxyXyy xxxYXXYXXYXXYXXYXXYXXYXXY xxxxyXy R 1,1,0,-1 F 1,-2,0,1 T(2,5) t A,B,e,a=5,-1,-2,-4 depth 1 <D,R> 4 (not found: partner cap 29, budget 100000)
+HUBOPEN xxxxxyXyy xxxYXXYXXYXXYXXYXXYXXYXXY xxxxxyXXy R 1,1,0,-1 F 1,-2,0,1 T(2,7) t A,B,e,a=1,-5,-2,-2 depth 1 <D,R> 4 (not found: partner cap 29, budget 100000)
+HUBOPEN xxxxxxxxxyXyy xxxxxxxyxxyxxyxxyxxyxxyxxyxxy xxxxxxyXy R 1,1,0,-1 F 1,-2,0,-1 T(2,7) t A,B,e,a=9,-1,-2,-6 depth 1 <D,R> 4 (not found: partner cap 33, budget 100000)
+HUBOPEN xxxxxxxxxyXyy xxxxxxxyxxyxxyxxyxxyxxyxxyxxy xxxxxxxxxyXXXXy R 1,1,0,-1 F 1,-2,0,-1 T(2,13) t A,B,e,a=1,-9,-2,-4 depth 1 <D,R> 4 (not found: partner cap 33, budget 100000)
+HUBOPEN xxxxxyXyy xxyxxyxxyxxyxxyxxyxxyxxyXyyy xxxxyXy R 1,1,0,-1 F 1,-2,0,1 T(2,5) t A,B,e,a=5,-1,-2,-4 depth 2 <D,R> 4 (not found: partner cap 32, budget 100000)
+HUBOPEN xxxxxyXyy xxyxxyxxyxxyxxyxxyxxyxxyXyyy xxxxxyXXy R 1,1,0,-1 F 1,-2,0,1 T(2,7) t A,B,e,a=1,-5,-2,-2 depth 2 <D,R> 4 (not found: partner cap 32, budget 100000)
+HUBOPEN xxxxxyXYYYY xxYxxYxxYxxYxxYxxYxxYxYYYY xxxxxxxxYXXXXXY R 1,1,0,-1 F 1,2,0,-1 T(2,13) t A,B,e,a=1,-5,4,-8 depth 2 <D,R> 4 (not found: partner cap 30, budget 100000)
+ESCAPE reflection 6,5,-7,-6 of xxxxxxxxxxxxYXXXY (T(2,15)) in family of W xxyxxYY, depth 2, group <D,R> size 4; chain [W xxxxxxxyXyyXyyXyy s xyXyyXyxYxY F 0,1,-1,-1] [W xxyxxYY s xxyyyxYxxYxxYxxYxxYxxYxxY F 1,2,-1,-1] END xxxxxxxxxxxxYXXXY
+HUBOPEN xxyxxYY xxyyyxYxxYxxYxxYxxYxxYxxY xxxxxxxxxYXXY R 4,3,-5,-4 F 1,2,-1,-1 T(2,11) t A,B,e,a=2,2,2,9 depth 2 <D,R> 4 (not found: partner cap 29, budget 100000)
+HUBOPEN xxyxxYY xxyyyxYxxYxxYxxYxxYxxYxxY xxxxxxxxxxxYXXY R 6,5,-7,-6 F 1,2,-1,-1 T(2,13) t A,B,e,a=2,2,2,11 depth 2 <D,R> 4 (not found: partner cap 29, budget 100000)
+# nodes 405 (by depth: 1:79 2:326; by kind: plain:405), classes 263, frozen-family searches 270 (hit budget: 0; skipped as explored components: 135), states 62319, recorded states 39153
+# torus states met: T(2,15):1 T(3,4):77 T(5,8):21
+# hub classes met 10; hub nodes 11; Lemma-S T(2,.) partner tests 18: R in D 0, R outside D 18 -> member (HUBESC) 0, undecided (HUBOPEN) 18; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxxxxyXXyyyy(2) xxxxxxxxxyXyy(2) xxxxxxxxxyXyyyy(2) xxxxxxxyxyyyy(1) xxxxxxyxxyyyy(1) xxxxxyXYYYY(1) xxxxxyXyy(2) xxxxxyxxxyyyy(2) xxxxyxxxxyyyy(1) xxyxxYY(2)
+# T(2,P) end states: reflection in D 0, OUTSIDE D 1; T(m,n) (m,n>=3) end states 98; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 26.2s
+# escapes with reflection 6,5,-7,-6 : 1
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# group generated by D and the first 1 elements found (escape reflections, coincidence elements): finite, order 4

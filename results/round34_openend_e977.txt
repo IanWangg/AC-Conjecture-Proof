@@ -1,0 +1,134 @@
+# Round 34 openend: E977 control (E977 = (x^6YX^3Y, x^10Y^7), REF = -1,-3,0,1;1,3,0,-1, |D| = 4)
+# seeds: famenum --fam 9,2,XXXXXXXXXXXXXYXXXYXXXYXXXYXXXYXXXYXXXY,-1,3,0,1 --cap 30 (262 lines) ; famenum --fam 10,7,XXXXXXYxxxY,-1,0,0,1 --cap 30 (4 lines)
+
+## (a) open-end closure from the base-family teleports, with hub teleport (and re-entry where stated): the o10/o9 hub families are never reached
+### e977_ctl_d3.txt
+# round34_openend_open wl<=19 bwl<=19 L=24 budget=20000 depth=3 |ref|=4 hub=1 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: e977_A_c30.seeds e977_B_c30.seeds
+# nodes 231 (by depth: 1:57 2:145 3:29; by kind: plain:231), classes 117, frozen-family searches 150 (hit budget: 0; skipped as explored components: 81), states 1995, recorded states 1843
+# torus states met: T(2,11):13 T(2,9):57 T(7,10):4
+# hub classes met 4; hub nodes 4; Lemma-S T(2,.) partner tests 7: R in D 7, R outside D 0 -> member (HUBESC) 0, undecided (HUBOPEN) 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxxxxxyXyyyyyy(2) xxxxxxxxxyxYYYYYYYY(2) xxxxxxxxxyxyyyyyy(1) xxxxxxyyyXyyyy(2)
+# T(2,P) end states: reflection in D 70, OUTSIDE D 0; T(m,n) (m,n>=3) end states 4; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 0.6s
+### e977_ctl_L24_d5.txt
+# round34_openend_open wl<=19 bwl<=22 L=24 budget=20000 depth=5 |ref|=4 hub=1 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: e977_A_c30.seeds e977_B_c30.seeds
+# nodes 1191 (by depth: 1:57 2:493 3:358 4:127 5:156; by kind: plain:1191), classes 687, frozen-family searches 848 (hit budget: 0; skipped as explored components: 343), states 5273, recorded states 4900
+# torus states met: T(2,11):74 T(2,9):373 T(7,10):12
+# hub classes met 6; hub nodes 6; Lemma-S T(2,.) partner tests 10: R in D 10, R outside D 0 -> member (HUBESC) 0, undecided (HUBOPEN) 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxxxxxyXYYYYYYYY(1) xxxxxxxxxxxyXyyyyyy(2) xxxxxxxxxyxYYYYYYYY(2) xxxxxxxxxyxyyyyyy(1) xxxxxxxxyyyyyyxyyyyyyy(2) xxxxxxyyyXyyyy(2)
+# T(2,P) end states: reflection in D 447, OUTSIDE D 0; T(m,n) (m,n>=3) end states 12; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 1.2s
+### e977_ctl_L26_d5.txt
+# round34_openend_open wl<=19 bwl<=22 L=26 budget=20000 depth=5 |ref|=4 hub=1 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: e977_A_c30.seeds e977_B_c30.seeds
+# nodes 1323 (by depth: 1:57 2:525 3:418 4:162 5:161; by kind: plain:1323), classes 748, frozen-family searches 922 (hit budget: 0; skipped as explored components: 401), states 12246, recorded states 11332
+# torus states met: T(2,11):85 T(2,9):375 T(7,10):12
+# hub classes met 6; hub nodes 6; Lemma-S T(2,.) partner tests 10: R in D 10, R outside D 0 -> member (HUBESC) 0, undecided (HUBOPEN) 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxxxxxyXYYYYYYYY(1) xxxxxxxxxxxyXyyyyyy(2) xxxxxxxxxyxYYYYYYYY(2) xxxxxxxxxyxyyyyyy(1) xxxxxxxxyyyyyyxyyyyyyy(2) xxxxxxyyyXyyyy(2)
+# T(2,P) end states: reflection in D 460, OUTSIDE D 0; T(m,n) (m,n>=3) end states 12; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 2.8s
+### e977_ctl_L26_d7.txt
+# round34_openend_open wl<=19 bwl<=22 L=26 budget=20000 depth=7 |ref|=4 hub=1 hslack=4 hbudget=100000 reenter=0 redepth=1000 twl=40 files: e977_A_c30.seeds e977_B_c30.seeds
+# nodes 1625 (by depth: 1:57 2:525 3:418 4:162 5:161 6:191 7:111; by kind: plain:1625), classes 841, frozen-family searches 1033 (hit budget: 0; skipped as explored components: 592), states 14263, recorded states 12597
+# torus states met: T(2,11):85 T(2,9):375 T(7,10):12
+# hub classes met 6; hub nodes 6; Lemma-S T(2,.) partner tests 10: R in D 10, R outside D 0 -> member (HUBESC) 0, undecided (HUBOPEN) 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxxxxxyXYYYYYYYY(1) xxxxxxxxxxxyXyyyyyy(2) xxxxxxxxxyxYYYYYYYY(2) xxxxxxxxxyxyyyyyy(1) xxxxxxxxyyyyyyxyyyyyyy(2) xxxxxxyyyXyyyy(2)
+# T(2,P) end states: reflection in D 460, OUTSIDE D 0; T(m,n) (m,n>=3) end states 12; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 3.3s
+### e977_ctl_L26_d6--reenter.txt
+# round34_openend_open wl<=19 bwl<=24 L=26 budget=50000 depth=6 |ref|=4 hub=1 hslack=4 hbudget=100000 reenter=1 redepth=1000 twl=40 files: e977_A_c30.seeds e977_B_c30.seeds
+# nodes 6839 (by depth: 1:57 2:1405 3:2417 4:1362 5:939 6:659; by kind: plain:5128 torus-reentry:1711), classes 2813, frozen-family searches 5131 (hit budget: 0; skipped as explored components: 1708), states 29686, recorded states 23026
+# torus states met: T(2,11):388 T(2,9):1442 T(7,10):40
+# torus re-entry nodes created 1711 (hub partners 0): T(2,11):331 T(2,9):1380
+# hub classes met 7; hub nodes 7; Lemma-S T(2,.) partner tests 12: R in D 12, R outside D 0 -> member (HUBESC) 0, undecided (HUBOPEN) 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxxxxxxyXXXXXYYYYYY(2) xxxxxxxxxxxyXYYYYYYYY(1) xxxxxxxxxxxyXyyyyyy(2) xxxxxxxxxyxYYYYYYYY(2) xxxxxxxxxyxyyyyyy(1) xxxxxxxxyyyyyyxyyyyyyy(2) xxxxxxyyyXyyyy(2)
+# T(2,P) end states: reflection in D 1830, OUTSIDE D 0; T(m,n) (m,n>=3) end states 40; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 8.5s
+### e977_ctl_L28_d6--reenter.txt
+# round34_openend_open wl<=19 bwl<=24 L=28 budget=50000 depth=6 |ref|=4 hub=1 hslack=4 hbudget=100000 reenter=1 redepth=1000 twl=40 files: e977_A_c30.seeds e977_B_c30.seeds
+# nodes 7384 (by depth: 1:57 2:1525 3:2591 4:1440 5:1067 6:704; by kind: plain:5673 torus-reentry:1711), classes 3097, frozen-family searches 5436 (hit budget: 0; skipped as explored components: 1948), states 57850, recorded states 50127
+# torus states met: T(2,11):388 T(2,9):1443 T(7,10):42
+# torus re-entry nodes created 1711 (hub partners 0): T(2,11):331 T(2,9):1380
+# hub classes met 7; hub nodes 7; Lemma-S T(2,.) partner tests 12: R in D 12, R outside D 0 -> member (HUBESC) 0, undecided (HUBOPEN) 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxxxxxxyXXXXXYYYYYY(2) xxxxxxxxxxxyXYYYYYYYY(1) xxxxxxxxxxxyXyyyyyy(2) xxxxxxxxxyxYYYYYYYY(2) xxxxxxxxxyxyyyyyy(1) xxxxxxxxyyyyyyxyyyyyyy(2) xxxxxxyyyXyyyy(2)
+# T(2,P) end states: reflection in D 1831, OUTSIDE D 0; T(m,n) (m,n>=3) end states 42; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 18.6s
+
+## (b) plain closure (r25orb, no seeds; store cap+2, prodcap cap+12) and key test H (round33_e977_hubtest.py, LMAX = cap)
+### cap 30
+orbits by canonical length (stored/expanded): 25:4/4 26:1/1 27:9/9 28:10/10 29:13/13 30:26/26 31:35/0 32:93/0
+group generated by ref and recovered matrices: finite (closure size 4)
+### cap 32
+orbits by canonical length (stored/expanded): 25:4/4 26:1/1 27:10/10 28:10/10 29:18/18 30:28/28 31:92/92 32:107/107 33:211/0 34:327/0
+group generated by ref and recovered matrices: finite (closure size 4)
+# hub relator occurrences 24; unimodular T(2,.) substitution partners 52: rho_U in D 52, outside D 0 (BFS-tested), in the family 0 -> rho outside D realised: 0
+### cap 34
+orbits by canonical length (stored/expanded): 25:4/4 26:1/1 27:10/10 28:10/10 29:24/24 30:38/38 31:118/118 32:125/125 33:326/326 34:403/403 35:787/0 36:1671/0
+group generated by ref and recovered matrices: finite (closure size 4)
+# hub relator occurrences 48; unimodular T(2,.) substitution partners 118: rho_U in D 118, outside D 0 (BFS-tested), in the family 0 -> rho outside D realised: 0
+### cap 35
+orbits by canonical length (stored/expanded): 25:4/4 26:1/1 27:10/10 28:10/10 29:24/24 30:38/38 31:119/119 32:125/125 33:330/330 34:408/408 35:792/792 36:1800/0 37:2403/0
+group generated by ref and recovered matrices: finite (closure size 4)
+# hub relator occurrences 100; unimodular T(2,.) substitution partners 288: rho_U in D 288, outside D 0 (BFS-tested), in the family 0 -> rho outside D realised: 0
+### cap 36
+orbits by canonical length (stored/expanded): 25:4/4 26:3/3 27:19/19 28:13/13 29:41/41 30:53/53 31:165/165 32:148/148 33:443/443 34:484/484 35:1659/1659 36:2141/2141 37:5148/0 38:7522/0
+group generated by ref and recovered matrices: INFINITE (exceeds 12) (closure size 49+)
+### teleport-seeded closure cap 30
+# seeds: 266 lines, 58 new roots, 208 already stored (frame coincidences 208, outside ref 0)
+orbits by canonical length (stored/expanded): 25:4/4 26:1/1 27:10/10 28:10/10 29:15/15 30:28/28 31:36/0 32:100/0
+group generated by ref and recovered matrices: finite (closure size 4)
+# hub relator occurrences 8; unimodular T(2,.) substitution partners 22: rho_U in D 22, outside D 0 (BFS-tested), in the family 0 -> rho outside D realised: 0
+### teleport-seeded closure cap 32
+# seeds: 266 lines, 58 new roots, 208 already stored (frame coincidences 208, outside ref 0)
+orbits by canonical length (stored/expanded): 25:4/4 26:1/1 27:10/10 28:10/10 29:18/18 30:28/28 31:92/92 32:107/107 33:211/0 34:327/0
+group generated by ref and recovered matrices: finite (closure size 4)
+# hub relator occurrences 24; unimodular T(2,.) substitution partners 52: rho_U in D 52, outside D 0 (BFS-tested), in the family 0 -> rho outside D realised: 0
+### teleport-seeded closure cap 34
+# seeds: 266 lines, 58 new roots, 208 already stored (frame coincidences 208, outside ref 0)
+orbits by canonical length (stored/expanded): 25:4/4 26:1/1 27:10/10 28:10/10 29:24/24 30:38/38 31:118/118 32:125/125 33:326/326 34:403/403 35:787/0 36:1671/0
+group generated by ref and recovered matrices: finite (closure size 4)
+# hub relator occurrences 48; unimodular T(2,.) substitution partners 118: rho_U in D 118, outside D 0 (BFS-tested), in the family 0 -> rho outside D realised: 0
+
+## (c) open-end closure seeded by every stored orbit of the plain closure (round34_openend_ckpt2nodes.py), hub teleport + torus re-entry, wl 40, bwl 26
+### e977_c30seeded_L28_d4.txt
+# round34_openend_open wl<=40 bwl<=26 L=28 budget=20000 depth=4 |ref|=4 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: (126 given start states)
+# seeds 126: torus partners skipped 0, partner WL > 40 skipped 0; seed T(2,P) reflections checked 58 (outside D: 0); seed frame coincidences outside D 0; start nodes 126 (classes 62)
+# nodes 22041 (by depth: 1:126 2:4743 3:10399 4:6773; by kind: plain:16715 torus-reentry:5200 given:126), classes 9319, frozen-family searches 16115 (hit budget: 0; skipped as explored components: 5926), states 94894, recorded states 83725
+# torus states met: T(2,11):713 T(2,9):5593 T(7,10):821
+# hub classes met 9; hub nodes 9; Lemma-S T(2,.) partner tests 16: R in D 16, R outside D 0 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# T(2,P) end states: reflection in D 6306, OUTSIDE D 0; T(m,n) (m,n>=3) end states 821; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 36.6s
+### e977_c30seeded_L28_d6.txt
+# round34_openend_open wl<=40 bwl<=26 L=28 budget=20000 depth=6 |ref|=4 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: (126 given start states)
+# seeds 126: torus partners skipped 0, partner WL > 40 skipped 0; seed T(2,P) reflections checked 58 (outside D: 0); seed frame coincidences outside D 0; start nodes 126 (classes 62)
+# nodes 28619 (by depth: 1:126 2:4743 3:10399 4:6773 5:4078 6:2500; by kind: plain:21460 torus-reentry:7033 given:126), classes 11430, frozen-family searches 20587 (hit budget: 0; skipped as explored components: 8032), states 150251, recorded states 100421
+# torus states met: T(2,11):1225 T(2,9):6213 T(7,10):821
+# hub classes met 9; hub nodes 9; Lemma-S T(2,.) partner tests 16: R in D 16, R outside D 0 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# T(2,P) end states: reflection in D 7438, OUTSIDE D 0; T(m,n) (m,n>=3) end states 821; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 62.6s
+### e977_c32seeded_L28_d4.txt
+# round34_openend_open wl<=40 bwl<=26 L=28 budget=20000 depth=4 |ref|=4 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: (540 given start states)
+# seeds 540: torus partners skipped 0, partner WL > 40 skipped 0; seed T(2,P) reflections checked 239 (outside D: 0); seed frame coincidences outside D 0; start nodes 540 (classes 245)
+# nodes 25466 (by depth: 1:540 2:7334 3:12234 4:5358; by kind: plain:18341 torus-reentry:6585 given:540), classes 10428, frozen-family searches 18871 (hit budget: 0; skipped as explored components: 6595), states 102382, recorded states 90788
+# torus states met: T(2,11):1254 T(2,9):6137 T(7,10):821
+# hub classes met 9; hub nodes 9; Lemma-S T(2,.) partner tests 16: R in D 16, R outside D 0 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# T(2,P) end states: reflection in D 7391, OUTSIDE D 0; T(m,n) (m,n>=3) end states 821; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 37.0s
+### e977_c32seeded_L28_d6.txt
+# round34_openend_open wl<=40 bwl<=26 L=28 budget=20000 depth=6 |ref|=4 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: (540 given start states)
+# seeds 540: torus partners skipped 0, partner WL > 40 skipped 0; seed T(2,P) reflections checked 239 (outside D: 0); seed frame coincidences outside D 0; start nodes 540 (classes 245)
+# nodes 29610 (by depth: 1:540 2:7334 3:12234 4:5358 5:2609 6:1535; by kind: plain:21724 torus-reentry:7346 given:540), classes 11661, frozen-family searches 21335 (hit budget: 0; skipped as explored components: 8275), states 151654, recorded states 101772
+# torus states met: T(2,11):1382 T(2,9):6289 T(7,10):821
+# hub classes met 9; hub nodes 9; Lemma-S T(2,.) partner tests 16: R in D 16, R outside D 0 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# T(2,P) end states: reflection in D 7671, OUTSIDE D 0; T(m,n) (m,n>=3) end states 821; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 65.2s
+### e977_c34seeded_L26_d3.txt
+# round34_openend_open wl<=40 bwl<=26 L=26 budget=20000 depth=3 |ref|=4 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: (2118 given start states)
+# seeds 2118: torus partners skipped 0, partner WL > 40 skipped 0; seed T(2,P) reflections checked 877 (outside D: 0); seed frame coincidences outside D 0; start nodes 2118 (classes 937)
+# nodes 25127 (by depth: 1:2118 2:10969 3:12040; by kind: plain:18400 torus-reentry:4609 given:2118), classes 10234, frozen-family searches 17431 (hit budget: 0; skipped as explored components: 7696), states 71118, recorded states 51969
+# torus states met: T(2,11):1212 T(2,9):6270 T(7,10):490
+# hub classes met 9; hub nodes 9; Lemma-S T(2,.) partner tests 16: R in D 16, R outside D 0 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# T(2,P) end states: reflection in D 7482, OUTSIDE D 0; T(m,n) (m,n>=3) end states 490; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 19.2s
+### e977_c34seeded_L28_d4.txt
+# round34_openend_open wl<=40 bwl<=26 L=28 budget=20000 depth=4 |ref|=4 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: (2118 given start states)
+# seeds 2118: torus partners skipped 0, partner WL > 40 skipped 0; seed T(2,P) reflections checked 877 (outside D: 0); seed frame coincidences outside D 0; start nodes 2118 (classes 937)
+ESCAPE reflection 13,24,-7,-13 of xxxxxxxxxxxxxxxxxxYXXXY (T(2,21)) in family of W xxxxyxxxYY, depth 4, group <D,R> size infinite(>200); chain [W xxxyxyxYxxYXXXyXYY s xxxyxyxyxYxYXYXYY F 2,1,-1,0] [W xxxyxYxxYXXXyxyXXyXYY s xxxyxyxYxxYXXXyXYY F 2,1,-1,0] [W xxxyxxxYXXXyXYXXXyXYY s xxxyXXXyyxYxxYXXXyXYY F 2,3,-1,-2] [W xxxxyxxxYY s xxxxxxYxyxxxYxyxxxYXXXyXXXY F 2,9,-1,-4] END xxxxxxxxxxxxxxxxxxYXXXY
+ESCAPE reflection 13,24,-7,-13 of xxxxxxxxxxxxxxxxxxxYXXXXY (T(2,23)) in family of W xxxxyxxxYY, depth 4, group <D,R> size infinite(>200); chain [W xxxyxyxYxxYXXXyXYY s xxxyxyxyxYxYXYXYY F 2,1,-1,0] [W xxxyxYxxYXXXyxyXXyXYY s xxxyxyxYxxYXXXyXYY F 2,1,-1,0] [W xxxyxxxYXXXyXYXXXyXYY s xxxyXXXyyxYxxYXXXyXYY F 2,3,-1,-2] [W xxxxyxxxYY s xxxxxxYxyxxxYxyxxxYXXXyXXXY F 2,9,-1,-4] END xxxxxxxxxxxxxxxxxxxYXXXXY
+HUBESC reflection 13,24,-7,-13 of xxxxxxxxxxxxxxxxxxYXXXY (T(2,21), t A,B,e,a=4,3,2,18) in Fam(W xxxxyxxxYY, [s xxxxxxYxyxxxYxyxxxYXXXyXXXY]) frame 2,9,-1,-4, in BFS ball, depth 4, <D,R> infinite(>200); chain [W xxxyxyxYxxYXXXyXYY s xxxyxyxyxYxYXYXYY F 2,1,-1,0] [W xxxyxYxxYXXXyxyXXyXYY s xxxyxyxYxxYXXXyXYY F 2,1,-1,0] [W xxxyxxxYXXXyXYXXXyXYY s xxxyXXXyyxYxxYXXXyXYY F 2,3,-1,-2] [W xxxxyxxxYY s xxxxxxYxyxxxYxyxxxYXXXyXXXY F 2,9,-1,-4]
+HUBESC reflection 13,24,-7,-13 of xxxxxxxxxxxxxxxxxxxYXXXXY (T(2,23), t A,B,e,a=-3,-4,2,-19) in Fam(W xxxxyxxxYY, [s xxxxxxYxyxxxYxyxxxYXXXyXXXY]) frame 2,9,-1,-4, in BFS ball, depth 4, <D,R> infinite(>200); chain [W xxxyxyxYxxYXXXyXYY s xxxyxyxyxYxYXYXYY F 2,1,-1,0] [W xxxyxYxxYXXXyxyXXyXYY s xxxyxyxYxxYXXXyXYY F 2,1,-1,0] [W xxxyxxxYXXXyXYXXXyXYY s xxxyXXXyyxYxxYXXXyXYY F 2,3,-1,-2] [W xxxxyxxxYY s xxxxxxYxyxxxYxyxxxYXXXyXXXY F 2,9,-1,-4]
+ESCAPE reflection 13,24,-7,-13 of xxxxxxxxxxxxxxxxxxxxYXXXY (T(2,23)) in family of W xxxxyxxxxYY, depth 4, group <D,R> size infinite(>200); chain [W xxxyxyxYxxYXXXyXYY s xxxyxyxyxYxYXYXYY F 2,1,-1,0] [W xxxxxyyyxyXXyyyxyXXyyy s xxYXYYYXyyyxyXYXYYY F 3,-2,-1,1] [W xxxxyyxxxYYYY s xxxYxyyxxxYxyyxxxYYYYY F 2,3,-1,-1] [W xxxxyxxxxYY s xxxxyXXXXyxxxYxxxxYxxxxYxxxxY F 2,11,-1,-5] END xxxxxxxxxxxxxxxxxxxxYXXXY
+# nodes 31000 (by depth: 1:2118 2:12066 3:12748 4:4068; by kind: plain:22315 torus-reentry:6567 given:2118), classes 12180, frozen-family searches 21675 (hit budget: 0; skipped as explored components: 9325), states 162310, recorded states 107718
+# torus states met: T(2,11):1303 T(2,21):1 T(2,23):2 T(2,9):6297 T(3,22):1 T(7,10):821
+# hub classes met 11; hub nodes 11; Lemma-S T(2,.) partner tests 22: R in D 16, R outside D 6 -> member (HUBESC) 2, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 4; extra membership searches 4; hub reading checks failed 0
+# T(2,P) end states: reflection in D 7600, OUTSIDE D 3; T(m,n) (m,n>=3) end states 822; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 59.2s
+# escapes with reflection 13,24,-7,-13 : 5
+# group generated by D and the first 1 elements found (escape reflections, coincidence elements): INFINITE (closure > 500)
