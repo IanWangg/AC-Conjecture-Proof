@@ -1,0 +1,139 @@
+# Round 39 stable: the standard final test (research/round-39-stable.md section 3)
+# bash experiments/round39_stable_final.sh ./exact37 final/f_<cand>.lt final/f_<cand>; lt files = tw <= 4 classes of the walk dumps
+# (f_r107: stopped after 22,253 tw = 2 classes; f_r107b: meant as its tw = 3, 4 classes plus 2,000 tw = 2, stopped after the first 174 tw = 3 classes (A5 stage too slow);
+#  f_r107c: random 300 untested classes each with tw = 2, 3, 4; f_v22b: V22's regenerated tw <= 2 members and the classes with tw <= 4 of the walk from them)
+== final test v22
+tested 144507 in 55.9s
+  tw=3 idx2: 130213
+  tw=3 idx3: 22
+  tw=4 idx2: 14257
+  tw=4 idx3: 15
+flagged: 0
+f_v22_cert.txt: 144507 certificate lines, 144507 accepted; accepted by kind {'idx2': 144470, 'idx3': 37}
+f_v22_cert.txt: 144507 certificate lines, 0 accepted (NEGATIVE CONTROL); accepted by kind {}
+== final test c4
+tested 124629 in 28.3s
+  tw=2 idx2: 50778
+  tw=2 idx3: 986
+  tw=3 idx2: 14799
+  tw=3 idx3: 14
+  tw=4 idx2: 57916
+  tw=4 idx3: 136
+flagged: 0
+f_c4_cert.txt: 124629 certificate lines, 124629 accepted; accepted by kind {'idx2': 123493, 'idx3': 1136}
+f_c4_cert.txt: 124629 certificate lines, 0 accepted (NEGATIVE CONTROL); accepted by kind {}
+== final test r107
+Terminated
+flagged: 0
+f_r107_cert.txt: 19940 certificate lines, 19940 accepted; accepted by kind {'idx5': 19940}
+f_r107_cert.txt: 19940 certificate lines, 0 accepted (NEGATIVE CONTROL); accepted by kind {}
+== final test r137
+tested 27709 in 9.2s
+  tw=2 idx2: 5701
+  tw=2 idx3: 88
+  tw=3 idx2: 2444
+  tw=3 idx3: 1
+  tw=4 idx2: 19247
+  tw=4 idx3: 208
+  tw=4 idx4: 20
+flagged: 0
+f_r137_cert.txt: 27709 certificate lines, 27709 accepted; accepted by kind {'idx2': 27392, 'idx3': 297, 'idx4': 20}
+f_r137_cert.txt: 27709 certificate lines, 0 accepted (NEGATIVE CONTROL); accepted by kind {}
+== final test u18a
+tested 45513 in 10.0s
+  tw=3 idx2: 82
+  tw=4 idx2: 45431
+flagged: 0
+f_u18a_cert.txt: 45513 certificate lines, 45513 accepted; accepted by kind {'idx2': 45513}
+f_u18a_cert.txt: 45513 certificate lines, 0 accepted (NEGATIVE CONTROL); accepted by kind {}
+== final test e562
+tested 2022 in 1.7s
+  tw=4 idx2: 2022
+flagged: 0
+f_e562_cert.txt: 2022 certificate lines, 2022 accepted; accepted by kind {'idx2': 2022}
+f_e562_cert.txt: 2022 certificate lines, 0 accepted (NEGATIVE CONTROL); accepted by kind {}
+== final test v22b
+tested 58295 in 32.8s
+  tw=2 idx2: 39919
+  tw=3 idx2: 168
+  tw=4 idx2: 9320
+  tw=4 idx3: 8888
+flagged: 0
+f_v22b_cert.txt: 58295 certificate lines, 58295 accepted; accepted by kind {'idx2': 49407, 'idx3': 8888}
+f_v22b_cert.txt: 58295 certificate lines, 0 accepted (NEGATIVE CONTROL); accepted by kind {}
+== final test r107b
+Terminated
+flagged: 0
+f_r107b_cert.txt: 174 certificate lines, 174 accepted; accepted by kind {'idx2': 35, 'idx5': 139}
+f_r107b_cert.txt: 174 certificate lines, 0 accepted (NEGATIVE CONTROL); accepted by kind {}
+== final test r107c
+tested 900 in 85.4s
+  tw=2 countA5: 16
+  tw=2 idx5: 284
+  tw=3 idx2: 31
+  tw=3 idx5: 269
+  tw=4 countA5: 5
+  tw=4 idx2: 272
+  tw=4 idx3: 23
+flagged: 0
+f_r107c_cert.txt: 879 certificate lines, 879 accepted; accepted by kind {'idx5': 553, 'idx2': 303, 'idx3': 23}
+f_r107c_cert.txt: 879 certificate lines, 0 accepted (NEGATIVE CONTROL); accepted by kind {}
+
+# earlier in the round: V22small cap 15, all 345 classes with tw <= 4, and the 17,149 tw <= 4 classes of the V22 walk
+## final/v22c15_tw34_battery.err
+tested 345 in 0.3s
+  tw=3 idx2: 210
+  tw=4 idx2: 126
+  tw=4 idx3: 9
+## final/v22_low_battery.err
+tested 17149 in 6.1s
+  tw=3 idx2: 14435
+  tw=3 idx3: 4
+  tw=4 idx2: 2699
+  tw=4 idx3: 11
+
+# verdict kinds by tw (from the battery outputs)
+## v22
+ 130213 tw=3 idx2
+     22 tw=3 idx3
+  14257 tw=4 idx2
+     15 tw=4 idx3
+## c4
+  50778 tw=2 idx2
+    986 tw=2 idx3
+  14799 tw=3 idx2
+     14 tw=3 idx3
+  57916 tw=4 idx2
+    136 tw=4 idx3
+## r107
+   2313 tw=2 countA5
+  19940 tw=2 idx5
+## r137
+   5701 tw=2 idx2
+     88 tw=2 idx3
+   2444 tw=3 idx2
+      1 tw=3 idx3
+  19247 tw=4 idx2
+    208 tw=4 idx3
+     20 tw=4 idx4
+## u18a
+     82 tw=3 idx2
+  45431 tw=4 idx2
+## e562
+   2022 tw=4 idx2
+## r107b
+     35 tw=3 idx2
+    139 tw=3 idx5
+## r107c
+     16 tw=2 countA5
+    284 tw=2 idx5
+     31 tw=3 idx2
+    269 tw=3 idx5
+      5 tw=4 countA5
+    272 tw=4 idx2
+     23 tw=4 idx3
+## v22b
+  39919 tw=2 idx2
+    168 tw=3 idx2
+   9320 tw=4 idx2
+   8888 tw=4 idx3
