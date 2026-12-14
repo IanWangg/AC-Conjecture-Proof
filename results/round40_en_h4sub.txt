@@ -1,0 +1,72 @@
+# Round 40, track en: visible powers in finite-index subgroups of H4 and H4' (research/round-40-en.md, section 4)
+# Part 1: gap -q -o 2g experiments/round40_en_h4sub.g < /dev/null      (H4 = < p, q | p^2 q p^-2 = q^2, (p^-1 q)^4 >)
+|Q| = 972
+(a) |S| = 9: index 108, 9 generators, 
+35 relators, image of q = _x1, visible power: false
+(a) |S| = 18: index 54, 6 generators, 
+20 relators, image of q = _x1, visible power: false
+(a) |S| = 27: index 36, 6 generators, 
+14 relators, image of q = _x1, visible power: false
+(a) |S| = 27: index 36, 6 generators, 
+14 relators, image of q = _x1, visible power: false
+(a) |S| = 27: index 36, 5 generators, 
+13 relators, image of q = _x1, visible power: false
+(a) |S| = 54: index 18, 5 generators, 
+9 relators, image of q = _x1, visible power: false
+(a) |S| = 54: index 18, 5 generators, 
+9 relators, image of q = _x1, visible power: false
+(a) |S| = 54: index 18, 4 generators, 
+9 relators, image of q = _x1, visible power: false
+(a) |S| = 81: index 12, 4 generators, 
+6 relators, image of q = _x1, visible power: false
+(a) |S| = 162: index 6, 4 generators, 
+5 relators, image of q = _x1, visible power: false
+(a) |S| = 243: index 4, 4 generators, 
+4 relators, image of q = _x1, visible power: false
+(a) |S| = 486: index 2, 4 generators, 
+4 relators, image of q = _x1, visible power: false
+(a) |S| = 972: index 1, 3 generators, 
+3 relators, image of q = _x1, visible power: false
+(a) subgroups of Q (up to conjugacy) containing q: 13, visible powers: 0
+(b) index 1: index 1, 3 generators, 
+3 relators, image of q = _x1, visible power: false
+(b) index 2: index 2, 4 generators, 
+4 relators, image of q = _x1, visible power: false
+(b) index 6: index 6, 4 generators, 
+5 relators, image of q = _x1, visible power: false
+(b) index 4: index 4, 4 generators, 
+4 relators, image of q = _x1, visible power: false
+(b) index 12: index 12, 4 generators, 
+6 relators, image of q = _x1, visible power: false
+(b) subgroups of index <= 16 (classes 8), with a conjugate containing q: 
+5, visible powers: 0
+
+# Part 2: gap -q -o 2g experiments/round40_en_h4psub.g < /dev/null     (H4' = < x, y | T x T^-1 = x^4, T y T^-1 = y^4 >, T = y^2 x^2 y x;
+#   MAXI = 12, 8 s; a run with MAXI = 15 did not finish LowIndexSubgroupsFpGroup within 11 minutes and was stopped)
+Mon Dec 14 13:14:17 UTC 2026
+H4': 16 conjugacy classes of subgroups of index <= 12
+index 1, element x: index 1, 3 gens, 3 rels, image = _x1, visible: false
+index 1, element y: index 1, 3 gens, 3 rels, image = _x1, visible: false
+index 1, element T: index 1, 3 gens, 3 rels, image = _x1, visible: false
+index 3, element x: index 3, 4 gens, 6 rels, image = _x1, visible: false
+index 3, element T: index 3, 4 gens, 6 rels, image = _x1, visible: false
+index 9, element x: index 9, 5 gens, 13 rels, image = _x1, visible: false
+index 9, element T: index 9, 5 gens, 13 rels, image = _x1, visible: false
+index 9, element x: index 9, 7 gens, 15 rels, image = _x1, visible: false
+index 9, element T: index 9, 7 gens, 15 rels, image = _x1, visible: false
+index 9, element x: index 9, 6 gens, 14 rels, image = _x1, visible: false
+index 3, element y: index 3, 4 gens, 6 rels, image = _x1, visible: false
+index 3, element T: index 3, 4 gens, 6 rels, image = _x1, visible: false
+index 9, element y: index 9, 6 gens, 14 rels, image = _x1, visible: false
+index 9, element T: index 9, 4 gens, 12 rels, image = _x1, visible: false
+index 9, element y: index 9, 7 gens, 15 rels, image = _x1, visible: false
+index 9, element y: index 9, 5 gens, 13 rels, image = _x1, visible: false
+index 9, element T: index 9, 5 gens, 13 rels, image = _x1, visible: false
+index 3, element T: index 3, 4 gens, 6 rels, image = _x1, visible: false
+index 3, element T: index 3, 4 gens, 6 rels, image = _x1, visible: false
+index 9, element T: index 9, 7 gens, 15 rels, image = _x1, visible: false
+index 9, element T: index 9, 7 gens, 15 rels, image = _x1, visible: false
+index 9, element T: index 9, 8 gens, 16 rels, image = _x1, visible: false
+H4': tested 22 (subgroup class, element) pairs, visible powers: 0
+EXIT 0
+Mon Dec 14 13:14:25 UTC 2026

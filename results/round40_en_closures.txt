@@ -1,0 +1,72 @@
+# Round 40, track en: exact open closures of E(n), n = 5..17 (research/round-40-en.md, section 2)
+# program: experiments/round40_en_open.cpp (= round39_undirected_open.cpp + exact torus_info for Whitehead-minimal words longer
+#   than the precomputed torus levels instead of exit(3)); build: g++ -O2 -march=native -std=c++17 -o open40 experiments/round40_en_open.cpp
+# runs: WD=. bash experiments/round40_en_run.sh experiments n MODE   (needs open40 and r25orb = g++ -O2 experiments/round25_c4_orbit.cpp in WD)
+#   dir  = directed, spawn cap --mcap 120 (Round 37 setting)        -> tag en{n}_dir
+#   dirm = directed, --mcap 2000 (no spawn reached that cap)          -> tag en{n}_dirm   (WD=. TAGX=m bash ... n dir --mcap 2000)
+#   und  = undirected --symbfs --symconnect --descend --mcap 2000    -> tag en{n}_und
+#   bounds: --wl 2n+20 --bwl 2n+20 --L 2n+22 --famtest L+4 (Round 37 bounds); seeds: r25orb orbits within excess 12 (n <= 13),
+#   experiments/round40_en_seeds.py (n >= 13; identical to r25orb for n = 9..13).
+# columns: nodes, frozen classes, recorded states, end states in D / outside D, frame coincidences outside D, spawns SKIPPED at the
+#   spawn cap ('skip'), family-test triples, triples with g outside D, open/escape counters, long Whitehead-minimal words (exact torus_info)
+
+en5_dir nodes=5147 classes=2093 states=16822 endD=2277 endOUT=0 coincOUT=0 skip=21 triples=2109 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=1 torus=[T(2,5):342 T(2,9):1935] t=1.9s exit=0
+en5_dirm nodes=5147 classes=2093 states=16822 endD=2277 endOUT=0 coincOUT=0 skip=0 triples=2109 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=1 torus=[T(2,5):342 T(2,9):1935] t=2.0s exit=0
+en5_und nodes=5147 classes=2093 states=16822 endD=2277 endOUT=0 coincOUT=0 skip=0 triples=2109 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=1 torus=[T(2,5):342 T(2,9):1935] t=5.9s exit=0
+en6_dir nodes=3976 classes=1932 states=14026 endD=2129 endOUT=0 coincOUT=0 skip=98 triples=1942 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=1 torus=[T(2,11):1775 T(2,5):354] t=2.0s exit=0
+en6_dirm nodes=3979 classes=1932 states=14026 endD=2129 endOUT=0 coincOUT=0 skip=0 triples=1942 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=1 torus=[T(2,11):1775 T(2,5):354] t=2.1s exit=0
+en6_und nodes=3979 classes=1932 states=14026 endD=2129 endOUT=0 coincOUT=0 skip=0 triples=1942 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=1 torus=[T(2,11):1775 T(2,5):354] t=6.1s exit=0
+en7_dir nodes=3191 classes=1922 states=13741 endD=2121 endOUT=0 coincOUT=0 skip=318 triples=1929 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=2 torus=[T(2,13):1765 T(2,5):356] t=2.3s exit=0
+en7_dirm nodes=3212 classes=1922 states=13741 endD=2121 endOUT=0 coincOUT=0 skip=0 triples=1929 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=2 torus=[T(2,13):1765 T(2,5):356] t=2.2s exit=0
+en7_und nodes=3212 classes=1922 states=13741 endD=2121 endOUT=0 coincOUT=0 skip=0 triples=1929 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=2 torus=[T(2,13):1765 T(2,5):356] t=7.1s exit=0
+en8_dir nodes=2803 classes=1921 states=13716 endD=2120 endOUT=0 coincOUT=0 skip=530 triples=1923 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=1 torus=[T(2,15):1764 T(2,5):356] t=2.4s exit=0
+en8_dirm nodes=2839 classes=1921 states=13716 endD=2120 endOUT=0 coincOUT=0 skip=0 triples=1927 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=2 torus=[T(2,15):1764 T(2,5):356] t=2.5s exit=0
+en8_und nodes=2839 classes=1921 states=13716 endD=2120 endOUT=0 coincOUT=0 skip=0 triples=1927 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=2 torus=[T(2,15):1764 T(2,5):356] t=8.0s exit=0
+en9_dir nodes=2775 classes=1921 states=13715 endD=2120 endOUT=0 coincOUT=0 skip=1217 triples=1923 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=0 torus=[T(2,17):1764 T(2,5):356] t=2.7s exit=0
+en9_dirm nodes=2791 classes=1921 states=13715 endD=2120 endOUT=0 coincOUT=0 skip=0 triples=1927 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=1 torus=[T(2,17):1764 T(2,5):356] t=2.8s exit=0
+en9_und nodes=2791 classes=1921 states=13715 endD=2120 endOUT=0 coincOUT=0 skip=0 triples=1927 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=1 torus=[T(2,17):1764 T(2,5):356] t=9.0s exit=0
+en10_dir nodes=2775 classes=1921 states=13715 endD=2120 endOUT=0 coincOUT=0 skip=1552 triples=1923 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=1 torus=[T(2,19):1764 T(2,5):356] t=2.9s exit=0
+en10_dirm nodes=2791 classes=1921 states=13715 endD=2120 endOUT=0 coincOUT=0 skip=0 triples=1927 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=2 torus=[T(2,19):1764 T(2,5):356] t=2.9s exit=0
+en10_und nodes=2791 classes=1921 states=13715 endD=2120 endOUT=0 coincOUT=0 skip=0 triples=1927 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=2 torus=[T(2,19):1764 T(2,5):356] t=10.2s exit=0
+en11_dir nodes=2774 classes=1921 states=13715 endD=2120 endOUT=0 coincOUT=0 skip=1918 triples=1923 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=1 torus=[T(2,21):1764 T(2,5):356] t=3.3s exit=0
+en11_dirm nodes=2791 classes=1921 states=13715 endD=2120 endOUT=0 coincOUT=0 skip=0 triples=1927 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=2 torus=[T(2,21):1764 T(2,5):356] t=3.2s exit=0
+en11_und nodes=2791 classes=1921 states=13715 endD=2120 endOUT=0 coincOUT=0 skip=0 triples=1927 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=2 torus=[T(2,21):1764 T(2,5):356] t=11.5s exit=0
+en12_dir nodes=2774 classes=1921 states=13715 endD=2120 endOUT=0 coincOUT=0 skip=1942 triples=1923 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=1 torus=[T(2,23):1764 T(2,5):356] t=3.6s exit=0
+en12_dirm nodes=2791 classes=1921 states=13715 endD=2120 endOUT=0 coincOUT=0 skip=0 triples=1927 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=2 torus=[T(2,23):1764 T(2,5):356] t=3.6s exit=0
+en12_und nodes=2791 classes=1921 states=13715 endD=2120 endOUT=0 coincOUT=0 skip=0 triples=1927 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=2 torus=[T(2,23):1764 T(2,5):356] t=13.0s exit=0
+en13_und nodes=2791 classes=1921 states=13715 endD=2120 endOUT=0 coincOUT=0 skip=0 triples=1927 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=2 torus=[T(2,25):1764 T(2,5):356] t=18.0s exit=0
+en14_und nodes=2791 classes=1921 states=13715 endD=2120 endOUT=0 coincOUT=0 skip=0 triples=1927 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=2 torus=[T(2,27):1764 T(2,5):356] t=20.6s exit=0
+en15_und nodes=2791 classes=1921 states=13715 endD=2120 endOUT=0 coincOUT=0 skip=0 triples=1927 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=2 torus=[T(2,29):1764 T(2,5):356] t=24.0s exit=0
+en16_und nodes=2791 classes=1921 states=13715 endD=2120 endOUT=0 coincOUT=0 skip=0 triples=1927 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=2 torus=[T(2,31):1764 T(2,5):356] t=30.4s exit=0
+en17_und nodes=2791 classes=1921 states=13715 endD=2120 endOUT=0 coincOUT=0 skip=0 triples=1927 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=2 torus=[T(2,33):1764 T(2,5):356] t=27.8s exit=0
+en18_und nodes= classes= states= endD= endOUT= coincOUT=0 skip= triples= gOUT= FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB= longtorus= torus=[] t= exit=3
+en19_und nodes= classes= states= endD= endOUT= coincOUT=0 skip= triples= gOUT= FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB= longtorus= torus=[] t= exit=3
+en20_und nodes= classes= states= endD= endOUT= coincOUT=0 skip= triples= gOUT= FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB= longtorus= torus=[] t= exit=3
+
+# torus states met (identical for dirm and und):
+n=5 # torus states met: T(2,5):342 T(2,9):1935
+n=6 # torus states met: T(2,11):1775 T(2,5):354
+n=7 # torus states met: T(2,13):1765 T(2,5):356
+n=8 # torus states met: T(2,15):1764 T(2,5):356
+n=9 # torus states met: T(2,17):1764 T(2,5):356
+n=10 # torus states met: T(2,19):1764 T(2,5):356
+n=11 # torus states met: T(2,21):1764 T(2,5):356
+n=12 # torus states met: T(2,23):1764 T(2,5):356
+n=13 # torus states met: T(2,25):1764 T(2,5):356
+n=14 # torus states met: T(2,27):1764 T(2,5):356
+n=15 # torus states met: T(2,29):1764 T(2,5):356
+n=16 # torus states met: T(2,31):1764 T(2,5):356
+n=17 # torus states met: T(2,33):1764 T(2,5):356
+
+# n = 18, 19, 20 (undirected): EXIT 3 -- the program's packed-word limits (60 letters) are reached at L = 2n+22 = 58:
+n=18: exact torus family: normal form shorter than 2 for xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy, xxxxxxxxxxxxxxxxxxyxxxxxxxxxxxxxxxxxxyxxxxxxxxxxxxxxxxxyxxxxxxxxxxxxxxxxxxyxxxxxxxxxxxxxxxxxxyXYXXXXXXXXXXXXXXXXXyxxxxxxxxxxxxxxxxxYXXXXXXXXXXXXXXXXXXYXXXXXXXXXXXXXXXXXYXy
+n=19: exact torus family: normal form shorter than 2 for xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy, xxxxxxxxxxxxxxxxxxxyxxxxxxxxxxxxxxxxxxxyxxxxxxxxxxxxxxxxxxyxxxxxxxxxxxxxxxxxxxyxxxxxxxxxxxxxxxxxxxyXYXXXXXXXXXXXXXXXXXXyxxxxxxxxxxxxxxxxxxYXXXXXXXXXXXXXXXXXXXYXXXXXXXXXXXXXXXXXXYXy
+n=20: frozen_family_sym: words longer than 60
+
+# family test at cap L+2 instead of L+4 (undirected): WD=. TAGX=f2 bash experiments/round40_en_run.sh experiments n und --famtest $((2n+24)) 100000
+en9_undf2 nodes=2791 classes=1921 states=13715 endD=2120 endOUT=0 coincOUT=0 skip=0 triples=1927 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=1 t=16.8s exit=0
+# family test (cap 42, budget 100000): classes 1921 (Stab infinite/large: 0), (component pair, tau) triples 1927, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famt
+en13_undf2 nodes=2791 classes=1921 states=13715 endD=2120 endOUT=0 coincOUT=0 skip=0 triples=1927 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=2 t=25.8s exit=0
+# family test (cap 50, budget 100000): classes 1921 (Stab infinite/large: 0), (component pair, tau) triples 1927, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famt
+en17_undf2 nodes=2791 classes=1921 states=13715 endD=2120 endOUT=0 coincOUT=0 skip=0 triples=1927 gOUT=0 FAMOPEN=0 FAMESC=0 HUBOPEN=0 ESC/HUBESC/COINC=0 INFSTAB=0 longtorus=2 t=36.0s exit=0
+# family test (cap 58, budget 100000): classes 1921 (Stab infinite/large: 0), (component pair, tau) triples 1927, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famt
