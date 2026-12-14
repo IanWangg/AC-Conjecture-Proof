@@ -1,0 +1,212 @@
+# Round 37, track exact: closures at larger bounds (research/round-37-exact.md §3).
+# Program: g++ -O2 -march=native -std=c++17 -o open37 experiments/round37_exact_open.cpp
+# Seeds: seeds/*.seeds extracted from results/round30_bridgelemma_seeds.tar.gz (V20b, ...) and results/round36_torus_seeds.tar.gz (F3).
+# Script experiments/round37_exact_run.sh (tag class bwl L): the Round 36 torus-report flags (results/round36_torus_closures.txt) plus --infstab and --maxnodes 3000000:
+#   # usage: run.sh tag class bwl L [extra...]   (exact torus re-entry closure as in Round 36 section 8, plus --infstab)
+#   cd /tmp/claude-0/s/481689775154/scratchpad/exact37
+#   tag=$1; cls=$2; BWL=$3; L=$4; shift 4
+#   case $cls in
+#     v22)  REF="1,3,0,-1;-1,0,1,1;-1,0,0,-1"; WL=21; FILES="seeds/v22_f0_c28.seeds seeds/v22_f1_c28.seeds" ;;
+#     v20a) REF="1,1,0,-1;-1,0,3,1;-1,0,0,-1"; WL=21; FILES="seeds/v20a_f0_c30.seeds seeds/v20a_f1_c32.seeds" ;;
+#     v20c) REF="1,1,0,-1;-1,0,3,1;-1,0,0,-1"; WL=21; FILES="seeds/v20c_f0_c28.seeds seeds/v20c_f1_c28.seeds" ;;
+#     v20b) REF="1,3,0,-1;-1,0,1,1;-1,0,0,-1"; WL=21; FILES="seeds/v20b_f0_c28.seeds seeds/v20b_f1_c28.seeds" ;;
+#     u18a) REF="1,-1,0,-1;-1,0,-3,1"; WL=20; FILES="seeds/u18a_f0_c30.seeds seeds/u18a_f1_c32.seeds" ;;
+#     f3)   REF="1,-3,0,-1;-1,0,-1,1;-1,0,0,-1"; WL=16; FILES="seeds/f3_A_c28.seeds seeds/f3_B_c30.seeds" ;;
+#     e562) REF="-2,-1,3,1;-2,-1,3,2;-1,-1,0,1;-1,-1,3,2;-1,0,0,-1;-1,0,3,1;1,0,-3,-1;1,0,0,1;1,1,-3,-2;1,1,0,-1;2,1,-3,-2;2,1,-3,-1"; WL=22; FILES="seeds/e562_A_c30.seeds seeds/e562_B_c29.seeds" ;;
+#   esac
+#   nice -n 10 bash -c "ulimit -v 3000000; timeout ${TO:-5000} ./open37 --exacttorus --ref '$REF' --wl $WL --bwl $BWL --L $L --budget ${BUDGET:-20000} --depth ${DEPTH:-60} --hub --hslack 4 --hbudget 30000 --reenter --twl ${TWL:-40} --show 30 --hubshow 50 --sig runs/sig_$tag.txt --famtest $((L+${FT:-4})) ${FB:-100000} --famtestmax ${FTM:-20000} --famshow 100000 --maxnodes ${MAXN:-3000000} --infstab runs/inf_$tag.txt --dumpclasses runs/cls_$tag.txt $* $FILES > runs/run_$tag.txt 2> runs/run_$tag.err"
+#   echo "EXIT $?" >> runs/run_$tag.txt
+#
+# Node-cap caveat: a first V20b bwl 25 run with the default --maxnodes 200000 stopped at exactly 200,000 nodes (depth <= 4, 100,861 classes,
+# 664 FAMOPEN, 0 outside D, 224.7 s). Spawns beyond the cap were dropped silently ("nodes not processed" 0): NOT a closure, not used.
+# round37_exact_open.cpp now prints "# Round 37: states not expanded because the node cap --maxnodes N was reached: K" (+ "(NOT A CLOSURE)").
+#
+# ===== V20b, wl 21, bwl 25, L 26, exact torus re-entry: experiments/round37_exact_run.sh v20b_b25_L26 v20b 25 26
+#   = nice -n 10 bash -c "ulimit -v 3000000; timeout 5000 ./open37 --exacttorus --ref '1,3,0,-1;-1,0,1,1;-1,0,0,-1' --wl 21 --bwl 25 --L 26
+#     --budget 20000 --depth 60 --hub --hslack 4 --hbudget 30000 --reenter --twl 40 --show 30 --hubshow 50 --sig sig_v20b_b25_L26.txt
+#     --famtest 30 100000 --famtestmax 20000 --famshow 100000 --maxnodes 3000000 --infstab inf_v20b_b25_L26.txt
+#     --dumpclasses cls_v20b_b25_L26.txt seeds/v20b_f0_c28.seeds seeds/v20b_f1_c28.seeds"
+# Every output line except the 901 FAMOPEN lines (which are the cases of certificates/round37_exact_v20b25_sep.txt):
+# round36_torus_open exacttorus=1 wl<=21 bwl<=25 L=26 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/v20b_f0_c28.seeds seeds/v20b_f1_c28.seeds
+# seeds 7154: torus partners skipped 20, partner WL > 21 skipped 0; seed T(2,P) reflections checked 7154 (outside D: 0); seed frame coincidences outside D 0; start nodes 1681 (classes 1681)
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxxxxYXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,9) t A,B,e,a=6,-5,4,-4 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxYYYYY R 1,1,0,-1 F 2,1,1,0 T(2,5) t' A,B,e,a=6,-5,4,-4 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxxxxxxYXXXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,13) t A,B,e,a=5,-6,4,-7 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+# exact torus family 1: key 11,2:x1y1x1y1x5y1x5y1x5y1|1, start (xxxxxxxxxxxyy, xxxxxxxxxxxxyxyxxxxxyxxxxxyxxxxxy), frame 0,1,-1,5 (D-coset 0,1,-1,5), depth 2, words 3738
+# exact torus family 2: key 5,2:x1y1x1y1x1y1x1y1x1y1x1y1x1y1x4y1x4y1x4y1x4y1|1, start (xxxxxyy, xxxxxyxyxyxyxyxyXYXYXYXYxYxyy), frame 1,-1,0,-1 (D-coset 1,-4,-1,3), depth 3, words 44221
+# nodes 327856 (by depth: 1:1681 2:48862 3:125537 4:83027 5:38387 6:14987 7:7144 8:4368 9:1780 10:975 11:476 12:346 13:145 14:95 15:10 16:22 17:4 18:4 19:3 20:3; by kind: plain:292800 torus-reentry:35056), classes 174671, frozen-family searches 212958 (hit budget: 0; skipped as explored components: 114898), states 1614339, recorded states 860262
+# torus states met: T(2,11):4153 T(2,5):205978
+# torus re-entry nodes created 35056 (hub partners 0): T(2,11):63 T(2,5):34993
+# hub classes met 4; hub nodes 148; Lemma-S T(2,.) partner tests 441: R in D 438, R outside D 3 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 3; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxyXXXXYYYYYY(2) xxxxxxxyXXXXyyyy(3) xxxxxxyXXXXXYYYY(3) xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 0), words 47959, block sequences 47957; re-entries into a known family skipped 35054, spawns into a known family 135718, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 0; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 210131, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 503.3s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 212958 (budget-full 0), classes with a component 174671, (class, double coset D F Stab(W)) pairs 174926, distinct T(2,.) end states 172461, nodes not processed (depth/maxnodes) 0
+# family test (cap 30, budget 100000): classes 174671 (Stab infinite/large: 0), (component pair, tau) triples 635075, with g outside D 901: connected (FAMESC) 0, not connected (FAMOPEN) 901, skipped by --famtestmax 0; 9.7s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+EXIT 0
+# FAMOPEN lines: 901; FAMESC lines: 0; INFSTAB lines: 0
+# md5 of the signature file: 090069603fb4f0f9a1d98108070d3d6d; class dump: d56c4e2345d98007550e7bb3c40bfb94
+# Status: CLOSED at these bounds (no BFS budget hit, nodes not processed 0, node cap not reached, max depth 20 < 60, no reflection, coincidence
+# or torus-key coincidence outside D, Stab infinite/large 0). The 3 HUBOPEN lines are identical to Round 36's V20b bwl 24 lines (hub
+# x^6 y x^-5 y^-4 = H_5), covered by Lemma H (Lean, Round 35: the hub x^{k+1} y x^-k y^-4 is no escape route for any k).
+# Separation of the 901 FAMOPEN cases (u = tau(s1) ~ s2^{+-1} in G_W?):
+#   python3 experiments/round37_exact_sep.py cases v20b25 run_v20b_b25_L26.txt > v20b25.cases      (901 distinct cases)
+#   python3 experiments/round37_exact_sep.py reuse v20b25.cases > v20b25.reuse                       (FTHREE 57, earlier quotients 143, new 701)
+#   ./sepsearch P5 S5 G5 P7 S7 G7 P11 S11 G11 P13 S13 G13 P17 S17 P19 S19 P23 S23 P29 S29 P31 S31 P37 S37 P41 S41 P43 S43 < (NEW lines as
+#       "name X W u v")    (experiments/round36_coord_sepsearch.c; 699 of 701 separated, 2 ALL NOTFOUND: v20b25_768, v20b25_803)
+#   ./lowindex 8 < (the 2 class words) > v20b25_nosep.lis; python3 experiments/round37_exact_sep.py perm v20b25.nosep1 v20b25_nosep.lis
+#       (both separated by transitive representations of degree 8)
+#   python3 experiments/round37_exact_sep.py assemble v20b25.reuse v20b25.sepout v20b25.perm  -> certificates/round37_exact_v20b25_sep.txt
+#   python3 experiments/round36_coord_sepcheck.py certificates/round37_exact_v20b25_sep.txt:
+#   57 FTHREE OK
+#   842 MAT OK
+#   2 PERM OK
+#   ALL OK
+# Independent second check of the end states (Round 36 checker): python3 experiments/round36_torus_dcheck.py '1,3,0,-1;-1,0,1,1;-1,0,0,-1' sig_v20b_b25_L26.txt
+#   |D| = 12
+#   sig_v20b_b25_L26.txt: E lines 172461, distinct (torus word, R) 3, outside D 0: T(2,5) 1,3,0,-1 x169068, T(2,11) 1,0,-1,-1 x3384, T(2,5) 2,3,-1,-2 x9
+# HUBOPEN classification (Round 36 checker): python3 experiments/round36_fthree_hubcheck.py run_v20b_b25_L26.txt
+#   HUBOPEN lines 3: tenth-hub type 0, Lemma-H type 3, not covered 0
+#   (and for the F3 bwl 21 rerun of results/round37_exact_infstab.txt:)
+#   HUBOPEN lines 17: tenth-hub type 14, Lemma-H type 3, not covered 0
+#
+# ===== F3, wl 16, bwl 22, L 26, exact torus re-entry: experiments/round37_exact_run.sh f3b22_L26 f3 22 26   (TO=3600)
+#   = nice -n 10 bash -c "ulimit -v 3000000; timeout 3600 ./open37 --exacttorus --ref '1,-3,0,-1;-1,0,-1,1;-1,0,0,-1' --wl 16 --bwl 22 --L 26
+#     --budget 20000 --depth 60 --hub --hslack 4 --hbudget 30000 --reenter --twl 40 --show 30 --hubshow 50 --sig sig_f3b22_L26.txt
+#     --famtest 30 100000 --famtestmax 20000 --famshow 100000 --maxnodes 3000000 --infstab inf_f3b22_L26.txt
+#     --dumpclasses cls_f3b22_L26.txt seeds/f3_A_c28.seeds seeds/f3_B_c30.seeds"
+# Every output line except the 1,547 FAMOPEN lines (the cases of certificates/round37_exact_f3b22_sep.txt) and the 49 HUBOPEN lines (below):
+# round36_torus_open exacttorus=1 wl<=16 bwl<=22 L=26 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/f3_A_c28.seeds seeds/f3_B_c30.seeds
+# seeds 230522: torus partners skipped 62, partner WL > 16 skipped 216842; seed T(2,P) reflections checked 230522 (outside D: 0); seed frame coincidences outside D 0; start nodes 896 (classes 854)
+# exact torus family 1: key 5,2:x1y1x1y1x1y1x1y1x1y1x4y1x4y1|1, start (xxxxxyy, xxxxxyxyxyxyXYXYxYxyy), frame 1,-1,0,1 (D-coset 1,-4,0,-1), depth 3, words 5907893
+# exact torus family 2: key 7,2:x1y1x1y1x3y1x3y1x3y1|1, start (xxxxxxxyy, xxxxxxxyxyxxxxxyXYXyxxxxyxxxxyXYXy), frame 0,1,-1,4 (D-coset 0,1,-1,4), depth 3, words 1058533
+HUBSEP xxxxxxxyy xxxxxxxyxyxxxxxyXYXyxxxxyxxxxyXYXy xyxyxY R 2,-1,3,-2 T(2,3): family keys differ (exact, Lemma K)
+# nodes 498348 (by depth: 1:896 2:40949 3:153884 4:241870 5:55775 6:2938 7:796 8:403 9:236 10:197 11:90 12:84 13:51 14:38 15:39 16:41 17:22 18:8 19:4 20:6 21:9 22:7 23:1 24:1 25:1 26:1 27:1; by kind: plain:469506 torus-reentry:28842), classes 218954, frozen-family searches 233849 (hit budget: 0; skipped as explored components: 264499), states 16158531, recorded states 3891583
+# torus states met: T(2,5):207973 T(2,7):19813
+# torus re-entry nodes created 28842 (hub partners 0): T(2,5):25960 T(2,7):2882
+# hub classes met 12; hub nodes 92; Lemma-S T(2,.) partner tests 143: R in D 79, R outside D 64 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 1, undecided (HUBOPEN) 63; extra membership searches 59; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxxxxxxxyXXyyyyyy(2) xxxxxxxxxyXYYYYYY(1) xxxxxxxxyXXXXXXYYYY(2) xxxxxxxxyxxxYYYYYYYY(2) xxxxxxxxyxxxyyyyyy(2) xxxxxxxyy(1) xxxxxxyyXYYYYY(2) xxxxxxyyxyy(1) xxxxxxyyyyXyyyy(1) xxxxxyXXyyyy(3) xxxxxyy(1) xxxxyXXXYYYY(3)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 0), words 6966426, block sequences 10085869; re-entries into a known family skipped 28840, spawns into a known family 184587, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 1; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 227786, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 1744.6s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 233849 (budget-full 0), classes with a component 218954, (class, double coset D F Stab(W)) pairs 219557, distinct T(2,.) end states 214333, nodes not processed (depth/maxnodes) 0
+INFSTAB class xxxyXYxyxYXXyXYXyXY (WL 19, 3 components, 2 Stab generators): not enumerable by the family test, written for round37_exact_infstab.py
+INFSTAB class xxxxyXXYXyxYxyXXYXyXY (WL 21, 2 components, 2 Stab generators): not enumerable by the family test, written for round37_exact_infstab.py
+INFSTAB class xxxxxyxYXyXYXXyXYXyXY (WL 21, 3 components, 2 Stab generators): not enumerable by the family test, written for round37_exact_infstab.py
+INFSTAB class xxxxyxYxyXXYXyXYXyXXY (WL 21, 2 components, 2 Stab generators): not enumerable by the family test, written for round37_exact_infstab.py
+# family test (cap 30, budget 100000): classes 218954 (Stab infinite/large: 4), (component pair, tau) triples 928434, with g outside D 1547: connected (FAMESC) 0, not connected (FAMOPEN) 1547, skipped by --famtestmax 0; 36.3s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+EXIT 0
+# FAMOPEN lines: 1547; FAMESC lines: 0; INFSTAB lines: 4; HUBOPEN lines printed: 49 of 63 (--hubshow 50 counts the HUBSEP line too)
+# md5 of the signature file: ce44e7d7d858b4acf06a2d553f5ca539; class dump: 0bd04b162d5949d6a8fd18e5084c9743
+# Status: CLOSED at these bounds (no BFS budget hit, nodes not processed 0, node cap not reached, max depth 27 < 60, no reflection, coincidence
+# or torus-key coincidence outside D).
+# Independent second check of the end states: python3 experiments/round36_torus_dcheck.py '1,-3,0,-1;-1,0,-1,1;-1,0,0,-1' sig_f3b22_L26.txt
+#   |D| = 12
+#   sig_f3b22_L26.txt: E lines 214333, distinct (torus word, R) 3, outside D 0: T(2,5) 1,-3,0,-1 x195359, T(2,7) 1,0,1,-1 x18956, T(2,5) 2,-3,1,-2 x18
+# Infinite-stabiliser classes (Stab infinite/large: 4): the same 4 classes as at bwl 21, with the same component words and frames (only the node
+# numbers differ); decision, second check and frozen paths (experiments/round37_exact_infstab_pipeline.sh f3b22_L26: --writecls, lowindex 7, round37_exact_infstab.py --kmax 60,
+# round37_exact_infstab_check.py ... 30, round37_exact_fpaths.py):
+#   RESULT xxxyXYxyxYXXyXYXyXY : DECIDED: no element outside D
+#   RESULT xxxxyXXYXyxYxyXXYXyXY : DECIDED: no element outside D
+#   RESULT xxxxxyxYXyXYXXyXYXyXY : DECIDED: no element outside D
+#   RESULT xxxxyxYxyXXYXyXYXyXXY : DECIDED: no element outside D
+#   ALL CHECKS PASSED
+#   explicit frozen paths: 8 of 8 CONNECTED
+# Separation of the FAMOPEN cases: experiments/round37_exact_sep_pipeline.sh f3b22 run_f3b22_L26.txt certificates/round37_exact_v20b25_sep.txt
+#   (cases: 1,547 lines, 1,543 distinct; reuse: FTHREE 898, earlier quotients 2, new 643; sepsearch (same group list as for V20b): 642 separated,
+#    1 not found -> degree-8 permutation representation)
+#   python3 experiments/round36_coord_sepcheck.py certificates/round37_exact_f3b22_sep.txt:
+#   898 FTHREE OK
+#   644 MAT OK
+#   1 PERM OK
+#   ALL OK
+# HUBOPEN classification of the 49 printed lines: python3 experiments/round36_fthree_hubcheck.py run_f3b22_L26.txt
+#   HUBOPEN lines 49: tenth-hub type 46, Lemma-H type 3, not covered 0
+#
+# ===== F3 bwl 22 rerun with all HUBOPEN lines printed: experiments/round37_exact_run.sh f3b22_L26_hub f3 22 26 --hubshow 100000   (TO=2400)
+# (identical command except --hubshow; the last --hubshow wins). Determinism check: summary lines of the two runs, compared without the timing fields:
+#   summary lines identical
+#   FAMOPEN lines identical: yes
+#   HUBOPEN lines printed: 63; the first 49 equal to the first run's: yes
+#   signature file, class dump and INFSTAB file of the rerun: md5 identical to the first run (ce44e7d7..., 0bd04b16..., 4883e222...)
+# Classification (python3 experiments/round36_fthree_hubcheck.py run_f3b22_L26_hub.txt):
+#   HUBOPEN lines 63: tenth-hub type 60, Lemma-H type 3, not covered 0
+# All HUBOPEN lines of the rerun:
+HUBOPEN xxxxxxyyxyy xxyxxyxxyxxyxxyxyxy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxyXXXYYYY xYxYYYYYY xxxYXXY R 1,0,-1,-1 F 2,1,-1,0 T(2,5) t A,B,e,a=4,-3,4,-2 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxyXXXYYYY xYxYYYYYY xxYYYYY R 1,-1,0,-1 F 2,1,-1,0 T(2,5) t' A,B,e,a=4,-3,4,-2 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxyXXXYYYY xYxYYYYYY xxxxxYXXXXY R 1,0,-1,-1 F 2,1,-1,0 T(2,9) t A,B,e,a=3,-4,4,-5 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 26)
+HUBOPEN xxxxxxyyxyy xxxxxyxyxxyxxyxxyxxyxxyxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 3 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxyxyxyxxyxxyxxyxxyxyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 3 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxyxxyxyxyxxyxxyxxyxyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 3 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyyxxyxyxyxxyxxyxxyxxyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 3 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxyxxyxxyxxyxxyxxyxyxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 3 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxyxxyxxyxxyxxyxxyxyxxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 3 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxyxyxxyxxyxxyxxyxxyxxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 3 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxyxxyxxyxxyxxyxyxyxyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 3 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxxyxxyxxyxxyxxyxYXXXXXyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 3 <D,R> infinite(>200) (not found: partner cap 35, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxxxxyyxyXXYXXYXXYXXYXy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 3 <D,R> infinite(>200) (not found: partner cap 33, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxxyxxyxxyxxyxxyxyxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 3 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxyxxyxxyxxyxxyxxyxYXYYXyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 4 <D,R> infinite(>200) (not found: partner cap 33, budget 30000)
+HUBOPEN xxxxxxyyxyy xxyxxyxxyxxyxyxYXYYxyyxyyxy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 4 <D,R> infinite(>200) (not found: partner cap 31, budget 30000)
+HUBOPEN xxxxxxyyxyy xxyxxyxxyxxyxyxyxyyxyyxYYXY xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 4 <D,R> infinite(>200) (not found: partner cap 31, budget 30000)
+HUBOPEN xxxxxxyyxyy xxyxxyxxyxyxyxxYXYYxyyxyyxy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 4 <D,R> infinite(>200) (not found: partner cap 31, budget 30000)
+HUBOPEN xxxxxxyyxyy xxyxxyxxyxyxyxxyxyyxyyxYYXY xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 4 <D,R> infinite(>200) (not found: partner cap 31, budget 30000)
+HUBOPEN xxxxxxyyxyy xxyxxyxyxyxxyxxyxyyxyyxYYXY xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 4 <D,R> infinite(>200) (not found: partner cap 31, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxyxxyxxyxxyxyxyxxyxyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 4 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxyxxyxxyxyxyxxyxxyxyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 4 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyyxxyxxyxyxyxxyxxyxxyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 4 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyyxxyxxyxxyxyxyxxyxxyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 4 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyyxxyxxyxxyxxyxyxyxxyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 4 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyXyxxyxxyxxyxxyxxyxyxxyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 4 <D,R> infinite(>200) (not found: partner cap 36, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyyxxyxxyxxyxxyxxyxyxyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 4 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxyxxyxxyxxyxxyxxyxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxyyxyyxYXYXXYXXYXXYXXYXXY xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 32, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxyyxyyxxYXYXXYXXYXXYXXYXXY xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 32, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxyyxyyxxYXXYXXYXXYXXYXXYXY xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 32, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxxyxxyxyxyxxyxxyxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxxyxyxyxxyxxyxxyxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxyxyxxyxxyxxyxxyxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxyyxyyxYXXYXXYXXYXXYXXYXY xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 32, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxxyxxyxxyxyxyxxyxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxyxxyxxyxxyxyxyxxyxxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxyxxyxxyxxyxyxyxxyxxxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxyxxyxyxyxxyxxyxxyxxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyXYXXYXYXYXXYXXYXXYXyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyXYXXYXXYXXYXYXYXXYXyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxxyxxyxxyxxyxyxyxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxyxxyxxyxxyxxyxyxyxxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxyxxyxxyxxyxxyxyxyxxxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxyxyxyxxyxxyxxyxxyxxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyXYXYXYXXYXXYXXYXXYXyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyXYXXYXXYXXYXXYXYXYXyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyyxyxxyxxyxxyxxyxxyxyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxyxxyxxyxyxyxxyxxyxxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxyxxyxxyxyxyxxyxxyxxxxyyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyXYXXYXXYXYXYXXYXXYXyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxxyxyxxyxxyxxyxxyxxyXyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 36, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyyxxyxyxxyxxyxxyxxyxxyyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyXXYXYXXYXXYXXYXXYXXYxyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 36, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxYXXYXXYXXYXXYXXYXYXXyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 36, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyyxYXXYXXYXXYXXYXXYXYXyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyyxxyxxyxxyxxyxxyxxyxyyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxYXYXXYXXYXXYXXYXXYXXyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 36, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyXyxyxxyxxyxxyxxyxxyxxyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 36, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyxxyxxyxxyxxyxxyxxyxyXyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 36, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyyxYXYXXYXXYXXYXXYXXYXyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 34, budget 30000)
+HUBOPEN xxxxxxyyxyy xxxxxxyXXYXXYXXYXXYXXYXXYXYxyxyy xyyxY R 1,3,0,-1 F 2,-3,-1,2 T(2,3) t A,B,e,a=2,2,-6,1 depth 5 <D,R> infinite(>200) (not found: partner cap 36, budget 30000)
+#
+# ===== Build check. The closure runs above were made with a build of experiments/round37_exact_open.cpp made before the
+# diagnostic options --famball, --famballs, --famnew, --budget2 were added (none of them is active unless given; --budget2 0 keeps
+# the BFS budget). The open37 of the header is a build of the final source. A fresh build of the final source (g++ -O2 -march=native
+# -std=c++17; md5 of the source 68954c1a83a1a8b27701127bde0b0b6b) and the earlier build were run with identical flags on V20b, wl 21, bwl 22, L 26
+# (the Round 36 V20b bwl 22 closure; the flags of experiments/round37_exact_run.sh with --hubshow 100000), script det_check.sh in scratch:
+#   stdout identical after removing timings: yes (79 lines each; 18,122 nodes, 9,497 classes, as in Round 36)
+#   signature file identical: yes; class dump identical: yes; no INFSTAB file in either run (no such class)

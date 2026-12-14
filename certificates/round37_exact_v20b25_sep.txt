@@ -1,0 +1,908 @@
+# Round 37, track exact: separations of the 901 cross-family (FAMOPEN) cases of the V20b closure at wl 21, bwl 25, L 26 (exact torus re-entry,
+# round37_exact_open.cpp; research/round-37-exact.md §3). Each case (W, u, v) asks whether u ~ v^{+-1} in G_W = <x,y | W>; each line proves NOT
+# by a finite quotient (format of experiments/round36_coord_sepcheck.py; check: python3 experiments/round36_coord_sepcheck.py THIS_FILE).
+# Pipeline: experiments/round37_exact_sep.py cases/reuse (FTHREE: same keys as a SEP line of certificates/round36_fthree_*; copied quotients of
+# results/round36_coord_torus_undecided.txt lines with the same keys), experiments/round36_coord_sepsearch.c with groups
+# P5 S5 G5 P7 S7 G7 P11 S11 G11 P13 S13 G13 P17 S17 P19 S19 P23 S23 P29 S29 P31 S31 P37 S37 P41 S41 P43 S43 (first success), and degree-8 permutation representations (round33_bridge4_lowindex.cpp 8) for the remaining 2.
+# lines by type: {'FTHREE': 57, 'MAT': 842, 'PERM': 2}; undecided 0
+MAT v20b25_86 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxxxxxxyXyxYXXXXYXXXXXXy G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxxxxxxyXyxYXXXXYXXXXXXy)
+MAT v20b25_101 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyxYXXXXXYxxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyxYXXXXXYxxxxyxYXXXXYY)
+MAT v20b25_102 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyxxYXXXXXYxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyxxYXXXXXYxxxyxYXXXXYY)
+MAT v20b25_103 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyxxxYXXXXXYxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyxxxYXXXXXYxxyxYXXXXYY)
+MAT v20b25_104 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyxxxxYXXXXXYxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyxxxxYXXXXXYxyxYXXXXYY)
+FTHREE v20b25_107 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyxxxxyXyxYXXXXYXyxYXXXXY round36_fthree_all_sl2sep.txt
+MAT v20b25_108 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyxxxxyXyxYXXXXYYXXXXXy G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyxxxxyXyxYXXXXYYXXXXXy)
+MAT v20b25_114 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxxxxxxyXyxYXXXXYXXXXXXy G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxxxxxxyXyxYXXXXYXXXXXXy)
+MAT v20b25_123 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyxYXXXXXYxxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyxYXXXXXYxxxxyxYXXXXYY)
+MAT v20b25_124 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyxxYXXXXXYxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyxxYXXXXXYxxxyxYXXXXYY)
+MAT v20b25_125 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyxxxYXXXXXYxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyxxxYXXXXXYxxyxYXXXXYY)
+MAT v20b25_126 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyxxxxYXXXXXYxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyxxxxYXXXXXYxyxYXXXXYY)
+MAT v20b25_129 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyxxxxyXyxYXXXXYXyxYXXXXY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyxxxxyXyxYXXXXYXyxYXXXXY)
+MAT v20b25_130 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyxxxxyXyxYXXXXYYXXXXXy G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyxxxxyXyxYXXXXYYXXXXXy)
+MAT v20b25_135 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxxxxxxyXyxYXXXXYXXXXXXy G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxxxxxxyXyxYXXXXYXXXXXXy)
+MAT v20b25_144 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyxYXXXXXYxxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyxYXXXXXYxxxxyxYXXXXYY)
+MAT v20b25_145 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyxxYXXXXXYxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyxxYXXXXXYxxxyxYXXXXYY)
+MAT v20b25_146 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyxxxYXXXXXYxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyxxxYXXXXXYxxyxYXXXXYY)
+MAT v20b25_147 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyxxxxYXXXXXYxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyxxxxYXXXXXYxyxYXXXXYY)
+MAT v20b25_150 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyxxxxyXyxYXXXXYXyxYXXXXY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyxxxxyXyxYXXXXYXyxYXXXXY)
+MAT v20b25_151 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyxxxxyXyxYXXXXYYXXXXXy G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyxxxxyXyxYXXXXYYXXXXXy)
+MAT v20b25_156 xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxxxxxxyXyxYXXXXYXXXXXXy G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxxxxxxyXyxYXXXXYXXXXXXy)
+MAT v20b25_165 xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyxYXXXXXYxxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyxYXXXXXYxxxxyxYXXXXYY)
+MAT v20b25_166 xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyxxYXXXXXYxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyxxYXXXXXYxxxyxYXXXXYY)
+MAT v20b25_167 xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyxxxYXXXXXYxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyxxxYXXXXXYxxyxYXXXXYY)
+MAT v20b25_168 xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyxxxxYXXXXXYxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyxxxxYXXXXXYxyxYXXXXYY)
+MAT v20b25_171 xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyxxxxyXyxYXXXXYXyxYXXXXY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyxxxxyXyxYXXXXYXyxYXXXXY)
+MAT v20b25_172 xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyxxxxyXyxYXXXXYYXXXXXy G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyxxxxyXyxYXXXXYYXXXXXy)
+MAT v20b25_198 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxxxxxxyXyxYXXXXYXXXXXXy G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxxxxxxyXyxYXXXXYXXXXXXy)
+MAT v20b25_207 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyxYXXXXXYxxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyxYXXXXXYxxxxyxYXXXXYY)
+MAT v20b25_208 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyxxYXXXXXYxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyxxYXXXXXYxxxyxYXXXXYY)
+MAT v20b25_209 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyxxxYXXXXXYxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyxxxYXXXXXYxxyxYXXXXYY)
+MAT v20b25_210 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyxxxxYXXXXXYxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyxxxxYXXXXXYxyxYXXXXYY)
+MAT v20b25_213 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyxxxxyXyxYXXXXYXyxYXXXXY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyxxxxyXyxYXXXXYXyxYXXXXY)
+MAT v20b25_214 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyxxxxyXyxYXXXXYYXXXXXy G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyxxxxyXyxYXXXXYYXXXXXy)
+MAT v20b25_279 xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxxxxxxyXyxYXXXXYXXXXXXy G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxxxxxxyXyxYXXXXYXXXXXXy)
+MAT v20b25_288 xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyxYXXXXXYxxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyxYXXXXXYxxxxyxYXXXXYY)
+MAT v20b25_289 xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyxxYXXXXXYxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyxxYXXXXXYxxxyxYXXXXYY)
+MAT v20b25_290 xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyxxxYXXXXXYxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyxxxYXXXXXYxxyxYXXXXYY)
+MAT v20b25_291 xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyxxxxYXXXXXYxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyxxxxYXXXXXYxyxYXXXXYY)
+MAT v20b25_294 xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyxxxxyXyxYXXXXYXyxYXXXXY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyxxxxyXyxYXXXXYXyxYXXXXY)
+MAT v20b25_295 xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyxxxxyXyxYXXXXYYXXXXXy G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyxxxxyXyxYXXXXYYXXXXXy)
+FTHREE v20b25_362 xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxxxYxYxxYXXXXY round36_fthree_all_sl2sep.txt
+MAT v20b25_363 xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxxxYxYxxYXyXYxYXXXXXyyxY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxxxYxYxxYXyXYxYXXXXXyyxY)
+MAT v20b25_364 xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxxxYxYxxYXyXyxYXXXXYYxxY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxxxYxYxxYXyXyxYXXXXYYxxY)
+MAT v20b25_365 xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxxxYxYxxYxyXYxYXXXXXyyXY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxxxYxYxxYxyXYxYXXXXXyyXY)
+MAT v20b25_367 xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxxyXyXyXyXXyXyxYXXXXYYxY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxxyXyXyXyXXyXyxYXXXXYYxY)
+MAT v20b25_369 xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxxyXyxYxYxYxYxYXXXXXyxYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxxyXyxYxYxYxYxYXXXXXyxYY)
+MAT v20b25_371 xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxyXYxYxYxYxxYxyXyxYXXXXY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxyXYxYxYxYxxYxyXyxYXXXXY)
+MAT v20b25_387 xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxxxxxxyXyxYXXXXYXXXXXXy G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxxxxxxyXyxYXXXXYXXXXXXy)
+MAT v20b25_396 xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyxYXXXXXYxxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyxYXXXXXYxxxxyxYXXXXYY)
+MAT v20b25_397 xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyxxYXXXXXYxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyxxYXXXXXYxxxyxYXXXXYY)
+MAT v20b25_398 xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyxxxYXXXXXYxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyxxxYXXXXXYxxyxYXXXXYY)
+MAT v20b25_399 xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyxxxxYXXXXXYxyxYXXXXYY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyxxxxYXXXXXYxyxYXXXXYY)
+MAT v20b25_402 xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyxxxxyXyxYXXXXYXyxYXXXXY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyxxxxyXyxYXXXXYXyxYXXXXY)
+MAT v20b25_403 xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyxxxxyXyxYXXXXYYXXXXXy G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyxxxxyXyxYXXXXYYXXXXXy)
+MAT v20b25_434 xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxYxyxYxxxxyXXXXXyXXXXyy P 11 0,10,1,2 0,2,5,7  # quotient of an earlier line with the same keys (V20b xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxYxyxYxxxxyXXXXXyXXXXyy)
+MAT v20b25_439 xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxxyXXXYxyxYXXXXXXyyxxxy P 11 0,10,1,2 0,2,5,7  # quotient of an earlier line with the same keys (V20b xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxxyXXXYxyxYXXXXXXyyxxxy)
+MAT v20b25_442 xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxxyXYXyXXXyXXXXXyxxxxYY P 11 0,10,1,2 0,2,5,7  # quotient of an earlier line with the same keys (V20b xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxxyXYXyXXXyXXXXXyxxxxYY)
+MAT v20b25_445 xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxxyxxxxxyXYXyXXXXXYYXXXXy P 11 0,10,1,2 0,2,5,7  # quotient of an earlier line with the same keys (V20b xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxxyxxxxxyXYXyXXXXXYYXXXXy)
+MAT v20b25_446 xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxxyxxxxyXYXyXXXXXYYXXXy P 11 0,10,1,2 0,2,5,7  # quotient of an earlier line with the same keys (V20b xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxxyxxxxyXYXyXXXXXYYXXXy)
+MAT v20b25_447 xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxyXXXXXyXXXXXyyxxxxxYxyxY P 11 0,10,1,2 0,2,5,7  # quotient of an earlier line with the same keys (V20b xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxyXXXXXyXXXXXyyxxxxxYxyxY)
+MAT v20b25_448 xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxYxyxYxxxxyXXXXXyXXXXyy P 11 0,10,1,2 0,2,5,7  # quotient of an earlier line with the same keys (V20b xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxYxyxYxxxxyXXXXXyXXXXyy)
+MAT v20b25_453 xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxxyXXXYxyxYXXXXXXyyxxxy P 11 0,10,1,2 0,2,5,7  # quotient of an earlier line with the same keys (V20b xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxxyXXXYxyxYXXXXXXyyxxxy)
+MAT v20b25_456 xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxxyXYXyXXXyXXXXXyxxxxYY P 11 0,10,1,2 0,2,5,7  # quotient of an earlier line with the same keys (V20b xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxxyXYXyXXXyXXXXXyxxxxYY)
+MAT v20b25_459 xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxxyxxxxxyXYXyXXXXXYYXXXXy P 11 0,10,1,2 0,2,5,7  # quotient of an earlier line with the same keys (V20b xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxxyxxxxxyXYXyXXXXXYYXXXXy)
+MAT v20b25_460 xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxxyxxxxyXYXyXXXXXYYXXXy P 11 0,10,1,2 0,2,5,7  # quotient of an earlier line with the same keys (V20b xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxxyxxxxyXYXyXXXXXYYXXXy)
+MAT v20b25_461 xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxyXXXXXyXXXXXyyxxxxxYxyxY P 11 0,10,1,2 0,2,5,7  # quotient of an earlier line with the same keys (V20b xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxyXXXXXyXXXXXyyxxxxxYxyxY)
+MAT v20b25_500 xxxxxxyXYXyXXXXXYY xxxxxxyxyXYXyXXXXXY xxxxxYxyxxyxyxyxyXYXyXXXXXY P 11 0,10,1,2 0,2,5,7  # quotient of an earlier line with the same keys (V20b xxxxxxyXYXyXXXXXYY xxxxxxyxyXYXyXXXXXY xxxxxYxyxxyxyxyxyXYXyXXXXXY)
+MAT v20b25_501 xxxxxxyXYXyXXXXXYY xxxxxxyxyXYXyXXXXXY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy P 11 0,10,1,2 0,2,5,7  # quotient of an earlier line with the same keys (V20b xxxxxxyXYXyXXXXXYY xxxxxxyxyXYXyXXXXXY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy)
+FTHREE v20b25_504 xxxxxxyXYXyXXXXXYY xxxxxxyxyXYXyXXXXXY xxxxxxyxyxyxyXXXXXY round36_fthree_all_sl2sep.txt
+MAT v20b25_507 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxYxyxYxxxxyXXXXXyXXXXyy P 11 0,10,1,2 0,2,5,7  # quotient of an earlier line with the same keys (V20b xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxYxyxYxxxxyXXXXXyXXXXyy)
+MAT v20b25_512 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxxyXXXYxyxYXXXXXXyyxxxy P 11 0,10,1,2 0,2,5,7  # quotient of an earlier line with the same keys (V20b xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxxyXXXYxyxYXXXXXXyyxxxy)
+MAT v20b25_516 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxxyXYXyXXXyXXXXXyxxxxYY P 11 0,10,1,2 0,2,5,7  # quotient of an earlier line with the same keys (V20b xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxxyXYXyXXXyXXXXXyxxxxYY)
+MAT v20b25_519 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxxyxxxxxyXYXyXXXXXYYXXXXy P 11 0,10,1,2 0,2,5,7  # quotient of an earlier line with the same keys (V20b xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxxyxxxxxyXYXyXXXXXYYXXXXy)
+MAT v20b25_520 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxxyxxxxyXYXyXXXXXYYXXXy P 11 0,10,1,2 0,2,5,7  # quotient of an earlier line with the same keys (V20b xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxxyxxxxyXYXyXXXXXYYXXXy)
+MAT v20b25_521 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxyXXXXXyXXXXXyyxxxxxYxyxY P 11 0,10,1,2 0,2,5,7  # quotient of an earlier line with the same keys (V20b xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxyXXXXXyXXXXXyyxxxxxYxyxY)
+FTHREE v20b25_550 xxxyXXYYxxYXXYxyXy xxxxyXXYxxYXXXY xxxxyXXYxxYXXYxxYxY round36_fthree_all_sl2sep.txt
+MAT v20b25_552 xxxyXXYYxxYXXYxyXy xxxxyXXYxxYXXXY xxxyXXyxxYXXXYxYXyXXyXyXyXy G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxyXXYYxxYXXYxyXy xxxxyXXYxxYXXXY xxxyXXyxxYXXXYxYXyXXyXyXyXy)
+FTHREE v20b25_562 xxxxxxyxyXXXXXXyXYY xxxxxxyXXXXXXyXYYY xxxxxxyXXXXXYYYY round36_fthree_all_sl2sep.txt
+MAT v20b25_564 xxxxxxyxyXXXXXXyXYY xxxxxxyXXXXXYYYY xxxxxxYXYxxxxyXXXXXyXXXXyyxY G 5 0,2,1,1 1,2,1,3  # quotient of an earlier line with the same keys (V20b xxxxxxyxyXXXXXXyXYY xxxxxxyXXXXXYYYY xxxxxxYXYxxxxyXXXXXyXXXXyyxY)
+FTHREE v20b25_565 xxxxxxyxyXXXXXXyXYY xxxxxxyXXXXXYYYY xxxxxxxxxxxYXXXXXyXXXXXXyXYY round36_fthree_all_sl2sep.txt
+MAT v20b25_566 xxxxxxyxyXXXXXXyXYY xxxxxxyXXXXXYYYY xxxxxxyXXXXXXyXYxyXXXXXXyXYYxxxxxxY G 5 0,2,1,1 1,2,1,3  # quotient of an earlier line with the same keys (V20b xxxxxxyxyXXXXXXyXYY xxxxxxyXXXXXYYYY xxxxxxyXXXXXXyXYxyXXXXXXyXYYxxxxxxY)
+MAT v20b25_571 xxxxxxyxyXXXXXXyXYY xxxxxxyXXXXXYYYY xxxxxxyxyXXXXXXyXXXXXXyxxxxxxY G 5 0,2,1,1 1,2,1,3  # quotient of an earlier line with the same keys (V20b xxxxxxyxyXXXXXXyXYY xxxxxxyXXXXXYYYY xxxxxxyxyXXXXXXyXXXXXXyxxxxxxY)
+FTHREE v20b25_572 xxxxxxyyXXXXXYYYXyy xxxxxyXXXXXYYYXy xxxxxxyXXXXXYYYY round36_fthree_all_sl2sep.txt
+FTHREE v20b25_573 xxxxxxyyXXXXXyyXYYY xxxxxyXXXXXyyXYYYY xxxxxyXXXXXyyXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_574 xxxxxyXYYYxyXXXXXyy xxxxxYXYYXXXXXY xxxxxyXyyXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_575 xxxxxyXYYYxyXXXXXyy xxxxxYXyXYYYxyXXXXXy xxxxxyXYXyyyxYXXXXXY round36_fthree_all_sl2sep.txt
+FTHREE v20b25_576 xxxxxyXYYYxyXXXXXyy xxxxxYXyXYYYxyXXXXXy xxxxxyXYYYYYXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_577 xxxxxyXYYYxyXXXXXyy xxxxxYXyXYYYxyXXXXXy xxxxxyXyyXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_578 xxxxxyXYYYxyXXXXXyy xxxxxYXyyyXXXXXY xxxxxyXYYYXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_579 xxxxxyXYYYxyXXXXXyy xxxxxYXyyyXXXXXY xxxxxyXYYYYYXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_580 xxxxxyXYYYxyXXXXXyy xxxxxYXyyyXXXXXY xxxxxyXyyXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_581 xxxxxyXYYYxyXXXXXyy xxxxxYXyyyyyXXXXXY xxxxxyXYYYYYXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_582 xxxxxyXYYYxyXXXXXyy xxxxxyXYXyyyxYXXXXXY xxxxxyXYYYYYXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_583 xxxxxyXYYYxyXXXXXyy xxxxxyXYXyyyxYXXXXXY xxxxxyXyyXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_584 xxxxxyXYYYxyXXXXXyy xxxxxyXYYYXXXXXy xxxxxyXYXyyyxYXXXXXY round36_fthree_all_sl2sep.txt
+FTHREE v20b25_585 xxxxxyXYYYxyXXXXXyy xxxxxyXYYYXXXXXy xxxxxyXYYYYYXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_586 xxxxxyXYYYxyXXXXXyy xxxxxyXYYYXXXXXy xxxxxyXyyXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_587 xxxxxyXYYYxyXXXXXyy xxxxxyXyyXXXXXy xxxxxyXYYYYYXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_588 xxxxyXXyxYxyxYXXXXYY xxxxyXXyxYXXXXy xxxxyXXyXyXyXyxYXXXXY round36_fthree_all_sl2sep.txt
+FTHREE v20b25_589 xxxxyXXyyxxYXXXYXyXY xxxxyXXYxxYXXXY xxxxyXXyxxYXXXYxYxYxY round36_fthree_all_sl2sep.txt
+FTHREE v20b25_590 xxyXXyxyXyxYYxxYXXYY xxyXXyxxYXYxxYXXY xxyXXyxxYxYxxYYxxYXXY round36_fthree_all_sl2sep.txt
+FTHREE v20b25_592 xxyxYYxyxYXyXYYXyyXY xyxYYxyyxYYYXyyXY xyxYYxyxYYxYxYYYXyyXY round36_fthree_all_sl2sep.txt
+FTHREE v20b25_594 xxxxxxyxYYYXyXXXXXXyy xxxxxxYxYYXXXXXXY xxxxxxyxyyXXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_595 xxxxxxyxYYYXyXXXXXXyy xxxxxxYxyyyXXXXXXY xxxxxxyxYYYXXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_596 xxxxxxyxYYYXyXXXXXXyy xxxxxxYxyyyXXXXXXY xxxxxxyxYYYYYXXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_597 xxxxxxyxYYYXyXXXXXXyy xxxxxxYxyyyXXXXXXY xxxxxxyxyyXXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_598 xxxxxxyxYYYXyXXXXXXyy xxxxxxYxyyyyyXXXXXXY xxxxxxyxYYYYYXXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_599 xxxxxxyxYYYXyXXXXXXyy xxxxxxyxYYYXXXXXXy xxxxxxyxYYYYYXXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_600 xxxxxxyxYYYXyXXXXXXyy xxxxxxyxYYYXXXXXXy xxxxxxyxyyXXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_601 xxxxxxyxYYYXyXXXXXXyy xxxxxxyxyyXXXXXXy xxxxxxyxYYYYYXXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_602 xxxxxxyxyXXXXXYYYXyXy xxxxxyXXXXXYYYXy xxxxxxyXXXXXYYYY round36_fthree_all_sl2sep.txt
+FTHREE v20b25_604 xxxxxxyxyXXXXXyXyXYYY xxxxxxyXXXXXXyXYYY xxxxxxyXXXXXYYYY round36_fthree_all_sl2sep.txt
+FTHREE v20b25_606 xxxxxyXyyxYXXXXYYYXyy xxxxxyXyxYXXXXYYYY xxxxxyyxYXXXXYYYXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_607 xxxxxyXyyxYXXXXYYYXyy xxxxxyXyxYXXXXy xxxxxyXyxYXXXXYYYY round36_fthree_all_sl2sep.txt
+FTHREE v20b25_608 xxxxxyXyyxYXXXXYYYXyy xxxxxyXyxYXXXXy xxxxxyyxYXXXXYYYXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_609 xxxxxyXyyxYXXXXyyXYYY xxxxxyXyxYXXXXy xxxxyXyxYXXXXyyXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_610 xxxxxyXyyxYYYYXXXXXyy xxxxxyXYYYXXXXXy xxxxxyXYYYYYXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_611 xxxxxyXyyxYYYYXXXXXyy xxxxxyXYYYXXXXXy xxxxxyXyyXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_612 xxxxxyXyyxYYYYXXXXXyy xxxxxyXYYYXXXXXy xxxxxyyxYYYYXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_613 xxxxxyXyyxYYYYXXXXXyy xxxxxyXyyXXXXXy xxxxxyXYYYYYXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_614 xxxxxyXyyxYYYYXXXXXyy xxxxxyyxYYYYXXXXXy xxxxxyXYYYYYXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_615 xxxxxyXyyxYYYYXXXXXyy xxxxxyyxYYYYXXXXXy xxxxxyXyyXXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_616 xxxxxyxYYXXXXyxyXyXXY xxxxyXXXXyxyXXY xxxxyyyyXXXXyxxYXY round36_fthree_all_sl2sep.txt
+FTHREE v20b25_617 xxxxxyxyXXXXYxYYXyXXy xxxxxyXXXXYxyXy xxxxxyXXXXYxYYYYXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_618 xxxxyXXYYxyyyxYXXXXYY xxxxyXXYxYXXXXY xxxxyXXyyyyxYXXXXY round36_fthree_all_sl2sep.txt
+FTHREE v20b25_619 xxxxyXXyyyxYYxYXXXXYY xxxxyXXYxYXXXXY xxxxyXyyXyxYXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_620 xxxxyXyxYYYXyxYXXXXyy xxxxyXXYxYXXXXY xxxxyXyyXyxYXXXXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_621 xxxxyXyyxYXXXXyxYYYXy xxxxxyXyxYXXXXy xxxxyXyxYXXXXyyXy round36_fthree_all_sl2sep.txt
+FTHREE v20b25_622 xxxxyxyXXXYxYXYYXyyXy xxxxyXXXYxYXyxyXy xxxxyXXXYxYXyyXyyXy round36_fthree_all_sl2sep.txt
+MAT v20b25_623 xxxyXXyxYXyXYYxxYXXXyy xxxyXXyxYXyXXyxYxyXYxxYXXXy xxxyXXyxYxYxYxxYxyXYxxYXXXY S 5 0,4,1,1 0,2,2,4  # quotient of an earlier line with the same keys (V20b xxxyXXyxYXyXYYxxYXXXyy xxxyXXyxYXyXXyxYxyXYxxYXXXy xxxyXXyxYxYxYxxYxyXYxxYXXXY)
+FTHREE v20b25_624 xxxyXXyxYXyXYYxxYXXXyy xxxyXXyxYYxxYXXXY xxxyXXyxYxYxYxYYxxYXXXy round36_fthree_all_sl2sep.txt
+MAT v20b25_625 xxxyXXyxYXyXYYxxYXXXyy xxxyXXyxYYxxYXXXY xxxyXXyxYxYxYxxYxyXYxxYXXXY S 5 0,4,1,1 0,2,2,4  # quotient of an earlier line with the same keys (V20b xxxyXXyxYXyXYYxxYXXXyy xxxyXXyxYYxxYXXXY xxxyXXyxYxYxYxxYxyXYxxYXXXY)
+MAT v20b25_626 xxxyXXyxYXyXYYxxYXXXyy xxxyXXyxYxYxYxYYxxYXXXy xxxyXXyxYXyXXyxYxyXYxxYXXXy S 5 0,4,1,1 0,2,2,4  # quotient of an earlier line with the same keys (V20b xxxyXXyxYXyXYYxxYXXXyy xxxyXXyxYxYxYxYYxxYXXXy xxxyXXyxYXyXXyxYxyXYxxYXXXy)
+MAT v20b25_627 xxxyXXyxyyXYxxYXXYXyXY xxxyXXyxYXYxxYXXY xxxyXXyxyXYxxYXXXyXyXyXXyXY P 13 0,12,1,3 1,3,5,3  # quotient of an earlier line with the same keys (V20b xxxyXXyxyyXYxxYXXYXyXY xxxyXXyxYXYxxYXXY xxxyXXyxyXYxxYXXXyXyXyXXyXY)
+FTHREE v20b25_628 xxxyXXyxyyXYxxYXXYXyXY xxxyXXyxYXYxxYXXY xxxyXXyxyXYxxYXXYxYxYxY round36_fthree_all_sl2sep.txt
+MAT v20b25_629 xxxyXXyxyyXYxxYXXYXyXY xxxyXXyxyXYxxYXXXyxYxyXXyXY xxxyXXyxyXYxxYXXXyXyXyXXyXY P 13 0,12,1,3 1,3,5,3  # quotient of an earlier line with the same keys (V20b xxxyXXyxyyXYxxYXXYXyXY xxxyXXyxyXYxxYXXXyxYxyXXyXY xxxyXXyxyXYxxYXXXyXyXyXXyXY)
+MAT v20b25_630 xxxyXXyxyyXYxxYXXYXyXY xxxyXXyxyXYxxYXXYxYxYxY xxxyXXyxyXYxxYXXXyxYxyXXyXY P 13 0,12,1,3 1,3,5,3  # quotient of an earlier line with the same keys (V20b xxxyXXyxyyXYxxYXXYXyXY xxxyXXyxyXYxxYXXYxYxYxY xxxyXXyxyXYxxYXXXyxYxyXXyXY)
+MAT v20b25_631 xxyXXyxxyXYXyXYxxYXXYY xxyXXyxxyXYxxYXXy xxyxyxyxxyxYXXYxxYXXyxxyXXy P 13 0,12,1,3 0,1,12,11  # quotient of an earlier line with the same keys (V20b xxyXXyxxyXYXyXYxxYXXYY xxyXXyxxyXYxxYXXy xxyxyxyxxyxYXXYxxYXXyxxyXXy)
+FTHREE v20b25_632 xxyXXyxxyXYXyXYxxYXXYY xxyXXyxxyXYxxYXXy xxyxyxyxyXYxxYXXYxxyXXy round36_fthree_all_sl2sep.txt
+MAT v20b25_633 xxyXXyxxyXYXyXYxxYXXYY xxyxYXXYxxYXXyxxyXXyxxyXYXy xxyxyxyxxyxYXXYxxYXXyxxyXXy P 13 0,12,1,3 0,1,12,11  # quotient of an earlier line with the same keys (V20b xxyXXyxxyXYXyXYxxYXXYY xxyxYXXYxxYXXyxxyXXyxxyXYXy xxyxyxyxxyxYXXYxxYXXyxxyXXy)
+MAT v20b25_634 xxyXXyxxyXYXyXYxxYXXYY xxyxyxyxyXYxxYXXYxxyXXy xxyxYXXYxxYXXyxxyXXyxxyXYXy P 13 0,12,1,3 0,1,12,11  # quotient of an earlier line with the same keys (V20b xxyXXyxxyXYXyXYxxYXXYY xxyxyxyxyXYxxYXXYxxyXXy xxyxYXXYxxYXXyxxyXXyxxyXYXy)
+MAT v20b25_635 xxyXXyxxyyXXYxxYXYXyXY xxyXXyxxYXXYxxYXY xxyXXyxxyXXYxxYXXyXyXyXXyXY S 11 0,10,1,4 0,5,2,1  # quotient of an earlier line with the same keys (V20b xxyXXyxxyyXXYxxYXYXyXY xxyXXyxxYXXYxxYXY xxyXXyxxyXXYxxYXXyXyXyXXyXY)
+FTHREE v20b25_636 xxyXXyxxyyXXYxxYXYXyXY xxyXXyxxYXXYxxYXY xxyXXyxxyXXYxxYXYxYxYxY round36_fthree_all_sl2sep.txt
+MAT v20b25_637 xxyXXyxxyyXXYxxYXYXyXY xxyXXyxxyXXYxxYXXyxYxyXXyXY xxyXXyxxyXXYxxYXXyXyXyXXyXY S 11 0,10,1,4 0,5,2,1  # quotient of an earlier line with the same keys (V20b xxyXXyxxyyXXYxxYXYXyXY xxyXXyxxyXXYxxYXXyxYxyXXyXY xxyXXyxxyXXYxxYXXyXyXyXXyXY)
+MAT v20b25_638 xxyXXyxxyyXXYxxYXYXyXY xxyXXyxxyXXYxxYXYxYxYxY xxyXXyxxyXXYxxYXXyxYxyXXyXY S 11 0,10,1,4 0,5,2,1  # quotient of an earlier line with the same keys (V20b xxyXXyxxyyXXYxxYXYXyXY xxyXXyxxyXXYxxYXYxYxYxY xxyXXyxxyXXYxxYXXyxYxyXXyXY)
+MAT v20b25_644 xxxxxxyxyyXYYYYXXXXXXyy xxxxxxyxYYYXXXXXXy xxxxxxyxYYYYYXXXXXXy G 5 0,2,1,1 1,3,4,3  # quotient of an earlier line with the same keys (V20b xxxxxxyxyyXYYYYXXXXXXyy xxxxxxyxYYYXXXXXXy xxxxxxyxYYYYYXXXXXXy)
+MAT v20b25_645 xxxxxxyxyyXYYYYXXXXXXyy xxxxxxyxYYYXXXXXXy xxxxxxyyXYYYYXXXXXXy P 11 0,10,1,4 0,3,7,5  # quotient of an earlier line with the same keys (V20b xxxxxxyxyyXYYYYXXXXXXyy xxxxxxyxYYYXXXXXXy xxxxxxyyXYYYYXXXXXXy)
+MAT v20b25_646 xxxxxxyxyyXYYYYXXXXXXyy xxxxxxyxYYYXXXXXXy xxxxxxyyyyXXXXXY G 5 0,2,1,1 1,3,4,3  # quotient of an earlier line with the same keys (V20b xxxxxxyxyyXYYYYXXXXXXyy xxxxxxyxYYYXXXXXXy xxxxxxyyyyXXXXXY)
+MAT v20b25_647 xxxxxxyxyyXYYYYXXXXXXyy xxxxxxyyXYYYYXXXXXXy xxxxxxyxYYYYYXXXXXXy G 5 0,2,1,1 1,3,4,3  # quotient of an earlier line with the same keys (V20b xxxxxxyxyyXYYYYXXXXXXyy xxxxxxyyXYYYYXXXXXXy xxxxxxyxYYYYYXXXXXXy)
+MAT v20b25_648 xxxxxxyxyyXYYYYXXXXXXyy xxxxxxyyXYYYYXXXXXXy xxxxxxyyyyXXXXXY G 5 0,2,1,1 1,3,4,3  # quotient of an earlier line with the same keys (V20b xxxxxxyxyyXYYYYXXXXXXyy xxxxxxyyXYYYYXXXXXXy xxxxxxyyyyXXXXXY)
+MAT v20b25_649 xxxxxxyxyyXYYYYXXXXXXyy xxxxxxyyyyXXXXXY xxxxxxyxYYYYYXXXXXXy G 5 0,2,1,1 1,3,4,3  # quotient of an earlier line with the same keys (V20b xxxxxxyxyyXYYYYXXXXXXyy xxxxxxyyyyXXXXXY xxxxxxyxYYYYYXXXXXXy)
+MAT v20b25_651 xxxxxyXXYXXYYYYYXXyyyyy xxxxYXXYYYYYXyyyyy xxxxxyXYYYYYXyyyyy S 7 0,6,1,5 0,1,6,0  # quotient of an earlier line with the same keys (V20b xxxxxyXXYXXYYYYYXXyyyyy xxxxYXXYYYYYXyyyyy xxxxxyXYYYYYXyyyyy)
+MAT v20b25_652 xxxxxyXyXYXYYxYXXXXYxyy xxxxxyXyXYYxYXXXXXY xxxxxyXyXYYxYXXXXYxYY G 5 0,3,1,0 0,1,4,4  # quotient of an earlier line with the same keys (V20b xxxxxyXyXYXYYxYXXXXYxyy xxxxxyXyXYYxYXXXXXY xxxxxyXyXYYxYXXXXYxYY)
+MAT v20b25_654 xxxxxyXyXYYxyyxYXXXXXYY xxxxxyXYYYXXXXXy xxxxxyXyXyyyxYXXXXXY S 5 0,4,1,2 2,1,1,1  # quotient of an earlier line with the same keys (V20b xxxxxyXyXYYxyyxYXXXXXYY xxxxxyXYYYXXXXXy xxxxxyXyXyyyxYXXXXXY)
+MAT v20b25_655 xxxxxyXyyxyXyyXXXXYYYYY xxxxxyXyyXXXXXYYYY xxxxxyXyyXXXXYxYYYYY S 5 0,4,1,0 1,2,3,2  # quotient of an earlier line with the same keys (V20b xxxxxyXyyxyXyyXXXXYYYYY xxxxxyXyyXXXXXYYYY xxxxxyXyyXXXXYxYYYYY)
+MAT v20b25_656 xxxxxyXyyyXyyXXXXYxYYYY xxxxxxyXyyXXXXY xxxxxyXyyXXXXXy S 5 0,4,1,2 2,1,1,1  # quotient of an earlier line with the same keys (V20b xxxxxyXyyyXyyXXXXYxYYYY xxxxxxyXyyXXXXY xxxxxyXyyXXXXXy)
+MAT v20b25_657 xxxxxyxYYYXyXXXXXyxyyXY xxxxxYXXXXyxYXY xxxxxyxyyXXXXXyxyXY G 13 0,11,1,1 0,8,8,12  # quotient of an earlier line with the same keys (V20b xxxxxyxYYYXyXXXXXyxyyXY xxxxxYXXXXyxYXY xxxxxyxyyXXXXXyxyXY)
+MAT v20b25_659 xxxxxyxyXXXXYxYYYXyXyXy xxxxxyXXXXYxyXy xxxxxyXXXXYxYYYYXy S 5 0,4,1,1 2,0,4,3  # quotient of an earlier line with the same keys (V20b xxxxxyxyXXXXYxYYYXyXyXy xxxxxyXXXXYxyXy xxxxxyXXXXYxYYYYXy)
+MAT v20b25_660 xxxxxyxyXXXXYxyXyXYYYXy xxxxxyXXXXYxyXy xxxxxyXXXXYxYYYYXy S 5 0,4,1,0 1,2,3,2  # quotient of an earlier line with the same keys (V20b xxxxxyxyXXXXYxyXyXYYYXy xxxxxyXXXXYxyXy xxxxxyXXXXYxYYYYXy)
+MAT v20b25_662 xxxxxyyyyXYXyXXYXyXYYYY XXXXXXyyyyxYxyxYYYYY xxxxxxyyyyXYXyXYYYYY P 5 0,4,1,2 0,1,4,2  # quotient of an earlier line with the same keys (V20b xxxxxyyyyXYXyXXYXyXYYYY XXXXXXyyyyxYxyxYYYYY xxxxxxyyyyXYXyXYYYYY)
+MAT v20b25_663 xxxxxyyyyXYXyXXYXyXYYYY XXXXXyyyyxYxyxYYYYXy xxxxxyyyyXYXyXYYYYxy P 5 0,4,1,2 0,1,4,2  # quotient of an earlier line with the same keys (V20b xxxxxyyyyXYXyXXYXyXYYYY XXXXXyyyyxYxyxYYYYXy xxxxxyyyyXYXyXYYYYxy)
+MAT v20b25_664 xxxxxyyyyXYXyXXYXyXYYYY XXXXXyyyyxYxyxYYYYxy xxxxxxyyyyXYXyXYYYYY P 5 0,4,1,2 0,1,4,2  # quotient of an earlier line with the same keys (V20b xxxxxyyyyXYXyXXYXyXYYYY XXXXXyyyyxYxyxYYYYxy xxxxxxyyyyXYXyXYYYYY)
+MAT v20b25_665 xxxxxyyyyXYXyXXYXyXYYYY XXXXXyyyyxYxyxYYYYxy xxxxxyyyyXYXyXYYYYXy P 5 0,4,1,2 0,1,4,2  # quotient of an earlier line with the same keys (V20b xxxxxyyyyXYXyXXYXyXYYYY XXXXXyyyyxYxyxYYYYxy xxxxxyyyyXYXyXYYYYXy)
+MAT v20b25_666 xxxxxyyyyXYXyXXYXyXYYYY XXXXXyyyyxYxyxYYYYxy xxxxxyyyyXYXyXYYYYxy S 5 0,4,1,3 0,1,4,1  # quotient of an earlier line with the same keys (V20b xxxxxyyyyXYXyXXYXyXYYYY XXXXXyyyyxYxyxYYYYxy xxxxxyyyyXYXyXYYYYxy)
+MAT v20b25_667 xxxxxyyyyXYXyXXYXyXYYYY XXXXyyyyxYxyxYYYYY xxxxxxyyyyXYXyXYYYYY S 5 0,4,1,3 0,1,4,1  # quotient of an earlier line with the same keys (V20b xxxxxyyyyXYXyXXYXyXYYYY XXXXyyyyxYxyxYYYYY xxxxxxyyyyXYXyXYYYYY)
+MAT v20b25_668 xxxxxyyyyXYXyXXYXyXYYYY XXXXyyyyxYxyxYYYYY xxxxxyyyyXYXyXYYYYxy P 5 0,4,1,2 0,1,4,2  # quotient of an earlier line with the same keys (V20b xxxxxyyyyXYXyXXYXyXYYYY XXXXyyyyxYxyxYYYYY xxxxxyyyyXYXyXYYYYxy)
+MAT v20b25_669 xxxxxyyyyXYXyXXYXyXYYYY XXXXyyyyxYxyxYYYYY xxxxyyyyXYXyXYYYYY P 5 0,4,1,2 0,1,4,2  # quotient of an earlier line with the same keys (V20b xxxxxyyyyXYXyXXYXyXYYYY XXXXyyyyxYxyxYYYYY xxxxyyyyXYXyXYYYYY)
+MAT v20b25_670 xxxxxyyyyXYXyXXYXyXYYYY xxxxxxyyyyXYXyXYYYYY xxxxxyyyyXYXyXYYYYxy P 5 0,4,1,2 0,1,4,2  # quotient of an earlier line with the same keys (V20b xxxxxyyyyXYXyXXYXyXYYYY xxxxxxyyyyXYXyXYYYYY xxxxxyyyyXYXyXYYYYxy)
+MAT v20b25_671 xxxxxyyyyXYXyXXYXyXYYYY xxxxxyyyyXYXyXYYYYXy xxxxxxyyyyXYXyXYYYYY S 5 0,4,1,3 0,1,4,1  # quotient of an earlier line with the same keys (V20b xxxxxyyyyXYXyXXYXyXYYYY xxxxxyyyyXYXyXYYYYXy xxxxxxyyyyXYXyXYYYYY)
+MAT v20b25_672 xxxxxyyyyXYXyXXYXyXYYYY xxxxxyyyyXYXyXYYYYXy xxxxxyyyyXYXyXYYYYxy P 5 0,4,1,2 0,1,4,2  # quotient of an earlier line with the same keys (V20b xxxxxyyyyXYXyXXYXyXYYYY xxxxxyyyyXYXyXYYYYXy xxxxxyyyyXYXyXYYYYxy)
+MAT v20b25_673 xxxxxyyyyXYXyXXYXyXYYYY xxxxyyyyXYXyXYYYYY xxxxxxyyyyXYXyXYYYYY P 5 0,4,1,2 0,1,4,2  # quotient of an earlier line with the same keys (V20b xxxxxyyyyXYXyXXYXyXYYYY xxxxyyyyXYXyXYYYYY xxxxxxyyyyXYXyXYYYYY)
+MAT v20b25_674 xxxxxyyyyXYXyXXYXyXYYYY xxxxyyyyXYXyXYYYYY xxxxxyyyyXYXyXYYYYXy P 5 0,4,1,2 0,1,4,2  # quotient of an earlier line with the same keys (V20b xxxxxyyyyXYXyXXYXyXYYYY xxxxyyyyXYXyXYYYYY xxxxxyyyyXYXyXYYYYXy)
+MAT v20b25_675 xxxxxyyyyXYXyXXYXyXYYYY xxxxyyyyXYXyXYYYYY xxxxxyyyyXYXyXYYYYxy S 5 0,4,1,3 0,1,4,1  # quotient of an earlier line with the same keys (V20b xxxxxyyyyXYXyXXYXyXYYYY xxxxyyyyXYXyXYYYYY xxxxxyyyyXYXyXYYYYxy)
+MAT v20b25_676 xxxxyXXYXYxYXXXXYxYxyyy xxxxyXXYxYXXXXY xxxxyXXYxYXXXXyyyy S 5 0,4,1,0 1,2,3,2  # quotient of an earlier line with the same keys (V20b xxxxyXXYXYxYXXXXYxYxyyy xxxxyXXYxYXXXXY xxxxyXXYxYXXXXyyyy)
+MAT v20b25_677 xxxxyXXYXyxYYYYXXyyyyXY xxxYXyxYYYYXyyyyXY xxxxyyxYYYYXyyyyXY P 5 0,4,1,1 0,1,4,1  # quotient of an earlier line with the same keys (V20b xxxxyXXYXyxYYYYXXyyyyXY xxxYXyxYYYYXyyyyXY xxxxyyxYYYYXyyyyXY)
+MAT v20b25_678 xxxxyXXYXyyyyXYXXyxYYYY xxxYXyyyyXYXyxYYYY xxxxyyyyyXYXyxYYYY P 7 0,6,1,1 1,1,4,5  # quotient of an earlier line with the same keys (V20b xxxxyXXYXyyyyXYXXyxYYYY xxxYXyyyyXYXyxYYYY xxxxyyyyyXYXyxYYYY)
+MAT v20b25_680 xxxxyXXyXYYYxyxxYXXXXyy xxxxyXXYxYXXXXY xxxxyXXyXyyxxYXXXXy G 5 0,2,1,1 1,2,1,3  # quotient of an earlier line with the same keys (V20b xxxxyXXyXYYYxyxxYXXXXyy xxxxyXXYxYXXXXY xxxxyXXyXyyxxYXXXXy)
+MAT v20b25_681 xxxxyXyxYxyXyxYXXXXYYXy xxxxxyXyxYXXXXy xxxxyXyxYXXXXyyXy G 5 0,2,1,1 0,1,4,1  # quotient of an earlier line with the same keys (V20b xxxxyXyxYxyXyxYXXXXYYXy xxxxxyXyxYXXXXy xxxxyXyxYXXXXyyXy)
+MAT v20b25_684 xxxxyXyxyyXYxYXXXyyXYYY xxxxyXyxyXYxYXXXy xxxyXyxyXYxYXXXyyXy G 5 0,2,1,1 0,2,2,4  # quotient of an earlier line with the same keys (V20b xxxxyXyxyyXYxYXXXyyXYYY xxxxyXyxyXYxYXXXy xxxyXyxyXYxYXXXyyXy)
+MAT v20b25_685 xxxxyxYYXXXyxyXXyXyxYXY xxxyXXXyxyXXyxYXY xxxyyyyXXXyxyXYxxYXY S 5 0,4,1,0 1,2,3,2  # quotient of an earlier line with the same keys (V20b xxxxyxYYXXXyxyXXyXyxYXY xxxyXXXyxyXXyxYXY xxxyyyyXXXyxyXYxxYXY)
+MAT v20b25_687 xxxxyxyXXXYxYXXyXYYxyXy xxxxyXXXYxYXyxyXy xxxxyXXXYxYXYYYYxyXy S 5 0,4,1,0 1,2,3,2  # quotient of an earlier line with the same keys (V20b xxxxyxyXXXYxYXXyXYYxyXy xxxxyXXXYxYXyxyXy xxxxyXXXYxYXYYYYxyXy)
+MAT v20b25_688 xxxxyxyxYYYXXXXyxyXyXXY xxxxyXXXXyxyXXY xxxxyyyyXXXXyxxYXY S 5 0,4,1,1 1,3,1,4  # quotient of an earlier line with the same keys (V20b xxxxyxyxYYYXXXXyxyXyXXY xxxxyXXXXyxyXXY xxxxyyyyXXXXyxxYXY)
+MAT v20b25_692 xxxyXXyXYYYXyXXYxyyyxYY xyyXYYYXyxYxyyyxY xxYxyXYYYXyxYxyyyxY G 11 0,10,1,4 1,2,4,4  # quotient of an earlier line with the same keys (V20b xxxyXXyXYYYXyXXYxyyyxYY xyyXYYYXyxYxyyyxY xxYxyXYYYXyxYxyyyxY)
+MAT v20b25_693 xxxyXXyXYYxYXXXYxxyxyXy xxxyXyxYXXXYxxyXy xxxyXyyyyxYXXXYxYXXy P 7 0,6,1,2 0,1,6,3  # quotient of an earlier line with the same keys (V20b xxxyXXyXYYxYXXXYxxyxyXy xxxyXyxYXXXYxxyXy xxxyXyyyyxYXXXYxYXXy)
+MAT v20b25_694 xxxyXXyxYxyyyXXYYYXyXYY xyyxYxyyyxYYYXyXY xxYxyxYxyyyxYYYXyXY G 5 0,4,1,4 0,1,2,4  # quotient of an earlier line with the same keys (V20b xxxyXXyxYxyyyXXYYYXyXYY xyyxYxyyyxYYYXyXY xxYxyxYxyyyxYYYXyXY)
+MAT v20b25_695 xxxyXXyyxYxyyXXYYXyXYYY xyyxYYXyXYYxyyyxY xxYxyyxYxyyxYYXyXYY S 5 0,4,1,3 1,3,1,4  # quotient of an earlier line with the same keys (V20b xxxyXXyyxYxyyXXYYXyXYYY xyyxYYXyXYYxyyyxY xxYxyyxYxyyxYYXyXYY)
+MAT v20b25_696 xxxyXYYxyxYYXXyyXYXyyXY xyxYYxyyXYXyyxYYY xxyxYYxyxYYxyyXYXyy G 13 0,12,1,12 0,1,2,7  # quotient of an earlier line with the same keys (V20b xxxyXYYxyxYYXXyyXYXyyXY xyxYYxyyXYXyyxYYY xxyxYYxyxYYxyyXYXyy)
+MAT v20b25_697 xxxyXyxYYYXyxYXXXYxyyXy xxxyXXYxYXXXYxYXy xxxyXyyXyxYXXXYxyXy P 17 0,16,1,8 1,4,12,15  # quotient of an earlier line with the same keys (V20b xxxyXyxYYYXyxYXXXYxyyXy xxxyXXYxYXXXYxYXy xxxyXyyXyxYXXXYxyXy)
+MAT v20b25_698 xxxyXyxyXYYYxyXYxYXXXyy xxxyXyxxyXYxYXXXy xxxyXyxyXyyXYxYXXXy G 5 0,2,1,1 0,2,2,4  # quotient of an earlier line with the same keys (V20b xxxyXyxyXYYYxyXYxYXXXyy xxxyXyxxyXYxYXXXy xxxyXyxyXyyXYxYXXXy)
+MAT v20b25_699 xxxyXyxyyXYxYXXXyxYYYXy xxxxyXyxyXYxYXXXy xxxyXyxyXYxYXXXyyXy G 5 0,2,1,1 0,2,2,4  # quotient of an earlier line with the same keys (V20b xxxyXyxyyXYxYXXXyxYYYXy xxxxyXyxyXYxYXXXy xxxyXyxyXYxYXXXyyXy)
+MAT v20b25_700 xxxyXyyXXYXYxYYxYXXYxyy xxxyXyyXXYxYYxYXXXY xxxyXyyXXYxYYxYXXYxYY G 5 0,3,1,0 0,1,4,4  # quotient of an earlier line with the same keys (V20b xxxyXyyXXYXYxYYxYXXYxyy xxxyXyyXXYxYYxYXXXY xxxyXyyXXYxYYxYXXYxYY)
+MAT v20b25_702 xxxyxyXXYxYXXXyXYYxxyXy xxxyXXYxYXXyxxyXy xxxyXXYxYXXYYYYxxyXy P 19 0,18,1,7 1,5,11,18  # quotient of an earlier line with the same keys (V20b xxxyxyXXYxYXXXyXYYxxyXy xxxyXXYxYXXyxxyXy xxxyXXYxYXXYYYYxxyXy)
+MAT v20b25_708 xxxxxxyxyXXXXYxYXyXyXYYY xxxxxxyXXXXYxYY xxxxxyXXXXYxYXyXyXyXy G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxxyxyXXXXYxYXyXyXYYY xxxxxxyXXXXYxYY xxxxxyXXXXYxYXyXyXyXy)
+MAT v20b25_709 xxxxxxyxyXXXXYxYYYXyXyXY xxxxxxyXXXXYxYY xxxxxxyXXXXXyXyXyXY G 5 0,3,1,0 1,0,1,2  # quotient of an earlier line with the same keys (V20b xxxxxxyxyXXXXYxYYYXyXyXY xxxxxxyXXXXYxYY xxxxxxyXXXXXyXyXyXY)
+MAT v20b25_710 xxxxxyxYxYXXXXXyyXYXyyXY xxxxxxYXXXXyxYY xxxxxyXyXyXyXXXXXyxYY S 5 0,4,1,2 0,1,4,2  # quotient of an earlier line with the same keys (V20b xxxxxyxYxYXXXXXyyXYXyyXY xxxxxxYXXXXyxYY xxxxxyXyXyXyXXXXXyxYY)
+MAT v20b25_712 xxxxxyxYxyXXXXXYYXyXYYXy xxxxxxyXXXXYxyy xxxxxyxyxyxyXXXXXYYXy P 11 0,10,1,1 0,3,7,9  # quotient of an earlier line with the same keys (V20b xxxxxyxYxyXXXXXYYXyXYYXy xxxxxxyXXXXYxyy xxxxxyxyxyxyXXXXXYYXy)
+MAT v20b25_727 xxyXXyyxxYXXYYXXYxyxYxyy xxyXXyxxYXXYYXyxxyy xxyXXyxxYXXYYXXYXYXYXYxyy S 5 0,4,1,1 2,1,3,2  # quotient of an earlier line with the same keys (V20b xxyXXyyxxYXXYYXXYxyxYxyy xxyXXyxxYXXYYXyxxyy xxyXXyxxYXXYYXXYXYXYXYxyy)
+MAT v20b25_730 xxyXyxxyXYxyxYYXXYxYXXyy xxyXyxxyXYYXXYxYXXY xxyXyxxyXYXYXYXYYXXYxYXXy G 7 0,2,1,1 2,2,2,0  # quotient of an earlier line with the same keys (V20b xxyXyxxyXYxyxYYXXYxYXXyy xxyXyxxyXYYXXYxYXXY xxyXyxxyXYXYXYXYYXXYxYXXy)
+MAT v20b25_0 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXYxYXXXXXyyy xxxxxxYXXXXXYXyxYXXXXYYxxxxxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_1 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXYxYXXXXXyyy xxxxxxYXXYXXXXXyyxxxxyXYXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_2 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXYxYXXXXXyyy xxxxxxxxxxyXyxYXXXXYXXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_3 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXYxYXXXXXyyy xxxxxxyxYXXXXYYxxxxxyXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_4 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXYxYXXXXXyyy xxxxxxyyxxxxyXYxYXXXXXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_5 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXYxYXXXXXyyy xxxxxyXXXXXYxxxxxyXyxYXXXXYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_6 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXYxYXXXXXyyy xxxxxyXXXXYxxxxxyXyxYXXXXYXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_7 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXYxYXXXXXyyy xxxxxyXXXYxxxxxyXyxYXXXXYXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_8 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXYxYXXXXXyyy xxxxxyXXYxxxxxyXyxYXXXXYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_9 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXYxYXXXXXyyy xxxxxyXyxYXXXYXXXXyxxxxyXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_10 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXYxYXXXXXyyy xxxxxyXyxYXyXyXXXXXyxYYxxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_11 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXYxYXXXXXyyy xxxxxyxYXXXXXYxxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_12 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXYxYXXXXXyyy xxxxxyxxYXXXXXYxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_13 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXYxYXXXXXyyy xxxxxyxxxYXXXXXYxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_14 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXYxYXXXXXyyy xxxxxyxxxxYXXXXXYxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_15 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXYxYXXXXXyyy xxxxxyxxxxxyXyxYXXXXYXyxYXXXXYYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_16 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXYxYXXXXXyyy xxxxxyxxxxyXYxYXXXXXyxYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_17 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXYxYXXXXXyyy xxxxxyxxxxyXyxYXXXXYXyxYXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_18 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXYxYXXXXXyyy xxxxxyxxxxyXyxYXXXXYYXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_19 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXYxYXXXXXyyy xxxxxyxxxyXyxYXXXXYXyxYXXXXYYxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_20 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXYxYXXXXXyyy xxxxyxxyXyxYXXXXYYxyxYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_21 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXyxYXXXXYYxy xxxxxxYXXXXXYXyxYXXXXYYxxxxxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_22 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXyxYXXXXYYxy xxxxxxYXXYXXXXXyyxxxxyXYXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_23 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXyxYXXXXYYxy xxxxxxxxxxyXyxYXXXXYXXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_24 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXyxYXXXXYYxy xxxxxxyxYXXXXYYxxxxxyXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_25 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXyxYXXXXYYxy xxxxxxyyxxxxyXYxYXXXXXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_26 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXyxYXXXXYYxy xxxxxyXXXXXYxxxxxyXyxYXXXXYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_27 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXyxYXXXXYYxy xxxxxyXXXXYxxxxxyXyxYXXXXYXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_28 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXyxYXXXXYYxy xxxxxyXXXYxxxxxyXyxYXXXXYXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_29 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXyxYXXXXYYxy xxxxxyXXYxxxxxyXyxYXXXXYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_30 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXyxYXXXXYYxy xxxxxyXyxYXXXYXXXXyxxxxyXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_31 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXyxYXXXXYYxy xxxxxyXyxYXyXyXXXXXyxYYxxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_32 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXyxYXXXXYYxy xxxxxyxYXXXXXYxxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_33 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXyxYXXXXYYxy xxxxxyxxYXXXXXYxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_34 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXyxYXXXXYYxy xxxxxyxxxYXXXXXYxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_35 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXyxYXXXXYYxy xxxxxyxxxxYXXXXXYxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_36 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXyxYXXXXYYxy xxxxxyxxxxxyXyxYXXXXYXyxYXXXXYYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_37 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXyxYXXXXYYxy xxxxxyxxxxyXYxYXXXXXyxYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_38 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXyxYXXXXYYxy xxxxxyxxxxyXyxYXXXXYXyxYXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_39 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXyxYXXXXYYxy xxxxxyxxxxyXyxYXXXXYYXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_40 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXyxYXXXXYYxy xxxxxyxxxyXyxYXXXXYXyxYXXXXYYxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_41 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYXyXyxYXXXXYYxy xxxxyxxyXyxYXXXXYYxyxYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_42 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy xxxxxxYXXXXXYXyxYXXXXYYxxxxxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_43 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy xxxxxxYXXYXXXXXyyxxxxyXYXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_44 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy xxxxxxxxxxyXyxYXXXXYXXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_45 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy xxxxxxyxYXXXXYYxxxxxyXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_46 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy xxxxxxyyxxxxyXYxYXXXXXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_47 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy xxxxxyXXXXXYxxxxxyXyxYXXXXYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_48 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy xxxxxyXXXXYxxxxxyXyxYXXXXYXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_49 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy xxxxxyXXXYxxxxxyXyxYXXXXYXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_50 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy xxxxxyXXYxxxxxyXyxYXXXXYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_51 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy xxxxxyXyxYXXXYXXXXyxxxxyXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_52 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy xxxxxyXyxYXyXyXXXXXyxYYxxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_53 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy xxxxxyxYXXXXXYxxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_54 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy xxxxxyxxYXXXXXYxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_55 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy xxxxxyxxxYXXXXXYxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_56 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy xxxxxyxxxxYXXXXXYxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_57 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy xxxxxyxxxxxyXyxYXXXXYXyxYXXXXYYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_58 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy xxxxxyxxxxyXYxYXXXXXyxYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_59 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy xxxxxyxxxxyXyxYXXXXYXyxYXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_60 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy xxxxxyxxxxyXyxYXXXXYYXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_61 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy xxxxxyxxxyXyxYXXXXYXyxYXXXXYYxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_62 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy xxxxyxxyXyxYXXXXYYxyxYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_63 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXyxYXXXXYYXy xxxxxxYXXXXXYXyxYXXXXYYxxxxxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_64 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXyxYXXXXYYXy xxxxxxYXXYXXXXXyyxxxxyXYXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_65 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXyxYXXXXYYXy xxxxxxxxxxyXyxYXXXXYXXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_66 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXyxYXXXXYYXy xxxxxxyxYXXXXYYxxxxxyXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_67 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXyxYXXXXYYXy xxxxxxyyxxxxyXYxYXXXXXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_68 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXyxYXXXXYYXy xxxxxyXXXXXYxxxxxyXyxYXXXXYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_69 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXyxYXXXXYYXy xxxxxyXXXXYxxxxxyXyxYXXXXYXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_70 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXyxYXXXXYYXy xxxxxyXXXYxxxxxyXyxYXXXXYXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_71 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXyxYXXXXYYXy xxxxxyXXYxxxxxyXyxYXXXXYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_72 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXyxYXXXXYYXy xxxxxyXyxYXXXYXXXXyxxxxyXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_73 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXyxYXXXXYYXy xxxxxyXyxYXyXyXXXXXyxYYxxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_74 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXyxYXXXXYYXy xxxxxyxYXXXXXYxxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_75 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXyxYXXXXYYXy xxxxxyxxYXXXXXYxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_76 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXyxYXXXXYYXy xxxxxyxxxYXXXXXYxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_77 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXyxYXXXXYYXy xxxxxyxxxxYXXXXXYxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_78 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXyxYXXXXYYXy xxxxxyxxxxxyXyxYXXXXYXyxYXXXXYYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_79 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXyxYXXXXYYXy xxxxxyxxxxyXYxYXXXXXyxYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_80 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXyxYXXXXYYXy xxxxxyxxxxyXyxYXXXXYXyxYXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_81 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXyxYXXXXYYXy xxxxxyxxxxyXyxYXXXXYYXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_82 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXyxYXXXXYYXy xxxxxyxxxyXyxYXXXXYXyxYXXXXYYxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_83 xxxxxyXyxYXXXXYY xxxxxxYxYxYxYxyXyxYXXXXYYXy xxxxyxxyXyxYXXXXYYxyxYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_84 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxxYXXXXXYXyxYXXXXYYxxxxxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_85 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxxYXXYXXXXXyyxxxxyXYXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_87 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxxyxYXXXXYYxxxxxyXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_88 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxxyyxxxxyXYxYXXXXXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_89 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyXXXXXYxxxxxyXyxYXXXXYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_90 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyXXXXYxxxxxyXyxYXXXXYXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_91 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyXXXYxxxxxyXyxYXXXXYXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_92 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyXXYxxxxxyXyxYXXXXYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_93 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyXyXyxYXyXyxYXXXXYYxxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_94 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyXyxYXXXYXXXXyxxxxyXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_95 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyXyxYXyXYxYxYXXXXXyxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_96 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyXyxYXyXyXXXXXyxYYxxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_97 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyXyxYXyXyXyxYXXXXYxxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_98 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyXyxYxyXXyXyxYXXXXYYxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_99 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyXyxYxyXYxYxYXXXXXyXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_100 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyXyxYxyXyXYxYXXXXXyyXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_105 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyxxxxxyXyxYXXXXYXyxYXXXXYYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_106 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyxxxxyXYxYXXXXXyxYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_109 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxxyxxxyXyxYXXXXYXyxYXXXXYYxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_110 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxyXYxYXyXXyxYxyXyxYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_111 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXXXXY xxxxyxxyXyxYXXXXYYxyxYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_112 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxxYXXXXXYXyxYXXXXYYxxxxxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_113 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxxYXXYXXXXXyyxxxxyXYXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_115 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxxyxYXXXXYYxxxxxyXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_116 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxxyyxxxxyXYxYXXXXXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_117 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyXXXXXYxxxxxyXyxYXXXXYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_118 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyXXXXYxxxxxyXyxYXXXXYXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_119 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyXXXYxxxxxyXyxYXXXXYXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_120 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyXXYxxxxxyXyxYXXXXYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_121 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyXyxYXXXYXXXXyxxxxyXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_122 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyXyxYXyXyXXXXXyxYYxxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_127 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyxxxxxyXyxYXXXXYXyxYXXXXYYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_128 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyxxxxyXYxYXXXXXyxYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_131 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxxyxxxyXyxYXXXXYXyxYXXXXYYxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_132 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY xxxxyxxyXyxYXXXXYYxyxYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_133 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxxYXXXXXYXyxYXXXXYYxxxxxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_134 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxxYXXYXXXXXyyxxxxyXYXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_136 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxxyxYXXXXYYxxxxxyXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_137 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxxyyxxxxyXYxYXXXXXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_138 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyXXXXXYxxxxxyXyxYXXXXYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_139 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyXXXXYxxxxxyXyxYXXXXYXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_140 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyXXXYxxxxxyXyxYXXXXYXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_141 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyXXYxxxxxyXyxYXXXXYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_142 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyXyxYXXXYXXXXyxxxxyXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_143 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyXyxYXyXyXXXXXyxYYxxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_148 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyxxxxxyXyxYXXXXYXyxYXXXXYYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_149 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyxxxxyXYxYXXXXXyxYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_152 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxxyxxxyXyxYXXXXYXyxYXXXXYYxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_153 xxxxxyXyxYXXXXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY xxxxyxxyXyxYXXXXYYxyxYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_154 xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxxYXXXXXYXyxYXXXXYYxxxxxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_155 xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxxYXXYXXXXXyyxxxxyXYXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_157 xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxxyxYXXXXYYxxxxxyXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_158 xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxxyyxxxxyXYxYXXXXXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_159 xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyXXXXXYxxxxxyXyxYXXXXYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_160 xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyXXXXYxxxxxyXyxYXXXXYXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_161 xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyXXXYxxxxxyXyxYXXXXYXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_162 xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyXXYxxxxxyXyxYXXXXYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_163 xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyXyxYXXXYXXXXyxxxxyXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_164 xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyXyxYXyXyXXXXXyxYYxxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_169 xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyxxxxxyXyxYXXXXYXyxYXXXXYYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_170 xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyxxxxyXYxYXXXXXyxYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_173 xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxxyxxxyXyxYXXXXYXyxYXXXXYYxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_174 xxxxxyXyxYXXXXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY xxxxyxxyXyxYXXXXYYxyxYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_175 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY xxxxxxYXXXXXYXyxYXXXXYYxxxxxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_176 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY xxxxxxYXXYXXXXXyyxxxxyXYXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_177 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY xxxxxxxxxxyXyxYXXXXYXXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_178 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY xxxxxxyxYXXXXYYxxxxxyXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_179 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY xxxxxxyyxxxxyXYxYXXXXXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_180 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY xxxxxyXXXXXYxxxxxyXyxYXXXXYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_181 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY xxxxxyXXXXYxxxxxyXyxYXXXXYXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_182 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY xxxxxyXXXYxxxxxyXyxYXXXXYXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_183 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY xxxxxyXXYxxxxxyXyxYXXXXYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_184 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY xxxxxyXyxYXXXYXXXXyxxxxyXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_185 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY xxxxxyXyxYXyXyXXXXXyxYYxxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_186 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY xxxxxyxYXXXXXYxxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_187 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY xxxxxyxxYXXXXXYxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_188 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY xxxxxyxxxYXXXXXYxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_189 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY xxxxxyxxxxYXXXXXYxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_190 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY xxxxxyxxxxxyXyxYXXXXYXyxYXXXXYYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_191 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY xxxxxyxxxxyXYxYXXXXXyxYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_192 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY xxxxxyxxxxyXyxYXXXXYXyxYXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_193 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY xxxxxyxxxxyXyxYXXXXYYXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_194 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY xxxxxyxxxyXyxYXXXXYXyxYXXXXYYxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_195 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY xxxxyxxyXyxYXXXXYYxyxYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_196 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxxYXXXXXYXyxYXXXXYYxxxxxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_197 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxxYXXYXXXXXyyxxxxyXYXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_199 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxxyxYXXXXYYxxxxxyXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_200 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxxyyxxxxyXYxYXXXXXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_201 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyXXXXXYxxxxxyXyxYXXXXYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_202 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyXXXXYxxxxxyXyxYXXXXYXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_203 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyXXXYxxxxxyXyxYXXXXYXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_204 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyXXYxxxxxyXyxYXXXXYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_205 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyXyxYXXXYXXXXyxxxxyXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_206 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyXyxYXyXyXXXXXyxYYxxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_211 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyxxxxxyXyxYXXXXYXyxYXXXXYYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_212 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyxxxxyXYxYXXXXXyxYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_215 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxxyxxxyXyxYXXXXYXyxYXXXXYYxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_216 xxxxxyXyxYXXXXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY xxxxyxxyXyxYXXXXYYxyxYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_217 xxxxxyXyxYXXXXYY xxxxxyXyXyxYXyXyxYXXXXYYxxY xxxxxxYxYxYxYXyXYxYXXXXXyyy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_218 xxxxxyXyxYXXXXYY xxxxxyXyXyxYXyXyxYXXXXYYxxY xxxxxxYxYxYxYXyXyxYXXXXYYxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_219 xxxxxyXyxYXXXXYY xxxxxyXyXyxYXyXyxYXXXXYYxxY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_220 xxxxxyXyxYXXXXYY xxxxxyXyXyxYXyXyxYXXXXYYxxY xxxxxxYxYxYxYxyXyxYXXXXYYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_221 xxxxxyXyxYXXXXYY xxxxxyXyXyxYXyXyxYXXXXYYxxY xxxxxxYxYxxYXyXYxYXXXXXyyxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_222 xxxxxyXyxYXXXXYY xxxxxyXyXyxYXyXyxYXXXXYYxxY xxxxxxYxYxxYXyXyxYXXXXYYxxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_223 xxxxxyXyxYXXXXYY xxxxxyXyXyxYXyXyxYXXXXYYxxY xxxxxxYxYxxYxyXYxYXXXXXyyXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_224 xxxxxyXyxYXXXXYY xxxxxyXyXyxYXyXyxYXXXXYYxxY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_225 xxxxxyXyxYXXXXYY xxxxxyXyXyxYXyXyxYXXXXYYxxY xxxxxyXyXyXyXXyXyxYXXXXYYxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_226 xxxxxyXyxYXXXXYY xxxxxyXyXyxYXyXyxYXXXXYYxxY xxxxxyXyxYYxYxYxYXXXXXyxxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_227 xxxxxyXyxYXXXXYY xxxxxyXyXyxYXyXyxYXXXXYYxxY xxxxxyXyxYxYxYxYxYXXXXXyxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_228 xxxxxyXyxYXXXXYY xxxxxyXyXyxYXyXyxYXXXXYYxxY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_229 xxxxxyXyxYXXXXYY xxxxxyXyXyxYXyXyxYXXXXYYxxY xxxxyXYxYxYxYxxYxyXyxYXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_230 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXYxYxYXXXXXyxYY xxxxxxYxYxYxYXyXYxYXXXXXyyy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_231 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXYxYxYXXXXXyxYY xxxxxxYxYxYxYXyXyxYXXXXYYxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_232 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXYxYxYXXXXXyxYY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_233 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXYxYxYXXXXXyxYY xxxxxxYxYxYxYxyXyxYXXXXYYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_234 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXYxYxYXXXXXyxYY xxxxxxYxYxxYXyXYxYXXXXXyyxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_235 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXYxYxYXXXXXyxYY xxxxxxYxYxxYXyXyxYXXXXYYxxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_236 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXYxYxYXXXXXyxYY xxxxxxYxYxxYxyXYxYXXXXXyyXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_237 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXYxYxYXXXXXyxYY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_238 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXYxYxYXXXXXyxYY xxxxxyXyXyXyXXyXyxYXXXXYYxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_239 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXYxYxYXXXXXyxYY xxxxxyXyxYYxYxYxYXXXXXyxxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_240 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXYxYxYXXXXXyxYY xxxxxyXyxYxYxYxYxYXXXXXyxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_241 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXYxYxYXXXXXyxYY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_242 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXYxYxYXXXXXyxYY xxxxyXYxYxYxYxxYxyXyxYXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_243 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXyXyxYXXXXYxxYY xxxxxxYxYxYxYXyXYxYXXXXXyyy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_244 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXyXyxYXXXXYxxYY xxxxxxYxYxYxYXyXyxYXXXXYYxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_245 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXyXyxYXXXXYxxYY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_246 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXyXyxYXXXXYxxYY xxxxxxYxYxYxYxyXyxYXXXXYYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_247 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXyXyxYXXXXYxxYY xxxxxxYxYxxYXyXYxYXXXXXyyxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_248 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXyXyxYXXXXYxxYY xxxxxxYxYxxYXyXyxYXXXXYYxxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_249 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXyXyxYXXXXYxxYY xxxxxxYxYxxYxyXYxYXXXXXyyXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_250 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXyXyxYXXXXYxxYY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_251 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXyXyxYXXXXYxxYY xxxxxyXyXyXyXXyXyxYXXXXYYxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_252 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXyXyxYXXXXYxxYY xxxxxyXyxYYxYxYxYXXXXXyxxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_253 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXyXyxYXXXXYxxYY xxxxxyXyxYxYxYxYxYXXXXXyxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_254 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXyXyxYXXXXYxxYY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_255 xxxxxyXyxYXXXXYY xxxxxyXyxYXyXyXyxYXXXXYxxYY xxxxyXYxYxYxYxxYxyXyxYXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_256 xxxxxyXyxYXXXXYY xxxxxyXyxYYxYxYxYXXXXXyxxYY xxxxxxYXXXXXYXyxYXXXXYYxxxxxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_257 xxxxxyXyxYXXXXYY xxxxxyXyxYYxYxYxYXXXXXyxxYY xxxxxxYXXYXXXXXyyxxxxyXYXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_258 xxxxxyXyxYXXXXYY xxxxxyXyxYYxYxYxYXXXXXyxxYY xxxxxxxxxxyXyxYXXXXYXXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_259 xxxxxyXyxYXXXXYY xxxxxyXyxYYxYxYxYXXXXXyxxYY xxxxxxyxYXXXXYYxxxxxyXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_260 xxxxxyXyxYXXXXYY xxxxxyXyxYYxYxYxYXXXXXyxxYY xxxxxxyyxxxxyXYxYXXXXXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_261 xxxxxyXyxYXXXXYY xxxxxyXyxYYxYxYxYXXXXXyxxYY xxxxxyXXXXXYxxxxxyXyxYXXXXYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_262 xxxxxyXyxYXXXXYY xxxxxyXyxYYxYxYxYXXXXXyxxYY xxxxxyXXXXYxxxxxyXyxYXXXXYXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_263 xxxxxyXyxYXXXXYY xxxxxyXyxYYxYxYxYXXXXXyxxYY xxxxxyXXXYxxxxxyXyxYXXXXYXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_264 xxxxxyXyxYXXXXYY xxxxxyXyxYYxYxYxYXXXXXyxxYY xxxxxyXXYxxxxxyXyxYXXXXYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_265 xxxxxyXyxYXXXXYY xxxxxyXyxYYxYxYxYXXXXXyxxYY xxxxxyXyxYXXXYXXXXyxxxxyXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_266 xxxxxyXyxYXXXXYY xxxxxyXyxYYxYxYxYXXXXXyxxYY xxxxxyXyxYXyXyXXXXXyxYYxxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_267 xxxxxyXyxYXXXXYY xxxxxyXyxYYxYxYxYXXXXXyxxYY xxxxxyxYXXXXXYxxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_268 xxxxxyXyxYXXXXYY xxxxxyXyxYYxYxYxYXXXXXyxxYY xxxxxyxxYXXXXXYxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_269 xxxxxyXyxYXXXXYY xxxxxyXyxYYxYxYxYXXXXXyxxYY xxxxxyxxxYXXXXXYxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_270 xxxxxyXyxYXXXXYY xxxxxyXyxYYxYxYxYXXXXXyxxYY xxxxxyxxxxYXXXXXYxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_271 xxxxxyXyxYXXXXYY xxxxxyXyxYYxYxYxYXXXXXyxxYY xxxxxyxxxxxyXyxYXXXXYXyxYXXXXYYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_272 xxxxxyXyxYXXXXYY xxxxxyXyxYYxYxYxYXXXXXyxxYY xxxxxyxxxxyXYxYXXXXXyxYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_273 xxxxxyXyxYXXXXYY xxxxxyXyxYYxYxYxYXXXXXyxxYY xxxxxyxxxxyXyxYXXXXYXyxYXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_274 xxxxxyXyxYXXXXYY xxxxxyXyxYYxYxYxYXXXXXyxxYY xxxxxyxxxxyXyxYXXXXYYXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_275 xxxxxyXyxYXXXXYY xxxxxyXyxYYxYxYxYXXXXXyxxYY xxxxxyxxxyXyxYXXXXYXyxYXXXXYYxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_276 xxxxxyXyxYXXXXYY xxxxxyXyxYYxYxYxYXXXXXyxxYY xxxxyxxyXyxYXXXXYYxyxYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_277 xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxxYXXXXXYXyxYXXXXYYxxxxxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_278 xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxxYXXYXXXXXyyxxxxyXYXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_280 xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxxyxYXXXXYYxxxxxyXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_281 xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxxyyxxxxyXYxYXXXXXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_282 xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyXXXXXYxxxxxyXyxYXXXXYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_283 xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyXXXXYxxxxxyXyxYXXXXYXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_284 xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyXXXYxxxxxyXyxYXXXXYXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_285 xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyXXYxxxxxyXyxYXXXXYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_286 xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyXyxYXXXYXXXXyxxxxyXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_287 xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyXyxYXyXyXXXXXyxYYxxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_292 xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyxxxxxyXyxYXXXXYXyxYXXXXYYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_293 xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyxxxxyXYxYXXXXXyxYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_296 xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxxyxxxyXyxYXXXXYXyxYXXXXYYxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_297 xxxxxyXyxYXXXXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY xxxxyxxyXyxYXXXXYYxyxYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_298 xxxxxyXyxYXXXXYY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY xxxxxxYXXXXXYXyxYXXXXYYxxxxxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_299 xxxxxyXyxYXXXXYY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY xxxxxxYXXYXXXXXyyxxxxyXYXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_300 xxxxxyXyxYXXXXYY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY xxxxxxxxxxyXyxYXXXXYXXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_301 xxxxxyXyxYXXXXYY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY xxxxxxyxYXXXXYYxxxxxyXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_302 xxxxxyXyxYXXXXYY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY xxxxxxyyxxxxyXYxYXXXXXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_303 xxxxxyXyxYXXXXYY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY xxxxxyXXXXXYxxxxxyXyxYXXXXYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_304 xxxxxyXyxYXXXXYY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY xxxxxyXXXXYxxxxxyXyxYXXXXYXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_305 xxxxxyXyxYXXXXYY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY xxxxxyXXXYxxxxxyXyxYXXXXYXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_306 xxxxxyXyxYXXXXYY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY xxxxxyXXYxxxxxyXyxYXXXXYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_307 xxxxxyXyxYXXXXYY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY xxxxxyXyxYXXXYXXXXyxxxxyXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_308 xxxxxyXyxYXXXXYY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY xxxxxyXyxYXyXyXXXXXyxYYxxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_309 xxxxxyXyxYXXXXYY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY xxxxxyxYXXXXXYxxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_310 xxxxxyXyxYXXXXYY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY xxxxxyxxYXXXXXYxxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_311 xxxxxyXyxYXXXXYY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY xxxxxyxxxYXXXXXYxxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_312 xxxxxyXyxYXXXXYY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY xxxxxyxxxxYXXXXXYxyxYXXXXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_313 xxxxxyXyxYXXXXYY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY xxxxxyxxxxxyXyxYXXXXYXyxYXXXXYYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_314 xxxxxyXyxYXXXXYY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY xxxxxyxxxxyXYxYXXXXXyxYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_315 xxxxxyXyxYXXXXYY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY xxxxxyxxxxyXyxYXXXXYXyxYXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_316 xxxxxyXyxYXXXXYY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY xxxxxyxxxxyXyxYXXXXYYXXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_317 xxxxxyXyxYXXXXYY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY xxxxxyxxxyXyxYXXXXYXyxYXXXXYYxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_318 xxxxxyXyxYXXXXYY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY xxxxyxxyXyxYXXXXYYxyxYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_319 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXXyXyxYXXXXYYxY xxxxxxYxYxYxYXyXYxYXXXXXyyy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_320 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXXyXyxYXXXXYYxY xxxxxxYxYxYxYXyXyxYXXXXYYxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_321 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXXyXyxYXXXXYYxY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_322 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXXyXyxYXXXXYYxY xxxxxxYxYxYxYxyXyxYXXXXYYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_323 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXXyXyxYXXXXYYxY xxxxxxYxYxxYXyXYxYXXXXXyyxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_324 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXXyXyxYXXXXYYxY xxxxxxYxYxxYXyXyxYXXXXYYxxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_325 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXXyXyxYXXXXYYxY xxxxxxYxYxxYxyXYxYXXXXXyyXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_326 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXXyXyxYXXXXYYxY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_327 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXXyXyxYXXXXYYxY xxxxxyXyXyXyXXyXyxYXXXXYYxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_328 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXXyXyxYXXXXYYxY xxxxxyXyxYYxYxYxYXXXXXyxxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_329 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXXyXyxYXXXXYYxY xxxxxyXyxYxYxYxYxYXXXXXyxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_330 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXXyXyxYXXXXYYxY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_331 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXXyXyxYXXXXYYxY xxxxyXYxYxYxYxxYxyXyxYXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_332 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXYxYxYXXXXXyXYY xxxxxxYxYxYxYXyXYxYXXXXXyyy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_333 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXYxYxYXXXXXyXYY xxxxxxYxYxYxYXyXyxYXXXXYYxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_334 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXYxYxYXXXXXyXYY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_335 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXYxYxYXXXXXyXYY xxxxxxYxYxYxYxyXyxYXXXXYYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_336 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXYxYxYXXXXXyXYY xxxxxxYxYxxYXyXYxYXXXXXyyxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_337 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXYxYxYXXXXXyXYY xxxxxxYxYxxYXyXyxYXXXXYYxxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_338 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXYxYxYXXXXXyXYY xxxxxxYxYxxYxyXYxYXXXXXyyXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_339 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXYxYxYXXXXXyXYY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_340 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXYxYxYXXXXXyXYY xxxxxyXyXyXyXXyXyxYXXXXYYxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_341 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXYxYxYXXXXXyXYY xxxxxyXyxYYxYxYxYXXXXXyxxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_342 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXYxYxYXXXXXyXYY xxxxxyXyxYxYxYxYxYXXXXXyxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_343 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXYxYxYXXXXXyXYY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_344 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXYxYxYXXXXXyXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_345 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXyXYxYXXXXXyyXY xxxxxxYxYxYxYXyXYxYXXXXXyyy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_346 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXyXYxYXXXXXyyXY xxxxxxYxYxYxYXyXyxYXXXXYYxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_347 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXyXYxYXXXXXyyXY xxxxxxYxYxYxYxyXYxYXXXXXyyXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_348 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXyXYxYXXXXXyyXY xxxxxxYxYxYxYxyXyxYXXXXYYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_349 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXyXYxYXXXXXyyXY xxxxxxYxYxxYXyXYxYXXXXXyyxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_350 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXyXYxYXXXXXyyXY xxxxxxYxYxxYXyXyxYXXXXYYxxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_351 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXyXYxYXXXXXyyXY xxxxxxYxYxxYxyXYxYXXXXXyyXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_352 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXyXYxYXXXXXyyXY xxxxxyXyXyXyXXXyXyxYXXXXYYxxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_353 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXyXYxYXXXXXyyXY xxxxxyXyXyXyXXyXyxYXXXXYYxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_354 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXyXYxYXXXXXyyXY xxxxxyXyxYYxYxYxYXXXXXyxxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_355 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXyXYxYXXXXXyyXY xxxxxyXyxYxYxYxYxYXXXXXyxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_356 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXyXYxYXXXXXyyXY xxxxxyXyxYxxxYxYxYxYXXXXXyXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_357 xxxxxyXyxYXXXXYY xxxxxyXyxYxyXyXYxYXXXXXyyXY xxxxyXYxYxYxYxxYxyXyxYXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_358 xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxxxYxYxYxYXyXYxYXXXXXyyy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_359 xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxxxYxYxYxYXyXyxYXXXXYYxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_360 xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxxxYxYxYxYxyXYxYXXXXXyyXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_361 xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxxxYxYxYxYxyXyxYXXXXYYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_366 xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxxyXyXyXyXXXyXyxYXXXXYYxxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_368 xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxxyXyxYYxYxYxYXXXXXyxxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_370 xxxxxyXyxYXXXXYY xxxxyXXyxYXXXXy xxxxxyXyxYxxxYxYxYxYXXXXXyXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_372 xxxxxyXyxYXXXXYY xxxxyXYxYXyXXyxYxyXyxYXXXXy xxxxxxYxYxYxYXyXYxYXXXXXyyy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_373 xxxxxyXyxYXXXXYY xxxxyXYxYXyXXyxYxyXyxYXXXXy xxxxxxYxYxYxYXyXyxYXXXXYYxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_374 xxxxxyXyxYXXXXYY xxxxyXYxYXyXXyxYxyXyxYXXXXy xxxxxxYxYxYxYxyXYxYXXXXXyyXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_375 xxxxxyXyxYXXXXYY xxxxyXYxYXyXXyxYxyXyxYXXXXy xxxxxxYxYxYxYxyXyxYXXXXYYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_376 xxxxxyXyxYXXXXYY xxxxyXYxYXyXXyxYxyXyxYXXXXy xxxxxxYxYxxYXyXYxYXXXXXyyxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_377 xxxxxyXyxYXXXXYY xxxxyXYxYXyXXyxYxyXyxYXXXXy xxxxxxYxYxxYXyXyxYXXXXYYxxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_378 xxxxxyXyxYXXXXYY xxxxyXYxYXyXXyxYxyXyxYXXXXy xxxxxxYxYxxYxyXYxYXXXXXyyXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_379 xxxxxyXyxYXXXXYY xxxxyXYxYXyXXyxYxyXyxYXXXXy xxxxxyXyXyXyXXXyXyxYXXXXYYxxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_380 xxxxxyXyxYXXXXYY xxxxyXYxYXyXXyxYxyXyxYXXXXy xxxxxyXyXyXyXXyXyxYXXXXYYxY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_381 xxxxxyXyxYXXXXYY xxxxyXYxYXyXXyxYxyXyxYXXXXy xxxxxyXyxYYxYxYxYXXXXXyxxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_382 xxxxxyXyxYXXXXYY xxxxyXYxYXyXXyxYxyXyxYXXXXy xxxxxyXyxYxYxYxYxYXXXXXyxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_383 xxxxxyXyxYXXXXYY xxxxyXYxYXyXXyxYxyXyxYXXXXy xxxxxyXyxYxxxYxYxYxYXXXXXyXYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_384 xxxxxyXyxYXXXXYY xxxxyXYxYXyXXyxYxyXyxYXXXXy xxxxyXYxYxYxYxxYxyXyxYXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_385 xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxxYXXXXXYXyxYXXXXYYxxxxxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_386 xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxxYXXYXXXXXyyxxxxyXYXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_388 xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxxyxYXXXXYYxxxxxyXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_389 xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxxyyxxxxyXYxYXXXXXYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_390 xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyXXXXXYxxxxxyXyxYXXXXYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_391 xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyXXXXYxxxxxyXyxYXXXXYXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_392 xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyXXXYxxxxxyXyxYXXXXYXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_393 xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyXXYxxxxxyXyxYXXXXYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_394 xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyXyxYXXXYXXXXyxxxxyXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_395 xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyXyxYXyXyXXXXXyxYYxxYY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_400 xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyxxxxxyXyxYXXXXYXyxYXXXXYYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_401 xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyxxxxyXYxYXXXXXyxYXXXXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_404 xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxxyxxxyXyxYXXXXYXyxYXXXXYYxy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_405 xxxxxyXyxYXXXXYY xxxxyXYxYxYxYxxYxyXyxYXXXXY xxxxyxxyXyxYXXXXYYxyxYXXXXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_406 xxxxxxyXYXyXXXXXYY xxxxxYxyxYXyxyxyxyXXXXXYxyy xxxxxYxyxYxxxxyXXXXXyXXXXyy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_407 xxxxxxyXYXyXXXXXYY xxxxxYxyxYXyxyxyxyXXXXXYxyy xxxxxxxyXYXyXXXXXYXXXXXYxxxxxxyXYXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_408 xxxxxxyXYXyXXXXXYY xxxxxYxyxYXyxyxyxyXXXXXYxyy xxxxxxyXXXXYxxxxxxyXYXyXXXXXYXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_409 xxxxxxyXYXyXXXXXYY xxxxxYxyxYXyxyxyxyXXXXXYxyy xxxxxxyXXXXYxyxYXXXXXXyyxxxxy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_410 xxxxxxyXYXyXXXXXYY xxxxxYxyxYXyxyxyxyXXXXXYxyy xxxxxxyXXXYxxxxxxyXYXyXXXXXYXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_411 xxxxxxyXYXyXXXXXYY xxxxxYxyxYXyxyxyxyXXXXXYxyy xxxxxxyXXXYxyxYXXXXXXyyxxxy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_412 xxxxxxyXYXyXXXXXYY xxxxxYxyxYXyxyxyxyXXXXXYxyy xxxxxxyXXYxxxxxxyXYXyXXXXXYXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_413 xxxxxxyXYXyXXXXXYY xxxxxYxyxYXyxyxyxyXXXXXYxyy xxxxxxyXYXyXXXXyXXXXXyxxxxxYY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_414 xxxxxxyXYXyXXXXXYY xxxxxYxyxYXyxyxyxyXXXXXYxyy xxxxxxyXYXyXXXyXXXXXyxxxxYY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_415 xxxxxxyXYXyXXXXXYY xxxxxYxyxYXyxyxyxyXXXXXYxyy xxxxxxyXYxxxxxxyXYXyXXXXXYXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_416 xxxxxxyXYXyXXXXXYY xxxxxYxyxYXyxyxyxyXXXXXYxyy xxxxxxyxxxxxxyXYXyXXXXXYYXXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_417 xxxxxxyXYXyXXXXXYY xxxxxYxyxYXyxyxyxyXXXXXYxyy xxxxxxyxxxxxyXYXyXXXXXYYXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_418 xxxxxxyXYXyXXXXXYY xxxxxYxyxYXyxyxyxyXXXXXYxyy xxxxxxyxxxxyXYXyXXXXXYYXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_419 xxxxxxyXYXyXXXXXYY xxxxxYxyxYXyxyxyxyXXXXXYxyy xxxxxyXXXXXyXXXXXyyxxxxxYxyxY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_420 xxxxxxyXYXyXXXXXYY xxxxxYxyxYxyxyxyxyXXXXXYXyy xxxxxYxyxYxxxxyXXXXXyXXXXyy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_421 xxxxxxyXYXyXXXXXYY xxxxxYxyxYxyxyxyxyXXXXXYXyy xxxxxxxyXYXyXXXXXYXXXXXYxxxxxxyXYXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_422 xxxxxxyXYXyXXXXXYY xxxxxYxyxYxyxyxyxyXXXXXYXyy xxxxxxyXXXXYxxxxxxyXYXyXXXXXYXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_423 xxxxxxyXYXyXXXXXYY xxxxxYxyxYxyxyxyxyXXXXXYXyy xxxxxxyXXXXYxyxYXXXXXXyyxxxxy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_424 xxxxxxyXYXyXXXXXYY xxxxxYxyxYxyxyxyxyXXXXXYXyy xxxxxxyXXXYxxxxxxyXYXyXXXXXYXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_425 xxxxxxyXYXyXXXXXYY xxxxxYxyxYxyxyxyxyXXXXXYXyy xxxxxxyXXXYxyxYXXXXXXyyxxxy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_426 xxxxxxyXYXyXXXXXYY xxxxxYxyxYxyxyxyxyXXXXXYXyy xxxxxxyXXYxxxxxxyXYXyXXXXXYXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_427 xxxxxxyXYXyXXXXXYY xxxxxYxyxYxyxyxyxyXXXXXYXyy xxxxxxyXYXyXXXXyXXXXXyxxxxxYY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_428 xxxxxxyXYXyXXXXXYY xxxxxYxyxYxyxyxyxyXXXXXYXyy xxxxxxyXYXyXXXyXXXXXyxxxxYY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_429 xxxxxxyXYXyXXXXXYY xxxxxYxyxYxyxyxyxyXXXXXYXyy xxxxxxyXYxxxxxxyXYXyXXXXXYXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_430 xxxxxxyXYXyXXXXXYY xxxxxYxyxYxyxyxyxyXXXXXYXyy xxxxxxyxxxxxxyXYXyXXXXXYYXXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_431 xxxxxxyXYXyXXXXXYY xxxxxYxyxYxyxyxyxyXXXXXYXyy xxxxxxyxxxxxyXYXyXXXXXYYXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_432 xxxxxxyXYXyXXXXXYY xxxxxYxyxYxyxyxyxyXXXXXYXyy xxxxxxyxxxxyXYXyXXXXXYYXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_433 xxxxxxyXYXyXXXXXYY xxxxxYxyxYxyxyxyxyXXXXXYXyy xxxxxyXXXXXyXXXXXyyxxxxxYxyxY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_435 xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxxxyXYXyXXXXXYXXXXXYxxxxxxyXYXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_436 xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxxyXXXXYxxxxxxyXYXyXXXXXYXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_437 xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxxyXXXXYxyxYXXXXXXyyxxxxy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_438 xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxxyXXXYxxxxxxyXYXyXXXXXYXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_440 xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxxyXXYxxxxxxyXYXyXXXXXYXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_441 xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxxyXYXyXXXXyXXXXXyxxxxxYY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_443 xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxxyXYxxxxxxyXYXyXXXXXYXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_444 xxxxxxyXYXyXXXXXYY xxxxxYxyxxyxyxyxyXYXyXXXXXY xxxxxxyxxxxxxyXYXyXXXXXYYXXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_449 xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxxxyXYXyXXXXXYXXXXXYxxxxxxyXYXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_450 xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxxyXXXXYxxxxxxyXYXyXXXXXYXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_451 xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxxyXXXXYxyxYXXXXXXyyxxxxy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_452 xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxxyXXXYxxxxxxyXYXyXXXXXYXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_454 xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxxyXXYxxxxxxyXYXyXXXXXYXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_455 xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxxyXYXyXXXXyXXXXXyxxxxxYY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_457 xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxxyXYxxxxxxyXYXyXXXXXYXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_458 xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYXYXYXYxyxYXXXXXXy xxxxxxyxxxxxxyXYXyXXXXXYYXXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_462 xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYxyxYXYxyxYXXXXXXy xxxxxYxyxYXyxyxyxyXXXXXYxyy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_463 xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYxyxYXYxyxYXXXXXXy xxxxxYxyxYxyxyxyxyXXXXXYXyy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_464 xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYxyxYXYxyxYXXXXXXy xxxxxYxyxxyxyxyxyXYXyXXXXXY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_465 xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYxyxYXYxyxYXXXXXXy xxxxxxyXYXXYXYXYXYxyxYXXXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_466 xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYxyxYXYxyxYXXXXXXy xxxxxxyXYXyxxyxyxyxyXXXXXYXYY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_467 xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYxyxYXYxyxYXXXXXXy xxxxxxyXYXyxyxyxyxyXXXXXYYY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_468 xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYxyxYXYxyxYXXXXXXy xxxxxxyxyxyxyxxyXYXyXXXXXYYXY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_469 xxxxxxyXYXyXXXXXYY xxxxxxyXYXXYxyxYXYxyxYXXXXXXy xxxxxxyxyxyxyxyXYXyXXXXXYYY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_470 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxxyxyxyxyXXXXXYXYY xxxxxYxyxYxxxxyXXXXXyXXXXyy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_471 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxxyxyxyxyXXXXXYXYY xxxxxxxyXYXyXXXXXYXXXXXYxxxxxxyXYXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_472 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxxyxyxyxyXXXXXYXYY xxxxxxyXXXXYxxxxxxyXYXyXXXXXYXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_473 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxxyxyxyxyXXXXXYXYY xxxxxxyXXXXYxyxYXXXXXXyyxxxxy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_474 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxxyxyxyxyXXXXXYXYY xxxxxxyXXXYxxxxxxyXYXyXXXXXYXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_475 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxxyxyxyxyXXXXXYXYY xxxxxxyXXXYxyxYXXXXXXyyxxxy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_476 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxxyxyxyxyXXXXXYXYY xxxxxxyXXYxxxxxxyXYXyXXXXXYXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_477 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxxyxyxyxyXXXXXYXYY xxxxxxyXYXyXXXXyXXXXXyxxxxxYY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_478 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxxyxyxyxyXXXXXYXYY xxxxxxyXYXyXXXyXXXXXyxxxxYY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_479 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxxyxyxyxyXXXXXYXYY xxxxxxyXYxxxxxxyXYXyXXXXXYXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_480 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxxyxyxyxyXXXXXYXYY xxxxxxyxxxxxxyXYXyXXXXXYYXXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_481 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxxyxyxyxyXXXXXYXYY xxxxxxyxxxxxyXYXyXXXXXYYXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_482 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxxyxyxyxyXXXXXYXYY xxxxxxyxxxxyXYXyXXXXXYYXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_483 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxxyxyxyxyXXXXXYXYY xxxxxyXXXXXyXXXXXyyxxxxxYxyxY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_484 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxyxyxyxyXXXXXYYY xxxxxYxyxYxxxxyXXXXXyXXXXyy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_485 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxyxyxyxyXXXXXYYY xxxxxxxyXYXyXXXXXYXXXXXYxxxxxxyXYXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_486 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxyxyxyxyXXXXXYYY xxxxxxyXXXXYxxxxxxyXYXyXXXXXYXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_487 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxyxyxyxyXXXXXYYY xxxxxxyXXXXYxyxYXXXXXXyyxxxxy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_488 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxyxyxyxyXXXXXYYY xxxxxxyXXXYxxxxxxyXYXyXXXXXYXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_489 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxyxyxyxyXXXXXYYY xxxxxxyXXXYxyxYXXXXXXyyxxxy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_490 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxyxyxyxyXXXXXYYY xxxxxxyXXYxxxxxxyXYXyXXXXXYXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_491 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxyxyxyxyXXXXXYYY xxxxxxyXYXyXXXXyXXXXXyxxxxxYY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_492 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxyxyxyxyXXXXXYYY xxxxxxyXYXyXXXyXXXXXyxxxxYY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_493 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxyxyxyxyXXXXXYYY xxxxxxyXYxxxxxxyXYXyXXXXXYXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_494 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxyxyxyxyXXXXXYYY xxxxxxyxxxxxxyXYXyXXXXXYYXXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_495 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxyxyxyxyXXXXXYYY xxxxxxyxxxxxyXYXyXXXXXYYXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_496 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxyxyxyxyXXXXXYYY xxxxxxyxxxxyXYXyXXXXXYYXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_497 xxxxxxyXYXyXXXXXYY xxxxxxyXYXyxyxyxyxyXXXXXYYY xxxxxyXXXXXyXXXXXyyxxxxxYxyxY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_498 xxxxxxyXYXyXXXXXYY xxxxxxyxyXYXyXXXXXY xxxxxYxyxYXyxyxyxyXXXXXYxyy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_499 xxxxxxyXYXyXXXXXYY xxxxxxyxyXYXyXXXXXY xxxxxYxyxYxyxyxyxyXXXXXYXyy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_502 xxxxxxyXYXyXXXXXYY xxxxxxyxyXYXyXXXXXY xxxxxxyXYXyxxyxyxyxyXXXXXYXYY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_503 xxxxxxyXYXyXXXXXYY xxxxxxyxyXYXyXXXXXY xxxxxxyXYXyxyxyxyxyXXXXXYYY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_505 xxxxxxyXYXyXXXXXYY xxxxxxyxyXYXyXXXXXY xxxxxxyxyxyxyxxyXYXyXXXXXYYXY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_506 xxxxxxyXYXyXXXXXYY xxxxxxyxyXYXyXXXXXY xxxxxxyxyxyxyxyXYXyXXXXXYYY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_508 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxxxyXYXyXXXXXYXXXXXYxxxxxxyXYXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_509 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxxyXXXXYxxxxxxyXYXyXXXXXYXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_510 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxxyXXXXYxyxYXXXXXXyyxxxxy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_511 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxxyXXXYxxxxxxyXYXyXXXXXYXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_513 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxxyXXYxxxxxxyXYXyXXXXXYXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_514 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxxyXYXXYxyxYXYxyxYXXXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_515 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxxyXYXyXXXXyXXXXXyxxxxxYY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_517 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxxyXYxxxxxxyXYXyXXXXXYXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_518 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY xxxxxxyxxxxxxyXYXyXXXXXYYXXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_522 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxxyXYXyXXXXXYYXY xxxxxYxyxYxxxxyXXXXXyXXXXyy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_523 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxxyXYXyXXXXXYYXY xxxxxxxyXYXyXXXXXYXXXXXYxxxxxxyXYXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_524 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxxyXYXyXXXXXYYXY xxxxxxyXXXXYxxxxxxyXYXyXXXXXYXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_525 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxxyXYXyXXXXXYYXY xxxxxxyXXXXYxyxYXXXXXXyyxxxxy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_526 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxxyXYXyXXXXXYYXY xxxxxxyXXXYxxxxxxyXYXyXXXXXYXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_527 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxxyXYXyXXXXXYYXY xxxxxxyXXXYxyxYXXXXXXyyxxxy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_528 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxxyXYXyXXXXXYYXY xxxxxxyXXYxxxxxxyXYXyXXXXXYXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_529 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxxyXYXyXXXXXYYXY xxxxxxyXYXyXXXXyXXXXXyxxxxxYY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_530 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxxyXYXyXXXXXYYXY xxxxxxyXYXyXXXyXXXXXyxxxxYY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_531 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxxyXYXyXXXXXYYXY xxxxxxyXYxxxxxxyXYXyXXXXXYXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_532 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxxyXYXyXXXXXYYXY xxxxxxyxxxxxxyXYXyXXXXXYYXXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_533 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxxyXYXyXXXXXYYXY xxxxxxyxxxxxyXYXyXXXXXYYXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_534 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxxyXYXyXXXXXYYXY xxxxxxyxxxxyXYXyXXXXXYYXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_535 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxxyXYXyXXXXXYYXY xxxxxyXXXXXyXXXXXyyxxxxxYxyxY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_536 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxyXYXyXXXXXYYY xxxxxYxyxYxxxxyXXXXXyXXXXyy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_537 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxyXYXyXXXXXYYY xxxxxxxyXYXyXXXXXYXXXXXYxxxxxxyXYXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_538 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxyXYXyXXXXXYYY xxxxxxyXXXXYxxxxxxyXYXyXXXXXYXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_539 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxyXYXyXXXXXYYY xxxxxxyXXXXYxyxYXXXXXXyyxxxxy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_540 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxyXYXyXXXXXYYY xxxxxxyXXXYxxxxxxyXYXyXXXXXYXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_541 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxyXYXyXXXXXYYY xxxxxxyXXXYxyxYXXXXXXyyxxxy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_542 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxyXYXyXXXXXYYY xxxxxxyXXYxxxxxxyXYXyXXXXXYXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_543 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxyXYXyXXXXXYYY xxxxxxyXYXyXXXXyXXXXXyxxxxxYY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_544 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxyXYXyXXXXXYYY xxxxxxyXYXyXXXyXXXXXyxxxxYY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_545 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxyXYXyXXXXXYYY xxxxxxyXYxxxxxxyXYXyXXXXXYXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_546 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxyXYXyXXXXXYYY xxxxxxyxxxxxxyXYXyXXXXXYYXXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_547 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxyXYXyXXXXXYYY xxxxxxyxxxxxyXYXyXXXXXYYXXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_548 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxyXYXyXXXXXYYY xxxxxxyxxxxyXYXyXXXXXYYXXXy P 11 0,10,1,2 0,2,5,7
+MAT v20b25_549 xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyxyXYXyXXXXXYYY xxxxxyXXXXXyXXXXXyyxxxxxYxyxY P 11 0,10,1,2 0,2,5,7
+MAT v20b25_551 xxxyXXYYxxYXXYxyXy xxxxyXXYxxYXXXY xxxyXXYYYxxYXXYxyXyXyXyXyXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_553 xxxyXXYYxxYXXYxyXy xxxxyXXYxxYXXXY xxyXXyxxYXXYxyXyXyXyXXyXYxYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_554 xxxyXXYYxxYXXYxyXy xxxxyXXYxxYXXYxxYxY xxxyXXyxxYXXXYxYXyXXyxYxyXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_555 xxxyXXYYxxYXXYxyXy xxxxyXXYxxYXXYxxYxY xxxyXXyxxYXXYXXYxyXyxxxyXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_556 xxxyXXYYxxYXXYxyXy xxxyXXYYYxxYXXYxyXyXyXyXyXy xxxyXXyxxYXXYXXYxyXyxxxyXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_557 xxxyXXYYxxYXXYxyXy xxxyXXyxxYXXXYxYXyXXyXyXyXy xxxyXXyxxYXXYXXYxyXyxxxyXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_558 xxxyXXYYxxYXXYxyXy xxxyXXyxxYXXXYxYXyXXyxYxyXy xxxyXXYYYxxYXXYxyXyXyXyXyXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_559 xxxyXXYYxxYXXYxyXy xxxyXXyxxYXXXYxYXyXXyxYxyXy xxxyXXyxxYXXXYxYXyXXyXyXyXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_560 xxxyXXYYxxYXXYxyXy xxxyXXyxxYXXXYxYXyXXyxYxyXy xxyXXyxxYXXYxyXyXyXyXXyXYxYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_561 xxxyXXYYxxYXXYxyXy xxxyXXyxxYXXYXXYxyXyxxxyXXY xxyXXyxxYXXYxyXyXyXyXXyXYxYXy G 5 0,3,1,0 1,0,1,2
+MAT v20b25_563 xxxxxxyxyXXXXXXyXYY xxxxxxyXXXXXYYYY xxxxxxYXYxxxxxyXXXXXyXXXXXyyxY G 5 0,2,1,1 1,2,1,3
+MAT v20b25_567 xxxxxxyxyXXXXXXyXYY xxxxxxyXXXXXYYYY xxxxxxyXXXXYxxxxxYXyXXXXXXyXYY G 5 0,2,1,1 1,2,1,3
+MAT v20b25_568 xxxxxxyxyXXXXXXyXYY xxxxxxyXXXXXYYYY xxxxxxyXXXYxxxxxYXXyXXXXXXyXYY G 5 0,2,1,1 1,2,1,3
+MAT v20b25_569 xxxxxxyxyXXXXXXyXYY xxxxxxyXXXXXYYYY xxxxxxyXXYxxxxxYXXXyXXXXXXyXYY G 5 0,2,1,1 1,2,1,3
+MAT v20b25_570 xxxxxxyxyXXXXXXyXYY xxxxxxyXXXXXYYYY xxxxxxyXYxxxxxYXXXXyXXXXXXyXYY G 5 0,2,1,1 1,2,1,3
+MAT v20b25_591 xxyXXyxyXyxYYxxYXXYY xxyXXyxxYXYxxYXXY xxyXXyxyXyxYxxYxYxYxYXYxxYXXY G 5 0,3,1,0 1,0,1,2
+MAT v20b25_593 xxyxYYxyxYXyXYYXyyXY xyxYYxyyxYYYXyyXY xyxYYxyyxYxYxYxYYxYXyXYYXyyXY S 5 0,4,1,1 0,2,2,4
+MAT v20b25_603 xxxxxxyxyXXXXXyXyXYYY xxxxxxyXXXXXXyXYYY xxxxxYXyxyXXXXXyXyXYYYxYxYxY G 5 0,3,1,0 0,1,4,1
+MAT v20b25_605 xxxxxyXYYxyXYYXXXXXyy xxxxxxyXYYXXXXXyXXXXXY xxxxxxYxxxxxyyxYXXXXXY G 13 0,12,1,9 1,0,2,6
+MAT v20b25_639 xxyXyxyXYYXXYYXXYYxxyy xxyXXYxYXXYYXXYxxyy xxyxyxxYXXYYXXyxxyyxxyy S 5 0,4,1,1 2,1,3,2
+MAT v20b25_640 xxyXyxyXYYXXYYXXYYxxyy xxyXXYxYXXYYXXYxxyy xxyxyxyxyXYYXXYYXXYxxyyxxyy S 5 0,4,1,1 2,1,3,2
+MAT v20b25_641 xxxxxxyxYYXyxYYXXXXXXyy xxxxxxyyXYXXXXXyXXXXXY xxxxxxyyXYXXXXXyxxxxxxY S 5 0,4,1,0 1,2,1,3
+MAT v20b25_642 xxxxxxyxyXXXXXYYYYXyXyy xxxxxxyXXXXXYYYYXyXy xxxxxxyXXXXXYYYY G 7 0,4,1,0 0,1,6,5
+MAT v20b25_643 xxxxxxyxyXXXXXyyXyXYYYY xxxxxxyXXXXXyXyXYYYY xxxxxyXXXXXyyXy S 5 0,4,1,0 1,2,3,2
+MAT v20b25_650 xxxxxyXXXXyyXYxxxxxYYXY xxxxxxxxxxYXY xxxxxYYYXXXXyxyyXXXXyyXY S 5 0,4,1,0 1,2,3,2
+MAT v20b25_653 xxxxxyXyXYYYxyxYXXXXXyy xxxxxyXYXyyyxYXXXXXY xxxxxyXyyxyxYXXXXXy G 5 0,3,1,1 0,3,3,4
+MAT v20b25_658 xxxxxyxyXXXXYxYYYXyXyXy xxxxxyXXXXYxYYYYXy xxxxxyXXXXYxYxYxYXyXYYXyXyXy S 5 0,4,1,1 2,0,4,3
+MAT v20b25_661 xxxxxyyXXXXyxyXYYxyXYYY xxxxxyXXXXyxyXYYYxxxxY xxxxxxyXXXXyxyXYYYxxxxxy S 5 0,4,1,0 1,2,1,3
+MAT v20b25_679 xxxxyXXYXyyyyxYXXyXYYYY xxxxyXXyyyyxYXyXYYYY xxxxxYXyyyyxYXyXYYYY P 5 0,4,1,1 0,1,4,1
+MAT v20b25_682 xxxxyXyxYxyXyxYXXXXYYXy xxxxyXyxYXXXXyyXy xxxxyxxxyXyxYXXXXYxYXXXXYxyy G 5 0,2,1,1 0,1,4,1
+MAT v20b25_683 xxxxyXyxyyXYxYXXXYYYXyy xxxyXyxyXYxYXXXYYYXy xxxxyXyxyXYxYXXXYYYY G 5 0,3,1,1 0,1,4,4
+MAT v20b25_686 xxxxyxYYYYXXyyyyXYXyXXY xxxxyxYYYYXyyyyXYXXY xxxxxyxYYYYXyyyyXYXy S 5 0,4,1,3 1,3,1,4
+MAT v20b25_689 xxxxyxyxYYYXXXXyxyXyXXY xxxxyyyyXXXXyxxYXY xxxxyxyxyXYXyyXYXYXXXXyxxYXY S 5 0,4,1,1 1,3,1,4
+MAT v20b25_690 xxxyXXYYYXyXYYXXyyxYxyy xxxyXYYXyXYYXyyxYxyy xxxxYYYXyXYYXyyxYxyy P 5 0,4,1,1 0,1,4,3
+MAT v20b25_691 xxxyXXYYxyyyxYXXXYxYYXy xxxyXYxyyyxYXXXYxYXy xxxyXXyyyyxYXXXYxYXy P 5 0,4,1,2 0,1,4,4
+MAT v20b25_701 xxxyxYxyyyXXYYYXyXYYXXy xxxyxYxyyyXYYYXyXYXy xxxxyxYxyyyXYYYXyXYY P 5 0,4,1,1 0,1,4,3
+MAT v20b25_703 xxyxyXyxxyXyyXYYXYxYXXY xxyXyxxyXyxyXYxYXXY xxyXyxxyXyyXyyXYxYXXY G 5 0,3,1,0 0,1,4,4
+MAT v20b25_704 xxxxxxxyxxyXXXXXyXYXyXYY xxxxxxyxxyxxyXXXXXyXY xxxxxxxyXXXXXyXYXYXYXYY G 5 0,3,1,0 1,0,3,3
+MAT v20b25_705 xxxxxxxyxxyXXXXXyXyXYXYY xxxxxxxyXXXXXyXYXYXYXYY xxxxxxxyXXXXXyXyXYXYXYY P 23 0,22,1,11 1,13,1,14
+MAT v20b25_706 xxxxxxyxxyXXXXyyXYXyXYYY xxxxxxyXXXXyyyxYY xxxxxxyXXXXyyXYXYXYXYYY S 5 0,4,1,1 1,2,2,0
+MAT v20b25_707 xxxxxxyxxyXXXXyyXyXYXYYY xxxxxxyXXXXyyyxYY xxxxxxyXXXXyyXYXYXYXYYY G 7 0,1,1,1 0,1,1,4
+MAT v20b25_711 xxxxxyxYxYXXXXYYXXyXXyyy xxxxxYXXXXYYYxxyy xxxxxYxYxYxYXXXXYYXXyyy S 11 0,10,1,4 0,3,7,6
+MAT v20b25_713 xxxxxyxYxyXXXXyyXXYXXYYY xxxxxyXXXXyyyxxYY xxxxxyxyxyxyXXXXyyXXYYY S 11 0,10,1,2 1,1,5,6
+MAT v20b25_714 xxxxxyxxyXXXyyXXYXYXyxYY xxxxxyXXXyyXyxxYY xxxxxyXXXyyXyxyyxYY G 5 0,3,1,0 1,0,3,3
+MAT v20b25_715 xxxxxyxxyXXXyyXXYXyXYxYY xxxxxyXXXyyXyxxYY xxxxxyXXXyyXXYXYXYXYxYY G 7 0,2,1,1 0,1,4,1
+MAT v20b25_716 xxxxxyxxyXXXyyXXyXYXYxYY xxxxxyXXXyyXyxxYY xxxxxyXXXyyXXYXYXYXYxYY G 7 0,2,1,1 1,3,6,0
+MAT v20b25_717 xxxxxyxyxYXXXXyyXXYXXYYY xxxxxyXXXXyyyxxYY xxxxyyxyXXXXyyyxxYY G 5 0,3,1,0 1,0,2,3
+MAT v20b25_718 xxxxyxYxYXXXYYXXXyXXyxyy xxxxYXXXYYXYxxxyy xxxxYxYxYxYXXXYYXXXyxyy G 5 0,2,1,1 2,1,2,0
+MAT v20b25_719 xxxxyxYxyXXXyyXXXYXXYxYY xxxxyXXXyyXyxxxYY xxxxyxyxyxyXXXyyXXXYxYY S 5 0,4,1,1 1,2,2,0
+MAT v20b25_720 xxxxyxxyXXyyXXXYXYXyxxYY xxxxyXXyyXXXYXYXyXYxxYY xxxxyXXyyXXyxyyxxYY G 5 0,3,1,0 1,0,2,3
+MAT v20b25_721 xxxxyxxyXXyyXXXYXyXYxxYY xxxxyXXyyXXyxxxYY xxxxyXXyyXXXYXYXYXYxxYY P 29 0,28,1,5 1,5,15,18
+MAT v20b25_722 xxxxyxxyXXyyXXXyXYXYxxYY xxxxyXXyyXXyxxxYY xxxxyXXyyXXXYXYXYXYxxYY S 11 0,10,1,2 3,5,4,7
+MAT v20b25_723 xxxxyxyxYXXXyyXXXYXXYxYY xxxxyXXXyyXyxxxYY xxxyyxyXXXyyXyxxxYY G 5 0,3,1,0 1,0,3,3
+MAT v20b25_724 xxyXXyyXXyyxxYYxxYXYXyXY xxyXXyyXXYxxYYxxYXY xxYxyxyXXyyXXYxxYYxxYXYxYxY P 7 0,6,1,1 0,2,3,4
+MAT v20b25_725 xxyXXyyXXyyxxYYxxYXYXyXY xxyXXyyXXYxxYYxxYXY xxyXXyyXXyxxYYxxYXXyXyXyXXyXY P 7 0,6,1,1 0,2,3,4
+MAT v20b25_726 xxyXXyyXXyyxxYYxxYXYXyXY xxyXXyyXXYxxYYxxYXY xxyXXyyXXyxxYYxxYXYxYxYxY P 7 0,6,1,1 0,2,3,4
+MAT v20b25_728 xxyXXyyxxYXXYYXXYxyxYxyy xxyXXyxxYXXYYXyxxyy xxyxYxyyxxyXXyxxYXXYYXyxyxy S 5 0,4,1,1 2,1,3,2
+MAT v20b25_729 xxyXXyyxxYXXYYXXYxyxYxyy xxyXXyxxYXXYYXyxxyy xxyxyxyxxyyxxyXXyxxYXXYYXXYxy S 5 0,4,1,1 2,1,3,2
+MAT v20b25_731 xxyXyxxyXYxyxYYXXYxYXXyy xxyXyxxyXYYXXYxYXXY xxyxYYXXYxYXXyxxyXyxxyyxyxy G 7 0,2,1,1 2,2,2,0
+MAT v20b25_732 xxyXyxxyXYxyxYYXXYxYXXyy xxyXyxxyXYYXXYxYXXY xxyxyxyxYXXYxYXXyxxyXyxxyXYxy G 7 0,2,1,1 2,2,2,0
+MAT v20b25_733 xxyxYYxyxYXYxYXyyXYXyyXY xyxYXyyXYXyyXYXyxYY xyxYXyXyXyXyyXYXyyXYxyxYY G 7 0,4,1,1 0,4,1,5
+MAT v20b25_734 xxyxYYxyxYXYxYXyyXYXyyXY xyxYXyyXYXyyXYXyxYY xyxYXyXyXyyXyxyXYXyyXYXyxYY G 7 0,4,1,1 0,4,1,5
+MAT v20b25_735 xxyxYYxyxYXYxYXyyXYXyyXY xyxYXyyXYXyyXYXyxYY xyxYYxyxYYxYxYxYYxYXyyXYXyyXY G 7 0,4,1,1 0,4,1,5
+MAT v20b25_736 xxxxxxxyxYYXYXXXXXXYYXyyy xxxxxxxyxYYXXXXXXYXyyy xxxxxxyxyXYXXXXXXYYYYxyy P 5 0,4,1,2 0,1,4,2
+MAT v20b25_737 xxxxxxxyxYYXYXXXXXXYYXyyy xxxxxxxyxYYXXXXXXYXyyy xxxxxxyxyXYXXXXXXyxyy P 5 0,4,1,2 0,1,4,2
+MAT v20b25_738 xxxxxxxyxYYXYXXXXXXYYXyyy xxxxxxyxyXYXXXXXXYYYYxyy xxxxxxyxyXYXXXXXXyxyy S 5 0,4,1,2 0,4,1,3
+MAT v20b25_739 xxxxxxxyxYYXYXXXXXXyyyXYY xxxxxxyxyXYXXXXXXyxYYY xxxxxxxyxYXYXXXXXXyyyy S 5 0,4,1,2 0,4,1,3
+MAT v20b25_740 xxxxxxxyxyXyXXYXXXXXXyxYY xxxxxxyxxYXYXXXXXXyxYXY xxxxxxxyxxYXYXXXXXXXyyyy G 5 0,3,1,0 0,1,4,1
+MAT v20b25_741 xxxxxxyXXXXXyyyXYXyXYYYYY xxxxyXXyyyyyxYxyxYYY xxxxxxyXXXXXyyyyxyxYYYY P 5 0,4,1,1 1,0,3,1
+MAT v20b25_742 xxxxxxyXXXXXyyyXYYYXyXYYY xxxxyXXyyyxYxyyyxYYY xxxxxxyXXXXXyyyXYYxyxyxYY G 5 0,2,1,1 0,3,2,3
+MAT v20b25_743 xxxxxxyXXXXXyyyXYYYYYXyXY xxxxyXXyxYxyyyyyxYYY xxxxxxxyXXXXXyyyXYYYYxyxy P 17 0,16,1,1 0,1,16,14
+MAT v20b25_744 xxxxxxyXYXyXYXyyyyXXXXYYY xxxxYYYYxyxYxyxYXXYXyy xxxxxxyXYYxYxyyyXXXXYYY S 5 0,4,1,2 0,1,4,1
+MAT v20b25_745 xxxxxxyXYXyyyXYXyyXXXXYYY xxxxYYxyxYYYxyxYXXYXyy xxxxxxyXYXyyxYxYxyXXXXYYY P 43 0,42,1,20 1,11,13,15
+MAT v20b25_746 xxxxxxyXYXyyyyyXYXXXXXYYY xxxxxyxYYYYYxyxYXXYXyy xxxxxxxYxYxyyyyXYXXXXXYYY P 7 0,6,1,0 0,2,3,2
+MAT v20b25_747 xxxxxxyXYYYYXXXYXXYxyyyyy xxxyyyyyXYYYYYXy xxxyyyyxYYYYYYXy S 5 0,4,1,3 1,0,1,1
+MAT v20b25_748 xxxxxxyXyyxyXyyXXXXXYYYYY xxxxxyXyyXXXXXYYYY xxxxxxyXyyXXXXXYYYYYxY S 5 0,4,1,0 1,2,3,2
+MAT v20b25_749 xxxxxxyxYYXXXXXyxyyXyXYXY xxxxxyXXXXXyxyyXYXY xxxxxyyyyXXXXXyxyxYYXY S 5 0,4,1,0 1,2,3,2
+MAT v20b25_750 xxxxxxyxxyXXXXXYXYYYXyyXY xxxxxxxyXXXXXYXYY xxxxxxyXXXXyyyXY P 17 0,16,1,4 1,3,3,10
+MAT v20b25_751 xxxxxxyxxyXXXXXYXyyXYYYXY xxxxxxyXXXXYYXY xxxxxxxyXXXXXYXyyy S 5 0,4,1,1 1,3,1,4
+MAT v20b25_752 xxxxxxyxxyXXXXXYYYYXyXyXy xxxxxxyXXXXXYYYYXyXy xxxxxxyXXXXXYYYY S 5 0,4,1,1 0,2,2,3
+MAT v20b25_753 xxxxxxyxxyXXXXXyXYYYYXyXy xxxxxxyXXXXXYYYYXyXy xxxxxxyXXXXYxYYYYYXyXy S 5 0,4,1,1 0,2,2,3
+MAT v20b25_754 xxxxxxyxxyXXXXXyXyXYYYYXy xxxxxxyXXXXXyXyXYYYY xxxxxxyXXXXYYYYYXy S 5 0,4,1,1 0,2,2,3
+MAT v20b25_755 xxxxxxyxxyXXXXXyXyXyXYYYY xxxxxxyXXXXXyXyXYYYY xxxxxxyXXXXXYYYY S 5 0,4,1,1 0,2,2,3
+MAT v20b25_756 xxxxxxyxyXXXXXYYYYYXyXyyy xxxxxxyXXXXXYYYY xxxxxxyXXXXXYYYYYYXyXyyy G 5 0,3,1,0 0,1,4,1
+MAT v20b25_757 xxxxxxyxyXXXXXyyyXyXYYYYY xxxxxxyXXXXXYYYY xxxxxxyXXXXXyyXyXYYYYY G 5 0,2,1,1 1,2,1,3
+MAT v20b25_758 xxxxxxyxyxYYXyyXYXXXXXXYY xxxxxxyxYYYXXXXXXy xxxxxxyxyxyyyXYXXXXXXY S 7 0,6,1,1 0,2,3,5
+MAT v20b25_759 xxxxxxyxyxYYYXyXYXXXXXXyy xxxxxxyxYxyyyXYXXXXXXY xxxxxxyxyyXyXYXXXXXXy S 5 0,4,1,0 1,2,3,2
+MAT v20b25_760 xxxxxxyxyyXYXXXXXXyxYYYXy xxxxxxyxyXYXXXXXXyxYYY xxxxxxyxyXYXXXXXXyxyy G 5 0,2,1,1 1,3,4,3
+MAT v20b25_761 xxxxxxyxyyXyXYXYXXXXXyxYY xxxxxxyxyxYYXYXXXXXXY xxxxxxyxyyXYXYXXXXXyxyy G 5 0,3,1,0 0,1,4,4
+MAT v20b25_762 xxxxxxyxyyXyXYYYYYXXXXXyy xxxxxyyyyyxYYYYYYXXXXXY xxxxxxyyXyXYYYYYXXXXXy P 17 0,16,1,5 0,1,16,10
+MAT v20b25_763 xxxxxxyxyyyyXXXXXYYXYYYXY xxxxxyyyyXXXXXYYXY xxxxxxyxyyyyyXXXXXYYXY P 23 0,22,1,3 0,3,15,6
+MAT v20b25_764 xxxxxxyyXXXXXXyyxyyXYYYYY xxxxxxyXXXXXXyyxYYYY xxxxxxyXXXXXXyXYYYYY G 5 0,2,1,1 0,2,2,4
+MAT v20b25_765 xxxxxxyyXXXXXyxyyXyXYYYYY xxxxxxyXXXXXXyyyyyyXYYYYY xxxxxxyXXXXXyyXyXYYYYY S 5 0,4,1,0 1,2,3,2
+MAT v20b25_766 xxxxxxyyXyxyyXyXXXXXYYYYY xxxxxxyyXyXXXXXXYYYY xxxxxxyyXyXXXXXYxYYYYY S 5 0,4,1,0 1,2,3,2
+MAT v20b25_767 xxxxxxyyXyyyXyXXXXXYxYYYY xxxxxxyyXyXXXXXXYYYY xxxxxxyyXyXXXXXYxYYYYY G 5 0,2,1,1 0,2,2,4
+MAT v20b25_769 xxxxxxyyyXXXXXyXYYYXyXYYY xxxxxYYXyXXyyyxYxyyyxY xxxxxxyyyXXXXXyXYYxyxyxYY P 5 0,4,1,1 0,1,4,2
+MAT v20b25_770 xxxxxxyyyXXXXYYXyXYXyXYYY xxxxYYXyXXyyyxYxyxYxyy xxxxxxyyyXXXXYYXyyxyxYY G 7 0,1,1,1 0,4,5,5
+MAT v20b25_771 xxxxxyXXXXXyxYYXXXXXyxyXY xxxxxxxxxxYXY xxxxxyyXYxxxxxYYXYxxxY S 5 0,4,1,0 1,2,3,2
+MAT v20b25_772 xxxxxyXXXXYYXyXYXyXYYYxyy xxxyXYYXyyyxYxyxYxyy xxxxxyXXXXYYXyyxyxYYxyy G 5 0,2,1,1 1,3,4,1
+MAT v20b25_773 xxxxxyXXXXYYXyXYYYXyXYxyy xxxyXYYXyxYxyyyxYxyy xxxxxyXXXXYxyxyxYYXyXYxyy P 5 0,4,1,1 0,1,4,3
+MAT v20b25_774 xxxxxyXXXXYYYYXyXYXyXYxyy xxxyXYYXyxYxyxYxyyyy xxxxxyXXXXYYYxyxyyXYxyy S 5 0,4,1,2 1,4,1,0
+MAT v20b25_775 xxxxxyXXXXYYYxyXYXyXYXyyy xxxxYYYYxyXYXyXYXyyy xxxxxyXXXXYYYxyXYYxYxyy S 5 0,4,1,2 0,1,4,1
+MAT v20b25_776 xxxxxyXXXXYYYxyXYXyyyXYXy xxxxYYYYxyXYXyyyXYXy xxxxxxyXXXXYYYxyXYXyyxYxY G 5 0,2,1,1 0,3,2,3
+MAT v20b25_777 xxxxxyXXXXYYYxyyyXYXyXYXy xxxxYYYYxyyyXYXyXYXy xxxxxyXXXXYYYxyyxYxYYXy G 5 0,2,1,1 0,3,2,3
+MAT v20b25_778 xxxxxyXXXYXXXYYYYYxxyyyyy xxxyXYYYYYXyyyyy xxxxxxYXXXYYYYYxyyyyy G 11 0,10,1,10 1,0,2,8
+MAT v20b25_779 xxxxxyXXYXXYYYYxyXXYXyyyy xxxxYXXYYYYxyXYXyyyy xxxxxyXYYYYxyXYXyyyy S 5 0,4,1,3 0,1,4,3
+MAT v20b25_780 xxxxxyXYXYYxyyyyxYXXXXXYY xxxxxyXYXyyyxYXXXXXY xxxxxyXYYYYYXXXXXy G 5 0,3,1,0 0,1,4,4
+MAT v20b25_781 xxxxxyXYXyXYXyxYYYXXXXyyy xxxxxyXYXyXYXyxYYYYXyy xxxxxxYxYYXyxYYYXXXXyyy S 5 0,4,1,2 0,1,4,1
+MAT v20b25_782 xxxxxyXYXyXYXyyXXXXYYYxyy xxxxxyXYXyXYXyXYYYYxyy xxxxxyXYYxYxyXXXXYYYxyy G 7 0,1,1,1 0,2,3,6
+MAT v20b25_783 xxxxxyXYXyXYYYXXXXXYxyyyy xxxxxyyyxYxyxYXYXYYYYYXy xxxxxxYxYYYYXXXXXYxyyyy P 13 0,12,1,4 1,2,8,4
+MAT v20b25_784 xxxxxyXYXyyyXYYYXXXXXYxyy xxxxxyyyxYYYxyxYXYXYYYXy xxxxxxYxYxyyXYYYXXXXXYxyy G 5 0,2,1,1 0,3,2,4
+MAT v20b25_785 xxxxxyXYYXXXXXYYYxyxYxyyy xxxxxyyxYXYXYYYYXyXYXyyy xxxxxyXYYXXXXXYYXyXyyyy S 7 0,6,1,2 0,1,6,3
+MAT v20b25_786 xxxxxyXYYYxYXXXXyxxxxyXyy xxxxyXyxYXXXXYYxYXXXXy xxxxxxYxxxxyXyyyxYXXXXXY S 5 0,4,1,0 1,2,3,2
+MAT v20b25_787 xxxxxyXYYYxyXYYYXXXXyyyyy xxxxxyXYYYXXXXXy xxxxxxyXYYYXXXXY S 5 0,4,1,0 1,2,3,2
+MAT v20b25_788 xxxxxyXyXYYYYYxyxyXXXXXyy xxxxxYXYXyyyyyxYXXXXXY xxxxxyXyXYYYYYxyXXXXXy S 5 0,4,1,0 1,2,3,2
+MAT v20b25_789 xxxxxyXyXYYYYYxyxyXXXXXyy xxxxxYXYXyyyyyxYXXXXyxYY xxxxxyXyXYYYYYxyXXXXYxyy S 5 0,4,1,0 1,2,3,2
+MAT v20b25_790 xxxxxyXyXYYYYYxyxyXXXXXyy xxxxxyXyXYYYYYxyXXXXXy xxxxxyXyXYYYYYxyXXXXYxyy S 5 0,4,1,0 1,2,3,2
+MAT v20b25_791 xxxxxyXyXyxYXXXXYYXyxYYXy xxxxxyXyXyXXXXXYXXXXYYXy xxxxxxYXXXXYYXyxxxxxyXyXy P 13 0,12,1,4 0,1,12,8
+MAT v20b25_792 xxxxxyXyXyyxYYYYxYXXXXXyy xxxxxyXyXYYYYYxYXXXXXy xxxxxyXyXyyxYYYYXXXXXyyy G 5 0,2,1,1 0,2,2,4
+MAT v20b25_793 xxxxxyXyXyyyXXXXXYxYYYxYY xxxxxyyyyXXXXXYxYY xxxxxyXXXXXyyXy P 11 0,10,1,2 0,3,7,0
+MAT v20b25_794 xxxxxyXyXyyyxYYYxYXXXXXYY xxxxxyXyXyyyxYXXXXXY xxxxxyXyyyXYYYYYxYXXXXXy S 5 0,4,1,2 2,1,1,1
+MAT v20b25_795 xxxxxyXyxyyXyxyXXXXXYYYYY xxxxxYXYxYXXXXXYXyyyyy xxxxxyXyxyXXXXXyXYYYYY P 5 0,4,1,1 0,1,4,3
+MAT v20b25_796 xxxxxyXyxyyXyxyXXXXXYYYYY xxxxxYXYxYXXXXXYXyyyyy xxxxxyXyxyXXXXYYYYYY P 5 0,4,1,1 0,1,4,3
+MAT v20b25_797 xxxxxyXyxyyXyxyXXXXXYYYYY xxxxxYXYxYXXXXyyyy xxxxxyXyxyXXXXYYYY P 5 0,4,1,1 0,1,4,3
+MAT v20b25_798 xxxxxyXyxyyXyxyXXXXXYYYYY xxxxxYXYxYXXXXyyyy xxxxxyXyxyXXXXYYYYYY S 5 0,4,1,0 1,2,3,2
+MAT v20b25_799 xxxxxyXyxyyXyxyXXXXXYYYYY xxxxxYXYxYXXXXyyyyyy xxxxxyXyxyXXXXYYYYYY P 5 0,4,1,1 0,1,4,3
+MAT v20b25_800 xxxxxyXyxyyXyxyXXXXXYYYYY xxxxxyXyxyXXXXXyXYYYYY xxxxxyXyxyXXXXYYYYYY S 5 0,4,1,0 1,2,3,2
+MAT v20b25_801 xxxxxyXyxyyXyxyXXXXXYYYYY xxxxxyXyxyXXXXYYYY xxxxxyXyxyXXXXXyXYYYYY P 5 0,4,1,1 0,1,4,3
+MAT v20b25_802 xxxxxyXyxyyXyxyXXXXXYYYYY xxxxxyXyxyXXXXYYYY xxxxxyXyxyXXXXYYYYYY P 5 0,4,1,1 0,1,4,3
+MAT v20b25_804 xxxxxyxYYYXXYXyXXYXyyyyXY xxxYxyxYYYXXYXyyyyXY xxxxyxxyxYYYXXYXyyyyXY S 5 0,4,1,3 0,1,4,1
+MAT v20b25_805 xxxxxyxYYYXyXYXXyXYXyyyXY xxxYxyxYYYXyXYXyyyXY xxxxyxxyxYYYXyXYXyyyXY S 5 0,4,1,3 0,1,4,1
+MAT v20b25_806 xxxxxyxYYYYXXyyyyXYXXYXXy xxxxyxYYYYXyyyyXYXXY xxxxxyxYYYYXyyyyXYXy S 5 0,4,1,3 0,1,4,3
+MAT v20b25_807 xxxxxyxYYYYYxyxYXyyXXXXXy xxxxyxYYYYYxyxYXyyXY xxxxxyxYYYYXyXyXXyyXXXXXy G 5 0,3,1,1 2,0,4,2
+MAT v20b25_808 xxxxxyxYYYxyxYXXXXXYYXyyy xxxxxyxYYYxyxYXYXYYYXyyy xxxxxxYxYxyyXYXXXXXYYYxyy G 11 0,9,1,1 3,0,0,5
+MAT v20b25_809 xxxxxyxYYYxyxYYYXyyXXXXXy xxxxyxYYYxyxYYYXyyXY xxxxxyxYYXyXyXYYXyyXXXXXy G 5 0,2,1,1 0,3,2,3
+MAT v20b25_810 xxxxxyxYxyXXXXXYxYYXYXyXy xxxxxyXXXXXYxYxyyXy xxxxxyyyyXXXXXYxYYXyXy P 11 0,10,1,2 0,3,7,0
+MAT v20b25_811 xxxxxyxYxyxYXXXXXYYYYXyyy xxxxxyxYxyxYXYXYYYYYXyyy xxxxxxYxYYXXXXXYYYxyyyy G 5 0,2,1,1 0,3,2,3
+MAT v20b25_812 xxxxxyxYxyxYYYXXXXXYYXyyy xxxxxyyxYxYYXXXXXYYYxyy xxxxxyyyXYXyXYXYXYYYYxyy G 7 0,1,1,1 0,2,3,6
+MAT v20b25_813 xxxxxyxYxyxYYYYYXyyXXXXXy xxxxyxYxyxYYYYYXyyXY xxxxxyyXyXYYYYXyyXXXXXy G 5 0,3,1,0 0,1,1,2
+MAT v20b25_814 xxxxxyxxxxxyXXXXXYYXyxYxY xxxxxxxxxxxYY xxxxxxxxxxxxYxY P 11 0,10,1,5 0,2,5,7
+MAT v20b25_815 xxxxxyxxxxxyXYYXXXXXyxYxY xxxxxxxxxxxYY xxxxxxxxxxxxYxY P 7 0,6,1,2 0,1,6,1
+MAT v20b25_816 xxxxxyxxyXXXXyyXYYXyXYYXY xxxxxyXXXXyXXXXyyXYYXY xxxxxyXXXXyxyyxYYxxxxY P 5 0,4,1,1 1,0,3,1
+MAT v20b25_817 xxxxxyxyXXXXYYYYYXXYxyyyy xxxxxyXXXXYYYYYxyyyyy xxxxxyXXXXYYYYYxxYxyyyy S 5 0,4,1,0 1,2,1,3
+MAT v20b25_818 xxxxxyxyXXXXYxYYYYXyXyyXy xxxxxyXXXXYxYYYYXy xxxxxyXXXXYxYYYYXyXyXy S 5 0,4,1,0 1,2,3,2
+MAT v20b25_819 xxxxxyxyXXXXYxyyXyXYYYYXy xxxxxyXXXXYxYYYYXy xxxxxyXXXXYxyXyXYYYYXy G 7 0,4,1,0 0,1,6,5
+MAT v20b25_820 xxxxxyxyXXXXyyyyyXYYXYYYY xxxxxyXXXXyyyyxyXYYYY xxxxxyXXXXyyyyyXyyXYYYY G 11 0,1,1,1 1,0,7,1
+MAT v20b25_821 xxxxxyxyXyXYXXXXYYXyxYYXy xxxxxyxyXyxxxxYXXXXYYXy xxxxxyXXXXXyXyXYXXXXYYXy G 7 0,6,1,3 1,1,1,0
+MAT v20b25_822 xxxxxyxyxYxxxxxYXXXXXyyXY xxxxxxxxxxxyy xxxxxxxxxxxxyxy G 11 0,4,1,2 4,6,8,10
+MAT v20b25_823 xxxxxyxyxYxxxxxYXyyXXXXXY xxxxxxxxxxxyy xxxxxxxxxxxxyxy G 13 0,11,1,1 0,2,7,0
+MAT v20b25_824 xxxxxyxyxyyyXXXXXYYXYYYXY xxxxxyyyyXXXXXYYXY xxxxxyXXXXXyxyy G 5 0,2,1,1 1,2,2,0
+MAT v20b25_825 xxxxxyxyyXYYYYXXXXXYxyyXy xxxxxyxyyXYYYXXXXYxyyyXy xxxxxyxYYYYYXXXXXYxyXy G 5 0,2,1,1 1,3,4,3
+MAT v20b25_826 xxxxxyxyyXYYYYXXXXXyxyyXY xxxxxyxYYYXXXXXyxyXY xxxxxyyyyXXXXyxYXY G 5 0,3,1,0 0,1,4,4
+MAT v20b25_827 xxxxxyyxyxYYXyyXYYXXXXXYY xxxxxyyxYYYYXXXXXy xxxxxyyxyxyyyXYYXXXXXY S 5 0,4,1,2 0,4,1,3
+MAT v20b25_828 xxxxxyyxyyXyXYXYYXXXXyxYY xxxxxyyxyxYYXYYXXXXXY xxxxxyyxyyXYXYYXXXXyxyy G 5 0,3,1,0 0,1,4,4
+MAT v20b25_829 xxxxxyyyXYXyyXYXYXyyXYYYY xxxxyyyXYXyyXYYYYY xxxxxyyyXYXyyXYYYYxy S 5 0,4,1,3 0,1,4,1
+MAT v20b25_830 xxxxxyyyxYXyXYXXyXYXyXYYY xxxxyyyyxYXyXYXyXYYY xxxxxYxyyyxYXyXYXyXYYY S 5 0,4,1,3 0,1,4,3
+MAT v20b25_831 xxxxxyyyxYYXyXXYXyXXyXYYY xxxxyyyyxYYXyXXyXYYY xxxxxYxyyyxYYXyXXyXYYY S 5 0,4,1,3 0,1,4,1
+MAT v20b25_832 xxxxyXXXXYxyxYYYxyxYXyyXY xxxxYYYYxyXYXyyyXYXy xxxxxYXXXXyxYYxyXYXyyxYxY P 5 0,4,1,1 0,2,2,2
+MAT v20b25_833 xxxxyXXXXYxyxYxyxYYYXyyXY xxxxYYYYxyyyXYXyXYXy xxxxyXXXXYxyyXyXYYXyyXY G 5 0,2,1,1 0,3,2,3
+MAT v20b25_834 xxxxyXXXXYxyyxYXyXYXyXYYY xxxxyyyyxYXyXYXyXYYY xxxxyXXXXYxyyxYXyyxyxYY G 5 0,2,1,1 1,3,4,1
+MAT v20b25_835 xxxxyXXXYxYxyXXXYxYXXYxyy xxxxyXXXYxYXXXY xxxxyXXXYxYXXYxYY G 5 0,2,1,1 0,1,4,1
+MAT v20b25_836 xxxxyXXYXYYxyyyyxxYXXXXYY xxxxyXXYXYYxyyyxYXXXXYYY xxxxyXXYXyyyyyxxYXXXXY G 5 0,2,1,1 1,3,4,3
+MAT v20b25_837 xxxxyXXYXYxYXXXXYYxYxyyyy xxxxyXXYxYXXXXyyyy xxxxyXXYxYXXXXYxYxyyyy G 5 0,2,1,1 1,2,1,3
+MAT v20b25_838 xxxxyXXYXYxYXXXXyyyyxYxYY xxxxyXXYxYXXXYxYY xxxxyXXYxYXXXXyyyyxYxY S 5 0,4,1,0 1,2,3,2
+MAT v20b25_839 xxxxyXXYXyxYYYxyXXYXyyyXY xxxYXyxYYYxyXYXyyyXY xxxxyyxYYYxyXYXyyyXY P 13 0,12,1,1 2,0,1,7
+MAT v20b25_840 xxxxyXXYXyxYxyyyXXYYYXyXY xxxxyXXyxYxyyyXYYYXyXY xxxxxYXyxYxyyyXYYYXyXY P 5 0,4,1,1 0,1,4,1
+MAT v20b25_841 xxxxyXXYXyyXYXyyXXYYxyxYY xxxYXyyXYXyyXYYxyxYY xxxxyyyXYXyyXYYxyxYY G 5 0,4,1,4 1,0,2,2
+MAT v20b25_842 xxxxyXXYXyyxYxyyXXYYXyXYY xxxxyXXyyxYxyyXYYXyXYY xxxxxYXyyxYxyyXYYXyXYY P 5 0,4,1,1 0,1,4,3
+MAT v20b25_843 xxxxyXXYXyyyXYXyXXYxyxYYY xxxYXyyyXYXyXYxyxYYY xxxxyyyyXYXyXYxyxYYY P 5 0,4,1,1 0,2,2,2
+MAT v20b25_844 xxxxyXXYXyyyxYxyXXYXyXYYY xxxxyXXyyyxYxyXYXyXYYY xxxxxYXyyyxYxyXYXyXYYY P 5 0,4,1,1 1,0,3,1
+MAT v20b25_845 xxxxyXXyXyyxYYYYxxYXXXXyy xxxxyXXyXYYYxxYXXXXy xxxxyXXyyyyxYXXXXY G 5 0,2,1,1 0,2,2,4
+MAT v20b25_846 xxxxyXXyxYxyxYxyyyXXXXYYY xxxxYYYXyXYXyXYxyyyy xxxxyXXyxYYXYXyyXXXXYYY P 5 0,4,1,2 0,1,4,2
+MAT v20b25_847 xxxxyXXyxYxyyyxYxyXXXXYYY xxxxYXyXYYYXyXYxyyyy xxxxyXXXYXYXyyxYxyXXXXYYY G 11 0,4,1,1 3,5,2,10
+MAT v20b25_848 xxxxyXXyyyxYxyxYxyXXXXYYY xxxxYXyXYXyXYYYxyyyy xxxxyXXyyXYXYYxyXXXXYYY G 11 0,9,1,1 0,5,6,1
+MAT v20b25_849 xxxxyXYXYYXXXXyyyyxxyXYYY xxxxyXYYXXXXyyyyXYYYY xxxxyXYYXXXXyyyyXXyXYYY G 7 0,6,1,5 0,1,2,0
+MAT v20b25_850 xxxxyXYXyXYXyxYYxyXXXyyXY xxxYXyyXYxyxYxyxYYYY xxxxyXYYxYxxYYxyXXXyyXY G 5 0,2,1,1 1,2,4,2
+MAT v20b25_851 xxxxyXYXyXYXyyyxYXXXXyxYY xxxxyXYXyXYXyyyxYYYY xxxxyXYYxYxyyxYXXXXyxYY G 7 0,1,1,1 1,2,5,4
+MAT v20b25_852 xxxxyXYxYYXYXyXyxYXXXYxyy xxxxyXYxYYXyXyxYXXXYxyyy xxxxyXYxYxyyXyxYXXXXYYYY G 5 0,3,1,0 0,1,4,4
+MAT v20b25_853 xxxxyXYxyxYYYxyxYXXXXyyXY xxxxyXYXyyyXYXyxYYYY xxxxyXXyXyXYYxyxYXXXXyyXY P 5 0,4,1,1 0,2,2,2
+MAT v20b25_854 xxxxyXYxyxYxyxYYYXXXXyyXY xxxxyyyXYXyXYXyxYYYY xxxxyXYxyyXyXYYXXXXyyXY P 5 0,4,1,2 0,1,4,2
+MAT v20b25_855 xxxxyXYxyyxYYXyXyxYXXXXYY xxxxyXYxyyyxYXXXXY xxxxyXYxyyyXyXyxYXXXXY G 5 0,2,1,1 0,2,2,4
+MAT v20b25_856 xxxxyXyXYYxyyxYXXXXYxYYXy xxxxyXYYYXXXXYxyXy xxxxyXyXyyyxYXXXXYxYXy G 5 0,3,1,0 0,1,4,4
+MAT v20b25_857 xxxxyXyyXyyxYYxYXXXYYYXyy xxxyXyyXyxYYxYXXXYYYXy xxxxyXyyXyxYYxYXXXYYYY G 13 0,11,1,1 0,11,7,12
+MAT v20b25_858 xxxxyXyyXyyxYYxYXXXyyXYYY xxxxyXyyXyxYYxYXXXXyXYYY xxxxyXyyXyxYYxYXXXYYYY P 5 0,4,1,2 1,2,1,3
+MAT v20b25_859 xxxxyxYYXXXyxyyxyXyXXYYXY xxxyXXXyxyyxyXXYYXY xxxyyyyXXXyxyyxxYXYYXY S 5 0,4,1,0 1,2,3,2
+MAT v20b25_860 xxxxyxYYYYXyXYXYXyXYXyyyy xyxYxyyyyXYYYYY xyxYxyyyyXYxyxYYY S 5 0,4,1,3 0,2,2,1
+MAT v20b25_861 xxxxyxYYYxyXXYXyyyXYXyXXY xxxxyxYYYxyXYXyyyXYXXY xxxxxyxYYYxyXYXyyyXYXy P 5 0,4,1,1 0,2,2,2
+MAT v20b25_862 xxxxyxYYYxyXYXXXYXXYXyyyy xxxxYYYYxyXYXXYXyyyy xxxxyxyxYYYYxyXYXXYXyyyy S 5 0,4,1,3 0,1,4,3
+MAT v20b25_863 xxxxyxYxyyyXXYYYXyXYXyXXY xxxyxYxyyyXYYYXyXYXy xxxxyxYxyyyXYYYXyXYY G 5 0,4,1,4 0,1,2,3
+MAT v20b25_864 xxxxyxxxyXYxYXXXXYxYXyXyy xxxxyXyxYXXXXYYxYXXXXy xxxxyxxxyXYYYXyxxxyXyy G 5 0,3,1,1 0,2,3,2
+MAT v20b25_865 xxxxyxyXXXYxYXYYYXyXyxyXy xxxxyXXXYxYXYYYXyyXy xxxxyXXXYxYXYYYYxyXy S 5 0,4,1,1 2,0,4,3
+MAT v20b25_866 xxxxyxyXXXYxYXyXyXYYYxyXy xxxxyXXXYxYXyxyXy xxxxyXXXYxYXYYYYxyXy S 5 0,4,1,1 2,0,4,3
+MAT v20b25_867 xxxxyxyXXXYxYYxYXyXYXyyXy xxxxyXXXYxYYxyXyyXy xxxxyXXXYxYYxYYYYXyyXy P 11 0,10,1,5 0,2,5,2
+MAT v20b25_868 xxxxyxyXXXYxYYxYYXyXXyyXy xxxxyXXXYxYYxyXyyXy xxxxyXXXYxYYxYYYYXyyXy G 11 0,3,1,1 2,1,5,3
+MAT v20b25_869 xxxxyxyXXXYxyyyyXYYXYYYXy xxxxyXXXYxyyyxyXYYYXy xxxxyXXXYxyyyyXyyXYYYXy P 23 0,22,1,8 1,5,12,15
+MAT v20b25_870 xxxxyxyXyxxxxYYYXXXXYxyXy xxxxyXXXXYxYYXXXXYxyXy xxxxxyxxxxyyyXXXXYxYXY S 5 0,4,1,0 1,2,3,2
+MAT v20b25_871 xxxyXXYXYxYXXXYxyyyxYxYXy xxxxyXXYxYXXXYxyyy xxxyXXYxYXXXYxyyyyXy S 5 0,4,1,0 1,2,3,2
+MAT v20b25_872 xxxyXXYYYXyXYXyXXYxyxYxyy xxxyXYYXyXYXyXYxyxYxyy xxxxYYYXyXYXyXYxyxYxyy G 5 0,4,1,4 0,1,2,3
+MAT v20b25_873 xxxyXXYYxyxYxyyXXYYXyXYXy xxxyXYxyxYxyyXYYXyXYXy xxxxYYxyxYxyyXYYXyXYXy G 5 0,4,1,4 0,1,2,3
+MAT v20b25_874 xxxyXXYYxyyxYxyXXYXyXYYXy xxxyXYxyyxYxyXYXyXYYXy xxxxYYxyyxYxyXYXyXYYXy S 5 0,4,1,3 1,3,1,4
+MAT v20b25_875 xxxyXXyXXyXYYYXXyyyxYxxYY xxxyXyyXXyXYYYXyyyxYxxYY xxxxyXXyXYYYXyyyxYxxYY P 5 0,4,1,1 1,0,3,1
+MAT v20b25_876 xxxyXXyXYXyXYYXXyyxYxyxYY xxxyXyyXYXyXYYXyyxYxyxYY xxxxyXYXyXYYXyyxYxyxYY P 7 0,6,1,1 2,2,4,1
+MAT v20b25_877 xxxyXXyXYYXyXYXXyxYxyyxYY xxxyXyyXYYXyXYXyxYxyyxYY xxxxyXYYXyXYXyxYxyyxYY S 5 0,4,1,3 1,3,1,4
+MAT v20b25_878 xxxyXXyXYYYXXyyyxYxxYYXXy xxxyXXyXYYYXyyyxYxxYXy xxxxyXXyXYYYXyyyxYxxYY S 5 0,4,1,3 1,3,1,4
+MAT v20b25_879 xxxyXXyxYxyyxYXXyXYYXyXYY xxxyXyyxYxyyxYXyXYYXyXYY xxxxyxYxyyxYXyXYYXyXYY S 5 0,4,1,3 0,1,4,1
+MAT v20b25_880 xxxyXXyyxYxyxYXXyXYXyXYYY xxxyXyyyxYxyxYXyXYXyXYYY xxxxyyxYxyxYXyXYXyXYYY P 7 0,6,1,1 2,2,4,1
+MAT v20b25_881 xxxyXYYxyxYxyXXYXyXYXyyXY xxxYYxyxYxyXYXyXYXyyXY xxxxxyXYYxyxYxyXYXyXYXyy P 7 0,6,1,1 0,2,3,4
+MAT v20b25_882 xxxyXYxyxYYxyXXYXyyXYXyXY xxxYxyxYYxyXYXyyXYXyXY xxxxxyXYxyxYYxyXYXyyXYXy S 5 0,4,1,3 0,1,4,3
+MAT v20b25_883 xxxyXYxyxYxyyXXYYXyXYXyXY xxxyXYxyxYxyyXYYXyXYXy xxxxxYxyxYxyyXYYXyXYXyXY P 7 0,6,1,1 2,2,4,1
+MAT v20b25_884 xxxyXYxyyxYxyXXYXyXYYXyXY xxxyXYxyyxYxyXYXyXYYXy xxxxxYxyyxYxyXYXyXYYXyXY G 5 0,4,1,4 0,1,2,0
+MAT v20b25_885 xxxyXyxxyxyXYxYXXXYYYXyXy xxxyXyxYXXYxYXXYxyyy xxxyXyxxyXYxYXXXYYYY G 5 0,2,1,1 1,2,1,3
+MAT v20b25_886 xxxyXyyXyxYYYXyxYYxYXXXyy xxxyXyyXYxyyyxYYxYXXXY xxxyXyyXyxYYYYYxYYxYXXXy P 5 0,4,1,2 1,2,1,3
+MAT v20b25_887 xxxyXyyXyyxYYxYXXXyxYYYXy xxxyXyyXyxYYxYXXXYYYXy xxxyXyyXyxYYxYXXXyxYYYYY P 5 0,4,1,2 1,2,1,3
+MAT v20b25_888 xxxyxYYXXyxyXyxyXyXXYxYXY xxyXXyxyXyxyXXYxYXY xxyyyyXXyxyXyxxYXYxYXY S 5 0,4,1,1 1,3,1,4
+MAT v20b25_889 xxxyxYYYxyyXyXYXyyyXYXYXY xyxYYXyyyXYxyxYYY xxxxyxYYYxyyXYXyyyXY G 5 0,4,1,1 0,1,2,0
+MAT v20b25_890 xxxyxYxyXXXYxYYxYXYXXyyXy xxxyXXXYxYYxxyXyyXy xxxyyyyXXXYxYYxYXXyyXy G 7 0,2,1,1 4,1,3,1
+MAT v20b25_891 xxxyxYxyxYXYYxyXYXyXYXyXy xxxyxYxyxYXYxyXYXyXYXyXXy xxxxYxyxYxyxYXyxyXYXyXYXy S 5 0,4,1,0 1,2,1,3
+MAT v20b25_892 xxxyxYxyyxYXXyXYYXyXYYXXy xxxyxYxyyxYXyXYYXyXYXy xxxxyxYxyyxYXyXYYXyXYY S 5 0,4,1,3 0,1,4,1
+MAT v20b25_893 xxxyxyXXYxYXXYYYXyXyxxyXy xxxyXXYxYXXYYYXyxyXy xxxyXXYxYXXYYYYxxyXy S 5 0,4,1,0 1,2,3,2
+MAT v20b25_894 xxxyxyXXYxYXXyXyXYYYxxyXy xxxyXXYxYXXyxxyXy xxxyXXYxYXXYYYYxxyXy G 5 0,3,1,0 0,1,4,1
+MAT v20b25_895 xxxyxyXXYxYXYxYYXyXXyxyXy xxxyXXYxYXYxyXyxyXy xxxyXXYxYXYxYYYYXyxyXy P 7 0,6,1,1 0,2,3,5
+MAT v20b25_896 xxxyxyXXYxYYxYXYYXyyXyyXy xxxyXXYxYYxYXYYYXyyXyyXy xxxyXXYxYYxYXYYYYxyXyyXy G 5 0,3,1,0 0,1,4,4
+MAT v20b25_897 xxxyxyxYYYXXXyxyXXyXyxYXY xxxyXXXyxyXXyxYXY xxxyyyyXXXyxyXYxxYXY G 5 0,3,1,0 0,1,4,4
+MAT v20b25_898 xxyxyXYxYXXYxYYXyXXyxxyXy xxyXyxxyXYxYXXYxyXy xxyXyxxyXYxYXXYxYYYYXy S 5 0,4,1,1 2,0,4,3
+MAT v20b25_899 xxyxyXYxYYxYXXYYXyxyXyyXy xxyXyyXyxYXXYxYYxYXYxyyy xxyXyyXyxxyXYxYYxYXXYYYY G 5 0,3,1,0 0,1,4,4
+MAT v20b25_900 xxyxyXyxxyXyxYYXyXXYxYXXY xxyXyxxyXyxyXYxYXXY xxyXyxxyXyxYYYYXYxYXXY S 5 0,4,1,0 1,2,3,2
+PERM v20b25_768 xxxxxxyyyXXXXXyXYXyXYYYYY xxxxxYYXyXXyyyyyxYxyxY xxxxxxyyyXXXXXyyxyxYYYY 8 1,0,4,6,7,2,5,3 0,2,3,1,4,7,5,6
+PERM v20b25_803 xxxxxyXyyyXyyXXXXXYYxYxYY xxxxxyXyyXXXXXYYYY xxxxxyXyyXXXXXy 8 1,0,4,6,7,2,3,5 0,2,3,1,5,6,4,7

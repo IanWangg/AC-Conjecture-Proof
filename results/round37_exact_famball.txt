@@ -1,0 +1,207 @@
+# Round 37, track exact: is the frozen BFS ball of cap L complete for the partners of length <= L?  (research/round-37-exact.md §2.2)
+# Program: experiments/round37_exact_open.cpp (g++ -O2 -march=native -std=c++17 -o open37 experiments/round37_exact_open.cpp)
+#
+# Part 1. All C'(1/6) components of the F3 bwl 21 closure (Round 36 fthree run, reproduced in results/round37_exact_infstab.txt; its --sig file):
+#   input lines "W s 26 26+2m 300000" for every C line of the signature file whose class word W is C'(1/6) (m = longest piece of the
+#   symmetrised closure of W, round37_exact_census.max_piece), 8102 lines (m = 2: 10 lines, m = 3: 8092 lines);
+#   nice -n 10 bash -c 'ulimit -v 3000000; ./open37 --famballs famballs_f3b21_c6.in'
+# Summary line and every line with a different partner set:
+# famballs: 8102 lines, partner sets different 3, budget hit 0
+FAMBALLS W xxxyXYYXyxxYY s xyxYxYxYxY L0 26 cap 30: partners<=L0 215 (cap L0) 401 (cap 30); balls 215 2778 DIFFERENT
+FAMBALLS W xxxyXXyxYYxyy s xyxyxyxyxY L0 26 cap 30: partners<=L0 211 (cap L0) 404 (cap 30); balls 211 2790 DIFFERENT
+FAMBALLS W xxxyXXyyxYYYXy s xxxxyXy L0 26 cap 30: partners<=L0 554 (cap L0) 783 (cap 30); balls 554 2921 DIFFERENT
+#
+# Part 2. The three families of Part 1 at caps 26..35 (./open37 --famball W,s,26,35,3000000): number of partners of length <= 26 per cap
+FAMBALL W xxxyXYYXyxxYY s xyxYxYxYxY L0 26: cap 26: 215 (ball 215) cap 27: 215 (ball 219) cap 28: 270 (ball 698) cap 29: 270 (ball 757) cap 30: 401 (ball 2778) cap 31: 401 (ball 3103) cap 32: 470 (ball 10221) cap 33: 470 (ball 11493) cap 34: 470 (ball 33096) cap 35: 470 (ball 38095)
+FAMBALL W xxxyXXyxYYxyy s xyxyxyxyxY L0 26: cap 26: 211 (ball 211) cap 27: 211 (ball 216) cap 28: 261 (ball 695) cap 29: 261 (ball 764) cap 30: 404 (ball 2790) cap 31: 404 (ball 3105) cap 32: 466 (ball 10216) cap 33: 466 (ball 11510) cap 34: 466 (ball 33091) cap 35: 466 (ball 38147)
+FAMBALL W xxxyXXyyxYYYXy s xxxxyXy L0 26: cap 26: 554 (ball 554) cap 27: 599 (ball 981) cap 28: 599 (ball 981) cap 29: 783 (ball 2921) cap 30: 783 (ball 2921) cap 31: 1132 (ball 10701) cap 32: 1132 (ball 10701) cap 33: 1226 (ball 36461) cap 34: 1226 (ball 36461) cap 35: 1226 (ball 124704)
+#
+# Part 3. Do the missed partners matter for the closure? (./open37 --famnew W,s,26,34,21,CLASSES; CLASSES = the 77,686 class words of the
+#   C lines of the same signature file).  A partner of WL <= bwl = 21 would be re-frozen into a node; a torus partner would be an end state.
+FAMNEW W xxxyXYYXyxxYY s xyxYxYxYxY L0 26 cap 34: balls 215 33096; partners <= L0 missed by the cap-L0 ball 255 (torus words among them 0), non-torus of WL <= 21 0, their classes not in CLASSES: 0 words, 0 classes
+FAMNEW W xxxyXXyxYYxyy s xyxyxyxyxY L0 26 cap 34: balls 211 33091; partners <= L0 missed by the cap-L0 ball 255 (torus words among them 0), non-torus of WL <= 21 0, their classes not in CLASSES: 0 words, 0 classes
+FAMNEW W xxxyXXyyxYYYXy s xxxxyXy L0 26 cap 34: balls 554 36461; partners <= L0 missed by the cap-L0 ball 672 (torus words among them 0), non-torus of WL <= 21 0, their classes not in CLASSES: 0 words, 0 classes
+#
+# Part 4. Random sample (seed 37) of 12 C'(1/6) classes and 12 Brown (free-by-cyclic, not C'(1/6)) classes of the same closure, L0 = 20,
+#   caps 20..32: python3 experiments/round37_exact_famball_sample.py ./open37 f3b21.sig 12 20 12
+C'(1/6) W xxxyXXyxYXYYxYxyxyyXy |W| 21 maxpiece 3 s xyxyxyxyxY L0 20: partners<=L0 at caps [(20, 2), (21, 2), (22, 2), (23, 2), (24, 2), (25, 2), (26, 2), (27, 2), (28, 2), (29, 2), (30, 2), (31, 2), (32, 2)]; stable from cap 20 (excess 0); largest complete cap 32; bound L0+2*maxpiece = 26
+C'(1/6) W xxxxyXYYYXXYxyxyXyXyy |W| 21 maxpiece 3 s xyxyxyxyXy L0 20: partners<=L0 at caps [(20, 2), (21, 2), (22, 2), (23, 2), (24, 2), (25, 2), (26, 2), (27, 2), (28, 2), (29, 2), (30, 2), (31, 2), (32, 2)]; stable from cap 20 (excess 0); largest complete cap 32; bound L0+2*maxpiece = 26
+C'(1/6) W xxxxyXYXyyXXyXyXXXYYY |W| 21 maxpiece 3 s xxxxxxYxY L0 20: partners<=L0 at caps [(20, 3), (21, 3), (22, 3), (23, 3), (24, 3), (25, 3), (26, 3), (27, 3), (28, 3), (29, 3), (30, 3), (31, 3), (32, 3)]; stable from cap 20 (excess 0); largest complete cap 32; bound L0+2*maxpiece = 26
+C'(1/6) W xxxxyXXyyXXYYxYXyXYXy |W| 21 maxpiece 3 s xyxYxYxYxY L0 20: partners<=L0 at caps [(20, 2), (21, 2), (22, 2), (23, 2), (24, 2), (25, 2), (26, 2), (27, 2), (28, 2), (29, 2), (30, 2), (31, 2), (32, 2)]; stable from cap 20 (excess 0); largest complete cap 32; bound L0+2*maxpiece = 26
+C'(1/6) W xxxyxyxYxYxyyyxyXyxYY |W| 21 maxpiece 3 s xxxxxyy L0 20: partners<=L0 at caps [(20, 2), (21, 2), (22, 2), (23, 2), (24, 2), (25, 2), (26, 2), (27, 2), (28, 2), (29, 2), (30, 2), (31, 2), (32, 2)]; stable from cap 20 (excess 0); largest complete cap 32; bound L0+2*maxpiece = 26
+C'(1/6) W xxxxyxyxYYxyyyyXXXY |W| 19 maxpiece 3 s xxxyxyxyxyxy L0 20: partners<=L0 at caps [(20, 2), (21, 2), (22, 2), (23, 2), (24, 2), (25, 2), (26, 2), (27, 2), (28, 2), (29, 2), (30, 2), (31, 2), (32, 2)]; stable from cap 20 (excess 0); largest complete cap 32; bound L0+2*maxpiece = 26
+C'(1/6) W xxxxyXXXYxYYXyyXYXyXY |W| 21 maxpiece 3 s xyxyxyxyxY L0 20: partners<=L0 at caps [(20, 2), (21, 2), (22, 2), (23, 2), (24, 2), (25, 2), (26, 2), (27, 2), (28, 2), (29, 2), (30, 2), (31, 2), (32, 2)]; stable from cap 20 (excess 0); largest complete cap 32; bound L0+2*maxpiece = 26
+C'(1/6) W xxxyXXyxYYXYXXyyXyXyy |W| 21 maxpiece 3 s xYxYxYxYxYYY L0 20: partners<=L0 at caps [(20, 1), (21, 1), (22, 1), (23, 1), (24, 1), (25, 1), (26, 1), (27, 1), (28, 1), (29, 1), (30, 1), (31, 1), (32, 1)]; stable from cap 20 (excess 0); largest complete cap 32; bound L0+2*maxpiece = 26
+C'(1/6) W xxxyxyyXXXYxxYXYYxY |W| 19 maxpiece 3 s xyxYxYxYxY L0 20: partners<=L0 at caps [(20, 1), (21, 1), (22, 1), (23, 1), (24, 1), (25, 1), (26, 1), (27, 1), (28, 1), (29, 1), (30, 1), (31, 1), (32, 1)]; stable from cap 20 (excess 0); largest complete cap 32; bound L0+2*maxpiece = 26
+C'(1/6) W xxxxyXyXYYXyXXyyyXY |W| 19 maxpiece 3 s xyXyXyXyXy L0 20: partners<=L0 at caps [(20, 2), (21, 2), (22, 2), (23, 2), (24, 2), (25, 2), (26, 2), (27, 2), (28, 2), (29, 2), (30, 2), (31, 2), (32, 2)]; stable from cap 20 (excess 0); largest complete cap 32; bound L0+2*maxpiece = 26
+C'(1/6) W xxxxyXyxyyyxYXYXXyXY |W| 20 maxpiece 3 s xyxyyyyyy L0 20: partners<=L0 at caps [(20, 2), (21, 2), (22, 2), (23, 2), (24, 2), (25, 2), (26, 2), (27, 2), (28, 2), (29, 2), (30, 2), (31, 2), (32, 2)]; stable from cap 20 (excess 0); largest complete cap 32; bound L0+2*maxpiece = 26
+C'(1/6) W xxxxyXYxyxYxYxxYYYY |W| 19 maxpiece 3 s xyxYxYxYxY L0 20: partners<=L0 at caps [(20, 4), (21, 4), (22, 4), (23, 4), (24, 4), (25, 4), (26, 4), (27, 4), (28, 4), (29, 4), (30, 4), (31, 4), (32, 4)]; stable from cap 20 (excess 0); largest complete cap 32; bound L0+2*maxpiece = 26
+Brown, not C'(1/6) W xxxyxxYXXYYxyxxyyyXXy |W| 21 maxpiece 4 s xxxyxyxyxyxy L0 20: partners<=L0 at caps [(20, 1), (21, 1), (22, 1), (23, 1), (24, 1), (25, 1), (26, 1), (27, 1), (28, 1), (29, 1), (30, 1), (31, 1), (32, 1)]; stable from cap 20 (excess 0); largest complete cap 32; bound L0+2*maxpiece = 28
+Brown, not C'(1/6) W xxxxxxyXyxYxyxyyy |W| 17 maxpiece 5 s xyxyxyxyxY L0 20: partners<=L0 at caps [(20, 6), (21, 6), (22, 6), (23, 6), (24, 6), (25, 6), (26, 6), (27, 6), (28, 6), (29, 6), (30, 6), (31, 6), (32, 6)]; stable from cap 20 (excess 0); largest complete cap 32; bound L0+2*maxpiece = 30
+Brown, not C'(1/6) W xxxxyXXyXyyxyXyXYYxYY |W| 21 maxpiece 5 s xyyyyxY L0 20: partners<=L0 at caps [(20, 2), (21, 2), (22, 2), (23, 2), (24, 2), (25, 2), (26, 2), (27, 2), (28, 2), (29, 2), (30, 2), (31, 2), (32, 2)]; stable from cap 20 (excess 0); largest complete cap 32; bound L0+2*maxpiece = 30
+Brown, not C'(1/6) W xxyxYYXyxxYXyyxYxYXXY |W| 21 maxpiece 4 s xyxYxYxYxY L0 20: partners<=L0 at caps [(20, 1), (21, 1), (22, 1), (23, 1), (24, 1), (25, 1), (26, 1), (27, 1), (28, 1), (29, 1), (30, 1), (31, 1), (32, 1)]; stable from cap 20 (excess 0); largest complete cap 32; bound L0+2*maxpiece = 28
+Brown, not C'(1/6) W xxxyXXYxxyxYYxYYXXy |W| 19 maxpiece 6 s xyxYxYxYxY L0 20: partners<=L0 at caps [(20, 1), (21, 1), (22, 1), (23, 1), (24, 1), (25, 1), (26, 1), (27, 1), (28, 1), (29, 1), (30, 1), (31, 1), (32, 1)]; stable from cap 20 (excess 0); largest complete cap 32; bound L0+2*maxpiece = 32
+Brown, not C'(1/6) W xxxxxyxYYYXYYYYxYXY |W| 19 maxpiece 4 s xyxYYYY L0 20: partners<=L0 at caps [(20, 6), (21, 6), (22, 6), (23, 6), (24, 6), (25, 6), (26, 6), (27, 6), (28, 6), (29, 6), (30, 6), (31, 6), (32, 6)]; stable from cap 20 (excess 0); largest complete cap 32; bound L0+2*maxpiece = 28
+Brown, not C'(1/6) W xxxxyXyyxYXXYxyyyXY |W| 19 maxpiece 4 s xyxyxyxyXy L0 20: partners<=L0 at caps [(20, 1), (21, 1), (22, 1), (23, 1), (24, 1), (25, 1), (26, 1), (27, 1), (28, 1), (29, 1), (30, 1), (31, 1), (32, 1)]; stable from cap 20 (excess 0); largest complete cap 32; bound L0+2*maxpiece = 28
+Brown, not C'(1/6) W xxxxxyXyXXYXXXyyyyXYY |W| 21 maxpiece 5 s xyXyXyXyXy L0 20: partners<=L0 at caps [(20, 1), (21, 1), (22, 1), (23, 1), (24, 1), (25, 1), (26, 1), (27, 1), (28, 1), (29, 1), (30, 1), (31, 1), (32, 1)]; stable from cap 20 (excess 0); largest complete cap 32; bound L0+2*maxpiece = 30
+Brown, not C'(1/6) W xxxyXyXyXYYYxxYXyyy |W| 19 maxpiece 5 s xyxyxyxyXy L0 20: partners<=L0 at caps [(20, 1), (21, 1), (22, 1), (23, 1), (24, 1), (25, 1), (26, 1), (27, 1), (28, 1), (29, 1), (30, 1), (31, 1), (32, 1)]; stable from cap 20 (excess 0); largest complete cap 32; bound L0+2*maxpiece = 30
+Brown, not C'(1/6) W xxxxyXXYXyXyyxYxyyxYY |W| 21 maxpiece 4 s xyxyxyxyxY L0 20: partners<=L0 at caps [(20, 1), (21, 1), (22, 1), (23, 1), (24, 1), (25, 1), (26, 1), (27, 1), (28, 1), (29, 1), (30, 1), (31, 1), (32, 1)]; stable from cap 20 (excess 0); largest complete cap 32; bound L0+2*maxpiece = 28
+Brown, not C'(1/6) W xxxyxYXYXyXyXyxyyXXY |W| 20 maxpiece 4 s xxYYYYY L0 20: partners<=L0 at caps [(20, 2), (21, 2), (22, 2), (23, 2), (24, 2), (25, 2), (26, 2), (27, 2), (28, 2), (29, 2), (30, 2), (31, 2), (32, 2)]; stable from cap 20 (excess 0); largest complete cap 32; bound L0+2*maxpiece = 28
+Brown, not C'(1/6) W xxxxxyXXXXyXXyyyXYXy |W| 20 maxpiece 4 s xyxYYYY L0 20: partners<=L0 at caps [(20, 4), (21, 4), (22, 4), (23, 4), (24, 4), (25, 4), (26, 4), (27, 4), (28, 4), (29, 4), (30, 4), (31, 4), (32, 4)]; stable from cap 20 (excess 0); largest complete cap 32; bound L0+2*maxpiece = 28
+#
+# Part 5. Random sample (seed 3737) of 150 components (C lines) of the same signature file, all structures; cap 30 against cap 26:
+#   for each "W s": ./open37 --famnew W,s,26,30,21,CLASSES   (runs/famnew_sample.sh)
+# components with no missed partner: 149
+FAMNEW W xxxxyXXYxyy s xyxyxyxyxY L0 26 cap 30: balls 2248 30253; partners <= L0 missed by the cap-L0 ball 514 (torus words among them 0), non-torus of WL <= 21 39, their classes not in CLASSES: 0 words, 0 classes
+# Part 6. The component of Part 5 with missed partners (W of WL 11, not C'(1/6)) at caps 26..32: ./open37 --famball xxxxyXXYxyy,xyxyxyxyxY,26,32,3000000
+FAMBALL W xxxxyXXYxyy s xyxyxyxyxY L0 26: cap 26: 2248 (ball 2248) cap 27: 2248 (ball 3350) cap 28: 2591 (ball 8609) cap 29: 2591 (ball 12901) cap 30: 2762 (ball 30253) cap 31: 2762 (ball 47795) cap 32: 2786 (ball 110943)
+#
+# Part 7. Do the missed partners of Part 5 give new closure states?  The node (W, s) = (xxxxyXXYxyy, xyxyxyxyxY) with frame 0,1,-1,2 (its C line in
+#   the signature: coset 0,1,-1,2, dcoset2 0,1,-1,2) is processed with BFS cap L and budget 100000; its children (depth 2) are recorded in the
+#   signature (class, double coset D F Stab) without being explored (--budget2 1 --depth 2, diagnostic option of round37_exact_open.cpp):
+#   ./open37 --ref '1,-3,0,-1;-1,0,-1,1;-1,0,0,-1' --wl 16 --bwl 21 --L LL --budget 100000 --budget2 1 --depth 2 --node xxxxyXXYxyy,xyxyxyxyxY,0,1,-1,2 --sig gap_LLL.sig
+#   then every (class, dcoset2) of a C line of gap_LLL.sig is looked up among the C lines of the F3 bwl 21 closure signature.
+#   L 26: # nodes 511 (by depth: 1:1 2:510; by kind: plain:510 given:1), classes 511, frozen-family searches 511 (hit budget: 510;
+#   L 30: # nodes 671 (by depth: 1:1 2:670; by kind: plain:670 given:1), classes 669, frozen-family searches 671 (hit budget: 670;
+#   L 26: states (class, dcoset2) 511, not in the F3 bwl 21 closure signature: 0
+#   L 30: states (class, dcoset2) 671, not in the F3 bwl 21 closure signature: 0
+#   (L 26 is the control: the closure itself processed this node at L 26. At L 30 the 160 additional children, from partners outside the
+#   cap-26 ball, are all states the closure already has: at this node the coverage gap changes nothing.)
+#
+# Part 8. Coverage test on a second random sample of 1,000 components (seed 4242, the 150 of Part 5 excluded), cap 30 against cap 26,
+#   with the state check of Part 7 for every component with missed non-torus partners of WL <= 21:
+#   python3 experiments/round37_exact_coverage.py ./open37 f3b21.sig '1,-3,0,-1;-1,0,-1,1;-1,0,0,-1' 26 4 21 1000 4242 3737 150
+NODE W xxxxyXyxyyyxyyy s xyyyyxY frame 0,1,-1,1: missed partners 219, of them non-torus WL <= 21: 5; states at cap 30: 75, not in the closure: 4  xxxxxyXXXyyyXXXYYXyXY|1,0,0,-1 xxxxyXYXyyXXXYYxxxxyy|1,-3,0,-1 xxxxyxYYYXXXyyxxxyXXy|1,-3,0,-1 xxxxyxxxYYYXyXXXXyxYY|1,0,0,-1
+NODE W xxxxxxyxYYxyxyyXYXXXy s xxxxxxyxyXYXXXyxxxyxxxyxxxy frame 0,1,-1,3: missed partners 8, of them non-torus WL <= 21: 2; states at cap 30: 3, not in the closure: 0 
+NODE W xxxyXXYxxyy s xxxyxyxyxxyxyxyxyXYxxyxxyxxyxxyy frame 0,1,-1,2: missed partners 2650, of them non-torus WL <= 21: 520; states at cap 30: 578, not in the closure: 2  xxxxyyxYxxyyXXYYXYXyy|1,-3,0,-1 xxxyXYYxYxyxxYYXXyyXY|1,0,0,-1
+NODE W xxxxxyyxYYxYYYY s xyyyyXyyXyyXyyXyxYYxYYxYYxYYxYYYY frame 1,0,0,-1: missed partners 501, of them non-torus WL <= 21: 35; states at cap 30: 40, not in the closure: 4  xxxxxyxyyXyxxYxYXYXXy|0,1,-1,3 xxxxyXXYYxxYxyXXyyy|0,1,-1,2 xxxxyXXyXYYxxyxxYxxYY|0,1,-1,-3 xxxxyXXyxxYYXyxxYxxYY|0,1,-1,-3
+NODE W xxxxxxyxYxxyy s xxxxxxxyxxxyyxxxxxxyxYXyxxxxxyxxxxxyxxxxxy frame 0,1,-1,5: missed partners 56, of them non-torus WL <= 21: 12; states at cap 30: 17, not in the closure: 0 
+NODE W xxxxxyxyyyxYYXYXXXy s xxxxxyxyyXXXyxxyxxyxxyxxyxxy frame 0,1,-1,2: missed partners 31, of them non-torus WL <= 21: 10; states at cap 30: 13, not in the closure: 0 
+NODE W xxyXXyxYYxxYY s xyxYxYxYxY frame 0,1,-1,-1: missed partners 171, of them non-torus WL <= 21: 16; states at cap 30: 267, not in the closure: 0 
+NODE W xxxyXXXyxYYY s xyxYYYY frame 0,1,-1,0: missed partners 2156, of them non-torus WL <= 21: 55; states at cap 30: 542, not in the closure: 7  xxxxyXYXYxyyyxYYYXXyy|1,-3,0,-1 xxxxyXYxxyyyXYYYXyxyy|1,-3,0,-1 xxxxyxYXyyyXYYYxxYYXY|1,0,0,-1 xxxxyxxYYYXyyyXYxYYXY|1,0,0,-1 xxxyXXXyxYxYYxyxYYXYY|0,1,-1,0
+NODE W xxxyXXYxxyy s xyxyxyxyxY frame 0,1,-1,2: missed partners 528, of them non-torus WL <= 21: 29; states at cap 30: 578, not in the closure: 2  xxxxyyxYxxyyXXYYXYXyy|1,-3,0,-1 xxxyXYYxYxyxxYYXXyyXY|1,0,0,-1
+NODE W xxyXXyxYYxxYY s xyxYxYxYxY frame 0,1,-1,-1: missed partners 171, of them non-torus WL <= 21: 16; states at cap 30: 267, not in the closure: 0 
+NODE W xxxyyxYXXYxyy s xxyxxyxyxxyXYYXXYXXYXyxYXXYxyXYXYXy frame 0,1,-1,2: missed partners 577, of them non-torus WL <= 21: 195; states at cap 30: 157, not in the closure: 12  xxxxxxyxYxYYXXYXyXyXY|1,0,0,-1 xxxxyxYYxyXYXXYYXyyXY|1,-1,0,-1 xxxyxYYxyXYXXYxYXyyXY|1,-1,0,-1 xxxyxYxxyyxxxYXyXXYxy|1,-5,0,-1 xxxyxxYXyyXYXXyxYXXXy|1,-1,0,-1
+# sample 1000 components (seed 4242): with missed partners 16; with missed non-torus partners of WL <= 21: 11; their states at cap 30: 2537, not in the closure signature: 31
+# The missing states, with frames (python3 experiments/round37_exact_coverage_new.py ./open37 f3b21.sig REF 26 4 21 coverage_f3b21.txt):
+#   xxxxyxYYYXXXyyxxxyXXy,xxxyxxxyxxxyyyXYXy,1,-3,0,-1
+#   xxxxxyXXXyyyXXXYYXyXY,xxxYxxxYxxxYYYXyXY,1,0,0,-1
+#   xxxxyxxxYYYXyXXXXyxYY,xxxYxxxYxxxYYYXyXY,1,0,0,-1
+#   xxxxyXYXyyXXXYYxxxxyy,xxxyxxxyxxxyXYXyyy,1,-3,0,-1
+#   xxxyXYYxYxyxxYYXXyyXY,xyxYYxyyXYY,1,0,0,-1
+#   xxxxyyxYxxyyXXYYXYXyy,xyyxYYXyyxY,1,-3,0,-1
+#   xxxxyXXYYxxYxyXXyyy,xxxxyxxyxxyxxyxxyXXyy,0,1,-1,2
+#   xxxxxyxyyXyxxYxYXYXXy,xxxxxyxyXyxxxyxxxyxxxyxxxy,0,1,-1,3
+#   xxxxyXXyxxYYXyxxYxxYY,xxxxYxxxxYxxxxYxxxxYxyyXXYxxYY,0,1,-1,-3
+#   xxxxyXXyXYYxxyxxYxxYY,xxxxYxxxxYxxxxYxxxxYXXyyxYxxYY,0,1,-1,-3
+#   xxxxyxxYYYXyyyXYxYYXY,xxxYYYXyyyXY,1,0,0,-1
+#   xxxyxxYYYXyyyXYxYxYXY,xxxYYYXyyyXY,1,0,0,-1
+#   xxxyXXXyxYxYYxyxYYXYY,xxxyXXXyxYYY,0,1,-1,0
+#   xxxxyXYxxyyyXYYYXyxyy,xxxyyyXYYYXy,1,-3,0,-1
+#   xxxxyXYXYxyyyxYYYXXyy,xxxyyyXYYYXy,1,-3,0,-1
+#   xxxxyxYXyyyXYYYxxYYXY,xxxYXyyyXYYY,1,0,0,-1
+#   xxxyxYXyyyXYYYxxYxYXY,xxxYXyyyXYYY,1,0,0,-1
+#   xxyxYXyyXYXXyxYYxyXXy,xyxYXyXYxyxYXY,1,-1,0,-1
+#   xxxyxYYxyXYXXYxYXyyXY,xyxYXyXYxyxYXY,1,-1,0,-1
+#   xxyxYXXyXYxxYXyxxYY,xxxYXyXYxyxYXyXY,1,0,0,-1
+#   xxxxyxYYxyXYXXYYXyyXY,xyxYXyXYxyxYXY,1,-1,0,-1
+#   xxyxYYxyXXYxYXXYxyyXY,xyxYXyXYxyxYXY,1,-1,0,-1
+#   xxyxYYxyXXYYXXYxxyyXY,xyxYXyXYxyxYXY,1,-1,0,-1
+#   xxxyxYxxyyxxxYXyXXYxy,xxyxYxyXYXyxYxy,1,-5,0,-1
+#   xxyxxyXXYXyXXYxyyxY,xyxYXyXYxYXyXY,1,-2,0,-1
+#   xxxyxxYXyyXYXXyxYXXXy,xyxYXyXYxyxYXY,1,-1,0,-1
+#   xxyxyXXyxYYXyXXYxyyxY,xyxYXyXYxYXyXY,1,-2,0,-1
+#   xxyxYYxyXXYXyyxxYXXYY,xyxYXyXYxyxYXY,1,-1,0,-1
+#   xxxxxxyxYxYYXXYXyXyXY,xyxYXyXYxyxYY,1,0,0,-1
+#   (29 distinct states, 29 distinct classes, none of these classes occurs in the closure.)
+# Closing them under the closure's own rules (L 26, bwl 21, BFS budget 20000, hub flags of the closure; per round: full processing at
+# depth 1 with end-state and family test, children recorded; next round = children absent from the closure and from earlier rounds):
+#   python3 experiments/round37_exact_coverage_iterate.py ./open37 f3b21.sig REF 21 26 coverage_new.nodes --hub --hslack 4 --hbudget 30000 --twl 40
+#   round 1: frontier 29; T(2,.) end states in D 9, outside D 0; frame coincidences outside D 0; family-test triples with g outside D 0 (FAMESC 0); new children 2
+#     NEW xxxxyXXXYXYYYxyyXXYXy,xyxyxyxyxY,0,1,-1,2
+#     NEW xxxxyXXXYXYXXyyxYYYXy,xyxyxyxyxY,0,1,-1,2
+#   round 2: frontier 2; T(2,.) end states in D 7, outside D 0; frame coincidences outside D 0; family-test triples with g outside D 0 (FAMESC 0); new children 3
+#     NEW xxxxyXXyxyxYXyyxYYYXy,xyxyxyxyxY,0,1,-1,2
+#     NEW xxxxyXXyxYxyXyyxYYYXy,xyxyxyxyxY,0,1,-1,2
+#     NEW xxxxyXXYxyxyXyyxYYYXy,xyxyxyxyxY,0,1,-1,2
+#   round 3: frontier 3; T(2,.) end states in D 6, outside D 0; frame coincidences outside D 0; family-test triples with g outside D 0 (FAMESC 0); new children 0
+#   # closed after 3 rounds: new states 34; T(2,.) end states in D 22, outside D 0; frame coincidences outside D 0; family-test triples with g outside D 0 (FAMESC 0)
+#
+# Part 9. Third random sample: 2,500 components (seed 5151, the 150 of Part 5 excluded; 49 of its components (W, s) are also in the
+#   sample of Part 8), cap 30 against cap 26, with the state check (4.5 min on the shared machine):
+#   python3 experiments/round37_exact_coverage.py ./open37 f3b21.sig '1,-3,0,-1;-1,0,-1,1;-1,0,0,-1' 26 4 21 2500 5151 3737 150
+NODE W xxxyXYYXyxxyy s xyxyxyxyxY frame 0,1,-1,2: missed partners 176, of them non-torus WL <= 21: 22; states at cap 30: 196, not in the closure: 0 
+NODE W xxxxyXYYXyxyy s xyxyxyxyxY frame 0,1,-1,2: missed partners 199, of them non-torus WL <= 21: 22; states at cap 30: 136, not in the closure: 0 
+NODE W xxxyXXYxxyy s xyxyxyxyxY frame 0,1,-1,2: missed partners 528, of them non-torus WL <= 21: 29; states at cap 30: 578, not in the closure: 2  xxxxyyxYxxyyXXYYXYXyy|1,-3,0,-1 xxxyXYYxYxyxxYYXXyyXY|1,0,0,-1
+NODE W xxxxyXYXyXXXYY s xxxxyXXXy frame 0,1,-1,1: missed partners 119, of them non-torus WL <= 21: 3; states at cap 30: 76, not in the closure: 0 
+NODE W xxxxyXYXyXYxyyXY s xxxxyXy frame 1,-3,0,-1: missed partners 45, of them non-torus WL <= 21: 1; states at cap 30: 48, not in the closure: 0 
+NODE W xxxyXYYXyXYxyy s xxxxyXy frame 1,-3,0,-1: missed partners 251, of them non-torus WL <= 21: 6; states at cap 30: 155, not in the closure: 0 
+NODE W xxxxyXyxyyyxyyy s xyyyyxY frame 0,1,-1,1: missed partners 219, of them non-torus WL <= 21: 5; states at cap 30: 75, not in the closure: 4  xxxxxyXXXyyyXXXYYXyXY|1,0,0,-1 xxxxyXYXyyXXXYYxxxxyy|1,-3,0,-1 xxxxyxYYYXXXyyxxxyXXy|1,-3,0,-1 xxxxyxxxYYYXyXXXXyxYY|1,0,0,-1
+NODE W xxxyXyxyXYxyyy s xyyyyxY frame 0,1,-1,1: missed partners 277, of them non-torus WL <= 21: 8; states at cap 30: 127, not in the closure: 0 
+NODE W xxxxyXXYxYY s xyxYxYxYxY frame 0,1,-1,-1: missed partners 502, of them non-torus WL <= 21: 41; states at cap 30: 396, not in the closure: 5  xxxxxxyXyyXXYXYxyyyy|0,1,-1,1 xxxxxyXyyXXYXXYYYYXy|0,1,-1,1 xxxxyxxyyyyxYXXyyXXY|0,1,-1,1 xxxxyxyyXYYxxYxyyXXy|1,-3,0,-1 xxxxyxyyyxYxxYYXyXXy|1,-3,0,-1
+NODE W xxxyXYYXyxxyy s xyxyxyxyxY frame 0,1,-1,2: missed partners 176, of them non-torus WL <= 21: 22; states at cap 30: 196, not in the closure: 0 
+NODE W xxxxyXXXYXyXYY s xyyyyxY frame 0,1,-1,1: missed partners 462, of them non-torus WL <= 21: 4; states at cap 30: 167, not in the closure: 0 
+NODE W xxyXXyxYYxxYY s xyxYxYxYxY frame 0,1,-1,-1: missed partners 171, of them non-torus WL <= 21: 16; states at cap 30: 267, not in the closure: 0 
+NODE W xxyXXyxYYxxYY s xyxYxYxYxY frame 0,1,-1,-1: missed partners 171, of them non-torus WL <= 21: 16; states at cap 30: 267, not in the closure: 0 
+NODE W xxxxyXXyxyy s xyxyxyxyxyyy frame 2,-1,-1,1: missed partners 169, of them non-torus WL <= 21: 10; states at cap 30: 240, not in the closure: 1  xxxxxxyxYXyyyXYYYXXy|1,-5,0,-1
+NODE W xxxxxyXXyyyy s xyyyyxY frame 0,1,-1,1: missed partners 1914, of them non-torus WL <= 21: 18; states at cap 30: 605, not in the closure: 10  xxxxxxxyXXYYxxxxyxyXy|0,1,-1,5 xxxxxxyxxYYXyxxYY|0,1,-1,-4 xxxxxyXXXYxYxxxxyxxYY|0,1,-1,-4 xxxxxyXXYYxxYXyXyxxyy|0,1,-1,3 xxxxxyXXyyXyyxYxyyxyy|0,1,-1,1
+NODE W xxxxxyXXyyyy s xyyyyxY frame 0,1,-1,1: missed partners 1914, of them non-torus WL <= 21: 18; states at cap 30: 605, not in the closure: 10  xxxxxxxyXXYYxxxxyxyXy|0,1,-1,5 xxxxxxyxxYYXyxxYY|0,1,-1,-4 xxxxxyXXXYxYxxxxyxxYY|0,1,-1,-4 xxxxxyXXYYxxYXyXyxxyy|0,1,-1,3 xxxxxyXXyyXyyxYxyyxyy|0,1,-1,1
+NODE W xxxxyXXXYxxxxyXYY s xxxxyXYxxYxxYXyXXXXyXXXyXXyXXY frame 0,1,-1,-4: missed partners 95, of them non-torus WL <= 21: 31; states at cap 30: 35, not in the closure: 0 
+NODE W xxxxyXXyxyy s xyxyxyxyxyyy frame 2,-1,-1,1: missed partners 169, of them non-torus WL <= 21: 10; states at cap 30: 240, not in the closure: 1  xxxxxxyxYXyyyXYYYXXy|1,-5,0,-1
+NODE W xxxxyXyxyyyxyyy s xyyyyxY frame 0,1,-1,1: missed partners 219, of them non-torus WL <= 21: 5; states at cap 30: 75, not in the closure: 4  xxxxxyXXXyyyXXXYYXyXY|1,0,0,-1 xxxxyXYXyyXXXYYxxxxyy|1,-3,0,-1 xxxxyxYYYXXXyyxxxyXXy|1,-3,0,-1 xxxxyxxxYYYXyXXXXyxYY|1,0,0,-1
+NODE W xxyXXyxYYxxYY s xyxYxYxYxY frame 0,1,-1,-1: missed partners 171, of them non-torus WL <= 21: 16; states at cap 30: 267, not in the closure: 0 
+NODE W xxyXXyxYYxxYY s xyxYxYxYxY frame 0,1,-1,-1: missed partners 171, of them non-torus WL <= 21: 16; states at cap 30: 267, not in the closure: 0 
+# sample 2500 components (seed 5151): with missed partners 41; with missed non-torus partners of WL <= 21: 21; their states at cap 30: 5018, not in the closure signature: 37
+# The missing states (python3 experiments/round37_exact_coverage_new.py ./open37 f3b21.sig REF 26 4 21 coverage2_f3b21.txt): 22 distinct
+#   states, 6 of them already in Part 8; 22 distinct classes (WL 17: 1, 19: 1, 20: 6, 21: 14), none of them occurs in the closure:
+#   xxxyXYYxYxyxxYYXXyyXY,xyxYYxyyXYY,1,0,0,-1
+#   xxxxyyxYxxyyXXYYXYXyy,xyyxYYXyyxY,1,-3,0,-1
+#   xxxxyxYYYXXXyyxxxyXXy,xxxyxxxyxxxyyyXYXy,1,-3,0,-1
+#   xxxxxyXXXyyyXXXYYXyXY,xxxYxxxYxxxYYYXyXY,1,0,0,-1
+#   xxxxyxxxYYYXyXXXXyxYY,xxxYxxxYxxxYYYXyXY,1,0,0,-1
+#   xxxxyXYXyyXXXYYxxxxyy,xxxyxxxyxxxyXYXyyy,1,-3,0,-1
+#   xxxxyxxyyyyxYXXyyXXY,xxxxyXyyXXY,0,1,-1,1
+#   xxxxyxyyXYYxxYxyyXXy,xxYxyyyyXYY,1,-3,0,-1
+#   xxxxyxyyyxYxxYYXyXXy,xxYYXyyyyxY,1,-3,0,-1
+#   xxxxxxyXyyXXYXYxyyyy,xxxxyXyyXXY,0,1,-1,1
+#   xxxxxyXyyXXYXXYYYYXy,xxxxyXyyXXY,0,1,-1,1
+#   xxxxxxyxYXyyyXYYYXXy,xxxxxxyxy,1,-5,0,-1
+#   xxxxxxyxxYYXyxxYY,xxxxxxxYYxxxxxYxxxxxYxxxxxY,0,1,-1,-4
+#   xxxxxyxxxYxYXXyxxYY,xxxxxxxYYxxxxxYxxxxxYxxxxxY,0,1,-1,-4
+#   xxxxxyxyyxYxyyXyyyXXy,xxxxxyyyyXXy,0,1,-1,1
+#   xxxxxyXXyyXyyxYxyyxyy,xxxxxyXXyyyy,0,1,-1,1
+#   xxxxxyXXyyxyyxYxyyXyy,xxxxxyXXyyyy,0,1,-1,1
+#   xxxxxyXXyyxyxYxyyyXyy,xxxxxyXXyyyy,0,1,-1,1
+#   xxxxxyXXXYxYxxxxyxxYY,xxxxxxxYYxxxxxYxxxxxYxxxxxY,0,1,-1,-4
+#   xxxxxxxyXXYYxxxxyxyXy,xxxxxxxyxxxxxyxxxxxyxxxxxyy,0,1,-1,5
+#   xxxxxyxxxxYxYXXXyxxYY,xxxxxxxYYxxxxxYxxxxxYxxxxxY,0,1,-1,-4
+#   xxxxxyXXYYxxYXyXyxxyy,xxxxxyxxxyxxxyxxxyXXy,0,1,-1,3
+# Union of the missing states of Parts 8 and 9: 45 distinct states, 45 distinct classes (WL 17: 1, 19: 4, 20: 6, 21: 34), none in the
+# closure. Closed under the closure's own rules as in Part 8:
+#   python3 experiments/round37_exact_coverage_iterate.py ./open37 f3b21.sig REF 21 26 coverage12_new.nodes --hub --hslack 4 --hbudget 30000 --twl 40
+#   round 1: frontier 45; T(2,.) end states in D 34, outside D 0; frame coincidences outside D 0; family-test triples with g outside D 0 (FAMESC 0); new children 16
+#     NEW xxxxxxyXyyXXYXYxyXyXY,xyyyyxY,0,1,-1,1
+#     NEW xxxxxxxyyxyXXYXXYYXyy,xyxyxyxyxY,0,1,-1,2
+#     NEW xxxyXXXyxYXyyxyxYYXyy,xyxyyyyyy,2,-1,-1,0
+#     NEW xxxxyXXyxyxYXyyxYXy,xyxyxyxyxyyy,2,-1,-1,1
+#     NEW xxxxyXXyxyxxyyXYYXy,xyxyxyxyxyyy,2,-1,-1,1
+#     NEW xxxyXXXyxYXYYxyxyyXyy,xyxyyyyyy,2,-1,-1,0
+#     NEW xxxxxxyXYYxyXXYXXyxyy,xyxyxyxyxY,0,1,-1,2
+#     NEW xxxxxxyyxyXXYXXXYYxyy,xyxyxyxyxY,0,1,-1,2
+#     NEW xxxxyXXXYXYXXyyxYYYXy,xyxyxyxyxY,0,1,-1,2
+#     NEW xxxxyXXXYXYYYxyyXXYXy,xyxyxyxyxY,0,1,-1,2
+#     NEW xxxxyxxxyyXYYXXyxyXXY,xyxyxyxyxY,0,1,-1,2
+#     NEW xxxxyxxYXyXyxYXXyyXXY,xyyyyxY,0,1,-1,1
+#     NEW xxyxYXyXyxYYxxyXyyXXY,xyyyyxY,0,1,-1,1
+#     NEW xxyxxyyXYYXYxxyyxyXXY,xyxyxyxyxY,0,1,-1,2
+#     NEW xxxxyxYXyyxYXYYXXyxyy,xyxyxyxyxY,0,1,-1,2
+#     NEW xxxxyxxyyXYYXYYXXyxyy,xyxyxyxyxY,0,1,-1,2
+#   round 2: frontier 16; T(2,.) end states in D 35, outside D 0; frame coincidences outside D 0; family-test triples with g outside D 0 (FAMESC 0); new children 3
+#     NEW xxxxyXXyxyxYXyyxYYYXy,xyxyxyxyxY,0,1,-1,2
+#     NEW xxxxyXXyxYxyXyyxYYYXy,xyxyxyxyxY,0,1,-1,2
+#     NEW xxxxyXXYxyxyXyyxYYYXy,xyxyxyxyxY,0,1,-1,2
+#   round 3: frontier 3; T(2,.) end states in D 6, outside D 0; frame coincidences outside D 0; family-test triples with g outside D 0 (FAMESC 0); new children 0
+#   # closed after 3 rounds: new states 64; T(2,.) end states in D 75, outside D 0; frame coincidences outside D 0; family-test triples with g outside D 0 (FAMESC 0)
+# Summary of Parts 5, 8, 9 (3,650 components, 3,582 distinct (W, s)): 58 components miss partners of length <= 26 at cap 26
+# (1 + 16 + 41); 33 miss non-torus partners of WL <= 21 (1 + 11 + 21). These give 45 distinct states the closure lacks; closing
+# them gives 64 new states and 75 T(2,.) end states, all with reflection in D; no frame coincidence and no family-test element outside D.

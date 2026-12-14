@@ -1,0 +1,1255 @@
+// round37_exact_open.cpp -- Round 37, track exact.  Copy of experiments/round36_torus_open.cpp (Round 36, track torus) with one
+// change: classes whose Stab(W) closure in GL2(Z) exceeds 96 elements ("Stab infinite/large", skipped by the Round 35/36 family
+// test) are no longer silently skipped.  With --infstab FILE every such class is written to FILE as an INFSTAB block (class word,
+// the Stab(W) generators found by the McCool level-graph search with their sequences and matrices, every component with start
+// partner, frame and node, and the reference group D).  The decision procedure for these blocks (McCool stabiliser, HNN /
+// Magnus-Moldavanskii splitting, free-by-cyclic structure, Alexander-polynomial homology obstruction, at most one twist per
+// component pair, finite-quotient fallback) is experiments/round37_exact_infstab.py, run on FILE as the next pipeline step.
+// Further Round 37 additions (none changes a closure's searches or its Round 36 output lines):
+//  * a counter of the states dropped because of --maxnodes, printed as "# Round 37: states not expanded because the node cap
+//    --maxnodes N was reached: K" (with "(NOT A CLOSURE)" if K > 0); before, such spawns were dropped without any message;
+//  * diagnostics --famball W,s,L0,Lmax[,budget], --famballs FILE, --famnew W,s,L0,CAP,BWL,CLASSFILE (partners of length <= L0 in
+//    frozen BFS balls of growing caps) and --budget2 N (BFS budget for nodes of depth >= 2; with --depth 2 and N = 1 the children of
+//    given start states are recorded in the signature without being explored).
+//
+// ---------------------------------------------------------------- Round 36 header (round36_torus_open.cpp) follows
+// round34_openend_open.cpp -- Round 34, track openend.  Extension of experiments/round33_bridge4_open.cpp (Round 33,
+// track bridge4; all word code, Whitehead canonical form, torus test, frozen-family searches, frames and the reflection
+// test R_U(t) are kept verbatim, so conventions are identical).  New in Round 34:
+//
+// (1) HUB-FAMILY TELEPORT (--hub).  For every frozen class W met, all readings W ~ H(A,B,e) = x^A y x^B y^-e
+//     (|e| >= 2) on the Whitehead-minimal level are listed (level BFS, shape test on every rotation of every level
+//     word and its inverse; the automorphism psi with psi(H(A,B,e)) ~ W^{+-1} is re-checked by substitution).  For
+//     every unimodular Lemma-S partner t = psi(x^a y^-1 x^-B y^-1) (type T(2,a+B); (e-1)(a-B) - 2(A+B) = +-1) and
+//     t' = psi(x^(a+A) y^-(e+1)) when that is of type T(2,.) (|a+A| = 2, Round 33 Corollary S'), in W's coordinates,
+//     the reflection the partner WOULD carry in the node's family is computed, R = F mu(phi_t)^-1 B0 mu(phi_t) F^-1
+//     (F = the node frame, shared by all states of Fam(W,[s]); Lean hidden_mem_stab).  If R is outside D, membership
+//     t in Fam(W,[s]) is decided positively by (a) the node's own BFS ball or (b) a bidirectional frozen BFS between s
+//     and t (partner cap max(|s|,|t|) + --hslack, budget --hbudget).  A positive answer is an explicit AC chain to a
+//     state (W, t) with frame F, i.e. R in S^(U) \ D: HUBESC (exact).  Otherwise the triple (W, s, t) is printed as
+//     HUBOPEN (undecided; to be separated by finite quotients).  When membership is established the state (W, t) is a
+//     genuine state of the class with frame F, and with --reenter its torus family is entered (item 2).
+// (2) RE-ENTRY INTO TORUS FAMILIES (--reenter).  Every T(2,P) relator t met in a state (W, t) with frame F (end states
+//     of frozen BFS, hub partners shown to be members) becomes a new node with t frozen: (x^P y^2, nu(W)) with frame
+//     F mu(nu)^-1, nu(t) = x^P y^2.  Its frozen family is searched like any other (moves with t frozen, words <= L), so
+//     new T(2,.) families met on the way (E72's t19 family is of this kind) are continued instead of ended.
+// (3) EXACT SKIP OF REPEATED COMPONENTS.  A node whose start word (as a cyclic word, before Stab-canonicalisation) was
+//     already visited by an earlier BFS of the same class lies in an explored component of the length-L graph; its frame
+//     is compared with the recorded one (a difference is a frame coincidence) and its BFS is skipped.
+// (4) --node "W,s,a,b,c,d" adds explicit start states (W need not be canonical); --connect W a b L budget runs one
+//     bidirectional frozen BFS (prints the path).
+// All additions are exact in the same sense as Round 33: every hit is an explicit chain of frozen paths; every miss is
+// a statement bounded by (wl, bwl, L, budget, depth, hslack, hbudget) and by the seed caps.
+//
+// ---------------------------------------------------------------- original Round 33 header follows
+// round33_bridge4_open.cpp (original name) -- Round 33, track bridge4.  New driver; the word utilities, Whitehead maps, signed
+// permutations, the single-word canonical form (wcanon), the torus test and the frozen-family searches are copied
+// verbatim from experiments/round32_bridge3_fl2.cpp (Round 32, track bridge3), so conventions are identical.
+//
+// OPEN-END FROZEN CLOSURE (exact; no quotient filters, no candidates).
+//
+// Why.  The family-length-2/3 test of round32_bridge3_fl2.cpp only joins two TELEPORT STATES OF THE SEED FAMILIES.
+// E72's certified escape (Round 30) is a half-bridge  T(2,3) -> o11 -> o9 -> o14 -> (t19, o14)  whose end state lies
+// in a T(2,3) family with a different key from every seed family (Round 32 mech2 Section 1.3), followed by the hidden
+// reflection of t19.  Such a chain is invisible to the seed-to-seed test at every cap.  By Round 28 Theorem 1.1, for
+// U18a, V20a, V20b, V20c, V22 (and F3) S^(U) is infinite iff some T(2,n) relator t in a state of the class has its
+// hidden reflection, in U's frame, outside D.  This program tests exactly that along explicit frozen paths.
+//
+// Hidden reflection.  If phi(t) ~ (x^P y^2)^{+-1} (P odd) then beta: x -> x, y -> x^-P y^-1 maps x^P y^2 to a
+// conjugate of its inverse and induces the identity on <x,y | x^P y^2> (there x^-P = y^2), so for every partner s the
+// state (t, s) is AC-equivalent (frozen move, R26 Lemma 1.2) to its image under beta_t = phi^-1 beta phi.  If F is a
+// frame of (t, s) (gamma(t, s) ~AC U, mu(gamma) = F), then F mu(beta_t) is another one, hence
+//     R_U(t) = F mu(phi)^-1 B0 mu(phi) F^-1  lies in S^(U),   B0 = mu(beta) = [[1,-P],[0,-1]].
+// For a teleport seed (frame Phi mu(phi)) this is Phi B0 Phi^-1, the family's own reflection (checked: must lie in D).
+//
+// Closure.  Nodes are states (W, s) with W the canonical representative of a non-torus Aut-class (frozen) and s a
+// cyclic word, with a frame F.  Start: every teleport seed (r, s) with s non-torus of Whitehead length <= --wl,
+// normalised to (W_s, beta(r)), frame F mu(beta)^-1.  Processing a node = breadth-first search of the frozen family
+// Fam(W, [s]) (moves s -> cyc(rot(s) rot(W^{+-1})), |s'| <= --L, at most --budget states); every state (W, s') found
+// has the same frame F (AC moves).  For every s':
+//   * s' torus of type T(2,P): R_U(s') is computed; R_U outside D is an ESCAPE (exact, by the explicit chain);
+//   * every state is recorded with its D-coset of frames, after canonicalising s' under Stab(W) (frame adjusted);
+//     reaching a recorded state with a different D-coset is a FRAME COINCIDENCE, g = F' F^-1 in S^(U) outside D,
+//     also an exact escape (this contains every seed-to-seed bridge whose frozen paths stay below --L, since the
+//     seed states themselves are recorded first);
+//   * s' non-torus with WL(s') <= --bwl and depth < --depth: new node (W_{s'}, delta(W)), frame F mu(delta)^-1,
+//     delta(s') = W_{s'} canonical (family length + 1).
+// What is exhausted by a run (wl, bwl, L, budget, depth): every chain of at most `depth` frozen non-torus families
+// starting at a seed state with first frozen relator of WL <= wl, later frozen relators of WL <= bwl, each frozen run
+// staying inside the length-L ball of the BFS (in the frame where its frozen relator is canonical), provided no
+// search hit the budget (reported).  Nothing found proves nothing beyond these bounds.
+//
+// Modes:  open --ref "a,b,c,d;..." --wl N --bwl N --L N --budget N --depth K SEEDFILE...
+//         open --pairs  < lines "k r0 r1"   (analysis of certificate states: classes, WL, lengths in the frozen frame)
+//
+// Build: g++ -O2 -march=native -std=c++17 -o open round33_bridge4_open.cpp
+#include <bits/stdc++.h>
+using namespace std;
+typedef uint8_t u8; typedef int64_t i64; typedef uint64_t u64; typedef vector<u8> W;
+
+static inline u8 INV(u8 l) { return l ^ 1; }
+static const char LC[4] = {'x', 'X', 'y', 'Y'};
+static string w2s(const W& w) { string r; for (u8 l : w) r += LC[l]; return r; }
+static W s2w(const string& s) { W w; for (char c : s) { int l = c == 'x' ? 0 : c == 'X' ? 1 : c == 'y' ? 2 : c == 'Y' ? 3 : -1; if (l < 0) { fprintf(stderr, "bad letter in %s\n", s.c_str()); exit(1); } w.push_back((u8)l); } return w; }
+static void free_reduce(W& s) { size_t m = 0; for (size_t i = 0; i < s.size(); i++) { if (m > 0 && s[m - 1] == INV(s[i])) m--; else s[m++] = s[i]; } s.resize(m); }
+static void cyc_reduce(W& s) {
+  free_reduce(s);
+  size_t lo = 0, hi = s.size();
+  while (hi - lo >= 2 && s[lo] == INV(s[hi - 1])) { lo++; hi--; }
+  W t(s.begin() + lo, s.begin() + hi); s.swap(t);
+}
+static size_t least_rot(const W& s) {
+  size_t n = s.size(), i = 0, j = 1, k = 0;
+  if (n <= 1) return 0;
+  while (i < n && j < n && k < n) {
+    u8 a = s[(i + k) % n], b = s[(j + k) % n];
+    if (a == b) { k++; continue; }
+    if (a > b) i = i + k + 1; else j = j + k + 1;
+    if (i == j) j++;
+    k = 0;
+  }
+  return min(i, j);
+}
+static W rotate_to(const W& s, size_t r) { W o(s.size()); for (size_t i = 0; i < s.size(); i++) o[i] = s[(r + i) % s.size()]; return o; }
+static W inverse(const W& s) { W o(s.size()); for (size_t i = 0; i < s.size(); i++) o[i] = INV(s[s.size() - 1 - i]); return o; }
+static W canon_cyc(const W& s) { W a = rotate_to(s, least_rot(s)); W iv = inverse(s); W b = rotate_to(iv, least_rot(iv)); return a <= b ? a : b; }
+
+struct M2 { i64 a, b, c, d; };
+static inline M2 mul(const M2& p, const M2& q) { return {p.a*q.a + p.b*q.c, p.a*q.b + p.b*q.d, p.c*q.a + p.d*q.c, p.c*q.b + p.d*q.d}; }
+static inline i64 det(const M2& m) { return m.a * m.d - m.b * m.c; }
+static inline M2 minv(const M2& m) { i64 e = det(m); return {e * m.d, -e * m.b, -e * m.c, e * m.a}; }
+static inline bool meq(const M2& p, const M2& q) { return p.a == q.a && p.b == q.b && p.c == q.c && p.d == q.d; }
+static const M2 I2 = {1, 0, 0, 1};
+static M2 pnorm(const M2& m) { i64 f = m.a != 0 ? m.a : m.b != 0 ? m.b : m.c != 0 ? m.c : m.d; return f > 0 ? m : M2{-m.a, -m.b, -m.c, -m.d}; }
+static string mstr(const M2& m) { char b[200]; snprintf(b, sizeof b, "%lld,%lld,%lld,%lld", (long long)m.a, (long long)m.b, (long long)m.c, (long long)m.d); return b; }
+
+// Whitehead maps (rank 2): 0: x->xy  1: x->xY  2: y->yx  3: y->yX ; 4: swap x<->y, 5: x->X, 6: y->Y
+static const u8 NONE = 255;
+static const u8 WS[4][4][2] = {
+  {{0, 2}, {3, 1}, {2, NONE}, {3, NONE}},
+  {{0, 3}, {2, 1}, {2, NONE}, {3, NONE}},
+  {{0, NONE}, {1, NONE}, {2, 0}, {1, 3}},
+  {{0, NONE}, {1, NONE}, {2, 1}, {0, 3}},
+};
+static const M2 WM[4] = {{1, 0, 1, 1}, {1, 0, -1, 1}, {1, 1, 0, 1}, {1, -1, 0, 1}};
+static W wh_subst(int k, const W& s) { W o; o.reserve(2 * s.size()); for (u8 l : s) { o.push_back(WS[k][l][0]); if (WS[k][l][1] != NONE) o.push_back(WS[k][l][1]); } return o; }
+struct SP { u8 L[4]; M2 M; };
+static SP SPS[8];
+static void init_sps() {
+  for (int p = 0; p < 8; p++) {
+    int sw = p >> 2, ex = (p >> 1) & 1, ey = p & 1;
+    u8 ix = sw ? 2 : 0, iy = sw ? 0 : 2;
+    if (ex) ix ^= 1;
+    if (ey) iy ^= 1;
+    SPS[p].L[0] = ix; SPS[p].L[1] = ix ^ 1; SPS[p].L[2] = iy; SPS[p].L[3] = iy ^ 1;
+    auto ev = [](u8 l, int& ex_, int& ey_) { int s = (l & 1) ? -1 : 1; if (l >> 1) { ex_ = 0; ey_ = s; } else { ex_ = s; ey_ = 0; } };
+    int a, c, b, d; ev(ix, a, c); ev(iy, b, d);
+    SPS[p].M = {a, b, c, d};
+  }
+}
+static W sp_image(int p, const W& s) { W o(s.size()); for (size_t i = 0; i < s.size(); i++) o[i] = SPS[p].L[s[i]]; return o; }
+static void wh_deltas(const W& s, int d[4]) {
+  int n = (int)s.size(); int cnt[4] = {0, 0, 0, 0}; int bg[4][4]; memset(bg, 0, sizeof bg);
+  for (int i = 0; i < n; i++) { cnt[s[i]]++; bg[s[i]][s[(i + 1) % n]]++; }
+  int nx = cnt[0] + cnt[1], ny = cnt[2] + cnt[3];
+  d[0] = nx - 2 * (bg[0][3] + bg[2][1]);
+  d[1] = nx - 2 * (bg[0][2] + bg[3][1]);
+  d[2] = ny - 2 * (bg[2][1] + bg[0][3]);
+  d[3] = ny - 2 * (bg[2][0] + bg[1][3]);
+}
+static const int GSP[3] = {4, 2, 1};
+static inline M2 gmat(int g) { return g < 4 ? WM[g] : SPS[GSP[g - 4]].M; }
+static inline int ginv(int g) { return g < 4 ? (g ^ 1) : g; }
+// generator as a homomorphism on (linear) words, free reduction only
+static W gen_subst(int g, const W& s) { W o = g < 4 ? wh_subst(g, s) : sp_image(GSP[g - 4], s); free_reduce(o); return o; }
+static W gen_cyc(int g, const W& s) { W o = g < 4 ? wh_subst(g, s) : sp_image(GSP[g - 4], s); cyc_reduce(o); return o; }
+static W apply_seq(const vector<int>& seq, const W& s) { W o = s; for (int g : seq) o = gen_subst(g, o); cyc_reduce(o); return o; }
+static M2 seq_mat(const vector<int>& seq) { M2 T = I2; for (int g : seq) T = mul(gmat(g), T); return T; }
+static vector<int> seq_inv(const vector<int>& seq) { vector<int> r; for (int i = (int)seq.size() - 1; i >= 0; i--) r.push_back(ginv(seq[i])); return r; }
+static void abel(const W& w, int& ex, int& ey) { ex = ey = 0; for (u8 l : w) { if (l == 0) ex++; else if (l == 1) ex--; else if (l == 2) ey++; else ey--; } }
+
+// ------------------------------------------------------------------ single-word canonical form
+struct WCanon { W w; vector<int> seq; vector<vector<int>> stabs; int minlen = 0; bool ok = true; };
+static size_t NTORUSCAP = 0;   // Round 34: words whose minimal level exceeded the torus-test level cap (treated as non-torus)
+static WCanon wcanon(const W& s0, bool want_stab, size_t levelcap = 200000) {
+  WCanon R; W a = s0; cyc_reduce(a);
+  for (;;) {
+    int d[4]; wh_deltas(a, d);
+    int best = -1, bd = 0; for (int k = 0; k < 4; k++) if (d[k] < bd) { bd = d[k]; best = k; }
+    if (best < 0) break;
+    W a2 = gen_cyc(best, a);
+    if (a2.size() >= a.size()) { fprintf(stderr, "delta mismatch\n"); exit(3); }
+    a.swap(a2); R.seq.push_back(best);
+  }
+  R.minlen = (int)a.size();
+  struct Node { W w; int par; int g; };
+  vector<Node> V; map<W, int> seen; vector<M2> MQ;   // Round 35: MQ[q] = mu(path(q)), built incrementally
+  V.push_back({a, -1, -1}); seen[canon_cyc(a)] = 0; MQ.push_back(I2);
+  vector<array<int, 3>> cyc;
+  for (size_t q = 0; q < V.size(); q++) {
+    if (V.size() > levelcap) { R.ok = false; return R; }
+    int d[4]; wh_deltas(V[q].w, d);
+    for (int g = 0; g < 7; g++) {
+      if (g < 4 && d[g] != 0) continue;
+      W o = gen_cyc(g, V[q].w);
+      if ((int)o.size() != R.minlen) continue;
+      W c = canon_cyc(o);
+      auto it = seen.find(c);
+      if (it != seen.end()) { if (want_stab) cyc.push_back({(int)q, g, it->second}); continue; }
+      seen[c] = (int)V.size(); V.push_back({o, (int)q, g}); MQ.push_back(mul(gmat(g), MQ[q]));
+    }
+  }
+  auto path = [&](int q) { vector<int> p; while (V[q].par >= 0) { p.push_back(V[q].g); q = V[q].par; } reverse(p.begin(), p.end()); return p; };
+  int bq = 0; W bw = canon_cyc(V[0].w);
+  for (size_t q = 1; q < V.size(); q++) { W c = canon_cyc(V[q].w); if (c < bw) { bw = c; bq = (int)q; } }
+  vector<int> pb = path(bq);
+  for (int g : pb) R.seq.push_back(g);
+  R.w = bw;
+  if (want_stab) {
+    vector<int> pbi = seq_inv(pb);
+    set<string> seenm;
+    M2 Mb = MQ[bq], Mbi = minv(MQ[bq]);
+    for (auto& e : cyc) {
+      // sigma = pb o (p_q2^-1 o g o p_q) o pb^-1 maps V[bq].w to itself (cyclic words up to inversion)
+      // Round 35: its matrix Mb MQ[q2]^-1 G MQ[q] Mb^-1 is formed first; the sequence is built only for a new matrix
+      // (exactly the elements the Round 34 code kept, in the same order; the matrix is re-checked against seq_mat)
+      M2 m = mul(mul(mul(mul(Mb, minv(MQ[e[2]])), gmat(e[1])), MQ[e[0]]), Mbi);
+      if (meq(m, I2)) continue;
+      if (seenm.count(mstr(m))) continue;
+      vector<int> s = pbi; for (int g : path(e[0])) s.push_back(g); s.push_back(e[1]);
+      for (int g : seq_inv(path(e[2]))) s.push_back(g);
+      for (int g : pb) s.push_back(g);
+      if (!meq(seq_mat(s), m)) { fprintf(stderr, "stabiliser matrix mismatch\n"); exit(3); }
+      seenm.insert(mstr(m));
+      R.stabs.push_back(s);
+    }
+  }
+  return R;
+}
+
+// Round 35: Whitehead-minimal length only (greedy reduction, no level search); equal to wcanon(...).minlen
+static int wminlen(const W& s0) {
+  W a = s0; cyc_reduce(a);
+  for (;;) {
+    int d[4]; wh_deltas(a, d);
+    int best = -1, bd = 0; for (int k = 0; k < 4; k++) if (d[k] < bd) { bd = d[k]; best = k; }
+    if (best < 0) break;
+    a = gen_cyc(best, a);
+  }
+  return (int)a.size();
+}
+// torus test (Whitehead minimal form is x^P y^Q up to signed permutations, P, Q >= 2)
+static bool is_torus(const W& w0) {
+  WCanon C = wcanon(w0, false, 2000); if (!C.ok) return false;
+  const W& w = C.w; int n = (int)w.size();
+  int nsyl = 0; for (int i = 0; i < n; i++) if ((w[i] >> 1) != (w[(i + n - 1) % n] >> 1)) nsyl++;
+  if (nsyl != 2) return false;
+  int ex, ey; abel(w, ex, ey);
+  return abs(ex) >= 2 && abs(ey) >= 2 && abs(ex) + abs(ey) == n;
+}
+
+// ------------------------------------------------------------------ exact positive decision: frozen-family search
+// Bidirectional breadth-first search in the frozen family of w: states are cyclic words s (up to rotation and
+// inversion), moves s -> cyc(rot_i(s) rot_j(w^e)) (the elementary AC moves that keep w), |s| <= L.  A path from
+// a to b proves a ~ b^{+-1} in G_w (Lemma D(a)); not finding one proves nothing.
+static int frozen_connect(const W& w, const W& a, const W& b, int L, size_t budget, vector<W>* path) {
+  W ca = canon_cyc(a), cb = canon_cyc(b);
+  if (ca == cb) { if (path) *path = {ca}; return 0; }
+  W wi = inverse(w); int nw = (int)w.size();
+  unordered_map<string, string> par[2]; vector<W> fr[2];
+  par[0][w2s(ca)] = ""; par[1][w2s(cb)] = ""; fr[0] = {ca}; fr[1] = {cb};
+  int depth[2] = {0, 0};
+  while (!fr[0].empty() && !fr[1].empty()) {
+    int sd = fr[0].size() <= fr[1].size() ? 0 : 1;
+    vector<W> nx;
+    for (auto& s : fr[sd]) {
+      int ns = (int)s.size(); string ks = w2s(s);
+      for (int e = 0; e < 2; e++) {
+        const W& we = e ? wi : w;
+        for (int i = 0; i < ns; i++) for (int j = 0; j < nw; j++) {
+          W t; t.reserve(ns + nw);
+          for (int q = 0; q < ns; q++) t.push_back(s[(i + q) % ns]);
+          for (int q = 0; q < nw; q++) t.push_back(we[(j + q) % nw]);
+          cyc_reduce(t);
+          if (t.empty() || (int)t.size() > L) continue;
+          W ct = canon_cyc(t); string k = w2s(ct);
+          if (par[sd].count(k)) continue;
+          par[sd][k] = ks;
+          auto it = par[1 - sd].find(k);
+          if (it != par[1 - sd].end()) {
+            if (path) {
+              vector<W> p0, p1; string cur = k;
+              while (!cur.empty()) { p0.push_back(s2w(cur)); cur = par[sd][cur]; }
+              cur = par[1 - sd][k];
+              while (!cur.empty()) { p1.push_back(s2w(cur)); cur = par[1 - sd][cur]; }
+              reverse(p0.begin(), p0.end()); for (auto& x : p1) p0.push_back(x);
+              if (sd == 1) reverse(p0.begin(), p0.end());
+              *path = p0;
+            }
+            return depth[0] + depth[1] + 1;
+          }
+          nx.push_back(ct);
+          if (par[sd].size() > budget) return -1;
+        }
+      }
+    }
+    fr[sd].swap(nx); depth[sd]++;
+  }
+  return -1;
+}
+
+// all cyclic words s (up to rotation and inversion) reachable from a in the frozen family of w by the moves of
+// frozen_connect with |s| <= L (at most budget states); each is conjugate to a^{+-1} in G_w.
+static vector<W> frozen_family(const W& w, const W& a, int L, size_t budget) {
+  W ca = canon_cyc(a); W wi = inverse(w); int nw = (int)w.size();
+  unordered_set<string> seen; vector<W> out = {ca}; seen.insert(w2s(ca));
+  for (size_t q = 0; q < out.size(); q++) {
+    W s = out[q]; int ns = (int)s.size();
+    for (int e = 0; e < 2; e++) {
+      const W& we = e ? wi : w;
+      for (int i = 0; i < ns; i++) for (int j = 0; j < nw; j++) {
+        W t; t.reserve(ns + nw);
+        for (int k = 0; k < ns; k++) t.push_back(s[(i + k) % ns]);
+        for (int k = 0; k < nw; k++) t.push_back(we[(j + k) % nw]);
+        cyc_reduce(t);
+        if (t.empty() || (int)t.size() > L) continue;
+        W ct = canon_cyc(t);
+        if (!seen.insert(w2s(ct)).second) continue;
+        out.push_back(ct);
+        if (out.size() >= budget) return out;
+      }
+    }
+  }
+  return out;
+}
+
+
+// apply a generator sequence with a length cap on the intermediate (freely reduced) words; empty result = too long
+static W apply_seq_cap(const vector<int>& seq, const W& s, size_t cap) { W o = s; for (int g : seq) { o = gen_subst(g, o); if (o.size() > cap) return W(); } cyc_reduce(o); return o; }
+static size_t NMAXSKIP = 0;   // Round 37: states whose spawn was refused because the node cap (--maxnodes) was reached (a closure needs 0)
+static int MCAP = 120;   // max length of the image of the old frozen relator in the new frame (states beyond are skipped)
+// ------------------------------------------------------------------ reference group, frames
+static vector<M2> REF;
+static bool in_ref(const M2& m) { M2 a = pnorm(m); for (auto& e : REF) if (meq(pnorm(e), a)) return true; return false; }
+static vector<M2> closure(vector<M2> gens, size_t limit) {
+  vector<M2> el = {I2};
+  for (size_t i = 0; i < el.size(); i++) for (auto& g : gens) {
+    M2 p = mul(el[i], g); bool seen = false;
+    for (auto& e : el) if (meq(e, p)) { seen = true; break; }
+    if (!seen) { el.push_back(p); if (el.size() > limit) return el; }
+  }
+  return el;
+}
+static M2 dcoset(const M2& F) { M2 best = pnorm(F); bool first = true;
+  for (auto& g : REF) { M2 c = pnorm(mul(g, F)); if (first || make_tuple(c.a, c.b, c.c, c.d) < make_tuple(best.a, best.b, best.c, best.d)) { best = c; first = false; } }
+  return best; }
+
+// ------------------------------------------------------------------ classes with stabilisers
+struct Cls { W w; int wl; vector<vector<int>> stabs; bool torus = false; };
+static vector<Cls> CL; static map<W, int> CLID;
+static int get_class(const W& cw, int minlen) {
+  auto it = CLID.find(cw);
+  if (it != CLID.end()) return it->second;
+  int id = (int)CL.size(); CLID[cw] = id; Cls K; K.w = cw; K.wl = minlen; K.torus = is_torus(cw);
+  WCanon C2 = wcanon(cw, true);
+  for (auto& sg : C2.stabs) { vector<int> s2 = C2.seq; for (int g : sg) s2.push_back(g); for (int g : seq_inv(C2.seq)) s2.push_back(g);
+    W chk = apply_seq(s2, cw); if (canon_cyc(chk) != cw) { fprintf(stderr, "stabiliser check failed\n"); exit(3); } K.stabs.push_back(s2); }
+  CL.push_back(K); return id;
+}
+// canonical form of s under the group generated by Stab(W) (orbit BFS, capped): returns the least cyclic word and
+// the matrix mu(tau) of the automorphism tau with tau(s) = that word (so the frame becomes F mu(tau)^-1).
+static int STABCAP = 64, STABLEN = 80;
+static bool NOTORUSGIVEN = false;   // --notorusgiven (Round 34): skip given start states whose frozen relator is a torus word
+static bool TORUS_NOSTAB = true;   // Round 34: states of torus re-entry nodes are recorded by canon_cyc only (no Stab orbit;
+                                   // exact, it only forgoes identifying Stab-related states; the Stab orbits of x^P y^2 made
+                                   // the re-entry searches slow)
+static pair<W, M2> stab_canon(const Cls& K, const W& s, vector<int>* oseq = nullptr) {
+  W c0 = canon_cyc(s);
+  if (oseq) oseq->clear();
+  if (K.stabs.empty()) return {c0, I2};
+  if (TORUS_NOSTAB && K.torus) return {c0, I2};
+  vector<pair<W, M2>> orb = {{c0, I2}}; set<W> seen = {c0}; vector<pair<int, int>> how = {{-1, -1}};   // Round 35: (parent, stab index)
+  for (size_t q = 0; q < orb.size() && (int)orb.size() < STABCAP; q++) for (size_t si = 0; si < K.stabs.size(); si++) { auto& sg = K.stabs[si];
+    W t = orb[q].first; bool big = false;
+    for (int g : sg) { t = gen_subst(g, t); if ((int)t.size() > 4 * STABLEN) { big = true; break; } }
+    if (big) continue;
+    cyc_reduce(t); t = canon_cyc(t); if ((int)t.size() > STABLEN) continue;
+    if (seen.insert(t).second) { orb.push_back({t, mul(seq_mat(sg), orb[q].second)}); how.push_back({(int)q, (int)si}); }
+  }
+  size_t b = 0; for (size_t i = 1; i < orb.size(); i++) if (orb[i].first.size() < orb[b].first.size() || (orb[i].first.size() == orb[b].first.size() && orb[i].first < orb[b].first)) b = i;
+  if (oseq) { vector<int> chain; for (int q = (int)b; how[q].first >= 0; q = how[q].first) chain.push_back(how[q].second);
+    reverse(chain.begin(), chain.end()); for (int si : chain) for (int g : K.stabs[si]) oseq->push_back(g); }
+  return orb[b];
+}
+
+// ------------------------------------------------------------------ torus type and hidden reflection
+struct TorusInfo { bool torus = false; int P = 0, Q = 0; M2 mu = I2; };
+static size_t TORUSLEVELCAP = 400;
+static TorusInfo torus_info(const W& t) {
+  // a torus word x^P y^Q has a minimal level of O(P + Q) words (checked: at most 84 words, and <= 4(P+Q), for 2 <= Q <= P <= 41; run with LEVELCHECK=1),
+  // so a level of more than TORUSLEVELCAP words certifies a non-torus word; this avoids 200000-word level searches
+  // for every state of some families (Round 34)
+  TorusInfo R; WCanon C = wcanon(t, false, TORUSLEVELCAP); if (!C.ok) { NTORUSCAP++; return R; }
+  const W& w = C.w; int n = (int)w.size();
+  int nsyl = 0; for (int i = 0; i < n; i++) if ((w[i] >> 1) != (w[(i + n - 1) % n] >> 1)) nsyl++;
+  if (nsyl != 2) return R;
+  int ex, ey; abel(w, ex, ey);
+  if (!(abs(ex) >= 2 && abs(ey) >= 2 && abs(ex) + abs(ey) == n)) return R;
+  // canonical form is x^P y^Q with P >= Q (least cyclic word); check
+  W st; for (int i = 0; i < abs(ex); i++) st.push_back(0); for (int i = 0; i < abs(ey); i++) st.push_back(2);
+  if (canon_cyc(st) != w || ex < ey) { fprintf(stderr, "torus canonical form unexpected: %s\n", w2s(w).c_str()); exit(3); }
+  { W chk = apply_seq(C.seq, t); if (canon_cyc(chk) != w) { fprintf(stderr, "torus normalisation check failed\n"); exit(3); } }
+  R.torus = true; R.P = ex; R.Q = ey; R.mu = seq_mat(C.seq); return R;
+}
+// Round 36: fast torus test with the same answer as torus_info(t).torus.  The greedy Whitehead reduction of t lands on the
+// minimal level of its Aut-class (Whitehead), the level graph is undirected (every move has its inverse in the move set), so
+// torus_info's level BFS from the greedy word reaches the level of x^P y^Q (and calls t torus) iff the greedy word lies in the
+// precomputed level of some x^P y^Q, P >= Q >= 2, P + Q <= TLEVELMAX (levels of more than TORUSLEVELCAP words are left out,
+// exactly as torus_info leaves them out).
+static unordered_set<string> TLEVELS; static int TLEVELMAX = 0; static size_t TLEVELBIG = 0;
+static void init_tlevels(int maxlen) {
+  for (int P = 2; P <= maxlen; P++) for (int Q = 2; Q <= P && P + Q <= maxlen; Q++) {
+    W w; for (int i = 0; i < P; i++) w.push_back(0); for (int i = 0; i < Q; i++) w.push_back(2);
+    vector<W> V = {w}; set<W> seen = {canon_cyc(w)};
+    for (size_t q = 0; q < V.size(); q++) { int d[4]; wh_deltas(V[q], d); for (int g = 0; g < 7; g++) { if (g < 4 && d[g] != 0) continue; W o = gen_cyc(g, V[q]); if (o.size() != w.size()) continue; if (seen.insert(canon_cyc(o)).second) V.push_back(o); } }
+    if (V.size() > TORUSLEVELCAP) { TLEVELBIG++; continue; }
+    for (auto& c : seen) TLEVELS.insert(w2s(c));
+  }
+  TLEVELMAX = maxlen;
+}
+static bool fast_is_torus(const W& t, int* wl) {
+  W a = t; cyc_reduce(a);
+  for (;;) { int d[4]; wh_deltas(a, d); int best = -1, bd = 0; for (int k = 0; k < 4; k++) if (d[k] < bd) { bd = d[k]; best = k; } if (best < 0) break; a = gen_cyc(best, a); }
+  if (wl) *wl = (int)a.size();
+  if ((int)a.size() > TLEVELMAX) { fprintf(stderr, "fast torus test: word longer than the precomputed levels\n"); exit(3); }
+  return TLEVELS.count(w2s(canon_cyc(a))) > 0;
+}
+// R_U(t) for a T(2,P) relator t in a state with frame F
+static M2 refl_U(const TorusInfo& T, const M2& F) {
+  M2 B0 = {1, -T.P, 0, -1};
+  M2 loc = mul(mul(minv(T.mu), B0), T.mu);
+  return mul(mul(F, loc), minv(F));
+}
+
+// ------------------------------------------------------------------ Round 34: hub readings and Lemma-S partners
+// For a Whitehead-minimal cyclic word cw: every reading cw ~ psi(H(A,B,e)), H(A,B,e) = x^A y x^B y^-e, |e| >= 2, found
+// on the minimal level (all words of length |cw| reachable by length-preserving Whitehead maps and signed permutations),
+// and the unimodular T(2,.) Lemma-S partners in cw's own coordinates with their local reflections.
+struct HubP { int A, B, e, a, kind; W t; int P; M2 loc; };   // kind 0: t = psi(x^a Y X^B Y), 1: t' = psi(x^(a+A) y^-(e+1))
+static W powx(int k) { W w; for (int i = 0; i < abs(k); i++) w.push_back(k > 0 ? 0 : 1); return w; }
+static W powy(int k) { W w; for (int i = 0; i < abs(k); i++) w.push_back(k > 0 ? 2 : 3); return w; }
+static W cat(const vector<W>& ws) { W o; for (auto& w : ws) o.insert(o.end(), w.begin(), w.end()); return o; }
+static size_t NHUBCHECKFAIL = 0;
+static vector<HubP> hub_partners(const W& cw) {
+  vector<HubP> out; int L0 = (int)cw.size();
+  if (L0 < 6) return out;
+  struct Nd { W w; int par; int g; };
+  vector<Nd> V; map<W, int> seen;
+  V.push_back({cw, -1, -1}); seen[canon_cyc(cw)] = 0;
+  for (size_t q = 0; q < V.size(); q++) {
+    if (V.size() > 20000) break;
+    int d[4]; wh_deltas(V[q].w, d);
+    for (int g = 0; g < 7; g++) {
+      if (g < 4 && d[g] != 0) continue;
+      W o = gen_cyc(g, V[q].w);
+      if ((int)o.size() != L0) continue;
+      W c = canon_cyc(o);
+      if (seen.count(c)) continue;
+      seen[c] = (int)V.size(); V.push_back({o, (int)q, g});
+    }
+  }
+  auto path = [&](int q) { vector<int> p; while (V[q].par >= 0) { p.push_back(V[q].g); q = V[q].par; } reverse(p.begin(), p.end()); return p; };
+  set<pair<int, W>> done; set<array<int, 3>> rdone;
+  W ccw = canon_cyc(cw);
+  for (size_t q = 0; q < V.size(); q++) {
+    for (int inv_ = 0; inv_ < 2; inv_++) {
+      W v = inv_ ? inverse(V[q].w) : V[q].w; int n = (int)v.size();
+      for (int i = 0; i < n; i++) {
+        W r = rotate_to(v, i);
+        // syllables
+        vector<pair<u8, int>> syl;
+        for (int k = 0; k < n; k++) { if (syl.empty() || syl.back().first != r[k]) syl.push_back({r[k], 1}); else syl.back().second++; }
+        if (syl.size() != 4) continue;
+        if ((syl[0].first >> 1) != 0 || (syl[1].first >> 1) != 1 || (syl[2].first >> 1) != 0 || (syl[3].first >> 1) != 1) continue;
+        if (syl[1].second != 1) continue;
+        int A = syl[0].first == 0 ? syl[0].second : -syl[0].second;
+        int B = syl[2].first == 0 ? syl[2].second : -syl[2].second;
+        bool flip = syl[1].first == 3;
+        int f = syl[3].first == 2 ? syl[3].second : -syl[3].second;
+        if (flip) f = -f;
+        int e = -f;
+        if (abs(e) < 2) continue;
+        if (!rdone.insert({A, B, e}).second) continue;
+        W stdw = cat({powx(A), powy(1), powx(B), powy(-e)});
+        vector<int> psi; if (flip) psi.push_back(6);
+        for (int g : seq_inv(path((int)q))) psi.push_back(g);
+        { W chk = apply_seq(psi, stdw); if (canon_cyc(chk) != ccw) { NHUBCHECKFAIL++; continue; } }
+        for (int sgn = -1; sgn <= 1; sgn += 2) {
+          int num = sgn + 2 * (A + B);
+          if (num % (e - 1) != 0) continue;
+          int a = B + num / (e - 1);
+          if (((a + B) % 2 + 2) % 2 == 0 || abs(a + B) < 3) continue;
+          for (int kind = 0; kind < 2; kind++) {
+            W ts;
+            if (kind == 0) ts = cat({powx(a), powy(-1), powx(-B), powy(-1)});
+            else { int aa = a + A, ee = e + 1; if (abs(aa) != 2 || abs(ee) < 3) continue; ts = cat({powx(aa), powy(-ee)}); }
+            W t = apply_seq(psi, ts);
+            TorusInfo T = torus_info(t);
+            if (!T.torus || T.Q != 2) { NHUBCHECKFAIL++; continue; }
+            if (kind == 0 && T.P != abs(a + B)) { NHUBCHECKFAIL++; continue; }
+            W ct = canon_cyc(t);
+            if (!done.insert({kind, ct}).second) continue;
+            M2 B0 = {1, -T.P, 0, -1};
+            out.push_back({A, B, e, a, kind, ct, T.P, mul(mul(minv(T.mu), B0), T.mu)});
+          }
+        }
+      }
+    }
+  }
+  return out;
+}
+
+// Cyclically reduced syllable length of the image of a cyclic word in Gbar = Z/P * Z/Q (x -> generator of order P,
+// y -> generator of order Q).  For a torus relator x^P y^Q, G = <x,y | x^P y^Q> maps onto Gbar (quotient by the centre),
+// and conjugate elements of G (or an element and its inverse) have images of equal cyclic syllable length in the free
+// product, so different lengths prove t not conjugate to s^{+-1} in G (exact negative membership test for torus
+// frozen relators; the full R26 key adds the necklace itself and chi).
+static int gbar_len(const W& s, int P, int Q) {
+  auto md = [&](int ty, int e) { int m = ty == 0 ? P : Q; return ((e % m) + m) % m; };
+  vector<pair<int, int>> st;
+  for (u8 l : s) {
+    int ty = l >> 1, e = (l & 1) ? -1 : 1;
+    if (!st.empty() && st.back().first == ty) { int e2 = md(ty, st.back().second + e); if (e2 == 0) st.pop_back(); else st.back().second = e2; }
+    else st.push_back({ty, md(ty, e)});
+  }
+  while (st.size() >= 2 && st.front().first == st.back().first) {
+    int e2 = md(st.front().first, st.front().second + st.back().second); st.pop_back();
+    if (e2 == 0) st.erase(st.begin()); else st.front().second = e2;
+  }
+  return (int)st.size();
+}
+
+// ------------------------------------------------------------------ Round 36: exact torus families
+// G = <x,y | x^P y^Q> = <x> *_{x^P = y^-Q} <y>, z = x^P central, Gbar = G/<z> = Z/P * Z/Q, chi = Q e_x - P e_y (chi(z) = PQ).
+// Lemma K (R30, Lean isConj_of_isConj_quotient): s ~ s' in G iff the Gbar images are conjugate and chi(s) = chi(s').
+// Conjugacy in the free product Gbar: cyclically reduced normal forms (alternating syllables x^a, y^b, 0<a<P, 0<b<Q)
+// agree up to rotation (external, standard: Magnus-Karrass-Solitar Thm 4.2, Lyndon-Schupp IV.1.4).
+// Lemma E (Round 36, research/round-36-torus.md section 1): if the cyclic normal form N = (a1,b1,...,an,bn) of s has length
+// 2n >= 2, the cyclically reduced cyclic words s' with s' ~ s in G are exactly the cyclic words B1 B2 ... B2n with
+// B(2i-1) an x-block of value x^ai, B(2i) a y-block of value y^bi (a block of type t and value g: a freely reduced word that
+// begins and ends with a letter of type t and represents g in Gbar) and sum chi(Bi) = chi(s).  For a state of the AC class
+// of a balanced presentation of the trivial group 2n >= 2 always holds (the abelianised determinant would be a multiple of P or Q).
+struct GSyl { int t, r; };
+static vector<GSyl> gbar_nf(const W& s, int P, int Q) {
+  vector<GSyl> st;
+  for (u8 l : s) {
+    int t = l >> 1, e = (l & 1) ? -1 : 1, m = t == 0 ? P : Q;
+    if (!st.empty() && st.back().t == t) { int r = ((st.back().r + e) % m + m) % m; if (r == 0) st.pop_back(); else st.back().r = r; }
+    else st.push_back({t, ((e % m) + m) % m});
+  }
+  return st;
+}
+static vector<GSyl> gbar_cnf(const W& s, int P, int Q) {
+  vector<GSyl> st = gbar_nf(s, P, Q);
+  deque<GSyl> d(st.begin(), st.end());
+  while (d.size() >= 2 && d.front().t == d.back().t) {
+    int m = d.front().t == 0 ? P : Q; int r = (d.front().r + d.back().r) % m; d.pop_back();
+    if (r == 0) d.pop_front(); else d.front().r = r;
+  }
+  return vector<GSyl>(d.begin(), d.end());
+}
+static vector<GSyl> gbar_inv(const vector<GSyl>& c, int P, int Q) {
+  vector<GSyl> o; for (int i = (int)c.size() - 1; i >= 0; i--) { int m = c[i].t == 0 ? P : Q; o.push_back({c[i].t, m - c[i].r}); } return o;
+}
+static int chi_of(const W& s, int P, int Q) { int ex, ey; abel(s, ex, ey); return Q * ex - P * ey; }
+static string neck_str(const vector<GSyl>& c) {
+  int n = (int)c.size(); vector<int> v(n); for (int i = 0; i < n; i++) v[i] = c[i].t * 4096 + c[i].r;
+  vector<int> best = v; for (int k = 1; k < n; k++) { vector<int> r(n); for (int i = 0; i < n; i++) r[i] = v[(i + k) % n]; if (r < best) best = r; }
+  string o; for (int x : best) { o += (x >= 4096 ? 'y' : 'x'); o += to_string(x % 4096); } return o;
+}
+// family key of a state (x^P y^Q, s): Fam = {s' : s' ~ s^{+-1} in G} = {s' : key(s') = key(s)} (Lemma K both ways)
+static string torus_famkey(const W& s0, int P, int Q) {
+  W s = s0; cyc_reduce(s);
+  vector<GSyl> c = gbar_cnf(s, P, Q); int chi = chi_of(s, P, Q);
+  string k1 = neck_str(c) + "|" + to_string(chi), k2 = neck_str(gbar_inv(c, P, Q)) + "|" + to_string(-chi);
+  return to_string(P) + "," + to_string(Q) + ":" + min(k1, k2);
+}
+struct TBlock { W w; int chi; };
+// all freely reduced words of length <= maxlen that begin and end with a letter of type t0 and represent the syllable
+// (t0, r0) (r0 != 0) in Gbar; DFS over reduced words with the exact Gbar syllable stack, pruned by a lower bound on the
+// letters still needed (every syllable above the bottom must be cancelled: >= min(r, m-r) letters of its type each).
+static void gen_blocks(int t0, int r0, int maxlen, int P, int Q, vector<TBlock>& out) {
+  W w; vector<GSyl> st;
+  auto cst = [&](int t, int r) { int m = t == 0 ? P : Q; r = ((r % m) + m) % m; return min(r, m - r); };
+  auto need = [&]() -> int {
+    if (st.empty()) return cst(t0, r0);
+    int s = 0;
+    if (st[0].t == t0) { for (size_t j = 1; j < st.size(); j++) s += cst(st[j].t, st[j].r); s += cst(t0, r0 - st[0].r); }
+    else { for (auto& g : st) s += cst(g.t, g.r); s += cst(t0, r0); }
+    return s;
+  };
+  function<void(int)> rec = [&](int chi) {
+    int len = (int)w.size();
+    if (len > 0 && (w.back() >> 1) == t0 && st.size() == 1 && st[0].t == t0 && st[0].r == r0) out.push_back({w, chi});
+    if (len >= maxlen) return;
+    for (u8 l = 0; l < 4; l++) {
+      if (len == 0 && (l >> 1) != t0) continue;
+      if (len > 0 && l == INV(w.back())) continue;
+      int t = l >> 1, e = (l & 1) ? -1 : 1, m = t == 0 ? P : Q;
+      GSyl saved{-1, -1}; int act;
+      if (!st.empty() && st.back().t == t) { saved = st.back(); int r = ((saved.r + e) % m + m) % m; if (r == 0) { st.pop_back(); act = 2; } else { st.back().r = r; act = 1; } }
+      else { st.push_back({t, ((e % m) + m) % m}); act = 0; }
+      w.push_back(l);
+      if (need() <= maxlen - len - 1) rec(chi + (t == 0 ? Q * e : -P * e));
+      w.pop_back();
+      if (act == 0) st.pop_back(); else if (act == 1) st.back() = saved; else st.push_back(saved);
+    }
+  };
+  rec(0);
+}
+// packed cyclic word (2 bits per letter, length in the top byte); words of length <= 56
+typedef __uint128_t K128;
+static K128 pack_w(const W& w) { K128 k = 0; for (size_t i = 0; i < w.size(); i++) k |= (K128)w[i] << (2 * i); k |= (K128)w.size() << 120; return k; }
+static W unpack_w(K128 k) { int n = (int)(k >> 120); W w(n); for (int i = 0; i < n; i++) w[i] = (u8)((k >> (2 * i)) & 3); return w; }
+static map<tuple<int, int, int, int, int>, vector<TBlock>> TBLOCKS;   // (P, Q, t, r, maxlen) -> blocks sorted by length
+static size_t NTEXACT = 0, NTEXACTSEQ = 0, NTEXACTSHORT = 0;
+// Exact family slice: every cyclic word s' (canon_cyc) with |s'| <= L and s' ~ s^{+-1} in G = <x,y | x^P y^Q> (Lemma E),
+// plus the start word itself (as in frozen_family).  Returns false if the normal form of s is shorter than 2 (not used).
+static bool torus_exact_family(int P, int Q, const W& s0, int L, vector<K128>& out) {
+  out.clear();
+  W s = s0; cyc_reduce(s);
+  vector<GSyl> N = gbar_cnf(s, P, Q);
+  if (N.size() < 2 || L > 56) return false;
+  if (N[0].t != 0) rotate(N.begin(), N.begin() + 1, N.end());
+  int n2 = (int)N.size(); int chit = chi_of(s, P, Q);
+  auto cst = [&](int t, int r) { int m = t == 0 ? P : Q; r = ((r % m) + m) % m; return min(r, m - r); };
+  vector<int> mn(n2); int summn = 0; for (int i = 0; i < n2; i++) { mn[i] = cst(N[i].t, N[i].r); summn += mn[i]; }
+  out.push_back(pack_w(canon_cyc(s)));
+  NTEXACT++;
+  if (summn > L) { NTEXACTSHORT++; return true; }
+  vector<const vector<TBlock>*> BL(n2);
+  for (int i = 0; i < n2; i++) {
+    int ml = L - (summn - mn[i]);
+    auto key = make_tuple(P, Q, N[i].t, N[i].r, ml);
+    auto it = TBLOCKS.find(key);
+    if (it == TBLOCKS.end()) {
+      vector<TBlock> b; gen_blocks(N[i].t, N[i].r, ml, P, Q, b);
+      stable_sort(b.begin(), b.end(), [](const TBlock& u, const TBlock& v) { return u.w.size() < v.w.size(); });
+      it = TBLOCKS.emplace(key, std::move(b)).first;
+    }
+    BL[i] = &it->second;
+  }
+  int CH = max(P, Q) * L, NC = 2 * CH + 1;
+  // reach[i][l][c]: the blocks i..n2-1 can have total length exactly l and total chi exactly c - CH
+  vector<vector<char>> ex((size_t)(n2 + 1) * (L + 1), vector<char>()), le;
+  auto at = [&](vector<vector<char>>& T, int i, int l) -> vector<char>& { return T[(size_t)i * (L + 1) + l]; };
+  for (auto& v : ex) v.assign(NC, 0);
+  at(ex, n2, 0)[CH] = 1;
+  for (int i = n2 - 1; i >= 0; i--) {
+    set<pair<int, int>> pr; for (auto& b : *BL[i]) pr.insert({(int)b.w.size(), b.chi});
+    for (auto& p : pr) for (int l = p.first; l <= L; l++) { const vector<char>& src = at(ex, i + 1, l - p.first); vector<char>& dst = at(ex, i, l);
+      for (int c = 0; c < NC; c++) if (src[c]) { int c2 = c + p.second; if (c2 >= 0 && c2 < NC) dst[c2] = 1; } }
+  }
+  le = ex;
+  for (int i = 0; i <= n2; i++) for (int l = 1; l <= L; l++) { vector<char>& d = at(le, i, l); const vector<char>& p = at(le, i, l - 1); for (int c = 0; c < NC; c++) d[c] |= p[c]; }
+  W buf; buf.reserve(L + 1);
+  function<void(int, int, int)> dfs = [&](int i, int len, int chi) {
+    if (i == n2) { if (chi == chit) { NTEXACTSEQ++; out.push_back(pack_w(canon_cyc(buf))); if (out.size() >= ((size_t)1 << 24) && (out.size() & (out.size() - 1)) == 0) { sort(out.begin(), out.end()); out.erase(unique(out.begin(), out.end()), out.end()); } } return; }
+    for (auto& b : *BL[i]) {
+      int l2 = len + (int)b.w.size(); if (l2 > L) break;
+      int c2 = chit - chi - b.chi + CH; if (c2 < 0 || c2 >= NC) continue;
+      if (!at(le, i + 1, L - l2)[c2]) continue;
+      size_t m0 = buf.size(); buf.insert(buf.end(), b.w.begin(), b.w.end());
+      dfs(i + 1, l2, chi + b.chi);
+      buf.resize(m0);
+    }
+  };
+  dfs(0, 0, 0);
+  sort(out.begin(), out.end()); out.erase(unique(out.begin(), out.end()), out.end());
+  // the start word first (as in frozen_family)
+  K128 k0 = pack_w(canon_cyc(s)); auto it0 = find(out.begin(), out.end(), k0); if (it0 != out.end()) iter_swap(out.begin(), it0);
+  return true;
+}
+
+// ------------------------------------------------------------------ main
+struct Node { int cls; W s; M2 F; int parent; int depth; W via; int kind; vector<int> dseq, tseq; };   // Round 35: dseq/tseq = normaliser and Stab sequences used at creation (--chains)   // kind 0 seed / non-torus switch, 1 torus re-entry, 2 hub-partner re-entry, 3 --node
+int main(int argc, char** argv) {
+  init_sps();
+  string refs; int WLMAX = 16, BWL = -1, L = 24, DEPTH = 3; size_t BUDGET = 5000, MAXNODES = 200000; bool pairs = false; int SHOW = 50;
+  int DUMPN = 0, DUMPK = 1; size_t ndumpseen = 0, ndump = 0;
+  size_t BUDGET2 = 0;   // Round 37 diagnostic: --budget2 N = BFS budget for nodes of depth >= 2 (0: off). With N = 1 and --depth 2 the
+                        // children of the start states are recorded in the signature (class, double coset) without being explored.
+  bool HUB = false, REENTER = false; int HSLACK = 4, TWL = 40, HUBSHOW = 200, REDEPTH = 1000; size_t HBUDGET = 100000;
+  vector<string> files, nodespecs, connect; string DUMPCLS;
+  string SIGFILE; int FAMTEST_L = 0; size_t FAMTEST_B = 200000; int FAMTEST_MAX = 5000; int FAMTEST_SHOW = 40; int CHAINS = 0; string CHAING;   // Round 35
+  bool EXACTT = false; vector<string> torusfam, torusbrute;   // Round 36
+  string INFSTABFILE;   // Round 37: write classes with infinite/large Stab(W) (skipped by the family test) for round37_exact_infstab.py
+  for (int i = 1; i < argc; i++) {
+    string a = argv[i];
+    auto nx = [&]() -> string { if (i + 1 >= argc) { fprintf(stderr, "missing value\n"); exit(1); } return argv[++i]; };
+    if (a == "--ref") refs = nx();
+    else if (a == "--wl") WLMAX = stoi(nx());
+    else if (a == "--bwl") BWL = stoi(nx());
+    else if (a == "--L") L = stoi(nx());
+    else if (a == "--budget") BUDGET = stoull(nx());
+    else if (a == "--budget2") BUDGET2 = stoull(nx());
+    else if (a == "--depth") DEPTH = stoi(nx());
+    else if (a == "--maxnodes") MAXNODES = stoull(nx());
+    else if (a == "--show") SHOW = stoi(nx());
+    else if (a == "--dumpends") DUMPN = stoi(nx());      // print every DUMPK-th T(2,P) end state with R in D (independent re-check)
+    else if (a == "--dumpevery") DUMPK = stoi(nx());
+    else if (a == "--pairs") pairs = true;
+    else if (a == "--mcap") MCAP = stoi(nx());
+    else if (a == "--hub") HUB = true;
+    else if (a == "--hslack") HSLACK = stoi(nx());
+    else if (a == "--hbudget") HBUDGET = stoull(nx());
+    else if (a == "--hubshow") HUBSHOW = stoi(nx());
+    else if (a == "--reenter") REENTER = true;
+    else if (a == "--redepth") REDEPTH = stoi(nx());     // re-enter torus families only from nodes of depth < REDEPTH
+    else if (a == "--twl") TWL = stoi(nx());             // re-enter T(2,P) families only for P + 2 <= TWL
+    else if (a == "--node") nodespecs.push_back(nx());
+    else if (a == "--notorusgiven") NOTORUSGIVEN = true;
+    else if (a == "--nodes") { ifstream in(nx()); string ln; while (getline(in, ln)) if (!ln.empty() && ln[0] != '#') nodespecs.push_back(ln); }   // file of "W,s,a,b,c,d" lines
+    else if (a == "--connect") { for (int k = 0; k < 5; k++) connect.push_back(nx()); }
+    else if (a == "--dumpclasses") DUMPCLS = nx();      // write every frozen class met (word, WL, first depth, nodes)
+    else if (a == "--sig") SIGFILE = nx();              // Round 35: closure signature (components, nodes, end states)
+    else if (a == "--famtest") { FAMTEST_L = stoi(nx()); FAMTEST_B = stoull(nx()); }   // Round 35: cross-component family test
+    else if (a == "--famtestmax") FAMTEST_MAX = stoi(nx());
+    else if (a == "--famshow") FAMTEST_SHOW = stoi(nx());
+    else if (a == "--chaing") CHAING = nx();            // Round 35: restrict --chains to coincidences with g = this matrix (a,b,c,d, sign-normalised) or its inverse
+    else if (a == "--chains") CHAINS = stoi(nx());      // Round 35: full chain data of the first K coincidences (certificates)
+    else if (a == "--exacttorus") EXACTT = true;        // Round 36: exact torus families (Lemma E + Lemma K) instead of the BFS
+    else if (a == "--infstab") INFSTABFILE = nx();      // Round 37: INFSTAB blocks of the classes the family test cannot enumerate
+    else if (a == "--fconnect") {   // Round 36 diagnostic: "W,a,b,L[,budget]": explicit frozen path from (W,a) to (W,b) (bidirectional BFS, |s| <= L)
+      vector<string> parts; stringstream ss(nx()); string item; while (getline(ss, item, ',')) parts.push_back(item);
+      W w = s2w(parts[0]), x1 = s2w(parts[1]), x2 = s2w(parts[2]); cyc_reduce(w); cyc_reduce(x1); cyc_reduce(x2);
+      int Lc = stoi(parts[3]); size_t bc = parts.size() > 4 ? stoull(parts[4]) : 20000000; vector<W> path;
+      int d = frozen_connect(w, x1, x2, Lc, bc, &path);
+      printf("FCONNECT W %s a %s b %s cap %d budget %zu: %s", w2s(w).c_str(), w2s(x1).c_str(), w2s(x2).c_str(), Lc, bc, d >= 0 ? "CONNECTED" : "not found");
+      if (d >= 0) { printf(", path length %d:", d); for (auto& q : path) printf(" %s", w2s(q).c_str()); }
+      printf("\n"); fflush(stdout); return 0;
+    }
+    else if (a == "--famball") {   // Round 37 diagnostic: "W,s,L0,Lmax[,budget]": frozen BFS balls of Fam(W,[s]) at caps L0..Lmax; partners of length <= L0 in each
+      vector<string> parts; stringstream ss(nx()); string item; while (getline(ss, item, ',')) parts.push_back(item);
+      W w = s2w(parts[0]), x1 = s2w(parts[1]); cyc_reduce(w); cyc_reduce(x1); int L0 = stoi(parts[2]), Lm = stoi(parts[3]);
+      size_t bc = parts.size() > 4 ? stoull(parts[4]) : 3000000;
+      printf("FAMBALL W %s s %s L0 %d:", w2s(w).c_str(), w2s(x1).c_str(), L0);
+      for (int c = L0; c <= Lm; c++) { vector<W> fam = frozen_family(w, x1, c, bc); size_t n0 = 0; for (auto& q : fam) if ((int)q.size() <= L0) n0++;
+        printf(" cap %d: %zu (ball %zu%s)", c, n0, fam.size(), fam.size() >= bc ? " BUDGET" : ""); fflush(stdout); if (fam.size() >= bc) break; }
+      printf("\n"); return 0;
+    }
+    else if (a == "--famballs") {   // Round 37 batch form of --famball: FILE with lines "W s L0 CAP [budget]"; prints per line the number of
+      // partners of length <= L0 in the frozen BFS balls with caps L0 and CAP, and the two ball sizes (validation of exact cap bounds, §2)
+      ifstream fin(nx()); string W0, S0; int L0, CP; size_t tot = 0, diff = 0, bud = 0; string line;
+      while (getline(fin, line)) {
+        istringstream ls(line); size_t bc = 300000; if (!(ls >> W0 >> S0 >> L0 >> CP)) continue; ls >> bc;
+        W w = s2w(W0), x1 = s2w(S0); cyc_reduce(w); cyc_reduce(x1);
+        vector<W> f0 = frozen_family(w, x1, L0, bc), f1 = frozen_family(w, x1, CP, bc);
+        size_t n0 = 0, n1 = 0; for (auto& q : f0) if ((int)q.size() <= L0) n0++; for (auto& q : f1) if ((int)q.size() <= L0) n1++;
+        bool bh = f0.size() >= bc || f1.size() >= bc; tot++; if (n0 != n1) diff++; if (bh) bud++;
+        printf("FAMBALLS W %s s %s L0 %d cap %d: partners<=L0 %zu (cap L0) %zu (cap %d); balls %zu %zu%s%s\n", w2s(w).c_str(), w2s(x1).c_str(), L0, CP, n0, n1, CP,
+               f0.size(), f1.size(), bh ? " BUDGET" : "", n0 != n1 ? " DIFFERENT" : "");
+      }
+      printf("# famballs: %zu lines, partner sets different %zu, budget hit %zu\n", tot, diff, bud); return 0;
+    }
+    else if (a == "--famnew") {   // Round 37 diagnostic: "W,s,L0,CAP,BWL,CLSFILE": partners of length <= L0 in the cap-CAP ball that the cap-L0
+      // ball misses; for each its Whitehead-minimal length (WL) and whether its class (wcanon) is among the class words of CLSFILE
+      // (first field of each line, e.g. the class words of a closure's --dumpclasses file or a list made from its signature)
+      vector<string> parts; stringstream ss(nx()); string item; while (getline(ss, item, ',')) parts.push_back(item);
+      W w = s2w(parts[0]), x1 = s2w(parts[1]); cyc_reduce(w); cyc_reduce(x1); int L0 = stoi(parts[2]), CP = stoi(parts[3]), BW = stoi(parts[4]);
+      unordered_set<string> known; { ifstream fin(parts[5]); string line; while (getline(fin, line)) { istringstream ls(line); string c; if (ls >> c) known.insert(c); } }
+      vector<W> f0 = frozen_family(w, x1, L0, 3000000), f1 = frozen_family(w, x1, CP, 3000000);
+      unordered_set<string> in0; for (auto& q : f0) in0.insert(w2s(q));
+      size_t nnew = 0, nb = 0, nunk = 0, ntor = 0; map<string, int> unk;
+      for (auto& q : f1) { if ((int)q.size() > L0 || in0.count(w2s(q))) continue; nnew++;
+        if (is_torus(q)) { ntor++; continue; }   // torus partners (any WL) are end states of the closure
+        WCanon C = wcanon(q, false, 200000); int wl = (int)C.w.size(); if (wl > BW) continue; nb++;
+        if (!known.count(w2s(C.w))) { nunk++; unk[w2s(C.w)]++; } }
+      printf("FAMNEW W %s s %s L0 %d cap %d: balls %zu %zu; partners <= L0 missed by the cap-L0 ball %zu (torus words among them %zu), non-torus of WL <= %d %zu, their classes not in %s: %zu words, %zu classes",
+             w2s(w).c_str(), w2s(x1).c_str(), L0, CP, f0.size(), f1.size(), nnew, ntor, BW, nb, parts[5].c_str(), nunk, unk.size());
+      int sh = 0; for (auto& kv : unk) { if (sh++ < 10) printf(" %s(x%d)", kv.first.c_str(), kv.second); }
+      printf("\n"); return 0;
+    }
+    else if (a == "--torusfam") torusfam.push_back(nx());   // Round 36: "P,Q,s,L[,bfsbudget]": exact slice vs BFS ball (validation)
+    else if (a == "--torusbrute") torusbrute.push_back(nx()); // Round 36: "P,Q,s,L": exact slice vs brute force over all cyclic words
+    else files.push_back(a);
+  }
+  if (getenv("SEEDKEYS")) {   // Round 36: torus family keys of the seed states (r torus, frozen r normalised to x^P y^Q)
+    map<string, size_t> cnt;
+    for (auto& fn : files) { ifstream in(fn); string line; while (getline(in, line)) { if (line.empty() || line[0] == '#') continue;
+      stringstream ls(line); string pr; ls >> pr; size_t cm = pr.find(','); W r = s2w(pr.substr(0, cm)), s = s2w(pr.substr(cm + 1)); cyc_reduce(r); cyc_reduce(s);
+      TorusInfo T = torus_info(r); if (!T.torus) continue; WCanon C = wcanon(r, false); W m = apply_seq(C.seq, s);
+      cnt[fn + " " + torus_famkey(m, T.P, T.Q)]++; } }
+    for (auto& kv : cnt) printf("SEEDKEY %s : %zu seed states\n", kv.first.c_str(), kv.second);
+    return 0;
+  }
+  if (!torusfam.empty() || !torusbrute.empty()) {
+    for (int mode = 0; mode < 2; mode++) for (auto& spec : (mode == 0 ? torusfam : torusbrute)) {
+      vector<string> parts; stringstream ss(spec); string item; while (getline(ss, item, ',')) parts.push_back(item);
+      int P = stoi(parts[0]), Q = stoi(parts[1]); W s = s2w(parts[2]); cyc_reduce(s); int Lx = stoi(parts[3]);
+      size_t bb = parts.size() > 4 ? stoull(parts[4]) : 20000000;
+      auto t0 = chrono::steady_clock::now();
+      vector<K128> ex; bool ok = torus_exact_family(P, Q, s, Lx, ex);
+      double te = chrono::duration<double>(chrono::steady_clock::now() - t0).count();
+      map<int, size_t> bylen; size_t nT2 = 0, nTo = 0; map<int, size_t> wlh;
+      for (auto& k : ex) { W w = unpack_w(k); bylen[(int)w.size()]++; }
+      printf("TORUSFAM P %d Q %d s %s L %d key %s: exact slice %zu words (ok %d, block sequences %zu) %.2fs; by length:", P, Q, w2s(s).c_str(), Lx, torus_famkey(s, P, Q).c_str(), ex.size(), (int)ok, NTEXACTSEQ, te);
+      for (auto& kv : bylen) printf(" %d:%zu", kv.first, kv.second); printf("\n");
+      // soundness: every listed word has the family key (independent of the block construction)
+      string k0 = torus_famkey(s, P, Q); size_t bad = 0;
+      for (auto& k : ex) { W w = unpack_w(k); if (torus_famkey(w, P, Q) != k0 || (int)w.size() > max(Lx, (int)s.size())) bad++; }
+      printf("  key check of every listed word: %zu bad\n", bad);
+      if (mode == 0) {
+        W tw = cat({powx(P), powy(Q)});
+        auto t1 = chrono::steady_clock::now();
+        vector<W> fam = frozen_family(tw, s, Lx, bb);
+        double tb = chrono::duration<double>(chrono::steady_clock::now() - t1).count();
+        set<K128> exs(ex.begin(), ex.end()); size_t inex = 0; for (auto& w : fam) if (exs.count(pack_w(w))) inex++;
+        printf("  BFS ball (frozen_family, budget %zu): %zu words%s %.2fs; BFS words in the exact slice: %zu / %zu; exact words not in the BFS ball: %zu\n", bb, fam.size(), fam.size() >= bb ? " (BUDGET HIT)" : " (complete)", tb, inex, fam.size(), ex.size() - inex);
+        { map<int, size_t> bl; for (auto& w : fam) bl[(int)w.size()]++;   // BFS ball by word length: compare with the exact slice at smaller L
+          printf("  BFS ball by length:"); for (auto& kv : bl) printf(" %d:%zu", kv.first, kv.second); printf("\n"); }
+        for (auto& k : ex) { W w = unpack_w(k); TorusInfo T = torus_info(w); if (T.torus) { if (T.Q == 2) nT2++; else nTo++; } else wlh[wminlen(w)]++; }
+        printf("  exact slice: T(2,.) words %zu, other torus words %zu; non-torus words by WL:", nT2, nTo); for (auto& kv : wlh) printf(" %d:%zu", kv.first, kv.second); printf("\n");
+        if (getenv("SAMPLES")) {   // sample lines for the independent checker experiments/round36_torus_keycheck.py:
+          // members (every k-th word of the slice) and one-letter mutations of them, labelled by membership in the slice
+          size_t ns = stoull(getenv("SAMPLES")), step = max((size_t)1, ex.size() / max((size_t)1, ns)); mt19937_64 rng(12345);
+          FILE* fo = fopen(("samples_" + to_string(P) + "_" + to_string(Q) + "_" + to_string(Lx) + ".txt").c_str(), "a");
+          for (size_t i = 0; i < ex.size(); i += step) {
+            W w = unpack_w(ex[i]); fprintf(fo, "%d %d %s %s 1\n", P, Q, w2s(s).c_str(), w2s(w).c_str());
+            W m = w; size_t pos = rng() % m.size(); m[pos] = (u8)((m[pos] + 1 + rng() % 3) % 4); cyc_reduce(m);
+            if (m.empty() || (int)m.size() > Lx) continue;
+            fprintf(fo, "%d %d %s %s %d\n", P, Q, w2s(s).c_str(), w2s(m).c_str(), exs.count(pack_w(canon_cyc(m))) ? 1 : 0);
+          }
+          fclose(fo);
+        }
+        if (getenv("CONNECTN")) {   // explicit frozen paths (AC certificates of membership) for exact words outside the BFS ball
+          int nc = stoi(getenv("CONNECTN")), slack = getenv("CONNECTSLACK") ? stoi(getenv("CONNECTSLACK")) : 6, done = 0, okc = 0;
+          set<K128> fs; for (auto& w : fam) fs.insert(pack_w(w));
+          for (auto& k : ex) { if (done >= nc) break; if (fs.count(k)) continue; W w = unpack_w(k); done++;
+            int d = frozen_connect(tw, s, w, Lx + slack, 2000000, nullptr); if (d >= 0) okc++; }
+          printf("  explicit frozen paths (cap L+%d, budget 2e6) for %d exact words outside the BFS ball: connected %d\n", slack, done, okc);
+        }
+      } else {
+        // brute force: all cyclically reduced cyclic words of length <= Lx, canon_cyc, with the family key
+        set<K128> bf; W w;
+        function<void()> rec = [&]() {
+          if (!w.empty() && w.front() != INV(w.back())) { W c = canon_cyc(w); if (c == w && torus_famkey(w, P, Q) == k0) bf.insert(pack_w(w)); }
+          if ((int)w.size() >= Lx) return;
+          for (u8 l = 0; l < 4; l++) { if (!w.empty() && l == INV(w.back())) continue; w.push_back(l); rec(); w.pop_back(); }
+        };
+        rec();
+        set<K128> exs(ex.begin(), ex.end()); size_t miss = 0, extra = 0;
+        for (auto& k : bf) if (!exs.count(k)) { miss++; if (miss <= 5) printf("  MISSING %s\n", w2s(unpack_w(k)).c_str()); }
+        for (auto& k : exs) if (!bf.count(k) && (int)unpack_w(k).size() <= Lx) { extra++; if (extra <= 5) printf("  EXTRA %s\n", w2s(unpack_w(k)).c_str()); }
+        printf("  brute force (all cyclic words <= %d with the key): %zu; missing from the exact slice %zu; extra in the exact slice %zu\n", Lx, bf.size(), miss, extra);
+      }
+    }
+    return 0;
+  }
+  if (BWL < 0) BWL = WLMAX;
+  if (getenv("LEVELCHECK")) {   // print the minimal-level size of x^P y^Q for 2 <= Q <= P <= 41, gcd = 1
+    size_t mx = 0;
+    for (int P = 2; P <= 41; P++) for (int Q = 2; Q <= P; Q++) { if (__gcd(P, Q) != 1) continue; W w = cat({powx(P), powy(Q)});
+      WCanon C = wcanon(w, true); // level BFS inside
+      // recount the level
+      struct Nd { W w; }; vector<W> V = {C.w}; set<W> seen = {canon_cyc(C.w)};
+      for (size_t q = 0; q < V.size(); q++) { int d[4]; wh_deltas(V[q], d); for (int g = 0; g < 7; g++) { if (g < 4 && d[g] != 0) continue; W o = gen_cyc(g, V[q]); if (o.size() != C.w.size()) continue; if (seen.insert(canon_cyc(o)).second) V.push_back(o); } }
+      mx = max(mx, V.size()); if (V.size() > 4u * (P + Q)) printf("LEVEL P %d Q %d size %zu\n", P, Q, V.size()); }
+    printf("max torus level size %zu\n", mx); return 0;
+  }
+  if (!connect.empty()) {
+    W w = s2w(connect[0]), a = s2w(connect[1]), b = s2w(connect[2]); cyc_reduce(w); cyc_reduce(a); cyc_reduce(b);
+    int Lc = stoi(connect[3]); size_t bc = stoull(connect[4]); vector<W> path;
+    auto t0 = chrono::steady_clock::now();
+    int r = frozen_connect(w, a, b, Lc, bc, &path);
+    double el = chrono::duration<double>(chrono::steady_clock::now() - t0).count();
+    printf("CONNECT W %s a %s b %s L %d budget %zu -> %s (%d moves) %.1fs\n", w2s(w).c_str(), w2s(a).c_str(), w2s(b).c_str(), Lc, bc, r >= 0 ? "CONNECTED" : "not found", r, el);
+    if (r >= 0) for (auto& p : path) printf("  %s\n", w2s(p).c_str());
+    return 0;
+  }
+  if (pairs) {
+    string line;
+    while (getline(cin, line)) {
+      stringstream ls(line); string k, a, b; ls >> k >> a >> b; if (b.empty()) continue;
+      W r[2] = {s2w(a), s2w(b)};
+      printf("%s", k.c_str());
+      for (int i = 0; i < 2; i++) {
+        TorusInfo T = torus_info(r[i]);
+        if (T.torus) { printf(" | r%d T(%d,%d) len %zu", i, T.Q, T.P, r[i].size()); continue; }
+        WCanon C = wcanon(r[i], false);
+        W o = apply_seq(C.seq, r[1 - i]);
+        TorusInfo To = torus_info(r[1 - i]);
+        printf(" | r%d WL %d %s other-in-frame len %zu%s", i, C.minlen, w2s(C.w).c_str(), o.size(), To.torus ? (" (T(" + to_string(To.Q) + "," + to_string(To.P) + "))").c_str() : "");
+      }
+      printf("\n");
+    }
+    return 0;
+  }
+  {
+    vector<M2> g; stringstream ss(refs); string item;
+    while (getline(ss, item, ';')) { int v[4]; if (sscanf(item.c_str(), "%d,%d,%d,%d", &v[0], &v[1], &v[2], &v[3]) != 4) { fprintf(stderr, "bad ref\n"); return 1; } g.push_back({v[0], v[1], v[2], v[3]}); }
+    g.push_back({-1, 0, 0, -1});
+    REF = closure(g, 100);
+    if (REF.size() > 24) { fprintf(stderr, "reference group not finite\n"); return 1; }
+  }
+  if (EXACTT) init_tlevels(60);
+  printf("# round36_torus_open exacttorus=%d wl<=%d bwl<=%d L=%d budget=%zu depth=%d |ref|=%zu hub=%d hslack=%d hbudget=%zu reenter=%d redepth=%d twl=%d files:", (int)EXACTT, WLMAX, BWL, L, BUDGET, DEPTH, REF.size(), (int)HUB, HSLACK, HBUDGET, (int)REENTER, REDEPTH, TWL);
+  for (auto& f : files) printf(" %s", f.c_str()); if (nodespecs.size() <= 4) for (auto& f : nodespecs) printf(" node:%s", f.c_str()); else printf(" (%zu given start states)", nodespecs.size()); printf("\n");
+  // visited states: key "cls|word" -> D-coset string of the frame, plus the node that recorded it (-1 = seed)
+  unordered_map<string, pair<string, int>> VIS; unordered_map<string, M2> VISF;   // VISF: the recorded frame itself
+  unordered_map<string, int> VISRAW;   // "cls|cyclic word" visited by some frozen BFS -> component (node index of that BFS)
+  unordered_map<string, string> VISW;  // Round 35 (--chains): key -> raw word recorded (before Stab canonicalisation)
+  vector<Node> NODES;
+  set<string> nodekeys;
+  map<int, array<string, 3>> ROOTORIG;   // Round 35: node index -> given (r, s, F) in the coordinates of the seed / --node line
+  size_t nseed = 0, nseedT = 0, nseedbig = 0, nseedrefl = 0, nseedreflbad = 0, nseedcoinc = 0;
+  auto keyof = [&](int cls, const W& w) { return to_string(cls) + "|" + w2s(w); };
+  auto add_start = [&](W r, W s, M2 F, int kind) {
+    cyc_reduce(r); cyc_reduce(s);
+    { TorusInfo T = torus_info(r); if (T.torus && T.Q == 2) { nseedrefl++; if (!in_ref(refl_U(T, F))) { nseedreflbad++; if (nseedreflbad <= 5) printf("# WARNING seed reflection outside D: %s,%s %s -> %s\n", w2s(r).c_str(), w2s(s).c_str(), mstr(F).c_str(), mstr(pnorm(refl_U(T, F))).c_str()); } } }
+    if ((kind == 0 || (kind == 3 && NOTORUSGIVEN)) && is_torus(s)) { nseedT++; return; }   // --notorusgiven: also skip given start states with a torus frozen relator
+    if (kind == 0 && wminlen(s) > WLMAX) { nseedbig++; return; }   // Round 35: minimal length first (same decision as below)
+    WCanon C = wcanon(s, false); if (!C.ok) return;
+    if (kind == 0 && C.minlen > WLMAX) { nseedbig++; return; }
+    { W chk = apply_seq(C.seq, s); if (canon_cyc(chk) != C.w) { fprintf(stderr, "normalisation check failed\n"); exit(3); } }
+    int id = get_class(C.w, C.minlen);
+    W t = apply_seq_cap(C.seq, r, 100000); if (t.empty()) { fprintf(stderr, "seed image too long\n"); exit(3); }
+    M2 Fh = mul(F, minv(seq_mat(C.seq)));
+    vector<int> tq; auto sc = stab_canon(CL[id], t, CHAINS ? &tq : nullptr); W tc = sc.first; M2 Fc = pnorm(mul(Fh, minv(sc.second)));
+    string k = keyof(id, tc), dc = mstr(dcoset(Fc));
+    auto it = VIS.find(k);
+    if (it != VIS.end()) { if (it->second.first != dc) { nseedcoinc++; printf("SEEDCOINC %s %s %s vs %s\n", w2s(C.w).c_str(), w2s(tc).c_str(), dc.c_str(), it->second.first.c_str()); } return; }
+    string nk = k + "#" + dc;
+    bool push = nodekeys.insert(nk).second;
+    VIS[k] = {dc, push ? (int)NODES.size() : -1}; VISF[k] = Fc; if (CHAINS) VISW[k] = w2s(t);
+    if (push) { if (CHAINS) ROOTORIG[(int)NODES.size()] = {w2s(r), w2s(s), mstr(F)}; NODES.push_back({id, tc, Fc, -1, 1, W(), kind, C.seq, tq}); }
+  };
+  for (auto& fn : files) {
+    ifstream in(fn); string line;
+    while (getline(in, line)) {
+      if (line.empty() || line[0] == '#') continue;
+      stringstream ls(line); string pr, fr; ls >> pr >> fr;
+      size_t cm = pr.find(','); W r = s2w(pr.substr(0, cm)), s = s2w(pr.substr(cm + 1));
+      int v[4]; sscanf(fr.c_str(), "%d,%d,%d,%d", &v[0], &v[1], &v[2], &v[3]);
+      nseed++; add_start(r, s, M2{v[0], v[1], v[2], v[3]}, 0);
+    }
+  }
+  for (auto& ns : nodespecs) {   // "W,s,a,b,c,d": state (s, W) with W frozen, frame [[a,b],[c,d]]
+    vector<string> parts; stringstream ss(ns); string item; while (getline(ss, item, ',')) parts.push_back(item);
+    if (parts.size() != 6) { fprintf(stderr, "bad --node\n"); return 1; }
+    nseed++; add_start(s2w(parts[1]), s2w(parts[0]), M2{stoll(parts[2]), stoll(parts[3]), stoll(parts[4]), stoll(parts[5])}, 3);
+  }
+  printf("# seeds %zu: torus partners skipped %zu, partner WL > %d skipped %zu; seed T(2,P) reflections checked %zu (outside D: %zu); seed frame coincidences outside D %zu; start nodes %zu (classes %zu)\n",
+         nseed, nseedT, WLMAX, nseedbig, nseedrefl, nseedreflbad, nseedcoinc, NODES.size(), CL.size());
+  fflush(stdout);
+  // closure
+  size_t nskipm = 0, nbfs = 0, nfull = 0, nst = 0, nTend[2] = {0, 0}, nTm = 0, ncoinc = 0, nesc = 0, nshow = 0, nskipcomp = 0;
+  size_t nhubsep = 0, nhubbfs = 0, nhubnodes = 0, nhubpart = 0, nhubin = 0, nhubout = 0, nhubesc = 0, nhubopen = 0, nhubshow = 0, nre = 0, nrehub = 0;
+  map<int, size_t> nodesbydepth, nodesbykind; map<string, size_t> torusTypes; map<string, size_t> escByH; map<string, size_t> coincByG; vector<M2> GENS_FOUND;
+  map<string, size_t> hubClassesMet; map<string, size_t> reTypes;
+  map<int, vector<HubP>> HUBC; set<string> hubdone;
+  // Round 35 bookkeeping: components (one per frozen BFS), the component of every node, distinct end states
+  struct Comp { int node; int cls; string minw; size_t size; bool full; };
+  vector<Comp> COMPS; vector<int> NODECOMP;      // NODECOMP[node] = component index
+  map<string, string> ENDS;                       // "clsword|torusword" -> "type R-dcoset"
+  int nchains = 0;
+  auto note_g = [&](const M2& g) { string k = mstr(pnorm(g)); if (coincByG[k]++ == 0 && GENS_FOUND.size() < 64) GENS_FOUND.push_back(g); };
+  auto t0 = chrono::steady_clock::now();
+  auto chain_str = [&](int n) { string out; vector<int> ch; for (int q = n; q >= 0; q = NODES[q].parent) ch.push_back(q); reverse(ch.begin(), ch.end());
+    for (int q : ch) out += string(" [") + (NODES[q].kind == 1 ? "T " : NODES[q].kind == 2 ? "H " : "") + "W " + w2s(CL[NODES[q].cls].w) + " s " + w2s(NODES[q].s) + " F " + mstr(NODES[q].F) + "]"; return out; };
+  auto seqstr = [&](const vector<int>& q) { string o; for (int g : q) o += char('0' + g); return o.empty() ? string("-") : o; };
+  // Round 35 (--chains): print the full data of a chain from its root to node n (one CNODE line per node)
+  auto dump_chain = [&](const char* tag, int n) {
+    vector<int> ch; for (int q = n; q >= 0; q = NODES[q].parent) ch.push_back(q); reverse(ch.begin(), ch.end());
+    for (int q : ch) {
+      const Node& z = NODES[q];
+      printf("CNODE %s %d kind %d depth %d W %s s %s F %s via %s dseq %s tseq %s", tag, q, z.kind, z.depth, w2s(CL[z.cls].w).c_str(), w2s(z.s).c_str(), mstr(z.F).c_str(), z.via.empty() ? "-" : w2s(z.via).c_str(), seqstr(z.dseq).c_str(), seqstr(z.tseq).c_str());
+      auto it = ROOTORIG.find(q); if (it != ROOTORIG.end()) printf(" root %s %s %s", it->second[0].c_str(), it->second[1].c_str(), it->second[2].c_str());
+      printf("\n");
+    }
+  };
+  // a coincidence: state (cls, raw word rawA) seen from node na (frame of the node na), recorded state key k
+  // (virtual: the state is the start of a node about to be created from na by switching at via with sequence dseq)
+  auto dump_coinc = [&](const char* why, int na, int cls, const W& rawA, const string& k, const W* via, const vector<int>* dseq, const M2& Fa) {
+    if (nchains >= CHAINS) return;
+    if (!CHAING.empty() && mstr(pnorm(mul(Fa, minv(VISF[k])))) != CHAING && mstr(pnorm(mul(VISF[k], minv(Fa)))) != CHAING) return;   // --chaing: only this element (or its inverse)
+    nchains++;
+    vector<int> sa; stab_canon(CL[cls], rawA, &sa);
+    auto rec = VIS[k]; int nb = rec.second;
+    printf("CHAIN %d %s g %s\n", nchains, why, mstr(pnorm(mul(Fa, minv(VISF[k])))).c_str());
+    dump_chain("A", na);
+    if (via) printf("CVIRT A W %s via %s dseq %s\n", w2s(CL[cls].w).c_str(), w2s(*via).c_str(), seqstr(*dseq).c_str());
+    printf("CSTATE A W %s raw %s sseq %s Fstate %s\n", w2s(CL[cls].w).c_str(), w2s(rawA).c_str(), seqstr(sa).c_str(), mstr(Fa).c_str());
+    if (nb >= 0) dump_chain("B", nb);
+    W rawB = s2w(VISW[k]); vector<int> sb; stab_canon(CL[cls], rawB, &sb);
+    printf("CSTATE B W %s raw %s sseq %s Fstate %s recnode %d\n", w2s(CL[cls].w).c_str(), w2s(rawB).c_str(), seqstr(sb).c_str(), mstr(VISF[k]).c_str(), nb);
+    printf("ENDCHAIN\n");
+  };
+  // Round 36 (--exacttorus): explored torus families by family key (Lemma K: equal key <=> same frozen family) -> (component, frame)
+  unordered_map<string, pair<int, M2>> TFAMKEY; size_t ntexcoinc = 0, ntexskip = 0, ntexspawnskip = 0, ntexwords = 0, ntexhubsep = 0, ntexhubmem = 0;
+  auto torus_PQ = [&](const W& w, int& P, int& Q) { int ex, ey; abel(w, ex, ey); P = ex; Q = ey; };
+  auto texact_coinc = [&](const char* why, int cls, const W& s, const M2& Fa, const pair<int, M2>& rec, int depth, int ni) {
+    string da = mstr(dcoset(Fa)), db = mstr(dcoset(rec.second));
+    if (da == db) return;
+    ncoinc++; ntexcoinc++; note_g(mul(Fa, minv(rec.second)));
+    if ((int)nshow < SHOW) { nshow++; printf("COINCIDENCE (torus family key, %s) state (%s, %s) frames %s vs %s (family explored by component %d), depth %d; g %s; chain%s\n", why, w2s(CL[cls].w).c_str(), w2s(s).c_str(), da.c_str(), db.c_str(), rec.first, depth, mstr(pnorm(mul(Fa, minv(rec.second)))).c_str(), chain_str(ni).c_str()); }
+  };
+  // switch to s1 as the new frozen relator from a state (Kw, s1) with frame F (node ni); kind 0 non-torus, 1 torus re-entry, 2 hub partner
+  auto spawn = [&](size_t ni, const W& Kw, const W& s1, const M2& F, int depth, int kind, const WCanon* pre) {
+    WCanon Cl; if (!pre) Cl = wcanon(s1, false); const WCanon& C = pre ? *pre : Cl; if (!C.ok) return;
+    { W chk = apply_seq(C.seq, s1); if (canon_cyc(chk) != C.w) { fprintf(stderr, "normalisation check failed (closure)\n"); exit(3); } }
+    int id = get_class(C.w, C.minlen);
+    W m = apply_seq_cap(C.seq, Kw, 4 * MCAP); if (m.empty() || (int)m.size() > MCAP) { nskipm++; return; }
+    M2 Fn = mul(F, minv(seq_mat(C.seq)));
+    vector<int> tq; auto sc2 = stab_canon(CL[id], m, CHAINS ? &tq : nullptr); W mc = sc2.first; M2 Fc = pnorm(mul(Fn, minv(sc2.second)));
+    string k2 = keyof(id, mc), dc2 = mstr(dcoset(Fc));
+    if (EXACTT && CL[id].torus) {   // Round 36: the target torus family is identified by its key
+      int P, Q; torus_PQ(CL[id].w, P, Q); string fk = to_string(id) + "#" + torus_famkey(mc, P, Q);
+      auto tf = TFAMKEY.find(fk);
+      if (tf != TFAMKEY.end()) { texact_coinc("switch", id, mc, Fc, tf->second, depth, (int)ni); ntexspawnskip++; return; }
+    }
+    auto it2 = VIS.find(k2);
+    if (it2 != VIS.end()) {
+      if (it2->second.first != dc2) { ncoinc++; note_g(mul(Fc, minv(VISF[k2]))); if ((int)nshow < SHOW) { nshow++; printf("COINCIDENCE state (%s, %s) frames %s vs %s (recorded by node %d), depth %d; chain%s\n", w2s(CL[id].w).c_str(), w2s(mc).c_str(), dc2.c_str(), it2->second.first.c_str(), it2->second.second, depth, chain_str((int)ni).c_str()); }
+        if (CHAINS) { W s1c = s1; dump_coinc("switch", (int)ni, id, m, k2, &s1c, &C.seq, pnorm(Fn)); } }
+      return;
+    }
+    string nk = k2 + "#" + dc2;
+    if (nodekeys.insert(nk).second) { NODES.push_back({id, mc, Fc, (int)ni, depth, s1, kind, C.seq, tq}); if (kind == 1) { nre++; reTypes["T(2," + to_string(C.minlen - 2) + ")"]++; } if (kind == 2) nrehub++; }
+  };
+  for (size_t ni = 0; ni < NODES.size(); ni++) {
+    Node nd = NODES[ni]; nodesbydepth[nd.depth]++; nodesbykind[nd.kind]++;
+    const Cls K = CL[nd.cls];   // copy: get_class() below may reallocate CL
+    const bool exactnode = EXACTT && K.torus; string fkey; int TPx = 0, TQx = 0;
+    if (exactnode) {   // Round 36: a torus family already enumerated (same key) is the same frozen family (Lemma K): compare frames, skip
+      torus_PQ(K.w, TPx, TQx); fkey = to_string(nd.cls) + "#" + torus_famkey(nd.s, TPx, TQx);
+      auto tf = TFAMKEY.find(fkey);
+      if (tf != TFAMKEY.end()) { NODECOMP.push_back(tf->second.first); texact_coinc("explored", nd.cls, nd.s, pnorm(nd.F), tf->second, nd.depth, (int)ni); nskipcomp++; ntexskip++; continue; }
+    }
+    if (!exactnode) {   // exact skip: the start word lies in a component explored by an earlier BFS of this class
+      string rk = to_string(nd.cls) + "|" + w2s(canon_cyc(nd.s));
+      auto vr = VISRAW.find(rk);
+      if (vr != VISRAW.end()) {
+        NODECOMP.push_back(vr->second);
+        auto sc = stab_canon(K, nd.s); M2 F1 = pnorm(mul(nd.F, minv(sc.second)));
+        string k = keyof(nd.cls, sc.first), dc = mstr(dcoset(F1));
+        auto it = VIS.find(k);
+        if (it != VIS.end() && it->second.first != dc) {
+          ncoinc++; note_g(mul(F1, minv(VISF[k])));
+          if ((int)nshow < SHOW) { nshow++; printf("COINCIDENCE (explored component) state (%s, %s) frames %s vs %s (recorded by node %d), depth %d; chain%s\n", w2s(K.w).c_str(), w2s(sc.first).c_str(), dc.c_str(), it->second.first.c_str(), it->second.second, nd.depth, chain_str((int)ni).c_str()); }
+          if (CHAINS) dump_coinc("explored", (int)ni, nd.cls, nd.s, k, nullptr, nullptr, nd.F);
+        }
+        nskipcomp++; continue;
+      }
+    }
+    auto tn0 = chrono::steady_clock::now();
+    vector<W> fam; vector<K128> exf;
+    if (exactnode) {
+      if (!torus_exact_family(TPx, TQx, nd.s, L, exf)) { fprintf(stderr, "exact torus family: normal form shorter than 2 for %s, %s\n", w2s(K.w).c_str(), w2s(nd.s).c_str()); exit(3); }
+      nbfs++; nst += exf.size(); ntexwords += exf.size();
+      string mw; for (auto& k : exf) { string ws = w2s(unpack_w(k)); if (mw.empty() || ws.size() < mw.size() || (ws.size() == mw.size() && ws < mw)) mw = ws; }
+      TFAMKEY[fkey] = {(int)COMPS.size(), pnorm(nd.F)};
+      printf("# exact torus family %zu: key %s, start (%s, %s), frame %s (D-coset %s), depth %d, words %zu\n", TFAMKEY.size(), fkey.substr(fkey.find('#') + 1).c_str(), w2s(K.w).c_str(), w2s(nd.s).c_str(), mstr(pnorm(nd.F)).c_str(), mstr(dcoset(nd.F)).c_str(), nd.depth, exf.size());
+      NODECOMP.push_back((int)COMPS.size()); COMPS.push_back({(int)ni, nd.cls, mw, exf.size(), false});
+      double dt = chrono::duration<double>(chrono::steady_clock::now() - tn0).count(); if (dt > 2.0) fprintf(stderr, "# slow exact torus family node %zu (depth %d kind %d) W %s s %s words %zu %.1fs\n", ni, nd.depth, nd.kind, w2s(K.w).c_str(), w2s(nd.s).c_str(), exf.size(), dt);
+    } else {
+    size_t BX = (BUDGET2 > 0 && nd.depth >= 2) ? BUDGET2 : BUDGET;   // Round 37 diagnostic --budget2 (default off: BX = BUDGET)
+    fam = frozen_family(K.w, nd.s, L, BX); nbfs++; nst += fam.size(); if (fam.size() >= BX) nfull++;
+    { double dt = chrono::duration<double>(chrono::steady_clock::now() - tn0).count(); if (dt > 2.0) fprintf(stderr, "# slow BFS node %zu (depth %d kind %d) W %s |W| %zu |s| %zu states %zu %.1fs\n", ni, nd.depth, nd.kind, w2s(K.w).c_str(), K.w.size(), nd.s.size(), fam.size(), dt); }
+    { string mw; for (auto& w : fam) { string ws = w2s(w); VISRAW[to_string(nd.cls) + "|" + ws] = (int)COMPS.size(); if (mw.empty() || ws.size() < mw.size() || (ws.size() == mw.size() && ws < mw)) mw = ws; }
+      NODECOMP.push_back((int)COMPS.size()); COMPS.push_back({(int)ni, nd.cls, mw, fam.size(), fam.size() >= BX}); }
+    }
+    const size_t famsz = exactnode ? exf.size() : fam.size();
+    for (size_t q = 0; q < famsz; q++) {
+      const W s1 = exactnode ? unpack_w(exf[q]) : fam[q];
+      int wlfast = -1; TorusInfo T;
+      if (exactnode) { if (fast_is_torus(s1, &wlfast)) { T = torus_info(s1); if (!T.torus) { fprintf(stderr, "fast torus test disagrees with torus_info: %s\n", w2s(s1).c_str()); exit(3); } } }
+      else T = torus_info(s1);
+      if (T.torus) {
+        string ty = "T(" + to_string(T.Q) + "," + to_string(T.P) + ")";
+        if (T.Q == 2) {
+          M2 R = refl_U(T, nd.F);
+          bool ok = in_ref(R); nTend[ok ? 0 : 1]++;
+          if (!SIGFILE.empty()) ENDS[w2s(K.w) + "|" + w2s(s1)] = ty + " " + mstr(pnorm(R));
+          if (ok && (int)ndump < DUMPN && (ndumpseen++ % (size_t)DUMPK) == 0) { ndump++; printf("END %s %s %s %s\n", w2s(K.w).c_str(), w2s(s1).c_str(), mstr(nd.F).c_str(), mstr(R).c_str()); }
+          if (!ok) {
+            nesc++; vector<M2> gg = REF; gg.push_back(R); size_t csz = closure(gg, 200).size();
+            if (escByH[mstr(pnorm(R))]++ == 0 && GENS_FOUND.size() < 64) GENS_FOUND.push_back(R);
+            if ((int)nshow < SHOW) { nshow++; printf("ESCAPE reflection %s of %s (%s) in family of W %s, depth %d, group <D,R> size %s; chain%s END %s\n", mstr(pnorm(R)).c_str(), w2s(s1).c_str(), ty.c_str(), w2s(K.w).c_str(), nd.depth,
+                   csz > 200 ? "infinite(>200)" : to_string(csz).c_str(), chain_str((int)ni).c_str(), w2s(s1).c_str()); }
+          }
+        } else nTm++;
+        torusTypes[ty]++;
+      }
+      if (exactnode) {   // Round 36: the words of an exact slice are distinct and the family is new (key map), nothing to record
+        if (nd.depth >= DEPTH || NODES.size() >= MAXNODES) { if (nd.depth < DEPTH) NMAXSKIP++; continue; }   // Round 37: count refusals at the node cap
+        if (T.torus) { if (REENTER && T.Q == 2 && T.P + 2 <= TWL && nd.depth < REDEPTH) spawn(ni, K.w, s1, nd.F, nd.depth + 1, 1, nullptr); continue; }
+        if (wlfast > BWL) continue;
+        WCanon C = wcanon(s1, false); if (!C.ok || C.minlen > BWL) continue;
+        spawn(ni, K.w, s1, nd.F, nd.depth + 1, 0, &C);
+        continue;
+      }
+      // record the state (canonical under Stab(W))
+      auto sc = stab_canon(K, s1); M2 F1 = pnorm(mul(nd.F, minv(sc.second)));
+      string k = keyof(nd.cls, sc.first), dc = mstr(dcoset(F1));
+      auto it = VIS.find(k);
+      if (it != VIS.end()) {
+        if (it->second.first != dc) {
+          ncoinc++; note_g(mul(F1, minv(VISF[k])));
+          if ((int)nshow < SHOW) { nshow++; printf("COINCIDENCE state (%s, %s) frames %s vs %s (recorded by node %d), depth %d; chain%s\n", w2s(K.w).c_str(), w2s(sc.first).c_str(), dc.c_str(), it->second.first.c_str(), it->second.second, nd.depth, chain_str((int)ni).c_str()); }
+          if (CHAINS) dump_coinc("bfs", (int)ni, nd.cls, s1, k, nullptr, nullptr, nd.F);
+        }
+        continue;
+      }
+      VIS[k] = {dc, (int)ni}; VISF[k] = F1; if (CHAINS) VISW[k] = w2s(s1);
+      if (nd.depth >= DEPTH || NODES.size() >= MAXNODES) { if (nd.depth < DEPTH) NMAXSKIP++; continue; }   // Round 37: count refusals at the node cap
+      if (T.torus) {
+        if (REENTER && T.Q == 2 && T.P + 2 <= TWL && nd.depth < REDEPTH) spawn(ni, K.w, s1, nd.F, nd.depth + 1, 1, nullptr);
+        continue;
+      }
+      if (wminlen(s1) > BWL) continue;   // Round 35: minimal length before the level search (same decision)
+      WCanon C = wcanon(s1, false); if (!C.ok || C.minlen > BWL) continue;
+      spawn(ni, K.w, s1, nd.F, nd.depth + 1, 0, &C);
+    }
+    // hub-family teleport
+    if (HUB) {
+      auto hit = HUBC.find(nd.cls);
+      if (hit == HUBC.end()) { hit = HUBC.emplace(nd.cls, hub_partners(K.w)).first; if (!hit->second.empty()) hubClassesMet[w2s(K.w)] = hit->second.size(); }
+      const vector<HubP>& HP = hit->second;
+      if (!HP.empty()) {
+        nhubnodes++;
+        unordered_set<string> famset; bool fsb = false; TorusInfo KT = torus_info(K.w);
+        for (auto& p : HP) {
+          M2 R = mul(mul(nd.F, p.loc), minv(nd.F)); nhubpart++;
+          if (in_ref(R)) { nhubin++; continue; }
+          nhubout++;
+          string hk = to_string(nd.cls) + "|" + w2s(canon_cyc(nd.s)) + "|" + w2s(p.t);
+          if (!hubdone.insert(hk).second) continue;
+          if (exactnode) {   // Round 36: membership of t in the torus family decided exactly by the family key (Lemma K, both ways)
+            bool memk = torus_famkey(p.t, TPx, TQx) == fkey.substr(fkey.find('#') + 1);
+            if (!memk) { nhubsep++; ntexhubsep++; if ((int)nhubshow < HUBSHOW && nhubsep <= 20) { nhubshow++; printf("HUBSEP %s %s %s R %s T(2,%d): family keys differ (exact, Lemma K)\n", w2s(K.w).c_str(), w2s(nd.s).c_str(), w2s(p.t).c_str(), mstr(pnorm(R)).c_str(), p.P); } continue; }
+            ntexhubmem++;
+          }
+          if (!fsb && !exactnode) { for (auto& w : fam) famset.insert(w2s(w)); fsb = true; }
+          bool mem = exactnode ? true : famset.count(w2s(p.t)) > 0; int dist = mem ? 0 : -2; int Lh = max((int)nd.s.size(), (int)p.t.size()) + HSLACK;
+          bool ballcomplete = fam.size() < BUDGET;
+          if (!mem && KT.torus) {   // torus frozen relator x^P y^Q (canonical): exact negative test in Gbar = Z/P * Z/Q
+            int l1 = gbar_len(nd.s, KT.P, KT.Q), l2 = gbar_len(p.t, KT.P, KT.Q);
+            if (l1 != l2) { nhubsep++; if ((int)nhubshow < HUBSHOW && nhubsep <= 20) { nhubshow++; printf("HUBSEP %s %s %s R %s T(2,%d): Gbar=Z/%d*Z/%d syllable lengths %d vs %d (not conjugate)\n", w2s(K.w).c_str(), w2s(nd.s).c_str(), w2s(p.t).c_str(), mstr(pnorm(R)).c_str(), p.P, KT.P, KT.Q, l1, l2); } continue; }
+          }
+          if (!mem && !(ballcomplete && Lh <= L)) { dist = frozen_connect(K.w, nd.s, p.t, Lh, HBUDGET, nullptr); mem = dist >= 0; nhubbfs++; }
+          vector<M2> gg = REF; gg.push_back(R); size_t csz = closure(gg, 200).size();
+          if (mem) {
+            nhubesc++; if (escByH[mstr(pnorm(R))]++ == 0 && GENS_FOUND.size() < 64) GENS_FOUND.push_back(R);
+            if ((int)nhubshow < HUBSHOW) { nhubshow++; printf("HUBESC reflection %s of %s (T(2,%d), %s A,B,e,a=%d,%d,%d,%d) in Fam(W %s, [s %s]) frame %s, %s, depth %d, <D,R> %s; chain%s\n", mstr(pnorm(R)).c_str(), w2s(p.t).c_str(), p.P, p.kind ? "t'" : "t", p.A, p.B, p.e, p.a, w2s(K.w).c_str(), w2s(nd.s).c_str(), mstr(nd.F).c_str(), dist == 0 ? "in BFS ball" : ("frozen distance " + to_string(dist)).c_str(), nd.depth, csz > 200 ? "infinite(>200)" : to_string(csz).c_str(), chain_str((int)ni).c_str()); }
+            if (REENTER && nd.depth < DEPTH && nd.depth < REDEPTH && NODES.size() >= MAXNODES) NMAXSKIP++;   // Round 37
+            if (REENTER && nd.depth < DEPTH && nd.depth < REDEPTH && NODES.size() < MAXNODES && p.P + 2 <= TWL) spawn(ni, K.w, p.t, nd.F, nd.depth + 1, 2, nullptr);
+          } else {
+            nhubopen++;
+            if ((int)nhubshow < HUBSHOW) { nhubshow++; printf("HUBOPEN %s %s %s R %s F %s T(2,%d) %s A,B,e,a=%d,%d,%d,%d depth %d <D,R> %s (not found: %s)\n", w2s(K.w).c_str(), w2s(nd.s).c_str(), w2s(p.t).c_str(), mstr(pnorm(R)).c_str(), mstr(nd.F).c_str(), p.P, p.kind ? "t'" : "t", p.A, p.B, p.e, p.a, nd.depth, csz > 200 ? "infinite(>200)" : to_string(csz).c_str(), (ballcomplete && Lh <= L) ? ("not in the complete L-ball component, L " + to_string(L)).c_str() : ("partner cap " + to_string(Lh) + ", budget " + to_string(HBUDGET)).c_str()); }
+          }
+        }
+      }
+    }
+    { double dt = chrono::duration<double>(chrono::steady_clock::now() - tn0).count(); if (dt > 5.0) fprintf(stderr, "# slow node %zu (depth %d kind %d) W %s |s| %zu states %zu %.1fs\n", ni, nd.depth, nd.kind, w2s(K.w).c_str(), nd.s.size(), fam.size(), dt); }
+    if (ni % 500 == 499) { double el = chrono::duration<double>(chrono::steady_clock::now() - t0).count(); fprintf(stderr, "# node %zu / %zu, %.0fs\n", ni + 1, NODES.size(), el); }
+  }
+  double el = chrono::duration<double>(chrono::steady_clock::now() - t0).count();
+  if (!DUMPCLS.empty()) { FILE* fo = fopen(DUMPCLS.c_str(), "w"); map<int, pair<int, int>> info; for (auto& n : NODES) { auto it = info.find(n.cls); if (it == info.end()) info[n.cls] = {n.depth, 1}; else { it->second.first = min(it->second.first, n.depth); it->second.second++; } }
+    for (auto& kv : info) fprintf(fo, "%s %d %d %d\n", w2s(CL[kv.first].w).c_str(), CL[kv.first].wl, kv.second.first, kv.second.second); fclose(fo); }
+  printf("# nodes %zu (by depth:", NODES.size()); for (auto& kv : nodesbydepth) printf(" %d:%zu", kv.first, kv.second);
+  printf("; by kind:"); for (auto& kv : nodesbykind) printf(" %s:%zu", kv.first == 0 ? "plain" : kv.first == 1 ? "torus-reentry" : kv.first == 2 ? "hub-reentry" : "given", kv.second);
+  printf("), classes %zu, frozen-family searches %zu (hit budget: %zu; skipped as explored components: %zu), states %zu, recorded states %zu\n", CL.size(), nbfs, nfull, nskipcomp, nst, VIS.size());
+  printf("# torus states met:"); for (auto& kv : torusTypes) printf(" %s:%zu", kv.first.c_str(), kv.second); printf("\n");
+  if (REENTER) { printf("# torus re-entry nodes created %zu (hub partners %zu):", nre, nrehub); for (auto& kv : reTypes) printf(" %s:%zu", kv.first.c_str(), kv.second); printf("\n"); }
+  if (HUB) { printf("# hub classes met %zu; hub nodes %zu; Lemma-S T(2,.) partner tests %zu: R in D %zu, R outside D %zu -> member (HUBESC) %zu, separated exactly in Gbar (torus W) %zu, undecided (HUBOPEN) %zu; extra membership searches %zu; hub reading checks failed %zu\n", hubClassesMet.size(), nhubnodes, nhubpart, nhubin, nhubout, nhubesc, nhubsep, nhubopen, nhubbfs, NHUBCHECKFAIL);
+    size_t c = 0; printf("# hub classes (first 30):"); for (auto& kv : hubClassesMet) { if (c++ >= 30) break; printf(" %s(%zu)", kv.first.c_str(), kv.second); } printf("\n"); }
+  printf("# torus tests stopped at the level cap (non-torus): %zu\n", NTORUSCAP);
+  printf("# Round 37: states not expanded because the node cap --maxnodes %zu was reached: %zu%s\n", MAXNODES, NMAXSKIP, NMAXSKIP ? " (NOT A CLOSURE)" : "");
+  if (EXACTT) printf("# exact torus families (Round 36): enumerated %zu (start word longer than every partner bound: %zu), words %zu, block sequences %zu; re-entries into a known family skipped %zu, spawns into a known family %zu, torus-key coincidences outside D %zu; hub partners decided by key: members %zu, separated %zu; precomputed torus levels %zu words (P+Q <= %d, levels over the cap %zu)\n",
+                  NTEXACT, NTEXACTSHORT, ntexwords, NTEXACTSEQ, ntexskip, ntexspawnskip, ntexcoinc, ntexhubmem, ntexhubsep, TLEVELS.size(), TLEVELMAX, TLEVELBIG);
+  printf("# T(2,P) end states: reflection in D %zu, OUTSIDE D %zu; T(m,n) (m,n>=3) end states %zu; frame coincidences outside D %zu; new frozen states skipped (old relator longer than %d in the new frame) %zu; time %.1fs\n", nTend[0], nTend[1], nTm, ncoinc, MCAP, nskipm, el);
+  for (auto& kv : escByH) printf("# escapes with reflection %s : %zu\n", kv.first.c_str(), kv.second);
+  { vector<pair<size_t, string>> v; for (auto& kv : coincByG) v.push_back({kv.second, kv.first}); sort(v.rbegin(), v.rend());
+    printf("# distinct coincidence elements g = F' F^-1: %zu; most frequent:", v.size()); for (size_t i = 0; i < v.size() && i < 8; i++) printf(" [%s]x%zu", v[i].second.c_str(), v[i].first); printf("\n");
+    if (!GENS_FOUND.empty()) { vector<M2> gg = REF; for (auto& g : GENS_FOUND) gg.push_back(g); size_t csz = closure(gg, 500).size();
+      printf("# group generated by D and the first %zu elements found (escape reflections, coincidence elements): %s\n", GENS_FOUND.size(), csz > 500 ? "INFINITE (closure > 500)" : ("finite, order " + to_string(csz)).c_str()); } }
+  // ---------------------------------------------------------------- Round 35: Stab(W) as explicit finite groups
+  map<int, vector<pair<M2, vector<int>>>> STABG;   // class -> elements (matrix, generator sequence), identity first; empty if > 96
+  auto stab_group = [&](int cls) -> const vector<pair<M2, vector<int>>>& {
+    auto it = STABG.find(cls); if (it != STABG.end()) return it->second;
+    vector<pair<M2, vector<int>>> el = {{I2, {}}};
+    const Cls& K = CL[cls];
+    for (size_t i = 0; i < el.size() && el.size() <= 96; i++) for (auto& sg : K.stabs) {
+      M2 m = mul(seq_mat(sg), el[i].first); bool seen = false; for (auto& e : el) if (meq(e.first, m)) { seen = true; break; }
+      if (!seen) { vector<int> q = el[i].second; for (int g : sg) q.push_back(g); el.push_back({m, q}); }
+    }
+    if (el.size() > 96) el.clear();
+    return STABG[cls] = el;
+  };
+  auto dcoset2 = [&](int cls, const M2& F) -> string {   // representative of D F mu(Stab W) (double coset); "?" if Stab infinite
+    const auto& G = stab_group(cls); if (G.empty()) return "?";
+    M2 best = pnorm(F); bool first = true;
+    for (auto& d : REF) for (auto& h : G) { M2 c = pnorm(mul(mul(d, F), h.first)); if (first || make_tuple(c.a, c.b, c.c, c.d) < make_tuple(best.a, best.b, best.c, best.d)) { best = c; first = false; } }
+    return mstr(best);
+  };
+  if (!SIGFILE.empty()) {
+    FILE* fo = fopen(SIGFILE.c_str(), "w");
+    fprintf(fo, "# round35_closure_open signature: wl %d bwl %d L %d budget %zu depth %d reenter %d twl %d hub %d\n", WLMAX, BWL, L, BUDGET, DEPTH, (int)REENTER, TWL, (int)HUB);
+    for (size_t c = 0; c < COMPS.size(); c++) { const Comp& z = COMPS[c]; fprintf(fo, "C %zu %s %s size %zu full %d coset %s dcoset2 %s node %d\n", c, w2s(CL[z.cls].w).c_str(), z.minw.c_str(), z.size, (int)z.full, mstr(dcoset(NODES[z.node].F)).c_str(), dcoset2(z.cls, NODES[z.node].F).c_str(), z.node); }
+    for (size_t n = 0; n < NODES.size(); n++) { const Node& z = NODES[n]; fprintf(fo, "N %zu kind %d depth %d %s %s coset %s comp %d parent %d\n", n, z.kind, z.depth, w2s(CL[z.cls].w).c_str(), w2s(z.s).c_str(), mstr(dcoset(z.F)).c_str(), n < NODECOMP.size() ? NODECOMP[n] : -1, z.parent); }
+    for (auto& kv : ENDS) fprintf(fo, "E %s %s\n", kv.first.c_str(), kv.second.c_str());
+    fclose(fo);
+    set<string> clsset, cc2; for (auto& z : COMPS) { clsset.insert(w2s(CL[z.cls].w)); cc2.insert(w2s(CL[z.cls].w) + "|" + dcoset2(z.cls, NODES[z.node].F)); }
+    printf("# signature: components %zu (budget-full %zu), classes with a component %zu, (class, double coset D F Stab(W)) pairs %zu, distinct T(2,.) end states %zu, nodes not processed (depth/maxnodes) %zu\n",
+           COMPS.size(), (size_t)count_if(COMPS.begin(), COMPS.end(), [](const Comp& z) { return z.full; }), clsset.size(), cc2.size(), ENDS.size(), NODES.size() - NODECOMP.size());
+  }
+  // ---------------------------------------------------------------- Round 35: cross-component family test (loops through longer frozen runs)
+  // Two components (W, s1) [frame F1], (W, s2) [frame F2] of one class, tau in Stab(W): if tau(s1) ~ s2^{+-1} in G_W (Lemma D),
+  // then g = F2 mu(tau) F1^-1 lies in S^(U).  For every (c1, c2, tau) with g outside D a bidirectional frozen BFS with cap
+  // FAMTEST_L (> L) is run; a connection is an exact escape (FAMESC); otherwise the triple stays FAMOPEN (not decided).
+  if (FAMTEST_L > 0) {
+    map<int, vector<int>> bycls; for (size_t c = 0; c < COMPS.size(); c++) bycls[COMPS[c].cls].push_back((int)c);
+    size_t ntri = 0, nneed = 0, nesc2 = 0, nopen2 = 0, ninf = 0, nskipcap = 0, nsepT = 0; auto tf0 = chrono::steady_clock::now();
+    for (auto& kv : bycls) {
+      const auto& G = stab_group(kv.first);
+      if (G.empty()) {   // Round 37: write the class for the decision procedure (round37_exact_infstab.py) instead of only counting it
+        ninf++;
+        if (!INFSTABFILE.empty()) {
+          static FILE* fi = nullptr; if (!fi) { fi = fopen(INFSTABFILE.c_str(), "w"); fprintf(fi, "# round37_exact_open INFSTAB blocks: wl %d bwl %d L %d exacttorus %d\nREF", WLMAX, BWL, L, (int)EXACTT); for (auto& m : REF) fprintf(fi, " %s", mstr(m).c_str()); fprintf(fi, "\n"); }
+          const Cls& K = CL[kv.first];
+          fprintf(fi, "INFSTAB W %s wl %d components %zu\n", w2s(K.w).c_str(), K.wl, kv.second.size());
+          for (auto& sg : K.stabs) fprintf(fi, "STAB %s %s\n", seqstr(sg).c_str(), mstr(seq_mat(sg)).c_str());
+          for (int c : kv.second) { const Comp& z = COMPS[c]; const Node& nz = NODES[z.node]; fprintf(fi, "COMP %d s %s F %s size %zu full %d node %d depth %d kind %d\n", c, w2s(nz.s).c_str(), mstr(nz.F).c_str(), z.size, (int)z.full, z.node, nz.depth, nz.kind); }
+          fprintf(fi, "END\n"); fflush(fi);
+        }
+        printf("INFSTAB class %s (WL %d, %zu components, %zu Stab generators): not enumerable by the family test%s\n", w2s(CL[kv.first].w).c_str(), CL[kv.first].wl, kv.second.size(), CL[kv.first].stabs.size(), INFSTABFILE.empty() ? " (use --infstab FILE)" : ", written for round37_exact_infstab.py");
+        continue;
+      }
+      const W& Wc = CL[kv.first].w;
+      for (size_t i = 0; i < kv.second.size(); i++) for (size_t j = i; j < kv.second.size(); j++) {
+        const Comp& c1 = COMPS[kv.second[i]]; const Comp& c2 = COMPS[kv.second[j]];
+        const Node& n1 = NODES[c1.node]; const Node& n2 = NODES[c2.node];
+        for (auto& h : G) {
+          ntri++;
+          M2 g = mul(mul(n2.F, h.first), minv(n1.F));
+          if (in_ref(g)) continue;
+          nneed++;
+          if ((int)nneed > FAMTEST_MAX) { nskipcap++; continue; }
+          W ts = n1.s; for (int q : h.second) ts = gen_subst(q, ts); cyc_reduce(ts);
+          int d;
+          if (EXACTT && CL[kv.first].torus) {   // Round 36: exact decision in a torus family (Lemma K): equal keys <=> same family
+            int P, Q; torus_PQ(Wc, P, Q); d = torus_famkey(ts, P, Q) == torus_famkey(n2.s, P, Q) ? 0 : -1;
+            if (d < 0) { nsepT++; continue; }
+          } else d = frozen_connect(Wc, ts, n2.s, FAMTEST_L, FAMTEST_B, nullptr);
+          if (d >= 0) { nesc2++; printf("FAMESC W %s comps %d %d tau %s g %s distance %d (cap %d)\n", w2s(Wc).c_str(), kv.second[i], kv.second[j], seqstr(h.second).c_str(), mstr(pnorm(g)).c_str(), d, FAMTEST_L); }
+          else { nopen2++; if ((int)nopen2 <= FAMTEST_SHOW) printf("FAMOPEN W %s s1 %s tau %s -> %s s2 %s g %s (cap %d, budget %zu)\n", w2s(Wc).c_str(), w2s(n1.s).c_str(), seqstr(h.second).c_str(), w2s(ts).c_str(), w2s(n2.s).c_str(), mstr(pnorm(g)).c_str(), FAMTEST_L, FAMTEST_B); }
+        }
+      }
+    }
+    double tf = chrono::duration<double>(chrono::steady_clock::now() - tf0).count();
+    printf("# family test (cap %d, budget %zu): classes %zu (Stab infinite/large: %zu), (component pair, tau) triples %zu, with g outside D %zu: connected (FAMESC) %zu, not connected (FAMOPEN) %zu, skipped by --famtestmax %zu; %.1fs\n", FAMTEST_L, FAMTEST_B, bycls.size(), ninf, ntri, nneed, nesc2, nopen2, nskipcap, tf);
+    if (EXACTT) printf("# family test, torus classes (exact keys): separated exactly %zu (not counted as FAMOPEN)\n", nsepT);
+  }
+  return 0;
+}

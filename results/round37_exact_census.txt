@@ -1,0 +1,83 @@
+# Round 37, track exact: structural census of the frozen classes of two closures (research/round-37-exact.md §2.1).
+# Program: experiments/round37_exact_census.py (definitions in its docstring; C'(lambda) by the longest piece of the symmetrised closure,
+# Brown = psi-height along W attains its maximum and its minimum exactly once each, infstab = ab(W) primitive and W conjugate into <x, yxy^-1>
+# after normalisation).
+# 1. F3 bwl 21 closure (Round 36 fthree run reproduced in results/round37_exact_infstab.txt), class words of the C lines of its --sig file:
+#    python3 experiments/round37_exact_census.py f3b21.sig
+== runs/f3b21.sig: 77686 distinct classes
+  all                                                              77686  (100.0 %)
+  torus                                                                0  (0.0 %)
+  C'(1/6)                                                           8029  (10.3 %)
+  C'(1/4)                                                          59631  (76.8 %)
+  C'(1/4)-T(4)                                                         0  (0.0 %)
+  C'(1/3)                                                          74138  (95.4 %)
+  Brown (free-by-cyclic)                                           65439  (84.2 %)
+  infstab                                                              4  (0.0 %)
+  any explicit (torus, C'(1/6), C'(1/4)-T(4), Brown, infstab)      66823  (86.0 %)
+  by WL: WL all Brown C'(1/6) C'(1/4)-T(4) infstab
+     11      12      11     0     0     0
+     12       6       6     0     0     0
+     13      60      56     2     0     0
+     14      78      68     2     0     0
+     15     396     354     0     0     0
+     16     417     359     0     0     0
+     17    2547    2240     0     0     0
+     18    2156    1818     6     0     0
+     19   12936   11105  2229     0     1
+     20   10648    8783  1210     0     0
+     21   48430   40639  4580     0     3
+# 2. V20b bwl 25 L 26 exact closure (results/round37_exact_runs.txt), its --dumpclasses file (174,671 class words; the 2 torus classes are
+#    the re-entered torus relators x^5y^2 and x^11y^2):
+#    python3 experiments/round37_exact_census.py cls_v20b_b25_L26.txt
+== runs/cls_v20b_b25_L26.txt: 174671 distinct classes
+  all                                                             174671  (100.0 %)
+  torus                                                                2  (0.0 %)
+  C'(1/6)                                                          22999  (13.2 %)
+  C'(1/4)                                                         131354  (75.2 %)
+  C'(1/4)-T(4)                                                         0  (0.0 %)
+  C'(1/3)                                                         168778  (96.6 %)
+  Brown (free-by-cyclic)                                          148352  (84.9 %)
+  infstab                                                              0  (0.0 %)
+  any explicit (torus, C'(1/6), C'(1/4)-T(4), Brown, infstab)     152320  (87.2 %)
+  by WL: WL all Brown C'(1/6) C'(1/4)-T(4) infstab
+      7       1       1     0     0     0
+     13       2       2     0     0     0
+     14       1       1     0     0     0
+     15      18      17     0     0     0
+     16       9       9     0     0     0
+     17     143     134     0     0     0
+     18     102      90     0     0     0
+     19    1082     978     7     0     0
+     20     718     604     8     0     0
+     21    7206    6486    40     0     0
+     22    4383    3645    30     0     0
+     23   33190   28750   353     0     0
+     24   23186   19135   187     0     0
+     25  104630   88500 22374     0     0
+# 3. F3 bwl 22 L 26 exact closure (results/round37_exact_runs.txt), its --dumpclasses file (218,954 class words; 2 torus classes = re-entered x^5y^2, x^7y^2):
+#    python3 experiments/round37_exact_census.py cls_f3b22_L26.txt
+== runs/cls_f3b22_L26.txt: 218954 distinct classes
+  all                                                             218954  (100.0 %)
+  torus                                                                2  (0.0 %)
+  C'(1/6)                                                          18902  (8.6 %)
+  C'(1/4)                                                         177796  (81.2 %)
+  C'(1/4)-T(4)                                                         0  (0.0 %)
+  C'(1/3)                                                         211404  (96.6 %)
+  Brown (free-by-cyclic)                                          186953  (85.4 %)
+  infstab                                                              4  (0.0 %)
+  any explicit (torus, C'(1/6), C'(1/4)-T(4), Brown, infstab)     189760  (86.7 %)
+  by WL: WL all Brown C'(1/6) C'(1/4)-T(4) infstab
+      7       1       1     0     0     0
+      9       1       1     0     0     0
+     11      12      11     0     0     0
+     12       6       6     0     0     0
+     13      60      56     2     0     0
+     14      78      68     2     0     0
+     15     418     376     0     0     0
+     16     428     370     0     0     0
+     17    2884    2571     0     0     0
+     18    2286    1945     6     0     0
+     19   19174   16855  3146     0     1
+     20   11931    9965  1374     0     0
+     21  110270   95917 10102     0     3
+     22   71405   58811  4270     0     0
