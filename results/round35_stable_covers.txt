@@ -1,0 +1,278 @@
+Round 35 stable: orbifold groups Gamma(P) on the low-twist members of candidate components (research/round-35-stable.md section 2).
+Counts: |Hom(Gamma(P), G)| from experiments/round35_stable_homcount.cpp; each line: tw, |Hom(pi_1 P, G)| (0 = not computed), |Hom(Gamma, G)| (-1 = aborted), #epimorphisms : #classes.
+Free values (Gamma = (Z/2)^{*tw}): tw=1: 1+i(G); tw=2: 36 (D5), 64 (D7), 100 (S4), 256 (A5); tw=3: 216 (D5), 512 (D7), 1000 (S4), 4096 (A5); tw=4: 1296 (D5).
+Files *_D5surv / *_S4surv are the classes with the free value (or aborted) passed to the next test (experiments/round35_stable_filter.py).
+GAP verdicts: experiments/round35_stable_cover.g (FREE = Tietze proof that pi_1(P~) is free of rank tw-1; NOTFREE:<certificate>; TIMEOUT = chunk time limit).
+
+== Enumerations (round35_stable_mm --dumptw 3 (E562 cap 22: --dumptw 4); moves T,Tinv,N,Ninv)
+-- v20ccap13
+status=exhausted states=489725 expanded=489725 minV=10 secs=91.5 byV={10: 1, 11: 127, 12: 11199, 13: 478398} minTw=3
+  (V,tw)={(10,5): 1, (11,4): 6, (11,5): 50, (11,6): 10, (11,7): 32, (11,8): 21, (11,9): 4, (11,10): 4, (12,3): 1, (12,4): 232, (12,5): 1747, (12,6): 1145, (12,7): 3117, (12,8): 2520, (12,9): 1393, (12,10): 850, (12,11): 134, (12,12): 59, (12,13): 1, (13,3): 147, (13,4): 4123, (13,5): 34057, (13,6): 45599, (13,7): 91199, (13,8): 128389, (13,9): 77534, (13,10): 69608, (13,11): 17496, (13,12): 9307, (13,13): 775, (13,14): 164}
+
+-- v22cap15
+status=exhausted states=115846 expanded=115846 minV=13 secs=25.1 byV={13: 10, 14: 2011, 15: 113825} minTw=3
+  (V,tw)={(13,7): 10, (14,5): 8, (14,6): 117, (14,7): 785, (14,8): 410, (14,9): 531, (14,10): 125, (14,11): 25, (14,12): 9, (14,13): 1, (15,3): 210, (15,4): 135, (15,5): 1286, (15,6): 6904, (15,7): 21747, (15,8): 31886, (15,9): 19837, (15,10): 21556, (15,11): 4854, (15,12): 4074, (15,13): 1078, (15,14): 222, (15,15): 33, (15,16): 3}
+
+-- r137cap12
+status=exhausted states=5120029 expanded=5120029 minV=9 secs=833.2 byV={9: 12, 10: 1498, 11: 126502, 12: 4992017} minTw=2
+  (V,tw)={(9,4): 2, (9,6): 2, (9,7): 7, (9,9): 1, (10,3): 2, (10,4): 112, (10,5): 83, (10,6): 382, (10,7): 571, (10,8): 143, (10,9): 180, (10,10): 17, (10,11): 8, (11,2): 71, (11,3): 176, (11,4): 5368, (11,5): 7049, (11,6): 25830, (11,7): 36763, (11,8): 24116, (11,9): 20280, (11,10): 4760, (11,11): 1967, (11,12): 122, (12,2): 2812, (12,3): 4503, (12,4): 137143, (12,5): 236427, (12,6): 816676, (12,7): 1218055, (12,8): 1169042, (12,9): 853817, (12,10): 404191, (12,11): 119366, (12,12): 28388, (12,13): 1597}
+
+-- v20acap15
+status=timelimit states=1066339 expanded=1000448 minV=13 secs=240.1 byV={13: 170, 14: 24188, 15: 1041981} minTw=2
+  (V,tw)={(13,5): 25, (13,6): 40, (13,7): 59, (13,8): 25, (13,9): 14, (13,10): 7, (14,2): 65, (14,4): 246, (14,5): 1755, (14,6): 3299, (14,7): 5680, (14,8): 5241, (14,9): 4284, (14,10): 2401, (14,11): 892, (14,12): 267, (14,13): 51, (14,14): 7, (15,2): 2272, (15,4): 9527, (15,5): 44086, (15,6): 105915, (15,7): 179613, (15,8): 219001, (15,9): 194206, (15,10): 156792, (15,11): 79774, (15,12): 36236, (15,13): 11844, (15,14): 2253, (15,15): 432, (15,16): 30}
+
+-- v20bcap16
+status=timelimit states=905559 expanded=762624 minV=14 secs=240.5 byV={14: 104, 15: 15090, 16: 890365} minTw=2
+  (V,tw)={(14,4): 38, (14,5): 2, (14,6): 18, (14,7): 25, (14,8): 11, (14,9): 6, (14,10): 4, (15,2): 3, (15,3): 7, (15,4): 2349, (15,5): 603, (15,6): 3512, (15,7): 2763, (15,8): 1707, (15,9): 2166, (15,10): 1094, (15,11): 545, (15,12): 277, (15,13): 51, (15,14): 6, (15,15): 6, (15,16): 1, (16,2): 240, (16,3): 414, (16,4): 55903, (16,5): 37360, (16,6): 110463, (16,7): 144679, (16,8): 99445, (16,9): 186347, (16,10): 96383, (16,11): 91375, (16,12): 41964, (16,13): 18094, (16,14): 5583, (16,15): 1932, (16,16): 135, (16,17): 48}
+
+-- f8cap18
+status=timelimit states=970702 expanded=705280 minV=16 secs=240.1 byV={16: 97, 17: 14501, 18: 956104} minTw=3
+  (V,tw)={(16,5): 34, (16,6): 39, (16,7): 5, (16,8): 9, (16,9): 9, (16,11): 1, (17,3): 20, (17,4): 255, (17,5): 2574, (17,6): 2539, (17,7): 2776, (17,8): 3159, (17,9): 1284, (17,10): 955, (17,11): 649, (17,12): 161, (17,13): 109, (17,14): 11, (17,15): 9, (18,3): 1437, (18,4): 10467, (18,5): 82282, (18,6): 106240, (18,7): 137676, (18,8): 180078, (18,9): 120882, (18,10): 122659, (18,11): 93411, (18,12): 50944, (18,13): 33471, (18,14): 10302, (18,15): 5541, (18,16): 450, (18,17): 264}
+
+-- e562cap21
+status=exhausted states=4596 expanded=4596 minV=20 secs=1.1 byV={20: 48, 21: 4548} minTw=7
+  (V,tw)={(20,8): 3, (20,11): 2, (20,12): 8, (20,13): 10, (20,14): 8, (20,15): 14, (20,16): 3, (21,7): 33, (21,8): 156, (21,9): 123, (21,10): 102, (21,11): 338, (21,12): 773, (21,13): 832, (21,14): 881, (21,15): 842, (21,16): 387, (21,17): 54, (21,18): 21, (21,19): 6}
+
+-- e562cap22
+status=timelimit states=1609631 expanded=1483008 minV=20 secs=400.1 byV={20: 133, 21: 26314, 22: 1583184} minTw=4
+  (V,tw)={(20,7): 1, (20,8): 22, (20,9): 26, (20,10): 10, (20,11): 20, (20,12): 13, (20,13): 15, (20,14): 9, (20,15): 14, (20,16): 3, (21,4): 1, (21,6): 41, (21,7): 300, (21,8): 1993, (21,9): 2337, (21,10): 2663, (21,11): 3389, (21,12): 3510, (21,13): 3547, (21,14): 3006, (21,15): 3263, (21,16): 1420, (21,17): 682, (21,18): 139, (21,19): 20, (21,20): 3, (22,4): 114, (22,6): 1663, (22,7): 14242, (22,8): 57220, (22,9): 80668, (22,10): 108851, (22,11): 166141, (22,12): 216033, (22,13): 239894, (22,14): 245005, (22,15): 220253, (22,16): 142699, (22,17): 60627, (22,18): 23550, (22,19): 5000, (22,20): 1059, (22,21): 159, (22,22): 6}
+
+(B3 Bing cap 4: 2,207 classes; C4 cap 10: 16,422; C4 cap 11: 1,801,776; R107small cap 12: 26,479; U18asmall cap 12: 80,492 -- all exhausted, identical to Rounds 33/34.)
+
+== Homomorphism counts (scratch file name: component_tw_group)
+-- b3_A5
+  tw=1 |Hom(pi1 P)|=1 |Hom(Gamma)|=16 epi=0 : 254
+  tw=2 |Hom(pi1 P)|=1 |Hom(Gamma)|=256 epi=0 : 592
+  tw=2 |Hom(pi1 P)|=1 |Hom(Gamma)|=616 epi=360 : 5
+  tw=2 |Hom(pi1 P)|=1 |Hom(Gamma)|=1456 epi=1080 : 51
+  tw=2 |Hom(pi1 P)|=1 |Hom(Gamma)|=1696 epi=1200 : 8
+-- b3_tw3_D5
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=216 epi=180 : 720
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=236 epi=200 : 16
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=256 epi=220 : 14
+-- b3_tw3_S4
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1000 epi=312 : 466
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1048 epi=360 : 8
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1192 epi=504 : 27
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1720 epi=984 : 173
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=2392 epi=1584 : 3
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=3640 epi=2760 : 43
+-- c4_D7
+  tw=2 |Hom(pi1 P)|=0 |Hom(Gamma)|=64 epi=42 : 4431
+-- c4_S4
+  tw=2 |Hom(pi1 P)|=0 |Hom(Gamma)|=172 epi=72 : 2827
+  tw=2 |Hom(pi1 P)|=0 |Hom(Gamma)|=292 epi=144 : 351
+  tw=2 |Hom(pi1 P)|=0 |Hom(Gamma)|=364 epi=216 : 1253
+-- c4cap10_A5
+  tw=2 |Hom(pi1 P)|=1 |Hom(Gamma)|=1336 epi=960 : 9
+  tw=2 |Hom(pi1 P)|=1 |Hom(Gamma)|=1576 epi=1320 : 43
+  tw=2 |Hom(pi1 P)|=1 |Hom(Gamma)|=2056 epi=1560 : 116
+-- c4cap10_tw3_D5
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=216 epi=180 : 84
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=236 epi=200 : 480
+-- c4cap10_tw3_S4
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1000 epi=312 : 3
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=2104 epi=1320 : 3
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=2680 epi=1872 : 78
+-- c4cap11_D5
+  tw=2 |Hom(pi1 P)|=0 |Hom(Gamma)|=36 epi=20 : 4431
+  tw=2 |Hom(pi1 P)|=0 |Hom(Gamma)|=76 epi=60 : 3837
+-- c4last_A5
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=8776 epi=6960 : 1
+-- c4tw3_A5
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=-1 epi=-1 : 101
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=4816 epi=3000 : 130
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=5296 epi=3480 : 8
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=8056 epi=6240 : 18
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=8776 epi=6960 : 76
+-- c4tw3_D5
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=216 epi=180 : 23175
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=236 epi=200 : 13777
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=336 epi=300 : 3567
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=356 epi=320 : 21
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=456 epi=420 : 816
+-- c4tw3_D7
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=512 epi=462 : 333
+-- c4tw3_S4
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=-1 epi=-1 : 16
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1000 epi=312 : 317
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1048 epi=360 : 30
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1096 epi=408 : 134
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1192 epi=504 : 84
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1240 epi=552 : 3
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1288 epi=576 : 18
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1720 epi=984 : 30
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1720 epi=1032 : 162
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1768 epi=1032 : 6
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1816 epi=1080 : 21
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1912 epi=1176 : 84
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=2104 epi=1320 : 356
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=2152 epi=1368 : 51
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=2248 epi=1464 : 8222
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=2344 epi=1608 : 44
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=2392 epi=1584 : 533
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=2440 epi=1632 : 15
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=2584 epi=1752 : 3
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=2632 epi=1824 : 173
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=2680 epi=1872 : 2509
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=2824 epi=2016 : 8285
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=3016 epi=2208 : 18
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=3640 epi=2760 : 82
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=3832 epi=2952 : 1979
+-- e562cap22_D5
+  tw=4 |Hom(pi1 P)|=0 |Hom(Gamma)|=1436 epi=1360 : 115
+-- f8cap18_tw3_D5
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=216 epi=180 : 30
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=336 epi=300 : 1427
+-- f8cap18_tw3_S4
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=2200 epi=1392 : 30
+-- r107_aborted_A5
+  tw=2 |Hom(pi1 P)|=0 |Hom(Gamma)|=1816 epi=1560 : 35
+-- r107cap12_A5
+  tw=2 |Hom(pi1 P)|=1 |Hom(Gamma)|=-1 epi=-1 : 35
+  tw=2 |Hom(pi1 P)|=1 |Hom(Gamma)|=1816 epi=1560 : 906
+-- r107cap12_tw3_D5
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=216 epi=180 : 39
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=236 epi=200 : 15
+-- r107cap12_tw3_S4
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1000 epi=312 : 18
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1096 epi=408 : 12
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=2296 epi=1488 : 9
+-- r137cap12_tw2_A5
+  tw=2 |Hom(pi1 P)|=0 |Hom(Gamma)|=-1 epi=-1 : 2
+  tw=2 |Hom(pi1 P)|=0 |Hom(Gamma)|=736 epi=480 : 566
+  tw=2 |Hom(pi1 P)|=0 |Hom(Gamma)|=976 epi=720 : 3
+  tw=2 |Hom(pi1 P)|=0 |Hom(Gamma)|=1216 epi=960 : 362
+  tw=2 |Hom(pi1 P)|=0 |Hom(Gamma)|=1696 epi=1440 : 572
+-- r137cap12_tw2_D5
+  tw=2 |Hom(pi1 P)|=0 |Hom(Gamma)|=36 epi=20 : 2716
+  tw=2 |Hom(pi1 P)|=0 |Hom(Gamma)|=76 epi=60 : 167
+-- r137cap12_tw2_S4
+  tw=2 |Hom(pi1 P)|=0 |Hom(Gamma)|=100 epi=0 : 1505
+  tw=2 |Hom(pi1 P)|=0 |Hom(Gamma)|=484 epi=336 : 1211
+-- r137cap12_tw3_D5
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=216 epi=180 : 3510
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=236 epi=200 : 951
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=256 epi=220 : 3
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=456 epi=420 : 184
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=476 epi=440 : 33
+-- r137cap12_tw3_S4
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1048 epi=360 : 30
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1096 epi=408 : 120
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1288 epi=576 : 197
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1336 epi=624 : 38
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1384 epi=672 : 183
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1432 epi=720 : 15
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1720 epi=984 : 35
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=2152 epi=1368 : 2853
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=3256 epi=2376 : 39
+-- u18cap12_tw3_D5
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=216 epi=180 : 3
+-- u18cap12_tw3_S4
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1720 epi=984 : 3
+-- v20acap15_A5
+  tw=2 |Hom(pi1 P)|=0 |Hom(Gamma)|=-1 epi=-1 : 41
+  tw=2 |Hom(pi1 P)|=0 |Hom(Gamma)|=496 epi=240 : 2296
+-- v20acap15_D5
+  tw=2 |Hom(pi1 P)|=0 |Hom(Gamma)|=36 epi=20 : 2337
+-- v20acap15_S4
+  tw=2 |Hom(pi1 P)|=0 |Hom(Gamma)|=100 epi=0 : 2337
+-- v20bcap16_tw2_D5
+  tw=2 |Hom(pi1 P)|=0 |Hom(Gamma)|=76 epi=60 : 243
+-- v20bcap16_tw3_D5
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=216 epi=180 : 412
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=236 epi=200 : 9
+-- v20bcap16_tw3_S4
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=-1 epi=-1 : 3
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=2584 epi=1776 : 409
+-- v20ccap13_tw3_D5
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=236 epi=200 : 15
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=336 epi=300 : 133
+-- v22cap15_tw3_D5
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=216 epi=180 : 210
+-- v22cap15_tw3_S4
+  tw=3 |Hom(pi1 P)|=0 |Hom(Gamma)|=1720 epi=984 : 210
+
+== GAP verdicts (verdict:certificate type : count)
+-- b3
+      254  tw=1 FREE 
+      590  tw=2 FREE 
+        5  tw=2 NOTFREE A5
+       23  tw=2 NOTFREE lowindex2
+       29  tw=2 NOTFREE lowindex3
+        9  tw=2 NOTFREE lowindex4
+-- b3tw3
+      447  tw=3 FREE 
+       19  tw=3 UNDECIDED 
+-- c4cap10_tw2
+      117  tw=2 NOTFREE lowindex2
+       11  tw=2 NOTFREE lowindex3
+       40  tw=2 NOTFREE lowindex4
+-- c4cap10_tw3
+       20  tw=3 NOTFREE lowindex2
+       24  tw=3 NOTFREE lowindex3
+      235  tw=3 NOTFREE lowindex4
+-- c4cap10_tw3_S4surv
+        2  tw=3 NOTFREE lowindex3
+        1  tw=3 NOTFREE lowindex4
+-- c4rest
+        1  tw=0 TIMEOUT 
+       13  tw=3 NOTFREE A5
+        1  tw=3 NOTFREE lowindex2
+       10  tw=3 NOTFREE lowindex3
+        9  tw=3 NOTFREE lowindex4
+-- c4tw3_surv
+        4  tw=0 TIMEOUT 
+       29  tw=3 NOTFREE A5
+      100  tw=3 NOTFREE lowindex3
+       86  tw=3 NOTFREE lowindex4
+-- r107cap12_tw23
+      607  tw=2 NOTFREE A5
+        9  tw=3 NOTFREE lowindex2
+       13  tw=3 NOTFREE lowindex3
+       26  tw=3 NOTFREE lowindex4
+-- r107cap12_tw3_S4surv
+        6  tw=3 NOTFREE lowindex3
+       12  tw=3 NOTFREE lowindex4
+-- r137_ab
+        2  tw=2 NOTFREE lowindex2
+-- u18cap12_tw3
+        3  tw=3 NOTFREE lowindex4
+-- v20a_ab
+       41  tw=2 NOTFREE lowindex2
+-- v20b_ab
+        1  tw=3 NOTFREE lowindex3
+        2  tw=3 NOTFREE lowindex4
+
+== Spot checks GAP GQuotients(Gamma, A5) (simplified presentation) vs C++ epimorphism counts
+V20asmall cap 15, first three tw=2 classes: 2 classes up to Aut(A5) each = 240 epimorphisms (C++ 240)
+R137small cap 12, one class per A5 count 1216/1696/736/976: 8/12/4/6 classes = 960/1440/480/720 epimorphisms (C++ the same)
+
+== C4 cap 11, tw = 3: union of certificates on the 333 S4-survivors (A5 count != 4096, or GAP NOTFREE)
+A5 count certified: 232  GAP NOTFREE: 248  GAP FREE: 0  union certified: 332 of 333
+uncertified indices (positions in c4tw3_S4surv.lt): [219]
+index 219 (GAP TIMEOUT, A5 aborted at 3e7 nodes): homcount A5 --maxnodes 3000000000 gives: 3 11 0 8776 6960 4096 6960  (|Hom| = 8776 != 4096: certified)
+=> all 333 S4-survivors certified; C4 cap 11 tw = 3: 41,356 / 41,356 certified (D5: 18,181; S4: 22,842; last 333: A5 / GAP)
+
+== Joins (round35_stable_join.py)
+b3cap4.lt: 656 classes with tw = 2; GAP results 656; homcount results 656
+     590  GAP=FREE        C++: hom=256 epi=0 nondih=no
+      51  GAP=NOTFREE     C++: hom=1456 epi=1080 nondih=yes
+       8  GAP=NOTFREE     C++: hom=1696 epi=1200 nondih=yes
+       5  GAP=NOTFREE     C++: hom=616 epi=360 nondih=yes
+       2  GAP=NOTFREE     C++: hom=256 epi=0 nondih=no
+FREE (pi_1(P~) free of rank tw-1, proved by Tietze in GAP): 590
+inconsistencies: 0 []
+c4cap10.lt: 168 classes with tw = 2; GAP results 168; homcount results 168
+     116  GAP=NOTFREE     C++: hom=2056 epi=1560 nondih=no
+      43  GAP=NOTFREE     C++: hom=1576 epi=1320 nondih=no
+       9  GAP=NOTFREE     C++: hom=1336 epi=960 nondih=no
+FREE (pi_1(P~) free of rank tw-1, proved by Tietze in GAP): 0
+inconsistencies: 0 []
+r107cap12.lt: 941 classes with tw = 2; GAP results 607; homcount results 941
+     583  GAP=NOTFREE     C++: hom=1816 epi=1560 nondih=no
+     323  GAP=-           C++: hom=1816 epi=1560 nondih=no
+      24  GAP=NOTFREE     C++: hom=1816 epi=1560 nondih=yes
+      11  GAP=-           C++: hom=1816 epi=1560 nondih=yes
+FREE (pi_1(P~) free of rank tw-1, proved by Tietze in GAP): 0
+inconsistencies: 0 []
