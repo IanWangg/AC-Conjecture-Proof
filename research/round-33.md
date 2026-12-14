@@ -112,3 +112,5 @@ The round settled five things:
    - Extend the census beyond rank 5 and beyond Morita classes.
    - Continue the exhaustive (V, tw) components on the 9–10-vertex spines.
 5. **E562.** Give it the full candidate treatment: a certified special spine, state sums, and the bridge tests above.
+
+*(Corrections, Round 34: key test H does not by itself lower the cap at which E977's escape is found; the open-end continuation of the cap-34 closure does ([round-34-openend §2.2](round-34-openend.md)). The conjectured normalisation Z_new = c^χ Z_Fib5² on H¹(X;ℤ/2) = 0 is right exactly when χ = 1; in general Z_new = ½·2^{−χ}·Σ_a Z_Fib5(X̃_a) ([round-34-stable Theorem 2.1](round-34-stable.md)).)*
