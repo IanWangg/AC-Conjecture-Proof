@@ -1,0 +1,199 @@
+# Round 38, track census: randomized matrix screens of C1 = (x^4 y x^-3 y, x y^7 x y^-4) with experiments/round38_census_mscan.c
+# H1 = <x,y | x^7, y^11, (x^-3 y)^2, (y^-4 x)^2>, parameters b,q,d = 3,11,4: y = x^3 s, test y^11 = 1, (y^7 x)^2 = 1 (projectively for proj=1),
+# every hit re-checked on the original relators. Modes: gl (exactly uniform GL-conjugates; SL(n,p) only), walk (random walk),
+# fast (batched walk with trace and vector prefilters; heuristic uniformity), bfs (exhaustive class enumeration, controls).
+# Inputs: experiments/round38_census_export.g (HN, ON, Ly, J4 from ATLAS v3), export2.g (controls, SL(4,11), SL(6,3)),
+# export3.g (SL(4,23), Sp(4,43)). Build: gcc -O3 -march=native -o mscan experiments/round38_census_mscan.c -lm
+
+######## batch 1: nice -n 10 bash -c 'ulimit -v 3000000; bash experiments/round38_census_screen1.sh'
+== controls (census class (4,3,8,5) -> PSL(2,13), parameters 3,13,5)
+mscan p=5 n=14 proj=0 gens=2 x-classes=3 s-classes=1  H: b=3 q=13 d=5  mode=bfs N=0
+HIT x-rep 2: original relators scalar/identity 1 1, y non-scalar 1
+HIT x-rep 2: original relators scalar/identity 1 1, y non-scalar 1
+HIT x-rep 2: original relators scalar/identity 1 1, y non-scalar 1
+HIT x-rep 2: original relators scalar/identity 1 1, y non-scalar 1
+HIT x-rep 2: original relators scalar/identity 1 1, y non-scalar 1
+RESULT mode=bfs x-class 0 s-class 0: class size 91, enumerated 91 (complete), solutions 0
+RESULT mode=bfs x-class 1 s-class 0: class size 91, enumerated 91 (complete), solutions 0
+RESULT mode=bfs x-class 2 s-class 0: class size 91, enumerated 91 (complete), solutions 14
+DONE total verified hits 14
+mscan p=13 n=2 proj=1 gens=2 x-classes=3 s-classes=1  H: b=3 q=13 d=5  mode=gl N=20000
+HIT x-rep 1: original relators scalar/identity 1 1, y non-scalar 1
+HIT x-rep 1: original relators scalar/identity 1 1, y non-scalar 1
+HIT x-rep 1: original relators scalar/identity 1 1, y non-scalar 1
+HIT x-rep 1: original relators scalar/identity 1 1, y non-scalar 1
+HIT x-rep 1: original relators scalar/identity 1 1, y non-scalar 1
+RESULT mode=gl x-class 0 s-class 0 (class size 182): samples 20000, hits 0
+RESULT mode=gl x-class 1 s-class 0 (class size 182): samples 20000, hits 3200
+RESULT mode=gl x-class 2 s-class 0 (class size 182): samples 20000, hits 0
+DONE total verified hits 3200
+mscan p=5 n=14 proj=0 gens=2 x-classes=3 s-classes=1  H: b=3 q=13 d=5  mode=fast N=25600
+HIT x-rep 2: original relators scalar/identity 1 1, y non-scalar 1
+HIT x-rep 2: original relators scalar/identity 1 1, y non-scalar 1
+HIT x-rep 2: original relators scalar/identity 1 1, y non-scalar 1
+HIT x-rep 2: original relators scalar/identity 1 1, y non-scalar 1
+HIT x-rep 2: original relators scalar/identity 1 1, y non-scalar 1
+RESULT mode=fast x-class 0 s-class 0 (class size 91): samples 25600, hits 0
+RESULT mode=fast x-class 1 s-class 0 (class size 91): samples 25600, hits 0
+RESULT mode=fast x-class 2 s-class 0 (class size 91): samples 25600, hits 3867
+  prefilter passes: trace 11782, vector (y^q) 11782, vector (second relation) 3867 (s-class 0)
+DONE total verified hits 3867
+== PSL(4,11) (SL(4,11), projective, uniform GL-conjugates)
+mscan p=11 n=4 proj=1 gens=2 x-classes=2 s-classes=2  H: b=3 q=11 d=4  mode=gl N=30000000
+RESULT mode=gl x-class 0 s-class 0 (class size 2.37565e+08): samples 30000000, hits 0
+RESULT mode=gl x-class 1 s-class 0 (class size 2.37565e+08): samples 30000000, hits 0
+RESULT mode=gl x-class 0 s-class 1 (class size 1.94725e+08): samples 30000000, hits 0
+RESULT mode=gl x-class 1 s-class 1 (class size 1.94725e+08): samples 30000000, hits 0
+DONE total verified hits 0
+== PSL(6,3) (SL(6,3), projective, uniform GL-conjugates)
+mscan p=3 n=6 proj=1 gens=2 x-classes=1 s-classes=2  H: b=3 q=11 d=4  mode=gl N=30000000
+RESULT mode=gl x-class 0 s-class 0 (class size 7.22432e+07): samples 30000000, hits 0
+RESULT mode=gl x-class 0 s-class 1 (class size 2.47691e+08): samples 30000000, hits 0
+DONE total verified hits 0
+== HN (133-dim, GF(5))
+mscan p=5 n=133 proj=0 gens=2 x-classes=1 s-classes=2  H: b=3 q=11 d=4  mode=fast N=2000000
+RESULT mode=fast x-class 0 s-class 0 (class size 1.539e+06): samples 2000128, hits 0
+  prefilter passes: trace 345892, vector (y^q) 114754, vector (second relation) 0 (s-class 0)
+RESULT mode=fast x-class 0 s-class 1 (class size 7.40644e+07): samples 2000128, hits 0
+  prefilter passes: trace 287269, vector (y^q) 88132, vector (second relation) 0 (s-class 1)
+DONE total verified hits 0
+== ON (154-dim, GF(3))
+mscan p=3 n=154 proj=0 gens=2 x-classes=2 s-classes=1  H: b=3 q=11 d=4  mode=fast N=600000
+RESULT mode=fast x-class 0 s-class 0 (class size 2.85724e+06): samples 600064, hits 0
+RESULT mode=fast x-class 1 s-class 0 (class size 2.85724e+06): samples 600064, hits 0
+  prefilter passes: trace 449191, vector (y^q) 104302, vector (second relation) 0 (s-class 0)
+DONE total verified hits 0
+
+######## batch 2: nice -n 10 bash -c 'ulimit -v 3000000; bash experiments/round38_census_screen2.sh'
+== Ly (111-dim, GF(5))
+mscan p=5 n=111 proj=0 gens=2 x-classes=1 s-classes=1  H: b=3 q=11 d=4  mode=fast N=6000000
+RESULT mode=fast x-class 0 s-class 0 (class size 1.29683e+09): samples 6000128, hits 0
+  prefilter passes: trace 998632, vector (y^q) 183664, vector (second relation) 0 (s-class 0)
+DONE total verified hits 0
+== J4 (112-dim, GF(2))
+mscan p=2 n=112 proj=0 gens=2 x-classes=2 s-classes=2  H: b=3 q=11 d=4  mode=fast N=4000000
+RESULT mode=fast x-class 0 s-class 0 (class size 3.98055e+09): samples 4000000, hits 0
+RESULT mode=fast x-class 1 s-class 0 (class size 3.98055e+09): samples 4000000, hits 0
+  prefilter passes: trace 8000000, vector (y^q) 30857, vector (second relation) 0 (s-class 0)
+RESULT mode=fast x-class 0 s-class 1 (class size 4.77666e+10): samples 4000000, hits 0
+RESULT mode=fast x-class 1 s-class 1 (class size 4.77666e+10): samples 4000000, hits 0
+  prefilter passes: trace 8000000, vector (y^q) 34248, vector (second relation) 0 (s-class 1)
+DONE total verified hits 0
+
+######## batch 3: nice -n 10 bash -c 'ulimit -v 3000000; bash experiments/round38_census_screen3.sh'
+== PSL(4,23) (SL(4,23) projective, uniform GL-conjugates)
+mscan p=23 n=4 proj=1 gens=2 x-classes=2 s-classes=2  H: b=3 q=11 d=4  mode=gl N=50000000
+RESULT mode=gl x-class 0 s-class 0 (class size 8.20186e+10): samples 50000000, hits 0
+RESULT mode=gl x-class 1 s-class 0 (class size 8.20186e+10): samples 50000000, hits 0
+RESULT mode=gl x-class 0 s-class 1 (class size 7.49e+10): samples 50000000, hits 0
+RESULT mode=gl x-class 1 s-class 1 (class size 7.49e+10): samples 50000000, hits 0
+DONE total verified hits 0
+== PSp(4,43) (Sp(4,43) projective, random walk)
+mscan p=43 n=4 proj=1 gens=2 x-classes=9 s-classes=2  H: b=3 q=11 d=4  mode=walk N=20000000
+RESULT mode=walk x-class 0 s-class 0 (class size 3.42065e+06): samples 20000000, hits 0
+RESULT mode=walk x-class 1 s-class 0 (class size 3.42065e+06): samples 20000000, hits 0
+RESULT mode=walk x-class 2 s-class 0 (class size 3.42065e+06): samples 20000000, hits 0
+RESULT mode=walk x-class 3 s-class 0 (class size 3.42065e+06): samples 20000000, hits 0
+RESULT mode=walk x-class 4 s-class 0 (class size 3.42065e+06): samples 20000000, hits 0
+RESULT mode=walk x-class 5 s-class 0 (class size 3.42065e+06): samples 20000000, hits 0
+RESULT mode=walk x-class 6 s-class 0 (class size 3.42065e+06): samples 20000000, hits 0
+RESULT mode=walk x-class 7 s-class 0 (class size 3.42065e+06): samples 20000000, hits 0
+RESULT mode=walk x-class 8 s-class 0 (class size 3.42065e+06): samples 20000000, hits 0
+RESULT mode=walk x-class 0 s-class 1 (class size 6.17769e+09): samples 20000000, hits 0
+RESULT mode=walk x-class 1 s-class 1 (class size 6.17769e+09): samples 20000000, hits 0
+RESULT mode=walk x-class 2 s-class 1 (class size 6.17769e+09): samples 20000000, hits 0
+RESULT mode=walk x-class 3 s-class 1 (class size 6.17769e+09): samples 20000000, hits 0
+RESULT mode=walk x-class 4 s-class 1 (class size 6.17769e+09): samples 20000000, hits 0
+RESULT mode=walk x-class 5 s-class 1 (class size 6.17769e+09): samples 20000000, hits 0
+RESULT mode=walk x-class 6 s-class 1 (class size 6.17769e+09): samples 20000000, hits 0
+RESULT mode=walk x-class 7 s-class 1 (class size 6.17769e+09): samples 20000000, hits 0
+RESULT mode=walk x-class 8 s-class 1 (class size 6.17769e+09): samples 20000000, hits 0
+DONE total verified hits 0
+== Ly (111-dim, GF(5)), second run, new seed
+mscan p=5 n=111 proj=0 gens=2 x-classes=1 s-classes=1  H: b=3 q=11 d=4  mode=fast N=40000000
+RESULT mode=fast x-class 0 s-class 0 (class size 1.29683e+09): samples 40000000, hits 0
+  prefilter passes: trace 6659869, vector (y^q) 1225400, vector (second relation) 0 (s-class 0)
+DONE total verified hits 0
+
+######## export log of experiments/round38_census_export3.g (class data for PSL(4,23), PSp(4,43); Sp(4,3), Sp(4,7) checks)
+SL(4,23) projective: x classes 2, involution classes 2, GL-class sizes 
+[ 82018598690, 74900003332 ]; |C_GL(x)| = [ 267652, 267652 ]
+riments/round38_census_export3.g:35
+riments/round38_census_export3.g:36
+riments/round38_census_export3.g:36
+                                                                              \
+riments/round38_census_export3.g:36
+                                                                              \
+riments/round38_census_export3.g:37
+  Print("Sp(4,", q, "): classes with s^2 = -1: ", List(cB, c -> Size(Centraliz\
+er(G, Representative(c)))),
+                                                                              \
+riments/round38_census_export3.g:38
+        " (|GU(2,q)| = ", Size(GU(2, q)), "); classes with s^2 = 1, s <> +-1: \
+", List(cA, c -> Size(Centralizer(G, Representative(c)))),
+                                                                              \
+Sp(4,3): classes with s^2 = -1: [ 96 ] (|GU(2,q)| = 
+96); classes with s^2 = 1, s <> +-1: [ 576 ] (|Sp(2,q)|^2 = 576)
+Sp(4,7): classes with s^2 = -1: [ 2688 ] (|GU(2,q)| = 
+2688); classes with s^2 = 1, s <> +-1: [ 112896 ] (|Sp(2,q)|^2 = 112896)
+Sp(4,43) form: [ [ 0, 0, 0, 1 ], [ 0, 0, 1, 0 ], [ 0, 42, 0, 0 ], 
+  [ 42, 0, 0, 0 ] ]
+order-7 classes: 9, |C_Sp(x)| = [ 3337488, 3337488, 3337488, 1764, 3337488, 
+  3337488, 1764, 1764, 3337488 ], |C_PSp(x)| = 
+[ 1668744, 1668744, 1668744, 882, 1668744, 1668744, 882, 882, 1668744 ]
+matrix class sizes: A 3420650, B 6177693900
+exported ms_Sp4_43.txt
+
+######## miss exponents lambda = N * |C(x)| * lifts / |class| (lifts = 2 for PSp(4,43), 1 (conservative) otherwise)
+PSL(4,11) gl: 168 (2,2)-class; 205 s^2=-1 class          PSL(6,3) gl: 151; 44
+PSL(4,23) gl: 7.4; 8.1                                    PSp(4,43) walk: generic x (|C|=882): 1.0e4 (s^2=1), 5.7 (s^2=-1); other x (|C|=1668744): >= 1.1e4
+HN fast: 546 (2A), 11.3 (2B)    ON fast: 288 (7A), 10.3 (7B)    Ly fast: 0.78 (batch 2) + 5.18 (batch 3)    J4 fast: 0.84 (2A), 0.070 (2B)
+######## additional controls (rerun for this file)
+## ./mscan ms_ctl_SL2_13.txt 3 13 5 walk 20000 21
+mscan p=13 n=2 proj=1 gens=2 x-classes=3 s-classes=1  H: b=3 q=13 d=5  mode=walk N=20000
+RESULT mode=walk x-class 0 s-class 0 (class size 182): samples 20000, hits 0
+RESULT mode=walk x-class 1 s-class 0 (class size 182): samples 20000, hits 3003
+RESULT mode=walk x-class 2 s-class 0 (class size 182): samples 20000, hits 0
+DONE total verified hits 3003
+## ./mscan ms_ctl_SL2_13.txt 3 13 5 gl 20000 22
+mscan p=13 n=2 proj=1 gens=2 x-classes=3 s-classes=1  H: b=3 q=13 d=5  mode=gl N=20000
+RESULT mode=gl x-class 0 s-class 0 (class size 182): samples 20000, hits 0
+RESULT mode=gl x-class 1 s-class 0 (class size 182): samples 20000, hits 3040
+RESULT mode=gl x-class 2 s-class 0 (class size 182): samples 20000, hits 0
+DONE total verified hits 3040
+## ./mscan ms_ctl_L2_13_permtr.txt 3 13 5 fast 25600 23
+mscan p=5 n=14 proj=0 gens=2 x-classes=3 s-classes=1  H: b=3 q=13 d=5  mode=fast N=25600
+RESULT mode=fast x-class 0 s-class 0 (class size 91): samples 25600, hits 0
+RESULT mode=fast x-class 1 s-class 0 (class size 91): samples 25600, hits 0
+RESULT mode=fast x-class 2 s-class 0 (class size 91): samples 25600, hits 3943
+  prefilter passes: trace 11879, vector (y^q) 11879, vector (second relation) 3943 (s-class 0)
+DONE total verified hits 3943
+## C1 parameters on PSL(2,13) (expected 0): ./mscan ms_ctl_L2_13_perm.txt 3 11 4 bfs 0
+mscan p=5 n=14 proj=0 gens=2 x-classes=3 s-classes=1  H: b=3 q=11 d=4  mode=bfs N=0
+RESULT mode=bfs x-class 0 s-class 0: class size 91, enumerated 91 (complete), solutions 0
+RESULT mode=bfs x-class 1 s-class 0: class size 91, enumerated 91 (complete), solutions 0
+RESULT mode=bfs x-class 2 s-class 0: class size 91, enumerated 91 (complete), solutions 0
+DONE total verified hits 0
+
+######## batch 4 (G2(11)): export gap -q -o 2500m experiments/round38_census_exportG2.g < /dev/null (writes ms_G2_11.txt with x^1..x^6 as
+######## representatives; the order check below was stopped by hand ("Terminated"); it is now optional), then
+######## nice -n 10 bash -c 'ulimit -v 3000000; bash experiments/round38_census_screen4.sh'
+dimension 7, exponentials integral: true
+generators: 4, orders [ 11, 11, 11, 11 ], dets 
+[ Z(11)^0, Z(11)^0, Z(11)^0, Z(11)^0 ]
+invariant bilinear form found: true, module absolutely irreducible: true
+x: char. poly [ x_1-Z(11)^0, x_1^3+Z(11)^4*x_1^2+Z(11)^2*x_1-Z(11)^0, 
+s: char. poly [ [ x_1+Z(11)^0, 4 ], [ x_1-Z(11)^0, 3 ] ]
+|G2(11)| = 376611192619200, |C(s)| = 1742400, involution class size 216145083
+exported ms_G2_11.txt
+Terminated
+== G2(11) (7-dim over GF(11), random walk)
+mscan p=11 n=7 proj=0 gens=4 x-classes=6 s-classes=1  H: b=3 q=11 d=4  mode=walk N=30000000
+RESULT mode=walk x-class 0 s-class 0 (class size 2.16145e+08): samples 30000000, hits 0
+RESULT mode=walk x-class 1 s-class 0 (class size 2.16145e+08): samples 30000000, hits 0
+RESULT mode=walk x-class 2 s-class 0 (class size 2.16145e+08): samples 30000000, hits 0
+RESULT mode=walk x-class 3 s-class 0 (class size 2.16145e+08): samples 30000000, hits 0
+RESULT mode=walk x-class 4 s-class 0 (class size 2.16145e+08): samples 30000000, hits 0
+RESULT mode=walk x-class 5 s-class 0 (class size 2.16145e+08): samples 30000000, hits 0
+DONE total verified hits 0
+lambda per x-representative = 3e7 * 133 / 216145083 = 18.5 (walk mode, heuristic uniformity); |C(x)| = 133 (regular element of the maximal torus of order q^2+q+1), one class of involutions (|C(s)| = |SL2(11)|^2)

@@ -1,0 +1,133 @@
+# Round 38, track census: Theorem E (normality of <b^m> in L = <a,b | a^2, u^5, v^2>, u = b^-1 a b a b a, v = aBaBabaBaBabaB)
+
+## 1. Coset enumerations (own enumerator experiments/round37_census_tc.c, compiled as ./tc): L/<<b^k>> over <b>
+# L/<<b^5>> and L/<<b^10>> over <b> and over <a> reached the limit 2*10^7 cosets in an earlier run of this session (nice, ulimit -v 1500000, --max 20000000; output not kept)
+== L/<<b^2>> over <b>: ./tc --max 1000000 aa,BababaBababaBababaBababaBababa,aBaBabaBaBabaBaBaBabaBaBabaB,bb b
+  compact: live 1 (t=0.0s)
+RESULT index=1 maxlive=14 totaldef=14 time=0.0s verify_bad=0
+== L/<<b^7>> over <b>: ./tc --max 1000000 aa,BababaBababaBababaBababaBababa,aBaBabaBaBabaBaBaBabaBaBabaB,bbbbbbb b
+  compact: live 1 (t=0.1s)
+RESULT index=1 maxlive=14262 totaldef=14333 time=0.1s verify_bad=0
+== L/<<b^9>> over <b>: ./tc --max 1000000 aa,BababaBababaBababaBababaBababa,aBaBabaBaBabaBaBaBabaBaBabaB,bbbbbbbbb b
+  compact: live 1 (t=0.1s)
+RESULT index=1 maxlive=19664 totaldef=19731 time=0.1s verify_bad=0
+
+## 2. Simple quotients of L and the order of b (gap -q -o 2g experiments/round38_census_Lquot.g < /dev/null)
+A5: 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+L2(7): 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+A6: 2 epimorphisms up to Aut, orders of b: [ 5, 5 ]  (0 s)
+L2(8): 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+L2(11): 1 epimorphisms up to Aut, orders of b: [ 5 ]  (0 s)
+L2(13): 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+L2(17): 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+A7: 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+L2(19): 2 epimorphisms up to Aut, orders of b: [ 5, 5 ]  (0 s)
+L2(16): 1 epimorphisms up to Aut, orders of b: [ 5 ]  (0 s)
+L3(3): 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+U3(3): 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+L2(23): 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+L2(25): 1 epimorphisms up to Aut, orders of b: [ 5 ]  (0 s)
+M11: 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+L2(27): 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+L2(29): 2 epimorphisms up to Aut, orders of b: [ 5, 5 ]  (0 s)
+L2(31): 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+A8: 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+L3(4): 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+L2(37): 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+U4(2): 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+Sz(8): 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+L2(32): 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+L2(41): 2 epimorphisms up to Aut, orders of b: [ 5, 5 ]  (0 s)
+L2(43): 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+L2(47): 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+L2(49): 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+U3(4): 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+L2(53): 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+M12: 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+L2(59): 4 epimorphisms up to Aut, orders of b: [ 5, 5, 5, 5 ]  (1 s)
+L2(61): 2 epimorphisms up to Aut, orders of b: [ 5, 5 ]  (1 s)
+U3(5): 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+J1: 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+A9: 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+L2(64): 0 epimorphisms up to Aut, orders of b: [  ]  (2 s)
+L2(71): 4 epimorphisms up to Aut, orders of b: [ 5, 5, 5, 5 ]  (1 s)
+L2(79): 2 epimorphisms up to Aut, orders of b: [ 5, 5 ]  (2 s)
+L2(81): 0 epimorphisms up to Aut, orders of b: [  ]  (2 s)
+L3(5): 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+M22: 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+J2: 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+L2(89): 0 epimorphisms up to Aut, orders of b: [  ]  (2 s)
+A10: 0 epimorphisms up to Aut, orders of b: [  ]  (0 s)
+L2(101): 2 epimorphisms up to Aut, orders of b: [ 5, 5 ]  (4 s)
+L2(109): 2 epimorphisms up to Aut, orders of b: [ 5, 5 ]  (6 s)
+L2(121): 1 epimorphisms up to Aut, orders of b: [ 5 ]  (8 s)
+L2(125): 0 epimorphisms up to Aut, orders of b: [  ]  (10 s)
+L2(131): 2 epimorphisms up to Aut, orders of b: [ 5, 5 ]  (12 s)
+L2(139): 2 epimorphisms up to Aut, orders of b: [ 5, 5 ]  (13 s)
+L2(149): 2 epimorphisms up to Aut, orders of b: [ 5, 5 ]  (18 s)
+L2(151): 2 epimorphisms up to Aut, orders of b: [ 5, 5 ]  (17 s)
+L2(169): 0 epimorphisms up to Aut, orders of b: [  ]  (23 s)
+L2(179): 0 epimorphisms up to Aut, orders of b: [  ]  (29 s)
+L2(181): 0 epimorphisms up to Aut, orders of b: [  ]  (34 s)
+L2(191): 0 epimorphisms up to Aut, orders of b: [  ]  (32 s)
+L2(199): 4 epimorphisms up to Aut, orders of b: [ 5, 5, 5, 5 ]  (37 s)
+orders of b with a prime factor other than 2, 5: [  ]
+
+## 3. Kernels K of L -> A6, L -> PSL(2,11): K^ab, image of b^5, conjugates of b^m mod [K,K] (experiments/round38_census_Lkernel.g; the run stopped at its 900 s limit inside the PSL(2,11) conjugate test)
+A6: order of b in Q = 5
+  index 360
+  abelian invariants of K: [ 2, 3, 3, 3, 3, 3, 3 ]  (number of Z factors: 0)
+  order of the image of b^5 in K^ab: 2; order of b in L/[K,K]: 10
+  subgroup spanned by the conjugates of b^5: order 2 (
+[ 2 ]); cyclic group <beta>: order 2
+    m = 5*1: all conjugates of b^m in <b^m> mod [K,K]: true
+    m = 5*2: all conjugates of b^m in <b^m> mod [K,K]: true
+    m = 5*4: all conjugates of b^m in <b^m> mod [K,K]: true
+    m = 5*5: all conjugates of b^m in <b^m> mod [K,K]: true
+    m = 5*10: all conjugates of b^m in <b^m> mod [K,K]: true
+    m = 5*25: all conjugates of b^m in <b^m> mod [K,K]: true
+    m = 5*50: all conjugates of b^m in <b^m> mod [K,K]: true
+  abelian quotient is not a pcp group: Group( [ f1, f2, f3, f4, f5, f6 ] )
+L2(11): order of b in Q = 5
+  index 660
+  abelian invariants of K: [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2 
+ ]  (number of Z factors: 10)
+  order of the image of b^5 in K^ab: 2; order of b in L/[K,K]: 10
+
+
+## 4. L is infinite and not virtually cyclic (gap -q -o 1g experiments/round38_census_Linf.g < /dev/null; Rrs and Mtc are two different GAP algorithms)
+abelian invariants of L: [ 2 ]
+riments/round38_census_Linf.g:13
+dex(S, H) = deg);;
+degree 11: a -> ( 1,11)( 2, 7)( 4, 9)( 5, 6), b -> ( 1, 4, 2, 5, 3)
+( 7, 9, 8,11,10)
+degree 11: a -> ( 1,10)( 2,11)( 4, 7)( 5, 8), b -> ( 1, 4, 2, 5, 3)
+( 6, 8, 9,11, 7)
+degree 12: a -> ( 1, 7)( 2,12)( 3, 5)( 4,10)( 6, 8)( 9,11), b -> 
+( 1, 3, 8, 5, 9)( 6, 7,12,10,11)
+preimage of a subgroup of order 1 (1): index 660, abelian invariants (Rrs) 
+[ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2 ], (Mtc) [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2 ]
+preimage of a subgroup of order 5 (C5): index 132, abelian invariants (Rrs) 
+[ 0, 0, 2, 5 ], (Mtc) [ 0, 0, 2, 5 ]
+preimage of a subgroup of order 10 (D10): index 66, abelian invariants (Rrs) 
+[ 2, 2, 2, 2 ], (Mtc) [ 2, 2, 2, 2 ]
+preimage of a subgroup of order 11 (C11): index 60, abelian invariants (Rrs) 
+[ 2, 11, 11 ], (Mtc) [ 2, 11, 11 ]
+
+## 5. Independent check of section 4 (pure Python, exact rational rank): python3 -I -B experiments/round38_census_Lrs.py L_C5_132.txt (permutations written by round38_census_Linf.g)
+degree 132: relators hold, transitive; Schreier generators 133, relation rows 396, rank over Q 131, torsion-free rank of U^ab = 2
+L is infinite and not virtually cyclic
+
+## 6. Orders of b in all transitive permutation quotients of degree <= 12 (gap -q -o 1g experiments/round38_census_Lorder.g < /dev/null, default LOWINDEX_N = 12; LOWINDEX_N = 22 did not finish in 420 s)
+index <= 12: 15 subgroups (up to conjugacy), 0 s
+orders of b in these quotients (with multiplicity): 
+[ [ 1, 1 ], [ 2, 1 ], [ 5, 9 ], [ 10, 4 ] ]
+quotients where the {2,5}'-part of <b> is not normal: [  ]
+
+## 7. Nilpotent quotients of U = preimage of <image of b> = C5 under L -> PSL(2,11) (index 132, b in U): order of b (nq package)
+# gap -q -o 2500m experiments/round38_census_Lnq.g < /dev/null   (default NQCLASS = 4; with NQCLASS = 9 the run did not get past class 4 within 420 s)
+index of U: 132, b in U: true simplified presentation of U: 4 generators, 8 relators; abelian invariants [ 0, 0, 2, 5 ] 
+class 1: nilpotent quotient of Hirsch length 2, torsion subgroup finite: true; order of the image of b: 10; b^10 trivial: true (0 s) 
+class 2: nilpotent quotient of Hirsch length 3, torsion subgroup finite: true; order of the image of b: 10; b^10 trivial: true (0 s) 
+class 3: nilpotent quotient of Hirsch length 5, torsion subgroup finite: true; order of the image of b: 10; b^10 trivial: true (0 s) 
+class 4: nilpotent quotient of Hirsch length 8, torsion subgroup finite: true; order of the image of b: 10; b^10 trivial: true (0 s) 
