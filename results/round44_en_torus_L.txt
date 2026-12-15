@@ -1,0 +1,6 @@
+# python3 -B experiments/round44_en_torussym.py $SC/runs 17 12
+# T(2,2n-1) layer, n >= 12: {'T(2,2n-1) end states': 1764, 'reflection in D (constant)': 1764}; distinct symbolic keys 1; Lemma E lower bound > L: {True}; 122.6s
+KEY P=(2, 0, -1) chi=(0, 0, 1) syllables 22 (first: (('x', (0, 0, 1)), ('y', (0, 0, 1)), ('x', (1, 0, -1)), ('y', (0, 0, 1)))): end states 1764, frames g = F' F1'^-1 not a constant in D: 0
+# python3 -B experiments/round44_en_torussym.py t25 $SC/runs 17 12 12,13,14,15,16,17,18,19,20,21,22,25,30,40,60
+# T(2,5) layer: {'T(2,5) end states': 356, 'reflection in D': 356}; frames F mu(nu)^-1 pairwise D-equivalent: True (0 not); 130.2s
+# Lemma E lower bound minus L (min over the end states) by n: [(12, 147), (13, 163), (14, 179), (15, 195), (16, 211), (17, 227), (18, 243), (19, 259), (20, 275), (21, 291), (22, 307), (25, 355), (30, 435), (40, 595), (60, 915)]
