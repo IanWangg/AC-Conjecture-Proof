@@ -1,0 +1,928 @@
+# Round 45 twfam: funnel scans of the Nielsen class of (a, b) in Z/5 * Z/2 (research/round-45-twfam.md, section 4).
+# Reproduce: bash experiments/round45_twfam_run.sh WORKDIR   (identical outputs on rerun; computed)
+# E lines: depth path ordering length [HIT+/-] u = ab(Phi_e eps(w)) Q, for length <= 60; MIN lines: minimum per depth;
+# 'Proposition Q bound' lines: violations of len >= 2(Q - 3 s(eps w) - 1) (proved form) and of the stronger form with s(w).
+
+######## (1) python3 experiments/round45_twfam_funnel.py check 3000
+Gamma-reduction of 3000 random bases: {'core': 1852, 'funnel': 1148, 'other': 0} (other must be 0); N in Gamma checked exactly
+funnel representatives (depth <= 9, both tops, 8 orderings): 16368; 1500 sampled, all 1124250 pairs Gamma-inequivalent: True
+Christoffel pairs below both tops (depth <= 12): 16382 edges; words = lower Christoffel words, bases, rho0-images collapse-free with a-exponents in {1,2} resp. {2,3}
+length lemma for rho1: 1632 random cyclic words checked (1119 skipped: contain xYx/XyX)
+ALL CHECKS PASSED
+
+######## (2) core cosets: python3 experiments/round45_twfam_funnel.py core WORDS (words: c5, m344, m504)
+# 28 distinct core cosets (of 40 edge/ordering pairs)
+# word 0: |w| = 59, ab = (-2, -1)
+core {inf,0} x,y x->x y->y M=(1, 0, 0, 1) len 34 HIT+
+core {inf,0} X,y x->X y->y M=(-1, 0, 0, 1) len 34 HIT-
+core {inf,0} y,x x->y y->x M=(0, 1, 1, 0) len 24
+core {inf,0} y,X x->y y->X M=(0, -1, 1, 0) len 24
+core {inf,1} x,y x->x y->xy M=(1, 1, 0, 1) len 34
+core {inf,1} X,y x->X y->xy M=(-1, 1, 0, 1) len 34
+core {inf,1} x,Y x->x y->YX M=(1, -1, 0, -1) len 34
+core {inf,1} X,Y x->X y->YX M=(-1, -1, 0, -1) len 34
+core {inf,1} y,x x->xy y->x M=(1, 1, 1, 0) len 84
+core {inf,1} Y,x x->YX y->x M=(-1, 1, -1, 0) len 24
+core {inf,1} y,X x->xy y->X M=(1, -1, 1, 0) len 24
+core {inf,1} Y,X x->YX y->X M=(-1, -1, -1, 0) len 84
+core {inf,2} x,y x->x y->xxy M=(1, 2, 0, 1) len 14
+core {inf,2} X,y x->X y->xxy M=(-1, 2, 0, 1) len 14
+core {inf,2} x,Y x->x y->YXX M=(1, -2, 0, -1) len 14
+core {inf,2} X,Y x->X y->YXX M=(-1, -2, 0, -1) len 14
+core {inf,2} y,x x->xxy y->x M=(2, 1, 1, 0) len 84
+core {inf,2} Y,x x->YXX y->x M=(-2, 1, -1, 0) len 84
+core {inf,2} y,X x->xxy y->X M=(2, -1, 1, 0) len 84
+core {inf,2} Y,X x->YXX y->X M=(-2, -1, -1, 0) len 84
+core {0,1} x,y x->y y->xy M=(0, 1, 1, 1) len 14
+core {0,1} x,Y x->y y->YX M=(0, -1, 1, -1) len 14
+core {0,1} y,x x->xy y->y M=(1, 0, 1, 1) len 54
+core {0,1} Y,x x->YX y->y M=(-1, 0, -1, 1) len 54
+core {2,3} x,y x->xxy y->xxxy M=(2, 3, 1, 1) len 114
+core {2,3} X,y x->YXX y->xxxy M=(-2, 3, -1, 1) len 54
+core {2,3} x,Y x->xxy y->YXXX M=(2, -3, 1, -1) len 54
+core {2,3} X,Y x->YXX y->YXXX M=(-2, -3, -1, -1) len 114
+# word 1: |w| = 344, ab = (-7, -3)
+core {inf,0} x,y x->x y->y M=(1, 0, 0, 1) len 34 HIT+
+core {inf,0} X,y x->X y->y M=(-1, 0, 0, 1) len 34 HIT-
+core {inf,0} y,x x->y y->x M=(0, 1, 1, 0) len 182
+core {inf,0} y,X x->y y->X M=(0, -1, 1, 0) len 182
+core {inf,1} x,y x->x y->xy M=(1, 1, 0, 1) len 338
+core {inf,1} X,y x->X y->xy M=(-1, 1, 0, 1) len 342
+core {inf,1} x,Y x->x y->YX M=(1, -1, 0, -1) len 342
+core {inf,1} X,Y x->X y->YX M=(-1, -1, 0, -1) len 338
+core {inf,1} y,x x->xy y->x M=(1, 1, 1, 0) len 270
+core {inf,1} Y,x x->YX y->x M=(-1, 1, -1, 0) len 234
+core {inf,1} y,X x->xy y->X M=(1, -1, 1, 0) len 234
+core {inf,1} Y,X x->YX y->X M=(-1, -1, -1, 0) len 270
+core {inf,2} x,y x->x y->xxy M=(1, 2, 0, 1) len 394
+core {inf,2} X,y x->X y->xxy M=(-1, 2, 0, 1) len 366
+core {inf,2} x,Y x->x y->YXX M=(1, -2, 0, -1) len 366
+core {inf,2} X,Y x->X y->YXX M=(-1, -2, 0, -1) len 394
+core {inf,2} y,x x->xxy y->x M=(2, 1, 1, 0) len 34 HIT+
+core {inf,2} Y,x x->YXX y->x M=(-2, 1, -1, 0) len 242
+core {inf,2} y,X x->xxy y->X M=(2, -1, 1, 0) len 242
+core {inf,2} Y,X x->YXX y->X M=(-2, -1, -1, 0) len 34 HIT-
+core {0,1} x,y x->y y->xy M=(0, 1, 1, 1) len 340
+core {0,1} x,Y x->y y->YX M=(0, -1, 1, -1) len 340
+core {0,1} y,x x->xy y->y M=(1, 0, 1, 1) len 88
+core {0,1} Y,x x->YX y->y M=(-1, 0, -1, 1) len 88
+core {2,3} x,y x->xxy y->xxxy M=(2, 3, 1, 1) len 492
+core {2,3} X,y x->YXX y->xxxy M=(-2, 3, -1, 1) len 464
+core {2,3} x,Y x->xxy y->YXXX M=(2, -3, 1, -1) len 464
+core {2,3} X,Y x->YXX y->YXXX M=(-2, -3, -1, -1) len 492
+# word 2: |w| = 504, ab = (-7, -3)
+core {inf,0} x,y x->x y->y M=(1, 0, 0, 1) len 34 HIT+
+core {inf,0} X,y x->X y->y M=(-1, 0, 0, 1) len 34 HIT-
+core {inf,0} y,x x->y y->x M=(0, 1, 1, 0) len 250
+core {inf,0} y,X x->y y->X M=(0, -1, 1, 0) len 250
+core {inf,1} x,y x->x y->xy M=(1, 1, 0, 1) len 542
+core {inf,1} X,y x->X y->xy M=(-1, 1, 0, 1) len 602
+core {inf,1} x,Y x->x y->YX M=(1, -1, 0, -1) len 602
+core {inf,1} X,Y x->X y->YX M=(-1, -1, 0, -1) len 542
+core {inf,1} y,x x->xy y->x M=(1, 1, 1, 0) len 378
+core {inf,1} Y,x x->YX y->x M=(-1, 1, -1, 0) len 302
+core {inf,1} y,X x->xy y->X M=(1, -1, 1, 0) len 302
+core {inf,1} Y,X x->YX y->X M=(-1, -1, -1, 0) len 378
+core {inf,2} x,y x->x y->xxy M=(1, 2, 0, 1) len 606
+core {inf,2} X,y x->X y->xxy M=(-1, 2, 0, 1) len 606
+core {inf,2} x,Y x->x y->YXX M=(1, -2, 0, -1) len 606
+core {inf,2} X,Y x->X y->YXX M=(-1, -2, 0, -1) len 606
+core {inf,2} y,x x->xxy y->x M=(2, 1, 1, 0) len 34 HIT+
+core {inf,2} Y,x x->YXX y->x M=(-2, 1, -1, 0) len 342
+core {inf,2} y,X x->xxy y->X M=(2, -1, 1, 0) len 342
+core {inf,2} Y,X x->YXX y->X M=(-2, -1, -1, 0) len 34 HIT-
+core {0,1} x,y x->y y->xy M=(0, 1, 1, 1) len 528
+core {0,1} x,Y x->y y->YX M=(0, -1, 1, -1) len 528
+core {0,1} y,x x->xy y->y M=(1, 0, 1, 1) len 124
+core {0,1} Y,x x->YX y->y M=(-1, 0, -1, 1) len 124
+core {2,3} x,y x->xxy y->xxxy M=(2, 3, 1, 1) len 720
+core {2,3} X,y x->YXX y->xxxy M=(-2, 3, -1, 1) len 724
+core {2,3} x,Y x->xxy y->YXXX M=(2, -3, 1, -1) len 724
+core {2,3} X,Y x->YXX y->YXXX M=(-2, -3, -1, -1) len 720
+
+######## (3) q_c5_12_d16
+# key word |59| b-count 17 key+ 1 2 2 3 2 2 3 2 2 1 2 3 3 2 3 3 2 key- 2 2 3 2 2 3 4 3 3 2 3 3 2 3 3 4 3
+# |w| = 59 e_x -2 e_y -1 sign changes s 2 top 12 prefix - depth 16 maxlen 60
+# s(eps w) for eps = x,y:2 X,y:32 x,Y:32 X,Y:2 y,x:2 Y,x:32 y,X:32 Y,X:2
+E 0 - X,y 14 u 0 1 Q 3
+E 0 - x,Y 14 u 0 -1 Q 3
+E 0 - Y,x 54 u 3 1 Q 3
+E 0 - y,X 54 u -3 -1 Q 3
+E 1 L X,y 4 u -1 0 Q 2
+E 1 L x,Y 4 u 1 0 Q 2
+E 2 LL X,y 14 u -2 -1 Q 1
+E 2 LL x,Y 14 u 2 1 Q 1
+E 3 LLL X,y 44 u -3 -2 Q 2
+E 3 LLL x,Y 44 u 3 2 Q 2
+E 16 LLLLLLLLLLLRLRLL X,y 50 u -27 -25 Q 25
+E 16 LLLLLLLLLLLRLRLL x,Y 50 u 27 25 Q 25
+E 16 LLLLLLLLLLLRRLRR Y,x 50 u -27 -25 Q 25
+E 16 LLLLLLLLLLLRRLRR y,X 50 u 27 25 Q 25
+E 15 LLLLLLLLLLRLRLL X,y 46 u -25 -23 Q 23
+E 15 LLLLLLLLLLRLRLL x,Y 46 u 25 23 Q 23
+E 15 LLLLLLLLLLRRLRR Y,x 46 u -25 -23 Q 23
+E 15 LLLLLLLLLLRRLRR y,X 46 u 25 23 Q 23
+E 14 LLLLLLLLLRLRLL X,y 42 u -23 -21 Q 21
+E 14 LLLLLLLLLRLRLL x,Y 42 u 23 21 Q 21
+E 14 LLLLLLLLLRRLRR Y,x 42 u -23 -21 Q 21
+E 14 LLLLLLLLLRRLRR y,X 42 u 23 21 Q 21
+E 13 LLLLLLLLRLRLL X,y 38 u -21 -19 Q 19
+E 13 LLLLLLLLRLRLL x,Y 38 u 21 19 Q 19
+E 13 LLLLLLLLRRLRR Y,x 38 u -21 -19 Q 19
+E 13 LLLLLLLLRRLRR y,X 38 u 21 19 Q 19
+E 12 LLLLLLLRLRLL X,y 34 u -19 -17 Q 17
+E 12 LLLLLLLRLRLL x,Y 34 u 19 17 Q 17
+E 12 LLLLLLLRRLRR Y,x 34 u -19 -17 Q 17
+E 12 LLLLLLLRRLRR y,X 34 u 19 17 Q 17
+E 9 LLLLLLRLL X,y 54 u -8 -7 Q 7
+E 9 LLLLLLRLL x,Y 54 u 8 7 Q 7
+E 11 LLLLLLRLRLL X,y 30 u -17 -15 Q 15
+E 11 LLLLLLRLRLL x,Y 30 u 17 15 Q 15
+E 11 LLLLLLRRLRR Y,x 30 u -17 -15 Q 15
+E 11 LLLLLLRRLRR y,X 30 u 17 15 Q 15
+E 8 LLLLLRLL X,y 44 u -7 -6 Q 6
+E 8 LLLLLRLL x,Y 44 u 7 6 Q 6
+E 10 LLLLLRLRLL X,y 26 u -15 -13 Q 13
+E 10 LLLLLRLRLL x,Y 26 u 15 13 Q 13
+E 9 LLLLLRLRR Y,x 54 u -8 -7 Q 7
+E 9 LLLLLRLRR y,X 54 u 8 7 Q 7
+E 12 LLLLLRRLLRLL X,y 60 u -37 -32 Q 32
+E 12 LLLLLRRLLRLL x,Y 60 u 37 32 Q 32
+E 12 LLLLLRRLRLRR Y,x 60 u -37 -32 Q 32
+E 12 LLLLLRRLRLRR y,X 60 u 37 32 Q 32
+E 10 LLLLLRRLRR Y,x 26 u -15 -13 Q 13
+E 10 LLLLLRRLRR y,X 26 u 15 13 Q 13
+E 7 LLLLRLL X,y 34 u -6 -5 Q 5
+E 7 LLLLRLL x,Y 34 u 6 5 Q 5
+E 10 LLLLRLLRLL X,y 54 u -20 -17 Q 17
+E 10 LLLLRLLRLL x,Y 54 u 20 17 Q 17
+E 9 LLLLRLRLL X,y 22 u -13 -11 Q 11
+E 9 LLLLRLRLL x,Y 22 u 13 11 Q 11
+E 10 LLLLRLRLRR Y,x 54 u -20 -17 Q 17
+E 10 LLLLRLRLRR y,X 54 u 20 17 Q 17
+E 8 LLLLRLRR Y,x 44 u -7 -6 Q 6
+E 8 LLLLRLRR y,X 44 u 7 6 Q 6
+E 11 LLLLRRLLRLL X,y 50 u -32 -27 Q 27
+E 11 LLLLRRLLRLL x,Y 50 u 32 27 Q 27
+E 11 LLLLRRLRLRR Y,x 50 u -32 -27 Q 27
+E 11 LLLLRRLRLRR y,X 50 u 32 27 Q 27
+E 9 LLLLRRLRR Y,x 22 u -13 -11 Q 11
+E 9 LLLLRRLRR y,X 22 u 13 11 Q 11
+E 6 LLLRLL X,y 24 u -5 -4 Q 4
+E 6 LLLRLL x,Y 24 u 5 4 Q 4
+E 9 LLLRLLRLL X,y 44 u -17 -14 Q 14
+E 9 LLLRLLRLL x,Y 44 u 17 14 Q 14
+E 8 LLLRLRLL X,y 18 u -11 -9 Q 9
+E 8 LLLRLRLL x,Y 18 u 11 9 Q 9
+E 10 LLLRLRLRLL X,y 54 u -28 -23 Q 23
+E 10 LLLRLRLRLL x,Y 54 u 28 23 Q 23
+E 9 LLLRLRLRR Y,x 44 u -17 -14 Q 14
+E 9 LLLRLRLRR y,X 44 u 17 14 Q 14
+E 7 LLLRLRR Y,x 34 u -6 -5 Q 5
+E 7 LLLRLRR y,X 34 u 6 5 Q 5
+E 10 LLLRLRRLRR Y,x 54 u -28 -23 Q 23
+E 10 LLLRLRRLRR y,X 54 u 28 23 Q 23
+E 5 LLLRR Y,x 54 u -1 -1 Q 1
+E 5 LLLRR y,X 54 u 1 1 Q 1
+E 10 LLLRRLLRLL X,y 40 u -27 -22 Q 22
+E 10 LLLRRLLRLL x,Y 40 u 27 22 Q 22
+E 9 LLLRRLRLL X,y 54 u -16 -13 Q 13
+E 9 LLLRRLRLL x,Y 54 u 16 13 Q 13
+E 10 LLLRRLRLRR Y,x 40 u -27 -22 Q 22
+E 10 LLLRRLRLRR y,X 40 u 27 22 Q 22
+E 8 LLLRRLRR Y,x 18 u -11 -9 Q 9
+E 8 LLLRRLRR y,X 18 u 11 9 Q 9
+E 11 LLLRRRLLRLL X,y 60 u -37 -30 Q 30
+E 11 LLLRRRLLRLL x,Y 60 u 37 30 Q 30
+E 11 LLLRRRLRLRR Y,x 60 u -37 -30 Q 30
+E 11 LLLRRRLRLRR y,X 60 u 37 30 Q 30
+E 9 LLLRRRLRR Y,x 54 u -16 -13 Q 13
+E 9 LLLRRRLRR y,X 54 u 16 13 Q 13
+E 5 LLRLL X,y 14 u -4 -3 Q 3
+E 5 LLRLL x,Y 14 u 4 3 Q 3
+E 8 LLRLLRLL X,y 34 u -14 -11 Q 11
+E 8 LLRLLRLL x,Y 34 u 14 11 Q 11
+E 10 LLRLLRLRLL X,y 52 u -33 -26 Q 26
+E 10 LLRLLRLRLL x,Y 52 u 33 26 Q 26
+E 10 LLRLLRRLRR Y,x 52 u -33 -26 Q 26
+E 10 LLRLLRRLRR y,X 52 u 33 26 Q 26
+E 7 LLRLRLL X,y 14 u -9 -7 Q 7
+E 7 LLRLRLL x,Y 14 u 9 7 Q 7
+E 9 LLRLRLRLL X,y 44 u -23 -18 Q 18
+E 9 LLRLRLRLL x,Y 44 u 23 18 Q 18
+E 8 LLRLRLRR Y,x 34 u -14 -11 Q 11
+E 8 LLRLRLRR y,X 34 u 14 11 Q 11
+E 6 LLRLRR Y,x 24 u -5 -4 Q 4
+E 6 LLRLRR y,X 24 u 5 4 Q 4
+E 9 LLRLRRLRR Y,x 44 u -23 -18 Q 18
+E 9 LLRLRRLRR y,X 44 u 23 18 Q 18
+E 4 LLRR Y,x 34 u -1 -1 Q 1
+E 4 LLRR y,X 34 u 1 1 Q 1
+E 6 LLRRLL X,y 54 u -4 -3 Q 3
+E 6 LLRRLL x,Y 54 u 4 3 Q 3
+E 9 LLRRLLRLL X,y 30 u -22 -17 Q 17
+E 9 LLRRLLRLL x,Y 30 u 22 17 Q 17
+E 8 LLRRLRLL X,y 44 u -13 -10 Q 10
+E 8 LLRRLRLL x,Y 44 u 13 10 Q 10
+E 9 LLRRLRLRR Y,x 30 u -22 -17 Q 17
+E 9 LLRRLRLRR y,X 30 u 22 17 Q 17
+E 7 LLRRLRR Y,x 14 u -9 -7 Q 7
+E 7 LLRRLRR y,X 14 u 9 7 Q 7
+E 10 LLRRRLLRLL X,y 46 u -30 -23 Q 23
+E 10 LLRRRLLRLL x,Y 46 u 30 23 Q 23
+E 10 LLRRRLRLRR Y,x 46 u -30 -23 Q 23
+E 10 LLRRRLRLRR y,X 46 u 30 23 Q 23
+E 8 LLRRRLRR Y,x 44 u -13 -10 Q 10
+E 8 LLRRRLRR y,X 44 u 13 10 Q 10
+E 11 LLRRRRLLRLL X,y 58 u -38 -29 Q 29
+E 11 LLRRRRLLRLL x,Y 58 u 38 29 Q 29
+E 11 LLRRRRLRLRR Y,x 58 u -38 -29 Q 29
+E 11 LLRRRRLRLRR y,X 58 u 38 29 Q 29
+E 4 LRLL X,y 0 u -3 -2 Q 2
+E 4 LRLL x,Y 0 u 3 2 Q 2
+E 8 LRLLLRLL X,y 54 u -15 -11 Q 11
+E 8 LRLLLRLL x,Y 54 u 15 11 Q 11
+E 10 LRLLLRLRLL X,y 50 u -34 -25 Q 25
+E 10 LRLLLRLRLL x,Y 50 u 34 25 Q 25
+E 10 LRLLLRRLRR Y,x 50 u -34 -25 Q 25
+E 10 LRLLLRRLRR y,X 50 u 34 25 Q 25
+E 7 LRLLRLL X,y 24 u -11 -8 Q 8
+E 7 LRLLRLL x,Y 24 u 11 8 Q 8
+E 9 LRLLRLRLL X,y 38 u -26 -19 Q 19
+E 9 LRLLRLRLL x,Y 38 u 26 19 Q 19
+E 8 LRLLRLRR Y,x 54 u -15 -11 Q 11
+E 8 LRLLRLRR y,X 54 u 15 11 Q 11
+E 9 LRLLRRLRR Y,x 38 u -26 -19 Q 19
+E 9 LRLLRRLRR y,X 38 u 26 19 Q 19
+E 6 LRLRLL X,y 14 u -7 -5 Q 5
+E 6 LRLRLL x,Y 14 u 7 5 Q 5
+E 9 LRLRLLRLL X,y 54 u -29 -21 Q 21
+E 9 LRLRLLRLL x,Y 54 u 29 21 Q 21
+E 8 LRLRLRLL X,y 34 u -18 -13 Q 13
+E 8 LRLRLRLL x,Y 34 u 18 13 Q 13
+E 9 LRLRLRLRR Y,x 54 u -29 -21 Q 21
+E 9 LRLRLRLRR y,X 54 u 29 21 Q 21
+E 7 LRLRLRR Y,x 24 u -11 -8 Q 8
+E 7 LRLRLRR y,X 24 u 11 8 Q 8
+E 5 LRLRR Y,x 14 u -4 -3 Q 3
+E 5 LRLRR y,X 14 u 4 3 Q 3
+E 8 LRLRRLRR Y,x 34 u -18 -13 Q 13
+E 8 LRLRRLRR y,X 34 u 18 13 Q 13
+E 3 LRR Y,x 14 u -1 -1 Q 1
+E 3 LRR y,X 14 u 1 1 Q 1
+E 5 LRRLL X,y 44 u -3 -2 Q 2
+E 5 LRRLL x,Y 44 u 3 2 Q 2
+E 8 LRRLLRLL X,y 20 u -17 -12 Q 12
+E 8 LRRLLRLL x,Y 20 u 17 12 Q 12
+E 10 LRRLLRLRLL X,y 58 u -41 -29 Q 29
+E 10 LRRLLRLRLL x,Y 58 u 41 29 Q 29
+E 10 LRRLLRRLRR Y,x 58 u -41 -29 Q 29
+E 10 LRRLLRRLRR y,X 58 u 41 29 Q 29
+E 7 LRRLRLL X,y 34 u -10 -7 Q 7
+E 7 LRRLRLL x,Y 34 u 10 7 Q 7
+E 9 LRRLRLRLL X,y 54 u -27 -19 Q 19
+E 9 LRRLRLRLL x,Y 54 u 27 19 Q 19
+E 8 LRRLRLRR Y,x 20 u -17 -12 Q 12
+E 8 LRRLRLRR y,X 20 u 17 12 Q 12
+E 6 LRRLRR Y,x 14 u -7 -5 Q 5
+E 6 LRRLRR y,X 14 u 7 5 Q 5
+E 9 LRRLRRLRR Y,x 54 u -27 -19 Q 19
+E 9 LRRLRRLRR y,X 54 u 27 19 Q 19
+E 4 LRRR Y,x 54 u -4 -3 Q 3
+E 4 LRRR y,X 54 u 4 3 Q 3
+E 9 LRRRLLRLL X,y 32 u -23 -16 Q 16
+E 9 LRRRLLRLL x,Y 32 u 23 16 Q 16
+E 8 LRRRLRLL X,y 54 u -13 -9 Q 9
+E 8 LRRRLRLL x,Y 54 u 13 9 Q 9
+E 9 LRRRLRLRR Y,x 32 u -23 -16 Q 16
+E 9 LRRRLRLRR y,X 32 u 23 16 Q 16
+E 7 LRRRLRR Y,x 34 u -10 -7 Q 7
+E 7 LRRRLRR y,X 34 u 10 7 Q 7
+E 10 LRRRRLLRLL X,y 40 u -29 -20 Q 20
+E 10 LRRRRLLRLL x,Y 40 u 29 20 Q 20
+E 10 LRRRRLRLRR Y,x 40 u -29 -20 Q 20
+E 10 LRRRRLRLRR y,X 40 u 29 20 Q 20
+E 8 LRRRRLRR Y,x 54 u -13 -9 Q 9
+E 8 LRRRRLRR y,X 54 u 13 9 Q 9
+E 11 LRRRRRLLRLL X,y 48 u -35 -24 Q 24
+E 11 LRRRRRLLRLL x,Y 48 u 35 24 Q 24
+E 11 LRRRRRLRLRR Y,x 48 u -35 -24 Q 24
+E 11 LRRRRRLRLRR y,X 48 u 35 24 Q 24
+E 12 LRRRRRRLLRLL X,y 56 u -41 -28 Q 28
+E 12 LRRRRRRLLRLL x,Y 56 u 41 28 Q 28
+E 12 LRRRRRRLRLRR Y,x 56 u -41 -28 Q 28
+E 12 LRRRRRRLRLRR y,X 56 u 41 28 Q 28
+E 1 R Y,x 24 u 1 0 Q 2
+E 1 R y,X 24 u -1 0 Q 2
+E 3 RLL X,y 2 u -2 -1 Q 1
+E 3 RLL x,Y 2 u 2 1 Q 1
+E 4 RLLL X,y 54 u -5 -3 Q 3
+E 4 RLLL x,Y 54 u 5 3 Q 3
+E 12 RLLLLLLRLRLL X,y 56 u -43 -28 Q 28
+E 12 RLLLLLLRLRLL x,Y 56 u 43 28 Q 28
+E 12 RLLLLLLRRLRR Y,x 56 u -43 -28 Q 28
+E 12 RLLLLLLRRLRR y,X 56 u 43 28 Q 28
+E 11 RLLLLLRLRLL X,y 48 u -37 -24 Q 24
+E 11 RLLLLLRLRLL x,Y 48 u 37 24 Q 24
+E 11 RLLLLLRRLRR Y,x 48 u -37 -24 Q 24
+E 11 RLLLLLRRLRR y,X 48 u 37 24 Q 24
+E 8 RLLLLRLL X,y 54 u -14 -9 Q 9
+E 8 RLLLLRLL x,Y 54 u 14 9 Q 9
+E 10 RLLLLRLRLL X,y 40 u -31 -20 Q 20
+E 10 RLLLLRLRLL x,Y 40 u 31 20 Q 20
+E 10 RLLLLRRLRR Y,x 40 u -31 -20 Q 20
+E 10 RLLLLRRLRR y,X 40 u 31 20 Q 20
+E 7 RLLLRLL X,y 34 u -11 -7 Q 7
+E 7 RLLLRLL x,Y 34 u 11 7 Q 7
+E 9 RLLLRLRLL X,y 32 u -25 -16 Q 16
+E 9 RLLLRLRLL x,Y 32 u 25 16 Q 16
+E 8 RLLLRLRR Y,x 54 u -14 -9 Q 9
+E 8 RLLLRLRR y,X 54 u 14 9 Q 9
+E 9 RLLLRRLRR Y,x 32 u -25 -16 Q 16
+E 9 RLLLRRLRR y,X 32 u 25 16 Q 16
+E 6 RLLRLL X,y 14 u -8 -5 Q 5
+E 6 RLLRLL x,Y 14 u 8 5 Q 5
+E 9 RLLRLLRLL X,y 54 u -30 -19 Q 19
+E 9 RLLRLLRLL x,Y 54 u 30 19 Q 19
+E 8 RLLRLRLL X,y 24 u -19 -12 Q 12
+E 8 RLLRLRLL x,Y 24 u 19 12 Q 12
+E 9 RLLRLRLRR Y,x 54 u -30 -19 Q 19
+E 9 RLLRLRLRR y,X 54 u 30 19 Q 19
+E 7 RLLRLRR Y,x 34 u -11 -7 Q 7
+E 7 RLLRLRR y,X 34 u 11 7 Q 7
+E 5 RLLRR Y,x 44 u -3 -2 Q 2
+E 5 RLLRR y,X 44 u 3 2 Q 2
+E 10 RLLRRLLRLL X,y 58 u -46 -29 Q 29
+E 10 RLLRRLLRLL x,Y 58 u 46 29 Q 29
+E 10 RLLRRLRLRR Y,x 58 u -46 -29 Q 29
+E 10 RLLRRLRLRR y,X 58 u 46 29 Q 29
+E 8 RLLRRLRR Y,x 24 u -19 -12 Q 12
+E 8 RLLRRLRR y,X 24 u 19 12 Q 12
+E 5 RLRLL X,y 14 u -5 -3 Q 3
+E 5 RLRLL x,Y 14 u 5 3 Q 3
+E 8 RLRLLRLL X,y 34 u -21 -13 Q 13
+E 8 RLRLLRLL x,Y 34 u 21 13 Q 13
+E 7 RLRLRLL X,y 24 u -13 -8 Q 8
+E 7 RLRLRLL x,Y 24 u 13 8 Q 8
+E 9 RLRLRLRLL X,y 54 u -34 -21 Q 21
+E 9 RLRLRLRLL x,Y 54 u 34 21 Q 21
+E 8 RLRLRLRR Y,x 34 u -21 -13 Q 13
+E 8 RLRLRLRR y,X 34 u 21 13 Q 13
+E 6 RLRLRR Y,x 14 u -8 -5 Q 5
+E 6 RLRLRR y,X 14 u 8 5 Q 5
+E 9 RLRLRRLRR Y,x 54 u -34 -21 Q 21
+E 9 RLRLRRLRR y,X 54 u 34 21 Q 21
+E 4 RLRR Y,x 0 u -3 -2 Q 2
+E 4 RLRR y,X 0 u 3 2 Q 2
+E 9 RLRRLLRLL X,y 38 u -31 -19 Q 19
+E 9 RLRRLLRLL x,Y 38 u 31 19 Q 19
+E 8 RLRRLRLL X,y 54 u -18 -11 Q 11
+E 8 RLRRLRLL x,Y 54 u 18 11 Q 11
+E 9 RLRRLRLRR Y,x 38 u -31 -19 Q 19
+E 9 RLRRLRLRR y,X 38 u 31 19 Q 19
+E 7 RLRRLRR Y,x 24 u -13 -8 Q 8
+E 7 RLRRLRR y,X 24 u 13 8 Q 8
+E 10 RLRRRLLRLL X,y 50 u -41 -25 Q 25
+E 10 RLRRRLLRLL x,Y 50 u 41 25 Q 25
+E 10 RLRRRLRLRR Y,x 50 u -41 -25 Q 25
+E 10 RLRRRLRLRR y,X 50 u 41 25 Q 25
+E 8 RLRRRLRR Y,x 54 u -18 -11 Q 11
+E 8 RLRRRLRR y,X 54 u 18 11 Q 11
+E 2 RR Y,x 14 u -1 -1 Q 1
+E 2 RR y,X 14 u 1 1 Q 1
+E 4 RRLL X,y 34 u -2 -1 Q 1
+E 4 RRLL x,Y 34 u 2 1 Q 1
+E 11 RRLLLLRLRLL X,y 58 u -49 -29 Q 29
+E 11 RRLLLLRLRLL x,Y 58 u 49 29 Q 29
+E 11 RRLLLLRRLRR Y,x 58 u -49 -29 Q 29
+E 11 RRLLLLRRLRR y,X 58 u 49 29 Q 29
+E 8 RRLLLRLL X,y 44 u -17 -10 Q 10
+E 8 RRLLLRLL x,Y 44 u 17 10 Q 10
+E 10 RRLLLRLRLL X,y 46 u -39 -23 Q 23
+E 10 RRLLLRLRLL x,Y 46 u 39 23 Q 23
+E 10 RRLLLRRLRR Y,x 46 u -39 -23 Q 23
+E 10 RRLLLRRLRR y,X 46 u 39 23 Q 23
+E 7 RRLLRLL X,y 10 u -12 -7 Q 7
+E 7 RRLLRLL x,Y 10 u 12 7 Q 7
+E 9 RRLLRLRLL X,y 34 u -29 -17 Q 17
+E 9 RRLLRLRLL x,Y 34 u 29 17 Q 17
+E 8 RRLLRLRR Y,x 44 u -17 -10 Q 10
+E 8 RRLLRLRR y,X 44 u 17 10 Q 10
+E 6 RRLLRR Y,x 54 u -5 -3 Q 3
+E 6 RRLLRR y,X 54 u 5 3 Q 3
+E 9 RRLLRRLRR Y,x 34 u -29 -17 Q 17
+E 9 RRLLRRLRR y,X 34 u 29 17 Q 17
+E 6 RRLRLL X,y 24 u -7 -4 Q 4
+E 6 RRLRLL x,Y 24 u 7 4 Q 4
+E 9 RRLRLLRLL X,y 44 u -31 -18 Q 18
+E 9 RRLRLLRLL x,Y 44 u 31 18 Q 18
+E 8 RRLRLRLL X,y 34 u -19 -11 Q 11
+E 8 RRLRLRLL x,Y 34 u 19 11 Q 11
+E 9 RRLRLRLRR Y,x 44 u -31 -18 Q 18
+E 9 RRLRLRLRR y,X 44 u 31 18 Q 18
+E 7 RRLRLRR Y,x 10 u -12 -7 Q 7
+E 7 RRLRLRR y,X 10 u 12 7 Q 7
+E 5 RRLRR Y,x 14 u -5 -3 Q 3
+E 5 RRLRR y,X 14 u 5 3 Q 3
+E 10 RRLRRLLRLL X,y 52 u -45 -26 Q 26
+E 10 RRLRRLLRLL x,Y 52 u 45 26 Q 26
+E 10 RRLRRLRLRR Y,x 52 u -45 -26 Q 26
+E 10 RRLRRLRLRR y,X 52 u 45 26 Q 26
+E 8 RRLRRLRR Y,x 34 u -19 -11 Q 11
+E 8 RRLRRLRR y,X 34 u 19 11 Q 11
+E 3 RRR Y,x 44 u -3 -2 Q 2
+E 3 RRR y,X 44 u 3 2 Q 2
+E 5 RRRLL X,y 54 u -2 -1 Q 1
+E 5 RRRLL x,Y 54 u 2 1 Q 1
+E 9 RRRLLLRLL X,y 54 u -23 -13 Q 13
+E 9 RRRLLLRLL x,Y 54 u 23 13 Q 13
+E 11 RRRLLLRLRLL X,y 60 u -53 -30 Q 30
+E 11 RRRLLLRLRLL x,Y 60 u 53 30 Q 30
+E 11 RRRLLLRRLRR Y,x 60 u -53 -30 Q 30
+E 11 RRRLLLRRLRR y,X 60 u 53 30 Q 30
+E 8 RRRLLRLL X,y 18 u -16 -9 Q 9
+E 8 RRRLLRLL x,Y 18 u 16 9 Q 9
+E 10 RRRLLRLRLL X,y 44 u -39 -22 Q 22
+E 10 RRRLLRLRLL x,Y 44 u 39 22 Q 22
+E 9 RRRLLRLRR Y,x 54 u -23 -13 Q 13
+E 9 RRRLLRLRR y,X 54 u 23 13 Q 13
+E 10 RRRLLRRLRR Y,x 44 u -39 -22 Q 22
+E 10 RRRLLRRLRR y,X 44 u 39 22 Q 22
+E 7 RRRLRLL X,y 34 u -9 -5 Q 5
+E 7 RRRLRLL x,Y 34 u 9 5 Q 5
+E 10 RRRLRLLRLL X,y 54 u -41 -23 Q 23
+E 10 RRRLRLLRLL x,Y 54 u 41 23 Q 23
+E 9 RRRLRLRLL X,y 44 u -25 -14 Q 14
+E 9 RRRLRLRLL x,Y 44 u 25 14 Q 14
+E 10 RRRLRLRLRR Y,x 54 u -41 -23 Q 23
+E 10 RRRLRLRLRR y,X 54 u 41 23 Q 23
+E 8 RRRLRLRR Y,x 18 u -16 -9 Q 9
+E 8 RRRLRLRR y,X 18 u 16 9 Q 9
+E 6 RRRLRR Y,x 24 u -7 -4 Q 4
+E 6 RRRLRR y,X 24 u 7 4 Q 4
+E 9 RRRLRRLRR Y,x 44 u -25 -14 Q 14
+E 9 RRRLRRLRR y,X 44 u 25 14 Q 14
+E 9 RRRRLLRLL X,y 22 u -20 -11 Q 11
+E 9 RRRRLLRLL x,Y 22 u 20 11 Q 11
+E 11 RRRRLLRLRLL X,y 54 u -49 -27 Q 27
+E 11 RRRRLLRLRLL x,Y 54 u 49 27 Q 27
+E 11 RRRRLLRRLRR Y,x 54 u -49 -27 Q 27
+E 11 RRRRLLRRLRR y,X 54 u 49 27 Q 27
+E 8 RRRRLRLL X,y 44 u -11 -6 Q 6
+E 8 RRRRLRLL x,Y 44 u 11 6 Q 6
+E 10 RRRRLRLRLL X,y 54 u -31 -17 Q 17
+E 10 RRRRLRLRLL x,Y 54 u 31 17 Q 17
+E 9 RRRRLRLRR Y,x 22 u -20 -11 Q 11
+E 9 RRRRLRLRR y,X 22 u 20 11 Q 11
+E 7 RRRRLRR Y,x 34 u -9 -5 Q 5
+E 7 RRRRLRR y,X 34 u 9 5 Q 5
+E 10 RRRRLRRLRR Y,x 54 u -31 -17 Q 17
+E 10 RRRRLRRLRR y,X 54 u 31 17 Q 17
+E 10 RRRRRLLRLL X,y 26 u -24 -13 Q 13
+E 10 RRRRRLLRLL x,Y 26 u 24 13 Q 13
+E 9 RRRRRLRLL X,y 54 u -13 -7 Q 7
+E 9 RRRRRLRLL x,Y 54 u 13 7 Q 7
+E 10 RRRRRLRLRR Y,x 26 u -24 -13 Q 13
+E 10 RRRRRLRLRR y,X 26 u 24 13 Q 13
+E 8 RRRRRLRR Y,x 44 u -11 -6 Q 6
+E 8 RRRRRLRR y,X 44 u 11 6 Q 6
+E 11 RRRRRRLLRLL X,y 30 u -28 -15 Q 15
+E 11 RRRRRRLLRLL x,Y 30 u 28 15 Q 15
+E 11 RRRRRRLRLRR Y,x 30 u -28 -15 Q 15
+E 11 RRRRRRLRLRR y,X 30 u 28 15 Q 15
+E 9 RRRRRRLRR Y,x 54 u -13 -7 Q 7
+E 9 RRRRRRLRR y,X 54 u 13 7 Q 7
+E 12 RRRRRRRLLRLL X,y 34 u -32 -17 Q 17
+E 12 RRRRRRRLLRLL x,Y 34 u 32 17 Q 17
+E 12 RRRRRRRLRLRR Y,x 34 u -32 -17 Q 17
+E 12 RRRRRRRLRLRR y,X 34 u 32 17 Q 17
+E 13 RRRRRRRRLLRLL X,y 38 u -36 -19 Q 19
+E 13 RRRRRRRRLLRLL x,Y 38 u 36 19 Q 19
+E 13 RRRRRRRRLRLRR Y,x 38 u -36 -19 Q 19
+E 13 RRRRRRRRLRLRR y,X 38 u 36 19 Q 19
+E 14 RRRRRRRRRLLRLL X,y 42 u -40 -21 Q 21
+E 14 RRRRRRRRRLLRLL x,Y 42 u 40 21 Q 21
+E 14 RRRRRRRRRLRLRR Y,x 42 u -40 -21 Q 21
+E 14 RRRRRRRRRLRLRR y,X 42 u 40 21 Q 21
+E 15 RRRRRRRRRRLLRLL X,y 46 u -44 -23 Q 23
+E 15 RRRRRRRRRRLLRLL x,Y 46 u 44 23 Q 23
+E 15 RRRRRRRRRRLRLRR Y,x 46 u -44 -23 Q 23
+E 15 RRRRRRRRRRLRLRR y,X 46 u 44 23 Q 23
+E 16 RRRRRRRRRRRLLRLL X,y 50 u -48 -25 Q 25
+E 16 RRRRRRRRRRRLLRLL x,Y 50 u 48 25 Q 25
+E 16 RRRRRRRRRRRLRLRR Y,x 50 u -48 -25 Q 25
+E 16 RRRRRRRRRRRLRLRR y,X 50 u 48 25 Q 25
+MIN depth 0 len 14 path - eps X,y
+MIN depth 1 len 4 path L eps X,y
+MIN depth 2 len 14 path LL eps X,y
+MIN depth 3 len 2 path RLL eps X,y
+MIN depth 4 len 0 path LRLL eps X,y
+MIN depth 5 len 14 path LLRLL eps X,y
+MIN depth 6 len 14 path LRLRLL eps X,y
+MIN depth 7 len 10 path RRLLRLL eps X,y
+MIN depth 8 len 18 path LLLRLRLL eps X,y
+MIN depth 9 len 22 path LLLLRLRLL eps X,y
+MIN depth 10 len 26 path LLLLLRLRLL eps X,y
+MIN depth 11 len 30 path LLLLLLRLRLL eps X,y
+MIN depth 12 len 34 path LLLLLLLRLRLL eps X,y
+MIN depth 13 len 38 path LLLLLLLLRLRLL eps X,y
+MIN depth 14 len 42 path LLLLLLLLLRLRLL eps X,y
+MIN depth 15 len 46 path LLLLLLLLLLRLRLL eps X,y
+MIN depth 16 len 50 path LLLLLLLLLLLRLRLL eps X,y
+# edges 131071, (edge,eps) pairs 1048568, HIT 0
+# Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0
+# histogram (len: count) for len <= 60: 0:4 2:2 4:2 10:4 14:28 18:8 20:4 22:8 24:22 26:8 30:12 32:8 34:48 38:16 40:12 42:8 44:44 46:16 48:8 50:20 52:8 54:82 56:8 58:16 60:12
+
+######## (3) q_c5_2_52_d16
+# key word |59| b-count 17 key+ 1 2 2 3 2 2 3 2 2 1 2 3 3 2 3 3 2 key- 2 2 3 2 2 3 4 3 3 2 3 3 2 3 3 4 3
+# |w| = 59 e_x -2 e_y -1 sign changes s 2 top 2_52 prefix - depth 16 maxlen 60
+# s(eps w) for eps = x,y:2 X,y:32 x,Y:32 X,Y:2 y,x:2 Y,x:32 y,X:32 Y,X:2
+E 0 - X,y 4 u -1 0 Q 2
+E 0 - x,Y 4 u 1 0 Q 2
+E 1 L X,y 2 u -3 -1 Q 1
+E 1 L x,Y 2 u 3 1 Q 1
+E 2 LL X,y 44 u -5 -2 Q 0
+E 2 LL x,Y 44 u 5 2 Q 0
+E 16 LLLLLLLLLLLRLRLL X,y 54 u -56 -27 Q 23
+E 16 LLLLLLLLLLLRLRLL x,Y 54 u 56 27 Q 23
+E 16 LLLLLLLLLLLRRLRR Y,x 54 u -56 -27 Q 23
+E 16 LLLLLLLLLLLRRLRR y,X 54 u 56 27 Q 23
+E 15 LLLLLLLLLLRLRLL X,y 50 u -52 -25 Q 21
+E 15 LLLLLLLLLLRLRLL x,Y 50 u 52 25 Q 21
+E 15 LLLLLLLLLLRRLRR Y,x 50 u -52 -25 Q 21
+E 15 LLLLLLLLLLRRLRR y,X 50 u 52 25 Q 21
+E 14 LLLLLLLLLRLRLL X,y 46 u -48 -23 Q 19
+E 14 LLLLLLLLLRLRLL x,Y 46 u 48 23 Q 19
+E 14 LLLLLLLLLRRLRR Y,x 46 u -48 -23 Q 19
+E 14 LLLLLLLLLRRLRR y,X 46 u 48 23 Q 19
+E 13 LLLLLLLLRLRLL X,y 42 u -44 -21 Q 17
+E 13 LLLLLLLLRLRLL x,Y 42 u 44 21 Q 17
+E 13 LLLLLLLLRRLRR Y,x 42 u -44 -21 Q 17
+E 13 LLLLLLLLRRLRR y,X 42 u 44 21 Q 17
+E 12 LLLLLLLRLRLL X,y 38 u -40 -19 Q 15
+E 12 LLLLLLLRLRLL x,Y 38 u 40 19 Q 15
+E 12 LLLLLLLRRLRR Y,x 38 u -40 -19 Q 15
+E 12 LLLLLLLRRLRR y,X 38 u 40 19 Q 15
+E 11 LLLLLLRLRLL X,y 34 u -36 -17 Q 13
+E 11 LLLLLLRLRLL x,Y 34 u 36 17 Q 13
+E 11 LLLLLLRRLRR Y,x 34 u -36 -17 Q 13
+E 11 LLLLLLRRLRR y,X 34 u 36 17 Q 13
+E 8 LLLLLRLL X,y 54 u -15 -7 Q 5
+E 8 LLLLLRLL x,Y 54 u 15 7 Q 5
+E 10 LLLLLRLRLL X,y 30 u -32 -15 Q 11
+E 10 LLLLLRLRLL x,Y 30 u 32 15 Q 11
+E 10 LLLLLRRLRR Y,x 30 u -32 -15 Q 11
+E 10 LLLLLRRLRR y,X 30 u 32 15 Q 11
+E 7 LLLLRLL X,y 44 u -13 -6 Q 4
+E 7 LLLLRLL x,Y 44 u 13 6 Q 4
+E 9 LLLLRLRLL X,y 26 u -28 -13 Q 9
+E 9 LLLLRLRLL x,Y 26 u 28 13 Q 9
+E 8 LLLLRLRR Y,x 54 u -15 -7 Q 5
+E 8 LLLLRLRR y,X 54 u 15 7 Q 5
+E 9 LLLLRRLRR Y,x 26 u -28 -13 Q 9
+E 9 LLLLRRLRR y,X 26 u 28 13 Q 9
+E 6 LLLRLL X,y 34 u -11 -5 Q 3
+E 6 LLLRLL x,Y 34 u 11 5 Q 3
+E 9 LLLRLLRLL X,y 54 u -37 -17 Q 11
+E 9 LLLRLLRLL x,Y 54 u 37 17 Q 11
+E 8 LLLRLRLL X,y 22 u -24 -11 Q 7
+E 8 LLLRLRLL x,Y 22 u 24 11 Q 7
+E 9 LLLRLRLRR Y,x 54 u -37 -17 Q 11
+E 9 LLLRLRLRR y,X 54 u 37 17 Q 11
+E 7 LLLRLRR Y,x 44 u -13 -6 Q 4
+E 7 LLLRLRR y,X 44 u 13 6 Q 4
+E 10 LLLRRLLRLL X,y 54 u -59 -27 Q 17
+E 10 LLLRRLLRLL x,Y 54 u 59 27 Q 17
+E 10 LLLRRLRLRR Y,x 54 u -59 -27 Q 17
+E 10 LLLRRLRLRR y,X 54 u 59 27 Q 17
+E 8 LLLRRLRR Y,x 22 u -24 -11 Q 7
+E 8 LLLRRLRR y,X 22 u 24 11 Q 7
+E 5 LLRLL X,y 24 u -9 -4 Q 2
+E 5 LLRLL x,Y 24 u 9 4 Q 2
+E 8 LLRLLRLL X,y 44 u -31 -14 Q 8
+E 8 LLRLLRLL x,Y 44 u 31 14 Q 8
+E 7 LLRLRLL X,y 18 u -20 -9 Q 5
+E 7 LLRLRLL x,Y 18 u 20 9 Q 5
+E 9 LLRLRLRLL X,y 54 u -51 -23 Q 13
+E 9 LLRLRLRLL x,Y 54 u 51 23 Q 13
+E 8 LLRLRLRR Y,x 44 u -31 -14 Q 8
+E 8 LLRLRLRR y,X 44 u 31 14 Q 8
+E 6 LLRLRR Y,x 34 u -11 -5 Q 3
+E 6 LLRLRR y,X 34 u 11 5 Q 3
+E 9 LLRLRRLRR Y,x 54 u -51 -23 Q 13
+E 9 LLRLRRLRR y,X 54 u 51 23 Q 13
+E 4 LLRR Y,x 54 u -2 -1 Q 1
+E 4 LLRR y,X 54 u 2 1 Q 1
+E 9 LLRRLLRLL X,y 44 u -49 -22 Q 12
+E 9 LLRRLLRLL x,Y 44 u 49 22 Q 12
+E 8 LLRRLRLL X,y 54 u -29 -13 Q 7
+E 8 LLRRLRLL x,Y 54 u 29 13 Q 7
+E 9 LLRRLRLRR Y,x 44 u -49 -22 Q 12
+E 9 LLRRLRLRR y,X 44 u 49 22 Q 12
+E 7 LLRRLRR Y,x 18 u -20 -9 Q 5
+E 7 LLRRLRR y,X 18 u 20 9 Q 5
+E 10 LLRRRLLRLL X,y 60 u -67 -30 Q 16
+E 10 LLRRRLLRLL x,Y 60 u 67 30 Q 16
+E 10 LLRRRLRLRR Y,x 60 u -67 -30 Q 16
+E 10 LLRRRLRLRR y,X 60 u 67 30 Q 16
+E 8 LLRRRLRR Y,x 54 u -29 -13 Q 7
+E 8 LLRRRLRR y,X 54 u 29 13 Q 7
+E 4 LRLL X,y 14 u -7 -3 Q 1
+E 4 LRLL x,Y 14 u 7 3 Q 1
+E 7 LRLLRLL X,y 34 u -25 -11 Q 5
+E 7 LRLLRLL x,Y 34 u 25 11 Q 5
+E 9 LRLLRLRLL X,y 52 u -59 -26 Q 12
+E 9 LRLLRLRLL x,Y 52 u 59 26 Q 12
+E 9 LRLLRRLRR Y,x 52 u -59 -26 Q 12
+E 9 LRLLRRLRR y,X 52 u 59 26 Q 12
+E 6 LRLRLL X,y 14 u -16 -7 Q 3
+E 6 LRLRLL x,Y 14 u 16 7 Q 3
+E 8 LRLRLRLL X,y 44 u -41 -18 Q 8
+E 8 LRLRLRLL x,Y 44 u 41 18 Q 8
+E 7 LRLRLRR Y,x 34 u -25 -11 Q 5
+E 7 LRLRLRR y,X 34 u 25 11 Q 5
+E 5 LRLRR Y,x 24 u -9 -4 Q 2
+E 5 LRLRR y,X 24 u 9 4 Q 2
+E 8 LRLRRLRR Y,x 44 u -41 -18 Q 8
+E 8 LRLRRLRR y,X 44 u 41 18 Q 8
+E 3 LRR Y,x 34 HIT+ u -2 -1 Q 1
+E 3 LRR y,X 34 HIT- u 2 1 Q 1
+E 5 LRRLL X,y 54 u -7 -3 Q 1
+E 5 LRRLL x,Y 54 u 7 3 Q 1
+E 8 LRRLLRLL X,y 34 u -39 -17 Q 7
+E 8 LRRLLRLL x,Y 34 u 39 17 Q 7
+E 7 LRRLRLL X,y 44 u -23 -10 Q 4
+E 7 LRRLRLL x,Y 44 u 23 10 Q 4
+E 8 LRRLRLRR Y,x 34 u -39 -17 Q 7
+E 8 LRRLRLRR y,X 34 u 39 17 Q 7
+E 6 LRRLRR Y,x 14 u -16 -7 Q 3
+E 6 LRRLRR y,X 14 u 16 7 Q 3
+E 9 LRRRLLRLL X,y 46 u -53 -23 Q 9
+E 9 LRRRLLRLL x,Y 46 u 53 23 Q 9
+E 9 LRRRLRLRR Y,x 46 u -53 -23 Q 9
+E 9 LRRRLRLRR y,X 46 u 53 23 Q 9
+E 7 LRRRLRR Y,x 44 u -23 -10 Q 4
+E 7 LRRRLRR y,X 44 u 23 10 Q 4
+E 10 LRRRRLLRLL X,y 58 u -67 -29 Q 11
+E 10 LRRRRLLRLL x,Y 58 u 67 29 Q 11
+E 10 LRRRRLRLRR Y,x 58 u -67 -29 Q 11
+E 10 LRRRRLRLRR y,X 58 u 67 29 Q 11
+E 3 RLL X,y 4 u -5 -2 Q 0
+E 3 RLL x,Y 4 u 5 2 Q 0
+E 7 RLLLRLL X,y 54 u -26 -11 Q 3
+E 7 RLLLRLL x,Y 54 u 26 11 Q 3
+E 9 RLLLRLRLL X,y 50 u -59 -25 Q 7
+E 9 RLLLRLRLL x,Y 50 u 59 25 Q 7
+E 9 RLLLRRLRR Y,x 50 u -59 -25 Q 7
+E 9 RLLLRRLRR y,X 50 u 59 25 Q 7
+E 6 RLLRLL X,y 24 u -19 -8 Q 2
+E 6 RLLRLL x,Y 24 u 19 8 Q 2
+E 8 RLLRLRLL X,y 38 u -45 -19 Q 5
+E 8 RLLRLRLL x,Y 38 u 45 19 Q 5
+E 7 RLLRLRR Y,x 54 u -26 -11 Q 3
+E 7 RLLRLRR y,X 54 u 26 11 Q 3
+E 8 RLLRRLRR Y,x 38 u -45 -19 Q 5
+E 8 RLLRRLRR y,X 38 u 45 19 Q 5
+E 5 RLRLL X,y 14 u -12 -5 Q 1
+E 5 RLRLL x,Y 14 u 12 5 Q 1
+E 8 RLRLLRLL X,y 54 u -50 -21 Q 5
+E 8 RLRLLRLL x,Y 54 u 50 21 Q 5
+E 7 RLRLRLL X,y 34 u -31 -13 Q 3
+E 7 RLRLRLL x,Y 34 u 31 13 Q 3
+E 8 RLRLRLRR Y,x 54 u -50 -21 Q 5
+E 8 RLRLRLRR y,X 54 u 50 21 Q 5
+E 6 RLRLRR Y,x 24 u -19 -8 Q 2
+E 6 RLRLRR y,X 24 u 19 8 Q 2
+E 4 RLRR Y,x 14 u -7 -3 Q 1
+E 4 RLRR y,X 14 u 7 3 Q 1
+E 7 RLRRLRR Y,x 34 u -31 -13 Q 3
+E 7 RLRRLRR y,X 34 u 31 13 Q 3
+E 2 RR Y,x 14 u -2 -1 Q 1
+E 2 RR y,X 14 u 2 1 Q 1
+E 4 RRLL X,y 44 u -5 -2 Q 0
+E 4 RRLL x,Y 44 u 5 2 Q 0
+E 7 RRLLRLL X,y 24 u -29 -12 Q 2
+E 7 RRLLRLL x,Y 24 u 29 12 Q 2
+E 9 RRLLRLRLL X,y 58 u -70 -29 Q 5
+E 9 RRLLRLRLL x,Y 58 u 70 29 Q 5
+E 9 RRLLRRLRR Y,x 58 u -70 -29 Q 5
+E 9 RRLLRRLRR y,X 58 u 70 29 Q 5
+E 6 RRLRLL X,y 34 u -17 -7 Q 1
+E 6 RRLRLL x,Y 34 u 17 7 Q 1
+E 8 RRLRLRLL X,y 54 u -46 -19 Q 3
+E 8 RRLRLRLL x,Y 54 u 46 19 Q 3
+E 7 RRLRLRR Y,x 24 u -29 -12 Q 2
+E 7 RRLRLRR y,X 24 u 29 12 Q 2
+E 5 RRLRR Y,x 14 u -12 -5 Q 1
+E 5 RRLRR y,X 14 u 12 5 Q 1
+E 8 RRLRRLRR Y,x 54 u -46 -19 Q 3
+E 8 RRLRRLRR y,X 54 u 46 19 Q 3
+E 3 RRR Y,x 54 u -7 -3 Q 1
+E 3 RRR y,X 54 u 7 3 Q 1
+E 8 RRRLLRLL X,y 32 u -39 -16 Q 2
+E 8 RRRLLRLL x,Y 32 u 39 16 Q 2
+E 7 RRRLRLL X,y 54 u -22 -9 Q 1
+E 7 RRRLRLL x,Y 54 u 22 9 Q 1
+E 8 RRRLRLRR Y,x 32 u -39 -16 Q 2
+E 8 RRRLRLRR y,X 32 u 39 16 Q 2
+E 6 RRRLRR Y,x 34 u -17 -7 Q 1
+E 6 RRRLRR y,X 34 u 17 7 Q 1
+E 9 RRRRLLRLL X,y 40 u -49 -20 Q 2
+E 9 RRRRLLRLL x,Y 40 u 49 20 Q 2
+E 9 RRRRLRLRR Y,x 40 u -49 -20 Q 2
+E 9 RRRRLRLRR y,X 40 u 49 20 Q 2
+E 7 RRRRLRR Y,x 54 u -22 -9 Q 1
+E 7 RRRRLRR y,X 54 u 22 9 Q 1
+E 10 RRRRRLLRLL X,y 48 u -59 -24 Q 2
+E 10 RRRRRLLRLL x,Y 48 u 59 24 Q 2
+E 10 RRRRRLRLRR Y,x 48 u -59 -24 Q 2
+E 10 RRRRRLRLRR y,X 48 u 59 24 Q 2
+E 11 RRRRRRLLRLL X,y 56 u -69 -28 Q 2
+E 11 RRRRRRLLRLL x,Y 56 u 69 28 Q 2
+E 11 RRRRRRLRLRR Y,x 56 u -69 -28 Q 2
+E 11 RRRRRRLRLRR y,X 56 u 69 28 Q 2
+MIN depth 0 len 4 path - eps X,y
+MIN depth 1 len 2 path L eps X,y
+MIN depth 2 len 14 path RR eps Y,x
+MIN depth 3 len 4 path RLL eps X,y
+MIN depth 4 len 14 path LRLL eps X,y
+MIN depth 5 len 14 path RLRLL eps X,y
+MIN depth 6 len 14 path LRLRLL eps X,y
+MIN depth 7 len 18 path LLRLRLL eps X,y
+MIN depth 8 len 22 path LLLRLRLL eps X,y
+MIN depth 9 len 26 path LLLLRLRLL eps X,y
+MIN depth 10 len 30 path LLLLLRLRLL eps X,y
+MIN depth 11 len 34 path LLLLLLRLRLL eps X,y
+MIN depth 12 len 38 path LLLLLLLRLRLL eps X,y
+MIN depth 13 len 42 path LLLLLLLLRLRLL eps X,y
+MIN depth 14 len 46 path LLLLLLLLLRLRLL eps X,y
+MIN depth 15 len 50 path LLLLLLLLLLRLRLL eps X,y
+MIN depth 16 len 54 path LLLLLLLLLLLRLRLL eps X,y
+# edges 131071, (edge,eps) pairs 1048568, HIT 2
+# Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0
+# histogram (len: count) for len <= 60: 2:2 4:4 14:14 18:4 22:4 24:12 26:4 30:4 32:4 34:26 38:8 40:4 42:4 44:24 46:8 48:4 50:8 52:4 54:46 56:4 58:8 60:4
+
+######## (3) q_m344_12_d12
+# key word |59| b-count 17 key+ 1 2 2 3 2 2 3 2 2 1 2 3 3 2 3 3 2 key- 2 2 3 2 2 3 4 3 3 2 3 3 2 3 3 4 3
+# |w| = 344 e_x -7 e_y -3 sign changes s 98 top 12 prefix - depth 12 maxlen 60
+# s(eps w) for eps = x,y:98 X,y:108 x,Y:108 X,Y:98 y,x:98 Y,x:108 y,X:108 Y,X:98
+MIN depth 0 len 384 path - eps y,x
+MIN depth 1 len 506 path R eps x,y
+MIN depth 2 len 732 path RR eps X,y
+MIN depth 3 len 966 path RRR eps X,y
+MIN depth 4 len 1180 path LLLL eps Y,x
+MIN depth 5 len 1390 path LLLLL eps Y,x
+MIN depth 6 len 1600 path LLLLLL eps Y,x
+MIN depth 7 len 1810 path LLLLLLL eps Y,x
+MIN depth 8 len 2020 path LLLLLLLL eps Y,x
+MIN depth 9 len 2230 path LLLLLLLLL eps Y,x
+MIN depth 10 len 2440 path LLLLLLLLLL eps Y,x
+MIN depth 11 len 2650 path LLLLLLLLLLL eps Y,x
+MIN depth 12 len 2860 path LLLLLLLLLLLL eps Y,x
+# edges 8191, (edge,eps) pairs 65528, HIT 0
+# Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0
+# histogram (len: count) for len <= 60:
+
+######## (3) q_m344_2_52_d12
+# key word |59| b-count 17 key+ 1 2 2 3 2 2 3 2 2 1 2 3 3 2 3 3 2 key- 2 2 3 2 2 3 4 3 3 2 3 3 2 3 3 4 3
+# |w| = 344 e_x -7 e_y -3 sign changes s 98 top 2_52 prefix - depth 12 maxlen 60
+# s(eps w) for eps = x,y:98 X,y:108 x,Y:108 X,Y:98 y,x:98 Y,x:108 y,X:108 Y,X:98
+MIN depth 0 len 582 path - eps y,x
+MIN depth 1 len 760 path L eps Y,x
+MIN depth 2 len 970 path LL eps Y,x
+MIN depth 3 len 1180 path LLL eps Y,x
+MIN depth 4 len 1390 path LLLL eps Y,x
+MIN depth 5 len 1600 path LLLLL eps Y,x
+MIN depth 6 len 1810 path LLLLLL eps Y,x
+MIN depth 7 len 2020 path LLLLLLL eps Y,x
+MIN depth 8 len 2230 path LLLLLLLL eps Y,x
+MIN depth 9 len 2440 path LLLLLLLLL eps Y,x
+MIN depth 10 len 2650 path LLLLLLLLLL eps Y,x
+MIN depth 11 len 2860 path LLLLLLLLLLL eps Y,x
+MIN depth 12 len 3070 path LLLLLLLLLLLL eps Y,x
+# edges 8191, (edge,eps) pairs 65528, HIT 0
+# Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0
+# histogram (len: count) for len <= 60:
+
+######## (3) q_m504_12_d10
+# key word |59| b-count 17 key+ 1 2 2 3 2 2 3 2 2 1 2 3 3 2 3 3 2 key- 2 2 3 2 2 3 4 3 3 2 3 3 2 3 3 4 3
+# |w| = 504 e_x -7 e_y -3 sign changes s 144 top 12 prefix - depth 10 maxlen 60
+# s(eps w) for eps = x,y:144 X,y:136 x,Y:136 X,Y:144 y,x:144 Y,x:136 y,X:136 Y,X:144
+MIN depth 0 len 540 path - eps y,x
+MIN depth 1 len 686 path R eps x,y
+MIN depth 2 len 1024 path LL eps y,x
+MIN depth 3 len 1278 path LLL eps y,x
+MIN depth 4 len 1548 path LLLL eps y,x
+MIN depth 5 len 1818 path LLLLL eps y,x
+MIN depth 6 len 2088 path LLLLLL eps y,x
+MIN depth 7 len 2358 path LLLLLLL eps y,x
+MIN depth 8 len 2628 path LLLLLLLL eps y,x
+MIN depth 9 len 2898 path LLLLLLLLL eps y,x
+MIN depth 10 len 3168 path LLLLLLLLLL eps y,x
+# edges 2047, (edge,eps) pairs 16376, HIT 0
+# Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0
+# histogram (len: count) for len <= 60:
+
+######## (3) q_m504_2_52_d10
+# key word |59| b-count 17 key+ 1 2 2 3 2 2 3 2 2 1 2 3 3 2 3 3 2 key- 2 2 3 2 2 3 4 3 3 2 3 3 2 3 3 4 3
+# |w| = 504 e_x -7 e_y -3 sign changes s 144 top 2_52 prefix - depth 10 maxlen 60
+# s(eps w) for eps = x,y:144 X,y:136 x,Y:136 X,Y:144 y,x:144 Y,x:136 y,X:136 Y,X:144
+MIN depth 0 len 814 path - eps y,x
+MIN depth 1 len 1064 path L eps y,x
+MIN depth 2 len 1318 path LL eps y,x
+MIN depth 3 len 1588 path LLL eps y,x
+MIN depth 4 len 1858 path LLLL eps y,x
+MIN depth 5 len 2128 path LLLLL eps y,x
+MIN depth 6 len 2398 path LLLLLL eps y,x
+MIN depth 7 len 2668 path LLLLLLL eps y,x
+MIN depth 8 len 2938 path LLLLLLLL eps y,x
+MIN depth 9 len 3208 path LLLLLLLLL eps y,x
+MIN depth 10 len 3478 path LLLLLLLLLL eps y,x
+# edges 2047, (edge,eps) pairs 16376, HIT 0
+# Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0
+# histogram (len: count) for len <= 60:
+
+######## (4) Proposition Q on 40 random cyclically reduced words (seed 45), depth 10, both tops
+# |w| = 30 e_x 1 e_y -1 sign changes s 10 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 30 e_x 1 e_y -1 sign changes s 10 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 19 e_x 5 e_y 4 sign changes s 6 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 19 e_x 5 e_y 4 sign changes s 6 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 13 e_x -2 e_y -3 sign changes s 4 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 13 e_x -2 e_y -3 sign changes s 4 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 36 e_x 10 e_y -4 sign changes s 12 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 36 e_x 10 e_y -4 sign changes s 12 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 49 e_x -5 e_y -4 sign changes s 18 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 49 e_x -5 e_y -4 sign changes s 18 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 23 e_x -6 e_y -3 sign changes s 8 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 23 e_x -6 e_y -3 sign changes s 8 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 51 e_x -8 e_y 5 sign changes s 18 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 51 e_x -8 e_y 5 sign changes s 18 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 50 e_x 4 e_y -4 sign changes s 16 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 50 e_x 4 e_y -4 sign changes s 16 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 18 e_x -2 e_y 4 sign changes s 8 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 18 e_x -2 e_y 4 sign changes s 8 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 20 e_x 3 e_y -7 sign changes s 12 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 20 e_x 3 e_y -7 sign changes s 12 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 15 e_x -1 e_y 2 sign changes s 6 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 15 e_x -1 e_y 2 sign changes s 6 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 59 e_x -7 e_y -4 sign changes s 18 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 59 e_x -7 e_y -4 sign changes s 18 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 41 e_x 1 e_y -2 sign changes s 12 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 41 e_x 1 e_y -2 sign changes s 12 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 19 e_x 1 e_y 0 sign changes s 8 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 19 e_x 1 e_y 0 sign changes s 8 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 18 e_x 9 e_y 3 sign changes s 6 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 18 e_x 9 e_y 3 sign changes s 6 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 13 e_x 7 e_y 2 sign changes s 4 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 13 e_x 7 e_y 2 sign changes s 4 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 9 e_x -2 e_y -1 sign changes s 2 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 9 e_x -2 e_y -1 sign changes s 2 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 8 e_x -3 e_y -1 sign changes s 4 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 8 e_x -3 e_y -1 sign changes s 4 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 24 e_x 7 e_y -3 sign changes s 8 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 24 e_x 7 e_y -3 sign changes s 8 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 40 e_x -7 e_y 1 sign changes s 12 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 40 e_x -7 e_y 1 sign changes s 12 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 27 e_x -5 e_y 4 sign changes s 10 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 27 e_x -5 e_y 4 sign changes s 10 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 33 e_x -2 e_y -1 sign changes s 14 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 33 e_x -2 e_y -1 sign changes s 14 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 20 e_x -9 e_y -5 sign changes s 4 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 20 e_x -9 e_y -5 sign changes s 4 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 37 e_x -7 e_y 4 sign changes s 10 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 37 e_x -7 e_y 4 sign changes s 10 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 48 e_x -4 e_y 12 sign changes s 24 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 48 e_x -4 e_y 12 sign changes s 24 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 10 e_x 2 e_y 4 sign changes s 4 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 10 e_x 2 e_y 4 sign changes s 4 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 34 e_x -4 e_y -4 sign changes s 10 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 34 e_x -4 e_y -4 sign changes s 10 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 42 e_x 5 e_y 5 sign changes s 12 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 42 e_x 5 e_y 5 sign changes s 12 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 45 e_x -7 e_y -6 sign changes s 16 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 45 e_x -7 e_y -6 sign changes s 16 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 17 e_x -4 e_y -1 sign changes s 8 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 17 e_x -4 e_y -1 sign changes s 8 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 46 e_x -6 e_y -10 sign changes s 18 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 46 e_x -6 e_y -10 sign changes s 18 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 44 e_x 6 e_y -8 sign changes s 12 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 44 e_x 6 e_y -8 sign changes s 12 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 32 e_x 1 e_y -7 sign changes s 8 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 32 e_x 1 e_y -7 sign changes s 8 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 23 e_x -8 e_y -1 sign changes s 8 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 23 e_x -8 e_y -1 sign changes s 8 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 44 e_x 3 e_y -5 sign changes s 20 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 44 e_x 3 e_y -5 sign changes s 20 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 26 e_x -6 e_y 4 sign changes s 8 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 26 e_x -6 e_y 4 sign changes s 8 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 25 e_x 3 e_y 6 sign changes s 6 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 25 e_x 3 e_y 6 sign changes s 6 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 45 e_x 7 e_y 6 sign changes s 14 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 45 e_x 7 e_y 6 sign changes s 14 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 35 e_x 3 e_y 4 sign changes s 14 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 35 e_x 3 e_y 4 sign changes s 14 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 53 e_x -5 e_y -16 sign changes s 20 top 12 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+# |w| = 53 e_x -5 e_y -16 sign changes s 20 top 2_52 prefix - depth 10 maxlen 0 # Proposition Q bound len >= 2(Q - 3 s(eps w) - 1): violations 0, equality cases 0; stronger form with s(w): violations 0 
+
+######## (5) exact formula of report section 5.4: python3 experiments/round45_twfam_exact.py 9
+depth <= 9: 4092 (edge, sign-preserving ordering) pairs, mismatches 0
