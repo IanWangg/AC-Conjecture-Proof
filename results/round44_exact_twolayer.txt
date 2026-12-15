@@ -1,0 +1,351 @@
+# Round 44, track exact (research/round-44-exact.md §1.4): Dehn-reduced partners v of u outside the one-layer enumeration DR_1(u)
+# (C(7) \ P3 classes; every TWOLAYER finding has 2P2 >= n; the CAPCLOSED lines at the end (closed double caps) include 18 with 2P2 < n,
+# counterexamples to Conjecture C7-DR).  Lines: TWOLAYER W key n m P2 P3 u w v |pi| shell (k) v-3sites, where w is the inner word
+# of a two-column ladder from u and v = w after one relator move (|pi| and 'shell' refer to the first prefix length that produced v, not
+# to the effective attaching path).  Reproduction: WD=... bash experiments/round44_exact_runs.sh twolayer
+# Checks of every reported joining cap: open42 --mincap (C++) and round44_exact_shell.py pycheck (independent Python BFS).
+## run 1 (SELCLS of results/round44_exact_samples.txt, seed 44, 300 splits)
+TWOLAYER W xxxxxxyxYYYYxyXYYYYxyXXYYXY 2P2>=n/u-strong n 27 m 7 P2 14 P3 17 u XXXXXyxyXXXXXXy w xYYYYxyXYYYYxyXYYYYxyXYYYYxyXXY v XYXXXXXXyxyyxYYYYxyXXYxYYYYxyX |pi| 1 shell 1 (k 1) v-3sites [(10, 17, 0), (11, 16, 0), (12, 15, 0)]
+TWOLAYER W xxxxxxyxYYYYxyXYYYYxyXXYYXY 2P2>=n/u-strong n 27 m 7 P2 14 P3 17 u XXXXXyxyXXXXXXyxyy w yxYYYYxyXYYYYxyXYYYYxyXYYYYxyX v XYXXXXXXyxyyxYYYYxyXyxYYYYxyX |pi| 1 shell 1 (k 1) v-3sites [(10, 17, 0), (11, 16, 0), (12, 15, 0)]
+TWOLAYER W xxxxxxyxYYYYxyXYYYYxyXXYYXY 2P2>=n/u-strong n 27 m 7 P2 14 P3 17 u XXXXyxyXXXXXXyxyy w yxYYYYxyXYYYYxyXYYYYxyXYYYYxy v XYXXXXXXyxyyxYYYYxyyxYYYYxyX |pi| 1 shell 1 (k 1) v-3sites [(10, 17, 0), (11, 16, 0), (12, 15, 0)]
+TWOLAYER W xxxxxxyxYYYYxyXYYYYxyXXYYXY 2P2>=n/u-strong n 27 m 7 P2 14 P3 17 u YYXYxxxxxxYXY w YXyyyyxYXyyyyxYXyyyyxYXyyyyXYXXXX v XYYXYxxxxxxyxxYXyyyyXYXXXXYXyyyy |pi| 1 shell 1 (k 1) v-3sites [(11, 16, 0), (12, 15, 0), (13, 14, 0)]
+TWOLAYER W xxxxxxyxYYYYxyXYYYYxyXXYYXY 2P2>=n/u-strong n 27 m 7 P2 14 P3 17 u YYXYxxxxxxYXYx w YXyyyyxYXyyyyxYXyyyyxYXyyyyXYXXX v XYYXYxxxxxxyxxYXyyyyXYXXXYXyyyy |pi| 1 shell 1 (k 1) v-3sites [(11, 16, 0), (12, 15, 0), (13, 14, 0)]
+TWOLAYER W xxxxxxyxYYYYxyXYYYYxyXXYYXY 2P2>=n/u-strong n 27 m 7 P2 14 P3 17 u YYXYxxxxxxYXYxx w YXyyyyxYXyyyyxYXyyyyxYXyyyyXYXX v XYYXYxxxxxxyxxYXyyyyXYXXYXyyyy |pi| 1 shell 1 (k 1) v-3sites [(11, 16, 0), (12, 15, 0), (13, 14, 0)]
+TWOLAYER W xxxxxxyxYYYYxyXYYYYxyXXYYXY 2P2>=n/u-strong n 27 m 7 P2 14 P3 17 u YYXYxxxxxxYXYxxx w YXyyyyxYXyyyyxYXyyyyxYXyyyyXYX v XYYXYxxxxxxyxxYXyyyyXYXYXyyyy |pi| 1 shell 1 (k 1) v-3sites [(11, 16, 0), (12, 15, 0), (13, 14, 0)]
+TWOLAYER W xxxxxxyxYYYYxyXYYYYxyXXYYXY 2P2>=n/u-strong n 27 m 7 P2 14 P3 17 u YXYxxxxxxxxxxxx w xYXyyyyxYXyyyyyyxxYXyyyyxYXyyyy v XYYXYxxxxxxyxxYXyyyyyyxxYXyyyy |pi| 1 shell 1 (k 1) v-3sites [(11, 16, 0), (12, 15, 0), (13, 14, 0)]
+TWOLAYER W xxxxxxxxxxxyyyXYXXYYYYYYY 2P2>=n/u-strong n 25 m 10 P2 16 P3 18 u YYxxxxxxxxxx w xxyxYYYxxxxxxxxxxyyyXYXXYY v yyyyxxyxYYYXyyyXYXXYYxxyx |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+TWOLAYER W xxxxxxxxxxxyyyXYXXYYYYYYY 2P2>=n/u-strong n 25 m 10 P2 16 P3 18 u Yxxxxxxxxxx w xxyxYYYxxxxxxxxxxyyyXYXXY v yyyyxxyxYYYXyyyXYXXYxxyx |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+TWOLAYER W xxxxxxxxxxxyyyXYXXYYYYYYY 2P2>=n/u-strong n 25 m 10 P2 16 P3 18 u XXXXXXXXXXYY w yyyXYXXYYxxyxYYYXXXXXXXXXX v xyyyXYXXYYYYXYXXYYxxyxYYY |pi| 1 shell 1 (k 1) v-3sites [(7, 18, 0), (8, 17, 0), (9, 16, 0)]
+TWOLAYER W xxxxxxxxxxxyyyXYXXYYYYYYY 2P2>=n/u-strong n 25 m 10 P2 16 P3 18 u XXXXXXXXXXY w yyyXYXXYxxyxYYYXXXXXXXXXX v xyyyXYXXYYYYXYXXYxxyxYYY |pi| 1 shell 1 (k 1) v-3sites [(7, 18, 0), (8, 17, 0), (9, 16, 0)]
+TWOLAYER W xxxxyxYxYYXyXXyyXXyyXXyyXXY 2P2>=n/u-3site n 27 m 11 P2 15 P3 18 u YxxxxyxYxYYxYYxxYYxxYY w YxxYYxxYYxxYYxxxxyxYxYYX v YxxxxyxYxYYXyxxyxYxYYXY |pi| 1 shell 1 (k 1) v-3sites [(10, 17, 0), (11, 16, 0), (12, 15, 0)]
+TWOLAYER W xxxxxxxxyxYxyxYxyxyyXyXXXXy 2P2>=n/u-strong n 27 m 7 P2 14 P3 18 u xxxxyxxYxyxYxyxyyXy w YxxxxYxYYXYXyXYXXXXXXXXXY v YxyxyyXyXXXXyXYYxxxxYxYY |pi| 1 shell 1 (k 1) v-3sites [(11, 16, 0), (12, 15, 0), (13, 14, 0)]
+TWOLAYER W xxxxxxxxxxyXXXyyXYXYYXXyy 2P2>=n/u-strong n 25 m 9 P2 13 P3 16 u XXXYYxxyyxY w xxxxxyXXXyyxxxxxxxxxyXXXyyXYXYY v yyxyxYYxxxYXyXXXyyXYXYYxxxxxyX |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+TWOLAYER W xxxxxxxxxxyXXXyyXYXYYXXyy 2P2>=n/u-strong n 25 m 9 P2 13 P3 16 u XXYYxxyyxY w xxxxxxyXXXyyxxxxxxxxxyXXXyyXYXYY v yyxyxYYxxxYXyXXXyyXYXYYxxxxxxyX |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+TWOLAYER W xxxxxxxxxxyXXXyyXYXYYXXyy 2P2>=n/u-strong n 25 m 9 P2 13 P3 16 u XXXYYxxyyxYxxyy w xxxxxxyXXXyyxxxxxxxxxyXXXyyXY v yyxyxYYxxxYXyXXXyyXYxxxxxxyX |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+TWOLAYER W xxxxxxxxxxyXXXyyXYXYYXXyy 2P2>=n/u-strong n 25 m 9 P2 13 P3 16 u XXXYYxxyyxYxxyyxy w xxxxxxyXXXyyxxxxxxxxxyXXXyy v yyxyxYYxxxYXyXXXyyxxxxxxyX |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+TWOLAYER W xxxxxxxxxxyXXXyyXYXYYXXyy 2P2>=n/u-strong n 25 m 9 P2 13 P3 16 u XXXYYxxyyxYxxyyxyxYY w xxxxyXXXyyxxxxxxxxxy v yyxyxYYxxxYXyxxxxyX |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+TWOLAYER W xxxxxxxxxxyXXXyyXYXYYXXyy 2P2>=n/u-strong n 25 m 9 P2 13 P3 16 u XXYYxxyyxYxxyyxyxYY w xxxxxyXXXyyxxxxxxxxxy v yyxyxYYxxxYXyxxxxxyX |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+TWOLAYER W xxxxxxxxxxyXXXyyXYXYYXXyy 2P2>=n/u-strong n 25 m 9 P2 13 P3 16 u XYYxxyyxYxxyyxyxYY w xxxxxxyXXXyyxxxxxxxxxy v yyxyxYYxxxYXyxxxxxxyX |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+TWOLAYER W xxxxxxxxxxyXXXyyXYXYYXXyy 2P2>=n/u-strong n 25 m 9 P2 13 P3 16 u XXXXXYYxxyyxY w xxxyXXXyyxxxxxxxxxyXXXyyXYXYY v yyxyxYYxxxYXyXXXyyXYXYYxxxyX |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+TWOLAYER W xxxxxxxxxxyXXXyyXYXYYXXyy 2P2>=n/u-strong n 25 m 9 P2 13 P3 16 u XXXXXYYxxyyxYxxyyxyxYY w xxyXXXyyxxxxxxxxxy v yyxyxYYxxxYXyxxyX |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+TWOLAYER W xxxxxxxxxxyXXXyyXYXYYXXyy 2P2>=n/u-strong n 25 m 9 P2 13 P3 16 u XXXXYYxxyyxYxxyyxyxYY w xxxyXXXyyxxxxxxxxxy v yyxyxYYxxxYXyxxxyX |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+TWOLAYER W xxxxxxxxxxyXXXyyXYXYYXXyy 2P2>=n/u-strong n 25 m 9 P2 13 P3 16 u YxxyyxyxYYYYxxyyx w xxxxxxxxxyxxxxxxxyXXXyy v yyxyxYYxxxYXyxxxxxxxyX |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+TWOLAYER W xxxxxxxxxxxyyyyXYYYXYXYYYYY 2P2>=n/u-strong n 27 m 10 P2 14 P3 18 u XXXXXXXXXXy w yyyyXYYYXYXyxyxyyyxYYYYXXXXXXXXXX v xyyyyXYYYXYXYXYYYXYXyxyxyyyxYYYY |pi| 1 shell 1 (k 1) v-3sites [(10, 17, 0), (11, 16, 0), (12, 15, 0)]
+TWOLAYER W xxxxxxxxxxxyyyyXYYYXYXYYYYY 2P2>=n/u-strong n 27 m 10 P2 14 P3 18 u XXXXXXXXXXyy w yyyyXYYYXYXyyxyxyyyxYYYYXXXXXXXXXX v xyyyyXYYYXYXYXYYYXYXyyxyxyyyxYYYY |pi| 1 shell 1 (k 1) v-3sites [(10, 17, 0), (11, 16, 0), (12, 15, 0)]
+# twolayer: {'2P2>=n/u-3site found': 105, '2P2>=n/u-strong found': 3367, 'classes': 100, 'ladders': 111460, 'ladders, u Dehn-reduced': 49632}
+## run 1 rerun with the denominator counters added after the run (same random sequence): TWOLAYER lines identical: yes; summary:
+# twolayer: {'2P2<n/u-3site moves, v Dehn-reduced': 16566, '2P2<n/u-3site moves, v in DR1(u)': 16566, '2P2<n/u-strong moves, v Dehn-reduced': 84254, '2P2<n/u-strong moves, v in DR1(u)': 84254, '2P2>=n/u-3site found': 105, '2P2>=n/u-3site moves, v Dehn-reduced': 31694, '2P2>=n/u-3site moves, v in DR1(u)': 31589, '2P2>=n/u-strong found': 3367, '2P2>=n/u-strong moves, v Dehn-reduced': 58849, '2P2>=n/u-strong moves, v in DR1(u)': 55482, 'classes': 100, 'ladders': 111460, 'ladders, u Dehn-reduced': 49632}
+## run 1, check 1: open42 --mincap on all 27 findings (least cap c >= max(|u|,|v|) whose ball of u contains v)
+MINCAP W xxxxxxyxYYYYxyXYYYYxyXXYYXY u XXXXXyxyXXXXXXy v XYXXXXXXyxyyxYYYYxyXXYxYYYYxyX max 30 mincap 31 excess 1 ball 5
+MINCAP W xxxxxxyxYYYYxyXYYYYxyXXYYXY u XXXXXyxyXXXXXXyxyy v XYXXXXXXyxyyxYYYYxyXyxYYYYxyX max 29 mincap 30 excess 1 ball 5
+MINCAP W xxxxxxyxYYYYxyXYYYYxyXXYYXY u XXXXyxyXXXXXXyxyy v XYXXXXXXyxyyxYYYYxyyxYYYYxyX max 28 mincap 29 excess 1 ball 4
+MINCAP W xxxxxxyxYYYYxyXYYYYxyXXYYXY u YYXYxxxxxxYXY v XYYXYxxxxxxyxxYXyyyyXYXXXXYXyyyy max 32 mincap 33 excess 1 ball 12
+MINCAP W xxxxxxyxYYYYxyXYYYYxyXXYYXY u YYXYxxxxxxYXYx v XYYXYxxxxxxyxxYXyyyyXYXXXYXyyyy max 31 mincap 32 excess 1 ball 6
+MINCAP W xxxxxxyxYYYYxyXYYYYxyXXYYXY u YYXYxxxxxxYXYxx v XYYXYxxxxxxyxxYXyyyyXYXXYXyyyy max 30 mincap 31 excess 1 ball 4
+MINCAP W xxxxxxyxYYYYxyXYYYYxyXXYYXY u YYXYxxxxxxYXYxxx v XYYXYxxxxxxyxxYXyyyyXYXYXyyyy max 29 mincap 30 excess 1 ball 4
+MINCAP W xxxxxxyxYYYYxyXYYYYxyXXYYXY u YXYxxxxxxxxxxxx v XYYXYxxxxxxyxxYXyyyyyyxxYXyyyy max 30 mincap 31 excess 1 ball 10
+MINCAP W xxxxxxxxxxxyyyXYXXYYYYYYY u YYxxxxxxxxxx v yyyyxxyxYYYXyyyXYXXYYxxyx max 25 mincap 26 excess 1 ball 13
+MINCAP W xxxxxxxxxxxyyyXYXXYYYYYYY u Yxxxxxxxxxx v yyyyxxyxYYYXyyyXYXXYxxyx max 24 mincap 25 excess 1 ball 13
+MINCAP W xxxxxxxxxxxyyyXYXXYYYYYYY u XXXXXXXXXXYY v xyyyXYXXYYYYXYXXYYxxyxYYY max 25 mincap 26 excess 1 ball 15
+MINCAP W xxxxxxxxxxxyyyXYXXYYYYYYY u XXXXXXXXXXY v xyyyXYXXYYYYXYXXYxxyxYYY max 24 mincap 25 excess 1 ball 13
+MINCAP W xxxxyxYxYYXyXXyyXXyyXXyyXXY u YxxxxyxYxYYxYYxxYYxxYY v YxxxxyxYxYYXyxxyxYxYYXY max 23 mincap 27 excess 4 ball 7
+MINCAP W xxxxxxxxyxYxyxYxyxyyXyXXXXy u xxxxyxxYxyxYxyxyyXy v YxyxyyXyXXXXyXYYxxxxYxYY max 24 mincap 25 excess 1 ball 4
+MINCAP W xxxxxxxxxxyXXXyyXYXYYXXyy u XXXYYxxyyxY v yyxyxYYxxxYXyXXXyyXYXYYxxxxxyX max 30 mincap 31 excess 1 ball 26
+MINCAP W xxxxxxxxxxyXXXyyXYXYYXXyy u XXYYxxyyxY v yyxyxYYxxxYXyXXXyyXYXYYxxxxxxyX max 31 mincap 32 excess 1 ball 42
+MINCAP W xxxxxxxxxxyXXXyyXYXYYXXyy u XXXYYxxyyxYxxyy v yyxyxYYxxxYXyXXXyyXYxxxxxxyX max 28 mincap 29 excess 1 ball 5
+MINCAP W xxxxxxxxxxyXXXyyXYXYYXXyy u XXXYYxxyyxYxxyyxy v yyxyxYYxxxYXyXXXyyxxxxxxyX max 26 mincap 27 excess 1 ball 4
+MINCAP W xxxxxxxxxxyXXXyyXYXYYXXyy u XXXYYxxyyxYxxyyxyxYY v yyxyxYYxxxYXyxxxxyX max 20 mincap 25 excess 5 ball 5
+MINCAP W xxxxxxxxxxyXXXyyXYXYYXXyy u XXYYxxyyxYxxyyxyxYY v yyxyxYYxxxYXyxxxxxyX max 20 mincap 24 excess 4 ball 4
+MINCAP W xxxxxxxxxxyXXXyyXYXYYXXyy u XYYxxyyxYxxyyxyxYY v yyxyxYYxxxYXyxxxxxxyX max 21 mincap 23 excess 2 ball 4
+MINCAP W xxxxxxxxxxyXXXyyXYXYYXXyy u XXXXXYYxxyyxY v yyxyxYYxxxYXyXXXyyXYXYYxxxyX max 28 mincap 29 excess 1 ball 15
+MINCAP W xxxxxxxxxxyXXXyyXYXYYXXyy u XXXXXYYxxyyxYxxyyxyxYY v yyxyxYYxxxYXyxxyX max 22 mincap 23 excess 1 ball 4
+MINCAP W xxxxxxxxxxyXXXyyXYXYYXXyy u XXXXYYxxyyxYxxyyxyxYY v yyxyxYYxxxYXyxxxyX max 21 mincap 24 excess 3 ball 4
+MINCAP W xxxxxxxxxxyXXXyyXYXYYXXyy u YxxyyxyxYYYYxxyyx v yyxyxYYxxxYXyxxxxxxxyX max 22 mincap 23 excess 1 ball 4
+MINCAP W xxxxxxxxxxxyyyyXYYYXYXYYYYY u XXXXXXXXXXy v xyyyyXYYYXYXYXYYYXYXyxyxyyyxYYYY max 32 mincap 33 excess 1 ball 19
+MINCAP W xxxxxxxxxxxyyyyXYYYXYXYYYYY u XXXXXXXXXXyy v xyyyyXYYYXYXYXYYYXYXyyxyxyyyxYYYY max 33 mincap 34 excess 1 ball 26
+## run 1, check 2: round44_exact_shell.py pycheck q1/tl_mincap_all.out
+PYCHECK W xxxxxxyxYYYYxyXYYYYxyXXYYXY u XXXXXyxyXXXXXXy v XYXXXXXXyxyyxYYYYxyXXYxYYYYxyX: cap 30 False, cap 31 True, v Dehn-reduced True
+PYCHECK W xxxxxxyxYYYYxyXYYYYxyXXYYXY u XXXXXyxyXXXXXXyxyy v XYXXXXXXyxyyxYYYYxyXyxYYYYxyX: cap 29 False, cap 30 True, v Dehn-reduced True
+PYCHECK W xxxxxxyxYYYYxyXYYYYxyXXYYXY u XXXXyxyXXXXXXyxyy v XYXXXXXXyxyyxYYYYxyyxYYYYxyX: cap 28 False, cap 29 True, v Dehn-reduced True
+PYCHECK W xxxxxxyxYYYYxyXYYYYxyXXYYXY u YYXYxxxxxxYXY v XYYXYxxxxxxyxxYXyyyyXYXXXXYXyyyy: cap 32 False, cap 33 True, v Dehn-reduced True
+PYCHECK W xxxxxxyxYYYYxyXYYYYxyXXYYXY u YYXYxxxxxxYXYx v XYYXYxxxxxxyxxYXyyyyXYXXXYXyyyy: cap 31 False, cap 32 True, v Dehn-reduced True
+PYCHECK W xxxxxxyxYYYYxyXYYYYxyXXYYXY u YYXYxxxxxxYXYxx v XYYXYxxxxxxyxxYXyyyyXYXXYXyyyy: cap 30 False, cap 31 True, v Dehn-reduced True
+PYCHECK W xxxxxxyxYYYYxyXYYYYxyXXYYXY u YYXYxxxxxxYXYxxx v XYYXYxxxxxxyxxYXyyyyXYXYXyyyy: cap 29 False, cap 30 True, v Dehn-reduced True
+PYCHECK W xxxxxxyxYYYYxyXYYYYxyXXYYXY u YXYxxxxxxxxxxxx v XYYXYxxxxxxyxxYXyyyyyyxxYXyyyy: cap 30 False, cap 31 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxxyyyXYXXYYYYYYY u YYxxxxxxxxxx v yyyyxxyxYYYXyyyXYXXYYxxyx: cap 25 False, cap 26 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxxyyyXYXXYYYYYYY u Yxxxxxxxxxx v yyyyxxyxYYYXyyyXYXXYxxyx: cap 24 False, cap 25 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxxyyyXYXXYYYYYYY u XXXXXXXXXXYY v xyyyXYXXYYYYXYXXYYxxyxYYY: cap 25 False, cap 26 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxxyyyXYXXYYYYYYY u XXXXXXXXXXY v xyyyXYXXYYYYXYXXYxxyxYYY: cap 24 False, cap 25 True, v Dehn-reduced True
+PYCHECK W xxxxyxYxYYXyXXyyXXyyXXyyXXY u YxxxxyxYxYYxYYxxYYxxYY v YxxxxyxYxYYXyxxyxYxYYXY: cap 26 False, cap 27 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxyxYxyxYxyxyyXyXXXXy u xxxxyxxYxyxYxyxyyXy v YxyxyyXyXXXXyXYYxxxxYxYY: cap 24 False, cap 25 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXXXyyXYXYYXXyy u XXXYYxxyyxY v yyxyxYYxxxYXyXXXyyXYXYYxxxxxyX: cap 30 False, cap 31 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXXXyyXYXYYXXyy u XXYYxxyyxY v yyxyxYYxxxYXyXXXyyXYXYYxxxxxxyX: cap 31 False, cap 32 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXXXyyXYXYYXXyy u XXXYYxxyyxYxxyy v yyxyxYYxxxYXyXXXyyXYxxxxxxyX: cap 28 False, cap 29 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXXXyyXYXYYXXyy u XXXYYxxyyxYxxyyxy v yyxyxYYxxxYXyXXXyyxxxxxxyX: cap 26 False, cap 27 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXXXyyXYXYYXXyy u XXXYYxxyyxYxxyyxyxYY v yyxyxYYxxxYXyxxxxyX: cap 24 False, cap 25 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXXXyyXYXYYXXyy u XXYYxxyyxYxxyyxyxYY v yyxyxYYxxxYXyxxxxxyX: cap 23 False, cap 24 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXXXyyXYXYYXXyy u XYYxxyyxYxxyyxyxYY v yyxyxYYxxxYXyxxxxxxyX: cap 22 False, cap 23 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXXXyyXYXYYXXyy u XXXXXYYxxyyxY v yyxyxYYxxxYXyXXXyyXYXYYxxxyX: cap 28 False, cap 29 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXXXyyXYXYYXXyy u XXXXXYYxxyyxYxxyyxyxYY v yyxyxYYxxxYXyxxyX: cap 22 False, cap 23 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXXXyyXYXYYXXyy u XXXXYYxxyyxYxxyyxyxYY v yyxyxYYxxxYXyxxxyX: cap 23 False, cap 24 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXXXyyXYXYYXXyy u YxxyyxyxYYYYxxyyx v yyxyxYYxxxYXyxxxxxxxyX: cap 22 False, cap 23 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxxyyyyXYYYXYXYYYYY u XXXXXXXXXXy v xyyyyXYYYXYXYXYYYXYXyxyxyyyxYYYY: cap 32 False, cap 33 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxxyyyyXYYYXYXYYYYY u XXXXXXXXXXyy v xyyyyXYYYXYXYXYYYXYXyyxyxyyyxYYYY: cap 33 False, cap 34 True, v Dehn-reduced True
+# pycheck: 27 of 27 joining caps confirmed
+## run 2 (SELCLS2, seed 46, 200 splits): classes 1-209 of 250 (all 150 classes with 2P2 < n and 59 with 2P2 >= n); the run stopped
+## in class 210 (W = xxxxxxxxxxxxxyxYXXXYXyyXy, n 25, m 12, split 22: F0 = F1 = 12, ValueError in random.randint; located by
+## replaying the random sequence, which does not depend on the ladders), so it has no summary line.  Fixed since: such splits are
+## skipped, which leaves the random sequence of classes 1-209 unchanged
+TWOLAYER W xxxxyxYYYYxyXYYYYxyXXYxxYXY 2P2>=n/u-3site n 27 m 7 P2 14 P3 18 u YXXXXyxyXXXXXXyxyXXyx w YYYxyXYYYYxyXYYYYxyXYYYYx v XYXXXXyxyXXyxYYYYxYYYxyX |pi| 1 shell 1 (k 1) v-3sites [(9, 18, 0), (10, 17, 0), (11, 16, 0)]
+TWOLAYER W xxxxxxyxYYYYxyXYYYYxyXXYYXY 2P2>=n/u-3site n 27 m 7 P2 14 P3 17 u yXYXXXXXXyxyXXXXXXyxyyxx w YYxyXYYYYxyXYYYYxyXYYYYx v XYXXXXXXyxyyxYYYYxYYxyX |pi| 1 shell 1 (k 1) v-3sites [(10, 17, 0), (11, 16, 0), (12, 15, 0)]
+TWOLAYER W xxxxxxxxyXYXYYxyXyyXXYXYY 2P2>=n/u-strong n 25 m 7 P2 13 P3 15 u XyyXXYXYXXYXY w XyyxyxYXXXXXXXXYxYXyyxyxYXXXXXXXX v yXYXYYxyXyyXYXXXXXXXXYxYXyyxyxYX |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+TWOLAYER W xxxxxxxxyXYXYYxyXyyXXYXYY 2P2>=n/u-strong n 25 m 7 P2 13 P3 15 u XyyXXYXXXYXY w XyyxyxYXXXXXXXYXyyxyxYXXXXXXXX v yXYXYYxyXyyXYXXXXXXXYXyyxyxYX |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+TWOLAYER W xxxxxyxxxxyxxxxyXyxYxYXyyxY 2P2>=n/u-3site n 27 m 10 P2 15 P3 19 u YxyXyXYxxxxxyxxxxyX w xxxxyxxxxyXyXYYxy v XXXXyXYYxyXyXXYY |pi| 1 shell 1 (k 1) v-3sites [(13, 14, 0), (12, 15, 1), (11, 16, 2)]
+TWOLAYER W xxxxyXXXYxyXyXYYxyyyxYYxyyy 2P2>=n/u-3site n 27 m 7 P2 14 P3 17 u xYxYXyxxxYXXYxYXyxxx w YxyyyxYYxyyyxYYxyyyxYYxyyyxxxx v xYxYXyxxxYXXXYYxyyyxxxxYxyyyx |pi| 1 shell 1 (k 1) v-3sites [(10, 17, 0), (11, 16, 0), (12, 15, 0)]
+TWOLAYER W xxxxyXXXYxyXyXYYxyyyxYYxyyy 2P2>=n/u-3site n 27 m 7 P2 14 P3 17 u YxYXyxxxYXXYxYXyxxxYXXX w xyyyxYYxyyyxYYxyyyxYYxy v xYxYXyxxxYXXXYYxyxyyyx |pi| 1 shell 1 (k 1) v-3sites [(10, 17, 0), (11, 16, 0), (12, 15, 0)]
+TWOLAYER W xxxxxxxxxxyXXyyXYYXYXXXyy 2P2>=n/u-strong n 25 m 9 P2 13 P3 16 u XXYXXXyy w yxyyxYYxxYXXXXXXXXXYYxxYXXXXXXXX v xyXXyyXYYXYXYXXXXXXXXyxyyxYYxxY |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+TWOLAYER W xxxxxxxxxxyXXyyXYYXYXXXyy 2P2>=n/u-strong n 25 m 9 P2 13 P3 16 u XYXXXyy w yxyyxYYxxYXXXXXXXXXYYxxYXXXXXXX v xyXXyyXYYXYXYXXXXXXXyxyyxYYxxY |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+TWOLAYER W xxxxxxxxxxyXXyyXYYXYXXXyy 2P2>=n/u-strong n 25 m 9 P2 13 P3 16 u XXXy w yxyyxYYxxYXXXXXXXXXYYxxYXXXXXX v xyXXyyXYYXYXYXXXXXXyxyyxYYxxY |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+TWOLAYER W xxxxxxxxxxyXXyyXYYXYXXXyy 2P2>=n/u-strong n 25 m 9 P2 13 P3 16 u YXXXyyx w yxyyxYYxxYXXXXXXXXXYYxxYXXXXX v xyXXyyXYYXYXYXXXXXyxyyxYYxxY |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+TWOLAYER W xxxxxxxxxxyXXyyXYYXYXXXyy 2P2>=n/u-strong n 25 m 9 P2 13 P3 16 u YXXXyyxx w yxyyxYYxxYXXXXXXXXXYYxxYXXXX v xyXXyyXYYXYXYXXXXyxyyxYYxxY |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+TWOLAYER W xxxxxxxxxxyXXyyXYYXYXXXyy 2P2>=n/u-strong n 25 m 9 P2 13 P3 16 u YXXXyyxxx w yxyyxYYxxYXXXXXXXXXYYxxYXXX v xyXXyyXYYXYXYXXXyxyyxYYxxY |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+TWOLAYER W xxxxxxxxxxyXXyyXYYXYXXXyy 2P2>=n/u-strong n 25 m 9 P2 13 P3 16 u YXXXyyxxxx w yxyyxYYxxYXXXXXXXXXYYxxYXX v xyXXyyXYYXYXYXXyxyyxYYxxY |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+TWOLAYER W xxxxxxxxxxyXXyyXYYXYXXXyy 2P2>=n/u-strong n 25 m 9 P2 13 P3 16 u YXXXyyxxxxx w yxyyxYYxxYXXXXXXXXXYYxxYX v xyXXyyXYYXYXYXyxyyxYYxxY |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+TWOLAYER W xxxxxxxxxxyXXyyXYYXYXXXyy 2P2>=n/u-strong n 25 m 9 P2 13 P3 16 u XXXXYXXX w xyyxYYxxYXXXXXXXXXYYxxYXXXXXXXXXXY v xyXXyyXYYXYXYXXXXXXXXXXYxyyxYYxxY |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+TWOLAYER W xxxxxxxxxxyXXyyXYYXYXXXyy 2P2>=n/u-strong n 25 m 9 P2 13 P3 16 u XXXXYXXXy w yyxYYxxYXXXXXXXXXYYxxYXXXXXXXXX v xyXXyyXYYXYXYXXXXXXXXXyyxYYxxY |pi| 1 shell 1 (k 1) v-3sites [(10, 15, 0), (11, 14, 0), (12, 13, 0)]
+## run 2b: classes 208-250 of SELCLS2 (43 classes with 2P2 >= n; 208-209 again), fixed program, fresh seed 46, 200 splits
+TWOLAYER W xxxxxxxxxxxxxyxYXXXYXyyXy 2P2>=n/u-3site n 25 m 12 P2 15 P3 19 u YYxyxxxyXXY w yxxxxxxxxxxYXyyXyxxxxxxxxxxxx v XYxYYxyxxxyxxxxxxxxxYXyyXy |pi| 1 shell 1 (k 1) v-3sites [(7, 18, 0), (8, 17, 0), (9, 16, 0)]
+TWOLAYER W xxxxxxxxxxxxxyxYXXXYXyyXy 2P2>=n/u-3site n 25 m 12 P2 15 P3 19 u YYxyxxxyXXYX w yxxxxxxxxxxYXyyXyxxxxxxxxxxx v XXYxYYxyxxxyxxxxxxxxxYXyyXy |pi| 1 shell 1 (k 1) v-3sites [(8, 17, 0), (9, 16, 0), (10, 15, 0)]
+TWOLAYER W xxxxxxxxyXyXyXyXYXXYxyyy 2P2>=n/u-strong n 24 m 7 P2 13 P3 15 u xyXyXyXyXYxxxxxxy w XXXXXXYYYXYYXyxxyxYxYxY v yXYXXYxyyyxxYYYXYYXyxxy |pi| 1 shell 1 (k 1) v-3sites [(9, 15, 0), (10, 14, 0), (11, 13, 0)]
+TWOLAYER W xxxxxxxxyXyXyXyXYXXYxyyy 2P2>=n/u-strong n 24 m 7 P2 13 P3 15 u xyXyXyXyXYXXyxxxxxxxxy w XXXXXXYYYXYXyxxyxYxYxY v yXYXXYxyyyxxYYYXYXyxxy |pi| 1 shell 1 (k 1) v-3sites [(9, 15, 0), (10, 14, 0), (11, 13, 0)]
+TWOLAYER W xxxxxxxxyXyXyXyXYXXYxyyy 2P2>=n/u-strong n 24 m 7 P2 13 P3 15 u xyXyXyXyXYXXyyxxxxxxxxy w XXXXXXYYYXXyxxyxYxYxY v yXYXXYxyyyxxYYYXXyxxy |pi| 1 shell 1 (k 1) v-3sites [(9, 15, 0), (10, 14, 0), (11, 13, 0)]
+TWOLAYER W xxxxxxxxyXyXyXyXYXXYxyyy 2P2>=n/u-strong n 24 m 7 P2 13 P3 15 u xxxxxxxyxyXy w YYYXyxxyxYxYxYXXXXXXYYYXyxxyxYxY v yXYXXYxyyyxxYYYXyxxyxYxYYYYXyxxy |pi| 1 shell 1 (k 1) v-3sites [(9, 15, 0), (10, 14, 0), (11, 13, 0)]
+TWOLAYER W xxxxxxxxyXyXyXyXYXXYxyyy 2P2>=n/u-strong n 24 m 7 P2 13 P3 15 u xxxxxxxyxyXyXy w YYYXyxxyxYxYxYXXXXXXYYYXyxxyxY v yXYXXYxyyyxxYYYXyxxyxYYYYXyxxy |pi| 1 shell 1 (k 1) v-3sites [(9, 15, 0), (10, 14, 0), (11, 13, 0)]
+TWOLAYER W xxxxxxxxyXyXyXyXYXXYxyyy 2P2>=n/u-strong n 24 m 7 P2 13 P3 15 u xxxxxxxyxyXyXyXy w YYXyxxyxYxYxYXXXXXXYYYXyxx v yXYXXYxyyyxxYYYXyxxYYXyxxy |pi| 1 shell 1 (k 1) v-3sites [(9, 15, 0), (10, 14, 0), (11, 13, 0)]
+TWOLAYER W xxxxxxxxyXyXyXyXYXXYxyyy 2P2>=n/u-strong n 24 m 7 P2 13 P3 15 u xxxxxxxyxyXyXyXyXY w YYYXyxxyxYxYxYXXXXXXYYYXyx v yXYXXYxyyyxxYYYXyxYYYXyxxy |pi| 1 shell 1 (k 1) v-3sites [(9, 15, 0), (10, 14, 0), (11, 13, 0)]
+TWOLAYER W xxxxxxxxyXyXyXyXYXXYxyyy 2P2>=n/u-strong n 24 m 7 P2 13 P3 15 u xxxxxxxyyXy w YYYXyxxyxYxYxYXXXXXXXYYYXyxxyxYxY v yXYXXYxyyyxYYYXyxxyxYxYYYYXyxxy |pi| 1 shell 1 (k 1) v-3sites [(9, 15, 0), (10, 14, 0), (11, 13, 0)]
+TWOLAYER W xxxxxxxxyXyXyXyXYXXYxyyy 2P2>=n/u-strong n 24 m 7 P2 13 P3 15 u xxxxxxxyyXyXy w YYYXyxxyxYxYxYXXXXXXXYYYXyxxyxY v yXYXXYxyyyxYYYXyxxyxYYYYXyxxy |pi| 1 shell 1 (k 1) v-3sites [(9, 15, 0), (10, 14, 0), (11, 13, 0)]
+TWOLAYER W xxxxxxxxyXyXyXyXYXXYxyyy 2P2>=n/u-strong n 24 m 7 P2 13 P3 15 u xxxxxxxyyXyXyXy w YYXyxxyxYxYxYXXXXXXXYYYXyxx v yXYXXYxyyyxYYYXyxxYYXyxxy |pi| 1 shell 1 (k 1) v-3sites [(9, 15, 0), (10, 14, 0), (11, 13, 0)]
+TWOLAYER W xxxxxxxxyXyXyXyXYXXYxyyy 2P2>=n/u-strong n 24 m 7 P2 13 P3 15 u xxxxxxxyyXyXyXyXY w YYYXyxxyxYxYxYXXXXXXXYYYXyx v yXYXXYxyyyxYYYXyxYYYXyxxy |pi| 1 shell 1 (k 1) v-3sites [(9, 15, 0), (10, 14, 0), (11, 13, 0)]
+TWOLAYER W xxxxxxxxyXyXyXyXYXXYxyyy 2P2>=n/u-strong n 24 m 7 P2 13 P3 15 u xxxxxxyyXyXyXyXY w YYXyxxyxYxYxYXXXXXXXYYYX v yXYXXYxyyyxYYYXYYXyxxy |pi| 1 shell 1 (k 1) v-3sites [(9, 15, 0), (10, 14, 0), (11, 13, 0)]
+TWOLAYER W xxxxxyxxxxYXXXXXYXXyxYYYYXy 2P2>=n/u-strong n 27 m 7 P2 14 P3 18 u xyXXXy w yxYYYYXyxxxxxyXXXXYXXyxYYYYXyxxx v XXyxYYYYXyxxxyxYYYYXyxxxyxYYYYX |pi| 1 shell 1 (k 1) v-3sites [(9, 18, 0), (10, 17, 0), (11, 16, 0)]
+TWOLAYER W xxxxxyxxxxYXXXXXYXXyxYYYYXy 2P2>=n/u-strong n 27 m 7 P2 14 P3 18 u xxyXXXyXXXXY w YXXyxYYYYXyxxxxxyXXXXYXXyxYYYYXyxx v XXyxYYYYXyxxxyxYYYYXyxxYXXyxYYYYX |pi| 1 shell 1 (k 1) v-3sites [(9, 18, 0), (10, 17, 0), (11, 16, 0)]
+TWOLAYER W xxxxxyxxxxYXXXXXYXXyxYYYYXy 2P2>=n/u-strong n 27 m 7 P2 14 P3 18 u xyXXXyXXXXY w YXXyxYYYYXyxxxxxyXXXXYXXyxYYYYXyx v XXyxYYYYXyxxxyxYYYYXyxYXXyxYYYYX |pi| 1 shell 1 (k 1) v-3sites [(9, 18, 0), (10, 17, 0), (11, 16, 0)]
+TWOLAYER W xxxxxyxxxxYXXXXXYXXyxYYYYXy 2P2>=n/u-strong n 27 m 7 P2 14 P3 18 u XXXyXXXX w XXyxYYYYXyxxxxxyXXXXYXXyxYYYYX v XXyxYYYYXyxxxyxYYYYXXXyxYYYYX |pi| 1 shell 1 (k 1) v-3sites [(9, 18, 0), (10, 17, 0), (11, 16, 0)]
+TWOLAYER W xxxxxyxxxxYXXXXXYXXyxYYYYXy 2P2>=n/u-strong n 27 m 7 P2 14 P3 18 u yXXXyXXXXYX w XYXXyxYYYYXyxxxxxyXXXXYXXyxYYYYXy v XXyxYYYYXyxxxyxYYYYXyXYXXyxYYYYX |pi| 1 shell 1 (k 1) v-3sites [(9, 18, 0), (10, 17, 0), (11, 16, 0)]
+TWOLAYER W xxxxxyxxxxYXXXXXYXXyxYYYYXy 2P2>=n/u-strong n 27 m 7 P2 14 P3 18 u xxxyXXXyXXXXY w YXXyxYYYYXyxxxxxyXXXXYXXyxYYYYXyxxx v XXyxYYYYXyxxxyxYYYYXyxxxYXXyxYYYYX |pi| 1 shell 1 (k 1) v-3sites [(9, 18, 0), (10, 17, 0), (11, 16, 0)]
+TWOLAYER W xxxxxxyxyxxYYYYYYXXYYYYYXXy 2P2>=n/u-3site n 27 m 7 P2 14 P3 17 u yyXXYXYXXXXXXXXYXYXXXXXX w YYYXXYYYYYXXYYYYYXXYYYYYXX v yXXYXYXXXXXXYYYYYYXXYYYXX |pi| 1 shell 1 (k 1) v-3sites [(10, 17, 0), (11, 16, 0), (12, 15, 0)]
+# twolayer: {'2P2>=n/u-3site found': 301, '2P2>=n/u-3site moves, v Dehn-reduced': 40728, '2P2>=n/u-3site moves, v in DR1(u)': 40427, '2P2>=n/u-strong found': 1800, '2P2>=n/u-strong moves, v Dehn-reduced': 54174, '2P2>=n/u-strong moves, v in DR1(u)': 52374, 'classes': 43, 'ladders': 29960, 'ladders, u Dehn-reduced': 14480}
+## runs 2 + 2b, check 1: open42 --mincap on all findings
+MINCAP W xxxxyxYYYYxyXYYYYxyXXYxxYXY u YXXXXyxyXXXXXXyxyXXyx v XYXXXXyxyXXyxYYYYxYYYxyX max 24 mincap 26 excess 2 ball 4
+MINCAP W xxxxxxyxYYYYxyXYYYYxyXXYYXY u yXYXXXXXXyxyXXXXXXyxyyxx v XYXXXXXXyxyyxYYYYxYYxyX max 24 mincap 27 excess 3 ball 5
+MINCAP W xxxxxxxxyXYXYYxyXyyXXYXYY u XyyXXYXYXXYXY v yXYXYYxyXyyXYXXXXXXXXYxYXyyxyxYX max 32 mincap 33 excess 1 ball 16
+MINCAP W xxxxxxxxyXYXYYxyXyyXXYXYY u XyyXXYXXXYXY v yXYXYYxyXyyXYXXXXXXXYXyyxyxYX max 29 mincap 30 excess 1 ball 8
+MINCAP W xxxxxyxxxxyxxxxyXyxYxYXyyxY u YxyXyXYxxxxxyxxxxyX v XXXXyXYYxyXyXXYY max 19 mincap 24 excess 5 ball 5
+MINCAP W xxxxyXXXYxyXyXYYxyyyxYYxyyy u xYxYXyxxxYXXYxYXyxxx v xYxYXyxxxYXXXYYxyyyxxxxYxyyyx max 29 mincap 30 excess 1 ball 4
+MINCAP W xxxxyXXXYxyXyXYYxyyyxYYxyyy u YxYXyxxxYXXYxYXyxxxYXXX v xYxYXyxxxYXXXYYxyxyyyx max 23 mincap 26 excess 3 ball 4
+MINCAP W xxxxxxxxxxyXXyyXYYXYXXXyy u XXYXXXyy v xyXXyyXYYXYXYXXXXXXXXyxyyxYYxxY max 31 mincap 32 excess 1 ball 76
+MINCAP W xxxxxxxxxxyXXyyXYYXYXXXyy u XYXXXyy v xyXXyyXYYXYXYXXXXXXXyxyyxYYxxY max 30 mincap 31 excess 1 ball 72
+MINCAP W xxxxxxxxxxyXXyyXYYXYXXXyy u XXXy v xyXXyyXYYXYXYXXXXXXyxyyxYYxxY max 29 mincap 30 excess 1 ball 98
+MINCAP W xxxxxxxxxxyXXyyXYYXYXXXyy u YXXXyyx v xyXXyyXYYXYXYXXXXXyxyyxYYxxY max 28 mincap 29 excess 1 ball 27
+MINCAP W xxxxxxxxxxyXXyyXYYXYXXXyy u YXXXyyxx v xyXXyyXYYXYXYXXXXyxyyxYYxxY max 27 mincap 28 excess 1 ball 19
+MINCAP W xxxxxxxxxxyXXyyXYYXYXXXyy u YXXXyyxxx v xyXXyyXYYXYXYXXXyxyyxYYxxY max 26 mincap 27 excess 1 ball 10
+MINCAP W xxxxxxxxxxyXXyyXYYXYXXXyy u YXXXyyxxxx v xyXXyyXYYXYXYXXyxyyxYYxxY max 25 mincap 26 excess 1 ball 5
+MINCAP W xxxxxxxxxxyXXyyXYYXYXXXyy u YXXXyyxxxxx v xyXXyyXYYXYXYXyxyyxYYxxY max 24 mincap 25 excess 1 ball 5
+MINCAP W xxxxxxxxxxyXXyyXYYXYXXXyy u XXXXYXXX v xyXXyyXYYXYXYXXXXXXXXXXYxyyxYYxxY max 33 mincap 34 excess 1 ball 196
+MINCAP W xxxxxxxxxxyXXyyXYYXYXXXyy u XXXXYXXXy v xyXXyyXYYXYXYXXXXXXXXXyyxYYxxY max 30 mincap 31 excess 1 ball 44
+MINCAP W xxxxxxxxxxxxxyxYXXXYXyyXy u YYxyxxxyXXY v XYxYYxyxxxyxxxxxxxxxYXyyXy max 26 mincap 29 excess 3 ball 18
+MINCAP W xxxxxxxxxxxxxyxYXXXYXyyXy u YYxyxxxyXXYX v XXYxYYxyxxxyxxxxxxxxxYXyyXy max 27 mincap 28 excess 1 ball 14
+MINCAP W xxxxxxxxyXyXyXyXYXXYxyyy u xyXyXyXyXYxxxxxxy v yXYXXYxyyyxxYYYXYYXyxxy max 23 mincap 23 excess 0 ball 4
+MINCAP W xxxxxxxxyXyXyXyXYXXYxyyy u xyXyXyXyXYXXyxxxxxxxxy v yXYXXYxyyyxxYYYXYXyxxy max 22 mincap 22 excess 0 ball 4
+MINCAP W xxxxxxxxyXyXyXyXYXXYxyyy u xyXyXyXyXYXXyyxxxxxxxxy v yXYXXYxyyyxxYYYXXyxxy max 23 mincap 23 excess 0 ball 4
+MINCAP W xxxxxxxxyXyXyXyXYXXYxyyy u xxxxxxxyxyXy v yXYXXYxyyyxxYYYXyxxyxYxYYYYXyxxy max 32 mincap 32 excess 0 ball 34
+MINCAP W xxxxxxxxyXyXyXyXYXXYxyyy u xxxxxxxyxyXyXy v yXYXXYxyyyxxYYYXyxxyxYYYYXyxxy max 30 mincap 30 excess 0 ball 16
+MINCAP W xxxxxxxxyXyXyXyXYXXYxyyy u xxxxxxxyxyXyXyXy v yXYXXYxyyyxxYYYXyxxYYXyxxy max 26 mincap 26 excess 0 ball 6
+MINCAP W xxxxxxxxyXyXyXyXYXXYxyyy u xxxxxxxyxyXyXyXyXY v yXYXXYxyyyxxYYYXyxYYYXyxxy max 26 mincap 26 excess 0 ball 5
+MINCAP W xxxxxxxxyXyXyXyXYXXYxyyy u xxxxxxxyyXy v yXYXXYxyyyxYYYXyxxyxYxYYYYXyxxy max 31 mincap 31 excess 0 ball 30
+MINCAP W xxxxxxxxyXyXyXyXYXXYxyyy u xxxxxxxyyXyXy v yXYXXYxyyyxYYYXyxxyxYYYYXyxxy max 29 mincap 31 excess 2 ball 21
+MINCAP W xxxxxxxxyXyXyXyXYXXYxyyy u xxxxxxxyyXyXyXy v yXYXXYxyyyxYYYXyxxYYXyxxy max 25 mincap 27 excess 2 ball 9
+MINCAP W xxxxxxxxyXyXyXyXYXXYxyyy u xxxxxxxyyXyXyXyXY v yXYXXYxyyyxYYYXyxYYYXyxxy max 25 mincap 27 excess 2 ball 6
+MINCAP W xxxxxxxxyXyXyXyXYXXYxyyy u xxxxxxyyXyXyXyXY v yXYXXYxyyyxYYYXYYXyxxy max 22 mincap 24 excess 2 ball 4
+MINCAP W xxxxxyxxxxYXXXXXYXXyxYYYYXy u xyXXXy v XXyxYYYYXyxxxyxYYYYXyxxxyxYYYYX max 31 mincap 32 excess 1 ball 57
+MINCAP W xxxxxyxxxxYXXXXXYXXyxYYYYXy u xxyXXXyXXXXY v XXyxYYYYXyxxxyxYYYYXyxxYXXyxYYYYX max 33 mincap 34 excess 1 ball 25
+MINCAP W xxxxxyxxxxYXXXXXYXXyxYYYYXy u xyXXXyXXXXY v XXyxYYYYXyxxxyxYYYYXyxYXXyxYYYYX max 32 mincap 33 excess 1 ball 24
+MINCAP W xxxxxyxxxxYXXXXXYXXyxYYYYXy u XXXyXXXX v XXyxYYYYXyxxxyxYYYYXXXyxYYYYX max 29 mincap 30 excess 1 ball 24
+MINCAP W xxxxxyxxxxYXXXXXYXXyxYYYYXy u yXXXyXXXXYX v XXyxYYYYXyxxxyxYYYYXyXYXXyxYYYYX max 32 mincap 33 excess 1 ball 24
+MINCAP W xxxxxyxxxxYXXXXXYXXyxYYYYXy u xxxyXXXyXXXXY v XXyxYYYYXyxxxyxYYYYXyxxxYXXyxYYYYX max 34 mincap 35 excess 1 ball 32
+MINCAP W xxxxxxyxyxxYYYYYYXXYYYYYXXy u yyXXYXYXXXXXXXXYXYXXXXXX v yXXYXYXXXXXXYYYYYYXXYYYXX max 25 mincap 26 excess 1 ball 4
+## runs 2 + 2b, check 2: round44_exact_shell.py pycheck
+PYCHECK W xxxxyxYYYYxyXYYYYxyXXYxxYXY u YXXXXyxyXXXXXXyxyXXyx v XYXXXXyxyXXyxYYYYxYYYxyX: cap 25 False, cap 26 True, v Dehn-reduced True
+PYCHECK W xxxxxxyxYYYYxyXYYYYxyXXYYXY u yXYXXXXXXyxyXXXXXXyxyyxx v XYXXXXXXyxyyxYYYYxYYxyX: cap 26 False, cap 27 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxyXYXYYxyXyyXXYXYY u XyyXXYXYXXYXY v yXYXYYxyXyyXYXXXXXXXXYxYXyyxyxYX: cap 32 False, cap 33 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxyXYXYYxyXyyXXYXYY u XyyXXYXXXYXY v yXYXYYxyXyyXYXXXXXXXYXyyxyxYX: cap 29 False, cap 30 True, v Dehn-reduced True
+PYCHECK W xxxxxyxxxxyxxxxyXyxYxYXyyxY u YxyXyXYxxxxxyxxxxyX v XXXXyXYYxyXyXXYY: cap 23 False, cap 24 True, v Dehn-reduced True
+PYCHECK W xxxxyXXXYxyXyXYYxyyyxYYxyyy u xYxYXyxxxYXXYxYXyxxx v xYxYXyxxxYXXXYYxyyyxxxxYxyyyx: cap 29 False, cap 30 True, v Dehn-reduced True
+PYCHECK W xxxxyXXXYxyXyXYYxyyyxYYxyyy u YxYXyxxxYXXYxYXyxxxYXXX v xYxYXyxxxYXXXYYxyxyyyx: cap 25 False, cap 26 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXXyyXYYXYXXXyy u XXYXXXyy v xyXXyyXYYXYXYXXXXXXXXyxyyxYYxxY: cap 31 False, cap 32 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXXyyXYYXYXXXyy u XYXXXyy v xyXXyyXYYXYXYXXXXXXXyxyyxYYxxY: cap 30 False, cap 31 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXXyyXYYXYXXXyy u XXXy v xyXXyyXYYXYXYXXXXXXyxyyxYYxxY: cap 29 False, cap 30 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXXyyXYYXYXXXyy u YXXXyyx v xyXXyyXYYXYXYXXXXXyxyyxYYxxY: cap 28 False, cap 29 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXXyyXYYXYXXXyy u YXXXyyxx v xyXXyyXYYXYXYXXXXyxyyxYYxxY: cap 27 False, cap 28 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXXyyXYYXYXXXyy u YXXXyyxxx v xyXXyyXYYXYXYXXXyxyyxYYxxY: cap 26 False, cap 27 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXXyyXYYXYXXXyy u YXXXyyxxxx v xyXXyyXYYXYXYXXyxyyxYYxxY: cap 25 False, cap 26 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXXyyXYYXYXXXyy u YXXXyyxxxxx v xyXXyyXYYXYXYXyxyyxYYxxY: cap 24 False, cap 25 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXXyyXYYXYXXXyy u XXXXYXXX v xyXXyyXYYXYXYXXXXXXXXXXYxyyxYYxxY: cap 33 False, cap 34 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXXyyXYYXYXXXyy u XXXXYXXXy v xyXXyyXYYXYXYXXXXXXXXXyyxYYxxY: cap 30 False, cap 31 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxxxxyxYXXXYXyyXy u YYxyxxxyXXY v XYxYYxyxxxyxxxxxxxxxYXyyXy: cap 28 False, cap 29 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxxxxyxYXXXYXyyXy u YYxyxxxyXXYX v XXYxYYxyxxxyxxxxxxxxxYXyyXy: cap 27 False, cap 28 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxyXyXyXyXYXXYxyyy u xyXyXyXyXYxxxxxxy v yXYXXYxyyyxxYYYXYYXyxxy: cap 22 False, cap 23 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxyXyXyXyXYXXYxyyy u xyXyXyXyXYXXyxxxxxxxxy v yXYXXYxyyyxxYYYXYXyxxy: cap 21 False, cap 22 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxyXyXyXyXYXXYxyyy u xyXyXyXyXYXXyyxxxxxxxxy v yXYXXYxyyyxxYYYXXyxxy: cap 22 False, cap 23 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxyXyXyXyXYXXYxyyy u xxxxxxxyxyXy v yXYXXYxyyyxxYYYXyxxyxYxYYYYXyxxy: cap 31 False, cap 32 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxyXyXyXyXYXXYxyyy u xxxxxxxyxyXyXy v yXYXXYxyyyxxYYYXyxxyxYYYYXyxxy: cap 29 False, cap 30 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxyXyXyXyXYXXYxyyy u xxxxxxxyxyXyXyXy v yXYXXYxyyyxxYYYXyxxYYXyxxy: cap 25 False, cap 26 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxyXyXyXyXYXXYxyyy u xxxxxxxyxyXyXyXyXY v yXYXXYxyyyxxYYYXyxYYYXyxxy: cap 25 False, cap 26 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxyXyXyXyXYXXYxyyy u xxxxxxxyyXy v yXYXXYxyyyxYYYXyxxyxYxYYYYXyxxy: cap 30 False, cap 31 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxyXyXyXyXYXXYxyyy u xxxxxxxyyXyXy v yXYXXYxyyyxYYYXyxxyxYYYYXyxxy: cap 30 False, cap 31 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxyXyXyXyXYXXYxyyy u xxxxxxxyyXyXyXy v yXYXXYxyyyxYYYXyxxYYXyxxy: cap 26 False, cap 27 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxyXyXyXyXYXXYxyyy u xxxxxxxyyXyXyXyXY v yXYXXYxyyyxYYYXyxYYYXyxxy: cap 26 False, cap 27 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxyXyXyXyXYXXYxyyy u xxxxxxyyXyXyXyXY v yXYXXYxyyyxYYYXYYXyxxy: cap 23 False, cap 24 True, v Dehn-reduced True
+PYCHECK W xxxxxyxxxxYXXXXXYXXyxYYYYXy u xyXXXy v XXyxYYYYXyxxxyxYYYYXyxxxyxYYYYX: cap 31 False, cap 32 True, v Dehn-reduced True
+PYCHECK W xxxxxyxxxxYXXXXXYXXyxYYYYXy u xxyXXXyXXXXY v XXyxYYYYXyxxxyxYYYYXyxxYXXyxYYYYX: cap 33 False, cap 34 True, v Dehn-reduced True
+PYCHECK W xxxxxyxxxxYXXXXXYXXyxYYYYXy u xyXXXyXXXXY v XXyxYYYYXyxxxyxYYYYXyxYXXyxYYYYX: cap 32 False, cap 33 True, v Dehn-reduced True
+PYCHECK W xxxxxyxxxxYXXXXXYXXyxYYYYXy u XXXyXXXX v XXyxYYYYXyxxxyxYYYYXXXyxYYYYX: cap 29 False, cap 30 True, v Dehn-reduced True
+PYCHECK W xxxxxyxxxxYXXXXXYXXyxYYYYXy u yXXXyXXXXYX v XXyxYYYYXyxxxyxYYYYXyXYXXyxYYYYX: cap 32 False, cap 33 True, v Dehn-reduced True
+PYCHECK W xxxxxyxxxxYXXXXXYXXyxYYYYXy u xxxyXXXyXXXXY v XXyxYYYYXyxxxyxYYYYXyxxxYXXyxYYYYX: cap 34 False, cap 35 True, v Dehn-reduced True
+PYCHECK W xxxxxxyxyxxYYYYYYXXYYYYYXXy u yyXXYXYXXXXXXXXYXYXXXXXX v yXXYXYXXXXXXYYYYYYXXYYYXX: cap 25 False, cap 26 True, v Dehn-reduced True
+# pycheck: 38 of 38 joining caps confirmed
+## targeted double caps (step capvertex, research/round-44-exact.md §1.5), closed by two-column ladders: CAPCLOSED W key n m P2 P3 u v
+## (q1..q5, rungs g h, arcs a aj); the 123 classes with 2P2 >= n of SELCLS/SELCLS2 (for 2P2 < n see the last section)
+CAPCLOSED W xxxxxxxxxxxyyyXYXXYYYYYYY 2P2>=n n 25 m 10 P2 16 P3 18 u YXXYYYYYYYXXyyyyyyyx v yyyxxyxYYYXXyyyXYXXYYYYX (q1..q5 Y YYY xxxxxxxxx XX yy, g X h xxxxxxxxx, a YXXYYYYYYY aj XXyyyyyyyx)
+CAPCLOSED W xxxxxxxxxxxyyyXYXXYYYYYYY 2P2>=n n 25 m 10 P2 16 P3 18 u YXXYYYYYYYXyyyyyyyx v yyyxxyxYYYXyyyXYXXYYYYX (q1..q5 Y YYY xxxxxxxxx X yyy, g X h xxxxxxxxxx, a YXXYYYYYYY aj Xyyyyyyyx)
+CAPCLOSED W xxxxxxxxxxxyyyyXYYYXYXYYYYY 2P2>=n n 27 m 10 P2 14 P3 18 u XYXYYYYYXXXyy v xyyyxYYYYXXXyyyyXYYYXYXYXYY (q1..q5 XY YYYY xxxxxxxx XXX yyy, g X h xxxxxxxx, a YYYXYXYYYYY aj XXXyyyyy)
+CAPCLOSED W xxxxxxxxxxxyyyyXYYYXYXYYYYY 2P2>=n n 27 m 10 P2 14 P3 18 u XYXYYYYYXXyy v xyyyxYYYYXXyyyyXYYYXYXYXYY (q1..q5 XY YYYY xxxxxxxx XX yyyy, g X h xxxxxxxxx, a YYYXYXYYYYY aj XXyyyyy)
+CAPCLOSED W xxxxxxxxxxxyyyyXYYYXYXYYYYY 2P2>=n n 27 m 10 P2 14 P3 18 u XYXYYYYYXyy v xyyyxYYYYXyyyyXYYYXYXYXYY (q1..q5 XY YYYY xxxxxxxxx X yyyy, g X h xxxxxxxxxx, a YYYXYXYYYYY aj Xyyyyy)
+CAPCLOSED W xxxxxxxxxxxyyyyXYYYXYXYYYYY 2P2>=n n 27 m 10 P2 14 P3 18 u XYXYYYYYXXXXyy v xyyyxYYYYXXXXyyyyXYYYXYXYXYY (q1..q5 YXY YYYY xxxxxxx XXXX yyy, g X h xxxxxxx, a YYYXYXYYYYY aj XXXXyyyyy)
+CAPCLOSED W xxxxxxxxxxxyyyyXYYYXYXYYYYY 2P2>=n n 27 m 10 P2 14 P3 18 u yyyyXYYYXYXyyxYYYYX v XYYYXYXYYYYYXyyyyyxyxyyXY (q1..q5 YYY X XXXXXXXXXX yyyy X, g xxxxxxxxxx h Y, a yyyyXYYYXYX aj yyxYYYYX)
+CAPCLOSED W xxxxxxxxxxxyyyyXYYYXYXYYYYY 2P2>=n n 27 m 10 P2 14 P3 18 u yyyyXYYYXYXyyxYYYYXX v XYYYXYXYYYYYXXyyyyyxyxyyXY (q1..q5 YYY XX XXXXXXXXX yyyy X, g xxxxxxxxx h Y, a yyyyXYYYXYX aj yyxYYYYXX)
+CAPCLOSED W xxxxxxxxxxxyyyyXYYYXYXYYYYY 2P2>=n n 27 m 10 P2 14 P3 18 u yyyyXYYYXYXyyxYYYYXXX v XYYYXYXYYYYYXXXyyyyyxyxyyXY (q1..q5 YYY XXX XXXXXXXX yyyy XY, g xxxxxxxx h Y, a yyyyXYYYXYX aj yyxYYYYXXX)
+CAPCLOSED W xxxxxxxxxxxyyyyXYYYXYXYYYYY 2P2>=n n 27 m 10 P2 14 P3 18 u YYXYXYYYYYXXyyyyyx v xyxyyyxYYYYXXyyyyXYYYXYXYXYY (q1..q5 Y YYYY xxxxxxxxx XX yyy, g X h xxxxxxxxx, a YYYXYXYYYYY aj XXyyyyyxy)
+CAPCLOSED W xxxxxxxxxxxyyyyXYYYXYXYYYYY 2P2>=n n 27 m 10 P2 14 P3 18 u YYXYXYYYYYXyyyyyx v xyxyyyxYYYYXyyyyXYYYXYXYXYY (q1..q5 Y YYYY xxxxxxxxx X yyyy, g X h xxxxxxxxxx, a YYYXYXYYYYY aj Xyyyyyxy)
+CAPCLOSED W xxxxxxxxxxyXYXyXYYYYYXyXYXy 2P2>=n n 27 m 9 P2 14 P3 16 u YYYYXyXYXX v xyXYXyXYYYYXYXyXYYYYYXyXyyyyxYxyxY (q1..q5 XXXXXXXXX YxyxY xy XXXXXXXXX Yxy, g X h x, a YYYYYXyXYXy aj YXy)
+CAPCLOSED W xxxxxxxxxxyXYXyXYYYYYXyXYXy 2P2>=n n 27 m 9 P2 14 P3 16 u YYYYYXyXYXXyx v xxyXYXyXYYYYXYXyXYYYYYXyXyyyyxYxyxY (q1..q5 XXXXXXXX YxyxY xy XXXXXXXXX Yxy, g X h x, a YYYYYXyXYXy aj YXyx)
+CAPCLOSED W xxxxxxxxxxyXYXyXYYYYYXyXYXy 2P2>=n n 27 m 9 P2 14 P3 16 u YYYYYXyXYXXyxx v xxxyXYXyXYYYYXYXyXYYYYYXyXyyyyxYxyxY (q1..q5 XXXXXXX YxyxY xy XXXXXXXXX Yxy, g X h x, a YYYYYXyXYXy aj YXyxx)
+CAPCLOSED W xxxxxxxxxxyXYXyXYYYYYXyXYXy 2P2>=n n 27 m 9 P2 14 P3 16 u yyyyxYxyxx v XYxyxYxyyyyxyxYxyyyyyxYxYYYYXyXYXy (q1..q5 xxxxxxxxx yXYXy XY xxxxxxxxx yXY, g x h X, a yyyyyxYxyxY aj yxY)
+CAPCLOSED W xxxxxxxxxxyXYXyXYYYYYXyXYXy 2P2>=n n 27 m 9 P2 14 P3 16 u yyyyyxYxyxxYX v XXYxyxYxyyyyxyxYxyyyyyxYxYYYYXyXYXy (q1..q5 xxxxxxxx yXYXy XY xxxxxxxxx yXY, g x h X, a yyyyyxYxyxY aj yxYX)
+CAPCLOSED W xxxxxxxxxxyXYXyXYYYYYXyXYXy 2P2>=n n 27 m 9 P2 14 P3 16 u yyyyyxYxyxxYXX v XXXYxyxYxyyyyxyxYxyyyyyxYxYYYYXyXYXy (q1..q5 xxxxxxx yXYXy XY xxxxxxxxx yXY, g x h X, a yyyyyxYxyxY aj yxYXX)
+## check 1: open42 --mincap
+MINCAP W xxxxxxxxxxxyyyXYXXYYYYYYY u YXXYYYYYYYXXyyyyyyyx v yyyxxyxYYYXXyyyXYXXYYYYX max 24 mincap 25 excess 1 ball 7
+MINCAP W xxxxxxxxxxxyyyXYXXYYYYYYY u YXXYYYYYYYXyyyyyyyx v yyyxxyxYYYXyyyXYXXYYYYX max 23 mincap 26 excess 3 ball 10
+MINCAP W xxxxxxxxxxxyyyyXYYYXYXYYYYY u XYXYYYYYXXXyy v xyyyxYYYYXXXyyyyXYYYXYXYXYY max 27 mincap 30 excess 3 ball 10
+MINCAP W xxxxxxxxxxxyyyyXYYYXYXYYYYY u XYXYYYYYXXyy v xyyyxYYYYXXyyyyXYYYXYXYXYY max 26 mincap 29 excess 3 ball 7
+MINCAP W xxxxxxxxxxxyyyyXYYYXYXYYYYY u XYXYYYYYXyy v xyyyxYYYYXyyyyXYYYXYXYXYY max 25 mincap 28 excess 3 ball 6
+MINCAP W xxxxxxxxxxxyyyyXYYYXYXYYYYY u XYXYYYYYXXXXyy v xyyyxYYYYXXXXyyyyXYYYXYXYXYY max 28 mincap 29 excess 1 ball 7
+MINCAP W xxxxxxxxxxxyyyyXYYYXYXYYYYY u yyyyXYYYXYXyyxYYYYX v XYYYXYXYYYYYXyyyyyxyxyyXY max 25 mincap 28 excess 3 ball 5
+MINCAP W xxxxxxxxxxxyyyyXYYYXYXYYYYY u yyyyXYYYXYXyyxYYYYXX v XYYYXYXYYYYYXXyyyyyxyxyyXY max 26 mincap 29 excess 3 ball 7
+MINCAP W xxxxxxxxxxxyyyyXYYYXYXYYYYY u yyyyXYYYXYXyyxYYYYXXX v XYYYXYXYYYYYXXXyyyyyxyxyyXY max 27 mincap 28 excess 1 ball 6
+MINCAP W xxxxxxxxxxxyyyyXYYYXYXYYYYY u YYXYXYYYYYXXyyyyyx v xyxyyyxYYYYXXyyyyXYYYXYXYXYY max 28 mincap 29 excess 1 ball 7
+MINCAP W xxxxxxxxxxxyyyyXYYYXYXYYYYY u YYXYXYYYYYXyyyyyx v xyxyyyxYYYYXyyyyXYYYXYXYXYY max 27 mincap 30 excess 3 ball 9
+MINCAP W xxxxxxxxxxyXYXyXYYYYYXyXYXy u YYYYXyXYXX v xyXYXyXYYYYXYXyXYYYYYXyXyyyyxYxyxY max 34 mincap 36 excess 2 ball 109
+MINCAP W xxxxxxxxxxyXYXyXYYYYYXyXYXy u YYYYYXyXYXXyx v xxyXYXyXYYYYXYXyXYYYYYXyXyyyyxYxyxY max 35 mincap 36 excess 1 ball 40
+MINCAP W xxxxxxxxxxyXYXyXYYYYYXyXYXy u YYYYYXyXYXXyxx v xxxyXYXyXYYYYXYXyXYYYYYXyXyyyyxYxyxY max 36 mincap 37 excess 1 ball 52
+MINCAP W xxxxxxxxxxyXYXyXYYYYYXyXYXy u yyyyxYxyxx v XYxyxYxyyyyxyxYxyyyyyxYxYYYYXyXYXy max 34 mincap 36 excess 2 ball 109
+MINCAP W xxxxxxxxxxyXYXyXYYYYYXyXYXy u yyyyyxYxyxxYX v XXYxyxYxyyyyxyxYxyyyyyxYxYYYYXyXYXy max 35 mincap 36 excess 1 ball 40
+MINCAP W xxxxxxxxxxyXYXyXYYYYYXyXYXy u yyyyyxYxyxxYXX v XXXYxyxYxyyyyxyxYxyyyyyxYxYYYYXyXYXy max 36 mincap 37 excess 1 ball 52
+## check 2: round44_exact_shell.py pycheck
+PYCHECK W xxxxxxxxxxxyyyXYXXYYYYYYY u YXXYYYYYYYXXyyyyyyyx v yyyxxyxYYYXXyyyXYXXYYYYX: cap 24 False, cap 25 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxxyyyXYXXYYYYYYY u YXXYYYYYYYXyyyyyyyx v yyyxxyxYYYXyyyXYXXYYYYX: cap 25 False, cap 26 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxxyyyyXYYYXYXYYYYY u XYXYYYYYXXXyy v xyyyxYYYYXXXyyyyXYYYXYXYXYY: cap 29 False, cap 30 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxxyyyyXYYYXYXYYYYY u XYXYYYYYXXyy v xyyyxYYYYXXyyyyXYYYXYXYXYY: cap 28 False, cap 29 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxxyyyyXYYYXYXYYYYY u XYXYYYYYXyy v xyyyxYYYYXyyyyXYYYXYXYXYY: cap 27 False, cap 28 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxxyyyyXYYYXYXYYYYY u XYXYYYYYXXXXyy v xyyyxYYYYXXXXyyyyXYYYXYXYXYY: cap 28 False, cap 29 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxxyyyyXYYYXYXYYYYY u yyyyXYYYXYXyyxYYYYX v XYYYXYXYYYYYXyyyyyxyxyyXY: cap 27 False, cap 28 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxxyyyyXYYYXYXYYYYY u yyyyXYYYXYXyyxYYYYXX v XYYYXYXYYYYYXXyyyyyxyxyyXY: cap 28 False, cap 29 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxxyyyyXYYYXYXYYYYY u yyyyXYYYXYXyyxYYYYXXX v XYYYXYXYYYYYXXXyyyyyxyxyyXY: cap 27 False, cap 28 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxxyyyyXYYYXYXYYYYY u YYXYXYYYYYXXyyyyyx v xyxyyyxYYYYXXyyyyXYYYXYXYXYY: cap 28 False, cap 29 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxxyyyyXYYYXYXYYYYY u YYXYXYYYYYXyyyyyx v xyxyyyxYYYYXyyyyXYYYXYXYXYY: cap 29 False, cap 30 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXYXyXYYYYYXyXYXy u YYYYXyXYXX v xyXYXyXYYYYXYXyXYYYYYXyXyyyyxYxyxY: cap 35 False, cap 36 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXYXyXYYYYYXyXYXy u YYYYYXyXYXXyx v xxyXYXyXYYYYXYXyXYYYYYXyXyyyyxYxyxY: cap 35 False, cap 36 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXYXyXYYYYYXyXYXy u YYYYYXyXYXXyxx v xxxyXYXyXYYYYXYXyXYYYYYXyXyyyyxYxyxY: cap 36 False, cap 37 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXYXyXYYYYYXyXYXy u yyyyxYxyxx v XYxyxYxyyyyxyxYxyyyyyxYxYYYYXyXYXy: cap 35 False, cap 36 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXYXyXYYYYYXyXYXy u yyyyyxYxyxxYX v XXYxyxYxyyyyxyxYxyyyyyxYxYYYYXyXYXy: cap 35 False, cap 36 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyXYXyXYYYYYXyXYXy u yyyyyxYxyxxYXX v XXXYxyxYxyyyyxyxYxyyyyyxYxYYYYXyXYXy: cap 36 False, cap 37 True, v Dehn-reduced True
+# pycheck: 17 of 17 joining caps confirmed
+## targeted double caps with 2P2 < n (2,000 random V20b bwl 27 classes, CV_V20BLT): counterexamples to Conjecture C7-DR
+CAPCLOSED W xxxxxxxxxxyyXXXYXXXYYXyyy 2P2<n n 25 m 9 P2 12 P3 16 u xxxYYXXXXXXXY v YXXXYYXyyyXYYYxyyxxxYXyyyxxxx (q1..q5 x YYX XXXXXXXXX yy XX, g xxxy h XXXY, a xxxYYXXXXXXX aj Y)
+CAPCLOSED W xxxxxxyxxyXyxyXyyXYYXYxYXXY 2P2<n n 27 m 8 P2 13 P3 16 u xyXyxyXyyXYXyyXYY v yxxyXyxyXyyXYXyyXYYXYxYXXYXyxxy (q1..q5 X XXXXX yxxyXyxy X XXXXX, g yx h YxYXXY, a xyXyxyXyyXYYX aj xyXyyXYY)
+CAPCLOSED W xxxxxxyxxyXyxyXyyXYYXYxYXXY 2P2<n n 27 m 8 P2 13 P3 16 u yxxyXyxyyxYYYxYXXYx v yxYYxYXYxYXXYxyxxyXyxyXyyXyxYYx (q1..q5 YXYxYXXY x xxxxx yxxyXyxy y, g XXXXX h x, a yxxyXyxyyxYY aj YxYXXYx)
+CAPCLOSED W xxxxxxyxxyXyxyXyyXYYXYxYXXY 2P2<n n 27 m 8 P2 13 P3 16 u yxxyXyxyyxYYXYx v yxYYxYXYxYXXYxyxxyXyxyXyyXXyxyyxYYx (q1..q5 YXYxYXXY x xxxxx yxxyXyxy y, g XXXXX h x, a yxxyXyxyyxYY aj XYx)
+CAPCLOSED W xxxxxxxxxyxYYYYYXYXYYxyyyXY 2P2<n n 27 m 8 P2 13 P3 16 u yxYYYYYXYXYYYX v YYXYXYYxyyyXYXyxYYYXyyxyxYYYXYXYYx (q1..q5 yyyXY X XXXXXXXX yxYYY Y, g xxxxxxxx h x, a yxYYYYYXYXYY aj YX)
+CAPCLOSED W xxxxxxxxxyxYYYYYXYXYYxyyyXY 2P2<n n 27 m 8 P2 13 P3 16 u yxYYYYYXYXYYYXX v YYXYXYYxyyyXYXXyxYYYXyyxyxYYYXYXYYx (q1..q5 yyyXY XX XXXXXXX yxYYY YY, g xxxxxxx h x, a yxYYYYYXYXYY aj YXX)
+CAPCLOSED W xxxxxxxxxxyxxyxyyXXyXXXXY 2P2<n n 25 m 9 P2 12 P3 15 u yxyyXXyXXXyyXXyXX v yxxyxyyXXyXXyxyyXXyXXXXYYXX (q1..q5 XXXXXXXX XX yxx XXXXXXXX XX, g yxx h XY, a yxyyXXyXXX aj yyXXyXX)
+CAPCLOSED W xxxxxxxxxxyxxyxyyXXyXXXXY 2P2<n n 25 m 9 P2 12 P3 15 u yxyyXXyXXXyyXXyXX v yxxyxyyXXyXXyxyyXXyXXXXYXYX (q1..q5 XXXXXXXXX X yxx XXXXXXXXX X, g yxx h XY, a yxyyXXyXXX aj yyXXyXX)
+CAPCLOSED W xxxxxxxxxxyxxyxyyXXyXXXXY 2P2<n n 25 m 9 P2 12 P3 15 u yxxyxyyXXYXYXXYX v yxyyXXyXXXXYXyxxxxYxxYYXXX (q1..q5 XXY X XXXXXXXXX yxx y, g xxxxxxxxx h yXX, a yxxyxyyXX aj YXYXXYX)
+CAPCLOSED W xxxxxyxxyxxyXXXYxyyyyXyyXy 2P2<n n 26 m 6 P2 11 P3 14 u XXYxyyyyXyyyyyyXyyXy v yXXXYxyyyyXyyyyyyXyyXyxxxYXX (q1..q5 XX YXXYXX XXXYx YXX YXXYX, g X h xxx, a XXYxyyyyXyyXy aj YxyyyyXyyXy)
+CAPCLOSED W xxxxxyxxyxxyXXXYxyyyyXyyXy 2P2<n n 26 m 6 P2 11 P3 14 u XYxyyyyXyyyyyyXyyXy v yXXXYxyyyyXyyyyyyXyyXyxxxYX (q1..q5 XX YXXYXX XXXYx YXX YXXYX, g X h xxx, a XXYxyyyyXyyXy aj YxyyyyXyyXyx)
+CAPCLOSED W xxxxxyxxyxxyXXXYxyyyyXyyXy 2P2<n n 26 m 6 P2 11 P3 14 u XXXYxyyyyXyXyxxxYXX v yyyyXyyXyxxxYXXXXXYxYYxYXyy (q1..q5 Xyxxx YXX YXXYX XXXYx yyy, g xxyx h y, a xyXXXYxyyyyXy aj XyxxxYXXYX)
+CAPCLOSED W xxxxxyxxyxxyXXXYxyyyyXyyXy 2P2<n n 26 m 6 P2 11 P3 14 u XXXYxyyyyXXyxxxYXX v yyyyXyyXyxxxYXXXXXYxYYxYYXyy (q1..q5 Xyxxx YXX YXXYXX XXXYx yy, g xxyx h y, a xyXXXYxyyyyXy aj YXyxxxYXXYX)
+CAPCLOSED W xxxxxyxxyxxyXXXYxyyyyXyyXy 2P2<n n 26 m 6 P2 11 P3 14 u XXXYxYYxYYXyyXyxxxxxy v YYxYYYYXyxxxxxyXXXYxyyyyX (q1..q5 Xyxxx xxy xxyxxy XXXYx YY, g YXXY h Y, a XXXXXYxYYxYYY aj yXyyXyxxxxxyxx)
+CAPCLOSED W xxxxxyxxyxxyXXXYxyyyyXyyXy 2P2<n n 26 m 6 P2 11 P3 14 u XXXYxYYxYYYXyyXyxxxxxy v YYxYYYYXyxxxxxyXXXYxyyyyXY (q1..q5 Xyxxx xxy xxyxxy XXXYx YY, g YXXY h Y, a XXXXXYxYYxYYY aj XyyXyxxxxxyxx)
+CAPCLOSED W xxxxxxxxxyXYYXXYYYxyxYxyXYY 2P2<n n 27 m 8 P2 13 P3 18 u XYYYxyxYxyXYxYxyXYY v xyXYYXXYYYxYXXYYYxyxYxyXyxxyyxY (q1..q5 XXXXXXXX yyxYX yXY XXXXXXXX Xyy, g X h Y, a XYYYxyxYxyXY aj xYxyXYY)
+CAPCLOSED W xxxxxxxxxyXYYXXYYYxyxYxyXYY 2P2<n n 27 m 8 P2 13 P3 18 u YYYxyxYxyXYxYxyXYY v xxyXYYXXYYYxYXXYYYxyxYxyXyxxyyxY (q1..q5 XXXXXXX yyxYX yXY XXXXXXXX Xyy, g X h Y, a XYYYxyxYxyXY aj xYxyXYYx)
+CAPCLOSED W xxxxxxxxxyXYYXXYYYxyxYxyXYY 2P2<n n 27 m 8 P2 13 P3 18 u YYYxyxYxyXYxYxyXYYx v xxxyXYYXXYYYxYXXYYYxyxYxyXyxxyyxY (q1..q5 XXXXXX yyxYX yXY XXXXXXXX Xyy, g X h Y, a XYYYxyxYxyXY aj xYxyXYYxx)
+## check 1: open42 --mincap
+MINCAP W xxxxxxxxxxyyXXXYXXXYYXyyy u xxxYYXXXXXXXY v YXXXYYXyyyXYYYxyyxxxYXyyyxxxx max 29 mincap 34 excess 5 ball 75
+MINCAP W xxxxxxyxxyXyxyXyyXYYXYxYXXY u xyXyxyXyyXYXyyXYY v yxxyXyxyXyyXYXyyXYYXYxYXXYXyxxy max 31 mincap 32 excess 1 ball 12
+MINCAP W xxxxxxyxxyXyxyXyyXYYXYxYXXY u yxxyXyxyyxYYYxYXXYx v yxYYxYXYxYXXYxyxxyXyxyXyyXyxYYx max 31 mincap 32 excess 1 ball 8
+MINCAP W xxxxxxyxxyXyxyXyyXYYXYxYXXY u yxxyXyxyyxYYXYx v yxYYxYXYxYXXYxyxxyXyxyXyyXXyxyyxYYx max 35 mincap 36 excess 1 ball 17
+MINCAP W xxxxxxxxxyxYYYYYXYXYYxyyyXY u yxYYYYYXYXYYYX v YYXYXYYxyyyXYXyxYYYXyyxyxYYYXYXYYx max 34 mincap 35 excess 1 ball 29
+MINCAP W xxxxxxxxxyxYYYYYXYXYYxyyyXY u yxYYYYYXYXYYYXX v YYXYXYYxyyyXYXXyxYYYXyyxyxYYYXYXYYx max 35 mincap 36 excess 1 ball 32
+MINCAP W xxxxxxxxxxyxxyxyyXXyXXXXY u yxyyXXyXXXyyXXyXX v yxxyxyyXXyXXyxyyXXyXXXXYYXX max 27 mincap 28 excess 1 ball 17
+MINCAP W xxxxxxxxxxyxxyxyyXXyXXXXY u yxyyXXyXXXyyXXyXX v yxxyxyyXXyXXyxyyXXyXXXXYXYX max 27 mincap 28 excess 1 ball 17
+MINCAP W xxxxxxxxxxyxxyxyyXXyXXXXY u yxxyxyyXXYXYXXYX v yxyyXXyXXXXYXyxxxxYxxYYXXX max 26 mincap 27 excess 1 ball 14
+MINCAP W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXYxyyyyXyyyyyyXyyXy v yXXXYxyyyyXyyyyyyXyyXyxxxYXX max 28 mincap 28 excess 0 ball 7
+MINCAP W xxxxxyxxyxxyXXXYxyyyyXyyXy u XYxyyyyXyyyyyyXyyXy v yXXXYxyyyyXyyyyyyXyyXyxxxYX max 27 mincap 27 excess 0 ball 7
+MINCAP W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXXYxyyyyXyXyxxxYXX v yyyyXyyXyxxxYXXXXXYxYYxYXyy max 27 mincap 29 excess 2 ball 8
+MINCAP W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXXYxyyyyXXyxxxYXX v yyyyXyyXyxxxYXXXXXYxYYxYYXyy max 28 mincap 28 excess 0 ball 7
+MINCAP W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXXYxYYxYYXyyXyxxxxxy v YYxYYYYXyxxxxxyXXXYxyyyyX max 25 mincap 25 excess 0 ball 5
+MINCAP W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXXYxYYxYYYXyyXyxxxxxy v YYxYYYYXyxxxxxyXXXYxyyyyXY max 26 mincap 26 excess 0 ball 6
+MINCAP W xxxxxxxxxyXYYXXYYYxyxYxyXYY u XYYYxyxYxyXYxYxyXYY v xyXYYXXYYYxYXXYYYxyxYxyXyxxyyxY max 31 mincap 32 excess 1 ball 6
+MINCAP W xxxxxxxxxyXYYXXYYYxyxYxyXYY u YYYxyxYxyXYxYxyXYY v xxyXYYXXYYYxYXXYYYxyxYxyXyxxyyxY max 32 mincap 33 excess 1 ball 6
+MINCAP W xxxxxxxxxyXYYXXYYYxyxYxyXYY u YYYxyxYxyXYxYxyXYYx v xxxyXYYXXYYYxYXXYYYxyxYxyXyxxyyxY max 33 mincap 34 excess 1 ball 7
+## check 2: round44_exact_shell.py pycheck
+PYCHECK W xxxxxxxxxxyyXXXYXXXYYXyyy u xxxYYXXXXXXXY v YXXXYYXyyyXYYYxyyxxxYXyyyxxxx: cap 33 False, cap 34 True, v Dehn-reduced True
+PYCHECK W xxxxxxyxxyXyxyXyyXYYXYxYXXY u xyXyxyXyyXYXyyXYY v yxxyXyxyXyyXYXyyXYYXYxYXXYXyxxy: cap 31 False, cap 32 True, v Dehn-reduced True
+PYCHECK W xxxxxxyxxyXyxyXyyXYYXYxYXXY u yxxyXyxyyxYYYxYXXYx v yxYYxYXYxYXXYxyxxyXyxyXyyXyxYYx: cap 31 False, cap 32 True, v Dehn-reduced True
+PYCHECK W xxxxxxyxxyXyxyXyyXYYXYxYXXY u yxxyXyxyyxYYXYx v yxYYxYXYxYXXYxyxxyXyxyXyyXXyxyyxYYx: cap 35 False, cap 36 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxyxYYYYYXYXYYxyyyXY u yxYYYYYXYXYYYX v YYXYXYYxyyyXYXyxYYYXyyxyxYYYXYXYYx: cap 34 False, cap 35 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxyxYYYYYXYXYYxyyyXY u yxYYYYYXYXYYYXX v YYXYXYYxyyyXYXXyxYYYXyyxyxYYYXYXYYx: cap 35 False, cap 36 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyxxyxyyXXyXXXXY u yxyyXXyXXXyyXXyXX v yxxyxyyXXyXXyxyyXXyXXXXYYXX: cap 27 False, cap 28 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyxxyxyyXXyXXXXY u yxyyXXyXXXyyXXyXX v yxxyxyyXXyXXyxyyXXyXXXXYXYX: cap 27 False, cap 28 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxxyxxyxyyXXyXXXXY u yxxyxyyXXYXYXXYX v yxyyXXyXXXXYXyxxxxYxxYYXXX: cap 26 False, cap 27 True, v Dehn-reduced True
+PYCHECK W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXYxyyyyXyyyyyyXyyXy v yXXXYxyyyyXyyyyyyXyyXyxxxYXX: cap 27 False, cap 28 True, v Dehn-reduced True
+PYCHECK W xxxxxyxxyxxyXXXYxyyyyXyyXy u XYxyyyyXyyyyyyXyyXy v yXXXYxyyyyXyyyyyyXyyXyxxxYX: cap 26 False, cap 27 True, v Dehn-reduced True
+PYCHECK W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXXYxyyyyXyXyxxxYXX v yyyyXyyXyxxxYXXXXXYxYYxYXyy: cap 28 False, cap 29 True, v Dehn-reduced True
+PYCHECK W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXXYxyyyyXXyxxxYXX v yyyyXyyXyxxxYXXXXXYxYYxYYXyy: cap 27 False, cap 28 True, v Dehn-reduced True
+PYCHECK W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXXYxYYxYYXyyXyxxxxxy v YYxYYYYXyxxxxxyXXXYxyyyyX: cap 24 False, cap 25 True, v Dehn-reduced True
+PYCHECK W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXXYxYYxYYYXyyXyxxxxxy v YYxYYYYXyxxxxxyXXXYxyyyyXY: cap 25 False, cap 26 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxyXYYXXYYYxyxYxyXYY u XYYYxyxYxyXYxYxyXYY v xyXYYXXYYYxYXXYYYxyxYxyXyxxyyxY: cap 31 False, cap 32 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxyXYYXXYYYxyxYxyXYY u YYYxyxYxyXYxYxyXYY v xxyXYYXXYYYxYXXYYYxyxYxyXyxxyyxY: cap 32 False, cap 33 True, v Dehn-reduced True
+PYCHECK W xxxxxxxxxyXYYXXYYYxyxYxyXYY u YYYxyxYxyXYxYxyXYYx v xxxyXYYXXYYYxYXXYYYxyxYxyXyxxyyxY: cap 33 False, cap 34 True, v Dehn-reduced True
+# pycheck: 18 of 18 joining caps confirmed
+## check 3 (word properties from the definitions): experiments/round44_exact_indep.py
+INDEP W xxxxxxxxxxyyXXXYXXXYYXyyy u xxxYYXXXXXXXY v YXXXYYXyyyXYYYxyyxxxYXyyyxxxx: n 25 P2 12 P3 16 P6 24 all checks pass
+INDEP W xxxxxxyxxyXyxyXyyXYYXYxYXXY u xyXyxyXyyXYXyyXYY v yxxyXyxyXyyXYXyyXYYXYxYXXYXyxxy: n 27 P2 13 P3 16 P6 26 all checks pass
+INDEP W xxxxxxyxxyXyxyXyyXYYXYxYXXY u yxxyXyxyyxYYYxYXXYx v yxYYxYXYxYXXYxyxxyXyxyXyyXyxYYx: n 27 P2 13 P3 16 P6 26 all checks pass
+INDEP W xxxxxxyxxyXyxyXyyXYYXYxYXXY u yxxyXyxyyxYYXYx v yxYYxYXYxYXXYxyxxyXyxyXyyXXyxyyxYYx: n 27 P2 13 P3 16 P6 26 all checks pass
+INDEP W xxxxxxxxxyxYYYYYXYXYYxyyyXY u yxYYYYYXYXYYYX v YYXYXYYxyyyXYXyxYYYXyyxyxYYYXYXYYx: n 27 P2 13 P3 16 P6 26 all checks pass
+INDEP W xxxxxxxxxyxYYYYYXYXYYxyyyXY u yxYYYYYXYXYYYXX v YYXYXYYxyyyXYXXyxYYYXyyxyxYYYXYXYYx: n 27 P2 13 P3 16 P6 26 all checks pass
+INDEP W xxxxxxxxxxyxxyxyyXXyXXXXY u yxyyXXyXXXyyXXyXX v yxxyxyyXXyXXyxyyXXyXXXXYYXX: n 25 P2 12 P3 15 P6 24 all checks pass
+INDEP W xxxxxxxxxxyxxyxyyXXyXXXXY u yxyyXXyXXXyyXXyXX v yxxyxyyXXyXXyxyyXXyXXXXYXYX: n 25 P2 12 P3 15 P6 24 all checks pass
+INDEP W xxxxxxxxxxyxxyxyyXXyXXXXY u yxxyxyyXXYXYXXYX v yxyyXXyXXXXYXyxxxxYxxYYXXX: n 25 P2 12 P3 15 P6 24 all checks pass
+INDEP W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXYxyyyyXyyyyyyXyyXy v yXXXYxyyyyXyyyyyyXyyXyxxxYXX: n 26 P2 11 P3 14 P6 25 all checks pass
+INDEP W xxxxxyxxyxxyXXXYxyyyyXyyXy u XYxyyyyXyyyyyyXyyXy v yXXXYxyyyyXyyyyyyXyyXyxxxYX: n 26 P2 11 P3 14 P6 25 all checks pass
+INDEP W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXXYxyyyyXyXyxxxYXX v yyyyXyyXyxxxYXXXXXYxYYxYXyy: n 26 P2 11 P3 14 P6 25 all checks pass
+INDEP W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXXYxyyyyXXyxxxYXX v yyyyXyyXyxxxYXXXXXYxYYxYYXyy: n 26 P2 11 P3 14 P6 25 all checks pass
+INDEP W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXXYxYYxYYXyyXyxxxxxy v YYxYYYYXyxxxxxyXXXYxyyyyX: n 26 P2 11 P3 14 P6 25 all checks pass
+INDEP W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXXYxYYxYYYXyyXyxxxxxy v YYxYYYYXyxxxxxyXXXYxyyyyXY: n 26 P2 11 P3 14 P6 25 all checks pass
+INDEP W xxxxxxxxxyXYYXXYYYxyxYxyXYY u XYYYxyxYxyXYxYxyXYY v xyXYYXXYYYxYXXYYYxyxYxyXyxxyyxY: n 27 P2 13 P3 18 P6 26 all checks pass
+INDEP W xxxxxxxxxyXYYXXYYYxyxYxyXYY u YYYxyxYxyXYxYxyXYY v xxyXYYXXYYYxYXXYYYxyxYxyXyxxyyxY: n 27 P2 13 P3 18 P6 26 all checks pass
+INDEP W xxxxxxxxxyXYYXXYYYxyxYxyXYY u YYYxyxYxyXYxYxyXYYx v xxxyXYYXXYYYxYXXYYYxyxYxyXyxxyyxY: n 27 P2 13 P3 18 P6 26 all checks pass
+# independent check: 18 pass, 0 fail
