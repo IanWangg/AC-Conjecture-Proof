@@ -1,0 +1,13 @@
+# Round 45, track en: T(2,5) Lemma E margin for every n (research/round-45-en.md, section 2.1)
+# command: python3 -B experiments/round45_en_t25nf.py $SC/runs 70   ($SC/runs = results/round44_en_closure_inputs.tar.gz unpacked)
+# T(2,5) end states (W, t) at n = 15, 16, 17: 356, 356, 356
+# symbolic W (runs >= 9 become a*n + c at n0 = 17): specialisations at n = 15, 16 missing from the closure: 0
+# {'residue classes certified': 3560, 'end states with margin > 0 for all n >= 12': 356}
+# slopes A (Lemma E weight per unit of n) by count: {18: 3560}
+# minimum over the end states and all n >= 12 of (Lemma E bound - L), L = 2n + 22: 147
+# second check: concrete bound != A n + B, or symbolic normal form != concrete one (n <= 70, every residue): 0
+# (A, B, m, hyperbolic blocks k, n1) over the (end state, residue) pairs: [((18, -23, 1, 2, 2), 60), ((18, -23, 1, 2, 3), 1060), ((18, -23, 1, 2, 4), 600), ((18, -23, 1, 2, 5), 300), ((18, -23, 1, 2, 6), 40), ((18, -23, 2, 2, 4), 310), ((18, -23, 2, 2, 5), 420), ((18, -23, 2, 2, 6), 410), ((18, -23, 2, 2, 7), 260), ((18, -23, 2, 2, 8), 40), ((18, -23, 3, 2, 7), 60)]
+# nu for t = xyXYYYXYYYXyxyyy: x -> XXYxyxxyxxxyxxyxx, y -> XXYXXYXyxx
+# nu for t = xyXyyyXyxYYYxYYY: x -> xyxxyxxyxx, y -> yxx
+# base family f1 (key of nu(R_n)): (A, B, n1) over the 10 residues: {(18, -23, 3): 10}
+# distinct nu: 2; time 21.9s

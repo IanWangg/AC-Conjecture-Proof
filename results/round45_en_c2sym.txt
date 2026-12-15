@@ -1,0 +1,38 @@
+# Round 45, track en: Cl(n, 2) for every n >= 12, symbolically (research/round-45-en.md, section 1.6)
+# inputs: Cl(14, 2), Cl(15, 2), Cl(16, 2) (experiments/round40_en_run.sh with WLX = 2n + 22, LX = 2n + 24, TAGX = d2), symlinked as
+#   $SC/c2sym/sigs/sig_en{14,15,16}_und.txt, plus en16_s12.seeds
+# ---- regression: python3 -B experiments/round45_en_capsym.py $SC/runs 17 12 22 20   (compare results/round44_en_spawn_L.txt)
+# round45_en_capsym: round44_en_spawnsym.main with C = (2, 0, 22), BWL = (2, 0, 20)
+# components computed: 1919 in 101.9s
+# summary: classes 1919, spawn edges checked 5536, seed nodes checked 4, {'torus classes (exact torus families, not treated here)': 2, 'non-torus, WL > bwl (no spawn)': 6059, 'spawn edges: partner in the target component (every attaining level automorphism)': 5536, 'level states 8, attaining 1': 5527, 'torus words': 2120, 'torus constant': 356, 'torus 4-syllable, a+b constant': 1764, 'spawning words that are not Whitehead-minimal': 410, 'level states 16, attaining 1': 9, 'seed partner torus (skipped by the closure)': 1, 'seed nodes: class in the list and partner in its component': 4}; time 130.2s
+# ---- python3 -B experiments/round45_en_capsym.py $SC/c2sym/sigs 16 12 24 22
+# round45_en_capsym: round44_en_spawnsym.main with C = (2, 0, 24), BWL = (2, 0, 22)
+# components computed: 8045 in 511.9s
+# summary: classes 8045, spawn edges checked 23521, seed nodes checked 4, {'torus classes (exact torus families, not treated here)': 2, 'non-torus, WL > bwl (no spawn)': 24358, 'spawn edges: partner in the target component (every attaining level automorphism)': 23521, 'level states 8, attaining 1': 23505, 'torus words': 8791, 'torus 4-syllable, a+b constant': 7010, 'torus constant': 1781, 'level states 8, attaining 2': 1, 'spawning words that are not Whitehead-minimal': 1439, 'level states 16, attaining 1': 15, 'seed partner torus (skipped by the closure)': 1, 'seed nodes: class in the list and partner in its component': 4}; time 649.7s
+# ---- python3 -B experiments/round45_en_t25nf.py $SC/c2sym/sigs 60 16 24
+# T(2,5) end states (W, t) at n = 14, 15, 16: 1781, 1781, 1781
+# symbolic W (runs >= 9 become a*n + c at n0 = 16): specialisations at n = 14, 15 missing from the closure: 0
+# {'residue classes certified': 17810, 'end states with margin > 0 for all n >= 12': 1781}
+# slopes A (Lemma E weight per unit of n) by count: {18: 17810}
+# minimum over the end states and all n >= 12 of (Lemma E bound - L), L = 2n + 24: 145
+# second check: concrete bound != A n + B, or symbolic normal form != concrete one (n <= 60, every residue): 0
+# (A, B, m, hyperbolic blocks k, n1) over the (end state, residue) pairs: [((18, -23, 1, 2, 2), 170), ((18, -23, 1, 2, 3), 4430), ((18, -23, 1, 2, 4), 2430), ((18, -23, 1, 2, 5), 1620), ((18, -23, 1, 2, 6), 1200), ((18, -23, 1, 2, 7), 300), ((18, -23, 1, 2, 8), 10), ((18, -23, 2, 2, 4), 840), ((18, -23, 2, 2, 5), 1430), ((18, -23, 2, 2, 6), 1940), ((18, -23, 2, 2, 7), 1520), ((18, -23, 2, 2, 8), 1190), ((18, -23, 2, 2, 9), 300), ((18, -23, 2, 2, 10), 10), ((18, -23, 3, 2, 6), 100), ((18, -23, 3, 2, 7), 260), ((18, -23, 4, 2, 9), 60)]
+# nu for t = xyXYYYXYYYXyxyyy: x -> XXYxyxxyxxxyxxyxx, y -> XXYXXYXyxx
+# nu for t = xyXyXyyXyXyxYYxYxYY: x -> xyxxyxxxyxx, y -> yxxxyxx
+# nu for t = xyXyyyXyxYYYxYYY: x -> xyxxyxxyxx, y -> yxx
+# nu for t = xyxyXYYXYXYYXyxyxyy: x -> xyxxyxxyxx, y -> XXYXXYXXYXyxx
+# base family f1 (key of nu(R_n)): (A, B, n1) over the 10 residues: {(18, -23, 3): 10}
+# distinct nu: 4; time 79.4s
+# ---- python3 -B experiments/round45_en_stabsym.py $SC/c2sym/sigs 16 12 12,13,16
+# (A) symbolic class words: 8047; pairs with the same letter necklace: 23219; pairs coinciding at some n >= 12: 0 []
+# (B) non-torus classes: 8045; (level size, |mu Stab W|) counts: [((4, 2), 1), ((8, 1), 8039), ((16, 1), 5)]; level vertices coinciding at some n >= 12: 0
+# (C) triples (component, component, tau) over the non-torus classes: 8046; {'g in D': 8046}
+#     non-trivial stabilisers: [('xxxxxxxxxxxxxxyyyXyxYYYxYYYXXXXXXXXXXXXXYYYxYYYxyXyyy', [(-1, 0, 0, -1), (1, 0, 0, 1)])]
+# {'non-torus classes': 8045, 'torus classes (exact keys, not tested here)': 2}; 13.9s
+# concrete n = 12: classes with a different mu(Stab W): 0; triples 8046 (+ torus classes); level sizes {8: 8039, 4: 1, 16: 5}; 28.4s
+# concrete n = 13: classes with a different mu(Stab W): 0; triples 8046 (+ torus classes); level sizes {8: 8039, 4: 1, 16: 5}; 26.0s
+# concrete n = 16: classes with a different mu(Stab W): 0; triples 8046 (+ torus classes); level sizes {8: 8039, 4: 1, 16: 5}; 27.1s
+# ---- python3 -B experiments/round45_en_capsym.py torus $SC/c2sym/sigs 16 12 24
+# round45_en_capsym: round44_en_torussym.main with L = (2, 0, 24)
+# T(2,2n-1) layer, n >= 12: {'T(2,2n-1) end states': 7010, 'reflection in D (constant)': 7010}; distinct symbolic keys 1; Lemma E lower bound > L: {True}; 590.6s
+KEY P=(2, 0, -1) chi=(0, 0, 1) syllables 22 (first: (('x', (0, 0, 1)), ('y', (0, 0, 1)), ('x', (1, 0, -1)), ('y', (0, 0, 1)))): end states 7010, frames g = F' F1'^-1 not a constant in D: 0

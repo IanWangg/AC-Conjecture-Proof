@@ -1,0 +1,107 @@
+# Round 45, track en: raised-cap E(n) closures Cl(n, c) (research/round-45-en.md, sections 1.4-1.5)
+# runs: WD=$SC/capr WLX=$((2n+20+c)) LX=$((2n+22+c)) TAGX=d$c bash experiments/round40_en_run.sh experiments n und   (c = 0: no WLX/LX/TAGX)
+#       seeds: python3 -B experiments/round40_en_seeds.py n $SC/capr/runs/en${n}_s12.seeds; open40 = g++ -O2 -march=native -std=c++17 experiments/round40_en_open.cpp
+#       each run under nice -n 10, ulimit -v 3000000
+# ---- python3 -B experiments/round45_en_caprsum.py $SC/capr/runs 9,10,11,12,13,14 0,d2,d4
+# c  n   exit  nodes  classes  endstates(inD/outD)  T(2,2n-1)/T(2,5)  triples(gOutD,FAMESC,FAMOPEN)  torusfam  hub(tests,HUBESC,HUBOPEN)  reentry  time
+  0   9     0    2791     1921      2120/0        1764/356      1927(0,0,0)    2           (1,0,0)   20    14.8
+  0  10     0    2791     1921      2120/0        1764/356      1927(0,0,0)    2           (1,0,0)   20    14.9
+  0  11     0    2791     1921      2120/0        1764/356      1927(0,0,0)    2           (1,0,0)   20    17.6
+  0  12     0    2791     1921      2120/0        1764/356      1927(0,0,0)    2           (1,0,0)   20    10.5
+  0  13     0    2791     1921      2120/0        1764/356      1927(0,0,0)    2           (1,0,0)   20    20.3
+  0  14     0    2791     1921      2120/0        1764/356      1927(0,0,0)    2           (1,0,0)   20    20.8
+  2   9     0   11789     8047      8791/0        7010/1781     8054(0,0,0)    2           (1,0,0)   26    33.5
+  2  10     0   11789     8047      8791/0        7010/1781     8054(0,0,0)    2           (1,0,0)   26    36.7
+  2  11     0   11789     8047      8791/0        7010/1781     8054(0,0,0)    2           (1,0,0)   26    41.5
+  2  12     0   11789     8047      8791/0        7010/1781     8054(0,0,0)    2           (1,0,0)   26    50.4
+  2  13     0   11789     8047      8791/0        7010/1781     8054(0,0,0)    2           (1,0,0)   26    52.6
+  2  14     0   11789     8047      8791/0        7010/1781     8054(0,0,0)    2           (1,0,0)   26    61.2
+  4   9     0   44237    29550     31748/0       25552/6196    29560(0,0,0)    2           (1,0,0)   69   155.2
+  4  10     0   45524    30716     32983/0       26392/6591    30725(0,0,0)    2           (1,0,0)   69   174.3
+  4  11     0   46786    31855     34188/0       27216/6972    31872(0,0,0)    3           (2,0,0)   70   320.9
+  4  12   134       -        -         -/-           0/0           -(-,-,-)    -           (-,-,-)    -       -
+  4  13     0   49304    34130     36595/0       28864/7731    34139(0,0,0)    2           (1,0,0)   69   333.4
+  4  14     0   50564    35268     37799/0       29688/8111    35277(0,0,0)    2           (1,0,0)   69   354.5
+# Cl(12,4): terminate called after throwing an instance of 'std::bad_alloc'   what():  std::bad_alloc  (last progress line: # node 33500 / 41590, 392s)
+# ---- python3 -B experiments/round45_en_lowcmp.py $SC/capr/runs 9 2
+n=9 c=2: classes 8047 (Cl(n,0): 1921, contained: True); end states 8791, in Cl(n,0) classes 2120, in new classes 6671
+   new classes of WL <= 2n+20: 366; with a torus end state in their component: 366; NOT adjacent to the torus layer: 0
+   by torus type of their end states (and whether the least component word is the shortest torus partner): [((('T(2,17)',), True), 216), ((('T(2,17)', 'T(2,5)'), True), 120), ((('T(2,5)',), True), 30)]
+   |W| + |t| - (2n + 17) over the adjacent ones (t the shortest torus partner): [(14, 12), (16, 44), (18, 94), (20, 36), (22, 180)]
+   new classes by WL - 2n: [(15, 12), (17, 44), (18, 36), (19, 94), (20, 180), (21, 2617), (22, 3143)]
+# ---- python3 -B experiments/round45_en_lowcmp.py $SC/capr/runs 10 2
+n=10 c=2: classes 8047 (Cl(n,0): 1921, contained: True); end states 8791, in Cl(n,0) classes 2120, in new classes 6671
+   new classes of WL <= 2n+20: 366; with a torus end state in their component: 366; NOT adjacent to the torus layer: 0
+   by torus type of their end states (and whether the least component word is the shortest torus partner): [((('T(2,19)',), True), 216), ((('T(2,19)', 'T(2,5)'), True), 120), ((('T(2,5)',), True), 30)]
+   |W| + |t| - (2n + 17) over the adjacent ones (t the shortest torus partner): [(14, 12), (16, 44), (18, 94), (22, 36), (24, 180)]
+   new classes by WL - 2n: [(15, 12), (17, 44), (18, 36), (19, 94), (20, 180), (21, 2617), (22, 3143)]
+# ---- python3 -B experiments/round45_en_lowcmp.py $SC/capr/runs 11 2
+n=11 c=2: classes 8047 (Cl(n,0): 1921, contained: True); end states 8791, in Cl(n,0) classes 2120, in new classes 6671
+   new classes of WL <= 2n+20: 366; with a torus end state in their component: 366; NOT adjacent to the torus layer: 0
+   by torus type of their end states (and whether the least component word is the shortest torus partner): [((('T(2,21)',), True), 216), ((('T(2,21)', 'T(2,5)'), True), 120), ((('T(2,5)',), True), 30)]
+   |W| + |t| - (2n + 17) over the adjacent ones (t the shortest torus partner): [(14, 12), (16, 44), (18, 94), (24, 36), (26, 180)]
+   new classes by WL - 2n: [(15, 12), (17, 44), (18, 36), (19, 94), (20, 180), (21, 2617), (22, 3143)]
+# ---- python3 -B experiments/round45_en_lowcmp.py $SC/capr/runs 12 2
+n=12 c=2: classes 8047 (Cl(n,0): 1921, contained: True); end states 8791, in Cl(n,0) classes 2120, in new classes 6671
+   new classes of WL <= 2n+20: 366; with a torus end state in their component: 366; NOT adjacent to the torus layer: 0
+   by torus type of their end states (and whether the least component word is the shortest torus partner): [((('T(2,23)',), True), 216), ((('T(2,23)', 'T(2,5)'), True), 120), ((('T(2,5)',), True), 30)]
+   |W| + |t| - (2n + 17) over the adjacent ones (t the shortest torus partner): [(14, 12), (16, 44), (18, 94), (26, 36), (28, 180)]
+   new classes by WL - 2n: [(15, 12), (17, 44), (18, 36), (19, 94), (20, 180), (21, 2617), (22, 3143)]
+# ---- python3 -B experiments/round45_en_lowcmp.py $SC/capr/runs 13 2
+n=13 c=2: classes 8047 (Cl(n,0): 1921, contained: True); end states 8791, in Cl(n,0) classes 2120, in new classes 6671
+   new classes of WL <= 2n+20: 366; with a torus end state in their component: 366; NOT adjacent to the torus layer: 0
+   by torus type of their end states (and whether the least component word is the shortest torus partner): [((('T(2,25)',), True), 216), ((('T(2,25)', 'T(2,5)'), True), 120), ((('T(2,5)',), True), 30)]
+   |W| + |t| - (2n + 17) over the adjacent ones (t the shortest torus partner): [(14, 12), (16, 44), (18, 94), (28, 36), (30, 180)]
+   new classes by WL - 2n: [(15, 12), (17, 44), (18, 36), (19, 94), (20, 180), (21, 2617), (22, 3143)]
+# ---- python3 -B experiments/round45_en_lowcmp.py $SC/capr/runs 14 2
+n=14 c=2: classes 8047 (Cl(n,0): 1921, contained: True); end states 8791, in Cl(n,0) classes 2120, in new classes 6671
+   new classes of WL <= 2n+20: 366; with a torus end state in their component: 366; NOT adjacent to the torus layer: 0
+   by torus type of their end states (and whether the least component word is the shortest torus partner): [((('T(2,27)',), True), 216), ((('T(2,27)', 'T(2,5)'), True), 120), ((('T(2,5)',), True), 30)]
+   |W| + |t| - (2n + 17) over the adjacent ones (t the shortest torus partner): [(14, 12), (16, 44), (18, 94), (30, 36), (32, 180)]
+   new classes by WL - 2n: [(15, 12), (17, 44), (18, 36), (19, 94), (20, 180), (21, 2617), (22, 3143)]
+# ---- python3 -B experiments/round45_en_lowcmp.py $SC/capr/runs 9 4
+n=9 c=4: classes 29550 (Cl(n,0): 1921, contained: True); end states 31748, in Cl(n,0) classes 2120, in new classes 29628
+   new classes of WL <= 2n+20: 509; with a torus end state in their component: 509; NOT adjacent to the torus layer: 0
+   by torus type of their end states (and whether the least component word is the shortest torus partner): [((('T(2,17)',), True), 294), ((('T(2,17)', 'T(2,5)'), True), 177), ((('T(2,5)',), True), 38)]
+   |W| + |t| - (2n + 17) over the adjacent ones (t the shortest torus partner): [(14, 16), (16, 59), (18, 140), (20, 49), (22, 245)]
+   new classes by WL - 2n: [(15, 16), (17, 59), (18, 49), (19, 140), (20, 245), (21, 2955), (22, 3333), (23, 9662), (24, 11170)]
+# ---- python3 -B experiments/round45_en_lowcmp.py $SC/capr/runs 10 4
+n=10 c=4: classes 30716 (Cl(n,0): 1921, contained: True); end states 32983, in Cl(n,0) classes 2120, in new classes 30863
+   new classes of WL <= 2n+20: 632; with a torus end state in their component: 632; NOT adjacent to the torus layer: 0
+   by torus type of their end states (and whether the least component word is the shortest torus partner): [((('T(2,19)',), True), 370), ((('T(2,19)', 'T(2,5)'), True), 212), ((('T(2,5)',), True), 50)]
+   |W| + |t| - (2n + 17) over the adjacent ones (t the shortest torus partner): [(14, 21), (16, 73), (18, 168), (22, 64), (24, 306)]
+   new classes by WL - 2n: [(15, 21), (17, 73), (18, 64), (19, 168), (20, 306), (21, 3097), (22, 3453), (23, 10144), (24, 11469)]
+# ---- python3 -B experiments/round45_en_lowcmp.py $SC/capr/runs 11 4
+n=11 c=4: classes 31855 (Cl(n,0): 1921, contained: True); end states 34188, in Cl(n,0) classes 2120, in new classes 32068
+   new classes of WL <= 2n+20: 753; with a torus end state in their component: 753; NOT adjacent to the torus layer: 0
+   by torus type of their end states (and whether the least component word is the shortest torus partner): [((('T(2,21)',), True), 444), ((('T(2,21)', 'T(2,5)'), True), 246), ((('T(2,5)',), True), 63)]
+   |W| + |t| - (2n + 17) over the adjacent ones (t the shortest torus partner): [(14, 26), (16, 86), (18, 196), (24, 79), (26, 365), (37, 1)]
+   new classes by WL - 2n: [(15, 26), (17, 87), (18, 79), (19, 196), (20, 365), (21, 3237), (22, 3569), (23, 10610), (24, 11765)]
+# ---- python3 -B experiments/round45_en_lowcmp.py $SC/capr/runs 13 4
+n=13 c=4: classes 34130 (Cl(n,0): 1921, contained: True); end states 36595, in Cl(n,0) classes 2120, in new classes 34475
+   new classes of WL <= 2n+20: 992; with a torus end state in their component: 992; NOT adjacent to the torus layer: 0
+   by torus type of their end states (and whether the least component word is the shortest torus partner): [((('T(2,25)',), True), 592), ((('T(2,25)', 'T(2,5)'), True), 314), ((('T(2,5)',), True), 86)]
+   |W| + |t| - (2n + 17) over the adjacent ones (t the shortest torus partner): [(14, 36), (16, 112), (18, 252), (28, 109), (30, 483)]
+   new classes by WL - 2n: [(15, 36), (17, 112), (18, 109), (19, 252), (20, 483), (21, 3517), (22, 3801), (23, 11542), (24, 12357)]
+# ---- python3 -B experiments/round45_en_lowcmp.py $SC/capr/runs 14 4
+n=14 c=4: classes 35268 (Cl(n,0): 1921, contained: True); end states 37799, in Cl(n,0) classes 2120, in new classes 35679
+   new classes of WL <= 2n+20: 1112; with a torus end state in their component: 1112; NOT adjacent to the torus layer: 0
+   by torus type of their end states (and whether the least component word is the shortest torus partner): [((('T(2,27)',), True), 666), ((('T(2,27)', 'T(2,5)'), True), 348), ((('T(2,5)',), True), 98)]
+   |W| + |t| - (2n + 17) over the adjacent ones (t the shortest torus partner): [(14, 41), (16, 125), (18, 280), (30, 124), (32, 542)]
+   new classes by WL - 2n: [(15, 41), (17, 125), (18, 124), (19, 280), (20, 542), (21, 3657), (22, 3917), (23, 12008), (24, 12653)]
+# ---- c = 2 at n = 15, 16 (work directory $SC/c2sym, same command): python3 -B experiments/round45_en_caprsum.py $SC/c2sym/runs 15,16 d2
+# c  n   exit  nodes  classes  endstates(inD/outD)  T(2,2n-1)/T(2,5)  triples(gOutD,FAMESC,FAMOPEN)  torusfam  hub(tests,HUBESC,HUBOPEN)  reentry  time
+  2  15     0   11789     8047      8791/0        7010/1781     8054(0,0,0)    2           (1,0,0)   26    63.3
+  2  16     0   11789     8047      8791/0        7010/1781     8054(0,0,0)    2           (1,0,0)   26    72.8
+# ---- python3 -B experiments/round45_en_lowcmp.py $SC/c2sym/runs 15 2   (cls_en15_und.txt: the Round 40/44 closure inputs)
+n=15 c=2: classes 8047 (Cl(n,0): 1921, contained: True); end states 8791, in Cl(n,0) classes 2120, in new classes 6671
+   new classes of WL <= 2n+20: 366; with a torus end state in their component: 366; NOT adjacent to the torus layer: 0
+   by torus type of their end states (and whether the least component word is the shortest torus partner): [((('T(2,29)',), True), 216), ((('T(2,29)', 'T(2,5)'), True), 120), ((('T(2,5)',), True), 30)]
+   |W| + |t| - (2n + 17) over the adjacent ones (t the shortest torus partner): [(14, 12), (16, 44), (18, 94), (32, 36), (34, 180)]
+   new classes by WL - 2n: [(15, 12), (17, 44), (18, 36), (19, 94), (20, 180), (21, 2617), (22, 3143)]
+# ---- python3 -B experiments/round45_en_lowcmp.py $SC/c2sym/runs 16 2   (cls_en16_und.txt: the Round 40/44 closure inputs)
+n=16 c=2: classes 8047 (Cl(n,0): 1921, contained: True); end states 8791, in Cl(n,0) classes 2120, in new classes 6671
+   new classes of WL <= 2n+20: 366; with a torus end state in their component: 366; NOT adjacent to the torus layer: 0
+   by torus type of their end states (and whether the least component word is the shortest torus partner): [((('T(2,31)',), True), 216), ((('T(2,31)', 'T(2,5)'), True), 120), ((('T(2,5)',), True), 30)]
+   |W| + |t| - (2n + 17) over the adjacent ones (t the shortest torus partner): [(14, 12), (16, 44), (18, 94), (34, 36), (36, 180)]
+   new classes by WL - 2n: [(15, 12), (17, 44), (18, 36), (19, 94), (20, 180), (21, 2617), (22, 3143)]
