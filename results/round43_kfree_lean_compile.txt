@@ -1,0 +1,53 @@
+# Round 43 kfree: Lean compile logs (Mon Dec 14 19:42:12 UTC 2026)
+# toolchain: leanprover/lean4:v4.37.0-rc2
+# prerequisites: lake build ACResearch.Round42.KFreeTrace (its olean was missing; built once);
+#   KFreeChain imports the new files KFreePM and KFreeWI: lake build ACResearch.Round43.KFreePM ACResearch.Round43.KFreeWI (done, 'Build completed successfully')
+#   KFreeTorus imports the new file KFreeBritton: lake build ACResearch.Round43.KFreeBritton (done 20:05 UTC, 'Build completed successfully')
+
+$ nice -n 5 lake env lean ACResearch/Round43/KFreePM.lean
+'ACResearch.Round43.KFreePM.exists_int_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round43.KFreePM.pm_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round43.KFreePM.dvec_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round43.KFreePM.U_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round43.KFreePM.lift_toF2' depends on axioms: [propext, Quot.sound]
+'ACResearch.Round43.KFreePM.kfree_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round43.KFreePM.kfree_sep_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code: 0
+
+$ nice -n 5 lake env lean ACResearch/Round43/KFreeBritton.lean
+'ACResearch.Round43.KFreeBritton.britton_pinch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round43.KFreeBritton.conj_tpow_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round43.KFreeBritton.conj_tpow_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round43.KFreeBritton.shape7_conj_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round43.KFreeBritton.torus_rel_iff' depends on axioms: [propext]
+'ACResearch.Round43.KFreeBritton.W_shape7_factor' depends on axioms: [propext]
+'ACResearch.Round43.KFreeBritton.toF2_shape7' depends on axioms: [propext, Quot.sound]
+exit code: 0
+
+$ nice -n 5 lake env lean ACResearch/Round43/KFreeWI.lean
+'ACResearch.Round43.KFreeWI.cayley_hamilton_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round43.KFreeWI.eq_one_of_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round43.KFreeWI.W_eq_one_of_skew_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round43.KFreeWI.W_eq_one_of_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code: 0
+
+$ nice -n 5 lake env lean ACResearch/Round43/KFreeChain.lean
+'ACResearch.Round43.KFreeChain.det_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round43.KFreeChain.det_ev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round43.KFreeChain.eq_one_of_Fzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round43.KFreeChain.kfree_sep_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code: 0
+
+$ nice -n 5 lake env lean ACResearch/Round43/KFreeTorus.lean   (compiled 2026-12-14T20:11:31Z)
+'ACResearch.Round43.KFreeTorus.torus_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round43.KFreeTorus.zpowers_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round43.KFreeTorus.c_infinite_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round43.KFreeTorus.b_infinite_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round43.KFreeTorus.phi_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round43.KFreeTorus.shape7_conj_cases_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code: 0
+
+# grep for sorry / native_decide / axiom declarations (the matches below are doc-comment sentences only):
+ACResearch/Round43/KFreePM.lean:21:No `sorry`, no `native_decide`.
+ACResearch/Round43/KFreeWI.lean:19:No `sorry`, no `native_decide`.
+ACResearch/Round43/KFreeChain.lean:13:No `sorry`, no `native_decide`.

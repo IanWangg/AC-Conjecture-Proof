@@ -1,0 +1,136 @@
+# Round 43 kfree: shape 106, question C0/C1 (Round 41 NEWTEMP table: 'Round 39 fixed-point model for K >= 6; at K = 5, its own certificate')
+# question built from results/round39_collapse_ids.json (shape 106; roots T0 of C0 and T1 of C1): certificates/round43_kfree_s106_question.json
+# W = zTXTXtZTxttxTxtt (x^K y^-1 x^-1 y^-1 x^-1 y x^-K y^-1 x y^2 x y^-1 x y^2), u = tZxTxttzx, v = TXTXTXTZTxttz
+# NOTE: in the Round 42 tools' logs, 'Q0' / 'question 0' means entry 0 of that question file.
+
+## 1. python3 experiments/round42_kfree_find.py Q.json 0 300 1060 found.npy
+pt 0: dmin=0.064 smin=1.59e-18 |V|=233755763.64 th=[ 3.0442 -2.5961] ph=[2.1533 0.2708] trW=3.000000
+pt 37: dmin=2.524 smin=2.02e-17 |V|=91994048.30 th=[-2.5668 -1.7595] ph=[ 2.235  -1.1787] trW=3.000000
+pt 47: dmin=0.712 smin=3.18e-02 |V|=4.62 th=[-2.5333  1.6497] ph=[ 0.4539 -1.7287] trW=3.000000
+pt 68: dmin=0.699 smin=1.47e-01 |V|=0.99 th=[ 0.4756 -2.9052] ph=[-0. -0.] trW=3.000000
+pt 72: dmin=2.489 smin=2.70e-18 |V|=830775937.71 th=[-0.5647 -1.5843] ph=[-1.0444 -3.1652] trW=3.000000
+pt 87: dmin=1.117 smin=8.37e-02 |V|=2.42 th=[-0.9091 -1.4559] ph=[1.1485 3.2434] trW=3.000000
+pt 105: dmin=2.284 smin=2.67e-01 |V|=2.58 th=[ 2.0718 -1.773 ] ph=[1.0411 0.0981] trW=3.000000
+pt 108: dmin=2.581 smin=5.85e-17 |V|=230466548.23 th=[-0.5012  0.2539] ph=[ 2.2726 -1.1385] trW=3.000000
+pt 110: dmin=2.914 smin=8.04e-18 |V|=6694198767.27 th=[1.995  1.9749] ph=[0.2406 1.5302] trW=3.000000
+pt 159: dmin=1.074 smin=4.35e-03 |V|=10.22 th=[-2.2881  1.0679] ph=[-0.0169  0.0482] trW=3.000000
+pt 168: dmin=0.979 smin=3.33e-17 |V|=19120771.02 th=[ 2.4654 -2.791 ] ph=[0.8257 0.391 ] trW=3.000000
+pt 201: dmin=0.309 smin=1.52e-17 |V|=256255484.31 th=[2.0961 1.1082] ph=[ 1.2127 -2.3779] trW=3.000000
+pt 212: dmin=0.814 smin=5.88e-01 |V|=1.90 th=[-1.4431 -0.4952] ph=[ 0.2766 -3.0029] trW=3.000000
+pt 227: dmin=1.176 smin=7.91e-03 |V|=3.38 th=[ 2.1565 -1.3154] ph=[-2.5488 -1.4199] trW=3.000000
+pt 234: dmin=0.914 smin=1.76e-02 |V|=1.56 th=[ 2.2666 -0.3031] ph=[-3.339   3.3609] trW=3.000000
+pt 237: dmin=1.955 smin=1.20e-01 |V|=0.73 th=[-1.3236 -2.8419] ph=[0.5962 1.3322] trW=3.000000
+pt 245: dmin=1.302 smin=7.06e-01 |V|=0.82 th=[1.771  2.3201] ph=[0.131  1.8885] trW=3.000000
+pt 254: dmin=2.921 smin=6.22e-04 |V|=4.52 th=[2.3204 2.0321] ph=[0.9351 1.0821] trW=3.000000
+pt 258: dmin=1.246 smin=3.29e-01 |V|=1.25 th=[-0.9251 -2.8014] ph=[-0.9138  1.8944] trW=3.000000
+pt 267: dmin=0.632 smin=4.72e-03 |V|=1.97 th=[ 2.8331 -0.2093] ph=[2.5306 2.7087] trW=3.000000
+pt 275: dmin=0.336 smin=3.48e-19 |V|=201558950.98 th=[1.0656 1.1211] ph=[2.0529 1.9502] trW=3.000000
+pt 276: dmin=1.319 smin=3.08e-02 |V|=2.15 th=[ 2.4918 -3.0722] ph=[-0.5426  2.6707] trW=3.000000
+pt 291: dmin=1.011 smin=2.98e-01 |V|=1.86 th=[ 2.4655 -1.8983] ph=[-1.5701  3.4004] trW=3.000000
+
+## 2. seeds (round42_kfree_nsseed.py, ranks 0..3); rank 0 used
+seed index 16 (rank 0) dmin 1.302 smin 0.706 |V| 0.82
+seed index 12 (rank 1) dmin 0.814 smin 0.588 |V| 1.90
+seed index 18 (rank 2) dmin 1.246 smin 0.329 |V| 1.25
+seed index 22 (rank 3) dmin 1.011 smin 0.298 |V| 1.86
+
+## 3. python3 experiments/round42_kfree_grid.py Q.json 0 seeds_r0.json 0.1 32 g.json; round42_kfree_repair.py g.json gr.json
+centers done 29.6s
+boxes done 59.4s, failures 0
+initial images done True
+gluing repair round 0 changed 11
+gluing repair round 1 changed 0
+
+## 4. Round 42 checker: round42_kfree_pmcheck.py gr.json
+question 0: W = zTXTXtZTxttxTxtt, u = tZxTxttzx, v = TXTXTXTZTxttz (tokens z = x^K, Z = x^-K, t = y, T = y^-1)
+boxes 1024 failed 0 min trace-separation lower bound 1.0905
+gluing (either direction): worst ratio 0.9985 (must be < 1)
+phi1: min on left face 0.162239, max on right face 0.105178; phi2: min bottom 1.862213, max top 1.907147
+rectangle widths 0.200000 0.200000 -> K0 = 32
+CERTIFIED: for every K >= 32, u is not conjugate to v or v^-1 in G_K
+
+## 5. Round 43 independent checker: round43_kfree_ballcheck.py gr.json --sub 3 --retry 4,6,8
+certificate gr_r0.json: question 0, W = zTXTXtZTxttxTxtt, u = tZxTxttzx, v = TXTXTXTZTxttz, nb = 32, 1024 boxes
+chart Y0 = exp(S0) enclosed (mpmath.iv), radius 7.692e-16
+sub-division 3 x 3: 1024 boxes checked, 35 failed (173 s)
+sub-division 4 x 4: 35 boxes checked, 0 failed (185 s)
+boxes verified: 1024 of 1024; failed: 0 []
+worst Krawczyk ratio 0.9946 (< 1 needed); min trace separation lower bound 1.0883; min Re tr W lower bound 2.990566
+sub-division used per box: {3: 989, 4: 35}
+gluing pass 1: 1984 interior edges, worst ratio 1.021263 (< 1 needed; exact rational check); failing edges: 8 [((1, 9), (2, 9), 1.021262613870914), ((1, 9), (1, 10), 1.0185889948005464), ((1, 10), (2, 10), 1.0099054976785788), ((1, 10), (1, 11), 1.0144160591592177), ((1, 11), (1, 12), 1.0091598172033893), ((2, 7), (3, 7), 1.0089111510574698), ((2, 7), (2, 8), 1.009038290790362), ((3, 5), (3, 6), 1.003033544677742)]
+  re-checked 11 boxes next to failing edges with a finer sub-division
+gluing pass 2: 1984 interior edges, worst ratio 0.999239 (< 1 needed; exact rational check); failing edges: 0 []
+final: boxes verified 1024 of 1024; worst Krawczyk ratio 0.9840; min trace separation 1.0883; min Re tr W 2.990566; sub-divisions {3: 978, 4: 46}
+phi1: min on left face 0.162249, max on right face 0.105155; phi2: min on bottom face 1.862235, max on top face 1.907135
+rectangle [1.6710443289, 1.8710443289] x [2.2200604624, 2.4200604624], widths 0.200000 0.200000 -> K0 = 32 (K01 = 32, K02 = 32)
+INDEPENDENTLY VERIFIED: for every K >= 32, u is not conjugate to v or v^-1 in G_K
+time 208 s
+
+## 6. small K: round42_kfree_pointsolve.py Q.json 0 2,...,31 200 pts.jsonl; round42_kfree_ivcheck.py pts.jsonl
+Q0 K=2 certified (start 76, 1.3s) d1lb 3.257 d2lb 3.283
+Q0 K=3 certified (start 3, 0.1s) d1lb 0.561 d2lb 0.985
+Q0 K=4 certified (start 1, 0.0s) d1lb 1.287 d2lb 1.054
+Q0 K=5 certified (start 12, 0.2s) d1lb 2.922 d2lb 2.883
+Q0 K=6 certified (start 5, 0.2s) d1lb 1.119 d2lb 1.623
+Q0 K=7 certified (start 0, 0.1s) d1lb 2.000 d2lb 0.457
+Q0 K=8 certified (start 4, 0.1s) d1lb 2.966 d2lb 1.424
+Q0 K=9 certified (start 8, 0.2s) d1lb 4.203 d2lb 3.903
+Q0 K=10 certified (start 0, 0.1s) d1lb 1.250 d2lb 1.574
+Q0 K=11 certified (start 39, 0.7s) d1lb 0.525 d2lb 1.158
+Q0 K=12 certified (start 2, 0.1s) d1lb 0.108 d2lb 1.689
+Q0 K=13 certified (start 13, 0.6s) d1lb 0.779 d2lb 1.898
+Q0 K=14 certified (start 0, 0.1s) d1lb 1.453 d2lb 1.517
+Q0 K=15 certified (start 30, 1.0s) d1lb 1.631 d2lb 0.211
+Q0 K=16 certified (start 13, 0.6s) d1lb 0.306 d2lb 0.142
+Q0 K=17 certified (start 3, 0.3s) d1lb 2.111 d2lb 2.312
+Q0 K=18 certified (start 23, 0.6s) d1lb 1.452 d2lb 0.902
+Q0 K=19 certified (start 16, 0.4s) d1lb 2.264 d2lb 2.986
+Q0 K=20 certified (start 51, 1.4s) d1lb 1.084 d2lb 0.300
+Q0 K=21 certified (start 4, 0.1s) d1lb 3.595 d2lb 3.078
+Q0 K=22 certified (start 8, 0.4s) d1lb 1.093 d2lb 1.263
+Q0 K=23 certified (start 4, 0.2s) d1lb 0.436 d2lb 0.523
+Q0 K=24 certified (start 19, 0.6s) d1lb 1.080 d2lb 1.560
+Q0 K=25 certified (start 5, 0.2s) d1lb 0.781 d2lb 1.145
+Q0 K=26 certified (start 20, 0.6s) d1lb 1.701 d2lb 0.785
+Q0 K=27 certified (start 35, 0.7s) d1lb 0.525 d2lb 0.845
+Q0 K=28 certified (start 6, 0.2s) d1lb 1.942 d2lb 1.943
+Q0 K=29 certified (start 2, 0.1s) d1lb 3.843 d2lb 3.830
+Q0 K=30 certified (start 0, 0.1s) d1lb 3.627 d2lb 1.565
+Q0 K=31 certified (start 6, 0.1s) d1lb 0.707 d2lb 1.042
+
+Q0 K=2 OK (Krawczyk ratio 5.1e-05, sep True True, W=I True)
+Q0 K=3 OK (Krawczyk ratio 4.5e-05, sep True True, W=I True)
+Q0 K=4 OK (Krawczyk ratio 8.46e-05, sep True True, W=I True)
+Q0 K=5 OK (Krawczyk ratio 0.000622, sep True True, W=I True)
+Q0 K=6 OK (Krawczyk ratio 0.00236, sep True True, W=I True)
+Q0 K=7 OK (Krawczyk ratio 0.000305, sep True True, W=I True)
+Q0 K=8 OK (Krawczyk ratio 0.000126, sep True True, W=I True)
+Q0 K=9 OK (Krawczyk ratio 0.000331, sep True True, W=I True)
+Q0 K=10 OK (Krawczyk ratio 0.000522, sep True True, W=I True)
+Q0 K=11 OK (Krawczyk ratio 0.000165, sep True True, W=I True)
+Q0 K=12 OK (Krawczyk ratio 0.00157, sep True True, W=I True)
+Q0 K=13 OK (Krawczyk ratio 0.00164, sep True True, W=I True)
+Q0 K=14 OK (Krawczyk ratio 0.000159, sep True True, W=I True)
+Q0 K=15 OK (Krawczyk ratio 0.000774, sep True True, W=I True)
+Q0 K=16 OK (Krawczyk ratio 0.108, sep True True, W=I True)
+Q0 K=17 OK (Krawczyk ratio 0.000135, sep True True, W=I True)
+Q0 K=18 OK (Krawczyk ratio 0.000517, sep True True, W=I True)
+Q0 K=19 OK (Krawczyk ratio 0.00559, sep True True, W=I True)
+Q0 K=20 OK (Krawczyk ratio 0.000178, sep True True, W=I True)
+Q0 K=21 OK (Krawczyk ratio 0.000204, sep True True, W=I True)
+Q0 K=22 OK (Krawczyk ratio 0.000439, sep True True, W=I True)
+Q0 K=23 OK (Krawczyk ratio 0.000538, sep True True, W=I True)
+Q0 K=24 OK (Krawczyk ratio 0.000238, sep True True, W=I True)
+Q0 K=25 OK (Krawczyk ratio 0.000525, sep True True, W=I True)
+Q0 K=26 OK (Krawczyk ratio 0.000237, sep True True, W=I True)
+Q0 K=27 OK (Krawczyk ratio 0.000666, sep True True, W=I True)
+Q0 K=28 OK (Krawczyk ratio 0.00112, sep True True, W=I True)
+Q0 K=29 OK (Krawczyk ratio 0.000727, sep True True, W=I True)
+Q0 K=30 OK (Krawczyk ratio 0.00111, sep True True, W=I True)
+Q0 K=31 OK (Krawczyk ratio 0.000241, sep True True, W=I True)
+ALL OK (30 lines)
+
+rank 0: pmcheck: CERTIFIED: for every K >= 32, u is not conjugate to v or v^-1 in G_K
+rank 0: ballcheck: INDEPENDENTLY VERIFIED: for every K >= 32, u is not conjugate to v or v^-1 in G_K
+points: 30 lines; ivcheck: ALL OK (30 lines); NOT FOUND: 0
+EXTRADONE

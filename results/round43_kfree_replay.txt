@@ -1,0 +1,337 @@
+# Round 43 kfree: independent replay of the Round 42 SU(3) grid certificates (Q8, Q9, Q107 and 17 NOSHAPE families)
+# checker: experiments/round43_kfree_ballcheck.py (own code; imports no round42 module)
+# driver:  nice -n 10 bash -c 'ulimit -v 3000000; experiments/round43_kfree_replay.sh REPO OUTDIR 3'  (per grid: --sub 3 --retry 4,6,8)
+# run: 2026-12-14 19:11:48 .. 2026-12-14 19:26:36 (UTC), 4 vCPU shared machine
+
+## summary table
+| grid | boxes verified | sub-divisions used | worst Krawczyk ratio | min trace sep. | min Re tr W | worst gluing | K0 (ours) | K0 (R42) | verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| q8 | 1024/1024 | {3: 1024} | 0.6874 | 1.1124 | 2.995159 | 0.796939 (pass 1) | 34 | 34 | VERIFIED |
+| q9 | 1024/1024 | {3: 1024} | 0.7946 | 0.4970 | 2.993594 | 0.925872 (pass 1) | 33 | 33 | VERIFIED |
+| q107 | 1024/1024 | {3: 1023, 4: 1} | 0.9839 | 0.9928 | 2.983453 | 0.926055 (pass 1) | 34 | 34 | VERIFIED |
+| ns0 | 1024/1024 | {3: 1024} | 0.7942 | 0.8931 | 2.991156 | 0.977912 (pass 1) | 35 | 35 | VERIFIED |
+| ns1 | 256/256 | {3: 196, 4: 58, 6: 2} | 0.9959 | 0.4017 | 2.993182 | 0.992004 (pass 1) | 129 | 129 | VERIFIED |
+| ns2 | 256/256 | {3: 255, 4: 1} | 0.9844 | 0.4934 | 2.985645 | 0.920102 (pass 1) | 67 | 67 | VERIFIED |
+| ns3 | 256/256 | {3: 256} | 0.6878 | 0.8371 | 2.996669 | 0.852195 (pass 1) | 66 | 66 | VERIFIED |
+| ns4 | 256/256 | {3: 256} | 0.9279 | 1.6937 | 2.994164 | 0.997251 (pass 1) | 128 | 128 | VERIFIED |
+| ns5 | 256/256 | {3: 256} | 0.3184 | 0.9665 | 2.997430 | 0.346150 (pass 1) | 64 | 64 | VERIFIED |
+| ns6 | 256/256 | {3: 256} | 0.7634 | 0.4029 | 2.995802 | 0.717806 (pass 1) | 66 | 66 | VERIFIED |
+| ns7 | 256/256 | {3: 256} | 0.8110 | 1.0928 | 2.996016 | 0.897632 (pass 1) | 65 | 65 | VERIFIED |
+| ns8 | 1024/1024 | {3: 1024} | 0.5732 | 1.2494 | 2.995634 | 0.567518 (pass 1) | 33 | 33 | VERIFIED |
+| ns10 | 256/256 | {3: 256} | 0.2723 | 0.8292 | 2.998792 | 0.363766 (pass 1) | 64 | 64 | VERIFIED |
+| ns11 | 256/256 | {3: 217, 4: 39} | 0.9418 | 0.4607 | 2.988195 | 0.962516 (pass 1) | 66 | 66 | VERIFIED |
+| ns12 | 256/256 | {3: 256} | 0.7415 | 2.1440 | 2.992118 | 0.980499 (pass 1) | 65 | 65 | VERIFIED |
+| ns13 | 256/256 | {3: 256} | 0.7249 | 0.4756 | 2.991080 | 0.978077 (pass 1) | 64 | 64 | VERIFIED |
+| ns14 | 256/256 | {3: 256} | 0.4702 | 2.0870 | 2.998162 | 0.479583 (pass 1) | 128 | 128 | VERIFIED |
+| ns15 | 256/256 | {3: 256} | 0.4930 | 0.2962 | 2.998594 | 0.492857 (pass 1) | 128 | 128 | VERIFIED |
+| ns16 | 256/256 | {3: 256} | 0.3966 | 1.0116 | 2.998387 | 0.407897 (pass 1) | 64 | 64 | VERIFIED |
+| ns17 | 256/256 | {3: 256} | 0.5682 | 0.2647 | 2.996504 | 0.607396 (pass 1) | 64 | 64 | VERIFIED |
+total boxes 8960
+
+## replay_summary.txt
+q8: INDEPENDENTLY VERIFIED: for every K >= 34, u is not conjugate to v or v^-1 in G_K
+q9: INDEPENDENTLY VERIFIED: for every K >= 33, u is not conjugate to v or v^-1 in G_K
+q107: INDEPENDENTLY VERIFIED: for every K >= 34, u is not conjugate to v or v^-1 in G_K
+ns0: INDEPENDENTLY VERIFIED: for every K >= 35, u is not conjugate to v or v^-1 in G_K
+ns1: INDEPENDENTLY VERIFIED: for every K >= 129, u is not conjugate to v or v^-1 in G_K
+ns2: INDEPENDENTLY VERIFIED: for every K >= 67, u is not conjugate to v or v^-1 in G_K
+ns3: INDEPENDENTLY VERIFIED: for every K >= 66, u is not conjugate to v or v^-1 in G_K
+ns4: INDEPENDENTLY VERIFIED: for every K >= 128, u is not conjugate to v or v^-1 in G_K
+ns5: INDEPENDENTLY VERIFIED: for every K >= 64, u is not conjugate to v or v^-1 in G_K
+ns6: INDEPENDENTLY VERIFIED: for every K >= 66, u is not conjugate to v or v^-1 in G_K
+ns7: INDEPENDENTLY VERIFIED: for every K >= 65, u is not conjugate to v or v^-1 in G_K
+ns8: INDEPENDENTLY VERIFIED: for every K >= 33, u is not conjugate to v or v^-1 in G_K
+ns10: INDEPENDENTLY VERIFIED: for every K >= 64, u is not conjugate to v or v^-1 in G_K
+ns11: INDEPENDENTLY VERIFIED: for every K >= 66, u is not conjugate to v or v^-1 in G_K
+ns12: INDEPENDENTLY VERIFIED: for every K >= 65, u is not conjugate to v or v^-1 in G_K
+ns13: INDEPENDENTLY VERIFIED: for every K >= 64, u is not conjugate to v or v^-1 in G_K
+ns14: INDEPENDENTLY VERIFIED: for every K >= 128, u is not conjugate to v or v^-1 in G_K
+ns15: INDEPENDENTLY VERIFIED: for every K >= 128, u is not conjugate to v or v^-1 in G_K
+ns16: INDEPENDENTLY VERIFIED: for every K >= 64, u is not conjugate to v or v^-1 in G_K
+ns17: INDEPENDENTLY VERIFIED: for every K >= 64, u is not conjugate to v or v^-1 in G_K
+DONE
+
+## replay_q8.txt
+certificate round42_kfree_q8_grid.json: question 8, W = zTTXtttZxTT, u = tzXTTTTZ, v = tzXTTTxTTTTZx, nb = 32, 1024 boxes
+chart Y0 = exp(S0) enclosed (mpmath.iv), radius 7.692e-16
+sub-division 3 x 3: 1024 boxes checked, 0 failed (94 s)
+boxes verified: 1024 of 1024; failed: 0 []
+worst Krawczyk ratio 0.6874 (< 1 needed); min trace separation lower bound 1.1124; min Re tr W lower bound 2.995159
+sub-division used per box: {3: 1024}
+gluing pass 1: 1984 interior edges, worst ratio 0.796939 (< 1 needed; exact rational check); failing edges: 0 []
+final: boxes verified 1024 of 1024; worst Krawczyk ratio 0.6874; min trace separation 1.1124; min Re tr W 2.995159; sub-divisions {3: 1024}
+phi1: min on left face 1.739886, max on right face 2.114700; phi2: min on bottom face -1.065035, max on top face -0.903938
+rectangle [-1.2092855024, -1.0092855024] x [0.7951972494, 0.9951972494], widths 0.200000 0.200000 -> K0 = 34 (K01 = 34, K02 = 33)
+INDEPENDENTLY VERIFIED: for every K >= 34, u is not conjugate to v or v^-1 in G_K
+time 99 s
+
+## replay_q9.txt
+certificate round42_kfree_q9_grid.json: question 9, W = zTTZxTTXttt, u = TZxTTXTzX, v = TZxTTTTTTz, nb = 32, 1024 boxes
+chart Y0 = exp(S0) enclosed (mpmath.iv), radius 7.692e-16
+sub-division 3 x 3: 1024 boxes checked, 0 failed (92 s)
+boxes verified: 1024 of 1024; failed: 0 []
+worst Krawczyk ratio 0.7946 (< 1 needed); min trace separation lower bound 0.4970; min Re tr W lower bound 2.993594
+sub-division used per box: {3: 1024}
+gluing pass 1: 1984 interior edges, worst ratio 0.925872 (< 1 needed; exact rational check); failing edges: 0 []
+final: boxes verified 1024 of 1024; worst Krawczyk ratio 0.7946; min trace separation 0.4970; min Re tr W 2.993594; sub-divisions {3: 1024}
+phi1: min on left face 0.174524, max on right face 0.305164; phi2: min on bottom face -1.730358, max on top face -1.516675
+rectangle [-2.6413238409, -2.4413238409] x [-1.3525627342, -1.1525627342], widths 0.200000 0.200000 -> K0 = 33 (K01 = 33, K02 = 33)
+INDEPENDENTLY VERIFIED: for every K >= 33, u is not conjugate to v or v^-1 in G_K
+time 97 s
+
+## replay_q107.txt
+certificate round42_kfree_q107_grid.json: question 107, W = zTZxtttXXTT, u = ttXTTzTzx, v = tttXTTzzXX, nb = 32, 1024 boxes
+chart Y0 = exp(S0) enclosed (mpmath.iv), radius 7.692e-16
+sub-division 3 x 3: 1024 boxes checked, 1 failed (97 s)
+sub-division 4 x 4: 1 boxes checked, 0 failed (98 s)
+boxes verified: 1024 of 1024; failed: 0 []
+worst Krawczyk ratio 0.9839 (< 1 needed); min trace separation lower bound 0.9928; min Re tr W lower bound 2.983453
+sub-division used per box: {3: 1023, 4: 1}
+gluing pass 1: 1984 interior edges, worst ratio 0.926055 (< 1 needed; exact rational check); failing edges: 0 []
+final: boxes verified 1024 of 1024; worst Krawczyk ratio 0.9839; min trace separation 0.9928; min Re tr W 2.983453; sub-divisions {3: 1023, 4: 1}
+phi1: min on left face 1.214732, max on right face 1.593536; phi2: min on bottom face -1.052340, max on top face -0.712148
+rectangle [-2.7813754003, -2.5813754003] x [1.6748392617, 1.8748392617], widths 0.200000 0.200000 -> K0 = 34 (K01 = 34, K02 = 34)
+INDEPENDENTLY VERIFIED: for every K >= 34, u is not conjugate to v or v^-1 in G_K
+time 103 s
+
+## replay_ns0.txt
+certificate round42_kfree_ns0_grid.json: question 0, W = zTXtXtzXttxTZxT, u = zTZttxTZxT, v = ZZxTT, nb = 32, 1024 boxes
+chart Y0 = exp(S0) enclosed (mpmath.iv), radius 7.692e-16
+sub-division 3 x 3: 1024 boxes checked, 0 failed (99 s)
+boxes verified: 1024 of 1024; failed: 0 []
+worst Krawczyk ratio 0.7942 (< 1 needed); min trace separation lower bound 0.8931; min Re tr W lower bound 2.991156
+sub-division used per box: {3: 1024}
+gluing pass 1: 1984 interior edges, worst ratio 0.977912 (< 1 needed; exact rational check); failing edges: 0 []
+final: boxes verified 1024 of 1024; worst Krawczyk ratio 0.7942; min trace separation 0.8931; min Re tr W 2.991156; sub-divisions {3: 1024}
+phi1: min on left face -1.465228, max on right face -1.031531; phi2: min on bottom face 0.351089, max on top face 0.992656
+rectangle [-0.3073389807, -0.1073389807] x [-1.0162229348, -0.8162229348], widths 0.200000 0.200000 -> K0 = 35 (K01 = 34, K02 = 35)
+INDEPENDENTLY VERIFIED: for every K >= 35, u is not conjugate to v or v^-1 in G_K
+time 104 s
+
+## replay_ns1.txt
+certificate round42_kfree_ns1_grid.json: question 1, W = zTXTXtzXTTxtZxt, u = zXTzXTXTXtzXTTxt, v = ZZxtt, nb = 16, 256 boxes
+chart Y0 = exp(S0) enclosed (mpmath.iv), radius 7.692e-16
+sub-division 3 x 3: 256 boxes checked, 60 failed (24 s)
+sub-division 4 x 4: 60 boxes checked, 2 failed (35 s)
+sub-division 6 x 6: 2 boxes checked, 0 failed (36 s)
+boxes verified: 256 of 256; failed: 0 []
+worst Krawczyk ratio 0.9959 (< 1 needed); min trace separation lower bound 0.4017; min Re tr W lower bound 2.993182
+sub-division used per box: {3: 196, 4: 58, 6: 2}
+gluing pass 1: 480 interior edges, worst ratio 0.992004 (< 1 needed; exact rational check); failing edges: 0 []
+final: boxes verified 256 of 256; worst Krawczyk ratio 0.9959; min trace separation 0.4017; min Re tr W 2.993182; sub-divisions {3: 196, 4: 58, 6: 2}
+phi1: min on left face 0.387236, max on right face 0.357692; phi2: min on bottom face 2.407997, max on top face 2.565668
+rectangle [1.3006383445, 1.3506383445] x [2.1021739354, 2.1521739354], widths 0.050000 0.050000 -> K0 = 129 (K01 = 126, K02 = 129)
+INDEPENDENTLY VERIFIED: for every K >= 129, u is not conjugate to v or v^-1 in G_K
+time 38 s
+
+## replay_ns2.txt
+certificate round42_kfree_ns2_grid.json: question 2, W = zTXtXtxttzXTZxT, u = zTXtXtxttzXXtzXT, v = ZZxTT, nb = 16, 256 boxes
+chart Y0 = exp(S0) enclosed (mpmath.iv), radius 7.692e-16
+sub-division 3 x 3: 256 boxes checked, 1 failed (24 s)
+sub-division 4 x 4: 1 boxes checked, 0 failed (24 s)
+boxes verified: 256 of 256; failed: 0 []
+worst Krawczyk ratio 0.9844 (< 1 needed); min trace separation lower bound 0.4934; min Re tr W lower bound 2.985645
+sub-division used per box: {3: 255, 4: 1}
+gluing pass 1: 480 interior edges, worst ratio 0.920102 (< 1 needed; exact rational check); failing edges: 0 []
+final: boxes verified 256 of 256; worst Krawczyk ratio 0.9844; min trace separation 0.4934; min Re tr W 2.985645; sub-divisions {3: 255, 4: 1}
+phi1: min on left face 0.246549, max on right face 0.345402; phi2: min on bottom face 1.798458, max on top face 2.130207
+rectangle [2.2410519913, 2.3410519913] x [0.9361034537, 1.0361034537], widths 0.100000 0.100000 -> K0 = 67 (K01 = 64, K02 = 67)
+INDEPENDENTLY VERIFIED: for every K >= 67, u is not conjugate to v or v^-1 in G_K
+time 26 s
+
+## replay_ns3.txt
+certificate round42_kfree_ns3_grid.json: question 3, W = zTXTXtxTTzXtZxt, u = zXTzXTXTXtxTTzXt, v = ZZxtt, nb = 16, 256 boxes
+chart Y0 = exp(S0) enclosed (mpmath.iv), radius 7.692e-16
+sub-division 3 x 3: 256 boxes checked, 0 failed (24 s)
+boxes verified: 256 of 256; failed: 0 []
+worst Krawczyk ratio 0.6878 (< 1 needed); min trace separation lower bound 0.8371; min Re tr W lower bound 2.996669
+sub-division used per box: {3: 256}
+gluing pass 1: 480 interior edges, worst ratio 0.852195 (< 1 needed; exact rational check); failing edges: 0 []
+final: boxes verified 256 of 256; worst Krawczyk ratio 0.6878; min trace separation 0.8371; min Re tr W 2.996669; sub-divisions {3: 256}
+phi1: min on left face 2.016993, max on right face 1.939117; phi2: min on bottom face -2.055357, max on top face -1.772877
+rectangle [1.7652170759, 1.8652170759] x [1.0635416370, 1.1635416370], widths 0.100000 0.100000 -> K0 = 66 (K01 = 63, K02 = 66)
+INDEPENDENTLY VERIFIED: for every K >= 66, u is not conjugate to v or v^-1 in G_K
+time 25 s
+
+## replay_ns4.txt
+certificate round42_kfree_ns4_grid.json: question 4, W = zTZxTXtXtzXttxT, u = zTZxTZttxT, v = ZZxTT, nb = 16, 256 boxes
+chart Y0 = exp(S0) enclosed (mpmath.iv), radius 7.692e-16
+sub-division 3 x 3: 256 boxes checked, 0 failed (23 s)
+boxes verified: 256 of 256; failed: 0 []
+worst Krawczyk ratio 0.9279 (< 1 needed); min trace separation lower bound 1.6937; min Re tr W lower bound 2.994164
+sub-division used per box: {3: 256}
+gluing pass 1: 480 interior edges, worst ratio 0.997251 (< 1 needed; exact rational check); failing edges: 0 []
+final: boxes verified 256 of 256; worst Krawczyk ratio 0.9279; min trace separation 1.6937; min Re tr W 2.994164; sub-divisions {3: 256}
+phi1: min on left face -1.654908, max on right face -1.586340; phi2: min on bottom face 2.784640, max on top face 2.843508
+rectangle [-1.1305610159, -1.0805610159] x [-2.0650272390, -2.0150272390], widths 0.050000 0.050000 -> K0 = 128 (K01 = 128, K02 = 127)
+INDEPENDENTLY VERIFIED: for every K >= 128, u is not conjugate to v or v^-1 in G_K
+time 24 s
+
+## replay_ns5.txt
+certificate round42_kfree_ns5_grid.json: question 5, W = zTXTXtZxtzXTTxt, u = zTXTXtzXTzXXTTxt, v = ZZxtt, nb = 16, 256 boxes
+chart Y0 = exp(S0) enclosed (mpmath.iv), radius 7.692e-16
+sub-division 3 x 3: 256 boxes checked, 0 failed (23 s)
+boxes verified: 256 of 256; failed: 0 []
+worst Krawczyk ratio 0.3184 (< 1 needed); min trace separation lower bound 0.9665; min Re tr W lower bound 2.997430
+sub-division used per box: {3: 256}
+gluing pass 1: 480 interior edges, worst ratio 0.346150 (< 1 needed; exact rational check); failing edges: 0 []
+final: boxes verified 256 of 256; worst Krawczyk ratio 0.3184; min trace separation 0.9665; min Re tr W 2.997430; sub-divisions {3: 256}
+phi1: min on left face -1.858172, max on right face -1.829474; phi2: min on bottom face -0.021624, max on top face 0.014208
+rectangle [-1.9226730980, -1.8226730980] x [-2.7007363139, -2.6007363139], widths 0.100000 0.100000 -> K0 = 64 (K01 = 64, K02 = 64)
+INDEPENDENTLY VERIFIED: for every K >= 64, u is not conjugate to v or v^-1 in G_K
+time 24 s
+
+## replay_ns6.txt
+certificate round42_kfree_ns6_grid.json: question 6, W = zTzXttxtXtXTZxT, u = zXTzXttxtXtXTzXt, v = ZZxTT, nb = 16, 256 boxes
+chart Y0 = exp(S0) enclosed (mpmath.iv), radius 7.692e-16
+sub-division 3 x 3: 256 boxes checked, 0 failed (24 s)
+boxes verified: 256 of 256; failed: 0 []
+worst Krawczyk ratio 0.7634 (< 1 needed); min trace separation lower bound 0.4029; min Re tr W lower bound 2.995802
+sub-division used per box: {3: 256}
+gluing pass 1: 480 interior edges, worst ratio 0.717806 (< 1 needed; exact rational check); failing edges: 0 []
+final: boxes verified 256 of 256; worst Krawczyk ratio 0.7634; min trace separation 0.4029; min Re tr W 2.995802; sub-divisions {3: 256}
+phi1: min on left face -0.766466, max on right face -0.536162; phi2: min on bottom face -2.238562, max on top face -2.237337
+rectangle [0.0910940005, 0.1910940005] x [-0.6887784996, -0.5887784996], widths 0.100000 0.100000 -> K0 = 66 (K01 = 66, K02 = 63)
+INDEPENDENTLY VERIFIED: for every K >= 66, u is not conjugate to v or v^-1 in G_K
+time 25 s
+
+## replay_ns7.txt
+certificate round42_kfree_ns7_grid.json: question 7, W = zTzXttxTZxTXtXt, u = zTzXtttzXTXtXt, v = ZZxTT, nb = 16, 256 boxes
+chart Y0 = exp(S0) enclosed (mpmath.iv), radius 7.692e-16
+sub-division 3 x 3: 256 boxes checked, 0 failed (24 s)
+boxes verified: 256 of 256; failed: 0 []
+worst Krawczyk ratio 0.8110 (< 1 needed); min trace separation lower bound 1.0928; min Re tr W lower bound 2.996016
+sub-division used per box: {3: 256}
+gluing pass 1: 480 interior edges, worst ratio 0.897632 (< 1 needed; exact rational check); failing edges: 0 []
+final: boxes verified 256 of 256; worst Krawczyk ratio 0.8110; min trace separation 1.0928; min Re tr W 2.996016; sub-divisions {3: 256}
+phi1: min on left face 0.005042, max on right face -0.009632; phi2: min on bottom face 2.927064, max on top face 3.090969
+rectangle [0.1337924768, 0.2337924768] x [-1.2976932252, -1.1976932252], widths 0.100000 0.100000 -> K0 = 65 (K01 = 63, K02 = 65)
+INDEPENDENTLY VERIFIED: for every K >= 65, u is not conjugate to v or v^-1 in G_K
+time 26 s
+
+## replay_ns8.txt
+certificate round42_kfree_ns8_grid.json: question 8, W = zTXtXtzXttxTZxT, u = zTXtXtzXtttzXT, v = zTXtXtZxTZxT, nb = 32, 1024 boxes
+chart Y0 = exp(S0) enclosed (mpmath.iv), radius 7.692e-16
+sub-division 3 x 3: 1024 boxes checked, 0 failed (126 s)
+boxes verified: 1024 of 1024; failed: 0 []
+worst Krawczyk ratio 0.5732 (< 1 needed); min trace separation lower bound 1.2494; min Re tr W lower bound 2.995634
+sub-division used per box: {3: 1024}
+gluing pass 1: 1984 interior edges, worst ratio 0.567518 (< 1 needed; exact rational check); failing edges: 0 []
+final: boxes verified 1024 of 1024; worst Krawczyk ratio 0.5732; min trace separation 1.2494; min Re tr W 2.995634; sub-divisions {3: 1024}
+phi1: min on left face -1.701225, max on right face -1.403928; phi2: min on bottom face 0.212232, max on top face 0.477755
+rectangle [-1.7655766684, -1.5655766684] x [-1.9962450468, -1.7962450468], widths 0.200000 0.200000 -> K0 = 33 (K01 = 33, K02 = 33)
+INDEPENDENTLY VERIFIED: for every K >= 33, u is not conjugate to v or v^-1 in G_K
+time 132 s
+
+## replay_ns10.txt
+certificate round42_kfree_ns10_grid.json: question 10, W = zTXTXtzXTTxtZxt, u = zTXTXtZxtZxt, v = zXTzXTXttZxT, nb = 16, 256 boxes
+chart Y0 = exp(S0) enclosed (mpmath.iv), radius 7.692e-16
+sub-division 3 x 3: 256 boxes checked, 0 failed (34 s)
+boxes verified: 256 of 256; failed: 0 []
+worst Krawczyk ratio 0.2723 (< 1 needed); min trace separation lower bound 0.8292; min Re tr W lower bound 2.998792
+sub-division used per box: {3: 256}
+gluing pass 1: 480 interior edges, worst ratio 0.363766 (< 1 needed; exact rational check); failing edges: 0 []
+final: boxes verified 256 of 256; worst Krawczyk ratio 0.2723; min trace separation 0.8292; min Re tr W 2.998792; sub-divisions {3: 256}
+phi1: min on left face -2.664443, max on right face -2.596100; phi2: min on bottom face 0.980557, max on top face 1.019307
+rectangle [-0.8341743181, -0.7341743181] x [1.0699848639, 1.1699848639], widths 0.100000 0.100000 -> K0 = 64 (K01 = 64, K02 = 64)
+INDEPENDENTLY VERIFIED: for every K >= 64, u is not conjugate to v or v^-1 in G_K
+time 36 s
+
+## replay_ns11.txt
+certificate round42_kfree_ns11_grid.json: question 11, W = zTXtXtxttzXTZxT, u = zTZXXttzXTZxT, v = zTXtXtZxTZxT, nb = 16, 256 boxes
+chart Y0 = exp(S0) enclosed (mpmath.iv), radius 7.692e-16
+sub-division 3 x 3: 256 boxes checked, 39 failed (30 s)
+sub-division 4 x 4: 39 boxes checked, 0 failed (39 s)
+boxes verified: 256 of 256; failed: 0 []
+worst Krawczyk ratio 0.9418 (< 1 needed); min trace separation lower bound 0.4607; min Re tr W lower bound 2.988195
+sub-division used per box: {3: 217, 4: 39}
+gluing pass 1: 480 interior edges, worst ratio 0.962516 (< 1 needed; exact rational check); failing edges: 0 []
+final: boxes verified 256 of 256; worst Krawczyk ratio 0.9418; min trace separation 0.4607; min Re tr W 2.988195; sub-divisions {3: 217, 4: 39}
+phi1: min on left face -2.166225, max on right face -1.948303; phi2: min on bottom face -3.128533, max on top face -3.104696
+rectangle [-1.2419373104, -1.1419373104] x [-2.5102689201, -2.4102689201], widths 0.100000 0.100000 -> K0 = 66 (K01 = 66, K02 = 64)
+INDEPENDENTLY VERIFIED: for every K >= 66, u is not conjugate to v or v^-1 in G_K
+time 41 s
+
+## replay_ns12.txt
+certificate round42_kfree_ns12_grid.json: question 12, W = zTXTXtxTTzXtZxt, u = zTXTXtZxtZxt, v = zXTzXTZxttXT, nb = 16, 256 boxes
+chart Y0 = exp(S0) enclosed (mpmath.iv), radius 7.692e-16
+sub-division 3 x 3: 256 boxes checked, 0 failed (32 s)
+boxes verified: 256 of 256; failed: 0 []
+worst Krawczyk ratio 0.7415 (< 1 needed); min trace separation lower bound 2.1440; min Re tr W lower bound 2.992118
+sub-division used per box: {3: 256}
+gluing pass 1: 480 interior edges, worst ratio 0.980499 (< 1 needed; exact rational check); failing edges: 0 []
+final: boxes verified 256 of 256; worst Krawczyk ratio 0.7415; min trace separation 2.1440; min Re tr W 2.992118; sub-divisions {3: 256}
+phi1: min on left face -1.215080, max on right face -1.097705; phi2: min on bottom face 1.596874, max on top face 1.771925
+rectangle [-0.7729744341, -0.6729744341] x [-1.5495371088, -1.4495371088], widths 0.100000 0.100000 -> K0 = 65 (K01 = 65, K02 = 65)
+INDEPENDENTLY VERIFIED: for every K >= 65, u is not conjugate to v or v^-1 in G_K
+time 33 s
+
+## replay_ns13.txt
+certificate round42_kfree_ns13_grid.json: question 13, W = zTZxTXtXtzXttxT, u = zTZxTZttxT, v = zTZxTXtXtZxT, nb = 16, 256 boxes
+chart Y0 = exp(S0) enclosed (mpmath.iv), radius 7.692e-16
+sub-division 3 x 3: 256 boxes checked, 0 failed (27 s)
+boxes verified: 256 of 256; failed: 0 []
+worst Krawczyk ratio 0.7249 (< 1 needed); min trace separation lower bound 0.4756; min Re tr W lower bound 2.991080
+sub-division used per box: {3: 256}
+gluing pass 1: 480 interior edges, worst ratio 0.978077 (< 1 needed; exact rational check); failing edges: 0 []
+final: boxes verified 256 of 256; worst Krawczyk ratio 0.7249; min trace separation 0.4756; min Re tr W 2.991080; sub-divisions {3: 256}
+phi1: min on left face -0.304997, max on right face -0.262256; phi2: min on bottom face -1.358343, max on top face -1.267770
+rectangle [1.3490004735, 1.4490004735] x [1.8363597165, 1.9363597165], widths 0.100000 0.100000 -> K0 = 64 (K01 = 64, K02 = 64)
+INDEPENDENTLY VERIFIED: for every K >= 64, u is not conjugate to v or v^-1 in G_K
+time 28 s
+
+## replay_ns14.txt
+certificate round42_kfree_ns14_grid.json: question 14, W = zTXTXtZxtzXTTxt, u = zTXTXtZxtZxt, v = zXTzXTXtXTXtZxtzXTTxtxT, nb = 16, 256 boxes
+chart Y0 = exp(S0) enclosed (mpmath.iv), radius 7.692e-16
+sub-division 3 x 3: 256 boxes checked, 0 failed (28 s)
+boxes verified: 256 of 256; failed: 0 []
+worst Krawczyk ratio 0.4702 (< 1 needed); min trace separation lower bound 2.0870; min Re tr W lower bound 2.998162
+sub-division used per box: {3: 256}
+gluing pass 1: 480 interior edges, worst ratio 0.479583 (< 1 needed; exact rational check); failing edges: 0 []
+final: boxes verified 256 of 256; worst Krawczyk ratio 0.4702; min trace separation 2.0870; min Re tr W 2.998162; sub-divisions {3: 256}
+phi1: min on left face -3.749859, max on right face -3.736080; phi2: min on bottom face -2.665524, max on top face -2.558224
+rectangle [2.6506227569, 2.7006227569] x [-0.8862933604, -0.8362933604], widths 0.050000 0.050000 -> K0 = 128 (K01 = 126, K02 = 128)
+INDEPENDENTLY VERIFIED: for every K >= 128, u is not conjugate to v or v^-1 in G_K
+time 29 s
+
+## replay_ns15.txt
+certificate round42_kfree_ns15_grid.json: question 15, W = zTXTXtZxtzXTTxt, u = zTXTXtZxtZxt, v = zXTzXTXttZxT, nb = 16, 256 boxes
+chart Y0 = exp(S0) enclosed (mpmath.iv), radius 7.692e-16
+sub-division 3 x 3: 256 boxes checked, 0 failed (29 s)
+boxes verified: 256 of 256; failed: 0 []
+worst Krawczyk ratio 0.4930 (< 1 needed); min trace separation lower bound 0.2962; min Re tr W lower bound 2.998594
+sub-division used per box: {3: 256}
+gluing pass 1: 480 interior edges, worst ratio 0.492857 (< 1 needed; exact rational check); failing edges: 0 []
+final: boxes verified 256 of 256; worst Krawczyk ratio 0.4930; min trace separation 0.2962; min Re tr W 2.998594; sub-divisions {3: 256}
+phi1: min on left face -0.633194, max on right face -0.563339; phi2: min on bottom face 0.340240, max on top face 0.393197
+rectangle [-1.1827821936, -1.1327821936] x [-3.0371335965, -2.9871335965], widths 0.050000 0.050000 -> K0 = 128 (K01 = 128, K02 = 127)
+INDEPENDENTLY VERIFIED: for every K >= 128, u is not conjugate to v or v^-1 in G_K
+time 30 s
+
+## replay_ns16.txt
+certificate round42_kfree_ns16_grid.json: question 16, W = zTzXttxtXtXTZxT, u = zTzXttZXXTZxT, v = zTZxtXtXTZxT, nb = 16, 256 boxes
+chart Y0 = exp(S0) enclosed (mpmath.iv), radius 7.692e-16
+sub-division 3 x 3: 256 boxes checked, 0 failed (29 s)
+boxes verified: 256 of 256; failed: 0 []
+worst Krawczyk ratio 0.3966 (< 1 needed); min trace separation lower bound 1.0116; min Re tr W lower bound 2.998387
+sub-division used per box: {3: 256}
+gluing pass 1: 480 interior edges, worst ratio 0.407897 (< 1 needed; exact rational check); failing edges: 0 []
+final: boxes verified 256 of 256; worst Krawczyk ratio 0.3966; min trace separation 1.0116; min Re tr W 2.998387; sub-divisions {3: 256}
+phi1: min on left face 2.098349, max on right face 2.156193; phi2: min on bottom face -1.487557, max on top face -1.457730
+rectangle [-2.0331095431, -1.9331095431] x [0.7215573730, 0.8215573730], widths 0.100000 0.100000 -> K0 = 64 (K01 = 64, K02 = 64)
+INDEPENDENTLY VERIFIED: for every K >= 64, u is not conjugate to v or v^-1 in G_K
+time 30 s
+
+## replay_ns17.txt
+certificate round42_kfree_ns17_grid.json: question 17, W = zTzXttxTZxTXtXt, u = zTZxTZxTXtXt, v = zXtzXtXTTZxt, nb = 16, 256 boxes
+chart Y0 = exp(S0) enclosed (mpmath.iv), radius 7.692e-16
+sub-division 3 x 3: 256 boxes checked, 0 failed (31 s)
+boxes verified: 256 of 256; failed: 0 []
+worst Krawczyk ratio 0.5682 (< 1 needed); min trace separation lower bound 0.2647; min Re tr W lower bound 2.996504
+sub-division used per box: {3: 256}
+gluing pass 1: 480 interior edges, worst ratio 0.607396 (< 1 needed; exact rational check); failing edges: 0 []
+final: boxes verified 256 of 256; worst Krawczyk ratio 0.5682; min trace separation 0.2647; min Re tr W 2.996504; sub-divisions {3: 256}
+phi1: min on left face -2.288801, max on right face -2.222948; phi2: min on bottom face 1.522327, max on top face 1.589608
+rectangle [-2.0916270964, -1.9916270964] x [-1.3196299227, -1.2196299227], widths 0.100000 0.100000 -> K0 = 64 (K01 = 64, K02 = 64)
+INDEPENDENTLY VERIFIED: for every K >= 64, u is not conjugate to v or v^-1 in G_K
+time 33 s

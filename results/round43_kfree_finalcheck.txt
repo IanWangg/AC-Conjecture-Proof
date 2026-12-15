@@ -1,0 +1,130 @@
+# Round 43 kfree: final re-verification of the committed family-9 and shape-106 certificates (repository copies), Mon Dec 14 19:49:47 UTC 2026
+# for T in ns9 s106: round42_kfree_pmcheck.py, round43_kfree_ballcheck.py --sub 3 --retry 4,6,8, round42_kfree_ivcheck.py, then round43_kfree_coverage.py
+
+## ns9: python3 experiments/round42_kfree_pmcheck.py certificates/round43_kfree_ns9_grid.json
+question 9: W = zTXTXtzXTTxtZxt, u = zTXTXtZxtZxt, v = zXTzXTXtXTXtzXTTxtZxtxT (tokens z = x^K, Z = x^-K, t = y, T = y^-1)
+boxes 1024 failed 0 min trace-separation lower bound 0.6866
+gluing (either direction): worst ratio 0.6876 (must be < 1)
+phi1: min on left face -1.586145, max on right face -1.446465; phi2: min bottom 0.980313, max top 1.060469
+rectangle widths 0.200000 0.200000 -> K0 = 33
+CERTIFIED: for every K >= 33, u is not conjugate to v or v^-1 in G_K
+
+## ns9: python3 experiments/round43_kfree_ballcheck.py certificates/round43_kfree_ns9_grid.json --sub 3 --retry 4,6,8
+certificate round43_kfree_ns9_grid.json: question 9, W = zTXTXtzXTTxtZxt, u = zTXTXtZxtZxt, v = zXTzXTXtXTXtzXTTxtZxtxT, nb = 32, 1024 boxes
+chart Y0 = exp(S0) enclosed (mpmath.iv), radius 7.692e-16
+sub-division 3 x 3: 1024 boxes checked, 0 failed (127 s)
+boxes verified: 1024 of 1024; failed: 0 []
+worst Krawczyk ratio 0.3137 (< 1 needed); min trace separation lower bound 0.6867; min Re tr W lower bound 2.998754
+sub-division used per box: {3: 1024}
+gluing pass 1: 1984 interior edges, worst ratio 0.415060 (< 1 needed; exact rational check); failing edges: 0 []
+final: boxes verified 1024 of 1024; worst Krawczyk ratio 0.3137; min trace separation 0.6867; min Re tr W 2.998754; sub-divisions {3: 1024}
+phi1: min on left face -1.586130, max on right face -1.446483; phi2: min on bottom face 0.980333, max on top face 1.060458
+rectangle [-1.4227871238, -1.2227871238] x [2.7265299263, 2.9265299263], widths 0.200000 0.200000 -> K0 = 33 (K01 = 33, K02 = 32)
+INDEPENDENTLY VERIFIED: for every K >= 33, u is not conjugate to v or v^-1 in G_K
+time 133 s
+
+## ns9: python3 experiments/round42_kfree_ivcheck.py certificates/round43_kfree_ns9_points.jsonl
+Q9 K=2 OK (Krawczyk ratio 2.1e-05, sep True True, W=I True)
+Q9 K=3 OK (Krawczyk ratio 2.1e-05, sep True True, W=I True)
+Q9 K=4 OK (Krawczyk ratio 0.000233, sep True True, W=I True)
+Q9 K=5 OK (Krawczyk ratio 0.0278, sep True True, W=I True)
+Q9 K=6 OK (Krawczyk ratio 1.56e-05, sep True True, W=I True)
+Q9 K=7 OK (Krawczyk ratio 3.3e-05, sep True True, W=I True)
+Q9 K=8 OK (Krawczyk ratio 0.000374, sep True True, W=I True)
+Q9 K=9 OK (Krawczyk ratio 0.000134, sep True True, W=I True)
+Q9 K=10 OK (Krawczyk ratio 0.00019, sep True True, W=I True)
+Q9 K=11 OK (Krawczyk ratio 5.27e-05, sep True True, W=I True)
+Q9 K=12 OK (Krawczyk ratio 0.000177, sep True True, W=I True)
+Q9 K=13 OK (Krawczyk ratio 0.000413, sep True True, W=I True)
+Q9 K=14 OK (Krawczyk ratio 0.000333, sep True True, W=I True)
+Q9 K=15 OK (Krawczyk ratio 0.000288, sep True True, W=I True)
+Q9 K=16 OK (Krawczyk ratio 0.000317, sep True True, W=I True)
+Q9 K=17 OK (Krawczyk ratio 0.000201, sep True True, W=I True)
+Q9 K=18 OK (Krawczyk ratio 9.03e-05, sep True True, W=I True)
+Q9 K=19 OK (Krawczyk ratio 9e-05, sep True True, W=I True)
+Q9 K=20 OK (Krawczyk ratio 0.000178, sep True True, W=I True)
+Q9 K=21 OK (Krawczyk ratio 0.000156, sep True True, W=I True)
+Q9 K=22 OK (Krawczyk ratio 0.00043, sep True True, W=I True)
+Q9 K=23 OK (Krawczyk ratio 0.000194, sep True True, W=I True)
+Q9 K=24 OK (Krawczyk ratio 0.000151, sep True True, W=I True)
+Q9 K=25 OK (Krawczyk ratio 0.000379, sep True True, W=I True)
+Q9 K=26 OK (Krawczyk ratio 0.000627, sep True True, W=I True)
+Q9 K=27 OK (Krawczyk ratio 0.00141, sep True True, W=I True)
+Q9 K=28 OK (Krawczyk ratio 0.000173, sep True True, W=I True)
+Q9 K=29 OK (Krawczyk ratio 0.000852, sep True True, W=I True)
+Q9 K=30 OK (Krawczyk ratio 0.000455, sep True True, W=I True)
+Q9 K=31 OK (Krawczyk ratio 0.000237, sep True True, W=I True)
+Q9 K=32 OK (Krawczyk ratio 0.000313, sep True True, W=I True)
+ALL OK (31 lines)
+
+## ns9: coverage
+grid words match the question: True
+pmcheck K0 = 33, ballcheck K0 = 33
+point certificates: 31, K = 2..K0-1 exactly: True
+ivcheck OK lines for K = 2..K0-1: True; FAIL lines: 0
+COVERAGE OK: every K >= 2 is covered (points for 2 <= K < 33, grid for K >= 33)
+
+## s106: python3 experiments/round42_kfree_pmcheck.py certificates/round43_kfree_s106_grid.json
+question 0: W = zTXTXtZTxttxTxtt, u = tZxTxttzx, v = TXTXTXTZTxttz (tokens z = x^K, Z = x^-K, t = y, T = y^-1)
+boxes 1024 failed 0 min trace-separation lower bound 1.0905
+gluing (either direction): worst ratio 0.9985 (must be < 1)
+phi1: min on left face 0.162239, max on right face 0.105178; phi2: min bottom 1.862213, max top 1.907147
+rectangle widths 0.200000 0.200000 -> K0 = 32
+CERTIFIED: for every K >= 32, u is not conjugate to v or v^-1 in G_K
+
+## s106: python3 experiments/round43_kfree_ballcheck.py certificates/round43_kfree_s106_grid.json --sub 3 --retry 4,6,8
+certificate round43_kfree_s106_grid.json: question 0, W = zTXTXtZTxttxTxtt, u = tZxTxttzx, v = TXTXTXTZTxttz, nb = 32, 1024 boxes
+chart Y0 = exp(S0) enclosed (mpmath.iv), radius 7.692e-16
+sub-division 3 x 3: 1024 boxes checked, 35 failed (127 s)
+sub-division 4 x 4: 35 boxes checked, 0 failed (135 s)
+boxes verified: 1024 of 1024; failed: 0 []
+worst Krawczyk ratio 0.9946 (< 1 needed); min trace separation lower bound 1.0883; min Re tr W lower bound 2.990566
+sub-division used per box: {3: 989, 4: 35}
+gluing pass 1: 1984 interior edges, worst ratio 1.021263 (< 1 needed; exact rational check); failing edges: 8 [((1, 9), (2, 9), 1.021262613870914), ((1, 9), (1, 10), 1.0185889948005464), ((1, 10), (2, 10), 1.0099054976785788), ((1, 10), (1, 11), 1.0144160591592177), ((1, 11), (1, 12), 1.0091598172033893), ((2, 7), (3, 7), 1.0089111510574698), ((2, 7), (2, 8), 1.009038290790362), ((3, 5), (3, 6), 1.003033544677742)]
+  re-checked 11 boxes next to failing edges with a finer sub-division
+gluing pass 2: 1984 interior edges, worst ratio 0.999239 (< 1 needed; exact rational check); failing edges: 0 []
+final: boxes verified 1024 of 1024; worst Krawczyk ratio 0.9840; min trace separation 1.0883; min Re tr W 2.990566; sub-divisions {3: 978, 4: 46}
+phi1: min on left face 0.162249, max on right face 0.105155; phi2: min on bottom face 1.862235, max on top face 1.907135
+rectangle [1.6710443289, 1.8710443289] x [2.2200604624, 2.4200604624], widths 0.200000 0.200000 -> K0 = 32 (K01 = 32, K02 = 32)
+INDEPENDENTLY VERIFIED: for every K >= 32, u is not conjugate to v or v^-1 in G_K
+time 149 s
+
+## s106: python3 experiments/round42_kfree_ivcheck.py certificates/round43_kfree_s106_points.jsonl
+Q0 K=2 OK (Krawczyk ratio 5.1e-05, sep True True, W=I True)
+Q0 K=3 OK (Krawczyk ratio 4.5e-05, sep True True, W=I True)
+Q0 K=4 OK (Krawczyk ratio 8.46e-05, sep True True, W=I True)
+Q0 K=5 OK (Krawczyk ratio 0.000622, sep True True, W=I True)
+Q0 K=6 OK (Krawczyk ratio 0.00236, sep True True, W=I True)
+Q0 K=7 OK (Krawczyk ratio 0.000305, sep True True, W=I True)
+Q0 K=8 OK (Krawczyk ratio 0.000126, sep True True, W=I True)
+Q0 K=9 OK (Krawczyk ratio 0.000331, sep True True, W=I True)
+Q0 K=10 OK (Krawczyk ratio 0.000522, sep True True, W=I True)
+Q0 K=11 OK (Krawczyk ratio 0.000165, sep True True, W=I True)
+Q0 K=12 OK (Krawczyk ratio 0.00157, sep True True, W=I True)
+Q0 K=13 OK (Krawczyk ratio 0.00164, sep True True, W=I True)
+Q0 K=14 OK (Krawczyk ratio 0.000159, sep True True, W=I True)
+Q0 K=15 OK (Krawczyk ratio 0.000774, sep True True, W=I True)
+Q0 K=16 OK (Krawczyk ratio 0.108, sep True True, W=I True)
+Q0 K=17 OK (Krawczyk ratio 0.000135, sep True True, W=I True)
+Q0 K=18 OK (Krawczyk ratio 0.000517, sep True True, W=I True)
+Q0 K=19 OK (Krawczyk ratio 0.00559, sep True True, W=I True)
+Q0 K=20 OK (Krawczyk ratio 0.000178, sep True True, W=I True)
+Q0 K=21 OK (Krawczyk ratio 0.000204, sep True True, W=I True)
+Q0 K=22 OK (Krawczyk ratio 0.000439, sep True True, W=I True)
+Q0 K=23 OK (Krawczyk ratio 0.000538, sep True True, W=I True)
+Q0 K=24 OK (Krawczyk ratio 0.000238, sep True True, W=I True)
+Q0 K=25 OK (Krawczyk ratio 0.000525, sep True True, W=I True)
+Q0 K=26 OK (Krawczyk ratio 0.000237, sep True True, W=I True)
+Q0 K=27 OK (Krawczyk ratio 0.000666, sep True True, W=I True)
+Q0 K=28 OK (Krawczyk ratio 0.00112, sep True True, W=I True)
+Q0 K=29 OK (Krawczyk ratio 0.000727, sep True True, W=I True)
+Q0 K=30 OK (Krawczyk ratio 0.00111, sep True True, W=I True)
+Q0 K=31 OK (Krawczyk ratio 0.000241, sep True True, W=I True)
+ALL OK (30 lines)
+
+## s106: coverage
+grid words match the question: True
+pmcheck K0 = 32, ballcheck K0 = 32
+point certificates: 30, K = 2..K0-1 exactly: True
+ivcheck OK lines for K = 2..K0-1: True; FAIL lines: 0
+COVERAGE OK: every K >= 2 is covered (points for 2 <= K < 32, grid for K >= 32)

@@ -1,0 +1,36 @@
+# Round 43 kfree: tests of the independent checker experiments/round43_kfree_ballcheck.py
+
+## 1. Sampled soundness test against a direct 40-digit mpmath evaluation (tests the implementation; not a proof)
+# python3 experiments/round43_kfree_ballsample.py CERT.json 3 2 43   (3 random boxes, S = 2, 2 points per sub-box)
+# checks: g(theta) = F(theta, xic + V(theta - thc)) inside G; dF/deta (central differences, step 1e-18, 40 digits) inside J; tr u, tr v, tr W inside their ranges
+round42_kfree_q8_grid.json: 3 boxes, 4 sub-boxes each, 24 sampled points: worst |exact - mid| / radius: G 0.7380, J 0.4734, traces 0.3933
+ALL INSIDE
+round42_kfree_q107_grid.json: 3 boxes, 4 sub-boxes each, 24 sampled points: worst |exact - mid| / radius: G 0.7646, J 0.3986, traces 0.3622
+ALL INSIDE
+round42_kfree_ns1_grid.json: 3 boxes, 4 sub-boxes each, 24 sampled points: worst |exact - mid| / radius: G 0.8749, J 0.2378, traces 0.3654
+ALL INSIDE
+round43_kfree_ns9_grid.json: 3 boxes, 4 sub-boxes each, 24 sampled points: worst |exact - mid| / radius: G 0.8649, J 0.4589, traces 0.4133
+ALL INSIDE
+# (seed 44:)
+round43_kfree_s106_grid.json: 3 boxes, 4 sub-boxes each, 24 sampled points: worst |exact - mid| / radius: G 0.8993, J 0.2073, traces 0.2605
+ALL INSIDE
+round42_kfree_ns4_grid.json: 3 boxes, 4 sub-boxes each, 24 sampled points: worst |exact - mid| / radius: G 0.8688, J 0.3364, traces 0.4429
+ALL INSIDE
+
+## 2. Regression: the checker was extended by the option --rect after the replay; on ns5 the extended version gives output identical to the replay run (timing lines excluded)
+# diff <(grep -v '^time\|checked,.*failed (' new) <(grep -v ... replay_ns5.txt): no differences
+
+## 3. --rect exercised: ns5, cells i in [0, 8), all j (half of the rectangle in theta1)
+sub-rectangle of cells i in [0, 8), j in [0, 16) of the certificate
+certificate round42_kfree_ns5_grid.json: question 5, W = zTXTXtZxtzXTTxt, u = zTXTXtzXTzXXTTxt, v = ZZxtt, nb = 16, 128 boxes
+chart Y0 = exp(S0) enclosed (mpmath.iv), radius 7.692e-16
+sub-division 3 x 3: 128 boxes checked, 0 failed (17 s)
+boxes verified: 128 of 128; failed: 0 []
+worst Krawczyk ratio 0.2973 (< 1 needed); min trace separation lower bound 0.9778; min Re tr W lower bound 2.997612
+sub-division used per box: {3: 128}
+gluing pass 1: 232 interior edges, worst ratio 0.316617 (< 1 needed; exact rational check); failing edges: 0 []
+final: boxes verified 128 of 128; worst Krawczyk ratio 0.2973; min trace separation 0.9778; min Re tr W 2.997612; sub-divisions {3: 128}
+phi1: min on left face -1.858172, max on right face -1.829194; phi2: min on bottom face -0.021624, max on top face -0.001890
+rectangle [-1.9226730980, -1.8726730980] x [-2.7007363139, -2.6007363139], widths 0.050000 0.100000 -> K0 = 127 (K01 = 127, K02 = 64)
+INDEPENDENTLY VERIFIED: for every K >= 127, u is not conjugate to v or v^-1 in G_K
+time 18 s

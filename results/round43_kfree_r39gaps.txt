@@ -1,0 +1,491 @@
+# Round 43 kfree: the small-K gaps of Round 39's 103 model separations (results/round39_collapse_models.txt 'SEP ... K >= K0')
+# questions: certificates/round43_kfree_r39gaps_questions.json (W from results/round39_collapse_ids.json, u, v = component roots as in experiments/round40_kfree_questions.py; field K0_round39)
+# for each question and each K with 2 <= K < K0: an SU(3) point certificate (round42_kfree_pointsolve.py, 200 starts; checked by the independent round42_kfree_ivcheck.py)
+#   or, where no SU(3) point was found, a PERM line (round42_kfree_permsearch.py + GAP LowIndexSubgroupsFpGroup, index <= 8; checked by experiments/round36_coord_sepcheck.py).
+# NOTE: 'Q<i>' in ivcheck output and 'R42NS<i>_K<K>' in PERM names refer to entry <i> of the questions file above.
+# Two points (entry 91, K = 2 and 5) were rejected by ivcheck in the first run and replaced by round42_kfree_ptfix.py (log below); the final ivcheck run is the record.
+
+## coverage (experiments/round43_kfree_gapcoverage.py on the repository copies)
+PERM lines: 29; sepcheck: 29 PERM OK, ends with ALL OK: True
+ivcheck: 324 OK lines, 0 FAIL
+pairs (question, K) with 2 <= K < K0: 353; SU(3) points: 324; PERM: 29; missing: 0 []
+GAP COVERAGE OK: all 103 questions are covered for 2 <= K < K0 (Round 39 models cover K >= K0)
+
+## per question
+# idx shape a/b K0(R39) | K by SU(3) point | K by PERM (degree)
+  0 shape   0 C0/C1 K0=4 | points [3] | PERM ['2 (deg 6)']
+  1 shape   0 C0/C8 K0=8 | points [4, 5, 6, 7] | PERM ['2 (deg 7)', '3 (deg 4)']
+  2 shape   0 C1/C2 K0=6 | points [3, 4, 5] | PERM ['2 (deg 6)']
+  3 shape   0 C1/C3 K0=6 | points [3, 4, 5] | PERM ['2 (deg 6)']
+  4 shape   0 C1/C4 K0=6 | points [3, 4, 5] | PERM ['2 (deg 6)']
+  5 shape   0 C1/C5 K0=6 | points [4, 5] | PERM ['2 (deg 6)', '3 (deg 4)']
+  6 shape   0 C1/C6 K0=6 | points [3, 4, 5] | PERM ['2 (deg 6)']
+  7 shape   0 C1/C7 K0=6 | points [3, 4, 5] | PERM ['2 (deg 6)']
+  8 shape   0 C2/C8 K0=8 | points [4, 5, 6, 7] | PERM ['2 (deg 8)', '3 (deg 4)']
+  9 shape   0 C3/C8 K0=8 | points [3, 4, 5, 6, 7] | PERM ['2 (deg 7)']
+ 10 shape   0 C4/C8 K0=8 | points [3, 4, 5, 6, 7] | PERM ['2 (deg 7)']
+ 11 shape   0 C5/C8 K0=8 | points [3, 4, 5, 6, 7] | PERM ['2 (deg 8)']
+ 12 shape   0 C6/C8 K0=8 | points [3, 4, 5, 6, 7] | PERM ['2 (deg 7)']
+ 13 shape   0 C7/C8 K0=8 | points [3, 4, 5, 6, 7] | PERM ['2 (deg 8)']
+ 14 shape   4 C0/C1 K0=7 | points [2, 3, 4, 5, 6] | PERM []
+ 15 shape   4 C0/C2 K0=4 | points [3] | PERM ['2 (deg 8)']
+ 16 shape   4 C0/C3 K0=4 | points [2, 3] | PERM []
+ 17 shape   4 C0/C4 K0=4 | points [2, 3] | PERM []
+ 18 shape   4 C1/C2 K0=4 | points [2, 3] | PERM []
+ 19 shape   4 C1/C3 K0=4 | points [2, 3] | PERM []
+ 20 shape   4 C1/C4 K0=4 | points [2, 3] | PERM []
+ 21 shape   4 C1/C5 K0=4 | points [2, 3] | PERM []
+ 22 shape   4 C2/C3 K0=7 | points [2, 3, 4, 5, 6] | PERM []
+ 23 shape   4 C2/C4 K0=7 | points [2, 3, 4, 5, 6] | PERM []
+ 24 shape   4 C2/C5 K0=5 | points [2, 3, 4] | PERM []
+ 25 shape   4 C3/C4 K0=5 | points [2, 3, 4] | PERM []
+ 26 shape   4 C3/C5 K0=7 | points [3, 4, 5, 6] | PERM ['2 (deg 8)']
+ 27 shape   4 C4/C5 K0=7 | points [2, 3, 4, 5, 6] | PERM []
+ 28 shape   8 C0/C1 K0=5 | points [2, 3, 4] | PERM []
+ 29 shape   8 C0/C2 K0=4 | points [2, 3] | PERM []
+ 30 shape   8 C0/C3 K0=4 | points [2, 3] | PERM []
+ 31 shape   8 C0/C4 K0=5 | points [2, 3, 4] | PERM []
+ 32 shape   8 C0/C5 K0=5 | points [2, 3, 4] | PERM []
+ 33 shape   8 C1/C2 K0=4 | points [2, 3] | PERM []
+ 34 shape   8 C1/C3 K0=4 | points [2, 3] | PERM []
+ 35 shape   8 C1/C4 K0=5 | points [2, 3, 4] | PERM []
+ 36 shape   8 C1/C5 K0=5 | points [2, 3, 4] | PERM []
+ 37 shape   8 C2/C3 K0=5 | points [2, 3, 4] | PERM []
+ 38 shape   8 C2/C4 K0=4 | points [2, 3] | PERM []
+ 39 shape   8 C2/C5 K0=4 | points [2, 3] | PERM []
+ 40 shape   8 C3/C4 K0=4 | points [2, 3] | PERM []
+ 41 shape   8 C4/C5 K0=5 | points [2, 3, 4] | PERM []
+ 42 shape  15 C0/C1 K0=4 | points [2, 3] | PERM []
+ 43 shape  15 C0/C2 K0=5 | points [2, 3, 4] | PERM []
+ 44 shape  15 C0/C3 K0=5 | points [2, 3, 4] | PERM []
+ 45 shape  15 C0/C4 K0=5 | points [2, 3, 4] | PERM []
+ 46 shape  15 C0/C5 K0=4 | points [2, 3] | PERM []
+ 47 shape  15 C1/C2 K0=5 | points [2, 3, 4] | PERM []
+ 48 shape  15 C1/C3 K0=5 | points [2, 3, 4] | PERM []
+ 49 shape  15 C1/C4 K0=5 | points [2, 3, 4] | PERM []
+ 50 shape  15 C2/C3 K0=4 | points [2, 3] | PERM []
+ 51 shape  15 C2/C4 K0=4 | points [2, 3] | PERM []
+ 52 shape  15 C2/C5 K0=5 | points [2, 3, 4] | PERM []
+ 53 shape  15 C3/C4 K0=4 | points [2, 3] | PERM []
+ 54 shape  15 C3/C5 K0=5 | points [2, 3, 4] | PERM []
+ 55 shape  15 C4/C5 K0=5 | points [2, 3, 4] | PERM []
+ 56 shape  20 C0/C1 K0=4 | points [2, 3] | PERM []
+ 57 shape  20 C1/C2 K0=4 | points [2, 3] | PERM []
+ 58 shape  24 C0/C1 K0=6 | points [2, 3, 4, 5] | PERM []
+ 59 shape  24 C0/C2 K0=7 | points [2, 3, 4, 5, 6] | PERM []
+ 60 shape  24 C0/C3 K0=7 | points [2, 3, 4, 5, 6] | PERM []
+ 61 shape  24 C1/C2 K0=7 | points [2, 3, 4, 5, 6] | PERM []
+ 62 shape  24 C1/C3 K0=7 | points [2, 3, 4, 5, 6] | PERM []
+ 63 shape  44 C0/C1 K0=6 | points [2, 3, 4, 5] | PERM []
+ 64 shape  44 C0/C2 K0=6 | points [2, 3, 4, 5] | PERM []
+ 65 shape  44 C0/C3 K0=6 | points [2, 3, 4, 5] | PERM []
+ 66 shape  44 C1/C2 K0=6 | points [2, 3, 4, 5] | PERM []
+ 67 shape  44 C1/C3 K0=6 | points [2, 3, 4, 5] | PERM []
+ 68 shape  44 C2/C3 K0=6 | points [2, 3, 4, 5] | PERM []
+ 69 shape  46 C0/C1 K0=7 | points [2, 3, 4, 5, 6] | PERM []
+ 70 shape  46 C0/C2 K0=6 | points [3, 4, 5] | PERM ['2 (deg 8)']
+ 71 shape  46 C1/C2 K0=7 | points [2, 3, 4, 5, 6] | PERM []
+ 72 shape  68 C0/C1 K0=6 | points [2, 3, 4, 5] | PERM []
+ 73 shape  68 C0/C2 K0=5 | points [2, 3, 4] | PERM []
+ 74 shape  68 C1/C2 K0=5 | points [2, 3, 4] | PERM []
+ 75 shape  77 C0/C1 K0=4 | points [3] | PERM ['2 (deg 8)']
+ 76 shape  77 C0/C2 K0=4 | points [3] | PERM ['2 (deg 8)']
+ 77 shape  78 C0/C1 K0=5 | points [3, 4] | PERM ['2 (deg 8)']
+ 78 shape  78 C0/C2 K0=5 | points [3, 4] | PERM ['2 (deg 8)']
+ 79 shape  80 C0/C1 K0=4 | points [2, 3] | PERM []
+ 80 shape  80 C1/C2 K0=6 | points [2, 3, 4, 5] | PERM []
+ 81 shape  82 C0/C1 K0=6 | points [2, 3, 4, 5] | PERM []
+ 82 shape  82 C1/C2 K0=6 | points [2, 3, 4, 5] | PERM []
+ 83 shape  95 C0/C1 K0=5 | points [2, 3, 4] | PERM []
+ 84 shape  95 C1/C2 K0=5 | points [2, 3, 4] | PERM []
+ 85 shape  97 C0/C2 K0=4 | points [2, 3] | PERM []
+ 86 shape  97 C1/C2 K0=4 | points [2, 3] | PERM []
+ 87 shape 106 C0/C1 K0=6 | points [2, 3, 4, 5] | PERM []
+ 88 shape 114 C0/C1 K0=4 | points [3] | PERM ['2 (deg 5)']
+ 89 shape 118 C1/C2 K0=7 | points [2, 3, 4, 5, 6] | PERM []
+ 90 shape 120 C0/C1 K0=7 | points [2, 3, 4, 5, 6] | PERM []
+ 91 shape 120 C1/C2 K0=7 | points [2, 3, 4, 5, 6] | PERM []
+ 92 shape 197 C0/C1 K0=6 | points [2, 3, 4, 5] | PERM []
+ 93 shape 201 C0/C1 K0=5 | points [2, 3, 4] | PERM []
+ 94 shape 203 C0/C1 K0=5 | points [2, 3, 4] | PERM []
+ 95 shape 206 C0/C1 K0=6 | points [] | PERM ['2 (deg 8)', '3 (deg 8)', '4 (deg 8)', '5 (deg 8)']
+ 96 shape 211 C0/C1 K0=6 | points [2, 3, 4, 5] | PERM []
+ 97 shape 212 C0/C1 K0=7 | points [2, 3, 4, 5, 6] | PERM []
+ 98 shape 215 C0/C1 K0=6 | points [2, 3, 4, 5] | PERM []
+ 99 shape 218 C0/C1 K0=6 | points [2, 3, 4, 5] | PERM []
+100 shape 248 C0/C1 K0=4 | points [2, 3] | PERM []
+101 shape 262 C0/C1 K0=4 | points [2, 3] | PERM []
+102 shape 277 C0/C1 K0=4 | points [2, 3] | PERM []
+
+## ivcheck (record): python3 experiments/round42_kfree_ivcheck.py certificates/round43_kfree_r39gaps_points.jsonl
+Q0 K=3 OK (Krawczyk ratio 7.69e-06, sep True True, W=I True)
+Q1 K=4 OK (Krawczyk ratio 2.58e-05, sep True True, W=I True)
+Q1 K=5 OK (Krawczyk ratio 9.65e-06, sep True True, W=I True)
+Q1 K=6 OK (Krawczyk ratio 1.59e-05, sep True True, W=I True)
+Q1 K=7 OK (Krawczyk ratio 4.57e-06, sep True True, W=I True)
+Q2 K=3 OK (Krawczyk ratio 6.92e-06, sep True True, W=I True)
+Q2 K=4 OK (Krawczyk ratio 3.84e-06, sep True True, W=I True)
+Q2 K=5 OK (Krawczyk ratio 1.11e-05, sep True True, W=I True)
+Q3 K=3 OK (Krawczyk ratio 8.19e-06, sep True True, W=I True)
+Q3 K=4 OK (Krawczyk ratio 4.41e-06, sep True True, W=I True)
+Q3 K=5 OK (Krawczyk ratio 1.69e-05, sep True True, W=I True)
+Q4 K=3 OK (Krawczyk ratio 6.74e-06, sep True True, W=I True)
+Q4 K=4 OK (Krawczyk ratio 6.82e-06, sep True True, W=I True)
+Q4 K=5 OK (Krawczyk ratio 2.52e-05, sep True True, W=I True)
+Q5 K=4 OK (Krawczyk ratio 5.85e-06, sep True True, W=I True)
+Q5 K=5 OK (Krawczyk ratio 1.13e-05, sep True True, W=I True)
+Q6 K=3 OK (Krawczyk ratio 6.57e-06, sep True True, W=I True)
+Q6 K=4 OK (Krawczyk ratio 5.33e-06, sep True True, W=I True)
+Q6 K=5 OK (Krawczyk ratio 0.000211, sep True True, W=I True)
+Q7 K=3 OK (Krawczyk ratio 9.8e-06, sep True True, W=I True)
+Q7 K=4 OK (Krawczyk ratio 7.01e-06, sep True True, W=I True)
+Q7 K=5 OK (Krawczyk ratio 1.06e-05, sep True True, W=I True)
+Q8 K=4 OK (Krawczyk ratio 4.04e-05, sep True True, W=I True)
+Q8 K=5 OK (Krawczyk ratio 6.65e-06, sep True True, W=I True)
+Q8 K=6 OK (Krawczyk ratio 4.25e-05, sep True True, W=I True)
+Q8 K=7 OK (Krawczyk ratio 3.43e-05, sep True True, W=I True)
+Q9 K=3 OK (Krawczyk ratio 7.42e-06, sep True True, W=I True)
+Q9 K=4 OK (Krawczyk ratio 1.94e-05, sep True True, W=I True)
+Q9 K=5 OK (Krawczyk ratio 6.68e-05, sep True True, W=I True)
+Q9 K=6 OK (Krawczyk ratio 4.72e-05, sep True True, W=I True)
+Q9 K=7 OK (Krawczyk ratio 1.23e-05, sep True True, W=I True)
+Q10 K=3 OK (Krawczyk ratio 8.31e-06, sep True True, W=I True)
+Q10 K=4 OK (Krawczyk ratio 2.61e-05, sep True True, W=I True)
+Q10 K=5 OK (Krawczyk ratio 9.39e-06, sep True True, W=I True)
+Q10 K=6 OK (Krawczyk ratio 7.61e-06, sep True True, W=I True)
+Q10 K=7 OK (Krawczyk ratio 4.29e-06, sep True True, W=I True)
+Q11 K=3 OK (Krawczyk ratio 5.04e-05, sep True True, W=I True)
+Q11 K=4 OK (Krawczyk ratio 4.52e-06, sep True True, W=I True)
+Q11 K=5 OK (Krawczyk ratio 8.04e-06, sep True True, W=I True)
+Q11 K=6 OK (Krawczyk ratio 1.25e-05, sep True True, W=I True)
+Q11 K=7 OK (Krawczyk ratio 4.13e-06, sep True True, W=I True)
+Q12 K=3 OK (Krawczyk ratio 5.25e-06, sep True True, W=I True)
+Q12 K=4 OK (Krawczyk ratio 3.66e-05, sep True True, W=I True)
+Q12 K=5 OK (Krawczyk ratio 4.2e-06, sep True True, W=I True)
+Q12 K=6 OK (Krawczyk ratio 9.35e-06, sep True True, W=I True)
+Q12 K=7 OK (Krawczyk ratio 9.7e-06, sep True True, W=I True)
+Q13 K=3 OK (Krawczyk ratio 4.86e-06, sep True True, W=I True)
+Q13 K=4 OK (Krawczyk ratio 4.82e-05, sep True True, W=I True)
+Q13 K=5 OK (Krawczyk ratio 1.23e-05, sep True True, W=I True)
+Q13 K=6 OK (Krawczyk ratio 5.59e-06, sep True True, W=I True)
+Q13 K=7 OK (Krawczyk ratio 1.12e-05, sep True True, W=I True)
+Q14 K=2 OK (Krawczyk ratio 1.01e-05, sep True True, W=I True)
+Q14 K=3 OK (Krawczyk ratio 2.37e-05, sep True True, W=I True)
+Q14 K=4 OK (Krawczyk ratio 1.41e-05, sep True True, W=I True)
+Q14 K=5 OK (Krawczyk ratio 0.0241, sep True True, W=I True)
+Q14 K=6 OK (Krawczyk ratio 1.45e-05, sep True True, W=I True)
+Q15 K=3 OK (Krawczyk ratio 9.29e-06, sep True True, W=I True)
+Q16 K=2 OK (Krawczyk ratio 5.41e-06, sep True True, W=I True)
+Q16 K=3 OK (Krawczyk ratio 6.87e-06, sep True True, W=I True)
+Q17 K=2 OK (Krawczyk ratio 1.29e-05, sep True True, W=I True)
+Q17 K=3 OK (Krawczyk ratio 4.49e-05, sep True True, W=I True)
+Q18 K=2 OK (Krawczyk ratio 4.05e-05, sep True True, W=I True)
+Q18 K=3 OK (Krawczyk ratio 6.73e-06, sep True True, W=I True)
+Q19 K=2 OK (Krawczyk ratio 1.03e-05, sep True True, W=I True)
+Q19 K=3 OK (Krawczyk ratio 7.47e-06, sep True True, W=I True)
+Q20 K=2 OK (Krawczyk ratio 6.28e-06, sep True True, W=I True)
+Q20 K=3 OK (Krawczyk ratio 9.12e-06, sep True True, W=I True)
+Q21 K=2 OK (Krawczyk ratio 4.3e-06, sep True True, W=I True)
+Q21 K=3 OK (Krawczyk ratio 9.17e-06, sep True True, W=I True)
+Q22 K=2 OK (Krawczyk ratio 9.83e-06, sep True True, W=I True)
+Q22 K=3 OK (Krawczyk ratio 8.11e-06, sep True True, W=I True)
+Q22 K=4 OK (Krawczyk ratio 1.34e-05, sep True True, W=I True)
+Q22 K=5 OK (Krawczyk ratio 8.91e-06, sep True True, W=I True)
+Q22 K=6 OK (Krawczyk ratio 2.67e-05, sep True True, W=I True)
+Q23 K=2 OK (Krawczyk ratio 1.34e-05, sep True True, W=I True)
+Q23 K=3 OK (Krawczyk ratio 2.82e-05, sep True True, W=I True)
+Q23 K=4 OK (Krawczyk ratio 2.55e-05, sep True True, W=I True)
+Q23 K=5 OK (Krawczyk ratio 0.0328, sep True True, W=I True)
+Q23 K=6 OK (Krawczyk ratio 3.93e-05, sep True True, W=I True)
+Q24 K=2 OK (Krawczyk ratio 0.000215, sep True True, W=I True)
+Q24 K=3 OK (Krawczyk ratio 9.11e-06, sep True True, W=I True)
+Q24 K=4 OK (Krawczyk ratio 3.89e-05, sep True True, W=I True)
+Q25 K=2 OK (Krawczyk ratio 1.28e-05, sep True True, W=I True)
+Q25 K=3 OK (Krawczyk ratio 2.25e-05, sep True True, W=I True)
+Q25 K=4 OK (Krawczyk ratio 1.62e-05, sep True True, W=I True)
+Q26 K=3 OK (Krawczyk ratio 8.68e-06, sep True True, W=I True)
+Q26 K=4 OK (Krawczyk ratio 1.36e-05, sep True True, W=I True)
+Q26 K=5 OK (Krawczyk ratio 1.07e-05, sep True True, W=I True)
+Q26 K=6 OK (Krawczyk ratio 1.44e-05, sep True True, W=I True)
+Q27 K=2 OK (Krawczyk ratio 1.22e-05, sep True True, W=I True)
+Q27 K=3 OK (Krawczyk ratio 1.37e-05, sep True True, W=I True)
+Q27 K=4 OK (Krawczyk ratio 3.18e-05, sep True True, W=I True)
+Q27 K=5 OK (Krawczyk ratio 1.66e-05, sep True True, W=I True)
+Q27 K=6 OK (Krawczyk ratio 4.31e-05, sep True True, W=I True)
+Q28 K=2 OK (Krawczyk ratio 6.97e-06, sep True True, W=I True)
+Q28 K=3 OK (Krawczyk ratio 1.91e-05, sep True True, W=I True)
+Q28 K=4 OK (Krawczyk ratio 1.87e-05, sep True True, W=I True)
+Q29 K=2 OK (Krawczyk ratio 8.51e-06, sep True True, W=I True)
+Q29 K=3 OK (Krawczyk ratio 1.58e-05, sep True True, W=I True)
+Q30 K=2 OK (Krawczyk ratio 3.75e-05, sep True True, W=I True)
+Q30 K=3 OK (Krawczyk ratio 2.13e-05, sep True True, W=I True)
+Q31 K=2 OK (Krawczyk ratio 5.4e-05, sep True True, W=I True)
+Q31 K=3 OK (Krawczyk ratio 1.69e-05, sep True True, W=I True)
+Q31 K=4 OK (Krawczyk ratio 1.14e-05, sep True True, W=I True)
+Q32 K=2 OK (Krawczyk ratio 6.42e-06, sep True True, W=I True)
+Q32 K=3 OK (Krawczyk ratio 5.52e-05, sep True True, W=I True)
+Q32 K=4 OK (Krawczyk ratio 1.15e-05, sep True True, W=I True)
+Q33 K=2 OK (Krawczyk ratio 2.05e-05, sep True True, W=I True)
+Q33 K=3 OK (Krawczyk ratio 7.69e-06, sep True True, W=I True)
+Q34 K=2 OK (Krawczyk ratio 5.64e-06, sep True True, W=I True)
+Q34 K=3 OK (Krawczyk ratio 7.01e-06, sep True True, W=I True)
+Q35 K=2 OK (Krawczyk ratio 9.09e-06, sep True True, W=I True)
+Q35 K=3 OK (Krawczyk ratio 6.24e-06, sep True True, W=I True)
+Q35 K=4 OK (Krawczyk ratio 8.09e-06, sep True True, W=I True)
+Q36 K=2 OK (Krawczyk ratio 5.93e-06, sep True True, W=I True)
+Q36 K=3 OK (Krawczyk ratio 4.03e-05, sep True True, W=I True)
+Q36 K=4 OK (Krawczyk ratio 1.11e-05, sep True True, W=I True)
+Q37 K=2 OK (Krawczyk ratio 6.44e-06, sep True True, W=I True)
+Q37 K=3 OK (Krawczyk ratio 1.73e-05, sep True True, W=I True)
+Q37 K=4 OK (Krawczyk ratio 1.34e-05, sep True True, W=I True)
+Q38 K=2 OK (Krawczyk ratio 6.22e-06, sep True True, W=I True)
+Q38 K=3 OK (Krawczyk ratio 2.22e-05, sep True True, W=I True)
+Q39 K=2 OK (Krawczyk ratio 7.03e-06, sep True True, W=I True)
+Q39 K=3 OK (Krawczyk ratio 7.43e-06, sep True True, W=I True)
+Q40 K=2 OK (Krawczyk ratio 2.93e-05, sep True True, W=I True)
+Q40 K=3 OK (Krawczyk ratio 2.41e-05, sep True True, W=I True)
+Q41 K=2 OK (Krawczyk ratio 6.12e-06, sep True True, W=I True)
+Q41 K=3 OK (Krawczyk ratio 1.27e-05, sep True True, W=I True)
+Q41 K=4 OK (Krawczyk ratio 7.97e-06, sep True True, W=I True)
+Q42 K=2 OK (Krawczyk ratio 4.98e-05, sep True True, W=I True)
+Q42 K=3 OK (Krawczyk ratio 4.34e-05, sep True True, W=I True)
+Q43 K=2 OK (Krawczyk ratio 0.000244, sep True True, W=I True)
+Q43 K=3 OK (Krawczyk ratio 9.31e-05, sep True True, W=I True)
+Q43 K=4 OK (Krawczyk ratio 3.28e-05, sep True True, W=I True)
+Q44 K=2 OK (Krawczyk ratio 4.2e-05, sep True True, W=I True)
+Q44 K=3 OK (Krawczyk ratio 8.71e-05, sep True True, W=I True)
+Q44 K=4 OK (Krawczyk ratio 0.000234, sep True True, W=I True)
+Q45 K=2 OK (Krawczyk ratio 4.17e-05, sep True True, W=I True)
+Q45 K=3 OK (Krawczyk ratio 6.52e-05, sep True True, W=I True)
+Q45 K=4 OK (Krawczyk ratio 3.5e-05, sep True True, W=I True)
+Q46 K=2 OK (Krawczyk ratio 2.66e-05, sep True True, W=I True)
+Q46 K=3 OK (Krawczyk ratio 4.03e-05, sep True True, W=I True)
+Q47 K=2 OK (Krawczyk ratio 9.62e-05, sep True True, W=I True)
+Q47 K=3 OK (Krawczyk ratio 5.28e-05, sep True True, W=I True)
+Q47 K=4 OK (Krawczyk ratio 0.000212, sep True True, W=I True)
+Q48 K=2 OK (Krawczyk ratio 4.74e-05, sep True True, W=I True)
+Q48 K=3 OK (Krawczyk ratio 0.000225, sep True True, W=I True)
+Q48 K=4 OK (Krawczyk ratio 7.01e-05, sep True True, W=I True)
+Q49 K=2 OK (Krawczyk ratio 0.00055, sep True True, W=I True)
+Q49 K=3 OK (Krawczyk ratio 0.000202, sep True True, W=I True)
+Q49 K=4 OK (Krawczyk ratio 9.53e-05, sep True True, W=I True)
+Q50 K=2 OK (Krawczyk ratio 0.00023, sep True True, W=I True)
+Q50 K=3 OK (Krawczyk ratio 0.000352, sep True True, W=I True)
+Q51 K=2 OK (Krawczyk ratio 0.000265, sep True True, W=I True)
+Q51 K=3 OK (Krawczyk ratio 0.000366, sep True True, W=I True)
+Q52 K=2 OK (Krawczyk ratio 4.5e-05, sep True True, W=I True)
+Q52 K=3 OK (Krawczyk ratio 3.25e-05, sep True True, W=I True)
+Q52 K=4 OK (Krawczyk ratio 0.000191, sep True True, W=I True)
+Q53 K=2 OK (Krawczyk ratio 0.000474, sep True True, W=I True)
+Q53 K=3 OK (Krawczyk ratio 7.94e-05, sep True True, W=I True)
+Q54 K=2 OK (Krawczyk ratio 6.06e-05, sep True True, W=I True)
+Q54 K=3 OK (Krawczyk ratio 0.000247, sep True True, W=I True)
+Q54 K=4 OK (Krawczyk ratio 0.000202, sep True True, W=I True)
+Q55 K=2 OK (Krawczyk ratio 4.26e-05, sep True True, W=I True)
+Q55 K=3 OK (Krawczyk ratio 0.000266, sep True True, W=I True)
+Q55 K=4 OK (Krawczyk ratio 8.66e-05, sep True True, W=I True)
+Q56 K=2 OK (Krawczyk ratio 5.05e-06, sep True True, W=I True)
+Q56 K=3 OK (Krawczyk ratio 3.31e-06, sep True True, W=I True)
+Q57 K=2 OK (Krawczyk ratio 8.71e-06, sep True True, W=I True)
+Q57 K=3 OK (Krawczyk ratio 4.98e-06, sep True True, W=I True)
+Q58 K=2 OK (Krawczyk ratio 1.66e-05, sep True True, W=I True)
+Q58 K=3 OK (Krawczyk ratio 5.33e-05, sep True True, W=I True)
+Q58 K=4 OK (Krawczyk ratio 9.79e-05, sep True True, W=I True)
+Q58 K=5 OK (Krawczyk ratio 0.000174, sep True True, W=I True)
+Q59 K=2 OK (Krawczyk ratio 4.43e-05, sep True True, W=I True)
+Q59 K=3 OK (Krawczyk ratio 0.000178, sep True True, W=I True)
+Q59 K=4 OK (Krawczyk ratio 0.00124, sep True True, W=I True)
+Q59 K=5 OK (Krawczyk ratio 9.13e-05, sep True True, W=I True)
+Q59 K=6 OK (Krawczyk ratio 0.000147, sep True True, W=I True)
+Q60 K=2 OK (Krawczyk ratio 0.000144, sep True True, W=I True)
+Q60 K=3 OK (Krawczyk ratio 0.000175, sep True True, W=I True)
+Q60 K=4 OK (Krawczyk ratio 5.77e-05, sep True True, W=I True)
+Q60 K=5 OK (Krawczyk ratio 3.9e-05, sep True True, W=I True)
+Q60 K=6 OK (Krawczyk ratio 8.97e-05, sep True True, W=I True)
+Q61 K=2 OK (Krawczyk ratio 5.97e-05, sep True True, W=I True)
+Q61 K=3 OK (Krawczyk ratio 4.64e-05, sep True True, W=I True)
+Q61 K=4 OK (Krawczyk ratio 3.5e-05, sep True True, W=I True)
+Q61 K=5 OK (Krawczyk ratio 5.28e-05, sep True True, W=I True)
+Q61 K=6 OK (Krawczyk ratio 5.41e-05, sep True True, W=I True)
+Q62 K=2 OK (Krawczyk ratio 4.85e-05, sep True True, W=I True)
+Q62 K=3 OK (Krawczyk ratio 2.15e-05, sep True True, W=I True)
+Q62 K=4 OK (Krawczyk ratio 6.16e-05, sep True True, W=I True)
+Q62 K=5 OK (Krawczyk ratio 7.68e-05, sep True True, W=I True)
+Q62 K=6 OK (Krawczyk ratio 0.000523, sep True True, W=I True)
+Q63 K=2 OK (Krawczyk ratio 5.01e-05, sep True True, W=I True)
+Q63 K=3 OK (Krawczyk ratio 4.78e-05, sep True True, W=I True)
+Q63 K=4 OK (Krawczyk ratio 7.76e-05, sep True True, W=I True)
+Q63 K=5 OK (Krawczyk ratio 0.000114, sep True True, W=I True)
+Q64 K=2 OK (Krawczyk ratio 2.61e-05, sep True True, W=I True)
+Q64 K=3 OK (Krawczyk ratio 0.000279, sep True True, W=I True)
+Q64 K=4 OK (Krawczyk ratio 8.34e-05, sep True True, W=I True)
+Q64 K=5 OK (Krawczyk ratio 5.55e-05, sep True True, W=I True)
+Q65 K=2 OK (Krawczyk ratio 2.65e-05, sep True True, W=I True)
+Q65 K=3 OK (Krawczyk ratio 0.000143, sep True True, W=I True)
+Q65 K=4 OK (Krawczyk ratio 0.000388, sep True True, W=I True)
+Q65 K=5 OK (Krawczyk ratio 4.45e-05, sep True True, W=I True)
+Q66 K=2 OK (Krawczyk ratio 5.99e-05, sep True True, W=I True)
+Q66 K=3 OK (Krawczyk ratio 8.72e-05, sep True True, W=I True)
+Q66 K=4 OK (Krawczyk ratio 5.03e-05, sep True True, W=I True)
+Q66 K=5 OK (Krawczyk ratio 0.000272, sep True True, W=I True)
+Q67 K=2 OK (Krawczyk ratio 5.78e-05, sep True True, W=I True)
+Q67 K=3 OK (Krawczyk ratio 0.000119, sep True True, W=I True)
+Q67 K=4 OK (Krawczyk ratio 0.000281, sep True True, W=I True)
+Q67 K=5 OK (Krawczyk ratio 7.21e-05, sep True True, W=I True)
+Q68 K=2 OK (Krawczyk ratio 3.41e-05, sep True True, W=I True)
+Q68 K=3 OK (Krawczyk ratio 0.000287, sep True True, W=I True)
+Q68 K=4 OK (Krawczyk ratio 7.65e-05, sep True True, W=I True)
+Q68 K=5 OK (Krawczyk ratio 5.07e-05, sep True True, W=I True)
+Q69 K=2 OK (Krawczyk ratio 6.5e-05, sep True True, W=I True)
+Q69 K=3 OK (Krawczyk ratio 0.000164, sep True True, W=I True)
+Q69 K=4 OK (Krawczyk ratio 5.8e-05, sep True True, W=I True)
+Q69 K=5 OK (Krawczyk ratio 0.000144, sep True True, W=I True)
+Q69 K=6 OK (Krawczyk ratio 0.000702, sep True True, W=I True)
+Q70 K=3 OK (Krawczyk ratio 7.47e-05, sep True True, W=I True)
+Q70 K=4 OK (Krawczyk ratio 6.25e-05, sep True True, W=I True)
+Q70 K=5 OK (Krawczyk ratio 0.000168, sep True True, W=I True)
+Q71 K=2 OK (Krawczyk ratio 0.000161, sep True True, W=I True)
+Q71 K=3 OK (Krawczyk ratio 1.38e-05, sep True True, W=I True)
+Q71 K=4 OK (Krawczyk ratio 5.43e-05, sep True True, W=I True)
+Q71 K=5 OK (Krawczyk ratio 0.000301, sep True True, W=I True)
+Q71 K=6 OK (Krawczyk ratio 5.02e-05, sep True True, W=I True)
+Q72 K=2 OK (Krawczyk ratio 0.000344, sep True True, W=I True)
+Q72 K=3 OK (Krawczyk ratio 0.000237, sep True True, W=I True)
+Q72 K=4 OK (Krawczyk ratio 5.29e-05, sep True True, W=I True)
+Q72 K=5 OK (Krawczyk ratio 4.55e-05, sep True True, W=I True)
+Q73 K=2 OK (Krawczyk ratio 0.000581, sep True True, W=I True)
+Q73 K=3 OK (Krawczyk ratio 0.000173, sep True True, W=I True)
+Q73 K=4 OK (Krawczyk ratio 2.85e-05, sep True True, W=I True)
+Q74 K=2 OK (Krawczyk ratio 3e-05, sep True True, W=I True)
+Q74 K=3 OK (Krawczyk ratio 0.000237, sep True True, W=I True)
+Q74 K=4 OK (Krawczyk ratio 0.000179, sep True True, W=I True)
+Q75 K=3 OK (Krawczyk ratio 1.56e-05, sep True True, W=I True)
+Q76 K=3 OK (Krawczyk ratio 1.55e-05, sep True True, W=I True)
+Q77 K=3 OK (Krawczyk ratio 1.09e-05, sep True True, W=I True)
+Q77 K=4 OK (Krawczyk ratio 5.8e-06, sep True True, W=I True)
+Q78 K=3 OK (Krawczyk ratio 1.74e-05, sep True True, W=I True)
+Q78 K=4 OK (Krawczyk ratio 1.69e-05, sep True True, W=I True)
+Q79 K=2 OK (Krawczyk ratio 9.59e-05, sep True True, W=I True)
+Q79 K=3 OK (Krawczyk ratio 0.000152, sep True True, W=I True)
+Q80 K=2 OK (Krawczyk ratio 0.000177, sep True True, W=I True)
+Q80 K=3 OK (Krawczyk ratio 4.39e-05, sep True True, W=I True)
+Q80 K=4 OK (Krawczyk ratio 0.000112, sep True True, W=I True)
+Q80 K=5 OK (Krawczyk ratio 0.000124, sep True True, W=I True)
+Q81 K=2 OK (Krawczyk ratio 0.000483, sep True True, W=I True)
+Q81 K=3 OK (Krawczyk ratio 0.000192, sep True True, W=I True)
+Q81 K=4 OK (Krawczyk ratio 0.00105, sep True True, W=I True)
+Q81 K=5 OK (Krawczyk ratio 0.000125, sep True True, W=I True)
+Q82 K=2 OK (Krawczyk ratio 4.62e-05, sep True True, W=I True)
+Q82 K=3 OK (Krawczyk ratio 0.000849, sep True True, W=I True)
+Q82 K=4 OK (Krawczyk ratio 0.000284, sep True True, W=I True)
+Q82 K=5 OK (Krawczyk ratio 0.000358, sep True True, W=I True)
+Q83 K=2 OK (Krawczyk ratio 0.0434, sep True True, W=I True)
+Q83 K=3 OK (Krawczyk ratio 1.05e-05, sep True True, W=I True)
+Q83 K=4 OK (Krawczyk ratio 5.01e-05, sep True True, W=I True)
+Q84 K=2 OK (Krawczyk ratio 7.49e-06, sep True True, W=I True)
+Q84 K=3 OK (Krawczyk ratio 2.14e-05, sep True True, W=I True)
+Q84 K=4 OK (Krawczyk ratio 1.69e-05, sep True True, W=I True)
+Q85 K=2 OK (Krawczyk ratio 6.72e-05, sep True True, W=I True)
+Q85 K=3 OK (Krawczyk ratio 5.08e-05, sep True True, W=I True)
+Q86 K=2 OK (Krawczyk ratio 9.29e-05, sep True True, W=I True)
+Q86 K=3 OK (Krawczyk ratio 0.000104, sep True True, W=I True)
+Q87 K=2 OK (Krawczyk ratio 2.72e-05, sep True True, W=I True)
+Q87 K=3 OK (Krawczyk ratio 6.99e-05, sep True True, W=I True)
+Q87 K=4 OK (Krawczyk ratio 0.000132, sep True True, W=I True)
+Q87 K=5 OK (Krawczyk ratio 2.07e-05, sep True True, W=I True)
+Q88 K=3 OK (Krawczyk ratio 0.00011, sep True True, W=I True)
+Q89 K=2 OK (Krawczyk ratio 0.00197, sep True True, W=I True)
+Q89 K=3 OK (Krawczyk ratio 0.000559, sep True True, W=I True)
+Q89 K=4 OK (Krawczyk ratio 0.00127, sep True True, W=I True)
+Q89 K=5 OK (Krawczyk ratio 0.000804, sep True True, W=I True)
+Q89 K=6 OK (Krawczyk ratio 0.000948, sep True True, W=I True)
+Q90 K=2 OK (Krawczyk ratio 0.00286, sep True True, W=I True)
+Q90 K=3 OK (Krawczyk ratio 0.000202, sep True True, W=I True)
+Q90 K=4 OK (Krawczyk ratio 0.000652, sep True True, W=I True)
+Q90 K=5 OK (Krawczyk ratio 0.000321, sep True True, W=I True)
+Q90 K=6 OK (Krawczyk ratio 0.000599, sep True True, W=I True)
+Q91 K=2 OK (Krawczyk ratio 0.0569, sep True True, W=I True)
+Q91 K=3 OK (Krawczyk ratio 0.000386, sep True True, W=I True)
+Q91 K=4 OK (Krawczyk ratio 0.000446, sep True True, W=I True)
+Q91 K=5 OK (Krawczyk ratio 0.0227, sep True True, W=I True)
+Q91 K=6 OK (Krawczyk ratio 0.00452, sep True True, W=I True)
+Q92 K=2 OK (Krawczyk ratio 5.57e-05, sep True True, W=I True)
+Q92 K=3 OK (Krawczyk ratio 0.177, sep True True, W=I True)
+Q92 K=4 OK (Krawczyk ratio 0.000443, sep True True, W=I True)
+Q92 K=5 OK (Krawczyk ratio 0.000141, sep True True, W=I True)
+Q93 K=2 OK (Krawczyk ratio 0.000577, sep True True, W=I True)
+Q93 K=3 OK (Krawczyk ratio 0.000211, sep True True, W=I True)
+Q93 K=4 OK (Krawczyk ratio 0.000288, sep True True, W=I True)
+Q94 K=2 OK (Krawczyk ratio 0.000777, sep True True, W=I True)
+Q94 K=3 OK (Krawczyk ratio 0.000666, sep True True, W=I True)
+Q94 K=4 OK (Krawczyk ratio 0.00134, sep True True, W=I True)
+Q96 K=2 OK (Krawczyk ratio 5.71e-05, sep True True, W=I True)
+Q96 K=3 OK (Krawczyk ratio 4.78e-05, sep True True, W=I True)
+Q96 K=4 OK (Krawczyk ratio 0.000286, sep True True, W=I True)
+Q96 K=5 OK (Krawczyk ratio 0.000499, sep True True, W=I True)
+Q97 K=2 OK (Krawczyk ratio 2.29e-05, sep True True, W=I True)
+Q97 K=3 OK (Krawczyk ratio 4.09e-05, sep True True, W=I True)
+Q97 K=4 OK (Krawczyk ratio 9.88e-05, sep True True, W=I True)
+Q97 K=5 OK (Krawczyk ratio 7.32e-05, sep True True, W=I True)
+Q97 K=6 OK (Krawczyk ratio 0.000111, sep True True, W=I True)
+Q98 K=2 OK (Krawczyk ratio 3.96e-05, sep True True, W=I True)
+Q98 K=3 OK (Krawczyk ratio 0.000133, sep True True, W=I True)
+Q98 K=4 OK (Krawczyk ratio 8.65e-05, sep True True, W=I True)
+Q98 K=5 OK (Krawczyk ratio 5.51e-05, sep True True, W=I True)
+Q99 K=2 OK (Krawczyk ratio 4.95e-05, sep True True, W=I True)
+Q99 K=3 OK (Krawczyk ratio 5.6e-05, sep True True, W=I True)
+Q99 K=4 OK (Krawczyk ratio 0.000235, sep True True, W=I True)
+Q99 K=5 OK (Krawczyk ratio 0.000659, sep True True, W=I True)
+Q100 K=2 OK (Krawczyk ratio 8.04e-05, sep True True, W=I True)
+Q100 K=3 OK (Krawczyk ratio 0.000328, sep True True, W=I True)
+Q101 K=2 OK (Krawczyk ratio 7.4e-05, sep True True, W=I True)
+Q101 K=3 OK (Krawczyk ratio 0.000322, sep True True, W=I True)
+Q102 K=2 OK (Krawczyk ratio 0.00101, sep True True, W=I True)
+Q102 K=3 OK (Krawczyk ratio 0.000233, sep True True, W=I True)
+ALL OK (324 lines)
+
+## sepcheck: python3 experiments/round36_coord_sepcheck.py certificates/round43_kfree_r39gaps_perm.txt
+29 PERM OK
+ALL OK
+
+## pointsolve: K values without an SU(3) point (200 starts)
+Q0 K=2 NOT FOUND (200 starts, 2.7s)
+Q1 K=2 NOT FOUND (200 starts, 2.8s)
+Q1 K=3 NOT FOUND (200 starts, 3.1s)
+Q10 K=2 NOT FOUND (200 starts, 2.9s)
+Q11 K=2 NOT FOUND (200 starts, 4.0s)
+Q12 K=2 NOT FOUND (200 starts, 3.5s)
+Q13 K=2 NOT FOUND (200 starts, 2.9s)
+Q15 K=2 NOT FOUND (200 starts, 4.0s)
+Q2 K=2 NOT FOUND (200 starts, 2.1s)
+Q26 K=2 NOT FOUND (200 starts, 3.0s)
+Q3 K=2 NOT FOUND (200 starts, 2.6s)
+Q4 K=2 NOT FOUND (200 starts, 2.8s)
+Q5 K=2 NOT FOUND (200 starts, 2.5s)
+Q5 K=3 NOT FOUND (200 starts, 2.6s)
+Q6 K=2 NOT FOUND (200 starts, 2.1s)
+Q7 K=2 NOT FOUND (200 starts, 2.3s)
+Q70 K=2 NOT FOUND (200 starts, 3.7s)
+Q75 K=2 NOT FOUND (200 starts, 2.8s)
+Q76 K=2 NOT FOUND (200 starts, 2.9s)
+Q77 K=2 NOT FOUND (200 starts, 3.0s)
+Q78 K=2 NOT FOUND (200 starts, 2.8s)
+Q8 K=2 NOT FOUND (200 starts, 2.2s)
+Q8 K=3 NOT FOUND (200 starts, 3.3s)
+Q88 K=2 NOT FOUND (200 starts, 3.4s)
+Q9 K=2 NOT FOUND (200 starts, 2.7s)
+Q95 K=2 NOT FOUND (200 starts, 5.1s)
+Q95 K=3 NOT FOUND (200 starts, 5.0s)
+Q95 K=4 NOT FOUND (200 starts, 3.9s)
+Q95 K=5 NOT FOUND (200 starts, 5.8s)
+
+## ptfix for entry 91
+Q91 K=2 FAIL (Krawczyk ratio 1.38, sep True True, W=I True)
+Q91 K=3 OK (Krawczyk ratio 0.000386, sep True True, W=I True)
+Q91 K=4 OK (Krawczyk ratio 0.000446, sep True True, W=I True)
+Q91 K=5 FAIL (Krawczyk ratio 1.06, sep True True, W=I True)
+Q91 K=6 OK (Krawczyk ratio 0.00452, sep True True, W=I True)
+FAILURES 2 (5 lines)
+Q91 K=2 replaced (start 6, 0.7s, r 3e-10) d1lb 0.876 d2lb 0.876
+Q91 K=5 replaced (start 32, 0.8s, r 3e-10) d1lb 0.615 d2lb 1.195
+rewrote pts_91.jsonl: 5 lines (2 replaced, 0 removed)
