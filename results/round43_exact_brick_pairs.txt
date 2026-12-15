@@ -1,0 +1,739 @@
+# Round 43, track exact: synthetic brick-wall pairs (round43_exact_brick.py gen) and their least joining caps (open42 --mincap)
+# sets: brick2b + brick3 (215 pairs, classes le19 / 2022) and brick5 (30 pairs, classes 'open': P2 + P4 > |W|)
+# META fields: set W n m P2 P3 P4 Estar k |u| |v| ladder-partner(0/1) found-by-Brick(u)(0/1) u v   (k = chain length of the generator before cyclic reduction)
+# MINCAP lines: open42 --mincap output; MID lines: round43_exact_brick.py mid (least |M| of a middle curve; "PropB bound" = bound of the first draft, superseded by Theorem 3' of research/round-43-exact.md section 3.1)
+META main xxxxxyXXYYYXXYXYYXy 19 4 6 9 12 13 1 9 9 0 1 yyyxxYXXX XXXYxyyxy
+META main xxxxxyXXYYYXXYXYYXy 19 4 6 9 12 13 1 9 9 0 1 YXYYXyxxx xxxyXXYYY
+META main xxxxxyXXYYYXXYXYYXy 19 4 6 9 12 13 2 18 18 0 1 YXYYXyxxxYXYYXyxxx xxxyXXYYYxxxyXXYYY
+META main xxxxxyXXYYYXXYXYYXy 19 4 6 9 12 13 2 18 18 0 1 xxxyXXYYYxxxyXXYYY YXYYXyxxxYXYYXyxxx
+META main xxxxxyXYXYYxYYYXy 17 4 6 8 10 11 1 8 8 0 1 XYXYYxYY XYYxYYYX
+META main xxxxxyXYXYYxYYYXy 17 4 6 8 10 11 1 8 8 0 1 xyyyXyyx yyXyyxyx
+META main xxxxxyXYXYYxYYYXy 17 4 6 8 10 11 2 16 16 0 1 XYYxYYYXXYYxYYYX XYXYYxYYXYXYYxYY
+META main xxxxxyXYXYYxYYYXy 17 4 6 8 10 11 2 16 16 0 1 yyXyyxyxyyXyyxyx xyyyXyyxxyyyXyyx
+META main xxxxyXXYYYYXXyxxxYY 19 3 6 9 12 11 1 8 8 0 1 XXyyXXXY YXXXXyyX
+META main xxxxyXXYYYYXXyxxxYY 19 3 6 9 12 11 1 8 8 0 1 xYYxxxxy yxxxYYxx
+META main xxxxyXXYYYYXXyxxxYY 19 3 6 9 12 11 2 16 16 0 1 yxxxYYxxyxxxYYxx xYYxxxxyxYYxxxxy
+META main xxxxyXXYYYYXXyxxxYY 19 3 6 9 12 11 2 16 16 0 1 xYYxxxxyxYYxxxxy yxxxYYxxyxxxYYxx
+META main xxxxyXXyxxxxYXyyyXY 19 4 7 9 12 13 1 8 8 0 1 YYYxyXXX XXXyxYYY
+META main xxxxyXXyxxxxYXyyyXY 19 4 7 9 12 13 1 8 8 0 1 XXXyxYYY YYYxyXXX
+META main xxxxyXXyxxxxYXyyyXY 19 4 7 9 12 13 2 16 16 0 1 YYYxyXXXYYYxyXXX XXXyxYYYXXXyxYYY
+META main xxxxyXXyxxxxYXyyyXY 19 4 7 9 12 13 2 16 16 0 1 yyyXYxxxyyyXYxxx xxxYXyyyxxxYXyyy
+META main xxxxyXYXXYXyxxxxYYY 19 4 6 9 12 13 1 9 9 0 1 YXXYXyxxx xxxyXYXXY
+META main xxxxyXYXXYXyxxxxYYY 19 4 6 9 12 13 1 9 9 0 1 yxxyxYXXX XXXYxyxxy
+META main xxxxyXYXXYXyxxxxYYY 19 4 6 9 12 13 2 18 18 0 1 XXXYxyxxyXXXYxyxxy yxxyxYXXXyxxyxYXXX
+META main xxxxyXYXXYXyxxxxYYY 19 4 6 9 12 13 3 27 27 0 1 yxxyxYXXXyxxyxYXXXyxxyxYXXX XXXYxyxxyXXXYxyxxyXXXYxyxxy
+META main xxxxyXYXyxxxxYYXXYY 19 4 6 9 11 11 1 9 9 0 1 xyxYXXXXy yXXXXYxyx
+META main xxxxyXYXyxxxxYYXXYY 19 4 6 9 11 11 1 9 9 0 1 XYXyxxxxY YxxxxyXYX
+META main xxxxyXYXyxxxxYYXXYY 19 4 6 9 11 11 2 18 18 0 1 yXXXXYxyxyXXXXYxyx xyxYXXXXyxyxYXXXXy
+META main xxxxyXYXyxxxxYYXXYY 19 4 6 9 11 11 2 18 18 0 1 xyxYXXXXyxyxYXXXXy yXXXXYxyxyXXXXYxyx
+META main xxxxyXYYxxYYYXy 15 3 5 7 9 9 1 7 7 0 1 XYYxxYY YxxYYYX
+META main xxxxyXYYxxYYYXy 15 3 5 7 9 9 1 7 7 0 1 YxxYYYX XYYxxYY
+META main xxxxyXYYxxYYYXy 15 3 5 7 9 9 2 14 14 0 1 XYYxxYYXYYxxYY YxxYYYXYxxYYYX
+META main xxxxyXYYxxYYYXy 15 3 5 7 9 9 2 14 14 0 1 xyyyXXyxyyyXXy yyXXyyxyyXXyyx
+META main xxxxyXyXYxyxYYYXyXy 19 3 6 9 12 11 1 9 7 0 1 XyXYxyxYY yxYYYXy
+META main xxxxyXyXYxyxYYYXyXy 19 3 6 9 12 11 1 7 9 0 1 yxYYYXy XyXYxyxYY
+META main xxxxyXyXYxyxYYYXyXy 19 3 6 9 12 11 2 14 18 0 1 yxYYYXyyxYYYXy XyXYxyxYYXyXYxyxYY
+META main xxxxyXyXYxyxYYYXyXy 19 3 6 9 12 11 2 18 14 0 1 XyXYxyxYYXyXYxyxYY yxYYYXyyxYYYXy
+META main xxxxyXyxxyxYxYxyyXY 19 3 6 9 12 11 1 9 9 0 1 xyyXYxxxx xyxYxYxyy
+META main xxxxyXyxxyxYxYxyyXY 19 3 6 9 12 11 1 9 9 0 1 YYXyXyXYX XXXXyxYYX
+META main xxxxyXyxxyxYxYxyyXY 19 3 6 9 12 11 2 18 18 0 1 XXXXyxYYXXXXXyxYYX YYXyXyXYXYYXyXyXYX
+META main xxxxyXyxxyxYxYxyyXY 19 3 6 9 12 11 2 18 18 0 1 xyxYxYxyyxyxYxYxyy xyyXYxxxxxyyXYxxxx
+META main xxxxyXyyXYxYYYXyXyy 19 4 7 9 12 13 1 8 8 0 1 YxYxyyyX yyXyxYYx
+META main xxxxyXyyXYxYYYXyXyy 19 4 7 9 12 13 1 8 8 0 1 XyyXYxYY xYYYXyXy
+META main xxxxyXyyXYxYYYXyXyy 19 4 7 9 12 13 2 16 16 0 1 yyXyxYYxyyXyxYYx YxYxyyyXYxYxyyyX
+META main xxxxyXyyXYxYYYXyXyy 19 4 7 9 12 13 2 16 16 0 1 xYYYXyXyxYYYXyXy XyyXYxYYXyyXYxYY
+META main xxxxyxyXXyXYYYYXXyy 19 3 6 9 12 11 1 9 9 0 1 xyXXyXYYY YxxYXYXXX
+META main xxxxyxyXXyXYYYYXXyy 19 3 6 9 12 11 1 9 9 0 1 YxxYXYXXX xyXXyXYYY
+META main xxxxyxyXXyXYYYYXXyy 19 3 6 9 12 11 2 18 18 0 1 YxxYXYXXXYxxYXYXXX xyXXyXYYYxyXXyXYYY
+META main xxxxyxyXXyXYYYYXXyy 19 3 6 9 12 11 2 18 18 0 1 yyyxYxxYXyyyxYxxYX xxxyxyXXyxxxyxyXXy
+META main xxxyXXYXYYXyyxYxxYY 19 3 6 9 11 9 1 9 9 0 1 yyxyxxYXX yXYYxyyxy
+META main xxxyXXYXYYXyyxYxxYY 19 3 6 9 11 9 1 9 9 0 1 yXYYxyyxy yyxyxxYXX
+META main xxxyXXYXYYXyyxYxxYY 19 3 6 9 11 9 2 18 18 0 1 xxyXXYXYYxxyXXYXYY YXYYXyyxYYXYYXyyxY
+META main xxxyXXYXYYXyyxYxxYY 19 3 6 9 11 9 2 18 18 0 1 YXYYXyyxYYXYYXyyxY xxyXXYXYYxxyXXYXYY
+META main xxxyXXYxYYXyyxYxxYY 19 3 6 8 11 9 1 9 9 0 1 YxYYXyyxY xxyXXYxYY
+META main xxxyXXYxYYXyyxYxxYY 19 3 6 8 11 9 1 9 9 0 1 yyXyxxYXX yXYYxyyXy
+META main xxxyXXYxYYXyyxYxxYY 19 3 6 8 11 9 2 18 18 0 1 xxyXXYxYYxxyXXYxYY YxYYXyyxYYxYYXyyxY
+META main xxxyXXYxYYXyyxYxxYY 19 3 6 8 11 9 2 18 18 0 1 yXYYxyyXyyXYYxyyXy yyXyxxYXXyyXyxxYXX
+META main xxxyXXyyyxxYXYxYYXY 19 4 7 9 11 11 1 9 9 0 1 yxyXXYYYx YxxYXXXyx
+META main xxxyXXyyyxxYXYxYYXY 19 4 7 9 11 11 1 9 9 0 1 XYxxxyXXy XyyyxxYXY
+META main xxxyXXyyyxxYXYxYYXY 19 4 7 9 11 11 2 18 18 0 1 XyyyxxYXYXyyyxxYXY XYxxxyXXyXYxxxyXXy
+META main xxxyXXyyyxxYXYxYYXY 19 4 7 9 11 11 3 27 27 0 1 XyyyxxYXYXyyyxxYXYXyyyxxYXY XYxxxyXXyXYxxxyXXyXYxxxyXXy
+META main xxxyXYXXyXyxYYxxYYY 19 4 6 9 11 11 1 9 9 0 1 XyxYYxxYY yxYXXXyyy
+META main xxxyXYXXyXyxYYxxYYY 19 4 6 9 11 11 1 9 9 0 1 YYYxxxyXY yyXXyyXYx
+META main xxxyXYXXyXyxYYxxYYY 19 4 6 9 11 11 4 18 18 0 1 yxYXXXyyyyxYXXXyyy XyxYYxxYYXyxYYxxYY
+META main xxxyXyxxYYxyxyyXY 17 3 6 8 10 9 1 8 8 0 1 XYxYXXXy YYXYXyyX
+META main xxxyXyxxYYxyxyyXY 17 3 6 8 10 9 1 8 8 0 1 xYYxyxyy YxxxyXyx
+META main xxxyXyxxYYxyxyyXY 17 3 6 8 10 9 2 16 16 0 1 YYXYXyyXYYXYXyyX XYxYXXXyXYxYXXXy
+META main xxxyXyxxYYxyxyyXY 17 3 6 8 10 9 2 16 16 0 1 YxxxyXyxYxxxyXyx xYYxyxyyxYYxyxyy
+META main xxxyXyxyxYYxYxyyyXY 19 4 7 9 12 13 1 9 7 0 1 xyyyXYxxx xxxyXyx
+META main xxxyXyxyxYYxYxyyyXY 19 4 7 9 12 13 1 7 9 0 1 XYxYXXX XXXyxYYYX
+META main xxxyXyxyxYYxYxyyyXY 19 4 7 9 12 13 2 18 14 0 1 XXXyxYYYXXXXyxYYYX XYxYXXXXYxYXXX
+META main xxxyXyxyxYYxYxyyyXY 19 4 7 9 12 13 2 14 18 0 1 xxxyXyxxxxyXyx xyyyXYxxxxyyyXYxxx
+META main xxxyxYxyyyxyXXXYYXY 19 3 6 9 12 11 1 7 9 0 1 yXYXXXy YxyyyxyXX
+META main xxxyxYxyyyxyXXXYYXY 19 3 6 9 12 11 1 9 7 0 1 YxyyyxyXX yXYXXXy
+META main xxxyxYxyyyxyXXXYYXY 19 3 6 9 12 11 2 18 14 0 1 xxYXYYYXyxxYXYYYXy YxxxyxYYxxxyxY
+META main xxxyxYxyyyxyXXXYYXY 19 3 6 9 12 11 3 27 21 0 1 xxYXYYYXyxxYXYYYXyxxYXYYYXy YxxxyxYYxxxyxYYxxxyxY
+META main xxxyyxYYXYXXyXYXXYY 19 4 7 9 12 13 1 8 8 0 1 YXXXyyxx yxyyXYYX
+META main xxxyyxYYXYXXyXYXXYY 19 4 7 9 12 13 1 8 8 0 1 xyyxYYXY XXYYxxxy
+META main xxxyyxYYXYXXyXYXXYY 19 4 7 9 12 13 2 16 16 0 1 yxyyXYYXyxyyXYYX YXXXyyxxYXXXyyxx
+META main xxxyyxYYXYXXyXYXXYY 19 4 7 9 12 13 2 16 16 0 1 YXXXyyxxYXXXyyxx yxyyXYYXyxyyXYYX
+META main xxxyyxyXXyXYYxYYxyy 19 4 6 9 11 11 1 9 9 0 1 XXXYYXyyX xxyyxyXXy
+META main xxxyyxyXXyXYYxYYxyy 19 4 6 9 11 11 1 9 9 0 1 xxyyxyXXy XXXYYXyyX
+META main xxxyyxyXXyXYYxYYxyy 19 4 6 9 11 11 2 18 18 0 1 XXXYYXyyXXXXYYXyyX xxyyxyXXyxxyyxyXXy
+META main xxxyyxyXXyXYYxYYxyy 19 4 6 9 11 11 2 18 18 0 1 xxyyxyXXyxxyyxyXXy XXXYYXyyXXXXYYXyyX
+META main xxxyyxyXYYxYxYXXYYY 19 3 6 9 11 9 1 9 9 0 1 yxyXYYxYx XYYYxxxyy
+META main xxxyyxyXYYxYxYXXYYY 19 3 6 9 11 9 1 9 9 0 1 XYYYxxxyy yxyXYYxYx
+META main xxxyyxyXYYxYxYXXYYY 19 3 6 9 11 9 2 18 18 0 1 XyXyyxYXYXyXyyxYXY YYXXXyyyxYYXXXyyyx
+META main xxxyyxyXYYxYxYXXYYY 19 3 6 9 11 9 3 27 27 0 1 XyXyyxYXYXyXyyxYXYXyXyyxYXY YYXXXyyyxYYXXXyyyxYYXXXyyyx
+META main xxyXYxyxYxYXyyXXyy 18 3 6 8 11 10 1 9 7 0 1 yxxyXYxyx XYYxxYY
+META main xxyXYxyxYxYXyyXXyy 18 3 6 8 11 10 1 7 9 0 1 yyXXyyx XYXyxYXXY
+META main xxyXYxyxYxYXyyXXyy 18 3 6 8 11 10 2 18 14 0 1 yxxyXYxyxyxxyXYxyx XYYxxYYXYYxxYY
+META main xxyXYxyxYxYXyyXXyy 18 3 6 8 11 10 3 27 21 0 1 XYXyxYXXYXYXyxYXXYXYXyxYXXY yyXXyyxyyXXyyxyyXXyyx
+META main xxyxyxYYxyxxyyXXyXY 19 3 6 9 11 9 1 9 9 0 1 xxYYXXYXy YXYXXyxYx
+META main xxyxyxYYxyxxyyXXyXY 19 3 6 9 11 9 1 9 9 0 1 XyXYxxyxy YxyxxyyXX
+META main xxyxyxYYxyxxyyXXyXY 19 3 6 9 11 9 2 18 18 0 1 XyXYxxyxyXyXYxxyxy YxyxxyyXXYxyxxyyXX
+META main xxyxyxYYxyxxyyXXyXY 19 3 6 9 11 9 2 18 18 0 1 YxyxxyyXXYxyxxyyXX XyXYxxyxyXyXYxxyxy
+META main xxxxxxyXXYXyyxYYYYXXy 21 5 7 10 13 15 1 10 10 0 1 xxyyyyXYYx yyyXYYxyxx
+META main xxxxxxyXXYXyyxYYYYXXy 21 5 7 10 13 15 1 10 10 0 1 yyyXYYxyxx xxyyyyXYYx
+META main xxxxxxyXXYXyyxYYYYXXy 21 5 7 10 13 15 2 20 20 0 1 XyyxYYYYXXXyyxYYYYXX XXYXyyxYYYXXYXyyxYYY
+META main xxxxxxyXXYXyyxYYYYXXy 21 5 7 10 13 15 2 20 20 0 1 yyyXYYxyxxyyyXYYxyxx xxyyyyXYYxxxyyyyXYYx
+META main xxxyXXYxxYXyyxyxYYXyy 21 5 7 10 13 15 1 10 10 0 1 YYXyyxxxyX XYxxYXyyxy
+META main xxxyXXYxxYXyyxyxYYXyy 21 5 7 10 13 15 1 10 10 0 1 XYxxYXyyxy YYXyyxxxyX
+META main xxxyXXYxxYXyyxyxYYXyy 21 5 7 10 13 15 2 20 20 0 1 YXYYxyXXyxYXYYxyXXyx xYXXXYYxyyxYXXXYYxyy
+META main xxxyXXYxxYXyyxyxYYXyy 21 5 7 10 13 15 3 30 30 0 1 YYXyyxxxyXYYXyyxxxyXYYXyyxxxyX XYxxYXyyxyXYxxYXyyxyXYxxYXyyxy
+META main xxxyXXyXYYxYXXyxxxYYY 21 4 7 10 12 11 1 10 10 0 1 yXyyxYxxYX XYxxyXyyxY
+META main xxxyXXyXYYxYXXyxxxYYY 21 4 7 10 12 11 1 10 10 0 1 yXYYxYXXyx xyXXyXYYxY
+META main xxxyXXyXYYxYXXyxxxYYY 21 4 7 10 12 11 2 20 20 0 1 xyXXyXYYxYxyXXyXYYxY yXYYxYXXyxyXYYxYXXyx
+META main xxxyXXyXYYxYXXyxxxYYY 21 4 7 10 12 11 2 20 20 0 1 yXYYxYXXyxyXYYxYXXyx xyXXyXYYxYxyXXyXYYxY
+META main xxxxxxyXXYYXyyxYYYXXy 21 5 7 10 12 13 1 10 10 0 1 xxyyyXYYxy yyXYYxyyxx
+META main xxxxxxyXXYYXyyxYYYXXy 21 5 7 10 12 13 1 10 10 0 1 yyXYYxyyxx xxyyyXYYxy
+META main xxxxxxyXXYYXyyxYYYXXy 21 5 7 10 12 13 2 20 20 0 1 YXyyxYYYXXYXyyxYYYXX XXYYXyyxYYXXYYXyyxYY
+META main xxxxxxyXXYYXyyxYYYXXy 21 5 7 10 12 13 2 20 20 0 1 XXYYXyyxYYXXYYXyyxYY YXyyxYYYXXYXyyxYYYXX
+META main xxxxxyxyXYXyyXYYYXyxy 21 4 7 10 13 13 1 8 10 0 1 yyXYYYXy xyXYXyyXYY
+META main xxxxxyxyXYXyyXYYYXyxy 21 4 7 10 13 13 1 10 8 0 1 xyXYXyyXYY yyXYYYXy
+META main xxxxxyxyXYXyyXYYYXyxy 21 4 7 10 13 13 2 20 16 0 1 xyXYXyyXYYxyXYXyyXYY yyXYYYXyyyXYYYXy
+META main xxxxxyxyXYXyyXYYYXyxy 21 4 7 10 13 13 2 16 20 0 1 yyXYYYXyyyXYYYXy xyXYXyyXYYxyXYXyyXYY
+META main xxxyXYYXXYxYYXYXXYXyy 21 4 7 9 12 11 1 10 10 0 1 xYYXYXXYXy xyyXyxxyyx
+META main xxxyXYYXXYxYYXYXXYXyy 21 4 7 9 12 11 1 10 10 0 1 XYYXXYxYYX YxyxxyxyyX
+META main xxxyXYYXXYxYYXYXXYXyy 21 4 7 9 12 11 2 20 20 0 1 YxyxxyxyyXYxyxxyxyyX XYYXXYxYYXXYYXXYxYYX
+META main xxxyXYYXXYxYYXYXXYXyy 21 4 7 9 12 11 2 20 20 0 1 XYYXXYxYYXXYYXXYxYYX YxyxxyxyyXYxyxxyxyyX
+META main xxxxxyXXYXyyXYYYYXXy 20 4 6 9 12 12 1 10 10 0 1 yyyxYYxyxx xxyyyyxYYx
+META main xxxxxyXXYXyyXYYYYXXy 20 4 6 9 12 12 1 10 10 0 1 xxyyyyxYYx yyyxYYxyxx
+META main xxxxxyXXYXyyXYYYYXXy 20 4 6 9 12 12 2 20 20 0 1 XXYXyyXYYYXXYXyyXYYY XyyXYYYYXXXyyXYYYYXX
+META main xxxxxyXXYXyyXYYYYXXy 20 4 6 9 12 12 2 20 20 0 1 XyyXYYYYXXXyyXYYYYXX XXYXyyXYYYXXYXyyXYYY
+META main xxxxyXXXYYXXyXYYxyXXY 21 4 7 10 13 13 1 10 8 0 1 yXYYxyXXYx xxyXXXYY
+META main xxxxyXXXYYXXyXYYxyXXY 21 4 7 10 13 13 1 8 10 0 1 xxyXXXYY yXYYxyXXYx
+META main xxxxyXXXYYXXyXYYxyXXY 21 4 7 10 13 13 2 20 16 0 1 XyxxYXyyxYXyxxYXyyxY yyxxxYXXyyxxxYXX
+META main xxxxyXXXYYXXyXYYxyXXY 21 4 7 10 13 13 3 30 24 0 1 XyxxYXyyxYXyxxYXyyxYXyxxYXyyxY yyxxxYXXyyxxxYXXyyxxxYXX
+META main xxxxxyXyXYXyyXYYYXyXy 21 4 7 9 12 11 1 10 10 0 1 XyXYXyyXYY XyyXYYYXyX
+META main xxxxxyXyXYXyyXYYYXyXy 21 4 7 9 12 11 1 10 10 0 1 xYxyyyxYYx yyxYYxyxYx
+META main xxxxxyXyXYXyyXYYYXyXy 21 4 7 9 12 11 3 30 30 0 1 xYxyyyxYYxxYxyyyxYYxxYxyyyxYYx yyxYYxyxYxyyxYYxyxYxyyxYYxyxYx
+META main xxxxxyXyXYXyyXYYYXyXy 21 4 7 9 12 11 3 30 30 0 1 XyXYXyyXYYXyXYXyyXYYXyXYXyyXYY XyyXYYYXyXXyyXYYYXyXXyyXYYYXyX
+META main xxxxxyXyXYYxxYYYYXyXy 21 4 7 9 12 11 1 10 10 0 1 YxxYYYYXyX XyXYYxxYYY
+META main xxxxxyXyXYYxxYYYYXyXy 21 4 7 9 12 11 1 10 10 0 1 XyXYYxxYYY YxxYYYYXyX
+META main xxxxxyXyXYYxxYYYYXyXy 21 4 7 9 12 11 2 20 20 0 1 YxxYYYYXyXYxxYYYYXyX XyXYYxxYYYXyXYYxxYYY
+META main xxxxxyXyXYYxxYYYYXyXy 21 4 7 9 12 11 2 20 20 0 1 XyXYYxxYYYXyXYYxxYYY YxxYYYYXyXYxxYYYYXyX
+META main xxxyxYXXYYYXyxyXyXYXY 21 4 7 10 12 11 1 10 10 0 1 yyyxxyXYXX XXYYYXyxyX
+META main xxxyxYXXYYYXyxyXyXYXY 21 4 7 10 12 11 1 10 10 0 1 XXYYYXyxyX yyyxxyXYXX
+META main xxxyxYXXYYYXyxyXyXYXY 21 4 7 10 12 11 2 20 20 0 1 xYXYxyyyxxxYXYxyyyxx xxyxYXXYYYxxyxYXXYYY
+META main xxxyxYXXYYYXyxyXyXYXY 21 4 7 10 12 11 2 20 20 0 1 xxyxYXXYYYxxyxYXXYYY xYXYxyyyxxxYXYxyyyxx
+META main xxxxxyXyyXXXXYYYxyxYY 21 4 8 10 13 13 1 8 10 0 1 YXyyyxxx yxYYxxxxxy
+META main xxxxxyXyyXXXXYYYxyxYY 21 4 8 10 13 13 1 10 8 0 1 YXXXXXyyXY XXXYYYxy
+META main xxxxxyXyyXXXXYYYxyxYY 21 4 8 10 13 13 2 20 16 0 1 YXXXXXyyXYYXXXXXyyXY XXXYYYxyXXXYYYxy
+META main xxxxxyXyyXXXXYYYxyxYY 21 4 8 10 13 13 2 16 20 0 1 YXyyyxxxYXyyyxxx yxYYxxxxxyyxYYxxxxxy
+META main xxxxxyXyyXYXyyXXXXYYY 21 4 7 10 12 11 1 10 10 0 1 xxxxyXyyXY yxxxxYYxyx
+META main xxxxxyXyyXYXyyXXXXYYY 21 4 7 10 12 11 1 10 10 0 1 yxxxxYYxyx xxxxyXyyXY
+META main xxxxxyXyyXYXyyXXXXYYY 21 4 7 10 12 11 2 20 20 0 1 yxYYxYXXXXyxYYxYXXXX XYXyyXXXXYXYXyyXXXXY
+META main xxxyxYYXXyyxYxYXXyxYY 21 4 8 10 13 13 1 10 8 0 1 xYYXXyyxYx xYxYXXyx
+META main xxxyxYYXXyyxYxYXXyxYY 21 4 8 10 13 13 1 8 10 0 1 XYxxyXyX XyXYYxxyyX
+META main xxxyxYYXXyyxYxYXXyxYY 21 4 8 10 13 13 2 16 20 0 1 xYxYXXyxxYxYXXyx xYYXXyyxYxxYYXXyyxYx
+META main xxxyxYYXXyyxYxYXXyxYY 21 4 8 10 13 13 2 20 16 0 1 XyXYYxxyyXXyXYYxxyyX XYxxyXyXXYxxyXyX
+META main xxxxyXXYYXyXYYYXYXyyy 21 4 7 10 12 11 1 10 10 0 1 xxxyXXYYXy YxyxyyyxYx
+META main xxxxyXXYYXyXYYYXYXyyy 21 4 7 10 12 11 1 10 10 0 1 YxyxyyyxYx xxxyXXYYXy
+META main xxxxyXXYYXyXYYYXYXyyy 21 4 7 10 12 11 2 20 20 0 1 YxyyxxYXXXYxyyxxYXXX XyXYYYXYXyXyXYYYXYXy
+META main xxxxyXXYYXyXYYYXYXyyy 21 4 7 10 12 11 3 30 30 0 1 XyXYYYXYXyXyXYYYXYXyXyXYYYXYXy YxyyxxYXXXYxyyxxYXXXYxyyxxYXXX
+META main xxxxyXXYYYYXXyxxyyxYY 21 4 7 10 13 13 1 10 10 0 1 yyxYYxxxxy yxxyyxYYxx
+META main xxxxyXXYYYYXXyxxyyxYY 21 4 7 10 13 13 1 10 10 0 1 yxxyyxYYxx yyxYYxxxxy
+META main xxxxyXXYYYYXXyxxyyxYY 21 4 7 10 13 13 2 20 20 0 1 XXyyXYYXXYXXyyXYYXXY YXXXXyyXYYYXXXXyyXYY
+META main xxxxyXXYYYYXXyxxyyxYY 21 4 7 10 13 13 3 30 30 0 1 yxxyyxYYxxyxxyyxYYxxyxxyyxYYxx yyxYYxxxxyyyxYYxxxxyyyxYYxxxxy
+META main xxxyxYxyyyxxxYXXYYXXy 21 4 7 10 13 13 1 10 8 0 1 xyXXXYYYXy yXYXXXYx
+META main xxxyxYxyyyxxxYXXYYXXy 21 4 7 10 13 13 1 8 10 0 1 XyxxxyxY YxyyyxxxYX
+META main xxxyxYxyyyxxxYXXYYXXy 21 4 7 10 13 13 2 20 16 0 1 xyXXXYYYXyxyXXXYYYXy yXYXXXYxyXYXXXYx
+META main xxxxxyxxYXyyXYYYXyxxY 21 4 8 10 13 13 1 9 9 0 1 xxYXyyXYY yXYYYXyxx
+META main xxxxxyxxYXyyXYYYXyxxY 21 4 8 10 13 13 1 9 9 0 1 yXYYYXyxx xxYXyyXYY
+META main xxxxxyxxYXyyXYYYXyxxY 21 4 8 10 13 13 2 18 18 0 1 XXYxyyyxYXXYxyyyxY yyxYYxyXXyyxYYxyXX
+META main xxxxxyxxYXyyXYYYXyxxY 21 4 8 10 13 13 3 27 27 0 1 yXYYYXyxxyXYYYXyxxyXYYYXyxx xxYXyyXYYxxYXyyXYYxxYXyyXYY
+META main xxxyxxYYYxyyXYYXyXyxy 21 4 8 10 14 15 1 10 10 0 1 yyXXYXXXYX YXyXyxyxxx
+META main xxxyxxYYYxyyXYYXyXyxy 21 4 8 10 14 15 1 10 10 0 1 YXyXyxyxxx yyXXYXXXYX
+META main xxxyxxYYYxyyXYYXyXyxy 21 4 8 10 14 15 4 20 20 0 1 XXXYXYxYxyXXXYXYxYxy xyxxxyxxYYxyxxxyxxYY
+META main xxxyxxYYYxyyXYYXyXyxy 21 4 8 10 14 15 4 20 20 0 1 yyXXYXXXYXyyXXYXXXYX YXyXyxyxxxYXyXyxyxxx
+META main xxxyxxyXXyXYXXyxyyxYY 21 4 7 10 13 13 1 10 8 0 1 YxxxyxxyXX yxyyxYYx
+META main xxxyxxyXXyXYXXyxyyxYY 21 4 7 10 13 13 1 8 10 0 1 yxyyxYYx YxxxyxxyXX
+META main xxxyxxyXXyXYXXyxyyxYY 21 4 7 10 13 13 2 16 20 0 1 yxyyxYYxyxyyxYYx YxxxyxxyXXYxxxyxxyXX
+META main xxxyxxyXXyXYXXyxyyxYY 21 4 7 10 13 13 2 20 16 0 1 xxYXXYXXXyxxYXXYXXXy XyyXYYXYXyyXYYXY
+META main xxxyxyXYYXXYXyyxYxyXy 21 4 7 10 13 13 1 10 8 0 1 yxYXYXXXYx XyyxYxyX
+META main xxxyxyXYYXXYXyyxYxyXy 21 4 7 10 13 13 1 8 10 0 1 XyyxYxyX yxYXYXXXYx
+META main xxxyxyXYYXXYXyyxYxyXy 21 4 7 10 13 13 4 20 16 0 1 yxYXYXXXYxyxYXYXXXYx XyyxYxyXXyyxYxyX
+META main xxxxyXYXyXyyXXYYXyXY 20 4 6 9 12 12 1 10 10 0 1 xYxyyxxYYx yxxYYxYxyx
+META main xxxxyXYXyXyyXXYYXyXY 20 4 6 9 12 12 1 10 10 0 1 yxxYYxYxyx xYxyyxxYYx
+META main xxxxyXYXyXyyXXYYXyXY 20 4 6 9 12 12 2 20 20 0 1 XyyXXYYXyXXyyXXYYXyX XYXyXyyXXYXYXyXyyXXY
+META main xxxxyXYXyXyyXXYYXyXY 20 4 6 9 12 12 3 30 30 0 1 XyyXXYYXyXXyyXXYYXyXXyyXXYYXyX XYXyXyyXXYXYXyXyyXXYXYXyXyyXXY
+META main xxxxyXYYXyXXXYYYXyXYY 21 5 7 10 13 15 1 10 10 0 1 XYYXyXXXYY XXXYYYXyXY
+META main xxxxyXYYXyXXXYYYXyXYY 21 5 7 10 13 15 1 10 10 0 1 yxYxyyyxxx yyxxxYxyyx
+META main xxxxyXYYXyXXXYYYXyXYY 21 5 7 10 13 15 3 30 30 0 1 XXXYYYXyXYXXXYYYXyXYXXXYYYXyXY XYYXyXXXYYXYYXyXXXYYXYYXyXXXYY
+META main xxxyxyXyxYXXYYxYxxYxy 21 3 6 9 12 9 1 10 10 0 1 XYXyXXyXyy xxYxyxxxyx
+META main xxxyxyXyxYXXYYxYxxYxy 21 3 6 9 12 9 1 10 10 0 1 XYXXXYXyXX YYxYxxYxyx
+META main xxxyxyXyxYXXYYxYxxYxy 21 3 6 9 12 9 2 20 20 0 1 XYXyXXyXyyXYXyXXyXyy xxYxyxxxyxxxYxyxxxyx
+META main xxxyxyXyxYXXYYxYxxYxy 21 3 6 9 12 9 2 20 20 0 1 XYXXXYXyXXXYXXXYXyXX YYxYxxYxyxYYxYxxYxyx
+META main xxxxyXYYxyxYxYYXXyyXY 21 3 6 9 12 9 1 9 9 0 1 xxxxyXYYx yXyXYXyyx
+META main xxxxyXYYxyxYxYYXXyyXY 21 3 6 9 12 9 1 9 9 0 1 XYYxyxYxY XyyxYXXXX
+META main xxxxyXYYxyxYxYYXXyyXY 21 3 6 9 12 9 2 18 18 0 1 xxxxyXYYxxxxxyXYYx yXyXYXyyxyXyXYXyyx
+META main xxxxyXYYxyxYxYYXXyyXY 21 3 6 9 12 9 2 18 18 0 1 XYYxyxYxYXYYxyxYxY XyyxYXXXXXyyxYXXXX
+META main xxxyxyXyyXXYXYYYxyxYY 21 4 7 10 13 13 1 10 8 0 1 yxYYxxxyxy YXyyyxyx
+META main xxxyxyXyyXXYXYYYxyxYY 21 4 7 10 13 13 1 8 10 0 1 YXyyyxyx yxYYxxxyxy
+META main xxxyxyXyyXXYXYYYxyxYY 21 4 7 10 13 13 2 16 20 0 1 XYXYYYxyXYXYYYxy YXYXXXyyXYYXYXXXyyXY
+META main xxxyxyXyyXXYXYYYxyxYY 21 4 7 10 13 13 2 20 16 0 1 YXYXXXyyXYYXYXXXyyXY XYXYYYxyXYXYYYxy
+META main xxxyxyxYYXXYXyyXYxyXy 21 4 7 10 13 13 1 8 10 0 1 XyyXYxyX yXYXYXXXYx
+META main xxxyxyxYYXXYXyyXYxyXy 21 4 7 10 13 13 1 10 8 0 1 yXYXYXXXYx XyyXYxyX
+META main xxxyxyxYYXXYXyyXYxyXy 21 4 7 10 13 13 2 20 16 0 1 yXYXYXXXYxyXYXYXXXYx XyyXYxyXXyyXYxyX
+META main xxxyxyxYYXXYXyyXYxyXy 21 4 7 10 13 13 3 30 24 0 1 XyxxxyxyxYXyxxxyxyxYXyxxxyxyxY xYXyxYYxxYXyxYYxxYXyxYYx
+META main xxxyxyyyXYXyyxxYXXXY 20 4 7 9 12 12 1 9 9 0 1 xxyxyyyXY XXYYxyxYY
+META main xxxyxyyyXYXyyxxYXXXY 20 4 7 9 12 12 1 9 9 0 1 XXYYxyxYY xxyxyyyXY
+META main xxxyxyyyXYXyyxxYXXXY 20 4 7 9 12 12 2 18 18 0 1 yxYYYXYXXyxYYYXYXX yyXYXyyxxyyXYXyyxx
+META main xxxyxyyyXYXyyxxYXXXY 20 4 7 9 12 12 3 27 27 0 1 yyXYXyyxxyyXYXyyxxyyXYXyyxx yxYYYXYXXyxYYYXYXXyxYYYXYXX
+META main xxxyyXXyXXyxyxxYxyXYY 21 4 7 10 13 13 1 9 9 0 1 xyXYYxxxy xyxxYxyXY
+META main xxxyyXXyXXyxyxxYxyXYY 21 4 7 10 13 13 1 9 9 0 1 yxYXyXXYX YXXXyyxYX
+META main xxxyyXXyXXyxyxxYxyXYY 21 4 7 10 13 13 2 18 18 0 1 xyXYYxxxyxyXYYxxxy xyxxYxyXYxyxxYxyXY
+META main xxxyyXXyXXyxyxxYxyXYY 21 4 7 10 13 13 2 18 18 0 1 yxYXyXXYXyxYXyXXYX YXXXyyxYXYXXXyyxYX
+META main xxxxyXYYYXyXyyxyxYYY 20 3 6 9 12 10 1 10 10 0 1 yxYYYxxxxy YxyyyxYXXX
+META main xxxxyXYYYXyXyyxyxYYY 20 3 6 9 12 10 1 10 10 0 1 xxxyXYYYXy YXXXXyyyXY
+META main xxxxyXYYYXyXyyxyxYYY 20 3 6 9 12 10 2 20 20 0 1 xxxyXYYYXyxxxyXYYYXy YXXXXyyyXYYXXXXyyyXY
+META main xxxxyXYYYXyXyyxyxYYY 20 3 6 9 12 10 2 20 20 0 1 YXXXXyyyXYYXXXXyyyXY xxxyXYYYXyxxxyXYYYXy
+META main xxxxyXXyyxYXyyXyxxxYY 21 4 7 10 12 11 1 10 10 0 1 XXXYxYYxyX yXYYxxYXXX
+META main xxxxyXXyyxYXyyXyxxxYY 21 4 7 10 12 11 1 10 10 0 1 xxxyXXyyxY xYXyyXyxxx
+META main xxxxyXXyyxYXyyXyxxxYY 21 4 7 10 12 11 2 20 20 0 1 xYXyyXyxxxxYXyyXyxxx xxxyXXyyxYxxxyXXyyxY
+META main xxxxyXXyyxYXyyXyxxxYY 21 4 7 10 12 11 2 20 20 0 1 yXYYxxYXXXyXYYxxYXXX XXXYxYYxyXXXXYxYYxyX
+META main xxxxxyXYXyyxyyxYYXyXY 21 4 7 10 13 13 1 10 10 0 1 yXYYXYYxyx xYxyyXYYXY
+META main xxxxxyXYXyyxyyxYYXyXY 21 4 7 10 13 13 1 10 10 0 1 yxyyxYYXyX XYXyyxyyxY
+META main xxxxxyXYXyyxyyxYYXyXY 21 4 7 10 13 13 2 20 20 0 1 yXYYXYYxyxyXYYXYYxyx xYxyyXYYXYxYxyyXYYXY
+META main xxxxxyXYXyyxyyxYYXyXY 21 4 7 10 13 13 2 20 20 0 1 yxyyxYYXyXyxyyxYYXyX XYXyyxyyxYXYXyyxyyxY
+META open xxxxxyXXXyxyXXyyXYXYY 21 4 8 10 14 15 1 10 10 0 1 YXYxxxYXXX xyXXyyXYXY
+META open xxxxxyXXXyxyXXyyXYXYY 21 4 8 10 14 15 1 10 10 0 1 yxyxYYxxYX xxxyXXXyxy
+META open xxxxxyXXXyxyXXyyXYXYY 21 4 8 10 14 15 2 20 20 0 1 YXYxxxYXXXYXYxxxYXXX xyXXyyXYXYxyXXyyXYXY
+META open xxxxxyXXXyxyXXyyXYXYY 21 4 8 10 14 15 3 30 30 0 1 xyXXyyXYXYxyXXyyXYXYxyXXyyXYXY YXYxxxYXXXYXYxxxYXXXYXYxxxYXXX
+META open xxxyXXyyxxyXyxxxYYYXy 21 5 8 10 14 17 1 10 8 0 1 yxxxyXXyyx yyxxyXyx
+META open xxxyXXyyxxyXyxxxYYYXy 21 5 8 10 14 17 1 8 10 0 1 yyxxyXyx yxxxyXXyyx
+META open xxxyXXyyxxyXyxxxYYYXy 21 5 8 10 14 17 2 20 16 0 1 yxxxyXXyyxyxxxyXXyyx yyxxyXyxyyxxyXyx
+META open xxxxyxxYYxxyxxxxyXyXy 21 6 8 10 15 21 1 10 10 0 1 XyxxxxyxxY YxxyxxxxyX
+META open xxxxyxxYYxxyxxxxyXyXy 21 6 8 10 15 21 1 10 10 0 1 xYXXXXYXXy yXXYXXXXYx
+META open xxxxyxxYYxxyxxxxyXyXy 21 6 8 10 15 21 2 20 20 0 1 YxxyxxxxyXYxxyxxxxyX XyxxxxyxxYXyxxxxyxxY
+META open xxxxyxxYYxxyxxxxyXyXy 21 6 8 10 15 21 3 30 30 0 1 xYXXXXYXXyxYXXXXYXXyxYXXXXYXXy yXXYXXXXYxyXXYXXXXYxyXXYXXXXYx
+META open xxxxyXYYYXXYXyXXyXYYY 21 5 8 10 14 17 1 10 10 0 1 yyyxYxxYxy YxyxxyyyxY
+META open xxxxyXYYYXXYXyXXyXYYY 21 5 8 10 14 17 1 10 10 0 1 yXYYYXXYXy YXyXXyXYYY
+META open xxxxyXYYYXXYXyXXyXYYY 21 5 8 10 14 17 2 20 20 0 1 YXyXXyXYYYYXyXXyXYYY yXYYYXXYXyyXYYYXXYXy
+META open xxxxyXXXYxYxxxYYXXXYY 21 4 8 10 14 15 1 10 10 0 1 yXXXyXyxxx XXXXyyxxxy
+META open xxxxyXXXYxYxxxYYXXXYY 21 4 8 10 14 15 1 10 10 0 1 YXXXYYxxxx XXXYxYxxxY
+META open xxxxyXXXYxYxxxYYXXXYY 21 4 8 10 14 15 2 20 20 0 1 XXXYxYxxxYXXXYxYxxxY YXXXYYxxxxYXXXYYxxxx
+META open xxxxyXXXYxYxxxYYXXXYY 21 4 8 10 14 15 2 20 20 0 1 YXXXYYxxxxYXXXYYxxxx XXXYxYxxxYXXXYxYxxxY
+META open xxxyXXYYxyxYXyXyyXYXy 21 5 8 10 14 17 1 10 10 0 1 yXyyXYXyxx xxYXXXYxyx
+META open xxxyXXYYxyxYXyXyyXYXy 21 5 8 10 14 17 1 10 10 0 1 XYXyxxxyXX XXYxyxYYxY
+META open xxxyXXYYxyxYXyXyyXYXy 21 5 8 10 14 17 3 30 30 0 1 xxYXXXYxyxxxYXXXYxyxxxYXXXYxyx yXyyXYXyxxyXyyXYXyxxyXyyXYXyxx
+META open xxxyXXYYxyxYXyXyyXYXy 21 5 8 10 14 17 4 20 20 0 1 xxYXXXYxyxxxYXXXYxyx yXyyXYXyxxyXyyXYXyxx
+META open xxxxyyXXXYYYxxyxyXXyy 21 5 8 10 14 17 1 10 8 0 1 yxxxYYXXXX xxYXYXXy
+META open xxxxyyXXXYYYxxyxyXXyy 21 5 8 10 14 17 1 8 10 0 1 YxxyxyXX xxxxyyXXXY
+META open xxxxyyXXXYYYxxyxyXXyy 21 5 8 10 14 17 2 20 16 0 1 xxxxyyXXXYxxxxyyXXXY YxxyxyXXYxxyxyXX
+META open xxxxyyXXXYYYxxyxyXXyy 21 5 8 10 14 17 2 16 20 0 1 xxYXYXXyxxYXYXXy yxxxYYXXXXyxxxYYXXXX
+META open xxxyxxYYYxyyXYYXyXyxy 21 4 8 10 14 15 1 10 10 0 1 yyXXYXXXYX YXyXyxyxxx
+META open xxxyxxYYYxyyXYYXyXyxy 21 4 8 10 14 15 1 10 10 0 1 YXyXyxyxxx yyXXYXXXYX
+META open xxxyxxYYYxyyXYYXyXyxy 21 4 8 10 14 15 2 20 20 0 1 yyXXYXXXYXyyXXYXXXYX YXyXyxyxxxYXyXyxyxxx
+META open xxxyxxYYYxyyXYYXyXyxy 21 4 8 10 14 15 2 20 20 0 1 YXyXyxyxxxYXyXyxyxxx yyXXYXXXYXyyXXYXXXYX
+MINCAP W xxxxxyXXYYYXXYXYYXy u yyyxxYXXX v XXXYxyyxy max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxxxyXXYYYXXYXYYXy u YXYYXyxxx v xxxyXXYYY max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxxxyXXYYYXXYXYYXy u YXYYXyxxxYXYYXyxxx v xxxyXXYYYxxxyXXYYY max 18 mincap 19 excess 1 ball 6
+MINCAP W xxxxxyXXYYYXXYXYYXy u xxxyXXYYYxxxyXXYYY v YXYYXyxxxYXYYXyxxx max 18 mincap 19 excess 1 ball 6
+MINCAP W xxxxxyXYXYYxYYYXy u XYXYYxYY v XYYxYYYX max 8 mincap 8 excess 0 ball 3
+MINCAP W xxxxxyXYXYYxYYYXy u xyyyXyyx v yyXyyxyx max 8 mincap 8 excess 0 ball 3
+MINCAP W xxxxxyXYXYYxYYYXy u XYYxYYYXXYYxYYYX v XYXYYxYYXYXYYxYY max 16 mincap 17 excess 1 ball 5
+MINCAP W xxxxxyXYXYYxYYYXy u yyXyyxyxyyXyyxyx v xyyyXyyxxyyyXyyx max 16 mincap 17 excess 1 ball 5
+MINCAP W xxxxyXXYYYYXXyxxxYY u XXyyXXXY v YXXXXyyX max 8 mincap 8 excess 0 ball 3
+MINCAP W xxxxyXXYYYYXXyxxxYY u xYYxxxxy v yxxxYYxx max 8 mincap 8 excess 0 ball 3
+MINCAP W xxxxyXXYYYYXXyxxxYY u yxxxYYxxyxxxYYxx v xYYxxxxyxYYxxxxy max 16 mincap 19 excess 3 ball 5
+MINCAP W xxxxyXXYYYYXXyxxxYY u xYYxxxxyxYYxxxxy v yxxxYYxxyxxxYYxx max 16 mincap 19 excess 3 ball 5
+MINCAP W xxxxyXXyxxxxYXyyyXY u YYYxyXXX v XXXyxYYY max 8 mincap 8 excess 0 ball 3
+MINCAP W xxxxyXXyxxxxYXyyyXY u XXXyxYYY v YYYxyXXX max 8 mincap 8 excess 0 ball 3
+MINCAP W xxxxyXXyxxxxYXyyyXY u YYYxyXXXYYYxyXXX v XXXyxYYYXXXyxYYY max 16 mincap 19 excess 3 ball 5
+MINCAP W xxxxyXXyxxxxYXyyyXY u yyyXYxxxyyyXYxxx v xxxYXyyyxxxYXyyy max 16 mincap 19 excess 3 ball 5
+MINCAP W xxxxyXYXXYXyxxxxYYY u YXXYXyxxx v xxxyXYXXY max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxxyXYXXYXyxxxxYYY u yxxyxYXXX v XXXYxyxxy max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxxyXYXXYXyxxxxYYY u XXXYxyxxyXXXYxyxxy v yxxyxYXXXyxxyxYXXX max 18 mincap 19 excess 1 ball 5
+MINCAP W xxxxyXYXXYXyxxxxYYY u yxxyxYXXXyxxyxYXXXyxxyxYXXX v XXXYxyxxyXXXYxyxxyXXXYxyxxy max 27 mincap 28 excess 1 ball 7
+MINCAP W xxxxyXYXyxxxxYYXXYY u xyxYXXXXy v yXXXXYxyx max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxxyXYXyxxxxYYXXYY u XYXyxxxxY v YxxxxyXYX max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxxyXYXyxxxxYYXXYY u yXXXXYxyxyXXXXYxyx v xyxYXXXXyxyxYXXXXy max 18 mincap 19 excess 1 ball 5
+MINCAP W xxxxyXYXyxxxxYYXXYY u xyxYXXXXyxyxYXXXXy v yXXXXYxyxyXXXXYxyx max 18 mincap 19 excess 1 ball 5
+MINCAP W xxxxyXYYxxYYYXy u XYYxxYY v YxxYYYX max 7 mincap 7 excess 0 ball 3
+MINCAP W xxxxyXYYxxYYYXy u YxxYYYX v XYYxxYY max 7 mincap 7 excess 0 ball 3
+MINCAP W xxxxyXYYxxYYYXy u XYYxxYYXYYxxYY v YxxYYYXYxxYYYX max 14 mincap 15 excess 1 ball 5
+MINCAP W xxxxyXYYxxYYYXy u xyyyXXyxyyyXXy v yyXXyyxyyXXyyx max 14 mincap 15 excess 1 ball 5
+MINCAP W xxxxyXyXYxyxYYYXyXy u XyXYxyxYY v yxYYYXy max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxxyXyXYxyxYYYXyXy u yxYYYXy v XyXYxyxYY max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxxyXyXYxyxYYYXyXy u yxYYYXyyxYYYXy v XyXYxyxYYXyXYxyxYY max 18 mincap 19 excess 1 ball 5
+MINCAP W xxxxyXyXYxyxYYYXyXy u XyXYxyxYYXyXYxyxYY v yxYYYXyyxYYYXy max 18 mincap 19 excess 1 ball 5
+MINCAP W xxxxyXyxxyxYxYxyyXY u xyyXYxxxx v xyxYxYxyy max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxxyXyxxyxYxYxyyXY u YYXyXyXYX v XXXXyxYYX max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxxyXyxxyxYxYxyyXY u XXXXyxYYXXXXXyxYYX v YYXyXyXYXYYXyXyXYX max 18 mincap 19 excess 1 ball 5
+MINCAP W xxxxyXyxxyxYxYxyyXY u xyxYxYxyyxyxYxYxyy v xyyXYxxxxxyyXYxxxx max 18 mincap 19 excess 1 ball 5
+MINCAP W xxxxyXyyXYxYYYXyXyy u YxYxyyyX v yyXyxYYx max 8 mincap 8 excess 0 ball 3
+MINCAP W xxxxyXyyXYxYYYXyXyy u XyyXYxYY v xYYYXyXy max 8 mincap 8 excess 0 ball 3
+MINCAP W xxxxyXyyXYxYYYXyXyy u yyXyxYYxyyXyxYYx v YxYxyyyXYxYxyyyX max 16 mincap 19 excess 3 ball 5
+MINCAP W xxxxyXyyXYxYYYXyXyy u xYYYXyXyxYYYXyXy v XyyXYxYYXyyXYxYY max 16 mincap 19 excess 3 ball 5
+MINCAP W xxxxyxyXXyXYYYYXXyy u xyXXyXYYY v YxxYXYXXX max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxxyxyXXyXYYYYXXyy u YxxYXYXXX v xyXXyXYYY max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxxyxyXXyXYYYYXXyy u YxxYXYXXXYxxYXYXXX v xyXXyXYYYxyXXyXYYY max 18 mincap 19 excess 1 ball 5
+MINCAP W xxxxyxyXXyXYYYYXXyy u yyyxYxxYXyyyxYxxYX v xxxyxyXXyxxxyxyXXy max 18 mincap 19 excess 1 ball 5
+MINCAP W xxxyXXYXYYXyyxYxxYY u yyxyxxYXX v yXYYxyyxy max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxyXXYXYYXyyxYxxYY u yXYYxyyxy v yyxyxxYXX max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxyXXYXYYXyyxYxxYY u xxyXXYXYYxxyXXYXYY v YXYYXyyxYYXYYXyyxY max 18 mincap 19 excess 1 ball 5
+MINCAP W xxxyXXYXYYXyyxYxxYY u YXYYXyyxYYXYYXyyxY v xxyXXYXYYxxyXXYXYY max 18 mincap 19 excess 1 ball 5
+MINCAP W xxxyXXYxYYXyyxYxxYY u YxYYXyyxY v xxyXXYxYY max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxyXXYxYYXyyxYxxYY u yyXyxxYXX v yXYYxyyXy max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxyXXYxYYXyyxYxxYY u xxyXXYxYYxxyXXYxYY v YxYYXyyxYYxYYXyyxY max 18 mincap 19 excess 1 ball 5
+MINCAP W xxxyXXYxYYXyyxYxxYY u yXYYxyyXyyXYYxyyXy v yyXyxxYXXyyXyxxYXX max 18 mincap 19 excess 1 ball 5
+MINCAP W xxxyXXyyyxxYXYxYYXY u yxyXXYYYx v YxxYXXXyx max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxyXXyyyxxYXYxYYXY u XYxxxyXXy v XyyyxxYXY max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxyXXyyyxxYXYxYYXY u XyyyxxYXYXyyyxxYXY v XYxxxyXXyXYxxxyXXy max 18 mincap 19 excess 1 ball 5
+MINCAP W xxxyXXyyyxxYXYxYYXY u XyyyxxYXYXyyyxxYXYXyyyxxYXY v XYxxxyXXyXYxxxyXXyXYxxxyXXy max 27 mincap 28 excess 1 ball 7
+MINCAP W xxxyXYXXyXyxYYxxYYY u XyxYYxxYY v yxYXXXyyy max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxyXYXXyXyxYYxxYYY u YYYxxxyXY v yyXXyyXYx max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxyXYXXyXyxYYxxYYY u yxYXXXyyyyxYXXXyyy v XyxYYxxYYXyxYYxxYY max 18 mincap 19 excess 1 ball 5
+MINCAP W xxxyXyxxYYxyxyyXY u XYxYXXXy v YYXYXyyX max 8 mincap 8 excess 0 ball 3
+MINCAP W xxxyXyxxYYxyxyyXY u xYYxyxyy v YxxxyXyx max 8 mincap 8 excess 0 ball 3
+MINCAP W xxxyXyxxYYxyxyyXY u YYXYXyyXYYXYXyyX v XYxYXXXyXYxYXXXy max 16 mincap 17 excess 1 ball 6
+MINCAP W xxxyXyxxYYxyxyyXY u YxxxyXyxYxxxyXyx v xYYxyxyyxYYxyxyy max 16 mincap 17 excess 1 ball 6
+MINCAP W xxxyXyxyxYYxYxyyyXY u xyyyXYxxx v xxxyXyx max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxyXyxyxYYxYxyyyXY u XYxYXXX v XXXyxYYYX max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxyXyxyxYYxYxyyyXY u XXXyxYYYXXXXyxYYYX v XYxYXXXXYxYXXX max 18 mincap 19 excess 1 ball 5
+MINCAP W xxxyXyxyxYYxYxyyyXY u xxxyXyxxxxyXyx v xyyyXYxxxxyyyXYxxx max 18 mincap 19 excess 1 ball 5
+MINCAP W xxxyxYxyyyxyXXXYYXY u yXYXXXy v YxyyyxyXX max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxyxYxyyyxyXXXYYXY u YxyyyxyXX v yXYXXXy max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxyxYxyyyxyXXXYYXY u xxYXYYYXyxxYXYYYXy v YxxxyxYYxxxyxY max 18 mincap 19 excess 1 ball 5
+MINCAP W xxxyxYxyyyxyXXXYYXY u xxYXYYYXyxxYXYYYXyxxYXYYYXy v YxxxyxYYxxxyxYYxxxyxY max 27 mincap 28 excess 1 ball 7
+MINCAP W xxxyyxYYXYXXyXYXXYY u YXXXyyxx v yxyyXYYX max 8 mincap 8 excess 0 ball 3
+MINCAP W xxxyyxYYXYXXyXYXXYY u xyyxYYXY v XXYYxxxy max 8 mincap 8 excess 0 ball 3
+MINCAP W xxxyyxYYXYXXyXYXXYY u yxyyXYYXyxyyXYYX v YXXXyyxxYXXXyyxx max 16 mincap 19 excess 3 ball 5
+MINCAP W xxxyyxYYXYXXyXYXXYY u YXXXyyxxYXXXyyxx v yxyyXYYXyxyyXYYX max 16 mincap 19 excess 3 ball 5
+MINCAP W xxxyyxyXXyXYYxYYxyy u XXXYYXyyX v xxyyxyXXy max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxyyxyXXyXYYxYYxyy u xxyyxyXXy v XXXYYXyyX max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxyyxyXXyXYYxYYxyy u XXXYYXyyXXXXYYXyyX v xxyyxyXXyxxyyxyXXy max 18 mincap 19 excess 1 ball 5
+MINCAP W xxxyyxyXXyXYYxYYxyy u xxyyxyXXyxxyyxyXXy v XXXYYXyyXXXXYYXyyX max 18 mincap 19 excess 1 ball 5
+MINCAP W xxxyyxyXYYxYxYXXYYY u yxyXYYxYx v XYYYxxxyy max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxyyxyXYYxYxYXXYYY u XYYYxxxyy v yxyXYYxYx max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxyyxyXYYxYxYXXYYY u XyXyyxYXYXyXyyxYXY v YYXXXyyyxYYXXXyyyx max 18 mincap 19 excess 1 ball 5
+MINCAP W xxxyyxyXYYxYxYXXYYY u XyXyyxYXYXyXyyxYXYXyXyyxYXY v YYXXXyyyxYYXXXyyyxYYXXXyyyx max 27 mincap 28 excess 1 ball 14
+MINCAP W xxyXYxyxYxYXyyXXyy u yxxyXYxyx v XYYxxYY max 9 mincap 9 excess 0 ball 3
+MINCAP W xxyXYxyxYxYXyyXXyy u yyXXyyx v XYXyxYXXY max 9 mincap 9 excess 0 ball 3
+MINCAP W xxyXYxyxYxYXyyXXyy u yxxyXYxyxyxxyXYxyx v XYYxxYYXYYxxYY max 18 mincap 18 excess 0 ball 5
+MINCAP W xxyXYxyxYxYXyyXXyy u XYXyxYXXYXYXyxYXXYXYXyxYXXY v yyXXyyxyyXXyyxyyXXyyx max 27 mincap 27 excess 0 ball 9
+MINCAP W xxyxyxYYxyxxyyXXyXY u xxYYXXYXy v YXYXXyxYx max 9 mincap 9 excess 0 ball 3
+MINCAP W xxyxyxYYxyxxyyXXyXY u XyXYxxyxy v YxyxxyyXX max 9 mincap 9 excess 0 ball 3
+MINCAP W xxyxyxYYxyxxyyXXyXY u XyXYxxyxyXyXYxxyxy v YxyxxyyXXYxyxxyyXX max 18 mincap 19 excess 1 ball 5
+MINCAP W xxyxyxYYxyxxyyXXyXY u YxyxxyyXXYxyxxyyXX v XyXYxxyxyXyXYxxyxy max 18 mincap 19 excess 1 ball 5
+MINCAP W xxxxxxyXXYXyyxYYYYXXy u xxyyyyXYYx v yyyXYYxyxx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxxxyXXYXyyxYYYYXXy u yyyXYYxyxx v xxyyyyXYYx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxxxyXXYXyyxYYYYXXy u XyyxYYYYXXXyyxYYYYXX v XXYXyyxYYYXXYXyyxYYY max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxxxxyXXYXyyxYYYYXXy u yyyXYYxyxxyyyXYYxyxx v xxyyyyXYYxxxyyyyXYYx max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxyXXYxxYXyyxyxYYXyy u YYXyyxxxyX v XYxxYXyyxy max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyXXYxxYXyyxyxYYXyy u XYxxYXyyxy v YYXyyxxxyX max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyXXYxxYXyyxyxYYXyy u YXYYxyXXyxYXYYxyXXyx v xYXXXYYxyyxYXXXYYxyy max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxyXXYxxYXyyxyxYYXyy u YYXyyxxxyXYYXyyxxxyXYYXyyxxxyX v XYxxYXyyxyXYxxYXyyxyXYxxYXyyxy max 30 mincap 31 excess 1 ball 7
+MINCAP W xxxyXXyXYYxYXXyxxxYYY u yXyyxYxxYX v XYxxyXyyxY max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyXXyXYYxYXXyxxxYYY u yXYYxYXXyx v xyXXyXYYxY max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyXXyXYYxYXXyxxxYYY u xyXXyXYYxYxyXXyXYYxY v yXYYxYXXyxyXYYxYXXyx max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxyXXyXYYxYXXyxxxYYY u yXYYxYXXyxyXYYxYXXyx v xyXXyXYYxYxyXXyXYYxY max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxxxxyXXYYXyyxYYYXXy u xxyyyXYYxy v yyXYYxyyxx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxxxyXXYYXyyxYYYXXy u yyXYYxyyxx v xxyyyXYYxy max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxxxyXXYYXyyxYYYXXy u YXyyxYYYXXYXyyxYYYXX v XXYYXyyxYYXXYYXyyxYY max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxxxxyXXYYXyyxYYYXXy u XXYYXyyxYYXXYYXyyxYY v YXyyxYYYXXYXyyxYYYXX max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxxxyxyXYXyyXYYYXyxy u yyXYYYXy v xyXYXyyXYY max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxxyxyXYXyyXYYYXyxy u xyXYXyyXYY v yyXYYYXy max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxxyxyXYXyyXYYYXyxy u xyXYXyyXYYxyXYXyyXYY v yyXYYYXyyyXYYYXy max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxxxyxyXYXyyXYYYXyxy u yyXYYYXyyyXYYYXy v xyXYXyyXYYxyXYXyyXYY max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxyXYYXXYxYYXYXXYXyy u xYYXYXXYXy v xyyXyxxyyx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyXYYXXYxYYXYXXYXyy u XYYXXYxYYX v YxyxxyxyyX max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyXYYXXYxYYXYXXYXyy u YxyxxyxyyXYxyxxyxyyX v XYYXXYxYYXXYYXXYxYYX max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxyXYYXXYxYYXYXXYXyy u XYYXXYxYYXXYYXXYxYYX v YxyxxyxyyXYxyxxyxyyX max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxxxyXXYXyyXYYYYXXy u yyyxYYxyxx v xxyyyyxYYx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxxyXXYXyyXYYYYXXy u xxyyyyxYYx v yyyxYYxyxx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxxyXXYXyyXYYYYXXy u XXYXyyXYYYXXYXyyXYYY v XyyXYYYYXXXyyXYYYYXX max 20 mincap 20 excess 0 ball 6
+MINCAP W xxxxxyXXYXyyXYYYYXXy u XyyXYYYYXXXyyXYYYYXX v XXYXyyXYYYXXYXyyXYYY max 20 mincap 20 excess 0 ball 6
+MINCAP W xxxxyXXXYYXXyXYYxyXXY u yXYYxyXXYx v xxyXXXYY max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxyXXXYYXXyXYYxyXXY u xxyXXXYY v yXYYxyXXYx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxyXXXYYXXyXYYxyXXY u XyxxYXyyxYXyxxYXyyxY v yyxxxYXXyyxxxYXX max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxxyXXXYYXXyXYYxyXXY u XyxxYXyyxYXyxxYXyyxYXyxxYXyyxY v yyxxxYXXyyxxxYXXyyxxxYXX max 30 mincap 31 excess 1 ball 7
+MINCAP W xxxxxyXyXYXyyXYYYXyXy u XyXYXyyXYY v XyyXYYYXyX max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxxyXyXYXyyXYYYXyXy u xYxyyyxYYx v yyxYYxyxYx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxxyXyXYXyyXYYYXyXy u xYxyyyxYYxxYxyyyxYYxxYxyyyxYYx v yyxYYxyxYxyyxYYxyxYxyyxYYxyxYx max 30 mincap 31 excess 1 ball 7
+MINCAP W xxxxxyXyXYXyyXYYYXyXy u XyXYXyyXYYXyXYXyyXYYXyXYXyyXYY v XyyXYYYXyXXyyXYYYXyXXyyXYYYXyX max 30 mincap 31 excess 1 ball 7
+MINCAP W xxxxxyXyXYYxxYYYYXyXy u YxxYYYYXyX v XyXYYxxYYY max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxxyXyXYYxxYYYYXyXy u XyXYYxxYYY v YxxYYYYXyX max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxxyXyXYYxxYYYYXyXy u YxxYYYYXyXYxxYYYYXyX v XyXYYxxYYYXyXYYxxYYY max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxxxyXyXYYxxYYYYXyXy u XyXYYxxYYYXyXYYxxYYY v YxxYYYYXyXYxxYYYYXyX max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxyxYXXYYYXyxyXyXYXY u yyyxxyXYXX v XXYYYXyxyX max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyxYXXYYYXyxyXyXYXY u XXYYYXyxyX v yyyxxyXYXX max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyxYXXYYYXyxyXyXYXY u xYXYxyyyxxxYXYxyyyxx v xxyxYXXYYYxxyxYXXYYY max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxyxYXXYYYXyxyXyXYXY u xxyxYXXYYYxxyxYXXYYY v xYXYxyyyxxxYXYxyyyxx max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxxxyXyyXXXXYYYxyxYY u YXyyyxxx v yxYYxxxxxy max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxxyXyyXXXXYYYxyxYY u YXXXXXyyXY v XXXYYYxy max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxxyXyyXXXXYYYxyxYY u YXXXXXyyXYYXXXXXyyXY v XXXYYYxyXXXYYYxy max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxxxyXyyXXXXYYYxyxYY u YXyyyxxxYXyyyxxx v yxYYxxxxxyyxYYxxxxxy max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxxxyXyyXYXyyXXXXYYY u xxxxyXyyXY v yxxxxYYxyx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxxyXyyXYXyyXXXXYYY u yxxxxYYxyx v xxxxyXyyXY max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxxyXyyXYXyyXXXXYYY u yxYYxYXXXXyxYYxYXXXX v XYXyyXXXXYXYXyyXXXXY max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxyxYYXXyyxYxYXXyxYY u xYYXXyyxYx v xYxYXXyx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyxYYXXyyxYxYXXyxYY u XYxxyXyX v XyXYYxxyyX max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyxYYXXyyxYxYXXyxYY u xYxYXXyxxYxYXXyx v xYYXXyyxYxxYYXXyyxYx max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxyxYYXXyyxYxYXXyxYY u XyXYYxxyyXXyXYYxxyyX v XYxxyXyXXYxxyXyX max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxxyXXYYXyXYYYXYXyyy u xxxyXXYYXy v YxyxyyyxYx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxyXXYYXyXYYYXYXyyy u YxyxyyyxYx v xxxyXXYYXy max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxyXXYYXyXYYYXYXyyy u YxyyxxYXXXYxyyxxYXXX v XyXYYYXYXyXyXYYYXYXy max 20 mincap 21 excess 1 ball 7
+MINCAP W xxxxyXXYYXyXYYYXYXyyy u XyXYYYXYXyXyXYYYXYXyXyXYYYXYXy v YxyyxxYXXXYxyyxxYXXXYxyyxxYXXX max 30 mincap 31 excess 1 ball 69
+MINCAP W xxxxyXXYYYYXXyxxyyxYY u yyxYYxxxxy v yxxyyxYYxx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxyXXYYYYXXyxxyyxYY u yxxyyxYYxx v yyxYYxxxxy max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxyXXYYYYXXyxxyyxYY u XXyyXYYXXYXXyyXYYXXY v YXXXXyyXYYYXXXXyyXYY max 20 mincap 21 excess 1 ball 6
+MINCAP W xxxxyXXYYYYXXyxxyyxYY u yxxyyxYYxxyxxyyxYYxxyxxyyxYYxx v yyxYYxxxxyyyxYYxxxxyyyxYYxxxxy max 30 mincap 31 excess 1 ball 10
+MINCAP W xxxyxYxyyyxxxYXXYYXXy u xyXXXYYYXy v yXYXXXYx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyxYxyyyxxxYXXYYXXy u XyxxxyxY v YxyyyxxxYX max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyxYxyyyxxxYXXYYXXy u xyXXXYYYXyxyXXXYYYXy v yXYXXXYxyXYXXXYx max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxxxyxxYXyyXYYYXyxxY u xxYXyyXYY v yXYYYXyxx max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxxxyxxYXyyXYYYXyxxY u yXYYYXyxx v xxYXyyXYY max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxxxyxxYXyyXYYYXyxxY u XXYxyyyxYXXYxyyyxY v yyxYYxyXXyyxYYxyXX max 18 mincap 21 excess 3 ball 5
+MINCAP W xxxxxyxxYXyyXYYYXyxxY u yXYYYXyxxyXYYYXyxxyXYYYXyxx v xxYXyyXYYxxYXyyXYYxxYXyyXYY max 27 mincap 30 excess 3 ball 7
+MINCAP W xxxyxxYYYxyyXYYXyXyxy u yyXXYXXXYX v YXyXyxyxxx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyxxYYYxyyXYYXyXyxy u YXyXyxyxxx v yyXXYXXXYX max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyxxYYYxyyXYYXyXyxy u XXXYXYxYxyXXXYXYxYxy v xyxxxyxxYYxyxxxyxxYY max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxyxxYYYxyyXYYXyXyxy u yyXXYXXXYXyyXXYXXXYX v YXyXyxyxxxYXyXyxyxxx max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxyxxyXXyXYXXyxyyxYY u YxxxyxxyXX v yxyyxYYx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyxxyXXyXYXXyxyyxYY u yxyyxYYx v YxxxyxxyXX max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyxxyXXyXYXXyxyyxYY u yxyyxYYxyxyyxYYx v YxxxyxxyXXYxxxyxxyXX max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxyxxyXXyXYXXyxyyxYY u xxYXXYXXXyxxYXXYXXXy v XyyXYYXYXyyXYYXY max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxyxyXYYXXYXyyxYxyXy u yxYXYXXXYx v XyyxYxyX max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyxyXYYXXYXyyxYxyXy u XyyxYxyX v yxYXYXXXYx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyxyXYYXXYXyyxYxyXy u yxYXYXXXYxyxYXYXXXYx v XyyxYxyXXyyxYxyX max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxxyXYXyXyyXXYYXyXY u xYxyyxxYYx v yxxYYxYxyx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxyXYXyXyyXXYYXyXY u yxxYYxYxyx v xYxyyxxYYx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxyXYXyXyyXXYYXyXY u XyyXXYYXyXXyyXXYYXyX v XYXyXyyXXYXYXyXyyXXY max 20 mincap 20 excess 0 ball 5
+MINCAP W xxxxyXYXyXyyXXYYXyXY u XyyXXYYXyXXyyXXYYXyXXyyXXYYXyX v XYXyXyyXXYXYXyXyyXXYXYXyXyyXXY max 30 mincap 30 excess 0 ball 7
+MINCAP W xxxxyXYYXyXXXYYYXyXYY u XYYXyXXXYY v XXXYYYXyXY max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxyXYYXyXXXYYYXyXYY u yxYxyyyxxx v yyxxxYxyyx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxyXYYXyXXXYYYXyXYY u XXXYYYXyXYXXXYYYXyXYXXXYYYXyXY v XYYXyXXXYYXYYXyXXXYYXYYXyXXXYY max 30 mincap 31 excess 1 ball 7
+MINCAP W xxxyxyXyxYXXYYxYxxYxy u XYXyXXyXyy v xxYxyxxxyx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyxyXyxYXXYYxYxxYxy u XYXXXYXyXX v YYxYxxYxyx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyxyXyxYXXYYxYxxYxy u XYXyXXyXyyXYXyXXyXyy v xxYxyxxxyxxxYxyxxxyx max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxyxyXyxYXXYYxYxxYxy u XYXXXYXyXXXYXXXYXyXX v YYxYxxYxyxYYxYxxYxyx max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxxyXYYxyxYxYYXXyyXY u xxxxyXYYx v yXyXYXyyx max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxxyXYYxyxYxYYXXyyXY u XYYxyxYxY v XyyxYXXXX max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxxyXYYxyxYxYYXXyyXY u xxxxyXYYxxxxxyXYYx v yXyXYXyyxyXyXYXyyx max 18 mincap 21 excess 3 ball 5
+MINCAP W xxxxyXYYxyxYxYYXXyyXY u XYYxyxYxYXYYxyxYxY v XyyxYXXXXXyyxYXXXX max 18 mincap 21 excess 3 ball 5
+MINCAP W xxxyxyXyyXXYXYYYxyxYY u yxYYxxxyxy v YXyyyxyx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyxyXyyXXYXYYYxyxYY u YXyyyxyx v yxYYxxxyxy max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyxyXyyXXYXYYYxyxYY u XYXYYYxyXYXYYYxy v YXYXXXyyXYYXYXXXyyXY max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxyxyXyyXXYXYYYxyxYY u YXYXXXyyXYYXYXXXyyXY v XYXYYYxyXYXYYYxy max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxyxyxYYXXYXyyXYxyXy u XyyXYxyX v yXYXYXXXYx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyxyxYYXXYXyyXYxyXy u yXYXYXXXYx v XyyXYxyX max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyxyxYYXXYXyyXYxyXy u yXYXYXXXYxyXYXYXXXYx v XyyXYxyXXyyXYxyX max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxyxyxYYXXYXyyXYxyXy u XyxxxyxyxYXyxxxyxyxYXyxxxyxyxY v xYXyxYYxxYXyxYYxxYXyxYYx max 30 mincap 31 excess 1 ball 7
+MINCAP W xxxyxyyyXYXyyxxYXXXY u xxyxyyyXY v XXYYxyxYY max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxyxyyyXYXyyxxYXXXY u XXYYxyxYY v xxyxyyyXY max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxyxyyyXYXyyxxYXXXY u yxYYYXYXXyxYYYXYXX v yyXYXyyxxyyXYXyyxx max 18 mincap 20 excess 2 ball 5
+MINCAP W xxxyxyyyXYXyyxxYXXXY u yyXYXyyxxyyXYXyyxxyyXYXyyxx v yxYYYXYXXyxYYYXYXXyxYYYXYXX max 27 mincap 29 excess 2 ball 7
+MINCAP W xxxyyXXyXXyxyxxYxyXYY u xyXYYxxxy v xyxxYxyXY max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxyyXXyXXyxyxxYxyXYY u yxYXyXXYX v YXXXyyxYX max 9 mincap 9 excess 0 ball 3
+MINCAP W xxxyyXXyXXyxyxxYxyXYY u xyXYYxxxyxyXYYxxxy v xyxxYxyXYxyxxYxyXY max 18 mincap 21 excess 3 ball 5
+MINCAP W xxxyyXXyXXyxyxxYxyXYY u yxYXyXXYXyxYXyXXYX v YXXXyyxYXYXXXyyxYX max 18 mincap 21 excess 3 ball 5
+MINCAP W xxxxyXYYYXyXyyxyxYYY u yxYYYxxxxy v YxyyyxYXXX max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxyXYYYXyXyyxyxYYY u xxxyXYYYXy v YXXXXyyyXY max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxyXYYYXyXyyxyxYYY u xxxyXYYYXyxxxyXYYYXy v YXXXXyyyXYYXXXXyyyXY max 20 mincap 20 excess 0 ball 5
+MINCAP W xxxxyXYYYXyXyyxyxYYY u YXXXXyyyXYYXXXXyyyXY v xxxyXYYYXyxxxyXYYYXy max 20 mincap 20 excess 0 ball 5
+MINCAP W xxxxyXXyyxYXyyXyxxxYY u XXXYxYYxyX v yXYYxxYXXX max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxyXXyyxYXyyXyxxxYY u xxxyXXyyxY v xYXyyXyxxx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxyXXyyxYXyyXyxxxYY u xYXyyXyxxxxYXyyXyxxx v xxxyXXyyxYxxxyXXyyxY max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxxyXXyyxYXyyXyxxxYY u yXYYxxYXXXyXYYxxYXXX v XXXYxYYxyXXXXYxYYxyX max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxxxyXYXyyxyyxYYXyXY u yXYYXYYxyx v xYxyyXYYXY max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxxyXYXyyxyyxYYXyXY u yxyyxYYXyX v XYXyyxyyxY max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxxyXYXyyxyyxYYXyXY u yXYYXYYxyxyXYYXYYxyx v xYxyyXYYXYxYxyyXYYXY max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxxxyXYXyyxyyxYYXyXY u yxyyxYYXyXyxyyxYYXyX v XYXyyxyyxYXYXyyxyyxY max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxxxyXXXyxyXXyyXYXYY u YXYxxxYXXX v xyXXyyXYXY max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxxyXXXyxyXXyyXYXYY u yxyxYYxxYX v xxxyXXXyxy max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxxyXXXyxyXXyyXYXYY u YXYxxxYXXXYXYxxxYXXX v xyXXyyXYXYxyXXyyXYXY max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxxxyXXXyxyXXyyXYXYY u xyXXyyXYXYxyXXyyXYXYxyXXyyXYXY v YXYxxxYXXXYXYxxxYXXXYXYxxxYXXX max 30 mincap 31 excess 1 ball 63
+MINCAP W xxxyXXyyxxyXyxxxYYYXy u yxxxyXXyyx v yyxxyXyx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyXXyyxxyXyxxxYYYXy u yyxxyXyx v yxxxyXXyyx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyXXyyxxyXyxxxYYYXy u yxxxyXXyyxyxxxyXXyyx v yyxxyXyxyyxxyXyx max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxxyxxYYxxyxxxxyXyXy u XyxxxxyxxY v YxxyxxxxyX max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxyxxYYxxyxxxxyXyXy u xYXXXXYXXy v yXXYXXXXYx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxyxxYYxxyxxxxyXyXy u YxxyxxxxyXYxxyxxxxyX v XyxxxxyxxYXyxxxxyxxY max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxxyxxYYxxyxxxxyXyXy u xYXXXXYXXyxYXXXXYXXyxYXXXXYXXy v yXXYXXXXYxyXXYXXXXYxyXXYXXXXYx max 30 mincap 31 excess 1 ball 7
+MINCAP W xxxxyXYYYXXYXyXXyXYYY u yyyxYxxYxy v YxyxxyyyxY max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxyXYYYXXYXyXXyXYYY u yXYYYXXYXy v YXyXXyXYYY max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxyXYYYXXYXyXXyXYYY u YXyXXyXYYYYXyXXyXYYY v yXYYYXXYXyyXYYYXXYXy max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxxyXXXYxYxxxYYXXXYY u yXXXyXyxxx v XXXXyyxxxy max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxyXXXYxYxxxYYXXXYY u YXXXYYxxxx v XXXYxYxxxY max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxyXXXYxYxxxYYXXXYY u XXXYxYxxxYXXXYxYxxxY v YXXXYYxxxxYXXXYYxxxx max 20 mincap 21 excess 1 ball 6
+MINCAP W xxxxyXXXYxYxxxYYXXXYY u YXXXYYxxxxYXXXYYxxxx v XXXYxYxxxYXXXYxYxxxY max 20 mincap 21 excess 1 ball 6
+MINCAP W xxxyXXYYxyxYXyXyyXYXy u yXyyXYXyxx v xxYXXXYxyx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyXXYYxyxYXyXyyXYXy u XYXyxxxyXX v XXYxyxYYxY max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyXXYYxyxYXyXyyXYXy u xxYXXXYxyxxxYXXXYxyxxxYXXXYxyx v yXyyXYXyxxyXyyXYXyxxyXyyXYXyxx max 30 mincap 31 excess 1 ball 11
+MINCAP W xxxyXXYYxyxYXyXyyXYXy u xxYXXXYxyxxxYXXXYxyx v yXyyXYXyxxyXyyXYXyxx max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxxyyXXXYYYxxyxyXXyy u yxxxYYXXXX v xxYXYXXy max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxyyXXXYYYxxyxyXXyy u YxxyxyXX v xxxxyyXXXY max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxxyyXXXYYYxxyxyXXyy u xxxxyyXXXYxxxxyyXXXY v YxxyxyXXYxxyxyXX max 20 mincap 21 excess 1 ball 7
+MINCAP W xxxxyyXXXYYYxxyxyXXyy u xxYXYXXyxxYXYXXy v yxxxYYXXXXyxxxYYXXXX max 20 mincap 21 excess 1 ball 7
+MINCAP W xxxyxxYYYxyyXYYXyXyxy u yyXXYXXXYX v YXyXyxyxxx max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyxxYYYxyyXYYXyXyxy u YXyXyxyxxx v yyXXYXXXYX max 10 mincap 10 excess 0 ball 3
+MINCAP W xxxyxxYYYxyyXYYXyXyxy u yyXXYXXXYXyyXXYXXXYX v YXyXyxyxxxYXyXyxyxxx max 20 mincap 21 excess 1 ball 5
+MINCAP W xxxyxxYYYxyyXYYXyXyxy u YXyXyxyxxxYXyXyxyxxx v yyXXYXXXYXyyXXYXXXYX max 20 mincap 21 excess 1 ball 5
+MID W xxxxxyXXYYYXXYXYYXy u yyyxxYXXX v XXXYxyyxy |u| 9 |v| 9 least |M| 4 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxxxyXXYYYXXYXYYXy u YXYYXyxxx v xxxyXXYYY |u| 9 |v| 9 least |M| 4 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxxxyXXYYYXXYXYYXy u YXYYXyxxxYXYYXyxxx v xxxyXXYYYxxxyXXYYY |u| 18 |v| 18 least |M| 8 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxxxyXXYYYXXYXYYXy u xxxyXXYYYxxxyXXYYY v YXYYXyxxxYXYYXyxxx |u| 18 |v| 18 least |M| 8 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxxxyXYXYYxYYYXy u XYXYYxYY v XYYxYYYX |u| 8 |v| 8 least |M| 5 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxxxyXYXYYxYYYXy u xyyyXyyx v yyXyyxyx |u| 8 |v| 8 least |M| 5 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxxxyXYXYYxYYYXy u XYYxYYYXXYYxYYYX v XYXYYxYYXYXYYxYY |u| 16 |v| 16 least |M| 10 m 4 2P4-n 3 excess 1 PropB bound 8
+MID W xxxxxyXYXYYxYYYXy u yyXyyxyxyyXyyxyx v xyyyXyyxxyyyXyyx |u| 16 |v| 16 least |M| 10 m 4 2P4-n 3 excess 1 PropB bound 8
+MID W xxxxyXXYYYYXXyxxxYY u XXyyXXXY v YXXXXyyX |u| 8 |v| 8 least |M| 5 m 3 2P4-n 5 excess 0 PropB bound 6
+MID W xxxxyXXYYYYXXyxxxYY u xYYxxxxy v yxxxYYxx |u| 8 |v| 8 least |M| 5 m 3 2P4-n 5 excess 0 PropB bound 6
+MID W xxxxyXXYYYYXXyxxxYY u yxxxYYxxyxxxYYxx v xYYxxxxyxYYxxxxy |u| 16 |v| 16 least |M| 10 m 3 2P4-n 5 excess 3 PropB bound 6
+MID W xxxxyXXYYYYXXyxxxYY u xYYxxxxyxYYxxxxy v yxxxYYxxyxxxYYxx |u| 16 |v| 16 least |M| 10 m 3 2P4-n 5 excess 3 PropB bound 6
+MID W xxxxyXXyxxxxYXyyyXY u YYYxyXXX v XXXyxYYY |u| 8 |v| 8 least |M| 3 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxxyXXyxxxxYXyyyXY u XXXyxYYY v YYYxyXXX |u| 8 |v| 8 least |M| 3 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxxyXXyxxxxYXyyyXY u YYYxyXXXYYYxyXXX v XXXyxYYYXXXyxYYY |u| 16 |v| 16 least |M| 6 m 4 2P4-n 5 excess 3 PropB bound 8
+MID W xxxxyXXyxxxxYXyyyXY u yyyXYxxxyyyXYxxx v xxxYXyyyxxxYXyyy |u| 16 |v| 16 least |M| 6 m 4 2P4-n 5 excess 3 PropB bound 8
+MID W xxxxyXYXXYXyxxxxYYY u YXXYXyxxx v xxxyXYXXY |u| 9 |v| 9 least |M| 6 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxxyXYXXYXyxxxxYYY u yxxyxYXXX v XXXYxyxxy |u| 9 |v| 9 least |M| 6 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxxyXYXXYXyxxxxYYY u XXXYxyxxyXXXYxyxxy v yxxyxYXXXyxxyxYXXX |u| 18 |v| 18 least |M| 12 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxxyXYXXYXyxxxxYYY u yxxyxYXXXyxxyxYXXXyxxyxYXXX v XXXYxyxxyXXXYxyxxyXXXYxyxxy |u| 27 |v| 27 least |M| 18 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxxyXYXyxxxxYYXXYY u xyxYXXXXy v yXXXXYxyx |u| 9 |v| 9 least |M| 4 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxxyXYXyxxxxYYXXYY u XYXyxxxxY v YxxxxyXYX |u| 9 |v| 9 least |M| 4 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxxyXYXyxxxxYYXXYY u yXXXXYxyxyXXXXYxyx v xyxYXXXXyxyxYXXXXy |u| 18 |v| 18 least |M| 8 m 4 2P4-n 3 excess 1 PropB bound 8
+MID W xxxxyXYXyxxxxYYXXYY u xyxYXXXXyxyxYXXXXy v yXXXXYxyxyXXXXYxyx |u| 18 |v| 18 least |M| 8 m 4 2P4-n 3 excess 1 PropB bound 8
+MID W xxxxyXYYxxYYYXy u XYYxxYY v YxxYYYX |u| 7 |v| 7 least |M| 4 m 3 2P4-n 3 excess 0 PropB bound 6
+MID W xxxxyXYYxxYYYXy u YxxYYYX v XYYxxYY |u| 7 |v| 7 least |M| 4 m 3 2P4-n 3 excess 0 PropB bound 6
+MID W xxxxyXYYxxYYYXy u XYYxxYYXYYxxYY v YxxYYYXYxxYYYX |u| 14 |v| 14 least |M| 8 m 3 2P4-n 3 excess 1 PropB bound 6
+MID W xxxxyXYYxxYYYXy u xyyyXXyxyyyXXy v yyXXyyxyyXXyyx |u| 14 |v| 14 least |M| 8 m 3 2P4-n 3 excess 1 PropB bound 6
+MID W xxxxyXyXYxyxYYYXyXy u XyXYxyxYY v yxYYYXy |u| 9 |v| 7 least |M| 6 m 3 2P4-n 5 excess 0 PropB bound 6
+MID W xxxxyXyXYxyxYYYXyXy u yxYYYXy v XyXYxyxYY |u| 7 |v| 9 least |M| 6 m 3 2P4-n 5 excess 0 PropB bound 6
+MID W xxxxyXyXYxyxYYYXyXy u yxYYYXyyxYYYXy v XyXYxyxYYXyXYxyxYY |u| 14 |v| 18 least |M| 12 m 3 2P4-n 5 excess 1 PropB bound 6
+MID W xxxxyXyXYxyxYYYXyXy u XyXYxyxYYXyXYxyxYY v yxYYYXyyxYYYXy |u| 18 |v| 14 least |M| 12 m 3 2P4-n 5 excess 1 PropB bound 6
+MID W xxxxyXyxxyxYxYxyyXY u xyyXYxxxx v xyxYxYxyy |u| 9 |v| 9 least |M| 4 m 3 2P4-n 5 excess 0 PropB bound 6
+MID W xxxxyXyxxyxYxYxyyXY u YYXyXyXYX v XXXXyxYYX |u| 9 |v| 9 least |M| 4 m 3 2P4-n 5 excess 0 PropB bound 6
+MID W xxxxyXyxxyxYxYxyyXY u XXXXyxYYXXXXXyxYYX v YYXyXyXYXYYXyXyXYX |u| 18 |v| 18 least |M| 8 m 3 2P4-n 5 excess 1 PropB bound 6
+MID W xxxxyXyxxyxYxYxyyXY u xyxYxYxyyxyxYxYxyy v xyyXYxxxxxyyXYxxxx |u| 18 |v| 18 least |M| 8 m 3 2P4-n 5 excess 1 PropB bound 6
+MID W xxxxyXyyXYxYYYXyXyy u YxYxyyyX v yyXyxYYx |u| 8 |v| 8 least |M| 7 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxxyXyyXYxYYYXyXyy u XyyXYxYY v xYYYXyXy |u| 8 |v| 8 least |M| 7 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxxyXyyXYxYYYXyXyy u yyXyxYYxyyXyxYYx v YxYxyyyXYxYxyyyX |u| 16 |v| 16 least |M| 14 m 4 2P4-n 5 excess 3 PropB bound 8
+MID W xxxxyXyyXYxYYYXyXyy u xYYYXyXyxYYYXyXy v XyyXYxYYXyyXYxYY |u| 16 |v| 16 least |M| 14 m 4 2P4-n 5 excess 3 PropB bound 8
+MID W xxxxyxyXXyXYYYYXXyy u xyXXyXYYY v YxxYXYXXX |u| 9 |v| 9 least |M| 4 m 3 2P4-n 5 excess 0 PropB bound 6
+MID W xxxxyxyXXyXYYYYXXyy u YxxYXYXXX v xyXXyXYYY |u| 9 |v| 9 least |M| 4 m 3 2P4-n 5 excess 0 PropB bound 6
+MID W xxxxyxyXXyXYYYYXXyy u YxxYXYXXXYxxYXYXXX v xyXXyXYYYxyXXyXYYY |u| 18 |v| 18 least |M| 8 m 3 2P4-n 5 excess 1 PropB bound 6
+MID W xxxxyxyXXyXYYYYXXyy u yyyxYxxYXyyyxYxxYX v xxxyxyXXyxxxyxyXXy |u| 18 |v| 18 least |M| 8 m 3 2P4-n 5 excess 1 PropB bound 6
+MID W xxxyXXYXYYXyyxYxxYY u yyxyxxYXX v yXYYxyyxy |u| 9 |v| 9 least |M| 4 m 3 2P4-n 3 excess 0 PropB bound 6
+MID W xxxyXXYXYYXyyxYxxYY u yXYYxyyxy v yyxyxxYXX |u| 9 |v| 9 least |M| 4 m 3 2P4-n 3 excess 0 PropB bound 6
+MID W xxxyXXYXYYXyyxYxxYY u xxyXXYXYYxxyXXYXYY v YXYYXyyxYYXYYXyyxY |u| 18 |v| 18 least |M| 8 m 3 2P4-n 3 excess 1 PropB bound 6
+MID W xxxyXXYXYYXyyxYxxYY u YXYYXyyxYYXYYXyyxY v xxyXXYXYYxxyXXYXYY |u| 18 |v| 18 least |M| 8 m 3 2P4-n 3 excess 1 PropB bound 6
+MID W xxxyXXYxYYXyyxYxxYY u YxYYXyyxY v xxyXXYxYY |u| 9 |v| 9 least |M| 4 m 3 2P4-n 3 excess 0 PropB bound 6
+MID W xxxyXXYxYYXyyxYxxYY u yyXyxxYXX v yXYYxyyXy |u| 9 |v| 9 least |M| 4 m 3 2P4-n 3 excess 0 PropB bound 6
+MID W xxxyXXYxYYXyyxYxxYY u xxyXXYxYYxxyXXYxYY v YxYYXyyxYYxYYXyyxY |u| 18 |v| 18 least |M| 8 m 3 2P4-n 3 excess 1 PropB bound 6
+MID W xxxyXXYxYYXyyxYxxYY u yXYYxyyXyyXYYxyyXy v yyXyxxYXXyyXyxxYXX |u| 18 |v| 18 least |M| 8 m 3 2P4-n 3 excess 1 PropB bound 6
+MID W xxxyXXyyyxxYXYxYYXY u yxyXXYYYx v YxxYXXXyx |u| 9 |v| 9 least |M| 6 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxyXXyyyxxYXYxYYXY u XYxxxyXXy v XyyyxxYXY |u| 9 |v| 9 least |M| 6 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxyXXyyyxxYXYxYYXY u XyyyxxYXYXyyyxxYXY v XYxxxyXXyXYxxxyXXy |u| 18 |v| 18 least |M| 12 m 4 2P4-n 3 excess 1 PropB bound 8
+MID W xxxyXXyyyxxYXYxYYXY u XyyyxxYXYXyyyxxYXYXyyyxxYXY v XYxxxyXXyXYxxxyXXyXYxxxyXXy |u| 27 |v| 27 least |M| 18 m 4 2P4-n 3 excess 1 PropB bound 8
+MID W xxxyXYXXyXyxYYxxYYY u XyxYYxxYY v yxYXXXyyy |u| 9 |v| 9 least |M| 4 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxyXYXXyXyxYYxxYYY u YYYxxxyXY v yyXXyyXYx |u| 9 |v| 9 least |M| 4 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxyXYXXyXyxYYxxYYY u yxYXXXyyyyxYXXXyyy v XyxYYxxYYXyxYYxxYY |u| 18 |v| 18 least |M| 8 m 4 2P4-n 3 excess 1 PropB bound 8
+MID W xxxyXyxxYYxyxyyXY u XYxYXXXy v YYXYXyyX |u| 8 |v| 8 least |M| 3 m 3 2P4-n 3 excess 0 PropB bound 6
+MID W xxxyXyxxYYxyxyyXY u xYYxyxyy v YxxxyXyx |u| 8 |v| 8 least |M| 3 m 3 2P4-n 3 excess 0 PropB bound 6
+MID W xxxyXyxxYYxyxyyXY u YYXYXyyXYYXYXyyX v XYxYXXXyXYxYXXXy |u| 16 |v| 16 least |M| 6 m 3 2P4-n 3 excess 1 PropB bound 6
+MID W xxxyXyxxYYxyxyyXY u YxxxyXyxYxxxyXyx v xYYxyxyyxYYxyxyy |u| 16 |v| 16 least |M| 6 m 3 2P4-n 3 excess 1 PropB bound 6
+MID W xxxyXyxyxYYxYxyyyXY u xyyyXYxxx v xxxyXyx |u| 9 |v| 7 least |M| 4 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxyXyxyxYYxYxyyyXY u XYxYXXX v XXXyxYYYX |u| 7 |v| 9 least |M| 4 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxyXyxyxYYxYxyyyXY u XXXyxYYYXXXXyxYYYX v XYxYXXXXYxYXXX |u| 18 |v| 14 least |M| 8 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxyXyxyxYYxYxyyyXY u xxxyXyxxxxyXyx v xyyyXYxxxxyyyXYxxx |u| 14 |v| 18 least |M| 8 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxyxYxyyyxyXXXYYXY u yXYXXXy v YxyyyxyXX |u| 7 |v| 9 least |M| 6 m 3 2P4-n 5 excess 0 PropB bound 6
+MID W xxxyxYxyyyxyXXXYYXY u YxyyyxyXX v yXYXXXy |u| 9 |v| 7 least |M| 6 m 3 2P4-n 5 excess 0 PropB bound 6
+MID W xxxyxYxyyyxyXXXYYXY u xxYXYYYXyxxYXYYYXy v YxxxyxYYxxxyxY |u| 18 |v| 14 least |M| 12 m 3 2P4-n 5 excess 1 PropB bound 6
+MID W xxxyxYxyyyxyXXXYYXY u xxYXYYYXyxxYXYYYXyxxYXYYYXy v YxxxyxYYxxxyxYYxxxyxY |u| 27 |v| 21 least |M| 18 m 3 2P4-n 5 excess 1 PropB bound 6
+MID W xxxyyxYYXYXXyXYXXYY u YXXXyyxx v yxyyXYYX |u| 8 |v| 8 least |M| 5 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxyyxYYXYXXyXYXXYY u xyyxYYXY v XXYYxxxy |u| 8 |v| 8 least |M| 5 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxyyxYYXYXXyXYXXYY u yxyyXYYXyxyyXYYX v YXXXyyxxYXXXyyxx |u| 16 |v| 16 least |M| 10 m 4 2P4-n 5 excess 3 PropB bound 8
+MID W xxxyyxYYXYXXyXYXXYY u YXXXyyxxYXXXyyxx v yxyyXYYXyxyyXYYX |u| 16 |v| 16 least |M| 10 m 4 2P4-n 5 excess 3 PropB bound 8
+MID W xxxyyxyXXyXYYxYYxyy u XXXYYXyyX v xxyyxyXXy |u| 9 |v| 9 least |M| 4 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxyyxyXXyXYYxYYxyy u xxyyxyXXy v XXXYYXyyX |u| 9 |v| 9 least |M| 4 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxyyxyXXyXYYxYYxyy u XXXYYXyyXXXXYYXyyX v xxyyxyXXyxxyyxyXXy |u| 18 |v| 18 least |M| 8 m 4 2P4-n 3 excess 1 PropB bound 8
+MID W xxxyyxyXXyXYYxYYxyy u xxyyxyXXyxxyyxyXXy v XXXYYXyyXXXXYYXyyX |u| 18 |v| 18 least |M| 8 m 4 2P4-n 3 excess 1 PropB bound 8
+MID W xxxyyxyXYYxYxYXXYYY u yxyXYYxYx v XYYYxxxyy |u| 9 |v| 9 least |M| 4 m 3 2P4-n 3 excess 0 PropB bound 6
+MID W xxxyyxyXYYxYxYXXYYY u XYYYxxxyy v yxyXYYxYx |u| 9 |v| 9 least |M| 4 m 3 2P4-n 3 excess 0 PropB bound 6
+MID W xxxyyxyXYYxYxYXXYYY u XyXyyxYXYXyXyyxYXY v YYXXXyyyxYYXXXyyyx |u| 18 |v| 18 least |M| 8 m 3 2P4-n 3 excess 1 PropB bound 6
+MID W xxxyyxyXYYxYxYXXYYY u XyXyyxYXYXyXyyxYXYXyXyyxYXY v YYXXXyyyxYYXXXyyyxYYXXXyyyx |u| 27 |v| 27 least |M| 12 m 3 2P4-n 3 excess 1 PropB bound 6
+MID W xxyXYxyxYxYXyyXXyy u yxxyXYxyx v XYYxxYY |u| 9 |v| 7 least |M| 5 m 3 2P4-n 4 excess 0 PropB bound 6
+MID W xxyXYxyxYxYXyyXXyy u yyXXyyx v XYXyxYXXY |u| 7 |v| 9 least |M| 5 m 3 2P4-n 4 excess 0 PropB bound 6
+MID W xxyXYxyxYxYXyyXXyy u yxxyXYxyxyxxyXYxyx v XYYxxYYXYYxxYY |u| 18 |v| 14 least |M| 10 m 3 2P4-n 4 excess 0 PropB bound 6
+MID W xxyXYxyxYxYXyyXXyy u XYXyxYXXYXYXyxYXXYXYXyxYXXY v yyXXyyxyyXXyyxyyXXyyx |u| 27 |v| 21 least |M| 15 m 3 2P4-n 4 excess 0 PropB bound 6
+MID W xxyxyxYYxyxxyyXXyXY u xxYYXXYXy v YXYXXyxYx |u| 9 |v| 9 least |M| 4 m 3 2P4-n 3 excess 0 PropB bound 6
+MID W xxyxyxYYxyxxyyXXyXY u XyXYxxyxy v YxyxxyyXX |u| 9 |v| 9 least |M| 4 m 3 2P4-n 3 excess 0 PropB bound 6
+MID W xxyxyxYYxyxxyyXXyXY u XyXYxxyxyXyXYxxyxy v YxyxxyyXXYxyxxyyXX |u| 18 |v| 18 least |M| 8 m 3 2P4-n 3 excess 1 PropB bound 6
+MID W xxyxyxYYxyxxyyXXyXY u YxyxxyyXXYxyxxyyXX v XyXYxxyxyXyXYxxyxy |u| 18 |v| 18 least |M| 8 m 3 2P4-n 3 excess 1 PropB bound 6
+MID W xxxxxxyXXYXyyxYYYYXXy u xxyyyyXYYx v yyyXYYxyxx |u| 10 |v| 10 least |M| 5 m 5 2P4-n 5 excess 0 PropB bound 10
+MID W xxxxxxyXXYXyyxYYYYXXy u yyyXYYxyxx v xxyyyyXYYx |u| 10 |v| 10 least |M| 5 m 5 2P4-n 5 excess 0 PropB bound 10
+MID W xxxxxxyXXYXyyxYYYYXXy u XyyxYYYYXXXyyxYYYYXX v XXYXyyxYYYXXYXyyxYYY |u| 20 |v| 20 least |M| 10 m 5 2P4-n 5 excess 1 PropB bound 10
+MID W xxxxxxyXXYXyyxYYYYXXy u yyyXYYxyxxyyyXYYxyxx v xxyyyyXYYxxxyyyyXYYx |u| 20 |v| 20 least |M| 10 m 5 2P4-n 5 excess 1 PropB bound 10
+MID W xxxyXXYxxYXyyxyxYYXyy u YYXyyxxxyX v XYxxYXyyxy |u| 10 |v| 10 least |M| 7 m 5 2P4-n 5 excess 0 PropB bound 10
+MID W xxxyXXYxxYXyyxyxYYXyy u XYxxYXyyxy v YYXyyxxxyX |u| 10 |v| 10 least |M| 7 m 5 2P4-n 5 excess 0 PropB bound 10
+MID W xxxyXXYxxYXyyxyxYYXyy u YXYYxyXXyxYXYYxyXXyx v xYXXXYYxyyxYXXXYYxyy |u| 20 |v| 20 least |M| 14 m 5 2P4-n 5 excess 1 PropB bound 10
+MID W xxxyXXYxxYXyyxyxYYXyy u YYXyyxxxyXYYXyyxxxyXYYXyyxxxyX v XYxxYXyyxyXYxxYXyyxyXYxxYXyyxy |u| 30 |v| 30 least |M| 21 m 5 2P4-n 5 excess 1 PropB bound 10
+MID W xxxyXXyXYYxYXXyxxxYYY u yXyyxYxxYX v XYxxyXyyxY |u| 10 |v| 10 least |M| 5 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxyXXyXYYxYXXyxxxYYY u yXYYxYXXyx v xyXXyXYYxY |u| 10 |v| 10 least |M| 5 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxyXXyXYYxYXXyxxxYYY u xyXXyXYYxYxyXXyXYYxY v yXYYxYXXyxyXYYxYXXyx |u| 20 |v| 20 least |M| 10 m 4 2P4-n 3 excess 1 PropB bound 8
+MID W xxxyXXyXYYxYXXyxxxYYY u yXYYxYXXyxyXYYxYXXyx v xyXXyXYYxYxyXXyXYYxY |u| 20 |v| 20 least |M| 10 m 4 2P4-n 3 excess 1 PropB bound 8
+MID W xxxxxxyXXYYXyyxYYYXXy u xxyyyXYYxy v yyXYYxyyxx |u| 10 |v| 10 least |M| 5 m 5 2P4-n 3 excess 0 PropB bound 10
+MID W xxxxxxyXXYYXyyxYYYXXy u yyXYYxyyxx v xxyyyXYYxy |u| 10 |v| 10 least |M| 5 m 5 2P4-n 3 excess 0 PropB bound 10
+MID W xxxxxxyXXYYXyyxYYYXXy u YXyyxYYYXXYXyyxYYYXX v XXYYXyyxYYXXYYXyyxYY |u| 20 |v| 20 least |M| 10 m 5 2P4-n 3 excess 1 PropB bound 10
+MID W xxxxxxyXXYYXyyxYYYXXy u XXYYXyyxYYXXYYXyyxYY v YXyyxYYYXXYXyyxYYYXX |u| 20 |v| 20 least |M| 10 m 5 2P4-n 3 excess 1 PropB bound 10
+MID W xxxxxyxyXYXyyXYYYXyxy u yyXYYYXy v xyXYXyyXYY |u| 8 |v| 10 least |M| 7 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxxxyxyXYXyyXYYYXyxy u xyXYXyyXYY v yyXYYYXy |u| 10 |v| 8 least |M| 7 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxxxyxyXYXyyXYYYXyxy u xyXYXyyXYYxyXYXyyXYY v yyXYYYXyyyXYYYXy |u| 20 |v| 16 least |M| 14 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxxxyxyXYXyyXYYYXyxy u yyXYYYXyyyXYYYXy v xyXYXyyXYYxyXYXyyXYY |u| 16 |v| 20 least |M| 14 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxyXYYXXYxYYXYXXYXyy u xYYXYXXYXy v xyyXyxxyyx |u| 10 |v| 10 least |M| 5 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxyXYYXXYxYYXYXXYXyy u XYYXXYxYYX v YxyxxyxyyX |u| 10 |v| 10 least |M| 5 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxyXYYXXYxYYXYXXYXyy u YxyxxyxyyXYxyxxyxyyX v XYYXXYxYYXXYYXXYxYYX |u| 20 |v| 20 least |M| 10 m 4 2P4-n 3 excess 1 PropB bound 8
+MID W xxxyXYYXXYxYYXYXXYXyy u XYYXXYxYYXXYYXXYxYYX v YxyxxyxyyXYxyxxyxyyX |u| 20 |v| 20 least |M| 10 m 4 2P4-n 3 excess 1 PropB bound 8
+MID W xxxxxyXXYXyyXYYYYXXy u yyyxYYxyxx v xxyyyyxYYx |u| 10 |v| 10 least |M| 4 m 4 2P4-n 4 excess 0 PropB bound 8
+MID W xxxxxyXXYXyyXYYYYXXy u xxyyyyxYYx v yyyxYYxyxx |u| 10 |v| 10 least |M| 4 m 4 2P4-n 4 excess 0 PropB bound 8
+MID W xxxxxyXXYXyyXYYYYXXy u XXYXyyXYYYXXYXyyXYYY v XyyXYYYYXXXyyXYYYYXX |u| 20 |v| 20 least |M| 8 m 4 2P4-n 4 excess 0 PropB bound 8
+MID W xxxxxyXXYXyyXYYYYXXy u XyyXYYYYXXXyyXYYYYXX v XXYXyyXYYYXXYXyyXYYY |u| 20 |v| 20 least |M| 8 m 4 2P4-n 4 excess 0 PropB bound 8
+MID W xxxxyXXXYYXXyXYYxyXXY u yXYYxyXXYx v xxyXXXYY |u| 10 |v| 8 least |M| 7 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxxyXXXYYXXyXYYxyXXY u xxyXXXYY v yXYYxyXXYx |u| 8 |v| 10 least |M| 7 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxxyXXXYYXXyXYYxyXXY u XyxxYXyyxYXyxxYXyyxY v yyxxxYXXyyxxxYXX |u| 20 |v| 16 least |M| 14 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxxyXXXYYXXyXYYxyXXY u XyxxYXyyxYXyxxYXyyxYXyxxYXyyxY v yyxxxYXXyyxxxYXXyyxxxYXX |u| 30 |v| 24 least |M| 21 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxxxyXyXYXyyXYYYXyXy u XyXYXyyXYY v XyyXYYYXyX |u| 10 |v| 10 least |M| 7 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxxxyXyXYXyyXYYYXyXy u xYxyyyxYYx v yyxYYxyxYx |u| 10 |v| 10 least |M| 7 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxxxyXyXYXyyXYYYXyXy u xYxyyyxYYxxYxyyyxYYxxYxyyyxYYx v yyxYYxyxYxyyxYYxyxYxyyxYYxyxYx |u| 30 |v| 30 least |M| 21 m 4 2P4-n 3 excess 1 PropB bound 8
+MID W xxxxxyXyXYXyyXYYYXyXy u XyXYXyyXYYXyXYXyyXYYXyXYXyyXYY v XyyXYYYXyXXyyXYYYXyXXyyXYYYXyX |u| 30 |v| 30 least |M| 21 m 4 2P4-n 3 excess 1 PropB bound 8
+MID W xxxxxyXyXYYxxYYYYXyXy u YxxYYYYXyX v XyXYYxxYYY |u| 10 |v| 10 least |M| 7 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxxxyXyXYYxxYYYYXyXy u XyXYYxxYYY v YxxYYYYXyX |u| 10 |v| 10 least |M| 7 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxxxyXyXYYxxYYYYXyXy u YxxYYYYXyXYxxYYYYXyX v XyXYYxxYYYXyXYYxxYYY |u| 20 |v| 20 least |M| 14 m 4 2P4-n 3 excess 1 PropB bound 8
+MID W xxxxxyXyXYYxxYYYYXyXy u XyXYYxxYYYXyXYYxxYYY v YxxYYYYXyXYxxYYYYXyX |u| 20 |v| 20 least |M| 14 m 4 2P4-n 3 excess 1 PropB bound 8
+MID W xxxyxYXXYYYXyxyXyXYXY u yyyxxyXYXX v XXYYYXyxyX |u| 10 |v| 10 least |M| 3 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxyxYXXYYYXyxyXyXYXY u XXYYYXyxyX v yyyxxyXYXX |u| 10 |v| 10 least |M| 3 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxyxYXXYYYXyxyXyXYXY u xYXYxyyyxxxYXYxyyyxx v xxyxYXXYYYxxyxYXXYYY |u| 20 |v| 20 least |M| 6 m 4 2P4-n 3 excess 1 PropB bound 8
+MID W xxxyxYXXYYYXyxyXyXYXY u xxyxYXXYYYxxyxYXXYYY v xYXYxyyyxxxYXYxyyyxx |u| 20 |v| 20 least |M| 6 m 4 2P4-n 3 excess 1 PropB bound 8
+MID W xxxxxyXyyXXXXYYYxyxYY u YXyyyxxx v yxYYxxxxxy |u| 8 |v| 10 least |M| 5 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxxxyXyyXXXXYYYxyxYY u YXXXXXyyXY v XXXYYYxy |u| 10 |v| 8 least |M| 5 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxxxyXyyXXXXYYYxyxYY u YXXXXXyyXYYXXXXXyyXY v XXXYYYxyXXXYYYxy |u| 20 |v| 16 least |M| 10 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxxxyXyyXXXXYYYxyxYY u YXyyyxxxYXyyyxxx v yxYYxxxxxyyxYYxxxxxy |u| 16 |v| 20 least |M| 10 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxxxyXyyXYXyyXXXXYYY u xxxxyXyyXY v yxxxxYYxyx |u| 10 |v| 10 least |M| 5 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxxxyXyyXYXyyXXXXYYY u yxxxxYYxyx v xxxxyXyyXY |u| 10 |v| 10 least |M| 5 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxxxyXyyXYXyyXXXXYYY u yxYYxYXXXXyxYYxYXXXX v XYXyyXXXXYXYXyyXXXXY |u| 20 |v| 20 least |M| 10 m 4 2P4-n 3 excess 1 PropB bound 8
+MID W xxxyxYYXXyyxYxYXXyxYY u xYYXXyyxYx v xYxYXXyx |u| 10 |v| 8 least |M| 5 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxyxYYXXyyxYxYXXyxYY u XYxxyXyX v XyXYYxxyyX |u| 8 |v| 10 least |M| 5 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxyxYYXXyyxYxYXXyxYY u xYxYXXyxxYxYXXyx v xYYXXyyxYxxYYXXyyxYx |u| 16 |v| 20 least |M| 10 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxyxYYXXyyxYxYXXyxYY u XyXYYxxyyXXyXYYxxyyX v XYxxyXyXXYxxyXyX |u| 20 |v| 16 least |M| 10 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxxyXXYYXyXYYYXYXyyy u xxxyXXYYXy v YxyxyyyxYx |u| 10 |v| 10 least |M| 3 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxxyXXYYXyXYYYXYXyyy u YxyxyyyxYx v xxxyXXYYXy |u| 10 |v| 10 least |M| 3 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxxyXXYYXyXYYYXYXyyy u YxyyxxYXXXYxyyxxYXXX v XyXYYYXYXyXyXYYYXYXy |u| 20 |v| 20 least |M| 6 m 4 2P4-n 3 excess 1 PropB bound 8
+MID W xxxxyXXYYXyXYYYXYXyyy u XyXYYYXYXyXyXYYYXYXyXyXYYYXYXy v YxyyxxYXXXYxyyxxYXXXYxyyxxYXXX |u| 30 |v| 30 least |M| 9 m 4 2P4-n 3 excess 1 PropB bound 8
+MID W xxxxyXXYYYYXXyxxyyxYY u yyxYYxxxxy v yxxyyxYYxx |u| 10 |v| 10 least |M| 5 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxxyXXYYYYXXyxxyyxYY u yxxyyxYYxx v yyxYYxxxxy |u| 10 |v| 10 least |M| 5 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxxyXXYYYYXXyxxyyxYY u XXyyXYYXXYXXyyXYYXXY v YXXXXyyXYYYXXXXyyXYY |u| 20 |v| 20 least |M| 10 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxxyXXYYYYXXyxxyyxYY u yxxyyxYYxxyxxyyxYYxxyxxyyxYYxx v yyxYYxxxxyyyxYYxxxxyyyxYYxxxxy |u| 30 |v| 30 least |M| 15 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxyxYxyyyxxxYXXYYXXy u xyXXXYYYXy v yXYXXXYx |u| 10 |v| 8 least |M| 7 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxyxYxyyyxxxYXXYYXXy u XyxxxyxY v YxyyyxxxYX |u| 8 |v| 10 least |M| 7 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxyxYxyyyxxxYXXYYXXy u xyXXXYYYXyxyXXXYYYXy v yXYXXXYxyXYXXXYx |u| 20 |v| 16 least |M| 14 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxxxyxxYXyyXYYYXyxxY u xxYXyyXYY v yXYYYXyxx |u| 9 |v| 9 least |M| 8 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxxxyxxYXyyXYYYXyxxY u yXYYYXyxx v xxYXyyXYY |u| 9 |v| 9 least |M| 8 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxxxyxxYXyyXYYYXyxxY u XXYxyyyxYXXYxyyyxY v yyxYYxyXXyyxYYxyXX |u| 18 |v| 18 least |M| 16 m 4 2P4-n 5 excess 3 PropB bound 8
+MID W xxxxxyxxYXyyXYYYXyxxY u yXYYYXyxxyXYYYXyxxyXYYYXyxx v xxYXyyXYYxxYXyyXYYxxYXyyXYY |u| 27 |v| 27 least |M| 24 m 4 2P4-n 5 excess 3 PropB bound 8
+MID W xxxyxxYYYxyyXYYXyXyxy u yyXXYXXXYX v YXyXyxyxxx |u| 10 |v| 10 least |M| 7 m 4 2P4-n 7 excess 0 PropB bound 8
+MID W xxxyxxYYYxyyXYYXyXyxy u YXyXyxyxxx v yyXXYXXXYX |u| 10 |v| 10 least |M| 7 m 4 2P4-n 7 excess 0 PropB bound 8
+MID W xxxyxxYYYxyyXYYXyXyxy u XXXYXYxYxyXXXYXYxYxy v xyxxxyxxYYxyxxxyxxYY |u| 20 |v| 20 least |M| 14 m 4 2P4-n 7 excess 1 PropB bound 8
+MID W xxxyxxYYYxyyXYYXyXyxy u yyXXYXXXYXyyXXYXXXYX v YXyXyxyxxxYXyXyxyxxx |u| 20 |v| 20 least |M| 14 m 4 2P4-n 7 excess 1 PropB bound 8
+MID W xxxyxxyXXyXYXXyxyyxYY u YxxxyxxyXX v yxyyxYYx |u| 10 |v| 8 least |M| 5 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxyxxyXXyXYXXyxyyxYY u yxyyxYYx v YxxxyxxyXX |u| 8 |v| 10 least |M| 5 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxyxxyXXyXYXXyxyyxYY u yxyyxYYxyxyyxYYx v YxxxyxxyXXYxxxyxxyXX |u| 16 |v| 20 least |M| 10 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxyxxyXXyXYXXyxyyxYY u xxYXXYXXXyxxYXXYXXXy v XyyXYYXYXyyXYYXY |u| 20 |v| 16 least |M| 10 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxyxyXYYXXYXyyxYxyXy u yxYXYXXXYx v XyyxYxyX |u| 10 |v| 8 least |M| 7 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxyxyXYYXXYXyyxYxyXy u XyyxYxyX v yxYXYXXXYx |u| 8 |v| 10 least |M| 7 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxyxyXYYXXYXyyxYxyXy u yxYXYXXXYxyxYXYXXXYx v XyyxYxyXXyyxYxyX |u| 20 |v| 16 least |M| 14 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxxyXYXyXyyXXYYXyXY u xYxyyxxYYx v yxxYYxYxyx |u| 10 |v| 10 least |M| 6 m 4 2P4-n 4 excess 0 PropB bound 8
+MID W xxxxyXYXyXyyXXYYXyXY u yxxYYxYxyx v xYxyyxxYYx |u| 10 |v| 10 least |M| 6 m 4 2P4-n 4 excess 0 PropB bound 8
+MID W xxxxyXYXyXyyXXYYXyXY u XyyXXYYXyXXyyXXYYXyX v XYXyXyyXXYXYXyXyyXXY |u| 20 |v| 20 least |M| 12 m 4 2P4-n 4 excess 0 PropB bound 8
+MID W xxxxyXYXyXyyXXYYXyXY u XyyXXYYXyXXyyXXYYXyXXyyXXYYXyX v XYXyXyyXXYXYXyXyyXXYXYXyXyyXXY |u| 30 |v| 30 least |M| 18 m 4 2P4-n 4 excess 0 PropB bound 8
+MID W xxxxyXYYXyXXXYYYXyXYY u XYYXyXXXYY v XXXYYYXyXY |u| 10 |v| 10 least |M| 7 m 5 2P4-n 5 excess 0 PropB bound 10
+MID W xxxxyXYYXyXXXYYYXyXYY u yxYxyyyxxx v yyxxxYxyyx |u| 10 |v| 10 least |M| 7 m 5 2P4-n 5 excess 0 PropB bound 10
+MID W xxxxyXYYXyXXXYYYXyXYY u XXXYYYXyXYXXXYYYXyXYXXXYYYXyXY v XYYXyXXXYYXYYXyXXXYYXYYXyXXXYY |u| 30 |v| 30 least |M| 21 m 5 2P4-n 5 excess 1 PropB bound 10
+MID W xxxyxyXyxYXXYYxYxxYxy u XYXyXXyXyy v xxYxyxxxyx |u| 10 |v| 10 least |M| 5 m 3 2P4-n 3 excess 0 PropB bound 6
+MID W xxxyxyXyxYXXYYxYxxYxy u XYXXXYXyXX v YYxYxxYxyx |u| 10 |v| 10 least |M| 5 m 3 2P4-n 3 excess 0 PropB bound 6
+MID W xxxyxyXyxYXXYYxYxxYxy u XYXyXXyXyyXYXyXXyXyy v xxYxyxxxyxxxYxyxxxyx |u| 20 |v| 20 least |M| 10 m 3 2P4-n 3 excess 1 PropB bound 6
+MID W xxxyxyXyxYXXYYxYxxYxy u XYXXXYXyXXXYXXXYXyXX v YYxYxxYxyxYYxYxxYxyx |u| 20 |v| 20 least |M| 10 m 3 2P4-n 3 excess 1 PropB bound 6
+MID W xxxxyXYYxyxYxYYXXyyXY u xxxxyXYYx v yXyXYXyyx |u| 9 |v| 9 least |M| 6 m 3 2P4-n 3 excess 0 PropB bound 6
+MID W xxxxyXYYxyxYxYYXXyyXY u XYYxyxYxY v XyyxYXXXX |u| 9 |v| 9 least |M| 6 m 3 2P4-n 3 excess 0 PropB bound 6
+MID W xxxxyXYYxyxYxYYXXyyXY u xxxxyXYYxxxxxyXYYx v yXyXYXyyxyXyXYXyyx |u| 18 |v| 18 least |M| 12 m 3 2P4-n 3 excess 3 PropB bound 6
+MID W xxxxyXYYxyxYxYYXXyyXY u XYYxyxYxYXYYxyxYxY v XyyxYXXXXXyyxYXXXX |u| 18 |v| 18 least |M| 12 m 3 2P4-n 3 excess 3 PropB bound 6
+MID W xxxyxyXyyXXYXYYYxyxYY u yxYYxxxyxy v YXyyyxyx |u| 10 |v| 8 least |M| 5 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxyxyXyyXXYXYYYxyxYY u YXyyyxyx v yxYYxxxyxy |u| 8 |v| 10 least |M| 5 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxyxyXyyXXYXYYYxyxYY u XYXYYYxyXYXYYYxy v YXYXXXyyXYYXYXXXyyXY |u| 16 |v| 20 least |M| 10 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxyxyXyyXXYXYYYxyxYY u YXYXXXyyXYYXYXXXyyXY v XYXYYYxyXYXYYYxy |u| 20 |v| 16 least |M| 10 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxyxyxYYXXYXyyXYxyXy u XyyXYxyX v yXYXYXXXYx |u| 8 |v| 10 least |M| 7 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxyxyxYYXXYXyyXYxyXy u yXYXYXXXYx v XyyXYxyX |u| 10 |v| 8 least |M| 7 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxyxyxYYXXYXyyXYxyXy u yXYXYXXXYxyXYXYXXXYx v XyyXYxyXXyyXYxyX |u| 20 |v| 16 least |M| 14 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxyxyxYYXXYXyyXYxyXy u XyxxxyxyxYXyxxxyxyxYXyxxxyxyxY v xYXyxYYxxYXyxYYxxYXyxYYx |u| 30 |v| 24 least |M| 21 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxyxyyyXYXyyxxYXXXY u xxyxyyyXY v XXYYxyxYY |u| 9 |v| 9 least |M| 7 m 4 2P4-n 4 excess 0 PropB bound 8
+MID W xxxyxyyyXYXyyxxYXXXY u XXYYxyxYY v xxyxyyyXY |u| 9 |v| 9 least |M| 7 m 4 2P4-n 4 excess 0 PropB bound 8
+MID W xxxyxyyyXYXyyxxYXXXY u yxYYYXYXXyxYYYXYXX v yyXYXyyxxyyXYXyyxx |u| 18 |v| 18 least |M| 14 m 4 2P4-n 4 excess 2 PropB bound 8
+MID W xxxyxyyyXYXyyxxYXXXY u yyXYXyyxxyyXYXyyxxyyXYXyyxx v yxYYYXYXXyxYYYXYXXyxYYYXYXX |u| 27 |v| 27 least |M| 21 m 4 2P4-n 4 excess 2 PropB bound 8
+MID W xxxyyXXyXXyxyxxYxyXYY u xyXYYxxxy v xyxxYxyXY |u| 9 |v| 9 least |M| 6 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxyyXXyXXyxyxxYxyXYY u yxYXyXXYX v YXXXyyxYX |u| 9 |v| 9 least |M| 6 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxyyXXyXXyxyxxYxyXYY u xyXYYxxxyxyXYYxxxy v xyxxYxyXYxyxxYxyXY |u| 18 |v| 18 least |M| 12 m 4 2P4-n 5 excess 3 PropB bound 8
+MID W xxxyyXXyXXyxyxxYxyXYY u yxYXyXXYXyxYXyXXYX v YXXXyyxYXYXXXyyxYX |u| 18 |v| 18 least |M| 12 m 4 2P4-n 5 excess 3 PropB bound 8
+MID W xxxxyXYYYXyXyyxyxYYY u yxYYYxxxxy v YxyyyxYXXX |u| 10 |v| 10 least |M| 4 m 3 2P4-n 4 excess 0 PropB bound 6
+MID W xxxxyXYYYXyXyyxyxYYY u xxxyXYYYXy v YXXXXyyyXY |u| 10 |v| 10 least |M| 4 m 3 2P4-n 4 excess 0 PropB bound 6
+MID W xxxxyXYYYXyXyyxyxYYY u xxxyXYYYXyxxxyXYYYXy v YXXXXyyyXYYXXXXyyyXY |u| 20 |v| 20 least |M| 8 m 3 2P4-n 4 excess 0 PropB bound 6
+MID W xxxxyXYYYXyXyyxyxYYY u YXXXXyyyXYYXXXXyyyXY v xxxyXYYYXyxxxyXYYYXy |u| 20 |v| 20 least |M| 8 m 3 2P4-n 4 excess 0 PropB bound 6
+MID W xxxxyXXyyxYXyyXyxxxYY u XXXYxYYxyX v yXYYxxYXXX |u| 10 |v| 10 least |M| 3 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxxyXXyyxYXyyXyxxxYY u xxxyXXyyxY v xYXyyXyxxx |u| 10 |v| 10 least |M| 3 m 4 2P4-n 3 excess 0 PropB bound 8
+MID W xxxxyXXyyxYXyyXyxxxYY u xYXyyXyxxxxYXyyXyxxx v xxxyXXyyxYxxxyXXyyxY |u| 20 |v| 20 least |M| 6 m 4 2P4-n 3 excess 1 PropB bound 8
+MID W xxxxyXXyyxYXyyXyxxxYY u yXYYxxYXXXyXYYxxYXXX v XXXYxYYxyXXXXYxYYxyX |u| 20 |v| 20 least |M| 6 m 4 2P4-n 3 excess 1 PropB bound 8
+MID W xxxxxyXYXyyxyyxYYXyXY u yXYYXYYxyx v xYxyyXYYXY |u| 10 |v| 10 least |M| 7 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxxxyXYXyyxyyxYYXyXY u yxyyxYYXyX v XYXyyxyyxY |u| 10 |v| 10 least |M| 7 m 4 2P4-n 5 excess 0 PropB bound 8
+MID W xxxxxyXYXyyxyyxYYXyXY u yXYYXYYxyxyXYYXYYxyx v xYxyyXYYXYxYxyyXYYXY |u| 20 |v| 20 least |M| 14 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxxxyXYXyyxyyxYYXyXY u yxyyxYYXyXyxyyxYYXyX v XYXyyxyyxYXYXyyxyyxY |u| 20 |v| 20 least |M| 14 m 4 2P4-n 5 excess 1 PropB bound 8
+MID W xxxxxyXXXyxyXXyyXYXYY u YXYxxxYXXX v xyXXyyXYXY |u| 10 |v| 10 least |M| 3 m 4 2P4-n 7 excess 0 PropB bound 8
+MID W xxxxxyXXXyxyXXyyXYXYY u yxyxYYxxYX v xxxyXXXyxy |u| 10 |v| 10 least |M| 3 m 4 2P4-n 7 excess 0 PropB bound 8
+MID W xxxxxyXXXyxyXXyyXYXYY u YXYxxxYXXXYXYxxxYXXX v xyXXyyXYXYxyXXyyXYXY |u| 20 |v| 20 least |M| 6 m 4 2P4-n 7 excess 1 PropB bound 8
+MID W xxxxxyXXXyxyXXyyXYXYY u xyXXyyXYXYxyXXyyXYXYxyXXyyXYXY v YXYxxxYXXXYXYxxxYXXXYXYxxxYXXX |u| 30 |v| 30 least |M| 9 m 4 2P4-n 7 excess 1 PropB bound 8
+MID W xxxyXXyyxxyXyxxxYYYXy u yxxxyXXyyx v yyxxyXyx |u| 10 |v| 8 least |M| 7 m 5 2P4-n 7 excess 0 PropB bound 10
+MID W xxxyXXyyxxyXyxxxYYYXy u yyxxyXyx v yxxxyXXyyx |u| 8 |v| 10 least |M| 7 m 5 2P4-n 7 excess 0 PropB bound 10
+MID W xxxyXXyyxxyXyxxxYYYXy u yxxxyXXyyxyxxxyXXyyx v yyxxyXyxyyxxyXyx |u| 20 |v| 16 least |M| 14 m 5 2P4-n 7 excess 1 PropB bound 10
+MID W xxxxyxxYYxxyxxxxyXyXy u XyxxxxyxxY v YxxyxxxxyX |u| 10 |v| 10 least |M| 7 m 6 2P4-n 9 excess 0 PropB bound 12
+MID W xxxxyxxYYxxyxxxxyXyXy u xYXXXXYXXy v yXXYXXXXYx |u| 10 |v| 10 least |M| 7 m 6 2P4-n 9 excess 0 PropB bound 12
+MID W xxxxyxxYYxxyxxxxyXyXy u YxxyxxxxyXYxxyxxxxyX v XyxxxxyxxYXyxxxxyxxY |u| 20 |v| 20 least |M| 14 m 6 2P4-n 9 excess 1 PropB bound 12
+MID W xxxxyxxYYxxyxxxxyXyXy u xYXXXXYXXyxYXXXXYXXyxYXXXXYXXy v yXXYXXXXYxyXXYXXXXYxyXXYXXXXYx |u| 30 |v| 30 least |M| 21 m 6 2P4-n 9 excess 1 PropB bound 12
+MID W xxxxyXYYYXXYXyXXyXYYY u yyyxYxxYxy v YxyxxyyyxY |u| 10 |v| 10 least |M| 7 m 5 2P4-n 7 excess 0 PropB bound 10
+MID W xxxxyXYYYXXYXyXXyXYYY u yXYYYXXYXy v YXyXXyXYYY |u| 10 |v| 10 least |M| 7 m 5 2P4-n 7 excess 0 PropB bound 10
+MID W xxxxyXYYYXXYXyXXyXYYY u YXyXXyXYYYYXyXXyXYYY v yXYYYXXYXyyXYYYXXYXy |u| 20 |v| 20 least |M| 14 m 5 2P4-n 7 excess 1 PropB bound 10
+MID W xxxxyXXXYxYxxxYYXXXYY u yXXXyXyxxx v XXXXyyxxxy |u| 10 |v| 10 least |M| 3 m 4 2P4-n 7 excess 0 PropB bound 8
+MID W xxxxyXXXYxYxxxYYXXXYY u YXXXYYxxxx v XXXYxYxxxY |u| 10 |v| 10 least |M| 3 m 4 2P4-n 7 excess 0 PropB bound 8
+MID W xxxxyXXXYxYxxxYYXXXYY u XXXYxYxxxYXXXYxYxxxY v YXXXYYxxxxYXXXYYxxxx |u| 20 |v| 20 least |M| 6 m 4 2P4-n 7 excess 1 PropB bound 8
+MID W xxxxyXXXYxYxxxYYXXXYY u YXXXYYxxxxYXXXYYxxxx v XXXYxYxxxYXXXYxYxxxY |u| 20 |v| 20 least |M| 6 m 4 2P4-n 7 excess 1 PropB bound 8
+MID W xxxyXXYYxyxYXyXyyXYXy u yXyyXYXyxx v xxYXXXYxyx |u| 10 |v| 10 least |M| 5 m 5 2P4-n 7 excess 0 PropB bound 10
+MID W xxxyXXYYxyxYXyXyyXYXy u XYXyxxxyXX v XXYxyxYYxY |u| 10 |v| 10 least |M| 5 m 5 2P4-n 7 excess 0 PropB bound 10
+MID W xxxyXXYYxyxYXyXyyXYXy u xxYXXXYxyxxxYXXXYxyxxxYXXXYxyx v yXyyXYXyxxyXyyXYXyxxyXyyXYXyxx |u| 30 |v| 30 least |M| 15 m 5 2P4-n 7 excess 1 PropB bound 10
+MID W xxxyXXYYxyxYXyXyyXYXy u xxYXXXYxyxxxYXXXYxyx v yXyyXYXyxxyXyyXYXyxx |u| 20 |v| 20 least |M| 10 m 5 2P4-n 7 excess 1 PropB bound 10
+MID W xxxxyyXXXYYYxxyxyXXyy u yxxxYYXXXX v xxYXYXXy |u| 10 |v| 8 least |M| 3 m 5 2P4-n 7 excess 0 PropB bound 10
+MID W xxxxyyXXXYYYxxyxyXXyy u YxxyxyXX v xxxxyyXXXY |u| 8 |v| 10 least |M| 3 m 5 2P4-n 7 excess 0 PropB bound 10
+MID W xxxxyyXXXYYYxxyxyXXyy u xxxxyyXXXYxxxxyyXXXY v YxxyxyXXYxxyxyXX |u| 20 |v| 16 least |M| 6 m 5 2P4-n 7 excess 1 PropB bound 10
+MID W xxxxyyXXXYYYxxyxyXXyy u xxYXYXXyxxYXYXXy v yxxxYYXXXXyxxxYYXXXX |u| 16 |v| 20 least |M| 6 m 5 2P4-n 7 excess 1 PropB bound 10
+MID W xxxyxxYYYxyyXYYXyXyxy u yyXXYXXXYX v YXyXyxyxxx |u| 10 |v| 10 least |M| 7 m 4 2P4-n 7 excess 0 PropB bound 8
+MID W xxxyxxYYYxyyXYYXyXyxy u YXyXyxyxxx v yyXXYXXXYX |u| 10 |v| 10 least |M| 7 m 4 2P4-n 7 excess 0 PropB bound 8
+MID W xxxyxxYYYxyyXYYXyXyxy u yyXXYXXXYXyyXXYXXXYX v YXyXyxyxxxYXyXyxyxxx |u| 20 |v| 20 least |M| 14 m 4 2P4-n 7 excess 1 PropB bound 8
+MID W xxxyxxYYYxyyXYYXyXyxy u YXyXyxyxxxYXyXyxyxxx v yyXXYXXXYXyyXXYXXXYX |u| 20 |v| 20 least |M| 14 m 4 2P4-n 7 excess 1 PropB bound 8

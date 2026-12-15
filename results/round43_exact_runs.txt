@@ -1,0 +1,291 @@
+# Round 43, track exact: run summaries, md5 sums and checks (research/round-43-exact.md).
+# Reproduction: WD=workdir bash experiments/round43_exact_runs.sh STEP (steps build test seg1 seg2 seg3 determ p2 sep drnew sigcheck brick c7 lean).
+
+## Part 1. Validation of the checkpoint / resume / --capcls engine on V22 bwl 24 L 28 (step test)
+# binaries: open43 (earlier revision, used for segments 1-3 of Parts 2-3) and open43b (revision with --capclsinline, before the memory fix): one pass, checkpoint+resume, three segments give the md5s below with both
+# 85ec7cf58e21f1ca16d91e736a1d32e3  test/sig_full.txt
+# 749f14eec735e3af24b25f05b4458806  test/cls_full.txt
+# 85ec7cf58e21f1ca16d91e736a1d32e3  test/sig_seg2.txt
+# 749f14eec735e3af24b25f05b4458806  test/cls_seg2.txt
+# 85ec7cf58e21f1ca16d91e736a1d32e3  test/sig_sB.txt
+# 749f14eec735e3af24b25f05b4458806  test/cls_sB.txt
+# 46b6b24f89cb9a1533803d467225d6fa  test/sig_capx.txt
+# 8036ac5e608f18ee30ad0b4e409320ff  test/cls_capx.txt
+# 46b6b24f89cb9a1533803d467225d6fa  test/sig_sC.txt
+# 8036ac5e608f18ee30ad0b4e409320ff  test/cls_sC.txt
+# e5bf8da0670173b4d33cf6daaff52b77  test/sig_capi.txt
+# 957f33bee88ac57329619d0a3ae55346  test/cls_capi.txt
+# (Round 39 recorded: sig_v22_b24_L28_u.txt 85ec7cf58e21f1ca16d91e736a1d32e3, cls 749f14eec735e3af24b25f05b4458806)
+# Round 43: checkpoint written (--ckptnode) before node 10000 of 16840: ck1.bin, 17782688 bytes, 0.0s; elapsed 17.7s (classes 9073, recorded states 134478, raw words 134913, components 6032, end states 5917)
+# Round 43: resumed from checkpoint ck1.bin: 17782688 bytes read in 0.1s; next node 10000 of 16840; elapsed before 17.7s (classes 9073, recorded states 134478, raw words 134913, components 6032, end states 5917)
+# Round 43: checkpoint written (--ckpttime) before node 1500 of 8190: ckA.bin, 7342257 bytes, 0.0s; elapsed 5.5s (classes 5335, recorded states 54318, raw words 54635, components 1421, end states 1383)
+# Round 43: resumed from checkpoint ckA.bin: 7342257 bytes read in 0.0s; next node 1500 of 8190; elapsed before 5.5s (classes 5335, recorded states 54318, raw words 54635, components 1421, end states 1383)
+# Round 43: checkpoint written (end of the BFS queue) before node 20698 of 20698: ckB.bin, 24801360 bytes, 0.1s; elapsed 28.5s (classes 11562, recorded states 187154, raw words 187831, components 12002, end states 11516)
+# Round 43: resumed from checkpoint ckB.bin: 24801360 bytes read in 0.1s; next node 20698 of 20698; elapsed before 28.5s (classes 11562, recorded states 187154, raw words 187831, components 12002, end states 11516)
+# Round 43 extracap: BFS queue exhausted after 20698 nodes; listed classes 3000, found 3000; components re-explored 3010
+# Round 43 extracap: re-explorations 3010, new words <= L added to their components 8, words met in other components 0
+# nodes 20698 (by depth: 1:337 2:5106 3:8747 4:3539 5:1813 6:571 7:219 8:150 9:72 10:44 11:31 12:22 13:21 14:7 15:3 16:4 17:2 18:4 19:1 20:2 21:1 22:2; by kind: plain:16869 torus-reentry:3829), classes 11562, frozen-family searches 12002 (hit budget: 0; skipped as explored components: 8696), states 217256, recorded states 187154
+# signature: components 12002 (budget-full 0), classes with a component 11562, (class, double coset D F Stab(W)) pairs 11597, distinct T(2,.) end states 11516, nodes not processed (depth/maxnodes) 0
+# nodes 23712 (by depth: 1:415 2:6165 3:9528 4:4123 5:2088 6:690 7:253 8:183 9:85 10:57 11:43 12:25 13:27 14:8 15:4 16:5 17:3 18:4 19:1 20:2 21:1 22:2; by kind: plain:16873 torus-reentry:3829 extracap:3010), classes 11565, frozen-family searches 15016 (hit budget: 0; skipped as explored components: 8696), states 217272, recorded states 187170
+# signature: components 12006 (budget-full 0), classes with a component 11565, (class, double coset D F Stab(W)) pairs 11600, distinct T(2,.) end states 11516, nodes not processed (depth/maxnodes) 0
+# nodes 20702 (by depth: 1:337 2:5107 3:8747 4:3540 5:1815 6:571 7:219 8:150 9:72 10:44 11:31 12:22 13:21 14:7 15:3 16:4 17:2 18:4 19:1 20:2 21:1 22:2; by kind: plain:16873 torus-reentry:3829), classes 11565, frozen-family searches 12006 (hit budget: 0; skipped as explored components: 8696), states 217272, recorded states 187170
+# signature: components 12006 (budget-full 0), classes with a component 11565, (class, double coset D F Stab(W)) pairs 11600, distinct T(2,.) end states 11516, nodes not processed (depth/maxnodes) 0
+# --capcls (after the BFS) vs --capclsinline (during the BFS), 3,000 classes at cap 32 (results/round43_exact_v22_sel32.txt, md5 b3ce470bb2888a75334c06091cc254c2):
+#   |D| = 12
+#   OLD test/sig_capx.txt: components 12006, classes 11565, states 11600, T(2,.) end states 11516
+#   NEW test/sig_capi.txt: components 12006, classes 11565, states 11600, T(2,.) end states 11516
+#   classes: new not old 0, old not new 0
+#   states: new not old 0, old not new 0
+#   end states: new not old 0, old not new 0
+#   NEW end states with reflection outside D: 0
+#   new end states by (type, R): 
+#   capx: C lines (class, minw, size, coset) sorted md5 f068660ed992e18653e1d7e82fbe7744; E lines sorted md5 bb23322e41a043d93c1aa12813458995
+#   capi: C lines (class, minw, size, coset) sorted md5 f068660ed992e18653e1d7e82fbe7744; E lines sorted md5 bb23322e41a043d93c1aa12813458995
+# final source (round43_exact_open.cpp md5 2e8bdc2556fd80728c80ce4417d4654a, with the memory fix of the '# signature:' line; binary open43c), Dec 15:
+#   V22 one pass: 85ec7cf58e21f1ca16d91e736a1d32e3 sig, 749f14eec735e3af24b25f05b4458806 cls (= Round 39); stdout identical to open43's except the wrapper's EXIT line; count line:
+#   # signature: components 12002 (budget-full 0), classes with a component 11562, (class, double coset D F Stab(W)) pairs 11597, distinct T(2,.) end states 11516, nodes not processed (depth/maxnodes) 0
+
+## Part 2. V20b bwl 27 L 27: segments 1 and 2 (steps seg1, seg2, determ)
+# command: WD=... bash experiments/round43_exact_runs.sh seg1 / seg2 (Round 41's command, line-buffered stdout, no family test; binary open43, md5 87b0f5cd29076ea4793be786577fb3f4)
+# segment 1 start 2026-12-14 18:59:37
+# segment 1 end 2026-12-14 19:59:47
+# segment 2 start 2026-12-14 19:59:49
+# segment 2 end 2026-12-14 20:26:24
+# segment 1 stdout (complete):
+# round36_torus_open exacttorus=1 wl<=21 bwl<=27 L=27 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/v20b_f0_c28.seeds seeds/v20b_f1_c28.seeds
+# seeds 7154: torus partners skipped 20, partner WL > 21 skipped 0; seed T(2,P) reflections checked 7154 (outside D: 0); seed frame coincidences outside D 0; start nodes 1681 (classes 1681)
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxxxxYXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,9) t A,B,e,a=6,-5,4,-4 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 27)
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxYYYYY R 1,1,0,-1 F 2,1,1,0 T(2,5) t' A,B,e,a=6,-5,4,-4 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 27)
+HUBOPEN xxxxxxyXXXXXYYYY xYxYYYYYY xxxxxxxYXXXXXXY R 1,0,1,-1 F 2,1,1,0 T(2,13) t A,B,e,a=5,-6,4,-7 depth 1 <D,R> infinite(>200) (not found: not in the complete L-ball component, L 27)
+# exact torus family 1: key 11,2:x1y1x1y1x5y1x5y1x5y1|1, start (xxxxxxxxxxxyy, xxxxxxxxxxxxyxyxxxxxyxxxxxyxxxxxy), frame 0,1,-1,5 (D-coset 0,1,-1,5), depth 2, words 13041
+# exact torus family 2: key 5,2:x1y1x1y1x1y1x1y1x1y1x1y1x1y1x4y1x4y1x4y1x4y1|1, start (xxxxxyy, xxxxxyxyxyxyxyxyXYXYXYXYxYxyy), frame 1,-1,0,-1 (D-coset 1,-4,-1,3), depth 3, words 111013
+# Round 43: checkpoint written (--ckpttime) before node 1751000 of 2028050: runs/ck1.bin, 943033250 bytes, 3.7s; elapsed 3600.0s (classes 1063143, recorded states 4283514, raw words 4286531, components 1044872, end states 857960)
+EXIT 0
+# segment 2 stdout (complete; EXIT 134 = abort by std::bad_alloc under the 3 GB limit AFTER the signature and class dump were written and closed, while building the string sets of the '# signature:' count line; those counts are recomputed from the file in Part 4):
+# round36_torus_open exacttorus=1 wl<=21 bwl<=27 L=27 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/v20b_f0_c28.seeds seeds/v20b_f1_c28.seeds
+# Round 43: resumed from checkpoint runs/ck1.bin: 943033250 bytes read in 10.4s; next node 1751000 of 2028050; elapsed before 3600.0s (classes 1063143, recorded states 4283514, raw words 4286531, components 1044872, end states 857960)
+# Round 43: checkpoint written (end of the BFS queue) before node 2366492 of 2366492: runs/ck2.bin, 1224100759 bytes, 3.5s; elapsed 5168.0s (classes 1327794, recorded states 5683520, raw words 5686750, components 1574991, end states 1318360)
+# nodes 2366492 (by depth: 1:1681 2:156106 3:710790 4:566538 5:460193 6:195511 7:132082 8:60541 9:33435 10:17903 11:11547 12:6687 13:4574 14:2966 15:1863 16:1360 17:914 18:615 19:345 20:206 21:151 22:80 23:69 24:63 25:84 26:41 27:43 28:38 29:31 30:18 31:13 32:1 33:3; by kind: plain:2234969 torus-reentry:131523), classes 1327794, frozen-family searches 1574991 (hit budget: 0; skipped as explored components: 791501), states 12095308, recorded states 5683520
+# torus states met: T(2,11):20046 T(2,5):1541752
+# torus re-entry nodes created 131523 (hub partners 0): T(2,11):63 T(2,5):131460
+# hub classes met 5; hub nodes 10; Lemma-S T(2,.) partner tests 26: R in D 23, R outside D 3 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 3; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxxxxxxyXXXXXXXXXXYYYY(2) xxxxxxxyXXXXYYYYYY(2) xxxxxxxyXXXXyyyy(3) xxxxxxyXXXXXYYYY(3) xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 1711433, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 222, directed fallback 0
+# Round 40: greedy descent steps on start words longer than 60 letters: 223; nodes with a start word longer than 120 letters (--mcap 120) 0 (longest 0): descended to length <= L 0, to length L+1..60 0, longest descended word 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 319115, shortened 319061, to length <= L 318430, plateau steps 3, descended word in an explored component (not re-explored) 245806
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 0), words 124054, block sequences 124052; re-entries into a known family skipped 131521, spawns into a known family 1185145, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 0; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 1561798, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 5171.5s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+EXIT 134
+# segment 2 stderr (without progress lines):
+# Round 43: resumed before node 1751000 / 2028050 (elapsed before 3600s, load 10.4s)
+# Round 43: checkpoint written before node 2366492 / 2366492, 5168s
+terminate called after throwing an instance of 'std::bad_alloc'
+  what():  std::bad_alloc
+# determinism and md5 (after_seg2):
+# progress lines: segments 1+2 3124, Round 41 3124, Round 42 p1 3082
+# vs Round 41: common checkpoints 3124 different 0
+# vs Round 42 p1: common checkpoints 3082 different 0
+# d84f9bb771bb5921625499e8e897f36b  runs/sig_v20b_b27_L27_s2.txt
+# 8b35f18687be25a2cf8d950ff5f5c9c3  runs/cls_v20b_b27_L27_s2.txt
+#   (= Round 41: d84f9bb771bb5921625499e8e897f36b sig_v20b_b27_L27_u.txt, 8b35f18687be25a2cf8d950ff5f5c9c3 cls_v20b_b27_L27_u.txt)
+# event lines in the stdout of segments 1 and 2: COINCIDENCE 0, ESCAPE 0, HUBESC 0, HUBSEP 0, HUBOPEN 3 (the three lines of node 1528 above)
+
+## Part 3. Segment 3: cap 28 for the 2 non-exact P3 components of Round 42 section 1.6 (step seg3)
+# q1caps.txt:
+#   xxxyXYYXYXXyXyxYYxyyxYxxyyy 28
+#   xxxxxyxYXyyyXXXXXYYXYXyxyXy 28
+# command: seg.sh 3 --resume runs/ck2.bin --capcls q1caps.txt (binary open43); start 2026-12-15 16:58:52 end 2026-12-15 16:59:16 
+# stdout (complete; EXIT 134 = the same std::bad_alloc as segment 2, after both files were written and closed):
+# round36_torus_open exacttorus=1 wl<=21 bwl<=27 L=27 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: seeds/v20b_f0_c28.seeds seeds/v20b_f1_c28.seeds
+# Round 43: resumed from checkpoint runs/ck2.bin: 1224100759 bytes read in 15.3s; next node 2366492 of 2366492; elapsed before 5168.0s (classes 1327794, recorded states 5683520, raw words 5686750, components 1574991, end states 1318360)
+# Round 43 extracap: BFS queue exhausted after 2366492 nodes; listed classes 2, found 2; components re-explored 2
+# Round 43 extracap: node 2366492 re-explores component 304062 (node 629313, depth 3) of class xxxxxyxYXyyyXXXXXYYXYXyxyXy from xxxxxYYYxyXYYYYxyXYYYYxyXy at cap 28: ball 4 words; words <= L already in the component 2, in other components 0, NEW 1: xxxxYXyxyXYXYXyxyXYXYXyxyXy
+# Round 43 extracap: node 2366493 re-explores component 613136 (node 1160042, depth 4) of class xxxyXYYXYXXyXyxYYxyyxYxxyyy from xxxxxyyyxxxxxyyyxxxyXYYXyy at cap 28: ball 4 words; words <= L already in the component 2, in other components 0, NEW 1: xxyyyXYxYxxyyyXYYYXyyXYxY
+# Round 43 extracap: re-explorations 2, new words <= L added to their components 2, words met in other components 0
+# nodes 2366496 (by depth: 1:1681 2:156106 3:710791 4:566540 5:460194 6:195511 7:132082 8:60541 9:33435 10:17903 11:11547 12:6687 13:4574 14:2966 15:1863 16:1360 17:914 18:615 19:345 20:206 21:151 22:80 23:69 24:63 25:84 26:41 27:43 28:38 29:31 30:18 31:13 32:1 33:3; by kind: plain:2234971 torus-reentry:131523 extracap:2), classes 1327794, frozen-family searches 1574995 (hit budget: 0; skipped as explored components: 791501), states 12095319, recorded states 5683524
+# torus states met: T(2,11):20046 T(2,5):1541753
+# torus re-entry nodes created 131523 (hub partners 0): T(2,11):63 T(2,5):131460
+# hub classes met 5; hub nodes 10; Lemma-S T(2,.) partner tests 26: R in D 23, R outside D 3 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 3; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxxxxxxxxyXXXXXXXXXXYYYY(2) xxxxxxxyXXXXYYYYYY(2) xxxxxxxyXXXXyyyy(3) xxxxxxyXXXXXYYYY(3) xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 1711433, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 222, directed fallback 0
+# Round 40: greedy descent steps on start words longer than 60 letters: 223; nodes with a start word longer than 120 letters (--mcap 120) 0 (longest 0): descended to length <= L 0, to length L+1..60 0, longest descended word 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 319117, shortened 319063, to length <= L 318432, plateau steps 3, descended word in an explored component (not re-explored) 245808
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 0), words 124054, block sequences 124052; re-entries into a known family skipped 131521, spawns into a known family 1185145, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 0; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 1561799, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 5168.1s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+EXIT 134
+# stderr:
+# Round 43: resumed before node 2366492 / 2366492 (elapsed before 5168s, load 15.3s)
+terminate called after throwing an instance of 'std::bad_alloc'
+  what():  std::bad_alloc
+# md5 (after_seg3):
+# 6caf52ac836ba8a69c72a0596776f5a4  runs/sig_v20b_b27_L27_s3.txt
+# 8c9176f1f20bc95f3441d8e04724d681  runs/cls_v20b_b27_L27_s3.txt
+# what segment 3 changed against segment 2 (= Round 41's signature):
+# C lines only in segment 3:
+4
+C 1574991 xxxxyXXyyXYYXyyXYYXyyXY xyxYxYxYxY size 8 full 0 coset 0,1,-1,-2 dcoset2 0,1,-1,-2 node 2366494
+C 1574992 xxxxyXXXYXYYxyXXXYXYYxyXy xxxxyxyxyxYXXXYXXYXYYxyXyxxxyyxy size 1 full 0 coset 0,1,-1,1 dcoset2 0,1,-1,1 node 2366495
+C 304062 xxxxxyxYXyyyXXXXXYYXYXyxyXy xxxxxYYYxyXYYYYxyXYYYYxyXy size 3 full 0 coset 0,1,-1,-1 dcoset2 0,1,-1,-1 node 629313
+C 613136 xxxyXYYXYXXyXyxYYxyyxYxxyyy xxyyyXYxYxxyyyXYYYXyyXYxY size 3 full 0 coset 1,-3,-1,2 dcoset2 1,-3,-1,2 node 1160042
+# C lines only in segment 2:
+2
+C 304062 xxxxxyxYXyyyXXXXXYYXYXyxyXy xxxxxYYYxyXYYYYxyXYYYYxyXy size 2 full 0 coset 0,1,-1,-1 dcoset2 0,1,-1,-1 node 629313
+C 613136 xxxyXYYXYXXyXyxYYxyyxYxxyyy xxxxxyyyxxxxxyyyxxxyXYYXyy size 2 full 0 coset 1,-3,-1,2 dcoset2 1,-3,-1,2 node 1160042
+# E lines only in segment 3:
+0
+# E lines only in segment 2:
+0
+# N lines: 2366492 -> 2366496
+N 2366492 kind 4 depth 3 xxxxxyxYXyyyXXXXXYYXYXyxyXy xxxxxYYYxyXYYYYxyXYYYYxyXy coset 0,1,-1,-1 comp 304062 parent 629313
+N 2366493 kind 4 depth 4 xxxyXYYXYXXyXyxYYxyyxYxxyyy xxxxxyyyxxxxxyyyxxxyXYYXyy coset 1,-3,-1,2 comp 613136 parent 1160042
+N 2366494 kind 0 depth 4 xxxxyXXyyXYYXyyXYYXyyXY xxxxxyXyyxYYxxYXXXXYXyxYxYxY coset 0,1,-1,-2 comp 1574991 parent 2366492
+N 2366495 kind 0 depth 5 xxxxyXXXYXYYxyXXXYXYYxyXy xxxxyxyxyxYXXXYXXYXYYxyXyxxxyyxy coset 0,1,-1,1 comp 1574992 parent 2366493
+
+# the same resume with the final source (memory fix of the '# signature:' line; binary open43c): start 17:03:50 end 17:04:09 
+#   signature and class dump md5 identical to segment 3 (6caf52ac836ba8a69c72a0596776f5a4, 8c9176f1f20bc95f3441d8e04724d681); stdout identical up to the abort point, then:
+#   # signature: components 1574993 (budget-full 0), classes with a component 1327794, (class, double coset D F Stab(W)) pairs 1328762, distinct T(2,.) end states 1318360, nodes not processed (depth/maxnodes) 0
+#   # Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 0, connected 0, fallbacks to the directed search (words > 60) 0
+#   EXIT 0
+#   (the checkpoint written by open43 was read by the final source's binary: the format is unchanged)
+
+## Part 4. Phase 2, separations, INFSTAB, end states and DR on the segment-3 signature (steps p2, sep, drnew, sigcheck)
+# p2: open42 --famfromsig runs/sig_v20b_b27_L27_s3.txt runs/cls_v20b_b27_L27_s3.txt (Round 42's p2 command), 17:00:07-17:01:41 UTC; output:
+  # round42 famfromsig: signature runs/sig_v20b_b27_L27_s3.txt, classes runs/cls_v20b_b27_L27_s3.txt, exacttorus=1 symconnect=1 |ref|=12 famtest cap 31 budget 100000 max 20000 show 100000
+  # signature read: components 1574993, nodes 2366496, end states 1318360, classes with a component 1327794 (class dump: 1327794 classes); 6.4s
+  # family test (cap 31, budget 100000): classes 1327794 (Stab infinite/large: 1), (component pair, tau) triples 7140694, with g outside D 2432: connected (FAMESC) 0, not connected (FAMOPEN) 2432, skipped by --famtestmax 0; 86.0s
+  # family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+  # Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 2432, connected 0, fallbacks to the directed search (words > 60) 0
+  # Round 42 famfromsig: classes with |Stab(W)| > 1: 612 (elements 1228); total 92.3s
+  INFSTAB class xxxyXYxyxYxyxYXXyXYXyXYXyXY (WL 27, 2 components, 2 Stab generators): not enumerable by the family test, written for round37_exact_infstab.py
+# 7ae8ae6cdcd279175541845f2758dfc6  runs/inf_v20b_b27_L27_s3p2.txt
+# 7ae8ae6cdcd279175541845f2758dfc6  /tmp/claude-0/s/481689775154/scratchpad/exact42/runs/inf_v20b_b27_L27_p2.txt
+# 655dab4331006f3d80b82265830580c1  runs/run_v20b_b27_L27_s3p2.txt
+# f64e7d2b413009a22948cedafb32c717  /tmp/claude-0/s/481689775154/scratchpad/exact42/runs/run_v20b_b27_L27_p2.txt
+# the non-comment lines of the output (2,432 FAMOPEN lines and the INFSTAB line) are byte-identical to Round 42's p2 output (diff empty); FAM lines only in s3: 0, only in Round 42: 0; FAMESC: 0
+# INFSTAB file identical to Round 42's (md5 7ae8ae6cdcd279175541845f2758dfc6): Round 42 Part 4 decision applies (DECIDED: no element outside D)
+# sep: round37_exact_sep.py cases v20b27s3 + reuse --prev certificates/round42_exact_v20b27_sep.txt:
+#   # reuse: FTHREE 57, copied MAT/PERM 2375, new 0
+#   NEW cases: 0 -> every FAMOPEN case is separated by a line of certificates/round42_exact_v20b27_sep.txt (no new certificate needed)
+# sigcheck: python3 experiments/round41_exact_sigcheck.py runs/sig_v20b_b27_L27_s3.txt R41SIG (no OUTSIDE line):
+#   # {'C lines': 1574993, 'N lines': 2366496, 'E lines': 1318360, 'classes with a component': 1327794, 'old classes': 1327794, 'old classes not in new': 0}
+#   # end-state types {'T(2,11)': 16458, 'T(2,5)': 1301902}
+#   # reflections {'1,0,-1,-1': 16458, '1,3,0,-1': 1301873, '2,3,-1,-2': 29}
+# drnew: classes and P3 pairs of the s3 signature against Round 41's class dump and Round 42's P3 pair list:
+#   classes: s3 1327794, Round 41 1327794, new 0, lost 0
+#   new P3 classes (not proper powers): 0
+#   P3 pairs: s3 808468, Round 42 808468, new 1, gone 1
+#   xxxyXYYXYXXyXyxYYxyyxYxxyyy xxxxxyyyxxxxxyyyxxxyXYYXyy
+#   DRFULL xxxyXYYXYXXyXyxYYxyyxYxxyyy xxyyyXYxYxxyyyXYYYXyyXYxY 2 XXyXyxYYYXXyXyxYYxyyyxYYY:u XXXXXYYYXXXXXYYxyyxYXXXYYY:ladder/beads
+#   # drcert: {'pairs': 1, '|DR| = 2': 1}
+#   1
+#   MINCHECK W xxxyXYYXYXXyXyxYYxyyxYxxyyy u XXyXyxYYYXXyXyxYYxyyyxYYY v XXXXXYYYXXXXXYYxyyxYXXXYYY: least cap (Python, forward moves) 28, C++ 28 agree
+#   # mincheck: {'agree': 1}
+#   MINCAP W xxxyXYYXYXXyXyxYYxyyxYxxyyy u XXyXyxYYYXXyXyxYYxyyyxYYY v XXXXXYYYXXXXXYYxyyxYXXXYYY max 26 mincap 28 excess 2 ball 4
+#   (the "gone" pair is the old minimal word of class xxxyXYYXYXXyXyxYYxyyxYxxyyy, the new pair the same class with its new minimal word
+#    xxyyyXYxYxxyyyXYYYXyyXYxY, which segment 3 added; its DR set has 2 words joined at least cap K = 28 = the cap at which segment 3
+#    re-explored the component, so the component contains every partner of length <= 27.  The pair of the other re-explored class,
+#    xxxxxyxYXyyyXXXXXYYXYXyxyXy / xxxxxYYYxyXYYYYxyXYYYYxyXy, is unchanged: Round 42 section 1.6, |DR| = 2, K = 28 = its new cap.)
+#   The two new components of segment 3 (classes xxxxyXXyyXYYXyyXYYXyyXY, xxxxyXXXYXYYxyXXXYXYYxyXy) are not P3 (--pieceinfo: p3 0).
+
+## Part 5. Question 2: C(7) \ P3 lines with a 3-site in the Dehn reduction (step c7; lines in results/round43_exact_c7_sites.txt, md5 ac07d8fb225af15497edd5e8f8fae0f3)
+# input: Round 41's bwl 27 signature (md5 d84f9bb771bb5921625499e8e897f36b)
+# (a) round43_exact_c7.py scan SIG 50000 4343 27 4:
+#   # scan: {'lines': 50000, 'C(7) not P3': 15643, 'u 3-reduced': 15631, 'u has a 3-site': 12, 'u has a lengthening 3-site': 11}
+#   open42 --ballwords (cap max(27,|s|)+2m+4 = 41-49, budget 400,000) + compare:
+#   # c7 compare: {'lines': 12, 'ball subset of enumeration': 12, 'ball at budget': 2}
+#   the same lines at cap +6 (47-55), budget 3,000,000:
+#   # c7 compare: {'lines': 12, 'ball subset of enumeration': 12, 'ball at budget': 4}
+# (b) round43_exact_c7.py scanall SIG 6 27 4 150000:
+#   # scanall: {'lines': 150000, 'prefilter passed': 138407, 'C(7) not P3 (prefiltered)': 47216, 'u has a 3-site': 130}
+#   round43_exact_c7.py prefcheck SIG 6 150000 (the prefilter removes no line with a 3-site: every removed C(7) \ P3 line has n - P3 >= 6):
+#   # prefilter check: {'lines': 150000, 'failed prefilter': 11593, 'C(7) not P3': 4908, 'min n-P3': 6}
+#   open42 --ballwords (cap 41-49, budget 400,000; chunks of 10 lines) + compare:
+#   # c7 compare: {'lines': 130, 'ball subset of enumeration': 130, 'ball at budget': 9}
+#   |DR_1| (enumerated Dehn-reduced partners of length <= 27) = 1 on 120 lines, 2 on 10; ball-only 0, enumerated-only 0 on all 130 lines
+#   (a): |DR_1| = 1 on 10 lines, 2 on 2; ball-only 0, enumerated-only 0 (both passes)
+
+## Part 6. Question 3: synthetic brick walls (step brick)
+# brick2b (q3/brickcls_le19.txt, 4 per class, seed 431): # {'classes': 3583, 'pairs': 91, 'k=1': 46, 'brick only': 91, 'found by Brick(u)': 91, 'k=2': 39, 'k=3': 5, 'k=4': 1}
+# brick3 (q3/brickcls_2022.txt, 4 per class, seed 4320): # {'classes': 8000, 'pairs': 124, 'k=1': 64, 'brick only': 124, 'found by Brick(u)': 124, 'k=2': 46, 'k=3': 11, 'k=4': 3}
+# brick4 (q3/brickcls_tight.txt = all 1,595 classes with |W| <= 22 and 2P4-|W| >= 5, tight, seed 4321): # {'classes': 1595}  (no pair)
+# open42 --mincap on brick2b + brick3 (215 pairs), joined with the metadata (round43_exact_brick.py table):
+  # (shape, m, 2P4-|W|, excess): count
+  # ('brick-only', 3, 3, 0) 16
+  # ('brick-only', 3, 3, 1) 14
+  # ('brick-only', 3, 3, 3) 2
+  # ('brick-only', 3, 4, 0) 8
+  # ('brick-only', 3, 5, 0) 10
+  # ('brick-only', 3, 5, 1) 8
+  # ('brick-only', 3, 5, 3) 2
+  # ('brick-only', 4, 3, 0) 26
+  # ('brick-only', 4, 3, 1) 24
+  # ('brick-only', 4, 4, 0) 10
+  # ('brick-only', 4, 4, 2) 2
+  # ('brick-only', 4, 5, 0) 38
+  # ('brick-only', 4, 5, 1) 26
+  # ('brick-only', 4, 5, 3) 10
+  # ('brick-only', 4, 7, 0) 2
+  # ('brick-only', 4, 7, 1) 2
+  # ('brick-only', 5, 3, 0) 2
+  # ('brick-only', 5, 3, 1) 2
+  # ('brick-only', 5, 5, 0) 6
+  # ('brick-only', 5, 5, 1) 5
+  # {'pairs': 215, 'max (excess - 2m) (brick-only)': -3, 'max excess (brick-only)': 3}
+# excess distribution: 0:118 1:81 2:2 3:14; (k, excess): k=1 0:110; k=2 0:6 1:65 2:1 3:13; k=3 0:2 1:12 2:1 3:1; k=4 1:4
+# middle curves (round43_exact_brick.py mid): # {'pairs': 215, '|M| <= max(|u|,|v|)': 215, 'max (|M| - max(|u|,|v|))': -1}
+# md5: q3/brick2b.in 939fae8e4ee1e8ef55c2d323d86af88a; q3/brick3.in 0e16b9587fba74fb86f00ff46319dbed; q3/brick2b.mc 1fd211582056532076a065647e0452d5; q3/brick3.mc 2782804be9136afc42328f5e53869219; 
+# Census for the first draft's Corollary B1 (superseded by Theorem 3' of research/round-43-exact.md section 3.1, which needs no condition; P3 classes, not proper powers, with 2 P4 > |W|; fields of --pieceinfo: n $4, P2 $8, P4 $12, pp $14, p3 $18; files of Round 42 step census):
+#   pi_f3.txt: P3 classes 26232, 2P4-n>=1 25907, of these P2+P4<=n 24954 (96.3%)
+#   pi_v20b25.txt: P3 classes 74300, 2P4-n>=1 71063, of these P2+P4<=n 68358 (96.2%)
+#   pi_v20b26.txt: P3 classes 123441, 2P4-n>=1 112660, of these P2+P4<=n 109476 (97.2%)
+#   pi_v22.txt: P3 classes 1304, 2P4-n>=1 1263, of these P2+P4<=n 1133 (89.7%)
+#   pi_e562.txt: P3 classes 66438, 2P4-n>=1 49605, of these P2+P4<=n 48672 (98.1%)
+#   pi_v20b27.txt: P3 classes 808239, 2P4-n>=1 729318, of these P2+P4<=n 708102 (97.1%)
+# brick5 (q3/brickcls_open.txt = all 1,099 classes with |W| <= 22, 2P4-|W| >= 1, P2+P4 > |W|; 4 per class, seed 4322, MINC 1): # {'classes': 1099, 'pairs': 30, 'k=1': 16, 'brick only': 30, 'found by Brick(u)': 30, 'k=2': 10, 'k=3': 3, 'k=4': 1}
+  # (shape, m, 2P4-|W|, excess): count
+  # ('brick-only', 4, 7, 0) 6
+  # ('brick-only', 4, 7, 1) 6
+  # ('brick-only', 5, 7, 0) 8
+  # ('brick-only', 5, 7, 1) 6
+  # ('brick-only', 6, 9, 0) 2
+  # ('brick-only', 6, 9, 1) 2
+  # {'pairs': 30, 'max (excess - 2m) (brick-only)': -7, 'max excess (brick-only)': 1}
+# middle curves: # {'pairs': 30, '|M| <= max(|u|,|v|)': 30, 'max (|M| - max(|u|,|v|))': -3}
+# md5: q3/brick5.in 37c5ef32d654b31d70d80a79a9a4c7da; q3/brick5.mc eba34b9aea962bc5b9d8fba0b791eadb; 
+# Theorem 3' (i) check (|M| < min(|u|,|v|) for the least middle curve; round43_exact_brick.py mid q3/brickall.mc q3/brickall.meta, resp. brick5):
+#   brickall (215 pairs): |M| < min(|u|,|v|) in 215; min(|u|,|v|) - |M| distribution 1:18 2:16 3:42 4:4 5:38 6:37 7:6 8:1 9:6 10:34 12:5 14:5 15:2 21:1
+#   brick5 (30 pairs): |M| < min(|u|,|v|) in 30; distribution 1:2 2:1 3:6 5:4 6:4 7:4 9:1 10:3 14:3 15:1 21:1
+#   (the k of the metadata is the generator's chain length before cyclic reduction, not the brick count of the reduced wall)
+
+## Part 7. Lean (step lean; re-run Dec 15, outputs identical to the first run): export PATH=$HOME/.elan/bin:$PATH; cd lean; nice -n 5 lake env lean ACResearch/Round43/ExactBrick.lean (resp. ExactC7.lean)
+# ExactBrick.lean (no errors, no warnings; no sorry, no native_decide):
+#   'ACResearch.Round43.ExactBrick.brick_term_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+#   'ACResearch.Round43.ExactBrick.stage_S1_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+#   'ACResearch.Round43.ExactBrick.stage_S2_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+#   'ACResearch.Round43.ExactBrick.stage_S6_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+#   'ACResearch.Round43.ExactBrick.stage_S3_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+#   'ACResearch.Round43.ExactBrick.stage_S3_le_two_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+#   'ACResearch.Round43.ExactBrick.two_ladder_le_two_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+#   'ACResearch.Round43.ExactBrick.brick_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+#   'ACResearch.Round43.ExactBrick.two_ladder_small_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+#   'ACResearch.Round43.ExactBrick.middle_minus_outer_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+#   'ACResearch.Round43.ExactBrick.brick_excess_two_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+#   'ACResearch.Round43.ExactBrick.column_shortens' depends on axioms: [propext, Classical.choice, Quot.sound]
+#   'ACResearch.Round43.ExactBrick.outer_stage_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+#   'ACResearch.Round43.ExactBrick.middle_lt_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+#   'ACResearch.Round43.ExactBrick.inner_stage_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+# ExactC7.lean (no errors, no warnings; no sorry, no native_decide):
+#   'ACResearch.Round43.ExactC7.curvature_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+#   'ACResearch.Round43.ExactC7.region_term_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+#   'ACResearch.Round43.ExactC7.interior_term_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+#   'ACResearch.Round43.ExactC7.shell_term' depends on axioms: [propext]
+#   'ACResearch.Round43.ExactC7.interior_le_shells' depends on axioms: [propext, Classical.choice, Quot.sound]
+
