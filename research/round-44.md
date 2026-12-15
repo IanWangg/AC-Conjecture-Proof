@@ -1,0 +1,82 @@
+# Research round 44
+
+2026-12-15. This is the twenty-first disproof-directed round ([plan](round-44-plan.md)). Five independent researchers (Opus, maximum effort) worked in one 4 vCPU / 15 GB workspace. The coordinator checked every hand-back independently before committing it. The `kfree` track was retired after Round 43 closed every collapse question; its slot went to a new `public` track that confronts the programme with the public record.
+
+**No disproof.** No candidate was eliminated, and no candidate was separated from the trivial presentation (ordinary AC) or from B³'s class (stable AC).
+
+The round settled five things:
+- **One partner per coset, every member fills, and every Alexander polynomial occurs in W_t** ([twfam](round-44-twfam.md)).
+  - Theorem C (proved; arithmetic core in Lean `Round44.TwFam`, 15 theorems): for any word w, a coset Σψ₀ of the pure stabiliser contains a coincidence iff a necklace condition in ℤ/5 ∗ ℤ/2 and a divisibility condition hold, and then it gives exactly one partner t up to conjugacy and inversion. The |t| bound reduces to a translation-length finiteness question on the Nielsen class of (a, b) in ℤ/5 ∗ ℤ/2 (Corollary C′, open).
+  - Proposition D′ (proved from a 15-point permutation certificate, using IA(F₂) = Inn(F₂)): no member of W_t is conjugate into H_{p₀}, so every member fills and Proposition D's mechanism for infinitely many partners never occurs.
+  - Theorem M (proved; one resultant computed): the Alexander polynomials of members are exactly the Δ with Δ(1) = ±1. An explicit member w′ (|w′| = 6762) has Δ = 1 and is not fibred. It is not an elimination: a PSL(2, 17) certificate separates T from t^{±1} in G_{w′}. So Alexander data cannot close any further conjugator class.
+  - The J_g table to |g| ≤ 7 (4,213 classes: 3,661 closed, 332 fibred-open, 220 not fibred), with an independent GAP check.
+- **Theorem DR for C(7) ∖ P3 is open, and the one-layer enumeration is provably incomplete there; E562 bwl 34 L 34 is a certified closure** ([exact](round-44-exact.md)).
+  - Proposition B (proved; Lean counting core `Round44.ExactShell`): for C(7) with 2P₂ < n, a ladder or brick core plus one layer of singly attached regions cannot join a strongly reduced u to a Dehn-reduced v.
+  - The double cap is curvature-neutral (Lean `double_cap_balance`), and it occurs: 18 explicit pairs in 6 of 2,000 V20b classes with 2P₂ < n have v Dehn-reduced and outside DR₁(u). In the first, v (length 27) joins u only at cap 28, so the cap-27 component of u is not exact. The track's own Conjecture C7-DR is false. No C(7) ∖ P3 line was ever certified, so no earlier result changes.
+  - E562 bwl 34 L 34: 1,283,358 nodes, 549,833 end states all in D, FAMESC/FAMOPEN 0, INFSTAB empty, every P3 pair exact at L = 34. A finite computation, not a disproof.
+- **The E(n) closure is n-independent, and H₄ has no PGL(2, F) image beyond order 108** ([en](round-44-en.md)).
+  - Theorem U (computed, modulo three named inputs): for every n ≥ 12 the Round 40 closure of E(n) is the specialisation of one symbolic closure (1,919 non-torus components, 5,536 spawn edges, 2,120 end states with constant reflections in D, constant family-test elements in D). With Round 40 (n = 9–11), the E(n) closure yields no elimination candidate for any n ≥ 9. The open inputs are seed completeness for general n, the T(2,5) Lemma E margin for all n (16n − 45 at 15 values), and the argued constancy of g. A bridge lemma is still needed for Ŝ(E(n)) = D.
+  - Proposition 2.1 (proved): every homomorphism H₄ → PGL(2, F), over any field, kills q³. So H₄ has no PSL(2, q) or PGL(2, q) quotient for q ≥ 4. Also ord q = 9 ⟺ H₄ ≅ Q (order 972) ⟺ K₉ = 1, and Schur's deficiency inequality gives no obstruction. ord q remains open.
+- **The public record contains no trivialisation, equivalence or obstruction for any candidate; public hard presentations are not chirality material; FQW's census completes the V = 6 level** ([public](round-44-public.md)).
+  - The literature to 2026-12-15 has nothing relevant after Buchinskiy arXiv:2612.04029; SAIR's AK(3)–AK(5), P1, P2 and MS3 are unsolved with 0 teams.
+  - 1,447,414 public presentations (83,797 Aut(F₂) keys) contain no candidate, and no public key lies in the cap-closed components of C4, R107, U18a, V20a/b/c, V22, R137, R48, C1, F₈, F₉, E(4)–E(7), E(9)–E(12). Positive controls work.
+  - Ŝ(U) = GL₂(ℤ) for AK(3), AK(4), AK(5), P1, P2 and both MS3 forms (161 + 42 AC certificates, coordinator replay 0 failures; see Corrections). So the chirality route never applies to them.
+  - Fagan–Qiu–Wang's complete tables agree with Round 40's census for V ≤ 5 (Round 41's headline 3-deformation result is their arXiv:2412.12293). Their repository extends it to V = 6 (external, unrefereed): no stable candidate exists among special polyhedra with V ≤ 6. On their complete V = 6 list, all 25,163 all-twisted contractible surfaces have non-free Γ, so Conjecture 4.1 holds for V ≤ 6 (computed; completeness is FQW's).
+  - No public invariant separates a balanced presentation of the trivial group from the trivial one; the Mulase–Penkava volume is always 1 (proved, modulo its definition).
+- **Stable route: closed twist bands, an orbifold coincidence criterion, and a π-angle dichotomy for Conjecture 4.1** ([stable](round-44-stable.md)).
+  - C4's tw ≤ 4 band at cap 12 is closed (2,807,708 classes) with no escape among its tw ≤ 3 classes, and R107's tw ≤ 3 band at cap 14 is closed (1,027,237 classes) with no meeting with B³'s type-1,696 targets. Every cap-12 escape from C4 needs tw ≥ 5, and every cap-14 escape from R107 tw ≥ 4. Bounds, not separations.
+  - Proposition 2.1 (proved): if O(P) ≅ O(Q) then P and Q 3-deform into each other. The dual triangulation lifts to an ideal triangulation of int M̃(P), so vol M̃ ≤ 2V·v₃. Numerically (SnapPy), the candidates' tw = 2 types have hyperbolic M̃ of volume 14.70–21.50, while B³'s V ≤ 6 classes have volume ≤ 10.06 or no hyperbolic structure. M̃ changes along N-moves inside B³'s class, so no 3-deformation invariant comes out of it.
+  - V = 6 census parts 20–73: 2,512 classes (3,824 known), all certified non-free and all 3-deformable to a point. Every known all-twisted class with V ≤ 6 (5,755) admits a π-angle structure on T(P), and none of 2,775 certified free classes does (exact LP with Farkas certificates). "Structure ⇒ not free" and "every all-twisted contractible P has a structure" would together prove Conjecture 4.1; both are open.
+
+## Track reports
+
+| Track | Result |
+| --- | --- |
+| [Theorem C, Proposition D′, Theorem M, J_g to \|g\| ≤ 7](round-44-twfam.md) | **Lean** `Round44.TwFam` (orbit_reg, coset_first_two, coset_unique and 12 more). **Proved**: Theorem C, Corollary C′ (reduction), Propositions D and D′ (certificate), Theorem M, Lemma Q. **Computed**: coset checks to depth 7, J_g table to \|g\| ≤ 7 with GAP check, the Δ = 1 member w′ and its PSL(2, 17) separation, torus-word search. **Open**: properness of ‖w(g, h)‖ on the Nielsen class; MC. |
+| [Proposition B, double caps, non-C(7) lines, E562 bwl 34](round-44-exact.md) | **Lean** `Round44.ExactShell` (attached_region_needs_two_junctions, disc_component_bound, double_cap_balance, …). **Proved**: Proposition B, the covering lemma, the double-cap balance. **Computed**: 65 + 35 Dehn-reduced partners outside DR₁ (two programs), Conjecture C7-DR refuted, piece census of six closures, E562 bwl 34 L 34 certified. **Open**: Theorem DR for C(7) ∖ P3; any certificate for non-C(7) lines. |
+| [Theorem U for E(n), H₄ in PGL(2, F)](round-44-en.md) | **Proved**: the reflection formula, Proposition 2.1 (H₄ → PGL(2, F) kills q³), Lemma 2.2. **Computed**: symbolic components, spawns, torus layer and family test for all n ≥ 12 (brute force at n = 15–18, 20; concrete spawn checks at n = 25, 40); Schur multipliers. **Heuristic**: coset-enumeration overflow as evidence for H₄ ≠ Q. **Open**: seed completeness, the T(2,5) margin for all n, the bridge lemma, ord q. |
+| [The public record against the programme](round-44-public.md) | **External**: literature sweep (Table A, 40 rows), FQW V = 6 classification. **Computed**: public-list keys and component lookups, Ŝ = GL₂(ℤ) for the public hard presentations (certified), FQW census agreement, Conjecture 4.1 on FQW's V = 6 list. **Proved**: Mulase–Penkava volume = 1. |
+| [Twist bands, orbifolds, π-angle structures](round-44-stable.md) | **Proved**: Proposition 2.1, Lemmas 2.2, 2.3, 3.1, freeness ⇔ handlebody (modulo KPS). **Computed**: closed bands (C4 tw ≤ 4 cap 12, R107 tw ≤ 3 cap 14), numerical volumes, V = 6 census parts 20–73 with certificates, the π-angle dichotomy. **Open**: both halves of the π-angle route to Conjecture 4.1. |
+
+## Coordinator checks
+
+Every check below was run by the coordinator; the full log is kept with the round's scratch notes.
+
+- **twfam.** Lean file compiled (15 theorems, axioms ⊆ propext, Classical.choice, Quot.sound; no sorry). `round44_twfam_coset.py 6 3 30 7 6` rerun: ALL CHECKS PASSED. The H_{p₀} certificate passes the track's Python and GAP checkers and an independent coordinator script (X⁵ = Y² = 1, both generators of H_{p₀} fix 0, c₅ is the R37–R43 word, fixed-point-free of cycle type 11·4). The member w′: own ℤ/5 ∗ ℤ/2 key code confirms w′ ∈ C₅ and φ(w′) ∈ C₅ (positive controls: the 344- and 504-members; a one-letter perturbation fails), own Fox calculus gives Δ(w′) = −1 exactly, and sympy gives Res(Φ₂₁, D(T(xtX)⁻¹)) = 1. The PSL(2, 17) certificate passes `round36_coord_sepcheck.py`. The J_g table and its GAP check were rerun byte-identically. Proofs of Theorem C, Propositions D/D′, Theorem M and Lemma Q were read.
+- **exact.** Lean file compiled (6 theorems, standard axioms). For the first double cap, an independent coordinator script (own pieces, P_k, Dehn-reducedness, 3-sites, and a relator-move BFS on cyclic words) confirms n = 25, m = 9, P₂ = 12, P₃ = 15 (C(7), not P3, 2P₂ < n), u strongly reduced, v Dehn-reduced, and v outside the cap-27 ball of u (3 words) but inside the cap-28 ball (17 words). For E562 bwl 34: signature md5 as reported; own D-membership check of all 499,260 end-state lines (0 outside D) and containment of all 95,167 classes of Round 39's bwl 32 closure; phase 2 rerun with an own build of the engine (identical: 2,330,324 triples, g outside D 0); the DR certificate rerun on 3,000 random P3 pairs reproduces the track's lines exactly, and an own BFS joins all 21 sampled |DR| = 2 pairs at caps 14–31.
+- **en.** Own rebuild of the Round 40 closure for n = 15, 16, 17 is byte-identical to the shipped inputs. famsym (cap L, brute-force check at n = 15–17), spawnsym, both torussym runs and the concrete spawn check at n = 25 were rerun with identical outputs. Proposition 2.1 was read, and an own GAP brute force over PGL(2, q) for 13 values of q ≤ 27 finds x³ = 1 in every solution of the H₄ relations. The Schur-multiplier script was rerun identically.
+- **public.** All 161 chirality certificates pass `round24_coordinator_chirality_replay.py` (0 failures). An own GL₂(ℤ)-generation check on the replayed matrices finds U, L and a det −1 element in every group. FQW V = 6: own parser and GAP homology on 400 random certificate lines (own spanning-tree check, own prediction of Lemma 1.1) certify 400 of 400; own count of FQW's data gives exactly 25,163 all-twisted contractible V = 6 rows and one all-twisted non-contractible row (6.95.5203), and the certificate file covers exactly that set; the 36 rows that the Python checker flags rest on the track's GAP index-≤ 4 search; an own GAP rerun of those 36 rows was still running when this synthesis was committed (result recorded in a follow-up commit).
+- **stable.** All 2,512 V = 6 non-freeness certificates pass `round37_stable_certcheck.py` (negative control 0); 821 paths and 795 freeness certificates pass `round41_stable_q1check.py` (negative control 0); the 20 entry paths replay. An own-seed closedness spot check of the tw ≤ 3 band finds 0 missing neighbours among 10,580. The angle LPs for the 1,931 V ≤ 5 classes and the 700 free classes were rerun byte-identically, and SnapPy volumes for three sample sets were reproduced (numerical only).
+
+## Corrections
+
+- **public, the "two MS3 forms".** The track's two MS3 inputs, (XyyyxYYYY, xYXXY) and (XyyyxYYYY, Xyxxy), are the same presentation up to inverting and cyclically permuting the second relator, so only the form x = yx²y was tested. The coordinator ran the second form of Round 26 (relator XYxxY, x = y⁻¹x²y⁻¹) through the same pipeline: 42 recovered matrices, 42 certificates, 0 replay failures, generating GL₂(ℤ) (`certificates/round44_coord_ms3Yx2Y_chirality_certs.tar.gz`, `results/round44_coord_ms3Yx2Y_replay.txt`). It also follows from Round 26's replayed certificate ms3_Yx2Y → AK(3), since Ŝ is an AC invariant. The conclusion Ŝ = GL₂(ℤ) for both MS3 forms therefore stands. The public-list lookups for "MS3" likewise covered only the yx²y form; the Round 27 lookup and Round 26's equivalence with AK(3) cover the other.
+- **exact, Conjecture C7-DR.** Formulated and refuted within the round (computed, two programs plus the coordinator's own BFS). It had not been used to certify any line.
+- **stable, V = 6 census.** The census (now 74 of 500 parts) is superseded as a census by FQW's complete list (public track). The two are consistent: 3,824 known classes after 74 parts ≈ 15.2 % of FQW's 25,163, against 14.8 % of the parts.
+- **stable, B³'s types without a hyperbolic structure.** SnapPy without verified arithmetic found only degenerate solutions; that these M̃ are not hyperbolic is a numerical observation. "The matching types are different orbifolds" is labelled computed (numerical) and is a T-level statement only.
+
+## What is ruled out, and what is left
+
+Ruled out this round (within the stated hypotheses):
+- partners accumulating inside one coset of Σ (Theorem C), and the non-filling mechanism for infinitely many partners (Proposition D′);
+- any further use of Alexander polynomials to close conjugator classes (Theorem M);
+- the one-layer enumeration DR₁ as a complete description of Dehn-reduced partners for C(7) ∖ P3, even when 2P₂ < n;
+- elimination candidates from the E(n) closure for every n ≥ 9 (modulo Theorem U's three inputs), and from E562 bwl 34 L 34;
+- PSL(2, q)/PGL(2, q) quotients of H₄ for q ≥ 4;
+- public trivialisations, equivalences or obstructions for every programme candidate in the public lists; the chirality route for the public hard presentations;
+- stable candidates among special polyhedra with V ≤ 6 (external, FQW); counterexamples to Conjecture 4.1 with V ≤ 6 (computed on FQW's list).
+
+Left open:
+- the global |t| bound (Corollary C′: properness of ‖w(g, h)‖ on the Nielsen class) and Conjecture MC;
+- Theorem DR for C(7) ∖ P3 (a DR₂ with double caps), and any certificate for non-C(7) lines;
+- the bridge lemma Ŝ(E(n)) = D, Theorem U's inputs, and ord q in H₄;
+- any 3-deformation invariant beyond the T-level; an escape from C4's tw ≤ 5 band or R107's tw ≤ 4 band;
+- both halves of the π-angle route to Conjecture 4.1 (structure ⇒ not handlebody; existence for every all-twisted contractible P).
+
+## Leads for Round 45
+
+1. **twfam.** Corollary C′ for filling words: prove that (g, h) ↦ ‖w(g, h)‖ is proper on the Nielsen class of (a, b) in ℤ/5 ∗ ℤ/2. Use Theorem M's insertion calculus to kill the PSL(2, q) quotients of w′ while keeping Δ = 1, aiming at a member with Ĝ_w = ℤ̂ (the natural elimination candidate), or find a finite K refuting MC.
+2. **exact.** DR₂ = DR₁ ∪ double caps (k-column ladders, caps of three regions), validated on the 35 known pairs; a two-layer enumeration for 2P₂ ≥ n; a coverage scan of V20b bwl 27's ~199,000 non-C(7) lines.
+3. **en.** The bridge lemma for E(n); seed completeness and a symbolic ℤ/5 ∗ ℤ/2 normal form for the T(2,5) margin; K₉ = 1 by a stronger enumerator or a finite quotient of K₉.
+4. **stable.** Run the π-angle LP on all 25,163 FQW V = 6 rows (the complete list now available) and on FQW-style V = 7 data where possible; attack "structure ⇒ not handlebody" via a normalisation lemma; enumerate B³'s tw = 2 members at V = 8–11 for orbifold coincidences.
+5. **New: thickenability (replaces public).** Lackenby's Theorem 1.3 makes one orientably thickenable state in a candidate's AC component an elimination. Build an exact realisability test (Whitehead-graph planarity / Osborne–Stevens) and run it over the cap-closed components of C4, R107, V20b and V22 (0.2–0.6 M orbits each).
