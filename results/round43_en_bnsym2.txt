@@ -1,0 +1,93 @@
+# Round 43, track en: B_n families at the family-test cap 2n+26, uniformly in n (two-parameter engine)
+# reproduction: python3 -B experiments/round43_en_bnsym2.py 18 9 26 18 19 20 21 24 29 30 37 45
+#               python3 -B experiments/round43_en_bnsym2.py 9 0 22 9 10 ; python3 -B experiments/round43_en_bnsym2.py 10 0 24 10 11   (Round 40 regression)
+#               python3 -B experiments/round40_en_bnball.py 8 19 26   (brute force, n = 8..19)
+
+## two-parameter run, region n >= 18, 9 <= k <= n - 9, cap 2n+26
+region: n >= 18, 9 <= k <= n - 9; vertices [('18', '9'), ('18', '9'), ('18', '9')], rays [(1, 0), (1, 1)]
+W=r1, cap 2n+26, uniform on the region: ball 346 symbolic words (10 with k); B-moves impossible: True; torus words [("T(2,5) = W'", 'XYxyyyxyyyxYXYYY'), ('T(2,2n-1) = R_n', 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX')]; strictly Whitehead-minimal non-torus words 344; undecided 0
+W=r2, cap 2n+26, uniform on the region: ball 52 symbolic words (0 with k); B-moves impossible: True; torus words [('T(2,2n-1) = R_n', 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX')]; strictly Whitehead-minimal non-torus words 51; undecided 0
+validation n = 18 W=r1: concrete ball 346, specialised symbolic ball 346, equal: True
+validation n = 18 W=r2: concrete ball 52, specialised symbolic ball 52, equal: True
+validation n = 19 W=r1: concrete ball 356, specialised symbolic ball 356, equal: True
+validation n = 19 W=r2: concrete ball 52, specialised symbolic ball 52, equal: True
+validation n = 20 W=r1: concrete ball 366, specialised symbolic ball 366, equal: True
+validation n = 20 W=r2: concrete ball 52, specialised symbolic ball 52, equal: True
+validation n = 21 W=r1: concrete ball 376, specialised symbolic ball 376, equal: True
+validation n = 21 W=r2: concrete ball 52, specialised symbolic ball 52, equal: True
+validation n = 24 W=r1: concrete ball 406, specialised symbolic ball 406, equal: True
+validation n = 24 W=r2: concrete ball 52, specialised symbolic ball 52, equal: True
+validation n = 29 W=r1: concrete ball 456, specialised symbolic ball 456, equal: True
+validation n = 29 W=r2: concrete ball 52, specialised symbolic ball 52, equal: True
+validation n = 30 W=r1: concrete ball 466, specialised symbolic ball 466, equal: True
+validation n = 30 W=r2: concrete ball 52, specialised symbolic ball 52, equal: True
+validation n = 37 W=r1: concrete ball 536, specialised symbolic ball 536, equal: True
+validation n = 37 W=r2: concrete ball 52, specialised symbolic ball 52, equal: True
+validation n = 45 W=r1: concrete ball 616, specialised symbolic ball 616, equal: True
+validation n = 45 W=r2: concrete ball 52, specialised symbolic ball 52, equal: True
+
+real	1m16.736s
+user	0m56.519s
+sys	0m0.068s
+
+## Round 40 regression (M = 0, one parameter): caps 2n+22 and 2n+24
+region: n >= 9; vertices [('9', '0')], rays [(1, 0)]
+W=r1, cap 2n+22, uniform on the region: ball 60 symbolic words (0 with k); B-moves impossible: True; torus words [('T(2,2n-1) = R_n', 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX'), ("T(2,5) = W'", 'XYxyyyxyyyxYXYYY')]; strictly Whitehead-minimal non-torus words 58; undecided 0
+W=r2, cap 2n+22, uniform on the region: ball 33 symbolic words (0 with k); B-moves impossible: True; torus words [('T(2,2n-1) = R_n', 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX')]; strictly Whitehead-minimal non-torus words 32; undecided 0
+validation n = 9 W=r1: concrete ball 60, specialised symbolic ball 60, equal: True
+validation n = 9 W=r2: concrete ball 33, specialised symbolic ball 33, equal: True
+validation n = 10 W=r1: concrete ball 60, specialised symbolic ball 60, equal: True
+validation n = 10 W=r2: concrete ball 33, specialised symbolic ball 33, equal: True
+region: n >= 10; vertices [('10', '0')], rays [(1, 0)]
+W=r1, cap 2n+24, uniform on the region: ball 111 symbolic words (0 with k); B-moves impossible: True; torus words [("T(2,5) = W'", 'XYxyyyxyyyxYXYYY'), ('T(2,2n-1) = R_n', 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX')]; strictly Whitehead-minimal non-torus words 109; undecided 0
+W=r2, cap 2n+24, uniform on the region: ball 43 symbolic words (0 with k); B-moves impossible: True; torus words [('T(2,2n-1) = R_n', 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX')]; strictly Whitehead-minimal non-torus words 42; undecided 0
+validation n = 10 W=r1: concrete ball 111, specialised symbolic ball 111, equal: True
+validation n = 10 W=r2: concrete ball 43, specialised symbolic ball 43, equal: True
+validation n = 11 W=r1: concrete ball 111, specialised symbolic ball 111, equal: True
+validation n = 11 W=r2: concrete ball 43, specialised symbolic ball 43, equal: True
+
+## brute force (experiments/round40_en_bnball.py 8 19 26; length profiles and sigma statistics cut)
+n=8 W=r1 cap 2n+26: ball 304, min length 16 (B-moves impossible: True), torus words [((5, 2), 'XYYYXYYYXyxyyyxy'), ((15, 2), 'XXXXXXXXYxxxxxxxY')] [0.7s]
+n=8 W=r2 cap 2n+26: ball 57, min length 17 (B-moves impossible: True), torus words [((15, 2), 'XXXXXXXXYxxxxxxxY')] [0.1s]
+n=9 W=r1 cap 2n+26: ball 261, min length 16 (B-moves impossible: True), torus words [((5, 2), 'XYYYXYYYXyxyyyxy'), ((17, 2), 'XXXXXXXXXYxxxxxxxxY')] [0.6s]
+n=9 W=r2 cap 2n+26: ball 53, min length 19 (B-moves impossible: True), torus words [((17, 2), 'XXXXXXXXXYxxxxxxxxY')] [0.2s]
+n=10 W=r1 cap 2n+26: ball 267, min length 16 (B-moves impossible: True), torus words [((5, 2), 'XYYYXYYYXyxyyyxy'), ((19, 2), 'XXXXXXXXXXYxxxxxxxxxY')] [0.6s]
+n=10 W=r2 cap 2n+26: ball 52, min length 21 (B-moves impossible: True), torus words [((19, 2), 'XXXXXXXXXXYxxxxxxxxxY')] [0.1s]
+n=11 W=r1 cap 2n+26: ball 276, min length 16 (B-moves impossible: True), torus words [((5, 2), 'XYYYXYYYXyxyyyxy'), ((21, 2), 'XXXXXXXXXXXYxxxxxxxxxxY')] [0.7s]
+n=11 W=r2 cap 2n+26: ball 52, min length 23 (B-moves impossible: True), torus words [((21, 2), 'XXXXXXXXXXXYxxxxxxxxxxY')] [0.3s]
+n=12 W=r1 cap 2n+26: ball 286, min length 16 (B-moves impossible: True), torus words [((5, 2), 'XYYYXYYYXyxyyyxy'), ((23, 2), 'XXXXXXXXXXXXYxxxxxxxxxxxY')] [0.9s]
+n=12 W=r2 cap 2n+26: ball 52, min length 25 (B-moves impossible: True), torus words [((23, 2), 'XXXXXXXXXXXXYxxxxxxxxxxxY')] [0.3s]
+n=13 W=r1 cap 2n+26: ball 296, min length 16 (B-moves impossible: True), torus words [((5, 2), 'XYYYXYYYXyxyyyxy'), ((25, 2), 'XXXXXXXXXXXXXYxxxxxxxxxxxxY')] [1.0s]
+n=13 W=r2 cap 2n+26: ball 52, min length 27 (B-moves impossible: True), torus words [((25, 2), 'XXXXXXXXXXXXXYxxxxxxxxxxxxY')] [0.3s]
+n=14 W=r1 cap 2n+26: ball 306, min length 16 (B-moves impossible: True), torus words [((5, 2), 'XYYYXYYYXyxyyyxy'), ((27, 2), 'XXXXXXXXXXXXXXYxxxxxxxxxxxxxY')] [1.2s]
+n=14 W=r2 cap 2n+26: ball 52, min length 29 (B-moves impossible: True), torus words [((27, 2), 'XXXXXXXXXXXXXXYxxxxxxxxxxxxxY')] [0.4s]
+n=15 W=r1 cap 2n+26: ball 316, min length 16 (B-moves impossible: True), torus words [((5, 2), 'XYYYXYYYXyxyyyxy'), ((29, 2), 'XXXXXXXXXXXXXXXYxxxxxxxxxxxxxxY')] [1.3s]
+n=15 W=r2 cap 2n+26: ball 52, min length 31 (B-moves impossible: True), torus words [((29, 2), 'XXXXXXXXXXXXXXXYxxxxxxxxxxxxxxY')] [0.3s]
+n=16 W=r1 cap 2n+26: ball 326, min length 16 (B-moves impossible: True), torus words [((5, 2), 'XYYYXYYYXyxyyyxy'), ((31, 2), 'XXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxY')] [1.6s]
+n=16 W=r2 cap 2n+26: ball 52, min length 33 (B-moves impossible: True), torus words [((31, 2), 'XXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxY')] [0.2s]
+n=17 W=r1 cap 2n+26: ball 336, min length 16 (B-moves impossible: True), torus words [((5, 2), 'XYYYXYYYXyxyyyxy'), ((33, 2), 'XXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxY')] [1.5s]
+n=17 W=r2 cap 2n+26: ball 52, min length 35 (B-moves impossible: True), torus words [((33, 2), 'XXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxY')] [0.3s]
+n=18 W=r1 cap 2n+26: ball 346, min length 16 (B-moves impossible: True), torus words [((5, 2), 'XYYYXYYYXyxyyyxy'), ((35, 2), 'XXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxY')] [2.0s]
+n=18 W=r2 cap 2n+26: ball 52, min length 37 (B-moves impossible: True), torus words [((35, 2), 'XXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxY')] [0.2s]
+n=19 W=r1 cap 2n+26: ball 356, min length 16 (B-moves impossible: True), torus words [((5, 2), 'XYYYXYYYXyxyyyxy'), ((37, 2), 'XXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxY')] [2.1s]
+n=19 W=r2 cap 2n+26: ball 52, min length 39 (B-moves impossible: True), torus words [((37, 2), 'XXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxY')] [0.3s]
+NOT ALL EQUIVARIANT
+
+real	0m17.440s
+user	0m13.051s
+sys	0m0.008s
+
+## the ten one-parameter families of the r1 ball (n >= 18, 9 <= k <= n - 9; letters with exponents, a bare letter = exponent 1)
+ball 346 symbolic words, 10 with k
+X Y X^(n-k-3) y^(3) x y^(3) x Y X Y^(3) x^(n-1) y X^(k) y^(3) x y^(3) x Y X Y^(3)   length 2n+25
+X Y X^(n-k-2) y^(3) x y X Y^(3) X Y^(3) x^(n-2) Y X^(k) y^(3) x y^(3) x Y X Y^(3)   length 2n+25
+X Y x y^(3) X^(n-k-3) y^(3) x y^(3) x Y X Y^(3) x^(n-1) y X^(k) y^(3) x Y X Y^(3)   length 2n+25
+X Y x y^(3) X^(n-k-2) y^(3) x y X Y^(3) X Y^(3) x^(n-2) Y X^(k) y^(3) x Y X Y^(3)   length 2n+25
+X Y x y^(3) x y^(3) X^(n-k-3) y^(3) x y^(3) x Y X Y^(3) x^(n-1) y X^(k) Y X Y^(3)   length 2n+25
+X Y x y^(3) x y^(3) X^(n-k-2) y^(3) x y X Y^(3) X Y^(3) x^(n-2) Y X^(k) Y X Y^(3)   length 2n+25
+X Y x y^(3) x y^(3) x Y x^(n-k-3) Y X^(n-1) y^(3) x y X Y^(3) X Y^(3) x^(k) Y^(3)   length 2n+25
+X Y x y^(3) x y^(3) x Y x^(n-k-2) y X^(n-2) y^(3) x y^(3) x Y X Y^(3) x^(k) Y^(3)   length 2n+25
+X Y^(3) X Y^(3) X y X^(k) y^(3) x y X Y^(3) X Y^(3) x^(n-2) Y X^(n-k-2) y^(3) x y   length 2n+25
+X Y^(3) X Y^(3) X y X^(k) y^(3) x y^(3) x Y X Y^(3) x^(n-1) y X^(n-k-3) y^(3) x y   length 2n+25
+x-run growth types (a, b) of a n + b k + c over the ball, with multiplicity: [((0, 0), 2489), ((0, 1), 10), ((1, -1), 10), ((1, 0), 680)]
+largest constant x-run: 8

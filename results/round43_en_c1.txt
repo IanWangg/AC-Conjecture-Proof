@@ -1,0 +1,1602 @@
+# Round 43, track en: C1 type (4,4,8) chart by chart (research/round-43-en.md, section 1)
+# Work files in $EN43; Singular 4.  Sections:
+#  1. certificates over Q(zeta_77), 8 orbits x 11 charts x 2 orders:
+#     for I in 0..7: python3 -B experiments/round43_en_c1chart.py lift I A2 B12g B12p B12s B13g B13p B13s B23g B23p B23s C --variants=rdp,Dp --timeout=600
+#  2. independent verification of every certificate: python3 -B experiments/round43_en_c1verify.py $EN43/cert_I_CHART_ORDER.txt 1000231
+#  3. chart-level checks of the six new primes: python3 -B experiments/round43_en_c1chart.py fq L I   (L in 67 89 197 397 419 857, I = 0..7)
+#  4. full-system direct checks (Round 42 P-encoding): EN42=... python3 -B experiments/round42_en_c1gb.py small L
+#  5. all 150 data x 12 charts over F_1000231: python3 -B experiments/round43_en_c1chart.py fp 1000231
+#  6. chart A1 over F_l(zeta_77) for every prime l in a range: python3 -B experiments/round43_en_c1scan.py 3 101 A1;
+#     python3 -B experiments/round43_en_c1scan.py 101 1993 A1 --trace   (297 primes 3..1987, l != 2, 7, 11)
+#  7. chart A1 over Q(zeta_77): first attempts (not finished); the (nu, tau)-eliminated system and the two-stage
+#     certificates for all 8 orbits (report section 1.6):
+#     python3 -B experiments/round43_en_c1lift7.py fpe 1000231 I A1 --allorders   (choice of the monomial order)
+#     python3 -B experiments/round43_en_c1lift7.py lifte 4 A1 --Dp --order=W13.W12.W02.W03.x --timeout=5100
+#     python3 -B experiments/round43_en_c1lift7.py lift2 I A1 --Dp --order=W13.W12.W02.W03.x   (I = 0..7)
+#     python3 -B experiments/round43_en_c1verify.py --two $EN43/cert2a_I_A1_Dpo13120203xT.txt $EN43/cert2b_I_A1_Dpo13120203xT.txt 1000231
+#     python3 -B experiments/round43_en_c1lift7.py det2 4 A1 --Dp --order=W13.W12.W02.W03.x   (norms; evidence only)
+#     and a second order (report section 1.7; chart A1 then empty in every characteristic):
+#     python3 -B experiments/round43_en_c1lift7.py lift2 I A1 --Dp --order=x.W03.W02.W12.W13   (I = 0..7), verify --two as above,
+#     python3 -B experiments/round43_en_c1verify.py --gcd $EN43/cert2b_I_A1_Dpo13120203xT.txt $EN43/cert2b_I_A1_Dpox03021213T.txt
+
+## 1. certificates (log of the batch run; ORBIT lines: gcd of the lcm of denominators over the two orders, factored)
+orbit 0 chart A2 rdp: UNIT std 0 s | lift 2 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 6 digits [2.8 s]
+orbit 0 chart A2 Dp: UNIT std 1 s | lift 2 s | IDENTITY OK | generators 20 terms 304; lcm of denominators: 41 digits [19.0 s]
+ORBIT 0 CHART A2: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 89 * 197
+orbit 0 chart B12g rdp: UNIT std 0 s | lift 1 s | IDENTITY OK | generators 20 terms 88; lcm of denominators: 14 digits [3.8 s]
+orbit 0 chart B12g Dp: UNIT std 1 s | lift 1 s | IDENTITY OK | generators 20 terms 216; lcm of denominators: 38 digits [17.2 s]
+ORBIT 0 CHART B12g: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 23
+orbit 0 chart B12p rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 8 digits [0.4 s]
+orbit 0 chart B12p Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 28 digits [1.2 s]
+ORBIT 0 CHART B12p: gcd over 2 certificates (rdp,Dp) = 11
+orbit 0 chart B12s rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 2 digits [0.5 s]
+orbit 0 chart B12s Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 16; lcm of denominators: 2 digits [0.3 s]
+ORBIT 0 CHART B12s: gcd over 2 certificates (rdp,Dp) = 2 * 11
+orbit 0 chart B13g rdp: UNIT std 0 s | lift 1 s | IDENTITY OK | generators 20 terms 88; lcm of denominators: 21 digits [4.2 s]
+orbit 0 chart B13g Dp: UNIT std 1 s | lift 2 s | IDENTITY OK | generators 20 terms 216; lcm of denominators: 46 digits [14.4 s]
+ORBIT 0 CHART B13g: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 197
+orbit 0 chart B13p rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 8 digits [0.4 s]
+orbit 0 chart B13p Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 28 digits [0.7 s]
+ORBIT 0 CHART B13p: gcd over 2 certificates (rdp,Dp) = 11
+orbit 0 chart B13s rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 2 digits [0.4 s]
+orbit 0 chart B13s Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 16; lcm of denominators: 2 digits [0.2 s]
+ORBIT 0 CHART B13s: gcd over 2 certificates (rdp,Dp) = 2 * 11
+orbit 0 chart B23g rdp: UNIT std 1 s | lift 1 s | IDENTITY OK | generators 20 terms 166; lcm of denominators: 24 digits [6.0 s]
+orbit 0 chart B23g Dp: UNIT std 1 s | lift 12 s | IDENTITY OK | generators 20 terms 496; lcm of denominators: 51 digits [60.8 s]
+ORBIT 0 CHART B23g: gcd over 2 certificates (rdp,Dp) = 2^3 * 3 * 11 * 23^2
+orbit 0 chart B23p rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 8 digits [0.3 s]
+orbit 0 chart B23p Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 22 digits [0.6 s]
+ORBIT 0 CHART B23p: gcd over 2 certificates (rdp,Dp) = 11
+orbit 0 chart B23s rdp: UNIT std 0 s | lift 1 s | IDENTITY OK | generators 20 terms 53; lcm of denominators: 11 digits [0.9 s]
+orbit 0 chart B23s Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 25; lcm of denominators: 7 digits [0.5 s]
+ORBIT 0 CHART B23s: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 23
+orbit 0 chart C rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 8 digits [0.3 s]
+orbit 0 chart C Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 22 digits [0.6 s]
+ORBIT 0 CHART C: gcd over 2 certificates (rdp,Dp) = 11
+orbit 1 chart A2 rdp: UNIT std 0 s | lift 2 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 15 digits [3.1 s]
+orbit 1 chart A2 Dp: UNIT std 1 s | lift 3 s | IDENTITY OK | generators 20 terms 304; lcm of denominators: 61 digits [20.5 s]
+ORBIT 1 CHART A2: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 23
+orbit 1 chart B12g rdp: UNIT std 0 s | lift 1 s | IDENTITY OK | generators 20 terms 88; lcm of denominators: 29 digits [4.1 s]
+orbit 1 chart B12g Dp: UNIT std 1 s | lift 2 s | IDENTITY OK | generators 20 terms 216; lcm of denominators: 64 digits [17.7 s]
+ORBIT 1 CHART B12g: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 23 * 67
+orbit 1 chart B12p rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 9 digits [0.3 s]
+orbit 1 chart B12p Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 27 digits [0.7 s]
+ORBIT 1 CHART B12p: gcd over 2 certificates (rdp,Dp) = 11
+orbit 1 chart B12s rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 7 digits [0.4 s]
+orbit 1 chart B12s Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 16; lcm of denominators: 2 digits [0.3 s]
+ORBIT 1 CHART B12s: gcd over 2 certificates (rdp,Dp) = 2 * 11
+orbit 1 chart B13g rdp: UNIT std 1 s | lift 1 s | IDENTITY OK | generators 20 terms 88; lcm of denominators: 30 digits [4.2 s]
+orbit 1 chart B13g Dp: UNIT std 1 s | lift 2 s | IDENTITY OK | generators 20 terms 216; lcm of denominators: 65 digits [21.9 s]
+ORBIT 1 CHART B13g: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 23
+orbit 1 chart B13p rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 7 digits [0.3 s]
+orbit 1 chart B13p Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 27 digits [0.7 s]
+ORBIT 1 CHART B13p: gcd over 2 certificates (rdp,Dp) = 11
+orbit 1 chart B13s rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 6 digits [0.5 s]
+orbit 1 chart B13s Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 16; lcm of denominators: 2 digits [0.5 s]
+ORBIT 1 CHART B13s: gcd over 2 certificates (rdp,Dp) = 2 * 11
+orbit 1 chart B23g rdp: UNIT std 1 s | lift 1 s | IDENTITY OK | generators 20 terms 84; lcm of denominators: 28 digits [5.2 s]
+orbit 1 chart B23g Dp: UNIT std 1 s | lift 3 s | IDENTITY OK | generators 20 terms 216; lcm of denominators: 70 digits [25.4 s]
+ORBIT 1 CHART B23g: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 23
+orbit 1 chart B23p rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 10 digits [0.6 s]
+orbit 1 chart B23p Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 32 digits [1.1 s]
+ORBIT 1 CHART B23p: gcd over 2 certificates (rdp,Dp) = 11
+orbit 1 chart B23s rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 10 digits [0.6 s]
+orbit 1 chart B23s Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 16; lcm of denominators: 2 digits [0.4 s]
+ORBIT 1 CHART B23s: gcd over 2 certificates (rdp,Dp) = 2 * 11
+orbit 1 chart C rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 6 digits [0.3 s]
+orbit 1 chart C Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 24 digits [0.7 s]
+ORBIT 1 CHART C: gcd over 2 certificates (rdp,Dp) = 11
+orbit 2 chart A2 rdp: UNIT std 0 s | lift 2 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 18 digits [3.4 s]
+orbit 2 chart A2 Dp: UNIT std 1 s | lift 3 s | IDENTITY OK | generators 20 terms 304; lcm of denominators: 61 digits [23.4 s]
+ORBIT 2 CHART A2: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 23 * 89
+orbit 2 chart B12g rdp: UNIT std 1 s | lift 1 s | IDENTITY OK | generators 20 terms 88; lcm of denominators: 28 digits [4.3 s]
+orbit 2 chart B12g Dp: UNIT std 1 s | lift 3 s | IDENTITY OK | generators 20 terms 216; lcm of denominators: 67 digits [19.2 s]
+ORBIT 2 CHART B12g: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 89
+orbit 2 chart B12p rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 7 digits [0.4 s]
+orbit 2 chart B12p Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 36 digits [1.1 s]
+ORBIT 2 CHART B12p: gcd over 2 certificates (rdp,Dp) = 11
+orbit 2 chart B12s rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 13 digits [0.7 s]
+orbit 2 chart B12s Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 16; lcm of denominators: 2 digits [0.3 s]
+ORBIT 2 CHART B12s: gcd over 2 certificates (rdp,Dp) = 2 * 11
+orbit 2 chart B13g rdp: UNIT std 1 s | lift 1 s | IDENTITY OK | generators 20 terms 88; lcm of denominators: 31 digits [4.0 s]
+orbit 2 chart B13g Dp: UNIT std 1 s | lift 3 s | IDENTITY OK | generators 20 terms 216; lcm of denominators: 70 digits [29.7 s]
+ORBIT 2 CHART B13g: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 89
+orbit 2 chart B13p rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 8 digits [0.7 s]
+orbit 2 chart B13p Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 28 digits [1.3 s]
+ORBIT 2 CHART B13p: gcd over 2 certificates (rdp,Dp) = 11
+orbit 2 chart B13s rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 8 digits [0.8 s]
+orbit 2 chart B13s Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 16; lcm of denominators: 2 digits [0.5 s]
+ORBIT 2 CHART B13s: gcd over 2 certificates (rdp,Dp) = 2 * 11
+orbit 2 chart B23g rdp: UNIT std 1 s | lift 1 s | IDENTITY OK | generators 20 terms 84; lcm of denominators: 29 digits [8.8 s]
+orbit 2 chart B23g Dp: UNIT std 1 s | lift 3 s | IDENTITY OK | generators 20 terms 216; lcm of denominators: 71 digits [28.0 s]
+ORBIT 2 CHART B23g: gcd over 2 certificates (rdp,Dp) = 2 * 11
+orbit 2 chart B23p rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 11 digits [0.5 s]
+orbit 2 chart B23p Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 38 digits [1.4 s]
+ORBIT 2 CHART B23p: gcd over 2 certificates (rdp,Dp) = 11
+orbit 2 chart B23s rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 7 digits [0.6 s]
+orbit 2 chart B23s Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 16; lcm of denominators: 2 digits [0.4 s]
+ORBIT 2 CHART B23s: gcd over 2 certificates (rdp,Dp) = 2 * 11
+orbit 2 chart C rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 7 digits [0.3 s]
+orbit 2 chart C Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 29 digits [1.0 s]
+ORBIT 2 CHART C: gcd over 2 certificates (rdp,Dp) = 11
+orbit 3 chart A2 rdp: UNIT std 0 s | lift 2 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 6 digits [4.5 s]
+orbit 3 chart A2 Dp: UNIT std 1 s | lift 2 s | IDENTITY OK | generators 20 terms 304; lcm of denominators: 47 digits [23.7 s]
+ORBIT 3 CHART A2: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 67 * 397
+orbit 3 chart B12g rdp: UNIT std 0 s | lift 1 s | IDENTITY OK | generators 20 terms 88; lcm of denominators: 21 digits [5.5 s]
+orbit 3 chart B12g Dp: UNIT std 1 s | lift 2 s | IDENTITY OK | generators 20 terms 216; lcm of denominators: 45 digits [23.4 s]
+ORBIT 3 CHART B12g: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 857
+orbit 3 chart B12p rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 10 digits [0.6 s]
+orbit 3 chart B12p Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 32 digits [1.3 s]
+ORBIT 3 CHART B12p: gcd over 2 certificates (rdp,Dp) = 11 * 419
+orbit 3 chart B12s rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 2 digits [0.7 s]
+orbit 3 chart B12s Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 16; lcm of denominators: 2 digits [0.4 s]
+ORBIT 3 CHART B12s: gcd over 2 certificates (rdp,Dp) = 2 * 11
+orbit 3 chart B13g rdp: UNIT std 0 s | lift 1 s | IDENTITY OK | generators 20 terms 88; lcm of denominators: 20 digits [5.2 s]
+orbit 3 chart B13g Dp: UNIT std 1 s | lift 2 s | IDENTITY OK | generators 20 terms 216; lcm of denominators: 43 digits [17.2 s]
+ORBIT 3 CHART B13g: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 397
+orbit 3 chart B13p rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 10 digits [0.4 s]
+orbit 3 chart B13p Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 32 digits [1.0 s]
+ORBIT 3 CHART B13p: gcd over 2 certificates (rdp,Dp) = 11 * 419
+orbit 3 chart B13s rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 2 digits [0.4 s]
+orbit 3 chart B13s Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 16; lcm of denominators: 2 digits [0.3 s]
+ORBIT 3 CHART B13s: gcd over 2 certificates (rdp,Dp) = 2 * 11
+orbit 3 chart B23g rdp: UNIT std 1 s | lift 1 s | IDENTITY OK | generators 20 terms 166; lcm of denominators: 20 digits [5.2 s]
+orbit 3 chart B23g Dp: UNIT std 1 s | lift 10 s | IDENTITY OK | generators 20 terms 496; lcm of denominators: 54 digits [77.8 s]
+ORBIT 3 CHART B23g: gcd over 2 certificates (rdp,Dp) = 2^3 * 3 * 11 * 23
+orbit 3 chart B23p rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 11 digits [0.7 s]
+orbit 3 chart B23p Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 33 digits [1.2 s]
+ORBIT 3 CHART B23p: gcd over 2 certificates (rdp,Dp) = 11
+orbit 3 chart B23s rdp: UNIT std 0 s | lift 1 s | IDENTITY OK | generators 20 terms 53; lcm of denominators: 9 digits [1.3 s]
+orbit 3 chart B23s Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 25; lcm of denominators: 6 digits [0.8 s]
+ORBIT 3 CHART B23s: gcd over 2 certificates (rdp,Dp) = 2 * 11
+orbit 3 chart C rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 11 digits [0.5 s]
+orbit 3 chart C Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 33 digits [1.4 s]
+ORBIT 3 CHART C: gcd over 2 certificates (rdp,Dp) = 11
+orbit 4 chart A2 rdp: UNIT std 0 s | lift 2 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 6 digits [3.5 s]
+orbit 4 chart A2 Dp: UNIT std 1 s | lift 2 s | IDENTITY OK | generators 20 terms 304; lcm of denominators: 41 digits [21.8 s]
+ORBIT 4 CHART A2: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 89 * 197
+orbit 4 chart B12g rdp: UNIT std 0 s | lift 1 s | IDENTITY OK | generators 20 terms 88; lcm of denominators: 14 digits [2.9 s]
+orbit 4 chart B12g Dp: UNIT std 1 s | lift 1 s | IDENTITY OK | generators 20 terms 216; lcm of denominators: 38 digits [11.0 s]
+ORBIT 4 CHART B12g: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 23
+orbit 4 chart B12p rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 8 digits [0.4 s]
+orbit 4 chart B12p Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 19 digits [0.5 s]
+ORBIT 4 CHART B12p: gcd over 2 certificates (rdp,Dp) = 11 * 23
+orbit 4 chart B12s rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 2 digits [0.3 s]
+orbit 4 chart B12s Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 16; lcm of denominators: 2 digits [0.2 s]
+ORBIT 4 CHART B12s: gcd over 2 certificates (rdp,Dp) = 2 * 11
+orbit 4 chart B13g rdp: UNIT std 0 s | lift 1 s | IDENTITY OK | generators 20 terms 88; lcm of denominators: 21 digits [3.4 s]
+orbit 4 chart B13g Dp: UNIT std 1 s | lift 2 s | IDENTITY OK | generators 20 terms 216; lcm of denominators: 46 digits [14.9 s]
+ORBIT 4 CHART B13g: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 197
+orbit 4 chart B13p rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 8 digits [0.3 s]
+orbit 4 chart B13p Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 19 digits [0.5 s]
+ORBIT 4 CHART B13p: gcd over 2 certificates (rdp,Dp) = 11 * 23
+orbit 4 chart B13s rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 2 digits [0.3 s]
+orbit 4 chart B13s Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 16; lcm of denominators: 2 digits [0.2 s]
+ORBIT 4 CHART B13s: gcd over 2 certificates (rdp,Dp) = 2 * 11
+orbit 4 chart B23g rdp: UNIT std 1 s | lift 2 s | IDENTITY OK | generators 20 terms 301; lcm of denominators: 24 digits [9.1 s]
+orbit 4 chart B23g Dp: UNIT std 1 s | lift 6 s | IDENTITY OK | generators 20 terms 496; lcm of denominators: 50 digits [43.9 s]
+ORBIT 4 CHART B23g: gcd over 2 certificates (rdp,Dp) = 2^3 * 11 * 23^2
+orbit 4 chart B23p rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 8 digits [0.4 s]
+orbit 4 chart B23p Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 16 digits [0.5 s]
+ORBIT 4 CHART B23p: gcd over 2 certificates (rdp,Dp) = 11
+orbit 4 chart B23s rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 5; lcm of denominators: 1 digits [0.3 s]
+orbit 4 chart B23s Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 5; lcm of denominators: 1 digits [0.4 s]
+ORBIT 4 CHART B23s: gcd over 2 certificates (rdp,Dp) = 7
+orbit 4 chart C rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 8 digits [0.5 s]
+orbit 4 chart C Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 16 digits [0.6 s]
+ORBIT 4 CHART C: gcd over 2 certificates (rdp,Dp) = 11
+orbit 5 chart A2 rdp: UNIT std 0 s | lift 2 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 15 digits [3.3 s]
+orbit 5 chart A2 Dp: UNIT std 1 s | lift 3 s | IDENTITY OK | generators 20 terms 304; lcm of denominators: 61 digits [27.1 s]
+ORBIT 5 CHART A2: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 23
+orbit 5 chart B12g rdp: UNIT std 0 s | lift 1 s | IDENTITY OK | generators 20 terms 88; lcm of denominators: 29 digits [4.6 s]
+orbit 5 chart B12g Dp: UNIT std 1 s | lift 3 s | IDENTITY OK | generators 20 terms 216; lcm of denominators: 64 digits [23.9 s]
+ORBIT 5 CHART B12g: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 23 * 67
+orbit 5 chart B12p rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 9 digits [0.7 s]
+orbit 5 chart B12p Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 19 digits [0.6 s]
+ORBIT 5 CHART B12p: gcd over 2 certificates (rdp,Dp) = 11
+orbit 5 chart B12s rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 7 digits [0.8 s]
+orbit 5 chart B12s Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 16; lcm of denominators: 2 digits [0.2 s]
+ORBIT 5 CHART B12s: gcd over 2 certificates (rdp,Dp) = 2 * 11
+orbit 5 chart B13g rdp: UNIT std 1 s | lift 1 s | IDENTITY OK | generators 20 terms 88; lcm of denominators: 30 digits [4.7 s]
+orbit 5 chart B13g Dp: UNIT std 1 s | lift 2 s | IDENTITY OK | generators 20 terms 216; lcm of denominators: 65 digits [19.3 s]
+ORBIT 5 CHART B13g: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 23
+orbit 5 chart B13p rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 7 digits [0.3 s]
+orbit 5 chart B13p Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 17 digits [0.4 s]
+ORBIT 5 CHART B13p: gcd over 2 certificates (rdp,Dp) = 11
+orbit 5 chart B13s rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 6 digits [0.4 s]
+orbit 5 chart B13s Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 16; lcm of denominators: 2 digits [0.2 s]
+ORBIT 5 CHART B13s: gcd over 2 certificates (rdp,Dp) = 2 * 11
+orbit 5 chart B23g rdp: UNIT std 1 s | lift 1 s | IDENTITY OK | generators 20 terms 84; lcm of denominators: 28 digits [4.2 s]
+orbit 5 chart B23g Dp: UNIT std 1 s | lift 3 s | IDENTITY OK | generators 20 terms 216; lcm of denominators: 70 digits [21.0 s]
+ORBIT 5 CHART B23g: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 23
+orbit 5 chart B23p rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 10 digits [0.3 s]
+orbit 5 chart B23p Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 21 digits [0.6 s]
+ORBIT 5 CHART B23p: gcd over 2 certificates (rdp,Dp) = 11
+orbit 5 chart B23s rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 10 digits [0.5 s]
+orbit 5 chart B23s Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 16; lcm of denominators: 2 digits [0.3 s]
+ORBIT 5 CHART B23s: gcd over 2 certificates (rdp,Dp) = 2 * 11
+orbit 5 chart C rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 6 digits [0.3 s]
+orbit 5 chart C Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 18 digits [0.4 s]
+ORBIT 5 CHART C: gcd over 2 certificates (rdp,Dp) = 11
+orbit 6 chart A2 rdp: UNIT std 0 s | lift 2 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 18 digits [2.9 s]
+orbit 6 chart A2 Dp: UNIT std 1 s | lift 3 s | IDENTITY OK | generators 20 terms 304; lcm of denominators: 61 digits [21.3 s]
+ORBIT 6 CHART A2: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 23 * 89
+orbit 6 chart B12g rdp: UNIT std 1 s | lift 1 s | IDENTITY OK | generators 20 terms 88; lcm of denominators: 28 digits [4.3 s]
+orbit 6 chart B12g Dp: UNIT std 1 s | lift 3 s | IDENTITY OK | generators 20 terms 216; lcm of denominators: 67 digits [21.3 s]
+ORBIT 6 CHART B12g: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 89
+orbit 6 chart B12p rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 7 digits [0.6 s]
+orbit 6 chart B12p Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 21 digits [0.7 s]
+ORBIT 6 CHART B12p: gcd over 2 certificates (rdp,Dp) = 11 * 23
+orbit 6 chart B12s rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 13 digits [0.6 s]
+orbit 6 chart B12s Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 16; lcm of denominators: 2 digits [0.4 s]
+ORBIT 6 CHART B12s: gcd over 2 certificates (rdp,Dp) = 2 * 11
+orbit 6 chart B13g rdp: UNIT std 1 s | lift 1 s | IDENTITY OK | generators 20 terms 88; lcm of denominators: 31 digits [4.5 s]
+orbit 6 chart B13g Dp: UNIT std 1 s | lift 3 s | IDENTITY OK | generators 20 terms 216; lcm of denominators: 70 digits [23.4 s]
+ORBIT 6 CHART B13g: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 89
+orbit 6 chart B13p rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 8 digits [0.5 s]
+orbit 6 chart B13p Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 20 digits [0.8 s]
+ORBIT 6 CHART B13p: gcd over 2 certificates (rdp,Dp) = 11
+orbit 6 chart B13s rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 8 digits [0.6 s]
+orbit 6 chart B13s Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 16; lcm of denominators: 2 digits [0.5 s]
+ORBIT 6 CHART B13s: gcd over 2 certificates (rdp,Dp) = 2 * 11
+orbit 6 chart B23g rdp: UNIT std 1 s | lift 1 s | IDENTITY OK | generators 20 terms 84; lcm of denominators: 29 digits [6.3 s]
+orbit 6 chart B23g Dp: UNIT std 1 s | lift 3 s | IDENTITY OK | generators 20 terms 216; lcm of denominators: 71 digits [26.4 s]
+ORBIT 6 CHART B23g: gcd over 2 certificates (rdp,Dp) = 2 * 11
+orbit 6 chart B23p rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 11 digits [0.9 s]
+orbit 6 chart B23p Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 23 digits [1.3 s]
+ORBIT 6 CHART B23p: gcd over 2 certificates (rdp,Dp) = 11
+orbit 6 chart B23s rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 7 digits [0.8 s]
+orbit 6 chart B23s Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 16; lcm of denominators: 2 digits [0.4 s]
+ORBIT 6 CHART B23s: gcd over 2 certificates (rdp,Dp) = 2 * 11
+orbit 6 chart C rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 7 digits [0.4 s]
+orbit 6 chart C Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 19 digits [0.6 s]
+ORBIT 6 CHART C: gcd over 2 certificates (rdp,Dp) = 11
+orbit 7 chart A2 rdp: UNIT std 0 s | lift 2 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 6 digits [3.8 s]
+orbit 7 chart A2 Dp: UNIT std 1 s | lift 2 s | IDENTITY OK | generators 20 terms 304; lcm of denominators: 47 digits [26.7 s]
+ORBIT 7 CHART A2: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 67 * 397
+orbit 7 chart B12g rdp: UNIT std 1 s | lift 1 s | IDENTITY OK | generators 20 terms 88; lcm of denominators: 21 digits [5.6 s]
+orbit 7 chart B12g Dp: UNIT std 1 s | lift 2 s | IDENTITY OK | generators 20 terms 216; lcm of denominators: 45 digits [22.0 s]
+ORBIT 7 CHART B12g: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 857
+orbit 7 chart B12p rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 10 digits [0.5 s]
+orbit 7 chart B12p Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 20 digits [0.7 s]
+ORBIT 7 CHART B12p: gcd over 2 certificates (rdp,Dp) = 11
+orbit 7 chart B12s rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 2 digits [0.7 s]
+orbit 7 chart B12s Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 16; lcm of denominators: 2 digits [0.5 s]
+ORBIT 7 CHART B12s: gcd over 2 certificates (rdp,Dp) = 2 * 11
+orbit 7 chart B13g rdp: UNIT std 0 s | lift 1 s | IDENTITY OK | generators 20 terms 88; lcm of denominators: 20 digits [5.7 s]
+orbit 7 chart B13g Dp: UNIT std 1 s | lift 2 s | IDENTITY OK | generators 20 terms 216; lcm of denominators: 43 digits [22.5 s]
+ORBIT 7 CHART B13g: gcd over 2 certificates (rdp,Dp) = 2 * 11 * 397
+orbit 7 chart B13p rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 10 digits [0.7 s]
+orbit 7 chart B13p Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 20 digits [1.0 s]
+ORBIT 7 CHART B13p: gcd over 2 certificates (rdp,Dp) = 11
+orbit 7 chart B13s rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 44; lcm of denominators: 2 digits [0.7 s]
+orbit 7 chart B13s Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 16; lcm of denominators: 2 digits [0.5 s]
+ORBIT 7 CHART B13s: gcd over 2 certificates (rdp,Dp) = 2 * 11
+orbit 7 chart B23g rdp: UNIT std 1 s | lift 1 s | IDENTITY OK | generators 20 terms 301; lcm of denominators: 19 digits [9.7 s]
+orbit 7 chart B23g Dp: UNIT std 1 s | lift 5 s | IDENTITY OK | generators 20 terms 496; lcm of denominators: 47 digits [67.4 s]
+ORBIT 7 CHART B23g: gcd over 2 certificates (rdp,Dp) = 2^3 * 11
+orbit 7 chart B23p rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 11 digits [0.7 s]
+orbit 7 chart B23p Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 22 digits [0.9 s]
+ORBIT 7 CHART B23p: gcd over 2 certificates (rdp,Dp) = 11
+orbit 7 chart B23s rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 5; lcm of denominators: 1 digits [0.3 s]
+orbit 7 chart B23s Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 20 terms 5; lcm of denominators: 1 digits [0.6 s]
+ORBIT 7 CHART B23s: gcd over 2 certificates (rdp,Dp) = 7
+orbit 7 chart C rdp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 20; lcm of denominators: 11 digits [0.5 s]
+orbit 7 chart C Dp: UNIT std 0 s | lift 0 s | IDENTITY OK | generators 17 terms 27; lcm of denominators: 22 digits [0.8 s]
+ORBIT 7 CHART C: gcd over 2 certificates (rdp,Dp) = 11
+ALLDONE
+
+## 2. independent verification (round43_en_c1verify.py), p = 1000231, all 176 certificates
+== cert_3_A2_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_3_B12g_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_3_B12p_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_3_B12s_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_3_B13g_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_3_B13p_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_3_B13s_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_3_B23g_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_3_B23p_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_3_B23s_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_3_C_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_3_A2_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_3_B12g_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_3_B12p_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_3_B12s_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_3_B13g_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_3_B13p_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_3_B13s_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_3_B23g_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_3_B23p_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_3_B23s_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_3_C_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_0_A2_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_0_A2_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_0_B12g_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_0_B12g_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_0_B13g_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_0_B13g_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_0_B12p_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_0_B12s_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_0_B13p_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_0_B13s_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_0_B23g_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_0_B23p_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_0_B23s_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_0_C_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_1_A2_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_1_B12g_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_1_B12p_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_1_B12s_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_1_B13g_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_1_B13p_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_1_B13s_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_1_B23g_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_1_B23p_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_1_B23s_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_1_C_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_2_A2_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_2_B12g_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_2_B12p_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_2_B12s_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_2_B13g_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_2_B13p_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_2_B13s_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_2_B23g_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_2_B23p_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_2_B23s_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_2_C_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_4_A2_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_4_B12g_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_4_B12p_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_4_B12s_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_4_B13g_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_4_B13p_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_4_B13s_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_4_B23g_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_4_B23p_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_4_B23s_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_4_C_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_5_A2_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_5_B12g_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_5_B12p_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_5_B12s_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_5_B13g_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_5_B13p_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_5_B13s_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_5_B23g_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_5_B23p_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_5_B23s_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_5_C_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_6_A2_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_6_B12g_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_6_B12p_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_6_B12s_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_6_B13g_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_6_B13p_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_6_B13s_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_6_B23g_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_6_B23p_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_6_B23s_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_6_C_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_7_A2_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_7_B12g_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_7_B12p_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_7_B12s_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_7_B13g_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_7_B13p_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_7_B13s_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_7_B23g_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_7_B23p_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_7_B23s_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_7_C_rdp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_0_B12p_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_0_B12s_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_0_B13p_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_0_B13s_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_0_B23g_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_0_B23p_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_0_B23s_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_0_C_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_1_A2_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_1_B12g_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_1_B12p_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_1_B12s_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_1_B13g_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_1_B13p_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_1_B13s_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_1_B23g_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_1_B23p_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_1_B23s_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_1_C_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_2_A2_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_2_B12g_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_2_B12p_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_2_B12s_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_2_B13g_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_2_B13p_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_2_B13s_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_2_B23g_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_2_B23p_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_2_B23s_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_2_C_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_4_A2_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_4_B12g_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_4_B12p_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_4_B12s_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_4_B13g_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_4_B13p_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_4_B13s_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_4_B23g_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_4_B23p_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_4_B23s_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_4_C_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_5_A2_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_5_B12g_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_5_B12p_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_5_B12s_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_5_B13g_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_5_B13p_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_5_B13s_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_5_B23g_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_5_B23p_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_5_B23s_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_5_C_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_6_A2_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_6_B12g_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_6_B12p_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_6_B12s_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_6_B13g_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_6_B13p_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_6_B13s_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_6_B23g_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_6_B23p_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_6_B23s_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_6_C_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_7_A2_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_7_B12g_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_7_B12p_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_7_B12s_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_7_B13g_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_7_B13p_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_7_B13s_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_7_B23g_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_7_B23p_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_7_B23s_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_7_C_Dp.txt
+  p = 1000231: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+## 2b. six certificates at p = 1000847
+== cert_0_A2_rdp.txt at 1000847
+  p = 1000847: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_3_B12g_Dp.txt at 1000847
+  p = 1000847: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_7_A2_Dp.txt at 1000847
+  p = 1000847: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_5_B12g_rdp.txt at 1000847
+  p = 1000847: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_6_C_Dp.txt at 1000847
+  p = 1000847: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+== cert_2_B23s_rdp.txt at 1000847
+  p = 1000847: encoding matches at 60/60 roots; identity holds at 60/60 roots
+  ALL OK
+
+## 3. chart-level checks (fq), all 12 charts, every datum of each orbit up to the Frobenius
+characteristic 67 over F_{67^3}, orbit 0 (5 of 15 data up to Frobenius), charts all: UNIT 60, other [] [0.7 s]
+characteristic 67 over F_{67^3}, orbit 1 (10 of 30 data up to Frobenius), charts all: UNIT 120, other [] [1.1 s]
+characteristic 67 over F_{67^3}, orbit 2 (10 of 30 data up to Frobenius), charts all: UNIT 120, other [] [0.9 s]
+characteristic 67 over F_{67^3}, orbit 3 (5 of 15 data up to Frobenius), charts all: UNIT 60, other [] [0.4 s]
+characteristic 67 over F_{67^3}, orbit 4 (10 of 10 data up to Frobenius), charts all: UNIT 120, other [] [0.4 s]
+characteristic 67 over F_{67^3}, orbit 5 (20 of 20 data up to Frobenius), charts all: UNIT 240, other [] [1.1 s]
+characteristic 67 over F_{67^3}, orbit 6 (20 of 20 data up to Frobenius), charts all: UNIT 240, other [] [1.2 s]
+characteristic 67 over F_{67^3}, orbit 7 (10 of 10 data up to Frobenius), charts all: UNIT 120, other [] [0.6 s]
+characteristic 89 over F_{89^6}, orbit 0 (5 of 15 data up to Frobenius), charts all: UNIT 60, other [] [0.7 s]
+characteristic 89 over F_{89^6}, orbit 1 (10 of 30 data up to Frobenius), charts all: UNIT 120, other [] [1.5 s]
+characteristic 89 over F_{89^6}, orbit 2 (10 of 30 data up to Frobenius), charts all: UNIT 120, other [] [1.5 s]
+characteristic 89 over F_{89^6}, orbit 3 (5 of 15 data up to Frobenius), charts all: UNIT 60, other [] [0.9 s]
+characteristic 89 over F_{89^6}, orbit 4 (5 of 10 data up to Frobenius), charts all: UNIT 60, other [] [0.7 s]
+characteristic 89 over F_{89^6}, orbit 5 (10 of 20 data up to Frobenius), charts all: UNIT 120, other [] [1.5 s]
+characteristic 89 over F_{89^6}, orbit 6 (10 of 20 data up to Frobenius), charts all: UNIT 120, other [] [1.5 s]
+characteristic 89 over F_{89^6}, orbit 7 (5 of 10 data up to Frobenius), charts all: UNIT 60, other [] [0.5 s]
+characteristic 197 over F_{197^2}, orbit 0 (15 of 15 data up to Frobenius), charts all: UNIT 180, other [] [1.5 s]
+characteristic 197 over F_{197^2}, orbit 1 (15 of 30 data up to Frobenius), charts all: UNIT 180, other [] [1.4 s]
+characteristic 197 over F_{197^2}, orbit 2 (15 of 30 data up to Frobenius), charts all: UNIT 180, other [] [1.2 s]
+characteristic 197 over F_{197^2}, orbit 3 (15 of 15 data up to Frobenius), charts all: UNIT 180, other [] [1.2 s]
+characteristic 197 over F_{197^2}, orbit 4 (10 of 10 data up to Frobenius), charts all: UNIT 120, other [] [0.7 s]
+characteristic 197 over F_{197^2}, orbit 5 (10 of 20 data up to Frobenius), charts all: UNIT 120, other [] [0.6 s]
+characteristic 197 over F_{197^2}, orbit 6 (10 of 20 data up to Frobenius), charts all: UNIT 120, other [] [0.8 s]
+characteristic 197 over F_{197^2}, orbit 7 (10 of 10 data up to Frobenius), charts all: UNIT 120, other [] [0.6 s]
+characteristic 397 over F_{397^6}, orbit 0 (5 of 15 data up to Frobenius), charts all: UNIT 60, other [] [1.0 s]
+characteristic 397 over F_{397^6}, orbit 1 (10 of 30 data up to Frobenius), charts all: UNIT 120, other [] [1.4 s]
+characteristic 397 over F_{397^6}, orbit 2 (10 of 30 data up to Frobenius), charts all: UNIT 120, other [] [1.8 s]
+characteristic 397 over F_{397^6}, orbit 3 (5 of 15 data up to Frobenius), charts all: UNIT 60, other [] [0.9 s]
+characteristic 397 over F_{397^6}, orbit 4 (5 of 10 data up to Frobenius), charts all: UNIT 60, other [] [0.6 s]
+characteristic 397 over F_{397^6}, orbit 5 (10 of 20 data up to Frobenius), charts all: UNIT 120, other [] [1.6 s]
+characteristic 397 over F_{397^6}, orbit 6 (10 of 20 data up to Frobenius), charts all: UNIT 120, other [] [1.1 s]
+characteristic 397 over F_{397^6}, orbit 7 (5 of 10 data up to Frobenius), charts all: UNIT 60, other [] [0.8 s]
+characteristic 419 over F_{419^2}, orbit 0 (15 of 15 data up to Frobenius), charts all: UNIT 180, other [] [0.9 s]
+characteristic 419 over F_{419^2}, orbit 1 (30 of 30 data up to Frobenius), charts all: UNIT 360, other [] [1.8 s]
+characteristic 419 over F_{419^2}, orbit 2 (30 of 30 data up to Frobenius), charts all: UNIT 360, other [] [1.6 s]
+characteristic 419 over F_{419^2}, orbit 3 (15 of 15 data up to Frobenius), charts all: UNIT 180, other [] [0.7 s]
+characteristic 419 over F_{419^2}, orbit 4 (5 of 10 data up to Frobenius), charts all: UNIT 60, other [] [0.3 s]
+characteristic 419 over F_{419^2}, orbit 5 (10 of 20 data up to Frobenius), charts all: UNIT 120, other [] [0.5 s]
+characteristic 419 over F_{419^2}, orbit 6 (10 of 20 data up to Frobenius), charts all: UNIT 120, other [] [0.6 s]
+characteristic 419 over F_{419^2}, orbit 7 (5 of 10 data up to Frobenius), charts all: UNIT 60, other [] [0.4 s]
+characteristic 857 over F_{857^6}, orbit 0 (5 of 15 data up to Frobenius), charts all: UNIT 60, other [] [1.2 s]
+characteristic 857 over F_{857^6}, orbit 1 (5 of 30 data up to Frobenius), charts all: UNIT 60, other [] [1.3 s]
+characteristic 857 over F_{857^6}, orbit 2 (5 of 30 data up to Frobenius), charts all: UNIT 60, other [] [1.8 s]
+characteristic 857 over F_{857^6}, orbit 3 (5 of 15 data up to Frobenius), charts all: UNIT 60, other [] [1.1 s]
+characteristic 857 over F_{857^6}, orbit 4 (5 of 10 data up to Frobenius), charts all: UNIT 60, other [] [1.1 s]
+characteristic 857 over F_{857^6}, orbit 5 (10 of 20 data up to Frobenius), charts all: UNIT 120, other [] [2.9 s]
+characteristic 857 over F_{857^6}, orbit 6 (10 of 20 data up to Frobenius), charts all: UNIT 120, other [] [2.6 s]
+characteristic 857 over F_{857^6}, orbit 7 (5 of 10 data up to Frobenius), charts all: UNIT 60, other [] [1.5 s]
+
+## 4. full-system direct checks (round42_en_c1gb.py small L)
+characteristic 67 over F_{67^3}: 90 cases, UNIT 90, other [] [21.7 s]
+characteristic 89 over F_{89^6}: 60 cases, UNIT 60, other [] [36.2 s]
+characteristic 197 over F_{197^2}: 100 cases, UNIT 100, other [] [13.6 s]
+characteristic 397 over F_{397^6}: 60 cases, UNIT 60, other [] [29.6 s]
+characteristic 419 over F_{419^2}: 120 cases, UNIT 120, other [] [19.9 s]
+characteristic 857 over F_{857^6}: 50 cases, UNIT 50, other [] [34.1 s]
+SMALLDONE
+
+## 5. fp 1000231 (all data, all charts)
+F_1000231 (w = 367247): 150 data x 12 charts, UNIT 1800, other [] [2.3 s]
+
+## 6. chart A1 scan over primes
+## 6a. python3 -B experiments/round43_en_c1scan.py 3 3000 A1  (plain chart system; stopped after 97, all primes 3..97 done)
+characteristic 3 over F_{3^30}: 12 data up to Frobenius x charts A1: UNIT 12, other [] [29.1 s]
+characteristic 5 over F_{5^30}: 12 data up to Frobenius x charts A1: UNIT 12, other [] [46.1 s]
+characteristic 13 over F_{13^10}: 18 data up to Frobenius x charts A1: UNIT 18, other [] [8.1 s]
+characteristic 17 over F_{17^30}: 10 data up to Frobenius x charts A1: UNIT 10, other [] [49.3 s]
+characteristic 19 over F_{19^30}: 10 data up to Frobenius x charts A1: UNIT 10, other [] [38.7 s]
+characteristic 23 over F_{23^3}: 90 data up to Frobenius x charts A1: UNIT 90, other [] [2.3 s]
+characteristic 29 over F_{29^10}: 20 data up to Frobenius x charts A1: UNIT 20, other [] [5.8 s]
+characteristic 31 over F_{31^30}: 12 data up to Frobenius x charts A1: UNIT 12, other [] [37.8 s]
+characteristic 37 over F_{37^15}: 18 data up to Frobenius x charts A1: UNIT 18, other [] [11.3 s]
+characteristic 41 over F_{41^10}: 18 data up to Frobenius x charts A1: UNIT 18, other [] [5.4 s]
+characteristic 43 over F_{43^2}: 100 data up to Frobenius x charts A1: UNIT 100, other [] [3.4 s]
+characteristic 47 over F_{47^30}: 12 data up to Frobenius x charts A1: UNIT 12, other [] [36.6 s]
+characteristic 53 over F_{53^15}: 18 data up to Frobenius x charts A1: UNIT 18, other [] [11.0 s]
+characteristic 59 over F_{59^30}: 12 data up to Frobenius x charts A1: UNIT 12, other [] [38.6 s]
+characteristic 61 over F_{61^30}: 10 data up to Frobenius x charts A1: UNIT 10, other [] [37.5 s]
+characteristic 67 over F_{67^3}: 90 data up to Frobenius x charts A1: UNIT 90, other [] [2.4 s]
+characteristic 71 over F_{71^5}: 30 data up to Frobenius x charts A1: UNIT 30, other [] [3.1 s]
+characteristic 73 over F_{73^30}: 10 data up to Frobenius x charts A1: UNIT 10, other [] [51.8 s]
+characteristic 79 over F_{79^30}: 12 data up to Frobenius x charts A1: UNIT 12, other [] [50.3 s]
+characteristic 83 over F_{83^10}: 18 data up to Frobenius x charts A1: UNIT 18, other [] [5.7 s]
+characteristic 89 over F_{89^6}: 60 data up to Frobenius x charts A1: UNIT 60, other [] [4.9 s]
+characteristic 97 over F_{97^10}: 24 data up to Frobenius x charts A1: UNIT 24, other [] [7.7 s]
+## 6b. python3 -B experiments/round43_en_c1scan.py 101 5000 A1 --trace  (with trace(h) = 0; stopped after 1987 for the time
+##     budget, all primes 101..1987 done; equivalent to: python3 -B experiments/round43_en_c1scan.py 101 1993 A1 --trace)
+characteristic 101 over F_{101^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [15.7 s]
+characteristic 103 over F_{103^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [11.2 s]
+characteristic 107 over F_{107^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [13.9 s]
+characteristic 109 over F_{109^6}: 60 data up to Frobenius x charts A1 (+trace): UNIT 60, other [] [3.6 s]
+characteristic 113 over F_{113^5}: 30 data up to Frobenius x charts A1 (+trace): UNIT 30, other [] [2.3 s]
+characteristic 127 over F_{127^10}: 20 data up to Frobenius x charts A1 (+trace): UNIT 20, other [] [2.5 s]
+characteristic 131 over F_{131^6}: 50 data up to Frobenius x charts A1 (+trace): UNIT 50, other [] [2.7 s]
+characteristic 137 over F_{137^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [4.0 s]
+characteristic 139 over F_{139^10}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [2.3 s]
+characteristic 149 over F_{149^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [19.5 s]
+characteristic 151 over F_{151^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [19.6 s]
+characteristic 157 over F_{157^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [11.0 s]
+characteristic 163 over F_{163^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [3.9 s]
+characteristic 167 over F_{167^10}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [2.2 s]
+characteristic 173 over F_{173^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [14.9 s]
+characteristic 179 over F_{179^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [4.6 s]
+characteristic 181 over F_{181^10}: 24 data up to Frobenius x charts A1 (+trace): UNIT 24, other [] [3.0 s]
+characteristic 191 over F_{191^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [4.9 s]
+characteristic 193 over F_{193^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [14.5 s]
+characteristic 197 over F_{197^2}: 100 data up to Frobenius x charts A1 (+trace): UNIT 100, other [] [1.6 s]
+characteristic 199 over F_{199^6}: 60 data up to Frobenius x charts A1 (+trace): UNIT 60, other [] [1.5 s]
+characteristic 211 over F_{211^10}: 20 data up to Frobenius x charts A1 (+trace): UNIT 20, other [] [2.4 s]
+characteristic 223 over F_{223^10}: 24 data up to Frobenius x charts A1 (+trace): UNIT 24, other [] [2.7 s]
+characteristic 227 over F_{227^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [16.3 s]
+characteristic 229 over F_{229^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [10.5 s]
+characteristic 233 over F_{233^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [15.6 s]
+characteristic 239 over F_{239^10}: 20 data up to Frobenius x charts A1 (+trace): UNIT 20, other [] [2.5 s]
+characteristic 241 over F_{241^6}: 50 data up to Frobenius x charts A1 (+trace): UNIT 50, other [] [3.2 s]
+characteristic 251 over F_{251^10}: 24 data up to Frobenius x charts A1 (+trace): UNIT 24, other [] [3.0 s]
+characteristic 257 over F_{257^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [12.6 s]
+characteristic 263 over F_{263^6}: 60 data up to Frobenius x charts A1 (+trace): UNIT 60, other [] [3.7 s]
+characteristic 269 over F_{269^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [12.1 s]
+characteristic 271 over F_{271^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [17.4 s]
+characteristic 277 over F_{277^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [16.8 s]
+characteristic 281 over F_{281^10}: 20 data up to Frobenius x charts A1 (+trace): UNIT 20, other [] [2.2 s]
+characteristic 283 over F_{283^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [14.6 s]
+characteristic 293 over F_{293^10}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [2.1 s]
+characteristic 307 over F_{307^2}: 90 data up to Frobenius x charts A1 (+trace): UNIT 90, other [] [1.4 s]
+characteristic 311 over F_{311^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [12.2 s]
+characteristic 313 over F_{313^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [13.0 s]
+characteristic 317 over F_{317^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [5.5 s]
+characteristic 331 over F_{331^3}: 90 data up to Frobenius x charts A1 (+trace): UNIT 90, other [] [0.9 s]
+characteristic 337 over F_{337^10}: 20 data up to Frobenius x charts A1 (+trace): UNIT 20, other [] [2.5 s]
+characteristic 347 over F_{347^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [16.3 s]
+characteristic 349 over F_{349^10}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [2.3 s]
+characteristic 353 over F_{353^6}: 60 data up to Frobenius x charts A1 (+trace): UNIT 60, other [] [1.2 s]
+characteristic 359 over F_{359^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [18.1 s]
+characteristic 367 over F_{367^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [11.9 s]
+characteristic 373 over F_{373^6}: 60 data up to Frobenius x charts A1 (+trace): UNIT 60, other [] [3.8 s]
+characteristic 379 over F_{379^5}: 30 data up to Frobenius x charts A1 (+trace): UNIT 30, other [] [1.7 s]
+characteristic 383 over F_{383^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [11.8 s]
+characteristic 389 over F_{389^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [5.2 s]
+characteristic 397 over F_{397^6}: 60 data up to Frobenius x charts A1 (+trace): UNIT 60, other [] [1.4 s]
+characteristic 401 over F_{401^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [4.9 s]
+characteristic 409 over F_{409^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [15.2 s]
+characteristic 419 over F_{419^2}: 120 data up to Frobenius x charts A1 (+trace): UNIT 120, other [] [1.1 s]
+characteristic 421 over F_{421^5}: 30 data up to Frobenius x charts A1 (+trace): UNIT 30, other [] [1.3 s]
+characteristic 431 over F_{431^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [16.8 s]
+characteristic 433 over F_{433^10}: 24 data up to Frobenius x charts A1 (+trace): UNIT 24, other [] [2.9 s]
+characteristic 439 over F_{439^6}: 50 data up to Frobenius x charts A1 (+trace): UNIT 50, other [] [2.9 s]
+characteristic 443 over F_{443^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [5.2 s]
+characteristic 449 over F_{449^5}: 30 data up to Frobenius x charts A1 (+trace): UNIT 30, other [] [1.5 s]
+characteristic 457 over F_{457^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [16.7 s]
+characteristic 461 over F_{461^2}: 90 data up to Frobenius x charts A1 (+trace): UNIT 90, other [] [1.5 s]
+characteristic 463 over F_{463^1}: 150 data up to Frobenius x charts A1 (+trace): UNIT 150, other [] [1.0 s]
+characteristic 467 over F_{467^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [11.0 s]
+characteristic 479 over F_{479^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [14.4 s]
+characteristic 487 over F_{487^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [4.6 s]
+characteristic 491 over F_{491^10}: 20 data up to Frobenius x charts A1 (+trace): UNIT 20, other [] [2.6 s]
+characteristic 499 over F_{499^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [4.6 s]
+characteristic 503 over F_{503^10}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [2.2 s]
+characteristic 509 over F_{509^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [13.3 s]
+characteristic 521 over F_{521^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [11.5 s]
+characteristic 523 over F_{523^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [15.8 s]
+characteristic 541 over F_{541^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [16.5 s]
+characteristic 547 over F_{547^10}: 20 data up to Frobenius x charts A1 (+trace): UNIT 20, other [] [2.9 s]
+characteristic 557 over F_{557^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [17.4 s]
+characteristic 563 over F_{563^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [15.3 s]
+characteristic 569 over F_{569^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [17.0 s]
+characteristic 571 over F_{571^6}: 60 data up to Frobenius x charts A1 (+trace): UNIT 60, other [] [4.1 s]
+characteristic 577 over F_{577^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [13.4 s]
+characteristic 587 over F_{587^10}: 24 data up to Frobenius x charts A1 (+trace): UNIT 24, other [] [4.2 s]
+characteristic 593 over F_{593^6}: 50 data up to Frobenius x charts A1 (+trace): UNIT 50, other [] [3.2 s]
+characteristic 599 over F_{599^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [5.8 s]
+characteristic 601 over F_{601^10}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [2.9 s]
+characteristic 607 over F_{607^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [17.9 s]
+characteristic 613 over F_{613^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [18.0 s]
+characteristic 617 over F_{617^1}: 150 data up to Frobenius x charts A1 (+trace): UNIT 150, other [] [1.2 s]
+characteristic 619 over F_{619^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [12.3 s]
+characteristic 631 over F_{631^5}: 30 data up to Frobenius x charts A1 (+trace): UNIT 30, other [] [1.5 s]
+characteristic 641 over F_{641^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [5.5 s]
+characteristic 643 over F_{643^10}: 24 data up to Frobenius x charts A1 (+trace): UNIT 24, other [] [4.1 s]
+characteristic 647 over F_{647^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [12.1 s]
+characteristic 653 over F_{653^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [4.4 s]
+characteristic 659 over F_{659^2}: 100 data up to Frobenius x charts A1 (+trace): UNIT 100, other [] [1.5 s]
+characteristic 661 over F_{661^6}: 60 data up to Frobenius x charts A1 (+trace): UNIT 60, other [] [1.1 s]
+characteristic 673 over F_{673^10}: 20 data up to Frobenius x charts A1 (+trace): UNIT 20, other [] [2.3 s]
+characteristic 677 over F_{677^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [16.2 s]
+characteristic 683 over F_{683^3}: 90 data up to Frobenius x charts A1 (+trace): UNIT 90, other [] [1.0 s]
+characteristic 691 over F_{691^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [10.0 s]
+characteristic 701 over F_{701^10}: 20 data up to Frobenius x charts A1 (+trace): UNIT 20, other [] [2.0 s]
+characteristic 709 over F_{709^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [4.0 s]
+characteristic 719 over F_{719^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [9.5 s]
+characteristic 727 over F_{727^2}: 120 data up to Frobenius x charts A1 (+trace): UNIT 120, other [] [1.1 s]
+characteristic 733 over F_{733^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [12.9 s]
+characteristic 739 over F_{739^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [14.2 s]
+characteristic 743 over F_{743^10}: 20 data up to Frobenius x charts A1 (+trace): UNIT 20, other [] [2.4 s]
+characteristic 751 over F_{751^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [4.5 s]
+characteristic 757 over F_{757^5}: 30 data up to Frobenius x charts A1 (+trace): UNIT 30, other [] [1.5 s]
+characteristic 761 over F_{761^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [14.0 s]
+characteristic 769 over F_{769^2}: 90 data up to Frobenius x charts A1 (+trace): UNIT 90, other [] [1.5 s]
+characteristic 773 over F_{773^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [9.9 s]
+characteristic 787 over F_{787^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [13.4 s]
+characteristic 797 over F_{797^10}: 24 data up to Frobenius x charts A1 (+trace): UNIT 24, other [] [2.4 s]
+characteristic 809 over F_{809^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [13.1 s]
+characteristic 811 over F_{811^10}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [2.2 s]
+characteristic 821 over F_{821^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [13.0 s]
+characteristic 823 over F_{823^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [4.0 s]
+characteristic 827 over F_{827^10}: 20 data up to Frobenius x charts A1 (+trace): UNIT 20, other [] [2.1 s]
+characteristic 829 over F_{829^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [9.3 s]
+characteristic 839 over F_{839^10}: 24 data up to Frobenius x charts A1 (+trace): UNIT 24, other [] [2.4 s]
+characteristic 853 over F_{853^10}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [2.1 s]
+characteristic 857 over F_{857^6}: 50 data up to Frobenius x charts A1 (+trace): UNIT 50, other [] [2.2 s]
+characteristic 859 over F_{859^6}: 60 data up to Frobenius x charts A1 (+trace): UNIT 60, other [] [1.0 s]
+characteristic 863 over F_{863^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [3.8 s]
+characteristic 877 over F_{877^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [12.3 s]
+characteristic 881 over F_{881^2}: 120 data up to Frobenius x charts A1 (+trace): UNIT 120, other [] [1.0 s]
+characteristic 883 over F_{883^5}: 30 data up to Frobenius x charts A1 (+trace): UNIT 30, other [] [1.1 s]
+characteristic 887 over F_{887^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [12.5 s]
+characteristic 907 over F_{907^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [3.9 s]
+characteristic 911 over F_{911^5}: 30 data up to Frobenius x charts A1 (+trace): UNIT 30, other [] [1.2 s]
+characteristic 919 over F_{919^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [13.8 s]
+characteristic 929 over F_{929^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [9.9 s]
+characteristic 937 over F_{937^10}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [2.3 s]
+characteristic 941 over F_{941^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [14.5 s]
+characteristic 947 over F_{947^3}: 90 data up to Frobenius x charts A1 (+trace): UNIT 90, other [] [0.8 s]
+characteristic 953 over F_{953^10}: 20 data up to Frobenius x charts A1 (+trace): UNIT 20, other [] [2.0 s]
+characteristic 967 over F_{967^2}: 100 data up to Frobenius x charts A1 (+trace): UNIT 100, other [] [1.3 s]
+characteristic 971 over F_{971^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [10.2 s]
+characteristic 977 over F_{977^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [3.9 s]
+characteristic 983 over F_{983^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [9.4 s]
+characteristic 991 over F_{991^3}: 90 data up to Frobenius x charts A1 (+trace): UNIT 90, other [] [0.8 s]
+characteristic 997 over F_{997^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [13.1 s]
+characteristic 1009 over F_{1009^10}: 20 data up to Frobenius x charts A1 (+trace): UNIT 20, other [] [2.1 s]
+characteristic 1013 over F_{1013^6}: 60 data up to Frobenius x charts A1 (+trace): UNIT 60, other [] [1.4 s]
+characteristic 1019 over F_{1019^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [14.2 s]
+characteristic 1021 over F_{1021^10}: 24 data up to Frobenius x charts A1 (+trace): UNIT 24, other [] [2.7 s]
+characteristic 1031 over F_{1031^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [14.3 s]
+characteristic 1033 over F_{1033^6}: 60 data up to Frobenius x charts A1 (+trace): UNIT 60, other [] [2.9 s]
+characteristic 1039 over F_{1039^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [9.1 s]
+characteristic 1049 over F_{1049^10}: 24 data up to Frobenius x charts A1 (+trace): UNIT 24, other [] [2.4 s]
+characteristic 1051 over F_{1051^10}: 20 data up to Frobenius x charts A1 (+trace): UNIT 20, other [] [1.9 s]
+characteristic 1061 over F_{1061^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [3.5 s]
+characteristic 1063 over F_{1063^10}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [1.8 s]
+characteristic 1069 over F_{1069^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [11.8 s]
+characteristic 1087 over F_{1087^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [3.5 s]
+characteristic 1091 over F_{1091^10}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [1.8 s]
+characteristic 1093 over F_{1093^5}: 30 data up to Frobenius x charts A1 (+trace): UNIT 30, other [] [1.1 s]
+characteristic 1097 over F_{1097^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [11.8 s]
+characteristic 1103 over F_{1103^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [3.5 s]
+characteristic 1109 over F_{1109^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [8.7 s]
+characteristic 1117 over F_{1117^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [12.3 s]
+characteristic 1123 over F_{1123^6}: 60 data up to Frobenius x charts A1 (+trace): UNIT 60, other [] [1.1 s]
+characteristic 1129 over F_{1129^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [12.9 s]
+characteristic 1151 over F_{1151^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [12.0 s]
+characteristic 1153 over F_{1153^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [8.8 s]
+characteristic 1163 over F_{1163^10}: 20 data up to Frobenius x charts A1 (+trace): UNIT 20, other [] [1.9 s]
+characteristic 1171 over F_{1171^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [3.6 s]
+characteristic 1181 over F_{1181^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [9.1 s]
+characteristic 1187 over F_{1187^6}: 60 data up to Frobenius x charts A1 (+trace): UNIT 60, other [] [2.6 s]
+characteristic 1193 over F_{1193^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [8.8 s]
+characteristic 1201 over F_{1201^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [12.1 s]
+characteristic 1213 over F_{1213^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [3.4 s]
+characteristic 1217 over F_{1217^10}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [1.8 s]
+characteristic 1223 over F_{1223^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [11.8 s]
+characteristic 1229 over F_{1229^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [12.4 s]
+characteristic 1231 over F_{1231^2}: 90 data up to Frobenius x charts A1 (+trace): UNIT 90, other [] [1.2 s]
+characteristic 1237 over F_{1237^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [8.8 s]
+characteristic 1249 over F_{1249^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [11.6 s]
+characteristic 1259 over F_{1259^10}: 24 data up to Frobenius x charts A1 (+trace): UNIT 24, other [] [2.4 s]
+characteristic 1277 over F_{1277^6}: 60 data up to Frobenius x charts A1 (+trace): UNIT 60, other [] [1.1 s]
+characteristic 1279 over F_{1279^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [9.0 s]
+characteristic 1283 over F_{1283^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [12.0 s]
+characteristic 1289 over F_{1289^10}: 20 data up to Frobenius x charts A1 (+trace): UNIT 20, other [] [1.9 s]
+characteristic 1291 over F_{1291^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [9.2 s]
+characteristic 1297 over F_{1297^6}: 60 data up to Frobenius x charts A1 (+trace): UNIT 60, other [] [2.8 s]
+characteristic 1301 over F_{1301^10}: 24 data up to Frobenius x charts A1 (+trace): UNIT 24, other [] [2.5 s]
+characteristic 1303 over F_{1303^5}: 30 data up to Frobenius x charts A1 (+trace): UNIT 30, other [] [1.1 s]
+characteristic 1307 over F_{1307^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [9.0 s]
+characteristic 1319 over F_{1319^6}: 50 data up to Frobenius x charts A1 (+trace): UNIT 50, other [] [2.2 s]
+characteristic 1321 over F_{1321^6}: 60 data up to Frobenius x charts A1 (+trace): UNIT 60, other [] [1.0 s]
+characteristic 1327 over F_{1327^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [12.1 s]
+characteristic 1361 over F_{1361^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [12.1 s]
+characteristic 1367 over F_{1367^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [3.6 s]
+characteristic 1373 over F_{1373^5}: 30 data up to Frobenius x charts A1 (+trace): UNIT 30, other [] [1.1 s]
+characteristic 1381 over F_{1381^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [12.6 s]
+characteristic 1399 over F_{1399^10}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [1.8 s]
+characteristic 1409 over F_{1409^3}: 90 data up to Frobenius x charts A1 (+trace): UNIT 90, other [] [0.7 s]
+characteristic 1423 over F_{1423^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [3.5 s]
+characteristic 1427 over F_{1427^10}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [1.8 s]
+characteristic 1429 over F_{1429^2}: 100 data up to Frobenius x charts A1 (+trace): UNIT 100, other [] [1.3 s]
+characteristic 1433 over F_{1433^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [9.5 s]
+characteristic 1439 over F_{1439^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [3.7 s]
+characteristic 1447 over F_{1447^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [12.4 s]
+characteristic 1451 over F_{1451^6}: 60 data up to Frobenius x charts A1 (+trace): UNIT 60, other [] [2.6 s]
+characteristic 1453 over F_{1453^3}: 90 data up to Frobenius x charts A1 (+trace): UNIT 90, other [] [0.8 s]
+characteristic 1459 over F_{1459^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [12.4 s]
+characteristic 1471 over F_{1471^10}: 20 data up to Frobenius x charts A1 (+trace): UNIT 20, other [] [1.8 s]
+characteristic 1481 over F_{1481^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [12.4 s]
+characteristic 1483 over F_{1483^10}: 24 data up to Frobenius x charts A1 (+trace): UNIT 24, other [] [2.6 s]
+characteristic 1487 over F_{1487^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [12.7 s]
+characteristic 1489 over F_{1489^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [9.7 s]
+characteristic 1493 over F_{1493^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [12.2 s]
+characteristic 1499 over F_{1499^5}: 30 data up to Frobenius x charts A1 (+trace): UNIT 30, other [] [1.1 s]
+characteristic 1511 over F_{1511^10}: 24 data up to Frobenius x charts A1 (+trace): UNIT 24, other [] [2.4 s]
+characteristic 1523 over F_{1523^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [3.6 s]
+characteristic 1531 over F_{1531^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [12.0 s]
+characteristic 1543 over F_{1543^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [9.1 s]
+characteristic 1549 over F_{1549^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [3.5 s]
+characteristic 1553 over F_{1553^10}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [1.8 s]
+characteristic 1559 over F_{1559^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [12.1 s]
+characteristic 1567 over F_{1567^10}: 24 data up to Frobenius x charts A1 (+trace): UNIT 24, other [] [2.4 s]
+characteristic 1571 over F_{1571^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [9.8 s]
+characteristic 1579 over F_{1579^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [12.4 s]
+characteristic 1583 over F_{1583^2}: 100 data up to Frobenius x charts A1 (+trace): UNIT 100, other [] [1.4 s]
+characteristic 1597 over F_{1597^10}: 20 data up to Frobenius x charts A1 (+trace): UNIT 20, other [] [1.9 s]
+characteristic 1601 over F_{1601^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [13.6 s]
+characteristic 1607 over F_{1607^3}: 90 data up to Frobenius x charts A1 (+trace): UNIT 90, other [] [1.1 s]
+characteristic 1609 over F_{1609^10}: 24 data up to Frobenius x charts A1 (+trace): UNIT 24, other [] [2.6 s]
+characteristic 1613 over F_{1613^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [14.0 s]
+characteristic 1619 over F_{1619^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [12.5 s]
+characteristic 1621 over F_{1621^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [3.6 s]
+characteristic 1627 over F_{1627^6}: 50 data up to Frobenius x charts A1 (+trace): UNIT 50, other [] [2.2 s]
+characteristic 1637 over F_{1637^10}: 24 data up to Frobenius x charts A1 (+trace): UNIT 24, other [] [2.5 s]
+characteristic 1657 over F_{1657^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [12.3 s]
+characteristic 1663 over F_{1663^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [14.5 s]
+characteristic 1667 over F_{1667^10}: 20 data up to Frobenius x charts A1 (+trace): UNIT 20, other [] [2.1 s]
+characteristic 1669 over F_{1669^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [13.6 s]
+characteristic 1693 over F_{1693^2}: 90 data up to Frobenius x charts A1 (+trace): UNIT 90, other [] [1.2 s]
+characteristic 1697 over F_{1697^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [10.4 s]
+characteristic 1699 over F_{1699^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [9.6 s]
+characteristic 1709 over F_{1709^5}: 30 data up to Frobenius x charts A1 (+trace): UNIT 30, other [] [1.1 s]
+characteristic 1721 over F_{1721^10}: 24 data up to Frobenius x charts A1 (+trace): UNIT 24, other [] [3.0 s]
+characteristic 1723 over F_{1723^10}: 20 data up to Frobenius x charts A1 (+trace): UNIT 20, other [] [2.0 s]
+characteristic 1733 over F_{1733^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [12.4 s]
+characteristic 1741 over F_{1741^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [8.9 s]
+characteristic 1747 over F_{1747^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [3.4 s]
+characteristic 1753 over F_{1753^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [9.3 s]
+characteristic 1759 over F_{1759^6}: 60 data up to Frobenius x charts A1 (+trace): UNIT 60, other [] [2.7 s]
+characteristic 1777 over F_{1777^10}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [2.0 s]
+characteristic 1783 over F_{1783^6}: 60 data up to Frobenius x charts A1 (+trace): UNIT 60, other [] [1.0 s]
+characteristic 1787 over F_{1787^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [3.6 s]
+characteristic 1789 over F_{1789^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [12.2 s]
+characteristic 1801 over F_{1801^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [12.3 s]
+characteristic 1811 over F_{1811^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [12.5 s]
+characteristic 1823 over F_{1823^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [12.8 s]
+characteristic 1831 over F_{1831^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [3.8 s]
+characteristic 1847 over F_{1847^2}: 90 data up to Frobenius x charts A1 (+trace): UNIT 90, other [] [1.3 s]
+characteristic 1861 over F_{1861^10}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [2.1 s]
+characteristic 1867 over F_{1867^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [13.7 s]
+characteristic 1871 over F_{1871^3}: 90 data up to Frobenius x charts A1 (+trace): UNIT 90, other [] [0.8 s]
+characteristic 1873 over F_{1873^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [3.8 s]
+characteristic 1877 over F_{1877^10}: 20 data up to Frobenius x charts A1 (+trace): UNIT 20, other [] [2.1 s]
+characteristic 1879 over F_{1879^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [10.3 s]
+characteristic 1889 over F_{1889^10}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [2.6 s]
+characteristic 1901 over F_{1901^15}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [4.8 s]
+characteristic 1907 over F_{1907^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [9.8 s]
+characteristic 1913 over F_{1913^6}: 60 data up to Frobenius x charts A1 (+trace): UNIT 60, other [] [3.0 s]
+characteristic 1931 over F_{1931^10}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [2.4 s]
+characteristic 1933 over F_{1933^10}: 20 data up to Frobenius x charts A1 (+trace): UNIT 20, other [] [2.3 s]
+characteristic 1949 over F_{1949^30}: 10 data up to Frobenius x charts A1 (+trace): UNIT 10, other [] [12.8 s]
+characteristic 1951 over F_{1951^30}: 12 data up to Frobenius x charts A1 (+trace): UNIT 12, other [] [10.8 s]
+characteristic 1973 over F_{1973^10}: 24 data up to Frobenius x charts A1 (+trace): UNIT 24, other [] [3.8 s]
+characteristic 1979 over F_{1979^6}: 50 data up to Frobenius x charts A1 (+trace): UNIT 50, other [] [2.5 s]
+characteristic 1987 over F_{1987^10}: 18 data up to Frobenius x charts A1 (+trace): UNIT 18, other [] [2.0 s]
+
+## 7. chart A1 over Q(zeta_77) (7a-7f: orbit 4; 7g: the other orbits; 7h: a second monomial order, all orbits)
+## 7a. first attempts with round43_en_c1chart.py lift 4 A1 (std, then lift): order x,nu,tau,W03,W02,W12,W13 (dp) without
+##     the trace equation stopped after 10 min; with --trace stopped after 12.5 min (RSS 330 MB); certificate sizes over
+##     F_1000231 (orbits 0 and 4 equal):
+orbit 0 A1 trace=False order x,nu,tau,W03,W02,W12,W13 (dp): terms 4221 maxdeg 11
+orbit 0 A1 trace=False order rdp: terms 13204 maxdeg 13
+orbit 0 A1 trace=True order x,nu,tau,W03,W02,W12,W13 (dp): terms 1237 maxdeg 8
+orbit 0 A1 trace=True order rdp: terms 1434 maxdeg 7
+(orbit 4: identical counts)
+
+## 7b. nu and tau eliminated (Lemma 1.5): sizes over F_1000231 (scratch comparison V0/V1/V2, then the order search;
+##     the same numbers come from: python3 -B experiments/round43_en_c1lift7.py fpe 1000231 I A1 --allorders)
+# F_1000231, orbit 4, chart A1 with trace(h) = 0: certificate size (terms, max degree) for V0 = chart system of round43_en_c1chart.py, V1 = nu eliminated, V2 = nu and tau eliminated (Lemma 1.5); fwd = order as listed, rev = reversed
+e_k mod p: [286589, 1000230, 713643, 1]
+V0 fwd order x,nu,tau,W03,W02,W12,W13: lift 0 s, generators 21, terms 1237, maxdeg 8, identity OK
+V0 rev order W13,W12,W02,W03,tau,nu,x: lift 0 s, generators 21, terms 4712, maxdeg 11, identity OK
+V1 fwd order x,tau,W03,W02,W12,W13: lift 0 s, generators 20, terms 1061, maxdeg 8, identity OK
+V1 rev order W13,W12,W02,W03,tau,x: lift 0 s, generators 20, terms 2905, maxdeg 10, identity OK
+V2 fwd order x,W03,W02,W12,W13: lift 0 s, generators 19, terms 660, maxdeg 6, identity OK
+V2 rev order W13,W12,W02,W03,x: lift 0 s, generators 19, terms 912, maxdeg 7, identity OK [0.1 s]
+
+# all 120 variable orders x {dp, Dp} for V2 over F_1000231, orbit I: (terms, maxdeg, ordering, variables), the 8 smallest and the 2 largest
+orbit 0: 240 orders; best: [(304, 5, 'Dp', 'W13.W12.W02.W03.x'), (305, 5, 'Dp', 'W13.W03.W02.W12.x'), (309, 5, 'Dp', 'x.W13.W03.W12.W02'), (309, 5, 'Dp', 'x.W13.W12.W03.W02'), (323, 6, 'Dp', 'W03.W12.W13.W02.x'), (323, 6, 'Dp', 'W12.W03.W13.W02.x'), (347, 7, 'Dp', 'x.W02.W03.W12.W13'), (347, 7, 'Dp', 'x.W02.W12.W03.W13')] worst: [(1244, 8, 'dp', 'x.W13.W03.W12.W02'), (1244, 8, 'dp', 'x.W13.W12.W03.W02')] [1.6 s]
+orbit 1: 240 orders; best: [(304, 5, 'Dp', 'W13.W12.W02.W03.x'), (305, 5, 'Dp', 'W13.W03.W02.W12.x'), (309, 5, 'Dp', 'x.W13.W03.W12.W02'), (309, 5, 'Dp', 'x.W13.W12.W03.W02'), (323, 6, 'Dp', 'W03.W12.W13.W02.x'), (323, 6, 'Dp', 'W12.W03.W13.W02.x'), (347, 7, 'Dp', 'x.W02.W03.W12.W13'), (347, 7, 'Dp', 'x.W02.W12.W03.W13')] worst: [(1244, 8, 'dp', 'x.W13.W03.W12.W02'), (1244, 8, 'dp', 'x.W13.W12.W03.W02')] [1.6 s]
+orbit 2: 240 orders; best: [(304, 5, 'Dp', 'W13.W12.W02.W03.x'), (305, 5, 'Dp', 'W13.W03.W02.W12.x'), (309, 5, 'Dp', 'x.W13.W03.W12.W02'), (309, 5, 'Dp', 'x.W13.W12.W03.W02'), (323, 6, 'Dp', 'W03.W12.W13.W02.x'), (323, 6, 'Dp', 'W12.W03.W13.W02.x'), (347, 7, 'Dp', 'x.W02.W03.W12.W13'), (347, 7, 'Dp', 'x.W02.W12.W03.W13')] worst: [(1244, 8, 'dp', 'x.W13.W03.W12.W02'), (1244, 8, 'dp', 'x.W13.W12.W03.W02')] [1.5 s]
+orbit 3: 240 orders; best: [(304, 5, 'Dp', 'W13.W12.W02.W03.x'), (305, 5, 'Dp', 'W13.W03.W02.W12.x'), (309, 5, 'Dp', 'x.W13.W03.W12.W02'), (309, 5, 'Dp', 'x.W13.W12.W03.W02'), (323, 6, 'Dp', 'W03.W12.W13.W02.x'), (323, 6, 'Dp', 'W12.W03.W13.W02.x'), (347, 7, 'Dp', 'x.W02.W03.W12.W13'), (347, 7, 'Dp', 'x.W02.W12.W03.W13')] worst: [(1244, 8, 'dp', 'x.W13.W03.W12.W02'), (1244, 8, 'dp', 'x.W13.W12.W03.W02')] [1.5 s]
+orbit 4: 240 orders; best: [(304, 5, 'Dp', 'W13.W12.W02.W03.x'), (305, 5, 'Dp', 'W13.W03.W02.W12.x'), (309, 5, 'Dp', 'x.W13.W03.W12.W02'), (309, 5, 'Dp', 'x.W13.W12.W03.W02'), (323, 6, 'Dp', 'W03.W12.W13.W02.x'), (323, 6, 'Dp', 'W12.W03.W13.W02.x'), (347, 7, 'Dp', 'x.W02.W03.W12.W13'), (347, 7, 'Dp', 'x.W02.W12.W03.W13')] worst: [(1244, 8, 'dp', 'x.W13.W03.W12.W02'), (1244, 8, 'dp', 'x.W13.W12.W03.W02')] [1.6 s]
+orbit 5: 240 orders; best: [(304, 5, 'Dp', 'W13.W12.W02.W03.x'), (305, 5, 'Dp', 'W13.W03.W02.W12.x'), (309, 5, 'Dp', 'x.W13.W03.W12.W02'), (309, 5, 'Dp', 'x.W13.W12.W03.W02'), (323, 6, 'Dp', 'W03.W12.W13.W02.x'), (323, 6, 'Dp', 'W12.W03.W13.W02.x'), (347, 7, 'Dp', 'x.W02.W03.W12.W13'), (347, 7, 'Dp', 'x.W02.W12.W03.W13')] worst: [(1244, 8, 'dp', 'x.W13.W03.W12.W02'), (1244, 8, 'dp', 'x.W13.W12.W03.W02')] [1.5 s]
+orbit 6: 240 orders; best: [(304, 5, 'Dp', 'W13.W12.W02.W03.x'), (305, 5, 'Dp', 'W13.W03.W02.W12.x'), (309, 5, 'Dp', 'x.W13.W03.W12.W02'), (309, 5, 'Dp', 'x.W13.W12.W03.W02'), (323, 6, 'Dp', 'W03.W12.W13.W02.x'), (323, 6, 'Dp', 'W12.W03.W13.W02.x'), (347, 7, 'Dp', 'x.W02.W03.W12.W13'), (347, 7, 'Dp', 'x.W02.W12.W03.W13')] worst: [(1244, 8, 'dp', 'x.W13.W03.W12.W02'), (1244, 8, 'dp', 'x.W13.W12.W03.W02')] [1.5 s]
+orbit 7: 240 orders; best: [(304, 5, 'Dp', 'W13.W12.W02.W03.x'), (305, 5, 'Dp', 'W13.W03.W02.W12.x'), (309, 5, 'Dp', 'x.W13.W03.W12.W02'), (309, 5, 'Dp', 'x.W13.W12.W03.W02'), (323, 6, 'Dp', 'W03.W12.W13.W02.x'), (323, 6, 'Dp', 'W12.W03.W13.W02.x'), (347, 7, 'Dp', 'x.W02.W03.W12.W13'), (347, 7, 'Dp', 'x.W02.W12.W03.W13')] worst: [(1244, 8, 'dp', 'x.W13.W03.W12.W02'), (1244, 8, 'dp', 'x.W13.W12.W03.W02')] [1.5 s]
+
+## 7c. the same comparison for two cheap charts of orbit 4 over number fields: Galois descent to degree 20 (lift: s a
+##     ring variable over Q(zeta_11); liftp: primitive element of Q(zeta_77)^{1,23,67}) and the eliminated system over
+##     Q(zeta_77) (lifte); for comparison round43_en_c1chart.py gave A2 rdp: lift 2 s, 44 terms, D 6 digits; B12g rdp:
+##     lift 1 s, 88 terms, D 14 digits (section 1 above)
+$ python3 -B experiments/round43_en_c1lift7.py lift 4 A2
+orbit 4 chart A2 over Q(zeta_11)[s]: alpha exponents [0, 1, 2, 4], gamma exponents [0, 1, 2, 3], e_k = ['(0)+(-1)*s', '(-1)+(0)*s', '(1)+(1)*s', '(1)+(0)*s'], order s,W02,W03,W12,W13,nu,tau; start 17:29:36
+orbit 4 chart A2: lift 6 s | IDENTITY OK | generators 21 terms 777 [35.3 s]
+cert7_4_A2_dp.txt: lcm of denominators (353 digits) = 2 * 11 * 23^2 * 67 * 89 * 1409 * 2003 * 3917 * 9241 * [cofactor of 331 digits, composite]
+$ python3 -B experiments/round43_en_c1lift7.py liftp 4 A2
+orbit 4 chart A2 over K = Q(theta), [K:Q] = 20: alpha exponents [0, 1, 2, 4], gamma exponents [0, 1, 2, 3], order W02,W03,W12,W13,nu,tau; start 17:30:13
+orbit 4 chart A2: lift 4 s | IDENTITY OK | generators 20 terms 376 [37.5 s]
+certp_4_A2_dp.txt: lcm of denominators (321 digits) = 2^10 * 11 * 23^2 * [cofactor of 315 digits, composite]
+$ python3 -B experiments/round43_en_c1lift7.py lifte 4 A2
+orbit 4 chart A2 over Q(zeta_77), nu and tau eliminated, trace(h) = 0: e_1(alpha) = w^44 + w^22 + w^11 + 1; order dp(W02,W03,W12,W13); start 17:30:53
+orbit 4 chart A2: lift 3 s | IDENTITY OK | generators 19 terms 34 [3.7 s]
+certe_4_A2_dpT.txt: lcm of denominators (45 digits) = 2^4 * 23 * 991 * 3851 * 47279 * 831821 * [cofactor of 25 digits, composite]
+$ python3 -B experiments/round43_en_c1lift7.py lift 4 B12g
+orbit 4 chart B12g over Q(zeta_11)[s]: alpha exponents [0, 1, 2, 4], gamma exponents [0, 1, 2, 3], e_k = ['(0)+(-1)*s', '(-1)+(0)*s', '(1)+(1)*s', '(1)+(0)*s'], order s,W01,W03,W11,W13,nu,tau; start 17:30:59
+orbit 4 chart B12g: lift 1 s | IDENTITY OK | generators 21 terms 202 [2.8 s]
+cert7_4_B12g_dp.txt: lcm of denominators (94 digits) = 2 * 11 * 23 * [cofactor of 92 digits, composite]
+$ python3 -B experiments/round43_en_c1lift7.py liftp 4 B12g
+orbit 4 chart B12g over K = Q(theta), [K:Q] = 20: alpha exponents [0, 1, 2, 4], gamma exponents [0, 1, 2, 3], order W01,W03,W11,W13,nu,tau; start 17:31:03
+orbit 4 chart B12g: lift 3 s | IDENTITY OK | generators 20 terms 288 [15.7 s]
+certp_4_B12g_dp.txt: lcm of denominators (146 digits) = 2^10 * 11 * 23^2 * [cofactor of 140 digits, composite]
+$ python3 -B experiments/round43_en_c1lift7.py lifte 4 B12g
+orbit 4 chart B12g over Q(zeta_77), nu and tau eliminated, trace(h) = 0: e_1(alpha) = w^44 + w^22 + w^11 + 1; order dp(W01,W03,W11,W13); start 17:31:21
+orbit 4 chart B12g: lift 2 s | IDENTITY OK | generators 19 terms 34 [2.7 s]
+certe_4_B12g_dpT.txt: lcm of denominators (41 digits) = 2^4 * 23 * 13883 * [cofactor of 34 digits, prime]
+
+## 7d. chart A1, orbit 4, nu and tau eliminated, over Q(zeta_77), direct lift (lifte): stopped by hand
+Tue Dec 15 17:24:49 UTC 2026
+orbit 4 chart A1 over Q(zeta_77), nu and tau eliminated, trace(h) = 0: e_1(alpha) = w^44 + w^22 + w^11 + 1; order Dp(W13,W12,W02,W03,x); start 17:24:51
+Terminated
+Tue Dec 15 17:59:06 UTC 2026
+JOBDONE
+stopped by hand at 17:59:06 UTC after 34:14 min (RSS 807 MB, no result); superseded by the two-stage certificate (section 1.6)
+
+## 7e. chart A1, orbit 4, two-stage certificate (report section 1.6):
+##     python3 -B experiments/round43_en_c1lift7.py lift2 4 A1 --Dp --order=W13.W12.W02.W03.x
+orbit 4 chart A1, nu and tau eliminated, trace(h) = 0, two stages; gamma exponents (mod 11) [0, 1, 2, 3]; order Dp(W13,W12,W02,W03,x); start 18:41:48
+  PART 1 IDENTITY OK | part 1: liftstd 32 s, standard basis of 8 elements, vdim 4, T1 16x8 [40.4 s]
+  PART 2 IDENTITY OK | part 2: lift 1 s, generators 11, terms 48 [0.8 s]
+  D1 = lcm of all denominators in cert2a_4_A1_Dpo13120203xT.txt (1 digits) = 1
+  D2 = lcm of all denominators in cert2b_4_A1_Dpo13120203xT.txt (623 digits) = 2^2 * 11^2 * 23 * 43 * 67 * 89 * 197^2 * 3389 * [cofactor of 605 digits, composite]
+ORBIT 4 CHART A1: TWO-STAGE CERTIFICATE OK [41.8 s]
+##     python3 -B experiments/round43_en_c1verify.py --two $EN43/cert2a_4_A1_Dpo13120203xT.txt $EN43/cert2b_4_A1_Dpo13120203xT.txt 1000231
+cert2a_4_A1_Dpo13120203xT.txt + cert2b_4_A1_Dpo13120203xT.txt: 16 + 11 generators; lcm of the denominators: part 1 1 digits, part 2 623 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 60/60 roots; (b2) identity at 60/60 roots
+  ALL OK
+
+real	0m11.425s
+user	0m11.253s
+sys	0m0.124s
+##     the same with one generator of part 2 changed (negative test):
+cert2a_4_A1_Dpo13120203xT.txt + cert2b_4_A1_Dpo13120203xT.txt: 16 + 11 generators; lcm of the denominators: part 1 1 digits, part 2 623 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 0/60 roots; (b2) identity at 60/60 roots  FAILED
+  CHECK FAILED
+##     direct check of 3389: python3 -B experiments/round43_en_c1chart.py fq 3389 4 A1 [--trace]
+characteristic 3389 over F_{3389^1}, orbit 4 (10 of 10 data up to Frobenius), charts A1 +trace: UNIT 10, other [] [0.1 s]
+characteristic 3389 over F_{3389^1}, orbit 4 (10 of 10 data up to Frobenius), charts A1: UNIT 10, other [] [0.1 s]
+##     Q4 = the unfactored cofactor of D2 (605 digits):
+50534513254949576915678233998419382767146428400649567555173484615941272862924290119308818783380752906270346088912267279270186430666442848468148345649882812069232131068924450552767542899853486446990981898568547383718057001745027778968686012797629064589425884844338342288784783943723597179164602219605419457178916104835744918045176709846374389685071630925339108909004717271769516102913088939947874753658392189748909212455064089639328938806289165783007323934576384979814612510852550703653153985512184708810789121917400769119659707448893981213151353721301966691987960058664068025545516585386091948110827148271
+
+## 7f. orbit 4: determinants of multiplication by F_2, F_3, F_4 on Q(zeta_77)[vars]/(G) and their norms (PARI):
+##     python3 -B experiments/round43_en_c1lift7.py det2 4 A1 --Dp --order=W13.W12.W02.W03.x
+orbit 4 chart A1, nu and tau eliminated, trace(h) = 0, part 1 + determinants; gamma exponents (mod 11) [0, 1, 2, 3], order Dp(W13,W12,W02,W03,x); start 18:42:32
+  PART 1 IDENTITY OK | part 1: liftstd 32 s, standard basis of 8 elements, vdim 4, T1 16x8 [41.2 s]
+  basis x,W03,W02,1 | IDENTITY OK E2 | E2: cofactor terms 39 | IDENTITY OK E3 | E3: cofactor terms 151 | IDENTITY OK E4 | E4: cofactor terms 214 | part 2 (determinants): 4 s [3.6 s]
+  E2: lcm of the denominators of the certificate (contains the content of G, see lift2): 2^2 * 11^2 * 23 * 89 * 197^2 * [cofactor of 605 digits, composite]; mu_j has no denominators; norm N(mu_j) = integer (numerator 84 digits; small factors 43^12 * 67^12 * 3389^12)
+  E3: lcm of the denominators of the certificate (contains the content of G, see lift2): 2^2 * 11^3 * 23 * 89 * 197^3 * [cofactor of 605 digits, composite]; mu_j has no denominators; norm N(mu_j) = integer (numerator 154 digits; small factors 11^12 * 43^12 * 5147^12 * [cofactor of 77 digits, composite])
+  E4: lcm of the denominators of the certificate (contains the content of G, see lift2): 2^2 * 11^3 * 23 * 89 * 197^4 * [cofactor of 605 digits, composite]; mu_j has no denominators; norm N(mu_j) = integer (numerator 224 digits; small factors 11^12 * 23^12 * 463^12 * 2003^12 * 128941^12 * 151337^12)
+ORBIT 4 CHART A1: gcd of the norms N(mu_2), N(mu_3), N(mu_4) = 1 [47.1 s]
+
+## 7g. chart A1, the other orbits: lift2 I A1 --Dp --order=W13.W12.W02.W03.x and verify --two ... 1000231
+Tue Dec 15 18:31:20 UTC 2026
+orbit 0 chart A1, nu and tau eliminated, trace(h) = 0, two stages; gamma exponents (mod 11) [0, 1, 2, 3]; order Dp(W13,W12,W02,W03,x); start 18:31:22
+  PART 1 IDENTITY OK | part 1: liftstd 34 s, standard basis of 8 elements, vdim 4, T1 16x8 [43.0 s]
+  PART 2 IDENTITY OK | part 2: lift 1 s, generators 11, terms 48 [0.8 s]
+  D1 = lcm of all denominators in cert2a_0_A1_Dpo13120203xT.txt (1 digits) = 1
+  D2 = lcm of all denominators in cert2b_0_A1_Dpo13120203xT.txt (616 digits) = 2^2 * 11^2 * 23 * 89 * 197^2 * [cofactor of 605 digits, composite]
+ORBIT 0 CHART A1: TWO-STAGE CERTIFICATE OK [44.4 s]
+cert2a_0_A1_Dpo13120203xT.txt + cert2b_0_A1_Dpo13120203xT.txt: 16 + 11 generators; lcm of the denominators: part 1 1 digits, part 2 616 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 60/60 roots; (b2) identity at 60/60 roots
+  ALL OK
+orbit 1 chart A1, nu and tau eliminated, trace(h) = 0, two stages; gamma exponents (mod 11) [0, 1, 2, 4]; order Dp(W13,W12,W02,W03,x); start 18:32:18
+  PART 1 IDENTITY OK | part 1: liftstd 96 s, standard basis of 1 elements, vdim 0, T1 16x1 [96.9 s]
+  PART 2 IDENTITY OK | part 2: lift 0 s, generators 4, terms 1 [0.2 s]
+  D1 = lcm of all denominators in cert2a_1_A1_Dpo13120203xT.txt (1 digits) = 1
+  D2 = lcm of all denominators in cert2b_1_A1_Dpo13120203xT.txt (883 digits) = 2 * 11 * 67 * [cofactor of 880 digits, composite]
+ORBIT 1 CHART A1: TWO-STAGE CERTIFICATE OK [97.6 s]
+cert2a_1_A1_Dpo13120203xT.txt + cert2b_1_A1_Dpo13120203xT.txt: 16 + 4 generators; lcm of the denominators: part 1 1 digits, part 2 883 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 60/60 roots; (b2) identity at 60/60 roots
+  ALL OK
+orbit 2 chart A1, nu and tau eliminated, trace(h) = 0, two stages; gamma exponents (mod 11) [0, 1, 2, 5]; order Dp(W13,W12,W02,W03,x); start 18:34:01
+  PART 1 IDENTITY OK | part 1: liftstd 102 s, standard basis of 1 elements, vdim 0, T1 16x1 [103.6 s]
+  PART 2 IDENTITY OK | part 2: lift 0 s, generators 4, terms 1 [0.2 s]
+  D1 = lcm of all denominators in cert2a_2_A1_Dpo13120203xT.txt (1 digits) = 1
+  D2 = lcm of all denominators in cert2b_2_A1_Dpo13120203xT.txt (903 digits) = 2 * 11 * 23 * 193469 * [cofactor of 895 digits, composite]
+ORBIT 2 CHART A1: TWO-STAGE CERTIFICATE OK [104.4 s]
+cert2a_2_A1_Dpo13120203xT.txt + cert2b_2_A1_Dpo13120203xT.txt: 16 + 4 generators; lcm of the denominators: part 1 1 digits, part 2 903 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 60/60 roots; (b2) identity at 60/60 roots
+  ALL OK
+orbit 3 chart A1, nu and tau eliminated, trace(h) = 0, two stages; gamma exponents (mod 11) [0, 1, 3, 4]; order Dp(W13,W12,W02,W03,x); start 18:35:51
+  PART 1 IDENTITY OK | part 1: liftstd 36 s, standard basis of 8 elements, vdim 4, T1 16x8 [44.4 s]
+  PART 2 IDENTITY OK | part 2: lift 1 s, generators 11, terms 53 [0.9 s]
+  D1 = lcm of all denominators in cert2a_3_A1_Dpo13120203xT.txt (1 digits) = 1
+  D2 = lcm of all denominators in cert2b_3_A1_Dpo13120203xT.txt (626 digits) = 2 * 11^2 * 23^2 * 43 * 397^2 * 857 * 912979 * [cofactor of 605 digits, composite]
+ORBIT 3 CHART A1: TWO-STAGE CERTIFICATE OK [45.9 s]
+cert2a_3_A1_Dpo13120203xT.txt + cert2b_3_A1_Dpo13120203xT.txt: 16 + 11 generators; lcm of the denominators: part 1 1 digits, part 2 626 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 60/60 roots; (b2) identity at 60/60 roots
+  ALL OK
+orbit 5 chart A1, nu and tau eliminated, trace(h) = 0, two stages; gamma exponents (mod 11) [0, 1, 2, 4]; order Dp(W13,W12,W02,W03,x); start 18:36:50
+  PART 1 IDENTITY OK | part 1: liftstd 98 s, standard basis of 1 elements, vdim 0, T1 16x1 [99.1 s]
+  PART 2 IDENTITY OK | part 2: lift 0 s, generators 4, terms 1 [0.2 s]
+  D1 = lcm of all denominators in cert2a_5_A1_Dpo13120203xT.txt (1 digits) = 1
+  D2 = lcm of all denominators in cert2b_5_A1_Dpo13120203xT.txt (883 digits) = 2 * 11 * 67 * [cofactor of 880 digits, composite]
+ORBIT 5 CHART A1: TWO-STAGE CERTIFICATE OK [99.9 s]
+cert2a_5_A1_Dpo13120203xT.txt + cert2b_5_A1_Dpo13120203xT.txt: 16 + 4 generators; lcm of the denominators: part 1 1 digits, part 2 883 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 60/60 roots; (b2) identity at 60/60 roots
+  ALL OK
+orbit 6 chart A1, nu and tau eliminated, trace(h) = 0, two stages; gamma exponents (mod 11) [0, 1, 2, 5]; order Dp(W13,W12,W02,W03,x); start 18:38:37
+  PART 1 IDENTITY OK | part 1: liftstd 101 s, standard basis of 1 elements, vdim 0, T1 16x1 [102.8 s]
+  PART 2 IDENTITY OK | part 2: lift 0 s, generators 4, terms 1 [0.2 s]
+  D1 = lcm of all denominators in cert2a_6_A1_Dpo13120203xT.txt (1 digits) = 1
+  D2 = lcm of all denominators in cert2b_6_A1_Dpo13120203xT.txt (903 digits) = 2 * 11 * 23 * 193469 * [cofactor of 895 digits, composite]
+ORBIT 6 CHART A1: TWO-STAGE CERTIFICATE OK [103.6 s]
+cert2a_6_A1_Dpo13120203xT.txt + cert2b_6_A1_Dpo13120203xT.txt: 16 + 4 generators; lcm of the denominators: part 1 1 digits, part 2 903 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 60/60 roots; (b2) identity at 60/60 roots
+  ALL OK
+orbit 7 chart A1, nu and tau eliminated, trace(h) = 0, two stages; gamma exponents (mod 11) [0, 1, 3, 4]; order Dp(W13,W12,W02,W03,x); start 18:40:26
+  PART 1 IDENTITY OK | part 1: liftstd 33 s, standard basis of 8 elements, vdim 4, T1 16x8 [39.3 s]
+  PART 2 IDENTITY OK | part 2: lift 1 s, generators 11, terms 53 [0.9 s]
+  D1 = lcm of all denominators in cert2a_7_A1_Dpo13120203xT.txt (1 digits) = 1
+  D2 = lcm of all denominators in cert2b_7_A1_Dpo13120203xT.txt (625 digits) = 2 * 11^2 * 23^2 * 397^2 * 857 * 912979 * [cofactor of 606 digits, composite]
+ORBIT 7 CHART A1: TWO-STAGE CERTIFICATE OK [40.8 s]
+cert2a_7_A1_Dpo13120203xT.txt + cert2b_7_A1_Dpo13120203xT.txt: 16 + 11 generators; lcm of the denominators: part 1 1 digits, part 2 625 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 60/60 roots; (b2) identity at 60/60 roots
+  ALL OK
+Tue Dec 15 18:41:17 UTC 2026
+ALLDONE
+##     direct checks of the prime factors > 1987 found by trial division: python3 -B experiments/round43_en_c1chart.py fq L I A1 --trace
+characteristic 193469 over F_{193469^6}, orbit 2 (10 of 30 data up to Frobenius), charts A1 +trace: UNIT 10, other [] [0.1 s]
+characteristic 193469 over F_{193469^6}, orbit 6 (10 of 20 data up to Frobenius), charts A1 +trace: UNIT 10, other [] [0.1 s]
+characteristic 912979 over F_{912979^3}, orbit 3 (5 of 15 data up to Frobenius), charts A1 +trace: UNIT 5, other [] [0.1 s]
+characteristic 912979 over F_{912979^3}, orbit 7 (10 of 10 data up to Frobenius), charts A1 +trace: UNIT 10, other [] [0.1 s]
+
+## 7h. chart A1, a second monomial order (report section 1.7)
+## 7h-1. first, (J + Phi_11) cap Z for orbit 1 directly (not used): strong standard basis over Z (zeta_11 = variable w),
+##     ulimit 3 GB, then over Z/c with c the integer of part 1 (883 digits)
+##     (the line BAD INVERSE below is an artefact of the test in the script, which compared an ideal with 0; the reduction of
+##     C^-1 C - 1 modulo Phi_11 is the zero ideal, checked separately with size())
+Tue Dec 15 18:49:00 UTC 2026
+orbit 1 exit 14 after 230 s
+Tue Dec 15 18:52:50 UTC 2026
+orbit 2 (plain ZZ) stopped by hand at about 2 min, 1.1 GB, in favour of Z/c
+BAD INVERSE
+
+Singular error: no more memory
+System 2968460k:2968460k Appl 2894334k/64382k Malloc 57376k/0k Valloc 2901340k/64382k Pages 725335/0 Regions 1759:1759 Internal: 193488
+
+halt 14
+Tue Dec 15 18:55:02 UTC 2026
+orbit 1 (Z/c) stopped by hand after 9 min 41 s (RSS 2.33 GB), no result; orbit 2 not started
+
+## 7h-2. orbit 1 in two further orders: lift2 1 A1 --order=x.W03.W02.W12.W13 --Dp, then --order=W12.W13.W02.W03.x (dp)
+Tue Dec 15 19:05:36 UTC 2026
+orbit 1 chart A1, nu and tau eliminated, trace(h) = 0, two stages; gamma exponents (mod 11) [0, 1, 2, 4]; order Dp(x,W03,W02,W12,W13); start 19:05:38
+  PART 1 IDENTITY OK | part 1: liftstd 26 s, standard basis of 1 elements, vdim 0, T1 16x1 [26.5 s]
+  PART 2 IDENTITY OK | part 2: lift 0 s, generators 4, terms 1 [0.2 s]
+  D1 = lcm of all denominators in cert2a_1_A1_Dpox03021213T.txt (1 digits) = 1
+  D2 = lcm of all denominators in cert2b_1_A1_Dpox03021213T.txt (244 digits) = 2 * 11 * 89 * 199 * [cofactor of 238 digits, composite]
+ORBIT 1 CHART A1: TWO-STAGE CERTIFICATE OK [27.2 s]
+exit 0
+Tue Dec 15 19:06:05 UTC 2026
+orbit 1 chart A1, nu and tau eliminated, trace(h) = 0, two stages; gamma exponents (mod 11) [0, 1, 2, 4]; order dp(W12,W13,W02,W03,x); start 19:06:07
+  PART 1 IDENTITY OK | part 1: liftstd 86 s, standard basis of 1 elements, vdim 0, T1 16x1 [87.2 s]
+  PART 2 IDENTITY OK | part 2: lift 0 s, generators 4, terms 1 [0.2 s]
+  D1 = lcm of all denominators in cert2a_1_A1_dpo12130203xT.txt (1 digits) = 1
+  D2 = lcm of all denominators in cert2b_1_A1_dpo12130203xT.txt (1033 digits) = 2 * 11 * [cofactor of 1032 digits, composite]
+ORBIT 1 CHART A1: TWO-STAGE CERTIFICATE OK [88.0 s]
+exit 0
+Tue Dec 15 19:07:35 UTC 2026
+
+## 7h-3. all orbits in the order Dp(x,W03,W02,W12,W13): python3 -B experiments/round43_en_c1lift7.py lift2 I A1 --order=x.W03.W02.W12.W13 --Dp
+##     followed by python3 -B experiments/round43_en_c1verify.py --two $EN43/cert2a_I_A1_Dpox03021213T.txt $EN43/cert2b_I_A1_Dpox03021213T.txt 1000231
+Tue Dec 15 19:07:48 UTC 2026
+orbit 2 chart A1, nu and tau eliminated, trace(h) = 0, two stages; gamma exponents (mod 11) [0, 1, 2, 5]; order Dp(x,W03,W02,W12,W13); start 19:07:51
+  PART 1 IDENTITY OK | part 1: liftstd 26 s, standard basis of 1 elements, vdim 0, T1 16x1 [26.7 s]
+  PART 2 IDENTITY OK | part 2: lift 0 s, generators 4, terms 1 [0.2 s]
+  D1 = lcm of all denominators in cert2a_2_A1_Dpox03021213T.txt (1 digits) = 1
+  D2 = lcm of all denominators in cert2b_2_A1_Dpox03021213T.txt (236 digits) = 2 * 11 * 67 * 485123 * [cofactor of 227 digits, composite]
+ORBIT 2 CHART A1: TWO-STAGE CERTIFICATE OK [27.3 s]
+exit 0
+Tue Dec 15 19:08:18 UTC 2026
+orbit 4 chart A1, nu and tau eliminated, trace(h) = 0, two stages; gamma exponents (mod 11) [0, 1, 2, 3]; order Dp(x,W03,W02,W12,W13); start 19:08:20
+  PART 1 IDENTITY OK | part 1: liftstd 14 s, standard basis of 8 elements, vdim 4, T1 16x8 [16.3 s]
+  PART 2 IDENTITY OK | part 2: lift 1 s, generators 11, terms 110 [1.4 s]
+  D1 = lcm of all denominators in cert2a_4_A1_Dpox03021213T.txt (1 digits) = 1
+  D2 = lcm of all denominators in cert2b_4_A1_Dpox03021213T.txt (276 digits) = 2^2 * 3 * 11 * 23 * 43^7 * 67 * 109 * 197^2 * 419 * 3389 * 4973 * 11551 * 96779 * [cofactor of 234 digits, composite]
+ORBIT 4 CHART A1: TWO-STAGE CERTIFICATE OK [18.2 s]
+exit 0
+Tue Dec 15 19:08:38 UTC 2026
+orbit 0 chart A1, nu and tau eliminated, trace(h) = 0, two stages; gamma exponents (mod 11) [0, 1, 2, 3]; order Dp(x,W03,W02,W12,W13); start 19:08:39
+  PART 1 IDENTITY OK | part 1: liftstd 14 s, standard basis of 8 elements, vdim 4, T1 16x8 [17.2 s]
+  PART 2 IDENTITY OK | part 2: lift 1 s, generators 11, terms 110 [1.3 s]
+  D1 = lcm of all denominators in cert2a_0_A1_Dpox03021213T.txt (1 digits) = 1
+  D2 = lcm of all denominators in cert2b_0_A1_Dpox03021213T.txt (269 digits) = 2^2 * 3 * 11 * 23 * 43^6 * 109 * 197^2 * 419 * 4973 * 11551 * 96779 * [cofactor of 234 digits, composite]
+ORBIT 0 CHART A1: TWO-STAGE CERTIFICATE OK [19.0 s]
+exit 0
+Tue Dec 15 19:08:59 UTC 2026
+orbit 3 chart A1, nu and tau eliminated, trace(h) = 0, two stages; gamma exponents (mod 11) [0, 1, 3, 4]; order Dp(x,W03,W02,W12,W13); start 19:09:00
+  PART 1 IDENTITY OK | part 1: liftstd 16 s, standard basis of 8 elements, vdim 4, T1 16x8 [18.7 s]
+  PART 2 IDENTITY OK | part 2: lift 1 s, generators 11, terms 110 [1.8 s]
+  D1 = lcm of all denominators in cert2a_3_A1_Dpox03021213T.txt (1 digits) = 1
+  D2 = lcm of all denominators in cert2b_3_A1_Dpox03021213T.txt (311 digits) = 2^2 * 11 * 23^3 * 43 * 397^3 * 419^6 * 857^3 * 1871 * 5479 * 452453 * [cofactor of 259 digits, composite]
+ORBIT 3 CHART A1: TWO-STAGE CERTIFICATE OK [21.0 s]
+exit 0
+Tue Dec 15 19:09:21 UTC 2026
+orbit 7 chart A1, nu and tau eliminated, trace(h) = 0, two stages; gamma exponents (mod 11) [0, 1, 3, 4]; order Dp(x,W03,W02,W12,W13); start 19:09:23
+  PART 1 IDENTITY OK | part 1: liftstd 15 s, standard basis of 8 elements, vdim 4, T1 16x8 [18.1 s]
+  PART 2 IDENTITY OK | part 2: lift 1 s, generators 11, terms 110 [1.8 s]
+  D1 = lcm of all denominators in cert2a_7_A1_Dpox03021213T.txt (1 digits) = 1
+  D2 = lcm of all denominators in cert2b_7_A1_Dpox03021213T.txt (312 digits) = 2^2 * 11 * 23^4 * 397^3 * 419^6 * 857^3 * 1871 * 5479 * 452453 * [cofactor of 260 digits, composite]
+ORBIT 7 CHART A1: TWO-STAGE CERTIFICATE OK [20.4 s]
+exit 0
+Tue Dec 15 19:09:43 UTC 2026
+orbit 5 chart A1, nu and tau eliminated, trace(h) = 0, two stages; gamma exponents (mod 11) [0, 1, 2, 4]; order Dp(x,W03,W02,W12,W13); start 19:09:45
+  PART 1 IDENTITY OK | part 1: liftstd 23 s, standard basis of 1 elements, vdim 0, T1 16x1 [23.6 s]
+  PART 2 IDENTITY OK | part 2: lift 0 s, generators 4, terms 1 [0.2 s]
+  D1 = lcm of all denominators in cert2a_5_A1_Dpox03021213T.txt (1 digits) = 1
+  D2 = lcm of all denominators in cert2b_5_A1_Dpox03021213T.txt (244 digits) = 2 * 11 * 89 * 199 * [cofactor of 238 digits, composite]
+ORBIT 5 CHART A1: TWO-STAGE CERTIFICATE OK [24.3 s]
+exit 0
+Tue Dec 15 19:10:09 UTC 2026
+orbit 6 chart A1, nu and tau eliminated, trace(h) = 0, two stages; gamma exponents (mod 11) [0, 1, 2, 5]; order Dp(x,W03,W02,W12,W13); start 19:10:11
+  PART 1 IDENTITY OK | part 1: liftstd 27 s, standard basis of 1 elements, vdim 0, T1 16x1 [27.3 s]
+  PART 2 IDENTITY OK | part 2: lift 0 s, generators 4, terms 1 [0.3 s]
+  D1 = lcm of all denominators in cert2a_6_A1_Dpox03021213T.txt (1 digits) = 1
+  D2 = lcm of all denominators in cert2b_6_A1_Dpox03021213T.txt (236 digits) = 2 * 11 * 67 * 485123 * [cofactor of 227 digits, composite]
+ORBIT 6 CHART A1: TWO-STAGE CERTIFICATE OK [28.2 s]
+exit 0
+## verify --two orbit 1
+cert2a_1_A1_Dpox03021213T.txt + cert2b_1_A1_Dpox03021213T.txt: 16 + 4 generators; lcm of the denominators: part 1 1 digits, part 2 244 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 60/60 roots; (b2) identity at 60/60 roots
+  ALL OK
+## verify --two orbit 2
+cert2a_2_A1_Dpox03021213T.txt + cert2b_2_A1_Dpox03021213T.txt: 16 + 4 generators; lcm of the denominators: part 1 1 digits, part 2 236 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 60/60 roots; (b2) identity at 60/60 roots
+  ALL OK
+## verify --two orbit 4
+cert2a_4_A1_Dpox03021213T.txt + cert2b_4_A1_Dpox03021213T.txt: 16 + 11 generators; lcm of the denominators: part 1 1 digits, part 2 276 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 60/60 roots; (b2) identity at 60/60 roots
+  ALL OK
+## verify --two orbit 0
+cert2a_0_A1_Dpox03021213T.txt + cert2b_0_A1_Dpox03021213T.txt: 16 + 11 generators; lcm of the denominators: part 1 1 digits, part 2 269 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 60/60 roots; (b2) identity at 60/60 roots
+  ALL OK
+## verify --two orbit 3
+cert2a_3_A1_Dpox03021213T.txt + cert2b_3_A1_Dpox03021213T.txt: 16 + 11 generators; lcm of the denominators: part 1 1 digits, part 2 311 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 60/60 roots; (b2) identity at 60/60 roots
+  ALL OK
+## verify --two orbit 7
+cert2a_7_A1_Dpox03021213T.txt + cert2b_7_A1_Dpox03021213T.txt: 16 + 11 generators; lcm of the denominators: part 1 1 digits, part 2 312 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 60/60 roots; (b2) identity at 60/60 roots
+  ALL OK
+## verify --two orbit 5
+cert2a_5_A1_Dpox03021213T.txt + cert2b_5_A1_Dpox03021213T.txt: 16 + 4 generators; lcm of the denominators: part 1 1 digits, part 2 244 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 60/60 roots; (b2) identity at 60/60 roots
+  ALL OK
+## verify --two orbit 6
+cert2a_6_A1_Dpox03021213T.txt + cert2b_6_A1_Dpox03021213T.txt: 16 + 4 generators; lcm of the denominators: part 1 1 digits, part 2 236 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 60/60 roots; (b2) identity at 60/60 roots
+  ALL OK
+Tue Dec 15 19:11:12 UTC 2026
+BATCH DONE
+##     the same verifier on the stored certificates/round43_en_c1A1order2.tar.gz (extracted):
+## orbit 0
+cert2a_0_A1_Dpox03021213T.txt + cert2b_0_A1_Dpox03021213T.txt: 16 + 11 generators; lcm of the denominators: part 1 1 digits, part 2 269 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 60/60 roots; (b2) identity at 60/60 roots
+  ALL OK
+## orbit 1
+cert2a_1_A1_Dpox03021213T.txt + cert2b_1_A1_Dpox03021213T.txt: 16 + 4 generators; lcm of the denominators: part 1 1 digits, part 2 244 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 60/60 roots; (b2) identity at 60/60 roots
+  ALL OK
+## orbit 2
+cert2a_2_A1_Dpox03021213T.txt + cert2b_2_A1_Dpox03021213T.txt: 16 + 4 generators; lcm of the denominators: part 1 1 digits, part 2 236 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 60/60 roots; (b2) identity at 60/60 roots
+  ALL OK
+## orbit 3
+cert2a_3_A1_Dpox03021213T.txt + cert2b_3_A1_Dpox03021213T.txt: 16 + 11 generators; lcm of the denominators: part 1 1 digits, part 2 311 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 60/60 roots; (b2) identity at 60/60 roots
+  ALL OK
+## orbit 4
+cert2a_4_A1_Dpox03021213T.txt + cert2b_4_A1_Dpox03021213T.txt: 16 + 11 generators; lcm of the denominators: part 1 1 digits, part 2 276 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 60/60 roots; (b2) identity at 60/60 roots
+  ALL OK
+## orbit 5
+cert2a_5_A1_Dpox03021213T.txt + cert2b_5_A1_Dpox03021213T.txt: 16 + 4 generators; lcm of the denominators: part 1 1 digits, part 2 244 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 60/60 roots; (b2) identity at 60/60 roots
+  ALL OK
+## orbit 6
+cert2a_6_A1_Dpox03021213T.txt + cert2b_6_A1_Dpox03021213T.txt: 16 + 4 generators; lcm of the denominators: part 1 1 digits, part 2 236 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 60/60 roots; (b2) identity at 60/60 roots
+  ALL OK
+## orbit 7
+cert2a_7_A1_Dpox03021213T.txt + cert2b_7_A1_Dpox03021213T.txt: 16 + 11 generators; lcm of the denominators: part 1 1 digits, part 2 312 digits
+  p = 1000231: (a1) J matches at 60/60 roots; (b1) G = J T1 at 10/10 roots of order 11 (3 random points each); (a2) E and G' match at 60/60 roots; (b2) identity at 60/60 roots
+  ALL OK
+STORED DONE
+
+## 7h-4. gcd of D2 over the two orders, with the verifier's parser:
+##     python3 -B experiments/round43_en_c1verify.py --gcd CERT2B(order W13.W12.W02.W03.x) CERT2B(order x.W03.W02.W12.W13)
+[orbit 0] cert2b_0_A1_Dpo13120203xT.txt: lcm of the denominators D2 has 616 digits
+[orbit 0] cert2b_0_A1_Dpox03021213T.txt: lcm of the denominators D2 has 269 digits
+[orbit 0] gcd = 2 * 2 * 11 * 23 * 197 * 197
+[orbit 1] cert2b_1_A1_Dpo13120203xT.txt: lcm of the denominators D2 has 883 digits
+[orbit 1] cert2b_1_A1_Dpox03021213T.txt: lcm of the denominators D2 has 244 digits
+[orbit 1] gcd = 2 * 11
+[orbit 2] cert2b_2_A1_Dpo13120203xT.txt: lcm of the denominators D2 has 903 digits
+[orbit 2] cert2b_2_A1_Dpox03021213T.txt: lcm of the denominators D2 has 236 digits
+[orbit 2] gcd = 2 * 11
+[orbit 3] cert2b_3_A1_Dpo13120203xT.txt: lcm of the denominators D2 has 626 digits
+[orbit 3] cert2b_3_A1_Dpox03021213T.txt: lcm of the denominators D2 has 311 digits
+[orbit 3] gcd = 2 * 11 * 23 * 23 * 43 * 397 * 397 * 857 * 2674517 (prime)
+[orbit 4] cert2b_4_A1_Dpo13120203xT.txt: lcm of the denominators D2 has 623 digits
+[orbit 4] cert2b_4_A1_Dpox03021213T.txt: lcm of the denominators D2 has 276 digits
+[orbit 4] gcd = 2 * 2 * 11 * 23 * 43 * 67 * 197 * 197 * 3389
+[orbit 5] cert2b_5_A1_Dpo13120203xT.txt: lcm of the denominators D2 has 883 digits
+[orbit 5] cert2b_5_A1_Dpox03021213T.txt: lcm of the denominators D2 has 244 digits
+[orbit 5] gcd = 2 * 11
+[orbit 6] cert2b_6_A1_Dpo13120203xT.txt: lcm of the denominators D2 has 903 digits
+[orbit 6] cert2b_6_A1_Dpox03021213T.txt: lcm of the denominators D2 has 236 digits
+[orbit 6] gcd = 2 * 11
+[orbit 7] cert2b_7_A1_Dpo13120203xT.txt: lcm of the denominators D2 has 625 digits
+[orbit 7] cert2b_7_A1_Dpox03021213T.txt: lcm of the denominators D2 has 312 digits
+[orbit 7] gcd = 2 * 11 * 23 * 23 * 397 * 397 * 857 * 26665781 (prime)
+##     orbit 1 with the third order (dp(W12,W13,W02,W03,x)):
+cert2b_1_A1_Dpo13120203xT.txt: lcm of the denominators D2 has 883 digits
+cert2b_1_A1_dpo12130203xT.txt: lcm of the denominators D2 has 1033 digits
+gcd = 2 * 11
+cert2b_1_A1_Dpox03021213T.txt: lcm of the denominators D2 has 244 digits
+cert2b_1_A1_dpo12130203xT.txt: lcm of the denominators D2 has 1033 digits
+gcd = 2 * 11
+##     the same gcds with the parser of round43_en_c1chart.py (the program that wrote the certificates):
+orbit 0: D2 (order W13.W12.W02.W03.x) 616 digits, D2 (order x.W03.W02.W12.W13) 269 digits = 2^2 * 3 * 11 * 23 * 43^6 * 109 * 197^2 * 419 * 4973 * 11551 * 96779 * [cofactor of 234 digits, composite]; gcd = 2^2 * 11 * 23 * 197^2
+orbit 1: D2 (order W13.W12.W02.W03.x) 883 digits, D2 (order x.W03.W02.W12.W13) 244 digits = 2 * 11 * 89 * 199 * [cofactor of 238 digits, composite]; gcd = 2 * 11
+orbit 2: D2 (order W13.W12.W02.W03.x) 903 digits, D2 (order x.W03.W02.W12.W13) 236 digits = 2 * 11 * 67 * 485123 * [cofactor of 227 digits, composite]; gcd = 2 * 11
+orbit 3: D2 (order W13.W12.W02.W03.x) 626 digits, D2 (order x.W03.W02.W12.W13) 311 digits = 2^2 * 11 * 23^3 * 43 * 397^3 * 419^6 * 857^3 * 1871 * 5479 * 452453 * [cofactor of 259 digits, composite]; gcd = 2 * 11 * 23^2 * 43 * 397^2 * 857 * 2674517
+orbit 4: D2 (order W13.W12.W02.W03.x) 623 digits, D2 (order x.W03.W02.W12.W13) 276 digits = 2^2 * 3 * 11 * 23 * 43^7 * 67 * 109 * 197^2 * 419 * 3389 * 4973 * 11551 * 96779 * [cofactor of 234 digits, composite]; gcd = 2^2 * 11 * 23 * 43 * 67 * 197^2 * 3389
+orbit 5: D2 (order W13.W12.W02.W03.x) 883 digits, D2 (order x.W03.W02.W12.W13) 244 digits = 2 * 11 * 89 * 199 * [cofactor of 238 digits, composite]; gcd = 2 * 11
+orbit 6: D2 (order W13.W12.W02.W03.x) 903 digits, D2 (order x.W03.W02.W12.W13) 236 digits = 2 * 11 * 67 * 485123 * [cofactor of 227 digits, composite]; gcd = 2 * 11
+orbit 7: D2 (order W13.W12.W02.W03.x) 625 digits, D2 (order x.W03.W02.W12.W13) 312 digits = 2^2 * 11 * 23^4 * 397^3 * 419^6 * 857^3 * 1871 * 5479 * 452453 * [cofactor of 260 digits, composite]; gcd = 2 * 11 * 23^2 * 397^2 * 857 * 26665781
+
+## 7h-5. the primes > 1987 left by the gcds: python3 -B experiments/round43_en_c1chart.py fq L I A1 [--trace]
+##     (3389: section 7e above), and R42's chart-free system: python3 -B experiments/round42_en_c1gb.py small L
+characteristic 2674517 over F_{2674517^2}, orbit 3 (15 of 15 data up to Frobenius), charts A1 +trace: UNIT 15, other [] [0.2 s]
+characteristic 2674517 over F_{2674517^2}, orbit 3 (15 of 15 data up to Frobenius), charts A1: UNIT 15, other [] [0.4 s]
+characteristic 26665781 over F_{26665781^6}, orbit 7 (10 of 10 data up to Frobenius), charts A1 +trace: UNIT 10, other [] [0.5 s]
+characteristic 26665781 over F_{26665781^6}, orbit 7 (10 of 10 data up to Frobenius), charts A1: UNIT 10, other [] [1.2 s]
+Tue Dec 15 19:12:05 UTC 2026
+characteristic 3389 over F_{3389^1}: 150 cases, UNIT 150, other [] [8.4 s]
+exit 0 after 9 s
+Tue Dec 15 19:12:14 UTC 2026
+characteristic 2674517 over F_{2674517^2}: 90 cases, UNIT 90, other [] [8.4 s]
+exit 0 after 10 s
+Tue Dec 15 19:12:24 UTC 2026
+characteristic 26665781 over F_{26665781^6}: 60 cases, UNIT 60, other [] [20.7 s]
+exit 0 after 22 s
+Tue Dec 15 19:12:46 UTC 2026
+R42 DONE
