@@ -1,0 +1,34 @@
+# Round 51 twfam: checks of Proposition PQ* and of the block automaton (research/round-51-twfam.md sections 1-2)
+# reproduction: the commands on the ## lines, run from the repository root (research/round-51-twfam.md section 9)
+## python3 experiments/round51_twfam_fullfsm.py pqstar m344 5 12 300 1
+# pqstar m344 P=5 top={1,2} (p,q)=(a^1b,a^2b) seed=1: 300 random funnel words (|S| <= 9): no zero chain and formula exact 190, mismatches 0; with a zero chain 110 (all strictly below, and exact == 2(|U|-s(U)) - 4 Z with Z from the segment word); min length 384
+## python3 experiments/round51_twfam_fullfsm.py pqstar m344 7 12 300 1
+# pqstar m344 P=7 top={1,2} (p,q)=(a^1b,a^2b) seed=1: 300 random funnel words (|S| <= 9): no zero chain and formula exact 190, mismatches 0; with a zero chain 110 (all strictly below, and exact == 2(|U|-s(U)) - 4 Z with Z from the segment word); min length 384
+## python3 experiments/round51_twfam_fullfsm.py pqstar m344 7 23 300 1
+# pqstar m344 P=7 top={2,3} (p,q)=(a^2b,a^3b) seed=1: 300 random funnel words (|S| <= 9): no zero chain and formula exact 285, mismatches 0; with a zero chain 15 (all strictly below, and exact == 2(|U|-s(U)) - 4 Z with Z from the segment word); min length 464
+## python3 experiments/round51_twfam_fullfsm.py pqstar m504 5 12 300 1
+# pqstar m504 P=5 top={1,2} (p,q)=(a^1b,a^2b) seed=1: 300 random funnel words (|S| <= 9): no zero chain and formula exact 204, mismatches 0; with a zero chain 96 (all strictly below, and exact == 2(|U|-s(U)) - 4 Z with Z from the segment word); min length 540
+## python3 experiments/round51_twfam_fullfsm.py pqstar w658 7 23 300 1
+# pqstar w658 P=7 top={2,3} (p,q)=(a^2b,a^3b) seed=1: 300 random funnel words (|S| <= 9): no zero chain and formula exact 289, mismatches 0; with a zero chain 11 (all strictly below, and exact == 2(|U|-s(U)) - 4 Z with Z from the segment word); min length 976
+## python3 experiments/round51_twfam_fullfsm.py bstepcheck 3000 1
+# bstepcheck seed=1: (1) 11976 abstract images/merges of long runs vs concrete: mismatches 0; (2) 2885 random cyclic words: sum of block Z == exact Z (4 flagged and skipped): mismatches 0; (3) 297 block states after random walks == concrete runs: mismatches 0
+## python3 experiments/round51_twfam_fullfsm.py bcheck TAG P TOP DEPTH (run earlier this round; output copied)
+# bcheck m344 P=5 top={1,2}: 8168 concrete funnel words (1 <= |S| <= 9): exact Z <= block bound in all (violations 0; min slack 0)
+# bcheck m344 P=7 top=12: 4072 concrete funnel words (1 <= |S| <= 8): exact Z <= block bound in all (violations 0; min slack 0)
+# bcheck m344 P=7 top=23: 4072 concrete funnel words (1 <= |S| <= 8): exact Z <= block bound in all (violations 0; min slack 0)
+# bcheck m504 P=5 top=12: 2024 concrete funnel words (1 <= |S| <= 7): exact Z <= block bound in all (violations 0; min slack 0)
+# bcheck m504 P=7 top=12: 2024 concrete funnel words (1 <= |S| <= 7): exact Z <= block bound in all (violations 0; min slack 0)
+# bcheck m504 P=7 top=23: 2024 concrete funnel words (1 <= |S| <= 7): exact Z <= block bound in all (violations 0; min slack 0)
+# bcheck w658 P=5 top=12: 1008 concrete funnel words (1 <= |S| <= 6): exact Z <= block bound in all (violations 0; min slack 0)
+# bcheck w658 P=7 top=12: 1008 concrete funnel words (1 <= |S| <= 6): exact Z <= block bound in all (violations 0; min slack 0)
+# bcheck w658 P=7 top=23: 1008 concrete funnel words (1 <= |S| <= 6): exact Z <= block bound in all (violations 0; min slack 0)
+## python3 experiments/round51_twfam_fullfsm.py bcheck m344 5 inv 7
+# bcheck m344 P=5 top=inv: 2024 concrete funnel words (1 <= |S| <= 7): exact Z <= block bound in all (violations 0; min slack 0)
+## python3 experiments/round51_twfam_fullfsm.py bcheck FILE:results/round51_twfam_uB934.txt 5 12 6
+# bcheck FILE:results/round51_twfam_uB934.txt P=5 top=12: 1000 concrete funnel words (1 <= |S| <= 6): exact Z <= block bound in all (violations 0; min slack 0)
+## python3 experiments/round51_twfam_fullfsm.py bcheck FILE:results/round51_twfam_uB934.txt 7 12 6
+# bcheck FILE:results/round51_twfam_uB934.txt P=7 top=12: 1000 concrete funnel words (1 <= |S| <= 6): exact Z <= block bound in all (violations 0; min slack 0)
+## python3 experiments/round51_twfam_fullfsm.py bcheck FILE:results/round51_twfam_uB934.txt 7 23 6
+# bcheck FILE:results/round51_twfam_uB934.txt P=7 top=23: 1000 concrete funnel words (1 <= |S| <= 6): exact Z <= block bound in all (violations 0; min slack 0)
+## python3 experiments/round51_twfam_fullfsm.py bcheck FILE:results/round51_twfam_uB934.txt 5 inv 5
+# bcheck FILE:results/round51_twfam_uB934.txt P=5 top=inv: 488 concrete funnel words (1 <= |S| <= 5): exact Z <= block bound in all (violations 0; min slack 0)

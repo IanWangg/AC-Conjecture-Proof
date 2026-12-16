@@ -1,0 +1,53 @@
+# Round 51 twfam: the common quotient Q1 = <x, y | T, c5> and the insertable-commutator test (research/round-51-twfam.md sections 6 and 8)
+## gap -q -o 2g experiments/round51_twfam_q1.g < /dev/null
+Q1 abelian invariants: [  ]
+Q1: subgroups of index <= 12: 1 with indices [ 1 ]
+## python3 experiments/round51_twfam_sl2.py common 43
+# Q1 = <x, y | T, c5>, p = 3: 0 trace triples with T, c5 -> +-I; with t != +-I: 0
+# Q1 = <x, y | T, c5>, p = 5: 0 trace triples with T, c5 -> +-I; with t != +-I: 0
+# Q1 = <x, y | T, c5>, p = 7: 0 trace triples with T, c5 -> +-I; with t != +-I: 0
+# Q1 = <x, y | T, c5>, p = 11: 0 trace triples with T, c5 -> +-I; with t != +-I: 0
+# Q1 = <x, y | T, c5>, p = 13: 0 trace triples with T, c5 -> +-I; with t != +-I: 0
+# Q1 = <x, y | T, c5>, p = 17: 0 trace triples with T, c5 -> +-I; with t != +-I: 0
+# Q1 = <x, y | T, c5>, p = 19: 0 trace triples with T, c5 -> +-I; with t != +-I: 0
+# Q1 = <x, y | T, c5>, p = 23: 0 trace triples with T, c5 -> +-I; with t != +-I: 0
+# Q1 = <x, y | T, c5>, p = 29: 0 trace triples with T, c5 -> +-I; with t != +-I: 0
+# Q1 = <x, y | T, c5>, p = 31: 0 trace triples with T, c5 -> +-I; with t != +-I: 0
+# Q1 = <x, y | T, c5>, p = 37: 0 trace triples with T, c5 -> +-I; with t != +-I: 0
+# Q1 = <x, y | T, c5>, p = 41: 0 trace triples with T, c5 -> +-I; with t != +-I: 0
+# Q1 = <x, y | T, c5>, p = 43: 0 trace triples with T, c5 -> +-I; with t != +-I: 0
+## python3 experiments/round41_twfam_mkins.py xxxxxyy XYYYXyy 4 > INS; python3 experiments/round51_twfam_sl2.py killcheck certificates/round51_twfam_members_sep.txt INS
+twfam51_m344 p = 11: kills 0 of 636 insertable commutators
+twfam51_m504 p = 7: kills 0 of 636 insertable commutators
+twfam51_w658 p = 13: kills 0 of 636 insertable commutators
+twfam51_uB1342 p = 7: kills 36 of 636 insertable commutators
+twfam51_uB934 p = 5: kills 64 of 636 insertable commutators
+twfam51_m344-1 p = 19: kills 4 of 636 insertable commutators
+twfam51_m344-2 p = 7: kills 0 of 636 insertable commutators
+twfam51_m344-3 p = 7: kills 0 of 636 insertable commutators
+twfam51_m344-4 p = 23: kills 0 of 636 insertable commutators
+twfam51_m344-5 p = 7: kills 28 of 636 insertable commutators
+twfam51_m504-1 p = 17: kills 0 of 636 insertable commutators
+twfam51_m504-2 p = 7: kills 0 of 636 insertable commutators
+twfam51_m504-3 p = 5: kills 64 of 636 insertable commutators
+twfam51_m504-4 p = 29: kills 0 of 636 insertable commutators
+twfam51_m504-5 p = 17: kills 0 of 636 insertable commutators
+twfam51_w658-1 p = 5: kills 0 of 636 insertable commutators
+twfam51_w658-2 p = 5: kills 64 of 636 insertable commutators
+twfam51_w658-3 p = 7: kills 0 of 636 insertable commutators
+twfam51_w658-4 p = 11: kills 0 of 636 insertable commutators
+twfam51_w658-5 p = 7: kills 224 of 636 insertable commutators
+twfam51_uB934-1 p = 5: kills 0 of 636 insertable commutators
+twfam51_uB934-2 p = 7: kills 0 of 636 insertable commutators
+twfam51_uB934-3 p = 7: kills 0 of 636 insertable commutators
+twfam51_uB934-4 p = 3: kills 160 of 636 insertable commutators
+twfam51_uB934-5 p = 19: kills 0 of 636 insertable commutators
+twfam51_uB1342-1 p = 7: kills 0 of 636 insertable commutators
+twfam51_uB1342-2 p = 3: kills 160 of 636 insertable commutators
+twfam51_uB1342-3 p = 17: kills 0 of 636 insertable commutators
+twfam51_uB1342-4 p = 11: kills 0 of 636 insertable commutators
+twfam51_uB1342-5 p = 19: kills 0 of 636 insertable commutators
+twfam51_m344-descent p = 11: kills 72 of 636 insertable commutators
+twfam51_m344-descent318 p = 11: kills 64 of 636 insertable commutators
+twfam51_uB904 p = 5: kills 0 of 636 insertable commutators
+# 33 MAT quotients; killing all insertables: 0; largest number killed: 224

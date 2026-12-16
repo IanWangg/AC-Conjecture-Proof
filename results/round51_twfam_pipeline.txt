@@ -1,0 +1,171 @@
+# Round 51 twfam: the box-free pipeline (round51_twfam_member.py) on the three certified type A words and the two type B members
+# reproduction: cd experiments; then the commands on the ## lines (the two type B words are in results/round51_twfam_uB934.txt and results/round51_twfam_uB1342.txt)
+## python3 round51_twfam_member.py m344
+# member m344: |w| = 344, Whitehead-minimal length 344, ab w = (-7, -3) (type A), w in C_5: True, phi(w) in C_5: True, s* = 108
+#   P = 5: core 28 cosets, min length 34, (i)-hits 4 in 4 Gamma_5-classes: M = (1, 0, 0, 1) (x -> x, y -> y); M = (-1, 0, 0, 1) (x -> X, y -> y); M = (2, 1, 1, 0) (x -> xxy, y -> x); M = (-2, -1, -1, 0) (x -> YXX, y -> X)
+# bfsm m344 P=5 top={1,2} (k = 3, exact runs <= 7 letters): n=344 s*=108; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 3420 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 384; depth > d0: Z <= 19 (per ordering {'x,y': 19, 'X,y': 10, 'x,Y': 10, 'X,Y': 19, 'y,x': 5, 'Y,x': 2, 'y,X': 2, 'Y,X': 5}), so ||.|| >= 2(n - s*) - 4*19 = 396; target 34: FUNNEL EXCLUDED (no (i)-coset)
+# bfsm m344 P=5 inversion funnel (words L S'(eps w)) (k = 3, exact runs <= 7 letters): n=344 s*=108; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 3420 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 582; depth > d0: Z <= 0 (per ordering {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*0 = 472; target 34: FUNNEL EXCLUDED (no (i)-coset)
+#   P = 7: core 48 (edge, ordering) pairs, min length 42, (i)-hits 0 in 0 Gamma_7-classes: 
+# bfsm m344 P=7 top={1,2} (k = 3, exact runs <= 7 letters): n=344 s*=108; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 3420 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 384; depth > d0: Z <= 19 (per ordering {'x,y': 19, 'X,y': 10, 'x,Y': 10, 'X,Y': 19, 'y,x': 5, 'Y,x': 2, 'y,X': 2, 'Y,X': 5}), so ||.|| >= 2(n - s*) - 4*19 = 396; target 22: FUNNEL EXCLUDED (no (i)-coset)
+# bfsm m344 P=7 top={2,3} (k = 3, exact runs <= 7 letters): n=344 s*=108; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 3420 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 464; depth > d0: Z <= 1 (per ordering {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*1 = 468; target 22: FUNNEL EXCLUDED (no (i)-coset)
+# bfsm m344 P=7 inversion funnel (words L S'(eps w)) (k = 3, exact runs <= 7 letters): n=344 s*=108; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 3420 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 582; depth > d0: Z <= 0 (per ordering {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*0 = 472; target 22: FUNNEL EXCLUDED (no (i)-coset)
+# member m344: DECIDED: the (i)-cosets are exactly the core ones listed (P = 5, 7)
+## python3 round51_twfam_member.py m504
+# member m504: |w| = 504, Whitehead-minimal length 504, ab w = (-7, -3) (type A), w in C_5: True, phi(w) in C_5: True, s* = 144
+#   P = 5: core 28 cosets, min length 34, (i)-hits 4 in 4 Gamma_5-classes: M = (1, 0, 0, 1) (x -> x, y -> y); M = (-1, 0, 0, 1) (x -> X, y -> y); M = (2, 1, 1, 0) (x -> xxy, y -> x); M = (-2, -1, -1, 0) (x -> YXX, y -> X)
+# bfsm m504 P=5 top={1,2} (k = 3, exact runs <= 7 letters): n=504 s*=144; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 4432 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 540; depth > d0: Z <= 32 (per ordering {'x,y': 32, 'X,y': 17, 'x,Y': 17, 'X,Y': 32, 'y,x': 10, 'Y,x': 7, 'y,X': 7, 'Y,X': 10}), so ||.|| >= 2(n - s*) - 4*32 = 592; target 34: FUNNEL EXCLUDED (no (i)-coset)
+# bfsm m504 P=5 inversion funnel (words L S'(eps w)) (k = 3, exact runs <= 7 letters): n=504 s*=144; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 4432 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 814; depth > d0: Z <= 0 (per ordering {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*0 = 720; target 34: FUNNEL EXCLUDED (no (i)-coset)
+#   P = 7: core 48 (edge, ordering) pairs, min length 78, (i)-hits 0 in 0 Gamma_7-classes: 
+# bfsm m504 P=7 top={1,2} (k = 3, exact runs <= 7 letters): n=504 s*=144; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 4432 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 540; depth > d0: Z <= 29 (per ordering {'x,y': 29, 'X,y': 17, 'x,Y': 17, 'X,Y': 29, 'y,x': 10, 'Y,x': 7, 'y,X': 7, 'Y,X': 10}), so ||.|| >= 2(n - s*) - 4*29 = 604; target 22: FUNNEL EXCLUDED (no (i)-coset)
+# bfsm m504 P=7 top={2,3} (k = 3, exact runs <= 7 letters): n=504 s*=144; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 4432 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 720; depth > d0: Z <= 0 (per ordering {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*0 = 720; target 22: FUNNEL EXCLUDED (no (i)-coset)
+# bfsm m504 P=7 inversion funnel (words L S'(eps w)) (k = 3, exact runs <= 7 letters): n=504 s*=144; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 4432 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 814; depth > d0: Z <= 0 (per ordering {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*0 = 720; target 22: FUNNEL EXCLUDED (no (i)-coset)
+# member m504: DECIDED: the (i)-cosets are exactly the core ones listed (P = 5, 7)
+## python3 round51_twfam_member.py w658
+# member w658: |w| = 658, Whitehead-minimal length 658, ab w = (-7, -3) (type A), w in C_5: True, phi(w) in C_5: True, s* = 164
+#   P = 5: core 28 cosets, min length 34, (i)-hits 4 in 4 Gamma_5-classes: M = (1, 0, 0, 1) (x -> x, y -> y); M = (-1, 0, 0, 1) (x -> X, y -> y); M = (2, 1, 1, 0) (x -> xxy, y -> x); M = (-2, -1, -1, 0) (x -> YXX, y -> X)
+# bfsm w658 P=5 top={1,2} (k = 3, exact runs <= 7 letters): n=658 s*=164; start depths d0 {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}; 4652 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 988; depth > d0: Z <= 31 (per ordering {'x,y': 31, 'X,y': 31, 'x,Y': 31, 'X,Y': 31, 'y,x': 0, 'Y,x': 2, 'y,X': 2, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*31 = 864; target 34: FUNNEL EXCLUDED (no (i)-coset)
+# bfsm w658 P=5 inversion funnel (words L S'(eps w)) (k = 3, exact runs <= 7 letters): n=658 s*=164; start depths d0 {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}; 4652 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 1282; depth > d0: Z <= 0 (per ordering {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*0 = 988; target 34: FUNNEL EXCLUDED (no (i)-coset)
+#   P = 7: core 48 (edge, ordering) pairs, min length 82, (i)-hits 0 in 0 Gamma_7-classes: 
+# bfsm w658 P=7 top={1,2} (k = 3, exact runs <= 7 letters): n=658 s*=164; start depths d0 {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}; 4652 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 988; depth > d0: Z <= 31 (per ordering {'x,y': 31, 'X,y': 31, 'x,Y': 31, 'X,Y': 31, 'y,x': 0, 'Y,x': 2, 'y,X': 2, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*31 = 864; target 22: FUNNEL EXCLUDED (no (i)-coset)
+# bfsm w658 P=7 top={2,3} (k = 3, exact runs <= 7 letters): n=658 s*=164; start depths d0 {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}; 4652 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 976; depth > d0: Z <= 0 (per ordering {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*0 = 988; target 22: FUNNEL EXCLUDED (no (i)-coset)
+# bfsm w658 P=7 inversion funnel (words L S'(eps w)) (k = 3, exact runs <= 7 letters): n=658 s*=164; start depths d0 {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}; 4652 reachable block states; uncontrolled cascades: [('Y,x', ('R', (('M', True, 'yyy', 'yxy'), ('E', 'XYXYX'), ('E', 'yyyyyxy'), ('P', 'X', 2), ('P', 'y', 1), ('P', 'X', 2), ('P', 'y', 1), ('P', 'X', 2), ('E', 'yx'), ('P', 'Y', 1), ('P', 'x', 2), ('P', 'Y', 1), ('P', 'x', 2), ('P', 'Y', 8), ('E', 'xyxy'), ('E', 'XYXYXY'), ('E', 'xyxy'), ('E', 'XYXYX'), ('E', 'yyyxyxy'), ('E', 'XYXYXY'), ('E', 'xyxy'), ('E', 'XYXYX'), ('M', True, 'yyy', 'yxy')))), ('y,X', ('R', (('M', False, 'YYY', 'YXY'), ('E', 'xyxyx'), ('E', 'YYYYYXY'), ('P', 'x', 2), ('P', 'Y', 1), ('P', 'x', 2), ('P', 'Y', 1), ('P', 'x', 2), ('E', 'YX'), ('P', 'y', 1), ('P', 'X', 2), ('P', 'y', 1), ('P', 'X', 2), ('P', 'y', 8), ('E', 'XYXY'), ('E', 'xyxyxy'), ('E', 'XYXY'), ('E', 'xyxyx'), ('E', 'YYYXYXY'), ('E', 'xyxyxy'), ('E', 'XYXY'), ('E', 'xyxyx'), ('M', False, 'YYY', 'YXY'))))]
+#   depth <= d0: exact, min length 1282; depth > d0: Z <= 2 (per ordering {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 2, 'y,X': 2, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*2 = 980; target 22: NOT DECIDED
+# bfsm w658 P=7 inversion funnel (words L S'(eps w)) (k = 4, exact runs <= 9 letters): n=658 s*=164; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 7512 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 1282; depth > d0: Z <= 0 (per ordering {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*0 = 988; target 22: FUNNEL EXCLUDED (no (i)-coset)
+# member w658: DECIDED: the (i)-cosets are exactly the core ones listed (P = 5, 7)
+## python3 round51_twfam_member.py FILE:../results/round51_twfam_uB1342.txt
+# member FILE:../results/round51_twfam_uB1342.txt: |w| = 1342, Whitehead-minimal length 1342, ab w = (3, 1) (type B), w in C_5: True, phi(w) in C_5: True, s* = 294
+#   P = 5: core 28 cosets, min length 34, (i)-hits 4 in 4 Gamma_5-classes: M = (1, 0, 0, 1) (x -> x, y -> y); M = (-1, 0, 0, 1) (x -> X, y -> y); M = (2, 1, 1, 0) (x -> xxy, y -> x); M = (-2, -1, -1, 0) (x -> YXX, y -> X)
+# bfsm FILE:../results/round51_twfam_uB1342.txt P=5 top={1,2} (k = 3, exact runs <= 7 letters): n=1342 s*=294; start depths d0 {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}; 5852 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 2096; depth > d0: Z <= 58 (per ordering {'x,y': 46, 'X,y': 58, 'x,Y': 58, 'X,Y': 46, 'y,x': 0, 'Y,x': 12, 'y,X': 12, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*58 = 1864; target 34: FUNNEL EXCLUDED (no (i)-coset)
+# bfsm FILE:../results/round51_twfam_uB1342.txt P=5 inversion funnel (words L S'(eps w)) (k = 3, exact runs <= 7 letters): n=1342 s*=294; start depths d0 {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}; 5852 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 2818; depth > d0: Z <= 0 (per ordering {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*0 = 2096; target 34: FUNNEL EXCLUDED (no (i)-coset)
+#   P = 7: core 48 (edge, ordering) pairs, min length 62, (i)-hits 0 in 0 Gamma_7-classes: 
+# bfsm FILE:../results/round51_twfam_uB1342.txt P=7 top={1,2} (k = 3, exact runs <= 7 letters): n=1342 s*=294; start depths d0 {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}; 5852 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 2096; depth > d0: Z <= 58 (per ordering {'x,y': 46, 'X,y': 58, 'x,Y': 58, 'X,Y': 46, 'y,x': 0, 'Y,x': 12, 'y,X': 12, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*58 = 1864; target 22: FUNNEL EXCLUDED (no (i)-coset)
+# bfsm FILE:../results/round51_twfam_uB1342.txt P=7 top={2,3} (k = 3, exact runs <= 7 letters): n=1342 s*=294; start depths d0 {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}; 5852 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 2096; depth > d0: Z <= 0 (per ordering {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*0 = 2096; target 22: FUNNEL EXCLUDED (no (i)-coset)
+# bfsm FILE:../results/round51_twfam_uB1342.txt P=7 inversion funnel (words L S'(eps w)) (k = 3, exact runs <= 7 letters): n=1342 s*=294; start depths d0 {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}; 5852 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 2818; depth > d0: Z <= 0 (per ordering {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*0 = 2096; target 22: FUNNEL EXCLUDED (no (i)-coset)
+# member FILE:../results/round51_twfam_uB1342.txt: DECIDED: the (i)-cosets are exactly the core ones listed (P = 5, 7)
+## python3 round51_twfam_member.py FILE:../results/round51_twfam_uB934.txt
+# member FILE:../results/round51_twfam_uB934.txt: |w| = 934, Whitehead-minimal length 934, ab w = (3, 1) (type B), w in C_5: True, phi(w) in C_5: True, s* = 282
+#   P = 5: core 28 cosets, min length 34, (i)-hits 4 in 4 Gamma_5-classes: M = (1, 0, 0, 1) (x -> x, y -> y); M = (-1, 0, 0, 1) (x -> X, y -> y); M = (2, 1, 1, 0) (x -> xxy, y -> x); M = (-2, -1, -1, 0) (x -> YXX, y -> X)
+# bfsm FILE:../results/round51_twfam_uB934.txt P=5 top={1,2} (k = 3, exact runs <= 7 letters): n=934 s*=282; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 6540 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 1140; depth > d0: Z <= 48 (per ordering {'x,y': 48, 'X,y': 21, 'x,Y': 21, 'X,Y': 48, 'y,x': 11, 'Y,x': 9, 'y,X': 9, 'Y,X': 11}), so ||.|| >= 2(n - s*) - 4*48 = 1112; target 34: FUNNEL EXCLUDED (no (i)-coset)
+# bfsm FILE:../results/round51_twfam_uB934.txt P=5 inversion funnel (words L S'(eps w)) (k = 3, exact runs <= 7 letters): n=934 s*=282; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 6540 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 1394; depth > d0: Z <= 0 (per ordering {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*0 = 1304; target 34: FUNNEL EXCLUDED (no (i)-coset)
+#   P = 7: core 48 (edge, ordering) pairs, min length 50, (i)-hits 0 in 0 Gamma_7-classes: 
+# bfsm FILE:../results/round51_twfam_uB934.txt P=7 top={1,2} (k = 3, exact runs <= 7 letters): n=934 s*=282; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 6540 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 1140; depth > d0: Z <= 48 (per ordering {'x,y': 48, 'X,y': 20, 'x,Y': 20, 'X,Y': 48, 'y,x': 11, 'Y,x': 9, 'y,X': 9, 'Y,X': 11}), so ||.|| >= 2(n - s*) - 4*48 = 1112; target 22: FUNNEL EXCLUDED (no (i)-coset)
+# bfsm FILE:../results/round51_twfam_uB934.txt P=7 top={2,3} (k = 3, exact runs <= 7 letters): n=934 s*=282; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 6540 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 1304; depth > d0: Z <= 0 (per ordering {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*0 = 1304; target 22: FUNNEL EXCLUDED (no (i)-coset)
+# bfsm FILE:../results/round51_twfam_uB934.txt P=7 inversion funnel (words L S'(eps w)) (k = 3, exact runs <= 7 letters): n=934 s*=282; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 6540 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 1394; depth > d0: Z <= 0 (per ordering {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*0 = 1304; target 22: FUNNEL EXCLUDED (no (i)-coset)
+# member FILE:../results/round51_twfam_uB934.txt: DECIDED: the (i)-cosets are exactly the core ones listed (P = 5, 7)
+## python3 round51_twfam_partners.py m344 m504 w658 FILE:../results/round51_twfam_uB1342.txt FILE:../results/round51_twfam_uB934.txt
+[m344] |w| = 344, ab(w) = (-7, -3), w in C_5 (fullkey): True
+   Gamma I: M = (1, 0, 0, 1), eps = 1, u = (-7, -3), u0 = (-7, -3), k = 0, lambda = (2, -5); transporter mu(psi) = (1, 0, 0, 1), psi(w) in C_5 (literal fullkey): True; partner t = XXXXXYY (|t| = 7), psi(t) ~ T^(+-1): True; frame (1, -1, 0, -1) (allowed, = D)
+   Gamma diag(-1,1): M = (-1, 0, 0, 1), eps = -1, u = (7, -3), u0 = (7, -3), k = 1, lambda = (2, 5); transporter mu(psi) = (-1, 5, 0, 1), psi(w) in C_5 (literal fullkey): True; partner t = XXXXXYY (|t| = 7), psi(t) ~ T^(+-1): True; frame (1, -1, 0, -1) (allowed, = D)
+   Gamma (2,1;1,0): M = (2, 1, 1, 0), eps = 1, u = (-17, -7), u0 = (-17, -7), k = 0, lambda = (2, -5); transporter mu(psi) = (2, 1, 1, 0), psi(w) in C_5 (literal fullkey): True; partner t = XYYYXyy (|t| = 7), psi(t) ~ T^(+-1): True; frame (2, -1, -1, 0) (NOT in D)
+   Gamma (-2,-1;-1,0): M = (-2, -1, -1, 0), eps = -1, u = (17, 7), u0 = (17, 7), k = 0, lambda = (2, -5); transporter mu(psi) = (-2, -1, -1, 0), psi(w) in C_5 (literal fullkey): True; partner t = XYYYXyy (|t| = 7), psi(t) ~ T^(+-1): True; frame (2, -1, -1, 0) (NOT in D)
+[m344] partners up to conjugacy and inversion: 2
+   XXXXXYY: from ['Gamma I', 'Gamma diag(-1,1)'], frames [(1, -1, 0, -1)]
+   XYYYXyy: from ['Gamma (2,1;1,0)', 'Gamma (-2,-1;-1,0)'], frames [(2, -1, -1, 0)]
+[m504] |w| = 504, ab(w) = (-7, -3), w in C_5 (fullkey): True
+   Gamma I: M = (1, 0, 0, 1), eps = 1, u = (-7, -3), u0 = (-7, -3), k = 0, lambda = (2, -5); transporter mu(psi) = (1, 0, 0, 1), psi(w) in C_5 (literal fullkey): True; partner t = XXXXXYY (|t| = 7), psi(t) ~ T^(+-1): True; frame (1, -1, 0, -1) (allowed, = D)
+   Gamma diag(-1,1): M = (-1, 0, 0, 1), eps = -1, u = (7, -3), u0 = (7, -3), k = 1, lambda = (2, 5); transporter mu(psi) = (-1, 5, 0, 1), psi(w) in C_5 (literal fullkey): True; partner t = XXXXXYY (|t| = 7), psi(t) ~ T^(+-1): True; frame (1, -1, 0, -1) (allowed, = D)
+   Gamma (2,1;1,0): M = (2, 1, 1, 0), eps = 1, u = (-17, -7), u0 = (-17, -7), k = 0, lambda = (2, -5); transporter mu(psi) = (2, 1, 1, 0), psi(w) in C_5 (literal fullkey): True; partner t = XYYYXyy (|t| = 7), psi(t) ~ T^(+-1): True; frame (2, -1, -1, 0) (NOT in D)
+   Gamma (-2,-1;-1,0): M = (-2, -1, -1, 0), eps = -1, u = (17, 7), u0 = (17, 7), k = 0, lambda = (2, -5); transporter mu(psi) = (-2, -1, -1, 0), psi(w) in C_5 (literal fullkey): True; partner t = XYYYXyy (|t| = 7), psi(t) ~ T^(+-1): True; frame (2, -1, -1, 0) (NOT in D)
+[m504] partners up to conjugacy and inversion: 2
+   XXXXXYY: from ['Gamma I', 'Gamma diag(-1,1)'], frames [(1, -1, 0, -1)]
+   XYYYXyy: from ['Gamma (2,1;1,0)', 'Gamma (-2,-1;-1,0)'], frames [(2, -1, -1, 0)]
+[w658] |w| = 658, ab(w) = (-7, -3), w in C_5 (fullkey): True
+   Gamma I: M = (1, 0, 0, 1), eps = 1, u = (-7, -3), u0 = (-7, -3), k = 0, lambda = (2, -5); transporter mu(psi) = (1, 0, 0, 1), psi(w) in C_5 (literal fullkey): True; partner t = XXXXXYY (|t| = 7), psi(t) ~ T^(+-1): True; frame (1, -1, 0, -1) (allowed, = D)
+   Gamma diag(-1,1): M = (-1, 0, 0, 1), eps = -1, u = (7, -3), u0 = (7, -3), k = 1, lambda = (2, 5); transporter mu(psi) = (-1, 5, 0, 1), psi(w) in C_5 (literal fullkey): True; partner t = XXXXXYY (|t| = 7), psi(t) ~ T^(+-1): True; frame (1, -1, 0, -1) (allowed, = D)
+   Gamma (2,1;1,0): M = (2, 1, 1, 0), eps = 1, u = (-17, -7), u0 = (-17, -7), k = 0, lambda = (2, -5); transporter mu(psi) = (2, 1, 1, 0), psi(w) in C_5 (literal fullkey): True; partner t = XYYYXyy (|t| = 7), psi(t) ~ T^(+-1): True; frame (2, -1, -1, 0) (NOT in D)
+   Gamma (-2,-1;-1,0): M = (-2, -1, -1, 0), eps = -1, u = (17, 7), u0 = (17, 7), k = 0, lambda = (2, -5); transporter mu(psi) = (-2, -1, -1, 0), psi(w) in C_5 (literal fullkey): True; partner t = XYYYXyy (|t| = 7), psi(t) ~ T^(+-1): True; frame (2, -1, -1, 0) (NOT in D)
+[w658] partners up to conjugacy and inversion: 2
+   XXXXXYY: from ['Gamma I', 'Gamma diag(-1,1)'], frames [(1, -1, 0, -1)]
+   XYYYXyy: from ['Gamma (2,1;1,0)', 'Gamma (-2,-1;-1,0)'], frames [(2, -1, -1, 0)]
+[FILE:../results/round51_twfam_uB1342.txt] |w| = 1342, ab(w) = (3, 1), w in C_5 (fullkey): True
+   Gamma I: M = (1, 0, 0, 1), eps = 1, u = (3, 1), u0 = (-2, 1), k = 1, lambda = (2, -5); transporter mu(psi) = (1, 0, 0, 1), psi(w) in C_5 (literal fullkey): True; partner t = XXXXXYY (|t| = 7), psi(t) ~ T^(+-1): True; frame (1, -1, 0, -1) (allowed, = D)
+   Gamma diag(-1,1): M = (-1, 0, 0, 1), eps = -1, u = (-3, 1), u0 = (2, 1), k = 0, lambda = (2, 5); transporter mu(psi) = (-1, 5, 0, 1), psi(w) in C_5 (literal fullkey): True; partner t = XXXXXYY (|t| = 7), psi(t) ~ T^(+-1): True; frame (1, -1, 0, -1) (allowed, = D)
+   Gamma (2,1;1,0): M = (2, 1, 1, 0), eps = -1, u = (7, 3), u0 = (7, 3), k = 0, lambda = (2, -5); transporter mu(psi) = (2, 1, 1, 0), psi(w) in C_5 (literal fullkey): True; partner t = XYYYXyy (|t| = 7), psi(t) ~ T^(+-1): True; frame (2, -1, -1, 0) (NOT in D)
+   Gamma (-2,-1;-1,0): M = (-2, -1, -1, 0), eps = 1, u = (-7, -3), u0 = (-7, -3), k = 0, lambda = (2, -5); transporter mu(psi) = (-2, -1, -1, 0), psi(w) in C_5 (literal fullkey): True; partner t = XYYYXyy (|t| = 7), psi(t) ~ T^(+-1): True; frame (2, -1, -1, 0) (NOT in D)
+[FILE:../results/round51_twfam_uB1342.txt] partners up to conjugacy and inversion: 2
+   XXXXXYY: from ['Gamma I', 'Gamma diag(-1,1)'], frames [(1, -1, 0, -1)]
+   XYYYXyy: from ['Gamma (2,1;1,0)', 'Gamma (-2,-1;-1,0)'], frames [(2, -1, -1, 0)]
+[FILE:../results/round51_twfam_uB934.txt] |w| = 934, ab(w) = (3, 1), w in C_5 (fullkey): True
+   Gamma I: M = (1, 0, 0, 1), eps = 1, u = (3, 1), u0 = (-2, 1), k = 1, lambda = (2, -5); transporter mu(psi) = (1, 0, 0, 1), psi(w) in C_5 (literal fullkey): True; partner t = XXXXXYY (|t| = 7), psi(t) ~ T^(+-1): True; frame (1, -1, 0, -1) (allowed, = D)
+   Gamma diag(-1,1): M = (-1, 0, 0, 1), eps = -1, u = (-3, 1), u0 = (2, 1), k = 0, lambda = (2, 5); transporter mu(psi) = (-1, 5, 0, 1), psi(w) in C_5 (literal fullkey): True; partner t = XXXXXYY (|t| = 7), psi(t) ~ T^(+-1): True; frame (1, -1, 0, -1) (allowed, = D)
+   Gamma (2,1;1,0): M = (2, 1, 1, 0), eps = -1, u = (7, 3), u0 = (7, 3), k = 0, lambda = (2, -5); transporter mu(psi) = (2, 1, 1, 0), psi(w) in C_5 (literal fullkey): True; partner t = XYYYXyy (|t| = 7), psi(t) ~ T^(+-1): True; frame (2, -1, -1, 0) (NOT in D)
+   Gamma (-2,-1;-1,0): M = (-2, -1, -1, 0), eps = 1, u = (-7, -3), u0 = (-7, -3), k = 0, lambda = (2, -5); transporter mu(psi) = (-2, -1, -1, 0), psi(w) in C_5 (literal fullkey): True; partner t = XYYYXyy (|t| = 7), psi(t) ~ T^(+-1): True; frame (2, -1, -1, 0) (NOT in D)
+[FILE:../results/round51_twfam_uB934.txt] partners up to conjugacy and inversion: 2
+   XXXXXYY: from ['Gamma I', 'Gamma diag(-1,1)'], frames [(1, -1, 0, -1)]
+   XYYYXyy: from ['Gamma (2,1;1,0)', 'Gamma (-2,-1;-1,0)'], frames [(2, -1, -1, 0)]
+ALL OK
+## python3 round51_twfam_member.py FILE:../results/round51_twfam_A318.txt
+# member FILE:../results/round51_twfam_A318.txt: |w| = 318, Whitehead-minimal length 318, ab w = (-7, -3) (type A), w in C_5: True, phi(w) in C_5: True, s* = 100
+#   P = 5: core 28 cosets, min length 34, (i)-hits 4 in 4 Gamma_5-classes: M = (1, 0, 0, 1) (x -> x, y -> y); M = (-1, 0, 0, 1) (x -> X, y -> y); M = (2, 1, 1, 0) (x -> xxy, y -> x); M = (-2, -1, -1, 0) (x -> YXX, y -> X)
+# bfsm FILE:../results/round51_twfam_A318.txt P=5 top={1,2} (k = 3, exact runs <= 7 letters): n=318 s*=100; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 3156 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 356; depth > d0: Z <= 14 (per ordering {'x,y': 14, 'X,y': 9, 'x,Y': 9, 'X,Y': 14, 'y,x': 4, 'Y,x': 2, 'y,X': 2, 'Y,X': 4}), so ||.|| >= 2(n - s*) - 4*14 = 380; target 34: FUNNEL EXCLUDED (no (i)-coset)
+# bfsm FILE:../results/round51_twfam_A318.txt P=5 inversion funnel (words L S'(eps w)) (k = 3, exact runs <= 7 letters): n=318 s*=100; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 3156 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 506; depth > d0: Z <= 0 (per ordering {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*0 = 436; target 34: FUNNEL EXCLUDED (no (i)-coset)
+#   P = 7: core 48 (edge, ordering) pairs, min length 58, (i)-hits 0 in 0 Gamma_7-classes: 
+# bfsm FILE:../results/round51_twfam_A318.txt P=7 top={1,2} (k = 3, exact runs <= 7 letters): n=318 s*=100; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 3156 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 356; depth > d0: Z <= 14 (per ordering {'x,y': 14, 'X,y': 9, 'x,Y': 9, 'X,Y': 14, 'y,x': 4, 'Y,x': 2, 'y,X': 2, 'Y,X': 4}), so ||.|| >= 2(n - s*) - 4*14 = 380; target 22: FUNNEL EXCLUDED (no (i)-coset)
+# bfsm FILE:../results/round51_twfam_A318.txt P=7 top={2,3} (k = 3, exact runs <= 7 letters): n=318 s*=100; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 3156 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 436; depth > d0: Z <= 1 (per ordering {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*1 = 432; target 22: FUNNEL EXCLUDED (no (i)-coset)
+# bfsm FILE:../results/round51_twfam_A318.txt P=7 inversion funnel (words L S'(eps w)) (k = 3, exact runs <= 7 letters): n=318 s*=100; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 3156 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 506; depth > d0: Z <= 0 (per ordering {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*0 = 436; target 22: FUNNEL EXCLUDED (no (i)-coset)
+# member FILE:../results/round51_twfam_A318.txt: DECIDED: the (i)-cosets are exactly the core ones listed (P = 5, 7)
+## python3 round51_twfam_partners.py FILE:../results/round51_twfam_A318.txt
+[FILE:../results/round51_twfam_A318.txt] |w| = 318, ab(w) = (-7, -3), w in C_5 (fullkey): True
+   Gamma I: M = (1, 0, 0, 1), eps = 1, u = (-7, -3), u0 = (-7, -3), k = 0, lambda = (2, -5); transporter mu(psi) = (1, 0, 0, 1), psi(w) in C_5 (literal fullkey): True; partner t = XXXXXYY (|t| = 7), psi(t) ~ T^(+-1): True; frame (1, -1, 0, -1) (allowed, = D)
+   Gamma diag(-1,1): M = (-1, 0, 0, 1), eps = -1, u = (7, -3), u0 = (7, -3), k = 1, lambda = (2, 5); transporter mu(psi) = (-1, 5, 0, 1), psi(w) in C_5 (literal fullkey): True; partner t = XXXXXYY (|t| = 7), psi(t) ~ T^(+-1): True; frame (1, -1, 0, -1) (allowed, = D)
+   Gamma (2,1;1,0): M = (2, 1, 1, 0), eps = 1, u = (-17, -7), u0 = (-17, -7), k = 0, lambda = (2, -5); transporter mu(psi) = (2, 1, 1, 0), psi(w) in C_5 (literal fullkey): True; partner t = XYYYXyy (|t| = 7), psi(t) ~ T^(+-1): True; frame (2, -1, -1, 0) (NOT in D)
+   Gamma (-2,-1;-1,0): M = (-2, -1, -1, 0), eps = -1, u = (17, 7), u0 = (17, 7), k = 0, lambda = (2, -5); transporter mu(psi) = (-2, -1, -1, 0), psi(w) in C_5 (literal fullkey): True; partner t = XYYYXyy (|t| = 7), psi(t) ~ T^(+-1): True; frame (2, -1, -1, 0) (NOT in D)
+[FILE:../results/round51_twfam_A318.txt] partners up to conjugacy and inversion: 2
+   XXXXXYY: from ['Gamma I', 'Gamma diag(-1,1)'], frames [(1, -1, 0, -1)]
+   XYYYXyy: from ['Gamma (2,1;1,0)', 'Gamma (-2,-1;-1,0)'], frames [(2, -1, -1, 0)]
+ALL OK
+## python3 round51_twfam_member.py FILE:../results/round51_twfam_uB904.txt
+# member FILE:../results/round51_twfam_uB904.txt: |w| = 904, Whitehead-minimal length 904, ab w = (3, 1) (type B), w in C_5: True, phi(w) in C_5: True, s* = 270
+#   P = 5: core 28 cosets, min length 34, (i)-hits 4 in 4 Gamma_5-classes: M = (1, 0, 0, 1) (x -> x, y -> y); M = (-1, 0, 0, 1) (x -> X, y -> y); M = (2, 1, 1, 0) (x -> xxy, y -> x); M = (-2, -1, -1, 0) (x -> YXX, y -> X)
+# bfsm FILE:../results/round51_twfam_uB904.txt P=5 top={1,2} (k = 3, exact runs <= 7 letters): n=904 s*=270; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 6392 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 1088; depth > d0: Z <= 33 (per ordering {'x,y': 33, 'X,y': 18, 'x,Y': 18, 'X,Y': 33, 'y,x': 15, 'Y,x': 11, 'y,X': 11, 'Y,X': 15}), so ||.|| >= 2(n - s*) - 4*33 = 1136; target 34: FUNNEL EXCLUDED (no (i)-coset)
+# bfsm FILE:../results/round51_twfam_uB904.txt P=5 inversion funnel (words L S'(eps w)) (k = 3, exact runs <= 7 letters): n=904 s*=270; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 6392 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 1342; depth > d0: Z <= 0 (per ordering {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*0 = 1268; target 34: FUNNEL EXCLUDED (no (i)-coset)
+#   P = 7: core 48 (edge, ordering) pairs, min length 50, (i)-hits 0 in 0 Gamma_7-classes: 
+# bfsm FILE:../results/round51_twfam_uB904.txt P=7 top={1,2} (k = 3, exact runs <= 7 letters): n=904 s*=270; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 6392 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 1088; depth > d0: Z <= 33 (per ordering {'x,y': 33, 'X,y': 17, 'x,Y': 17, 'X,Y': 33, 'y,x': 15, 'Y,x': 11, 'y,X': 11, 'Y,X': 15}), so ||.|| >= 2(n - s*) - 4*33 = 1136; target 22: FUNNEL EXCLUDED (no (i)-coset)
+# bfsm FILE:../results/round51_twfam_uB904.txt P=7 top={2,3} (k = 3, exact runs <= 7 letters): n=904 s*=270; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 6392 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 1268; depth > d0: Z <= 0 (per ordering {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*0 = 1268; target 22: FUNNEL EXCLUDED (no (i)-coset)
+# bfsm FILE:../results/round51_twfam_uB904.txt P=7 inversion funnel (words L S'(eps w)) (k = 3, exact runs <= 7 letters): n=904 s*=270; start depths d0 {'x,y': 0, 'X,y': 1, 'x,Y': 1, 'X,Y': 0, 'y,x': 0, 'Y,x': 1, 'y,X': 1, 'Y,X': 0}; 6392 reachable block states; uncontrolled cascades: none
+#   depth <= d0: exact, min length 1342; depth > d0: Z <= 0 (per ordering {'x,y': 0, 'X,y': 0, 'x,Y': 0, 'X,Y': 0, 'y,x': 0, 'Y,x': 0, 'y,X': 0, 'Y,X': 0}), so ||.|| >= 2(n - s*) - 4*0 = 1268; target 22: FUNNEL EXCLUDED (no (i)-coset)
+# member FILE:../results/round51_twfam_uB904.txt: DECIDED: the (i)-cosets are exactly the core ones listed (P = 5, 7)
+## python3 round51_twfam_partners.py FILE:../results/round51_twfam_uB904.txt
+[FILE:../results/round51_twfam_uB904.txt] |w| = 904, ab(w) = (3, 1), w in C_5 (fullkey): True
+   Gamma I: M = (1, 0, 0, 1), eps = 1, u = (3, 1), u0 = (-2, 1), k = 1, lambda = (2, -5); transporter mu(psi) = (1, 0, 0, 1), psi(w) in C_5 (literal fullkey): True; partner t = XXXXXYY (|t| = 7), psi(t) ~ T^(+-1): True; frame (1, -1, 0, -1) (allowed, = D)
+   Gamma diag(-1,1): M = (-1, 0, 0, 1), eps = -1, u = (-3, 1), u0 = (2, 1), k = 0, lambda = (2, 5); transporter mu(psi) = (-1, 5, 0, 1), psi(w) in C_5 (literal fullkey): True; partner t = XXXXXYY (|t| = 7), psi(t) ~ T^(+-1): True; frame (1, -1, 0, -1) (allowed, = D)
+   Gamma (2,1;1,0): M = (2, 1, 1, 0), eps = -1, u = (7, 3), u0 = (7, 3), k = 0, lambda = (2, -5); transporter mu(psi) = (2, 1, 1, 0), psi(w) in C_5 (literal fullkey): True; partner t = XYYYXyy (|t| = 7), psi(t) ~ T^(+-1): True; frame (2, -1, -1, 0) (NOT in D)
+   Gamma (-2,-1;-1,0): M = (-2, -1, -1, 0), eps = 1, u = (-7, -3), u0 = (-7, -3), k = 0, lambda = (2, -5); transporter mu(psi) = (-2, -1, -1, 0), psi(w) in C_5 (literal fullkey): True; partner t = XYYYXyy (|t| = 7), psi(t) ~ T^(+-1): True; frame (2, -1, -1, 0) (NOT in D)
+[FILE:../results/round51_twfam_uB904.txt] partners up to conjugacy and inversion: 2
+   XXXXXYY: from ['Gamma I', 'Gamma diag(-1,1)'], frames [(1, -1, 0, -1)]
+   XYYYXyy: from ['Gamma (2,1;1,0)', 'Gamma (-2,-1;-1,0)'], frames [(2, -1, -1, 0)]
+ALL OK
