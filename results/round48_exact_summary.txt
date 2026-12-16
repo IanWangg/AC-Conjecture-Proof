@@ -1,0 +1,203 @@
+# Round 48 exact: tallies (reproduction: experiments/round48_exact_runs.sh)
+## split of the SKIP-SIGMA lines of results/round46_exact_full_v20b_b27.cert.gz
+# s3_lam0.txt lines 25587
+# s3_lam0.txt pairs 13782
+# s3_lam36.txt lines 9665
+# s3_lam36.txt pairs 3818
+# s4.txt lines 572
+# s4.txt pairs 40
+## lambda3 = 0: certify3 summary
+# certify3 pairs: 'CAND3': 28, 'EXACT1': 13717, 'MULTI': 22, 'U3SITE': 15, 'gapless decompositions rejected': 22678, 'pairs sigma 3': 13782,
+# certify3 lines: 'CAND3': 113, 'EXACT1': 25422, 'MULTI': 27, 'U3SITE': 25, 'pairs sigma 3': 25587,
+## lambda3 = 0: independent C3^0 check
+# c3check lam3=0: 13767 agree, 0 differ
+## lambda3 = 0: separations
+# permsep KMAX 8: 'homs k=3': 12, 'homs k=4': 69, 'homs k=5': 221, 'homs k=6': 737, 'homs k=7': 1740, 'homs k=8': 3535, 'pairs': 28, 'separated': 21, 'separated at k=4': 2, 'separated at k=5': 4, 'separated at k=6': 4, 'separated at k=7': 6, 'separated at k=8': 5, 'unseparated': 9,
+# permsep KMAX 9: 'homs k=3': 4, 'homs k=4': 8, 'homs k=5': 40, 'homs k=6': 160, 'homs k=7': 407, 'homs k=8': 1149, 'homs k=9': 4156, 'pairs': 7, 'separated': 2, 'separated at k=9': 2, 'unseparated': 7,
+# GAP: 7 of 7 separated (PSL(2,11) x4, PSL(2,16), PSL(2,17), PSL(2,27)); PERM check:
+30 PERM OK
+ALL OK
+## lambda3 = 0: tally (status, outcome); U3SITE: 2 of 15 pairs (6 lines) exact via u' (results/round48_exact_u3_lam0.txt)
+# - U3SITE U3SITE lines 25
+# - U3SITE U3SITE pairs 15
+# 0 CAND3 exact lines 113
+# 0 CAND3 exact pairs 28
+# 0 EXACT1 exact lines 25422
+# 0 EXACT1 exact pairs 13717
+# 0 MULTI exact lines 24
+# 0 MULTI exact pairs 20
+# 0 MULTI others not joined lines 3
+# 0 MULTI others not joined pairs 2
+# all U3SITE lines 25
+# all U3SITE pairs 15
+# all exact lines 25559
+# all exact pairs 13765
+# all others not joined lines 3
+# all others not joined pairs 2
+## lambda3 in {3, 6}: certify3 summaries (two chunks)
+# certify3 pairs: 'CAND3': 1583, 'EXACT1': 290, 'SKIP-BUDGET': 1, 'U3SITE': 35, 'gapless decompositions rejected': 585988, 'pairs sigma 3': 1909,
+# certify3 lines: 'CAND3': 4000, 'EXACT1': 652, 'SKIP-BUDGET': 1, 'U3SITE': 59, 'pairs sigma 3': 4712,
+# certify3 pairs: 'CAND3': 1612, 'EXACT1': 261, 'MULTI': 1, 'U3SITE': 35, 'gapless decompositions rejected': 596430, 'pairs sigma 3': 1909,
+# certify3 lines: 'CAND3': 4363, 'EXACT1': 528, 'MULTI': 5, 'U3SITE': 57, 'pairs sigma 3': 4953,
+## lambda3 in {3, 6}: independent weak C3 check (sample of 150 pairs, seed 4848: 125 with lambda3 = 3, 25 with 6; 29,499 C3 words)
+# c3check36: 150 agree, 0 differ
+## lambda3 in {3, 6}: separations
+# permsep KMAX 7: 'homs k=3': 610, 'homs k=4': 2938, 'homs k=5': 14744, 'homs k=6': 55768, 'homs k=7': 148017, 'pairs': 1583, 'separated': 303312, 'separated at k=4': 28651, 'separated at k=5': 109663, 'separated at k=6': 40511, 'separated at k=7': 124487, 'unseparated': 100049,
+# permsep KMAX 7: 'homs k=3': 635, 'homs k=4': 2943, 'homs k=5': 14708, 'homs k=6': 55267, 'homs k=7': 148641, 'pairs': 1612, 'separated': 238386, 'separated at k=4': 39326, 'separated at k=5': 91476, 'separated at k=6': 29518, 'separated at k=7': 78066, 'unseparated': 98624,
+# sepcheck: 541698 OK, 0 BAD ALL OK
+# permsep KMAX 8: 'homs k=3': 816, 'homs k=4': 3667, 'homs k=5': 17148, 'homs k=6': 72624, 'homs k=7': 206812, 'homs k=8': 780749, 'pairs': 2058, 'separated': 123783, 'separated at k=8': 123783, 'unseparated': 74890,
+# sepcheck: 123783 OK, 0 BAD ALL OK
+## lambda3 in {3, 6}: MULTI / extra DR2 joins
+MINCAP W xxxxxxxyxYxxYxYYXXXXY u xxYxxYxxYxxYxxYxYxY v XXXXXXXyXXXyxxxxyyxYxxYxY max 25 mincap 26 excess 1 ball 3
+MINCAP W xxxxxxyxxxxxxYXXXXXYXyyyXY u xxxxxxxxxxxyy v XXXXXXyxYYYXXXXYXyyyXYY max 23 mincap 25 excess 2 ball 4
+## lambda3 in {3, 6}: tally after S_k, k <= 8 (lambda3, status, outcome)
+# - U3SITE U3SITE lines 116
+# - U3SITE U3SITE pairs 70
+# 3 CAND3 candidates left lines 2437
+# 3 CAND3 candidates left pairs 848
+# 3 CAND3 exact lines 3642
+# 3 CAND3 exact pairs 1703
+# 3 EXACT1 exact lines 1176
+# 3 EXACT1 exact pairs 549
+# 3 MULTI exact lines 5
+# 3 MULTI exact pairs 1
+# 6 CAND3 candidates left lines 1942
+# 6 CAND3 candidates left pairs 500
+# 6 CAND3 exact lines 342
+# 6 CAND3 exact pairs 144
+# 6 EXACT1 exact lines 4
+# 6 EXACT1 exact pairs 2
+# 6 SKIP-BUDGET SKIP-BUDGET lines 1
+# 6 SKIP-BUDGET SKIP-BUDGET pairs 1
+# all SKIP-BUDGET lines 1
+# all SKIP-BUDGET pairs 1
+# all U3SITE lines 116
+# all U3SITE pairs 70
+# all candidates left lines 4379
+# all candidates left pairs 1348
+# all exact lines 5169
+# all exact pairs 2399
+## lambda3 in {3, 6}: GAP quotients (degree >= 9, natural actions, separation by cycle type) for the pairs with <= 10 leftovers after k <= 8
+# 906 pairs scheduled, 865 finished within the 12-minute limit, 766 with every leftover separated; groups used (GHOM lines):
+#   PSL(2,8) 138
+#   PGL(2,11) 138
+#   PSL(2,11) 137
+#   PSL(3,3) 135
+#   PGL(2,9) 104
+#   PSL(2,13) 98
+#   PSL(2,17) 87
+#   PSL(2,19) 69
+#   PSL(2,23) 64
+#   PSL(2,16) 55
+#   PSL(2,29) 44
+#   PSL(2,31) 37
+#   PSL(2,25) 27
+#   PSL(2,27) 17
+# gaphom: 766 pairs completed by GAP quotients
+## lambda3 in {3, 6}: joins of the further DR2 words of the separated pairs
+MINCAP W xxxxxyXXXXYxxYYxyxYYXXyXXy u xyxYYYY v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxyXXYYxxYXXYxyXy u xxxxyXXYxxYXXXY v XXYxxYXXYxxYXyxxy max 17 mincap 17 excess 0 ball 3
+MINCAP W xxxxxxyxxxxxxYXXXXXYXyyyXY u xxxxxxxxxxxyy v XXXXXXyxYYYXXXXYXyyyXYY max 23 mincap 25 excess 2 ball 4
+MINCAP W xxxxxxxyxYxxYxYYXXXXY u xxYxxYxxYxxYxxYxYxY v XXXXXXXyXXXyxxxxyyxYxxYxY max 25 mincap 26 excess 1 ball 3
+MINCAP W xxxxxxyxyXXyxyXYxYYxxYXY u xxxxxxxxxxxxxYxxY v XXXyXyxyXXyxyXYxYxyXYxYYxxY max 27 mincap 27 excess 0 ball 3
+## lambda3 in {3, 6}: final tally (lambda3, status, outcome), S_k (k <= 8) + GAP
+# - U3SITE U3SITE lines 116
+# - U3SITE U3SITE pairs 70
+# 3 CAND3 candidates left lines 589
+# 3 CAND3 candidates left pairs 202
+# 3 CAND3 exact lines 5490
+# 3 CAND3 exact pairs 2349
+# 3 EXACT1 exact lines 1176
+# 3 EXACT1 exact pairs 549
+# 3 MULTI exact lines 5
+# 3 MULTI exact pairs 1
+# 6 CAND3 candidates left lines 1502
+# 6 CAND3 candidates left pairs 380
+# 6 CAND3 exact lines 782
+# 6 CAND3 exact pairs 264
+# 6 EXACT1 exact lines 4
+# 6 EXACT1 exact pairs 2
+# 6 SKIP-BUDGET SKIP-BUDGET lines 1
+# 6 SKIP-BUDGET SKIP-BUDGET pairs 1
+# all SKIP-BUDGET lines 1
+# all SKIP-BUDGET pairs 1
+# all U3SITE lines 116
+# all U3SITE pairs 70
+# all candidates left lines 2091
+# all candidates left pairs 582
+# all exact lines 7457
+# all exact pairs 3165
+## lambda3 in {3, 6}: HOM certificate check (S_k and GAP homomorphisms)
+# homcert check: 2613 pairs OK (277992 NEW3 words), 0 BAD, 2613 pairs in the certificate ALL OK
+## lambda3 in {3, 6}: U3SITE pairs (70): complete balls of u (open42 --ballwords, cap min(60, max(L,|u|) + 2m + 4) = 41..49, budget 400000
+# not reached), scanned by round47_exact_u3scan.py: in every ball u is the only Dehn-reduced word (dehnred 1, strong 0); 6,977,752 ball words
+U3SCAN xxxxyxYxyxyXXXXyyXXYxYY xyxyxyxyxY cap 45 full 0 ball 172451 dehnred 1 strong 0 
+U3SCAN xxxyxyxYxyXXXyyXXXYxxYY xyxyxyxyxY cap 45 full 0 ball 172663 dehnred 1 strong 0 
+U3SCAN xxxxyXXXyyXXYXYXyXYxxYY xyxyxyxyxY cap 45 full 0 ball 172657 dehnred 1 strong 0 
+U3SCAN xxxxxxyXXXXXyXYXYYYXY xyxyxyxyxyyy cap 43 full 0 ball 65737 dehnred 1 strong 0 
+U3SCAN xxxxxyXXXXyxYXYYYXYXyXY xyxyxyxyxyyy cap 45 full 0 ball 68941 dehnred 1 strong 0 
+U3SCAN xxxxxyXXXXYxYXYYYXYXyXy xyxyxyxyxyyy cap 45 full 0 ball 68933 dehnred 1 strong 0 
+U3SCAN xxxxyxYxyxyXXXyyXYYXXyxYY xyxyxyxyxY cap 45 full 0 ball 61359 dehnred 1 strong 0 
+U3SCAN xxxxxxxyxyxYxyXXXXXXYYYXXyy xyxyxyxyxY cap 47 full 0 ball 65975 dehnred 1 strong 0 
+U3SCAN xxxxxyxYxyxyXXXXYYYYXXyyy xyxyxyxyxY cap 45 full 0 ball 61385 dehnred 1 strong 0 
+U3SCAN xxxxyXXXYYYYXXYXyXYXYxxyyyy xyxyxyxyxY cap 49 full 0 ball 198505 dehnred 1 strong 0 
+U3SCAN xxxxxyXXXYYYYXXYXyXYXYxyyyy xyxyxyxyxY cap 47 full 0 ball 65894 dehnred 1 strong 0 
+U3SCAN xxxxxyxyxYxyXXXXyxxYYXXyXXY xyxyxyxyxY cap 47 full 0 ball 65924 dehnred 1 strong 0 
+U3SCAN xxxyxyXyxYYYXyyyXXyxYYYxy xxxyxyxyxyxy cap 43 full 0 ball 8161 dehnred 1 strong 0 
+U3SCAN xxxxyxYxyyxyxYxyXYYXyXYxYYY xxxxyxYxyyxYXyXYYXyXYY cap 45 full 0 ball 76 dehnred 1 strong 0 
+U3SCAN xxxyxYxyxyXXyyXXYYXXyxxYY xyxyxyxyxY cap 45 full 0 ball 61357 dehnred 1 strong 0 
+U3SCAN xxxyXXYYXXXyyXyxyxYxyxxYY xyxyxyxyxY cap 45 full 0 ball 61344 dehnred 1 strong 0 
+U3SCAN xxxyyxxyxYxyxyXYYXXXyyXXYYY xyxyxyxyxY cap 47 full 0 ball 65907 dehnred 1 strong 0 
+U3SCAN xxyxyxYxyXXYYXXyyXXYxYYxxyy xyxyxyxyxY cap 49 full 0 ball 198524 dehnred 1 strong 0 
+U3SCAN xxxyxyxYxyXXYYXXyyXXYYYxxyy xyxyxyxyxY cap 47 full 0 ball 65922 dehnred 1 strong 0 
+U3SCAN xxxxyXXYYYYXXXYXyXYXYxxyyyy xyxyxyxyxY cap 47 full 0 ball 65897 dehnred 1 strong 0 
+U3SCAN xxxxxyXXXXyyXyXYYYXYXYxYY xyxyxyxyxyyy cap 47 full 0 ball 73892 dehnred 1 strong 0 
+U3SCAN xxxxyXXXyyXYxYXYXYYYXyXyxYY xyxyxyxyxyyy cap 49 full 0 ball 79394 dehnred 1 strong 0 
+U3SCAN xxxyxyxYXyyyXXyXYYxxYYYxyXy xxxyxyxyxyxy cap 49 full 0 ball 79387 dehnred 1 strong 0 
+U3SCAN xxxxyxYxYYYxYXXXXYYXXyxyy xYxYxYxYxYYY cap 47 full 0 ball 73846 dehnred 1 strong 0 
+U3SCAN xxxyxyxYXyyXXyyXYYYxxYYxyXy xxxyxyxyxyxy cap 49 full 0 ball 79399 dehnred 1 strong 0 
+U3SCAN xxxyxyxYYYxxYYYXyyXXyyyXy xxxyxyxyxyxy cap 47 full 0 ball 73893 dehnred 1 strong 0 
+U3SCAN xxxxyXXXyyXyxYXYXYYYXyXYxYY xyxyxyxyxyyy cap 49 full 0 ball 79387 dehnred 1 strong 0 
+U3SCAN xxxxyXXXyyXXyXYXYYYXYxxYY xyxyxyxyxyyy cap 47 full 0 ball 73848 dehnred 1 strong 0 
+U3SCAN xxxyxyxYxyyyXXyXYYxxYYYXyXy xxxyxyxyxyxy cap 49 full 0 ball 79394 dehnred 1 strong 0 
+U3SCAN xxxyxyXyXYYxxYYYXyyXXyyxYxy xxxyxyxyxyxy cap 49 full 0 ball 79387 dehnred 1 strong 0 
+U3SCAN xxxxyxYxyxyXXXXyyyyXXYxYYYY xyxyxyxyxY cap 49 full 0 ball 198505 dehnred 1 strong 0 
+U3SCAN xxxyxyxYxyXXXyyXyyXXYxYYxYY xyxyxyxyxY cap 49 full 0 ball 198561 dehnred 1 strong 0 
+U3SCAN xxxxyXXXyyyyXXYXyXYXYxxYYYY xyxyxyxyxY cap 49 full 0 ball 198501 dehnred 1 strong 0 
+U3SCAN xxxyXXyyXyyXXYXYXyXYxxYYxYY xyxyxyxyxY cap 49 full 0 ball 198553 dehnred 1 strong 0 
+U3SCAN xxxxyyxYYYXXXXYYYXyxyXyXyyy xyXyXyXyXy cap 49 full 0 ball 198546 dehnred 1 strong 0 
+U3SCAN xxxxyxyxYxyXXXXyyXXYxYY xyxyxyxyxY cap 45 full 0 ball 172647 dehnred 1 strong 0 
+U3SCAN xxxyxYxyxyXXXyyXXXYxxYY xyxyxyxyxY cap 45 full 0 ball 172468 dehnred 1 strong 0 
+U3SCAN xxxxyXXXyyXXYXyXYXYxxYY xyxyxyxyxY cap 45 full 0 ball 172466 dehnred 1 strong 0 
+U3SCAN xxxxxxyyxyXXXXXYYXYYY xxxxxxyXXXXXYYYY cap 41 full 0 ball 4776 dehnred 1 strong 0 
+U3SCAN xxxxxxyXXXXXyXYYYXYXY xyxyxyxyxyyy cap 43 full 0 ball 66009 dehnred 1 strong 0 
+U3SCAN xxxxxyXXXXyxYXYXYYYXyXY xyxyxyxyxyyy cap 45 full 0 ball 69040 dehnred 1 strong 0 
+U3SCAN xxxxxyXXXXYxYXYXYYYXyXy xyxyxyxyxyyy cap 45 full 0 ball 69040 dehnred 1 strong 0 
+U3SCAN xxxxxxyxYXXXXXXyxyyXyXYXyXY xxxxxxyXXXXYYXY cap 49 full 0 ball 15796 dehnred 1 strong 0 
+U3SCAN xxxxxxxyxYxyxyXXXXXXYYYXXyy xyxyxyxyxY cap 47 full 0 ball 65968 dehnred 1 strong 0 
+U3SCAN xxxxxyxyxYxyXXXXYYYYXXyyy xyxyxyxyxY cap 45 full 0 ball 61414 dehnred 1 strong 0 
+U3SCAN xxxxyXXXYYYYXXYXYXyXYxxyyyy xyxyxyxyxY cap 49 full 0 ball 198541 dehnred 1 strong 0 
+U3SCAN xxxxxyxYxyxyXXXXyxxYYXXyXXY xyxyxyxyxY cap 47 full 0 ball 65922 dehnred 1 strong 0 
+U3SCAN xxxyxyxxyxYYxyXXXyxYYYXyyXY xxxxxxyxy cap 45 full 0 ball 19920 dehnred 1 strong 0 
+U3SCAN xxxyxyxYYYxyXXyyyXYYYxyXy xxxyxyxyxyxy cap 43 full 0 ball 8157 dehnred 1 strong 0 
+U3SCAN xxxyxyxYxyXXyyXXYYXXyxxYY xyxyxyxyxY cap 45 full 0 ball 61382 dehnred 1 strong 0 
+U3SCAN xxxyXyyXXYYXXYXyXYXYxyyxxYY xyxyxyxyxY cap 47 full 0 ball 65910 dehnred 1 strong 0 
+U3SCAN xxxyXXYYXXXyyXyxYxyxyxxYY xyxyxyxyxY cap 45 full 0 ball 61349 dehnred 1 strong 0 
+U3SCAN xxyxYxyxyXXYYXXyyXXYxYYxxyy xyxyxyxyxY cap 49 full 0 ball 198506 dehnred 1 strong 0 
+U3SCAN xxxyxYxyxyXXYYXXyyXXYYYxxyy xyxyxyxyxY cap 47 full 0 ball 65917 dehnred 1 strong 0 
+U3SCAN xxxxyXXYYYYXXXYXYXyXYxxyyyy xyxyxyxyxY cap 47 full 0 ball 65902 dehnred 1 strong 0 
+U3SCAN xxxxxyXXXXyyXyXYXYYYXYxYY xyxyxyxyxyyy cap 47 full 0 ball 73858 dehnred 1 strong 0 
+U3SCAN xxxxyXXXyyXYxYXYYYXYXyXyxYY xyxyxyxyxyyy cap 49 full 0 ball 79387 dehnred 1 strong 0 
+U3SCAN xxxyxyXyxYYYxxYYXyXXyyyXYxy xxxyxyxyxyxy cap 49 full 0 ball 79388 dehnred 1 strong 0 
+U3SCAN xxxxyxYYYxYxYXXXXYYXXyxyy xYxYxYxYxYYY cap 47 full 0 ball 73888 dehnred 1 strong 0 
+U3SCAN xxxyxyXyxYYxxYYYXyyXXyyXYxy xxxyxyxyxyxy cap 49 full 0 ball 79388 dehnred 1 strong 0 
+U3SCAN xxxyxyXyyyXXyyXYYYxxYYYxy xxxyxyxyxyxy cap 47 full 0 ball 73861 dehnred 1 strong 0 
+U3SCAN xxxxyXXXyyXyxYXYYYXYXyXYxYY xyxyxyxyxyyy cap 49 full 0 ball 79388 dehnred 1 strong 0 
+U3SCAN xxxxyXXXyyXXyXYYYXYXYxxYY xyxyxyxyxyyy cap 47 full 0 ball 73896 dehnred 1 strong 0 
+U3SCAN xxxyxyXyXYYYxxYYXyXXyyyxYxy xxxyxyxyxyxy cap 49 full 0 ball 79388 dehnred 1 strong 0 
+U3SCAN xxxyxyxYxyyXXyyXYYYxxYYXyXy xxxyxyxyxyxy cap 49 full 0 ball 79388 dehnred 1 strong 0 
+U3SCAN xxxxyxyxYxyXXXXyyyyXXYxYYYY xyxyxyxyxY cap 49 full 0 ball 198539 dehnred 1 strong 0 
+U3SCAN xxxyxYxyxyXXXyyXyyXXYxYYxYY xyxyxyxyxY cap 49 full 0 ball 198556 dehnred 1 strong 0 
+U3SCAN xxxxyXXXyyyyXXYXYXyXYxxYYYY xyxyxyxyxY cap 49 full 0 ball 198541 dehnred 1 strong 0 
+U3SCAN xxxyXXyyXyyXXYXyXYXYxxYYxYY xyxyxyxyxY cap 49 full 0 ball 198541 dehnred 1 strong 0 
+U3SCAN xxxxyyxYYYXXXXYYYXyXyxyXyyy xyXyXyXyXy cap 49 full 0 ball 198510 dehnred 1 strong 0 

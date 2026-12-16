@@ -1,0 +1,74 @@
+# Round 48 exact: open42 --mincap (experiments/round42_exact_open.cpp) on the 22 MULTI partners of the sigma = 3, lambda3 = 0 pairs (cap 27),
+# then the 2 not joined inside cap 27 again with CMAX 40; and the 9 lambda3 = 0 candidates left by S_k, k <= 8 (CMAX 37; all separated later).
+## input runs/mc_multi0.in
+xxxxxyxYXXXXYxyyxyyxyyy xxxxxyXXXXXYYYXy XXXXYYYXyxxxxyXyxY 27 3000000
+xxxxyxyXXXYxYXYYXyyXy xxxxyXXXYxYXyxyXy XXXXYxYYxYXyyXyxxxY 27 3000000
+xxyxYYxyxYXyXYYXyyXY xyxYYxyyxYYYXyyXY XYXyxYYxyxYXyyXYXyy 27 3000000
+xxyxyXyxxyXyyXYYXYxYXXY xxyXyxxyXyxyXYxYXXY XXYxYXXyxxyXyyXYxYYxY 27 3000000
+xxxyXXyxYYxxxYXYYXYxxYYXY xxxyXXXyxxxYXYYXY XXXyxyyxyXXyxYXYxxY 27 3000000
+xxxxxyXyyxyxYYYYXXXXXyyy xxxxxyXyXYYxYXXXXXY XXXXXYxxxxxyyyyXYYYYY 27 3000000
+xxxxxxyxyxxyXXXXyyyyyy xxxxxxyXXXXXy XXXXYxxxxYXXYxy 27 3000000
+xxxxyXyXXYXyxYYYYXXXyyyyXY xxYXYXyxYYYYxyyyyXYxy XXXXXyxYYYYXyyyyXYxxxxy 27 3000000
+xxxxxyXXXyxxxyxYYYYXXYXXXy xyxYYYY XXXXXXyxxxxxy 27 3000000
+xxxxxyXXXyxxxYYYYxyXXYXXXy xyxYYYY XXXXXXyxxxxxy 27 3000000
+xxxxxyXXXyXXYYYYxyxxxYXXXy xyxYYYY XXXXXXyxxxxxy 27 3000000
+xxxxxxxxyxYxyyyXXXYXXXXXXY xyyyyxY XXXXXXYxxxxxY 27 3000000
+xxxxyXyXXYXyyyyXYXXXyxYYYY xxYXYXyyyyXYxyxYYYYxy XXXXXyyyyXYXyxYYYYxxxxy 27 3000000
+xxxxxxxyXXXXYYxyxxyxyyy xxyxxyxxyxxyxxyxyxy XXXXXXXYYYxyxxyxyyxxxxYXXXY 27 3000000
+xxxxxyXYXyXYXyXYYYxyxxyy xxxxxxyxy XXXYYXXYXyyXyXYYYxy 27 3000000
+xxxxxxxyyyyxYYxYxYxYYYYYY xyyyyyxYYYYYY XYYYYXyyyyxYXyy 27 3000000
+xxxxxyxyxYYYYYxyyyyyXYXyXy xxxxyXy XYYYYYYXyyyyy 27 3000000
+xxxxxxxyxyXyXXYXXXXXXyxYY xxxxxxxyxxYXYXXXXXXXY XXXXXXyxYXYxxxxxxyxxYXY 27 3000000
+xxxxxxyxyxxYxyyyyXYXXXXXXy xyyyyxY XXXXXXYxxxxxY 27 3000000
+xxxxxxyxxYxyyyyXYXYXXXXXXY xyyyyxY XXXXXXYxxxxxY 27 3000000
+xxxxxxxyXXXXyyyxyxxyxYY xxyxxyxxyxxyxxyxyxy XXXXXXXyyxyxxyxYYYxxxxYXXXY 27 3000000
+xxxxxxxyxYxYXXXXXXYXXyXXyy xxxxxxxYXXXXXXYYxxy XXXXXXXYXXyyxxxxxxxyyXY 27 3000000
+## output
+MINCAP W xxxxxyxYXXXXYxyyxyyxyyy u xxxxxyXXXXXYYYXy v XXXXYYYXyxxxxyXyxY max 18 mincap 21 excess 3 ball 3
+MINCAP W xxxxyxyXXXYxYXYYXyyXy u xxxxyXXXYxYXyxyXy v XXXXYxYYxYXyyXyxxxY max 19 mincap 20 excess 1 ball 3
+MINCAP W xxyxYYxyxYXyXYYXyyXY u xyxYYxyyxYYYXyyXY v XYXyxYYxyxYXyyXYXyy max 19 mincap 19 excess 0 ball 3
+MINCAP W xxyxyXyxxyXyyXYYXYxYXXY u xxyXyxxyXyxyXYxYXXY v XXYxYXXyxxyXyyXYxYYxY max 21 mincap 22 excess 1 ball 3
+MINCAP W xxxyXXyxYYxxxYXYYXYxxYYXY u xxxyXXXyxxxYXYYXY v XXXyxyyxyXXyxYXYxxY max 19 mincap 20 excess 1 ball 3
+MINCAP W xxxxxyXyyxyxYYYYXXXXXyyy u xxxxxyXyXYYxYXXXXXY v XXXXXYxxxxxyyyyXYYYYY max 21 mincap 21 excess 0 ball 3
+MINCAP W xxxxxxyxyxxyXXXXyyyyyy u xxxxxxyXXXXXy v XXXXYxxxxYXXYxy max 15 mincap 19 excess 4 ball 3
+MINCAP W xxxxyXyXXYXyxYYYYXXXyyyyXY u xxYXYXyxYYYYxyyyyXYxy v XXXXXyxYYYYXyyyyXYxxxxy max 23 mincap 23 excess 0 ball 3
+MINCAP W xxxxxyXXXyxxxyxYYYYXXYXXXy u xyxYYYY v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyxxxYYYYxyXXYXXXy u xyxYYYY v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxyXXXyXXYYYYxyxxxYXXXy u xyxYYYY v XXXXXXyxxxxxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxxyxYxyyyXXXYXXXXXXY u xyyyyxY v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxyXyXXYXyyyyXYXXXyxYYYY u xxYXYXyyyyXYxyxYYYYxy v XXXXXyyyyXYXyxYYYYxxxxy max 23 mincap 23 excess 0 ball 3
+MINCAP W xxxxxxxyXXXXYYxyxxyxyyy u xxyxxyxxyxxyxxyxyxy v XXXXXXXYYYxyxxyxyyxxxxYXXXY max 27 mincap >27 ball 1
+MINCAP W xxxxxyXYXyXYXyXYYYxyxxyy u xxxxxxyxy v XXXYYXXYXyyXyXYYYxy max 19 mincap 21 excess 2 ball 4
+MINCAP W xxxxxxxyyyyxYYxYxYxYYYYYY u xyyyyyxYYYYYY v XYYYYXyyyyxYXyy max 15 mincap 22 excess 7 ball 3
+MINCAP W xxxxxyxyxYYYYYxyyyyyXYXyXy u xxxxyXy v XYYYYYYXyyyyy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyxyXyXXYXXXXXXyxYY u xxxxxxxyxxYXYXXXXXXXY v XXXXXXyxYXYxxxxxxyxxYXY max 23 mincap 24 excess 1 ball 3
+MINCAP W xxxxxxyxyxxYxyyyyXYXXXXXXy u xyyyyxY v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxyxxYxyyyyXYXYXXXXXXY u xyyyyxY v XXXXXXYxxxxxY max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxxxxyXXXXyyyxyxxyxYY u xxyxxyxxyxxyxxyxyxy v XXXXXXXyyxyxxyxYYYxxxxYXXXY max 27 mincap >27 ball 1
+MINCAP W xxxxxxxyxYxYXXXXXXYXXyXXyy u xxxxxxxYXXXXXXYYxxy v XXXXXXXYXXyyxxxxxxxyyXY max 23 mincap 25 excess 2 ball 4
+## input runs/mc_multi0_hi.in
+xxxxxxxyXXXXYYxyxxyxyyy xxyxxyxxyxxyxxyxyxy XXXXXXXYYYxyxxyxyyxxxxYXXXY 40 3000000
+xxxxxxxyXXXXyyyxyxxyxYY xxyxxyxxyxxyxxyxyxy XXXXXXXyyxyxxyxYYYxxxxYXXXY 40 3000000
+## output
+MINCAP W xxxxxxxyXXXXYYxyxxyxyyy u xxyxxyxxyxxyxxyxyxy v XXXXXXXYYYxyxxyxyyxxxxYXXXY max 27 mincap 28 excess 1 ball 3
+MINCAP W xxxxxxxyXXXXyyyxyxxyxYY u xxyxxyxxyxxyxxyxyxy v XXXXXXXyyxyxxyxYYYxxxxYXXXY max 27 mincap 28 excess 1 ball 3
+## input runs/mc_unsep0.in
+xxxxxxyXYXyXXXXXYY xxxxxxyXXXXXy XXXXXXyyXyyxxxxxYXyyxxxxxYY 37 3000000
+xxxxxxyXYXyXXXXXYY xxxxxxyXXXXXy XXXXXYXyyxxxxxYXyyxxxxxYYXy 37 3000000
+xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY XXXXXXyyXyyxxxxxYXyyxxxxxYY 37 3000000
+xxxxxxyXYXyXXXXXYY xxxxxxyxyxyxyXXXXXY XXXXXYXyyxxxxxYXyyxxxxxYYXy 37 3000000
+xxxxxyyxYXXXyyXYYYxyy xyxyxyxyxY XXXyyXYYYYYXyyyxYYYYXyyyxYY 37 3000000
+xxxxyxYYYYXyyXXXXyxxxYY xyxYxYxYxY XXXyxYYYYXyyyyyyXYXXXyyyyXY 37 3000000
+xxxxyXYYXXXyxxxYYYY xYxYxYxYxYYY XXXXyXyyyyXXXYYxxxyyxYXyyxY 37 3000000
+xxxxxxxyXyyXYYXXYYYYY xYxYxYxYxYYY XXYxxyyxYYxYxyyxYYxYXXyyXYY 37 3000000
+xxxyyxxyXXYYXXYYXyyXXYXyy xyxYxYxYxY XXYXyyXXYXyyxyyXXYXyyxYYXyy 37 3000000
+## output
+MINCAP W xxxxxxyXYXyXXXXXYY u xxxxxxyXXXXXy v XXXXXXyyXyyxxxxxYXyyxxxxxYY max 27 mincap >37 ball 11764
+MINCAP W xxxxxxyXYXyXXXXXYY u xxxxxxyXXXXXy v XXXXXYXyyxxxxxYXyyxxxxxYYXy max 27 mincap >37 ball 11764
+MINCAP W xxxxxxyXYXyXXXXXYY u xxxxxxyxyxyxyXXXXXY v XXXXXXyyXyyxxxxxYXyyxxxxxYY max 27 mincap >37 ball 585
+MINCAP W xxxxxxyXYXyXXXXXYY u xxxxxxyxyxyxyXXXXXY v XXXXXYXyyxxxxxYXyyxxxxxYYXy max 27 mincap >37 ball 585
+MINCAP W xxxxxyyxYXXXyyXYYYxyy u xyxyxyxyxY v XXXyyXYYYYYXyyyxYYYYXyyyxYY max 27 mincap >37 ball 5677
+MINCAP W xxxxyxYYYYXyyXXXXyxxxYY u xyxYxYxYxY v XXXyxYYYYXyyyyyyXYXXXyyyyXY max 27 mincap >37 ball 2076
+MINCAP W xxxxyXYYXXXyxxxYYYY u xYxYxYxYxYYY v XXXXyXyyyyXXXYYxxxyyxYXyyxY max 27 mincap >37 ball 6179
+MINCAP W xxxxxxxyXyyXYYXXYYYYY u xYxYxYxYxYYY v XXYxxyyxYYxYxyyxYYxYXXyyXYY max 27 mincap >37 ball 2296
+MINCAP W xxxyyxxyXXYYXXYYXyyXXYXyy u xyxYxYxYxY v XXYXyyXXYXyyxyyXXYXyyxYYXyy max 27 mincap >37 ball 751
