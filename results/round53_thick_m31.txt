@@ -1,0 +1,60 @@
+# Round 53, track thick: m = 31 (research/round-53-thick.md section 2; commands in experiments/round53_thick_runs.sh)
+
+## Direct enumeration of DM genus-3 diagrams, det +-1: dm52 --dmenum 31 31 L31s1 --timelimit 4500 (one segment, 3,342 s)
+# dmenum LMIN 31 LMAX 31: skeleta 1261, traces 533632563, 3341.8 s
+# L traces three_curve det_pm1 DM loop cutvertex disconnected reducing_cut DM_with_HOT_wave orbits_with_DM
+31 533632563 76516365 2702993 28080 2250089 89932 0 334892 0 5235
+COMPLETE from 0 to 1261
+# DM diagrams 9477, DM readings 9477, orbits 5235 (L31s1.out: "done: 9477 DM diagrams, 9477 DM readings, 5235 orbits")
+# second check: round51_thick_dmcheck.py --cols 3,4 < dm.tsv: 9,477 DM of 9,477 (24 s)
+
+## Filter and D-test
+# m   CAND  PRE_D_OK  overflow  dtest(CAND): D_FAIL  D_OK
+31    2665  2570      0         2665                0
+# second check: round51_thick_dmcheck.py --cols 2,3 on the 4,252 diagrams listed by --dtest --list for the CAND level sets: 4,252 DM
+# per-orbit verdicts: results/round53_thick_dmorb_m31.tsv.gz; diagrams: results/round53_thick_dm_m31.tsv.gz
+
+## Certification of the 2,665 D_FAIL orbits (results/round53_thick_dfail_m31.tsv.gz,
+## certificates/round53_thick_nontrivial_m31.json, checked by experiments/round48_thick_permcheck.py)
+# certified 2632 of 2665; uncertified 33 (all tight: True)
+# by method: fqvar-scan2 42, fqvar-scan3 126, pslq61 2464
+# by group: PSL(2,5) 1041, PSL(2,7) 412, PSL(2,11) 288, PSL(2,13) 268, PSL(2,17) 221, PSL(2,19) 106, PSL(2,23) 74, PSL(2,29) 56, PSL(2,31) 43, PSL(2,37) 56, PSL(2,41) 6, PSL(2,59) 10, PSL(2,61) 6, PSL(2,71) 5, PSL(2,73) 2, PSL(2,79) 14, PSL(2,89) 4, PSL(2,97) 1, PSL(2,101) 9, PSL(2,139) 3, PSL(2,149) 1, PSL(2,167) 2, PSL(2,239) 2, PSL(2,571) 2
+
+## Lemma U / S / T data (experiments/round52_thick_shapes.py --cap 3000 on the 2,665 D_FAIL orbits; Corollary US'')
+# D_FAIL orbits with some level-set member having U (one-letter relator) / S (generator exactly twice in two
+# relators) / L (forced loop): 0 / 0 / 0; with a length-2 relator (S2): 123 of 2665
+
+## The 33 uncertified D_FAIL orbits of m = 31 (key, m): open
+xYYYYxZyZ,xYzXYxZxZ,xxxzxxzxxzxxz	31
+xYYYZXZXy,xyXYzyxyXzy,xyzxzYZyzxz	31
+xYYYZXzXZ,xxxxxZxzYYZ,xyyxyyzxyyz	31
+xYYYZXzyxZ,xxxzyyyZxz,xzxZYYYxZYZ	31
+xYYYxYYZZ,xxxxxZZZyy,xYxYYzxZZxZZ	31
+xYYZXzXZ,xyyyzxyyyzz,xxxxZxYYYYYZ	31
+xYYZXzXZ,xyyyzxyyyzz,xxxxxZxzYYYZ	31
+xYYZXzXyy,xYxZyyXzzy,xYYZYYxzyxZZ	31
+xYYZXzYZy,xyxzyXZyZ,xyzyXYzxyzyXZ	31
+xYYZZXZyxz,xyzzYZZXYZ,xyXZyxyzyxz	31
+xYYZxYYZyZ,xxYxzYxxzY,xxYYYZZZZZY	31
+xYZXZyZXz,xxYYZXZZyZ,xyxYYZyxYZXz	31
+xYZYzzzxZ,xxxYZYYYYXz,xyyyzyzXzxZ	31
+xYzxYZZ,xxxYXXyyyXXY,xxyXXYzzzXXy	31
+xxYXY,yzyZZyzyZZZ,xyxYYYYYYYYYzyz	31
+xxYXY,yzzyZZZZZ,xyxYYYYYYYYYzzyzz	31
+xxYXYxYXY,xyxYYYYYZYZ,yzyZZyzyZZZ	31
+xxYXYxYXY,yzzyZZZZZ,xyxYYYYYZZYZZ	31
+xxxYXXY,yzyZZyzyZZZ,xxyxxYYYYYZYZ	31
+xxxYXXY,yzzyZZZZZ,xxyxxYYYYYZZYZZ	31
+xxxYYXXYY,yyzyyZyyZ,xxyyxxYYYYYZZ	31
+xxxxYXY,xyxZZZYZZZy,yzzzyZZZZZZZZ	31
+xxxxYXYXY,xyxyxYYYZYZ,yzyZZyzyZZZ	31
+xxxxYXYXY,yzzyZZZZZ,xyxyxYYYZZYZZ	31
+xyXyXy,xxYZyzzzyZ,xxZyzYzyZyzYzyZ	31
+xyXyXy,xxZYzzzYZy,xxZYzyzYZYzyzYZ	31
+xyXyXy,xxZYzzzYZy,yzyZYzzYZyzyZYZ	31
+xyXyXy,xxZZYzzzYZZy,yzzyZZYzYzYZZ	31
+xyXyxY,xZxZZxZZ,xxyXYYXyzxyXYYXyz	31
+xyXyxY,xZxZZxZZ,xyXYYXyxzyXYYYXyz	31
+xyXyxY,xZxZZxZZ,xyXYYXyzxyXYYYXyz	31
+xyXyxY,xZxZZxZZ,xyXYYYXyzyXYYYXyz	31
+xyXyxY,xZxZZxZZ,xyyyxYZYxyyyyxYZY	31
