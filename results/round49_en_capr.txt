@@ -1,0 +1,45 @@
+# Round 49, track en: raised-cap closures Cl(n, 2), Cl(n, 4) of E(n) for n = 18, 19, 20 with the 256-bit word store
+# (research/round-49-en.md §3)
+# engine: python3 experiments/round48_en_wide.py (Round 48) applied to experiments/round40_en_open.cpp, g++ -O2 -march=native -std=c++17
+# seeds:  python3 -B experiments/round40_en_seeds.py n $SC/capr/seeds/en${n}_s12.seeds   (ALL OK for n = 18, 19, 20)
+# runs:   SC=$SC/capr BIN=<256-bit open40> bash experiments/round48_en_rerun.sh LIST, one closure per LIST line, one at a time,
+#         each under nice -n 10, ulimit -v 3000000; LIST lines (label n mode tag WL L seeds stored):
+#   c2_n18 18 und d2 58 60 $SC/capr/seeds/en18_s12.seeds none 
+#   c2_n19 19 und d2 60 62 $SC/capr/seeds/en19_s12.seeds none 
+#   c2_n20 20 und d2 62 64 $SC/capr/seeds/en20_s12.seeds none --twl 41
+#   c4_n18 18 und d4 60 62 $SC/capr/seeds/en18_s12.seeds none 
+#   c4_n19 19 und d4 62 64 $SC/capr/seeds/en19_s12.seeds none 
+#   c4_n20 20 und d4 64 66 $SC/capr/seeds/en20_s12.seeds none --twl 41
+# ---- python3 -B experiments/round45_en_caprsum.py RUNDIR 18,19,20 d2,d4   (RUNDIR = links to the six run directories)
+# c  n   exit  nodes  classes  endstates(inD/outD)  T(2,2n-1)/T(2,5)  triples(gOutD,FAMESC,FAMOPEN)  torusfam  hub(tests,HUBESC,HUBOPEN)  reentry  time
+  2  18     0   11789     8047      8791/0        7010/1781     8054(0,0,0)    2           (1,0,0)   26   177.5
+  2  19     0   11789     8047      8791/0        7010/1781     8054(0,0,0)    2           (1,0,0)   26   163.1
+  2  20     0   11789     8047      8791/0        7010/1781     8054(0,0,0)    2           (1,0,0)   26   173.9
+  4  18     0   55604    39820     42615/0       32984/9631    39829(0,0,0)    2           (1,0,0)   69   809.0
+  4  19     0   56864    40958     43819/0       33808/10011   40967(0,0,0)    2           (1,0,0)   69   846.8
+  4  20     0   58124    42096     45023/0       34632/10391   42105(0,0,0)    2           (1,0,0)   69   738.5
+# ---- engine notes per run (hub test, torus re-entry, guard)
+c=2 n=18: torus re-entry nodes created 26 (hub partners 0): T(2,35):4 T(2,5):22 | hub partner tests 1: R in D 0, R outside D 1 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 1, undecided (HUBOPEN) 0; extra membership sear | Round 48 guard: exact torus family start words longer than 60 letters (processed unpacked): 2
+c=2 n=19: torus re-entry nodes created 26 (hub partners 0): T(2,37):4 T(2,5):22 | hub partner tests 1: R in D 0, R outside D 1 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 1, undecided (HUBOPEN) 0; extra membership sear | Round 48 guard: exact torus family start words longer than 60 letters (processed unpacked): 2
+c=2 n=20: torus re-entry nodes created 26 (hub partners 0): T(2,39):4 T(2,5):22 | hub partner tests 1: R in D 0, R outside D 1 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 1, undecided (HUBOPEN) 0; extra membership sear | Round 48 guard: exact torus family start words longer than 60 letters (processed unpacked): 2
+c=4 n=18: torus re-entry nodes created 69 (hub partners 0): T(2,35):4 T(2,5):65 | hub partner tests 1: R in D 0, R outside D 1 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 1, undecided (HUBOPEN) 0; extra membership sear | Round 48 guard: exact torus family start words longer than 60 letters (processed unpacked): 2
+c=4 n=19: torus re-entry nodes created 69 (hub partners 0): T(2,37):4 T(2,5):65 | hub partner tests 1: R in D 0, R outside D 1 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 1, undecided (HUBOPEN) 0; extra membership sear | Round 48 guard: exact torus family start words longer than 60 letters (processed unpacked): 2
+c=4 n=20: torus re-entry nodes created 69 (hub partners 0): T(2,39):4 T(2,5):65 | hub partner tests 1: R in D 0, R outside D 1 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 1, undecided (HUBOPEN) 0; extra membership sear | Round 48 guard: exact torus family start words longer than 60 letters (processed unpacked): 2
+# ---- Round 45 laws (results/round45_en_capr.txt; Cl(11, 4) as corrected by the Round 48 rerun):
+#   Cl(n, 2): nodes 11789, classes 8047, end states 8791/0, T(2,2n-1)/T(2,5) 7010/1781, triples 8054(0,0,0) for n >= 9
+#   Cl(n, 4): nodes 45524 + 1260(n-10), classes 30716 + 1138(n-10), end states 32983 + 1204(n-10), triples 30725 + 1138(n-10),
+#             T(2,2n-1) 26392 + 824(n-10), T(2,5) 6591 + 380(n-10)  (n = 10, 11, 13, 14)
+#   Cl(18, 4): (nodes, classes, end states, triples) = (55604, 39820, 42615, 39829), law (55604, 39820, 42615, 39829): equal
+#   Cl(19, 4): (nodes, classes, end states, triples) = (56864, 40958, 43819, 40967), law (56864, 40958, 43819, 40967): equal
+#   Cl(20, 4): (nodes, classes, end states, triples) = (58124, 42096, 45023, 42105), law (58124, 42096, 45023, 42105): equal
+# ---- second check: class profiles of Cl(n, c) by WL - 2n and by depth (cls files), compared across n
+c=2 n=18: classes 8047 (torus class xxxxxyy: 1); WL-2n profile [(1, 1), (11, 1), (12, 3), (13, 8), (14, 12), (15, 62), (16, 37), (17, 217), (18, 294), (19, 608), (20, 1043), (21, 2617), (22, 3143)]
+c=2 n=19: classes 8047 (torus class xxxxxyy: 1); WL-2n profile [(1, 1), (11, 1), (12, 3), (13, 8), (14, 12), (15, 62), (16, 37), (17, 217), (18, 294), (19, 608), (20, 1043), (21, 2617), (22, 3143)]
+c=2 n=20: classes 8047 (torus class xxxxxyy: 1); WL-2n profile [(1, 1), (11, 1), (12, 3), (13, 8), (14, 12), (15, 62), (16, 37), (17, 217), (18, 294), (19, 608), (20, 1043), (21, 2617), (22, 3143)]
+c=2: profiles (WL - 2n without the torus class, depth) identical for n = [18, 19, 20]: True
+c=4 n=18: classes 39820 (torus class xxxxxyy: 1); WL-2n profile [(1, 1), (11, 1), (12, 3), (13, 8), (14, 12), (15, 111), (16, 37), (17, 350), (18, 442), (19, 906), (20, 1641), (21, 4217), (22, 4381), (23, 13872), (24, 13837)]
+c=4 n=19: classes 40958 (torus class xxxxxyy: 1); WL-2n profile [(1, 1), (11, 1), (12, 3), (13, 8), (14, 12), (15, 116), (16, 37), (17, 363), (18, 457), (19, 934), (20, 1700), (21, 4357), (22, 4497), (23, 14338), (24, 14133)]
+c=4 n=20: classes 42096 (torus class xxxxxyy: 1); WL-2n profile [(1, 1), (11, 1), (12, 3), (13, 8), (14, 12), (15, 121), (16, 37), (17, 376), (18, 472), (19, 962), (20, 1759), (21, 4497), (22, 4613), (23, 14804), (24, 14429)]
+c=4: Round 45 (64-bit engine) growth n = 13 -> 14 of the new classes by WL - 2n: [(15, 5), (17, 13), (18, 15), (19, 28), (20, 59), (21, 140), (22, 116), (23, 466), (24, 296)]
+c=4: growth n = 18 -> 19 of all classes by WL - 2n: [(15, 5), (17, 13), (18, 15), (19, 28), (20, 59), (21, 140), (22, 116), (23, 466), (24, 296)]; equal to Round 45 growth: True
+c=4: growth n = 19 -> 20 of all classes by WL - 2n: [(15, 5), (17, 13), (18, 15), (19, 28), (20, 59), (21, 140), (22, 116), (23, 466), (24, 296)]; equal to Round 45 growth: True
