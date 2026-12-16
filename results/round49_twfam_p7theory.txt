@@ -1,0 +1,52 @@
+# Round 49 twfam: P = 7 theory inputs (research/round-49-twfam.md section 2); reproduce: bash experiments/round49_twfam_run.sh WD theory7
+# theta: |c7| = 43, ||rho_7 c7|| = 22, necklace [4, 6, 4, 4, 3, 4, 4, 6, 4, 3, 3]; theta(rho_7 c7) ~ rho_7(c7)^-1: True; rho_7 c7 ~ its inverse: False
+# geom P = 5: g = [3, 0, 2, 0] p = [2, 0] (0 = b, e = a^e); ||g|| = 4, ||p|| = 2
+# geom ||g^M p g^(+-M) p^-1|| - 8M = [0, -4]
+# geom ||g^M p^-1 g^(+-M) p^-1^-1|| - 8M = [0, -4]
+# geom ||g^M p^2 g^(+-M) p^2^-1|| - 8M = [0, 0]
+# geom dist(p^-1 A, g^j p A), j = -3..3: [8, 4, 0, 0, 4, 8, 12] (formula 2|2j+1|-2: [8, 4, 0, 0, 4, 8, 12])
+# geom p g^-1 p = [0, 4, 0] (elliptic: True); b g b == g^-1: True
+# geom labels of the lines at the vertex b<a> (edges b a^i): {'A': [0, 3], 'pA': [0, 2], 'p^-1A': [1, 3], 'pg^-1p A': [2, 4]}
+# geom labels at the vertex [0, 3, 0]<a>: {'A': [0, 2], 'p^-1A': [0, 3], 'g^-1pA': [2, 4], 'g^-1p^2A': [1, 4]}
+# geom incidence pattern (sizes of pairwise label intersections): b<a> (1, 1, 0, 0, 1, 0), second vertex (1, 1, 0, 0, 1, 0)
+# geom P = 7: g = [4, 0, 3, 0] p = [3, 0] (0 = b, e = a^e); ||g|| = 4, ||p|| = 2
+# geom ||g^M p g^(+-M) p^-1|| - 8M = [0, -4]
+# geom ||g^M p^-1 g^(+-M) p^-1^-1|| - 8M = [0, -4]
+# geom ||g^M p^2 g^(+-M) p^2^-1|| - 8M = [0, 0]
+# geom dist(p^-1 A, g^j p A), j = -3..3: [8, 4, 0, 0, 4, 8, 12] (formula 2|2j+1|-2: [8, 4, 0, 0, 4, 8, 12])
+# geom p g^-1 p = [0, 6, 0] (elliptic: True); b g b == g^-1: True
+# geom labels of the lines at the vertex b<a> (edges b a^i): {'A': [0, 4], 'pA': [0, 3], 'p^-1A': [1, 4], 'pg^-1p A': [3, 6]}
+# geom labels at the vertex [0, 4, 0]<a>: {'A': [0, 3], 'p^-1A': [0, 4], 'g^-1pA': [3, 6], 'g^-1p^2A': [2, 6]}
+# geom incidence pattern (sizes of pairwise label intersections): b<a> (1, 1, 0, 0, 1, 0), second vertex (1, 1, 0, 0, 1, 0)
+# geom: incidence patterns at the two touching vertices identical for P = 5 and P = 7: True
+# lemmaN (P = 7): 276 words, increments = 4 N_long from k1(V) on in 276, mismatches 0 (skipped one-signed / (xY)^m words: 124)
+# nprime (P = 7): 15539 pairs (V, k >= 1), 3807 with degenerate blocks; without alternating triple 15532 pairs (146 with an alternating adjacent pair), 0 violations of ||W_k|| >= sum of bridges >= 4 #interior >= 4(|V| - 2s(V)); with an alternating triple 7 pairs, 0 below the bridge sum
+# ident (P = 7): 30 random (w, eps, S', k), W_k(Phi_S'(eps w)) ~ rho_7 Phi_(top R^k L S') eps(w): 0 mismatches
+# core (P = 7) m344: 48 (core edge, ordering) pairs (6 edges x 8), hits 0; smallest lengths [42, 42, 42, 42, 88, 88] (first at {oo,0} x -> X, y -> Y)
+#   funnel top {1,2}: lengths over the 8 orderings [492, 444, 444, 492, 384, 424, 424, 384]
+#   funnel top {2,3}: lengths over the 8 orderings [492, 464, 464, 492, 492, 472, 472, 492]
+#   funnel top {3,7/2}: lengths over the 8 orderings [750, 710, 710, 750, 582, 598, 598, 582]
+# core (P = 7) m504: 48 (core edge, ordering) pairs (6 edges x 8), hits 0; smallest lengths [78, 78, 78, 78, 124, 124] (first at {oo,0} x -> X, y -> Y)
+#   funnel top {1,2}: lengths over the 8 orderings [720, 724, 724, 720, 540, 736, 736, 540]
+#   funnel top {2,3}: lengths over the 8 orderings [720, 724, 724, 720, 720, 736, 736, 720]
+#   funnel top {3,7/2}: lengths over the 8 orderings [1138, 1110, 1110, 1138, 814, 898, 898, 814]
+# spine (P = 7) m344 eps=x,y: twisted blocks 105, k0 = 6, slope 420, lengths k=0..7: min 750 (k=0: 750), formula exact at k0, k0+1: True, formula >= 2966 for k >= k0; hits []
+# spine (P = 7) m344 eps=X,y: twisted blocks 105, k0 = 6, slope 420, lengths k=0..7: min 710 (k=0: 710), formula exact at k0, k0+1: True, formula >= 2918 for k >= k0; hits []
+# spine (P = 7) m344 eps=x,Y: twisted blocks 105, k0 = 6, slope 420, lengths k=0..7: min 710 (k=0: 710), formula exact at k0, k0+1: True, formula >= 2918 for k >= k0; hits []
+# spine (P = 7) m344 eps=X,Y: twisted blocks 105, k0 = 6, slope 420, lengths k=0..7: min 750 (k=0: 750), formula exact at k0, k0+1: True, formula >= 2966 for k >= k0; hits []
+# spine (P = 7) m344 eps=y,x: twisted blocks 137, k0 = 6, slope 548, lengths k=0..7: min 582 (k=0: 582), formula exact at k0, k0+1: True, formula >= 3826 for k >= k0; hits []
+# spine (P = 7) m344 eps=Y,x: twisted blocks 137, k0 = 13, slope 548, lengths k=0..14: min 598 (k=0: 598), formula exact at k0, k0+1: True, formula >= 7498 for k >= k0; hits []
+# spine (P = 7) m344 eps=y,X: twisted blocks 137, k0 = 13, slope 548, lengths k=0..14: min 598 (k=0: 598), formula exact at k0, k0+1: True, formula >= 7498 for k >= k0; hits []
+# spine (P = 7) m344 eps=Y,X: twisted blocks 137, k0 = 5, slope 548, lengths k=0..6: min 582 (k=0: 582), formula exact at k0, k0+1: True, formula >= 3278 for k >= k0; hits []
+# spine (P = 7) m504 eps=x,y: twisted blocks 135, k0 = 7, slope 540, lengths k=0..8: min 1138 (k=0: 1138), formula exact at k0, k0+1: True, formula >= 4454 for k >= k0; hits []
+# spine (P = 7) m504 eps=X,y: twisted blocks 135, k0 = 7, slope 540, lengths k=0..8: min 1110 (k=0: 1110), formula exact at k0, k0+1: True, formula >= 4494 for k >= k0; hits []
+# spine (P = 7) m504 eps=x,Y: twisted blocks 135, k0 = 7, slope 540, lengths k=0..8: min 1110 (k=0: 1110), formula exact at k0, k0+1: True, formula >= 4494 for k >= k0; hits []
+# spine (P = 7) m504 eps=X,Y: twisted blocks 135, k0 = 6, slope 540, lengths k=0..7: min 1138 (k=0: 1138), formula exact at k0, k0+1: True, formula >= 3914 for k >= k0; hits []
+# spine (P = 7) m504 eps=y,x: twisted blocks 209, k0 = 4, slope 836, lengths k=0..5: min 814 (k=0: 814), formula exact at k0, k0+1: True, formula >= 4158 for k >= k0; hits []
+# spine (P = 7) m504 eps=Y,x: twisted blocks 209, k0 = 11, slope 836, lengths k=0..12: min 898 (k=0: 898), formula exact at k0, k0+1: True, formula >= 9870 for k >= k0; hits []
+# spine (P = 7) m504 eps=y,X: twisted blocks 209, k0 = 11, slope 836, lengths k=0..12: min 898 (k=0: 898), formula exact at k0, k0+1: True, formula >= 9870 for k >= k0; hits []
+# spine (P = 7) m504 eps=Y,X: twisted blocks 209, k0 = 4, slope 836, lengths k=0..5: min 814 (k=0: 814), formula exact at k0, k0+1: True, formula >= 4158 for k >= k0; hits []
+
+real	0m6.472s
+user	0m6.058s
+sys	0m0.024s

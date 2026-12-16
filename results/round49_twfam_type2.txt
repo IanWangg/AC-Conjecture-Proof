@@ -1,0 +1,76 @@
+# Round 49 twfam: the type II family of Proposition B' explored to Stern-Brocot depth 7 (8 for c5); computed exploration, not a certificate; reproduce: bash experiments/round49_twfam_run.sh WD type2
+# type2 wmin P = 5: |w| = 9, v = (1, -2), d0 = (0, -1), B0 = [(0, -1), (1, -2), (1, -1)]; target length 34; 257 points r (depth <= 8), 10 representatives s each
+#   depth 0: min ||rho psi(w)|| = 2
+#   depth 1: min ||rho psi(w)|| = 4
+#   depth 2: min ||rho psi(w)|| = 14
+#   depth 3: min ||rho psi(w)|| = 4
+#   depth 4: min ||rho psi(w)|| = 14
+#   depth 5: min ||rho psi(w)|| = 2
+#   depth 6: min ||rho psi(w)|| = 2
+#   depth 7: min ||rho psi(w)|| = 2
+#   depth 8: min ||rho psi(w)|| = 2
+# type2 wmin P = 5: 36 hits (rho psi(w) ~ rho(c_P)^+-1) in 4 classes modulo Gamma_5
+#   Gamma (-8, -3, -3, -1): 9 (r, depth, e, k), first [((1, -3), 2, 1, 3), ((3, -11), 5, -1, 4), ((7, -25), 7, -1, 4)]
+#   Gamma (-7, -2, -3, -1): 9 (r, depth, e, k), first [((1, -3), 2, -1, 2), ((3, -11), 5, 1, 1), ((7, -25), 7, 1, 1)]
+#   Gamma (-7, -5, -3, -2): 9 (r, depth, e, k), first [((2, -3), 2, 1, 3), ((8, -13), 5, -1, 4), ((18, -29), 7, -1, 4)]
+#   Gamma (-8, -5, -3, -2): 9 (r, depth, e, k), first [((2, -3), 2, -1, 2), ((8, -13), 5, 1, 1), ((18, -29), 7, 1, 1)]
+# type2 m344 P = 5: |w| = 344, v = (-7, -3), d0 = (-2, -1), B0 = [(-2, -1), (-7, -3), (-5, -2)]; target length 34; 129 points r (depth <= 7), 10 representatives s each
+#   depth 0: min ||rho psi(w)|| = 182
+#   depth 1: min ||rho psi(w)|| = 444
+#   depth 2: min ||rho psi(w)|| = 366
+#   depth 3: min ||rho psi(w)|| = 234
+#   depth 4: min ||rho psi(w)|| = 182
+#   depth 5: min ||rho psi(w)|| = 182
+#   depth 6: min ||rho psi(w)|| = 182
+#   depth 7: min ||rho psi(w)|| = 182
+# type2 m344 P = 5: 0 hits (rho psi(w) ~ rho(c_P)^+-1) in 0 classes modulo Gamma_5
+# type2 m344 P = 7: |w| = 344, v = (-7, -3), d0 = (-2, -1), B0 = [(-2, -1), (-7, -3), (-5, -2)]; target length 22; 129 points r (depth <= 7), 14 representatives s each
+#   depth 0: min ||rho psi(w)|| = 182
+#   depth 1: min ||rho psi(w)|| = 444
+#   depth 2: min ||rho psi(w)|| = 370
+#   depth 3: min ||rho psi(w)|| = 444
+#   depth 4: min ||rho psi(w)|| = 370
+#   depth 5: min ||rho psi(w)|| = 234
+#   depth 6: min ||rho psi(w)|| = 182
+#   depth 7: min ||rho psi(w)|| = 182
+# type2 m344 P = 7: 0 hits (rho psi(w) ~ rho(c_P)^+-1) in 0 classes modulo Gamma_7
+# type2 m504 P = 5: |w| = 504, v = (-7, -3), d0 = (-2, -1), B0 = [(-2, -1), (-7, -3), (-5, -2)]; target length 34; 129 points r (depth <= 7), 10 representatives s each
+#   depth 0: min ||rho psi(w)|| = 250
+#   depth 1: min ||rho psi(w)|| = 724
+#   depth 2: min ||rho psi(w)|| = 606
+#   depth 3: min ||rho psi(w)|| = 302
+#   depth 4: min ||rho psi(w)|| = 250
+#   depth 5: min ||rho psi(w)|| = 250
+#   depth 6: min ||rho psi(w)|| = 250
+#   depth 7: min ||rho psi(w)|| = 250
+# type2 m504 P = 5: 0 hits (rho psi(w) ~ rho(c_P)^+-1) in 0 classes modulo Gamma_5
+# type2 m504 P = 7: |w| = 504, v = (-7, -3), d0 = (-2, -1), B0 = [(-2, -1), (-7, -3), (-5, -2)]; target length 22; 129 points r (depth <= 7), 14 representatives s each
+#   depth 0: min ||rho psi(w)|| = 258
+#   depth 1: min ||rho psi(w)|| = 724
+#   depth 2: min ||rho psi(w)|| = 602
+#   depth 3: min ||rho psi(w)|| = 724
+#   depth 4: min ||rho psi(w)|| = 602
+#   depth 5: min ||rho psi(w)|| = 350
+#   depth 6: min ||rho psi(w)|| = 258
+#   depth 7: min ||rho psi(w)|| = 258
+# type2 m504 P = 7: 0 hits (rho psi(w) ~ rho(c_P)^+-1) in 0 classes modulo Gamma_7
+# type2 w658 P = 5: |w| = 658, v = (-7, -3), d0 = (-2, -1), B0 = [(-2, -1), (-7, -3), (-5, -2)]; target length 34; 129 points r (depth <= 7), 10 representatives s each
+#   depth 0: min ||rho psi(w)|| = 270
+#   depth 1: min ||rho psi(w)|| = 988
+#   depth 2: min ||rho psi(w)|| = 474
+#   depth 3: min ||rho psi(w)|| = 562
+#   depth 4: min ||rho psi(w)|| = 270
+#   depth 5: min ||rho psi(w)|| = 270
+#   depth 6: min ||rho psi(w)|| = 270
+#   depth 7: min ||rho psi(w)|| = 270
+# type2 w658 P = 5: 0 hits (rho psi(w) ~ rho(c_P)^+-1) in 0 classes modulo Gamma_5
+# type2 w658 P = 7: |w| = 658, v = (-7, -3), d0 = (-2, -1), B0 = [(-2, -1), (-7, -3), (-5, -2)]; target length 22; 129 points r (depth <= 7), 14 representatives s each
+#   depth 0: min ||rho psi(w)|| = 270
+#   depth 1: min ||rho psi(w)|| = 988
+#   depth 2: min ||rho psi(w)|| = 714
+#   depth 3: min ||rho psi(w)|| = 988
+#   depth 4: min ||rho psi(w)|| = 714
+#   depth 5: min ||rho psi(w)|| = 562
+#   depth 6: min ||rho psi(w)|| = 270
+#   depth 7: min ||rho psi(w)|| = 270
+# type2 w658 P = 7: 0 hits (rho psi(w) ~ rho(c_P)^+-1) in 0 classes modulo Gamma_7
