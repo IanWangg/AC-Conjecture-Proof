@@ -1,0 +1,157 @@
+# Round 53 en (research/round-53-en.md): summary of the family-test computations
+# Labels: all counts are computed; certificates in certificates/round53_en_*; checkers experiments/round53_en_pslcheck.py, experiments/round52_en_permcheck.py
+
+## §1 Cl(9,0): Round 52's 5,684 open pairs (815 classes), pslsep all primes 3..139
+pairs 5684 separated 5673 open 11
+separations by least separating prime (all 5,673 separated pairs, decisive and R in D): {11: 1363, 13: 948, 17: 981, 19: 356, 23: 434, 29: 435, 31: 339, 37: 189, 41: 171, 43: 170, 47: 88, 53: 57, 59: 3, 61: 29, 67: 42, 71: 33, 73: 30, 79: 3, 89: 1, 103: 1}
+OPEN xxxxxxxxyXXXXXXXyyyxyyyxYXYYY xyXYYYXYYYXyxyyy XXXYxxY
+OPEN xxxxxxxxyxyyyxyyXYYYXYYYXYXXXXXXXXy xyXYYYXYYYXyxyyy XYXYYXYXYxyyxyxyyxY
+OPEN xxxxxxxxxyXXXXXXXXYxyyyxyyyxYXYYYXy xyXYYYXYYYXyxyyy XXXYxxY
+OPEN xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY xyXYYYXYYYXyxyyy XXXYxxY
+OPEN xxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXY xyXyyyXyxYYYxYYY XXXyxxy
+OPEN xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy xyXYYYXYYYXyxyyy XXXYxxY
+OPEN xxxxxxxxxyXXXXXXXXYYxyyyxyyyxYXYYYXyy xyXYYYXYYYXyxyyy XXXYxxY
+OPEN xxxxxxxxxyXXXXXXXXyyxyyyxyyyxYXYYYXYY xyXYYYXYYYXyxyyy XXXYxxY
+OPEN xxxxxxxxyXXXXXXXYYXYYYXYxyxyXyxyyyxyy xyXYYYXYYYXyxyyy XXXYxxY
+OPEN xxxxxxxxxyXXXXXXXXyyXYYYXYxyyyxyyyxYY xyXYYYXYYYXyxyyy XXXYxxY
+OPEN xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy xyXYYYXYYYXyxyyy XXXYxxY
+
+## §3 extensions (stage 1 PSL p<=73, stage 2 S5-S8, stage 3 PSL 79..139; reflections by round52_en_candrefl)
+n9c2: candidates 297976; PSL(2,p) p<=73 separated 297734, open 242 (decisive 203); S5-S8 separated 205, open 37 (decisive 20); PSL(2,p) 79<=p<=139 separated 21; FINAL OPEN 16 (decisive 0, R in D 16, other 0)
+  open-after-PSL73 by (status, P): [(('dec', '17'), 17), (('dec', '5'), 186), (('inD', '5'), 39)]
+  FINAL OPEN xxxxxxxxyXXXXXXXyyyxyyyxYXYYY XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxyxyyyxyyXYYYXYYYXYXXXXXXXXy XYXYYXYXYxyyxyxyyxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXYxyyyxyyyxYXYYYXy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxyXXXXXXXXyxYXYYYXYYYXyyxyyyxyXY XYXYYXYXYxyyxyxyyxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXXyyXyyyXyyxYYYxYYYxYY XYxYxYYxYxYXyyXyXyy ('inD', '5')
+  FINAL OPEN xxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXY XXXyxxy ('inD', '5')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXYYxyyyxyyyxYXYYYXyy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXyyxyyyxyyyxYXYYYXYY XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXyyyxyyyxyyyxYXYYYXYYY XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXyxyyyxyyyyxYYXYYYXY XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxyXXXXXXXYYXYYYXYxyxyXyxyyyxyy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY XYXYYXYXYxyyxyxyyxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXyyXYYYXYxyyyxyyyxYY XXXYxxY ('inD', '5')
+n9c0P: candidates 416922; PSL(2,p) p<=73 separated 416724, open 198 (decisive 112); S5-S8 separated 155, open 43 (decisive 3); PSL(2,p) 79<=p<=139 separated 15; FINAL OPEN 28 (decisive 0, R in D 28, other 0)
+  open-after-PSL73 by (status, P): [(('dec', '11'), 2), (('dec', '13'), 6), (('dec', '21'), 2), (('dec', '23'), 3), (('dec', '29'), 1), (('dec', '3'), 80), (('dec', '33'), 1), (('dec', '41'), 1), (('dec', '43'), 1), (('dec', '7'), 14), (('dec', '9'), 1), (('inD', '11'), 2), (('inD', '13'), 3), (('inD', '15'), 1), (('inD', '19'), 5), (('inD', '23'), 3), (('inD', '25'), 3), (('inD', '27'), 6), (('inD', '29'), 3), (('inD', '3'), 6), (('inD', '31'), 10), (('inD', '33'), 2), (('inD', '35'), 2), (('inD', '37'), 10), (('inD', '39'), 7), (('inD', '41'), 4), (('inD', '43'), 8), (('inD', '45'), 1), (('inD', '7'), 10)]
+  FINAL OPEN xxxxxxxxyXXXXXXXyyyxyyyxYXYYY XXXXYxxxY ('inD', '7')
+  FINAL OPEN xxxxxxxxyXXXXXXXyyyxyyyxYXYYY XXXXXXXXXXYxxxxxxxxxY ('inD', '19')
+  FINAL OPEN xxxxxxxxyXXXXXXXyyyxyyyxYXYYY XXXXXXXXXXXXXXXYxxxxxxxxxxxxxxY ('inD', '29')
+  FINAL OPEN xxxxxxxxyXXXXXXXyyyxyyyxYXYYY XXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxY ('inD', '31')
+  FINAL OPEN xxxxxxxxyXXXXXXXyyyxyyyxYXYYY XXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxY ('inD', '41')
+  FINAL OPEN xxxxxxxxyXXXXXXXyyyxyyyxYXYYY XXXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxxY ('inD', '43')
+  FINAL OPEN xxxxxxxxyxyyyxyXYYYXYYXXXXXXXXy XXXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxxY ('inD', '43')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXYYYXYxyyyxyyy XXXXXXXXXXXXXXYxxxxxxxxxxxxxY ('inD', '27')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXYYYXYxyyyxyyy XXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxY ('inD', '39')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY XXXXYxxxY ('inD', '7')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY XYYYXYYYXYYYXyxyyyxyyyxy ('inD', '7')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY XXXXXXXXXXYxxxxxxxxxY ('inD', '19')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY XXXXXXXXXXXXXXXYxxxxxxxxxxxxxxY ('inD', '29')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY XXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxY ('inD', '31')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY XXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxY ('inD', '41')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY XXXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxxY ('inD', '43')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXXyxyyyxyXYYYXYY XXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxY ('inD', '39')
+  FINAL OPEN xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy XXXXXXXXXXXXXXYxxxxxxxxxxxxxY ('inD', '27')
+  FINAL OPEN xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy XXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxY ('inD', '39')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXyyxyyyxyyyxYXYYYXYY XXXXYxxxY ('inD', '7')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXyyxyyyxyyyxYXYYYXYY XYYYXYYYXYYYXyxyyyxyyyxy ('inD', '7')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXyyxyyyxyyyxYXYYYXYY XXXXXXXXXXYxxxxxxxxxY ('inD', '19')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXyyxyyyxyyyxYXYYYXYY XXXXXXXXXXXXXXXYxxxxxxxxxxxxxxY ('inD', '29')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXyyxyyyxyyyxYXYYYXYY XXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxY ('inD', '31')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXyyxyyyxyyyxYXYYYXYY XXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxY ('inD', '41')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXyyxyyyxyyyxYXYYYXYY XXXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxxY ('inD', '43')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy XXXXXXXXXXXXXXYxxxxxxxxxxxxxY ('inD', '27')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy XXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxY ('inD', '39')
+n10c0: candidates 74193; PSL(2,p) p<=73 separated 74128, open 65 (decisive 43); S5-S8 separated 50, open 15 (decisive 1); PSL(2,p) 79<=p<=139 separated 2; FINAL OPEN 13 (decisive 0, R in D 13, other 0)
+  open-after-PSL73 by (status, P): [(('dec', '19'), 4), (('dec', '5'), 39), (('inD', '19'), 1), (('inD', '5'), 21)]
+  FINAL OPEN xxxxxxxxxyXXXXXXXXyyyxyyyxYXYYY XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxxyXXXXXXXXXXYYYXYxyyyxyyy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXYxyyyxyyyxYXYYYXy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxyxyyyxyyyyxYYXYYYXYXXXXXXXXy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXXyxyyyxyyXYYYXYYYXY XYXYYXYXYxyyxyxyyxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXXyyxyyyxyXYYXYYYXYY XYXYYXYXYxyyxyxyyxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXXY XXXyxxy ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXXy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXYYxyyyxyyyxYXYYYXyy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXyyXYYYXYxyyyxyyyxYY XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXYYXYYYXYxyyyxyyyxyy XXXYxxY ('inD', '5')
+
+## §3.4 Cl(9,4), the 21,503 classes not in Cl(9,2) (775,200 candidates); stages: PSL p<=37 | S5-S7 | PSL 41..73 | S8 | PSL 79..139
+separated: 754,964 | 10,817 | 9,192 | 138 | 76 ; open after each stage: 20,236 | 9,419 | 227 (decisive 180, R in D 47) | 89 (decisive 63, R in D 26) | 13 (decisive 0, R in D 13)
+  FINAL OPEN xxxxxxxxyXXXXXXXyyyxYXYYYXYxyXyxyyyxyXYYY XYXYYXYXYxyyxyxyyxY P 5 inD 1 outD 0 R 2,-1,3,-2
+  FINAL OPEN xxxxxxxxyXXXXXXXyyxyyyxyyyxyxyXYYYXYYYXYY XXXYxxY P 5 inD 1 outD 0 R 1,-1,0,-1
+  FINAL OPEN xxxxxxxyXXXXXXXyyyxyyyxyyxyXYYXYYXYYYXYYY XYXYYXYXYxyyxyxyyxY P 5 inD 1 outD 0 R 2,-1,3,-2
+  FINAL OPEN xxxxxxxxyXXXXXXXXyxyyyxyyyxyXYYXYYYXYYYXY XYXYYXYXYxyyxyxyyxY P 5 inD 1 outD 0 R 2,-1,3,-2
+  FINAL OPEN xxxxxxxxxyXXXXXXXXyxYXYYYXYYxyyyyxyyyxyXY XXXYxxY P 5 inD 1 outD 0 R 1,-1,0,-1
+  FINAL OPEN xxxxxxxxxyXXXXXXXXYYYYXYYYXYxyyyxyyyxyyyy XXXYxxY P 5 inD 1 outD 0 R 1,-1,0,-1
+  FINAL OPEN xxxxxxxxxyXXXXXXXXYxYXYYYXYYxyyyyxyyyxyXy XXXYxxY P 5 inD 1 outD 0 R 1,-1,0,-1
+  FINAL OPEN xxxxxxxxxyxYYXYYYXYxyyxyyyxyyXYXXXXXXXXXY XYXYYXYXYxyyxyxyyxY P 5 inD 1 outD 0 R 2,-1,3,-2
+  FINAL OPEN xxxxxxxxxyxyXyyyXyyxYYYYxYYYxYXYXXXXXXXXY XXXyxxy P 5 inD 1 outD 0 R 1,-1,0,-1
+  FINAL OPEN xxxxxxxxyxYYXYYYXYxxyXyxyyyxyyXYXXXXXXXXY XYXYYXYXYxyyxyxyyxY P 5 inD 1 outD 0 R 2,-1,3,-2
+  FINAL OPEN xxxxxxxyXXXXXXXyyXyyyXyxYxYYxyXyXYxYYYxYY XYxYxYYxYxYXyyXyXyy P 5 inD 1 outD 0 R 1,0,3,-1
+  FINAL OPEN xxxxxxxxxyXXXXXXXXYYYYxyyyxyyyxYXYYYXyyyy XXXYxxY P 5 inD 1 outD 0 R 1,-1,0,-1
+  FINAL OPEN xxxxxxxxxyXXXXXXXXyyyyXYYYXYxyyyxyyyxYYYY XXXYxxY P 5 inD 1 outD 0 R 1,-1,0,-1
+
+## §1.5 degree-9 transitive actions (GAP LowIndexSubgroupsFpGroup(G,9) + FactorCosetAction) on the 16 R-in-D survivors of Cl(9,2): 8 separated (certificates/round53_en_lowindex9_inD.txt), 8 open:
+OPEN xxxxxxxxyXXXXXXXyyyxyyyxYXYYY xyXYYYXYYYXyxyyy XXXYxxY transitive actions\
+OPEN xxxxxxxxxyXXXXXXXXYxyyyxyyyxYXYYYXy xyXYYYXYYYXyxyyy XXXYxxY transitive a\
+OPEN xxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXY xyXyyyXyxYYYxYYY XXXyxxy transitive a\
+OPEN xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy xyXYYYXYYYXyxyyy XXXYxxY transitive\
+OPEN xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy xyXYYYXYYYXyxyyy XXXYxxY transitive a\
+OPEN xxxxxxxxxyXXXXXXXXyyyxyyyxyyyxYXYYYXYYY xyXYYYXYYYXyxyyy XXXYxxY transiti\
+OPEN xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY xyXYYYXYYYXyxyyy XYXYYXYXYxyyxyxyyx\
+OPEN xxxxxxxxxyXXXXXXXXyyXYYYXYxyyyxyyyxYY xyXYYYXYYYXyxyyy XXXYxxY transitive\
+
+## §1.5 refined PSL test (pslc) on the 57 survivors of §§3.1-3.3, primes 3..139: 0 separated (certificates/round53_en_pslc_open.txt)
+
+## §1.6 W1 = xxxxxxxxyXXXXXXXyyyxyyyxYXYYY: status of the candidates R_k^-1 (k = 2..23) in the runs of §1.2 and §3.2
+open: k = 3, 4, 10, 15, 16, 21, 22 (k = 9 is the end state); separated by PSL(2,11): k = 2, 5, 6, 7, 8, 11, 12, 13, 14, 17, 18, 19, 20, 23
+PSL-orders of x in irreducible representations (python3 experiments/round53_en_xorder.py W1 11,13,19):
+11 reps 24 orders (x,y,irreducible): {(2, 3, False): 4, (3, 5, True): 8, (5, 5, False): 4, (6, 5, True): 4, (6, 6, True): 4}
+13 reps 20 orders (x,y,irreducible): {(7, 7, False): 12, (6, 13, True): 4, (6, 7, True): 4}
+19 reps 24 orders (x,y,irreducible): {(3, 5, True): 8, (5, 5, False): 8, (10, 5, False): 8}
+normal forms (python3 experiments/round53_en_nf.py W1):
+xxxxxxxxyXXXXXXXyyyxyyyxYXYYY Moldavanskii True rank 28 u = XY v = xyy
+  |k| of commutators: [('[x^1,y]', 2, 0), ('[x^2,y]', 6, 0), ('[x^3,y]', 10, 0), ('[x^4,y]', 14, 0), ('[x^5,y]', 18, 0), ('[x^6,y]', 22, 0), ('[x^7,y]', 26, 0), ('[x^8,y]', 5, 0), ('[x^9,y]', 7, 0), ('[x^10,y]', 11, 0), ('[x^11,y]', 15, 0), ('[x^12,y]', 19, 0), ('[y^1,x]', 2, 0), ('[y^2,x]', 4, 0), ('[y^3,x]', 6, 0), ('[y^4,x]', 8, 0), ('[y^5,x]', 41, 0), ('[y^6,x]', 105, 0), ('[y^7,x]', 200, 0), ('[y^8,x]', 357, 0)]
+GAP: R3 = x^5 (X^2 y)^2 in F(x,y): true; |<x,y | W1, R3, x^5, (X^2y)^2>| = 1; AbelianInvariants(<x,y | W1, R3>) = [ ]  =>  <x,y | W1, R3> = 1
+GAP: |<x,y | W1, R4, x^7, (X^3y)^2>|: coset enumeration exceeded 1 GB (open)
+
+## §3.5 class counts from the Round 48 rerun signatures (grep -c '^C ')
+Cl(n,0) = 1921 for n = 8..17 (r12,r17,r24,r31,r38,r43,r49,r54,r58,r62); Cl(n,2) = 8047 for n = 9..16 (r18,r27,r34,r42,r44,r52,r57,r61)
+Cl(n,4): n=9 29550 (r20), n=10 30716 (r28), n=11 31854 (r35), n=13 34130 (r45), n=14 35268 (r53): 30716 + 1138 (n - 10) for n = 10, 11, 13, 14
+
+## §1.5 (added) degree <= 9 transitive actions on the 54 survivors of §§3.2-3.4: 25 separated (certificates/round53_en_lowindex9_rest.txt; permcheck 25/0), 29 open:
+  OPEN xxxxxxxxyXXXXXXXyyyxyyyxYXYYY xyXYYYXYYYXyxyyy XXXXYxxxY
+  OPEN xxxxxxxxyXXXXXXXyyyxyyyxYXYYY xyXYYYXYYYXyxyyy XXXXXXXXXXYxxxxxxxxxY
+  OPEN xxxxxxxxyXXXXXXXyyyxyyyxYXYYY xyXYYYXYYYXyxyyy XXXXXXXXXXXXXXXYxxxxxxxxxxxxxxY
+  OPEN xxxxxxxxyXXXXXXXyyyxyyyxYXYYY xyXYYYXYYYXyxyyy XXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxY
+  OPEN xxxxxxxxyXXXXXXXyyyxyyyxYXYYY xyXYYYXYYYXyxyyy XXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxY
+  OPEN xxxxxxxxyXXXXXXXyyyxyyyxYXYYY xyXYYYXYYYXyxyyy XXXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxxY
+  OPEN xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY xyXYYYXYYYXyxyyy XXXXYxxxY
+  OPEN xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY xyXYYYXYYYXyxyyy XYYYXYYYXYYYXyxyyyxyyyxy
+  OPEN xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY xyXYYYXYYYXyxyyy XXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxY
+  OPEN xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY xyXYYYXYYYXyxyyy XXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxY
+  OPEN xxxxxxxxxyXXXXXXXXXyxyyyxyXYYYXYY xyXYYYXYYYXyxyyy XXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxY
+  OPEN xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy xyXYYYXYYYXyxyyy XXXXXXXXXXXXXXYxxxxxxxxxxxxxY
+  OPEN xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy xyXYYYXYYYXyxyyy XXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxY
+  OPEN xxxxxxxxxyXXXXXXXXyyxyyyxyyyxYXYYYXYY xyXYYYXYYYXyxyyy XXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxY
+  OPEN xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy xyXYYYXYYYXyxyyy XXXXXXXXXXXXXXYxxxxxxxxxxxxxY
+  OPEN xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy xyXYYYXYYYXyxyyy XXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxY
+  OPEN xxxxxxxxxxxyXXXXXXXXXXYYYXYxyyyxyyy xyXYYYXYYYXyxyyy XXXYxxY
+  OPEN xxxxxxxxxxyXXXXXXXXXYxyyyxyyyxYXYYYXy xyXYYYXYYYXyxyyy XXXYxxY
+  OPEN xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY xyXYYYXYYYXyxyyy XXXYxxY
+  OPEN xxxxxxxxxxyXXXXXXXXXXyyxyyyxyXYYXYYYXYY xyXYYYXYYYXyxyyy XYXYYXYXYxyyxyxyyxY
+  OPEN xxxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXXY xyXyyyXyxYYYxYYY XXXyxxy
+  OPEN xxxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXXy xyXYYYXYYYXyxyyy XXXYxxY
+  OPEN xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY xyXYYYXYYYXyxyyy XXXYxxY
+  OPEN xxxxxxxxyXXXXXXXXyxyyyxyyyxyXYYXYYYXYYYXY xyXYYYXYYYXyxyyy XYXYYXYXYxyyxyxyyxY
+  OPEN xxxxxxxxxyXXXXXXXXYYYYXYYYXYxyyyxyyyxyyyy xyXYYYXYYYXyxyyy XXXYxxY
+  OPEN xxxxxxxxxyXXXXXXXXYxYXYYYXYYxyyyyxyyyxyXy xyXYYYXYYYXyxyyy XXXYxxY
+  OPEN xxxxxxxxxyxYYXYYYXYxyyxyyyxyyXYXXXXXXXXXY xyXYYYXYYYXyxyyy XYXYYXYXYxyyxyxyyxY
+  OPEN xxxxxxxxxyxyXyyyXyyxYYYYxYYYxYXYXXXXXXXXY xyXyyyXyxYYYxYYY XXXyxxy
+  OPEN xxxxxxxyXXXXXXXyyXyyyXyxYxYYxyXyXYxYYYxYY xyXyyyXyxYYYxYYY XYxYxYYxYxYXyyXyXyy
