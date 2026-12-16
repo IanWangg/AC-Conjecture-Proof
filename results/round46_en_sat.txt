@@ -1,0 +1,34 @@
+# Round 46, track en: one torus-saturation step on Cl+(n,0) (research/round-46-en.md, section 2.3)
+# command: python3 -B experiments/round46_en_saturate.py $SC/tb/runs/sig_en${n}_und.txt n 2n+22 $SC/sat$n/runs/en${n}_s12.seeds $SC/tb/runs/en${n}_s12.seeds bball
+#   then WD=$SC/sat$n bash experiments/round40_en_run.sh experiments n und   (see experiments/round46_en_runs.sh sat)
+
+## n = 9 (saturation 8 min 16 s; printed line as recorded in this round's transcript)
+n=9 C=40: end states 2746, torus reps {'XXXXXXXXXYxxxxxxxxY': 2207, 'XXXYXXXYxyxxxyxY': 539}; balls computed 125 (sizes [(2799, 85), (16898, 1), (16901, 17), (16903, 22)]); end states inside an earlier ball 2621; frame mismatches 0; seed lines 39648
+
+## n = 10 (saturation 869 s, closure 21 s)
+n=10 C=42: end states 2908 (states 2908), torus reps {'XXXXXXXXXXYxxxxxxxxxY': 2325, 'XXXYXXXYxyxxxyxY': 583}; balls computed 135 (sizes [(3079, 85), (17462, 1), (17465, 22), (17467, 27)]); end states inside an earlier ball 2773; frame mismatches 0; seed lines 41376
+
+## closure on the saturated seeds, n = 9 (summary lines of sat9/runs/run_en9_und.txt)
+# seeds 39648: torus partners skipped 12, partner WL > 38 skipped 24924; seed T(2,P) reflections checked 39644 (outside D: 0); seed frame coincidences outside D 0; start nodes 2746 (classes 2375)
+# nodes 5864 (by depth: 1:2746 2:3118; by kind: plain:5864), classes 2400, frozen-family searches 2400 (hit budget: 0; skipped as explored components: 3464), states 16102, recorded states 16092
+# torus states met: T(2,17):2207 T(2,5):539
+# exact torus families (Round 36): enumerated 0 (start word longer than every partner bound: 0), words 0, block sequences 0; re-entries into a known family skipped 0, spawns into a known family 0, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 0; precomputed torus levels 6612 words (P+Q <= 
+# T(2,P) end states: reflection in D 2746, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 9.8s
+# family test (cap 44, budget 100000): classes 2400 (Stab infinite/large: 0), (component pair, tau) triples 2402, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+EXIT 0
+class sets: Cl+(9,0) 2402, saturated closure 2400; Cl+ minus saturated ['xxxxxxxxxxxxxxxxxyy', 'xxxxxyy']; saturated minus Cl+ 0
+
+## closure on the saturated seeds, n = 10 (summary lines of sat10/runs/run_en10_und.txt)
+# seeds 41376: torus partners skipped 12, partner WL > 40 skipped 25874; seed T(2,P) reflections checked 41372 (outside D: 0); seed frame coincidences outside D 0; start nodes 2908 (classes 2505)
+# nodes 6130 (by depth: 1:2908 2:3222; by kind: plain:6130), classes 2530, frozen-family searches 2530 (hit budget: 0; skipped as explored components: 3600), states 16724, recorded states 16712
+# torus states met: T(2,19):2325 T(2,5):583
+# exact torus families (Round 36): enumerated 0 (start word longer than every partner bound: 0), words 0, block sequences 0; re-entries into a known family skipped 0, spawns into a known family 0, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 0; precomputed torus levels 6612 words (P+Q <= 
+# T(2,P) end states: reflection in D 2908, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 11.0s
+# family test (cap 46, budget 100000): classes 2530 (Stab infinite/large: 0), (component pair, tau) triples 2532, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+EXIT 0
+class sets: Cl+(10,0) 2532, saturated closure 2530; Cl+ minus saturated ['xxxxxxxxxxxxxxxxxxxyy', 'xxxxxyy']; saturated minus Cl+ 0
+
+## n = 11, 12: not completed. The batch (experiments/round46_en_runs.sh sat) was stopped by this track at 01:22:55 UTC after the
+## n = 12 saturation step had run 18 min without finishing (n = 11 not started), to free the job slot for the exact f0 slices
+## (research/round-46-en.md section 4), which supersede the cap-L saturation: the saturation step only adds cap-L balls and cannot
+## reach slice words joined to the base partner only through longer partners.

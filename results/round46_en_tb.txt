@@ -1,0 +1,125 @@
+# Round 46, track en: torus-ball closures Cl+(n,0) of E(n) (research/round-46-en.md, sections 2.1-2.2)
+# seeds: experiments/round46_en_tballseeds.py n 2n+22 0 <Round 40 seeds> OUT bball; closure: experiments/round40_en_run.sh EXP n und
+# (wl = bwl = 2n+20, L = 2n+22, famtest L+4, Round 37/40 flags), each under nice -n 10, ulimit -v 3000000.
+# ball sizes (W_E frozen from R_n, R_n frozen from W_E) and run times:
+#   n=9 C=40 ball sizes [2798, 16898], seed lines 19706
+#   n=9 14s
+#   n=10 C=42 ball sizes [3078, 17462], seed lines 20550
+#   n=10 16s
+#   n=11 C=44 ball sizes [3358, 18026], seed lines 21394
+#   n=11 20s
+#   n=13 C=48 ball sizes [3918, 19154], seed lines 23082
+#   n=13 199s
+#   n=14 C=50 ball sizes [4198, 19718], seed lines 23926
+#   n=14 31s
+#   n=15 C=52 ball sizes [4478, 20282], seed lines 24770
+#   n=15 46s
+#   n=16 C=54 ball sizes [4758, 20846], seed lines 25614
+#   n=16 42s
+#   DONE
+== n = 9
+# seeds 19706: torus partners skipped 9, partner WL > 38 skipped 12401; seed T(2,P) reflections checked 19702 (outside D: 0); seed frame coincidences outside D 0; start nodes 2622 (classes 2375)
+# exact torus family 1: key 17,2:x1y1x8y1x8y1x9y1x8y1x8y1x1y1x8y1x9y1x9y1x8y1...|1
+# exact torus family 2: key 5,2:x1y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1...|1
+# nodes 5864 (by depth: 1:2622 2:3242; by kind: plain:5740 torus-reentry:124), classes 2402, frozen-family searches 2402 (hit budget: 0; skipped as explored components: 3462), states 16104, recorded states 16092
+# torus states met: T(2,17):2207 T(2,5):539
+# torus re-entry nodes created 124 (hub partners 0): T(2,17):39 T(2,5):85
+HUBSEP HUBSEP xxxxxyy... xxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYYXXyxxyxxy xyxyxY R 5,-3,8,-5 T(2,3): family keys differ (exact, Lemma K)
+# T(2,P) end states: reflection in D 2746, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 9.6s
+# signature: components 2402 (budget-full 0), classes with a component 2402, (class, double coset D F Stab(W)) pairs 2402, distinct T(2,.) end states 2746, nodes not processed (depth/maxnodes) 0
+# family test (cap 44, budget 100000): classes 2402 (Stab infinite/large: 0), (component pair, tau) triples 2410, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+EXIT 0
+== n = 10
+# seeds 20550: torus partners skipped 9, partner WL > 40 skipped 12861; seed T(2,P) reflections checked 20546 (outside D: 0); seed frame coincidences outside D 0; start nodes 2774 (classes 2505)
+# exact torus family 1: key 19,2:x1y1x9y1x9y1x10y1x9y1x9y1x1y1x9y1x10y1x10y1x9y1...|1
+# exact torus family 2: key 5,2:x1y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1...|1
+# nodes 6130 (by depth: 1:2774 2:3356; by kind: plain:5996 torus-reentry:134), classes 2532, frozen-family searches 2532 (hit budget: 0; skipped as explored components: 3598), states 16726, recorded states 16712
+# torus states met: T(2,19):2325 T(2,5):583
+# torus re-entry nodes created 134 (hub partners 0): T(2,19):49 T(2,5):85
+HUBSEP HUBSEP xxxxxyy... xxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYYXXyxxyxxy xyxyxY R 5,-3,8,-5 T(2,3): family keys differ (exact, Lemma K)
+# T(2,P) end states: reflection in D 2908, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 11.4s
+# signature: components 2532 (budget-full 0), classes with a component 2532, (class, double coset D F Stab(W)) pairs 2532, distinct T(2,.) end states 2908, nodes not processed (depth/maxnodes) 0
+# family test (cap 46, budget 100000): classes 2532 (Stab infinite/large: 0), (component pair, tau) triples 2540, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+EXIT 0
+== n = 11
+# seeds 21394: torus partners skipped 9, partner WL > 42 skipped 13321; seed T(2,P) reflections checked 21390 (outside D: 0); seed frame coincidences outside D 0; start nodes 2926 (classes 2635)
+# exact torus family 1: key 21,2:x10y1x10y1x11y1x20y1x11y1x11y1x10y1x11y1x11y1x20y1x11y1...|-1
+# exact torus family 2: key 5,2:x1y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1...|1
+# nodes 6396 (by depth: 1:2926 2:3470; by kind: plain:6252 torus-reentry:144), classes 2662, frozen-family searches 2662 (hit budget: 0; skipped as explored components: 3734), states 17344, recorded states 17332
+# torus states met: T(2,21):2443 T(2,5):627
+# torus re-entry nodes created 144 (hub partners 0): T(2,21):59 T(2,5):85
+HUBSEP HUBSEP xxxxxyy... xxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYYXXyxxyxxy xyxyxY R 5,-3,8,-5 T(2,3): family keys differ (exact, Lemma K)
+# T(2,P) end states: reflection in D 3070, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 13.6s
+# signature: components 2662 (budget-full 0), classes with a component 2662, (class, double coset D F Stab(W)) pairs 2662, distinct T(2,.) end states 3070, nodes not processed (depth/maxnodes) 0
+# family test (cap 48, budget 100000): classes 2662 (Stab infinite/large: 0), (component pair, tau) triples 2670, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+EXIT 0
+== n = 12
+# seeds 22238: torus partners skipped 9, partner WL > 44 skipped 13781; seed T(2,P) reflections checked 22234 (outside D: 0); seed frame coincidences outside D 0; start nodes 3078 (classes 2765)
+# exact torus family 1: key 23,2:x11y1x11y1x12y1x22y1x12y1x12y1x11y1x12y1x12y1x22y1x12y1...|-1
+# exact torus family 2: key 5,2:x1y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1...|1
+# nodes 6662 (by depth: 1:3078 2:3584; by kind: plain:6508 torus-reentry:154), classes 2792, frozen-family searches 2792 (hit budget: 0; skipped as explored components: 3870), states 17966, recorded states 17952
+# torus states met: T(2,23):2561 T(2,5):671
+# torus re-entry nodes created 154 (hub partners 0): T(2,23):69 T(2,5):85
+HUBSEP HUBSEP xxxxxyy... xxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYYXXyxxyxxy xyxyxY R 5,-3,8,-5 T(2,3): family keys differ (exact, Lemma K)
+# T(2,P) end states: reflection in D 3232, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 15.9s
+# signature: components 2792 (budget-full 0), classes with a component 2792, (class, double coset D F Stab(W)) pairs 2792, distinct T(2,.) end states 3232, nodes not processed (depth/maxnodes) 0
+# family test (cap 50, budget 100000): classes 2792 (Stab infinite/large: 0), (component pair, tau) triples 2800, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+EXIT 0
+== n = 13
+# seeds 23082: torus partners skipped 9, partner WL > 46 skipped 14241; seed T(2,P) reflections checked 23078 (outside D: 0); seed frame coincidences outside D 0; start nodes 3230 (classes 2895)
+EXIT 134
+== n = 14
+# seeds 23926: torus partners skipped 9, partner WL > 48 skipped 14701; seed T(2,P) reflections checked 23922 (outside D: 0); seed frame coincidences outside D 0; start nodes 3382 (classes 3025)
+# exact torus family 1: key 27,2:x13y1x13y1x14y1x26y1x14y1x14y1x13y1x14y1x14y1x26y1x14y1...|-1
+# exact torus family 2: key 5,2:x1y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1...|1
+# exact torus family 3: key 5,2:x1y1x1y1x3y1x3y1x3y1x1y1x3y1x3y1x3y1x3y1x3y1x3y1x1y1x3y1x3y1...|-724
+# nodes 7196 (by depth: 1:3382 2:3812 3:1 4:1; by kind: plain:7021 torus-reentry:175), classes 3053, frozen-family searches 3054 (hit budget: 0; skipped as explored components: 4142), states 19208, recorded states 19193
+# torus states met: T(2,27):2797 T(2,5):760
+# torus re-entry nodes created 175 (hub partners 0): T(2,27):89 T(2,5):86
+HUBSEP HUBSEP xxxxxyy... xxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYYXXyxxyxxy xyxyxY R 5,-3,8,-5 T(2,3): family keys differ (exact, Lemma K)
+HUBSEP HUBSEP xxxxxyy... xyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyyxyyxyyxyyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyy xyxyxY R 5,-3,8,-5 T(2,3): family keys differ (exact, Lemma K)
+# T(2,P) end states: reflection in D 3557, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 21.4s
+# signature: components 3054 (budget-full 0), classes with a component 3053, (class, double coset D F Stab(W)) pairs 3053, distinct T(2,.) end states 3557, nodes not processed (depth/maxnodes) 0
+# family test (cap 54, budget 100000): classes 3053 (Stab infinite/large: 0), (component pair, tau) triples 3069, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+EXIT 0
+== n = 15
+# seeds 24770: torus partners skipped 9, partner WL > 50 skipped 15161; seed T(2,P) reflections checked 24766 (outside D: 0); seed frame coincidences outside D 0; start nodes 3534 (classes 3155)
+# exact torus family 1: key 29,2:x14y1x14y1x15y1x28y1x15y1x15y1x14y1x15y1x15y1x28y1x15y1...|-1
+# exact torus family 2: key 5,2:x1y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1...|1
+# nodes 7460 (by depth: 1:3534 2:3926; by kind: plain:7276 torus-reentry:184), classes 3182, frozen-family searches 3182 (hit budget: 0; skipped as explored components: 4278), states 19824, recorded states 19812
+# torus states met: T(2,29):2915 T(2,5):803
+# torus re-entry nodes created 184 (hub partners 0): T(2,29):99 T(2,5):85
+HUBSEP HUBSEP xxxxxyy... xxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYYXXyxxyxxy xyxyxY R 5,-3,8,-5 T(2,3): family keys differ (exact, Lemma K)
+# T(2,P) end states: reflection in D 3718, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 33.4s
+# signature: components 3182 (budget-full 0), classes with a component 3182, (class, double coset D F Stab(W)) pairs 3182, distinct T(2,.) end states 3718, nodes not processed (depth/maxnodes) 0
+# family test (cap 56, budget 100000): classes 3182 (Stab infinite/large: 0), (component pair, tau) triples 3190, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+EXIT 0
+== n = 16
+# seeds 25614: torus partners skipped 9, partner WL > 52 skipped 15621; seed T(2,P) reflections checked 25610 (outside D: 0); seed frame coincidences outside D 0; start nodes 3686 (classes 3285)
+# exact torus family 1: key 31,2:x15y1x15y1x16y1x30y1x16y1x16y1x15y1x16y1x16y1x30y1x16y1...|-1
+# exact torus family 2: key 5,2:x1y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1...|1
+# nodes 7726 (by depth: 1:3686 2:4040; by kind: plain:7532 torus-reentry:194), classes 3312, frozen-family searches 3312 (hit budget: 0; skipped as explored components: 4414), states 20446, recorded states 20432
+# torus states met: T(2,31):3033 T(2,5):847
+# torus re-entry nodes created 194 (hub partners 0): T(2,31):109 T(2,5):85
+HUBSEP HUBSEP xxxxxyy... xxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYYXXyxxyxxy xyxyxY R 5,-3,8,-5 T(2,3): family keys differ (exact, Lemma K)
+# T(2,P) end states: reflection in D 3880, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 28.6s
+# signature: components 3312 (budget-full 0), classes with a component 3312, (class, double coset D F Stab(W)) pairs 3312, distinct T(2,.) end states 3880, nodes not processed (depth/maxnodes) 0
+# family test (cap 58, budget 100000): classes 3312 (Stab infinite/large: 0), (component pair, tau) triples 3320, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+EXIT 0
+
+== comparison with Round 45's closures (experiments/round46_en_compare.py tb/runs E45 9,...,16):
+n=9: |Cl+| = 2402, |Cl(n,0)| = 1921, Cl(n,0) in Cl+: True; c=2: |Cl(n,2)| = 8047, low(Cl(n,2)) - Cl(n,0) = 366 of which in Cl+ 366; low(Cl+) - Cl(n,2) = 115 [(15, 4), (17, 16), (18, 13), (19, 13), (20, 69)]; c=4: |Cl(n,4)| = 29550, low(Cl(n,4)) - Cl(n,0) = 509 of which in Cl+ 476; low(Cl+) - Cl(n,4) = 5 [(17, 1), (20, 4)]
+n=10: |Cl+| = 2532, |Cl(n,0)| = 1921, Cl(n,0) in Cl+: True; c=2: |Cl(n,2)| = 8047, low(Cl(n,2)) - Cl(n,0) = 366 of which in Cl+ 366; low(Cl+) - Cl(n,2) = 245 [(15, 9), (17, 33), (18, 28), (19, 35), (20, 140)]; c=4: |Cl(n,4)| = 30716, low(Cl(n,4)) - Cl(n,0) = 632 of which in Cl+ 593; low(Cl+) - Cl(n,4) = 18 [(17, 4), (20, 14)]
+n=11: |Cl+| = 2662, |Cl(n,0)| = 1921, Cl(n,0) in Cl+: True; c=2: |Cl(n,2)| = 8047, low(Cl(n,2)) - Cl(n,0) = 366 of which in Cl+ 366; low(Cl+) - Cl(n,2) = 375 [(15, 14), (17, 50), (18, 43), (19, 57), (20, 211)]; c=4: |Cl(n,4)| = 31855, low(Cl(n,4)) - Cl(n,0) = 753 of which in Cl+ 707; low(Cl+) - Cl(n,4) = 34 [(17, 8), (20, 26)]
+n=12: |Cl+| = 2792, |Cl(n,0)| = 1921, Cl(n,0) in Cl+: True; c=2: |Cl(n,2)| = 8047, low(Cl(n,2)) - Cl(n,0) = 366 of which in Cl+ 366; low(Cl+) - Cl(n,2) = 505 [(15, 19), (17, 67), (18, 58), (19, 79), (20, 282)]
+n=13: no Cl+ run
+n=14: |Cl+| = 3053, |Cl(n,0)| = 1921, Cl(n,0) in Cl+: True; c=2: |Cl(n,2)| = 8047, low(Cl(n,2)) - Cl(n,0) = 366 of which in Cl+ 366; low(Cl+) - Cl(n,2) = 766 [(11, 1), (15, 29), (17, 101), (18, 88), (19, 123), (20, 424)]; c=4: |Cl(n,4)| = 35268, low(Cl(n,4)) - Cl(n,0) = 1112 of which in Cl+ 1049; low(Cl+) - Cl(n,4) = 83 [(11, 1), (17, 20), (20, 62)]
+n=15: |Cl+| = 3182, |Cl(n,0)| = 1921, Cl(n,0) in Cl+: True; c=2: |Cl(n,2)| = 8047, low(Cl(n,2)) - Cl(n,0) = 366 of which in Cl+ 366; low(Cl+) - Cl(n,2) = 895 [(15, 34), (17, 118), (18, 103), (19, 145), (20, 495)]
+n=16: |Cl+| = 3312, |Cl(n,0)| = 1921, Cl(n,0) in Cl+: True; c=2: |Cl(n,2)| = 8047, low(Cl(n,2)) - Cl(n,0) = 366 of which in Cl+ 366; low(Cl+) - Cl(n,2) = 1025 [(15, 39), (17, 135), (18, 118), (19, 167), (20, 566)]
+
+== classes of Cl+(n,0) by WL - 2n (n = 12, 14, 15, 16):
+n=12 [(-17, 1), (1, 1), (11, 1), (12, 3), (13, 8), (14, 12), (15, 81), (16, 37), (17, 284), (18, 352), (19, 687), (20, 1325)]
+n=14 [(-21, 1), (1, 1), (11, 2), (12, 3), (13, 8), (14, 12), (15, 91), (16, 37), (17, 318), (18, 382), (19, 731), (20, 1467)]
+n=15 [(-23, 1), (1, 1), (11, 1), (12, 3), (13, 8), (14, 12), (15, 96), (16, 37), (17, 335), (18, 397), (19, 753), (20, 1538)]
+n=16 [(-25, 1), (1, 1), (11, 1), (12, 3), (13, 8), (14, 12), (15, 101), (16, 37), (17, 352), (18, 412), (19, 775), (20, 1609)]
+== classes first reached at depth > 1 (not torus-ball classes), n = 12: 27, all in Cl(12,0) (2 torus classes x^5y^2, x^23y^2 + 25 non-torus)

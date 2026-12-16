@@ -1,0 +1,163 @@
+# Round 46, track en: the exact f0 slice below L and the slice-seeded closures Cl^K(n,0) (research/round-46-en.md, section 4)
+# programs: experiments/round46_en_f0slice.py, round46_en_slclose.sh, round46_en_clsextra.py, round46_en_ballchk.py, round46_en_f1grow.py
+# work directory $SC = /tmp/claude-0/s/481689775154/scratchpad/en46 (bball = g++ -O2 experiments/round44_en_bball.cpp; open40 = experiments/round40_en_open.cpp)
+
+== (1) exact f0 slices: cd $SC/f0; python3 -B experiments/round46_en_f0slice.py n 2n+22 ../bball
+-- n = 9 (level-by-level program, run in $SC/f0/chk9; the all-levels variant gave the identical 2,376 extra words, 128 s)
+[cbound, by level] n=9 P=17 C=40: residue sequences by number of splits: [1, 176, 9884, 56428, 150184, 267800, 294524, 155860, 34226, 3168, 94]
+  (slice after level 0..10: 222, 4922, 16714, 19274, 19274, ..., 19274)
+slice: 19274 cyclic words (up to inversion) of length <= 40; by length [(16, 1), (19, 1), (29, 2), (30, 6), (31, 16), (32, 30), (33, 147), (34, 120), (35, 457), (36, 764), (37, 1156), (38, 2806), (39, 5540), (40, 8228)] (104.7s)
+iota-image of the slice: 19274 words, overlap with the slice 19274
+ball B(R_n; W_E; 40): 16898 words; ball in slice: True; slice minus ball: 2376 [(37, 160), (39, 1188), (40, 1028)]
+ball words failing the key test: 0
+-- n = 10 (all-levels variant, 312s)
+[cbound] n=10 P=19 C=42: residue sequences by number of splits: [1, 198, 10554, 66084, 205512, 427040, 555728, 393170, 124928, 15560, 654] (180.1s)
+slice: 20278 cyclic words (up to inversion) of length <= 42; by length [(16, 1), (19, 1), (31, 2), (32, 6), (33, 16), (34, 30), (35, 157), (36, 120), (37, 491), (38, 810), (39, 1196), (40, 2976), (41, 5884), (42, 8588)] (286.9s)
+iota-image of the slice: 20278 words, overlap with the slice 20278
+ball B(R_n; W_E; 42): 17462 words; ball in slice: True; slice minus ball: 2816 [(39, 200), (41, 1404), (42, 1212)]
+ball words failing the key test: 0
+-- n = 11 (all-levels variant, 546s)
+[cbound] n=11 P=21 C=44: residue sequences by number of splits: [1, 220, 11138, 74028, 260360, 640256, 1015248, 970844, 510664, 117884, 11388, 374] (366.4s)
+slice: 21282 cyclic words (up to inversion) of length <= 44; by length [(16, 1), (19, 1), (33, 2), (34, 6), (35, 16), (36, 30), (37, 167), (38, 120), (39, 525), (40, 856), (41, 1236), (42, 3146), (43, 6228), (44, 8948)] (530.5s)
+iota-image of the slice: 21282 words, overlap with the slice 21282
+ball B(R_n; W_E; 44): 18026 words; ball in slice: True; slice minus ball: 3256 [(41, 240), (43, 1620), (44, 1396)]
+ball words failing the key test: 0
+
+== (2) second check, n = 9: python3 -B experiments/round46_en_ballchk.py 9 2 ../bball (frozen-move balls of R_9 above the cap)
+n=9 cap 42: ball 60147 words; words of length <= L: 17794; outside the slice: 0; extra slice words reached: 896 of 2376 (41s)
+n=9 cap 44: ball 212767 words; words of length <= L: 18644; outside the slice: 0; extra slice words reached: 1746 of 2376 (153s)
+cap 46 (separate run, 7 min 53 s): new classes (41): with a word in the cap-46 ball: 41
+
+== (3) classes of the extra slice words (independent canonicaliser): python3 -B experiments/round46_en_clsextra.py n slice_n<n>_C<L>.txt $SC/tb/runs/cls_en<n>_und.txt [$SC/sat9/runs/cls_en9_und.txt]
+   (WL-2n, membership in the dumps: '01' = in Cl+(n,0) and in the second dump, '--' = in neither)
+n=9: 2376 extra slice words; classification (WL-2n, membership in dumps) ->
+   (19, '--') 82
+   (19, '01') 148
+   WL>bwl 2146
+classes in none of the dumps: 41
+    xxxxxxxxxyXXXXXXYYYYXYYYXyxyyyxyXyXXy 37 from XXXXXXXXXYxxYxYXYYYXYxyyyxyyyyxxxxxxY
+n=10: 2816 extra slice words; classification (WL-2n, membership in dumps) ->
+   (19, '-') 102
+   (19, '0') 176
+   WL>bwl 2538
+classes in none of the dumps: 51
+n=11: 3256 extra slice words; classification (WL-2n, membership in dumps) ->
+   (19, '-') 122
+   (19, '0') 204
+   WL>bwl 2930
+classes in none of the dumps: 61
+
+== (4) slice-seeded closures Cl^K(n,0): SC=$SC bash experiments/round46_en_slclose.sh n
+-- n = 9
+# seeds 22082: torus partners skipped 9, partner WL > 38 skipped 14547; seed T(2,P) reflections checked 22078 (outside D: 0); seed frame coincidences outside D 0; start nodes 2702 (classes 2416)
+HUBSEP xxxxxyy xxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYYXXyxxyxxy xyxyxY R 5,-3,8,-5 T(2,3): family keys differ (exact, Lemma K)
+# nodes 5946 (by depth: 1:2702 2:3244; by kind: plain:5820 torus-reentry:126), classes 2442, frozen-family searches 2442 (hit budget: 0; skipped as explored components: 3504), states 16313, recorded states 16302
+# torus states met: T(2,17):2248 T(2,5):580
+# exact torus families (Round 36): enumerated 1 (start word longer than every partner bound: 1), words 1, block sequences 0; re-entries into a known family skipped 125, spawns into a known family 0, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 1; precomputed 
+# T(2,P) end states: reflection in D 2828, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 12.6s
+# family test (cap 44, budget 100000): classes 2442 (Stab infinite/large: 0), (component pair, tau) triples 2447, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+EXIT 0
+class sets: Cl+(9,0) 2402, Cl^K(9,0) 2442; Cl+ minus Cl^K ['xxxxxxxxxxxxxxxxxyy']; Cl^K minus Cl+ 41, by WL-2n [(19, 41)]
+-- n = 10
+# seeds 23366: torus partners skipped 9, partner WL > 40 skipped 15399; seed T(2,P) reflections checked 23362 (outside D: 0); seed frame coincidences outside D 0; start nodes 2874 (classes 2556)
+HUBSEP xxxxxyy xxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYYXXyxxyxxy xyxyxY R 5,-3,8,-5 T(2,3): family keys differ (exact, Lemma K)
+# nodes 6232 (by depth: 1:2874 2:3358; by kind: plain:6096 torus-reentry:136), classes 2582, frozen-family searches 2582 (hit budget: 0; skipped as explored components: 3650), states 16985, recorded states 16972
+# torus states met: T(2,19):2376 T(2,5):634
+# exact torus families (Round 36): enumerated 1 (start word longer than every partner bound: 1), words 1, block sequences 0; re-entries into a known family skipped 135, spawns into a known family 0, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 1; precomputed 
+# T(2,P) end states: reflection in D 3010, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 23.9s
+# family test (cap 46, budget 100000): classes 2582 (Stab infinite/large: 0), (component pair, tau) triples 2587, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+EXIT 0
+class sets: Cl+(10,0) 2532, Cl^K(10,0) 2582; Cl+ minus Cl^K ['xxxxxxxxxxxxxxxxxxxyy']; Cl^K minus Cl+ 51, by WL-2n [(19, 51)]
+-- n = 11
+# seeds 24650: torus partners skipped 9, partner WL > 42 skipped 16251; seed T(2,P) reflections checked 24646 (outside D: 0); seed frame coincidences outside D 0; start nodes 3046 (classes 2696)
+HUBSEP xxxxxyy xxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYYXXyxxyxxy xyxyxY R 5,-3,8,-5 T(2,3): family keys differ (exac
+# nodes 6518 (by depth: 1:3046 2:3472; by kind: plain:6372 torus-reentry:146), classes 2722, frozen-family searches 2722 (hit budget: 0; skipped as explored components: 3796), states 17653, recorded states 17642
+# torus states met: T(2,21):2504 T(2,5):688
+# exact torus families (Round 36): enumerated 1 (start word longer than every partner bound: 1), words 1, block sequences 0; re-entries into a known family skipped 145, spawns into a known family 0, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 1; precomputed 
+# T(2,P) end states: reflection in D 3192, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 20.5s
+# family test (cap 48, budget 100000): classes 2722 (Stab infinite/large: 0), (component pair, tau) triples 2727, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+EXIT 0
+class sets: Cl+(11,0) 2662, Cl^K(11,0) 2722; Cl+ minus Cl^K ['xxxxxxxxxxxxxxxxxxxxxyy']; Cl^K minus Cl+ 61, by WL-2n [(19, 61)]
+
+== (5) f1 cap growth, n = 9: python3 -B experiments/round46_en_f1grow.py 9 4 ../bball f1extra_n9.txt
+n=9 cap 40: ball 2798 words, of length <= L: 2798 (new vs cap L: 0) 2.8s
+n=9 cap 42: ball 8710 words, of length <= L: 3060 (new vs cap L: 262) 7.3s
+n=9 cap 44: ball 26577 words, of length <= L: 3538 (new vs cap L: 740) 27.4s
+n=9 cap 46: ball 95759 words, of length <= L: 4720 (new vs cap L: 1922) 76.8s
+n=9 cap 48: ball 324654 words, of length <= L: 4904 (new vs cap L: 2106) 315.1s
+classes of the 2106 extra f1 words (canonicaliser as in (3), frozen W_E): [('WL>bwl', 1854), ((19, True), 252)] (True = class of Cl^K(9,0)); new classes 0
+
+== (1') n = 12 (level-by-level program; 1,547 s wall, of which about 13 min the job was paused (kill -STOP) for the second checks of (2) and the n = 9 rerun)
+  level 0 done: 1 sequences, slice so far 222 (0.0s)
+  level 1 done: 242 sequences, slice so far 5186 (0.8s)
+  level 2 done: 11956 sequences, slice so far 19006 (6.1s)
+  level 3 done: 86740 sequences, slice so far 22286 (31.6s)
+  level 4 done: 347720 sequences, slice so far 22286 (783.4s)
+  level 5 done: 964832 sequences, slice so far 22286 (1058.2s)
+  level 6 done: 1710576 sequences, slice so far 22286 (1282.7s)
+  level 7 done: 1835392 sequences, slice so far 22286 (1431.2s)
+  level 8 done: 1154688 sequences, slice so far 22286 (1506.2s)
+  level 9 done: 375324 sequences, slice so far 22286 (1525.1s)
+  level 10 done: 48844 sequences, slice so far 22286 (1527.3s)
+  level 11 done: 2142 sequences, slice so far 22286 (1527.3s)
+[cbound, by level] n=12 P=23 C=46: residue sequences by number of splits: [1, 242, 11956, 86740, 347720, 964832, 1710576, 1835392, 1154688, 375324, 48844, 2142]
+slice: 22286 cyclic words (up to inversion) of length <= 46; by length [(16, 1), (19, 1), (35, 2), (36, 6), (37, 16), (38, 30), (39, 177), (40, 120), (41, 559), (42, 902), (43, 1276), (44, 3316), (45, 6572), (46, 9308)] (1527.3s)
+iota-image of the slice: 22286 words, overlap with the slice 22286
+ball B(R_n; W_E; 46): 18590 words; ball in slice: True; slice minus ball: 3696 [(43, 280), (45, 1836), (46, 1580)]
+ball words failing the key test: 0
+
+== (3') classes of the extra slice words, n = 12
+n=12: 3696 extra slice words; classification (WL-2n, membership in dumps) ->
+   (19, '-') 142
+   (19, '0') 232
+   WL>bwl 3322
+classes in none of the dumps: 71
+
+== (4') slice-seeded closure Cl^K(12,0)
+# seeds 25934: torus partners skipped 9, partner WL > 44 skipped 17103; seed T(2,P) reflections checked 25930 (outside D: 0); seed frame coincidences outside D 0; start nodes 3218 (classes 2836)
+HUBSEP xxxxxyy xxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYYXXyxxyxxy xyxyxY R 5,-3,8,-5 T(2,3): fami
+# nodes 6804 (by depth: 1:3218 2:3586; by kind: plain:6648 torus-reentry:156), classes 2862, frozen-family searches 2862 (hit budget: 0; skipped as explored components: 3942), states 18325, recorded states 18312
+# torus states met: T(2,23):2632 T(2,5):742
+# exact torus families (Round 36): enumerated 1 (start word longer than every partner bound: 1), words 1, block sequences 0; re-entries into a known family skipped 155, spawns into a known family 0, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 1; precomputed 
+# T(2,P) end states: reflection in D 3374, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 26.1s
+# family test (cap 50, budget 100000): classes 2862 (Stab infinite/large: 0), (component pair, tau) triples 2867, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+EXIT 0
+class sets: Cl+(12,0) 2792, Cl^K(12,0) 2862; Cl+ minus Cl^K ['xxxxxxxxxxxxxxxxxxxxxxxyy']; Cl^K minus Cl+ 71, by WL-2n [(19, 71)]
+
+== summary (n = 9-12, all affine): slice 19274 + 1004(n-9); cap-L ball 16898 + 564(n-9); extra 2376 + 440(n-9); new classes 41 + 10(n-9);
+   Cl^K(n,0): classes 2442 + 140(n-9), nodes 5946 + 286(n-9), T(2,.) end states 2828 + 182(n-9) (all in D), family-test triples 2447 + 140(n-9) (all in D)
+
+== (6) height 2, n = 9: exact f0 slice at cap 42 and the closure Cl^K(9,2) (wl = bwl = 40, L = 42, family test 46)
+   cd $SC/f0c2; python3 -B experiments/round46_en_f0slice.py 9 42 ../bball   (454 s)
+  level 0 done: 1 sequences, slice so far 223 (0.1s)
+  level 1 done: 176 sequences, slice so far 6859 (2.9s)
+  level 2 done: 13766 sequences, slice so far 40175 (22.4s)
+  level 3 done: 111300 sequences, slice so far 66135 (60.4s)
+  level 4 done: 358300 sequences, slice so far 69235 (115.9s)
+  level 5 done: 719110 sequences, slice so far 69235 (205.8s)
+  level 6 done: 1004598 sequences, slice so far 69235 (298.0s)
+  level 7 done: 808968 sequences, slice so far 69235 (382.4s)
+  level 8 done: 308414 sequences, slice so far 69235 (412.0s)
+  level 9 done: 54516 sequences, slice so far 69235 (415.0s)
+  level 10 done: 4326 sequences, slice so far 69235 (415.3s)
+  level 11 done: 114 sequences, slice so far 69235 (415.3s)
+[cbound, by level] n=9 P=17 C=42: residue sequences by number of splits: [1, 176, 13766, 111300, 358300, 719110, 1004598, 808968, 308414, 54516, 4326, 114]
+slice: 69235 cyclic words (up to inversion) of length <= 42; by length [(16, 1), (19, 1), (29, 2), (30, 6), (31, 16), (32, 30), (33, 147), (34, 120), (35, 457), (36, 764), (37, 1156), (38, 2806), (39, 5540), (40, 8228), (41, 19472), (42, 30489)] (415.4s)
+iota-image of the slice: 69235 words, overlap with the slice 69235
+ball B(R_n; W_E; 42): 60147 words; ball in slice: True; slice minus ball: 9088 [(37, 80), (39, 756), (40, 644), (41, 3036), (42, 4572)]
+ball words failing the key test: 0
+   seeds: python3 -B experiments/round46_en_tballseeds.py 9 42 0 $E45/capr/runs/en9_s12.seeds $SC/slc2/runs/base_c2.seeds bball  (B1(42) 8710 + B0(42) 60147 words, 68867 lines)
+          + 9088 lines 'R_9,w 1,0,0,1' (slice_n9_C42.txt); WD=$SC/slc2 WLX=40 LX=42 TAGX=d2 bash experiments/round40_en_run.sh experiments 9 und  (61 s)
+# seeds 77955: torus partners skipped 9, partner WL > 40 skipped 50353; seed T(2,P) reflections checked 77951 (outside D: 0); seed frame coincidences outside D 0; start nodes 9503 (classes 9009)
+# nodes 22629 (by depth: 1:9503 2:13123 3:3; by kind: plain:21695 torus-reentry:934), classes 9076, frozen-family searches 9076 (hit budget: 0; skipped as explored components: 13553), states 62136, recorded states 62113
+# torus states met: T(2,17):7970 T(2,5):2467
+# hub classes met 1; hub nodes 1; Lemma-S T(2,.) partner tests 1: R in D 0, R outside D 1 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 1, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# exact torus families (Round 36): enumerated 1 (start word longer than every partner bound: 1), words 1, block sequences 0; re-entries into a known family skipped 933, spawns into a known family 0, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 1; precomputed 
+# T(2,P) end states: reflection in D 10437, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 44.9s
+# family test (cap 46, budget 100000): classes 9076 (Stab infinite/large: 0), (component pair, tau) triples 9082, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+EXIT 0
+Cl(9,2) (Round 45) 8047 classes, Cl^K(9,2) 9076
+Cl(9,2) minus Cl^K(9,2): 1 ['xxxxxxxxxxxxxxxxxyy'] [(1, 1)]
+Cl^K(9,2) minus Cl(9,2): 1030, by WL-2n [(15, 4), (17, 16), (18, 13), (19, 54), (20, 69), (21, 654), (22, 220)]; of them in Cl(9,4): 671
+Cl^K(9,0) subset of Cl^K(9,2): True
+Cl(9,4) classes of WL <= 2n+22: 8718, of them in Cl^K(9,2): 8717; missing: ['xxxxxxxxxxxxxxxxxyy']

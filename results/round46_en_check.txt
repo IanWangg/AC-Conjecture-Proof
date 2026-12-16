@@ -1,0 +1,55 @@
+# Round 46, track en: second checks and side computations (research/round-46-en.md)
+
+== (1) independent canonicaliser on the two base torus balls (experiments/round46_en_tballcls.py 12 46 bball tb/runs/cls_en12_und.txt):
+n=12: independent canonicaliser: 2765 classes of WL <= 44 from the two balls (torus words 3, WL > bwl 13781); all in the closure class dump: True; closure classes not from the balls: 27
+   (engine, same seeds: 'partner WL > 44 skipped 13781', 'start nodes 3078 (classes 2765)', torus partners skipped 9 = 3 + the 6 torus lines of the Round 40 seeds)
+
+== (2) Cl+(12,0) without the Round 40 (r25orb) seed lines (experiments/round46_en_runs.sh nob):
+# seeds 22228: torus partners skipped 3, partner WL > 44 skipped 13781; seed T(2,P) reflections checked 22228 (outside D: 0); seed frame coincidences outside D 0; start nodes 3078 (classes 2765)
+# nodes 6662 (by depth: 1:3078 2:3584; by kind: plain:6508 torus-reentry:154), classes 2792, frozen-family searches 2792 (hit budget: 0; skipped as explored components: 3870), states 17966, recorded states 17952
+# T(2,P) end states: reflection in D 3232, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 19.4s
+# signature: components 2792 (budget-full 0), classes with a component 2792, (class, double coset D F Stab(W)) pairs 2792, distinct T(2,.) end states 3232, nodes not processed (depth/maxnodes) 0
+EXIT 0
+class set equal to Cl+(12,0) with the Round 40 seeds: True (2792 classes)
+
+== (3) cap growth of the base torus balls, n = 9, C = L = 40 (experiments/round46_en_capgrow.py 9 bball; 4 min 54 s):
+WE|Rn n=9: |ball(C)|=2798 |ball(42)|=8710, words of length <= C in ball(42) not in ball(C): 262 [(37, 116), (39, 146)]
+WE|Rn n=9: |ball(C)|=2798 |ball(44)|=26577, words of length <= C in ball(44) not in ball(C): 740 [(37, 238), (39, 502)]
+Rn|WE n=9: |ball(C)|=16898 |ball(42)|=60147, words of length <= C in ball(42) not in ball(C): 896 [(37, 80), (39, 432), (40, 384)]
+Rn|WE n=9: |ball(C)|=16898 |ball(44)|=212767, words of length <= C in ball(44) not in ball(C): 1746 [(37, 150), (39, 864), (40, 732)]
+
+== (4) the f0 key (experiments/round46_en_f0key.py):
+9 syllables 22 weight 85 = 9n+4: True exponents (symmetric reps) {-8: 6, -1: 2, 8: 3} chi -1
+12 syllables 22 weight 112 = 9n+4: True exponents (symmetric reps) {-11: 6, -1: 2, 11: 3} chi -1
+20 syllables 22 weight 184 = 9n+4: True exponents (symmetric reps) {-19: 6, -1: 2, 19: 3} chi -1
+n = 5..80: mismatches 0
+
+== (5) classification of the base-ball classes against Round 45's closures, n = 13 (scratch tball2.py, cap 2n+20 = 46):
+   (WL - 2n, membership in Cl(13,0) Cl(13,2) Cl(13,4), torus partner length in the canonical frame <= L) -> classes
+WE|Rn ball 1101 classes 551
+Rn|WE ball 6306 classes 2560
+(11, 'A24', 'tL') 1
+(12, 'A24', 'tL') 3
+(13, 'A24', 'tL') 8
+(14, 'A24', 'tL') 12
+(15, '--4', 'tL') 24
+(15, '-24', 'tL') 12
+(15, 'A24', 'tL') 50
+(16, 'A24', 'tL') 37
+(17, '---', 'tL') 16
+(17, '--4', 'tL') 68
+(17, '-24', 'tL') 44
+(17, 'A24', 'tL') 171
+(18, '--4', 'tL') 73
+(18, '-24', 'tL') 36
+(18, 'A24', 'tL') 255
+(19, '--4', 'tL') 74
+(19, '-24', 'tL') 38
+(19, 'A24', 'tL') 496
+(20, '---', 'tL') 50
+(20, '--4', 'tL') 303
+(20, '-24', 'tL') 180
+(20, 'A24', 'tL') 861
+   ('A' = in Cl(13,0), '2' = in Cl(13,2), '4' = in Cl(13,4); 'tL' = the torus partner of the class has length <= 2n+22 in the
+    class's canonical frame).  So already the cap-(2n+20) balls contain 16 + 50 = 66 classes of WL <= 2n+20 that none of
+    Cl(13,0), Cl(13,2), Cl(13,4) contains (Cl+(13,0) itself aborted, see round46_en_tb.txt).
