@@ -1,0 +1,442 @@
+# Round 45 exact (research/round-45-exact.md section 2.2): ball validation of DR_2.
+# Part 1: 200 random C(7) \ P3 lines with 2P2 < n (40 each from V22 bwl 24, F3 bwl 21, E562 bwl 32, V20b bwl 25, V20b bwl 27;
+#   experiments/round45_exact_dr2.py lines LINES 45 40 0 2 lt), u = Dehn reduction of s, LM = max(|u|, 3(n-P3)-1), cap LM + 2m + 2
+#   (<= 60), budget 400,000: open42 --ballwords (109 s), then TLIM=60 round45_exact_dr2.py compare (42 s; non-singular cores).
+# Input lines:
+IN xxxxxyXXXXyyyyyXXyyXyyXy xYxYYYYYY 44 400000 32
+IN xxxxxyXXXXXyxYxYYXYxxYY xYxYxYxYxYYY 43 400000 29
+IN xxxyXXYxyyyxYXYxxyXyxyXy xyyyyxY 41 400000 29
+IN xxxxxxxyxYYXXXXXXyxyy xyxyxyxyxY 45 400000 29
+IN xxxxxyxYYXYYXXXyyXXXXXY xyxyxyxyxY 44 400000 32
+IN xxxxxyyxxYXXYYXXyyXYxyy xyxyxyxyxY 43 400000 29
+IN xxxxxxxyXXXXXyxYYYxYYXY xYxYxYxYxYYY 39 400000 23
+IN xxxxxyXyyXXXXYxYXyxYYYYY xYxYYYYYY 45 400000 35
+IN xxxxxxyxyyXyxYXXXXXYxyy xyxyxyxyxyyy 40 400000 26
+IN xxxxxyXYxYXXXXyxyXYXyXYY xyyyyxY 40 400000 26
+IN xxxxxxxxyXXXyyXYXyyxyXY xyxyxyxyxyyy 45 400000 29
+IN xxxxxxxyxyxYXYYYYYXXXXXY xyxYYYY 46 400000 32
+IN xxxxxxyXXyyXXXYYXXXyXyy xYxYxYxYxYYY 44 400000 32
+IN xxxxxyXyyXyxxYXXXyyyyxYY xyyyyxY 47 400000 35
+IN xxxxxxxyxYYXXXXXXYxyyyy xyxyxyxyxY 48 400000 32
+IN xxxxxxyXXXXYxyxYYYXYxYXY xyxYYYY 44 400000 32
+IN xxxxxyXyxyXXXXYxyyxYxyXy xyyyyxY 43 400000 29
+IN xxxxyXXXXyxYYYYXyxyyxYXY xyxYYYY 46 400000 32
+IN xxxxxxxyXXXXXyyyXyXYYXy xYxYYYYYY 43 400000 29
+IN xxxxxxxxyXXXyXyXYxYXyyyy xyyyyxY 48 400000 32
+IN xxxyXXyxyXXYxxYXyyyXYYXY xyxYYYY 43 400000 29
+IN xxxxxxyXXXXYYXyxxYY xyxYxYxYxY 35 400000 23
+IN xxxxxxxyXXXXXYYXyyxYxYY xyxYxYxYxY 43 400000 29
+IN xxxxxyXXXXXYxxyXYXyXYY xyyyyxY 44 400000 32
+IN xxxxxyXXXYYxyxYYXXXyxyXY xyxYYYY 47 400000 35
+IN xxxxxxyXYYXyyXXXyxYYxYY xyxYxYxYxY 44 400000 32
+IN xxxxxyXYYXXXXyxyyxYYxyy xyxyxyxyxY 41 400000 29
+IN xxxxxxxxyXXXXXYYXyyxyyy xyxyxyxyxyyy 36 400000 20
+IN xxxxyXXYYYxyxYXXXYxxxYXY xyxYYYY 47 400000 35
+IN xxxxyXyyXXXYxYXXXYxxYxyy xyyyyxY 49 400000 35
+IN xxxxxxxyXXYXYYxyXXXyxyy xyxyxyxyxY 43 400000 29
+IN xxxxxxyXXXXXyxYxYYXYYYXy xYxYYYYYY 47 400000 35
+IN xxxxxxxyXyyXXXXYxyyy xyyyyxY 43 400000 29
+IN xxxxxyXXYxYXXXXYxyXyXYY xyyyyxY 40 400000 26
+IN xxxxxyXXXXyxyyXyXYYXXXY xyxYxYxYxY 40 400000 26
+IN xxxxxxyXXXYXYXXyxxxYYYYY xyxYYYY 41 400000 29
+IN xxxxxxxyyxyXXYYXXYYXyyy xyxyxyxyxY 46 400000 32
+IN xxxxxxxxyXXXXyxYYYXYXYYY xyxYYYY 45 400000 29
+IN xxxxxyXXXXXyyXYXXYxYXY xxyxxyxxyxYxy 40 400000 26
+IN xxxxxxyXXXXXYxxyyxyyXYY xyxyxyxyxY 44 400000 32
+IN xxxxyyxYxYXYYYXYYXyyy xyyyxYYYY 36 400000 26
+IN xxxyXyyXYYXyyXXyXYY xyxYxYxYxY 36 400000 26
+IN xxxyxYYYxyxYXYYXXXy xYxYxYxYxYYY 36 400000 26
+IN xxxyxyXYYxyXYXYxYYXyy xxxxYXY 41 400000 29
+IN xxxxxyxxxyXyyxyXXXXXY xyxyxyxyxyyy 35 400000 23
+IN xxxxyXyXYXyXYxyxxYYXy xxxxxyy 39 400000 29
+IN xxxxxyxYYxyyyyxYXY xxxxxxxxxyxxxxy 36 400000 26
+IN xxxyXyyXYYXyyxyxYYxyy xyxyxyxyxyyy 40 400000 26
+IN xxxxyxyyXYYXyXyXYXXXY xyxYxYxYxY 38 400000 26
+IN xxxxyyxyXYYXyxYYXyy xyxyxyxyxY 36 400000 26
+IN xxxyXYXyyxYXyXYYxxxyy xyxyxyxyxY 38 400000 26
+IN xxxxxyxYxyxYYYXyxYYYY xyxYxYxYxY 38 400000 26
+IN xxxxxyXyXYYxyXXYYxYYY xYxYxYxYxYYY 39 400000 29
+IN xxxyXXYxyxYYYXXyXYXY xyxyyyyyy 39 400000 29
+IN xxxxxxyXYYXyxxyXXyy xxxyxyxyxyxy 38 400000 26
+IN xxxyxYYXyxyXXyxyy xyxyxyxyxyyy 33 400000 23
+IN xxxyXyXYYxyyxYXYxyXyy xxyXyxxyXyXYYxYXy 36 400000 26
+IN xxxyXyxxyyyxYXYXYxYXy xxyxxyxxyxxyy 35 400000 23
+IN xxxxyyxyXyXyXyxyxYXyy xxyyyyy 41 400000 29
+IN xxxyxyyyxYxYXXXyyXY xyxyxyxyxyyy 32 400000 20
+IN xxxxyXXyxxxyXYYYxyyXy xxxxyXy 35 400000 23
+IN xxyxxyxyXyXyXYYXXYYxy xyxyxyxyXy 37 400000 23
+IN xxxyxxYXyxxyxYYxyyy xxxyxxxyxxxyxxxyxy 36 400000 26
+IN xxxxxxyXYYXXyyxyXyy xyxyxyxyxyyy 35 400000 23
+IN xxxxxyXXXYYYXYXyXyyy xyxYYYY 37 400000 23
+IN xxxxyXXXYYYXXYYxyXYXy xyxyxyxyxyyy 39 400000 29
+IN xxxxyxxxyXyXyXYXyyxYY xxxxyXy 39 400000 29
+IN xxxyxYXXYYYXYxyXY xxyXYxyxYXXYYXy 33 400000 23
+IN xxyxYxYXYXyXYYxxYXXy xYxYYYYYY 39 400000 29
+IN xxxyxYXXYYYxyXYxYXyXy xxYYYYY 39 400000 29
+IN xxxyxyXyXyXYxyXXYYXy xxYYYYY 36 400000 26
+IN xxxxxyXYYXXyXyxYYXyy xxxxyXy 39 400000 29
+IN xxxyxxyxYYYXXYXyXXYxY xyXyXyXyXy 41 400000 29
+IN xxxxxyXYxYYXYYXyXYXy xYxYYYYYY 39 400000 29
+IN xxxyXyxxYXXyXYYYXyXY xyyyyxY 39 400000 29
+IN xxxyxyxyyXyXXXYxYYxyy xyxyxyxyxyyy 39 400000 29
+IN xxxxxyxYYXXXYXYxyyyy xxxxxxyxy 39 400000 29
+IN xxxyXXyyyxYXYxYxYXXYY xyXyXyXyXy 39 400000 29
+IN xxyxyXXyyXXyxyyXYXXyy xyxYYYYYY 36 400000 26
+IN xxxxxxyXYYXYXYXyyxyyy xyxyxyxyxY 41 400000 29
+IN xxxxyXXYYXXXyXYYxxxyyxyXYYYXXy xxxxyXXXy 57 400000 41
+IN xxxyxyxxYXYXYYYxxYxxYXyXXyXXyXY xyxyxYXYXY 60 400000 44
+IN xxxxyxxxxyxyXYYYXYYYXyXXXYXXXXyy xxxxyXXXy 59 400000 41
+IN xxxxyxyXyyXXyxxxYYYXYxyyyXXXYxyy xxxxyXXXy 58 400000 38
+IN xxxxyxxyXXyXYYYXYYYXyxyyyyXy xxxxyXXXy 53 400000 41
+IN xxxxyxYXXXXyyxyXYYYXYYYXyy xxxxyXXXy 47 400000 35
+IN xxxxyXXXyxYXYYYXYxyxxxYXXXXyxyyy xxxxyXXXy 50 400000 32
+IN xxxyxxxyXyyxYYYxyXXXYXy xyyyyxYYY 38 400000 26
+IN xxxxxxyxxxxyXyyyXXyyxyxyyXXyyy xxxxyXXXy 58 400000 44
+IN xxxyxxyyyXyxxyXyyyXYXXYxYYYxyxYY xyyyyxYYY 50 400000 32
+IN xxxxyxYXXXYXYYYXYxyyyxyyXy xxxxyXXXy 52 400000 38
+IN xxxyxxYYxYYxYXyyXyyXXyXYXYXXy xyxyxYXYXY 53 400000 35
+IN xxxxxxyXyXYXXXYxyXXYYYxYYYxyXyyy xxxxYXXXY 60 400000 44
+IN xxxyxyxYXXyxYxxYxxYxyXXyXYXYXYY xyxyxYXYXY 58 400000 44
+IN xxxxyXXXyXyxyyXXXXYYXyxxxxYYXYYY xxxxyXXXy 55 400000 35
+IN xxxyxxyyXyxYYYxYXyxyXYXXXyyyxYY xyyyyxYYY 60 400000 44
+IN xxxyxxyxxyxYXXYXYxYxxyyxyyyXyXy xyXyXyxYxY 60 400000 44
+IN xxxyxyxyxYYYXyXXyXXyxYxxYxYXYXY xyxyxyxYXYXYXY 58 400000 44
+IN xxxxyXyXyyXYxYxYXYXXXYxyyyXY xxxxYXXXY 55 400000 41
+IN xxxxyxxxYxYXXYXXXYYYxyXyXyyXyXy xxxxYXXXY 58 400000 44
+IN xxxxyXXXyyXyyyxyyyxYXYYYxxxyXY xxxxyXXXy 58 400000 44
+IN xxxxxyXyyyXYxYYYXXXXYYYxYXyyyXyy xxxYXXY 58 400000 44
+IN xxxxyxyyxYxxYXXXXYYXXXXyxyyyxYXY xxxxyXXXy 56 400000 38
+IN xxxyxYXXXYXyxYYYXyyyXYXYXXYxy xyyyyxYYY 53 400000 35
+IN xxxxyxYxxxyxYXXXXyyxyyyXXyyxyy xxxxyXXXy 57 400000 41
+IN xxxxyxyXXYYYXYYYxxYXXXyyyxyXXyy xxxxyXXXy 57 400000 41
+IN xxxyxxxYXXXYXXYYYxyXyyyxxxYXXYY xxxxYXXXY 60 400000 44
+IN xxxxxyXXXyyyxxxYYXyxyxyyXXXYYXy xxxxyXXXy 53 400000 35
+IN xxyxxyxxyXYXXYXyXyXyXYxYxYYXYXy xyXyXyxYxY 54 400000 38
+IN xxxxxxyyXXXyxyXXXyxyyyxyXYYYXYYY xxxxyXXXy 60 400000 44
+IN xxxxyxyXYYYXYxyyyxyyyxYxyXXXyyy xxxxyXXXy 57 400000 41
+IN xxxyxxxyXXXYYYXyyyXYxxYXXXYXy xyyyyxYYY 47 400000 29
+IN xxxxyXXXyyxYxxxyyxyyyxYXYYXXXy xxxxyXXXy 50 400000 32
+IN xxyxxyxxyxYYXYXXYXXYYxYxyXyXyXYY xxyxxyxxyXYXXYXXYXy 59 400000 41
+IN xxxyxxxyXyyyXyyxYYYxYYXYXXXYXy xyyyyxYYY 58 400000 44
+IN xxxxyXXXXyxxxYXXXyXYxYYYxYXyyyXy xxxxYXXXY 54 400000 38
+IN xxxxxxxyxxYXXXYYYxYxYYXXYYYxYYYY xxxxYXXXY 60 400000 44
+IN xxyxxyxxyxyXyXyXyxYxYYXXYXXYXyy xxyxxyxxyXYXXYXXYXy 59 400000 41
+IN xxxyxxxyXyXyyxYYYxyyxYYXXXYXy xyyyyxYYY 55 400000 41
+IN xxxyxxxyxYXyyyXYxYYYxyyXXYXXXYXy xyyyyxYYY 60 400000 44
+IN xxxxyXXXyXYYxYXyxxxYY xyxYxYxYxY 39 400000 29
+IN xxxxxxyXXyyxYYXXXXYYxyxYY xyxYxYxYxY 47 400000 35
+IN xxxxxyXyyXYYXXYxyXyyxyxYY xyxyxyxyxY 47 400000 35
+IN xxxxyXyxYYYYXXXXYxyxyyXY xyxYYYY 41 400000 29
+IN xxxyXyyXXXYxyXYYxYxxYYxYY xYxYxYxYxYYY 49 400000 35
+IN xxxxxxxyXYXyyXYXYXXXyxYYY xyxYYYY 46 400000 32
+IN xxxxyXyXyXyXYxxYYYXXXXyyy xYxYxYxYxYYY 49 400000 35
+IN xxxxyXyxYYYXYXYYXXXyxyXY xyxyyyyyy 44 400000 32
+IN xxxxxyXXXXYxyyxYXyXyyXYXy xYxYYYYYY 42 400000 26
+IN xxxxxxyxYxxxxxYYXyyyyyyXY xxxxxxyxy 49 400000 35
+IN xxxyxyXyxxYYYXyXYXyxYxyyy xxxxyXy 45 400000 29
+IN xxxxxxxyxyxyyXyXXyyXYYXXY xyxyxyxyxyyy 49 400000 35
+IN xxxxyxYYXXXYYXXyxxyyxyy xyxyxyxyxY 46 400000 32
+IN xxxxyXyxYxYYXXXXYxyyyyXY xyyyyxY 47 400000 35
+IN xxxyXXYYXYxYYXyXyxxyyxxYY xyxYxYxYxY 49 400000 35
+IN xxxxxyXYYXXXyxxxyyXyy xyxyxyxyxyyy 41 400000 29
+IN xxxxyxYYYXyXYXYxxxyXXXXY xYxYYYYYY 47 400000 35
+IN xxxxyxxyXYYYXXXXYXyxxyyyy xyxyxyxyXy 46 400000 32
+IN xxxxyxyXyyxYXYxxxyXXXXY xyxyxyxyxY 44 400000 32
+IN xxxxyxyxYYYYxyyXYXyXYXyy xxxxxxyxy 41 400000 29
+IN xxxxyXXXYxYYxxYYYXyXXy xYxYYYYYY 41 400000 29
+IN xxxyxYYXyxyXXXYYXXYYXXy xyxyxyxyxY 40 400000 26
+IN xxxxyXXyXXyXXyyyXYYYxxYXy xyXyXyXyXy 45 400000 29
+IN xxxxyXyXYXyXYxxYXXXyyyyXY xYxYxYxYxYYY 47 400000 35
+IN xxxxyXXXyXYXyyyyxxxYXY xyxyyyyyy 35 400000 23
+IN xxxxxxxyyxyXXXyxYxYxyyy xyxyxyxyxY 46 400000 32
+IN xxxxxxyXXXXXYxxyXyxxxxYYY xxxxxxxxxxxxYxY 46 400000 32
+IN xxxxxxxyXXXXyXYYYXYXyXYXY xyxyxyxyxyyy 49 400000 35
+IN xxxxxxxyxxyXXXXXyXyXYXYY xxxxxxxyXXXXXyXyyxyxY 49 400000 35
+IN xxxxxxxyXXyxyyyXYXXYXyXY xyxyyyyyy 49 400000 35
+IN xxxxxyXXXXXyxYYxYxyxYYYXY xyxYYYY 45 400000 29
+IN xxxxyXyxxxYXXXYYXyXXyXYY xyyyyxY 44 400000 32
+IN xxxxyXXXXyxYxYYYxyxyXYYXY xYxYxYxYxYYY 49 400000 35
+IN xxxxxxyxyyXyXYYxxYXXXYYXY xyxYxYxYxY 47 400000 35
+IN xxxxxxxyXYYXXyxyyyxyxYxyy xyxyxyxyxY 49 400000 35
+IN xxxxxyXyyxyxyxYYXXXXXYxyy xyxyxyxyxyyy 42 400000 26
+IN xxxxxyXYXyyxxxxYYYxyxxyyy xxxxxxyxy 49 400000 35
+IN xxxyyxyyxYYxyXXYYXXYxyy xyxyxyxyxY 44 400000 32
+IN xxxxyxYYYYXyyyXYxyxYxYXY xxxxYXY 47 400000 35
+IN xxxxxxyxyyXXXXXYYYxYY xyxYxYxYxY 41 400000 29
+IN xxxxxyxyXyXYYYXyxxxxYxyyyyy xxxxyXy 50 400000 38
+IN xxxxxxyXyyyXYXYXyyXXyyXXYYY xYxYxYxYxYYY 50 400000 38
+IN xxxxyXXYYXYxyyXYXyxxxyy xyxyxyxyxY 41 400000 29
+IN xxxxyxxyxyXXXyxYYYYXXXXyyyy xyxyyyyyy 50 400000 38
+IN xxxxxxyyXYYXYXXyyXYXyyxYYY xxxxYXY 50 400000 38
+IN xxxyxxxyyXXyxyxYxyxxYxxY xxxxxxxxxyXXy 47 400000 35
+IN xxxxxxyxyXYYYYYxYXYxyXXXXY xyxYYYY 50 400000 38
+IN xxxyXXyyXyyXYYXyyXXyxYY xYxYxYxYxYYY 44 400000 32
+IN xxxxxxxyyXYXXXyxYYXYXYxyyyy xyxyxyxyxY 52 400000 38
+IN xxxxxxyyxxYYXXYXXXXyxyyyy xyxyxyxyxyyy 47 400000 35
+IN xxxxxxyxxyyyXXYXYYXyxYYYYY xxxxYXY 50 400000 38
+IN xxxxyxyyXyxYYxYXXXXyxyy xyxyxyxyxyyy 38 400000 26
+IN xxxxyxYXXYXyyXYxxYXXyxxyXXy xyxyxyXYXy 48 400000 32
+IN xxxxyXyyXYYXYXYYxYXXXyyXY xyxyxyxyxY 48 400000 32
+IN xxxxyXXXYxYYXYXyyXyyXyyXY xyxYxYxYxY 51 400000 35
+IN xxxyXXyyXYYXyyXXXyxyxYYXY xyxYxYxYxY 46 400000 32
+IN xxxxyxYxxYxyxYxYxYxyyyXYYY xxxxxxYxY 47 400000 35
+IN xxxxyyxxYYYXXyyXYxYYXyXyxYY xyxYxYxYxY 44 400000 26
+IN xxxxxxxyyxyXXYxYYXyXXYXyy xyxyxyxyxY 49 400000 35
+IN xxxxxyxYYXYxyxYYXXyyXXXyxYY xyxYxYxYxY 52 400000 38
+IN xxxxxxyXXXXXYXyyyXYXYYXyyyy xyxYYYY 52 400000 38
+IN xxxxxxxyXXXXyXyXyyxyxYYYY xyxyxyxyxY 49 400000 35
+IN xxxxxxxyxyxyXyyxYYYXYXXXXXy xyxyxyxyxY 50 400000 32
+IN xxxxxxyXXXyxYXXYXyy xyxyxyXYXy 38 400000 26
+IN xxxxxxyyxxYYXyXXXXyyy xyxyxyxyxyyy 38 400000 26
+IN xxxyXYYXyyXXyyXyyXXyxYY xYxYxYxYxYYY 37 400000 23
+IN xxxxyXXXXyxxyXYXYXyyyXY xYxYxYxYxYYY 43 400000 29
+IN xxxxxxxyxyxyyyyXYxYYXXXXXXY xyxyxyxyxY 48 400000 32
+IN xxxxxxyxYxxYXYxyyyXYYYYYY xxxxYXY 47 400000 35
+IN xxxxyxxxxyyxYxxxxYxYxyXyy xxxxxxxxxxyXy 46 400000 32
+IN xxxxxyXXXXyxYxYYXyxyxyyyyXY xyxyxyxyxyyy 48 400000 32
+IN xxxxxyxYxyxYXXXXyyyXyXYYXY xyyyyxY 50 400000 38
+IN xxxxyXXXYxxyyXYYYxyxyxyXXXY xyxyxyxyxY 47 400000 29
+IN xxxxxyxYxyxyxYxxxyyyXXXXy xyxyxyxyxY 47 400000 35
+IN xxxyxyyXYxyXYYXXXYYXYYXXy xyxyxyxyxY 47 400000 35
+IN xxxxxyyxxYxYYXXXXyyXYYY xyxYxYxYxY 40 400000 26
+IN xxxxyXXyxYXXYXXYYYXXYYxyy xyxyxyxyXy 44 400000 32
+IN xxxxxyXyyXXyXYYxYXYxxYYYY xYxYxYxYxYYY 47 400000 35
+IN xxxxxyxxyxyyXyXyxyXXXXXYYXY xyxyyyyyy 50 400000 38
+IN xxxxxyyyxyxYxYYYXXXXyyXXYYY xyxYxYxYxY 54 400000 38
+DR2CMP W xxxxxyXXXXyyyyyXXyyXyyXy u xYxYYYYYY cap 44 LM 32 full 0 m 5 P2 9 P3 13 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXXXXXyxYxYYXYxxYY u xYxYxYxYxYYY cap 43 LM 29 full 0 m 6 P2 9 P3 13 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyXXYxyyyxYXYxxyXyxyXy u xyyyyxY cap 41 LM 29 full 0 m 5 P2 10 P3 14 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxyxYYXXXXXXyxyy u xyxyxyxyxY cap 45 LM 29 full 1 m 7 P2 9 P3 11 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyxYYXYYXXXyyXXXXXY u xyxyxyxyxY cap 44 LM 32 full 0 m 5 P2 9 P3 12 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyyxxYXXYYXXyyXYxyy u xyxyxyxyxY cap 43 LM 29 full 0 m 6 P2 9 P3 13 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxyXXXXXyxYYYxYYXY u xYxYxYxYxYYY cap 39 LM 23 full 0 m 7 P2 10 P3 15 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXyyXXXXYxYXyxYYYYY u xYxYYYYYY cap 45 LM 35 full 0 m 4 P2 8 P3 12 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyxyyXyxYXXXXXYxyy u xyxyxyxyxyyy cap 40 LM 26 full 0 m 6 P2 9 P3 14 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXYxYXXXXyxyXYXyXYY u xyyyyxY cap 40 LM 26 full 0 m 6 P2 10 P3 15 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxxyXXXyyXYXyyxyXY u xyxyxyxyxyyy cap 45 LM 29 full 0 m 7 P2 10 P3 13 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxyxyxYXYYYYYXXXXXY u xyxYYYY cap 46 LM 32 full 0 m 6 P2 10 P3 13 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyXXyyXXXYYXXXyXyy u xYxYxYxYxYYY cap 44 LM 32 full 0 m 5 P2 9 P3 12 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXyyXyxxYXXXyyyyxYY u xyyyyxY cap 47 LM 35 full 1 m 5 P2 9 P3 12 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxyxYYXXXXXXYxyyyy u xyxyxyxyxY cap 48 LM 32 full 1 m 7 P2 10 P3 12 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyXXXXYxyxYYYXYxYXY u xyxYYYY cap 44 LM 32 full 0 m 5 P2 9 P3 13 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXyxyXXXXYxyyxYxyXy u xyyyyxY cap 43 LM 29 full 0 m 6 P2 11 P3 14 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXXXXyxYYYYXyxyyxYXY u xyxYYYY cap 46 LM 32 full 0 m 6 P2 9 P3 13 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxyXXXXXyyyXyXYYXy u xYxYYYYYY cap 43 LM 29 full 0 m 6 P2 8 P3 13 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxxyXXXyXyXYxYXyyyy u xyyyyxY cap 48 LM 32 full 1 m 7 P2 10 P3 13 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyXXyxyXXYxxYXyyyXYYXY u xyxYYYY cap 43 LM 29 full 0 m 6 P2 11 P3 14 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyXXXXYYXyxxYY u xyxYxYxYxY cap 35 LM 23 full 0 m 5 P2 8 P3 11 n 19 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxyXXXXXYYXyyxYxYY u xyxYxYxYxY cap 43 LM 29 full 0 m 6 P2 9 P3 13 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXXXXXYxxyXYXyXYY u xyyyyxY cap 44 LM 32 full 0 m 5 P2 8 P3 11 n 22 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXXXYYxyxYYXXXyxyXY u xyxYYYY cap 47 LM 35 full 1 m 5 P2 8 P3 12 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyXYYXyyXXXyxYYxYY u xyxYxYxYxY cap 44 LM 32 full 0 m 5 P2 9 P3 12 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXYYXXXXyxyyxYYxyy u xyxyxyxyxY cap 41 LM 29 full 0 m 5 P2 9 P3 13 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxxyXXXXXYYXyyxyyy u xyxyxyxyxyyy cap 36 LM 20 full 0 m 7 P2 10 P3 16 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXXYYYxyxYXXXYxxxYXY u xyxYYYY cap 47 LM 35 full 1 m 5 P2 9 P3 12 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXyyXXXYxYXXXYxxYxyy u xyyyyxY cap 49 LM 35 full 1 m 6 P2 9 P3 12 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxyXXYXYYxyXXXyxyy u xyxyxyxyxY cap 43 LM 29 full 0 m 6 P2 10 P3 13 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyXXXXXyxYxYYXYYYXy u xYxYYYYYY cap 47 LM 35 full 1 m 5 P2 8 P3 12 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxyXyyXXXXYxyyy u xyyyyxY cap 43 LM 29 full 1 m 6 P2 8 P3 10 n 20 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXXYxYXXXXYxyXyXYY u xyyyyxY cap 40 LM 26 full 0 m 6 P2 9 P3 14 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXXXXyxyyXyXYYXXXY u xyxYxYxYxY cap 40 LM 26 full 0 m 6 P2 10 P3 14 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyXXXYXYXXyxxxYYYYY u xyxYYYY cap 41 LM 29 full 0 m 5 P2 10 P3 14 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxyyxyXXYYXXYYXyyy u xyxyxyxyxY cap 46 LM 32 full 0 m 6 P2 10 P3 12 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxxyXXXXyxYYYXYXYYY u xyxYYYY cap 45 LM 29 full 0 m 7 P2 10 P3 14 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXXXXXyyXYXXYxYXY u xxyxxyxxyxYxy cap 40 LM 26 full 0 m 6 P2 9 P3 13 n 22 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyXXXXXYxxyyxyyXYY u xyxyxyxyxY cap 44 LM 32 full 0 m 5 P2 8 P3 12 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyyxYxYXYYYXYYXyyy u xyyyxYYYY cap 36 LM 26 full 0 m 4 P2 8 P3 12 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyXyyXYYXyyXXyXYY u xyxYxYxYxY cap 36 LM 26 full 0 m 4 P2 8 P3 10 n 19 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxYYYxyxYXYYXXXy u xYxYxYxYxYYY cap 36 LM 26 full 0 m 4 P2 6 P3 10 n 19 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxyXYYxyXYXYxYYXyy u xxxxYXY cap 41 LM 29 full 0 m 5 P2 8 P3 11 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyxxxyXyyxyXXXXXY u xyxyxyxyxyyy cap 35 LM 23 full 0 m 5 P2 9 P3 13 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXyXYXyXYxyxxYYXy u xxxxxyy cap 39 LM 29 full 0 m 4 P2 8 P3 11 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyxYYxyyyyxYXY u xxxxxxxxxyxxxxy cap 36 LM 26 full 0 m 4 P2 7 P3 9 n 18 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyXyyXYYXyyxyxYYxyy u xyxyxyxyxyyy cap 40 LM 26 full 0 m 6 P2 9 P3 12 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyxyyXYYXyXyXYXXXY u xyxYxYxYxY cap 38 LM 26 full 0 m 5 P2 7 P3 12 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyyxyXYYXyxYYXyy u xyxyxyxyxY cap 36 LM 26 full 0 m 4 P2 7 P3 10 n 19 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyXYXyyxYXyXYYxxxyy u xyxyxyxyxY cap 38 LM 26 full 0 m 5 P2 9 P3 12 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyxYxyxYYYXyxYYYY u xyxYxYxYxY cap 38 LM 26 full 0 m 5 P2 8 P3 12 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXyXYYxyXXYYxYYY u xYxYxYxYxYYY cap 39 LM 29 full 0 m 4 P2 7 P3 11 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyXXYxyxYYYXXyXYXY u xyxyyyyyy cap 39 LM 29 full 0 m 4 P2 7 P3 10 n 20 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyXYYXyxxyXXyy u xxxyxyxyxyxy cap 38 LM 26 full 0 m 5 P2 8 P3 10 n 19 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxYYXyxyXXyxyy u xyxyxyxyxyyy cap 33 LM 23 full 0 m 4 P2 6 P3 9 n 17 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyXyXYYxyyxYXYxyXyy u xxyXyxxyXyXYYxYXy cap 36 LM 26 full 0 m 4 P2 8 P3 12 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyXyxxyyyxYXYXYxYXy u xxyxxyxxyxxyy cap 35 LM 23 full 0 m 5 P2 9 P3 13 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyyxyXyXyXyxyxYXyy u xxyyyyy cap 41 LM 29 full 0 m 5 P2 8 P3 11 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxyyyxYxYXXXyyXY u xyxyxyxyxyyy cap 32 LM 20 full 0 m 5 P2 8 P3 12 n 19 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXXyxxxyXYYYxyyXy u xxxxyXy cap 35 LM 23 full 0 m 5 P2 10 P3 13 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxyxxyxyXyXyXYYXXYYxy u xyxyxyxyXy cap 37 LM 23 full 0 m 6 P2 10 P3 13 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxxYXyxxyxYYxyyy u xxxyxxxyxxxyxxxyxy cap 36 LM 26 full 0 m 4 P2 7 P3 10 n 19 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyXYYXXyyxyXyy u xyxyxyxyxyyy cap 35 LM 23 full 0 m 5 P2 9 P3 11 n 19 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXXXYYYXYXyXyyy u xyxYYYY cap 37 LM 23 full 0 m 6 P2 8 P3 12 n 20 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXXXYYYXXYYxyXYXy u xyxyxyxyxyyy cap 39 LM 29 full 0 m 4 P2 7 P3 11 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyxxxyXyXyXYXyyxYY u xxxxyXy cap 39 LM 29 full 0 m 4 P2 8 P3 11 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxYXXYYYXYxyXY u xxyXYxyxYXXYYXy cap 33 LM 23 full 0 m 4 P2 6 P3 9 n 17 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxyxYxYXYXyXYYxxYXXy u xYxYYYYYY cap 39 LM 29 full 0 m 4 P2 7 P3 10 n 20 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxYXXYYYxyXYxYXyXy u xxYYYYY cap 39 LM 29 full 0 m 4 P2 8 P3 11 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxyXyXyXYxyXXYYXy u xxYYYYY cap 36 LM 26 full 0 m 4 P2 7 P3 11 n 20 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXYYXXyXyxYYXyy u xxxxyXy cap 39 LM 29 full 0 m 4 P2 7 P3 10 n 20 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxxyxYYYXXYXyXXYxY u xyXyXyXyXy cap 41 LM 29 full 0 m 5 P2 7 P3 11 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXYxYYXYYXyXYXy u xYxYYYYYY cap 39 LM 29 full 0 m 4 P2 7 P3 10 n 20 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyXyxxYXXyXYYYXyXY u xyyyyxY cap 39 LM 29 full 0 m 4 P2 7 P3 10 n 20 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxyxyyXyXXXYxYYxyy u xyxyxyxyxyyy cap 39 LM 29 full 0 m 4 P2 8 P3 11 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyxYYXXXYXYxyyyy u xxxxxxyxy cap 39 LM 29 full 0 m 4 P2 7 P3 10 n 20 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyXXyyyxYXYxYxYXXYY u xyXyXyXyXy cap 39 LM 29 full 0 m 4 P2 8 P3 11 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxyxyXXyyXXyxyyXYXXyy u xyxYYYYYY cap 36 LM 26 full 0 m 4 P2 8 P3 12 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyXYYXYXYXyyxyyy u xyxyxyxyxY cap 41 LM 29 full 0 m 5 P2 8 P3 11 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXXYYXXXyXYYxxxyyxyXYYYXXy u xxxxyXXXy cap 57 LM 41 full 1 m 7 P2 11 P3 16 n 30 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxyxxYXYXYYYxxYxxYXyXXyXXyXY u xyxyxYXYXY cap 60 LM 44 full 1 m 7 P2 13 P3 16 n 31 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyxxxxyxyXYYYXYYYXyXXXYXXXXyy u xxxxyXXXy cap 59 LM 41 full 1 m 8 P2 12 P3 18 n 32 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyxyXyyXXyxxxYYYXYxyyyXXXYxyy u xxxxyXXXy cap 58 LM 38 full 1 m 9 P2 13 P3 19 n 32 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyxxyXXyXYYYXYYYXyxyyyyXy u xxxxyXXXy cap 53 LM 41 full 1 m 5 P2 10 P3 14 n 28 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyxYXXXXyyxyXYYYXYYYXyy u xxxxyXXXy cap 47 LM 35 full 0 m 5 P2 9 P3 14 n 26 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXXXyxYXYYYXYxyxxxYXXXXyxyyy u xxxxyXXXy cap 50 LM 32 full 0 m 8 P2 14 P3 21 n 32 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxxxyXyyxYYYxyXXXYXy u xyyyyxYYY cap 38 LM 26 full 0 m 5 P2 10 P3 14 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyxxxxyXyyyXXyyxyxyyXXyyy u xxxxyXXXy cap 58 LM 44 full 1 m 6 P2 11 P3 15 n 30 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxxyyyXyxxyXyyyXYXXYxYYYxyxYY u xyyyyxYYY cap 50 LM 32 full 0 m 8 P2 13 P3 21 n 32 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyxYXXXYXYYYXYxyyyxyyXy u xxxxyXXXy cap 52 LM 38 full 1 m 6 P2 10 P3 13 n 26 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxxYYxYYxYXyyXyyXXyXYXYXXy u xyxyxYXYXY cap 53 LM 35 full 1 m 8 P2 13 P3 17 n 29 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyXyXYXXXYxyXXYYYxYYYxyXyyy u xxxxYXXXY cap 60 LM 44 full 1 m 7 P2 11 P3 17 n 32 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxyxYXXyxYxxYxxYxyXXyXYXYXYY u xyxyxYXYXY cap 58 LM 44 full 1 m 6 P2 12 P3 16 n 31 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXXXyXyxyyXXXXYYXyxxxxYYXYYY u xxxxyXXXy cap 55 LM 35 full 1 m 9 P2 12 P3 20 n 32 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxxyyXyxYYYxYXyxyXYXXXyyyxYY u xyyyyxYYY cap 60 LM 44 full 1 m 7 P2 11 P3 16 n 31 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxxyxxyxYXXYXYxYxxyyxyyyXyXy u xyXyXyxYxY cap 60 LM 44 full 1 m 7 P2 12 P3 16 n 31 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxyxyxYYYXyXXyXXyxYxxYxYXYXY u xyxyxyxYXYXYXY cap 58 LM 44 full 0 m 6 P2 11 P3 16 n 31 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXyXyyXYxYxYXYXXXYxyyyXY u xxxxYXXXY cap 55 LM 41 full 1 m 6 P2 10 P3 14 n 28 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyxxxYxYXXYXXXYYYxyXyXyyXyXy u xxxxYXXXY cap 58 LM 44 full 1 m 6 P2 11 P3 16 n 31 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXXXyyXyyyxyyyxYXYYYxxxyXY u xxxxyXXXy cap 58 LM 44 full 1 m 6 P2 11 P3 15 n 30 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXyyyXYxYYYXXXXYYYxYXyyyXyy u xxxYXXY cap 58 LM 44 full 1 m 6 P2 12 P3 17 n 32 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyxyyxYxxYXXXXYYXXXXyxyyyxYXY u xxxxyXXXy cap 56 LM 38 full 1 m 8 P2 12 P3 19 n 32 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxYXXXYXyxYYYXyyyXYXYXXYxy u xyyyyxYYY cap 53 LM 35 full 1 m 8 P2 12 P3 17 n 29 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyxYxxxyxYXXXXyyxyyyXXyyxyy u xxxxyXXXy cap 57 LM 41 full 1 m 7 P2 12 P3 16 n 30 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyxyXXYYYXYYYxxYXXXyyyxyXXyy u xxxxyXXXy cap 57 LM 41 full 1 m 7 P2 13 P3 17 n 31 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxxxYXXXYXXYYYxyXyyyxxxYXXYY u xxxxYXXXY cap 60 LM 44 full 1 m 7 P2 11 P3 16 n 31 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXXXyyyxxxYYXyxyxyyXXXYYXy u xxxxyXXXy cap 53 LM 35 full 0 m 8 P2 11 P3 19 n 31 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxyxxyxxyXYXXYXyXyXyXYxYxYYXYXy u xyXyXyxYxY cap 54 LM 38 full 0 m 7 P2 13 P3 18 n 31 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyyXXXyxyXXXyxyyyxyXYYYXYYY u xxxxyXXXy cap 60 LM 44 full 1 m 7 P2 13 P3 17 n 32 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyxyXYYYXYxyyyxyyyxYxyXXXyyy u xxxxyXXXy cap 57 LM 41 full 1 m 7 P2 12 P3 17 n 31 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxxxyXXXYYYXyyyXYxxYXXXYXy u xyyyyxYYY cap 47 LM 29 full 0 m 8 P2 13 P3 19 n 29 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXXXyyxYxxxyyxyyyxYXYYXXXy u xxxxyXXXy cap 50 LM 32 full 0 m 8 P2 12 P3 19 n 30 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxyxxyxxyxYYXYXXYXXYYxYxyXyXyXYY u xxyxxyxxyXYXXYXXYXy cap 59 LM 41 full 0 m 8 P2 12 P3 18 n 32 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxxxyXyyyXyyxYYYxYYXYXXXYXy u xyyyyxYYY cap 58 LM 44 full 1 m 6 P2 12 P3 15 n 30 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXXXXyxxxYXXXyXYxYYYxYXyyyXy u xxxxYXXXY cap 54 LM 38 full 0 m 7 P2 14 P3 19 n 32 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxyxxYXXXYYYxYxYYXXYYYxYYYY u xxxxYXXXY cap 60 LM 44 full 1 m 7 P2 11 P3 17 n 32 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxyxxyxxyxyXyXyXyxYxYYXXYXXYXyy u xxyxxyxxyXYXXYXXYXy cap 59 LM 41 full 0 m 8 P2 13 P3 17 n 31 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxxxyXyXyyxYYYxyyxYYXXXYXy u xyyyyxYYY cap 55 LM 41 full 1 m 6 P2 11 P3 15 n 29 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxxxyxYXyyyXYxYYYxyyXXYXXXYXy u xyyyyxYYY cap 60 LM 44 full 1 m 7 P2 14 P3 17 n 32 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXXXyXYYxYXyxxxYY u xyxYxYxYxY cap 39 LM 29 full 0 m 4 P2 8 P3 11 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyXXyyxYYXXXXYYxyxYY u xyxYxYxYxY cap 47 LM 35 full 0 m 5 P2 9 P3 13 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXyyXYYXXYxyXyyxyxYY u xyxyxyxyxY cap 47 LM 35 full 0 m 5 P2 9 P3 13 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXyxYYYYXXXXYxyxyyXY u xyxYYYY cap 41 LM 29 full 0 m 5 P2 10 P3 14 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyXyyXXXYxyXYYxYxxYYxYY u xYxYxYxYxYYY cap 49 LM 35 full 0 m 6 P2 10 P3 13 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxyXYXyyXYXYXXXyxYYY u xyxYYYY cap 46 LM 32 full 0 m 6 P2 10 P3 14 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXyXyXyXYxxYYYXXXXyyy u xYxYxYxYxYYY cap 49 LM 35 full 0 m 6 P2 10 P3 13 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXyxYYYXYXYYXXXyxyXY u xyxyyyyyy cap 44 LM 32 full 0 m 5 P2 9 P3 13 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXXXXYxyyxYXyXyyXYXy u xYxYYYYYY cap 42 LM 26 full 0 m 7 P2 10 P3 16 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyxYxxxxxYYXyyyyyyXY u xxxxxxyxy cap 49 LM 35 full 1 m 6 P2 9 P3 13 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxyXyxxYYYXyXYXyxYxyyy u xxxxyXy cap 45 LM 29 full 0 m 7 P2 10 P3 15 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxyxyxyyXyXXyyXYYXXY u xyxyxyxyxyyy cap 49 LM 35 full 0 m 6 P2 10 P3 13 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyxYYXXXYYXXyxxyyxyy u xyxyxyxyxY cap 46 LM 32 full 0 m 6 P2 10 P3 12 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXyxYxYYXXXXYxyyyyXY u xyyyyxY cap 47 LM 35 full 1 m 5 P2 9 P3 12 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyXXYYXYxYYXyXyxxyyxxYY u xyxYxYxYxY cap 49 LM 35 full 1 m 6 P2 10 P3 13 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXYYXXXyxxxyyXyy u xyxyxyxyxyyy cap 41 LM 29 full 0 m 5 P2 9 P3 11 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyxYYYXyXYXYxxxyXXXXY u xYxYYYYYY cap 47 LM 35 full 1 m 5 P2 9 P3 12 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyxxyXYYYXXXXYXyxxyyyy u xyxyxyxyXy cap 46 LM 32 full 0 m 6 P2 11 P3 14 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyxyXyyxYXYxxxyXXXXY u xyxyxyxyxY cap 44 LM 32 full 0 m 5 P2 8 P3 12 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyxyxYYYYxyyXYXyXYXyy u xxxxxxyxy cap 41 LM 29 full 0 m 5 P2 10 P3 14 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXXXYxYYxxYYYXyXXy u xYxYYYYYY cap 41 LM 29 full 0 m 5 P2 7 P3 12 n 22 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxYYXyxyXXXYYXXYYXXy u xyxyxyxyxY cap 40 LM 26 full 0 m 6 P2 10 P3 14 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXXyXXyXXyyyXYYYxxYXy u xyXyXyXyXy cap 45 LM 29 full 0 m 7 P2 12 P3 15 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXyXYXyXYxxYXXXyyyyXY u xYxYxYxYxYYY cap 47 LM 35 full 0 m 5 P2 9 P3 13 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXXXyXYXyyyyxxxYXY u xyxyyyyyy cap 35 LM 23 full 0 m 5 P2 9 P3 14 n 22 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxyyxyXXXyxYxYxyyy u xyxyxyxyxY cap 46 LM 32 full 0 m 6 P2 9 P3 12 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyXXXXXYxxyXyxxxxYYY u xxxxxxxxxxxxYxY cap 46 LM 32 full 0 m 6 P2 10 P3 14 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxyXXXXyXYYYXYXyXYXY u xyxyxyxyxyyy cap 49 LM 35 full 0 m 6 P2 9 P3 13 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxyxxyXXXXXyXyXYXYY u xxxxxxxyXXXXXyXyyxyxY cap 49 LM 35 full 0 m 6 P2 9 P3 12 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxyXXyxyyyXYXXYXyXY u xyxyyyyyy cap 49 LM 35 full 1 m 6 P2 9 P3 12 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXXXXXyxYYxYxyxYYYXY u xyxYYYY cap 45 LM 29 full 0 m 7 P2 9 P3 15 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXyxxxYXXXYYXyXXyXYY u xyyyyxY cap 44 LM 32 full 0 m 5 P2 9 P3 13 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXXXXyxYxYYYxyxyXYYXY u xYxYxYxYxYYY cap 49 LM 35 full 0 m 6 P2 8 P3 13 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyxyyXyXYYxxYXXXYYXY u xyxYxYxYxY cap 47 LM 35 full 0 m 5 P2 9 P3 13 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxyXYYXXyxyyyxyxYxyy u xyxyxyxyxY cap 49 LM 35 full 1 m 6 P2 10 P3 13 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXyyxyxyxYYXXXXXYxyy u xyxyxyxyxyyy cap 42 LM 26 full 0 m 7 P2 10 P3 16 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXYXyyxxxxYYYxyxxyyy u xxxxxxyxy cap 49 LM 35 full 1 m 6 P2 9 P3 13 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyyxyyxYYxyXXYYXXYxyy u xyxyxyxyxY cap 44 LM 32 full 0 m 5 P2 9 P3 12 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyxYYYYXyyyXYxyxYxYXY u xxxxYXY cap 47 LM 35 full 1 m 5 P2 9 P3 12 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyxyyXXXXXYYYxYY u xyxYxYxYxY cap 41 LM 29 full 0 m 5 P2 8 P3 11 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyxyXyXYYYXyxxxxYxyyyyy u xxxxyXy cap 50 LM 38 full 1 m 5 P2 10 P3 14 n 27 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyXyyyXYXYXyyXXyyXXYYY u xYxYxYxYxYYY cap 50 LM 38 full 0 m 5 P2 9 P3 14 n 27 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXXYYXYxyyXYXyxxxyy u xyxyxyxyxY cap 41 LM 29 full 0 m 5 P2 9 P3 13 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyxxyxyXXXyxYYYYXXXXyyyy u xyxyyyyyy cap 50 LM 38 full 1 m 5 P2 9 P3 14 n 27 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyyXYYXYXXyyXYXyyxYYY u xxxxYXY cap 50 LM 38 full 1 m 5 P2 10 P3 13 n 26 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxxxyyXXyxyxYxyxxYxxY u xxxxxxxxxyXXy cap 47 LM 35 full 0 m 5 P2 9 P3 12 n 24 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyxyXYYYYYxYXYxyXXXXY u xyxYYYY cap 50 LM 38 full 1 m 5 P2 9 P3 13 n 26 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyXXyyXyyXYYXyyXXyxYY u xYxYxYxYxYYY cap 44 LM 32 full 0 m 5 P2 9 P3 12 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxyyXYXXXyxYYXYXYxyyyy u xyxyxyxyxY cap 52 LM 38 full 1 m 6 P2 11 P3 14 n 27 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyyxxYYXXYXXXXyxyyyy u xyxyxyxyxyyy cap 47 LM 35 full 0 m 5 P2 9 P3 13 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyxxyyyXXYXYYXyxYYYYY u xxxxYXY cap 50 LM 38 full 1 m 5 P2 9 P3 13 n 26 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyxyyXyxYYxYXXXXyxyy u xyxyxyxyxyyy cap 38 LM 26 full 0 m 5 P2 9 P3 14 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyxYXXYXyyXYxxYXXyxxyXXy u xyxyxyXYXy cap 48 LM 32 full 0 m 7 P2 12 P3 16 n 27 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXyyXYYXYXYYxYXXXyyXY u xyxyxyxyxY cap 48 LM 32 full 0 m 7 P2 11 P3 14 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXXXYxYYXYXyyXyyXyyXY u xyxYxYxYxY cap 51 LM 35 full 1 m 7 P2 10 P3 13 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyXXyyXYYXyyXXXyxyxYYXY u xyxYxYxYxY cap 46 LM 32 full 0 m 6 P2 9 P3 14 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyxYxxYxyxYxYxYxyyyXYYY u xxxxxxYxY cap 47 LM 35 full 0 m 5 P2 9 P3 14 n 26 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyyxxYYYXXyyXYxYYXyXyxYY u xyxYxYxYxY cap 44 LM 26 full 0 m 8 P2 12 P3 18 n 27 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxyyxyXXYxYYXyXXYXyy u xyxyxyxyxY cap 49 LM 35 full 1 m 6 P2 9 P3 13 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyxYYXYxyxYYXXyyXXXyxYY u xyxYxYxYxY cap 52 LM 38 full 1 m 6 P2 10 P3 14 n 27 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyXXXXXYXyyyXYXYYXyyyy u xyxYYYY cap 52 LM 38 full 1 m 6 P2 11 P3 14 n 27 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxyXXXXyXyXyyxyxYYYY u xyxyxyxyxY cap 49 LM 35 full 1 m 6 P2 9 P3 13 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxyxyxyXyyxYYYXYXXXXXy u xyxyxyxyxY cap 50 LM 32 full 0 m 8 P2 10 P3 16 n 27 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyXXXyxYXXYXyy u xyxyxyXYXy cap 38 LM 26 full 0 m 5 P2 8 P3 10 n 19 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyyxxYYXyXXXXyyy u xyxyxyxyxyyy cap 38 LM 26 full 0 m 5 P2 9 P3 12 n 21 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyXYYXyyXXyyXyyXXyxYY u xYxYxYxYxYYY cap 37 LM 23 full 0 m 6 P2 11 P3 15 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXXXXyxxyXYXYXyyyXY u xYxYxYxYxYYY cap 43 LM 29 full 0 m 6 P2 9 P3 13 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxyxyxyyyyXYxYYXXXXXXY u xyxyxyxyxY cap 48 LM 32 full 0 m 7 P2 11 P3 16 n 27 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyxYxxYXYxyyyXYYYYYY u xxxxYXY cap 47 LM 35 full 0 m 5 P2 10 P3 13 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyxxxxyyxYxxxxYxYxyXyy u xxxxxxxxxxyXy cap 46 LM 32 full 0 m 6 P2 11 P3 14 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXXXXyxYxYYXyxyxyyyyXY u xyxyxyxyxyyy cap 48 LM 32 full 0 m 7 P2 10 P3 16 n 27 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyxYxyxYXXXXyyyXyXYYXY u xyyyyxY cap 50 LM 38 full 1 m 5 P2 9 P3 13 n 26 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXXXYxxyyXYYYxyxyxyXXXY u xyxyxyxyxY cap 47 LM 29 full 0 m 8 P2 12 P3 17 n 27 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyxYxyxyxYxxxyyyXXXXy u xyxyxyxyxY cap 47 LM 35 full 0 m 5 P2 9 P3 13 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxyxyyXYxyXYYXXXYYXYYXXy u xyxyxyxyxY cap 47 LM 35 full 0 m 5 P2 10 P3 13 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyyxxYxYYXXXXyyXYYY u xyxYxYxYxY cap 40 LM 26 full 0 m 6 P2 9 P3 14 n 23 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxyXXyxYXXYXXYYYXXYYxyy u xyxyxyxyXy cap 44 LM 32 full 0 m 5 P2 10 P3 14 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyXyyXXyXYYxYXYxxYYYY u xYxYxYxYxYYY cap 47 LM 35 full 0 m 5 P2 10 P3 13 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyxxyxyyXyXyxyXXXXXYYXY u xyxyyyyyy cap 50 LM 38 full 1 m 5 P2 9 P3 14 n 27 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxyyyxyxYxYYYXXXXyyXXYYY u xyxYxYxYxY cap 54 LM 38 full 1 m 7 P2 10 P3 14 n 27 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+# dr2 compare: {'2P2<n strong lines': 200, 'ball at budget': 59, 'lines': 200, '|DR2<=LM| 1': 200}
+# Part 2: the 17 distinct (W, u) of Round 44's CAPCLOSED pairs with 2P2 < n (double-cap classes), same protocol, TLIM=100, non-singular cores:
+IN xxxxxxxxxxyxxyxyyXXyXXXXY yxxyxyyXXYXYXXYX 49 400000 29
+IN xxxxxxxxxxyxxyxyyXXyXXXXY yxyyXXyXXXyyXXyXX 49 400000 29
+IN xxxxxxxxxxyyXXXYXXXYYXyyy xxxYYXXXXXXXY 46 400000 26
+IN xxxxxxxxxyXYYXXYYYxyxYxyXYY XYYYxyxYxyXYxYxyXYY 44 400000 26
+IN xxxxxxxxxyXYYXXYYYxyxYxyXYY YYYxyxYxyXYxYxyXYY 44 400000 26
+IN xxxxxxxxxyXYYXXYYYxyxYxyXYY YYYxyxYxyXYxYxyXYYx 44 400000 26
+IN xxxxxxxxxyxYYYYYXYXYYxyyyXY yxYYYYYXYXYYYX 50 400000 32
+IN xxxxxxxxxyxYYYYYXYXYYxyyyXY yxYYYYYXYXYYYXX 50 400000 32
+IN xxxxxxyxxyXyxyXyyXYYXYxYXXY xyXyxyXyyXYXyyXYY 50 400000 32
+IN xxxxxxyxxyXyxyXyyXYYXYxYXXY yxxyXyxyyxYYXYx 50 400000 32
+IN xxxxxxyxxyXyxyXyyXYYXYxYXXY yxxyXyxyyxYYYxYXXYx 50 400000 32
+IN xxxxxyxxyxxyXXXYxyyyyXyyXy XXXYxYYxYYXyyXyxxxxxy 49 400000 35
+IN xxxxxyxxyxxyXXXYxyyyyXyyXy XXXYxYYxYYYXyyXyxxxxxy 49 400000 35
+IN xxxxxyxxyxxyXXXYxyyyyXyyXy XXXYxyyyyXXyxxxYXX 49 400000 35
+IN xxxxxyxxyxxyXXXYxyyyyXyyXy XXXYxyyyyXyXyxxxYXX 49 400000 35
+IN xxxxxyxxyxxyXXXYxyyyyXyyXy XXYxyyyyXyyyyyyXyyXy 49 400000 35
+IN xxxxxyxxyxxyXXXYxyyyyXyyXy XYxyyyyXyyyyyyXyyXy 49 400000 35
+DR2CMP W xxxxxxxxxxyxxyxyyXXyXXXXY u yxxyxyyXXYXYXXYX SKIP-TIME 100 s
+DR2CMP W xxxxxxxxxxyxxyxyyXXyXXXXY u yxyyXXyXXXyyXXyXX SKIP-TIME 100 s
+DR2CMP W xxxxxxxxxxyyXXXYXXXYYXyyy u xxxYYXXXXXXXY cap 46 LM 26 full 0 m 9 P2 12 P3 16 n 25 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxxxyXYYXXYYYxyxYxyXYY u XYYYxyxYxyXYxYxyXYY cap 44 LM 26 full 0 m 8 P2 13 P3 18 n 27 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxxxyXYYXXYYYxyxYxyXYY u YYYxyxYxyXYxYxyXYY cap 44 LM 26 full 0 m 8 P2 13 P3 18 n 27 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxxxyXYYXXYYYxyxYxyXYY u YYYxyxYxyXYxYxyXYYx cap 44 LM 26 full 0 m 8 P2 13 P3 18 n 27 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxxxyxYYYYYXYXYYxyyyXY u yxYYYYYXYXYYYX cap 50 LM 32 full 0 m 8 P2 13 P3 16 n 27 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxxxxyxYYYYYXYXYYxyyyXY u yxYYYYYXYXYYYXX cap 50 LM 32 full 0 m 8 P2 13 P3 16 n 27 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyxxyXyxyXyyXYYXYxYXXY u xyXyxyXyyXYXyyXYY cap 50 LM 32 full 0 m 8 P2 13 P3 16 n 27 2P2<n/strong: Dehn-reduced<=LM ball 3 DR1 2 DR2 3 ball-only 0 enum-only 0 outside-DR1 1 XXYXyxxyyxxyXyxyXyyXYXyyXYYXYxY['strip2']
+DR2CMP W xxxxxxyxxyXyxyXyyXYYXYxYXXY u yxxyXyxyyxYYXYx cap 50 LM 32 full 0 m 8 P2 13 P3 16 n 27 2P2<n/strong: Dehn-reduced<=LM ball 1 DR1 1 DR2 1 ball-only 0 enum-only 0 outside-DR1 0
+DR2CMP W xxxxxxyxxyXyxyXyyXYYXYxYXXY u yxxyXyxyyxYYYxYXXYx cap 50 LM 32 full 0 m 8 P2 13 P3 16 n 27 2P2<n/strong: Dehn-reduced<=LM ball 2 DR1 1 DR2 2 ball-only 0 enum-only 0 outside-DR1 1 XXYXyxxyXyxyXyyXYXyyXYxYYxYXYxY['strip2']
+DR2CMP W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXXYxYYxYYXyyXyxxxxxy cap 49 LM 35 full 0 m 6 P2 11 P3 14 n 26 2P2<n/strong: Dehn-reduced<=LM ball 3 DR1 2 DR2 3 ball-only 0 enum-only 0 outside-DR1 1 XXXXXYxyyyyXyyxYYYYXyxxxY['strip2']
+DR2CMP W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXXYxYYxYYYXyyXyxxxxxy cap 49 LM 35 full 0 m 6 P2 11 P3 14 n 26 2P2<n/strong: Dehn-reduced<=LM ball 3 DR1 2 DR2 3 ball-only 0 enum-only 0 outside-DR1 1 XXXXXYxyyyyXyyyxYYYYXyxxxY['strip2']
+DR2CMP W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXXYxyyyyXXyxxxYXX cap 49 LM 35 full 0 m 6 P2 11 P3 14 n 26 2P2<n/strong: Dehn-reduced<=LM ball 3 DR1 2 DR2 3 ball-only 0 enum-only 0 outside-DR1 1 XXXXXYxYYxYYXyyyyyyXyyXyxxxY['strip2']
+DR2CMP W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXXYxyyyyXyXyxxxYXX cap 49 LM 35 full 0 m 6 P2 11 P3 14 n 26 2P2<n/strong: Dehn-reduced<=LM ball 3 DR1 2 DR2 3 ball-only 0 enum-only 0 outside-DR1 1 XXXXXYxYYxYXyyyyyyXyyXyxxxY['strip2']
+DR2CMP W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXYxyyyyXyyyyyyXyyXy cap 49 LM 35 full 0 m 6 P2 11 P3 14 n 26 2P2<n/strong: Dehn-reduced<=LM ball 3 DR1 2 DR2 3 ball-only 0 enum-only 0 outside-DR1 1 XXXYxYYxYYYYYYxYYYYXyxxxYxxy['strip2']
+DR2CMP W xxxxxyxxyxxyXXXYxyyyyXyyXy u XYxyyyyXyyyyyyXyyXy cap 49 LM 35 full 0 m 6 P2 11 P3 14 n 26 2P2<n/strong: Dehn-reduced<=LM ball 3 DR1 2 DR2 3 ball-only 0 enum-only 0 outside-DR1 1 XXXYxYYxYYYYYYxYYYYXyxxxYxy['strip2']
+# dr2 compare: {'2P2<n strong ball words outside DR1 (lines)': 8, '2P2<n strong lines': 15, 'SKIP-TIME': 2, 'lines': 17, '|DR2<=LM| 1': 7, '|DR2<=LM| 2': 1, '|DR2<=LM| 3': 7}
