@@ -1,0 +1,300 @@
+# Round 46 stable (research/round-46-stable.md, sections 1.4 and 3.3): computed checks of Theorem B and its lemmas.
+# Programs: experiments/round46_stable_graphlemma.py, experiments/round46_stable_crosscheck.py (modes tree, random),
+# experiments/round46_stable_census.cpp (mode count --tree). All via experiments/round46_stable_runs.sh.
+#
+## 1. Lemma 1.4 and Remark 1.5 on all 4-regular skeleta with V <= 7 (graphlemma zu / euler) and bipartite multigraphs (bip)
+## V = 1: graphlemma zu census/skel1.txt
+# 1 skeleta, all U: formula of Remark 1.5 = direct dim Z_U and dim Z_U <= V + 1 - |U|; 0 failures
+## V = 1: graphlemma euler census/skel1.txt
+# 1 skeleta, all U: dim Z_U = 1 + |W| - rank I[U,W] for an Euler circuit (proof of Lemma 1.4); 0 failures
+## V = 2: graphlemma zu census/skel2.txt
+# 2 skeleta, all U: formula of Remark 1.5 = direct dim Z_U and dim Z_U <= V + 1 - |U|; 0 failures
+## V = 2: graphlemma euler census/skel2.txt
+# 2 skeleta, all U: dim Z_U = 1 + |W| - rank I[U,W] for an Euler circuit (proof of Lemma 1.4); 0 failures
+## V = 3: graphlemma zu census/skel3.txt
+# 4 skeleta, all U: formula of Remark 1.5 = direct dim Z_U and dim Z_U <= V + 1 - |U|; 0 failures
+## V = 3: graphlemma euler census/skel3.txt
+# 4 skeleta, all U: dim Z_U = 1 + |W| - rank I[U,W] for an Euler circuit (proof of Lemma 1.4); 0 failures
+## V = 4: graphlemma zu census/skel4.txt
+# 10 skeleta, all U: formula of Remark 1.5 = direct dim Z_U and dim Z_U <= V + 1 - |U|; 0 failures
+## V = 4: graphlemma euler census/skel4.txt
+# 10 skeleta, all U: dim Z_U = 1 + |W| - rank I[U,W] for an Euler circuit (proof of Lemma 1.4); 0 failures
+## V = 5: graphlemma zu census/skel5.txt
+# 28 skeleta, all U: formula of Remark 1.5 = direct dim Z_U and dim Z_U <= V + 1 - |U|; 0 failures
+## V = 5: graphlemma euler census/skel5.txt
+# 28 skeleta, all U: dim Z_U = 1 + |W| - rank I[U,W] for an Euler circuit (proof of Lemma 1.4); 0 failures
+## V = 6: graphlemma zu census/skel6.txt
+# 97 skeleta, all U: formula of Remark 1.5 = direct dim Z_U and dim Z_U <= V + 1 - |U|; 0 failures
+## V = 6: graphlemma euler census/skel6.txt
+# 97 skeleta, all U: dim Z_U = 1 + |W| - rank I[U,W] for an Euler circuit (proof of Lemma 1.4); 0 failures
+## V = 7: graphlemma zu census/skel7.txt
+# 359 skeleta, all U: formula of Remark 1.5 = direct dim Z_U and dim Z_U <= V + 1 - |U|; 0 failures
+## V = 7: graphlemma euler census/skel7.txt
+# 359 skeleta, all U: dim Z_U = 1 + |W| - rank I[U,W] for an Euler circuit (proof of Lemma 1.4); 0 failures
+## graphlemma bip --trials 20000 --seed 46
+# simple, sides <= 4, exhaustive: 250 graphs, 0 violations, 117 with equality
+# random connected even bipartite multigraphs: 20000 tested, 0 failures (inequality, span of the Euler pair vectors = x - 1 and contains the columns of B)
+#
+## 2. Theorem B step by step (crosscheck.py tree): Rado's condition for every U, Lemma 1.3 for every U and every
+##    component of K_U, a rainbow spanning tree by brute force, the pi-corner system built from it
+# all acyclic V = 5 classes
+# Theorem B checks on 1760 acyclic classes (V = 5): Rado condition, uniform boundaries, rainbow spanning tree, pi-corner system from it: 0 failures
+# 2,000 random acyclic V = 7 classes (seed 4646)
+# Theorem B checks on 2000 acyclic classes (V = 7): Rado condition, uniform boundaries, rainbow spanning tree, pi-corner system from it: 0 failures
+# 300 random acyclic V = 8 classes from the 599 finished skeleta of the partial V = 8 census (seed 4646)
+# Theorem B checks on 300 classes of census/acyc8_partial.txt (V = 8): Rado condition, uniform boundaries, rainbow spanning tree, pi-corner system from it: 0 failures
+# 1,500 random all-twisted chi = 1 V = 6 classes, acyclic or not (seed 7). A FAIL line reads
+# 'FAIL rado_ok uniform_ok tree system_ok signature-line'; Lemma 1.3 (uniform_ok) holds in every case, and Rado's
+# condition fails exactly when there is no rainbow tree (Lemma 1.2). None of these classes is F2-acyclic (part 3).
+FAIL False True None False 0 0 0 x 7.7.24.48.47.72.0.47.88.96.118.0.112.24.64.120.65.48.88.127.127.127.103.72.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.64.96.64.96.120.103.24.72.142.48.79.143.72.113.143.
+FAIL False True None False 0 0 0 x 7.7.24.48.62.72.0.64.96.40.38.0.120.24.108.122.48.80.139.125.72.101.107.74.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.64.96.64.120.103.109.24.79.134.48.82.72.110.129.138.
+FAIL False True None False 0 0 0 x 7.7.24.26.48.72.0.2.24.96.120.110.110.24.79.79.131.48.86.62.143.115.48.143.
+FAIL False True None False 0 0 0 x 7.7.24.48.47.61.0.47.34.72.96.0.120.48.112.109.88.82.48.130.72.136.109.136.
+FAIL False True None False 0 0 0 x 7.7.24.48.42.72.0.33.72.96.120.0.48.24.136.119.95.48.103.103.88.136.48.136.
+FAIL False True None False 0 0 0 x 7.7.24.48.72.73.0.74.96.95.101.0.24.25.71.26.48.120.53.138.138.96.105.129.
+FAIL False True None False 0 0 0 x 7.7.24.48.62.72.0.96.120.143.38.0.103.24.81.90.129.79.127.24.48.114.71.103.
+FAIL False True None False 0 0 0 x 7.7.24.26.48.72.0.2.24.96.120.119.88.24.88.96.71.48.143.72.143.119.48.143.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.64.96.64.97.96.120.24.73.72.48.143.119.136.72.136.
+FAIL False True None False 0 0 0 x 7.7.24.48.33.42.0.72.64.96.64.0.79.79.120.24.138.48.143.129.114.119.72.105.
+FAIL False True None False 0 0 0 x 7.7.24.48.31.31.0.72.96.120.101.0.119.137.114.24.48.81.53.95.135.48.140.94.
+FAIL False True None False 0 0 0 x 24.40.48.72.0.96.120.16.78.119.0.136.118.54.142.0.143.24.71.89.89.64.24.119.
+FAIL False True None False 0 0 0 x 7.7.24.48.50.51.0.72.26.96.28.0.120.112.125.24.138.48.143.88.72.119.77.105.
+FAIL False True None False 0 0 0 x 7.7.24.48.31.31.0.55.72.96.31.0.48.109.96.120.82.48.72.127.127.127.103.72.
+FAIL False True None False 0 0 0 x 7.7.24.48.46.72.0.41.96.88.120.0.120.24.102.64.48.112.78.112.72.137.48.142.
+FAIL False True None False 0 0 0 x 7.7.24.30.48.49.0.6.24.25.72.96.79.79.48.120.112.140.112.48.133.111.130.72.
+FAIL False True None False 0 0 0 x 7.7.24.27.48.4.0.72.24.90.96.120.57.132.138.24.137.112.48.112.80.81.118.48.
+FAIL False True None False 0 0 0 x 7.7.24.48.57.56.0.72.96.42.36.0.107.120.102.24.48.91.78.128.137.72.142.108.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.64.96.64.103.112.120.24.142.79.48.88.127.127.72.113.
+FAIL False True None False 0 0 0 x 7.7.24.30.48.49.0.6.24.25.72.96.113.120.48.134.124.142.94.48.99.72.113.86.
+FAIL False True None False 0 0 0 x 7.7.24.30.48.72.0.6.24.96.51.52.113.24.120.128.118.48.94.113.127.127.72.84.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.96.112.95.71.120.103.24.64.48.129.79.136.72.136.114.
+FAIL False True None False 0 0 0 x 7.7.24.48.72.81.0.96.95.110.120.0.24.127.42.71.129.62.127.24.79.114.48.103.
+FAIL False True None False 0 0 0 x 7.7.24.30.48.72.0.6.24.65.96.70.120.24.127.118.119.89.48.119.72.143.143.79.
+FAIL False True None False 0 0 0 x 7.7.24.48.50.72.0.96.26.120.93.0.109.24.69.112.136.88.82.24.143.48.112.143.
+FAIL False True None False 0 0 0 x 7.7.24.48.46.71.0.41.72.96.47.0.48.103.109.120.79.48.125.82.127.127.101.72.
+FAIL False True None False 0 0 0 x 7.7.24.48.72.73.0.96.94.120.119.0.24.25.118.65.89.71.120.24.143.48.96.143.
+FAIL False True None False 0 0 0 x 7.7.24.48.57.72.0.86.88.42.96.0.120.24.64.38.141.135.48.140.72.116.111.117.
+FAIL False True None False 0 0 0 x 7.7.24.48.72.77.0.94.96.120.141.0.24.41.97.29.48.127.133.73.103.48.69.106.
+FAIL False True None False 0 0 0 x 9.18.24.33.18.48.0.56.72.24.96.36.48.110.120.126.129.86.48.131.115.114.72.78.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.96.120.95.71.124.103.24.112.48.112.79.130.133.48.75.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.64.96.64.120.136.125.24.103.103.48.136.72.112.77.88.
+FAIL False True None False 0 0 0 x 7.7.24.48.47.72.0.47.64.96.64.0.96.24.97.120.72.48.142.73.113.142.137.72.
+FAIL False True None False 0 0 0 x 7.7.24.48.47.61.0.47.34.72.82.0.61.48.96.120.130.112.72.112.136.109.136.72.
+FAIL False True None False 0 0 0 x 7.7.24.48.47.72.0.47.88.89.96.0.96.24.64.70.72.120.48.138.138.96.105.129.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.55.24.72.31.86.96.48.120.62.72.105.114.134.127.127.72.110.
+FAIL False True None False 0 0 0 x 9.18.24.48.72.51.0.74.96.81.28.0.24.120.66.26.48.122.128.134.108.72.98.110.
+FAIL False True None False 0 0 0 x 7.7.24.48.43.69.0.35.72.45.96.0.48.111.120.126.125.92.48.123.101.100.72.78.
+FAIL False True None False 0 0 0 x 7.7.24.32.48.72.0.12.24.96.120.126.101.24.75.76.77.48.143.137.118.119.48.54.
+FAIL False True None False 0 0 0 x 7.7.24.41.22.48.0.72.96.24.120.88.121.64.102.24.48.112.78.112.73.136.48.136.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.78.96.120.54.142.113.24.119.94.48.119.127.127.89.48.
+FAIL False True None False 0 0 0 x 7.7.24.30.48.49.0.6.24.25.72.96.81.90.48.107.91.120.136.48.112.96.127.127.
+FAIL False True None False 0 0 0 x 7.7.24.30.48.72.0.6.24.96.51.52.120.24.97.136.113.48.118.73.72.88.127.127.
+FAIL False True None False 0 0 0 x 7.7.24.30.48.72.0.6.24.89.96.120.96.24.142.70.72.112.48.112.89.143.143.48.
+FAIL False True None False 0 0 0 x 7.7.24.48.72.77.0.73.96.120.101.0.24.130.25.29.48.127.53.138.103.48.105.85.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.78.96.120.54.103.120.24.79.112.48.112.127.127.72.48.
+FAIL False True None False 0 0 0 x 7.7.24.48.47.72.0.47.72.96.97.0.48.24.118.120.89.48.126.49.127.127.102.72.
+FAIL False True None False 0 0 0 x 7.7.24.48.47.72.0.47.96.97.120.0.126.24.136.97.48.49.73.120.88.78.48.96.
+FAIL False True None False 0 0 0 x 24.25.33.48.0.1.64.18.40.72.96.0.105.48.120.126.131.90.48.129.114.115.72.78.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.50.24.72.96.26.88.48.88.120.103.103.48.130.130.133.109.72.
+FAIL False True None False 0 0 0 x 8.12.24.48.72.94.0.96.120.131.125.0.24.102.41.118.78.89.138.24.48.105.53.67.
+FAIL False True None False 0 0 0 x 7.7.24.30.48.72.0.6.24.96.51.52.120.24.121.127.112.48.112.142.72.113.79.73.
+FAIL False True None False 0 0 0 x 7.7.24.48.72.73.0.52.96.95.27.0.24.25.71.120.48.142.143.137.118.119.113.72.
+FAIL False True None False 0 0 0 x 7.7.24.48.31.31.0.72.79.96.120.0.96.55.136.24.72.48.103.103.88.137.48.142.
+FAIL False True None False 0 0 0 x 7.7.24.48.61.72.0.96.93.109.34.0.120.24.122.69.58.119.119.24.72.74.133.130.
+FAIL False True None False 0 0 0 x 7.7.24.48.47.48.0.47.72.24.96.0.48.112.119.120.122.95.48.88.98.143.143.72.
+FAIL False True None False 0 0 0 x 7.7.24.48.60.72.0.69.45.96.32.0.116.24.120.126.124.48.122.87.99.98.72.78.
+FAIL False True None False 0 0 0 x 9.18.24.33.18.48.0.62.72.24.96.38.48.120.111.134.122.123.48.92.98.72.100.86.
+FAIL False True None False 0 0 0 x 9.18.24.48.62.72.0.57.42.96.38.0.111.24.120.126.129.48.92.131.115.114.72.78.
+FAIL False True None False 0 0 0 x 7.7.24.48.47.48.0.47.72.24.96.0.48.102.120.137.78.112.48.112.94.137.72.142.
+FAIL False True None False 0 0 0 x 7.7.24.48.31.31.0.55.72.96.31.0.48.88.118.88.89.48.120.142.142.113.96.137.
+FAIL False True None False 0 0 0 x 7.7.24.30.48.65.0.6.24.72.96.46.88.48.88.120.119.126.48.119.102.143.143.72.
+FAIL False True None False 0 0 0 x 7.7.24.48.57.72.0.86.96.42.120.0.141.24.96.38.48.112.72.112.128.132.48.93.
+FAIL False True None False 0 0 0 x 7.7.24.48.47.48.0.47.72.24.96.0.48.97.120.137.119.73.48.119.94.137.72.142.
+FAIL False True None False 0 0 0 x 8.12.24.48.57.51.0.72.96.42.28.0.107.120.141.24.48.91.129.135.116.72.93.114.
+FAIL False True None False 0 0 0 x 7.7.24.48.43.72.0.35.96.120.141.0.140.24.142.102.48.119.119.78.89.48.69.87.
+FAIL False True None False 0 0 0 x 8.12.24.48.54.72.0.55.96.30.31.0.108.24.120.126.48.139.80.133.107.106.72.78.
+FAIL False True None False 0 0 0 x 8.12.24.48.48.72.0.67.24.35.96.0.105.24.120.126.131.90.48.129.114.115.72.78.
+FAIL False True None False 0 0 0 x 7.7.24.26.48.63.0.2.24.44.72.96.106.120.48.103.125.85.79.48.101.72.127.127.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.50.24.72.96.26.117.48.112.120.88.122.48.93.127.127.98.72.
+FAIL False True None False 0 0 0 x 7.7.24.48.57.72.0.86.88.42.96.0.120.24.64.38.143.135.48.138.72.116.105.119.
+FAIL False True None False 0 0 0 x 7.7.24.48.31.31.0.72.64.96.64.0.120.104.118.24.89.48.84.142.72.113.129.138.
+FAIL False True None False 0 0 0 x 7.7.24.48.33.42.0.72.96.120.86.0.62.138.101.24.48.112.77.112.81.48.133.130.
+FAIL False True None False 0 0 0 x 7.7.24.26.48.58.0.2.24.72.96.37.120.48.127.117.93.112.48.112.72.143.143.79.
+FAIL False True None False 0 0 0 x 7.7.24.48.72.96.0.120.78.103.136.0.24.54.79.79.55.24.103.103.64.143.143.24.
+FAIL False True None False 0 0 0 x 7.7.24.48.31.31.0.72.56.60.96.0.97.120.141.24.73.126.48.132.102.72.93.104.
+FAIL False True None False 0 0 0 x 7.7.24.48.31.31.0.72.64.96.64.0.109.120.106.24.85.48.82.130.143.72.109.143.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.58.96.61.120.121.125.24.119.136.48.119.72.73.77.112.
+FAIL False True None False 0 0 0 x 7.7.24.48.31.31.0.64.72.40.96.0.48.120.79.79.136.137.48.143.119.72.112.118.
+FAIL False True None False 0 0 0 x 7.7.24.30.48.72.0.6.24.51.52.96.112.24.110.120.86.141.88.48.136.117.136.72.
+FAIL False True None False 0 0 0 x 24.25.48.54.0.1.64.72.40.96.0.6.100.120.127.24.75.48.126.131.115.72.102.79.
+FAIL False True None False 0 0 0 x 7.7.24.48.57.72.0.55.72.42.31.0.48.24.96.119.95.120.72.121.142.96.97.137.
+FAIL False True None False 0 0 0 x 7.7.24.48.51.50.0.72.28.96.26.0.120.121.112.24.88.48.120.126.72.73.96.102.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.64.96.64.103.120.112.24.88.79.48.122.136.72.136.98.
+FAIL False True None False 0 0 0 x 7.7.24.48.72.96.0.86.112.95.120.0.24.136.71.38.120.24.64.136.96.112.48.88.
+FAIL False True None False 0 0 0 x 7.7.24.30.48.72.0.6.24.64.96.64.120.24.113.96.136.94.48.72.72.137.112.142.
+FAIL False True None False 0 0 0 x 7.7.24.48.64.72.0.96.120.125.40.0.129.24.79.79.103.103.125.24.48.90.101.53.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.74.96.95.71.120.50.24.105.114.48.134.136.72.136.110.
+FAIL False True None False 0 0 0 x 7.7.24.48.72.73.0.52.96.95.27.0.24.25.71.108.48.120.133.80.133.96.130.106.
+FAIL False True None False 0 0 0 x 7.7.24.26.48.72.0.2.24.96.120.92.130.24.63.98.112.48.112.74.143.85.48.143.
+FAIL False True None False 0 0 0 x 7.7.24.48.64.72.0.96.89.120.40.0.120.24.70.112.112.88.112.24.72.48.127.127.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.96.90.120.100.57.138.24.75.48.103.103.137.81.142.48.
+FAIL False True None False 0 0 0 x 7.7.24.32.48.68.0.12.24.39.72.96.120.97.48.122.126.73.131.48.72.102.115.74.
+FAIL False True None False 0 0 0 x 7.7.24.48.47.72.0.47.96.81.120.0.127.24.66.112.48.88.103.103.143.79.48.143.
+FAIL False True None False 0 0 0 x 9.18.24.48.72.92.0.79.96.120.101.0.24.39.31.128.48.127.53.138.103.48.105.84.
+FAIL False True None False 0 0 0 x 7.7.24.48.52.70.0.72.27.96.41.0.115.120.141.24.123.48.121.83.100.72.93.97.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.96.88.103.64.112.120.24.121.48.55.88.97.136.72.136.
+FAIL False True None False 0 0 0 x 7.7.24.48.31.31.0.72.85.96.74.0.120.50.58.24.112.48.112.130.72.136.109.136.
+FAIL False True None False 0 0 0 x 9.18.24.36.48.72.0.8.24.96.120.126.97.24.99.135.73.48.143.76.92.119.48.54.
+FAIL False True None False 0 0 0 x 7.7.24.48.57.72.0.55.96.42.31.0.113.24.120.126.48.126.94.142.102.113.72.78.
+FAIL False True None False 0 0 0 x 9.18.24.48.72.73.0.96.120.141.126.0.24.25.113.119.95.94.123.24.48.69.54.100.
+FAIL False True None False 0 0 0 x 7.7.24.30.48.72.0.6.24.96.51.52.112.24.120.126.120.48.88.142.96.113.72.78.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.96.51.52.120.121.109.24.139.48.141.82.72.73.117.107.
+FAIL False True None False 0 0 0 x 7.7.24.48.31.31.0.72.96.112.78.0.120.96.54.24.48.72.143.64.72.119.127.127.
+FAIL False True None False 0 0 0 x 7.7.24.30.48.72.0.6.24.96.51.52.120.24.79.79.112.48.112.121.72.137.97.142.
+FAIL False True None False 0 0 0 x 7.7.24.48.46.68.0.41.72.39.96.0.48.120.141.108.139.138.48.80.105.72.93.107.
+FAIL False True None False 0 0 0 x 8.12.24.48.35.43.0.52.72.96.27.0.48.120.141.105.90.48.129.135.116.72.93.114.
+FAIL False True None False 0 0 0 x 7.7.24.48.48.72.0.96.24.79.120.0.55.24.119.136.113.95.118.24.143.88.48.143.
+FAIL False True None False 0 0 0 x 7.7.24.48.72.96.0.120.81.142.116.0.24.66.79.79.63.24.142.136.113.112.65.24.
+FAIL False True None False 0 0 0 x 7.7.24.48.47.72.0.47.88.77.96.0.96.24.64.53.72.120.48.126.137.96.142.102.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.58.96.61.106.112.120.24.122.85.48.88.98.136.72.136.
+FAIL False True None False 0 0 0 x 7.7.24.48.56.72.0.66.96.36.33.0.120.24.115.122.48.121.83.140.72.97.111.74.
+FAIL False True None False 0 0 0 x 7.7.24.30.48.72.0.6.24.64.96.64.97.24.87.92.73.120.48.137.118.96.127.127.
+FAIL False True None False 0 0 0 x 7.7.24.30.48.72.0.6.24.64.96.64.120.24.87.92.136.137.48.142.72.113.112.118.
+FAIL False True None False 0 0 0 x 7.7.24.48.46.72.0.41.96.80.94.0.65.24.60.120.48.119.119.137.118.143.143.72.
+FAIL False True None False 0 0 0 x 7.7.24.48.62.72.0.96.90.120.38.0.125.24.112.57.88.119.119.24.77.48.127.127.
+FAIL False True None False 0 0 0 x 7.7.24.48.57.72.0.55.96.42.31.0.120.24.129.114.48.134.81.138.72.110.105.90.
+FAIL False True None False 0 0 0 x 7.7.24.32.48.72.0.12.24.96.117.120.121.24.79.79.133.48.69.136.73.112.106.48.
+FAIL False True None False 0 0 0 x 7.7.24.26.48.56.0.2.24.72.36.96.100.48.120.126.75.132.138.48.104.105.72.78.
+FAIL False True None False 0 0 0 x 7.7.24.32.48.72.0.12.24.96.117.120.125.24.105.111.92.48.69.90.77.143.143.48.
+FAIL False True None False 0 0 0 x 9.18.24.33.18.48.0.56.72.24.96.36.48.120.109.134.133.132.48.82.104.72.106.86.
+FAIL False True None False 0 0 0 x 7.7.24.48.57.56.0.72.96.42.36.0.114.120.139.24.48.119.119.81.142.72.83.137.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.72.96.120.136.48.109.24.103.103.48.82.127.127.88.48.
+FAIL False True None False 0 0 0 x 8.12.24.48.42.67.0.33.35.72.96.0.120.48.125.104.130.131.48.84.72.109.77.115.
+FAIL False True None False 0 0 0 x 7.7.24.48.57.56.0.72.96.42.36.0.120.122.143.24.48.125.103.103.72.95.74.101.
+FAIL False True None False 0 0 0 x 7.7.24.30.48.64.0.6.24.72.96.40.103.48.120.119.95.79.48.143.119.136.72.136.
+FAIL False True None False 0 0 0 x 7.7.24.48.72.73.0.96.96.120.141.0.24.25.75.76.48.127.133.24.103.48.69.106.
+FAIL False True None False 0 0 0 x 7.7.24.48.31.31.0.64.72.40.96.0.48.106.120.109.130.82.48.85.143.109.72.143.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.90.96.120.57.103.120.24.79.112.48.112.127.127.72.48.
+FAIL False True None False 0 0 0 x 7.7.24.26.48.72.0.2.24.79.85.96.55.24.120.58.122.119.119.48.98.136.72.136.
+FAIL False True None False 0 0 0 x 8.12.24.48.62.72.0.64.96.40.38.0.120.24.125.108.48.121.135.80.72.97.77.116.
+FAIL False True None False 0 0 0 x 7.7.24.48.33.42.0.53.72.29.96.0.48.112.120.118.127.89.48.88.143.103.72.143.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.96.55.55.120.125.138.24.134.48.103.103.72.81.110.77.
+FAIL False True None False 0 0 0 x 7.7.24.48.57.50.0.72.96.42.26.0.120.105.125.24.48.134.90.120.72.110.77.96.
+FAIL False True None False 0 0 0 x 7.7.24.26.48.72.0.2.24.96.82.92.61.24.63.120.112.48.112.141.117.143.143.72.
+FAIL False True None False 0 0 0 x 7.7.24.48.33.42.0.72.87.96.120.0.129.101.68.24.112.48.112.77.143.90.48.143.
+FAIL False True None False 0 0 0 x 7.7.24.48.31.31.0.72.55.55.96.0.81.90.120.24.120.121.48.122.96.97.72.98.
+FAIL False True None False 0 0 0 x 7.7.24.48.31.31.0.72.64.96.64.0.113.120.103.24.136.48.94.79.143.72.112.143.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.93.82.96.61.69.106.24.85.120.136.48.112.96.127.127.
+FAIL False True None False 0 0 0 x 7.7.24.48.47.72.0.47.88.96.120.0.117.24.64.120.112.48.112.93.127.127.48.72.
+FAIL False True None False 0 0 0 x 24.25.48.54.0.1.64.72.40.96.0.6.97.120.136.24.73.48.123.140.88.72.111.100.
+FAIL False True None False 0 0 0 x 7.7.24.41.22.48.0.72.71.24.96.71.120.96.97.24.137.72.48.73.72.136.118.136.
+FAIL False True None False 0 0 0 x 7.7.24.48.72.96.0.74.120.104.131.0.24.103.109.26.79.24.60.82.48.137.67.142.
+FAIL False True None False 0 0 0 x 7.7.24.48.33.42.0.53.72.29.77.0.48.96.53.120.114.72.134.105.110.143.143.72.
+FAIL False True None False 0 0 0 x 7.7.24.48.47.72.0.47.88.96.120.0.122.24.64.105.90.48.103.103.74.130.48.133.
+FAIL False True None False 0 0 0 x 7.7.24.48.47.72.0.47.88.96.120.0.109.24.64.119.95.48.82.143.119.136.48.136.
+FAIL False True None False 0 0 0 x 7.7.24.48.72.81.0.96.120.103.90.0.24.57.42.138.55.119.119.24.48.136.81.136.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.95.88.96.64.120.71.24.137.119.119.48.143.72.118.143.
+FAIL False True None False 0 0 0 x 7.7.24.48.48.72.0.55.24.96.31.0.120.24.79.79.135.48.133.123.72.100.116.106.
+FAIL False True None False 0 0 0 x 7.7.24.48.33.42.0.72.96.120.125.0.79.79.127.24.48.112.134.112.110.48.53.79.
+FAIL False True None False 0 0 0 x 8.12.24.32.48.49.0.12.24.25.72.96.99.120.48.134.76.142.128.48.108.72.113.86.
+FAIL False True None False 0 0 0 x 8.12.24.33.18.48.0.62.72.24.96.38.48.120.113.134.124.94.48.121.99.72.97.86.
+FAIL False True None False 0 0 0 x 9.18.24.48.72.73.0.96.120.135.127.0.24.25.113.119.95.94.120.24.48.68.96.55.
+FAIL False True None False 0 0 0 x 7.7.24.48.31.31.0.64.72.40.96.0.48.103.120.143.79.136.48.125.95.101.72.112.
+FAIL False True None False 0 0 0 x 7.7.24.48.31.31.0.72.88.96.120.0.113.112.64.24.143.48.94.88.127.127.48.119.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.96.112.95.71.119.120.24.64.48.95.141.117.136.72.136.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.96.120.95.71.109.130.24.82.48.103.103.85.130.48.133.
+FAIL False True None False 0 0 0 x 7.7.24.48.48.72.0.52.24.96.27.0.120.24.97.122.137.48.132.73.72.104.118.74.
+FAIL False True None False 0 0 0 x 7.7.24.48.57.51.0.72.96.42.28.0.120.107.125.24.48.135.121.91.72.116.77.97.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.72.96.95.71.48.120.24.119.134.48.119.143.110.72.143.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.72.96.120.96.48.119.24.72.95.48.143.119.129.138.48.
+FAIL False True None False 0 0 0 x 7.7.24.48.47.61.0.47.34.72.96.0.120.48.143.122.116.122.48.111.72.95.98.74.
+FAIL False True None False 0 0 0 x 7.7.24.48.47.72.0.47.88.96.120.0.120.24.64.119.95.48.127.142.72.113.48.103.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.84.90.96.56.57.120.24.138.119.119.48.130.133.72.105.
+FAIL False True None False 0 0 0 x 9.18.24.48.72.60.0.96.32.81.76.0.24.51.66.120.122.123.124.24.98.99.100.72.
+FAIL False True None False 0 0 0 x 7.7.24.48.57.72.0.90.96.42.120.0.112.24.33.125.48.112.88.112.143.77.48.143.
+FAIL False True None False 0 0 0 x 7.7.24.48.48.72.0.96.24.82.120.0.130.24.117.61.103.103.93.24.143.85.48.143.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.64.96.64.103.120.109.24.125.79.48.82.101.72.129.138.
+FAIL False True None False 0 0 0 x 7.7.24.48.42.56.0.33.72.96.36.0.48.103.120.126.79.48.142.136.113.112.72.78.
+FAIL False True None False 0 0 0 x 7.7.24.48.72.94.0.55.78.96.31.0.24.54.41.120.137.48.132.135.116.104.118.72.
+FAIL False True None False 0 0 0 x 9.18.24.48.72.55.0.96.31.120.119.0.24.103.127.143.79.71.120.24.95.48.96.79.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.70.24.41.72.96.102.103.48.120.79.78.126.48.127.127.102.72.
+FAIL False True None False 0 0 0 x 7.7.24.48.33.42.0.72.96.72.120.0.118.48.127.24.48.119.119.89.130.133.48.79.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.71.71.96.120.103.96.24.79.120.72.48.72.96.129.138.
+FAIL False True None False 0 0 0 x 7.7.24.26.48.72.0.2.24.96.120.119.138.24.143.137.71.48.103.103.94.95.48.81.
+FAIL False True None False 0 0 0 x 7.7.24.30.48.72.0.6.24.88.96.73.120.24.49.64.137.112.48.112.72.136.118.136.
+FAIL False True None False 0 0 0 x 7.7.24.48.31.31.0.72.81.96.103.0.120.66.96.24.136.48.72.55.72.136.112.136.
+FAIL False True None False 0 0 0 x 7.7.24.48.33.42.0.72.86.72.96.0.120.48.62.24.129.112.48.112.72.114.127.127.
+FAIL False True None False 0 0 0 x 7.7.24.48.31.31.0.72.86.96.120.0.125.112.62.24.127.48.129.88.77.103.48.114.
+FAIL False True None False 0 0 0 x 7.7.24.48.33.42.0.63.44.72.96.0.114.48.119.120.126.95.48.81.136.102.136.72.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.95.96.120.121.97.71.24.119.73.48.119.73.142.137.48.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.71.71.96.98.120.133.24.74.119.119.48.133.72.130.82.
+FAIL False True None False 0 0 0 x 7.7.24.26.48.72.0.2.24.96.117.93.69.24.79.79.120.48.69.130.96.130.109.133.
+FAIL False True None False 0 0 0 x 7.7.24.48.42.72.0.33.88.96.120.0.112.24.64.119.95.48.88.136.143.112.48.143.
+FAIL False True None False 0 0 0 x 7.7.24.41.22.48.0.72.89.24.96.120.121.107.70.24.103.103.48.91.73.143.143.48.
+FAIL False True None False 0 0 0 x 7.7.24.26.48.72.0.2.24.96.117.120.88.24.88.98.120.48.69.74.96.143.143.48.
+FAIL False True None False 0 0 0 x 7.7.24.48.72.96.0.77.120.119.127.0.24.29.125.105.90.24.71.136.48.112.77.55.
+FAIL False True None False 0 0 0 x 24.25.48.54.0.1.64.72.40.96.0.6.97.120.136.24.73.48.129.130.88.72.109.114.
+FAIL False True None False 0 0 0 x 7.7.24.30.48.72.0.6.24.64.96.64.120.24.113.96.137.94.48.72.72.136.118.136.
+FAIL False True None False 0 0 0 x 7.7.24.30.48.72.0.6.24.64.96.64.94.24.120.89.103.103.48.126.127.127.72.102.
+FAIL False True None False 0 0 0 x 7.7.24.48.42.62.0.33.72.38.77.0.48.96.53.120.119.72.120.119.127.127.96.72.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.72.77.96.120.48.53.24.112.143.112.48.72.136.119.136.
+FAIL False True None False 0 0 0 x 7.7.24.48.46.72.0.41.96.97.94.0.65.24.120.126.48.49.136.142.112.113.72.78.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.71.71.96.120.95.95.24.143.120.141.48.72.96.117.119.
+FAIL False True None False 0 0 0 x 7.7.24.41.22.48.0.72.96.24.103.88.120.64.119.24.48.95.120.55.72.136.96.136.
+FAIL False True None False 0 0 0 x 7.7.24.48.31.31.0.72.81.96.120.0.96.66.127.24.72.48.103.103.127.127.48.79.
+FAIL False True None False 0 0 0 x 7.7.24.48.72.73.0.96.94.95.112.0.24.25.71.65.64.120.129.24.132.96.128.114.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.55.24.72.31.96.120.48.112.118.88.89.122.48.72.98.133.130.
+FAIL False True None False 0 0 0 x 7.7.24.48.47.48.0.47.72.24.96.0.48.109.103.120.82.143.48.79.127.127.119.72.
+FAIL False True None False 0 0 0 x 7.7.24.48.33.42.0.55.72.96.31.0.48.120.79.79.122.48.126.120.98.72.102.96.
+FAIL False True None False 0 0 0 x 7.7.24.30.48.49.0.6.24.25.72.96.104.120.48.127.142.84.140.48.111.72.79.113.
+FAIL False True None False 0 0 0 x 7.7.24.48.33.42.0.53.72.29.96.0.48.120.79.79.103.103.48.134.136.72.136.110.
+FAIL False True None False 0 0 0 x 9.18.24.29.48.5.0.55.24.72.31.82.96.48.61.120.72.129.137.143.119.118.114.72.
+FAIL False True None False 0 0 0 x 7.7.24.48.72.73.0.96.94.95.100.0.24.25.71.65.120.51.123.24.96.142.137.100.
+FAIL False True None False 0 0 0 x 7.7.24.48.47.72.0.47.95.96.117.0.120.24.109.71.130.48.69.82.72.109.127.127.
+FAIL False True None False 0 0 0 x 7.7.24.48.63.72.0.64.96.40.44.0.120.24.125.114.48.120.81.134.72.96.77.110.
+FAIL False True None False 0 0 0 x 7.7.24.48.72.73.0.96.111.120.128.0.24.25.113.119.95.94.68.24.60.48.133.130.
+FAIL False True None False 0 0 0 x 7.7.24.48.47.48.0.47.72.24.96.0.48.96.112.120.88.72.48.121.127.127.97.72.
+FAIL False True None False 0 0 0 x 7.7.24.48.57.72.0.96.96.42.120.0.125.24.119.114.48.95.81.24.77.136.48.136.
+FAIL False True None False 0 0 0 x 7.7.24.48.72.96.0.82.79.120.133.0.24.55.37.130.120.24.103.103.96.48.85.58.
+FAIL False True None False 0 0 0 x 7.7.24.30.48.49.0.6.24.25.72.96.90.116.48.81.120.87.127.48.96.143.143.103.
+FAIL False True None False 0 0 0 x 7.7.24.48.72.76.0.82.96.120.101.0.24.131.37.27.48.127.53.138.103.48.105.91.
+FAIL False True None False 0 0 0 x 7.7.24.48.47.61.0.47.34.72.96.0.120.48.132.122.132.106.48.109.72.80.104.74.
+FAIL False True None False 0 0 0 x 7.7.24.48.33.42.0.72.86.96.120.0.125.99.62.24.119.48.76.119.77.136.48.136.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.96.88.103.64.120.118.24.89.48.55.127.143.72.103.143.
+FAIL False True None False 0 0 0 x 7.7.24.48.56.72.0.58.96.36.37.0.120.24.115.122.48.121.83.140.72.97.111.74.
+FAIL False True None False 0 0 0 x 7.7.24.30.48.72.0.6.24.89.51.52.96.24.113.70.72.94.120.143.119.136.96.136.
+FAIL False True None False 0 0 0 x 24.25.48.54.0.1.64.72.40.96.0.6.100.120.135.24.75.48.140.130.111.72.109.92.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.96.88.120.64.126.96.24.119.48.72.119.78.143.143.48.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.58.96.61.107.120.106.24.85.91.48.130.143.72.109.143.
+FAIL False True None False 0 0 0 x 7.7.24.40.48.16.0.72.24.96.55.55.120.101.110.24.86.48.125.77.72.136.101.136.
+FAIL False True None False 0 0 0 x 7.7.24.48.72.73.0.96.97.120.136.0.24.25.113.121.49.94.121.24.64.48.73.97.
+FAIL False True None False 0 0 0 x 7.7.24.48.72.96.0.55.112.120.31.0.24.103.125.129.79.24.64.134.90.48.77.110.
+# Theorem B checks on 1500 acyclic classes (V = 6): Rado condition, uniform boundaries, rainbow spanning tree, pi-corner system from it: 225 failures
+#
+## 3. Rainbow trees versus F2-acyclicity on all all-twisted chi = 1 classes (census count V FILE --tree)
+## V = 4: all all-twisted chi = 1 classes: census count 4 all4.txt --tree
+# 521 classes; histogram of the number of covering pairing assignments (of 3^4):
+# classes without a rainbow spanning tree (one pairing per vertex whose opposite pairs connect all cells): 54
+# F2-acyclic with tree 351, F2-acyclic without tree 0, not F2-acyclic with tree 116, not F2-acyclic without tree 54
+## V = 5: all all-twisted chi = 1 classes: census count 5 all5.txt --tree
+# 6899 classes; histogram of the number of covering pairing assignments (of 3^5):
+# classes without a rainbow spanning tree (one pairing per vertex whose opposite pairs connect all cells): 1037
+# F2-acyclic with tree 3856, F2-acyclic without tree 0, not F2-acyclic with tree 2006, not F2-acyclic without tree 1037
+## V = 6: all all-twisted chi = 1 classes: census count 6 all6.txt --tree
+# 104306 classes; histogram of the number of covering pairing assignments (of 3^6):
+# classes without a rainbow spanning tree (one pairing per vertex whose opposite pairs connect all cells): 14389
+# F2-acyclic with tree 56147, F2-acyclic without tree 0, not F2-acyclic with tree 33770, not F2-acyclic without tree 14389
+## V = 7: all all-twisted chi = 1 classes: census count 7 all7.txt --tree
+# 1687474 classes; histogram of the number of covering pairing assignments (of 3^7):
+# classes without a rainbow spanning tree (one pairing per vertex whose opposite pairs connect all cells): 261930
+# F2-acyclic with tree 799104, F2-acyclic without tree 0, not F2-acyclic with tree 626440, not F2-acyclic without tree 261930
+# fewest: 1, e.g.
+#
+## 4. Theorem B beyond the census (crosscheck.py random V N --seed 46): random face pairings of V tetrahedra, any
+##    twisting; those with a connected 1-skeleton, V + 1 cells and H_2(P; F_2) = 0 are tested as in part 2
+# random face pairings, V = 3, N = 100000, seed 46: disconnected 8495, F!=V+1 81966, not F2-acyclic 3797, tested 5742, with untwisted cells 5238; Theorem B failures (Rado, Lemma 1.3, rainbow tree): 0
+# random face pairings, V = 4, N = 100000, seed 46: disconnected 7277, F!=V+1 89439, not F2-acyclic 1622, tested 1662, with untwisted cells 1591; Theorem B failures (Rado, Lemma 1.3, rainbow tree): 0
+# random face pairings, V = 5, N = 300000, seed 46: disconnected 17908, F!=V+1 278928, not F2-acyclic 1735, tested 1429, with untwisted cells 1398; Theorem B failures (Rado, Lemma 1.3, rainbow tree): 0
+# random face pairings, V = 6, N = 300000, seed 46: disconnected 14311, F!=V+1 284928, not F2-acyclic 475, tested 286, with untwisted cells 283; Theorem B failures (Rado, Lemma 1.3, rainbow tree): 0

@@ -1,0 +1,1847 @@
+# Round 46 stable (research/round-46-stable.md, sections 2 and 3): census of all-twisted special polyhedra.
+# Produced by experiments/round46_stable_census.cpp via experiments/round46_stable_runs.sh (parts build, skel, census, summary,
+# fqwcheck, member, recheck, cells, count). Computed; see the report for the method and the validation.
+#
+## 1. Totals, F = V + 1 cells (sum of the END lines of the per-skeleton outputs)
+V=1 files=1 classes=1 acyclic=0 nopc=0 acyclic_nopc=0   (the single class: profile 0/1, cells 1,5, not acyclic)
+V=2 files=2 classes=5 acyclic=2 nopc=0 acyclic_nopc=0
+V=3 files=4 classes=44 acyclic=13 nopc=0 acyclic_nopc=0
+V=4 files=10 classes=521 acyclic=156 nopc=0 acyclic_nopc=0
+V=5 files=28 classes=6899 acyclic=1760 nopc=0 acyclic_nopc=0
+V=6 files=97 classes=104306 acyclic=25164 nopc=0 acyclic_nopc=0
+V=7 files=359 classes=1687474 acyclic=373786 nopc=0 acyclic_nopc=0
+# (nopc = classes without a pi-corner system; node counts for V <= 6 depend on the binary version and are omitted)
+#
+## 2. V = 7: censussum output (profiles of acyclic and of all classes)
+# V=7: 359 skeleta, 359 complete, incomplete: []
+# all-twisted classes with chi = 1: 1687474; acyclic: 373786; without a pi-corner system: 0 (acyclic: 0)
+# search nodes 391549357, leaves 5627170
+# (monogons, bigons) profile of the acyclic classes:
+  0/0: 542
+  0/1: 2559
+  0/2: 4803
+  0/3: 4321
+  0/4: 2184
+  0/5: 549
+  0/6: 36
+  1/0: 5342
+  1/1: 19930
+  1/2: 24988
+  1/3: 14408
+  1/4: 3802
+  1/5: 387
+  1/6: 12
+  2/0: 22536
+  2/1: 48770
+  2/2: 35441
+  2/3: 12158
+  2/4: 1476
+  2/5: 36
+  3/0: 37850
+  3/1: 49822
+  3/2: 21529
+  3/3: 3082
+  3/4: 139
+  4/0: 23867
+  4/1: 17011
+  4/2: 3759
+  4/3: 157
+  5/0: 8186
+  5/1: 2902
+  5/2: 186
+  6/0: 890
+  6/1: 126
+# (monogons, bigons) profile of all chi = 1 classes:
+  0/0: 4744
+  0/1: 17962
+  0/2: 38573
+  0/3: 30244
+  0/4: 9561
+  0/5: 1453
+  0/6: 48
+  1/0: 42403
+  1/1: 121712
+  1/2: 139818
+  1/3: 57233
+  1/4: 10244
+  1/5: 666
+  1/6: 13
+  2/0: 141814
+  2/1: 250710
+  2/2: 147592
+  2/3: 32258
+  2/4: 2666
+  2/5: 40
+  3/0: 191021
+  3/1: 182201
+  3/2: 54563
+  3/3: 5380
+  3/4: 145
+  4/0: 111964
+  4/1: 47901
+  4/2: 6554
+  4/3: 157
+  5/0: 30047
+  5/1: 4045
+  5/2: 186
+  6/0: 3364
+  6/1: 126
+  7/0: 66
+# most short cells among acyclic classes: (7, (1, 2, 5, '1,1,2,2,2,2,2,30'))
+#
+## 3. V = 7: per-skeleton search lines (skeleton k = line k of census/skel7.txt, FQW-style D(A) order)
+skel 1: nodes=391760 leaves=7426 classes=1512 acyclic=639 nopc=0 acyclic_nopc=0
+skel 2: nodes=480528 leaves=18056 classes=3088 acyclic=1360 nopc=0 acyclic_nopc=0
+skel 3: nodes=428993 leaves=6520 classes=1453 acyclic=472 nopc=0 acyclic_nopc=0
+skel 4: nodes=831602 leaves=18076 classes=7516 acyclic=2844 nopc=0 acyclic_nopc=0
+skel 5: nodes=527016 leaves=21988 classes=3938 acyclic=1478 nopc=0 acyclic_nopc=0
+skel 6: nodes=471342 leaves=8480 classes=3635 acyclic=1062 nopc=0 acyclic_nopc=0
+skel 7: nodes=885646 leaves=25182 classes=5543 acyclic=1643 nopc=0 acyclic_nopc=0
+skel 8: nodes=596483 leaves=11800 classes=2774 acyclic=229 nopc=0 acyclic_nopc=0
+skel 9: nodes=830562 leaves=20206 classes=4328 acyclic=1497 nopc=0 acyclic_nopc=0
+skel 10: nodes=1053944 leaves=58176 classes=10730 acyclic=3297 nopc=0 acyclic_nopc=0
+skel 11: nodes=903675 leaves=13188 classes=2755 acyclic=1024 nopc=0 acyclic_nopc=0
+skel 12: nodes=909900 leaves=27332 classes=5841 acyclic=1772 nopc=0 acyclic_nopc=0
+skel 13: nodes=694196 leaves=45088 classes=6498 acyclic=1754 nopc=0 acyclic_nopc=0
+skel 14: nodes=487384 leaves=10116 classes=2346 acyclic=771 nopc=0 acyclic_nopc=0
+skel 15: nodes=945985 leaves=27498 classes=11735 acyclic=3618 nopc=0 acyclic_nopc=0
+skel 16: nodes=982496 leaves=33636 classes=11540 acyclic=3461 nopc=0 acyclic_nopc=0
+skel 17: nodes=660352 leaves=18410 classes=9096 acyclic=952 nopc=0 acyclic_nopc=0
+skel 18: nodes=493432 leaves=12532 classes=4395 acyclic=1386 nopc=0 acyclic_nopc=0
+skel 19: nodes=1368602 leaves=24396 classes=5019 acyclic=1605 nopc=0 acyclic_nopc=0
+skel 20: nodes=1000560 leaves=28672 classes=5135 acyclic=1666 nopc=0 acyclic_nopc=0
+skel 21: nodes=768404 leaves=8656 classes=2093 acyclic=607 nopc=0 acyclic_nopc=0
+skel 22: nodes=1275086 leaves=26608 classes=12478 acyclic=2584 nopc=0 acyclic_nopc=0
+skel 23: nodes=1050884 leaves=34056 classes=6095 acyclic=1612 nopc=0 acyclic_nopc=0
+skel 24: nodes=493693 leaves=5608 classes=1306 acyclic=434 nopc=0 acyclic_nopc=0
+skel 25: nodes=1783358 leaves=54784 classes=6092 acyclic=1645 nopc=0 acyclic_nopc=0
+skel 26: nodes=1811976 leaves=20808 classes=2384 acyclic=815 nopc=0 acyclic_nopc=0
+skel 27: nodes=321548 leaves=13156 classes=5044 acyclic=1273 nopc=0 acyclic_nopc=0
+skel 28: nodes=133436 leaves=4704 classes=1134 acyclic=274 nopc=0 acyclic_nopc=0
+skel 29: nodes=613262 leaves=13992 classes=3337 acyclic=689 nopc=0 acyclic_nopc=0
+skel 30: nodes=864072 leaves=10404 classes=2241 acyclic=762 nopc=0 acyclic_nopc=0
+skel 31: nodes=897084 leaves=51296 classes=10420 acyclic=3183 nopc=0 acyclic_nopc=0
+skel 32: nodes=755372 leaves=9400 classes=2578 acyclic=1041 nopc=0 acyclic_nopc=0
+skel 33: nodes=1503396 leaves=48704 classes=12436 acyclic=3527 nopc=0 acyclic_nopc=0
+skel 34: nodes=951852 leaves=68480 classes=15250 acyclic=3795 nopc=0 acyclic_nopc=0
+skel 35: nodes=833168 leaves=12456 classes=6944 acyclic=2562 nopc=0 acyclic_nopc=0
+skel 36: nodes=1626640 leaves=31768 classes=8870 acyclic=3303 nopc=0 acyclic_nopc=0
+skel 37: nodes=1110852 leaves=35504 classes=10086 acyclic=660 nopc=0 acyclic_nopc=0
+skel 38: nodes=998676 leaves=73776 classes=8094 acyclic=2004 nopc=0 acyclic_nopc=0
+skel 39: nodes=832716 leaves=9480 classes=1434 acyclic=600 nopc=0 acyclic_nopc=0
+skel 40: nodes=983036 leaves=46928 classes=8955 acyclic=2136 nopc=0 acyclic_nopc=0
+skel 41: nodes=828480 leaves=57928 classes=10026 acyclic=1930 nopc=0 acyclic_nopc=0
+skel 42: nodes=511204 leaves=14172 classes=5888 acyclic=1917 nopc=0 acyclic_nopc=0
+skel 43: nodes=822983 leaves=21030 classes=6034 acyclic=2043 nopc=0 acyclic_nopc=0
+skel 44: nodes=639247 leaves=23418 classes=6613 acyclic=657 nopc=0 acyclic_nopc=0
+skel 45: nodes=1232150 leaves=18300 classes=9420 acyclic=3197 nopc=0 acyclic_nopc=0
+skel 46: nodes=876738 leaves=25072 classes=10354 acyclic=3465 nopc=0 acyclic_nopc=0
+skel 47: nodes=692782 leaves=8640 classes=4678 acyclic=1513 nopc=0 acyclic_nopc=0
+skel 48: nodes=1200388 leaves=37614 classes=20912 acyclic=3144 nopc=0 acyclic_nopc=0
+skel 49: nodes=982698 leaves=38260 classes=8185 acyclic=2014 nopc=0 acyclic_nopc=0
+skel 50: nodes=460918 leaves=6096 classes=3280 acyclic=1008 nopc=0 acyclic_nopc=0
+skel 51: nodes=1129920 leaves=90448 classes=16068 acyclic=3905 nopc=0 acyclic_nopc=0
+skel 52: nodes=990310 leaves=13128 classes=2786 acyclic=1142 nopc=0 acyclic_nopc=0
+skel 53: nodes=1215697 leaves=37390 classes=20800 acyclic=3086 nopc=0 acyclic_nopc=0
+skel 54: nodes=1521614 leaves=37384 classes=10632 acyclic=3334 nopc=0 acyclic_nopc=0
+skel 55: nodes=1761284 leaves=23356 classes=6251 acyclic=1977 nopc=0 acyclic_nopc=0
+skel 56: nodes=436070 leaves=14880 classes=6216 acyclic=1877 nopc=0 acyclic_nopc=0
+skel 57: nodes=299750 leaves=13720 classes=3180 acyclic=848 nopc=0 acyclic_nopc=0
+skel 58: nodes=141715 leaves=5908 classes=3248 acyclic=786 nopc=0 acyclic_nopc=0
+skel 59: nodes=986886 leaves=26870 classes=11782 acyclic=3945 nopc=0 acyclic_nopc=0
+skel 60: nodes=879046 leaves=47852 classes=9143 acyclic=2062 nopc=0 acyclic_nopc=0
+skel 61: nodes=799604 leaves=28832 classes=13186 acyclic=1288 nopc=0 acyclic_nopc=0
+skel 62: nodes=577658 leaves=19478 classes=10854 acyclic=1671 nopc=0 acyclic_nopc=0
+skel 63: nodes=836784 leaves=11788 classes=6264 acyclic=1906 nopc=0 acyclic_nopc=0
+skel 64: nodes=512924 leaves=13304 classes=6192 acyclic=1712 nopc=0 acyclic_nopc=0
+skel 65: nodes=1362168 leaves=36824 classes=4276 acyclic=1560 nopc=0 acyclic_nopc=0
+skel 66: nodes=1312179 leaves=18824 classes=2752 acyclic=602 nopc=0 acyclic_nopc=0
+skel 67: nodes=835822 leaves=19220 classes=4230 acyclic=1401 nopc=0 acyclic_nopc=0
+skel 68: nodes=683417 leaves=11390 classes=6182 acyclic=1588 nopc=0 acyclic_nopc=0
+skel 69: nodes=1266571 leaves=36698 classes=10752 acyclic=2130 nopc=0 acyclic_nopc=0
+skel 70: nodes=852377 leaves=12118 classes=3574 acyclic=138 nopc=0 acyclic_nopc=0
+skel 71: nodes=2002591 leaves=27122 classes=7100 acyclic=1706 nopc=0 acyclic_nopc=0
+skel 72: nodes=1243464 leaves=41552 classes=17978 acyclic=2950 nopc=0 acyclic_nopc=0
+skel 73: nodes=1151688 leaves=7086 classes=3918 acyclic=1281 nopc=0 acyclic_nopc=0
+skel 74: nodes=879980 leaves=8868 classes=2477 acyclic=821 nopc=0 acyclic_nopc=0
+skel 75: nodes=378518 leaves=5092 classes=1395 acyclic=191 nopc=0 acyclic_nopc=0
+skel 76: nodes=1127709 leaves=80104 classes=7961 acyclic=1844 nopc=0 acyclic_nopc=0
+skel 77: nodes=1005315 leaves=11816 classes=1432 acyclic=549 nopc=0 acyclic_nopc=0
+skel 78: nodes=922797 leaves=9876 classes=5280 acyclic=1799 nopc=0 acyclic_nopc=0
+skel 79: nodes=1159958 leaves=31084 classes=8630 acyclic=1575 nopc=0 acyclic_nopc=0
+skel 80: nodes=1352188 leaves=17920 classes=4847 acyclic=659 nopc=0 acyclic_nopc=0
+skel 81: nodes=2301454 leaves=34900 classes=4777 acyclic=1462 nopc=0 acyclic_nopc=0
+skel 82: nodes=3365656 leaves=46448 classes=6385 acyclic=1723 nopc=0 acyclic_nopc=0
+skel 83: nodes=1323240 leaves=12068 classes=1654 acyclic=293 nopc=0 acyclic_nopc=0
+skel 84: nodes=1590648 leaves=38968 classes=8916 acyclic=2746 nopc=0 acyclic_nopc=0
+skel 85: nodes=1324376 leaves=20596 classes=6121 acyclic=1437 nopc=0 acyclic_nopc=0
+skel 86: nodes=1706950 leaves=20774 classes=11190 acyclic=3424 nopc=0 acyclic_nopc=0
+skel 87: nodes=2274492 leaves=58884 classes=16378 acyclic=3166 nopc=0 acyclic_nopc=0
+skel 88: nodes=2478376 leaves=19760 classes=5443 acyclic=906 nopc=0 acyclic_nopc=0
+skel 89: nodes=527668 leaves=24656 classes=5694 acyclic=1433 nopc=0 acyclic_nopc=0
+skel 90: nodes=472966 leaves=5612 classes=1490 acyclic=435 nopc=0 acyclic_nopc=0
+skel 91: nodes=133518 leaves=5976 classes=1648 acyclic=371 nopc=0 acyclic_nopc=0
+skel 92: nodes=405426 leaves=15016 classes=8132 acyclic=1780 nopc=0 acyclic_nopc=0
+skel 93: nodes=345219 leaves=8362 classes=4714 acyclic=676 nopc=0 acyclic_nopc=0
+skel 94: nodes=1024699 leaves=15082 classes=1995 acyclic=473 nopc=0 acyclic_nopc=0
+skel 95: nodes=660420 leaves=22036 classes=4906 acyclic=815 nopc=0 acyclic_nopc=0
+skel 96: nodes=578886 leaves=3818 classes=1112 acyclic=356 nopc=0 acyclic_nopc=0
+skel 97: nodes=878165 leaves=8652 classes=2346 acyclic=726 nopc=0 acyclic_nopc=0
+skel 98: nodes=1554268 leaves=20110 classes=10742 acyclic=3359 nopc=0 acyclic_nopc=0
+skel 99: nodes=1111462 leaves=32296 classes=17836 acyclic=3253 nopc=0 acyclic_nopc=0
+skel 100: nodes=1304701 leaves=12764 classes=6926 acyclic=1405 nopc=0 acyclic_nopc=0
+skel 101: nodes=932408 leaves=30058 classes=7128 acyclic=2056 nopc=0 acyclic_nopc=0
+skel 102: nodes=682409 leaves=7632 classes=4102 acyclic=768 nopc=0 acyclic_nopc=0
+skel 103: nodes=785404 leaves=9326 classes=4994 acyclic=1464 nopc=0 acyclic_nopc=0
+skel 104: nodes=748849 leaves=26748 classes=6540 acyclic=722 nopc=0 acyclic_nopc=0
+skel 105: nodes=1237672 leaves=12026 classes=3252 acyclic=776 nopc=0 acyclic_nopc=0
+skel 106: nodes=444334 leaves=5066 classes=1438 acyclic=388 nopc=0 acyclic_nopc=0
+skel 107: nodes=1445066 leaves=31464 classes=1600 acyclic=478 nopc=0 acyclic_nopc=0
+skel 108: nodes=1633742 leaves=17624 classes=2408 acyclic=830 nopc=0 acyclic_nopc=0
+skel 109: nodes=4210918 leaves=26148 classes=1186 acyclic=304 nopc=0 acyclic_nopc=0
+skel 110: nodes=655757 leaves=29392 classes=1939 acyclic=733 nopc=0 acyclic_nopc=0
+skel 111: nodes=572795 leaves=6938 classes=1501 acyclic=512 nopc=0 acyclic_nopc=0
+skel 112: nodes=716213 leaves=41456 classes=5920 acyclic=1634 nopc=0 acyclic_nopc=0
+skel 113: nodes=632203 leaves=9820 classes=3860 acyclic=1220 nopc=0 acyclic_nopc=0
+skel 114: nodes=1191775 leaves=23316 classes=4983 acyclic=1633 nopc=0 acyclic_nopc=0
+skel 115: nodes=804327 leaves=20756 classes=3806 acyclic=301 nopc=0 acyclic_nopc=0
+skel 116: nodes=1453589 leaves=98560 classes=7434 acyclic=1816 nopc=0 acyclic_nopc=0
+skel 117: nodes=1214029 leaves=12100 classes=2480 acyclic=1076 nopc=0 acyclic_nopc=0
+skel 118: nodes=930989 leaves=77120 classes=9527 acyclic=1926 nopc=0 acyclic_nopc=0
+skel 119: nodes=651355 leaves=11060 classes=2326 acyclic=826 nopc=0 acyclic_nopc=0
+skel 120: nodes=1270181 leaves=24012 classes=10203 acyclic=3549 nopc=0 acyclic_nopc=0
+skel 121: nodes=899245 leaves=33008 classes=12712 acyclic=1048 nopc=0 acyclic_nopc=0
+skel 122: nodes=661157 leaves=13840 classes=4613 acyclic=1515 nopc=0 acyclic_nopc=0
+skel 123: nodes=1341605 leaves=24140 classes=3694 acyclic=1511 nopc=0 acyclic_nopc=0
+skel 124: nodes=1043579 leaves=13548 classes=2837 acyclic=757 nopc=0 acyclic_nopc=0
+skel 125: nodes=1757209 leaves=50580 classes=18846 acyclic=2840 nopc=0 acyclic_nopc=0
+skel 126: nodes=654095 leaves=6144 classes=1199 acyclic=463 nopc=0 acyclic_nopc=0
+skel 127: nodes=2383441 leaves=42600 classes=4398 acyclic=1559 nopc=0 acyclic_nopc=0
+skel 128: nodes=2432553 leaves=27912 classes=2733 acyclic=916 nopc=0 acyclic_nopc=0
+skel 129: nodes=179903 leaves=6936 classes=1435 acyclic=332 nopc=0 acyclic_nopc=0
+skel 130: nodes=839075 leaves=27392 classes=5171 acyclic=780 nopc=0 acyclic_nopc=0
+skel 131: nodes=1159509 leaves=12192 classes=2350 acyclic=857 nopc=0 acyclic_nopc=0
+skel 132: nodes=610637 leaves=6612 classes=1361 acyclic=507 nopc=0 acyclic_nopc=0
+skel 133: nodes=799241 leaves=58272 classes=4701 acyclic=1012 nopc=0 acyclic_nopc=0
+skel 134: nodes=670741 leaves=9872 classes=3814 acyclic=1343 nopc=0 acyclic_nopc=0
+skel 135: nodes=1323233 leaves=20452 classes=4039 acyclic=1489 nopc=0 acyclic_nopc=0
+skel 136: nodes=907395 leaves=29428 classes=5955 acyclic=389 nopc=0 acyclic_nopc=0
+skel 137: nodes=670089 leaves=5788 classes=1121 acyclic=534 nopc=0 acyclic_nopc=0
+skel 138: nodes=800215 leaves=28864 classes=1687 acyclic=182 nopc=0 acyclic_nopc=0
+skel 139: nodes=338450 leaves=7114 classes=2707 acyclic=1006 nopc=0 acyclic_nopc=0
+skel 140: nodes=654913 leaves=12334 classes=4663 acyclic=1710 nopc=0 acyclic_nopc=0
+skel 141: nodes=513841 leaves=19372 classes=7673 acyclic=448 nopc=0 acyclic_nopc=0
+skel 142: nodes=686449 leaves=15278 classes=4183 acyclic=1527 nopc=0 acyclic_nopc=0
+skel 143: nodes=559978 leaves=7444 classes=3122 acyclic=900 nopc=0 acyclic_nopc=0
+skel 144: nodes=971111 leaves=31370 classes=25154 acyclic=2418 nopc=0 acyclic_nopc=0
+skel 145: nodes=364587 leaves=3932 classes=1519 acyclic=503 nopc=0 acyclic_nopc=0
+skel 146: nodes=1228485 leaves=21316 classes=4011 acyclic=1396 nopc=0 acyclic_nopc=0
+skel 147: nodes=1400783 leaves=16988 classes=3349 acyclic=1028 nopc=0 acyclic_nopc=0
+skel 148: nodes=116977 leaves=4456 classes=1686 acyclic=468 nopc=0 acyclic_nopc=0
+skel 149: nodes=467914 leaves=16632 classes=6704 acyclic=666 nopc=0 acyclic_nopc=0
+skel 150: nodes=670851 leaves=7748 classes=3001 acyclic=980 nopc=0 acyclic_nopc=0
+skel 151: nodes=1061392 leaves=15170 classes=3440 acyclic=781 nopc=0 acyclic_nopc=0
+skel 152: nodes=546748 leaves=8912 classes=7190 acyclic=1850 nopc=0 acyclic_nopc=0
+skel 153: nodes=1023704 leaves=28964 classes=12800 acyclic=2658 nopc=0 acyclic_nopc=0
+skel 154: nodes=679958 leaves=9222 classes=3414 acyclic=282 nopc=0 acyclic_nopc=0
+skel 155: nodes=1033769 leaves=41328 classes=12351 acyclic=1254 nopc=0 acyclic_nopc=0
+skel 156: nodes=940931 leaves=4468 classes=3454 acyclic=1176 nopc=0 acyclic_nopc=0
+skel 157: nodes=713495 leaves=6490 classes=2357 acyclic=814 nopc=0 acyclic_nopc=0
+skel 158: nodes=298782 leaves=3990 classes=1587 acyclic=104 nopc=0 acyclic_nopc=0
+skel 159: nodes=737199 leaves=6976 classes=5254 acyclic=1824 nopc=0 acyclic_nopc=0
+skel 160: nodes=950143 leaves=29716 classes=11609 acyclic=1422 nopc=0 acyclic_nopc=0
+skel 161: nodes=1066895 leaves=13914 classes=5583 acyclic=525 nopc=0 acyclic_nopc=0
+skel 162: nodes=2764791 leaves=33904 classes=6776 acyclic=1832 nopc=0 acyclic_nopc=0
+skel 163: nodes=1052513 leaves=11732 classes=2204 acyclic=320 nopc=0 acyclic_nopc=0
+skel 164: nodes=1315425 leaves=26872 classes=3725 acyclic=1253 nopc=0 acyclic_nopc=0
+skel 165: nodes=1078943 leaves=17472 classes=7584 acyclic=1709 nopc=0 acyclic_nopc=0
+skel 166: nodes=1380291 leaves=14616 classes=11439 acyclic=3672 nopc=0 acyclic_nopc=0
+skel 167: nodes=1885505 leaves=55232 classes=21520 acyclic=2721 nopc=0 acyclic_nopc=0
+skel 168: nodes=1976153 leaves=18764 classes=6988 acyclic=1163 nopc=0 acyclic_nopc=0
+skel 169: nodes=376117 leaves=4580 classes=1697 acyclic=536 nopc=0 acyclic_nopc=0
+skel 170: nodes=119631 leaves=4286 classes=1610 acyclic=446 nopc=0 acyclic_nopc=0
+skel 171: nodes=340100 leaves=10738 classes=8254 acyclic=2115 nopc=0 acyclic_nopc=0
+skel 172: nodes=266937 leaves=4706 classes=3680 acyclic=696 nopc=0 acyclic_nopc=0
+skel 173: nodes=547779 leaves=21312 classes=3267 acyclic=338 nopc=0 acyclic_nopc=0
+skel 174: nodes=470836 leaves=2348 classes=922 acyclic=316 nopc=0 acyclic_nopc=0
+skel 175: nodes=715319 leaves=6514 classes=2390 acyclic=762 nopc=0 acyclic_nopc=0
+skel 176: nodes=1256165 leaves=15670 classes=11773 acyclic=3568 nopc=0 acyclic_nopc=0
+skel 177: nodes=915697 leaves=29050 classes=23002 acyclic=2859 nopc=0 acyclic_nopc=0
+skel 178: nodes=1021688 leaves=10288 classes=8083 acyclic=1408 nopc=0 acyclic_nopc=0
+skel 179: nodes=537354 leaves=6284 classes=4874 acyclic=648 nopc=0 acyclic_nopc=0
+skel 180: nodes=633913 leaves=6806 classes=5075 acyclic=1528 nopc=0 acyclic_nopc=0
+skel 181: nodes=978949 leaves=9708 classes=3732 acyclic=766 nopc=0 acyclic_nopc=0
+skel 182: nodes=353718 leaves=3522 classes=1335 acyclic=391 nopc=0 acyclic_nopc=0
+skel 183: nodes=1194885 leaves=19236 classes=1215 acyclic=418 nopc=0 acyclic_nopc=0
+skel 184: nodes=1317651 leaves=14392 classes=2741 acyclic=874 nopc=0 acyclic_nopc=0
+skel 185: nodes=3323571 leaves=15708 classes=1044 acyclic=299 nopc=0 acyclic_nopc=0
+skel 186: nodes=1038378 leaves=11634 classes=2497 acyclic=556 nopc=0 acyclic_nopc=0
+skel 187: nodes=1164951 leaves=14052 classes=5757 acyclic=1528 nopc=0 acyclic_nopc=0
+skel 188: nodes=2004071 leaves=49948 classes=5367 acyclic=954 nopc=0 acyclic_nopc=0
+skel 189: nodes=1316814 leaves=20632 classes=4018 acyclic=77 nopc=0 acyclic_nopc=0
+skel 190: nodes=1114156 leaves=14174 classes=5715 acyclic=1334 nopc=0 acyclic_nopc=0
+skel 191: nodes=601325 leaves=10490 classes=4432 acyclic=1161 nopc=0 acyclic_nopc=0
+skel 192: nodes=1053476 leaves=31398 classes=12555 acyclic=2397 nopc=0 acyclic_nopc=0
+skel 193: nodes=723801 leaves=10668 classes=7890 acyclic=812 nopc=0 acyclic_nopc=0
+skel 194: nodes=945119 leaves=5942 classes=2553 acyclic=805 nopc=0 acyclic_nopc=0
+skel 195: nodes=1413073 leaves=14238 classes=10540 acyclic=1908 nopc=0 acyclic_nopc=0
+skel 196: nodes=567610 leaves=5682 classes=2627 acyclic=729 nopc=0 acyclic_nopc=0
+skel 197: nodes=2003827 leaves=68568 classes=14861 acyclic=2244 nopc=0 acyclic_nopc=0
+skel 198: nodes=2027256 leaves=17500 classes=3796 acyclic=1162 nopc=0 acyclic_nopc=0
+skel 199: nodes=165065 leaves=4036 classes=1531 acyclic=405 nopc=0 acyclic_nopc=0
+skel 200: nodes=670436 leaves=7144 classes=2650 acyclic=489 nopc=0 acyclic_nopc=0
+skel 201: nodes=926992 leaves=10140 classes=4023 acyclic=1246 nopc=0 acyclic_nopc=0
+skel 202: nodes=1872816 leaves=7724 classes=2990 acyclic=412 nopc=0 acyclic_nopc=0
+skel 203: nodes=981801 leaves=6712 classes=5184 acyclic=1516 nopc=0 acyclic_nopc=0
+skel 204: nodes=1113507 leaves=26036 classes=20692 acyclic=180 nopc=0 acyclic_nopc=0
+skel 205: nodes=1036729 leaves=6694 classes=5168 acyclic=1470 nopc=0 acyclic_nopc=0
+skel 206: nodes=858400 leaves=3732 classes=1584 acyclic=490 nopc=0 acyclic_nopc=0
+skel 207: nodes=613582 leaves=8451 classes=3224 acyclic=244 nopc=0 acyclic_nopc=0
+skel 208: nodes=261521 leaves=900 classes=312 acyclic=128 nopc=0 acyclic_nopc=0
+skel 209: nodes=777761 leaves=6038 classes=1168 acyclic=361 nopc=0 acyclic_nopc=0
+skel 210: nodes=877093 leaves=3604 classes=623 acyclic=200 nopc=0 acyclic_nopc=0
+skel 211: nodes=860463 leaves=3488 classes=2612 acyclic=852 nopc=0 acyclic_nopc=0
+skel 212: nodes=2303200 leaves=28224 classes=10340 acyclic=1252 nopc=0 acyclic_nopc=0
+skel 213: nodes=875364 leaves=3810 classes=1487 acyclic=454 nopc=0 acyclic_nopc=0
+skel 214: nodes=958848 leaves=4974 classes=3806 acyclic=1247 nopc=0 acyclic_nopc=0
+skel 215: nodes=1140350 leaves=14138 classes=10520 acyclic=1192 nopc=0 acyclic_nopc=0
+skel 216: nodes=1534752 leaves=11970 classes=4607 acyclic=1624 nopc=0 acyclic_nopc=0
+skel 217: nodes=1662493 leaves=7833 classes=6119 acyclic=1618 nopc=0 acyclic_nopc=0
+skel 218: nodes=1108995 leaves=15212 classes=11192 acyclic=1182 nopc=0 acyclic_nopc=0
+skel 219: nodes=595262 leaves=9124 classes=3437 acyclic=254 nopc=0 acyclic_nopc=0
+skel 220: nodes=752027 leaves=6518 classes=2472 acyclic=776 nopc=0 acyclic_nopc=0
+skel 221: nodes=909791 leaves=3100 classes=1076 acyclic=393 nopc=0 acyclic_nopc=0
+skel 222: nodes=1757198 leaves=29056 classes=3898 acyclic=645 nopc=0 acyclic_nopc=0
+skel 223: nodes=2645719 leaves=8412 classes=2205 acyclic=668 nopc=0 acyclic_nopc=0
+skel 224: nodes=755531 leaves=2320 classes=602 acyclic=222 nopc=0 acyclic_nopc=0
+skel 225: nodes=2331561 leaves=25688 classes=3269 acyclic=855 nopc=0 acyclic_nopc=0
+skel 226: nodes=2592278 leaves=7600 classes=966 acyclic=293 nopc=0 acyclic_nopc=0
+skel 227: nodes=906777 leaves=16948 classes=8474 acyclic=1835 nopc=0 acyclic_nopc=0
+skel 228: nodes=1120610 leaves=13984 classes=3496 acyclic=206 nopc=0 acyclic_nopc=0
+skel 229: nodes=1343507 leaves=4660 classes=4660 acyclic=1436 nopc=0 acyclic_nopc=0
+skel 230: nodes=3371616 leaves=24836 classes=6209 acyclic=991 nopc=0 acyclic_nopc=0
+skel 231: nodes=1381778 leaves=6276 classes=3196 acyclic=723 nopc=0 acyclic_nopc=0
+skel 232: nodes=1531865 leaves=7172 classes=3586 acyclic=1285 nopc=0 acyclic_nopc=0
+skel 233: nodes=1699186 leaves=14706 classes=14706 acyclic=2574 nopc=0 acyclic_nopc=0
+skel 234: nodes=2258274 leaves=25012 classes=12538 acyclic=3430 nopc=0 acyclic_nopc=0
+skel 235: nodes=2490039 leaves=11899 classes=11899 acyclic=2456 nopc=0 acyclic_nopc=0
+skel 236: nodes=1696320 leaves=12974 classes=12974 acyclic=2329 nopc=0 acyclic_nopc=0
+skel 237: nodes=837286 leaves=8449 classes=8449 acyclic=1288 nopc=0 acyclic_nopc=0
+skel 238: nodes=1108374 leaves=10780 classes=5444 acyclic=1578 nopc=0 acyclic_nopc=0
+skel 239: nodes=1271105 leaves=4546 classes=2381 acyclic=700 nopc=0 acyclic_nopc=0
+skel 240: nodes=1519935 leaves=40662 classes=10225 acyclic=1487 nopc=0 acyclic_nopc=0
+skel 241: nodes=1722936 leaves=23692 classes=5923 acyclic=537 nopc=0 acyclic_nopc=0
+skel 242: nodes=1071664 leaves=10639 classes=5372 acyclic=1625 nopc=0 acyclic_nopc=0
+skel 243: nodes=1079158 leaves=10250 classes=5132 acyclic=1639 nopc=0 acyclic_nopc=0
+skel 244: nodes=1465922 leaves=13556 classes=13556 acyclic=2435 nopc=0 acyclic_nopc=0
+skel 245: nodes=581294 leaves=5200 classes=666 acyclic=182 nopc=0 acyclic_nopc=0
+skel 246: nodes=1327858 leaves=3556 classes=901 acyclic=308 nopc=0 acyclic_nopc=0
+skel 247: nodes=1279337 leaves=6008 classes=1692 acyclic=387 nopc=0 acyclic_nopc=0
+skel 248: nodes=4097921 leaves=12552 classes=1584 acyclic=347 nopc=0 acyclic_nopc=0
+skel 249: nodes=276460 leaves=2756 classes=816 acyclic=281 nopc=0 acyclic_nopc=0
+skel 250: nodes=1104004 leaves=5456 classes=1490 acyclic=362 nopc=0 acyclic_nopc=0
+skel 251: nodes=494495 leaves=5296 classes=1369 acyclic=441 nopc=0 acyclic_nopc=0
+skel 252: nodes=513799 leaves=5800 classes=1480 acyclic=534 nopc=0 acyclic_nopc=0
+skel 253: nodes=645653 leaves=13112 classes=3494 acyclic=96 nopc=0 acyclic_nopc=0
+skel 254: nodes=158836 leaves=2752 classes=709 acyclic=165 nopc=0 acyclic_nopc=0
+skel 255: nodes=452837 leaves=3004 classes=1544 acyclic=534 nopc=0 acyclic_nopc=0
+skel 256: nodes=258411 leaves=3120 classes=1648 acyclic=418 nopc=0 acyclic_nopc=0
+skel 257: nodes=360487 leaves=7016 classes=1820 acyclic=364 nopc=0 acyclic_nopc=0
+skel 258: nodes=499267 leaves=5708 classes=2944 acyclic=758 nopc=0 acyclic_nopc=0
+skel 259: nodes=341531 leaves=4984 classes=2606 acyclic=770 nopc=0 acyclic_nopc=0
+skel 260: nodes=550619 leaves=6600 classes=971 acyclic=308 nopc=0 acyclic_nopc=0
+skel 261: nodes=1018069 leaves=9332 classes=2387 acyclic=672 nopc=0 acyclic_nopc=0
+skel 262: nodes=938588 leaves=4148 classes=746 acyclic=109 nopc=0 acyclic_nopc=0
+skel 263: nodes=560776 leaves=14741 classes=5650 acyclic=48 nopc=0 acyclic_nopc=0
+skel 264: nodes=849143 leaves=3466 classes=1315 acyclic=407 nopc=0 acyclic_nopc=0
+skel 265: nodes=1670526 leaves=5960 classes=4566 acyclic=1350 nopc=0 acyclic_nopc=0
+skel 266: nodes=858914 leaves=4171 classes=3099 acyclic=785 nopc=0 acyclic_nopc=0
+skel 267: nodes=959746 leaves=4756 classes=1818 acyclic=621 nopc=0 acyclic_nopc=0
+skel 268: nodes=1086363 leaves=9327 classes=7340 acyclic=1327 nopc=0 acyclic_nopc=0
+skel 269: nodes=1604593 leaves=8202 classes=6073 acyclic=1339 nopc=0 acyclic_nopc=0
+skel 270: nodes=1064043 leaves=10993 classes=4338 acyclic=667 nopc=0 acyclic_nopc=0
+skel 271: nodes=491834 leaves=1284 classes=1004 acyclic=356 nopc=0 acyclic_nopc=0
+skel 272: nodes=374921 leaves=3396 classes=2654 acyclic=806 nopc=0 acyclic_nopc=0
+skel 273: nodes=729228 leaves=6163 classes=2293 acyclic=700 nopc=0 acyclic_nopc=0
+skel 274: nodes=579103 leaves=6228 classes=2359 acyclic=342 nopc=0 acyclic_nopc=0
+skel 275: nodes=543027 leaves=5911 classes=2265 acyclic=299 nopc=0 acyclic_nopc=0
+skel 276: nodes=729243 leaves=2780 classes=2208 acyclic=594 nopc=0 acyclic_nopc=0
+skel 277: nodes=1250295 leaves=14428 classes=5357 acyclic=1648 nopc=0 acyclic_nopc=0
+skel 278: nodes=1639299 leaves=4840 classes=1888 acyclic=579 nopc=0 acyclic_nopc=0
+skel 279: nodes=1072814 leaves=9925 classes=7619 acyclic=1456 nopc=0 acyclic_nopc=0
+skel 280: nodes=1015671 leaves=11120 classes=4344 acyclic=667 nopc=0 acyclic_nopc=0
+skel 281: nodes=1365702 leaves=7911 classes=5957 acyclic=1353 nopc=0 acyclic_nopc=0
+skel 282: nodes=1026277 leaves=8616 classes=1684 acyclic=346 nopc=0 acyclic_nopc=0
+skel 283: nodes=917336 leaves=4540 classes=3445 acyclic=869 nopc=0 acyclic_nopc=0
+skel 284: nodes=717522 leaves=3245 classes=1310 acyclic=295 nopc=0 acyclic_nopc=0
+skel 285: nodes=307324 leaves=4148 classes=810 acyclic=75 nopc=0 acyclic_nopc=0
+skel 286: nodes=1006484 leaves=5224 classes=1984 acyclic=94 nopc=0 acyclic_nopc=0
+skel 287: nodes=1591327 leaves=8812 classes=6645 acyclic=1333 nopc=0 acyclic_nopc=0
+skel 288: nodes=853924 leaves=4790 classes=3662 acyclic=865 nopc=0 acyclic_nopc=0
+skel 289: nodes=957445 leaves=28742 classes=2759 acyclic=379 nopc=0 acyclic_nopc=0
+skel 290: nodes=1087028 leaves=14120 classes=2680 acyclic=313 nopc=0 acyclic_nopc=0
+skel 291: nodes=1039975 leaves=9578 classes=3691 acyclic=695 nopc=0 acyclic_nopc=0
+skel 292: nodes=2627604 leaves=9274 classes=3509 acyclic=590 nopc=0 acyclic_nopc=0
+skel 293: nodes=645179 leaves=18063 classes=7154 acyclic=12 nopc=0 acyclic_nopc=0
+skel 294: nodes=714804 leaves=2482 classes=963 acyclic=297 nopc=0 acyclic_nopc=0
+skel 295: nodes=557184 leaves=5967 classes=2294 acyclic=334 nopc=0 acyclic_nopc=0
+skel 296: nodes=1366974 leaves=8213 classes=3145 acyclic=683 nopc=0 acyclic_nopc=0
+skel 297: nodes=205082 leaves=1837 classes=841 acyclic=232 nopc=0 acyclic_nopc=0
+skel 298: nodes=699605 leaves=3169 classes=1239 acyclic=291 nopc=0 acyclic_nopc=0
+skel 299: nodes=429731 leaves=2409 classes=923 acyclic=263 nopc=0 acyclic_nopc=0
+skel 300: nodes=852929 leaves=8508 classes=1076 acyclic=137 nopc=0 acyclic_nopc=0
+skel 301: nodes=3112371 leaves=15408 classes=1945 acyclic=492 nopc=0 acyclic_nopc=0
+skel 302: nodes=2384543 leaves=5724 classes=1438 acyclic=223 nopc=0 acyclic_nopc=0
+skel 303: nodes=887444 leaves=14442 classes=1321 acyclic=268 nopc=0 acyclic_nopc=0
+skel 304: nodes=1614431 leaves=13700 classes=3435 acyclic=452 nopc=0 acyclic_nopc=0
+skel 305: nodes=1333446 leaves=3896 classes=1064 acyclic=364 nopc=0 acyclic_nopc=0
+skel 306: nodes=2765330 leaves=13832 classes=3458 acyclic=876 nopc=0 acyclic_nopc=0
+skel 307: nodes=2409383 leaves=5506 classes=2755 acyclic=404 nopc=0 acyclic_nopc=0
+skel 308: nodes=1359463 leaves=7116 classes=3573 acyclic=636 nopc=0 acyclic_nopc=0
+skel 309: nodes=3916584 leaves=13580 classes=3453 acyclic=284 nopc=0 acyclic_nopc=0
+skel 310: nodes=324904 leaves=2964 classes=282 acyclic=81 nopc=0 acyclic_nopc=0
+skel 311: nodes=395576 leaves=5688 classes=1189 acyclic=41 nopc=0 acyclic_nopc=0
+skel 312: nodes=561720 leaves=2120 classes=653 acyclic=248 nopc=0 acyclic_nopc=0
+skel 313: nodes=326524 leaves=2036 classes=637 acyclic=176 nopc=0 acyclic_nopc=0
+skel 314: nodes=1119151 leaves=6068 classes=882 acyclic=290 nopc=0 acyclic_nopc=0
+skel 315: nodes=87307 leaves=972 classes=238 acyclic=86 nopc=0 acyclic_nopc=0
+skel 316: nodes=492782 leaves=3600 classes=900 acyclic=294 nopc=0 acyclic_nopc=0
+skel 317: nodes=345074 leaves=5634 classes=2525 acyclic=74 nopc=0 acyclic_nopc=0
+skel 318: nodes=532350 leaves=2848 classes=1178 acyclic=265 nopc=0 acyclic_nopc=0
+skel 319: nodes=168958 leaves=856 classes=298 acyclic=106 nopc=0 acyclic_nopc=0
+skel 320: nodes=553151 leaves=3118 classes=1071 acyclic=342 nopc=0 acyclic_nopc=0
+skel 321: nodes=541222 leaves=1552 classes=424 acyclic=72 nopc=0 acyclic_nopc=0
+skel 322: nodes=986731 leaves=3194 classes=1777 acyclic=296 nopc=0 acyclic_nopc=0
+skel 323: nodes=162055 leaves=3620 classes=1254 acyclic=176 nopc=0 acyclic_nopc=0
+skel 324: nodes=268335 leaves=1568 classes=351 acyclic=83 nopc=0 acyclic_nopc=0
+skel 325: nodes=540645 leaves=2268 classes=1786 acyclic=586 nopc=0 acyclic_nopc=0
+skel 326: nodes=295313 leaves=1340 classes=1026 acyclic=346 nopc=0 acyclic_nopc=0
+skel 327: nodes=500782 leaves=2514 classes=953 acyclic=328 nopc=0 acyclic_nopc=0
+skel 328: nodes=1613422 leaves=6012 classes=499 acyclic=109 nopc=0 acyclic_nopc=0
+skel 329: nodes=1180190 leaves=33240 classes=2535 acyclic=0 nopc=0 acyclic_nopc=0
+skel 330: nodes=520697 leaves=5974 classes=1594 acyclic=99 nopc=0 acyclic_nopc=0
+skel 331: nodes=1827712 leaves=26618 classes=3576 acyclic=195 nopc=0 acyclic_nopc=0
+skel 332: nodes=801879 leaves=12308 classes=3272 acyclic=198 nopc=0 acyclic_nopc=0
+skel 333: nodes=215566 leaves=906 classes=20 acyclic=0 nopc=0 acyclic_nopc=0
+skel 334: nodes=687457 leaves=3534 classes=286 acyclic=9 nopc=0 acyclic_nopc=0
+skel 335: nodes=683301 leaves=3556 classes=267 acyclic=52 nopc=0 acyclic_nopc=0
+skel 336: nodes=1294811 leaves=5556 classes=863 acyclic=214 nopc=0 acyclic_nopc=0
+skel 337: nodes=1399274 leaves=6536 classes=507 acyclic=103 nopc=0 acyclic_nopc=0
+skel 338: nodes=770576 leaves=2043 classes=304 acyclic=67 nopc=0 acyclic_nopc=0
+skel 339: nodes=1354164 leaves=3751 classes=2255 acyclic=549 nopc=0 acyclic_nopc=0
+skel 340: nodes=708125 leaves=3113 classes=954 acyclic=162 nopc=0 acyclic_nopc=0
+skel 341: nodes=726674 leaves=3810 classes=609 acyclic=33 nopc=0 acyclic_nopc=0
+skel 342: nodes=718519 leaves=2354 classes=372 acyclic=60 nopc=0 acyclic_nopc=0
+skel 343: nodes=2239184 leaves=4084 classes=295 acyclic=52 nopc=0 acyclic_nopc=0
+skel 344: nodes=590337 leaves=2362 classes=371 acyclic=58 nopc=0 acyclic_nopc=0
+skel 345: nodes=1125628 leaves=4104 classes=534 acyclic=27 nopc=0 acyclic_nopc=0
+skel 346: nodes=2163244 leaves=6304 classes=1576 acyclic=421 nopc=0 acyclic_nopc=0
+skel 347: nodes=2054596 leaves=4126 classes=2063 acyclic=540 nopc=0 acyclic_nopc=0
+skel 348: nodes=1648395 leaves=4398 classes=2199 acyclic=564 nopc=0 acyclic_nopc=0
+skel 349: nodes=1115189 leaves=3011 classes=3011 acyclic=618 nopc=0 acyclic_nopc=0
+skel 350: nodes=1075676 leaves=4556 classes=1257 acyclic=93 nopc=0 acyclic_nopc=0
+skel 351: nodes=1113575 leaves=2158 classes=1079 acyclic=205 nopc=0 acyclic_nopc=0
+skel 352: nodes=3314674 leaves=4516 classes=1155 acyclic=241 nopc=0 acyclic_nopc=0
+skel 353: nodes=848332 leaves=2196 classes=1098 acyclic=199 nopc=0 acyclic_nopc=0
+skel 354: nodes=2025147 leaves=4228 classes=2114 acyclic=254 nopc=0 acyclic_nopc=0
+skel 355: nodes=1870585 leaves=4156 classes=1039 acyclic=134 nopc=0 acyclic_nopc=0
+skel 356: nodes=3268704 leaves=4368 classes=1115 acyclic=175 nopc=0 acyclic_nopc=0
+skel 357: nodes=3153301 leaves=3728 classes=466 acyclic=83 nopc=0 acyclic_nopc=0
+skel 358: nodes=5883321 leaves=6768 classes=148 acyclic=19 nopc=0 acyclic_nopc=0
+skel 359: nodes=5845968 leaves=5586 classes=399 acyclic=72 nopc=0 acyclic_nopc=0
+#
+## 4. V = 7 skeleta (adjacency rows; loops count 2 on the diagonal)
+2200000 2020000 0202000 0020200 0002020 0000202 0000022
+2200000 2020000 0202000 0020200 0002011 0000121 0000112
+2200000 2020000 0202000 0020200 0002011 0000103 0000130
+2200000 2020000 0202000 0020110 0001210 0001102 0000022
+2200000 2020000 0202000 0020110 0001201 0001021 0000112
+2200000 2020000 0202000 0020110 0001201 0001003 0000130
+2200000 2020000 0202000 0020110 0001021 0001201 0000112
+2200000 2020000 0202000 0020110 0001012 0001102 0000220
+2200000 2020000 0201100 0012100 0011020 0000202 0000022
+2200000 2020000 0201100 0012100 0011011 0000121 0000112
+2200000 2020000 0201100 0012100 0011011 0000103 0000130
+2200000 2020000 0201100 0012010 0010210 0001102 0000022
+2200000 2020000 0201100 0012010 0010201 0001021 0000112
+2200000 2020000 0201100 0012010 0010201 0001003 0000130
+2200000 2020000 0201100 0012010 0010021 0001201 0000112
+2200000 2020000 0201100 0012010 0010012 0001120 0000202
+2200000 2020000 0201100 0012010 0010012 0001102 0000220
+2200000 2020000 0201100 0012010 0010003 0001021 0000310
+2200000 2020000 0201100 0010210 0012010 0001102 0000022
+2200000 2020000 0201100 0010210 0012001 0001021 0000112
+2200000 2020000 0201100 0010210 0012001 0001003 0000130
+2200000 2020000 0201100 0010120 0011011 0002101 0000112
+2200000 2020000 0201100 0010120 0011002 0002020 0000202
+2200000 2020000 0201100 0010120 0011002 0002002 0000220
+2200000 2020000 0201100 0010111 0011011 0001120 0001102
+2200000 2020000 0201100 0010111 0011011 0001102 0001120
+2200000 2020000 0201100 0010030 0010012 0003100 0000202
+2200000 2020000 0201100 0010030 0010003 0003001 0000310
+2200000 2020000 0201100 0010021 0010021 0002200 0001102
+2200000 2020000 0201100 0010021 0010012 0002101 0001210
+2200000 2011000 0121000 0110200 0002011 0000121 0000112
+2200000 2011000 0121000 0110200 0002011 0000103 0000130
+2200000 2011000 0121000 0110110 0001210 0001102 0000022
+2200000 2011000 0121000 0110110 0001201 0001021 0000112
+2200000 2011000 0121000 0110110 0001201 0001003 0000130
+2200000 2011000 0121000 0110110 0001021 0001201 0000112
+2200000 2011000 0121000 0110110 0001012 0001102 0000220
+2200000 2011000 0120100 0102100 0011011 0000121 0000112
+2200000 2011000 0120100 0102100 0011011 0000103 0000130
+2200000 2011000 0120100 0102010 0010210 0001102 0000022
+2200000 2011000 0120100 0102010 0010201 0001021 0000112
+2200000 2011000 0120100 0102010 0010201 0001003 0000130
+2200000 2011000 0120100 0102010 0010021 0001201 0000112
+2200000 2011000 0120100 0102010 0010012 0001102 0000220
+2200000 2011000 0120100 0100210 0012010 0001102 0000022
+2200000 2011000 0120100 0100210 0012001 0001021 0000112
+2200000 2011000 0120100 0100210 0012001 0001003 0000130
+2200000 2011000 0120100 0100120 0011011 0002101 0000112
+2200000 2011000 0120100 0100120 0011002 0002020 0000202
+2200000 2011000 0120100 0100120 0011002 0002002 0000220
+2200000 2011000 0120100 0100111 0011200 0001021 0001012
+2200000 2011000 0120100 0100111 0011200 0001003 0001030
+2200000 2011000 0120100 0100111 0011020 0001201 0001012
+2200000 2011000 0120100 0100111 0011011 0001120 0001102
+2200000 2011000 0120100 0100111 0011011 0001102 0001120
+2200000 2011000 0120100 0100030 0010201 0003001 0000112
+2200000 2011000 0120100 0100030 0010012 0003100 0000202
+2200000 2011000 0120100 0100030 0010003 0003001 0000310
+2200000 2011000 0120100 0100021 0010210 0002101 0001012
+2200000 2011000 0120100 0100021 0010201 0002020 0001102
+2200000 2011000 0120100 0100021 0010201 0002002 0001120
+2200000 2011000 0120100 0100021 0010021 0002200 0001102
+2200000 2011000 0120100 0100021 0010012 0002101 0001210
+2200000 2011000 0120100 0100021 0010003 0002020 0001300
+2200000 2011000 0102100 0120100 0011011 0000121 0000112
+2200000 2011000 0102100 0120100 0011011 0000103 0000130
+2200000 2011000 0102100 0120010 0010201 0001021 0000112
+2200000 2011000 0102100 0120010 0010201 0001003 0000130
+2200000 2011000 0102100 0120010 0010021 0001201 0000112
+2200000 2011000 0102100 0120010 0010012 0001102 0000220
+2200000 2011000 0101200 0110110 0021010 0001102 0000022
+2200000 2011000 0101200 0110110 0021001 0001021 0000112
+2200000 2011000 0101200 0110110 0021001 0001003 0000130
+2200000 2011000 0101200 0110020 0020011 0002101 0000112
+2200000 2011000 0101200 0110020 0020002 0002002 0000220
+2200000 2011000 0101200 0110011 0020200 0001021 0001012
+2200000 2011000 0101200 0110011 0020200 0001003 0001030
+2200000 2011000 0101200 0110011 0020020 0001201 0001012
+2200000 2011000 0101200 0110011 0020011 0001120 0001102
+2200000 2011000 0101200 0110011 0020011 0001102 0001120
+2200000 2011000 0101110 0110110 0011200 0011002 0000022
+2200000 2011000 0101110 0110110 0011011 0011101 0000112
+2200000 2011000 0101110 0110110 0011002 0011002 0000220
+2200000 2011000 0101110 0110101 0011200 0010021 0001012
+2200000 2011000 0101110 0110101 0011200 0010003 0001030
+2200000 2011000 0101110 0110101 0011020 0010201 0001012
+2200000 2011000 0101110 0110101 0011011 0010120 0001102
+2200000 2011000 0101110 0110101 0011011 0010102 0001120
+2200000 2011000 0100300 0100111 0031000 0001021 0001012
+2200000 2011000 0100300 0100111 0031000 0001003 0001030
+2200000 2011000 0100300 0100030 0030001 0003001 0000112
+2200000 2011000 0100300 0100021 0030010 0002101 0001012
+2200000 2011000 0100300 0100021 0030001 0002002 0001120
+2200000 2011000 0100210 0100210 0022000 0011002 0000022
+2200000 2011000 0100210 0100201 0022000 0010021 0001012
+2200000 2011000 0100210 0100201 0022000 0010003 0001030
+2200000 2011000 0100210 0100120 0021001 0012001 0000112
+2200000 2011000 0100210 0100111 0021010 0011101 0001012
+2200000 2011000 0100210 0100111 0021001 0011020 0001102
+2200000 2011000 0100210 0100111 0021001 0011002 0001120
+2200000 2011000 0100210 0100102 0021010 0010120 0002002
+2200000 2011000 0100210 0100102 0021010 0010102 0002020
+2200000 2011000 0100210 0100102 0021001 0010021 0002110
+2200000 2011000 0100210 0100012 0020200 0011002 0002020
+2200000 2011000 0100210 0100012 0020011 0011101 0002110
+2200000 2011000 0100210 0100012 0020002 0011020 0002200
+2200000 2011000 0100111 0100111 0011200 0011020 0011002
+2200000 2011000 0100111 0100111 0011200 0011002 0011020
+2200000 2011000 0100111 0100111 0011011 0011101 0011110
+2110000 1210000 1102000 0020200 0002011 0000121 0000112
+2110000 1210000 1102000 0020200 0002011 0000103 0000130
+2110000 1210000 1102000 0020110 0001201 0001021 0000112
+2110000 1210000 1102000 0020110 0001201 0001003 0000130
+2110000 1210000 1102000 0020110 0001021 0001201 0000112
+2110000 1210000 1102000 0020110 0001012 0001102 0000220
+2110000 1210000 1101100 0012100 0011011 0000121 0000112
+2110000 1210000 1101100 0012100 0011011 0000103 0000130
+2110000 1210000 1101100 0012010 0010201 0001021 0000112
+2110000 1210000 1101100 0012010 0010201 0001003 0000130
+2110000 1210000 1101100 0012010 0010021 0001201 0000112
+2110000 1210000 1101100 0012010 0010012 0001102 0000220
+2110000 1210000 1101100 0012010 0010003 0001021 0000310
+2110000 1210000 1101100 0010210 0012001 0001021 0000112
+2110000 1210000 1101100 0010210 0012001 0001003 0000130
+2110000 1210000 1101100 0010120 0011011 0002101 0000112
+2110000 1210000 1101100 0010120 0011002 0002002 0000220
+2110000 1210000 1101100 0010111 0011011 0001120 0001102
+2110000 1210000 1101100 0010111 0011011 0001102 0001120
+2110000 1210000 1101100 0010030 0010003 0003001 0000310
+2110000 1210000 1101100 0010021 0010021 0002200 0001102
+2110000 1210000 1101100 0010021 0010012 0002101 0001210
+2110000 1201000 1021000 0110200 0002011 0000103 0000130
+2110000 1201000 1021000 0110110 0001201 0001021 0000112
+2110000 1201000 1021000 0110110 0001201 0001003 0000130
+2110000 1201000 1021000 0110110 0001021 0001201 0000112
+2110000 1201000 1021000 0110110 0001012 0001102 0000220
+2110000 1201000 1020100 0102100 0011011 0000103 0000130
+2110000 1201000 1020100 0102010 0010201 0001021 0000112
+2110000 1201000 1020100 0102010 0010201 0001003 0000130
+2110000 1201000 1020100 0102010 0010021 0001201 0000112
+2110000 1201000 1020100 0102010 0010012 0001102 0000220
+2110000 1201000 1020100 0100210 0012001 0001021 0000112
+2110000 1201000 1020100 0100210 0012001 0001003 0000130
+2110000 1201000 1020100 0100120 0011011 0002101 0000112
+2110000 1201000 1020100 0100120 0011002 0002002 0000220
+2110000 1201000 1020100 0100111 0011011 0001120 0001102
+2110000 1201000 1020100 0100111 0011011 0001102 0001120
+2110000 1201000 1020100 0100030 0010003 0003001 0000310
+2110000 1201000 1020100 0100021 0010021 0002200 0001102
+2110000 1201000 1020100 0100021 0010012 0002101 0001210
+2110000 1201000 1002100 0120100 0011011 0000103 0000130
+2110000 1201000 1002100 0120010 0010201 0001003 0000130
+2110000 1201000 1002100 0120010 0010021 0001201 0000112
+2110000 1201000 1002100 0120010 0010012 0001102 0000220
+2110000 1201000 1001200 0110110 0021001 0001021 0000112
+2110000 1201000 1001200 0110110 0021001 0001003 0000130
+2110000 1201000 1001200 0110020 0020011 0002101 0000112
+2110000 1201000 1001200 0110020 0020002 0002002 0000220
+2110000 1201000 1001200 0110011 0020020 0001201 0001012
+2110000 1201000 1001200 0110011 0020011 0001120 0001102
+2110000 1201000 1001200 0110011 0020011 0001102 0001120
+2110000 1201000 1001110 0110110 0011011 0011101 0000112
+2110000 1201000 1001110 0110110 0011002 0011002 0000220
+2110000 1201000 1001110 0110101 0011200 0010021 0001012
+2110000 1201000 1001110 0110101 0011200 0010003 0001030
+2110000 1201000 1001110 0110101 0011020 0010201 0001012
+2110000 1201000 1001110 0110101 0011011 0010120 0001102
+2110000 1201000 1001110 0110101 0011011 0010102 0001120
+2110000 1201000 1000300 0100111 0031000 0001003 0001030
+2110000 1201000 1000300 0100030 0030001 0003001 0000112
+2110000 1201000 1000300 0100021 0030010 0002101 0001012
+2110000 1201000 1000300 0100021 0030001 0002002 0001120
+2110000 1201000 1000210 0100201 0022000 0010021 0001012
+2110000 1201000 1000210 0100201 0022000 0010003 0001030
+2110000 1201000 1000210 0100120 0021001 0012001 0000112
+2110000 1201000 1000210 0100111 0021010 0011101 0001012
+2110000 1201000 1000210 0100111 0021001 0011020 0001102
+2110000 1201000 1000210 0100111 0021001 0011002 0001120
+2110000 1201000 1000210 0100102 0021010 0010102 0002020
+2110000 1201000 1000210 0100102 0021001 0010021 0002110
+2110000 1201000 1000210 0100012 0020011 0011101 0002110
+2110000 1201000 1000210 0100012 0020002 0011020 0002200
+2110000 1201000 1000111 0100111 0011200 0011020 0011002
+2110000 1201000 1000111 0100111 0011200 0011002 0011020
+2110000 1201000 1000111 0100111 0011011 0011101 0011110
+2110000 1021000 1201000 0110200 0002011 0000103 0000130
+2110000 1021000 1201000 0110110 0001201 0001003 0000130
+2110000 1021000 1201000 0110110 0001021 0001201 0000112
+2110000 1021000 1201000 0110110 0001012 0001102 0000220
+2110000 1021000 1200100 0102100 0011011 0000103 0000130
+2110000 1021000 1200100 0102010 0010201 0001003 0000130
+2110000 1021000 1200100 0102010 0010021 0001201 0000112
+2110000 1021000 1200100 0102010 0010012 0001102 0000220
+2110000 1021000 1200100 0100210 0012001 0001003 0000130
+2110000 1021000 1200100 0100120 0011011 0002101 0000112
+2110000 1021000 1200100 0100120 0011002 0002002 0000220
+2110000 1021000 1200100 0100111 0011011 0001120 0001102
+2110000 1021000 1200100 0100111 0011011 0001102 0001120
+2110000 1021000 1200100 0100030 0010003 0003001 0000310
+2110000 1021000 1200100 0100021 0010021 0002200 0001102
+2110000 1021000 1200100 0100021 0010012 0002101 0001210
+2110000 1012000 1101100 0210100 0011011 0000103 0000130
+2110000 1012000 1101100 0210010 0010201 0001003 0000130
+2110000 1012000 1101100 0210010 0010012 0001102 0000220
+2110000 1012000 1101100 0210010 0010003 0001021 0000310
+2110000 1012000 1100200 0200110 0021001 0001003 0000130
+2110000 1012000 1100200 0200020 0020011 0002101 0000112
+2110000 1012000 1100200 0200020 0020002 0002002 0000220
+2110000 1012000 1100200 0200011 0020011 0001120 0001102
+2110000 1012000 1100200 0200011 0020011 0001102 0001120
+2110000 1012000 1100110 0200200 0012001 0010003 0000130
+2110000 1012000 1100110 0200110 0011011 0011101 0000112
+2110000 1012000 1100110 0200110 0011002 0011002 0000220
+2110000 1012000 1100110 0200101 0011200 0010003 0001030
+2110000 1012000 1100110 0200101 0011020 0010201 0001012
+2110000 1012000 1100110 0200101 0011011 0010120 0001102
+2110000 1012000 1100110 0200101 0011011 0010102 0001120
+2110000 1012000 1100110 0200101 0011002 0010021 0001210
+2110000 1012000 1100110 0200002 0010210 0010102 0002020
+2110000 1012000 1100110 0200002 0010201 0010021 0002110
+2110000 1012000 1100110 0200002 0010021 0010201 0002110
+2110000 1011100 1101100 0112000 0110011 0000103 0000130
+2110000 1011100 1101100 0110110 0111001 0001003 0000130
+2110000 1011100 1101100 0110020 0110002 0002002 0000220
+2110000 1011100 1101100 0110011 0110011 0001120 0001102
+2110000 1011100 1101100 0110011 0110011 0001102 0001120
+2110000 1011100 1101010 0112000 0100201 0010003 0000130
+2110000 1011100 1101010 0112000 0100012 0010102 0000220
+2110000 1011100 1101010 0110200 0102001 0010003 0000130
+2110000 1011100 1101010 0110110 0101011 0011101 0000112
+2110000 1011100 1101010 0110110 0101002 0011002 0000220
+2110000 1011100 1101010 0110101 0101200 0010003 0001030
+2110000 1011100 1101010 0110101 0101020 0010201 0001012
+2110000 1011100 1101010 0110101 0101011 0010120 0001102
+2110000 1011100 1101010 0110101 0101011 0010102 0001120
+2110000 1011100 1101010 0110101 0101002 0010021 0001210
+2110000 1011100 1101010 0110002 0100210 0010102 0002020
+2110000 1011100 1101010 0110002 0100201 0010021 0002110
+2110000 1011100 1101010 0110002 0100021 0010201 0002110
+2110000 1011100 1100011 0102100 0101011 0010120 0010102
+2110000 1011100 1100011 0102100 0101011 0010102 0010120
+2110000 1011100 1100011 0102010 0100201 0011002 0010120
+2110000 1011100 1100011 0102010 0100021 0011200 0010102
+2110000 1011100 1100011 0102010 0100012 0011101 0010210
+2110000 1011100 1100011 0100300 0103000 0010003 0010030
+2110000 1011100 1100011 0100210 0102001 0011002 0010120
+2110000 1011100 1100011 0100120 0101002 0012001 0010210
+2110000 1011100 1100011 0100111 0101011 0011101 0011110
+2110000 1011100 1100011 0100030 0100003 0013000 0010300
+2110000 1011100 1100011 0100021 0100012 0012100 0011200
+2110000 1003000 1001200 0310000 0020011 0000103 0000130
+2110000 1003000 1001110 0310000 0010201 0010003 0000130
+2110000 1003000 1001110 0310000 0010012 0010102 0000220
+2110000 1003000 1000300 0300010 0030001 0001003 0000130
+2110000 1003000 1000210 0300100 0021001 0010003 0000130
+2110000 1003000 1000210 0300010 0020002 0011002 0000220
+2110000 1003000 1000210 0300001 0020020 0010201 0001012
+2110000 1003000 1000210 0300001 0020011 0010102 0001120
+2110000 1003000 1000210 0300001 0020002 0010021 0001210
+2110000 1003000 1000111 0300100 0011200 0010003 0010030
+2110000 1003000 1000111 0300100 0011011 0010102 0010120
+2110000 1002100 1002100 0220000 0110011 0000103 0000130
+2110000 1002100 1002010 0220000 0100012 0010102 0000220
+2110000 1002100 1001200 0210010 0120001 0001003 0000130
+2110000 1002100 1001110 0210100 0111001 0010003 0000130
+2110000 1002100 1001110 0210010 0110002 0011002 0000220
+2110000 1002100 1001110 0210001 0110200 0010003 0001030
+2110000 1002100 1001110 0210001 0110020 0010201 0001012
+2110000 1002100 1001110 0210001 0110011 0010102 0001120
+2110000 1002100 1001110 0210001 0110002 0010021 0001210
+2110000 1002100 1001020 0210100 0101002 0020002 0000220
+2110000 1002100 1001020 0210010 0100003 0021001 0000310
+2110000 1002100 1001020 0210001 0100210 0020101 0001012
+2110000 1002100 1001020 0210001 0100201 0020002 0001120
+2110000 1002100 1001020 0210001 0100021 0020200 0001102
+2110000 1002100 1001020 0210001 0100012 0020101 0001210
+2110000 1002100 1001011 0210100 0101011 0010120 0010102
+2110000 1002100 1001011 0210100 0101011 0010102 0010120
+2110000 1002100 1001011 0210010 0100201 0011002 0010120
+2110000 1002100 1001011 0210010 0100021 0011200 0010102
+2110000 1002100 1001011 0210010 0100012 0011101 0010210
+2110000 1002100 1000120 0200101 0111010 0020101 0001012
+2110000 1002100 1000120 0200101 0111001 0020002 0001120
+2110000 1002100 1000120 0200011 0110002 0021001 0001210
+2110000 1002100 1000120 0200002 0110200 0020002 0002020
+2110000 1002100 1000111 0200200 0112000 0010003 0010030
+2110000 1002100 1000111 0200110 0111001 0011002 0010120
+2110000 1002100 1000111 0200020 0110002 0012001 0010210
+2110000 1002100 1000111 0200011 0110200 0011020 0011002
+2110000 1002100 1000111 0200011 0110200 0011002 0011020
+2110000 1002100 1000111 0200011 0110020 0011200 0011002
+2110000 1002100 1000111 0200011 0110011 0011101 0011110
+2110000 1002100 1000021 0200200 0102001 0020002 0010120
+2110000 1002100 1000021 0200110 0101002 0021001 0010210
+2110000 1002100 1000021 0200101 0101020 0020200 0011002
+2110000 1002100 1000021 0200101 0101011 0020101 0011110
+2110000 1002100 1000021 0200020 0100003 0022000 0010300
+2110000 1002100 1000021 0200011 0100012 0021100 0011200
+2110000 1002100 1000021 0200002 0100021 0020200 0012100
+2110000 1001110 1001110 0112000 0110002 0110002 0000220
+2110000 1001110 1001110 0110110 0111001 0111001 0000112
+2110000 1001110 1001110 0110101 0111001 0110002 0001120
+2110000 1001110 1001101 0112000 0110200 0100003 0010030
+2110000 1001110 1001101 0112000 0110011 0100102 0010120
+2110000 1001110 1001101 0110200 0112000 0100003 0010030
+2110000 1001110 1001101 0110110 0111010 0101101 0010012
+2110000 1001110 1001101 0110110 0111001 0101002 0010120
+2110000 1001110 1001101 0110020 0110002 0102001 0010210
+2110000 1001110 1001101 0110011 0110011 0101101 0011110
+0310000 3010000 1102000 0020200 0002011 0000103 0000130
+0310000 3010000 1102000 0020110 0001012 0001102 0000220
+0310000 3010000 1101100 0010210 0012001 0001003 0000130
+0310000 3010000 1101100 0010120 0011002 0002002 0000220
+0310000 3010000 1101100 0010111 0011011 0001102 0001120
+0310000 3010000 1101100 0010030 0010003 0003001 0000310
+0310000 3010000 1101100 0010021 0010012 0002101 0001210
+0310000 3001000 1002100 0120010 0010012 0001102 0000220
+0310000 3001000 1001200 0110110 0021001 0001003 0000130
+0310000 3001000 1001200 0110020 0020002 0002002 0000220
+0310000 3001000 1001200 0110011 0020011 0001102 0001120
+0310000 3001000 1001110 0110110 0011002 0011002 0000220
+0310000 3001000 1001110 0110101 0011011 0010102 0001120
+0310000 3001000 1000300 0100021 0030001 0002002 0001120
+0310000 3001000 1000210 0100201 0022000 0010003 0001030
+0310000 3001000 1000210 0100111 0021001 0011002 0001120
+0310000 3001000 1000210 0100102 0021010 0010102 0002020
+0310000 3001000 1000210 0100012 0020011 0011101 0002110
+0310000 3001000 1000111 0100111 0011011 0011101 0011110
+0220000 2011000 2101000 0110110 0001012 0001102 0000220
+0220000 2011000 2100100 0100120 0011002 0002002 0000220
+0220000 2011000 2100100 0100111 0011011 0001102 0001120
+0220000 2011000 2100100 0100021 0010012 0002101 0001210
+0220000 2002000 2000200 0200020 0020002 0002002 0000220
+0220000 2002000 2000200 0200011 0020011 0001102 0001120
+0220000 2002000 2000110 0200110 0011002 0011002 0000220
+0220000 2002000 2000110 0200101 0011011 0010102 0001120
+0220000 2001100 2001100 0110011 0110011 0001102 0001120
+0220000 2001100 2001010 0110110 0101002 0011002 0000220
+0220000 2001100 2001010 0110101 0101011 0010102 0001120
+0220000 2001100 2001010 0110002 0100021 0010201 0002110
+0220000 2001100 2000011 0100210 0102001 0011002 0010120
+0220000 2001100 2000011 0100120 0101002 0012001 0010210
+0220000 2001100 2000011 0100111 0101011 0011101 0011110
+0220000 2001100 2000011 0100021 0100012 0012100 0011200
+0211000 2011000 1100200 1100011 0020011 0001102 0001120
+0211000 2011000 1100110 1100101 0011011 0010102 0001120
+0211000 2010100 1101010 1010101 0101011 0010102 0001120
+0211000 2010100 1101010 1010011 0100012 0011101 0001210
+0211000 2010100 1101010 1010002 0100021 0010201 0002110
+0211000 2010100 1100011 1000210 0102001 0011002 0010120
+0211000 2010100 1100011 1000120 0101002 0012001 0010210
+0211000 2010100 1100011 1000111 0101011 0011101 0011110
+0211000 2010100 1100011 1000021 0100012 0012100 0011200
+0211000 2000110 1001110 1010101 0111001 0110002 0001120
+0211000 2000110 1001110 1010002 0110011 0110101 0002110
+0211000 2000110 1001101 1010011 0110011 0101101 0011110
+0211000 2000110 1000111 1000111 0111001 0111001 0011110
+0111100 1011100 1100011 1100011 1100011 0011101 0011110
+0111100 1011010 1100101 1100011 1010011 0101101 0011110
+#
+## 5. Per-skeleton comparison with FQW's tables, V = 2..6 (round46_stable_fqwcount.py, python3 -I)
+# V=2: FQW 1-skeleta 2, census 1-skeleta 2, identical lists: True
+skeleton   1  22 22  FQW all-twisted acyclic      1 (contractible      1)  census acyclic      1
+skeleton   2  04 40  FQW all-twisted acyclic      1 (contractible      1)  census acyclic      1
+# total: FQW 2, census 2, skeleta with a mismatch: 0
+# V=3: FQW 1-skeleta 4, census 1-skeleta 4, identical lists: True
+skeleton   1  220 202 022  FQW all-twisted acyclic      5 (contractible      5)  census acyclic      5
+skeleton   2  211 121 112  FQW all-twisted acyclic      2 (contractible      2)  census acyclic      2
+skeleton   3  211 103 130  FQW all-twisted acyclic      6 (contractible      6)  census acyclic      6
+skeleton   4  022 202 220  FQW all-twisted acyclic      0 (contractible      0)  census acyclic      0
+# total: FQW 13, census 13, skeleta with a mismatch: 0
+# V=4: FQW 1-skeleta 10, census 1-skeleta 10, identical lists: True
+skeleton   1  2200 2020 0202 0022  FQW all-twisted acyclic     23 (contractible     23)  census acyclic     23
+skeleton   2  2200 2011 0121 0112  FQW all-twisted acyclic     40 (contractible     40)  census acyclic     40
+skeleton   3  2200 2011 0103 0130  FQW all-twisted acyclic     18 (contractible     18)  census acyclic     18
+skeleton   4  2110 1201 1021 0112  FQW all-twisted acyclic      7 (contractible      7)  census acyclic      7
+skeleton   5  2110 1201 1003 0130  FQW all-twisted acyclic     26 (contractible     26)  census acyclic     26
+skeleton   6  2110 1021 1201 0112  FQW all-twisted acyclic     20 (contractible     20)  census acyclic     20
+skeleton   7  2110 1012 1102 0220  FQW all-twisted acyclic      0 (contractible      0)  census acyclic      0
+skeleton   8  0310 3001 1003 0130  FQW all-twisted acyclic      6 (contractible      6)  census acyclic      6
+skeleton   9  0220 2002 2002 0220  FQW all-twisted acyclic      4 (contractible      4)  census acyclic      4
+skeleton  10  0211 2011 1102 1120  FQW all-twisted acyclic     12 (contractible     12)  census acyclic     12
+# total: FQW 156, census 156, skeleta with a mismatch: 0
+# V=5: FQW 1-skeleta 28, census 1-skeleta 28, identical lists: True
+skeleton   1  22000 20200 02020 00202 00022  FQW all-twisted acyclic     63 (contractible     63)  census acyclic     63
+skeleton   2  22000 20200 02011 00121 00112  FQW all-twisted acyclic    132 (contractible    132)  census acyclic    132
+skeleton   3  22000 20200 02011 00103 00130  FQW all-twisted acyclic     51 (contractible     51)  census acyclic     51
+skeleton   4  22000 20110 01210 01102 00022  FQW all-twisted acyclic    146 (contractible    146)  census acyclic    146
+skeleton   5  22000 20110 01201 01021 00112  FQW all-twisted acyclic    142 (contractible    142)  census acyclic    142
+skeleton   6  22000 20110 01201 01003 00130  FQW all-twisted acyclic    125 (contractible    125)  census acyclic    125
+skeleton   7  22000 20110 01021 01201 00112  FQW all-twisted acyclic    121 (contractible    121)  census acyclic    121
+skeleton   8  22000 20110 01012 01102 00220  FQW all-twisted acyclic     35 (contractible     35)  census acyclic     35
+skeleton   9  21100 12100 11011 00121 00112  FQW all-twisted acyclic     66 (contractible     66)  census acyclic     66
+skeleton  10  21100 12100 11011 00103 00130  FQW all-twisted acyclic     48 (contractible     48)  census acyclic     48
+skeleton  11  21100 12010 10201 01021 00112  FQW all-twisted acyclic     20 (contractible     20)  census acyclic     20
+skeleton  12  21100 12010 10201 01003 00130  FQW all-twisted acyclic     70 (contractible     70)  census acyclic     70
+skeleton  13  21100 12010 10021 01201 00112  FQW all-twisted acyclic    126 (contractible    126)  census acyclic    126
+skeleton  14  21100 12010 10012 01102 00220  FQW all-twisted acyclic     26 (contractible     26)  census acyclic     26
+skeleton  15  21100 10210 12001 01003 00130  FQW all-twisted acyclic    104 (contractible    104)  census acyclic    104
+skeleton  16  21100 10120 11011 02101 00112  FQW all-twisted acyclic     71 (contractible     71)  census acyclic     71
+skeleton  17  21100 10120 11002 02002 00220  FQW all-twisted acyclic     49 (contractible     49)  census acyclic     49
+skeleton  18  21100 10111 11011 01120 01102  FQW all-twisted acyclic     38 (contractible     38)  census acyclic     38
+skeleton  19  21100 10111 11011 01102 01120  FQW all-twisted acyclic     94 (contractible     94)  census acyclic     94
+skeleton  20  21100 10030 10003 03001 00310  FQW all-twisted acyclic     32 (contractible     32)  census acyclic     32
+skeleton  21  21100 10021 10021 02200 01102  FQW all-twisted acyclic     21 (contractible     21)  census acyclic     21
+skeleton  22  21100 10021 10012 02101 01210  FQW all-twisted acyclic     92 (contractible     92)  census acyclic     92
+skeleton  23  03100 30100 11011 00103 00130  FQW all-twisted acyclic     18 (contractible     18)  census acyclic     18
+skeleton  24  03100 30010 10012 01102 00220  FQW all-twisted acyclic     22 (contractible     22)  census acyclic     22
+skeleton  25  02200 20020 20002 02002 00220  FQW all-twisted acyclic      0 (contractible      0)  census acyclic      0
+skeleton  26  02200 20011 20011 01102 01120  FQW all-twisted acyclic     11 (contractible     11)  census acyclic     11
+skeleton  27  02110 20101 11011 10102 01120  FQW all-twisted acyclic     34 (contractible     34)  census acyclic     34
+skeleton  28  01111 10111 11011 11101 11110  FQW all-twisted acyclic      3 (contractible      3)  census acyclic      3
+# total: FQW 1760, census 1760, skeleta with a mismatch: 0
+# V=6: FQW 1-skeleta 97, census 1-skeleta 97, identical lists: True
+skeleton   1  220000 202000 020200 002020 000202 000022  FQW all-twisted acyclic    189 (contractible    189)  census acyclic    189
+skeleton   2  220000 202000 020200 002011 000121 000112  FQW all-twisted acyclic    457 (contractible    457)  census acyclic    457
+skeleton   3  220000 202000 020200 002011 000103 000130  FQW all-twisted acyclic    137 (contractible    137)  census acyclic    137
+skeleton   4  220000 202000 020110 001210 001102 000022  FQW all-twisted acyclic    966 (contractible    966)  census acyclic    966
+skeleton   5  220000 202000 020110 001201 001021 000112  FQW all-twisted acyclic    535 (contractible    535)  census acyclic    535
+skeleton   6  220000 202000 020110 001201 001003 000130  FQW all-twisted acyclic    355 (contractible    355)  census acyclic    355
+skeleton   7  220000 202000 020110 001021 001201 000112  FQW all-twisted acyclic    461 (contractible    461)  census acyclic    461
+skeleton   8  220000 202000 020110 001012 001102 000220  FQW all-twisted acyclic    116 (contractible    116)  census acyclic    116
+skeleton   9  220000 201100 012100 011011 000121 000112  FQW all-twisted acyclic    993 (contractible    993)  census acyclic    993
+skeleton  10  220000 201100 012100 011011 000103 000130  FQW all-twisted acyclic    366 (contractible    366)  census acyclic    366
+skeleton  11  220000 201100 012010 010210 001102 000022  FQW all-twisted acyclic    293 (contractible    293)  census acyclic    293
+skeleton  12  220000 201100 012010 010201 001021 000112  FQW all-twisted acyclic    528 (contractible    528)  census acyclic    528
+skeleton  13  220000 201100 012010 010201 001003 000130  FQW all-twisted acyclic    276 (contractible    276)  census acyclic    276
+skeleton  14  220000 201100 012010 010021 001201 000112  FQW all-twisted acyclic   1157 (contractible   1157)  census acyclic   1157
+skeleton  15  220000 201100 012010 010012 001120 000202  FQW all-twisted acyclic    546 (contractible    546)  census acyclic    546
+skeleton  16  220000 201100 012010 010012 001102 000220  FQW all-twisted acyclic    234 (contractible    234)  census acyclic    234
+skeleton  17  220000 201100 012010 010003 001021 000310  FQW all-twisted acyclic    488 (contractible    488)  census acyclic    488
+skeleton  18  220000 201100 010210 012010 001102 000022  FQW all-twisted acyclic    236 (contractible    236)  census acyclic    236
+skeleton  19  220000 201100 010210 012001 001021 000112  FQW all-twisted acyclic    514 (contractible    514)  census acyclic    514
+skeleton  20  220000 201100 010210 012001 001003 000130  FQW all-twisted acyclic    190 (contractible    190)  census acyclic    190
+skeleton  21  220000 201100 010120 011011 002101 000112  FQW all-twisted acyclic    771 (contractible    771)  census acyclic    771
+skeleton  22  220000 201100 010120 011002 002020 000202  FQW all-twisted acyclic    179 (contractible    179)  census acyclic    179
+skeleton  23  220000 201100 010120 011002 002002 000220  FQW all-twisted acyclic    157 (contractible    157)  census acyclic    157
+skeleton  24  220000 201100 010111 011011 001120 001102  FQW all-twisted acyclic    506 (contractible    506)  census acyclic    506
+skeleton  25  220000 201100 010111 011011 001102 001120  FQW all-twisted acyclic    286 (contractible    286)  census acyclic    286
+skeleton  26  220000 201100 010030 010012 003100 000202  FQW all-twisted acyclic    239 (contractible    239)  census acyclic    239
+skeleton  27  220000 201100 010030 010003 003001 000310  FQW all-twisted acyclic     95 (contractible     95)  census acyclic     95
+skeleton  28  220000 201100 010021 010021 002200 001102  FQW all-twisted acyclic    199 (contractible    199)  census acyclic    199
+skeleton  29  220000 201100 010021 010012 002101 001210  FQW all-twisted acyclic    257 (contractible    257)  census acyclic    257
+skeleton  30  211000 121000 110200 002011 000121 000112  FQW all-twisted acyclic    252 (contractible    252)  census acyclic    252
+skeleton  31  211000 121000 110200 002011 000103 000130  FQW all-twisted acyclic    148 (contractible    148)  census acyclic    148
+skeleton  32  211000 121000 110110 001201 001021 000112  FQW all-twisted acyclic    484 (contractible    484)  census acyclic    484
+skeleton  33  211000 121000 110110 001201 001003 000130  FQW all-twisted acyclic    430 (contractible    430)  census acyclic    430
+skeleton  34  211000 121000 110110 001021 001201 000112  FQW all-twisted acyclic    510 (contractible    510)  census acyclic    510
+skeleton  35  211000 121000 110110 001012 001102 000220  FQW all-twisted acyclic    114 (contractible    114)  census acyclic    114
+skeleton  36  211000 120100 102100 011011 000103 000130  FQW all-twisted acyclic    207 (contractible    207)  census acyclic    207
+skeleton  37  211000 120100 102010 010201 001021 000112  FQW all-twisted acyclic     61 (contractible     61)  census acyclic     61
+skeleton  38  211000 120100 102010 010201 001003 000130  FQW all-twisted acyclic    294 (contractible    294)  census acyclic    294
+skeleton  39  211000 120100 102010 010021 001201 000112  FQW all-twisted acyclic    568 (contractible    568)  census acyclic    568
+skeleton  40  211000 120100 102010 010012 001102 000220  FQW all-twisted acyclic     22 (contractible     22)  census acyclic     22
+skeleton  41  211000 120100 100210 012001 001021 000112  FQW all-twisted acyclic    318 (contractible    318)  census acyclic    318
+skeleton  42  211000 120100 100210 012001 001003 000130  FQW all-twisted acyclic    234 (contractible    234)  census acyclic    234
+skeleton  43  211000 120100 100120 011011 002101 000112  FQW all-twisted acyclic    416 (contractible    416)  census acyclic    416
+skeleton  44  211000 120100 100120 011002 002002 000220  FQW all-twisted acyclic    197 (contractible    197)  census acyclic    197
+skeleton  45  211000 120100 100111 011011 001120 001102  FQW all-twisted acyclic    508 (contractible    508)  census acyclic    508
+skeleton  46  211000 120100 100111 011011 001102 001120  FQW all-twisted acyclic    366 (contractible    366)  census acyclic    366
+skeleton  47  211000 120100 100030 010003 003001 000310  FQW all-twisted acyclic    114 (contractible    114)  census acyclic    114
+skeleton  48  211000 120100 100021 010021 002200 001102  FQW all-twisted acyclic    102 (contractible    102)  census acyclic    102
+skeleton  49  211000 120100 100021 010012 002101 001210  FQW all-twisted acyclic    310 (contractible    310)  census acyclic    310
+skeleton  50  211000 102100 120100 011011 000103 000130  FQW all-twisted acyclic    191 (contractible    191)  census acyclic    191
+skeleton  51  211000 102100 120010 010201 001003 000130  FQW all-twisted acyclic    502 (contractible    502)  census acyclic    502
+skeleton  52  211000 102100 120010 010021 001201 000112  FQW all-twisted acyclic    332 (contractible    332)  census acyclic    332
+skeleton  53  211000 102100 120010 010012 001102 000220  FQW all-twisted acyclic    156 (contractible    156)  census acyclic    156
+skeleton  54  211000 101200 110110 021001 001003 000130  FQW all-twisted acyclic    387 (contractible    387)  census acyclic    387
+skeleton  55  211000 101200 110020 020011 002101 000112  FQW all-twisted acyclic    180 (contractible    180)  census acyclic    180
+skeleton  56  211000 101200 110020 020002 002002 000220  FQW all-twisted acyclic     18 (contractible     18)  census acyclic     18
+skeleton  57  211000 101200 110011 020020 001201 001012  FQW all-twisted acyclic    344 (contractible    344)  census acyclic    344
+skeleton  58  211000 101200 110011 020011 001120 001102  FQW all-twisted acyclic    285 (contractible    285)  census acyclic    285
+skeleton  59  211000 101200 110011 020011 001102 001120  FQW all-twisted acyclic    115 (contractible    115)  census acyclic    115
+skeleton  60  211000 101110 110110 011011 011101 000112  FQW all-twisted acyclic    282 (contractible    282)  census acyclic    282
+skeleton  61  211000 101110 110110 011002 011002 000220  FQW all-twisted acyclic     85 (contractible     85)  census acyclic     85
+skeleton  62  211000 101110 110101 011200 010003 001030  FQW all-twisted acyclic    219 (contractible    219)  census acyclic    219
+skeleton  63  211000 101110 110101 011020 010201 001012  FQW all-twisted acyclic   1203 (contractible   1203)  census acyclic   1203
+skeleton  64  211000 101110 110101 011011 010120 001102  FQW all-twisted acyclic    197 (contractible    197)  census acyclic    197
+skeleton  65  211000 101110 110101 011011 010102 001120  FQW all-twisted acyclic    345 (contractible    345)  census acyclic    345
+skeleton  66  211000 100300 100111 031000 001003 001030  FQW all-twisted acyclic    140 (contractible    140)  census acyclic    140
+skeleton  67  211000 100300 100030 030001 003001 000112  FQW all-twisted acyclic     64 (contractible     64)  census acyclic     64
+skeleton  68  211000 100300 100021 030001 002002 001120  FQW all-twisted acyclic    212 (contractible    212)  census acyclic    212
+skeleton  69  211000 100210 100201 022000 010003 001030  FQW all-twisted acyclic    102 (contractible    102)  census acyclic    102
+skeleton  70  211000 100210 100120 021001 012001 000112  FQW all-twisted acyclic    151 (contractible    151)  census acyclic    151
+skeleton  71  211000 100210 100111 021001 011002 001120  FQW all-twisted acyclic    369 (contractible    369)  census acyclic    369
+skeleton  72  211000 100210 100102 021010 010102 002020  FQW all-twisted acyclic    138 (contractible    138)  census acyclic    138
+skeleton  73  211000 100210 100102 021001 010021 002110  FQW all-twisted acyclic    272 (contractible    272)  census acyclic    272
+skeleton  74  211000 100210 100012 020011 011101 002110  FQW all-twisted acyclic    207 (contractible    207)  census acyclic    207
+skeleton  75  211000 100210 100012 020002 011020 002200  FQW all-twisted acyclic     75 (contractible     75)  census acyclic     75
+skeleton  76  211000 100111 100111 011200 011020 011002  FQW all-twisted acyclic     40 (contractible     40)  census acyclic     40
+skeleton  77  211000 100111 100111 011200 011002 011020  FQW all-twisted acyclic    161 (contractible    161)  census acyclic    161
+skeleton  78  211000 100111 100111 011011 011101 011110  FQW all-twisted acyclic     92 (contractible     92)  census acyclic     92
+skeleton  79  031000 301000 110200 002011 000103 000130  FQW all-twisted acyclic     31 (contractible     31)  census acyclic     31
+skeleton  80  031000 301000 110110 001012 001102 000220  FQW all-twisted acyclic      6 (contractible      6)  census acyclic      6
+skeleton  81  031000 300100 100210 012001 001003 000130  FQW all-twisted acyclic     39 (contractible     39)  census acyclic     39
+skeleton  82  031000 300100 100120 011002 002002 000220  FQW all-twisted acyclic     61 (contractible     61)  census acyclic     61
+skeleton  83  031000 300100 100111 011011 001102 001120  FQW all-twisted acyclic    101 (contractible    101)  census acyclic    101
+skeleton  84  031000 300100 100030 010003 003001 000310  FQW all-twisted acyclic     19 (contractible     19)  census acyclic     19
+skeleton  85  031000 300100 100021 010012 002101 001210  FQW all-twisted acyclic     97 (contractible     97)  census acyclic     97
+skeleton  86  022000 201100 210010 010012 001102 000220  FQW all-twisted acyclic      0 (contractible      0)  census acyclic      0
+skeleton  87  022000 200200 200020 020002 002002 000220  FQW all-twisted acyclic      8 (contractible      8)  census acyclic      8
+skeleton  88  022000 200200 200011 020011 001102 001120  FQW all-twisted acyclic     58 (contractible     58)  census acyclic     58
+skeleton  89  022000 200110 200110 011002 011002 000220  FQW all-twisted acyclic     19 (contractible     19)  census acyclic     19
+skeleton  90  022000 200110 200101 011011 010102 001120  FQW all-twisted acyclic    123 (contractible    123)  census acyclic    123
+skeleton  91  021100 201100 110011 110011 001102 001120  FQW all-twisted acyclic     34 (contractible     34)  census acyclic     34
+skeleton  92  021100 201010 110101 101011 010102 001120  FQW all-twisted acyclic    182 (contractible    182)  census acyclic    182
+skeleton  93  021100 201010 110002 100021 010201 002110  FQW all-twisted acyclic     70 (contractible     70)  census acyclic     70
+skeleton  94  021100 200011 100120 101002 012001 010210  FQW all-twisted acyclic     18 (contractible     18)  census acyclic     18
+skeleton  95  021100 200011 100111 101011 011101 011110  FQW all-twisted acyclic     28 (contractible     27)  census acyclic     28
+skeleton  96  021100 200011 100021 100012 012100 011200  FQW all-twisted acyclic     22 (contractible     22)  census acyclic     22
+skeleton  97  011110 101101 110011 110011 101101 011110  FQW all-twisted acyclic      3 (contractible      3)  census acyclic      3
+# total: FQW 25164, census 25164, skeleta with a mismatch: 0
+#
+## 6. Independent checks (round46_stable_crosscheck.py)
+# member: Round 45's tw = 8, V = 7 lines of results/round45_stable_v7_angles.txt.gz against the acyclic V = 7 list
+# 1791 classes, 1791 found in the census, 0 missing
+# recheck census/acyc7.txt 7 --sample 3000 --seed 46
+# rechecked 3000 acyclic classes (V = 7): 0 failures
+# recheck acyc6.txt 6 --sample 1000 --seed 46
+# rechecked 1000 acyclic classes (V = 6): 0 failures
+#
+## 7. F-variants: all-twisted classes with F cells (census enum ... --cells F); classes / without a covering choice
+v2_F1 skeleta=2 ended=2 classes=14 nopc=0 nodes=105
+v2_F2 skeleta=2 ended=2 classes=11 nopc=0 nodes=110
+v2_F3 skeleta=2 ended=2 classes=5 nopc=0 nodes=65
+v2_F4 skeleta=2 ended=2 classes=0 nopc=0 nodes=29
+v2_F5 skeleta=2 ended=2 classes=0 nopc=0 nodes=12
+v2_F6 skeleta=2 ended=2 classes=0 nopc=0 nodes=4
+v3_F2 skeleta=4 ended=4 classes=504 nopc=0 nodes=7187
+v3_F3 skeleta=4 ended=4 classes=221 nopc=0 nodes=4424
+v3_F4 skeleta=4 ended=4 classes=44 nopc=0 nodes=1571
+v3_F5 skeleta=4 ended=4 classes=11 nopc=6 nodes=440
+v3_F6 skeleta=4 ended=4 classes=2 nopc=0 nodes=118
+v3_F7 skeleta=4 ended=4 classes=1 nopc=1 nodes=39
+v4_F3 skeleta=10 ended=10 classes=14342 nopc=0 nodes=231685
+v4_F4 skeleta=10 ended=10 classes=3266 nopc=0 nodes=86248
+v4_F5 skeleta=10 ended=10 classes=521 nopc=0 nodes=23681
+v4_F6 skeleta=10 ended=10 classes=55 nopc=0 nodes=5727
+v4_F7 skeleta=10 ended=10 classes=0 nopc=0 nodes=1531
+v4_F8 skeleta=10 ended=10 classes=0 nopc=0 nodes=537
+v5_F4 skeleta=28 ended=28 classes=364406 nopc=0 nodes=9089644
+v5_F5 skeleta=28 ended=28 classes=60700 nopc=0 nodes=2512407
+v5_F6 skeleta=28 ended=28 classes=6899 nopc=0 nodes=587158
+v5_F7 skeleta=28 ended=28 classes=599 nopc=32 nodes=126607
+v5_F8 skeleta=28 ended=28 classes=34 nopc=0 nodes=33129
+v5_F9 skeleta=28 ended=28 classes=4 nopc=4 nodes=12772
+v6_F6 skeleta=97 ended=97 classes=1145927 nopc=0 nodes=63494299
+v6_F8 skeleta=97 ended=97 classes=6998 nopc=0 nodes=3187873
+v6_F9 skeleta=97 ended=97 classes=261 nopc=8 nodes=1055942
+v6_F10 skeleta=97 ended=97 classes=10 nopc=0 nodes=358839
+v6_F11 skeleta=97 ended=97 classes=0 nopc=0 nodes=116220
+# the classes without a covering choice (lines 'C acyclic pc monogons bigons cell-lengths signature' with pc = 0):
+v3_F5 skeleton 1: C 0 0 2 0 1,1,3,6,7 7.7.24.26.48.71.0.2.24.64.47.64.
+v3_F5 skeleton 2: C 0 0 2 0 1,1,3,6,7 7.7.24.48.31.31.0.55.57.66.31.0.
+v3_F5 skeleton 2: C 0 0 2 0 1,1,5,5,6 7.7.24.48.31.31.0.64.61.40.58.0.
+v3_F5 skeleton 2: C 0 0 3 0 1,1,1,6,9 7.7.24.48.31.31.0.57.42.71.71.0.
+v3_F5 skeleton 2: C 0 0 3 0 1,1,1,6,9 7.7.24.48.47.66.0.47.33.71.71.0.
+v3_F5 skeleton 3: C 0 0 1 2 1,2,2,4,9 7.7.24.48.57.56.0.59.43.42.36.0.
+v3_F7 skeleton 4: C 0 0 0 3 2,2,2,3,3,3,3 24.25.48.54.0.1.64.70.40.41.0.6.
+v5_F7 skeleton 2: C 0 0 3 0 1,1,1,3,5,9,10 7.7.24.40.48.16.0.53.24.29.72.96.95.103.48.95.79.119.119.48.
+v5_F7 skeleton 4: C 0 0 3 0 1,1,1,3,3,10,11 7.7.24.40.48.16.0.72.24.71.71.90.96.112.57.24.72.119.119.88.
+v5_F7 skeleton 4: C 0 0 3 0 1,1,1,3,3,10,11 7.7.24.40.48.16.0.72.24.71.71.81.66.96.112.24.88.72.103.103.
+v5_F7 skeleton 4: C 0 0 3 0 1,1,1,3,3,10,11 7.7.24.40.48.16.0.72.24.81.55.55.96.112.66.24.72.119.119.88.
+v5_F7 skeleton 5: C 0 0 4 0 1,1,1,1,3,10,13 7.7.24.40.48.16.0.72.24.71.71.96.79.79.110.24.86.119.119.48.
+v5_F7 skeleton 5: C 0 0 4 0 1,1,1,1,7,9,10 7.7.24.26.48.72.0.2.24.64.96.64.88.24.88.119.95.112.48.112.
+v5_F7 skeleton 5: C 0 0 4 0 1,1,1,1,3,10,13 7.7.24.40.48.16.0.72.24.71.71.96.101.95.95.24.77.119.119.48.
+v5_F7 skeleton 5: C 0 0 4 0 1,1,1,1,3,10,13 7.7.24.40.48.16.0.72.24.96.55.55.79.79.101.24.119.48.77.119.
+v5_F7 skeleton 5: C 0 0 4 0 1,1,1,1,3,10,13 7.7.24.40.48.16.0.72.24.71.71.96.79.79.101.24.103.103.77.48.
+v5_F7 skeleton 6: C 0 0 2 2 1,1,2,2,3,8,13 7.7.24.40.48.16.0.72.24.71.71.96.111.110.116.24.87.86.92.48.
+v5_F7 skeleton 6: C 0 0 2 2 1,1,2,2,3,8,13 7.7.24.40.48.16.0.72.24.96.55.55.100.101.107.24.75.48.91.77.
+v5_F7 skeleton 7: C 0 0 2 1 1,1,2,3,4,6,13 7.7.24.40.48.16.0.72.24.84.90.96.56.57.116.24.87.119.119.48.
+v5_F7 skeleton 7: C 0 0 2 1 1,1,2,3,4,6,13 7.7.24.40.48.16.0.72.24.84.90.96.56.57.108.24.112.80.112.48.
+v5_F7 skeleton 9: C 0 0 4 0 1,1,1,1,5,10,11 7.7.24.48.31.31.0.57.42.72.96.0.119.48.79.79.103.103.48.95.
+v5_F7 skeleton 9: C 0 0 4 0 1,1,1,1,5,10,11 7.7.24.48.31.31.0.64.72.40.96.0.48.88.106.88.85.112.48.112.
+v5_F7 skeleton 9: C 0 0 4 0 1,1,1,1,5,10,11 7.7.24.48.31.31.0.64.72.40.96.0.48.106.79.79.103.103.48.85.
+v5_F7 skeleton 10: C 0 0 2 2 1,1,2,2,5,8,11 7.7.24.48.31.31.0.64.72.40.96.0.48.115.99.109.83.82.48.76.
+v5_F7 skeleton 11: C 0 0 4 0 1,1,1,1,5,10,11 7.7.24.48.31.31.0.72.55.55.96.0.79.79.103.24.105.114.48.79.
+v5_F7 skeleton 11: C 0 0 4 0 1,1,1,1,7,9,10 7.7.24.48.31.31.0.72.55.55.96.0.79.79.112.24.88.106.48.109.
+v5_F7 skeleton 11: C 0 0 5 0 1,1,1,1,1,10,15 7.7.24.48.31.31.0.72.55.55.96.0.79.79.105.24.103.103.48.90.
+v5_F7 skeleton 11: C 0 0 5 0 1,1,1,1,1,10,15 7.7.24.48.31.31.0.72.55.55.96.0.88.109.88.24.82.112.48.112.
+v5_F7 skeleton 11: C 0 0 5 0 1,1,1,1,1,10,15 7.7.24.48.31.31.0.72.64.96.64.0.88.106.88.24.112.48.112.85.
+v5_F7 skeleton 11: C 0 0 5 0 1,1,1,1,1,10,15 7.7.24.48.47.72.0.47.96.71.71.0.105.24.79.79.48.90.103.103.
+v5_F7 skeleton 12: C 0 0 3 2 1,1,1,2,2,8,15 7.7.24.48.31.31.0.72.55.55.96.0.106.107.104.24.84.85.48.91.
+v5_F7 skeleton 12: C 0 0 3 2 1,1,1,2,2,8,15 7.7.24.48.31.31.0.72.64.96.64.0.109.108.111.24.80.48.82.92.
+v5_F7 skeleton 12: C 0 0 3 2 1,1,1,2,2,8,15 7.7.24.48.47.72.0.47.96.71.71.0.116.24.100.114.48.75.81.87.
+v5_F7 skeleton 13: C 0 0 3 1 1,1,1,2,4,6,15 7.7.24.48.31.31.0.72.74.75.96.0.50.107.52.24.103.103.48.91.
+v5_F7 skeleton 13: C 0 0 3 1 1,1,1,2,4,6,15 7.7.24.48.31.31.0.72.74.75.96.0.50.116.52.24.119.87.48.119.
+v5_F7 skeleton 13: C 0 0 3 1 1,1,1,2,4,6,15 7.7.24.48.47.72.0.47.76.77.96.0.51.24.104.53.84.112.48.112.
+v5_F7 skeleton 13: C 0 0 3 1 1,1,1,2,4,6,15 7.7.24.48.47.72.0.47.96.77.83.0.108.24.67.53.48.112.80.112.
+v5_F7 skeleton 18: C 0 0 3 0 1,1,1,4,4,4,15 7.7.24.48.57.72.0.96.104.42.75.0.88.24.88.52.112.60.112.24.
+v5_F7 skeleton 18: C 0 0 3 0 1,1,1,4,4,4,15 7.7.24.48.57.72.0.96.104.42.83.0.95.24.67.95.112.60.112.24.
+v5_F9 skeleton 14: C 0 0 2 2 1,1,2,2,3,3,5,6,7 7.7.24.48.31.31.0.72.74.96.117.0.50.112.106.24.85.48.69.88.
+v5_F9 skeleton 14: C 0 0 2 2 1,1,2,2,3,3,4,7,7 7.7.24.48.31.31.0.72.96.97.78.0.119.118.54.24.48.49.89.95.
+v5_F9 skeleton 16: C 0 0 2 1 1,1,2,3,4,4,5,5,5 7.7.24.48.57.72.0.86.88.42.96.0.114.24.64.38.103.103.48.81.
+v5_F9 skeleton 21: C 0 0 2 2 1,1,2,2,4,5,5,5,5 7.7.24.48.72.73.0.96.94.95.102.0.24.25.71.65.103.103.54.24.
+v6_F9 skeleton 20: C 0 0 1 3 1,2,2,2,3,4,6,7,9 7.7.24.40.48.16.0.72.24.84.90.96.56.57.120.24.122.137.124.48.98.99.72.118.
+v6_F9 skeleton 42: C 0 0 2 3 1,1,2,2,2,4,6,9,9 7.7.24.48.47.72.0.47.76.77.96.0.51.24.120.53.130.131.48.137.118.109.72.115.
+v6_F9 skeleton 42: C 0 0 2 3 1,1,2,2,2,4,6,9,9 7.7.24.48.47.72.0.47.96.77.83.0.120.24.67.53.48.124.137.130.72.118.109.99.
+v6_F9 skeleton 51: C 0 0 2 3 1,1,2,2,2,4,6,7,11 7.7.24.48.57.56.0.72.96.42.36.0.120.121.125.24.48.112.135.112.72.73.77.116.
+v6_F9 skeleton 51: C 0 0 2 3 1,1,2,2,2,4,6,7,11 7.7.24.48.57.56.0.72.96.42.36.0.120.121.125.24.48.119.119.128.72.73.77.108.
+v6_F9 skeleton 52: C 0 0 2 2 1,1,2,2,4,4,4,9,9 7.7.24.48.57.56.0.72.96.42.36.0.107.106.120.24.48.91.137.85.143.118.72.143.
+v6_F9 skeleton 62: C 0 0 2 2 1,1,2,2,4,4,4,9,9 7.7.24.48.57.72.0.96.104.42.120.0.128.24.130.126.112.60.112.24.85.84.48.78.
+v6_F9 skeleton 67: C 0 0 2 4 1,1,2,2,2,2,8,9,9 7.7.24.48.72.73.0.74.96.97.111.0.24.25.120.26.48.49.124.68.143.99.72.143.
+#
+## 8. Number of covering pairing assignments per acyclic class (census count V acycV.txt): histograms
+# V = 5
+# 1760 classes; histogram of the number of covering pairing assignments (of 3^5):
+2 156
+3 294
+4 13
+5 66
+6 139
+8 78
+9 104
+10 73
+11 8
+12 31
+13 54
+14 60
+15 95
+16 28
+18 62
+19 40
+20 31
+21 39
+22 34
+23 44
+24 27
+25 26
+26 27
+27 9
+28 14
+29 21
+30 24
+31 16
+32 4
+33 8
+34 8
+35 8
+36 9
+37 4
+38 14
+39 4
+40 12
+41 8
+42 6
+43 7
+44 9
+45 6
+46 5
+47 2
+48 4
+49 1
+50 2
+51 3
+52 1
+54 3
+55 4
+56 3
+57 1
+60 3
+62 1
+64 1
+65 1
+66 1
+67 1
+69 1
+72 1
+91 1
+# fewest: 2, e.g.
+TIGHT 7.7.24.40.48.16.0.55.24.72.31.96.100.48.98.97.75.74.73.48.
+TIGHT 7.7.24.40.48.16.0.55.24.72.31.96.97.48.114.100.73.81.75.48.
+TIGHT 7.7.24.40.48.16.0.55.24.72.31.96.98.48.100.114.74.75.81.48.
+# V = 6
+# 25164 classes; histogram of the number of covering pairing assignments (of 3^6):
+2 880
+3 1894
+4 292
+5 779
+6 1185
+7 365
+8 542
+9 1255
+10 841
+11 71
+12 386
+13 525
+14 513
+15 1770
+16 231
+17 74
+18 1203
+19 738
+20 230
+21 728
+22 371
+23 488
+24 418
+25 862
+26 152
+27 851
+28 90
+29 91
+30 579
+31 178
+32 98
+33 457
+34 32
+35 134
+36 157
+37 243
+38 181
+39 251
+40 198
+41 191
+42 248
+43 220
+44 174
+45 204
+46 81
+47 108
+48 127
+49 116
+50 205
+51 111
+52 75
+53 170
+54 162
+55 173
+56 61
+57 66
+58 58
+59 87
+60 51
+61 85
+62 61
+63 51
+64 87
+65 58
+66 77
+67 45
+68 71
+69 50
+70 69
+71 67
+72 82
+73 61
+74 64
+75 30
+76 27
+77 29
+78 19
+79 29
+80 20
+81 29
+82 31
+83 18
+84 47
+85 16
+86 28
+87 22
+88 38
+89 34
+90 45
+91 23
+92 31
+93 30
+94 30
+95 19
+96 21
+97 17
+98 27
+99 23
+100 27
+101 10
+102 16
+103 27
+104 32
+105 11
+106 13
+107 17
+108 17
+109 9
+110 25
+111 16
+112 16
+113 15
+114 26
+115 8
+116 8
+117 11
+118 7
+119 8
+120 8
+121 4
+122 9
+123 10
+124 6
+125 5
+126 10
+127 5
+128 5
+129 1
+130 6
+131 7
+132 9
+133 2
+134 4
+135 6
+136 9
+137 6
+138 5
+139 6
+140 5
+141 5
+142 4
+143 1
+144 4
+145 2
+146 1
+147 5
+148 4
+150 1
+151 2
+152 4
+153 3
+154 1
+155 1
+156 2
+157 2
+158 2
+159 2
+160 1
+161 1
+162 4
+163 1
+164 3
+165 2
+166 1
+168 2
+169 1
+172 3
+173 1
+178 1
+179 2
+181 1
+183 1
+184 1
+188 1
+191 1
+193 1
+195 2
+197 1
+198 2
+208 2
+216 1
+229 1
+259 1
+# fewest: 2, e.g.
+TIGHT 7.7.24.40.48.16.0.55.24.72.31.96.88.48.88.120.126.127.131.48.103.102.115.72.
+TIGHT 7.7.24.40.48.16.0.55.24.72.31.96.88.48.88.120.127.126.139.48.102.103.107.72.
+TIGHT 7.7.24.40.48.16.0.55.24.72.31.96.88.48.88.120.123.122.143.48.100.119.98.72.
+# V = 7
+# 373786 classes; histogram of the number of covering pairing assignments (of 3^7):
+2 4767
+3 11832
+4 1259
+5 6412
+6 11349
+8 2991
+9 15172
+10 8675
+11 512
+12 3328
+13 3202
+14 3869
+15 23602
+16 3331
+17 9
+18 13945
+19 8091
+20 1894
+21 7929
+22 3185
+23 4780
+24 5555
+25 8224
+26 3544
+27 18213
+28 1883
+29 1137
+30 9062
+31 2622
+32 1625
+33 6093
+34 768
+35 2067
+36 3738
+37 5089
+38 3696
+39 3364
+40 2924
+41 2192
+42 4615
+43 4878
+44 1832
+45 6764
+46 1029
+47 1265
+48 2590
+49 2244
+50 3671
+51 1324
+52 1247
+53 2929
+54 4850
+55 2481
+56 1812
+57 4292
+58 808
+59 1173
+60 1390
+61 1607
+62 1669
+63 2324
+64 978
+65 2368
+66 2207
+67 884
+68 1419
+69 1516
+70 1174
+71 1621
+72 2750
+73 1587
+74 2105
+75 2466
+76 814
+77 1625
+78 1358
+79 1728
+80 1086
+81 945
+82 766
+83 622
+84 997
+85 710
+86 1229
+87 752
+88 905
+89 1037
+90 1995
+91 705
+92 848
+93 1434
+94 798
+95 1133
+96 697
+97 710
+98 461
+99 866
+100 842
+101 681
+102 876
+103 884
+104 694
+105 776
+106 752
+107 698
+108 803
+109 637
+110 955
+111 782
+112 705
+113 575
+114 1030
+115 654
+116 664
+117 815
+118 544
+119 533
+120 859
+121 563
+122 567
+123 721
+124 470
+125 620
+126 648
+127 437
+128 396
+129 439
+130 322
+131 354
+132 364
+133 301
+134 325
+135 447
+136 430
+137 442
+138 335
+139 367
+140 399
+141 399
+142 393
+143 329
+144 540
+145 371
+146 372
+147 344
+148 332
+149 291
+150 448
+151 404
+152 371
+153 376
+154 449
+155 276
+156 314
+157 325
+158 363
+159 385
+160 224
+161 279
+162 396
+163 242
+164 245
+165 254
+166 226
+167 241
+168 283
+169 198
+170 194
+171 273
+172 219
+173 189
+174 232
+175 169
+176 211
+177 196
+178 212
+179 176
+180 192
+181 228
+182 185
+183 179
+184 173
+185 180
+186 254
+187 171
+188 162
+189 128
+190 268
+191 149
+192 227
+193 118
+194 181
+195 186
+196 177
+197 132
+198 267
+199 139
+200 178
+201 102
+202 157
+203 155
+204 185
+205 151
+206 139
+207 154
+208 164
+209 134
+210 143
+211 145
+212 96
+213 123
+214 104
+215 127
+216 181
+217 106
+218 124
+219 114
+220 98
+221 101
+222 93
+223 91
+224 96
+225 92
+226 89
+227 80
+228 89
+229 74
+230 75
+231 103
+232 90
+233 94
+234 77
+235 60
+236 97
+237 88
+238 99
+239 70
+240 86
+241 71
+242 68
+243 76
+244 75
+245 71
+246 74
+247 67
+248 86
+249 51
+250 90
+251 54
+252 84
+253 52
+254 84
+255 70
+256 88
+257 60
+258 61
+259 41
+260 59
+261 49
+262 55
+263 41
+264 62
+265 56
+266 35
+267 43
+268 49
+269 54
+270 77
+271 37
+272 49
+273 32
+274 50
+275 41
+276 43
+277 32
+278 46
+279 54
+280 37
+281 41
+282 42
+283 47
+284 59
+285 28
+286 34
+287 22
+288 43
+289 30
+290 44
+291 34
+292 25
+293 24
+294 35
+295 37
+296 36
+297 42
+298 40
+299 35
+300 25
+301 42
+302 30
+303 25
+304 24
+305 16
+306 35
+307 25
+308 43
+309 24
+310 40
+311 21
+312 29
+313 19
+314 36
+315 24
+316 26
+317 18
+318 24
+319 16
+320 33
+321 17
+322 18
+323 18
+324 31
+325 21
+326 23
+327 20
+328 19
+329 10
+330 29
+331 14
+332 24
+333 28
+334 40
+335 11
+336 23
+337 9
+338 21
+339 17
+340 13
+341 15
+342 31
+343 13
+344 13
+345 15
+346 7
+347 17
+348 15
+349 18
+350 15
+351 13
+352 22
+353 11
+354 10
+355 17
+356 9
+357 12
+358 14
+359 12
+360 21
+361 14
+362 14
+363 14
+364 9
+365 9
+366 11
+367 10
+368 11
+369 10
+370 9
+371 4
+372 16
+373 12
+374 12
+375 13
+376 8
+377 10
+378 9
+379 8
+380 5
+381 5
+382 12
+383 8
+384 11
+385 3
+386 10
+387 7
+388 3
+389 5
+390 10
+391 3
+392 6
+393 11
+394 6
+395 4
+396 3
+397 9
+398 6
+399 11
+400 8
+401 4
+402 10
+403 2
+404 6
+405 5
+406 2
+407 4
+408 3
+409 3
+410 5
+411 8
+412 11
+413 4
+414 3
+415 2
+416 9
+417 5
+418 7
+419 5
+420 1
+421 3
+422 4
+423 2
+424 5
+425 5
+426 7
+427 4
+428 4
+429 1
+430 9
+431 2
+432 11
+433 5
+434 4
+435 3
+436 2
+438 6
+439 3
+441 2
+442 3
+443 4
+444 4
+445 3
+446 1
+447 4
+448 2
+449 4
+450 6
+451 3
+452 6
+454 1
+455 2
+456 3
+457 3
+458 1
+459 3
+460 4
+461 5
+462 1
+464 2
+465 1
+466 2
+467 2
+468 2
+469 4
+470 1
+472 3
+473 1
+474 1
+476 3
+477 2
+480 2
+481 1
+482 4
+483 2
+485 2
+486 3
+487 1
+488 1
+490 1
+491 1
+492 2
+495 1
+496 1
+497 2
+501 1
+502 1
+504 2
+510 1
+512 2
+515 1
+518 1
+519 1
+520 2
+523 4
+527 1
+528 1
+530 1
+535 1
+537 1
+539 1
+541 1
+544 1
+547 1
+549 1
+550 1
+551 3
+560 1
+562 2
+565 1
+582 1
+583 1
+587 1
+590 1
+594 2
+599 1
+600 1
+604 1
+605 2
+616 1
+617 2
+618 1
+624 1
+633 1
+648 1
+679 1
+686 1
+799 1
+# fewest: 2, e.g.
+TIGHT 7.7.24.40.48.16.0.55.24.72.31.96.88.48.88.120.112.144.112.48.145.153.147.72.121.96.138.124.
+TIGHT 7.7.24.40.48.16.0.55.24.72.31.96.88.48.88.120.112.144.112.48.147.146.145.72.124.96.122.121.
+TIGHT 7.7.24.40.48.16.0.55.24.72.31.96.88.48.88.120.112.144.112.48.146.147.153.72.122.96.124.138.
