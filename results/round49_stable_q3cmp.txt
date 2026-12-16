@@ -1,0 +1,59 @@
+v3.dt: 62 rows
+  B4          free      0  non-free      2  open 0
+  D3          free      0  non-free     11  open 0
+  D5          free      0  non-free      2  open 0
+  SURV        free     40  non-free      0  open 0
+  THMC        free      0  non-free      7  open 0
+  SURV == FREE: yes
+v4.dt: 751 rows
+  B4          free      0  non-free     28  open 0
+  D3          free      0  non-free    159  open 0
+  D5          free      0  non-free     11  open 0
+  D7          free      0  non-free      3  open 0
+  SURV        free    349  non-free      0  open 0
+  THMC        free      0  non-free    201  open 0
+  SURV == FREE: yes
+v5.dt: 11442 rows
+  B4          free      0  non-free    757  open 0
+  D3          free      0  non-free   2692  open 0
+  D5          free      0  non-free    294  open 0
+  D7          free      0  non-free     86  open 0
+  SURV        free   4267  non-free      6  open 0
+  THMC        free      0  non-free   3340  open 0
+  SURV == FREE: no
+open6.dt: 24393 rows
+  B4          free      0  non-free   1207  open 0
+  D3          free      0  non-free  12007  open 0
+  D5          free      0  non-free    600  open 0
+  D7          free      0  non-free     35  open 0
+  SURV        free    732  non-free      0  open 0
+  THMC        free      0  non-free   9812  open 0
+  SURV == FREE: yes
+v6struct3000.dt: 3000 rows
+  B4          free      0  non-free    269  open 0
+  D3          free      0  non-free   1087  open 0
+  D5          free      0  non-free    108  open 0
+  D7          free      0  non-free     35  open 0
+  SURV        free      0  non-free      1  open 0
+  THMC        free      0  non-free   1500  open 0
+  SURV == FREE: no
+v6free300.dt: 300 rows
+  SURV        free    300  non-free      0  open 0
+  SURV == FREE: yes
+# the 7 structured survivors through the degree-5/6 stage (walk49 dtest --degn 6) and Round 48's dihedral program (p <= 19)
+1 dimH1F2=5 NO_DIHEDRAL_OBSTRUCTION
+2 dimH1F2=5 NO_DIHEDRAL_OBSTRUCTION
+3 dimH1F2=5 NO_DIHEDRAL_OBSTRUCTION
+4 dimH1F2=5 NO_DIHEDRAL_OBSTRUCTION
+5 dimH1F2=5 NO_DIHEDRAL_OBSTRUCTION
+6 dimH1F2=5 NO_DIHEDRAL_OBSTRUCTION
+1 dimH1F2=6 NO_DIHEDRAL_OBSTRUCTION
+# bcheck
+v3.b4cert: 2 certificate lines, 2 accepted; accepted by kind {'deg4': 2}; rejections {}
+v4.b4cert: 28 certificate lines, 28 accepted; accepted by kind {'deg4': 28}; rejections {}
+v5.b4cert: 757 certificate lines, 757 accepted; accepted by kind {'deg4': 757}; rejections {}
+open6.b4cert: 1207 certificate lines, 1207 accepted; accepted by kind {'deg4': 1207}; rejections {}
+v6struct3000.b4cert: 269 certificate lines, 269 accepted; accepted by kind {'deg4': 269}; rejections {}
+v6free300.b4cert: 0 certificate lines, 0 accepted; accepted by kind {}; rejections {}
+v5sn.bncert: 6 certificate lines, 6 accepted; accepted by kind {'deg5': 6}; rejections {}
+v6s.bncert: 1 certificate lines, 1 accepted; accepted by kind {'deg5': 1}; rejections {}

@@ -1,0 +1,18 @@
+# round49_stable_recheck.py on the samples (q1sample, 30-second BFS prefixes, rate 0.005; ak3c9 = AK3 test run V <= 9)
+ak3_c11.smp: 459 lines, 0 mismatches; verdicts {'D5': 153, 'D3': 304, 'D7': 1, 'THMC': 1}
+c4_c12.smp: 387 lines, 0 mismatches; verdicts {'D3': 370, 'D5': 17}
+r107_c14.smp: 177 lines, 0 mismatches; verdicts {'D3': 148, 'SURV': 10, 'D7': 18, 'D5': 1}
+u18a_c14.smp: 398 lines, 0 mismatches; verdicts {'D3': 392, 'D5': 6}
+v20b_c17.smp: 264 lines, 0 mismatches; verdicts {'D5': 209, 'D3': 55}
+v22_c15.smp: 63 lines, 0 mismatches; verdicts {'D3': 58, 'D5': 5}
+e562_c22.smp: 18 lines, 0 mismatches; verdicts {'D3': 18}
+ak3c9.smp: 976 lines, 0 mismatches; verdicts {'D3': 527, 'D5': 427, 'THMC': 14, 'D7': 3, 'B4': 5}
+# walk49 hcheck SAMPLE --maxtw7 5 (Round 36's backtracking hom counter: S3, D5, D7 counts vs (1+p)^tw)
+hcheck ../tw2/ak3c9.smp: 976 lines checked, 976 agree, 0 skipped (node limit)
+hcheck ak3_c11.smp: 459 lines checked, 459 agree, 0 skipped (node limit)
+hcheck c4_c12.smp: 387 lines checked, 387 agree, 0 skipped (node limit)
+hcheck r107_c14.smp: 177 lines checked, 177 agree, 0 skipped (node limit)
+hcheck u18a_c14.smp: 398 lines checked, 398 agree, 0 skipped (node limit)
+hcheck v20b_c17.smp: 263 lines checked, 263 agree, 1 skipped (node limit)
+hcheck v22_c15.smp: 63 lines checked, 63 agree, 0 skipped (node limit)
+hcheck e562_c22.smp: 13 lines checked, 13 agree, 5 skipped (node limit)

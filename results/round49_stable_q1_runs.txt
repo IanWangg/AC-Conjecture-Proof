@@ -1,0 +1,130 @@
+# Round 49 stable, section 3: walk49 dsearch / danneal outputs (scratch /tmp/claude-0/s/481689775154/scratchpad/stable49/q1), in run order
+## b3_c5
+Bing: V=2 dsearch cap=5 moves=T,Tinv,N,Ninv maxtw=4 primes=3,5,7
+status=exhausted states=51597 expanded=51597 secs=70.4
+  (V,tw)={(1,0): 1, (1,1): 1, (2,0): 3, (2,1): 6, (2,2): 6, (2,3): 2, (3,0): 20, (3,1): 55, (3,2): 89, (3,3): 62, (3,4): 13, (4,0): 93, (4,1): 546, (4,2): 1407, (4,3): 1528, (4,4): 741, (5,0): 381, (5,1): 3442, (5,2): 11141, (5,3): 17680, (5,4): 14380}
+classified=51597 survivors=39598 tw0=498
+  (tw,verdict): (0,TW0):498 (1,SURV):4050 (2,D3):561 (2,D5):118 (2,D7):10 (2,SURV):11943 (2,THMC):11 (3,B4):480 (3,D3):2908 (3,D5):287 (3,D7):129 (3,SURV):15214 (3,THMC):254 (4,B4):985 (4,D3):3932 (4,D5):345 (4,D7):72 (4,SURV):8391 (4,THMC):1409 
+## b3_ann
+Bing: V=2 danneal cap=9 maxtw=5 temp=1.00 lam=0.30 mu=0.20 seed=491
+anneal: steps=24256 accepted=4989 distinct classes=7655 secs=60 Emin=-100.00 visits by tw={0: 4989, }
+classified=7655 survivors=3731 tw0=3140
+  (tw,verdict): (0,TW0):3140 (1,SURV):20 (2,D3):81 (2,D5):35 (2,D7):1 (2,SURV):1839 (3,B4):15 (3,D3):269 (3,D5):74 (3,D7):20 (3,SURV):1305 (3,THMC):17 (5,B4):4 (5,D3):212 (5,D5):34 (5,SURV):567 (5,THMC):22 
+## ak3_c11
+AK3: V=7 dsearch cap=11 moves=T,Tinv,N,Ninv maxtw=6 primes=3,5,7
+status=timelimit states=938516 expanded=167424 secs=480.8
+  (V,tw)={(7,2): 8, (8,2): 95, (8,3): 1, (8,4): 69, (8,5): 52, (9,2): 1562, (9,3): 371, (9,4): 2021, (9,5): 1928, (9,6): 698, (10,2): 7872, (10,3): 1710, (10,4): 11350, (10,5): 16143, (10,6): 9821, (11,2): 97690, (11,3): 31915, (11,4): 194131, (11,5): 313537, (11,6): 247542}
+classified=938516 survivors=0 tw0=0
+  (tw,verdict): (2,D5):107223 (2,THMC):4 (3,B4):75 (3,D3):11913 (3,D5):21755 (3,D7):252 (3,THMC):2 (4,B4):198 (4,D3):81734 (4,D5):120668 (4,D7):4869 (4,THMC):102 (5,B4):135 (5,D3):296422 (5,D5):33402 (5,D7):394 (5,THMC):1307 (6,B4):18 (6,D3):216540 (6,D5):38635 (6,D7):419 (6,THMC):2449 
+## c4_c12
+C4: V=8 dsearch cap=12 moves=T,Tinv,N,Ninv maxtw=6 primes=3,5,7
+status=timelimit states=487332 expanded=296192 secs=481.8
+  (V,tw)={(8,4): 3, (9,2): 1, (9,3): 13, (9,4): 82, (9,5): 53, (9,6): 42, (10,2): 10, (10,3): 209, (10,4): 1201, (10,5): 1443, (10,6): 940, (11,2): 265, (11,3): 3303, (11,4): 18975, (11,5): 28399, (11,6): 28004, (12,2): 514, (12,3): 21078, (12,4): 86962, (12,5): 151239, (12,6): 144596}
+classified=487332 survivors=0 tw0=0
+  (tw,verdict): (2,B4):25 (2,D5):765 (3,D3):24555 (3,D7):6 (3,THMC):42 (4,D3):105776 (4,D5):1430 (4,THMC):17 (5,D3):173022 (5,D5):7940 (5,D7):39 (5,THMC):133 (6,D3):172886 (6,D5):228 (6,THMC):468 
+## r107_c14
+R107small: V=10 dsearch cap=14 moves=T,Tinv,N,Ninv maxtw=6 primes=3,5,7
+status=timelimit states=189609 expanded=9857 secs=480.1
+  (V,tw)={(10,5): 3, (11,2): 13, (11,4): 11, (11,5): 92, (11,6): 48, (12,2): 282, (12,3): 27, (12,4): 284, (12,5): 1766, (12,6): 1254, (13,2): 1092, (13,3): 18, (13,4): 1645, (13,5): 7282, (13,6): 6106, (14,2): 10427, (14,3): 291, (14,4): 17701, (14,5): 72638, (14,6): 68629}
+classified=189609 survivors=12042 tw0=0
+  (tw,verdict): (2,SURV):11814 (3,B4):30 (3,D3):78 (3,SURV):228 (4,B4):673 (4,D3):4086 (4,D5):639 (4,D7):14242 (4,THMC):1 (5,B4):304 (5,D3):81142 (5,D5):3 (5,D7):330 (5,THMC):2 (6,D3):72268 (6,D5):798 (6,D7):2951 (6,THMC):20 
+## u18a_c14
+U18asmall: V=10 dsearch cap=14 moves=T,Tinv,N,Ninv maxtw=6 primes=3,5,7
+status=timelimit states=335883 expanded=153646 secs=360.0
+  (V,tw)={(10,4): 3, (11,4): 84, (11,5): 1, (11,6): 33, (12,3): 3, (12,4): 1553, (12,5): 196, (12,6): 708, (13,3): 111, (13,4): 17269, (13,5): 3561, (13,6): 6356, (14,3): 2131, (14,4): 176808, (14,5): 57079, (14,6): 69987}
+classified=335883 survivors=0 tw0=0
+  (tw,verdict): (3,D3):2245 (4,D3):195717 (5,D3):60825 (5,THMC):12 (6,D3):73017 (6,D5):4022 (6,THMC):45 
+## v20b_c17
+V20bsmall: V=14 dsearch cap=17 moves=T,Tinv,N,Ninv maxtw=6 primes=3,5,7
+status=timelimit states=272468 expanded=130647 secs=360.0
+  (V,tw)={(14,4): 17, (15,4): 712, (15,5): 123, (15,6): 154, (16,4): 11292, (16,5): 4182, (16,6): 3817, (17,3): 18, (17,4): 131112, (17,5): 70577, (17,6): 50464}
+classified=272468 survivors=0 tw0=0
+  (tw,verdict): (3,D3):18 (4,D3):752 (4,D5):142300 (4,D7):81 (5,D3):38959 (5,D5):35923 (6,D3):20260 (6,D5):34169 (6,THMC):6 
+## v22_c15
+V22small: V=13 dsearch cap=15 moves=T,Tinv,N,Ninv maxtw=8 primes=3,5,7
+status=exhausted states=52842 expanded=52842 secs=202.6
+  (V,tw)={(13,7): 10, (14,5): 8, (14,6): 117, (14,7): 783, (14,8): 410, (15,3): 210, (15,4): 135, (15,5): 1179, (15,6): 5682, (15,7): 21135, (15,8): 23173}
+classified=52842 survivors=0 tw0=0
+  (tw,verdict): (3,D3):210 (4,B4):54 (4,D3):3 (4,D5):78 (5,B4):12 (5,D3):971 (5,D5):204 (6,D3):5615 (6,D5):181 (6,THMC):3 (7,D3):20299 (7,D5):1618 (7,THMC):11 (8,D3):20967 (8,D5):2551 (8,THMC):65 
+## e562_c22
+E562small: V=20 dsearch cap=22 moves=T,Tinv,N,Ninv maxtw=9 primes=3,5,7
+status=timelimit states=25599 expanded=20978 secs=360.1
+  (V,tw)={(20,8): 4, (21,4): 1, (21,7): 49, (21,8): 349, (21,9): 147, (22,4): 54, (22,6): 117, (22,7): 2231, (22,8): 12720, (22,9): 9927}
+classified=25599 survivors=0 tw0=0
+  (tw,verdict): (4,D3):55 (6,D3):117 (7,D3):2280 (8,D3):13073 (9,D3):10073 (9,THMC):1 
+## ak3_ann
+AK3: V=7 danneal cap=14 maxtw=8 temp=1.00 lam=0.30 mu=0.20 seed=492
+anneal: steps=16000 accepted=4213 distinct classes=4955 secs=150 Emin=1.60 visits by tw={2: 372, 3: 55, 4: 815, 5: 817, 6: 742, 7: 670, 8: 742, }
+classified=4955 survivors=0 tw0=0
+  (tw,verdict): (2,B5):184 (2,D5):84 (3,D3):52 (4,B4):54 (4,D3):646 (4,D5):55 (4,D7):13 (5,D3):663 (5,D5):132 (5,D7):13 (5,THMC):3 (6,B4):21 (6,D3):760 (6,D5):41 (6,D7):104 (6,THMC):3 (7,B4):3 (7,D3):1077 (7,D5):39 (7,D7):104 (7,THMC):16 (8,D3):686 (8,D5):26 (8,D7):166 (8,THMC):10 
+## c4_ann
+C4: V=8 danneal cap=15 maxtw=8 temp=1.00 lam=0.30 mu=0.20 seed=493
+anneal: steps=46080 accepted=12676 distinct classes=17035 secs=155 Emin=1.80 visits by tw={2: 1378, 3: 268, 4: 4954, 5: 2832, 6: 1950, 7: 1023, 8: 271, }
+classified=17035 survivors=0 tw0=0
+  (tw,verdict): (2,B4):2 (2,D5):1093 (3,B5):14 (3,D3):176 (3,D5):143 (4,B4):127 (4,D3):2604 (4,D5):1689 (5,B4):20 (5,D3):1777 (5,D5):1435 (5,THMC):2 (6,B4):88 (6,D3):2709 (6,D5):720 (6,THMC):6 (7,B4):1 (7,D3):2437 (7,D5):642 (7,THMC):32 (8,D3):1204 (8,D5):92 (8,THMC):22 
+## r107_ann
+R107small: V=10 danneal cap=16 maxtw=8 temp=1.00 lam=0.30 mu=0.20 seed=494
+anneal: steps=9664 accepted=2198 distinct classes=2212 secs=161 Emin=1.80 visits by tw={3: 9, 4: 206, 5: 174, 6: 500, 7: 1062, 8: 247, }
+classified=2212 survivors=0 tw0=0
+  (tw,verdict): (3,B5):8 (4,B5):2 (4,D7):170 (5,D3):96 (5,D7):64 (6,D3):210 (6,D5):15 (6,D7):257 (7,D3):801 (7,D5):2 (7,D7):54 (8,D3):436 (8,D5):8 (8,D7):88 (8,THMC):1 
+## u18a_ann
+U18asmall: V=10 danneal cap=16 maxtw=8 temp=1.00 lam=0.30 mu=0.20 seed=495
+anneal: steps=221248 accepted=52223 distinct classes=59919 secs=150 Emin=1.80 visits by tw={2: 1464, 3: 826, 4: 12889, 5: 14239, 6: 11968, 7: 7633, 8: 3204, }
+classified=59919 survivors=0 tw0=0
+  (tw,verdict): (2,B4):787 (2,D7):76 (3,B4):122 (3,D3):446 (3,D7):10 (4,B4):54 (4,D3):7724 (4,D5):264 (4,D7):508 (5,B4):4 (5,D3):7843 (5,D5):1845 (5,D7):13 (5,THMC):1 (6,D3):10853 (6,D5):3675 (6,D7):5 (6,THMC):21 (7,B4):3 (7,D3):14920 (7,D5):827 (7,THMC):57 (8,D3):8630 (8,D5):1188 (8,THMC):43 
+## v20b_ann
+V20bsmall: V=14 danneal cap=20 maxtw=8 temp=1.00 lam=0.30 mu=0.20 seed=496
+anneal: steps=118272 accepted=27848 distinct classes=33448 secs=243 Emin=2.00 visits by tw={2: 270, 4: 9777, 5: 2600, 6: 9660, 7: 4983, 8: 558, }
+classified=33448 survivors=0 tw0=0
+  (tw,verdict): (2,D5):246 (3,D5):3 (4,B4):4 (4,D3):3290 (4,D5):4856 (4,THMC):2 (5,B4):31 (5,D3):2544 (5,D5):200 (6,B4):56 (6,D3):9012 (6,D5):1659 (6,THMC):2 (7,B4):7 (7,D3):6924 (7,D5):316 (8,B4):9 (8,D3):4159 (8,D5):127 (8,THMC):1 
+## v22_ann
+V22small: V=13 danneal cap=19 maxtw=9 temp=1.00 lam=0.30 mu=0.20 seed=497
+anneal: steps=51712 accepted=13084 distinct classes=15801 secs=150 Emin=3.40 visits by tw={5: 136, 6: 757, 7: 6341, 8: 1011, 9: 4839, }
+classified=15801 survivors=0 tw0=0
+  (tw,verdict): (5,D3):130 (6,D3):993 (7,D3):5780 (7,D5):3 (7,THMC):1 (8,D3):3316 (8,D5):120 (8,THMC):3 (9,D3):5436 (9,D5):16 (9,THMC):3 
+## e562_ann
+E562small: V=20 danneal cap=26 maxtw=10 temp=1.00 lam=0.30 mu=0.20 seed=498
+anneal: steps=17728 accepted=3623 distinct classes=3697 secs=150 Emin=8.00 visits by tw={8: 3440, 9: 36, 10: 147, }
+classified=3697 survivors=0 tw0=0
+  (tw,verdict): (8,D3):1834 (9,D3):1146 (10,D3):717 
+## ak2_c9 (control, q1ctl)
+AK2: V=5 dsearch cap=9 moves=T,Tinv,N,Ninv maxtw=6 primes=3,5,7
+status=timelimit states=392020 expanded=118257 secs=120.2
+  (V,tw)={(2,2): 1, (3,2): 1, (4,2): 4, (4,3): 6, (5,2): 15, (5,3): 9, (5,4): 1, (5,5): 3, (6,2): 165, (6,3): 123, (6,4): 121, (6,5): 102, (6,6): 29, (7,2): 917, (7,3): 565, (7,4): 895, (7,5): 1163, (7,6): 160, (8,2): 5362, (8,3): 3580, (8,4): 9630, (8,5): 13451, (8,6): 6745, (9,2): 36762, (9,3): 26487, (9,4): 81583, (9,5): 129417, (9,6): 74723}
+classified=392020 survivors=108 tw0=0
+  (tw,verdict): (2,D3):43206 (2,THMC):21 (3,B4):3462 (3,D3):26897 (3,D7):304 (3,SURV):93 (3,THMC):14 (4,B4):596 (4,D3):91142 (4,D5):277 (4,D7):33 (4,THMC):182 (5,B4):112 (5,D3):142455 (5,D5):27 (5,D7):216 (5,SURV):15 (5,THMC):1311 (6,B4):20 (6,D3):78940 (6,D5):47 (6,THMC):2650 
+# summary (experiments/round49_stable_q1table.py)
+Bing | BFS exhausted, 51597 states | V 1-5 | tw 0-4 | classified 51597 | survivors 39598 | tw0 498 | TW0 498 THMC 1674 D3 7401 D5 750 D7 211 B4 1465 SURV 39598
+      per tw: tw 0: TW0 498; tw 1: SURV 4050; tw 2: D3 561 D5 118 D7 10 SURV 11943 THMC 11; tw 3: B4 480 D3 2908 D5 287 D7 129 SURV 15214 THMC 254; tw 4: B4 985 D3 3932 D5 345 D7 72 SURV 8391 THMC 1409
+Bing | anneal 24256 steps, 7655 distinct, Emin -100.00 | V - | tw - | classified 7655 | survivors 3731 | tw0 3140 | TW0 3140 THMC 39 D3 562 D5 143 D7 21 B4 19 SURV 3731
+      per tw: tw 0: TW0 3140; tw 1: SURV 20; tw 2: D3 81 D5 35 D7 1 SURV 1839; tw 3: B4 15 D3 269 D5 74 D7 20 SURV 1305 THMC 17; tw 5: B4 4 D3 212 D5 34 SURV 567 THMC 22
+AK3 | BFS timelimit, 938516 states | V 7-11 | tw 2-6 | classified 938516 | survivors 0 | tw0 0 | THMC 3864 D3 606609 D5 321683 D7 5934 B4 426
+      per tw: tw 2: D5 107223 THMC 4; tw 3: B4 75 D3 11913 D5 21755 D7 252 THMC 2; tw 4: B4 198 D3 81734 D5 120668 D7 4869 THMC 102; tw 5: B4 135 D3 296422 D5 33402 D7 394 THMC 1307; tw 6: B4 18 D3 216540 D5 38635 D7 419 THMC 2449
+C4 | BFS timelimit, 487332 states | V 8-12 | tw 2-6 | classified 487332 | survivors 0 | tw0 0 | THMC 660 D3 476239 D5 10363 D7 45 B4 25
+      per tw: tw 2: B4 25 D5 765; tw 3: D3 24555 D7 6 THMC 42; tw 4: D3 105776 D5 1430 THMC 17; tw 5: D3 173022 D5 7940 D7 39 THMC 133; tw 6: D3 172886 D5 228 THMC 468
+R107small | BFS timelimit, 189609 states | V 10-14 | tw 2-6 | classified 189609 | survivors 12042 | tw0 0 | THMC 23 D3 157574 D5 1440 D7 17523 B4 1007 SURV 12042
+      per tw: tw 2: SURV 11814; tw 3: B4 30 D3 78 SURV 228; tw 4: B4 673 D3 4086 D5 639 D7 14242 THMC 1; tw 5: B4 304 D3 81142 D5 3 D7 330 THMC 2; tw 6: D3 72268 D5 798 D7 2951 THMC 20
+U18asmall | BFS timelimit, 335883 states | V 10-14 | tw 3-6 | classified 335883 | survivors 0 | tw0 0 | THMC 57 D3 331804 D5 4022
+      per tw: tw 3: D3 2245; tw 4: D3 195717; tw 5: D3 60825 THMC 12; tw 6: D3 73017 D5 4022 THMC 45
+V20bsmall | BFS timelimit, 272468 states | V 14-17 | tw 3-6 | classified 272468 | survivors 0 | tw0 0 | THMC 6 D3 59989 D5 212392 D7 81
+      per tw: tw 3: D3 18; tw 4: D3 752 D5 142300 D7 81; tw 5: D3 38959 D5 35923; tw 6: D3 20260 D5 34169 THMC 6
+V22small | BFS exhausted, 52842 states | V 13-15 | tw 3-8 | classified 52842 | survivors 0 | tw0 0 | THMC 79 D3 48065 D5 4632 B4 66
+      per tw: tw 3: D3 210; tw 4: B4 54 D3 3 D5 78; tw 5: B4 12 D3 971 D5 204; tw 6: D3 5615 D5 181 THMC 3; tw 7: D3 20299 D5 1618 THMC 11; tw 8: D3 20967 D5 2551 THMC 65
+E562small | BFS timelimit, 25599 states | V 20-22 | tw 4-9 | classified 25599 | survivors 0 | tw0 0 | THMC 1 D3 25598
+      per tw: tw 4: D3 55; tw 6: D3 117; tw 7: D3 2280; tw 8: D3 13073; tw 9: D3 10073 THMC 1
+AK3 | anneal 16000 steps, 4955 distinct, Emin 1.60 | V - | tw - | classified 4955 | survivors 0 | tw0 0 | THMC 32 D3 3884 D5 377 D7 400 B4 78 B5 184
+      per tw: tw 2: B5 184 D5 84; tw 3: D3 52; tw 4: B4 54 D3 646 D5 55 D7 13; tw 5: D3 663 D5 132 D7 13 THMC 3; tw 6: B4 21 D3 760 D5 41 D7 104 THMC 3; tw 7: B4 3 D3 1077 D5 39 D7 104 THMC 16; tw 8: D3 686 D5 26 D7 166 THMC 10
+C4 | anneal 46080 steps, 17035 distinct, Emin 1.80 | V - | tw - | classified 17035 | survivors 0 | tw0 0 | THMC 62 D3 10907 D5 5814 B4 238 B5 14
+      per tw: tw 2: B4 2 D5 1093; tw 3: B5 14 D3 176 D5 143; tw 4: B4 127 D3 2604 D5 1689; tw 5: B4 20 D3 1777 D5 1435 THMC 2; tw 6: B4 88 D3 2709 D5 720 THMC 6; tw 7: B4 1 D3 2437 D5 642 THMC 32; tw 8: D3 1204 D5 92 THMC 22
+R107small | anneal 9664 steps, 2212 distinct, Emin 1.80 | V - | tw - | classified 2212 | survivors 0 | tw0 0 | THMC 1 D3 1543 D5 25 D7 633 B5 10
+      per tw: tw 3: B5 8; tw 4: B5 2 D7 170; tw 5: D3 96 D7 64; tw 6: D3 210 D5 15 D7 257; tw 7: D3 801 D5 2 D7 54; tw 8: D3 436 D5 8 D7 88 THMC 1
+U18asmall | anneal 221248 steps, 59919 distinct, Emin 1.80 | V - | tw - | classified 59919 | survivors 0 | tw0 0 | THMC 122 D3 50416 D5 7799 D7 612 B4 970
+      per tw: tw 2: B4 787 D7 76; tw 3: B4 122 D3 446 D7 10; tw 4: B4 54 D3 7724 D5 264 D7 508; tw 5: B4 4 D3 7843 D5 1845 D7 13 THMC 1; tw 6: D3 10853 D5 3675 D7 5 THMC 21; tw 7: B4 3 D3 14920 D5 827 THMC 57; tw 8: D3 8630 D5 1188 THMC 43
+V20bsmall | anneal 118272 steps, 33448 distinct, Emin 2.00 | V - | tw - | classified 33448 | survivors 0 | tw0 0 | THMC 5 D3 25929 D5 7407 B4 107
+      per tw: tw 2: D5 246; tw 3: D5 3; tw 4: B4 4 D3 3290 D5 4856 THMC 2; tw 5: B4 31 D3 2544 D5 200; tw 6: B4 56 D3 9012 D5 1659 THMC 2; tw 7: B4 7 D3 6924 D5 316; tw 8: B4 9 D3 4159 D5 127 THMC 1
+V22small | anneal 51712 steps, 15801 distinct, Emin 3.40 | V - | tw - | classified 15801 | survivors 0 | tw0 0 | THMC 7 D3 15655 D5 139
+      per tw: tw 5: D3 130; tw 6: D3 993; tw 7: D3 5780 D5 3 THMC 1; tw 8: D3 3316 D5 120 THMC 3; tw 9: D3 5436 D5 16 THMC 3
+E562small | anneal 17728 steps, 3697 distinct, Emin 8.00 | V - | tw - | classified 3697 | survivors 0 | tw0 0 | D3 3697
+      per tw: tw 8: D3 1834; tw 9: D3 1146; tw 10: D3 717
+AK2 | BFS timelimit, 392020 states | V 2-9 | tw 2-6 | classified 392020 | survivors 108 | tw0 0 | THMC 4178 D3 382640 D5 351 D7 553 B4 4190 SURV 108
+      per tw: tw 2: D3 43206 THMC 21; tw 3: B4 3462 D3 26897 D7 304 SURV 93 THMC 14; tw 4: B4 596 D3 91142 D5 277 D7 33 THMC 182; tw 5: B4 112 D3 142455 D5 27 D7 216 SURV 15 THMC 1311; tw 6: B4 20 D3 78940 D5 47 THMC 2650
