@@ -1,0 +1,734 @@
+# Round 54 en: summary of computations (research/round-54-en.md). Scratch outputs copied; commands below run from the repository root.
+
+## §1 family test on larger slices (experiments/round54_en_pipe.sh TAG SIG; tallies by experiments/round54_en_tally.py)
+# orbit lists: python3 experiments/round52_en_torusorbit.py 56 17 (1,210 + 242 words <= 56; the 460 of length 49..56 used);
+#              python3 experiments/round52_en_torusorbit.py 50 19 (942 + 146 words <= 50) for n = 10
+# candidates:  python3 experiments/round52_en_famcand.py SIG ORBITS fam/TAG  (Cl(10,4): classes not in Cl(10,2) kept)
+# signatures:  Cl(9,0) en48/rerun/r17_n9_und_b3dbc9b1/runs/sig_en9_und.txt; Cl(10,2) en48/rerun/r27_n10_undd2_b066da8d/runs/sig_en10_undd2.txt;
+#              Cl(10,4) en48/rerun/r28_n10_undd4_b066da8d/runs/sig_en10_undd4.txt; Cl(9,6) en52/capr/rerun/c6_n9/runs/sig_en9_undd6.txt (scratch of earlier rounds)
+
+### n9c0L56
+# start Wed Dec 16 20:30:52 UTC 2026
+# PSL 3-37 done Wed Dec 16 20:31:23 UTC 2026
+# fam/n9c0L56.s1.in classes 214 pairs 774
+# S5-S7 done Wed Dec 16 20:31:37 UTC 2026
+# fam/n9c0L56.s2.in classes 128 pairs 517
+# PSL 41-73 done Wed Dec 16 20:32:01 UTC 2026
+# fam/n9c0L56.s3.in classes 3 pairs 4
+# S8 done Wed Dec 16 20:32:04 UTC 2026
+# fam/n9c0L56.s4.in classes 1 pairs 1
+# PSL 79-139 done Wed Dec 16 20:32:06 UTC 2026
+# fam/n9c0L56.final.in classes 0 pairs 0
+# DONE Wed Dec 16 20:32:06 UTC 2026
+n9c0L56: candidates 25438
+  PSL p<=37: separated 24664, open 774 (decisive 758, R in D 16)
+  S5-S7: separated 257, open 517 (decisive 505, R in D 12)
+  PSL 41-73: separated 513, open 4 (decisive 4, R in D 0)
+  S8: separated 3, open 1 (decisive 1, R in D 0)
+  PSL 79-139: separated 1, open 0 (decisive 0, R in D 0)
+  decisive pairs open after stage 0: 758 by P [('17', 172), ('5', 586)]
+  separating stage of the decisive pairs (after stage 0): [('S5', 47), ('S6', 54), ('S7', 152), ('S8', 3), ('p41', 137), ('p43', 126), ('p47', 61), ('p53', 26), ('p59', 18), ('p61', 18), ('p67', 83), ('p71', 13), ('p73', 19), ('p103', 1)]
+
+### n10c2
+# start Wed Dec 16 20:38:40 UTC 2026
+# PSL 3-37 done Wed Dec 16 20:46:11 UTC 2026
+# fam/n10c2.s1.in classes 1586 pairs 10566
+# S5-S7 done Wed Dec 16 20:50:27 UTC 2026
+# fam/n10c2.s2.in classes 1118 pairs 5180
+# PSL 41-73 done Wed Dec 16 20:58:45 UTC 2026
+# fam/n10c2.s3.in classes 56 pairs 235
+# S8 done Wed Dec 16 21:00:23 UTC 2026
+# fam/n10c2.s4.in classes 40 pairs 62
+# PSL 79-139 done Wed Dec 16 21:09:00 UTC 2026
+# fam/n10c2.final.in classes 22 pairs 22
+# DONE Wed Dec 16 21:09:01 UTC 2026
+n10c2: candidates 321628
+  PSL p<=37: separated 311062, open 10566 (decisive 9398, R in D 1168)
+  S5-S7: separated 5386, open 5180 (decisive 4387, R in D 793)
+  PSL 41-73: separated 4945, open 235 (decisive 184, R in D 51)
+  S8: separated 173, open 62 (decisive 28, R in D 34)
+  PSL 79-139: separated 40, open 22 (decisive 0, R in D 22)
+  decisive pairs open after stage 0: 9398 by P [('19', 519), ('5', 8879)]
+  separating stage of the decisive pairs (after stage 0): [('S5', 1340), ('S6', 1092), ('S7', 2579), ('S8', 156), ('p41', 1796), ('p43', 976), ('p47', 488), ('p53', 247), ('p59', 356), ('p61', 121), ('p67', 84), ('p71', 88), ('p73', 47), ('p79', 10), ('p83', 13), ('p97', 2), ('p101', 1), ('p107', 1), ('p113', 1)]
+  FINAL OPEN xxxxxxxxxyXXXXXXXXyyyxyyyxYXYYY XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxxyXXXXXXXXXXYYYXYxyyyxyyy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXXyxyyyxyyyxyXYYYXYYYXYY XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXYxyyyxyyyxYXYYYXy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXYYYXYYYXYxyyyxyyyxyyy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxyxyyyxyyyyxYYXYYYXYXXXXXXXXy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXXyxyyyxyyXYYYXYYYXY XYXYYXYXYxyyxyxyyxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXXyyxyyyxyXYYXYYYXYY XYXYYXYXYxyyxyxyyxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXXyxYXYYYXYYYXyyxyyyxyXY XYXYYXYXYxyyxyxyyxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXXyxYYXYYYXYYXyxyyyxyyXY XYXYYXYXYxyyxyxyyxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXXyyXyyyXyyxYYYxYYYxYY XYxYxYYxYxYXyyXyXyy ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXXY XXXyxxy ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXYYXYYYXYxyyyxyyyxyy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXXy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXYYxyyyxyyyxYXYYYXyy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXyyyxyyyxyyyxYXYYYXYYY XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXXY XYXYYXYXYxyyxyxyyxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXyyXYYYXYxyyyxyyyxYY XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXYYYxyyyxyyyxYXYYYXyyy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXyyyXYYYXYxyyyxyyyxYYY XXXYxxY ('inD', '5')
+
+### n10c4 (after S8 the pipeline was stopped; PSL(2,p), 79 <= p <= 139, was run on the decisive pairs only; the 39 R-in-D pairs open after S8 were not run at 79..139)
+# start Wed Dec 16 21:17:34 UTC 2026
+# PSL 3-37 done Wed Dec 16 21:35:18 UTC 2026
+# fam/n10c4.s1.in classes 3912 pairs 25727
+# S5-S7 done Wed Dec 16 21:42:29 UTC 2026
+# fam/n10c4.s2.in classes 2736 pairs 12744
+# PSL 41-73 done Wed Dec 16 21:56:18 UTC 2026
+# fam/n10c4.s3.in classes 83 pairs 213
+# S8 done Wed Dec 16 21:58:04 UTC 2026
+# fam/n10c4.s4.in classes 52 pairs 78
+# S8 done seen Wed Dec 16 21:58:08 UTC 2026; pipe child 5036
+# decisive-or-other 39 R in D 39
+# n10c4 dec 79-139 done 0 Wed Dec 16 21:58:39 UTC 2026
+n10c4: candidates 886159
+  PSL p<=37: separated 860432, open 25727 (decisive 22892, R in D 2835)
+  S5-S7: separated 12983, open 12744 (decisive 10756, R in D 1988)
+  PSL 41-73: separated 12531, open 213 (decisive 152, R in D 61)
+  S8: separated 135, open 78 (decisive 39, R in D 39)
+  PSL 79-139: separated 39, open 39 (decisive 0, R in D 39)
+  decisive pairs open after stage 0: 22892 by P [('19', 1295), ('5', 21597)]
+  separating stage of the decisive pairs (after stage 0): [('S5', 2870), ('S6', 2989), ('S7', 6277), ('S8', 113), ('p41', 3878), ('p43', 2766), ('p47', 1235), ('p53', 994), ('p59', 720), ('p61', 418), ('p67', 348), ('p71', 160), ('p73', 85), ('p79', 13), ('p83', 11), ('p89', 7), ('p97', 3), ('p103', 1), ('p107', 2), ('p109', 1), ('p113', 1)]
+  FINAL OPEN xxxxxxxxxyXXXXXXXXyyyxYXYYYXYxyXyxyyyxyXYYY XYXYYXYXYxyyxyxyyxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxyxxYxyXYxYxYYxYxYXyXXXXXXXXXYYYYXXy XXXyxxy ('inD', '5')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXXyxyyyxyyyxyXYYXYYYXYYYXY XYXYYXYXYxyyxyxyyxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXyxYXYYYXYYxyyyyxyyyxyXY XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxyXyxYxYXXXXXXXXYXyyyXyyyXYxYYYYYXyy XXXyxxy ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyxyxyxyyyxyyyxYXYYXXXXXXXXXyyxyyy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyxYxxyyyxyyyxYXYYYXXXXXXXXXXyXYXy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyxYxxyyyxyyyxYXYYYXXXXXXXXXXyXYXy XYYYXYYYXyxyyyxy ('inD', '5')
+  FINAL OPEN xxxxxxxxxyxYxyXyyyXyxYYYxYYYYXXXXXXXXXYxYXy XXXyxxy ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyxYxyXXXXXXXXXXyXYXYYxYXyyyXyyyXY XXXyxxy ('inD', '5')
+  FINAL OPEN xxxxxxxxxyXXXXXXXXYxYYYxYYXyyyyXyyyXyxYXXXy XXXyxxy ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXYYYYXyxyyyxyXYYYXyXXXXy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXYYYYXYYYXYxyyyxyyyxyyyy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXYxYXYYYXYYxyyyyxyyyxyXy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXyxYYXXXXXXXXXYxYXyyyyXyyyXYxYYY XYxYxYYxYxYXyyXyXyy ('inD', '5')
+  FINAL OPEN xxxxxxxxxyxyXXXXXXXXXyyxYxyyxYXYYYXYxyyyxyXy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxyxYXYYYXYYYxyyyyxyyyxyXYXXXXXXXXXY XYXYYXYXYxyyxyxyyxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxxyXyXXXXXXXXXyxxyXXyxyyyxyXYYYXYYY XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyyxyxyXYYXYxyxyXXXXXXXXXyyXyxyXYY XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxyxxxYYYYxYYYXXXXXXXXYYxYxYYxxYXXXy XXXyxxy ('inD', '5')
+  FINAL OPEN xxxxxxxxxyxyyXyXyyXYxYYXXXXXXXXXYxyXyyyXXXy XXXyxxy ('inD', '5')
+  FINAL OPEN xxxxxxxxxyXyxxYYxYXyyXXXXXXXXXYYxYxYXyyXXXyy XXXyxxy ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyxyxyXXXYXYxyyyxyyyxYXYYXXXXXXyyy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXYxxyyxyXYYYXYYYXyxyXXyXy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxyXyxyXXXXXXYXyyyXyyyXYxYYYXXXyXXyy XXXyxxy ('inD', '5')
+  FINAL OPEN xxxxxxxxxyxYxYXXXXXYYYxyXyyyXyxYYYXXXYYXy XXXyxxy ('inD', '5')
+  FINAL OPEN xxxxxxxxxyXyXXyXXXXXYYYxyXyyyXyxYYYXXXXyxyy XXXyxxy ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXyyyyxyyyxyyyxYXYYYXYYYY XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyxYXYXXXXXXXyyyxyXYYYXYYYXyXXYYXy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyxyXyyyXyyxYYYYxYYYxYXYXXXXXXXXXY XXXyxxy ('inD', '5')
+  FINAL OPEN xxxxxxxxxxxyXXXXXXXXXXyyxyyyxyXyxyxYXYYYXYY XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyxyyXXXXXXYYXyxyyyxyXYYYXYXXXyxyy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyxyxYXYXYxyyyXXXXXXXXXyxYYXYxyyyyy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXYXYYYYXYYYXyxyyyxyXyxyy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyxyXXXXXXXXYxyyxYXYYYXYxyyyxyXyXyy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyxyyxyxyyyxyXXXXXXXXXyyxyyxyyyxyXY XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxyXXXXXXXXyyXyyyXyxYxYYxyXyXYxYYYxYY XYxYxYYxYxYXyyXyXyy ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXYYYYxyyyxyyyxYXYYYXyyyy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXyyyyXYYYXYxyyyxyyyxYYYY XXXYxxY ('inD', '5')
+
+## §1 positive controls: 1,000 random (seed 54) of the 7,979 Cl(10,2) control classes (end states, known members), pslsep p <= 37 and permsep S5-S7
+n10c2.ctrl1000.psl: separated lines 0, open lines 1111
+n10c2.ctrl1000.perm: separated lines 0, open lines 1111
+
+## §4.1 decisive pairs separated by S_d only in pipeline order (n9c0L56: 256; n10c2: 5,167): PSL(2,p), 41 <= p <= 139
+n9c0L56: pairs 256, separated lines 256, open lines 0
+n10c2: pairs 5167, separated lines 5144, open lines 23
+# the 23 open n10c2 pairs (all in the class W* = xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY):
+   xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XYXYXYXYxY
+   xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XYxYxYXyXy
+   xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XYXYXYXYXYYY
+   xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XXYYXYYXYYXYY
+   xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XYYXYYXYYXyxy
+   xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XXXYXXXYxyxxxyxY
+   xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XYYYYXYYYYXyxyyyyxy
+   xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XYXYXYYXYXYXYYXYXYXYxyyxY
+   xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XYXYXYYXYXYXYxyyxyxyxyyxY
+   xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XXYXXYXYXXYXXYxyxyxxyxxyxyxY
+   xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XYXYYXYYXYXYYXYYXyxyxyXYYXYY
+   xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XYXYYXYYXYXYxyyxyyxyxyyxyyxY
+   xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XYXYXYXYXYYXYXYXYXYXYxyyxyxyxyxyxyyxY
+   xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XYYXYYYXYYYXYYXYxyyyxyyyxyyxyyyxyyyxY
+   xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XYXYXYYXYXYYXYXYXYYXYXYYXYXYXYxyyxyxyyxY
+   xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XYXYYXYXYYXYYXYXYYXYXYYXYYXyxyxyyxyxyXYYXYY
+   xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XYXYYXYYXYYXYYXYXYxyyxyyxyyxyyxyxyyxyyxyyxyyxY
+   xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XYXYXYXYXYXYXYXYXYXYXYXYxyxyxyxyxyxyxY
+   xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XYXYXYXYXYXYXYXYXYXYXYxyxyxyxyxyxyxyxY
+   xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XXYXYXXYXYXYXXYXYXXYxyxyxyxxyxyxxyxyxyxY
+   xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XYXYXYYXYXYYXYXYXYxyyxyxyyxyxyxyyxyxyyxY
+   xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XYXYYXYXYYXYYXYXYYXYXYxyyxyyxyxyyxyxyyxyyxY
+   xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY XYxYxYxYxYxYxYxYxYxYXyXyXyXyXyXyXyXyXy
+
+## §4.1a W*: Singular blindness test (python3 experiments/round54_en_charvar.py pairs OUT; Singular -q OUT/w00.sing); dim -1 = J = (1), no irreducible character
+W xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY s xyXYYYXYYYXyxyyy
+EPS 1 dim -1 vdim 0
+  f_vanishes 1
+  T XYXYXYXYxY blind 1 plus 1 minus 1
+  T XYxYxYXyXy blind 1 plus 1 minus 1
+  T XXYYXYYXYYXYY blind 1 plus 1 minus 1
+  T XXXYXXXYxyxxxyxY blind 1 plus 1 minus 1
+  T XYXYXYXYXYXYXYXYXYXYXYXYxyxyxyxyxyxyxY blind 1 plus 1 minus 1
+  T XXXYxxY blind 1 plus 1 minus 1
+EPS -1 dim -1 vdim 0
+  f_vanishes 1
+  T XYXYXYXYxY blind 1 plus 1 minus 1
+  T XYxYxYXyXy blind 1 plus 1 minus 1
+  T XXYYXYYXYYXYY blind 1 plus 1 minus 1
+  T XXXYXXXYxyxxxyxY blind 1 plus 1 minus 1
+  T XYXYXYXYXYXYXYXYXYXYXYXYxyxyxyxyxyxyxY blind 1 plus 1 minus 1
+  T XXXYxxY blind 1 plus 1 minus 1
+sing done 0 Wed Dec 16 22:18:27 UTC 2026
+
+## §4.1a second check: brute force over F_p
+# python3 experiments/round54_en_fpempty.py W* 7 11 13 17 19 23 29 31 (W* = xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY)
+p 7 irreducible triples with W = +I: 0  W = -I: 0  unrealised: 0
+p 11 irreducible triples with W = +I: 0  W = -I: 0  unrealised: 0
+p 13 irreducible triples with W = +I: 0  W = -I: 0  unrealised: 0
+p 17 irreducible triples with W = +I: 0  W = -I: 0  unrealised: 0
+p 19 irreducible triples with W = +I: 0  W = -I: 0  unrealised: 0
+p 23 irreducible triples with W = +I: 0  W = -I: 0  unrealised: 0
+p 29 irreducible triples with W = +I: 0  W = -I: 0  unrealised: 0
+p 31 irreducible triples with W = +I: 0  W = -I: 0  unrealised: 0
+# control W1 = xxxxxxxxyXXXXXXXyyyxyyyxYXYYY (prediction 16 at p = 11, 8 at p = 13)
+p 11 irreducible triples with W = +I: 8  W = -I: 8  unrealised: 0
+p 13 irreducible triples with W = +I: 4  W = -I: 4  unrealised: 0
+# the other open Cl(10,0) relator xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY
+p 7 irreducible triples with W = +I: 2  W = -I: 2  unrealised: 0
+p 11 irreducible triples with W = +I: 0  W = -I: 0  unrealised: 0
+p 13 irreducible triples with W = +I: 8  W = -I: 8  unrealised: 0
+
+## §2.5 reversal test: python3 experiments/round54_en_revcheck.py (4 certificate files)
+NU-SEP        s-sep  SL(3,5)                xxxxxxxxyXXXXXXXyyyxyyyxYXYYY XXXYxxY
+NU-SEP        s-sep  SL(3,5)                xxxxxxxxyXXXXXXXyyyxyyyxYXYYY XXXXYxxxY
+NU-SEP        s-sep  SL(3,5)                xxxxxxxxyXXXXXXXyyyxyyyxYXYYY XXXXXXXXXXYxxxxxxxxxY
+NU-SEP        s-sep  SL(3,5)                xxxxxxxxyXXXXXXXyyyxyyyxYXYYY XXXXXXXXXXXXXXXYxxxxxxxxxxxxxxY
+NU-SEP        s-sep  SL(3,5)                xxxxxxxxyXXXXXXXyyyxyyyxYXYYY XXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxY
+NU-SEP        s-sep  SL(3,5)                xxxxxxxxyXXXXXXXyyyxyyyxYXYYY XXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxY
+NU-SEP        s-sep  SL(3,5)                xxxxxxxxyXXXXXXXyyyxyyyxYXYYY XXXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxxY
+NU-SEP        s-sep  SL(3,5)                xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy XXXYxxY
+NU-SEP        s-sep  SL(3,5)                xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy XXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxY
+NU-SEP        s-sep  SL(3,5)                xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY XYYYXYYYXYYYXyxyyyxyyyxy
+NU-SEP        s-sep  SL(3,5)                xxxxxxxxxyXXXXXXXXXyxyyyxyXYYYXYY XXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxY
+NU-SEP        s-sep  SL(3,5)                xxxxxxxxxxyXXXXXXXXXXyyxyyyxyXYYXYYYXYY XYXYYXYXYxyyxyxyyxY
+NU-SEP        s-sep  SL(3,5)                xxxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXXy XXXYxxY
+NU-SEP        s-sep  SL(3,5)                xxxxxxxyXXXXXXXyyXyyyXyxYxYYxyXyXYxYYYxYY XYxYxYYxYxYXyyXyXyy
+NU-SEP        s-sep  SL(3,3)                xxxxxxxxxyXXXXXXXXYxYXYYYXYYxyyyyxyyyxyXy XXXYxxY
+NU-SEP        s-sep  S_10                   xxxxxxxxxyXXXXXXXXYxyyyxyyyxYXYYYXy XXXYxxY
+NU-SEP        s-sep  S_10                   xxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXY XXXyxxy
+NU-SEP        s-sep  S_12                   xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy XXXXXXXXXXXXXXYxxxxxxxxxxxxxY
+NU-SEP        s-sep  S_12                   xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy XXXYxxY
+NU-SEP        s-sep  S_12                   xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy XXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxY
+NU-SEP        s-sep  S_12                   xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy XXXXXXXXXXXXXXYxxxxxxxxxxxxxY
+NU-SEP        s-sep  S_11                   xxxxxxxxxyXXXXXXXXyyyxyyyxyyyxYXYYYXYYY XXXYxxY
+NU-SEP        s-sep  S_11                   xxxxxxxxxyXXXXXXXXyyXYYYXYxyyyxyyyxYY XXXYxxY
+NU-SEP        s-sep  S_266                  xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY XXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxY
+NU-SEP        s-sep  S_266                  xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY XXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxY
+NU-SEP        s-sep  S_12                   xxxxxxxxxyXXXXXXXXyyxyyyxyyyxYXYYYXYY XXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxY
+NU-SEP        s-sep  S_11                   xxxxxxxxxxxyXXXXXXXXXXYYYXYxyyyxyyy XXXYxxY
+NU-SEP        s-sep  S_11                   xxxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXXY XXXyxxy
+NU-SEP        s-sep  S_12                   xxxxxxxxyXXXXXXXXyxyyyxyyyxyXYYXYYYXYYYXY XYXYYXYXYxyyxyxyyxY
+NU-SEP        s-sep  S_11                   xxxxxxxxxyXXXXXXXXYYYYXYYYXYxyyyxyyyxyyyy XXXYxxY
+NU-SEP        s-sep  S_11                   xxxxxxxxxyxYYXYYYXYxyyxyyyxyyXYXXXXXXXXXY XYXYYXYXYxyyxyxyyxY
+NU-SEP        s-sep  S_11                   xxxxxxxxxyxyXyyyXyyxYYYYxYYYxYXYXXXXXXXXY XXXyxxy
+nu-consistent s-equal S_266 (orb, k=2)       xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY XXXXYxxxY
+nu-consistent s-equal S_65 (orb2, k=1)       xxxxxxxxxxyXXXXXXXXXYxyyyxyyyxYXYYYXy XXXYxxY
+NU-SEP        s-sep  S_266                  xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY XYXYYXYXYxyyxyxyyxY
+lines: nu-separated 33, nu-consistent 2 (of these, s-invariant equal as well: 2)
+
+## §2.4 nu test: python3 experiments/round54_en_nucheck.py (4 certificate files)
+not-Gbar     SL(3,5)  xxxxxxxxyXXXXXXXyyyxyyyxYXYYY XXXYxxY
+not-Gbar     SL(3,5)  xxxxxxxxyXXXXXXXyyyxyyyxYXYYY XXXXYxxxY
+not-Gbar     SL(3,5)  xxxxxxxxyXXXXXXXyyyxyyyxYXYYY XXXXXXXXXXYxxxxxxxxxY
+not-Gbar     SL(3,5)  xxxxxxxxyXXXXXXXyyyxyyyxYXYYY XXXXXXXXXXXXXXXYxxxxxxxxxxxxxxY
+not-Gbar     SL(3,5)  xxxxxxxxyXXXXXXXyyyxyyyxYXYYY XXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxY
+not-Gbar     SL(3,5)  xxxxxxxxyXXXXXXXyyyxyyyxYXYYY XXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxY
+not-Gbar     SL(3,5)  xxxxxxxxyXXXXXXXyyyxyyyxYXYYY XXXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxxY
+GBAR         SL(3,5)  xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy XXXYxxY
+GBAR         SL(3,5)  xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy XXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxY
+not-Gbar     SL(3,5)  xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY XYYYXYYYXYYYXyxyyyxyyyxy
+GBAR         SL(3,5)  xxxxxxxxxyXXXXXXXXXyxyyyxyXYYYXYY XXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxY
+not-Gbar     SL(3,5)  xxxxxxxxxxyXXXXXXXXXXyyxyyyxyXYYXYYYXYY XYXYYXYXYxyyxyxyyxY
+not-Gbar     SL(3,5)  xxxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXXy XXXYxxY
+GBAR         SL(3,5)  xxxxxxxyXXXXXXXyyXyyyXyxYxYYxyXyXYxYYYxYY XYxYxYYxYxYXyyXyXyy
+GBAR         SL(3,3)  xxxxxxxxxyXXXXXXXXYxYXYYYXYYxyyyyxyyyxyXy XXXYxxY
+not-Gbar     S_10     xxxxxxxxxyXXXXXXXXYxyyyxyyyxYXYYYXy XXXYxxY
+not-Gbar     S_10     xxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXY XXXyxxy
+not-Gbar     S_12     xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy XXXXXXXXXXXXXXYxxxxxxxxxxxxxY
+not-Gbar     S_12     xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy XXXYxxY
+not-Gbar     S_12     xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy XXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxY
+not-Gbar     S_12     xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy XXXXXXXXXXXXXXYxxxxxxxxxxxxxY
+not-Gbar     S_11     xxxxxxxxxyXXXXXXXXyyyxyyyxyyyxYXYYYXYYY XXXYxxY
+not-Gbar     S_11     xxxxxxxxxyXXXXXXXXyyXYYYXYxyyyxyyyxYY XXXYxxY
+not-Gbar     S_266    xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY XXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxY
+not-Gbar     S_266    xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY XXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxY
+not-Gbar     S_12     xxxxxxxxxyXXXXXXXXyyxyyyxyyyxYXYYYXYY XXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxY
+not-Gbar     S_11     xxxxxxxxxxxyXXXXXXXXXXYYYXYxyyyxyyy XXXYxxY
+not-Gbar     S_11     xxxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXXY XXXyxxy
+not-Gbar     S_12     xxxxxxxxyXXXXXXXXyxyyyxyyyxyXYYXYYYXYYYXY XYXYYXYXYxyyxyxyyxY
+not-Gbar     S_11     xxxxxxxxxyXXXXXXXXYYYYXYYYXYxyyyxyyyxyyyy XXXYxxY
+not-Gbar     S_11     xxxxxxxxxyxYYXYYYXYxyyxyyyxyyXYXXXXXXXXXY XYXYYXYXYxyyxyxyyxY
+not-Gbar     S_11     xxxxxxxxxyxyXyyyXyyxYYYYxYYYxYXYXXXXXXXXY XXXyxxy
+not-Gbar     S_266    xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY XXXXYxxxY
+not-Gbar     S_65     xxxxxxxxxxyXXXXXXXXXYxyyyxyyyxYXYYYXy XXXYxxY
+not-Gbar     S_266    xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY XYXYYXYXYxyyxyxyyxY
+separations that factor through Gbar_W: 5; that do not: 30
+
+## §1 GAP second check of PSL certificates (experiments/round54_en_gapcheck.py)
+# chk1: python3 experiments/round54_en_gapcheck.py 3000 54 chk1.g certificates/round54_en_pslsep_n9c0L56.txt.gz certificates/round54_en_pslsep_n10c2.txt.gz; gap -q -o 2g chk1.g (3,000 random of 341,225 lines; ok bad):
+GAPCHECK 3000 0
+# chk2: all 41 lines of the last stage (p = 79..139) of n9c0L56 and n10c2 (ok bad):
+GAPCHECK 41 0
+# chk3: python3 experiments/round54_en_gapcheck.py 1000 54 chk3.g certificates/round54_en_pslsep_n10c4.txt.gz; gap -q -o 2g chk3.g (1,000 random of 873,002 lines; ok bad):
+GAPCHECK 1000 0
+
+## §2.2 W1 character variety: Singular (experiments/round54_en_charvar.py), raw output for W1 (eps = +1, -1)
+W xxxxxxxxyXXXXXXXyyyxyyyxYXYYY s xyXYYYXYYYXyxyyy
+EPS 1 dim 0 vdim 8
+  f_vanishes 1
+  T XXXYxxY blind 1 plus 1 minus 0
+  T XXXXYxxxY blind 1 plus 1 minus 0
+  T XXXXXXXXXXYxxxxxxxxxY blind 1 plus 1 minus 0
+  T XXXXXXXXXXXXXXXYxxxxxxxxxxxxxxY blind 1 plus 1 minus 0
+  T XXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxY blind 1 plus 1 minus 0
+  T XXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxY blind 1 plus 1 minus 0
+  T XXXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxxY blind 1 plus 1 minus 0
+  ncomp 3
+  comp 1 dim 0
+c2-c-1,
+b-c,
+-bc+a+c
+  comp 2 dim 0
+c2+c-1,
+b+c,
+-bc+a+c
+  comp 3 dim 0
+25c4-117c2+81,
+-25c2+27b+45,
+-bc+a+c
+EPS -1 dim 0 vdim 8
+  f_vanishes 1
+  T XXXYxxY blind 1 plus 0 minus 1
+  T XXXXYxxxY blind 1 plus 0 minus 1
+  T XXXXXXXXXXYxxxxxxxxxY blind 1 plus 0 minus 1
+  T XXXXXXXXXXXXXXXYxxxxxxxxxxxxxxY blind 1 plus 0 minus 1
+  T XXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxY blind 1 plus 0 minus 1
+  T XXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxY blind 1 plus 0 minus 1
+  T XXXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxxY blind 1 plus 0 minus 1
+  ncomp 3
+  comp 1 dim 0
+c2-c-1,
+b+c,
+-bc+a-c
+  comp 2 dim 0
+c2+c-1,
+b-c,
+-bc+a-c
+  comp 3 dim 0
+25c4-117c2+81,
+25c2+27b-45,
+-bc+a-c
+
+## §2.2 second check: python3 experiments/round54_en_fpcount.py 7 11 13 17 19 23 29 31 37 41 43
+p 7: brute-force irreducible points 0, predicted 0, equal True; tr x^2 values [] (1 and 3 mod p: 1, 3)
+p 11: brute-force irreducible points 16, predicted 16, equal True; tr x^2 values [1, 3] (1 and 3 mod p: 1, 3)
+p 13: brute-force irreducible points 8, predicted 8, equal True; tr x^2 values [3] (1 and 3 mod p: 1, 3)
+p 17: brute-force irreducible points 0, predicted 0, equal True; tr x^2 values [] (1 and 3 mod p: 1, 3)
+p 19: brute-force irreducible points 8, predicted 8, equal True; tr x^2 values [1] (1 and 3 mod p: 1, 3)
+p 23: brute-force irreducible points 4, predicted 4, equal True; tr x^2 values [3] (1 and 3 mod p: 1, 3)
+p 29: brute-force irreducible points 8, predicted 8, equal True; tr x^2 values [1] (1 and 3 mod p: 1, 3)
+p 31: brute-force irreducible points 8, predicted 8, equal True; tr x^2 values [1] (1 and 3 mod p: 1, 3)
+p 37: brute-force irreducible points 0, predicted 0, equal True; tr x^2 values [] (1 and 3 mod p: 1, 3)
+p 41: brute-force irreducible points 8, predicted 8, equal True; tr x^2 values [1] (1 and 3 mod p: 1, 3)
+p 43: brute-force irreducible points 0, predicted 0, equal True; tr x^2 values [] (1 and 3 mod p: 1, 3)
+
+## §2.3 SL(2,C)-blindness of survivors (Singular, 240 s per relator); 'blind 1' = tr t^2 - tr s^2 vanishes on the irreducible variety
+W xxxxxxxxxyXXXXXXXXYxyyyxyyyxYXYYYXy s xyXYYYXYYYXyxyyy
+EPS 1 dim 1 vdim -1
+  f_vanishes 0
+  T XXXYxxY blind 1 plus 1 minus 0
+EPS -1 dim 1 vdim -1
+  f_vanishes 0
+  T XXXYxxY blind 1 plus 0 minus 1
+W xxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXY s xyXyyyXyxYYYxYYY
+EPS 1 dim 0 vdim 50
+  f_vanishes 0
+  T XXXyxxy blind 1 plus 1 minus 0
+EPS -1 dim 0 vdim 50
+  f_vanishes 0
+  T XXXyxxy blind 1 plus 0 minus 1
+W xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy s xyXYYYXYYYXyxyyy
+EPS 1 dim 0 vdim 20
+  f_vanishes 0
+  T XXXYxxY blind 1 plus 1 minus 0
+  T XXXXXXXXXXXXXXYxxxxxxxxxxxxxY blind 1 plus 1 minus 0
+  T XXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxY blind 1 plus 1 minus 0
+EPS -1 dim 0 vdim 20
+  f_vanishes 0
+  T XXXYxxY blind 1 plus 0 minus 1
+  T XXXXXXXXXXXXXXYxxxxxxxxxxxxxY blind 1 plus 0 minus 1
+  T XXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxY blind 1 plus 0 minus 1
+W xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy s xyXYYYXYYYXyxyyy
+EPS 1 dim 0 vdim 20
+  f_vanishes 0
+  T XXXYxxY blind 1 plus 1 minus 0
+  T XXXXXXXXXXXXXXYxxxxxxxxxxxxxY blind 1 plus 1 minus 0
+  T XXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxY blind 1 plus 1 minus 0
+EPS -1 dim 0 vdim 20
+  f_vanishes 0
+  T XXXYxxY blind 1 plus 0 minus 1
+  T XXXXXXXXXXXXXXYxxxxxxxxxxxxxY blind 1 plus 0 minus 1
+  T XXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxY blind 1 plus 0 minus 1
+W xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY s xyXYYYXYYYXyxyyy
+EPS 1 dim 0 vdim 87
+  f_vanishes 0
+  T XYXYYXYXYxyyxyxyyxY blind 1 plus 1 minus 0
+EPS -1 dim 0 vdim 87
+  f_vanishes 0
+  T XYXYYXYXYxyyxyxyyxY blind 1 plus 0 minus 1
+W xxxxxxxxxyXXXXXXXXyyXYYYXYxyyyxyyyxYY s xyXYYYXYYYXyxyyy
+EPS 1 dim 0 vdim 65
+  f_vanishes 0
+  T XXXYxxY blind 1 plus 1 minus 0
+EPS -1 dim 0 vdim 65
+  f_vanishes 0
+  T XXXYxxY blind 1 plus 0 minus 1
+W xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY s xyXYYYXYYYXyxyyy
+EPS 1 dim 0 vdim 4
+  f_vanishes 1
+  T XXXXYxxxY blind 1 plus 1 minus 0
+  T XYYYXYYYXYYYXyxyyyxyyyxy blind 1 plus 1 minus 0
+  T XXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxY blind 1 plus 1 minus 0
+  T XXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxY blind 1 plus 1 minus 0
+EPS -1 dim 0 vdim 4
+  f_vanishes 1
+  T XXXXYxxxY blind 1 plus 0 minus 1
+  T XYYYXYYYXYYYXyxyyyxyyyxy blind 1 plus 1 minus 0
+  T XXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxY blind 1 plus 0 minus 1
+  T XXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxY blind 1 plus 0 minus 1
+# w05 (xxxxxxxxxyXXXXXXXXyyyxyyyxyyyxYXYYYXYYY) exceeded 240 s; w09-w23 not run
+
+## §3 status of Round 53's 37 survivors: python3 experiments/round54_en_survstatus.py [extra certificate files]
+Cl(9,0)   xxxxxxxxyXXXXXXXyyyxyyyxYXYYY                 xyXYYYXYYYXyxyyy XXXYxxY                                       SL(3,5)
+Cl(9,0)   xxxxxxxxxyXXXXXXXXYxyyyxyyyxYXYYYXy           xyXYYYXYYYXyxyyy XXXYxxY                                       A10
+Cl(9,0)   xxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXY           xyXyyyXyxYYYxYYY XXXyxxy                                       A10
+Cl(9,0)   xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy         xyXYYYXYYYXyxyyy XXXYxxY                                       SL(3,5)
+Cl(9,0)   xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy           xyXYYYXYYYXyxyyy XXXYxxY                                       M12
+Cl(9,2)   xxxxxxxxxyXXXXXXXXyyyxyyyxyyyxYXYYYXYYY       xyXYYYXYYYXyxyyy XXXYxxY                                       M11
+Cl(9,2)   xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY         xyXYYYXYYYXyxyyy XYXYYXYXYxyyxyxyyxY                           J1
+Cl(9,0)   xxxxxxxxxyXXXXXXXXyyXYYYXYxyyyxyyyxYY         xyXYYYXYYYXyxyyy XXXYxxY                                       M11
+T(2,P)    xxxxxxxxyXXXXXXXyyyxyyyxYXYYY                 xyXYYYXYYYXyxyyy XXXXYxxxY                                     SL(3,5)
+T(2,P)    xxxxxxxxyXXXXXXXyyyxyyyxYXYYY                 xyXYYYXYYYXyxyyy XXXXXXXXXXYxxxxxxxxxY                         SL(3,5)
+T(2,P)    xxxxxxxxyXXXXXXXyyyxyyyxYXYYY                 xyXYYYXYYYXyxyyy XXXXXXXXXXXXXXXYxxxxxxxxxxxxxxY               SL(3,5)
+T(2,P)    xxxxxxxxyXXXXXXXyyyxyyyxYXYYY                 xyXYYYXYYYXyxyyy XXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxY             SL(3,5)
+T(2,P)    xxxxxxxxyXXXXXXXyyyxyyyxYXYYY                 xyXYYYXYYYXyxyyy XXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxY   SL(3,5)
+T(2,P)    xxxxxxxxyXXXXXXXyyyxyyyxYXYYY                 xyXYYYXYYYXyxyyy XXXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxxY SL(3,5)
+T(2,P)    xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY           xyXYYYXYYYXyxyyy XXXXYxxxY                                     J1 (orbital counts)
+T(2,P)    xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY           xyXYYYXYYYXyxyyy XYYYXYYYXYYYXyxyyyxyyyxy                      SL(3,5)
+T(2,P)    xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY           xyXYYYXYYYXyxyyy XXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxY             J1
+T(2,P)    xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY           xyXYYYXYYYXyxyyy XXXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxxY   J1
+T(2,P)    xxxxxxxxxyXXXXXXXXXyxyyyxyXYYYXYY             xyXYYYXYYYXyxyyy XXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxY     SL(3,5)
+T(2,P)    xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy           xyXYYYXYYYXyxyyy XXXXXXXXXXXXXXYxxxxxxxxxxxxxY                 M12
+T(2,P)    xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy           xyXYYYXYYYXyxyyy XXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxY     M12
+T(2,P)    xxxxxxxxxyXXXXXXXXyyxyyyxyyyxYXYYYXYY         xyXYYYXYYYXyxyyy XXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxY             M12
+T(2,P)    xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy         xyXYYYXYYYXyxyyy XXXXXXXXXXXXXXYxxxxxxxxxxxxxY                 M12
+T(2,P)    xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy         xyXYYYXYYYXyxyyy XXXXXXXXXXXXXXXXXXXXYxxxxxxxxxxxxxxxxxxxY     SL(3,5)
+Cl(10,0)  xxxxxxxxxxxyXXXXXXXXXXYYYXYxyyyxyyy           xyXYYYXYYYXyxyyy XXXYxxY                                       M11
+Cl(10,0)  xxxxxxxxxxyXXXXXXXXXYxyyyxyyyxYXYYYXy         xyXYYYXYYYXyxyyy XXXYxxY                                       Sz(8) (orbital counts)
+Cl(10,0)  xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY         xyXYYYXYYYXyxyyy XXXYxxY                                       OPEN
+Cl(10,0)  xxxxxxxxxxyXXXXXXXXXXyyxyyyxyXYYXYYYXYY       xyXYYYXYYYXyxyyy XYXYYXYXYxyyxyxyyxY                           SL(3,5)
+Cl(10,0)  xxxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXXY         xyXyyyXyxYYYxYYY XXXyxxy                                       M11
+Cl(10,0)  xxxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXXy         xyXYYYXYYYXyxyyy XXXYxxY                                       SL(3,5)
+Cl(10,0)  xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY       xyXYYYXYYYXyxyyy XXXYxxY                                       OPEN
+Cl(9,4)   xxxxxxxxyXXXXXXXXyxyyyxyyyxyXYYXYYYXYYYXY     xyXYYYXYYYXyxyyy XYXYYXYXYxyyxyxyyxY                           M12
+Cl(9,4)   xxxxxxxxxyXXXXXXXXYYYYXYYYXYxyyyxyyyxyyyy     xyXYYYXYYYXyxyyy XXXYxxY                                       M11
+Cl(9,4)   xxxxxxxxxyXXXXXXXXYxYXYYYXYYxyyyyxyyyxyXy     xyXYYYXYYYXyxyyy XXXYxxY                                       SL(3,3)
+Cl(9,4)   xxxxxxxxxyxYYXYYYXYxyyxyyyxyyXYXXXXXXXXXY     xyXYYYXYYYXyxyyy XYXYYXYXYxyyxyxyyxY                           M11
+Cl(9,4)   xxxxxxxxxyxyXyyyXyyxYYYYxYYYxYXYXXXXXXXXY     xyXyyyXyxYYYxYYY XXXyxxy                                       M11
+Cl(9,4)   xxxxxxxyXXXXXXXyyXyyyXyxYxYYxyXyXYxYYYxYY     xyXyyyXyxYYYxYYY XYxYxYYxYxYXyyXyXyy                           SL(3,5)
+separated 35 of 37
+
+## §3 Cl(10,2) survivors (22; 7 of them are Round 53's Cl(10,0) survivors)
+xxxxxxxxxyXXXXXXXXyyyxyyyxYXYYY xyXYYYXYYYXyxyyy XXXYxxY
+xxxxxxxxxxxyXXXXXXXXXXYYYXYxyyyxyyy xyXYYYXYYYXyxyyy XXXYxxY
+xxxxxxxxxyXXXXXXXXXyxyyyxyyyxyXYYYXYYYXYY xyXYYYXYYYXyxyyy XXXYxxY
+xxxxxxxxxxyXXXXXXXXXYxyyyxyyyxYXYYYXy xyXYYYXYYYXyxyyy XXXYxxY
+xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY xyXYYYXYYYXyxyyy XXXYxxY
+xxxxxxxxxxyXXXXXXXXXYYYXYYYXYxyyyxyyyxyyy xyXYYYXYYYXyxyyy XXXYxxY
+xxxxxxxxxyxyyyxyyyyxYYXYYYXYXXXXXXXXy xyXYYYXYYYXyxyyy XXXYxxY
+xxxxxxxxxxyXXXXXXXXXXyxyyyxyyXYYYXYYYXY xyXYYYXYYYXyxyyy XYXYYXYXYxyyxyxyyxY
+xxxxxxxxxxyXXXXXXXXXXyyxyyyxyXYYXYYYXYY xyXYYYXYYYXyxyyy XYXYYXYXYxyyxyxyyxY
+xxxxxxxxxyXXXXXXXXXyxYXYYYXYYYXyyxyyyxyXY xyXYYYXYYYXyxyyy XYXYYXYXYxyyxyxyyxY
+xxxxxxxxxyXXXXXXXXXyxYYXYYYXYYXyxyyyxyyXY xyXYYYXYYYXyxyyy XYXYYXYXYxyyxyxyyxY
+xxxxxxxxxxyXXXXXXXXXXyyXyyyXyyxYYYxYYYxYY xyXyyyXyxYYYxYYY XYxYxYYxYxYXyyXyXyy
+xxxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXXY xyXyyyXyxYYYxYYY XXXyxxy
+xxxxxxxxxxyXXXXXXXXXYYXYYYXYxyyyxyyyxyy xyXYYYXYYYXyxyyy XXXYxxY
+xxxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXXy xyXYYYXYYYXyxyyy XXXYxxY
+xxxxxxxxxxyXXXXXXXXXYYxyyyxyyyxYXYYYXyy xyXYYYXYYYXyxyyy XXXYxxY
+xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY xyXYYYXYYYXyxyyy XXXYxxY
+xxxxxxxxxxyXXXXXXXXXyyyxyyyxyyyxYXYYYXYYY xyXYYYXYYYXyxyyy XXXYxxY
+xxxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXXY xyXYYYXYYYXyxyyy XYXYYXYXYxyyxyxyyxY
+xxxxxxxxxxyXXXXXXXXXyyXYYYXYxyyyxyyyxYY xyXYYYXYYYXyxyyy XXXYxxY
+xxxxxxxxxxyXXXXXXXXXYYYxyyyxyyyxYXYYYXyyy xyXYYYXYYYXyxyyy XXXYxxY
+xxxxxxxxxxyXXXXXXXXXyyyXYYYXYxyyyxyyyxYYY xyXYYYXYYYXyxyyy XXXYxxY
+
+## §3 SL(3,5) on the 15 new Cl(10,2) survivors
+xxxxxxxxxyXXXXXXXXyyyxyyyxYXYYY xyXYYYXYYYXyxyyy homs 5:15829
+  XXXYxxY OPEN
+xxxxxxxxxyXXXXXXXXXyxyyyxyyyxyXYYYXYYYXYY xyXYYYXYYYXyxyyy homs 5:1757
+  XXXYxxY OPEN
+xxxxxxxxxxyXXXXXXXXXYYYXYYYXYxyyyxyyyxyyy xyXYYYXYYYXyxyyy homs 5:621
+  XXXYxxY OPEN
+xxxxxxxxxyxyyyxyyyyxYYXYYYXYXXXXXXXXy xyXYYYXYYYXyxyyy homs 5:85
+  XXXYxxY OPEN
+xxxxxxxxxxyXXXXXXXXXXyxyyyxyyXYYYXYYYXY xyXYYYXYYYXyxyyy homs 5:645
+  XYXYYXYXYxyyxyxyyxY OPEN
+xxxxxxxxxyXXXXXXXXXyxYXYYYXYYYXyyxyyyxyXY xyXYYYXYYYXyxyyy homs 5:1176
+  XYXYYXYXYxyyxyxyyxY OPEN
+xxxxxxxxxyXXXXXXXXXyxYYXYYYXYYXyxyyyxyyXY xyXYYYXYYYXyxyyy homs 5:3045
+  XYXYYXYXYxyyxyxyyxY OPEN
+xxxxxxxxxxyXXXXXXXXXXyyXyyyXyyxYYYxYYYxYY xyXyyyXyxYYYxYYY homs 5:693
+  XYxYxYYxYxYXyyXyXyy OPEN
+xxxxxxxxxxyXXXXXXXXXYYXYYYXYxyyyxyyyxyy xyXYYYXYYYXyxyyy homs 5:18741
+  XXXYxxY OPEN
+xxxxxxxxxxyXXXXXXXXXYYxyyyxyyyxYXYYYXyy xyXYYYXYYYXyxyyy homs 5:275
+  XXXYxxY OPEN
+xxxxxxxxxxyXXXXXXXXXyyyxyyyxyyyxYXYYYXYYY xyXYYYXYYYXyxyyy homs 5:15829
+  XXXYxxY OPEN
+xxxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXXY xyXYYYXYYYXyxyyy homs 5:3109
+  XYXYYXYXYxyyxyxyyxY OPEN
+xxxxxxxxxxyXXXXXXXXXyyXYYYXYxyyyxyyyxYY xyXYYYXYYYXyxyyy homs 5:757
+  XXXYxxY OPEN
+xxxxxxxxxxyXXXXXXXXXYYYxyyyxyyyxYXYYYXyyy xyXYYYXYYYXyxyyy homs 5:15829
+  XXXYxxY OPEN
+xxxxxxxxxxyXXXXXXXXXyyyXYYYXYxyyyxyyyxYYY xyXYYYXYYYXyxyyy homs 5:133
+  XXXYxxY OPEN
+
+## §3 GAP GQuotients, third run (open survivors; PSU(3,5), J1, M22, PSL(3,7), PSp(4,4), PSL(4,3), J2, M23, PSL(3,8); stopped by the 360 s limit in PSL(3,7) on the first Cl(10,0) pair)
+# group PSU(3,5) order 126000 degree 651
+# group J1 order 175560 degree 266
+# group M22 order 443520 degree 22
+# group PSL(3,7) order 1876896 degree 57
+# group PSp(4,4) order 979200 degree 85
+# group PSL(4,3) order 6065280 degree 40
+# group J2 order 604800 degree 100
+# group M23 order 10200960 degree 23
+# group PSL(3,8) order 16482816 degree 73
+# xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY PSU(3,5) epis 0 open 1
+SEP xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY xyXYYYXYYYXyxyyy XYXYYXYXYxyyxyxyyxY\
+# xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY J1 epis 5 open 0
+
+## §3 GAP GQuotients runs 1-2: per relator and group, number of epimorphisms and open pairs
+# xxxxxxxxxyXXXXXXXXYxyyyxyyyxYXYYYXy PSL(3,3) epis 4 open 1
+# xxxxxxxxxyXXXXXXXXYxyyyxyyyxYXYYYXy PSL(2,8) epis 3 open 1
+# xxxxxxxxxyXXXXXXXXYxyyyxyyyxYXYYYXy PSL(2,16) epis 3 open 1
+# xxxxxxxxxyXXXXXXXXYxyyyxyyyxYXYYYXy PSU(3,3) epis 0 open 1
+# xxxxxxxxxyXXXXXXXXYxyyyxyyyxYXYYYXy M11 epis 3 open 1
+# xxxxxxxxxyXXXXXXXXYxyyyxyyyxYXYYYXy PSL(3,4) epis 0 open 1
+# xxxxxxxxxyXXXXXXXXYxyyyxyyyxYXYYYXy PSp(4,3) epis 0 open 1
+# xxxxxxxxxyXXXXXXXXYxyyyxyyyxYXYYYXy PSL(2,25) epis 4 open 1
+# xxxxxxxxxyXXXXXXXXYxyyyxyyyxYXYYYXy PSL(2,27) epis 5 open 1
+# xxxxxxxxxyXXXXXXXXYxyyyxyyyxYXYYYXy M12 epis 5 open 1
+# xxxxxxxxxyXXXXXXXXYxyyyxyyyxYXYYYXy A10 epis 19 open 0
+# xxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXY PSL(3,3) epis 0 open 1
+# xxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXY PSL(2,8) epis 0 open 1
+# xxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXY PSL(2,16) epis 0 open 1
+# xxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXY PSU(3,3) epis 0 open 1
+# xxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXY M11 epis 0 open 1
+# xxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXY PSL(3,4) epis 0 open 1
+# xxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXY PSp(4,3) epis 1 open 1
+# xxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXY PSL(2,25) epis 0 open 1
+# xxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXY PSL(2,27) epis 0 open 1
+# xxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXY M12 epis 5 open 1
+# xxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXY A10 epis 7 open 0
+# xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy PSL(3,3) epis 0 open 1
+# xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy PSL(2,8) epis 0 open 1
+# xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy PSL(2,16) epis 0 open 1
+# xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy PSU(3,3) epis 0 open 1
+# xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy M11 epis 2 open 1
+# xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy PSL(3,4) epis 0 open 1
+# xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy PSp(4,3) epis 0 open 1
+# xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy PSL(2,25) epis 0 open 1
+# xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy PSL(2,27) epis 0 open 1
+# xxxxxxxxxyXXXXXXXXYYXYYYXYxyyyxyyyxyy M12 epis 1 open 0
+# xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy PSL(3,3) epis 0 open 3
+# xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy PSL(2,8) epis 0 open 3
+# xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy PSL(2,16) epis 0 open 3
+# xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy PSU(3,3) epis 0 open 3
+# xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy M11 epis 0 open 3
+# xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy PSL(3,4) epis 0 open 3
+# xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy PSp(4,3) epis 0 open 3
+# xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy PSL(2,25) epis 0 open 3
+# xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy PSL(2,27) epis 0 open 3
+# xxxxxxxxxyxyyyxyyyxYXYYYXYXXXXXXXXy M12 epis 3 open 0
+# xxxxxxxxxyXXXXXXXXyyyxyyyxyyyxYXYYYXYYY PSL(3,3) epis 1 open 1
+# xxxxxxxxxyXXXXXXXXyyyxyyyxyyyxYXYYYXYYY PSL(2,8) epis 0 open 1
+# xxxxxxxxxyXXXXXXXXyyyxyyyxyyyxYXYYYXYYY PSL(2,16) epis 0 open 1
+# xxxxxxxxxyXXXXXXXXyyyxyyyxyyyxYXYYYXYYY PSU(3,3) epis 0 open 1
+# xxxxxxxxxyXXXXXXXXyyyxyyyxyyyxYXYYYXYYY M11 epis 1 open 0
+# xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY PSL(3,3) epis 0 open 1
+# xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY PSL(2,8) epis 1 open 1
+# xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY PSL(2,16) epis 0 open 1
+# xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY PSU(3,3) epis 0 open 1
+# xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY M11 epis 0 open 1
+# xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY PSL(3,4) epis 0 open 1
+# xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY PSp(4,3) epis 0 open 1
+# xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY PSL(2,25) epis 0 open 1
+# xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY PSL(2,27) epis 0 open 1
+# xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY M12 epis 0 open 1
+# xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY A10 epis 1 open 1
+# xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY PSL(2,32) epis 0 open 1
+# xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY PSL(2,49) epis 0 open 1
+# xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY PSU(3,4) epis 0 open 1
+# xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY Sz(8) epis 1 open 1
+# xxxxxxxyxyyyxyyXYxyyxYYXYYYXYXXXXXXXY PSL(3,5) epis 0 open 1
+# xxxxxxxxxyXXXXXXXXyyXYYYXYxyyyxyyyxYY PSL(3,3) epis 0 open 1
+# xxxxxxxxxyXXXXXXXXyyXYYYXYxyyyxyyyxYY PSL(2,8) epis 1 open 1
+# xxxxxxxxxyXXXXXXXXyyXYYYXYxyyyxyyyxYY PSL(2,16) epis 0 open 1
+# xxxxxxxxxyXXXXXXXXyyXYYYXYxyyyxyyyxYY PSU(3,3) epis 1 open 1
+# xxxxxxxxxyXXXXXXXXyyXYYYXYxyyyxyyyxYY M11 epis 2 open 0
+# xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY PSL(3,3) epis 1 open 3
+# xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY PSL(2,8) epis 0 open 3
+# xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY PSL(2,16) epis 0 open 3
+# xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY PSU(3,3) epis 4 open 3
+# xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY M11 epis 0 open 3
+# xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY PSL(3,4) epis 0 open 3
+# xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY PSp(4,3) epis 0 open 3
+# xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY PSL(2,25) epis 1 open 3
+# xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY PSL(2,27) epis 0 open 3
+# xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY M12 epis 1 open 3
+# xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY A10 epis 0 open 3
+# xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY PSL(2,32) epis 0 open 3
+# xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY PSL(2,49) epis 0 open 3
+# xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY PSU(3,4) epis 0 open 3
+# xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY Sz(8) epis 0 open 3
+# xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY PSL(3,5) epis 4 open 3
+# xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY PSU(3,5) epis 0 open 3
+# xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY J1 epis 3 open 0
+# xxxxxxxxxyXXXXXXXXyyxyyyxyyyxYXYYYXYY PSL(3,3) epis 2 open 1
+# xxxxxxxxxyXXXXXXXXyyxyyyxyyyxYXYYYXYY PSL(2,8) epis 2 open 1
+# xxxxxxxxxyXXXXXXXXyyxyyyxyyyxYXYYYXYY PSL(2,16) epis 3 open 1
+# xxxxxxxxxyXXXXXXXXyyxyyyxyyyxYXYYYXYY PSU(3,3) epis 0 open 1
+# xxxxxxxxxyXXXXXXXXyyxyyyxyyyxYXYYYXYY M11 epis 0 open 1
+# xxxxxxxxxyXXXXXXXXyyxyyyxyyyxYXYYYXYY PSL(3,4) epis 0 open 1
+# xxxxxxxxxyXXXXXXXXyyxyyyxyyyxYXYYYXYY PSp(4,3) epis 0 open 1
+# xxxxxxxxxyXXXXXXXXyyxyyyxyyyxYXYYYXYY PSL(2,25) epis 4 open 1
+# xxxxxxxxxyXXXXXXXXyyxyyyxyyyxYXYYYXYY PSL(2,27) epis 4 open 1
+# xxxxxxxxxyXXXXXXXXyyxyyyxyyyxYXYYYXYY M12 epis 6 open 0
+# xxxxxxxxxxxyXXXXXXXXXXYYYXYxyyyxyyy PSL(3,3) epis 0 open 1
+# xxxxxxxxxxxyXXXXXXXXXXYYYXYxyyyxyyy PSL(2,8) epis 0 open 1
+# xxxxxxxxxxxyXXXXXXXXXXYYYXYxyyyxyyy PSL(2,16) epis 0 open 1
+# xxxxxxxxxxxyXXXXXXXXXXYYYXYxyyyxyyy PSU(3,3) epis 2 open 1
+# xxxxxxxxxxxyXXXXXXXXXXYYYXYxyyyxyyy M11 epis 1 open 0
+# xxxxxxxxxxyXXXXXXXXXYxyyyxyyyxYXYYYXy PSL(3,3) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXYxyyyxyyyxYXYYYXy PSL(2,8) epis 1 open 1
+# xxxxxxxxxxyXXXXXXXXXYxyyyxyyyxYXYYYXy PSL(2,16) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXYxyyyxyyyxYXYYYXy PSU(3,3) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXYxyyyxyyyxYXYYYXy M11 epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXYxyyyxyyyxYXYYYXy PSL(3,4) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXYxyyyxyyyxYXYYYXy PSp(4,3) epis 5 open 1
+# xxxxxxxxxxyXXXXXXXXXYxyyyxyyyxYXYYYXy PSL(2,25) epis 1 open 1
+# xxxxxxxxxxyXXXXXXXXXYxyyyxyyyxYXYYYXy PSL(2,27) epis 1 open 1
+# xxxxxxxxxxyXXXXXXXXXYxyyyxyyyxYXYYYXy M12 epis 4 open 1
+# xxxxxxxxxxyXXXXXXXXXYxyyyxyyyxYXYYYXy A10 epis 21 open 1
+# xxxxxxxxxxyXXXXXXXXXYxyyyxyyyxYXYYYXy PSL(2,32) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXYxyyyxyyyxYXYYYXy PSL(2,49) epis 5 open 1
+# xxxxxxxxxxyXXXXXXXXXYxyyyxyyyxYXYYYXy PSU(3,4) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXYxyyyxyyyxYXYYYXy Sz(8) epis 6 open 0
+# xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY PSL(3,3) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY PSL(2,8) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY PSL(2,16) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY PSU(3,3) epis 1 open 1
+# xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY M11 epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY PSL(3,4) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY PSp(4,3) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY PSL(2,25) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY PSL(2,27) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY M12 epis 2 open 1
+# xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY A10 epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY PSL(2,32) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY PSL(2,49) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY PSU(3,4) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY Sz(8) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY PSL(3,5) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY PSU(3,5) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY J1 epis 1 open 1
+# xxxxxxxxxxyXXXXXXXXXyxyyyxyyyxYXYYYXY M22 epis 1 open 1
+# xxxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXXY PSL(3,3) epis 3 open 1
+# xxxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXXY PSL(2,8) epis 3 open 1
+# xxxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXXY PSL(2,16) epis 3 open 1
+# xxxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXXY PSU(3,3) epis 1 open 1
+# xxxxxxxxxxyxYYYxYYYxyXyyyXYXXXXXXXXXY M11 epis 2 open 0
+# xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY PSL(3,3) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY PSL(2,8) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY PSL(2,16) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY PSU(3,3) epis 5 open 1
+# xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY M11 epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY PSL(3,4) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY PSp(4,3) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY PSL(2,25) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY PSL(2,27) epis 2 open 1
+# xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY M12 epis 1 open 1
+# xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY A10 epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY PSL(2,32) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY PSL(2,49) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY PSU(3,4) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY Sz(8) epis 1 open 1
+# xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY PSL(3,5) epis 0 open 1
+# xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY PSU(3,5) epis 3 open 1
+# xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY J1 epis 4 open 1
+# xxxxxxxxxxyXXXXXXXXXyyxyyyxyyyxYXYYYXYY M22 epis 1 open 1
+# xxxxxxxxyXXXXXXXXyxyyyxyyyxyXYYXYYYXYYYXY PSL(3,3) epis 1 open 1
+# xxxxxxxxyXXXXXXXXyxyyyxyyyxyXYYXYYYXYYYXY PSL(2,8) epis 0 open 1
+# xxxxxxxxyXXXXXXXXyxyyyxyyyxyXYYXYYYXYYYXY PSL(2,16) epis 0 open 1
+# xxxxxxxxyXXXXXXXXyxyyyxyyyxyXYYXYYYXYYYXY PSU(3,3) epis 0 open 1
+# xxxxxxxxyXXXXXXXXyxyyyxyyyxyXYYXYYYXYYYXY M11 epis 1 open 1
+# xxxxxxxxyXXXXXXXXyxyyyxyyyxyXYYXYYYXYYYXY PSL(3,4) epis 0 open 1
+# xxxxxxxxyXXXXXXXXyxyyyxyyyxyXYYXYYYXYYYXY PSp(4,3) epis 0 open 1
+# xxxxxxxxyXXXXXXXXyxyyyxyyyxyXYYXYYYXYYYXY PSL(2,25) epis 1 open 1
+# xxxxxxxxyXXXXXXXXyxyyyxyyyxyXYYXYYYXYYYXY PSL(2,27) epis 0 open 1
+# xxxxxxxxyXXXXXXXXyxyyyxyyyxyXYYXYYYXYYYXY M12 epis 2 open 0
+# xxxxxxxxxyXXXXXXXXYYYYXYYYXYxyyyxyyyxyyyy PSL(3,3) epis 0 open 1
+# xxxxxxxxxyXXXXXXXXYYYYXYYYXYxyyyxyyyxyyyy PSL(2,8) epis 0 open 1
+# xxxxxxxxxyXXXXXXXXYYYYXYYYXYxyyyxyyyxyyyy PSL(2,16) epis 0 open 1
+# xxxxxxxxxyXXXXXXXXYYYYXYYYXYxyyyxyyyxyyyy PSU(3,3) epis 0 open 1
+# xxxxxxxxxyXXXXXXXXYYYYXYYYXYxyyyxyyyxyyyy M11 epis 2 open 0
+# xxxxxxxxxyxYYXYYYXYxyyxyyyxyyXYXXXXXXXXXY PSL(3,3) epis 0 open 1
+# xxxxxxxxxyxYYXYYYXYxyyxyyyxyyXYXXXXXXXXXY PSL(2,8) epis 1 open 1
+# xxxxxxxxxyxYYXYYYXYxyyxyyyxyyXYXXXXXXXXXY PSL(2,16) epis 0 open 1
+# xxxxxxxxxyxYYXYYYXYxyyxyyyxyyXYXXXXXXXXXY PSU(3,3) epis 0 open 1
+# xxxxxxxxxyxYYXYYYXYxyyxyyyxyyXYXXXXXXXXXY M11 epis 3 open 0
+# xxxxxxxxxyxyXyyyXyyxYYYYxYYYxYXYXXXXXXXXY PSL(3,3) epis 1 open 1
+# xxxxxxxxxyxyXyyyXyyxYYYYxYYYxYXYXXXXXXXXY PSL(2,8) epis 0 open 1
+# xxxxxxxxxyxyXyyyXyyxYYYYxYYYxYXYXXXXXXXXY PSL(2,16) epis 1 open 1
+# xxxxxxxxxyxyXyyyXyyxYYYYxYYYxYXYXXXXXXXXY PSU(3,3) epis 0 open 1
+# xxxxxxxxxyxyXyyyXyyxYYYYxYYYxYXYXXXXXXXXY M11 epis 1 open 0
+# group orders used:
+# group PSL(3,3) order 5616 degree 13
+# group PSL(2,8) order 504 degree 9
+# group PSL(2,16) order 4080 degree 17
+# group PSU(3,3) order 6048 degree 91
+# group M11 order 7920 degree 11
+# group PSL(3,4) order 20160 degree 21
+# group PSp(4,3) order 25920 degree 40
+# group PSL(2,25) order 7800 degree 26
+# group PSL(2,27) order 9828 degree 28
+# group M12 order 95040 degree 12
+# group A10 order 1814400 degree 10
+# group PSL(2,32) order 32736 degree 33
+# group PSL(2,49) order 58800 degree 50
+# group PSU(3,4) order 62400 degree 273
+# group Sz(8) order 29120 degree 65
+# group PSL(3,5) order 372000 degree 31
+# group PSU(3,5) order 126000 degree 651
+# group J1 order 175560 degree 266
+# group M22 order 443520 degree 22
+# equal cycle type (Galois-conjugate classes), certified by orbital counts in certificates/round54_en_orbsep_survivors.txt:
+xxxxxxxxxyXXXXXXXXyxyyyxyyyxYXYYYXY xyXYYYXYYYXyxyyy XXXXYxxxY J1 266 14,0,62,17,71,160,21,1,29,120,207,79,110,188,90,20
+xxxxxxxxxxyXXXXXXXXXYxyyyxyyyxYXYYYXy xyXYYYXYYYXyxyyy XXXYxxY Sz(8) 65 16,55,50,8,37,34,12,63,61,38,41,40,42,26,54,29,9

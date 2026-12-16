@@ -1,0 +1,23 @@
+# Round 54 en: #print axioms output (export PATH=$HOME/.elan/bin:$PATH; cd lean; nice -n 5 lake env lean ACResearch/Round54/EnSl3.lean; ... EnPerm.lean)
+## lean/ACResearch/Round54/EnSl3.lean (22 s)
+'ACResearch.Round54.EnSl3.comm_intertwines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round54.EnSl3.nu_relator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round54.EnSl3.nu_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round54.EnSl3.central_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round54.EnSl3.central_sep_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round54.EnSl3.evalW_toMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round54.EnSl3.not_conj_of_eval3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round54.EnSl3.not_conj3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round54.EnSl3.not_conj3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round54.EnSl3.not_conj3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+## lean/ACResearch/Round54/EnPerm.lean (7 s; recompiled after adding not_conjP_5, no warnings)
+'ACResearch.Round54.EnPerm.nfix_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round54.EnPerm.nfix_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round54.EnPerm.evalP_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round54.EnPerm.not_conj_of_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round54.EnPerm.not_conjP_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round54.EnPerm.not_conjP_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round54.EnPerm.not_conjP_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round54.EnPerm.not_conjP_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round54.EnPerm.not_conjP_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+## negative test: EnPerm.not_conjP_1 with t replaced by XYYYXYYYXyxyyyxy (equal fixed-point counts in that image) is rejected ('Tactic decide proved that the proposition ... is false')
