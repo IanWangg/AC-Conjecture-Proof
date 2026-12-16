@@ -1,0 +1,45 @@
+# Round 54 stable, section 4: slack 3 (down53; step slack3 of experiments/round54_stable_runs.sh)
+
+# R107small, cap 13 (V0 = 10): one segment, status exhausted
+## stdout
+R107small: V=10 cap=13 moves=T,Tinv,N,Ninv,L,Linv target=9 order=Vtw transient=1 fpbits=27 recbytes=73
+status=exhausted stored=781783 top=17420632 topexpanded=17420632 topstored=352170 expanded=429613 queued=0 minV=10 secs=3723.2 byV={10: 44, 11: 5403, 12: 424166, 13: 17420632} minTw=2
+  (V,tw)={(10,3): 1, (10,4): 23, (10,5): 5, (10,7): 10, (10,8): 5, (11,2): 72, (11,3): 89, (11,4): 927, (11,5): 689, (11,6): 1075, (11,7): 1433, (11,8): 630, (11,9): 332, (11,10): 151, (11,11): 2, (11,12): 3, (12,2): 3014, (12,3): 2941, (12,4): 35006, (12,5): 38466, (12,6): 75716, (12,7): 104166, (12,8): 73822, (12,9): 57472, (12,10): 26023, (12,11): 5452, (12,12): 2038, (12,13): 50, (13,2): 62871, (13,3): 78924, (13,4): 773577, (13,5): 1125783, (13,6): 2311649, (13,7): 3777948, (13,8): 3363788, (13,9): 3169994, (13,10): 1783245, (13,11): 681143, (13,12): 259488, (13,13): 27454, (13,14): 4768}
+  queue by V={}
+path: 0 moves written
+## stderr (progress every 300 s)
+   new minimum twisted count 2 (V=11) after 46 states
+   expanded 26934 stored 254308 top 1365043 (expanded 1365043, stored 92342) minV 10 minTw 2 (300s)
+   expanded 48616 stored 361566 top 2389891 (expanded 2389891, stored 144509) minV 10 minTw 2 (600s)
+   expanded 72110 stored 492958 top 3528787 (expanded 3528787, stored 208790) minV 10 minTw 2 (900s)
+   expanded 90930 stored 553525 top 4304558 (expanded 4304558, stored 238683) minV 10 minTw 2 (1200s)
+   expanded 114331 stored 609840 top 5389522 (expanded 5389522, stored 266560) minV 10 minTw 2 (1500s)
+   expanded 140487 stored 642514 top 6706797 (expanded 6706797, stored 282740) minV 10 minTw 2 (1800s)
+   expanded 170465 stored 670860 top 7808000 (expanded 7808000, stored 296829) minV 10 minTw 2 (2100s)
+   expanded 213609 stored 711983 top 9530869 (expanded 9530869, stored 317372) minV 10 minTw 2 (2400s)
+   expanded 267418 stored 749781 top 11694077 (expanded 11694077, stored 336256) minV 10 minTw 2 (2700s)
+   expanded 312695 stored 764823 top 13243083 (expanded 13243083, stored 343777) minV 10 minTw 2 (3000s)
+   expanded 360315 stored 778635 top 15012885 (expanded 15012885, stored 350596) minV 10 minTw 2 (3300s)
+   expanded 408408 stored 781415 top 16608984 (expanded 16608984, stored 351986) minV 10 minTw 2 (3600s)
+
+# V22small, cap 16 (V0 = 13): segment 1 (2700 s), status timelimit, checkpoint $S/down/V22_c16.ck (594661067 bytes)
+## stdout
+V22small: V=13 cap=16 moves=T,Tinv,N,Ninv,L,Linv target=12 order=Vtw transient=1 fpbits=26 recbytes=89
+status=timelimit stored=609605 top=11457273 topexpanded=11457273 topstored=283731 expanded=204352 queued=121522 minV=13 secs=2700.6 byV={13: 13, 14: 2880, 15: 322981, 16: 11457273} minTw=3
+  (V,tw)={(13,7): 13, (14,4): 51, (14,5): 21, (14,6): 132, (14,7): 1190, (14,8): 550, (14,9): 722, (14,10): 156, (14,11): 29, (14,12): 26, (14,13): 3, (15,3): 326, (15,4): 4461, (15,5): 4067, (15,6): 16843, (15,7): 67884, (15,8): 65115, (15,9): 83543, (15,10): 46131, (15,11): 22022, (15,12): 9583, (15,13): 2208, (15,14): 750, (15,15): 45, (15,16): 3, (16,2): 195, (16,3): 14980, (16,4): 140856, (16,5): 208682, (16,6): 672287, (16,7): 2033852, (16,8): 2693253, (16,9): 2126866, (16,10): 1763305, (16,11): 849819, (16,12): 621471, (16,13): 228162, (16,14): 87235, (16,15): 13739, (16,16): 2571}
+  queue by V={15: 121522}
+checkpoint written: V22_c16.ck
+path: 0 moves written
+## stderr (progress every 300 s)
+   new minimum twisted count 6 (V=14) after 49 states
+   new minimum twisted count 5 (V=15) after 186 states
+   new minimum twisted count 3 (V=15) after 20302 states
+   expanded 14531 stored 194417 top 955329 (expanded 955329, stored 82754) minV 13 minTw 3 (300s)
+   expanded 28169 stored 320029 top 1800929 (expanded 1800929, stored 140041) minV 13 minTw 3 (600s)
+   expanded 44427 stored 366903 top 2758083 (expanded 2758083, stored 163094) minV 13 minTw 3 (900s)
+   expanded 63082 stored 402164 top 3894896 (expanded 3894896, stored 180390) minV 13 minTw 3 (1200s)
+   expanded 85182 stored 433637 top 5316728 (expanded 5316728, stored 196064) minV 13 minTw 3 (1500s)
+   expanded 106501 stored 479559 top 6351733 (expanded 6351733, stored 218934) minV 13 minTw 3 (1800s)
+   expanded 136214 stored 547153 top 7707955 (expanded 7707955, stored 252597) minV 13 minTw 3 (2100s)
+   expanded 170148 stored 597402 top 9556811 (expanded 9556811, stored 277633) minV 13 minTw 3 (2400s)
+   expanded 204299 stored 609603 top 11454960 (expanded 11454960, stored 283730) minV 13 minTw 3 (2700s)

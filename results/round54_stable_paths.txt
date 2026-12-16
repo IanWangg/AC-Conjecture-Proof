@@ -1,0 +1,103 @@
+# Round 54 stable, section 1.3: Bing's house -> P_4 and P_V -> P_{V+1} (V = 4 .. 13)
+# paths: pathfind54 (bidirectional BFS, moves T,Tinv,N,Ninv,L,Linv; Bing -> P4 inside V <= 6, P_V -> P_{V+1} inside V <= V + 2)
+# certificates/round54_stable_path_Bing_P4.path, certificates/round54_stable_path_P{V}_P{V+1}.path (Round 33 path format)
+
+# 1. Round 33's verifier (round33_stable_pathverify.py PATH --cand C4 --nocert), independent of the C++ engine
+== Bing -> P4
+path: 11 moves, every step confirmed in both directions; V 2 -> 4; kinds L T N Ninv Tinv Ninv T T Tinv Tinv N
+end polyhedron: {'V': 4, 'E': 8, 'F': 5, 'chi': 1, 'H1': 0, 'tors': (), 'H2': 0, 'tw': 2}
+== P4 -> P5
+path: 9 moves, every step confirmed in both directions; V 4 -> 5; kinds T T Ninv T Tinv T Tinv Tinv N
+end polyhedron: {'V': 5, 'E': 10, 'F': 6, 'chi': 1, 'H1': 0, 'tors': (), 'H2': 0, 'tw': 2}
+== P5 -> P6
+path: 9 moves, every step confirmed in both directions; V 5 -> 6; kinds T T Ninv T Tinv T Tinv Tinv N
+end polyhedron: {'V': 6, 'E': 12, 'F': 7, 'chi': 1, 'H1': 0, 'tors': (), 'H2': 0, 'tw': 2}
+== P6 -> P7
+path: 9 moves, every step confirmed in both directions; V 6 -> 7; kinds T T Ninv T Tinv T Tinv Tinv N
+end polyhedron: {'V': 7, 'E': 14, 'F': 8, 'chi': 1, 'H1': 0, 'tors': (), 'H2': 0, 'tw': 2}
+== P7 -> P8
+path: 9 moves, every step confirmed in both directions; V 7 -> 8; kinds T T Ninv T Tinv T Tinv Tinv N
+end polyhedron: {'V': 8, 'E': 16, 'F': 9, 'chi': 1, 'H1': 0, 'tors': (), 'H2': 0, 'tw': 2}
+== P8 -> P9
+path: 9 moves, every step confirmed in both directions; V 8 -> 9; kinds T T Ninv T Tinv T Tinv Tinv N
+end polyhedron: {'V': 9, 'E': 18, 'F': 10, 'chi': 1, 'H1': 0, 'tors': (), 'H2': 0, 'tw': 2}
+== P9 -> P10
+path: 9 moves, every step confirmed in both directions; V 9 -> 10; kinds T T Ninv T Tinv T Tinv Tinv N
+end polyhedron: {'V': 10, 'E': 20, 'F': 11, 'chi': 1, 'H1': 0, 'tors': (), 'H2': 0, 'tw': 2}
+== P10 -> P11
+path: 9 moves, every step confirmed in both directions; V 10 -> 11; kinds T T Ninv T Tinv T Tinv Tinv N
+end polyhedron: {'V': 11, 'E': 22, 'F': 12, 'chi': 1, 'H1': 0, 'tors': (), 'H2': 0, 'tw': 2}
+== P11 -> P12
+path: 9 moves, every step confirmed in both directions; V 11 -> 12; kinds T T Ninv T Tinv T Tinv Tinv N
+end polyhedron: {'V': 12, 'E': 24, 'F': 13, 'chi': 1, 'H1': 0, 'tors': (), 'H2': 0, 'tw': 2}
+== P12 -> P13
+path: 9 moves, every step confirmed in both directions; V 12 -> 13; kinds T T Ninv T Tinv T Tinv Tinv N
+end polyhedron: {'V': 13, 'E': 26, 'F': 14, 'chi': 1, 'H1': 0, 'tors': (), 'H2': 0, 'tw': 2}
+== P13 -> P14
+path: 9 moves, every step confirmed in both directions; V 13 -> 14; kinds T T Ninv T Tinv T Tinv Tinv N
+end polyhedron: {'V': 14, 'E': 28, 'F': 15, 'chi': 1, 'H1': 0, 'tors': (), 'H2': 0, 'tw': 2}
+
+# 2. endpoints: mm35 canon of the first / last polyhedron of each path against mm35 canon of Bing's house (spine file b3.txt, as used since Round 52) and of the built P_V
+Bing -> P4: start = canon(Bing), end = canon(P4): yes
+P4 -> P5: start = canon(P4), end = canon(P5): yes
+P5 -> P6: start = canon(P5), end = canon(P6): yes
+P6 -> P7: start = canon(P6), end = canon(P7): yes
+P7 -> P8: start = canon(P7), end = canon(P8): yes
+P8 -> P9: start = canon(P8), end = canon(P9): yes
+P9 -> P10: start = canon(P9), end = canon(P10): yes
+P10 -> P11: start = canon(P10), end = canon(P11): yes
+P11 -> P12: start = canon(P11), end = canon(P12): yes
+P12 -> P13: start = canon(P12), end = canon(P13): yes
+P13 -> P14: start = canon(P13), end = canon(P14): yes
+
+# 3. track54 chainslots.txt P_V path P_{V+1} 4 1: original vertices removed by the moves; isomorphism onto P_{V+1} extending j -> j + 1 (j >= 4), identity slot labels
+== track P4 -> P5
+step 9 N: removes -1  (V 4 -> 5)
+start V=4: original vertices touched: 0 1 2 3  least = 0 = V0 - 4
+end matches path end: yes
+isomorphism to P5 extending original 4 -> 5 (identity labels): NO
+== track P5 -> P6
+start V=5: original vertices touched: 0 1 2 3  least = 0 = V0 - 5
+end matches path end: yes
+isomorphism to P6 extending original 4 -> 5 (identity labels): yes
+untouched original vertices map to: 4->5
+== track P6 -> P7
+start V=6: original vertices touched: 0 1 2 3  least = 0 = V0 - 6
+end matches path end: yes
+isomorphism to P7 extending original 4 -> 5 (identity labels): yes
+untouched original vertices map to: 4->5 5->6
+== track P7 -> P8
+start V=7: original vertices touched: 0 1 2 3  least = 0 = V0 - 7
+end matches path end: yes
+isomorphism to P8 extending original 4 -> 5 (identity labels): yes
+untouched original vertices map to: 4->5 5->6 6->7
+== track P8 -> P9
+start V=8: original vertices touched: 0 1 2 3  least = 0 = V0 - 8
+end matches path end: yes
+isomorphism to P9 extending original 4 -> 5 (identity labels): yes
+untouched original vertices map to: 4->5 5->6 6->7 7->8
+== track P9 -> P10
+start V=9: original vertices touched: 0 1 2 3  least = 0 = V0 - 9
+end matches path end: yes
+isomorphism to P10 extending original 4 -> 5 (identity labels): yes
+untouched original vertices map to: 4->5 5->6 6->7 7->8 8->9
+== track P10 -> P11
+start V=10: original vertices touched: 0 1 2 3  least = 0 = V0 - 10
+end matches path end: yes
+isomorphism to P11 extending original 4 -> 5 (identity labels): yes
+untouched original vertices map to: 4->5 5->6 6->7 7->8 8->9 9->10
+== track P11 -> P12
+start V=11: original vertices touched: 0 1 2 3  least = 0 = V0 - 11
+end matches path end: yes
+isomorphism to P12 extending original 4 -> 5 (identity labels): yes
+untouched original vertices map to: 4->5 5->6 6->7 7->8 8->9 9->10 10->11
+== track P12 -> P13
+start V=12: original vertices touched: 0 1 2 3  least = 0 = V0 - 12
+end matches path end: yes
+isomorphism to P13 extending original 4 -> 5 (identity labels): yes
+untouched original vertices map to: 4->5 5->6 6->7 7->8 8->9 9->10 10->11 11->12
+== track P13 -> P14
+start V=13: original vertices touched: 0 1 2 3  least = 0 = V0 - 13
+end matches path end: yes
+isomorphism to P14 extending original 4 -> 5 (identity labels): yes
+untouched original vertices map to: 4->5 5->6 6->7 7->8 8->9 9->10 10->11 11->12 12->13
