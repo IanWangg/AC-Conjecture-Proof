@@ -1,0 +1,47 @@
+# Round 50 en, local search (research/round-50-en.md §1). Main runs: budget 221, KCAP 90, RCD 10.
+## round50_en_xfree x 221 90 10 1
+MODE=1 stretch x B=221 KCAP=90 RCD=10 nodes=59231382 memohits=1079699 rcnodes=301643606 rcmemo=11207 maxlen=42
+min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:48 14:60 15:60 16:70 17:70 18:70 19:84 20:94 21:94 22:94 23:106 24:106 25:120 26:130 27:130 28:130 29:142 30:142 31:156 32:166 33:166 34:166 35:178 36:178 37:192 38:202 39:202 40:202 41:214 42:214
+max segment letters 32, depth-cap prunes 0 (must be 0), max length 42 < KCAP 90 (needed for the cap, see report)
+witness phi0=0 word=xxyxyyyxyyXYYXYXYYXYXYYXYXYYXYX
+wall 141 s
+## round50_en_xfree x 221 90 10 0
+MODE=0 stretch x B=221 KCAP=90 RCD=10 nodes=56924995 memohits=1034373 rcnodes=301643598 rcmemo=11207 maxlen=41
+min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:48 13:48 14:60 15:60 16:70 17:70 18:84 19:84 20:94 21:94 22:106 23:106 24:120 25:120 26:130 27:130 28:142 29:142 30:156 31:156 32:166 33:166 34:178 35:178 36:192 37:192 38:202 39:202 40:214 41:214
+max segment letters 32, depth-cap prunes 0 (must be 0), max length 41 < KCAP 90 (needed for the cap, see report)
+witness phi0=1 word=xxyxyyyxyyXYYXYXYYXYXYYXYXYYXYX
+wall 173 s
+## round50_en_xfree X 221 90 10 1
+MODE=1 stretch X B=221 KCAP=90 RCD=10 nodes=61098413 memohits=1090294 rcnodes=193849893 rcmemo=11207 maxlen=43
+min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:12 14:60 15:60 16:68 17:68 18:68 19:68 20:92 21:92 22:92 23:92 24:104 25:104 26:128 27:128 28:128 29:128 30:140 31:140 32:164 33:164 34:164 35:164 36:176 37:176 38:200 39:200 40:200 41:200 42:212 43:212
+max segment letters 32, depth-cap prunes 0 (must be 0), max length 43 < KCAP 90 (needed for the cap, see report)
+witness phi0=0 word=XXYXYYYXYYxyyxyxyyxyxyyxyxyyxyx
+wall 105 s
+## round50_en_xfree X 221 90 10 0
+MODE=0 stretch X B=221 KCAP=90 RCD=10 nodes=58618222 memohits=1043088 rcnodes=193849893 rcmemo=11207 maxlen=42
+min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:12 13:48 14:60 15:60 16:68 17:68 18:68 19:84 20:92 21:92 22:92 23:104 24:104 25:120 26:128 27:128 28:128 29:140 30:140 31:156 32:164 33:164 34:164 35:176 36:176 37:192 38:200 39:200 40:200 41:212 42:212
+max segment letters 32, depth-cap prunes 0 (must be 0), max length 42 < KCAP 90 (needed for the cap, see report)
+witness phi0=1 word=XXYXYYYXYYxyyxyxyyxyxyyxyxyyxyx
+wall 102 s
+# Check 1: memo + return-cost search vs plain DFS (no memo, no return cost), small budgets, both modes
+x B=40 MODE=0 AGREE :: min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12
+x B=40 MODE=1 AGREE :: min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0
+x B=60 MODE=0 AGREE :: min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:48 13:48 14:60 15:60
+x B=60 MODE=1 AGREE :: min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:48 14:60 15:60
+x B=80 MODE=0 AGREE :: min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:48 13:48 14:60 15:60 16:70 17:70
+x B=80 MODE=1 AGREE :: min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:48 14:60 15:60 16:70 17:70 18:70
+X B=40 MODE=0 AGREE :: min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:12
+X B=40 MODE=1 AGREE :: min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:12
+X B=60 MODE=0 AGREE :: min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:12 13:48 14:60 15:60
+X B=60 MODE=1 AGREE :: min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:12 14:60 15:60
+X B=80 MODE=0 AGREE :: min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:12 13:48 14:60 15:60 16:68 17:68 18:68
+X B=80 MODE=1 AGREE :: min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:12 14:60 15:60 16:68 17:68 18:68 19:68
+# Check 2: independent Python brute force (MODE 0), budget 40
+x B=40 MODE=0 AGREE :: min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 :: min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12
+X B=40 MODE=0 AGREE :: min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:12 :: min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:12
+# Threshold (Theorem 1.6) from the two MODE 1 tables
+x / P+ (|M+| = 6(n-2)+5): table up to length 42; cbar = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 48, 60, 60, 70, 70, 70, 84, 94, 94, 94, 106, 106, 120, 130, 130, 130, 142, 142, 156, 166, 166, 166, 178, 178, 192, 202, 202, 202, 214, 214, 1000000000]
+   contiguous bound 42; split bound 54; a good literal letter exists for all n >= 11
+X / P- (|M-| = 6(n-3)+9): table up to length 43; cbar = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 60, 60, 68, 68, 68, 68, 92, 92, 92, 92, 104, 104, 128, 128, 128, 128, 140, 140, 164, 164, 164, 164, 176, 176, 200, 200, 200, 200, 212, 212, 1000000000]
+   contiguous bound 43; split bound 55; a good literal letter exists for all n >= 11
+A_n holds for every n >= 11 (Theorem 1.6; uses Lemma 1.1, n >= 8)

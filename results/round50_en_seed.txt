@@ -1,0 +1,102 @@
+# Round 50 en §2.3: seeding the exact f1 slice S(n) into Cl^K(n,0), n = 13-20 (n = 9-12: Round 49)
+# SC=<scratch> BIN=<Round 48 256-bit open40 (round40_en_open_w48)> bash experiments/round49_en_f1seed.sh n S(n) BASE STORED
+# S(13), S(14): Round 49; S(15): enumerator; S(16)-S(20): insertion (results/round50_en_f1slice_words.txt.gz)
+# BASE / STORED: n=13 Round 47 sl13 / Round 48 g13_sl; n=14 Round 47 fixK/fix14 / Round 48 r51_n14_und_2e8959ad;
+#   n=15 Round 47 sl15 / r56_n15_und_edaba724; n=16 Round 47 sl16 / r60_n16_und_66d65c84; n=17 Round 47 fixK/fix17 / w17_sl;
+#   n=18, 19 Round 47 sl18, sl19 / w18_sl, w19_sl; n=20 Round 48 n20/sl20 / w20_sl (engine flag --twl 41)
+## n=13
+n=13: base seed lines 27218 (W_E-frozen words 3918); exact f1 slice 6904: 3918 already W_E-frozen seeds (the cap-L ball B1(n)), 2986 added, by length [(45, 332), (47, 2654)]
+f1s13 41s EXIT 0
+# stored Cl^K(13,0) vs the f1-slice-seeded closure:
+stored: nodes=7090 classes=3002 endD=3556 endOut=0 coinc=0 tri=3007 triOut=0 famesc=0 famopen=0 tkc=0 seedc=0 esc=0
+rerun:  nodes=7090 classes=3001 endD=3556 endOut=0 coinc=0 tri=3003 triOut=0 famesc=0 famopen=0 tkc=0 seedc=0 esc=0 long starts 0
+class set: +0 -1 new [] missing ['xxxxxyy']
+# seeds 27218: torus partners skipped 9, partner WL > 46 skipped 17955; seed T(2,P) reflections checked 27214 (outside D: 0); seed frame coincidences outside D 0; start nodes 3390 (classes 2976)
+# torus re-entry nodes created 166 (hub partners 0): T(2,5):166
+# seeds 30204: torus partners skipped 9, partner WL > 46 skipped 20609; seed T(2,P) reflections checked 30200 (outside D: 0); seed frame coincidences outside D 0; start nodes 3556 (classes 2976)
+# torus re-entry nodes created 0 (hub partners 0):
+node sets (W, s): Cl^K 7090, seeded 7090, common 6924; only in Cl^K 166 with W [('xxxxxyy', 166)]; only in the seeded run 166, W lengths [(45, 166)]
+## n=14
+n=14: base seed lines 28502 (W_E-frozen words 4198); exact f1 slice 7404: 4198 already W_E-frozen seeds (the cap-L ball B1(n)), 3206 added, by length [(47, 352), (49, 2854)]
+f1s14 52s EXIT 0
+# stored Cl^K(14,0) vs the f1-slice-seeded closure:
+stored: nodes=7376 classes=3142 endD=3738 endOut=0 coinc=0 tri=3147 triOut=0 famesc=0 famopen=0 tkc=0 seedc=0 esc=0
+rerun:  nodes=7376 classes=3141 endD=3738 endOut=0 coinc=0 tri=3143 triOut=0 famesc=0 famopen=0 tkc=0 seedc=0 esc=0 long starts 0
+class set: +0 -1 new [] missing ['xxxxxyy']
+# seeds 28502: torus partners skipped 9, partner WL > 48 skipped 18807; seed T(2,P) reflections checked 28498 (outside D: 0); seed frame coincidences outside D 0; start nodes 3562 (classes 3116)
+# torus re-entry nodes created 176 (hub partners 0): T(2,5):176
+# seeds 31708: torus partners skipped 9, partner WL > 48 skipped 21661; seed T(2,P) reflections checked 31704 (outside D: 0); seed frame coincidences outside D 0; start nodes 3738 (classes 3116)
+# torus re-entry nodes created 0 (hub partners 0):
+node sets (W, s): Cl^K 7376, seeded 7376, common 7200; only in Cl^K 176 with W [('xxxxxyy', 176)]; only in the seeded run 176, W lengths [(47, 176)]
+## n=15
+n=15: base seed lines 29786 (W_E-frozen words 4478); exact f1 slice 7904: 4478 already W_E-frozen seeds (the cap-L ball B1(n)), 3426 added, by length [(49, 372), (51, 3054)]
+f1s15 43s EXIT 0
+# stored Cl^K(15,0) vs the f1-slice-seeded closure:
+stored: nodes=7662 classes=3282 endD=3920 endOut=0 coinc=0 tri=3287 triOut=0 famesc=0 famopen=0 tkc=0 seedc=0 esc=0
+rerun:  nodes=7662 classes=3281 endD=3920 endOut=0 coinc=0 tri=3283 triOut=0 famesc=0 famopen=0 tkc=0 seedc=0 esc=0 long starts 0
+class set: +0 -1 new [] missing ['xxxxxyy']
+# seeds 29786: torus partners skipped 9, partner WL > 50 skipped 19659; seed T(2,P) reflections checked 29782 (outside D: 0); seed frame coincidences outside D 0; start nodes 3734 (classes 3256)
+# torus re-entry nodes created 186 (hub partners 0): T(2,5):186
+# seeds 33212: torus partners skipped 9, partner WL > 50 skipped 22713; seed T(2,P) reflections checked 33208 (outside D: 0); seed frame coincidences outside D 0; start nodes 3920 (classes 3256)
+# torus re-entry nodes created 0 (hub partners 0):
+node sets (W, s): Cl^K 7662, seeded 7662, common 7476; only in Cl^K 186 with W [('xxxxxyy', 186)]; only in the seeded run 186, W lengths [(49, 186)]
+## n=16
+n=16: base seed lines 31070 (W_E-frozen words 4758); exact f1 slice 8404: 4758 already W_E-frozen seeds (the cap-L ball B1(n)), 3646 added, by length [(51, 392), (53, 3254)]
+f1s16 44s EXIT 0
+# stored Cl^K(16,0) vs the f1-slice-seeded closure:
+stored: nodes=7948 classes=3422 endD=4102 endOut=0 coinc=0 tri=3427 triOut=0 famesc=0 famopen=0 tkc=0 seedc=0 esc=0
+rerun:  nodes=7948 classes=3421 endD=4102 endOut=0 coinc=0 tri=3423 triOut=0 famesc=0 famopen=0 tkc=0 seedc=0 esc=0 long starts 0
+class set: +0 -1 new [] missing ['xxxxxyy']
+# seeds 31070: torus partners skipped 9, partner WL > 52 skipped 20511; seed T(2,P) reflections checked 31066 (outside D: 0); seed frame coincidences outside D 0; start nodes 3906 (classes 3396)
+# torus re-entry nodes created 196 (hub partners 0): T(2,5):196
+# seeds 34716: torus partners skipped 9, partner WL > 52 skipped 23765; seed T(2,P) reflections checked 34712 (outside D: 0); seed frame coincidences outside D 0; start nodes 4102 (classes 3396)
+# torus re-entry nodes created 0 (hub partners 0):
+node sets (W, s): Cl^K 7948, seeded 7948, common 7752; only in Cl^K 196 with W [('xxxxxyy', 196)]; only in the seeded run 196, W lengths [(51, 196)]
+## n=17
+n=17: base seed lines 32354 (W_E-frozen words 5038); exact f1 slice 8904: 5038 already W_E-frozen seeds (the cap-L ball B1(n)), 3866 added, by length [(53, 412), (55, 3454)]
+f1s17 53s EXIT 0
+# stored Cl^K(17,0) vs the f1-slice-seeded closure:
+stored: nodes=8234 classes=3562 endD=4284 endOut=0 coinc=0 tri=3567 triOut=0 famesc=0 famopen=0 tkc=0 seedc=0 esc=0
+rerun:  nodes=8234 classes=3561 endD=4284 endOut=0 coinc=0 tri=3563 triOut=0 famesc=0 famopen=0 tkc=0 seedc=0 esc=0 long starts 0
+class set: +0 -1 new [] missing ['xxxxxyy']
+# seeds 32354: torus partners skipped 9, partner WL > 54 skipped 21363; seed T(2,P) reflections checked 32350 (outside D: 0); seed frame coincidences outside D 0; start nodes 4078 (classes 3536)
+# torus re-entry nodes created 206 (hub partners 0): T(2,5):206
+# seeds 36220: torus partners skipped 9, partner WL > 54 skipped 24817; seed T(2,P) reflections checked 36216 (outside D: 0); seed frame coincidences outside D 0; start nodes 4284 (classes 3536)
+# torus re-entry nodes created 0 (hub partners 0):
+node sets (W, s): Cl^K 8234, seeded 8234, common 8028; only in Cl^K 206 with W [('xxxxxyy', 206)]; only in the seeded run 206, W lengths [(53, 206)]
+## n=18
+n=18: base seed lines 33628 (W_E-frozen words 5318); exact f1 slice 9404: 5318 already W_E-frozen seeds (the cap-L ball B1(n)), 4086 added, by length [(55, 432), (57, 3654)]
+f1s18 55s EXIT 0
+# stored Cl^K(18,0) vs the f1-slice-seeded closure:
+stored: nodes=8520 classes=3702 endD=4466 endOut=0 coinc=0 tri=3707 triOut=0 famesc=0 famopen=0 tkc=0 seedc=0 esc=0
+rerun:  nodes=8520 classes=3701 endD=4466 endOut=0 coinc=0 tri=3703 triOut=0 famesc=0 famopen=0 tkc=0 seedc=0 esc=0 long starts 0
+class set: +0 -1 new [] missing ['xxxxxyy']
+# seeds 33628: torus partners skipped 3, partner WL > 56 skipped 22215; seed T(2,P) reflections checked 33628 (outside D: 0); seed frame coincidences outside D 0; start nodes 4250 (classes 3676)
+# torus re-entry nodes created 216 (hub partners 0): T(2,5):216
+# seeds 37714: torus partners skipped 3, partner WL > 56 skipped 25869; seed T(2,P) reflections checked 37714 (outside D: 0); seed frame coincidences outside D 0; start nodes 4466 (classes 3676)
+# torus re-entry nodes created 0 (hub partners 0):
+node sets (W, s): Cl^K 8520, seeded 8520, common 8304; only in Cl^K 216 with W [('xxxxxyy', 216)]; only in the seeded run 216, W lengths [(55, 216)]
+## n=19
+n=19: base seed lines 34912 (W_E-frozen words 5598); exact f1 slice 9904: 5598 already W_E-frozen seeds (the cap-L ball B1(n)), 4306 added, by length [(57, 452), (59, 3854)]
+f1s19 57s EXIT 0
+# stored Cl^K(19,0) vs the f1-slice-seeded closure:
+stored: nodes=8806 classes=3842 endD=4648 endOut=0 coinc=0 tri=3847 triOut=0 famesc=0 famopen=0 tkc=0 seedc=0 esc=0
+rerun:  nodes=8806 classes=3841 endD=4648 endOut=0 coinc=0 tri=3843 triOut=0 famesc=0 famopen=0 tkc=0 seedc=0 esc=0 long starts 0
+class set: +0 -1 new [] missing ['xxxxxyy']
+# seeds 34912: torus partners skipped 3, partner WL > 58 skipped 23067; seed T(2,P) reflections checked 34912 (outside D: 0); seed frame coincidences outside D 0; start nodes 4422 (classes 3816)
+# torus re-entry nodes created 226 (hub partners 0): T(2,5):226
+# seeds 39218: torus partners skipped 3, partner WL > 58 skipped 26921; seed T(2,P) reflections checked 39218 (outside D: 0); seed frame coincidences outside D 0; start nodes 4648 (classes 3816)
+# torus re-entry nodes created 0 (hub partners 0):
+node sets (W, s): Cl^K 8806, seeded 8806, common 8580; only in Cl^K 226 with W [('xxxxxyy', 226)]; only in the seeded run 226, W lengths [(57, 226)]
+## n=20
+n=20: base seed lines 36196 (W_E-frozen words 5878); exact f1 slice 10404: 5878 already W_E-frozen seeds (the cap-L ball B1(n)), 4526 added, by length [(59, 472), (61, 4054)]
+f1s20 74s EXIT 0
+# stored Cl^K(20,0) vs the f1-slice-seeded closure:
+stored: nodes=9092 classes=3982 endD=4830 endOut=0 coinc=0 tri=3987 triOut=0 famesc=0 famopen=0 tkc=0 seedc=0 esc=0
+rerun:  nodes=9092 classes=3981 endD=4830 endOut=0 coinc=0 tri=3983 triOut=0 famesc=0 famopen=0 tkc=0 seedc=0 esc=0 long starts 0
+class set: +0 -1 new [] missing ['xxxxxyy']
+# seeds 36196: torus partners skipped 3, partner WL > 60 skipped 23919; seed T(2,P) reflections checked 36196 (outside D: 0); seed frame coincidences outside D 0; start nodes 4594 (classes 3956)
+# torus re-entry nodes created 236 (hub partners 0): T(2,5):236
+# seeds 40722: torus partners skipped 3, partner WL > 60 skipped 27973; seed T(2,P) reflections checked 40722 (outside D: 0); seed frame coincidences outside D 0; start nodes 4830 (classes 3956)
+# torus re-entry nodes created 0 (hub partners 0):
+node sets (W, s): Cl^K 9092, seeded 9092, common 8856; only in Cl^K 236 with W [('xxxxxyy', 236)]; only in the seeded run 236, W lengths [(59, 236)]

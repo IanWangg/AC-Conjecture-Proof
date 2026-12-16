@@ -1,0 +1,834 @@
+# Round 50 en §2: exact torus end-state families of stored closure runs (python3 experiments/round50_en_torusfam.py SIG n)
+# Sanity check: python3 experiments/round50_en_torusfam_check.py S(9) <Round 46 sl9 en9_s12.seeds>
+f1 invariant: slice words with invariant f1: 4904/4904; single-letter mutants with invariant f1: 0/2000
+f0 invariant: seed words with frozen R_9: 5000, with invariant f0: 5000
+# Part 1: this round's seeded closures Cl^K(n,0) + S(n), n = 13-20
+n=13: end states 3556: T(2,5)-type 796, T(2,25)-type 2760, other torus words 0; (end state, valid permutation) pairs {'T2P': 5520, 'T25': 1592}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5520, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 121
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1592, distinct D-cosets 1; key syllables 142, abelian coordinate 1, key weight 211
+n=14: end states 3738: T(2,5)-type 850, T(2,27)-type 2888, other torus words 0; (end state, valid permutation) pairs {'T2P': 5776, 'T25': 1700}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5776, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 130
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1700, distinct D-cosets 1; key syllables 154, abelian coordinate 1, key weight 229
+n=15: end states 3920: T(2,5)-type 904, T(2,29)-type 3016, other torus words 0; (end state, valid permutation) pairs {'T2P': 6032, 'T25': 1808}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 6032, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 139
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1808, distinct D-cosets 1; key syllables 166, abelian coordinate 1, key weight 247
+n=16: end states 4102: T(2,5)-type 958, T(2,31)-type 3144, other torus words 0; (end state, valid permutation) pairs {'T2P': 6288, 'T25': 1916}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 6288, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 148
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1916, distinct D-cosets 1; key syllables 178, abelian coordinate 1, key weight 265
+n=17: end states 4284: T(2,5)-type 1012, T(2,33)-type 3272, other torus words 0; (end state, valid permutation) pairs {'T2P': 6544, 'T25': 2024}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 6544, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 157
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 2024, distinct D-cosets 1; key syllables 190, abelian coordinate 1, key weight 283
+n=18: end states 4466: T(2,5)-type 1066, T(2,35)-type 3400, other torus words 0; (end state, valid permutation) pairs {'T2P': 6800, 'T25': 2132}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 6800, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 166
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 2132, distinct D-cosets 1; key syllables 202, abelian coordinate 1, key weight 301
+n=19: end states 4648: T(2,5)-type 1120, T(2,37)-type 3528, other torus words 0; (end state, valid permutation) pairs {'T2P': 7056, 'T25': 2240}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 7056, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 175
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 2240, distinct D-cosets 1; key syllables 214, abelian coordinate 1, key weight 319
+n=20: end states 4830: T(2,5)-type 1174, T(2,39)-type 3656, other torus words 0; (end state, valid permutation) pairs {'T2P': 7312, 'T25': 2348}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 7312, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 184
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 2348, distinct D-cosets 1; key syllables 226, abelian coordinate 1, key weight 337
+# Part 2: Round 49's seeded closures Cl^K(n,0) + S(n), n = 9-12
+## R49 f1seed n=9 (Cl^K(9,0) seeded with S(9))
+n=9: end states 2828: T(2,5)-type 580, T(2,17)-type 2248, other torus words 0; (end state, valid permutation) pairs {'T2P': 4496, 'T25': 1160}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 4496, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 85
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1160, distinct D-cosets 1; key syllables 94, abelian coordinate 1, key weight 139
+## R49 f1seed n=10 (Cl^K(10,0) seeded with S(10))
+n=10: end states 3010: T(2,5)-type 634, T(2,19)-type 2376, other torus words 0; (end state, valid permutation) pairs {'T2P': 4752, 'T25': 1268}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 4752, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 94
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1268, distinct D-cosets 1; key syllables 106, abelian coordinate 1, key weight 157
+## R49 f1seed n=11 (Cl^K(11,0) seeded with S(11))
+n=11: end states 3192: T(2,5)-type 688, T(2,21)-type 2504, other torus words 0; (end state, valid permutation) pairs {'T2P': 5008, 'T25': 1376}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5008, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 103
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1376, distinct D-cosets 1; key syllables 118, abelian coordinate 1, key weight 175
+## R49 f1seed n=12 (Cl^K(12,0) seeded with S(12))
+n=12: end states 3374: T(2,5)-type 742, T(2,23)-type 2632, other torus words 0; (end state, valid permutation) pairs {'T2P': 5264, 'T25': 1484}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5264, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 112
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1484, distinct D-cosets 1; key syllables 130, abelian coordinate 1, key weight 193
+# Part 3: Round 48 reruns of the stored closures (Cl^K slice runs w09_sl, g13_sl, w13_sl, w17_sl-w20_sl, w30_sl; Cl+ tb runs)
+## w09_sl
+n=9: end states 2828: T(2,5)-type 580, T(2,17)-type 2248, other torus words 0; (end state, valid permutation) pairs {'T2P': 4496, 'T25': 1160}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 4496, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 85
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1160, distinct D-cosets 1; key syllables 94, abelian coordinate 1, key weight 139
+## g13_sl
+n=13: end states 3556: T(2,5)-type 796, T(2,25)-type 2760, other torus words 0; (end state, valid permutation) pairs {'T2P': 5520, 'T25': 1592}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5520, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 121
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1592, distinct D-cosets 1; key syllables 142, abelian coordinate 1, key weight 211
+## w13_sl
+n=13: end states 3556: T(2,5)-type 796, T(2,25)-type 2760, other torus words 0; (end state, valid permutation) pairs {'T2P': 5520, 'T25': 1592}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5520, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 121
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1592, distinct D-cosets 1; key syllables 142, abelian coordinate 1, key weight 211
+## w17_sl
+n=17: end states 4284: T(2,5)-type 1012, T(2,33)-type 3272, other torus words 0; (end state, valid permutation) pairs {'T2P': 6544, 'T25': 2024}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 6544, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 157
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 2024, distinct D-cosets 1; key syllables 190, abelian coordinate 1, key weight 283
+## w18_sl
+n=18: end states 4466: T(2,5)-type 1066, T(2,35)-type 3400, other torus words 0; (end state, valid permutation) pairs {'T2P': 6800, 'T25': 2132}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 6800, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 166
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 2132, distinct D-cosets 1; key syllables 202, abelian coordinate 1, key weight 301
+## w19_sl
+n=19: end states 4648: T(2,5)-type 1120, T(2,37)-type 3528, other torus words 0; (end state, valid permutation) pairs {'T2P': 7056, 'T25': 2240}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 7056, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 175
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 2240, distinct D-cosets 1; key syllables 214, abelian coordinate 1, key weight 319
+## w20_sl
+n=20: end states 4830: T(2,5)-type 1174, T(2,39)-type 3656, other torus words 0; (end state, valid permutation) pairs {'T2P': 7312, 'T25': 2348}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 7312, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 184
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 2348, distinct D-cosets 1; key syllables 226, abelian coordinate 1, key weight 337
+## w30_sl
+n=30: end states 6650: T(2,5)-type 1714, T(2,59)-type 4936, other torus words 0; (end state, valid permutation) pairs {'T2P': 9872, 'T25': 3428}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 9872, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 274
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 3428, distinct D-cosets 1; key syllables 346, abelian coordinate 1, key weight 517
+## g13_tb
+n=13: end states 3394: T(2,5)-type 715, T(2,25)-type 2679, other torus words 0; (end state, valid permutation) pairs {'T2P': 5358, 'T25': 1430}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5358, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 121
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1430, distinct D-cosets 1; key syllables 142, abelian coordinate 1, key weight 211
+## w18_tb
+n=18: end states 4204: T(2,5)-type 935, T(2,35)-type 3269, other torus words 0; (end state, valid permutation) pairs {'T2P': 6538, 'T25': 1870}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 6538, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 166
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1870, distinct D-cosets 1; key syllables 202, abelian coordinate 1, key weight 301
+## w19_tb
+n=19: end states 4366: T(2,5)-type 979, T(2,37)-type 3387, other torus words 0; (end state, valid permutation) pairs {'T2P': 6774, 'T25': 1958}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 6774, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 175
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1958, distinct D-cosets 1; key syllables 214, abelian coordinate 1, key weight 319
+## w20_tb
+n=20: end states 4528: T(2,5)-type 1023, T(2,39)-type 3505, other torus words 0; (end state, valid permutation) pairs {'T2P': 7010, 'T25': 2046}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 7010, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 184
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 2046, distinct D-cosets 1; key syllables 226, abelian coordinate 1, key weight 337
+## w30_tb
+n=30: end states 6148: T(2,5)-type 1463, T(2,59)-type 4685, other torus words 0; (end state, valid permutation) pairs {'T2P': 9370, 'T25': 2926}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 9370, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 274
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 2926, distinct D-cosets 1; key syllables 346, abelian coordinate 1, key weight 517
+# Part 4: Round 48 reruns r03-r64 (n = 5-17, cap and seed variants), f1x9-12_sl, test9
+## f1x10_sl [wl 40 bwl 40 L 42 budget 20000 depth 60 ]
+n=10: end states 3010: T(2,5)-type 634, T(2,19)-type 2376, other torus words 0; (end state, valid permutation) pairs {'T2P': 4752, 'T25': 1268}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 4752, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 94
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1268, distinct D-cosets 1; key syllables 106, abelian coordinate 1, key weight 157
+## f1x11_sl [wl 42 bwl 42 L 44 budget 20000 depth 60 ]
+n=11: end states 3192: T(2,5)-type 688, T(2,21)-type 2504, other torus words 0; (end state, valid permutation) pairs {'T2P': 5008, 'T25': 1376}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5008, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 103
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1376, distinct D-cosets 1; key syllables 118, abelian coordinate 1, key weight 175
+## f1x12_sl [wl 44 bwl 44 L 46 budget 20000 depth 60 ]
+n=12: end states 3374: T(2,5)-type 742, T(2,23)-type 2632, other torus words 0; (end state, valid permutation) pairs {'T2P': 5264, 'T25': 1484}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5264, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 112
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1484, distinct D-cosets 1; key syllables 130, abelian coordinate 1, key weight 193
+## f1x9_sl [wl 38 bwl 38 L 40 budget 20000 depth 60 ]
+n=9: end states 2828: T(2,5)-type 580, T(2,17)-type 2248, other torus words 0; (end state, valid permutation) pairs {'T2P': 4496, 'T25': 1160}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 4496, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 85
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1160, distinct D-cosets 1; key syllables 94, abelian coordinate 1, key weight 139
+## r03_n5_und_f746c1a3 [wl 30 bwl 30 L 32 budget 20000 depth 60 ]
+n=5: end states 2276: T(2,5)-type 327, T(2,9)-type 1935, other torus words 14; (end state, valid permutation) pairs {'T2P': 3870, 'T25': 654}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3870, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 49
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 654, distinct D-cosets 1; key syllables 46, abelian coordinate 1, key weight 67
+## r06_n6_und_184ac55c [wl 32 bwl 32 L 34 budget 20000 depth 60 ]
+n=6: end states 2129: T(2,5)-type 354, T(2,11)-type 1775, other torus words 0; (end state, valid permutation) pairs {'T2P': 3550, 'T25': 708}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3550, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 58
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 708, distinct D-cosets 1; key syllables 58, abelian coordinate 1, key weight 85
+## r09_n7_und_2c8804da [wl 34 bwl 34 L 36 budget 20000 depth 60 ]
+n=7: end states 2121: T(2,5)-type 356, T(2,13)-type 1765, other torus words 0; (end state, valid permutation) pairs {'T2P': 3530, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3530, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 67
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 70, abelian coordinate 1, key weight 103
+## r12_n8_und_4ad93910 [wl 36 bwl 36 L 38 budget 20000 depth 60 ]
+n=8: end states 2120: T(2,5)-type 356, T(2,15)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 76
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 82, abelian coordinate 1, key weight 121
+## r15_n9_und_d158e85c [wl 38 bwl 38 L 40 budget 20000 depth 60 ]
+n=9: end states 2828: T(2,5)-type 580, T(2,17)-type 2248, other torus words 0; (end state, valid permutation) pairs {'T2P': 4496, 'T25': 1160}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 4496, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 85
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1160, distinct D-cosets 1; key syllables 94, abelian coordinate 1, key weight 139
+## r16_n9_und_4dbeb5e5 [wl 38 bwl 38 L 40 budget 20000 depth 60 ]
+n=9: end states 2746: T(2,5)-type 539, T(2,17)-type 2207, other torus words 0; (end state, valid permutation) pairs {'T2P': 4414, 'T25': 1078}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 4414, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 85
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1078, distinct D-cosets 1; key syllables 94, abelian coordinate 1, key weight 139
+## r17_n9_und_b3dbc9b1 [wl 38 bwl 38 L 40 budget 20000 depth 60 ]
+n=9: end states 2120: T(2,5)-type 356, T(2,17)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 85
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 94, abelian coordinate 1, key weight 139
+## r24_n10_und_b066da8d [wl 40 bwl 40 L 42 budget 20000 depth 60 ]
+n=10: end states 2120: T(2,5)-type 356, T(2,19)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 94
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 106, abelian coordinate 1, key weight 157
+## r25_n10_und_8bfe2bb2 [wl 40 bwl 40 L 42 budget 20000 depth 60 ]
+n=10: end states 3010: T(2,5)-type 634, T(2,19)-type 2376, other torus words 0; (end state, valid permutation) pairs {'T2P': 4752, 'T25': 1268}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 4752, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 94
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1268, distinct D-cosets 1; key syllables 106, abelian coordinate 1, key weight 157
+## r26_n10_und_f6c898d1 [wl 40 bwl 40 L 42 budget 20000 depth 60 ]
+n=10: end states 2908: T(2,5)-type 583, T(2,19)-type 2325, other torus words 0; (end state, valid permutation) pairs {'T2P': 4650, 'T25': 1166}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 4650, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 94
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1166, distinct D-cosets 1; key syllables 106, abelian coordinate 1, key weight 157
+## r31_n11_und_c0f71967 [wl 42 bwl 42 L 44 budget 20000 depth 60 ]
+n=11: end states 2120: T(2,5)-type 356, T(2,21)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 103
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 118, abelian coordinate 1, key weight 175
+## r32_n11_und_2d054f48 [wl 42 bwl 42 L 44 budget 20000 depth 60 ]
+n=11: end states 3192: T(2,5)-type 688, T(2,21)-type 2504, other torus words 0; (end state, valid permutation) pairs {'T2P': 5008, 'T25': 1376}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5008, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 103
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1376, distinct D-cosets 1; key syllables 118, abelian coordinate 1, key weight 175
+## r33_n11_und_85556c23 [wl 42 bwl 42 L 44 budget 20000 depth 60 ]
+n=11: end states 3070: T(2,5)-type 627, T(2,21)-type 2443, other torus words 0; (end state, valid permutation) pairs {'T2P': 4886, 'T25': 1254}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 4886, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 103
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1254, distinct D-cosets 1; key syllables 118, abelian coordinate 1, key weight 175
+## r38_n12_und_3e79468b [wl 44 bwl 44 L 46 budget 20000 depth 60 ]
+n=12: end states 2120: T(2,5)-type 356, T(2,23)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 112
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 130, abelian coordinate 1, key weight 193
+## r39_n12_und_741fdf3e [wl 44 bwl 44 L 46 budget 20000 depth 60 ]
+n=12: end states 3232: T(2,5)-type 671, T(2,23)-type 2561, other torus words 0; (end state, valid permutation) pairs {'T2P': 5122, 'T25': 1342}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5122, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 112
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1342, distinct D-cosets 1; key syllables 130, abelian coordinate 1, key weight 193
+## r40_n12_und_e3a3a200 [wl 44 bwl 44 L 46 budget 20000 depth 60 ]
+n=12: end states 3374: T(2,5)-type 742, T(2,23)-type 2632, other torus words 0; (end state, valid permutation) pairs {'T2P': 5264, 'T25': 1484}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5264, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 112
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1484, distinct D-cosets 1; key syllables 130, abelian coordinate 1, key weight 193
+## r41_n12_und_3e9d7a98 [wl 44 bwl 44 L 46 budget 20000 depth 60 ]
+n=12: end states 3232: T(2,5)-type 671, T(2,23)-type 2561, other torus words 0; (end state, valid permutation) pairs {'T2P': 5122, 'T25': 1342}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5122, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 112
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1342, distinct D-cosets 1; key syllables 130, abelian coordinate 1, key weight 193
+## r43_n13_und_f290d179 [wl 46 bwl 46 L 48 budget 20000 depth 60 ]
+n=13: end states 2120: T(2,5)-type 356, T(2,25)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 121
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 142, abelian coordinate 1, key weight 211
+## r47_n14_und_f290afcf [wl 48 bwl 48 L 50 budget 20000 depth 60 ]
+n=14: end states 3738: T(2,5)-type 850, T(2,27)-type 2888, other torus words 0; (end state, valid permutation) pairs {'T2P': 5776, 'T25': 1700}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5776, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 130
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1700, distinct D-cosets 1; key syllables 154, abelian coordinate 1, key weight 229
+## r48_n14_und_52b30957 [wl 48 bwl 48 L 50 budget 20000 depth 60 ]
+n=14: end states 3556: T(2,5)-type 759, T(2,27)-type 2797, other torus words 0; (end state, valid permutation) pairs {'T2P': 5594, 'T25': 1518}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5594, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 130
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1518, distinct D-cosets 1; key syllables 154, abelian coordinate 1, key weight 229
+## r49_n14_und_a20b8d0e [wl 48 bwl 48 L 50 budget 20000 depth 60 ]
+n=14: end states 2120: T(2,5)-type 356, T(2,27)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 130
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 154, abelian coordinate 1, key weight 229
+## r50_n14_und_0025b15a [wl 48 bwl 48 L 50 budget 20000 depth 60 ]
+n=14: end states 3556: T(2,5)-type 759, T(2,27)-type 2797, other torus words 0; (end state, valid permutation) pairs {'T2P': 5594, 'T25': 1518}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5594, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 130
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1518, distinct D-cosets 1; key syllables 154, abelian coordinate 1, key weight 229
+## r51_n14_und_2e8959ad [wl 48 bwl 48 L 50 budget 20000 depth 60 ]
+n=14: end states 3738: T(2,5)-type 850, T(2,27)-type 2888, other torus words 0; (end state, valid permutation) pairs {'T2P': 5776, 'T25': 1700}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5776, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 130
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1700, distinct D-cosets 1; key syllables 154, abelian coordinate 1, key weight 229
+## r54_n15_und_b1e5595c [wl 50 bwl 50 L 52 budget 20000 depth 60 ]
+n=15: end states 2120: T(2,5)-type 356, T(2,29)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 139
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 166, abelian coordinate 1, key weight 247
+## r55_n15_und_66d55ea6 [wl 50 bwl 50 L 52 budget 20000 depth 60 ]
+n=15: end states 3718: T(2,5)-type 803, T(2,29)-type 2915, other torus words 0; (end state, valid permutation) pairs {'T2P': 5830, 'T25': 1606}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5830, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 139
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1606, distinct D-cosets 1; key syllables 166, abelian coordinate 1, key weight 247
+## r56_n15_und_edaba724 [wl 50 bwl 50 L 52 budget 20000 depth 60 ]
+n=15: end states 3920: T(2,5)-type 904, T(2,29)-type 3016, other torus words 0; (end state, valid permutation) pairs {'T2P': 6032, 'T25': 1808}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 6032, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 139
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1808, distinct D-cosets 1; key syllables 166, abelian coordinate 1, key weight 247
+## r58_n16_und_7df13e4c [wl 52 bwl 52 L 54 budget 20000 depth 60 ]
+n=16: end states 2120: T(2,5)-type 356, T(2,31)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 148
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 178, abelian coordinate 1, key weight 265
+## r59_n16_und_fa89a848 [wl 52 bwl 52 L 54 budget 20000 depth 60 ]
+n=16: end states 3880: T(2,5)-type 847, T(2,31)-type 3033, other torus words 0; (end state, valid permutation) pairs {'T2P': 6066, 'T25': 1694}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 6066, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 148
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1694, distinct D-cosets 1; key syllables 178, abelian coordinate 1, key weight 265
+## r60_n16_und_66d65c84 [wl 52 bwl 52 L 54 budget 20000 depth 60 ]
+n=16: end states 4102: T(2,5)-type 958, T(2,31)-type 3144, other torus words 0; (end state, valid permutation) pairs {'T2P': 6288, 'T25': 1916}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 6288, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 148
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1916, distinct D-cosets 1; key syllables 178, abelian coordinate 1, key weight 265
+## r62_n17_und_9909c5da [wl 54 bwl 54 L 56 budget 20000 depth 60 ]
+n=17: end states 2120: T(2,5)-type 356, T(2,33)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 157
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 190, abelian coordinate 1, key weight 283
+## r63_n17_und_bf0e23b3 [wl 54 bwl 54 L 56 budget 20000 depth 60 ]
+n=17: end states 4042: T(2,5)-type 891, T(2,33)-type 3151, other torus words 0; (end state, valid permutation) pairs {'T2P': 6302, 'T25': 1782}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 6302, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 157
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1782, distinct D-cosets 1; key syllables 190, abelian coordinate 1, key weight 283
+## r64_n17_und_40e990d6 [wl 54 bwl 54 L 56 budget 20000 depth 60 ]
+n=17: end states 4284: T(2,5)-type 1012, T(2,33)-type 3272, other torus words 0; (end state, valid permutation) pairs {'T2P': 6544, 'T25': 2024}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 6544, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 157
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 2024, distinct D-cosets 1; key syllables 190, abelian coordinate 1, key weight 283
+## test9 [wl 38 bwl 38 L 40 budget 20000 depth 60 ]
+n=9: end states 2120: T(2,5)-type 356, T(2,17)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 85
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 94, abelian coordinate 1, key weight 139
+# Part 5: independent second check (python3 experiments/round50_en_torusfam_check2.py SIG n F0SLICE; F0SLICE = Round 47's enumerated f0 slice all_n{n}_C{L}.txt): all stored undirected runs with n >= 9 and an f0 slice file
+## en48/rerun/f1x10_sl/runs/sig_en10_und.txt
+n=10: f0 slice 20278 words; T25 pairs 1268; T25 pass f1 test (R48 Lemma 4.3) 1268; T2P in the f0 slice (R47) 4752; T2P pairs 4752
+## en48/rerun/f1x11_sl/runs/sig_en11_und.txt
+n=11: f0 slice 21282 words; T25 pairs 1376; T25 pass f1 test (R48 Lemma 4.3) 1376; T2P in the f0 slice (R47) 5008; T2P pairs 5008
+## en48/rerun/f1x12_sl/runs/sig_en12_und.txt
+n=12: f0 slice 22286 words; T25 pairs 1484; T25 pass f1 test (R48 Lemma 4.3) 1484; T2P in the f0 slice (R47) 5264; T2P pairs 5264
+## en48/rerun/f1x9_sl/runs/sig_en9_und.txt
+n=9: f0 slice 19274 words; T25 pairs 1160; T25 pass f1 test (R48 Lemma 4.3) 1160; T2P in the f0 slice (R47) 4496; T2P pairs 4496
+## en48/rerun/g13_sl/runs/sig_en13_und.txt
+n=13: f0 slice 23290 words; T25 pairs 1592; T25 pass f1 test (R48 Lemma 4.3) 1592; T2P in the f0 slice (R47) 5520; T2P pairs 5520
+## en48/rerun/g13_tb/runs/sig_en13_und.txt
+n=13: f0 slice 23290 words; T25 pairs 1430; T25 pass f1 test (R48 Lemma 4.3) 1430; T2P in the f0 slice (R47) 5358; T2P pairs 5358
+## en48/rerun/r15_n9_und_d158e85c/runs/sig_en9_und.txt
+n=9: f0 slice 19274 words; T25 pairs 1160; T25 pass f1 test (R48 Lemma 4.3) 1160; T2P in the f0 slice (R47) 4496; T2P pairs 4496
+## en48/rerun/r16_n9_und_4dbeb5e5/runs/sig_en9_und.txt
+n=9: f0 slice 19274 words; T25 pairs 1078; T25 pass f1 test (R48 Lemma 4.3) 1078; T2P in the f0 slice (R47) 4414; T2P pairs 4414
+## en48/rerun/r17_n9_und_b3dbc9b1/runs/sig_en9_und.txt
+n=9: f0 slice 19274 words; T25 pairs 712; T25 pass f1 test (R48 Lemma 4.3) 712; T2P in the f0 slice (R47) 3528; T2P pairs 3528
+## en48/rerun/r18_n9_undd2_b3dbc9b1/runs/sig_en9_undd2.txt
+n=9: f0 slice 19274 words; T25 pairs 3534; T25 pass f1 test (R48 Lemma 4.3) 3534; T2P in the f0 slice (R47) 14020; T2P pairs 14020
+## en48/rerun/r19_n9_undd2_81cbaa2b/runs/sig_en9_undd2.txt
+n=9: f0 slice 19274 words; T25 pairs 4906; T25 pass f1 test (R48 Lemma 4.3) 4906; T2P in the f0 slice (R47) 15940; T2P pairs 15940
+## en48/rerun/r20_n9_undd4_b3dbc9b1/runs/sig_en9_undd4.txt
+n=9: f0 slice 19274 words; T25 pairs 12260; T25 pass f1 test (R48 Lemma 4.3) 12260; T2P in the f0 slice (R47) 15226; T2P longer than L (not checked) 35878; T2P pairs 51104
+## en48/rerun/r21_n9_undf2_b3dbc9b1/runs/sig_en9_undf2.txt
+n=9: f0 slice 19274 words; T25 pairs 712; T25 pass f1 test (R48 Lemma 4.3) 712; T2P in the f0 slice (R47) 3528; T2P pairs 3528
+## en48/rerun/r24_n10_und_b066da8d/runs/sig_en10_und.txt
+n=10: f0 slice 20278 words; T25 pairs 712; T25 pass f1 test (R48 Lemma 4.3) 712; T2P in the f0 slice (R47) 3528; T2P pairs 3528
+## en48/rerun/r25_n10_und_8bfe2bb2/runs/sig_en10_und.txt
+n=10: f0 slice 20278 words; T25 pairs 1268; T25 pass f1 test (R48 Lemma 4.3) 1268; T2P in the f0 slice (R47) 4752; T2P pairs 4752
+## en48/rerun/r26_n10_und_f6c898d1/runs/sig_en10_und.txt
+n=10: f0 slice 20278 words; T25 pairs 1166; T25 pass f1 test (R48 Lemma 4.3) 1166; T2P in the f0 slice (R47) 4650; T2P pairs 4650
+## en48/rerun/r27_n10_undd2_b066da8d/runs/sig_en10_undd2.txt
+n=10: f0 slice 20278 words; T25 pairs 3534; T25 pass f1 test (R48 Lemma 4.3) 3534; T2P in the f0 slice (R47) 14020; T2P pairs 14020
+## en48/rerun/r28_n10_undd4_b066da8d/runs/sig_en10_undd4.txt
+n=10: f0 slice 20278 words; T25 pairs 13050; T25 pass f1 test (R48 Lemma 4.3) 13050; T2P in the f0 slice (R47) 15808; T2P longer than L (not checked) 36976; T2P pairs 52784
+## en48/rerun/r31_n11_und_c0f71967/runs/sig_en11_und.txt
+n=11: f0 slice 21282 words; T25 pairs 712; T25 pass f1 test (R48 Lemma 4.3) 712; T2P in the f0 slice (R47) 3528; T2P pairs 3528
+## en48/rerun/r32_n11_und_2d054f48/runs/sig_en11_und.txt
+n=11: f0 slice 21282 words; T25 pairs 1376; T25 pass f1 test (R48 Lemma 4.3) 1376; T2P in the f0 slice (R47) 5008; T2P pairs 5008
+## en48/rerun/r33_n11_und_85556c23/runs/sig_en11_und.txt
+n=11: f0 slice 21282 words; T25 pairs 1254; T25 pass f1 test (R48 Lemma 4.3) 1254; T2P in the f0 slice (R47) 4886; T2P pairs 4886
+## en48/rerun/r34_n11_undd2_c0f71967/runs/sig_en11_undd2.txt
+n=11: f0 slice 21282 words; T25 pairs 3534; T25 pass f1 test (R48 Lemma 4.3) 3534; T2P in the f0 slice (R47) 14020; T2P pairs 14020
+## en48/rerun/r35_n11_undd4_c0f71967/runs/sig_en11_undd4.txt
+n=11: f0 slice 21282 words; T25 pairs 13810; T25 pass f1 test (R48 Lemma 4.3) 13810; T2P in the f0 slice (R47) 16376; T2P longer than L (not checked) 38056; T2P pairs 54432
+## en48/rerun/r38_n12_und_3e79468b/runs/sig_en12_und.txt
+n=12: f0 slice 22286 words; T25 pairs 712; T25 pass f1 test (R48 Lemma 4.3) 712; T2P in the f0 slice (R47) 3528; T2P pairs 3528
+## en48/rerun/r39_n12_und_741fdf3e/runs/sig_en12_und.txt
+n=12: f0 slice 22286 words; T25 pairs 1342; T25 pass f1 test (R48 Lemma 4.3) 1342; T2P in the f0 slice (R47) 5122; T2P pairs 5122
+## en48/rerun/r40_n12_und_e3a3a200/runs/sig_en12_und.txt
+n=12: f0 slice 22286 words; T25 pairs 1484; T25 pass f1 test (R48 Lemma 4.3) 1484; T2P in the f0 slice (R47) 5264; T2P pairs 5264
+## en48/rerun/r41_n12_und_3e9d7a98/runs/sig_en12_und.txt
+n=12: f0 slice 22286 words; T25 pairs 1342; T25 pass f1 test (R48 Lemma 4.3) 1342; T2P in the f0 slice (R47) 5122; T2P pairs 5122
+## en48/rerun/r42_n12_undd2_3e79468b/runs/sig_en12_undd2.txt
+n=12: f0 slice 22286 words; T25 pairs 3534; T25 pass f1 test (R48 Lemma 4.3) 3534; T2P in the f0 slice (R47) 14020; T2P pairs 14020
+## en48/rerun/r43_n13_und_f290d179/runs/sig_en13_und.txt
+n=13: f0 slice 23290 words; T25 pairs 712; T25 pass f1 test (R48 Lemma 4.3) 712; T2P in the f0 slice (R47) 3528; T2P pairs 3528
+## en48/rerun/r44_n13_undd2_f290d179/runs/sig_en13_undd2.txt
+n=13: f0 slice 23290 words; T25 pairs 3534; T25 pass f1 test (R48 Lemma 4.3) 3534; T2P in the f0 slice (R47) 14020; T2P pairs 14020
+## en48/rerun/r45_n13_undd4_f290d179/runs/sig_en13_undd4.txt
+n=13: f0 slice 23290 words; T25 pairs 15330; T25 pass f1 test (R48 Lemma 4.3) 15330; T2P in the f0 slice (R47) 17512; T2P longer than L (not checked) 40216; T2P pairs 57728
+## en48/rerun/r46_n13_undf2_f290d179/runs/sig_en13_undf2.txt
+n=13: f0 slice 23290 words; T25 pairs 712; T25 pass f1 test (R48 Lemma 4.3) 712; T2P in the f0 slice (R47) 3528; T2P pairs 3528
+## en48/rerun/r47_n14_und_f290afcf/runs/sig_en14_und.txt
+n=14: f0 slice 24294 words; T25 pairs 1700; T25 pass f1 test (R48 Lemma 4.3) 1700; T2P in the f0 slice (R47) 5776; T2P pairs 5776
+## en48/rerun/r48_n14_und_52b30957/runs/sig_en14_und.txt
+n=14: f0 slice 24294 words; T25 pairs 1518; T25 pass f1 test (R48 Lemma 4.3) 1518; T2P in the f0 slice (R47) 5594; T2P pairs 5594
+## en48/rerun/r49_n14_und_a20b8d0e/runs/sig_en14_und.txt
+n=14: f0 slice 24294 words; T25 pairs 712; T25 pass f1 test (R48 Lemma 4.3) 712; T2P in the f0 slice (R47) 3528; T2P pairs 3528
+## en48/rerun/r50_n14_und_0025b15a/runs/sig_en14_und.txt
+n=14: f0 slice 24294 words; T25 pairs 1518; T25 pass f1 test (R48 Lemma 4.3) 1518; T2P in the f0 slice (R47) 5594; T2P pairs 5594
+## en48/rerun/r51_n14_und_2e8959ad/runs/sig_en14_und.txt
+n=14: f0 slice 24294 words; T25 pairs 1700; T25 pass f1 test (R48 Lemma 4.3) 1700; T2P in the f0 slice (R47) 5776; T2P pairs 5776
+## en48/rerun/r52_n14_undd2_a20b8d0e/runs/sig_en14_undd2.txt
+n=14: f0 slice 24294 words; T25 pairs 3534; T25 pass f1 test (R48 Lemma 4.3) 3534; T2P in the f0 slice (R47) 14020; T2P pairs 14020
+## en48/rerun/r53_n14_undd4_a20b8d0e/runs/sig_en14_undd4.txt
+n=14: f0 slice 24294 words; T25 pairs 16090; T25 pass f1 test (R48 Lemma 4.3) 16090; T2P in the f0 slice (R47) 18080; T2P longer than L (not checked) 41296; T2P pairs 59376
+## en48/rerun/r54_n15_und_b1e5595c/runs/sig_en15_und.txt
+n=15: f0 slice 25298 words; T25 pairs 712; T25 pass f1 test (R48 Lemma 4.3) 712; T2P in the f0 slice (R47) 3528; T2P pairs 3528
+## en48/rerun/r55_n15_und_66d55ea6/runs/sig_en15_und.txt
+n=15: f0 slice 25298 words; T25 pairs 1606; T25 pass f1 test (R48 Lemma 4.3) 1606; T2P in the f0 slice (R47) 5830; T2P pairs 5830
+## en48/rerun/r56_n15_und_edaba724/runs/sig_en15_und.txt
+n=15: f0 slice 25298 words; T25 pairs 1808; T25 pass f1 test (R48 Lemma 4.3) 1808; T2P in the f0 slice (R47) 6032; T2P pairs 6032
+## en48/rerun/r57_n15_undd2_b1e5595c/runs/sig_en15_undd2.txt
+n=15: f0 slice 25298 words; T25 pairs 3534; T25 pass f1 test (R48 Lemma 4.3) 3534; T2P in the f0 slice (R47) 14020; T2P pairs 14020
+## en48/rerun/r58_n16_und_7df13e4c/runs/sig_en16_und.txt
+n=16: f0 slice 26302 words; T25 pairs 712; T25 pass f1 test (R48 Lemma 4.3) 712; T2P in the f0 slice (R47) 3528; T2P pairs 3528
+## en48/rerun/r59_n16_und_fa89a848/runs/sig_en16_und.txt
+n=16: f0 slice 26302 words; T25 pairs 1694; T25 pass f1 test (R48 Lemma 4.3) 1694; T2P in the f0 slice (R47) 6066; T2P pairs 6066
+## en48/rerun/r60_n16_und_66d65c84/runs/sig_en16_und.txt
+n=16: f0 slice 26302 words; T25 pairs 1916; T25 pass f1 test (R48 Lemma 4.3) 1916; T2P in the f0 slice (R47) 6288; T2P pairs 6288
+## en48/rerun/r61_n16_undd2_7df13e4c/runs/sig_en16_undd2.txt
+n=16: f0 slice 26302 words; T25 pairs 3534; T25 pass f1 test (R48 Lemma 4.3) 3534; T2P in the f0 slice (R47) 14020; T2P pairs 14020
+## en48/rerun/r62_n17_und_9909c5da/runs/sig_en17_und.txt
+n=17: f0 slice 27306 words; T25 pairs 712; T25 pass f1 test (R48 Lemma 4.3) 712; T2P in the f0 slice (R47) 3528; T2P pairs 3528
+## en48/rerun/r63_n17_und_bf0e23b3/runs/sig_en17_und.txt
+n=17: f0 slice 27306 words; T25 pairs 1782; T25 pass f1 test (R48 Lemma 4.3) 1782; T2P in the f0 slice (R47) 6302; T2P pairs 6302
+## en48/rerun/r64_n17_und_40e990d6/runs/sig_en17_und.txt
+n=17: f0 slice 27306 words; T25 pairs 2024; T25 pass f1 test (R48 Lemma 4.3) 2024; T2P in the f0 slice (R47) 6544; T2P pairs 6544
+## en48/rerun/r65_n17_undf2_9909c5da/runs/sig_en17_undf2.txt
+n=17: f0 slice 27306 words; T25 pairs 712; T25 pass f1 test (R48 Lemma 4.3) 712; T2P in the f0 slice (R47) 3528; T2P pairs 3528
+## en48/rerun/test9/runs/sig_en9_und.txt
+n=9: f0 slice 19274 words; T25 pairs 712; T25 pass f1 test (R48 Lemma 4.3) 712; T2P in the f0 slice (R47) 3528; T2P pairs 3528
+## en48/rerun/w09_sl/runs/sig_en9_und.txt
+n=9: f0 slice 19274 words; T25 pairs 1160; T25 pass f1 test (R48 Lemma 4.3) 1160; T2P in the f0 slice (R47) 4496; T2P pairs 4496
+## en48/rerun/w13_sl/runs/sig_en13_und.txt
+n=13: f0 slice 23290 words; T25 pairs 1592; T25 pass f1 test (R48 Lemma 4.3) 1592; T2P in the f0 slice (R47) 5520; T2P pairs 5520
+## en48/rerun/w17_sl/runs/sig_en17_und.txt
+n=17: f0 slice 27306 words; T25 pairs 2024; T25 pass f1 test (R48 Lemma 4.3) 2024; T2P in the f0 slice (R47) 6544; T2P pairs 6544
+## en48/rerun/w18_sl/runs/sig_en18_und.txt
+n=18: f0 slice 28310 words; T25 pairs 2132; T25 pass f1 test (R48 Lemma 4.3) 2132; T2P in the f0 slice (R47) 6800; T2P pairs 6800
+## en48/rerun/w18_tb/runs/sig_en18_und.txt
+n=18: f0 slice 28310 words; T25 pairs 1870; T25 pass f1 test (R48 Lemma 4.3) 1870; T2P in the f0 slice (R47) 6538; T2P pairs 6538
+## en48/rerun/w19_sl/runs/sig_en19_und.txt
+n=19: f0 slice 29314 words; T25 pairs 2240; T25 pass f1 test (R48 Lemma 4.3) 2240; T2P in the f0 slice (R47) 7056; T2P pairs 7056
+## en48/rerun/w19_tb/runs/sig_en19_und.txt
+n=19: f0 slice 29314 words; T25 pairs 1958; T25 pass f1 test (R48 Lemma 4.3) 1958; T2P in the f0 slice (R47) 6774; T2P pairs 6774
+## en48/rerun/w20_sl/runs/sig_en20_und.txt
+n=20: f0 slice 30318 words; T25 pairs 2348; T25 pass f1 test (R48 Lemma 4.3) 2348; T2P in the f0 slice (R47) 7312; T2P pairs 7312
+## en48/rerun/w20_tb/runs/sig_en20_und.txt
+n=20: f0 slice 30318 words; T25 pairs 2046; T25 pass f1 test (R48 Lemma 4.3) 2046; T2P in the f0 slice (R47) 7010; T2P pairs 7010
+## en48/rerun/w30_sl/runs/sig_en30_und.txt
+n=30: f0 slice 40358 words; T25 pairs 3428; T25 pass f1 test (R48 Lemma 4.3) 3428; T2P in the f0 slice (R47) 9872; T2P pairs 9872
+## en48/rerun/w30_tb/runs/sig_en30_und.txt
+n=30: f0 slice 40358 words; T25 pairs 2926; T25 pass f1 test (R48 Lemma 4.3) 2926; T2P in the f0 slice (R47) 9370; T2P pairs 9370
+## en49/f1seed/n10/rerun/f1s10/runs/sig_en10_und.txt
+n=10: f0 slice 20278 words; T25 pairs 1268; T25 pass f1 test (R48 Lemma 4.3) 1268; T2P in the f0 slice (R47) 4752; T2P pairs 4752
+## en49/f1seed/n11/rerun/f1s11/runs/sig_en11_und.txt
+n=11: f0 slice 21282 words; T25 pairs 1376; T25 pass f1 test (R48 Lemma 4.3) 1376; T2P in the f0 slice (R47) 5008; T2P pairs 5008
+## en49/f1seed/n12/rerun/f1s12/runs/sig_en12_und.txt
+n=12: f0 slice 22286 words; T25 pairs 1484; T25 pass f1 test (R48 Lemma 4.3) 1484; T2P in the f0 slice (R47) 5264; T2P pairs 5264
+## en49/f1seed/n9/rerun/f1s9/runs/sig_en9_und.txt
+n=9: f0 slice 19274 words; T25 pairs 1160; T25 pass f1 test (R48 Lemma 4.3) 1160; T2P in the f0 slice (R47) 4496; T2P pairs 4496
+## en50/f1seed/n13/rerun/f1s13/runs/sig_en13_und.txt
+n=13: f0 slice 23290 words; T25 pairs 1592; T25 pass f1 test (R48 Lemma 4.3) 1592; T2P in the f0 slice (R47) 5520; T2P pairs 5520
+## en50/f1seed/n14/rerun/f1s14/runs/sig_en14_und.txt
+n=14: f0 slice 24294 words; T25 pairs 1700; T25 pass f1 test (R48 Lemma 4.3) 1700; T2P in the f0 slice (R47) 5776; T2P pairs 5776
+# Part 6: exact invariant on all 73 stored undirected runs (cap L and cap-raised d2/d4/f2 variants of Round 45; Round 48 reruns, Round 49/50 seeded runs)
+## en48/rerun/f1x10_sl/runs/sig_en10_und.txt
+n=10: end states 3010: T(2,5)-type 634, T(2,19)-type 2376, other torus words 0; (end state, valid permutation) pairs {'T2P': 4752, 'T25': 1268}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 4752, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 94
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1268, distinct D-cosets 1; key syllables 106, abelian coordinate 1, key weight 157
+## en48/rerun/f1x11_sl/runs/sig_en11_und.txt
+n=11: end states 3192: T(2,5)-type 688, T(2,21)-type 2504, other torus words 0; (end state, valid permutation) pairs {'T2P': 5008, 'T25': 1376}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5008, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 103
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1376, distinct D-cosets 1; key syllables 118, abelian coordinate 1, key weight 175
+## en48/rerun/f1x12_sl/runs/sig_en12_und.txt
+n=12: end states 3374: T(2,5)-type 742, T(2,23)-type 2632, other torus words 0; (end state, valid permutation) pairs {'T2P': 5264, 'T25': 1484}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5264, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 112
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1484, distinct D-cosets 1; key syllables 130, abelian coordinate 1, key weight 193
+## en48/rerun/f1x9_sl/runs/sig_en9_und.txt
+n=9: end states 2828: T(2,5)-type 580, T(2,17)-type 2248, other torus words 0; (end state, valid permutation) pairs {'T2P': 4496, 'T25': 1160}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 4496, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 85
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1160, distinct D-cosets 1; key syllables 94, abelian coordinate 1, key weight 139
+## en48/rerun/g13_sl/runs/sig_en13_und.txt
+n=13: end states 3556: T(2,5)-type 796, T(2,25)-type 2760, other torus words 0; (end state, valid permutation) pairs {'T2P': 5520, 'T25': 1592}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5520, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 121
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1592, distinct D-cosets 1; key syllables 142, abelian coordinate 1, key weight 211
+## en48/rerun/g13_tb/runs/sig_en13_und.txt
+n=13: end states 3394: T(2,5)-type 715, T(2,25)-type 2679, other torus words 0; (end state, valid permutation) pairs {'T2P': 5358, 'T25': 1430}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5358, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 121
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1430, distinct D-cosets 1; key syllables 142, abelian coordinate 1, key weight 211
+## en48/rerun/r03_n5_und_f746c1a3/runs/sig_en5_und.txt
+n=5: end states 2276: T(2,5)-type 327, T(2,9)-type 1935, other torus words 14; (end state, valid permutation) pairs {'T2P': 3870, 'T25': 654}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3870, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 49
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 654, distinct D-cosets 1; key syllables 46, abelian coordinate 1, key weight 67
+## en48/rerun/r06_n6_und_184ac55c/runs/sig_en6_und.txt
+n=6: end states 2129: T(2,5)-type 354, T(2,11)-type 1775, other torus words 0; (end state, valid permutation) pairs {'T2P': 3550, 'T25': 708}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3550, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 58
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 708, distinct D-cosets 1; key syllables 58, abelian coordinate 1, key weight 85
+## en48/rerun/r09_n7_und_2c8804da/runs/sig_en7_und.txt
+n=7: end states 2121: T(2,5)-type 356, T(2,13)-type 1765, other torus words 0; (end state, valid permutation) pairs {'T2P': 3530, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3530, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 67
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 70, abelian coordinate 1, key weight 103
+## en48/rerun/r12_n8_und_4ad93910/runs/sig_en8_und.txt
+n=8: end states 2120: T(2,5)-type 356, T(2,15)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 76
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 82, abelian coordinate 1, key weight 121
+## en48/rerun/r15_n9_und_d158e85c/runs/sig_en9_und.txt
+n=9: end states 2828: T(2,5)-type 580, T(2,17)-type 2248, other torus words 0; (end state, valid permutation) pairs {'T2P': 4496, 'T25': 1160}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 4496, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 85
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1160, distinct D-cosets 1; key syllables 94, abelian coordinate 1, key weight 139
+## en48/rerun/r16_n9_und_4dbeb5e5/runs/sig_en9_und.txt
+n=9: end states 2746: T(2,5)-type 539, T(2,17)-type 2207, other torus words 0; (end state, valid permutation) pairs {'T2P': 4414, 'T25': 1078}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 4414, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 85
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1078, distinct D-cosets 1; key syllables 94, abelian coordinate 1, key weight 139
+## en48/rerun/r17_n9_und_b3dbc9b1/runs/sig_en9_und.txt
+n=9: end states 2120: T(2,5)-type 356, T(2,17)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 85
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 94, abelian coordinate 1, key weight 139
+## en48/rerun/r18_n9_undd2_b3dbc9b1/runs/sig_en9_undd2.txt
+n=9: end states 8791: T(2,5)-type 1767, T(2,17)-type 7010, other torus words 14; (end state, valid permutation) pairs {'T2P': 14020, 'T25': 3534}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 14020, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 85
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 3534, distinct D-cosets 1; key syllables 94, abelian coordinate 1, key weight 139
+## en48/rerun/r19_n9_undd2_81cbaa2b/runs/sig_en9_undd2.txt
+n=9: end states 10437: T(2,5)-type 2453, T(2,17)-type 7970, other torus words 14; (end state, valid permutation) pairs {'T2P': 15940, 'T25': 4906}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 15940, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 85
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 4906, distinct D-cosets 1; key syllables 94, abelian coordinate 1, key weight 139
+## en48/rerun/r20_n9_undd4_b3dbc9b1/runs/sig_en9_undd4.txt
+n=9: end states 31748: T(2,5)-type 6130, T(2,17)-type 25552, other torus words 66; (end state, valid permutation) pairs {'T2P': 51104, 'T25': 12260}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 51104, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 85
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 12260, distinct D-cosets 1; key syllables 94, abelian coordinate 1, key weight 139
+## en48/rerun/r21_n9_undf2_b3dbc9b1/runs/sig_en9_undf2.txt
+n=9: end states 2120: T(2,5)-type 356, T(2,17)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 85
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 94, abelian coordinate 1, key weight 139
+## en48/rerun/r24_n10_und_b066da8d/runs/sig_en10_und.txt
+n=10: end states 2120: T(2,5)-type 356, T(2,19)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 94
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 106, abelian coordinate 1, key weight 157
+## en48/rerun/r25_n10_und_8bfe2bb2/runs/sig_en10_und.txt
+n=10: end states 3010: T(2,5)-type 634, T(2,19)-type 2376, other torus words 0; (end state, valid permutation) pairs {'T2P': 4752, 'T25': 1268}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 4752, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 94
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1268, distinct D-cosets 1; key syllables 106, abelian coordinate 1, key weight 157
+## en48/rerun/r26_n10_und_f6c898d1/runs/sig_en10_und.txt
+n=10: end states 2908: T(2,5)-type 583, T(2,19)-type 2325, other torus words 0; (end state, valid permutation) pairs {'T2P': 4650, 'T25': 1166}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 4650, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 94
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1166, distinct D-cosets 1; key syllables 106, abelian coordinate 1, key weight 157
+## en48/rerun/r27_n10_undd2_b066da8d/runs/sig_en10_undd2.txt
+n=10: end states 8791: T(2,5)-type 1767, T(2,19)-type 7010, other torus words 14; (end state, valid permutation) pairs {'T2P': 14020, 'T25': 3534}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 14020, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 94
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 3534, distinct D-cosets 1; key syllables 106, abelian coordinate 1, key weight 157
+## en48/rerun/r28_n10_undd4_b066da8d/runs/sig_en10_undd4.txt
+n=10: end states 32983: T(2,5)-type 6525, T(2,19)-type 26392, other torus words 66; (end state, valid permutation) pairs {'T2P': 52784, 'T25': 13050}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 52784, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 94
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 13050, distinct D-cosets 1; key syllables 106, abelian coordinate 1, key weight 157
+## en48/rerun/r31_n11_und_c0f71967/runs/sig_en11_und.txt
+n=11: end states 2120: T(2,5)-type 356, T(2,21)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 103
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 118, abelian coordinate 1, key weight 175
+## en48/rerun/r32_n11_und_2d054f48/runs/sig_en11_und.txt
+n=11: end states 3192: T(2,5)-type 688, T(2,21)-type 2504, other torus words 0; (end state, valid permutation) pairs {'T2P': 5008, 'T25': 1376}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5008, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 103
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1376, distinct D-cosets 1; key syllables 118, abelian coordinate 1, key weight 175
+## en48/rerun/r33_n11_und_85556c23/runs/sig_en11_und.txt
+n=11: end states 3070: T(2,5)-type 627, T(2,21)-type 2443, other torus words 0; (end state, valid permutation) pairs {'T2P': 4886, 'T25': 1254}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 4886, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 103
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1254, distinct D-cosets 1; key syllables 118, abelian coordinate 1, key weight 175
+## en48/rerun/r34_n11_undd2_c0f71967/runs/sig_en11_undd2.txt
+n=11: end states 8791: T(2,5)-type 1767, T(2,21)-type 7010, other torus words 14; (end state, valid permutation) pairs {'T2P': 14020, 'T25': 3534}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 14020, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 103
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 3534, distinct D-cosets 1; key syllables 118, abelian coordinate 1, key weight 175
+## en48/rerun/r35_n11_undd4_c0f71967/runs/sig_en11_undd4.txt
+n=11: end states 34187: T(2,5)-type 6905, T(2,21)-type 27216, other torus words 66; (end state, valid permutation) pairs {'T2P': 54432, 'T25': 13810}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 54432, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 103
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 13810, distinct D-cosets 1; key syllables 118, abelian coordinate 1, key weight 175
+## en48/rerun/r38_n12_und_3e79468b/runs/sig_en12_und.txt
+n=12: end states 2120: T(2,5)-type 356, T(2,23)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 112
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 130, abelian coordinate 1, key weight 193
+## en48/rerun/r39_n12_und_741fdf3e/runs/sig_en12_und.txt
+n=12: end states 3232: T(2,5)-type 671, T(2,23)-type 2561, other torus words 0; (end state, valid permutation) pairs {'T2P': 5122, 'T25': 1342}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5122, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 112
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1342, distinct D-cosets 1; key syllables 130, abelian coordinate 1, key weight 193
+## en48/rerun/r40_n12_und_e3a3a200/runs/sig_en12_und.txt
+n=12: end states 3374: T(2,5)-type 742, T(2,23)-type 2632, other torus words 0; (end state, valid permutation) pairs {'T2P': 5264, 'T25': 1484}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5264, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 112
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1484, distinct D-cosets 1; key syllables 130, abelian coordinate 1, key weight 193
+## en48/rerun/r41_n12_und_3e9d7a98/runs/sig_en12_und.txt
+n=12: end states 3232: T(2,5)-type 671, T(2,23)-type 2561, other torus words 0; (end state, valid permutation) pairs {'T2P': 5122, 'T25': 1342}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5122, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 112
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1342, distinct D-cosets 1; key syllables 130, abelian coordinate 1, key weight 193
+## en48/rerun/r42_n12_undd2_3e79468b/runs/sig_en12_undd2.txt
+n=12: end states 8791: T(2,5)-type 1767, T(2,23)-type 7010, other torus words 14; (end state, valid permutation) pairs {'T2P': 14020, 'T25': 3534}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 14020, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 112
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 3534, distinct D-cosets 1; key syllables 130, abelian coordinate 1, key weight 193
+## en48/rerun/r43_n13_und_f290d179/runs/sig_en13_und.txt
+n=13: end states 2120: T(2,5)-type 356, T(2,25)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 121
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 142, abelian coordinate 1, key weight 211
+## en48/rerun/r44_n13_undd2_f290d179/runs/sig_en13_undd2.txt
+n=13: end states 8791: T(2,5)-type 1767, T(2,25)-type 7010, other torus words 14; (end state, valid permutation) pairs {'T2P': 14020, 'T25': 3534}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 14020, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 121
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 3534, distinct D-cosets 1; key syllables 142, abelian coordinate 1, key weight 211
+## en48/rerun/r45_n13_undd4_f290d179/runs/sig_en13_undd4.txt
+n=13: end states 36595: T(2,5)-type 7665, T(2,25)-type 28864, other torus words 66; (end state, valid permutation) pairs {'T2P': 57728, 'T25': 15330}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 57728, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 121
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 15330, distinct D-cosets 1; key syllables 142, abelian coordinate 1, key weight 211
+## en48/rerun/r46_n13_undf2_f290d179/runs/sig_en13_undf2.txt
+n=13: end states 2120: T(2,5)-type 356, T(2,25)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 121
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 142, abelian coordinate 1, key weight 211
+## en48/rerun/r47_n14_und_f290afcf/runs/sig_en14_und.txt
+n=14: end states 3738: T(2,5)-type 850, T(2,27)-type 2888, other torus words 0; (end state, valid permutation) pairs {'T2P': 5776, 'T25': 1700}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5776, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 130
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1700, distinct D-cosets 1; key syllables 154, abelian coordinate 1, key weight 229
+## en48/rerun/r48_n14_und_52b30957/runs/sig_en14_und.txt
+n=14: end states 3556: T(2,5)-type 759, T(2,27)-type 2797, other torus words 0; (end state, valid permutation) pairs {'T2P': 5594, 'T25': 1518}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5594, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 130
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1518, distinct D-cosets 1; key syllables 154, abelian coordinate 1, key weight 229
+## en48/rerun/r49_n14_und_a20b8d0e/runs/sig_en14_und.txt
+n=14: end states 2120: T(2,5)-type 356, T(2,27)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 130
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 154, abelian coordinate 1, key weight 229
+## en48/rerun/r50_n14_und_0025b15a/runs/sig_en14_und.txt
+n=14: end states 3556: T(2,5)-type 759, T(2,27)-type 2797, other torus words 0; (end state, valid permutation) pairs {'T2P': 5594, 'T25': 1518}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5594, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 130
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1518, distinct D-cosets 1; key syllables 154, abelian coordinate 1, key weight 229
+## en48/rerun/r51_n14_und_2e8959ad/runs/sig_en14_und.txt
+n=14: end states 3738: T(2,5)-type 850, T(2,27)-type 2888, other torus words 0; (end state, valid permutation) pairs {'T2P': 5776, 'T25': 1700}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5776, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 130
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1700, distinct D-cosets 1; key syllables 154, abelian coordinate 1, key weight 229
+## en48/rerun/r52_n14_undd2_a20b8d0e/runs/sig_en14_undd2.txt
+n=14: end states 8791: T(2,5)-type 1767, T(2,27)-type 7010, other torus words 14; (end state, valid permutation) pairs {'T2P': 14020, 'T25': 3534}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 14020, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 130
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 3534, distinct D-cosets 1; key syllables 154, abelian coordinate 1, key weight 229
+## en48/rerun/r53_n14_undd4_a20b8d0e/runs/sig_en14_undd4.txt
+n=14: end states 37799: T(2,5)-type 8045, T(2,27)-type 29688, other torus words 66; (end state, valid permutation) pairs {'T2P': 59376, 'T25': 16090}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 59376, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 130
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 16090, distinct D-cosets 1; key syllables 154, abelian coordinate 1, key weight 229
+## en48/rerun/r54_n15_und_b1e5595c/runs/sig_en15_und.txt
+n=15: end states 2120: T(2,5)-type 356, T(2,29)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 139
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 166, abelian coordinate 1, key weight 247
+## en48/rerun/r55_n15_und_66d55ea6/runs/sig_en15_und.txt
+n=15: end states 3718: T(2,5)-type 803, T(2,29)-type 2915, other torus words 0; (end state, valid permutation) pairs {'T2P': 5830, 'T25': 1606}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5830, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 139
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1606, distinct D-cosets 1; key syllables 166, abelian coordinate 1, key weight 247
+## en48/rerun/r56_n15_und_edaba724/runs/sig_en15_und.txt
+n=15: end states 3920: T(2,5)-type 904, T(2,29)-type 3016, other torus words 0; (end state, valid permutation) pairs {'T2P': 6032, 'T25': 1808}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 6032, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 139
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1808, distinct D-cosets 1; key syllables 166, abelian coordinate 1, key weight 247
+## en48/rerun/r57_n15_undd2_b1e5595c/runs/sig_en15_undd2.txt
+n=15: end states 8791: T(2,5)-type 1767, T(2,29)-type 7010, other torus words 14; (end state, valid permutation) pairs {'T2P': 14020, 'T25': 3534}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 14020, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 139
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 3534, distinct D-cosets 1; key syllables 166, abelian coordinate 1, key weight 247
+## en48/rerun/r58_n16_und_7df13e4c/runs/sig_en16_und.txt
+n=16: end states 2120: T(2,5)-type 356, T(2,31)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 148
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 178, abelian coordinate 1, key weight 265
+## en48/rerun/r59_n16_und_fa89a848/runs/sig_en16_und.txt
+n=16: end states 3880: T(2,5)-type 847, T(2,31)-type 3033, other torus words 0; (end state, valid permutation) pairs {'T2P': 6066, 'T25': 1694}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 6066, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 148
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1694, distinct D-cosets 1; key syllables 178, abelian coordinate 1, key weight 265
+## en48/rerun/r60_n16_und_66d65c84/runs/sig_en16_und.txt
+n=16: end states 4102: T(2,5)-type 958, T(2,31)-type 3144, other torus words 0; (end state, valid permutation) pairs {'T2P': 6288, 'T25': 1916}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 6288, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 148
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1916, distinct D-cosets 1; key syllables 178, abelian coordinate 1, key weight 265
+## en48/rerun/r61_n16_undd2_7df13e4c/runs/sig_en16_undd2.txt
+n=16: end states 8791: T(2,5)-type 1767, T(2,31)-type 7010, other torus words 14; (end state, valid permutation) pairs {'T2P': 14020, 'T25': 3534}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 14020, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 148
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 3534, distinct D-cosets 1; key syllables 178, abelian coordinate 1, key weight 265
+## en48/rerun/r62_n17_und_9909c5da/runs/sig_en17_und.txt
+n=17: end states 2120: T(2,5)-type 356, T(2,33)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 157
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 190, abelian coordinate 1, key weight 283
+## en48/rerun/r63_n17_und_bf0e23b3/runs/sig_en17_und.txt
+n=17: end states 4042: T(2,5)-type 891, T(2,33)-type 3151, other torus words 0; (end state, valid permutation) pairs {'T2P': 6302, 'T25': 1782}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 6302, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 157
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1782, distinct D-cosets 1; key syllables 190, abelian coordinate 1, key weight 283
+## en48/rerun/r64_n17_und_40e990d6/runs/sig_en17_und.txt
+n=17: end states 4284: T(2,5)-type 1012, T(2,33)-type 3272, other torus words 0; (end state, valid permutation) pairs {'T2P': 6544, 'T25': 2024}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 6544, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 157
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 2024, distinct D-cosets 1; key syllables 190, abelian coordinate 1, key weight 283
+## en48/rerun/r65_n17_undf2_9909c5da/runs/sig_en17_undf2.txt
+n=17: end states 2120: T(2,5)-type 356, T(2,33)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 157
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 190, abelian coordinate 1, key weight 283
+## en48/rerun/test9/runs/sig_en9_und.txt
+n=9: end states 2120: T(2,5)-type 356, T(2,17)-type 1764, other torus words 0; (end state, valid permutation) pairs {'T2P': 3528, 'T25': 712}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 3528, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 85
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 712, distinct D-cosets 1; key syllables 94, abelian coordinate 1, key weight 139
+## en48/rerun/w09_sl/runs/sig_en9_und.txt
+n=9: end states 2828: T(2,5)-type 580, T(2,17)-type 2248, other torus words 0; (end state, valid permutation) pairs {'T2P': 4496, 'T25': 1160}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 4496, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 85
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1160, distinct D-cosets 1; key syllables 94, abelian coordinate 1, key weight 139
+## en48/rerun/w13_sl/runs/sig_en13_und.txt
+n=13: end states 3556: T(2,5)-type 796, T(2,25)-type 2760, other torus words 0; (end state, valid permutation) pairs {'T2P': 5520, 'T25': 1592}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5520, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 121
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1592, distinct D-cosets 1; key syllables 142, abelian coordinate 1, key weight 211
+## en48/rerun/w17_sl/runs/sig_en17_und.txt
+n=17: end states 4284: T(2,5)-type 1012, T(2,33)-type 3272, other torus words 0; (end state, valid permutation) pairs {'T2P': 6544, 'T25': 2024}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 6544, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 157
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 2024, distinct D-cosets 1; key syllables 190, abelian coordinate 1, key weight 283
+## en48/rerun/w18_sl/runs/sig_en18_und.txt
+n=18: end states 4466: T(2,5)-type 1066, T(2,35)-type 3400, other torus words 0; (end state, valid permutation) pairs {'T2P': 6800, 'T25': 2132}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 6800, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 166
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 2132, distinct D-cosets 1; key syllables 202, abelian coordinate 1, key weight 301
+## en48/rerun/w18_tb/runs/sig_en18_und.txt
+n=18: end states 4204: T(2,5)-type 935, T(2,35)-type 3269, other torus words 0; (end state, valid permutation) pairs {'T2P': 6538, 'T25': 1870}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 6538, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 166
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1870, distinct D-cosets 1; key syllables 202, abelian coordinate 1, key weight 301
+## en48/rerun/w19_sl/runs/sig_en19_und.txt
+n=19: end states 4648: T(2,5)-type 1120, T(2,37)-type 3528, other torus words 0; (end state, valid permutation) pairs {'T2P': 7056, 'T25': 2240}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 7056, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 175
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 2240, distinct D-cosets 1; key syllables 214, abelian coordinate 1, key weight 319
+## en48/rerun/w19_tb/runs/sig_en19_und.txt
+n=19: end states 4366: T(2,5)-type 979, T(2,37)-type 3387, other torus words 0; (end state, valid permutation) pairs {'T2P': 6774, 'T25': 1958}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 6774, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 175
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1958, distinct D-cosets 1; key syllables 214, abelian coordinate 1, key weight 319
+## en48/rerun/w20_sl/runs/sig_en20_und.txt
+n=20: end states 4830: T(2,5)-type 1174, T(2,39)-type 3656, other torus words 0; (end state, valid permutation) pairs {'T2P': 7312, 'T25': 2348}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 7312, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 184
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 2348, distinct D-cosets 1; key syllables 226, abelian coordinate 1, key weight 337
+## en48/rerun/w20_tb/runs/sig_en20_und.txt
+n=20: end states 4528: T(2,5)-type 1023, T(2,39)-type 3505, other torus words 0; (end state, valid permutation) pairs {'T2P': 7010, 'T25': 2046}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 7010, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 184
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 2046, distinct D-cosets 1; key syllables 226, abelian coordinate 1, key weight 337
+## en48/rerun/w30_sl/runs/sig_en30_und.txt
+n=30: end states 6650: T(2,5)-type 1714, T(2,59)-type 4936, other torus words 0; (end state, valid permutation) pairs {'T2P': 9872, 'T25': 3428}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 9872, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 274
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 3428, distinct D-cosets 1; key syllables 346, abelian coordinate 1, key weight 517
+## en48/rerun/w30_tb/runs/sig_en30_und.txt
+n=30: end states 6148: T(2,5)-type 1463, T(2,59)-type 4685, other torus words 0; (end state, valid permutation) pairs {'T2P': 9370, 'T25': 2926}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 9370, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 274
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 2926, distinct D-cosets 1; key syllables 346, abelian coordinate 1, key weight 517
+## en49/f1seed/n10/rerun/f1s10/runs/sig_en10_und.txt
+n=10: end states 3010: T(2,5)-type 634, T(2,19)-type 2376, other torus words 0; (end state, valid permutation) pairs {'T2P': 4752, 'T25': 1268}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 4752, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 94
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1268, distinct D-cosets 1; key syllables 106, abelian coordinate 1, key weight 157
+## en49/f1seed/n11/rerun/f1s11/runs/sig_en11_und.txt
+n=11: end states 3192: T(2,5)-type 688, T(2,21)-type 2504, other torus words 0; (end state, valid permutation) pairs {'T2P': 5008, 'T25': 1376}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5008, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 103
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1376, distinct D-cosets 1; key syllables 118, abelian coordinate 1, key weight 175
+## en49/f1seed/n12/rerun/f1s12/runs/sig_en12_und.txt
+n=12: end states 3374: T(2,5)-type 742, T(2,23)-type 2632, other torus words 0; (end state, valid permutation) pairs {'T2P': 5264, 'T25': 1484}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5264, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 112
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1484, distinct D-cosets 1; key syllables 130, abelian coordinate 1, key weight 193
+## en49/f1seed/n9/rerun/f1s9/runs/sig_en9_und.txt
+n=9: end states 2828: T(2,5)-type 580, T(2,17)-type 2248, other torus words 0; (end state, valid permutation) pairs {'T2P': 4496, 'T25': 1160}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 4496, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 85
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1160, distinct D-cosets 1; key syllables 94, abelian coordinate 1, key weight 139
+## en50/f1seed/n13/rerun/f1s13/runs/sig_en13_und.txt
+n=13: end states 3556: T(2,5)-type 796, T(2,25)-type 2760, other torus words 0; (end state, valid permutation) pairs {'T2P': 5520, 'T25': 1592}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5520, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 121
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1592, distinct D-cosets 1; key syllables 142, abelian coordinate 1, key weight 211
+## en50/f1seed/n14/rerun/f1s14/runs/sig_en14_und.txt
+n=14: end states 3738: T(2,5)-type 850, T(2,27)-type 2888, other torus words 0; (end state, valid permutation) pairs {'T2P': 5776, 'T25': 1700}
+  family T2P f0 = [W_E] in G_{R_n}: (end state, permutation, frame) entries 5776, distinct D-cosets 1; key syllables 22, abelian coordinate 1, key weight 130
+  family T25 f1 = [R_n] in G_{W_E}: (end state, permutation, frame) entries 1700, distinct D-cosets 1; key syllables 154, abelian coordinate 1, key weight 229
+# Part 7: python3 experiments/round50_en_whred.py W_E <the extra torus words of the cap-raised runs and of n = 5>
+xyXYYYXYYYXyxyyy -> xyXXXyx by ['x->xY', 'x->xY', 'x->xY']; canonical form up to rotation, inversion and signed letter permutation: XXXYxxY
+XYXYYXYXYxyyxyxyyxY -> XXYxxxY by ['x->xY', 'y->yX', 'x->xY']; canonical form up to rotation, inversion and signed letter permutation: XXXYxxY
+XYxYxYYxYxYXyyXyXyy -> XYxxYXX by ['x->xy', 'y->yx', 'x->xy']; canonical form up to rotation, inversion and signed letter permutation: XXXYxxY
+XXYXXYxyxxyxY -> XXYxxxY by ['y->yX', 'x->xY']; canonical form up to rotation, inversion and signed letter permutation: XXXYxxY
+XYxYxYXyXy -> XYxxYXX by ['x->xy']; canonical form up to rotation, inversion and signed letter permutation: XXXYxxY
+XYXYXyxyxy -> yXXXyxx by ['x->xY']; canonical form up to rotation, inversion and signed letter permutation: XXXYxxY
+XYYXYYXyxyyxy -> yXXXyxx by ['x->xY', 'x->xY']; canonical form up to rotation, inversion and signed letter permutation: XXXYxxY
+
+# Part 8: the extra torus end states of the cap-raised runs (and n = 5), transported through alpha = A_t^{-1} pi A_E: python3 experiments/round50_en_torusfam_other.py SIG n  (D-coset ((-2, 1), (-3, 1)) = min D, i.e. the frames lie in D)
+## en48/rerun/r18_n9_undd2_b3dbc9b1/runs/sig_en9_undd2.txt
+n=9: (end state, pi) pairs 28; end states with a transported partner in f1 14; other end states 14; pairs with alpha^{-1}(W) ~ R_n^{+-1} in G_{W_E} 28
+   D-cosets of the ordinary f1 entries: {((-2, 1), (-3, 1)): 3534}; of the transported entries: {((-2, 1), (-3, 1)): 28}; transported cosets within the f1 cosets: True
+## en48/rerun/r19_n9_undd2_81cbaa2b/runs/sig_en9_undd2.txt
+n=9: (end state, pi) pairs 28; end states with a transported partner in f1 14; other end states 14; pairs with alpha^{-1}(W) ~ R_n^{+-1} in G_{W_E} 28
+   D-cosets of the ordinary f1 entries: {((-2, 1), (-3, 1)): 4906}; of the transported entries: {((-2, 1), (-3, 1)): 28}; transported cosets within the f1 cosets: True
+## en48/rerun/r20_n9_undd4_b3dbc9b1/runs/sig_en9_undd4.txt
+n=9: (end state, pi) pairs 132; end states with a transported partner in f1 66; other end states 66; pairs with alpha^{-1}(W) ~ R_n^{+-1} in G_{W_E} 132
+   D-cosets of the ordinary f1 entries: {((-2, 1), (-3, 1)): 12260}; of the transported entries: {((-2, 1), (-3, 1)): 132}; transported cosets within the f1 cosets: True
+## en48/rerun/r27_n10_undd2_b066da8d/runs/sig_en10_undd2.txt
+n=10: (end state, pi) pairs 28; end states with a transported partner in f1 14; other end states 14; pairs with alpha^{-1}(W) ~ R_n^{+-1} in G_{W_E} 28
+   D-cosets of the ordinary f1 entries: {((-2, 1), (-3, 1)): 3534}; of the transported entries: {((-2, 1), (-3, 1)): 28}; transported cosets within the f1 cosets: True
+## en48/rerun/r28_n10_undd4_b066da8d/runs/sig_en10_undd4.txt
+n=10: (end state, pi) pairs 132; end states with a transported partner in f1 66; other end states 66; pairs with alpha^{-1}(W) ~ R_n^{+-1} in G_{W_E} 132
+   D-cosets of the ordinary f1 entries: {((-2, 1), (-3, 1)): 13050}; of the transported entries: {((-2, 1), (-3, 1)): 132}; transported cosets within the f1 cosets: True
+## en48/rerun/r34_n11_undd2_c0f71967/runs/sig_en11_undd2.txt
+n=11: (end state, pi) pairs 28; end states with a transported partner in f1 14; other end states 14; pairs with alpha^{-1}(W) ~ R_n^{+-1} in G_{W_E} 28
+   D-cosets of the ordinary f1 entries: {((-2, 1), (-3, 1)): 3534}; of the transported entries: {((-2, 1), (-3, 1)): 28}; transported cosets within the f1 cosets: True
+## en48/rerun/r35_n11_undd4_c0f71967/runs/sig_en11_undd4.txt
+n=11: (end state, pi) pairs 132; end states with a transported partner in f1 66; other end states 66; pairs with alpha^{-1}(W) ~ R_n^{+-1} in G_{W_E} 132
+   D-cosets of the ordinary f1 entries: {((-2, 1), (-3, 1)): 13810}; of the transported entries: {((-2, 1), (-3, 1)): 132}; transported cosets within the f1 cosets: True
+## en48/rerun/r42_n12_undd2_3e79468b/runs/sig_en12_undd2.txt
+n=12: (end state, pi) pairs 28; end states with a transported partner in f1 14; other end states 14; pairs with alpha^{-1}(W) ~ R_n^{+-1} in G_{W_E} 28
+   D-cosets of the ordinary f1 entries: {((-2, 1), (-3, 1)): 3534}; of the transported entries: {((-2, 1), (-3, 1)): 28}; transported cosets within the f1 cosets: True
+## en48/rerun/r44_n13_undd2_f290d179/runs/sig_en13_undd2.txt
+n=13: (end state, pi) pairs 28; end states with a transported partner in f1 14; other end states 14; pairs with alpha^{-1}(W) ~ R_n^{+-1} in G_{W_E} 28
+   D-cosets of the ordinary f1 entries: {((-2, 1), (-3, 1)): 3534}; of the transported entries: {((-2, 1), (-3, 1)): 28}; transported cosets within the f1 cosets: True
+## en48/rerun/r45_n13_undd4_f290d179/runs/sig_en13_undd4.txt
+n=13: (end state, pi) pairs 132; end states with a transported partner in f1 66; other end states 66; pairs with alpha^{-1}(W) ~ R_n^{+-1} in G_{W_E} 132
+   D-cosets of the ordinary f1 entries: {((-2, 1), (-3, 1)): 15330}; of the transported entries: {((-2, 1), (-3, 1)): 132}; transported cosets within the f1 cosets: True
+## en48/rerun/r52_n14_undd2_a20b8d0e/runs/sig_en14_undd2.txt
+n=14: (end state, pi) pairs 28; end states with a transported partner in f1 14; other end states 14; pairs with alpha^{-1}(W) ~ R_n^{+-1} in G_{W_E} 28
+   D-cosets of the ordinary f1 entries: {((-2, 1), (-3, 1)): 3534}; of the transported entries: {((-2, 1), (-3, 1)): 28}; transported cosets within the f1 cosets: True
+## en48/rerun/r53_n14_undd4_a20b8d0e/runs/sig_en14_undd4.txt
+n=14: (end state, pi) pairs 132; end states with a transported partner in f1 66; other end states 66; pairs with alpha^{-1}(W) ~ R_n^{+-1} in G_{W_E} 132
+   D-cosets of the ordinary f1 entries: {((-2, 1), (-3, 1)): 16090}; of the transported entries: {((-2, 1), (-3, 1)): 132}; transported cosets within the f1 cosets: True
+## en48/rerun/r57_n15_undd2_b1e5595c/runs/sig_en15_undd2.txt
+n=15: (end state, pi) pairs 28; end states with a transported partner in f1 14; other end states 14; pairs with alpha^{-1}(W) ~ R_n^{+-1} in G_{W_E} 28
+   D-cosets of the ordinary f1 entries: {((-2, 1), (-3, 1)): 3534}; of the transported entries: {((-2, 1), (-3, 1)): 28}; transported cosets within the f1 cosets: True
+## en48/rerun/r61_n16_undd2_7df13e4c/runs/sig_en16_undd2.txt
+n=16: (end state, pi) pairs 28; end states with a transported partner in f1 14; other end states 14; pairs with alpha^{-1}(W) ~ R_n^{+-1} in G_{W_E} 28
+   D-cosets of the ordinary f1 entries: {((-2, 1), (-3, 1)): 3534}; of the transported entries: {((-2, 1), (-3, 1)): 28}; transported cosets within the f1 cosets: True
+## en48/rerun/r03_n5_und_f746c1a3/runs/sig_en5_und.txt
+n=5: (end state, pi) pairs 28; end states with a transported partner in f1 14; other end states 14; pairs with alpha^{-1}(W) ~ R_n^{+-1} in G_{W_E} 28
+   D-cosets of the ordinary f1 entries: {((-2, 1), (-3, 1)): 654}; of the transported entries: {((-2, 1), (-3, 1)): 28}; transported cosets within the f1 cosets: True
+## control: python3 experiments/round50_en_torusfam_other.py en48/rerun/r20_n9_undd4_b3dbc9b1/runs/sig_en9_undd4.txt 9 control
+n=9 (control: ordinary T(2,5)-type end states): (end state, pi) pairs 732; control end states 300; end states with a transported partner in f1 366; other end states 66; pairs with alpha^{-1}(W) ~ R_n^{+-1} in G_{W_E} 732
+   D-cosets of the ordinary f1 entries: {((-2, 1), (-3, 1)): 12260}; of the transported entries: {((-2, 1), (-3, 1)): 732}; transported cosets within the f1 cosets: True
+
+# Part 9: independent second check (explicit alpha, alpha^{-1} as word pairs; Round 48 f1 test): python3 experiments/round50_en_torusfam_other_check.py SIG n
+## en48/rerun/r18_n9_undd2_b3dbc9b1/runs/sig_en9_undd2.txt
+n=9: (end state, pi) with alpha(W_E) ~ t^{+-1} 28; ... and alpha^{-1}(W) passes the R48 f1 test 28; end states with some alpha passing 14; other end states 14
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> xyXyyX, y -> xYY) used 7 times
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> yyXYxYYxYY, y -> yyX) used 7 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YXYYXyxyyxyyxy, y -> YXY) used 7 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YYXY, y -> yxy) used 7 times
+## en48/rerun/r19_n9_undd2_81cbaa2b/runs/sig_en9_undd2.txt
+n=9: (end state, pi) with alpha(W_E) ~ t^{+-1} 28; ... and alpha^{-1}(W) passes the R48 f1 test 28; end states with some alpha passing 14; other end states 14
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> xyXyyX, y -> xYY) used 7 times
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> yyXYxYYxYY, y -> yyX) used 7 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YXYYXyxyyxyyxy, y -> YXY) used 7 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YYXY, y -> yxy) used 7 times
+## en48/rerun/r20_n9_undd4_b3dbc9b1/runs/sig_en9_undd4.txt
+n=9: (end state, pi) with alpha(W_E) ~ t^{+-1} 132; ... and alpha^{-1}(W) passes the R48 f1 test 132; end states with some alpha passing 66; other end states 66
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> xyXyyX, y -> xYY) used 36 times
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> yyXYxYYxYY, y -> yyX) used 36 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YXYYXyxyyxyyxy, y -> YXY) used 30 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YYXY, y -> yxy) used 30 times
+## en48/rerun/r27_n10_undd2_b066da8d/runs/sig_en10_undd2.txt
+n=10: (end state, pi) with alpha(W_E) ~ t^{+-1} 28; ... and alpha^{-1}(W) passes the R48 f1 test 28; end states with some alpha passing 14; other end states 14
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> xyXyyX, y -> xYY) used 7 times
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> yyXYxYYxYY, y -> yyX) used 7 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YXYYXyxyyxyyxy, y -> YXY) used 7 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YYXY, y -> yxy) used 7 times
+## en48/rerun/r28_n10_undd4_b066da8d/runs/sig_en10_undd4.txt
+n=10: (end state, pi) with alpha(W_E) ~ t^{+-1} 132; ... and alpha^{-1}(W) passes the R48 f1 test 132; end states with some alpha passing 66; other end states 66
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> xyXyyX, y -> xYY) used 36 times
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> yyXYxYYxYY, y -> yyX) used 36 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YXYYXyxyyxyyxy, y -> YXY) used 30 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YYXY, y -> yxy) used 30 times
+## en48/rerun/r34_n11_undd2_c0f71967/runs/sig_en11_undd2.txt
+n=11: (end state, pi) with alpha(W_E) ~ t^{+-1} 28; ... and alpha^{-1}(W) passes the R48 f1 test 28; end states with some alpha passing 14; other end states 14
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> xyXyyX, y -> xYY) used 7 times
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> yyXYxYYxYY, y -> yyX) used 7 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YXYYXyxyyxyyxy, y -> YXY) used 7 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YYXY, y -> yxy) used 7 times
+## en48/rerun/r35_n11_undd4_c0f71967/runs/sig_en11_undd4.txt
+n=11: (end state, pi) with alpha(W_E) ~ t^{+-1} 132; ... and alpha^{-1}(W) passes the R48 f1 test 132; end states with some alpha passing 66; other end states 66
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> xyXyyX, y -> xYY) used 36 times
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> yyXYxYYxYY, y -> yyX) used 36 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YXYYXyxyyxyyxy, y -> YXY) used 30 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YYXY, y -> yxy) used 30 times
+## en48/rerun/r42_n12_undd2_3e79468b/runs/sig_en12_undd2.txt
+n=12: (end state, pi) with alpha(W_E) ~ t^{+-1} 28; ... and alpha^{-1}(W) passes the R48 f1 test 28; end states with some alpha passing 14; other end states 14
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> xyXyyX, y -> xYY) used 7 times
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> yyXYxYYxYY, y -> yyX) used 7 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YXYYXyxyyxyyxy, y -> YXY) used 7 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YYXY, y -> yxy) used 7 times
+## en48/rerun/r44_n13_undd2_f290d179/runs/sig_en13_undd2.txt
+n=13: (end state, pi) with alpha(W_E) ~ t^{+-1} 28; ... and alpha^{-1}(W) passes the R48 f1 test 28; end states with some alpha passing 14; other end states 14
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> xyXyyX, y -> xYY) used 7 times
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> yyXYxYYxYY, y -> yyX) used 7 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YXYYXyxyyxyyxy, y -> YXY) used 7 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YYXY, y -> yxy) used 7 times
+## en48/rerun/r45_n13_undd4_f290d179/runs/sig_en13_undd4.txt
+n=13: (end state, pi) with alpha(W_E) ~ t^{+-1} 132; ... and alpha^{-1}(W) passes the R48 f1 test 132; end states with some alpha passing 66; other end states 66
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> xyXyyX, y -> xYY) used 36 times
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> yyXYxYYxYY, y -> yyX) used 36 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YXYYXyxyyxyyxy, y -> YXY) used 30 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YYXY, y -> yxy) used 30 times
+## en48/rerun/r52_n14_undd2_a20b8d0e/runs/sig_en14_undd2.txt
+n=14: (end state, pi) with alpha(W_E) ~ t^{+-1} 28; ... and alpha^{-1}(W) passes the R48 f1 test 28; end states with some alpha passing 14; other end states 14
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> xyXyyX, y -> xYY) used 7 times
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> yyXYxYYxYY, y -> yyX) used 7 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YXYYXyxyyxyyxy, y -> YXY) used 7 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YYXY, y -> yxy) used 7 times
+## en48/rerun/r53_n14_undd4_a20b8d0e/runs/sig_en14_undd4.txt
+n=14: (end state, pi) with alpha(W_E) ~ t^{+-1} 132; ... and alpha^{-1}(W) passes the R48 f1 test 132; end states with some alpha passing 66; other end states 66
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> xyXyyX, y -> xYY) used 36 times
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> yyXYxYYxYY, y -> yyX) used 36 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YXYYXyxyyxyyxy, y -> YXY) used 30 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YYXY, y -> yxy) used 30 times
+## en48/rerun/r57_n15_undd2_b1e5595c/runs/sig_en15_undd2.txt
+n=15: (end state, pi) with alpha(W_E) ~ t^{+-1} 28; ... and alpha^{-1}(W) passes the R48 f1 test 28; end states with some alpha passing 14; other end states 14
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> xyXyyX, y -> xYY) used 7 times
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> yyXYxYYxYY, y -> yyX) used 7 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YXYYXyxyyxyyxy, y -> YXY) used 7 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YYXY, y -> yxy) used 7 times
+## en48/rerun/r61_n16_undd2_7df13e4c/runs/sig_en16_undd2.txt
+n=16: (end state, pi) with alpha(W_E) ~ t^{+-1} 28; ... and alpha^{-1}(W) passes the R48 f1 test 28; end states with some alpha passing 14; other end states 14
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> xyXyyX, y -> xYY) used 7 times
+   t = xyXyXyyXyXyxYYxYxYY: alpha = (x -> yyXYxYYxYY, y -> yyX) used 7 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YXYYXyxyyxyyxy, y -> YXY) used 7 times
+   t = xyxyXYYXYXYYXyxyxyy: alpha = (x -> YYXY, y -> yxy) used 7 times
+## en48/rerun/r03_n5_und_f746c1a3/runs/sig_en5_und.txt
+n=5: (end state, pi) with alpha(W_E) ~ t^{+-1} 28; ... and alpha^{-1}(W) passes the R48 f1 test 28; end states with some alpha passing 14; other end states 14
+   t = xxyxxyXYXXYXy: alpha = (x -> XYXyxyxyx, y -> XY) used 7 times
+   t = xxyxxyXYXXYXy: alpha = (x -> YXY, y -> yx) used 7 times
+   t = xyXYYXYYXyxyy: alpha = (x -> YYXyyy, y -> Y) used 1 times
+   t = xyXYYXYYXyxyy: alpha = (x -> xY, y -> y) used 1 times
+   t = xyXyXyxYxY: alpha = (x -> xyy, y -> Y) used 5 times
+   t = xyXyXyxYxY: alpha = (x -> yXYYY, y -> y) used 5 times
+   t = xyxyxYXYXY: alpha = (x -> YXyyy, y -> Y) used 1 times
+   t = xyxyxYXYXY: alpha = (x -> xYY, y -> y) used 1 times

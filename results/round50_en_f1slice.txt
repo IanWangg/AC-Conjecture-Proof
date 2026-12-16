@@ -1,0 +1,56 @@
+# Round 50 en §1.6: the exact f1 slice beyond Round 49
+## Part 1: n = 15 out of sample, enumerator (g++ -O2 -o f1slice experiments/round49_en_f1slice.cpp; ./f1slice 15 52 OUT 14 100)
+# n = 15, cap C = 52, key: 166 syllables, weight K = 247 = 18n - 23, budget 9C - K = 221
+# DFS nodes 1442070568, complete prefixes 254705, slice words (up to rotation and inversion) 7904
+# return-cost table: D = 14, cap 100, entries 31366, searches 31366, search nodes 701329400
+# by length: 31:1 41:2 43:6 45:151 47:537 49:1110 51:6097
+# by number of y-letters: 2:1 11:22 13:812 14:84 15:3360 16:1966 17:1412 18:240 19:6 20:1
+wall 295 s exit 0
+## Part 2: python3 experiments/round49_en_f1checks.py align 15 S(15) S(14)
+n=15: slice 7904; (hypothesis of Lemma 2.1 holds, deletion lands in slice(n-1)): [((True, True), 7904)]
+## Part 3: python3 experiments/round49_en_f1checks.py ascent 15 S(14) S(15)
+n=15: insertions (distinct cyclic boundary pairs) 1182039 from 7404 words of slice(n-1); distinct results 7904; outside slice(n) 0 (must be 0); slice(n) 7904, reached 7904, not reached 0
+wall 87
+## Part 4: S(n) = Ins(S(n-1)) by python3 experiments/round50_en_insert.py 14 S(14) 20 OUTDIR (exact for every n by Corollary 1.7; S(14) from results/round49_en_f1slice_words.txt.gz)
+# start: S(14) = 7404 words (/tmp/claude-0/s/481689775154/scratchpad/en50/slices/slice_n14_C50.txt)
+n=15: |S(n)| = 7904 (4904 + 500(n-9) = 7904); insertion pairs 1182039; words of S(n-1) without a clean rotation 0; max length 51 <= L = 52; 61 s
+   by length: 31:1 41:2 43:6 45:151 47:537 49:1110 51:6097
+   by y-letters: 2:1 11:22 13:812 14:84 15:3360 16:1966 17:1412 18:240 19:6 20:1
+n=16: |S(n)| = 8404 (4904 + 500(n-9) = 8404); insertion pairs 1470138; words of S(n-1) without a clean rotation 0; max length 53 <= L = 54; 102 s
+   by length: 33:1 43:2 45:6 47:161 49:571 51:1174 53:6489
+   by y-letters: 2:1 11:22 13:856 14:84 15:3576 16:2094 17:1508 18:256 19:6 20:1
+n=17: |S(n)| = 8904 (4904 + 500(n-9) = 8904); insertion pairs 1801405; words of S(n-1) without a clean rotation 0; max length 55 <= L = 56; 126 s
+   by length: 35:1 45:2 47:6 49:171 51:605 53:1238 55:6881
+   by y-letters: 2:1 11:22 13:900 14:84 15:3792 16:2222 17:1604 18:272 19:6 20:1
+n=18: |S(n)| = 9404 (4904 + 500(n-9) = 9404); insertion pairs 2178840; words of S(n-1) without a clean rotation 0; max length 57 <= L = 58; 164 s
+   by length: 37:1 47:2 49:6 51:181 53:639 55:1302 57:7273
+   by y-letters: 2:1 11:22 13:944 14:84 15:4008 16:2350 17:1700 18:288 19:6 20:1
+n=19: |S(n)| = 9904 (4904 + 500(n-9) = 9904); insertion pairs 2605443; words of S(n-1) without a clean rotation 0; max length 59 <= L = 60; 190 s
+   by length: 39:1 49:2 51:6 53:191 55:673 57:1366 59:7665
+   by y-letters: 2:1 11:22 13:988 14:84 15:4224 16:2478 17:1796 18:304 19:6 20:1
+n=20: |S(n)| = 10404 (4904 + 500(n-9) = 10404); insertion pairs 3084214; words of S(n-1) without a clean rotation 0; max length 61 <= L = 62; 202 s
+   by length: 41:1 51:2 53:6 55:201 57:707 59:1430 61:8057
+   by y-letters: 2:1 11:22 13:1032 14:84 15:4440 16:2606 17:1892 18:320 19:6 20:1
+check: the inserted S(15) equals the enumerated S(15) as a set of slice-file words: True (7904 = 7904)
+## Part 5: skeletons (python3 experiments/round48_en_skeleton.py 3 9:c9 ... 20:c20, cN = round49_en_f1checks.py canon S(N); S(9)-S(14) Round 49, S(15) enumerator, S(16)-S(20) insertion)
+T = 3; n = 9..20; skeletons: 3746
+skeletons by first n: [(9, 3746)]
+class count affine in n after the first occurrence (from the second step on): 3746 of 3746; growth per unit n: [(0, 3246), (1, 500)]
+two-sided ascent P(n+1) = (P(n)+e) U (P(n)+e') for every consecutive pair after the first occurrence: 3746 of 3746
+skeletons with one pair (e, e') valid at every step: 3746; kinds (e = e' or not, number of long runs): [(('same', 2), 3226), (('same', 3), 20), (('two', 3), 500)]; with no common pair: 0
+number of entries 1 in (e, e'): [((2, 2), 3746)]
+classes per n: [4904, 5404, 5904, 6404, 6904, 7404, 7904, 8404, 8904, 9404, 9904, 10404]
+## Part 6: n = 16 out of sample, enumerator (./f1slice 16 54 OUT 14 100; independent of the insertion of Part 4)
+# n = 16, cap C = 54, key: 178 syllables, weight K = 265 = 18n - 23, budget 9C - K = 221
+# DFS nodes 1678283896, complete prefixes 287801, slice words (up to rotation and inversion) 8404
+# return-cost table: D = 14, cap 100, entries 31366, searches 31366, search nodes 701329400
+# by length: 33:1 43:2 45:6 47:161 49:571 51:1174 53:6489
+# by number of y-letters: 2:1 11:22 13:856 14:84 15:3576 16:2094 17:1508 18:256 19:6 20:1
+check: the inserted S(16) (Part 4) equals the enumerated S(16) as a set of slice-file words: True (8404 = 8404); also equal up to rotation and inversion (8404 classes each)
+## Part 6b: n = 17 out of sample, enumerator (./f1slice 17 56 OUT 14 100)
+# n = 17, cap C = 56, key: 190 syllables, weight K = 283 = 18n - 23, budget 9C - K = 221
+# DFS nodes 1936902907, complete prefixes 322897, slice words (up to rotation and inversion) 8904
+# return-cost table: D = 14, cap 100, entries 31366, searches 31366, search nodes 701329400
+# by length: 35:1 45:2 47:6 49:171 51:605 53:1238 55:6881
+# by number of y-letters: 2:1 11:22 13:900 14:84 15:3792 16:2222 17:1604 18:272 19:6 20:1
+check: the inserted S(17) (Part 4) equals the enumerated S(17) as a set of slice-file words: True (8904 = 8904); up to rotation and inversion: True
