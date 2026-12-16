@@ -1,0 +1,40 @@
+# Round 51 track thick: stabilised walk C4 slack 5 resumed (research/round-51-thick.md section 5).
+# Command: round50_thick_merid --walk xxxxyXy,xyyyxYY 5 --notest --timelimit 2700 --maxstates 6000000 --ckpt C4_s5_seg1.ckpt --resume (from Round 49's checkpoint; stopped after the 900 s checkpoint)
+# resume log:
+#   resumed: 278406 states, head 222301
+## lookup in the m <= 26 classification table (round49_thick_walkhits.py):
+walk C4_s5_seg1.ckpt states 415975 expanded (queue head) 337619
+table rows 179926 states in table by class {} S3 hits 0
+states with a one-letter relator 79732
+states by total length {14: 1, 15: 37, 16: 290, 17: 1828, 18: 11017, 19: 69185, 20: 333617}
+## exact test of the states not covered by the lookup (merid --stest --from 278406 --every 100000):
+# stest C4_s5_seg1.ckpt: states read 415975, 0.6s
+# ONELETTER/NOT 1
+# SEPARABLE+ONELETTER/NOT 123
+# skipped_ONELETTER_sample 21827
+# skipped_TWOCONN 115618
+## the only state of total length 14 and its parent chain (index, state, total length, move):
+0	x,yyyZYYZ,yzyZZZZ	15	start
+1	x,yyyyZYZ,xYZZYzzz	16	L0:r1<-rot0*rot0(r0)^+1
+45	xYZ,xZZZyz,xxzXXY	15	L0:r1<-rot4*rot0(r0)^-1
+1052	xYY,xyZXZ,xzYYzyZZZ	17	L0:r0<-rot0*rot0(r2)^-1
+15936	xYZy,xZyzY,xzxZXy	15	L0:r0<-rot0*rot5(r2)^-1
+80803	xYYZy,xYzzXZ,xZZyzY	17	L0:r2<-rot1*rot3(r0)^+1
+129702	xYZ,xZZyzY,xxzXZY	15	L0:r0<-rot0*rot0(r1)^-1
+184047	xYZ,xZZyzY,xxzYZZY	16	L0:r2<-rot3*rot1(r0)^+1
+238693	xY,xZZyz,xxxxxZXXYZy	18	L0:r0<-rot1*rot4(r1)^+1
+302509	xYYY,yzyZZ,xyyyZXZ	16	L0:r1<-rot3*rot0(r0)^+1
+370622	xYYY,xxZXZ,yzyZZ	14	L0:r2<-rot1*rot0(r0)^+1
+## merid --orbit on the length-14 state:
+- start_len 14 minlen 14 key xYYY,xxZXZ,yzyZZ levelset 1 det 1 thick NO_SKELETON wave STUCK monotone NO(closed) (states 1)
+
+# F3_R107 slack 5 from scratch (research/round-51-thick.md section 5).
+# Command: round50_thick_merid --walk xxxxyXy,xyyyyxYYY 5 --notest --timelimit 600 --maxstates 3000000 --ckpt R107_s5.ckpt
+walk xxxxyXy,xyyyyxYYY,z slack 5 cap 22 zmix 0 prodslack 1000 expcap 256: states 241196 expanded 147643 products 125775692 cachehits 5344553 leveloverflow 0 complete 0 timeout 1 capped 0 basis 0 seconds 600.1
+  verdicts:
+  tested by minimal length: 16:4 17:31 18:214 19:516 20:6696 21:15061 22:125121
+## lookup in the m <= 26 classification table (round49_thick_walkhits.py R107_s5.ckpt class26f.txt):
+walk /tmp/claude-0/s/481689775154/scratchpad/thick51/walk/R107_s5.ckpt states 241196 expanded (queue head) 147643
+table rows 179926 states in table by class {} S3 hits 0
+states with a one-letter relator 79187
+states by total length {16: 4, 17: 34, 18: 261, 19: 745, 20: 8092, 21: 23032, 22: 209028}

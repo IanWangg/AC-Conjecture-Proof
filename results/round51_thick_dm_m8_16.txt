@@ -1,0 +1,198 @@
+# Round 51 track thick: validation of --dmenum at m <= 16 (research/round-51-thick.md section 2.2).
+# (a) all 123 DM diagrams with 8 <= |R| <= 16 (`--dmenum 8 16 t16`): fullkey, len, triple, witness, dual, hotwave
+xYZY,xYxZ,xZYYYYZ	15	xzxy,xyzy,xxxxzyz	pairs=5:2.2:2.7:2.0:3.4:2.12:2.11:2 rot=2,8,6|0,4,7|1,12|3,10|5,11|9,13 t=2,2,2	xyxzzzz,yxyz,zxzy	0
+xY,xzXzxZ,xyzXZXz	15	xyXyxY,xyxYXZY,xZ	pairs=5:3.1:3.2:2.3:1.4:1.12:1.6:3.8:1 rot=2,4,6,8|0,14,12|1,3|5,13,10|7,11|9,15 t=1,3,1	xyXyxzY,YxyxYX,ZY	0
+xYZY,xYYxZ,xZYYYZ	15	xzxy,xxxyzy,xxzyz	pairs=5:2.2:2.7:2.0:1.4:2.0:2.11:2.12:2 rot=2,10,8,6|0,11,4,7|1,12|3,14|5,15|9,13 t=4,2,2	xyyyxzz,yxyz,zxzy	0
+xYZY,xYxZ,xxZYYYZ	15	xxyzzzy,xzxy,xzyz	pairs=5:2.2:2.7:2.0:1.4:2.12:2.14:2.11:2 rot=2,8,6|0,4,7|1,14|3,10|5,12,11|9,13,15 t=4,0,0	xyzyx,yxzx,yzxxxz	0
+xY,xxxZ,yyyyZ	11	xxxy,xz,yZZZZ	pairs=5:1.2:1.7:1.0:2.4:1.14:3.10:1.13:1 rot=2,8,6|0,4,7|1,12|3,14|5,13,10|9,15,11 t=2,0,0	xyxx,xz,yZZZZ	0
+xY,xxxxZ,yyyyyZ	13	xxxxy,xz,yZZZZZ	pairs=5:1.2:1.7:1.0:3.4:1.14:4.10:1.13:1 rot=2,8,6|0,4,7|1,12|3,14|5,13,10|9,15,11 t=2,0,0	xyxxx,xz,yZZZZZ	0
+xY,xxxxxZ,yyyyyyZ	15	xxxxxy,xz,yZZZZZZ	pairs=5:1.2:1.7:1.0:4.4:1.14:5.10:1.13:1 rot=2,8,6|0,4,7|1,12|3,14|5,13,10|9,15,11 t=2,0,0	xyxxxx,xz,yZZZZZZ	0
+xYY,xZYzYZ,yzyZYZ	15	xyx,xzxZXZ,xzyzxZ	pairs=5:1.0:1.2:1.3:2.4:3.7:3.8:2.11:1.12:1 rot=2,4,6,8|0,12,10,3|1,14|5,16|7,17,11|9,13,15 t=0,0,3	xxyzYzy,xz,ZYzyzY	0
+xY,xZYzYZ,yzYZZYz	15	xzXZXzx,xzXzxy,yz	pairs=5:1.0:1.2:1.3:2.4:3.7:3.8:2.11:1.12:1 rot=2,4,6,8|0,12,10,3|1,14|5,16|7,17,11|9,13,15 t=5,0,1	xyXYXyx,yz,yxzxyX	0
+xY,xZYzYZ,yyzYZYz	15	xzXZXzx,xzyzxZ,xy	pairs=5:1.0:1.2:1.3:2.4:3.7:3.12:1.8:2.11:1 rot=2,6,4,8|0,10,3,14|1,16|5,12|7,11,13|9,17,15 t=3,0,0	xyXzXyx,zy,xYxyXy	0
+xY,xzXzxZ,xzzxZYZ	15	xZXYXZx,xzxZXZ,yz	pairs=5:1.0:1.2:1.3:2.4:3.7:3.12:1.8:2.11:1 rot=2,6,4,8|0,10,3,14|1,16|5,12|7,11,13|9,17,15 t=5,0,2	xxyXYXy,Xz,YXyXYz	0
+xY,xZYZy,yzyZZZZ	14	xyyyyxY,xYXZY,xZ	pairs=5:2.1:2.2:1.3:1.4:1.9:3.12:1.6:2.8:1 rot=2,4,6,8|0,16,14|1,10,3|5,11,15,12|7,13|9,17 t=0,4,1	xyxzY,YxxxxYX,ZY	0
+xY,xZYZy,yzyZZZZZZ	16	xyyyyyyxY,xYXZY,xZ	pairs=5:2.1:2.2:1.3:1.4:1.9:5.12:1.6:2.8:1 rot=2,4,6,8|0,16,14|1,10,3|5,11,15,12|7,13|9,17 t=0,6,1	xyxzY,YxxxxxxYX,ZY	0
+xYZy,xZyz,xyzXY	13	xZyXY,xyXZ,xZYz	pairs=5:1.1:1.2:1.3:1.4:2.10:2.12:1.6:2.8:2 rot=2,6,4,8|0,16,14|1,10,3|5,12,15|7,11,13|9,17 t=1,3,1	xyXYz,yxZX,YzXZ	0
+xYZy,xYzXZ,xxZXzy	15	xYZXzx,xYzy,xzXZy	pairs=10:2.6:2.0:1.3:1.4:2.8:1.11:2.7:2.2:2 rot=4,16,6,8|2,5,10,14|0,12|3,17|1,7,15|9,13,11 t=1,2,2	xyzXZx,zYXy,yZxzX	0
+xY,xzXzxZ,xzxZYYZ	15	xY,xzXzxZ,xzxZYYZ	pairs=6:1.9:1.1:1.3:3.4:2.12:1.7:2.8:3.11:1 rot=4,6,8|0,14,12|2,5,16|1,10,3|7,11,13|9,15,17 t=0,1,0	xyzYzy,ZXZ,yZYZyz	0
+xY,xzxZZ,xxZXZxy	14	xZxYXYx,xyxYY,xz	pairs=0:1.1:2.2:2.3:1.4:1.9:1.5:2.6:2.7:1.8:1 rot=0,2,4,6,8|1,18,16,14,12|3,13,10|5,11,15|7,17|9,19 t=1,2,1	xxyXyxz,YXyXY,Xz	0
+xY,xzxZZ,xxxxZXZxy	16	xxxyXyxzx,xyyxY,xZ	pairs=0:3.1:2.2:2.3:1.4:1.9:1.5:2.6:2.7:1.8:1 rot=0,2,4,6,8|1,18,16,14,12|3,13,10|5,11,15|7,17|9,19 t=1,0,1	xxxyXyxzx,xYxyy,Zx	0
+xY,xzxZZ,xxxZXZy	14	xxyXyzx,xyyxY,xZ	pairs=0:2.1:2.2:1.3:1.4:1.9:1.5:2.6:2.8:1.12:1 rot=0,2,4,6,8|1,16,14,12|3,13,10|5,11,15,18|7,19|9,17 t=0,4,1	xxyXyzx,xYxyy,Zx	0
+xY,xzxZZ,xxxxxZXZy	16	xxxxyXyzx,xyyxY,xZ	pairs=0:4.1:2.2:1.3:1.4:1.9:1.5:2.6:2.8:1.12:1 rot=0,2,4,6,8|1,16,14,12|3,13,10|5,11,15,18|7,19|9,17 t=2,4,1	xxxxyXyzx,xYxyy,Zx	0
+xY,xZYZyz,yzYzyZZ	15	xZXzXZx,xzxZXY,yZ	pairs=0:1.1:1.2:1.3:1.4:2.3:1.7:3.8:3.10:1.13:1 rot=0,10,2,6,4,8|1,14,12|3,16|5,18|7,17,11,13|9,19,15 t=1,0,3	xxyXYXy,Yz,xZXyXY	0
+xY,xzXzxZ,xzXZZYz	15	xyXYXzx,xyXyxY,yZ	pairs=0:1.1:1.2:2.3:1.4:1.10:1.1:1.5:3.6:3.13:1 rot=0,2,6,12,4,8|1,16,14|3,15,13,10|5,17,18|7,11|9,19 t=6,4,0	xyXYXyx,YxyXyz,xZ	0
+xY,xZZyz,xxxxZXZ	14	xyXzx,xyyyyxY,yZ	pairs=0:1.1:1.2:1.3:1.4:1.10:1.9:3.5:2.6:2.13:1 rot=0,2,6,4,8|1,16,14|3,15,12,10|5,13,17,18|7,11|9,19 t=4,5,0	xyXyx,Yxyyyyz,xZ	0
+xY,xZZyz,xxxxxxZXZ	16	xyXzx,xyyyyyyxY,yZ	pairs=0:1.1:1.2:1.3:1.4:1.10:1.9:5.5:2.6:2.13:1 rot=0,2,6,4,8|1,16,14|3,15,12,10|5,13,17,18|7,11|9,19 t=4,7,0	xyXyx,Yxyyyyyyz,xZ	0
+xY,xxZXZ,xZZZZyz	14	xxxyXzx,xyyxY,yZ	pairs=0:3.1:1.2:1.3:1.4:1.10:1.9:1.5:2.6:2.13:1 rot=0,2,6,4,8|1,16,14|3,15,12,10|5,13,17,18|7,11|9,19 t=1,3,0	xxxyXyx,Yxyyz,xZ	0
+xY,xxZXZ,xZZZZZZyz	16	xxxxxyXzx,xyyxY,yZ	pairs=0:5.1:1.2:1.3:1.4:1.10:1.9:1.5:2.6:2.13:1 rot=0,2,6,4,8|1,16,14|3,15,12,10|5,13,17,18|7,11|9,19 t=3,3,0	xxxxxyXyx,Yxyyz,xZ	0
+xYZy,xYzXZ,xxxZXy	15	xxyXzx,xyzXY,xZyz	pairs=0:2.1:1.2:1.3:1.4:2.10:1.5:2.6:1.8:2.12:2 rot=0,2,6,4,8|1,16,14,12|3,13,10|5,18,15|7,11,19|9,17 t=0,0,0	xxyXYzx,Yxyz,xZyz	0
+xYZy,xZyz,xyyyzXY	15	xZyXYxx,xyXZ,xZYz	pairs=0:2.1:1.2:1.3:1.4:2.10:2.5:1.6:2.8:2.12:1 rot=0,2,6,4,8|1,16,14,12|3,13,10|5,18,15|7,11,19|9,17 t=2,0,1	xxxyXYz,XyxZ,YzXZ	0
+xYZy,xxYXY,xzYYY	14	xZYxx,xyxYY,xyXZ	pairs=0:2.1:2.2:1.3:1.4:1.9:1.5:2.6:2.8:1.12:1 rot=0,2,6,4,8|1,16,14,12|3,13,10|5,18,11,15|7,19|9,17 t=2,2,0	xxxyzyZ,YXyzY,ZX	0
+xYZy,xxYXY,xzYYYYY	16	xZYxxxx,xyxYY,xyXZ	pairs=0:4.1:2.2:1.3:1.4:1.9:1.5:2.6:2.8:1.12:1 rot=0,2,6,4,8|1,16,14,12|3,13,10|5,18,11,15|7,19|9,17 t=4,2,0	xxxxxyzyZ,YXyzY,ZX	0
+xYYZy,xyXzY,xyzYZ	15	xZXYx,xyXZY,xyzXZ	pairs=0:1.1:2.2:1.3:1.4:2.5:2.7:1.6:1.8:2.12:2 rot=0,2,6,4,8|1,16,14,12,10|3,11|5,18,15|7,13,19|9,17 t=1,1,0	xxyzXYZ,YXyz,ZXzY	0
+xYYY,xZYZy,yzyZZ	14	xYxx,xzxZZ,xzXYz	pairs=0:2.1:1.2:1.3:1.4:2.10:1.14:1.7:2.8:2.6:1 rot=0,2,6,8,4|1,18,16,14|3,10|5,19|7,11,15,12|9,13,17 t=2,1,2	xxxyzyZ,XZ,YzyzY	0
+xYZXY,xyyxY,xxxxxZ	16	xYxxxx,xzxZZ,xzXYz	pairs=0:4.1:1.2:1.3:1.4:2.10:1.14:1.7:2.8:2.6:1 rot=0,2,6,8,4|1,18,16,14|3,10|5,19|7,11,15,12|9,13,17 t=4,1,2	xxxxxyzyZ,XZ,YzyzY	0
+xYY,yzyZZ,xyZYZy	14	xYx,xyxZXZ,xzxZZ	pairs=0:1.1:1.2:1.3:2.4:2.5:1.7:2.8:2.6:1.14:1 rot=0,2,6,8,4|1,16,14,12,10|3,11|5,17|7,13,18|9,19,15 t=1,1,2	xxyzYzy,Xy,ZYzYZ	0
+xYYYY,yzyZZ,xyZYZy	16	xxxyx,xzXzxY,xzzxZ	pairs=0:3.1:1.2:1.3:2.4:2.5:1.7:2.8:2.6:1.14:1 rot=0,2,6,8,4|1,16,14,12,10|3,11|5,17|7,13,18|9,19,15 t=1,1,0	xxxyzYzyx,Yx,yZyzz	0
+xY,xZZyz,xxxZYZy	14	xYXzx,xYzzzxy,yz	pairs=5:2.0:1.2:1.3:1.4:2.6:2.12:1.14:2.10:1.11:1 rot=2,4,6,8|0,10,3|1,18,16|5,11,12|7,13,17,14|9,15,19 t=3,1,0	xyXyx,XyzY,xzyyy	0
+xY,xZZyz,xxxxxZYZy	16	xYXzx,xYzzzzzxy,yz	pairs=5:2.0:1.2:1.3:1.4:2.6:2.12:1.14:4.10:1.11:1 rot=2,4,6,8|0,10,3|1,18,16|5,11,12|7,13,17,14|9,15,19 t=3,1,0	xyXyx,XyzY,xzyyyyy	0
+xYZy,xZyz,xxZXy	13	xYXzx,xYzy,xZYz	pairs=5:1.0:1.2:1.3:1.4:2.6:2.12:1.10:2.11:1.8:1 rot=2,4,6,8|0,10,3,18|1,16,14|5,11,12|7,13,15|9,17,19 t=2,1,0	xyXzx,XyZY,xZyz	0
+xYZy,xZyz,xxZYXzy	15	xZYXzyx,xYZy,xZyz	pairs=5:1.0:1.2:2.3:1.4:1.6:1.12:2.10:2.11:2.8:2 rot=2,4,6,8|0,10,3,18|1,16,14|5,11,12|7,13,15|9,17,19 t=3,3,1	xxyXz,XYxyz,xzXZY	0
+xYZy,xZyz,xxxxZXy	15	xxxYXzx,xYzy,xZYz	pairs=5:1.0:3.2:1.3:1.4:2.6:2.12:1.10:2.11:1.8:1 rot=2,4,6,8|0,10,3,18|1,16,14|5,11,12|7,13,15|9,17,19 t=4,1,0	xxxyXzx,XyZY,xZyz	0
+xYZY,xZyz,xxxxZXy	15	xxxYXzx,xYzy,xZYZ	pairs=5:1.0:3.2:1.3:2.4:1.6:2.12:1.10:1.11:2.8:1 rot=2,4,6,8|0,10,3,18|1,16,14|5,11,12|7,13,15|9,17,19 t=4,1,1	xxxyXzx,XyZY,ZxZy	0
+xY,xyxyZy,xxxxxxZ	15	xxyxxxx,xZ,xzxzyz	pairs=5:1.0:2.2:1.3:1.4:2.7:2.0:3.8:1.11:1.12:1 rot=2,4,6,12,8|0,14,13,10,3|1,16|5,18|7,19,11|9,15,17 t=4,0,2	xxxyxxxzz,xz,Yzzz	0
+xYY,xZYZ,yzyZZZZ	14	xyx,xzxZZZZ,xzyz	pairs=5:1.0:1.2:1.3:1.4:2.7:2.8:1.11:1.12:1.14:3 rot=2,4,6,8|0,12,10,3|1,14|5,16|7,17,11,18|9,19,13,15 t=0,0,2	xxyzy,xz,YzyzYYY	0
+xY,xzxZZ,xxxxZYZ	14	xzXzx,xzzzzxy,yz	pairs=5:1.0:1.2:1.3:1.4:2.7:2.8:1.11:1.12:1.14:3 rot=2,4,6,8|0,12,10,3|1,14|5,16|7,17,11,18|9,19,13,15 t=3,0,0	xyXyx,yz,xzxyyyy	0
+xYY,xZYZ,yzyZZZZZZ	16	xyx,xzxZZZZZZ,xzyz	pairs=5:1.0:1.2:1.3:1.4:2.7:2.8:1.11:1.12:1.14:5 rot=2,4,6,8|0,12,10,3|1,14|5,16|7,17,11,18|9,19,13,15 t=0,0,2	xxyzy,xz,YzyzYYYYY	0
+xY,xzxZZ,xxxxxxZYZ	16	xzXzx,xzzzzzzxy,yz	pairs=5:1.0:1.2:1.3:1.4:2.7:2.8:1.11:1.12:1.14:5 rot=2,4,6,8|0,12,10,3|1,14|5,16|7,17,11,18|9,19,13,15 t=3,0,0	xyXyx,yz,xzxyyyyyy	0
+xYZY,xxYXY,xYYYxZ	15	xzXzx,xzzzxy,xzyz	pairs=5:1.0:1.2:1.3:1.4:3.7:3.8:1.11:1.12:1.14:2 rot=2,4,6,8|0,12,10,3|1,14|5,16|7,17,11,18|9,19,13,15 t=3,0,1	xyXyxz,yz,xzzxyyy	0
+xYZY,xZZZZ,yyZYZ	14	xyxxx,xzxZZ,xzyz	pairs=5:1.0:3.2:1.3:1.4:2.7:2.8:1.11:1.12:1.14:1 rot=2,4,6,8|0,12,10,3|1,14|5,16|7,17,11,18|9,19,13,15 t=0,0,2	xxxxyzy,xz,YzyzY	0
+xY,xZYYZ,yzzzzyZ	14	xxxzXzx,xzzxy,yz	pairs=5:1.0:3.2:1.3:1.4:2.7:2.8:1.11:1.12:1.14:1 rot=2,4,6,8|0,12,10,3|1,14|5,16|7,17,11,18|9,19,13,15 t=5,0,0	xxxyXyx,yz,xzxyy	0
+xYYY,yyZYZ,xZZZZZ	15	xyxxxx,xzxZZ,yzzz	pairs=5:1.0:4.2:1.3:1.4:1.7:1.8:1.11:1.12:1.14:3 rot=2,4,6,8|0,12,10,3|1,14|5,16|7,17,11,18|9,19,13,15 t=0,0,2	xxxxxyy,xz,YzyzYz	0
+xYZY,xyyxY,xxxxxxZ	16	xyxxxxx,xzxZZ,xzyz	pairs=5:1.0:5.2:1.3:1.4:2.7:2.8:1.11:1.12:1.14:1 rot=2,4,6,8|0,12,10,3|1,14|5,16|7,17,11,18|9,19,13,15 t=0,0,2	xxxxxxyzy,xz,YzyzY	0
+xY,xZYYZ,yzzzzzzyZ	16	xxxxxzXzx,xzzxy,yz	pairs=5:1.0:5.2:1.3:1.4:2.7:2.8:1.11:1.12:1.14:1 rot=2,4,6,8|0,12,10,3|1,14|5,16|7,17,11,18|9,19,13,15 t=7,0,0	xxxxxyXyx,yz,xzxyy	0
+xY,xZYZyz,yyZYzYZ	15	xzXZXzx,xy,xZyzXZ	pairs=5:1.0:1.2:1.3:2.4:3.7:1.7:1.10:1.12:1.8:3 rot=2,4,6,8|0,10,3,18,12|1,14|5,16|7,17,11,15,13|9,19 t=1,0,1	xyXzXZx,yz,ZxzxZX	0
+xY,xzXzxZ,xxzXZYz	15	xzXZyzx,xzXzxZ,xy	pairs=5:1.0:1.2:1.3:1.4:3.7:2.10:1.8:3.3:1.12:1 rot=2,16,4,6,8|0,10,3,14|1,12|5,18|7,19,17,11,13|9,15 t=2,0,1	xyzYXyx,zx,yxYxyX	0
+xY,xzxZZ,xzYYYYz	14	xZXZx,xzxyyyy,yz	pairs=5:1.0:1.2:1.3:1.4:2.7:2.12:1.9:3.11:1.8:1 rot=2,6,4,8|0,10,3,18|1,16,14|5,12,15|7,11,13|9,17,19 t=4,2,1	xxyXy,yzyyy,XyXz	0
+xY,xzxZZ,xzYYYYYYz	16	xZXZx,xzxyyyyyy,yz	pairs=5:1.0:1.2:1.3:1.4:2.7:2.12:1.9:5.11:1.8:1 rot=2,6,4,8|0,10,3,18|1,16,14|5,12,15|7,11,13|9,17,19 t=4,2,1	xxyXy,yzyyyyy,XyXz	0
+xY,xzxZxZ,yyyyyZZ	15	xyyyyyx,xZXZxZ,yz	pairs=5:1.0:1.2:1.3:2.4:1.7:1.12:1.9:4.11:1.8:2 rot=2,6,4,8|0,10,3,18|1,16,14|5,12,15|7,11,13|9,17,19 t=0,2,0	xyyxY,xzxxxx,YYYz	0
+xY,xZYzYZ,xxZYYYZ	15	xxzyyzx,xzyzxZ,xy	pairs=5:1.0:2.2:1.3:1.4:2.7:2.12:2.9:1.11:2.8:1 rot=2,6,4,8|0,10,3,18|1,16,14|5,12,15|7,11,13|9,17,19 t=3,0,4	xxyzyx,zxyx,Yxyyx	0
+xY,xZYYZ,xzzzzxZ	14	xZXZxxx,xzxyy,yz	pairs=5:1.0:3.2:1.3:1.4:2.7:2.12:1.9:1.11:1.8:1 rot=2,6,4,8|0,10,3,18|1,16,14|5,12,15|7,11,13|9,17,19 t=6,2,1	xxxxyXy,yzy,XyXz	0
+xY,xZYYZ,xzzzzzzxZ	16	xZXZxxxxx,xzxyy,yz	pairs=5:1.0:5.2:1.3:1.4:2.7:2.12:1.9:1.11:1.8:1 rot=2,6,4,8|0,10,3,18|1,16,14|5,12,15|7,11,13|9,17,19 t=8,2,1	xxxxxxyXy,yzy,XyXz	0
+xY,xzxZZ,xyyyZXZ	14	xyyxY,xYXZZZY,xZ	pairs=5:2.1:2.2:1.3:1.4:1.9:1.12:1.6:2.8:1.14:2 rot=2,4,6,8|0,16,14|1,10,3|5,11,15,12|7,13,18|9,19,17 t=0,2,3	xyxzY,YxxYX,ZYYY	0
+xY,xzxZZ,xyyyyyZXZ	16	xyyxY,xYXZZZZZY,xZ	pairs=5:2.1:2.2:1.3:1.4:1.9:1.12:1.6:2.8:1.14:4 rot=2,4,6,8|0,16,14|1,10,3|5,11,15,12|7,13,18|9,19,17 t=0,2,5	xyxzY,YxxYX,ZYYYYY	0
+xY,xzxZZ,xyyxZXZ	14	xZXZxYY,xy,xzxZZ	pairs=5:1.1:1.2:1.3:2.4:2.9:1.6:1.7:2.8:2.14:1 rot=2,4,6,8|0,16,14,12|1,10,3|5,11,13|7,15,18|9,19,17 t=1,0,2	xyxzXz,yXX,ZXzXZ	0
+xYY,xyxZXZ,xzxZZZZ	16	xZXZxY,xyy,xzxZZZZ	pairs=5:1.1:1.2:1.3:2.4:2.9:1.6:1.7:2.8:2.14:3 rot=2,4,6,8|0,16,14,12|1,10,3|5,11,13|7,15,18|9,19,17 t=1,1,2	xyxzXz,yyX,ZXzXZZZ	0
+xY,xzxZZ,xyyyyxZXZ	16	xZXZxYYYY,xy,xzxZZ	pairs=5:1.1:1.2:1.3:2.4:2.9:3.6:1.7:2.8:2.14:1 rot=2,4,6,8|0,16,14,12|1,10,3|5,11,13|7,15,18|9,19,17 t=1,0,2	xyxzXz,yXXXX,ZXzXZ	0
+xYZy,xZyz,xxxZXzy	15	xZyyyXY,xyXZ,xZYz	pairs=5:1.1:1.2:1.3:1.4:2.10:2.9:2.6:2.8:2.12:1 rot=2,6,4,8|0,16,14|1,12,10,3|5,18,13,15|7,11,19|9,17 t=1,5,1	xyXYz,yxxxZX,YzXZ	0
+xYZy,xZyz,xyzYZ	13	xzXY,xzYXZ,xZyz	pairs=5:1.1:1.2:1.3:1.4:2.10:1.12:1.7:2.8:2.13:1 rot=2,6,4,8|0,16,14|1,10,3|5,12,18|7,11,15,13|9,19,17 t=4,2,0	xyXzY,YzX,YZxyz	0
+xYZ,xZyzY,xyzXY	13	xzY,xYzXZ,xYXZy	pairs=5:1.1:1.2:1.3:1.4:2.10:2.7:1.6:2.8:1.13:1 rot=2,6,4,8|0,16,14,12|1,10,3|5,15,18|7,11,13|9,19,17 t=4,2,1	xyzYZ,ZYzX,YZyx	0
+xY,xxxZ,xxYYYzYYY	15	xxxy,xz,xzzzYzzzx	pairs=5:1.2:1.7:1.0:3.4:1.14:4.7:1.10:1.4:1.13:1 rot=2,16,6,8|0,4,7,12|1,14|3,18|5,15,13,10|9,11,17,19 t=2,0,5	xyxzxz,xZ,yzzzzzz	0
+xY,xzxZZ,xxxZXZxxy	16	xZxxxYXYx,xyxYY,xz	pairs=0:1.1:2.2:2.3:1.4:1.9:1.5:2.6:2.0:2.7:1.8:1 rot=0,2,4,16,6,8|1,20,18,17,14,12|3,13,10|5,11,15|7,19|9,21 t=1,2,1	xxyXyxxxz,YXyXY,Xz	0
+xYYY,yzyZZ,xyZYZyy	16	xZxYXYx,xyxYY,xzxx	pairs=0:1.1:2.2:2.3:1.4:1.9:1.5:2.6:2.7:1.0:2.8:1 rot=0,2,4,6,18,8|1,20,19,16,14,12|3,13,10|5,11,15|7,17|9,21 t=1,2,1	xxyXyxzzz,YXyXY,Xz	0
+xYY,yzyZZ,xyZYZyyy	16	xxyXyxzx,xyyxY,xxZ	pairs=0:2.1:2.2:2.3:1.4:1.9:1.5:2.6:2.7:1.0:1.8:1 rot=0,2,4,6,18,8|1,20,19,16,14,12|3,13,10|5,11,15|7,17|9,21 t=0,0,1	xxyXyxzzx,xYxyy,Zx	0
+xY,xzxZZ,xxZXZxyyy	16	xZXZxYYYx,xy,xzxZZ	pairs=0:1.1:1.2:1.3:2.4:2.9:2.5:1.6:1.7:2.8:2.14:1 rot=0,2,4,6,8|1,18,16,14,12|3,13,10|5,11,15|7,17,20|9,21,19 t=1,1,2	xxyxzXz,XyXX,ZXzXZ	0
+xYY,xzxZZ,xxxZXZxy	16	xxyxzXzx,xYY,xzzxZ	pairs=0:2.1:1.2:1.3:2.4:2.9:1.5:1.6:1.7:2.8:2.14:1 rot=0,2,4,6,8|1,18,16,14,12|3,13,10|5,11,15|7,17,20|9,21,19 t=0,1,0	xxyxzXzx,YxY,xZxzz	0
+xY,xzxZZ,xxxZXZxyy	16	xxyyxzXzx,xY,xzzxZ	pairs=0:2.1:1.2:1.3:2.4:2.9:1.5:1.6:1.7:2.8:2.14:1 rot=0,2,4,6,8|1,18,16,14,12|3,13,10|5,11,15|7,17,20|9,21,19 t=0,2,0	xxyxzXzx,Yxx,xZxzz	0
+xYY,yzyZZ,xZYZyy	14	xyXyzx,xyyxY,xxZ	pairs=0:1.1:2.2:1.3:1.4:1.9:1.5:2.6:2.0:1.8:1.12:1 rot=0,2,4,6,16,8|1,18,17,14,12|3,13,10|5,11,15,20|7,21|9,19 t=6,4,1	xyXyzzx,xYxyy,Zx	0
+xYYYY,yzyZZ,xZYZyy	16	xyXyzx,xyyxY,xxxxZ	pairs=0:1.1:2.2:1.3:1.4:1.9:1.5:2.6:2.0:3.8:1.12:1 rot=0,2,4,6,16,8|1,18,17,14,12|3,13,10|5,11,15,20|7,21|9,19 t=8,4,1	xyXyzzzzx,xYxyy,Zx	0
+xYYY,yzyZZ,xZYZyyy	16	xxyXyzx,xyyxY,xxxZ	pairs=0:2.1:2.2:1.3:1.4:1.9:1.5:2.6:2.0:2.8:1.12:1 rot=0,2,4,6,16,8|1,18,17,14,12|3,13,10|5,11,15,20|7,21|9,19 t=0,4,1	xxyXyzzzx,xYxyy,Zx	0
+xYY,yzyZZ,xZYZyyyy	16	xxxyXyzx,xyyxY,xxZ	pairs=0:3.1:2.2:1.3:1.4:1.9:1.5:2.6:2.0:1.8:1.12:1 rot=0,2,4,6,16,8|1,18,17,14,12|3,13,10|5,11,15,20|7,21|9,19 t=1,4,1	xxxyXyzzx,xYxyy,Zx	0
+xY,xzxZZ,xxZXZyy	14	xyXyzzx,xyyxY,xZ	pairs=0:1.1:2.2:1.3:1.4:1.9:1.5:2.6:2.8:1.14:1.12:1 rot=0,2,4,6,8|1,16,14,12|3,13,10|5,11,15,20|7,21,18|9,19,17 t=5,4,2	xyXyzx,xYxyy,Zxx	0
+xY,xzxZZ,xxZXZyyyy	16	xyXyzzzzx,xyyxY,xZ	pairs=0:1.1:2.2:1.3:1.4:1.9:1.5:2.6:2.8:1.14:3.12:1 rot=0,2,4,6,8|1,16,14,12|3,13,10|5,11,15,20|7,21,18|9,19,17 t=5,4,4	xyXyzx,xYxyy,Zxxxx	0
+xYY,xxZXZy,xzxZZZZ	16	xyXyzx,xyyyyxY,xZZ	pairs=0:1.1:2.2:1.3:1.4:1.9:3.5:2.6:2.8:1.14:1.12:1 rot=0,2,4,6,8|1,16,14,12|3,13,10|5,11,15,20|7,21,18|9,19,17 t=5,6,1	xyXyzx,xYxyyyy,ZxZ	0
+xY,xzxZZ,xxxZXZyyy	16	xxyXyzzzx,xyyxY,xZ	pairs=0:2.1:2.2:1.3:1.4:1.9:1.5:2.6:2.8:1.14:2.12:1 rot=0,2,4,6,8|1,16,14,12|3,13,10|5,11,15,20|7,21,18|9,19,17 t=0,4,3	xxyXyzx,xYxyy,Zxxx	0
+xYY,xzxZZ,xxxxZXZy	16	xxxyXyzx,xyyxY,xZZ	pairs=0:3.1:2.2:1.3:1.4:1.9:1.5:2.6:2.8:1.14:1.12:1 rot=0,2,4,6,8|1,16,14,12|3,13,10|5,11,15,20|7,21,18|9,19,17 t=1,4,1	xxxyXyzx,xYxyy,ZxZ	0
+xY,xzxZZ,xxxxZXZyy	16	xxxyXyzzx,xyyxY,xZ	pairs=0:3.1:2.2:1.3:1.4:1.9:1.5:2.6:2.8:1.14:1.12:1 rot=0,2,4,6,8|1,16,14,12|3,13,10|5,11,15,20|7,21,18|9,19,17 t=1,4,2	xxxyXyzx,xYxyy,Zxx	0
+xYYZ,xxYXY,xyzYY	14	xyXzx,xyyxY,xxZy	pairs=0:1.1:1.2:2.3:1.4:1.10:1.9:1.5:2.6:2.0:1.8:1 rot=0,2,6,4,18,8|1,20,19,16,14|3,15,12,10|5,13,17|7,11|9,21 t=6,4,0	xyXyzzx,Yxyyz,xZ	0
+xYYZy,xxYXY,xzYYYY	16	xyXzx,xyyxY,xxxxZy	pairs=0:1.1:1.2:2.3:1.4:1.10:1.9:1.5:2.6:2.0:3.8:1 rot=0,2,6,4,18,8|1,20,19,16,14|3,15,12,10|5,13,17|7,11|9,21 t=8,4,0	xyXyzzzzx,Yxyyz,xZ	0
+xYYYZ,xxYXY,xyzYYY	16	xxyXzx,xyyxY,xxxZy	pairs=0:2.1:1.2:2.3:1.4:1.10:1.9:1.5:2.6:2.0:2.8:1 rot=0,2,6,4,18,8|1,20,19,16,14|3,15,12,10|5,13,17|7,11|9,21 t=0,4,0	xxyXyzzzx,Yxyyz,xZ	0
+xYYZ,xxYXY,xyzYYYY	16	xxxyXzx,xyyxY,xxZy	pairs=0:3.1:1.2:2.3:1.4:1.10:1.9:1.5:2.6:2.0:1.8:1 rot=0,2,6,4,18,8|1,20,19,16,14|3,15,12,10|5,13,17|7,11|9,21 t=1,4,0	xxxyXyzzx,Yxyyz,xZ	0
+xYZy,xZZyz,xxZXzy	15	xyXzx,xyyzXY,xZyz	pairs=0:1.1:1.2:1.3:1.4:2.10:1.9:1.5:2.6:1.8:2.12:2 rot=0,2,6,4,8|1,18,16,14|3,15,12,10|5,20,13,17|7,11,21|9,19 t=5,0,0	xyXYzx,Yxyyz,xZyz	0
+xYZy,xZyz,xxZXzzy	15	xZyyXYx,xyXZ,xZYz	pairs=0:1.1:1.2:1.3:1.4:2.10:2.9:1.5:1.6:2.8:2.12:1 rot=0,2,6,4,8|1,18,16,14|3,15,12,10|5,20,13,17|7,11,21|9,19 t=1,0,1	xxyXYz,XyxxZ,YzXZ	0
+xYZ,xZyzY,xyyyzXY	15	xxyXYzx,xzY,xYzXZ	pairs=0:2.1:1.2:1.3:1.4:2.10:2.5:1.7:1.6:2.8:1.13:1 rot=0,2,6,4,8|1,18,16,14,12|3,13,10|5,17,20|7,11,15|9,21,19 t=0,3,1	xxyzXZx,YxZX,Zxzy	0
+xYZy,xZyz,xyyzY	13	xZXYx,xyXZ,xZYz	pairs=0:1.1:1.2:1.3:1.4:2.10:1.5:1.7:1.6:1.8:2.12:1 rot=0,2,6,4,8|1,18,16,14,12|3,13,10|5,20,17|7,11,15,21|9,19 t=1,0,1	xxyXYz,XyZ,YzXZ	0
+xYZy,xZyz,xyyyyzY	15	xxxyXzx,xzXY,xZyz	pairs=0:3.1:1.2:1.3:1.4:2.10:1.5:1.7:1.6:1.8:2.12:1 rot=0,2,6,4,8|1,18,16,14,12|3,13,10|5,20,17|7,11,15,21|9,19 t=1,0,0	xxxyXYzx,Yxz,xZyz	0
+xYZ,xZyz,xxZYXy	13	xyZXzx,xyzY,xZy	pairs=0:1.1:1.2:1.3:1.4:1.10:1.5:2.7:1.8:1.13:2.12:1 rot=0,2,6,4,8|1,16,14,12|3,13,10|5,20,18|7,11,15,21|9,19,17 t=4,3,0	xyXzx,Yxyz,xZXy	0
+xYZ,xZyz,xxxZXy	13	xZXYxx,xyZ,xZYz	pairs=0:2.1:1.2:1.3:1.4:1.10:1.5:1.7:1.8:2.13:1.12:1 rot=0,2,6,4,8|1,16,14,12|3,13,10|5,20,18|7,11,15,21|9,19,17 t=2,0,1	xxxyXz,XyZ,YzXZ	0
+xYZy,xZyz,xyyyzYZ	15	xxyZXzx,xzXY,xZyz	pairs=0:2.1:1.2:1.3:1.4:2.10:1.5:1.7:2.8:2.13:1.12:1 rot=0,2,6,4,8|1,16,14,12|3,13,10|5,20,18|7,11,15,21|9,19,17 t=0,0,0	xxyXYzx,Yxz,xZyXz	0
+xYZ,xZyz,xxxxZYXy	15	xxxyZXzx,xyzY,xZy	pairs=0:3.1:1.2:1.3:1.4:1.10:1.5:2.7:1.8:1.13:2.12:1 rot=0,2,6,4,8|1,16,14,12|3,13,10|5,20,18|7,11,15,21|9,19,17 t=1,3,0	xxxyXzx,Yxyz,xZXy	0
+xYZ,xZyz,xxxxxZXy	15	xZXYxxxx,xyZ,xZYz	pairs=0:4.1:1.2:1.3:1.4:1.10:1.5:1.7:1.8:2.13:1.12:1 rot=0,2,6,4,8|1,16,14,12|3,13,10|5,20,18|7,11,15,21|9,19,17 t=4,0,1	xxxxxyXz,XyZ,YzXZ	0
+xYZy,xZZyz,xzXYZZ	15	xyXzx,xyzXXY,xZyz	pairs=0:1.1:1.2:1.3:1.4:2.10:1.5:2.6:1.0:1.8:2.12:2 rot=0,2,6,4,16,8|1,18,17,14,12|3,13,10|5,20,15|7,11,21|9,19 t=6,0,0	xyXYYzx,Yxyz,xZyz	0
+xY,xZYzYZ,xzzxZYZ	15	xYXzXYx,xyxZXZ,yZ	pairs=0:1.1:1.2:2.3:2.4:1.10:1.5:2.7:1.8:2.6:1.13:1 rot=0,2,6,8,4|1,18,16,14,12|3,13,10|5,20,19|7,11,15|9,17,21 t=1,1,1	xxyXYXy,XyXz,xYZY	0
+xYZ,xZZy,xzYYYY	13	xZyx,xYZ,xyyyyz	pairs=5:1.0:1.2:1.3:1.4:1.6:1.12:1.9:3.10:1.11:1.8:1 rot=2,4,6,8|0,10,3,20|1,18,16,14|5,11,15,12|7,13,17|9,19,21 t=3,2,1	xxyz,zYxzzz,YzX	0
+xYZ,xZZy,xzYYYYYY	15	xZyx,xYZ,xyyyyyyz	pairs=5:1.0:1.2:1.3:1.4:1.6:1.12:1.9:5.10:1.11:1.8:1 rot=2,4,6,8|0,10,3,20|1,18,16,14|5,11,15,12|7,13,17|9,19,21 t=3,2,1	xxyz,zYxzzzzz,YzX	0
+xYZy,xZZyz,xxxZXy	15	xYXzx,xYYYzy,xZYz	pairs=5:1.0:1.2:1.3:1.4:2.6:2.12:1.9:2.10:2.11:1.8:1 rot=2,4,6,8|0,10,3,20|1,18,16,14|5,11,15,12|7,13,17|9,19,21 t=2,1,0	xyXzx,XyZYYY,xZyz	0
+xY,xZZyz,xxZXZyy	14	xYXzx,xYYzzxy,yz	pairs=5:2.0:1.2:1.3:1.4:2.6:2.12:1.9:1.10:1.11:1.14:1 rot=2,4,6,8|0,10,3|1,18,16,14|5,11,15,12|7,13,17,20|9,21,19 t=3,1,0	xyXyx,XyzYY,xzyy	0
+xY,xZZyz,xxZXZyyyy	16	xYXzx,xYYzzzzxy,yz	pairs=5:2.0:1.2:1.3:1.4:2.6:2.12:1.9:1.10:1.11:1.14:3 rot=2,4,6,8|0,10,3|1,18,16,14|5,11,15,12|7,13,17,20|9,21,19 t=3,1,0	xyXyx,XyzYY,xzyyyy	0
+xY,xZZyz,xxxZXZyyy	16	xYXzx,xYYYzzzxy,yz	pairs=5:2.0:1.2:1.3:1.4:2.6:2.12:1.9:2.10:1.11:1.14:2 rot=2,4,6,8|0,10,3|1,18,16,14|5,11,15,12|7,13,17,20|9,21,19 t=3,1,0	xyXyx,XyzYYY,xzyyy	0
+xY,xZZyz,xxZYZyyyy	16	xYXzx,xYYYYzzxy,yz	pairs=5:2.0:1.2:1.3:1.4:2.6:2.12:1.9:3.10:1.11:1.14:1 rot=2,4,6,8|0,10,3|1,18,16,14|5,11,15,12|7,13,17,20|9,21,19 t=3,1,0	xyXyx,XyzYYYY,xzyy	0
+xYZY,xYYxZ,xyxYXY	15	xzyzx,xzXzxZ,xzxy	pairs=5:1.0:1.2:1.3:1.4:3.7:3.8:1.8:1.11:1.3:1.12:1 rot=2,18,4,6,8|0,12,10,3,14|1,16|5,20|7,21,19,11|9,13,17,15 t=4,0,1	xyzYzyx,zx,yxYxyz	0
+xYZY,xYxZ,xxyXYXy	15	xZXzXZx,xzxy,xzyz	pairs=5:1.0:1.2:1.3:1.4:3.7:3.8:1.8:1.11:1.3:1.12:1 rot=2,18,4,6,8|0,12,10,3,14|1,16|5,20|7,21,19,11|9,13,17,15 t=6,0,3	xxyXzXy,yz,xzXyXz	0
+xY,xZYzYZ,xzxZYYZ	15	xzyZyzx,xzyzxZ,xy	pairs=5:1.0:1.2:1.3:1.4:2.7:2.12:2.10:1.11:2.8:1.13:1 rot=2,6,4,8|0,10,3,18|1,16,14|5,12,20|7,11,15,13|9,21,17,19 t=2,0,5	xyzyx,zxyx,YxyXyx	0
+xYZy,xZyzY,xyzXZ	14	xZXY,xyzXZ,xYZyz	pairs=5:1.1:1.2:1.3:1.4:2.10:1.12:2.7:1.6:1.8:2.11:1 rot=2,6,4,8|0,18,16,14|1,10,3,20|5,12,17|7,11,15,13|9,19,21 t=1,2,0	xyXzY,yzXZ,YZXyz	0
+xYY,yzyZZ,xyyZYZyy	16	xZxxYXYx,xyxYY,xzx	pairs=0:1.1:2.2:2.3:1.4:1.9:1.5:2.6:2.0:1.7:1.0:1.8:1 rot=0,2,4,16,6,20,8|1,22,21,18,17,14,12|3,13,10|5,11,15|7,19|9,23 t=1,2,1	xxyXyxxzz,YXyXY,Xz	0
+xY,xzxZZ,xxyyxxZXZ	16	xZXZxxYYx,xy,xzxZZ	pairs=0:1.1:1.2:1.3:2.4:2.9:1.5:1.6:1.0:1.7:2.8:2.14:1 rot=0,2,4,16,6,8|1,20,18,17,14,12|3,13,10|5,11,15|7,19,22|9,23,21 t=1,1,2	xxyxxzXz,XyX,ZXzXZ	0
+xYY,xzxZZ,xxyxxZXZ	16	xZXZxxYx,xyy,xzxZZ	pairs=0:1.1:1.2:1.3:2.4:2.9:1.5:1.6:1.0:1.7:2.8:2.14:1 rot=0,2,4,16,6,8|1,20,18,17,14,12|3,13,10|5,11,15|7,19,22|9,23,21 t=1,2,2	xxyxxzXz,Xyy,ZXzXZ	0
+xYZ,xZyz,xxZYYYXy	15	xZyyyXYx,xyZ,xZYz	pairs=0:1.1:1.2:1.3:1.4:1.10:2.9:2.5:1.6:1.8:2.13:1.12:1 rot=0,2,6,4,8|1,18,16,14|3,15,12,10|5,22,13,17,20|7,11,23|9,21,19 t=1,0,1	xxyXz,XyxxxZ,YzXZ	0
+xYZy,xZyz,xyyzYZZ	15	xZyyXYx,xyZY,xyXZ	pairs=0:1.1:2.2:1.3:1.4:1.10:1.9:1.5:2.6:2.8:1.13:1.12:1 rot=0,2,6,4,8|1,18,16,14|3,15,12,10|5,22,13,17,20|7,11,23|9,21,19 t=1,1,0	xxyzXZ,YXyzxx,ZXY	0
+xYZ,xZZyzY,xzXZZY	15	xyXYzx,xzY,xxYzXZ	pairs=0:1.1:1.2:1.3:1.4:2.10:2.5:1.7:1.0:1.6:2.8:1.13:1 rot=0,2,6,16,4,8|1,20,18,17,14,12|3,13,10|5,19,22|7,11,15|9,23,21 t=6,3,1	xyzzXZx,YxZX,Zxzy	0
+xYZy,xZZyz,xzYZZZ	15	xZXYx,xyXXXZ,xZYz	pairs=0:1.1:1.2:1.3:1.4:2.10:1.5:1.7:1.6:1.0:2.8:2.12:1 rot=0,2,6,4,18,8|1,20,19,16,14,12|3,13,10|5,22,17|7,11,15,23|9,21 t=1,0,1	xxyXYYYz,XyZ,YzXZ	0
+xYYYZ,xxzYY,xyyzzz	16	xZZyx,xYZZZ,xyyyzz	pairs=5:1.0:1.2:1.3:1.4:1.6:1.12:1.9:2.10:1.11:1.8:1.14:4 rot=2,4,6,8|0,10,3,20|1,18,16,14|5,11,15,12|7,13,17,22|9,23,19,21 t=3,2,4	xxyz,zYxzz,YzXYzXY	0
+xYYZ,xxxzY,xyzxyzz	16	xZyx,xYZxYZZ,xyyyz	pairs=5:1.0:1.2:1.3:2.4:1.6:2.12:1.9:2.10:1.11:2.8:1.14:1 rot=2,4,6,8|0,10,3,20|1,18,16,14|5,11,15,12|7,13,17,22|9,23,19,21 t=4,3,2	xxyyz,zYYxzz,YYzXY	0
+xxYXY,yzyZZ,xxxZYZ	16	xZXZx,xzxyyy,yyzYz	pairs=5:1.0:1.2:1.3:1.4:2.7:2.12:1.10:1.9:3.11:1.8:1.13:1 rot=2,6,4,8|0,10,3,20|1,18,16,14|5,12,17,22|7,11,15,13|9,23,19,21 t=4,4,1	xxyXy,yzyzyZ,XyXzz	0
+xYYxZ,xxzXz,yzyzYz	16	xyzyx,xZXZXZ,yzYYz	pairs=5:1.0:1.2:1.3:1.4:2.7:2.12:2.10:1.9:1.11:2.8:1.13:1 rot=2,6,4,8|0,10,3,20|1,18,16,14|5,12,17,22|7,11,15,13|9,23,19,21 t=0,2,1	xyxYY,xzxZZ,YYYzxz	0
+# (b) their 49 orbits: key, m, level set, DM diagrams, DM readings, first triple, dmfilter verdict, dtest verdict of
+#     the full m <= 16 scan (`--dtest` on all 1,209 orbits with m <= 16 of the Round 50 table)
+x,xY,xZZxZZyzzzzz	15	108	1	1	xxyxxxx,xZ,xzxzyz	PRE_D_OK	D_OK
+x,xY,xZxZyzzz	11	36	2	1	xxxy,xz,yZZZZ	PRE_D_OK	D_OK
+x,xY,xzxZZxzxZZyz	15	78	4	1	xxxy,xz,xzzzYzzzx	PRE_D_OK	D_OK
+x,xYYZyZ,yzYZZZYz	15	57	12	12	xzXZXzx,xy,xZyzXZ	PRE_D_OK	D_OK
+x,xYYZyZ,yzzzzyZ	14	9	4	4	xxxzXzx,xzzxy,yz	PRE_D_OK	D_OK
+x,xYYZyZ,yzzzzzzyZ	16	9	4	4	xxxxxzXzx,xzzxy,yz	PRE_D_OK	D_OK
+x,yZ,xYYYYYYzzzzz	15	36	2	1	xxxxxy,xz,yZZZZZZ	PRE_D_OK	D_OK
+x,yZ,xYYYYYzzzz	13	25	2	1	xxxxy,xz,yZZZZZ	PRE_D_OK	D_OK
+x,yyZYZ,xYYYzzzzz	15	20	1	1	xyxxxx,xzxZZ,yzzz	PRE_D_OK	D_OK
+x,yyZYZ,xYZYzzzz	14	16	12	10	xxxyXzx,xyyxY,yZ	PRE_D_OK	D_OK
+x,yyZYZ,xYZYzzzzzz	16	25	26	18	xxxxxyXzx,xyyxY,yZ	PRE_D_OK	D_OK
+xY,xZYYZ,xzzzxZYZ	15	19	10	4	xYXzXYx,xyxZXZ,yZ	PRE_D_OK	D_OK
+xY,xZYYZ,xzzzzxZ	14	2	1	1	xZXZxxx,xzxyy,yz	PRE_D_OK	D_OK
+xY,xZYYZ,xzzzzzzxZ	16	2	1	1	xZXZxxxxx,xzxyy,yz	PRE_D_OK	D_OK
+xY,xZYzYZ,xxZYYYZ	15	6	5	3	xxzyyzx,xzyzxZ,xy	PRE_D_OK	D_OK
+xY,xZZyz,xxZXZyy	14	3	1	1	xYXzx,xYYzzxy,yz	PRE_D_OK	D_OK
+xY,xZZyz,xxZXZyyyy	16	2	1	1	xYXzx,xYYzzzzxy,yz	PRE_D_OK	D_OK
+xY,xZZyz,xxZYZyyyy	16	3	1	1	xYXzx,xYYYYzzxy,yz	PRE_D_OK	D_OK
+xY,xZZyz,xxxZXZyyy	16	2	1	1	xYXzx,xYYYzzzxy,yz	PRE_D_OK	D_OK
+xY,xZZyz,xxxZYZy	14	3	1	1	xYXzx,xYzzzxy,yz	PRE_D_OK	D_OK
+xY,xZZyz,xxxxxZYZy	16	3	1	1	xYXzx,xYzzzzzxy,yz	PRE_D_OK	D_OK
+xY,xzXzxZ,xzxZYYZ	15	3	2	1	xY,xzXzxZ,xzxZYYZ	PRE_D_OK	D_OK
+xY,xzxZZ,xxZXZxyyy	16	2	5	2	xZXZxYYYx,xy,xzxZZ	CAND	D_FAIL
+xY,xzxZZ,xxZXZyy	14	2	5	2	xyXyzzx,xyyxY,xZ	CAND	D_FAIL
+xY,xzxZZ,xxZXZyyyy	16	2	5	2	xyXyzzzzx,xyyxY,xZ	CAND	D_FAIL
+xY,xzxZZ,xxxZXZxyy	16	3	9	3	xxyyxzXzx,xY,xzzxZ	CAND	D_FAIL
+xY,xzxZZ,xyyyZXZ	14	1	1	1	xyyxY,xYXZZZY,xZ	CAND	D_FAIL
+xY,xzxZZ,xyyyyyZXZ	16	1	1	1	xyyxY,xYXZZZZZY,xZ	CAND	D_FAIL
+xY,xzxZZ,xzYYYYYYz	16	2	1	1	xZXZx,xzxyyyyyy,yz	PRE_D_OK	D_OK
+xY,xzxZZ,xzYYYYz	14	2	1	1	xZXZx,xzxyyyy,yz	PRE_D_OK	D_OK
+xY,xzxZxZ,yyyyyZZ	15	2	1	1	xyyyyyx,xZXZxZ,yz	PRE_D_OK	D_OK
+xYY,xxZXZy,xzxZZZZ	16	2	5	2	xyXyzx,xyyyyxY,xZZ	CAND	D_FAIL
+xYY,xzxZZ,xxxZXZxy	16	3	9	3	xxyxzXzx,xYY,xzzxZ	CAND	D_FAIL
+xYYYZ,xxzYY,xyyzzz	16	1	6	1	xZZyx,xYZZZ,xyyyzz	CAND	D_FAIL
+xYYZ,xxxzY,xyzxyzz	16	1	6	1	xZyx,xYZxYZZ,xyyyz	CAND	D_FAIL
+xYYZy,xyXzY,xyzYZ	15	9	16	8	xZXYx,xyXZY,xyzXZ	PRE_D_OK	D_OK
+xYYxZ,xxzXz,yzyzYz	16	1	4	1	xyzyx,xZXZXZ,yzYYz	CAND	D_FAIL
+xYZ,xZZy,xzYYYY	13	1	2	1	xZyx,xYZ,xyyyyz	CAND	D_FAIL
+xYZ,xZZy,xzYYYYYY	15	1	2	1	xZyx,xYZ,xyyyyyyz	CAND	D_FAIL
+xYZ,xZyz,xxZYXy	13	4	8	4	xyZXzx,xyzY,xZy	CAND	D_FAIL
+xYZ,xZyz,xxZYYYXy	15	6	10	6	xZyyyXYx,xyZ,xZYz	CAND	D_FAIL
+xYZ,xZyz,xxxZXy	13	2	3	2	xZXYxx,xyZ,xZYz	CAND	D_FAIL
+xYZ,xZyz,xxxxxZXy	15	3	7	3	xZXYxxxx,xyZ,xZYz	CAND	D_FAIL
+xYZXy,xYZyz,xzXZy	15	3	1	1	xZYXzyx,xYZy,xZyz	PRE_D_OK	D_OK
+xYZy,xZyz,xyyyzYZ	15	2	1	1	xxyZXzx,xzXY,xZyz	PRE_D_OK	D_OK
+xYZy,xZyz,xyyzYZZ	15	1	1	1	xZyyXYx,xyZY,xyXZ	CAND	D_FAIL
+xYZy,xZyz,xyzYZ	13	1	1	1	xzXY,xzYXZ,xZyz	CAND	D_FAIL
+xYZy,xZyzY,xyzXZ	14	1	4	1	xZXY,xyzXZ,xYZyz	CAND	D_FAIL
+xxYXY,yzyZZ,xxxZYZ	16	1	4	1	xZXZx,xzxyyy,yyzYz	CAND	D_FAIL
+# (c) D_FAIL orbits of the full m <= 16 scan (21):
+xY,xzxZZ,xxZXZxyyy
+xY,xzxZZ,xxZXZyy
+xY,xzxZZ,xxZXZyyyy
+xY,xzxZZ,xxxZXZxyy
+xY,xzxZZ,xyyyZXZ
+xY,xzxZZ,xyyyyyZXZ
+xYY,xxZXZy,xzxZZZZ
+xYY,xzxZZ,xxxZXZxy
+xYYYZ,xxzYY,xyyzzz
+xYYZ,xxxzY,xyzxyzz
+xYYxZ,xxzXz,yzyzYz
+xYZ,xZZy,xzYYYY
+xYZ,xZZy,xzYYYYYY
+xYZ,xZyz,xxZYXy
+xYZ,xZyz,xxZYYYXy
+xYZ,xZyz,xxxZXy
+xYZ,xZyz,xxxxxZXy
+xYZy,xZyz,xyyzYZZ
+xYZy,xZyz,xyzYZ
+xYZy,xZyzY,xyzXZ
+xxYXY,yzyZZ,xxxZYZ

@@ -1,0 +1,29 @@
+# Round 51 track thick: summary of the doubly-minimal enumeration (research/round-51-thick.md section 2).
+## dmenum 8..16 (validation)
+# dmenum LMIN 8 LMAX 16: skeleta 1261, traces 1154200, 7.3 s
+# L traces three_curve det_pm1 DM loop cutvertex disconnected reducing_cut DM_with_HOT_wave orbits_with_DM
+8 640 101 18 0 12 6 0 0 0 0
+9 1795 274 4 0 4 0 0 0 0 0
+10 5392 793 46 0 35 11 0 0 0 0
+11 13242 1951 112 2 57 53 0 0 0 1
+12 32806 4845 270 0 246 24 0 0 0 0
+13 71958 10411 736 16 504 210 0 6 0 5
+14 153258 22326 1056 30 858 155 0 13 0 9
+15 296993 42915 2523 76 1685 598 0 164 0 16
+16 578116 84057 3288 90 2779 328 0 91 0 18
+# dmfilter: dmfilter: 21 candidates, 28 pre-D_OK, 0 level-set overflows (treated as candidates? no: reported)
+# full dtest of all 1,209 orbits with m <= 16: D_FAIL 21, D_OK 1188
+# Lemma U/S check m <= 16 (round51_thick_lemmas.py):
+# verdict D_FAIL: orbits 21, with a Lemma U member 0, with a Lemma S member 0
+# verdict D_OK: orbits 1188, with a Lemma U member 1013, with a Lemma S member 53
+## dmenum 27..28
+# dmenum LMIN 27 LMAX 28: skeleta 1261, traces 308511243, 1262.6 s
+# L traces three_curve det_pm1 DM loop cutvertex disconnected reducing_cut DM_with_HOT_wave orbits_with_DM
+27 124966175 18043436 708891 9597 586648 31554 0 81092 0 1751
+28 183545068 26483132 598503 6678 495840 22281 0 73704 0 1445
+# skeleta with 6 edges: 451 skeleta with 7 edges: 1524 skeleta with 8 edges: 2771 skeleta with 9 edges: 2782 skeleta with 10 edges: 1688 skeleta with 11 edges: 534 skeleta with 12 edges: 99 dmenum 27..28: skeleta 1261 traces 308511243 distinct DM diagrams 6084 DM readings 6084 (1191.2s) 
+# dmfilter: dmfilter: 1645 candidates, 1551 pre-D_OK, 0 level-set overflows (treated as candidates? no: reported)
+# dtest on the 1,645 CAND orbits: 1645 D_FAIL, 0 D_OK
+# independent DM check (round51_thick_dmcheck.py) of the 6,084 DM diagrams: # DM 6084
+# Lemma U/S check on the D_FAIL orbits (round51_thick_lemmas.py):
+# verdict D_FAIL: orbits 1645, with a Lemma U member 0, with a Lemma S member 0
