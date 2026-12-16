@@ -1,0 +1,68 @@
+# Round 47 twfam: the effective part for the members (research/round-47-twfam.md section 3.4).
+# Lemma G* certificates (round47_twfam_xorbit.c certlist) for every W_0-hit orbit (both s) of the {1,2} boxes (R46: results/round46_twfam_orbits12_members_fast.txt)
+# and of the slice-0 boxes (R46: results/round46_twfam_chif_m344.txt; R47: results/round47_twfam_slice0_m504.txt); certificates in results/round47_twfam_certlist_members.txt.gz
+
+## certlist_o12_m344
+# certlist: 129 rows, 129 distinct u (orbits s = +-1 each): elliptic 0, certified loxodromic 258, NOCERT 0, constant 0; hits (length 34, ~ rho(c5)^{+-1}) 129
+#   258 G lines, 129 H lines, max k0 6, min slope 5964, hits by k: k=0:129 , orbits with > 1 hit: 0
+## certlist_slice0_m344
+# certlist: 103 rows, 103 distinct u (orbits s = +-1 each): elliptic 0, certified loxodromic 206, NOCERT 0, constant 0; hits (length 34, ~ rho(c5)^{+-1}) 103
+#   206 G lines, 103 H lines, max k0 6, min slope 5964, hits by k: k=0:103 , orbits with > 1 hit: 0
+## certlist_o12_m504
+# certlist: 193 rows, 193 distinct u (orbits s = +-1 each): elliptic 0, certified loxodromic 386, NOCERT 0, constant 0; hits (length 34, ~ rho(c5)^{+-1}) 193
+#   386 G lines, 193 H lines, max k0 6, min slope 9252, hits by k: k=0:193 , orbits with > 1 hit: 0
+## certlist_slice0_m504
+# certlist: 156 rows, 156 distinct u (orbits s = +-1 each): elliptic 0, certified loxodromic 312, NOCERT 0, constant 0; hits (length 34, ~ rho(c5)^{+-1}) 156
+#   312 G lines, 156 H lines, max k0 6, min slope 9252, hits by k: k=0:156 , orbits with > 1 hit: 0
+
+## python3 experiments/round47_twfam_members_eff.py TAG certlist files (core by direct evaluation, spines by Lemma G*, box hits, dedupe mod Gamma)
+# m344: |w| = 344; core: 28 cosets, (i)-hits 4
+# m344 spine eps=x,y: Lemma G* threshold k0 = 16, slope 420, lengths k = 0..16: [750, 926, 1294, 1706] ... (min 750)
+# m344 spine eps=X,y: Lemma G* threshold k0 = 12, slope 420, lengths k = 0..12: [710, 938, 1250, 1658] ... (min 710)
+# m344 spine eps=x,Y: Lemma G* threshold k0 = 12, slope 420, lengths k = 0..12: [710, 938, 1250, 1658] ... (min 710)
+# m344 spine eps=X,Y: Lemma G* threshold k0 = 16, slope 420, lengths k = 0..16: [750, 926, 1294, 1706] ... (min 750)
+# m344 spine eps=y,x: Lemma G* threshold k0 = 8, slope 548, lengths k = 0..8: [582, 1094, 1634, 2182] ... (min 582)
+# m344 spine eps=Y,x: Lemma G* threshold k0 = 15, slope 548, lengths k = 0..15: [590, 1022, 1546, 2078] ... (min 590)
+# m344 spine eps=y,X: Lemma G* threshold k0 = 15, slope 548, lengths k = 0..15: [590, 1022, 1546, 2078] ... (min 590)
+# m344 spine eps=Y,X: Lemma G* threshold k0 = 8, slope 548, lengths k = 0..8: [582, 1094, 1634, 2182] ... (min 582)
+# m344 spines: (i)-hits 0
+# m344 certlist_o12_m344.txt: 129 hits  [# certlist: 129 rows, 129 distinct u (orbits s = +-1 each): elliptic 0, certified loxodromic 258, NOCERT 0, constant 0; hits (length 34, ~ rho(c5)^{+-1}) 129]
+# m344 certlist_slice0_m344.txt: 103 hits  [# certlist: 103 rows, 103 distinct u (orbits s = +-1 each): elliptic 0, certified loxodromic 206, NOCERT 0, constant 0; hits (length 34, ~ rho(c5)^{+-1}) 103]
+# m344: 236 hits, 4 distinct (i)-cosets modulo Gamma:
+  Gamma (1, 0, 0, 1): found by {'core': 1, 'certlist_o12_m344.txt': 49, 'certlist_slice0_m344.txt': 40}
+  Gamma (-1, 0, 0, 1): found by {'core': 1, 'certlist_o12_m344.txt': 51, 'certlist_slice0_m344.txt': 41}
+  Gamma (2, 1, 1, 0): found by {'core': 1, 'certlist_o12_m344.txt': 15, 'certlist_slice0_m344.txt': 11}
+  Gamma (-2, -1, -1, 0): found by {'core': 1, 'certlist_o12_m344.txt': 14, 'certlist_slice0_m344.txt': 11}
+# m504: |w| = 504; core: 28 cosets, (i)-hits 4
+# m504 spine eps=x,y: Lemma G* threshold k0 = 16, slope 540, lengths k = 0..16: [1138, 1326, 1786, 2294] ... (min 1138)
+# m504 spine eps=X,y: Lemma G* threshold k0 = 15, slope 540, lengths k = 0..15: [1110, 1414, 1818, 2342] ... (min 1110)
+# m504 spine eps=x,Y: Lemma G* threshold k0 = 15, slope 540, lengths k = 0..15: [1110, 1414, 1818, 2342] ... (min 1110)
+# m504 spine eps=X,Y: Lemma G* threshold k0 = 16, slope 540, lengths k = 0..16: [1138, 1326, 1786, 2294] ... (min 1138)
+# m504 spine eps=y,x: Lemma G* threshold k0 = 9, slope 836, lengths k = 0..9: [814, 1650, 2486, 3322] ... (min 814)
+# m504 spine eps=Y,x: Lemma G* threshold k0 = 13, slope 836, lengths k = 0..13: [898, 1606, 2394, 3222] ... (min 898)
+# m504 spine eps=y,X: Lemma G* threshold k0 = 13, slope 836, lengths k = 0..13: [898, 1606, 2394, 3222] ... (min 898)
+# m504 spine eps=Y,X: Lemma G* threshold k0 = 9, slope 836, lengths k = 0..9: [814, 1650, 2486, 3322] ... (min 814)
+# m504 spines: (i)-hits 0
+# m504 certlist_o12_m504.txt: 193 hits  [# certlist: 193 rows, 193 distinct u (orbits s = +-1 each): elliptic 0, certified loxodromic 386, NOCERT 0, constant 0; hits (length 34, ~ rho(c5)^{+-1}) 193]
+# m504 certlist_slice0_m504.txt: 156 hits  [# certlist: 156 rows, 156 distinct u (orbits s = +-1 each): elliptic 0, certified loxodromic 312, NOCERT 0, constant 0; hits (length 34, ~ rho(c5)^{+-1}) 156]
+# m504: 353 hits, 4 distinct (i)-cosets modulo Gamma:
+  Gamma (1, 0, 0, 1): found by {'core': 1, 'certlist_o12_m504.txt': 78, 'certlist_slice0_m504.txt': 59}
+  Gamma (-1, 0, 0, 1): found by {'core': 1, 'certlist_o12_m504.txt': 73, 'certlist_slice0_m504.txt': 61}
+  Gamma (2, 1, 1, 0): found by {'core': 1, 'certlist_o12_m504.txt': 23, 'certlist_slice0_m504.txt': 17}
+  Gamma (-2, -1, -1, 0): found by {'core': 1, 'certlist_o12_m504.txt': 19, 'certlist_slice0_m504.txt': 19}
+
+## python3 experiments/round47_twfam_members_eff.py mcheck TAG certlist files
+# mcheck m344 certlist_o12_m344.txt: matrices re-derived in Python 129, mismatches 0 (basis (gam, dlt) = (XXXYXXYXXY..., XXY...), beta^-1 = (yyyX, YxYYYxYYY))
+# mcheck m344 certlist_slice0_m344.txt: matrices re-derived in Python 103, mismatches 0 (basis (gam, dlt) = (XXXYXXYXXY..., XXY...), beta^-1 = (yyyX, YxYYYxYYY))
+# mcheck m504 certlist_o12_m504.txt: matrices re-derived in Python 193, mismatches 0 (basis (gam, dlt) = (XXXYXXYXXY..., XXY...), beta^-1 = (yyyX, YxYYYxYYY))
+# mcheck m504 certlist_slice0_m504.txt: matrices re-derived in Python 156, mismatches 0 (basis (gam, dlt) = (XXXYXXYXXY..., XXY...), beta^-1 = (yyyX, YxYYYxYYY))
+
+## elliptic orbits of the four boxes: python3 experiments/round47_twfam_members_eff.py ellrows ...; xorbit certlist (k = 0..9, both s)
+# ellrows 12 K=342 NMAX=0: half-plane primitive u 71188, elliptic 828
+# ellrows 12 K=450 NMAX=0: half-plane primitive u 123268, elliptic 1235
+# ellrows chi K=342 NMAX=250: half-plane primitive u 52044, elliptic 665
+# ellrows chi K=450 NMAX=120: half-plane primitive u 32888, elliptic 977
+certlist_ell_o12_m344: # certlist: 828 rows, 828 distinct u (orbits s = +-1 each): elliptic 1656, certified loxodromic 0, NOCERT 0, constant 0; hits (length 34, ~ rho(c5)^{+-1}) 0
+certlist_ell_o12_m504: # certlist: 1235 rows, 1235 distinct u (orbits s = +-1 each): elliptic 2470, certified loxodromic 0, NOCERT 0, constant 0; hits (length 34, ~ rho(c5)^{+-1}) 0
+certlist_ell_s0_m344: # certlist: 665 rows, 665 distinct u (orbits s = +-1 each): elliptic 1330, certified loxodromic 0, NOCERT 0, constant 0; hits (length 34, ~ rho(c5)^{+-1}) 0
+certlist_ell_s0_m504: # certlist: 977 rows, 977 distinct u (orbits s = +-1 each): elliptic 1954, certified loxodromic 0, NOCERT 0, constant 0; hits (length 34, ~ rho(c5)^{+-1}) 0

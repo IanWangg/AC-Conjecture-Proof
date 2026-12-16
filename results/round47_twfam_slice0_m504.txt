@@ -1,0 +1,199 @@
+# Round 47 twfam: slice 0 of the {2,5/2}-funnel for the 504-member (research/round-47-twfam.md section 3.2).
+# Box |2m - 5n| <= 450, 0 <= n <= 1410 (half-plane), R46 program round46_twfam_orbits.c mode chif (fast: only W_0-hit orbits
+# are printed, with the lengths at k = -1, 0, 1), six segments by experiments/round47_twfam_slice0.sh (02:57-04:22 UTC).
+# Row format: O m n s len(k=-1) len(k=0) len(k=1) VAR|CONST LOX HIT k=0 eps=+-1
+
+run segment n = 0..576  Wed Dec 16 02:56:52 UTC 2026
+# chif K=450 n=0..576 KM=1: primitive u (half-plane) 157714, elliptic 977, loxodromic orbits with W_0 not ~ rho(c5)^{+-1}: 313318; W_0-hit orbits non-constant on [-KM, KM]: 156, constant on [-KM, KM]: 0
+run segment n = 577..814  Wed Dec 16 03:09:09 UTC 2026
+# chif K=450 n=577..814 KM=1: primitive u (half-plane) 65192, elliptic 0, loxodromic orbits with W_0 not ~ rho(c5)^{+-1}: 130384; W_0-hit orbits non-constant on [-KM, KM]: 0, constant on [-KM, KM]: 0
+run segment n = 815..997  Wed Dec 16 03:23:04 UTC 2026
+# chif K=450 n=815..997 KM=1: primitive u (half-plane) 50252, elliptic 0, loxodromic orbits with W_0 not ~ rho(c5)^{+-1}: 100504; W_0-hit orbits non-constant on [-KM, KM]: 0, constant on [-KM, KM]: 0
+run segment n = 998..1151  Wed Dec 16 03:38:57 UTC 2026
+# chif K=450 n=998..1151 KM=1: primitive u (half-plane) 42140, elliptic 0, loxodromic orbits with W_0 not ~ rho(c5)^{+-1}: 84280; W_0-hit orbits non-constant on [-KM, KM]: 0, constant on [-KM, KM]: 0
+run segment n = 1152..1287  Wed Dec 16 03:54:04 UTC 2026
+# chif K=450 n=1152..1287 KM=1: primitive u (half-plane) 37132, elliptic 0, loxodromic orbits with W_0 not ~ rho(c5)^{+-1}: 74264; W_0-hit orbits non-constant on [-KM, KM]: 0, constant on [-KM, KM]: 0
+run segment n = 1288..1410  Wed Dec 16 04:08:45 UTC 2026
+# chif K=450 n=1288..1410 KM=1: primitive u (half-plane) 33594, elliptic 0, loxodromic orbits with W_0 not ~ rho(c5)^{+-1}: 67188; W_0-hit orbits non-constant on [-KM, KM]: 0, constant on [-KM, KM]: 0
+all segments done Wed Dec 16 04:22:32 UTC 2026
+
+## totals
+# total n = 0..1410: primitive u (half-plane) 386024, elliptic 977, loxodromic orbits with W_0 not ~ rho(c5)^{+-1}: 769938; W_0-hit orbits non-constant on [-1, 1]: 156, constant: 0
+
+## independent re-check of every hit row (experiments/round47_twfam_xorbit.c check)
+# xorbit check slice0_m504_0_576.txt: 156 rows re-computed (all printed k), 0 mismatches; hit flags: file 156, recomputed 156
+# xorbit check slice0_m504_577_814.txt: 0 rows re-computed (all printed k), 0 mismatches; hit flags: file 0, recomputed 0
+# xorbit check slice0_m504_815_997.txt: 0 rows re-computed (all printed k), 0 mismatches; hit flags: file 0, recomputed 0
+# xorbit check slice0_m504_998_1151.txt: 0 rows re-computed (all printed k), 0 mismatches; hit flags: file 0, recomputed 0
+# xorbit check slice0_m504_1152_1287.txt: 0 rows re-computed (all printed k), 0 mismatches; hit flags: file 0, recomputed 0
+# xorbit check slice0_m504_1288_1410.txt: 0 rows re-computed (all printed k), 0 mismatches; hit flags: file 0, recomputed 0
+# xorbit check /home/user/ac-conjecture-proof/results/round46_twfam_chif_m344.txt: 103 rows re-computed (all printed k), 0 mismatches; hit flags: file 103, recomputed 103
+
+## all W_0-hit rows
+O -217 3 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -202 3 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -187 3 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -172 3 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -157 3 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -142 3 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -127 3 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -112 3 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -97 3 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -82 3 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -67 3 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -52 3 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -37 3 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -22 3 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -7 3 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 7 3 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 22 3 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 37 3 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 52 3 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 67 3 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 82 3 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 97 3 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 112 3 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 127 3 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 142 3 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 157 3 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 172 3 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 187 3 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 202 3 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 217 3 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 232 3 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O -193 7 1 21850 34 21726 VAR LOX HIT k=0 eps=-1
+O -158 7 1 21850 34 21726 VAR LOX HIT k=0 eps=-1
+O -123 7 1 21850 34 21726 VAR LOX HIT k=0 eps=-1
+O -88 7 1 21850 34 21726 VAR LOX HIT k=0 eps=-1
+O -53 7 1 21850 34 21726 VAR LOX HIT k=0 eps=-1
+O -18 7 1 21850 34 21726 VAR LOX HIT k=0 eps=-1
+O 18 7 1 21850 34 21726 VAR LOX HIT k=0 eps=1
+O 53 7 1 21850 34 21726 VAR LOX HIT k=0 eps=1
+O 88 7 1 21850 34 21726 VAR LOX HIT k=0 eps=1
+O 123 7 1 21850 34 21726 VAR LOX HIT k=0 eps=1
+O 158 7 1 21850 34 21726 VAR LOX HIT k=0 eps=1
+O 193 7 1 21850 34 21726 VAR LOX HIT k=0 eps=1
+O 228 7 1 21850 34 21726 VAR LOX HIT k=0 eps=1
+O -158 11 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O -103 11 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O -48 11 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 48 11 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 103 11 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 158 11 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 213 11 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -138 13 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O -73 13 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O -8 13 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 8 13 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 73 13 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 138 13 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 203 13 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -177 17 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -92 17 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -7 17 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 7 17 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 92 17 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 177 17 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 262 17 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O -87 19 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 87 19 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 182 19 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O -118 25 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 118 25 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 243 25 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -152 27 1 21850 34 21726 VAR LOX HIT k=0 eps=1
+O -17 27 1 21850 34 21726 VAR LOX HIT k=0 eps=1
+O 17 27 1 21850 34 21726 VAR LOX HIT k=0 eps=-1
+O 152 27 1 21850 34 21726 VAR LOX HIT k=0 eps=-1
+O 287 27 1 21850 34 21726 VAR LOX HIT k=0 eps=-1
+O -127 29 1 21850 34 21726 VAR LOX HIT k=0 eps=1
+O -8 29 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 8 29 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 127 29 1 21850 34 21726 VAR LOX HIT k=0 eps=-1
+O 153 29 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 272 29 1 21850 34 21726 VAR LOX HIT k=0 eps=-1
+O -7 31 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 7 31 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 162 31 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 167 35 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 188 39 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 183 41 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 188 41 1 21850 34 21726 VAR LOX HIT k=0 eps=1
+O -23 43 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O -18 43 1 21850 34 21726 VAR LOX HIT k=0 eps=-1
+O 18 43 1 21850 34 21726 VAR LOX HIT k=0 eps=1
+O 23 43 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 233 43 1 21850 34 21726 VAR LOX HIT k=0 eps=1
+O 238 43 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -8 45 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O -7 45 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 7 45 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 8 45 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 232 45 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 233 45 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -22 47 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 22 47 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 257 47 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 222 49 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 247 51 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 258 53 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -7 59 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 7 59 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 302 59 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O -17 61 1 21850 34 21726 VAR LOX HIT k=0 eps=1
+O -8 61 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 8 61 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 17 61 1 21850 34 21726 VAR LOX HIT k=0 eps=-1
+O 313 61 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 322 61 1 21850 34 21726 VAR LOX HIT k=0 eps=-1
+O 307 65 1 21850 34 21726 VAR LOX HIT k=0 eps=-1
+O 327 67 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 328 67 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 318 71 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -38 73 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O -7 73 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 7 73 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 38 73 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 372 73 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 403 73 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 358 75 1 21850 34 21726 VAR LOX HIT k=0 eps=1
+O -8 77 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 8 77 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 37 77 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 393 77 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -18 79 1 21850 34 21726 VAR LOX HIT k=0 eps=-1
+O 18 79 1 21850 34 21726 VAR LOX HIT k=0 eps=1
+O 357 79 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 413 79 1 21850 34 21726 VAR LOX HIT k=0 eps=1
+O 398 81 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 407 83 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 377 85 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 403 85 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O -7 87 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 7 87 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 442 87 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 23 89 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 22 91 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 8 93 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 17 95 1 21850 34 21726 VAR LOX HIT k=0 eps=-1
+O 452 95 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 52 97 1 21850 34 21726 VAR LOX HIT k=0 eps=-1
+O 442 99 1 21850 34 21726 VAR LOX HIT k=0 eps=-1
+O 57 101 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 453 101 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 53 103 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 48 107 1 9038 34 9866 VAR LOX HIT k=0 eps=1
+O 52 107 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 492 109 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+O 62 113 1 9038 34 9866 VAR LOX HIT k=0 eps=-1
+
+## independent re-run of n <= 576 by experiments/round47_twfam_xorbit.c (chif), against the R46 program
+# xorbit chif K=450 n=0..120: primitive u (half-plane) 32888, elliptic 977, loxodromic orbits with W_0 not ~ rho(c5)^{+-1}: 63666; W_0-hit orbits non-constant on [-1, 1]: 156, constant: 0
+# chif K=450 n=0..120 KM=1: primitive u (half-plane) 32888, elliptic 977, loxodromic orbits with W_0 not ~ rho(c5)^{+-1}: 63666; W_0-hit orbits non-constant on [-KM, KM]: 156, constant on [-KM, KM]: 0
+# hit rows n <= 120: xorbit 156, orbits.c 156, differences 0
+# xorbit chif K=450 n=121..576: primitive u (half-plane) 124826, elliptic 0, loxodromic orbits with W_0 not ~ rho(c5)^{+-1}: 249652; W_0-hit orbits non-constant on [-1, 1]: 0, constant: 0
+# sum n = 0..576 (xorbit): u 32888 + 124826 = 157714, elliptic 977 + 0 = 977, non-hit 63666 + 249652 = 313318, hit orbits 156 + 0 = 156 (= R46-program segment 0..576)
+# times: xorbit 0..120 18 s, orbits.c 0..120 23 s, xorbit 121..576 505 s
+
+## Python enumeration of the elliptic u (experiments/round47_twfam_members_eff.py ellrows chi 450 120)
+# ellrows chi K=450 NMAX=120: half-plane primitive u 32888, elliptic 977

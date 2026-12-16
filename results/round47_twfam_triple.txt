@@ -1,0 +1,97 @@
+# Round 47 twfam: alternating triples (research/round-47-twfam.md section 2). Produced by experiments/round47_twfam_triple.py
+# commands: stretch m344|m504|wmin|c5; fsm m344; fsm m504; fsmcheck 3000 1; control 3000 5; tree m344 9; tree m504 9 (6.5 min)
+
+## stretch + fsm (Proposition A)
+# m344: |w| = 344
+# stretch m344 eps=x,y: |U|=344 s(U)=98 runs=98 pure runs=47 longest x/Y-stretch 2, longest X/y-stretch 2 (a pattern needs >= 7 consecutive pure runs)
+# stretch m344 eps=X,y: |U|=344 s(U)=108 runs=108 pure runs=57 longest x/Y-stretch 9, longest X/y-stretch 9 (a pattern needs >= 7 consecutive pure runs)
+# stretch m344 eps=x,Y: |U|=344 s(U)=108 runs=108 pure runs=57 longest x/Y-stretch 9, longest X/y-stretch 9 (a pattern needs >= 7 consecutive pure runs)
+# stretch m344 eps=X,Y: |U|=344 s(U)=98 runs=98 pure runs=47 longest x/Y-stretch 2, longest X/y-stretch 2 (a pattern needs >= 7 consecutive pure runs)
+# stretch m344 eps=y,x: |U|=344 s(U)=98 runs=98 pure runs=47 longest x/Y-stretch 2, longest X/y-stretch 2 (a pattern needs >= 7 consecutive pure runs)
+# stretch m344 eps=Y,x: |U|=344 s(U)=108 runs=108 pure runs=57 longest x/Y-stretch 9, longest X/y-stretch 9 (a pattern needs >= 7 consecutive pure runs)
+# stretch m344 eps=y,X: |U|=344 s(U)=108 runs=108 pure runs=57 longest x/Y-stretch 9, longest X/y-stretch 9 (a pattern needs >= 7 consecutive pure runs)
+# stretch m344 eps=Y,X: |U|=344 s(U)=98 runs=98 pure runs=47 longest x/Y-stretch 2, longest X/y-stretch 2 (a pattern needs >= 7 consecutive pure runs)
+# m504: |w| = 504
+# stretch m504 eps=x,y: |U|=504 s(U)=144 runs=144 pure runs=64 longest x/Y-stretch 2, longest X/y-stretch 2 (a pattern needs >= 7 consecutive pure runs)
+# stretch m504 eps=X,y: |U|=504 s(U)=136 runs=136 pure runs=56 longest x/Y-stretch 11, longest X/y-stretch 9 (a pattern needs >= 7 consecutive pure runs)
+# stretch m504 eps=x,Y: |U|=504 s(U)=136 runs=136 pure runs=56 longest x/Y-stretch 9, longest X/y-stretch 11 (a pattern needs >= 7 consecutive pure runs)
+# stretch m504 eps=X,Y: |U|=504 s(U)=144 runs=144 pure runs=64 longest x/Y-stretch 2, longest X/y-stretch 2 (a pattern needs >= 7 consecutive pure runs)
+# stretch m504 eps=y,x: |U|=504 s(U)=144 runs=144 pure runs=64 longest x/Y-stretch 2, longest X/y-stretch 2 (a pattern needs >= 7 consecutive pure runs)
+# stretch m504 eps=Y,x: |U|=504 s(U)=136 runs=136 pure runs=56 longest x/Y-stretch 9, longest X/y-stretch 11 (a pattern needs >= 7 consecutive pure runs)
+# stretch m504 eps=y,X: |U|=504 s(U)=136 runs=136 pure runs=56 longest x/Y-stretch 11, longest X/y-stretch 9 (a pattern needs >= 7 consecutive pure runs)
+# stretch m504 eps=Y,X: |U|=504 s(U)=144 runs=144 pure runs=64 longest x/Y-stretch 2, longest X/y-stretch 2 (a pattern needs >= 7 consecutive pure runs)
+# wmin: |w| = 9
+# stretch wmin eps=x,y: |U|=9 s(U)=2 runs=2 pure runs=1 longest x/Y-stretch 1, longest X/y-stretch 0 (a pattern needs >= 7 consecutive pure runs)
+# stretch wmin eps=X,y: |U|=9 s(U)=2 runs=2 pure runs=1 longest x/Y-stretch 1, longest X/y-stretch 0 (a pattern needs >= 7 consecutive pure runs)
+# stretch wmin eps=x,Y: |U|=9 s(U)=2 runs=2 pure runs=1 longest x/Y-stretch 0, longest X/y-stretch 1 (a pattern needs >= 7 consecutive pure runs)
+# stretch wmin eps=X,Y: |U|=9 s(U)=2 runs=2 pure runs=1 longest x/Y-stretch 0, longest X/y-stretch 1 (a pattern needs >= 7 consecutive pure runs)
+# stretch wmin eps=y,x: |U|=9 s(U)=2 runs=2 pure runs=1 longest x/Y-stretch 0, longest X/y-stretch 1 (a pattern needs >= 7 consecutive pure runs)
+# stretch wmin eps=Y,x: |U|=9 s(U)=2 runs=2 pure runs=1 longest x/Y-stretch 0, longest X/y-stretch 1 (a pattern needs >= 7 consecutive pure runs)
+# stretch wmin eps=y,X: |U|=9 s(U)=2 runs=2 pure runs=1 longest x/Y-stretch 1, longest X/y-stretch 0 (a pattern needs >= 7 consecutive pure runs)
+# stretch wmin eps=Y,X: |U|=9 s(U)=2 runs=2 pure runs=1 longest x/Y-stretch 1, longest X/y-stretch 0 (a pattern needs >= 7 consecutive pure runs)
+# c5: |w| = 59
+# stretch c5 eps=x,y: |U|=59 s(U)=2 runs=2 pure runs=0 longest x/Y-stretch 0, longest X/y-stretch 0 (a pattern needs >= 7 consecutive pure runs)
+# stretch c5 eps=X,y: |U|=59 s(U)=32 runs=32 pure runs=30 longest x/Y-stretch 15, longest X/y-stretch 15 (a pattern needs >= 7 consecutive pure runs)
+# stretch c5 eps=x,Y: |U|=59 s(U)=32 runs=32 pure runs=30 longest x/Y-stretch 15, longest X/y-stretch 15 (a pattern needs >= 7 consecutive pure runs)
+# stretch c5 eps=X,Y: |U|=59 s(U)=2 runs=2 pure runs=0 longest x/Y-stretch 0, longest X/y-stretch 0 (a pattern needs >= 7 consecutive pure runs)
+# stretch c5 eps=y,x: |U|=59 s(U)=2 runs=2 pure runs=0 longest x/Y-stretch 0, longest X/y-stretch 0 (a pattern needs >= 7 consecutive pure runs)
+# stretch c5 eps=Y,x: |U|=59 s(U)=32 runs=32 pure runs=30 longest x/Y-stretch 15, longest X/y-stretch 15 (a pattern needs >= 7 consecutive pure runs)
+# stretch c5 eps=y,X: |U|=59 s(U)=32 runs=32 pure runs=30 longest x/Y-stretch 15, longest X/y-stretch 15 (a pattern needs >= 7 consecutive pure runs)
+# stretch c5 eps=Y,X: |U|=59 s(U)=2 runs=2 pure runs=0 longest x/Y-stretch 0, longest X/y-stretch 0 (a pattern needs >= 7 consecutive pure runs)
+# fsm m344 eps=x,y sigma=+ (eps w): 15 stretches, 0 with >= 7 pure runs ; reachable abstract states 0; patterns reachable: none
+# fsm m344 eps=x,y sigma=- (eps w)^-1: 20 stretches, 0 with >= 7 pure runs ; reachable abstract states 0; patterns reachable: none
+# fsm m344 eps=X,y sigma=+ (eps w): 13 stretches, 1 with >= 7 pure runs [My..x Y1 x2 Y1 x1 Y1 x2 Y1 x1 Y1 Mx..y]; reachable abstract states 7; patterns reachable: none
+# fsm m344 eps=X,y sigma=- (eps w)^-1: 11 stretches, 1 with >= 7 pure runs [MX..Y x11 Y1 x1 Y1 x2 Y1 x1 Y1 x2 MY..X]; reachable abstract states 14; patterns reachable: none
+# fsm m344 eps=x,Y sigma=+ (eps w): 11 stretches, 1 with >= 7 pure runs [MX..Y x2 Y1 x1 Y1 x2 Y1 x1 Y1 x11 MY..X]; reachable abstract states 14; patterns reachable: none
+# fsm m344 eps=x,Y sigma=- (eps w)^-1: 13 stretches, 1 with >= 7 pure runs [My..x Y1 x1 Y1 x2 Y1 x1 Y1 x2 Y1 Mx..y]; reachable abstract states 7; patterns reachable: none
+# fsm m344 eps=X,Y sigma=+ (eps w): 20 stretches, 0 with >= 7 pure runs ; reachable abstract states 0; patterns reachable: none
+# fsm m344 eps=X,Y sigma=- (eps w)^-1: 15 stretches, 0 with >= 7 pure runs ; reachable abstract states 0; patterns reachable: none
+# fsm m344 eps=y,x sigma=+ (eps w): 20 stretches, 0 with >= 7 pure runs ; reachable abstract states 0; patterns reachable: none
+# fsm m344 eps=y,x sigma=- (eps w)^-1: 15 stretches, 0 with >= 7 pure runs ; reachable abstract states 0; patterns reachable: none
+# fsm m344 eps=Y,x sigma=+ (eps w): 11 stretches, 1 with >= 7 pure runs [My..x Y2 x1 Y1 x1 Y2 x1 Y1 x1 Y11 Mx..y]; reachable abstract states 14; patterns reachable: none
+# fsm m344 eps=Y,x sigma=- (eps w)^-1: 13 stretches, 1 with >= 7 pure runs [MX..Y x1 Y1 x1 Y2 x1 Y1 x1 Y2 x1 MY..X]; reachable abstract states 7; patterns reachable: none
+# fsm m344 eps=y,X sigma=+ (eps w): 13 stretches, 1 with >= 7 pure runs [MX..Y x1 Y2 x1 Y1 x1 Y2 x1 Y1 x1 MY..X]; reachable abstract states 7; patterns reachable: none
+# fsm m344 eps=y,X sigma=- (eps w)^-1: 11 stretches, 1 with >= 7 pure runs [My..x Y11 x1 Y1 x1 Y2 x1 Y1 x1 Y2 Mx..y]; reachable abstract states 14; patterns reachable: none
+# fsm m344 eps=Y,X sigma=+ (eps w): 15 stretches, 0 with >= 7 pure runs ; reachable abstract states 0; patterns reachable: none
+# fsm m344 eps=Y,X sigma=- (eps w)^-1: 20 stretches, 0 with >= 7 pure runs ; reachable abstract states 0; patterns reachable: none
+# fsm m344: 84 abstract states in all; (ordering, side, k) with a reachable pattern: 0  => PROPOSITION A holds for m344
+# fsm m504 eps=x,y sigma=+ (eps w): 26 stretches, 0 with >= 7 pure runs ; reachable abstract states 0; patterns reachable: none
+# fsm m504 eps=x,y sigma=- (eps w)^-1: 28 stretches, 0 with >= 7 pure runs ; reachable abstract states 0; patterns reachable: none
+# fsm m504 eps=X,y sigma=+ (eps w): 15 stretches, 1 with >= 7 pure runs [Mx..x Y1 x1 Y1 x2 Y1 x1 Y1 x2 Y1 x1 Y1 Mx..y]; reachable abstract states 8; patterns reachable: none
+# fsm m504 eps=X,y sigma=- (eps w)^-1: 12 stretches, 1 with >= 7 pure runs [MX..Y x9 Y1 x1 Y1 x2 Y1 x1 Y1 x2 MY..X]; reachable abstract states 12; patterns reachable: none
+# fsm m504 eps=x,Y sigma=+ (eps w): 12 stretches, 1 with >= 7 pure runs [MX..Y x2 Y1 x1 Y1 x2 Y1 x1 Y1 x9 MY..X]; reachable abstract states 12; patterns reachable: none
+# fsm m504 eps=x,Y sigma=- (eps w)^-1: 15 stretches, 1 with >= 7 pure runs [My..x Y1 x1 Y1 x2 Y1 x1 Y1 x2 Y1 x1 Y1 Mx..x]; reachable abstract states 8; patterns reachable: none
+# fsm m504 eps=X,Y sigma=+ (eps w): 28 stretches, 0 with >= 7 pure runs ; reachable abstract states 0; patterns reachable: none
+# fsm m504 eps=X,Y sigma=- (eps w)^-1: 26 stretches, 0 with >= 7 pure runs ; reachable abstract states 0; patterns reachable: none
+# fsm m504 eps=y,x sigma=+ (eps w): 28 stretches, 0 with >= 7 pure runs ; reachable abstract states 0; patterns reachable: none
+# fsm m504 eps=y,x sigma=- (eps w)^-1: 26 stretches, 0 with >= 7 pure runs ; reachable abstract states 0; patterns reachable: none
+# fsm m504 eps=Y,x sigma=+ (eps w): 12 stretches, 1 with >= 7 pure runs [My..x Y2 x1 Y1 x1 Y2 x1 Y1 x1 Y9 Mx..y]; reachable abstract states 12; patterns reachable: none
+# fsm m504 eps=Y,x sigma=- (eps w)^-1: 15 stretches, 1 with >= 7 pure runs [MX..Y x1 Y1 x1 Y2 x1 Y1 x1 Y2 x1 Y1 x1 MY..Y]; reachable abstract states 8; patterns reachable: none
+# fsm m504 eps=y,X sigma=+ (eps w): 15 stretches, 1 with >= 7 pure runs [MY..Y x1 Y1 x1 Y2 x1 Y1 x1 Y2 x1 Y1 x1 MY..X]; reachable abstract states 8; patterns reachable: none
+# fsm m504 eps=y,X sigma=- (eps w)^-1: 12 stretches, 1 with >= 7 pure runs [My..x Y9 x1 Y1 x1 Y2 x1 Y1 x1 Y2 Mx..y]; reachable abstract states 12; patterns reachable: none
+# fsm m504 eps=Y,X sigma=+ (eps w): 26 stretches, 0 with >= 7 pure runs ; reachable abstract states 0; patterns reachable: none
+# fsm m504 eps=Y,X sigma=- (eps w)^-1: 28 stretches, 0 with >= 7 pure runs ; reachable abstract states 0; patterns reachable: none
+# fsm m504: 80 abstract states in all; (ordering, side, k) with a reachable pattern: 0  => PROPOSITION A holds for m504
+
+## fsmcheck (Lemma P) and control (Lemma T detector)
+# fsmcheck: 5426 (V, step) pairs: abstract image == abstract runs of the concrete image on 5426, 0 mismatches; length rule violations 0
+# control (a): 3000 pattern-rich words (67 with <= 2 blocks): Lemma T run pattern k-set == block-sequence alternating-triple k-set on 3000/3000
+# control (b): 54 positive controls (pattern words hidden behind L^j, R^j): found by explore() and confirmed as alternating triples of the concrete image on 54/54
+
+## tree (independent brute force, R46 block code, concrete words, all k >= 1)
+# tree m344 eps=x,y: 1023 words Phi_S'(eps w) with |S'| <= 9: alternating triples (any k >= 1) 0; longest-stretch increases 0
+# tree m344 eps=X,y: 1023 words Phi_S'(eps w) with |S'| <= 9: alternating triples (any k >= 1) 0; longest-stretch increases 0
+# tree m344 eps=x,Y: 1023 words Phi_S'(eps w) with |S'| <= 9: alternating triples (any k >= 1) 0; longest-stretch increases 0
+# tree m344 eps=X,Y: 1023 words Phi_S'(eps w) with |S'| <= 9: alternating triples (any k >= 1) 0; longest-stretch increases 0
+# tree m344 eps=y,x: 1023 words Phi_S'(eps w) with |S'| <= 9: alternating triples (any k >= 1) 0; longest-stretch increases 0
+# tree m344 eps=Y,x: 1023 words Phi_S'(eps w) with |S'| <= 9: alternating triples (any k >= 1) 0; longest-stretch increases 0
+# tree m344 eps=y,X: 1023 words Phi_S'(eps w) with |S'| <= 9: alternating triples (any k >= 1) 0; longest-stretch increases 0
+# tree m344 eps=Y,X: 1023 words Phi_S'(eps w) with |S'| <= 9: alternating triples (any k >= 1) 0; longest-stretch increases 0
+# tree m504 eps=x,y: 1023 words Phi_S'(eps w) with |S'| <= 9: alternating triples (any k >= 1) 0; longest-stretch increases 0
+# tree m504 eps=X,y: 1023 words Phi_S'(eps w) with |S'| <= 9: alternating triples (any k >= 1) 0; longest-stretch increases 0
+# tree m504 eps=x,Y: 1023 words Phi_S'(eps w) with |S'| <= 9: alternating triples (any k >= 1) 0; longest-stretch increases 0
+# tree m504 eps=X,Y: 1023 words Phi_S'(eps w) with |S'| <= 9: alternating triples (any k >= 1) 0; longest-stretch increases 0
+# tree m504 eps=y,x: 1023 words Phi_S'(eps w) with |S'| <= 9: alternating triples (any k >= 1) 0; longest-stretch increases 0
+# tree m504 eps=Y,x: 1023 words Phi_S'(eps w) with |S'| <= 9: alternating triples (any k >= 1) 0; longest-stretch increases 0
+# tree m504 eps=y,X: 1023 words Phi_S'(eps w) with |S'| <= 9: alternating triples (any k >= 1) 0; longest-stretch increases 0
+# tree m504 eps=Y,X: 1023 words Phi_S'(eps w) with |S'| <= 9: alternating triples (any k >= 1) 0; longest-stretch increases 0
