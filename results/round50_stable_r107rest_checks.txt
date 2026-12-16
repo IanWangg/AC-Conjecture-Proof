@@ -1,0 +1,31 @@
+# Round 50 stable, section 3: checks of the 10,042 R107 certificates (certificates/round50_stable_r107rest_bcert.txt.gz)
+== walk49 dtest --degn 6, per segment (stderr)
+-- r107seg00
+classified 2572
+  tw=2 B5: 2572
+-- r107seg01
+classified 2497
+  tw=2 B5: 2497
+-- r107seg02
+classified 2487
+  tw=2 B5: 2487
+-- r107seg03
+classified 2486
+  tw=2 B5: 2486
+== python3 -B experiments/round48_stable_bcheck.py r107rest.cert
+r107rest.cert: 10042 certificate lines, 10042 accepted; accepted by kind {'deg5': 10042}; rejections {}
+
+real	0m10.055s
+user	0m8.436s
+sys	0m0.011s
+== python3 -B experiments/round49_stable_certstat.py r107rest.cert
+r107rest.cert
+   degree 5 image A5       boundary-image orbits (1, 1, 3)      |rho(H_Sigma)| = 3    : 152
+   degree 5 image A5       boundary-image orbits (1, 4)         |rho(H_Sigma)| = 4    : 110
+   degree 5 image A5       boundary-image orbits (2, 3)         |rho(H_Sigma)| = 6    : 975
+   degree 5 image S5       boundary-image orbits (1, 2, 2)      |rho(H_Sigma)| = 4    : 3298
+   degree 5 image S5       boundary-image orbits (2, 3)         |rho(H_Sigma)| = 12   : 5507
+
+real	0m21.472s
+user	0m19.053s
+sys	0m0.028s
