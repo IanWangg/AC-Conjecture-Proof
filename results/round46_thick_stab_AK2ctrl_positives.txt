@@ -1,0 +1,36 @@
+# Round 46 track thick: thickenable states of the AK(2) positive-control stabilised walk (xxYYY, xyxYXY, z), slack 2
+# columns: verdict, state (tested representative), minimal length, parent index, move, witness (pairs / rotation system / twists)
+# all 33 confirmed GEOMETRIC by: python3 -I -B experiments/round46_thick_g3brute.py brute
+THICKENABLE/SEPARABLE	y,X,z	3	parent 53	r1<-rot0(r1)*rot0(r0)^+1	pairs=0:1.9:1.14:1 rot=0|1|2|3|4|5 t=0,0,0
+THICKENABLE/SEPARABLE	yXXXyxx,Y,z	9	parent 64	r0<-rot0(r0)*rot1(r1)^-1	pairs=0:3.1:1.2:1.5:1.6:1.9:1.14:1 rot=0,4,2|1,6,8|3,10,7|5,9,11|12|13 t=4,0,0
+THICKENABLE/SEPARABLE	xyXXXyxy,Y,z	10	parent 300	r0<-rot6(r0)*rot0(r1)^-1	pairs=0:2.1:1.2:2.5:2.6:1.9:1.14:1 rot=0,4,2|1,6,8|3,10,7|5,9,11|12|13 t=0,0,0
+THICKENABLE/DISKBUSTING	yXXXyxxz,Y,z	10	parent 300	r0<-rot0(r0)*rot0(r2)^+1	pairs=0:3.1:1.2:1.6:1.7:1.9:1.11:1.14:1 rot=0,4,2|1,8,6|3,10,12|5,7,11|9,14|13,15 t=4,0,0
+THICKENABLE/DISKBUSTING	XXXyxxyz,Y,z	10	parent 300	r0<-rot1(r0)*rot0(r2)^+1	pairs=0:3.1:1.2:1.5:1.8:1.9:1.12:1.14:1 rot=0,2,4|1,8,6|3,7,10|5,11,12|13,14|9,15 t=0,0,0
+THICKENABLE/DISKBUSTING	XXyxxyXz,Y,z	10	parent 300	r0<-rot2(r0)*rot0(r2)^+1	pairs=0:2.1:1.2:1.3:1.5:1.6:1.8:1.9:1.14:1 rot=0,4,2,6|1,12,8,10|3,14,9|5,11,15|7,16|13,17 t=3,0,0
+THICKENABLE/DISKBUSTING	xyXXXyxz,Y,z	10	parent 300	r0<-rot6(r0)*rot0(r2)^+1	pairs=0:1.0:1.1:1.2:1.4:1.5:1.6:1.7:1.9:1.14:1 rot=0,8,2,6,4|1,10,12,3,14|5,16,11|7,13,17|15,18|9,19 t=2,0,0
+THICKENABLE/DISKBUSTING	yXXXyxx,Yz,z	10	parent 300	r1<-rot0(r1)*rot0(r2)^+1	pairs=0:3.1:1.2:1.5:1.6:1.10:1.13:1.14:1 rot=0,4,2|1,6,8|3,10,7|5,9,12|11,14|13,15 t=4,0,0
+THICKENABLE/SEPARABLE	XXyxy,Y,z	7	parent 621	r0<-rot1(r0)*rot1(r1)^-1	pairs=0:1.1:1.2:1.5:1.6:1.9:1.14:1 rot=0,4,2|1,6,8|3,10,7|5,9,11|12|13 t=2,0,0
+THICKENABLE/DISKBUSTING	y,zXXzyx,z	8	parent 833	r1<-rot2(r1)*rot0(r0)^+1	pairs=0:1.2:1.3:1.7:1.8:1.9:1.11:1.14:1 rot=0,4,2|1,8,6|10,12|3,11|5,7,14|9,13,15 t=1,1,1
+THICKENABLE/DISKBUSTING	y,XXyzxz,z	8	parent 833	r1<-rot4(r1)*rot0(r0)^+1	pairs=0:1.1:1.4:1.7:1.8:1.9:1.12:1.14:1 rot=0,4,2|1,6,8|3,10|11,12|7,13,14|5,9,15 t=2,1,1
+THICKENABLE/DISKBUSTING	y,XZYXyxz,z	9	parent 836	r1<-rot5(r1)*rot0(r0)^+1	pairs=1:1.2:1.4:1.5:1.7:1.8:1.9:1.12:1.14:1 rot=0,4,2|6,8,10|1,12,7|3,14,13|9,15,16|5,11,17 t=0,0,1
+THICKENABLE/DISKBUSTING	y,z,Xzxzyxy	9	parent 843	r1<-rot0(r1)*rot0(r0)^-1	pairs=2:1.3:1.4:1.5:1.6:1.7:1.9:1.11:1.14:1 rot=0,4,2|6,8,10|7,14,12|1,9,13|3,16,11|5,15,17 t=0,1,0
+THICKENABLE/SEPARABLE	yXXXyxxxx,y,z	11	parent 855	r0<-rot0(r0)*rot2(r1)^+1	pairs=0:5.1:1.2:1.5:1.6:1.9:1.14:1 rot=0,4,2|1,6,8|3,10,7|5,9,11|12|13 t=2,0,0
+THICKENABLE/DISKBUSTING	zxYzXXX,Z,YX	10	parent 1059	r0<-rot4(r0)*rot1(r2)^+1	pairs=0:1.0:1.2:1.3:1.4:1.5:1.6:1.8:1.10:1.14:1 rot=0,4,2,8,6|1,10,14,3,12|11,16|5,13|7,18,17|9,15,19 t=2,0,0
+THICKENABLE/DISKBUSTING	zXXyzxx,Z,YX	10	parent 1059	r0<-rot0(r0)*rot0(r2)^-1	pairs=0:2.1:1.2:1.4:1.5:1.7:1.8:1.12:1.14:1 rot=0,2,6,4|1,10,12,8|3,9|5,14|11,15,16|7,13,17 t=3,1,1
+THICKENABLE/DISKBUSTING	Xyzxz,Z,YYX	9	parent 1059	r0<-rot2(r0)*rot1(r2)^-1	pairs=1:1.2:1.4:1.5:1.7:1.8:1.9:1.12:1.14:1 rot=0,4,2|6,8,10|1,12,7|3,14,13|9,15,16|5,11,17 t=2,1,1
+THICKENABLE/DISKBUSTING	zXyxx,Z,YXXz	10	parent 1077	r0<-rot4(r0)*rot1(r1)^-1	pairs=0:2.1:1.2:1.3:1.5:1.7:1.8:1.13:1.14:1 rot=0,2,6,4|1,12,10,8|3,9|5,14|7,11,16|13,15,17 t=4,0,1
+THICKENABLE/DISKBUSTING	zXXXyxx,Y,Yz	10	parent 1083	r0<-rot3(r0)*rot2(r1)^-1	pairs=0:3.1:1.2:1.7:1.8:1.9:1.10:1.13:1 rot=0,2,4|1,8,6|3,12,10|5,11,14|7,13|9,15 t=0,0,0
+THICKENABLE/DISKBUSTING	XXXyxz,Y,zYX	10	parent 1083	r2<-rot2(r2)*rot2(r1)^+1	pairs=0:1.0:1.1:1.2:1.3:1.5:1.7:1.8:1.9:1.13:1 rot=0,4,6,2,8|1,12,3,14,10|5,11,16|7,17,18|9,13|15,19 t=3,0,1
+THICKENABLE/DISKBUSTING	xyzxx,z,XYzX	10	parent 1163	r2<-rot0(r2)*rot2(r1)^+1	pairs=0:3.2:1.4:1.5:1.8:1.10:1.12:1.14:1 rot=0,4,2|1,6,8|7,10|3,12|11,13,14|5,9,15 t=0,1,1
+THICKENABLE/SEPARABLE	yxxxyyy,XY,z	10	parent 1948	r0<-rot1(r0)*rot0(r1)^-1	pairs=0:2.2:2.5:2.9:3.14:1 rot=0,2|1,4|5,6|3,7|8|9 t=0,2,0
+THICKENABLE/DISKBUSTING	xyXXXyxyz,Y,z	11	parent 1949	r0<-rot0(r0)*rot0(r2)^+1	pairs=0:2.1:1.2:1.4:1.5:2.6:1.9:1.12:1.14:1 rot=0,2,4,6|1,10,8|3,9,12|5,13,11,14|15,16|7,17 t=2,0,0
+THICKENABLE/DISKBUSTING	yXXXyxyxz,Y,z	11	parent 1949	r0<-rot1(r0)*rot0(r2)^+1	pairs=0:2.1:1.2:2.5:1.6:1.7:1.9:1.11:1.14:1 rot=0,4,2|1,6,10,8|3,12,14,7|5,9,13|11,16|15,17 t=0,0,0
+THICKENABLE/DISKBUSTING	XXXyxyxyz,Y,z	11	parent 1949	r0<-rot2(r0)*rot0(r2)^+1	pairs=0:2.1:1.2:2.5:2.8:1.9:1.12:1.14:1 rot=0,2,4|1,8,6|3,7,10|5,11,12|13,14|9,15 t=2,1,0
+THICKENABLE/DISKBUSTING	XXyxyxyXz,Y,z	11	parent 1949	r0<-rot3(r0)*rot0(r2)^+1	pairs=0:1.1:1.2:2.3:1.5:2.6:1.8:1.9:1.14:1 rot=0,6,4,2|1,8,10,12|3,14,9|5,11,15|7,16|13,17 t=4,0,0
+THICKENABLE/SEPARABLE	yXXXXyy,XXXyy,z	13	parent 1949	r1<-rot0(r1)*rot1(r0)^+1	pairs=0:5.1:2.6:2.9:3.14:1 rot=0,2|1,4|3,6|5,7|8|9 t=2,3,0
+THICKENABLE/DISKBUSTING	xyXXXyxy,Yz,z	11	parent 1949	r1<-rot0(r1)*rot0(r2)^+1	pairs=0:2.1:1.2:2.5:2.6:1.10:1.13:1.14:1 rot=0,4,2|1,6,8|3,10,7|5,9,12|11,14|13,15 t=0,0,0
+THICKENABLE/DISKBUSTING	yxxyzXz,Y,zx	10	parent 1951	r0<-rot2(r0)*rot0(r2)^+1	pairs=0:1.2:1.3:1.4:1.5:1.7:1.8:1.9:1.11:1.12:1 rot=0,6,2,4|1,10,8,12|9,14,16|3,15,18|5,19,11|7,13,17 t=2,2,2
+THICKENABLE/DISKBUSTING	XXyxxz,z,Yzx	10	parent 1951	r1<-rot0(r1)*rot3(r0)^+1	pairs=0:2.1:1.2:1.4:1.6:1.7:1.8:1.10:1.14:1 rot=0,6,2,4|1,8,10,12|3,14|5,9|11,15,16|7,13,17 t=4,0,1
+THICKENABLE/DISKBUSTING	xyXXXyxz,Y,zY	11	parent 1953	r2<-rot0(r2)*rot0(r1)^+1	pairs=0:2.1:1.2:1.4:1.5:1.6:1.7:1.9:1.10:1.13:1 rot=0,2,4,6|1,10,8,12|3,16,9,14|5,15,11,18|13,17|7,19 t=2,0,0
+THICKENABLE/DISKBUSTING	yxYYxyz,X,zY	10	parent 2011	r2<-rot0(r2)*rot0(r1)^+1	pairs=0:1.1:1.2:1.5:1.6:1.9:1.10:1.11:1.12:1.13:1 rot=0,4,2|1,6,8|3,12,10,14,7|5,9,18,11,16|13,17|15,19 t=0,3,1
+THICKENABLE/DISKBUSTING	zyXyzxx,XXY,Xz	12	parent 2020	r0<-rot0(r0)*rot1(r1)^-1	pairs=0:1.0:1.1:1.2:1.3:1.4:1.5:1.6:1.7:1.8:1.11:1.12:1 rot=0,6,8,2,10,4|1,12,18,3,16,14|5,20,13|7,15,22|9,23,17|11,19,21 t=4,2,1

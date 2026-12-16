@@ -1,0 +1,43 @@
+# Round 46 track thick (research/round-46-thick.md section 3.4): stabilised walks (r1, r2, z), slack 2, 240 s each
+# command: r46g3 --stab-walk PAIR 2 --maxstates 400000 --timelimit 240 --out NAME.pos.txt   (r46g3 built from experiments/round46_thick_g3.cpp)
+# 'states' = states generated, 'tested' = states tested at orbit level before the time limit; timeout 0 = the closed walk was exhausted
+## AK2ctrl
+stab-walk xxYYY,xyxYXY slack 2 cap 14: states 27074 tested 7000 products 1326176 timeout 1 seconds 240.1
+  verdicts: NOT/DISKBUSTING=6597 NOT/SEPARABLE=370 THICKENABLE/DISKBUSTING=26 THICKENABLE/SEPARABLE=7
+  tested by minimal length: 3:1 7:2 8:14 9:60 10:149 11:356 12:690 13:2199 14:3529
+## C4
+stab-walk xxxxyXy,xyyyxYY slack 2 cap 17: states 2022 tested 1991 products 705220 timeout 1 seconds 240.3
+  verdicts: NOT/DISKBUSTING=1990 NOT/SEPARABLE=1
+  tested by minimal length: 15:58 16:409 17:1524
+## F3_R107
+stab-walk xxxxyXy,xyyyyxYYY slack 2 cap 19: states 1393 tested 1393 products 595764 timeout 0 seconds 90.0
+  verdicts: NOT/DISKBUSTING=1392 NOT/SEPARABLE=1
+  tested by minimal length: 16:4 17:49 18:455 19:885
+## U18a
+stab-walk xxxyXXy,xyyyyyyxYYY slack 2 cap 21: states 16271 tested 8179 products 4169276 timeout 1 seconds 240.5
+  verdicts: NOT/DISKBUSTING=8178 NOT/SEPARABLE=1
+  tested by minimal length: 16:6 17:30 18:127 19:567 20:2524 21:4925
+## V20a
+stab-walk xxxxYXXXY,xyyyxYYYYYY slack 2 cap 23: states 17514 tested 11572 products 7066596 timeout 1 seconds 241.0
+  verdicts: NOT/DISKBUSTING=11571 NOT/SEPARABLE=1
+  tested by minimal length: 18:11 19:45 20:154 21:712 22:3316 23:7334
+## V20b
+stab-walk xxxxYXY,xyyyyyxYYYYYY slack 2 cap 23: states 21326 tested 17515 products 10610600 timeout 1 seconds 240.6
+  verdicts: NOT/DISKBUSTING=17514 NOT/SEPARABLE=1
+  tested by minimal length: 18:9 19:42 20:229 21:799 22:5990 23:10446
+## V20c
+stab-walk xxxYXXY,xyyyyxYYYYYYY slack 2 cap 23: states 29523 tested 16378 products 9858912 timeout 1 seconds 240.0
+  verdicts: NOT/DISKBUSTING=16377 NOT/SEPARABLE=1
+  tested by minimal length: 17:2 18:24 19:70 20:330 21:991 22:5255 23:9706
+## V22
+stab-walk xxxxYXY,xyyyyyyxYYYYYYY slack 2 cap 25: states 65500 tested 28506 products 19884888 timeout 1 seconds 240.0
+  verdicts: NOT/DISKBUSTING=28505 NOT/SEPARABLE=1
+  tested by minimal length: 18:2 19:2 20:85 21:121 22:1042 23:1656 24:11646 25:13952
+## E4_E562
+stab-walk xxxxyXXXy,xyXYYYXYYYXyxyyy slack 2 cap 28: states 30532 tested 9982 products 8487332 timeout 1 seconds 241.3
+  verdicts: NOT/DISKBUSTING=9981 NOT/SEPARABLE=1
+  tested by minimal length: 21:6 22:7 23:17 24:62 25:481 26:543 27:6185 28:2681
+## AK3
+stab-walk xxxYYYY,xyxYXY slack 2 cap 16: states 2856 tested 2182 products 664708 timeout 1 seconds 240.1
+  verdicts: NOT/DISKBUSTING=2158 NOT/SEPARABLE=24
+  tested by minimal length: 13:2 14:85 15:844 16:1251
