@@ -1,0 +1,1318 @@
+# Round 47 exact, sections 2.1 and 3.1 of research/round-47-exact.md: the 323 U3SITE pairs of Round 46's certify outputs.
+# Reproduction: WD=<scratch> bash experiments/round47_exact_runs.sh build; ... u3   (this file = the step's outputs, run in scratch rep/).
+# Large intermediate files (scratch, not committed): ball_all.out md5 d94b16a82179366a0a5de314c55aa580 (137.7 MB),
+#   swap.ball md5 1c5fb52b3f637e0fce319778c423928a (99.1 MB); both identical in two runs (u3/ and rep/).
+# Sections: [tally] U3CERT lines (pair certified exact at L, given Theorem S + Proposition E0) and per-closure counts;
+#   [swap.cmp] dr2 --full compare with the strongly reduced centre u' (ball words vs DR2^full(u'), LM = 3(n-P3)-1);
+#   [swapinfo] dr2 --full info W u' L rows; [mincap.in/out] open42 --mincap joins; [u3scan] strongly reduced words in the balls;
+#   [u3pairs] the 323 pairs.
+## [tally]
+U3CERT e562_b32 W xxxyXyXyXyxYxYxYXXXYxyyxyyxYXYY s xyXYYXYYXyxyy L 32 u xyXYYXYYXyxyy lines 1
+U3CERT e562_b32 W xxxyXyXyXyxYxYxYXXXYYXyxyyxyXYY s xyXYYXYYXyxyy L 32 u xyXYYXYYXyxyy lines 1
+U3CERT e562_b32 W xxxyxYYxYYxyXyyXXXyxyxyxYXYXYXY s xyXyyXyxYYxYY L 32 u xyXyyXyxYYxYY lines 1
+U3CERT e562_b34 W xxxyXyXyXyxYxYxYXXXYxyyxyyxYXYY s xyXYYXYYXyxyy L 34 u xyXYYXYYXyxyy lines 1
+U3CERT e562_b34 W xxxyXyXyXyxYxYxYXXXYYXyxyyxyXYY s xyXYYXYYXyxyy L 34 u xyXYYXYYXyxyy lines 1
+U3CERT e562_b34 W xxxyxYYxYYxyXyyXXXyxyxyxYXYXYXY s xyXyyXyxYYxYY L 34 u xyXyyXyxYYxYY lines 1
+U3CERT e562_b34 W xxxxyXyXyXyxYxYxYXXXXYxyyxyyxYXYY s xyXYYXYYXyxyy L 34 u xyXYYXYYXyxyy lines 1
+U3CERT e562_b34 W xxxxyXyXyXyxYxYxYXXXXYYXyxyyxyXYY s xyXYYXYYXyxyy L 34 u xyXYYXYYXyxyy lines 1
+U3CERT e562_b34 W xxxxyxYYxYYxyXyyXXXXyxyxyxYXYXYXY s xyXyyXyxYYxYY L 34 u xyXyyXyxYYxYY lines 1
+U3CERT f3_b21 W xxxyyxyyxYYxyyXXyxYY s xxxyyyXyxYY L 26 u xxxyyyXyxYY lines 1
+U3CERT f3_b21 W xxxxyXXyxxYXXyXXXYYY s xxxYxyXXyyy L 26 u xxxYxyXXyyy lines 1
+U3CERT f3_b21 W xxxyXYXyXYXyxxYxYxyy s xxxxyyxYxYxyy L 26 u xxxxyyxYxYxyy lines 1
+U3CERT f3_b21 W xxxxyXyXYXyXYYxxYxyy s xxxxyyxYxYxyy L 26 u xxxxyyxYxYxyy lines 1
+U3CERT f3_b21 W xxxxyXYYxyyxxYXYYY s xxxyyxYXYYY L 26 u xxxyyxYXYYY lines 1
+U3CERT f3_b21 W xxxyxyyxYYxyyXyXyxYY s xxxyyyXyxYY L 26 u xxxyyyXyxYY lines 1
+U3CERT f3_b21 W xxxxyxyyxyxYYYXyyyXY s xxxxxxyyyXYXYYXyy L 26 u xxxxxxyyyXYXYYXyy lines 1
+U3CERT f3_b21 W xxxyxYxyXXyyXXYXXYYY s xxYXyyxyxyXXyyyxxYY L 26 u xxYXyyxyxyXXyyyxxYY lines 1
+U3CERT f3_b21 W xxxxyxyxxyXYYYXyyy s xxxyxyxxyxyxxyxyxxyxy L 26 u xxxyxyxxyxyxxyxyxxyxy lines 1
+U3CERT f3_b21 W xxxyxyxxyyxYYXyyXY s xxxyxyxxyxyxxyxyxxyxy L 26 u xxxyxyxxyxyxxyxyxxyxy lines 1
+U3CERT f3_b21 W xxxxxxyxxYxyxYYYXyyy s xxxxxxxxxYYxyyyXYXy L 26 u xxxxxxxxxYYxyyyXYXy lines 1
+U3CERT v20b_b25 W xxxxyXXyxYxyxYXXXXYY s xxxxxyxYXXXXYYY L 26 u xxxxxyxYXXXXYYY lines 1
+U3CERT v20b_b25 W xxyXXyxxyXYXyXYxxYXXYY s xxxYXXyyyxxyXXyxY L 26 u xxxYXXyyyxxyXXyxY lines 2
+U3CERT v20b_b25 W xxxxyXyyyxYXXXYxyXYYXYYXy s xxxxyXyxYXXXXYYYXy L 26 u xxxxyXyxYXXXXYYYXy lines 1
+U3CERT v20b_b25 W xxyxYYxyXYXyyxxYXyyXYYXY s xxxYXyyXYYXYxyxYYxy L 26 u xxxYXyyXYYXYxyxYYxy lines 1
+U3CERT v20b_b25 W xxxxxyxYxyXXXXyyXXYXXYYY s xxxxYXyyxyxyXXXXyyyxxYY L 26 u xxxxYXyyxyxyXXXXyyyxxYY lines 1
+U3CERT v20b_b25 W xxxxyxYxyXXXyyXXXYXXYxYY s xxxYXyyxyxyXXXyyXyxxxYY L 26 u xxxYXyyxyxyXXXyyXyxxxYY lines 1
+U3CERT v20b_b26 W xxxxyXXyxYxyxYXXXXYY s xxxxxyxYXXXXYYY L 26 u xxxxxyxYXXXXYYY lines 1
+U3CERT v20b_b26 W xxyXXyxxyXYXyXYxxYXXYY s xxxYXXyyyxxyXXyxY L 26 u xxxYXXyyyxxyXXyxY lines 2
+U3CERT v20b_b26 W xxxxyXyyyxYXXXYxyXYYXYYXy s xxxxyXyxYXXXXYYYXy L 26 u xxxxyXyxYXXXXYYYXy lines 1
+U3CERT v20b_b26 W xxxxxyxYXXYXXXXYxxxxyXYYYY s xxxxxyxYXXXXYYY L 26 u xxxxxyxYXXXXYYY lines 1
+U3CERT v20b_b26 W xxxxyxxYYXXXXyxYXYxYYYxyXY s xxxxyxYXXXXyxYYYYxyXY L 26 u xxxxyxYXXXXyxYYYYxyXY lines 1
+U3CERT v20b_b26 W xxxyXXYYYxxYYXXYxyXXyxxyXy s xxxyXXYYYxxYXXYxy L 26 u xxxyXXYYYxxYXXYxy lines 1
+U3CERT v20b_b26 W xxyxYYxyXYXyyxxYXyyXYYXY s xxxYXyyXYYXYxyxYYxy L 26 u xxxYXyyXYYXYxyxYYxy lines 1
+U3CERT v20b_b26 W xxxxxyxxYYXXXXXYYXYxYYYxyy s xxxxxyxYXXXXXYYYYYxyy L 26 u xxxxxyxYXXXXXYYYYYxyy lines 1
+U3CERT v20b_b26 W xxxxxyxYxYxYYxYYYYXXXXXyxY s xxxxxxxYxYYYYXXXXXy L 26 u xxxxxxxYxYYYYXXXXXy lines 1
+U3CERT v20b_b26 W xxxxxyxYxYxYYYYxYYXXXXXyxY s xxxxxxxYYYxYYXXXXXy L 26 u xxxxxxxYYYxYYXXXXXy lines 1
+U3CERT v20b_b26 W xxxxxyxYxyXXXXyyXXYXXYYY s xxxxYXyyxyxyXXXXyyyxxYY L 26 u xxxxYXyyxyxyXXXXyyyxxYY lines 1
+U3CERT v20b_b26 W xxxxxyxYxyXXXXYYYYXXYXXyyy s xxxxYXyyxyxyXXXXYYYxxyyyy L 26 u xxxxYXyyxyxyXXXXYYYxxyyyy lines 1
+U3CERT v20b_b26 W xxxxyxYxyXXXyyXXXYXXYxYY s xxxYXyyxyxyXXXyyXyxxxYY L 26 u xxxYXyyxyxyXXXyyXyxxxYY lines 1
+U3CERT v20b_b26 W xxxxyxYxyXXXyyXYYXXYXXyxYY s xxxYXyyxyxyXXXyyXYxxyyxYY L 26 u xxxYXyyxyxyXXXyyXYxxyyxYY lines 1
+U3CERT v20b_b26 W xxxyXXYXXYYXXXyyXyxYxyxxYY s xxxyXXYYXXXyyXyxYYXYXYxYY L 26 u xxxyXXYYXXXyyXyxYYXYXYxYY lines 1
+U3CERT v20b_b27 W xxxxyXyyyxYXXXYxyXYYXYYXy s xxxxyXyxYXXXXYYYXy L 27 u xxxxyXyxYXXXXYYYXy lines 1
+U3CERT v20b_b27 W xxxxxyxYxYxYYxYYYYXXXXXyxY s xxxxxxxYxYYYYXXXXXy L 27 u xxxxxxxYxYYYYXXXXXy lines 2
+U3CERT v20b_b27 W xxxxxyxYxYxYYYYxYYXXXXXyxY s xxxxxxxYYYxYYXXXXXy L 27 u xxxxxxxYYYxYYXXXXXy lines 2
+U3CERT v20b_b27 W xxxxxyxYXXYXXXXYxxxxyXYYYY s xxxxxyxYXXXXYYY L 27 u xxxxxyxYXXXXYYY lines 1
+U3CERT v20b_b27 W xxxxyxxYYXXXXyxYXYxYYYxyXY s xxxxyxYXXXXyxYYYYxyXY L 27 u xxxxyxYXXXXyxYYYYxyXY lines 1
+U3CERT v20b_b27 W xxxyXXYYYxxYYXXYxyXXyxxyXy s xxxyXXYYYxxYXXYxy L 27 u xxxyXXYYYxxYXXYxy lines 1
+U3CERT v20b_b27 W xxyxYYxyXYXyyxxYXyyXYYXY s xxxYXyyXYYXYxyxYYxy L 27 u xxxYXyyXYYXYxyxYYxy lines 1
+U3CERT v20b_b27 W xxxxxyxxYYXXXXXYYXYxYYYxyy s xxxxxyxYXXXXXYYYYYxyy L 27 u xxxxxyxYXXXXXYYYYYxyy lines 1
+U3CERT v20b_b27 W xxxxyxYxyXXXyyXYYXXYXXyxYY s xxxYXyyxyxyXXXyyXYxxyyxYY L 27 u xxxYXyyxyxyXXXyyXYxxyyxYY lines 1
+U3CERT v20b_b27 W xxxyXXYXXYYXXXyyXyxYxyxxYY s xxxyXXYYXXXyyXyxYYXYXYxYY L 27 u xxxyXXYYXXXyyXyxYYXYXYxYY lines 1
+U3CERT v20b_b27 W xxxxxyxYxyXXXXyyXXYXXYYY s xxxxYXyyxyxyXXXXyyyxxYY L 27 u xxxxYXyyxyxyXXXXyyyxxYY lines 1
+U3CERT v20b_b27 W xxxxxyxYxyXXXXYYYYXXYXXyyy s xxxxYXyyxyxyXXXXYYYxxyyyy L 27 u xxxxYXyyxyxyXXXXYYYxxyyyy lines 1
+U3CERT v20b_b27 W xxxxyxYxyXXXyyXXXYXXYxYY s xxxYXyyxyxyXXXyyXyxxxYY L 27 u xxxYXyyxyxyXXXyyXyxxxYY lines 1
+U3CERT v20b_b27 W xxxxxxxyxYxyXXXXXXyXXYXXYY s xxxxxxYXyyxyxyXXXXXXyyxxY L 27 u xxxxxxYXyyxyxyXXXXXXyyxxY lines 1
+U3CERT v22_b24 W xxxxxyXXyxYxyxYXXXXXYY s xxxxxxyxYXXXXXYYY L 28 u xxxxxxyxYXXXXXYYY lines 1
+U3CERT v22_b24 W xxxyXXyxYxyxYXXXYxxYYXXy s xxxxyxYXXXYxxYYYXXy L 28 u xxxxyxYXXXYxxYYYXXy lines 1
+# e562_b32 certified lines 3
+# e562_b32 certified pairs 3
+# e562_b32 open lines 1
+# e562_b32 open pairs 1
+# e562_b34 certified lines 6
+# e562_b34 certified pairs 6
+# e562_b34 open lines 5
+# e562_b34 open pairs 5
+# f3_b21 certified lines 11
+# f3_b21 certified pairs 11
+# f3_b21 open lines 73
+# f3_b21 open pairs 68
+# v20b_b25 certified lines 7
+# v20b_b25 certified pairs 6
+# v20b_b25 open lines 36
+# v20b_b25 open pairs 34
+# v20b_b26 certified lines 16
+# v20b_b26 certified pairs 15
+# v20b_b26 open lines 42
+# v20b_b26 open pairs 40
+# v20b_b27 certified lines 16
+# v20b_b27 certified pairs 14
+# v20b_b27 open lines 122
+# v20b_b27 open pairs 117
+# v22_b24 certified lines 2
+# v22_b24 certified pairs 2
+# v22_b24 open lines 1
+# v22_b24 open pairs 1
+# total certified pairs 57 lines 61
+## [swap.cmp]
+DR2CMP W xxxyXyXyXyxYxYxYXXXYxyyxyyxYXYY u xyXyXyXyxYxYxY cap 54 LM 35 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxyXyXyXyxYxYxYXXXYYXyxyyxyXYY u xyXyXyXyxYxYxY cap 54 LM 35 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxyxYYxYYxyXyyXXXyxyxyxYXYXYXY u xyxyxyxYXYXYXY cap 54 LM 35 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxyXyXyXyxYxYxYXXXXYxyyxyyxYXYY u xyXyXyXyxYxYxY cap 58 LM 35 full 1: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxyXyXyXyxYxYxYXXXXYYXyxyyxyXYY u xyXyXyXyxYxYxY cap 58 LM 35 full 1: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxyxYYxYYxyXyyXXXXyxyxyxYXYXYXY u xyxyxyxYXYXYXY cap 58 LM 35 full 1: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxyyxyyxYYxyyXXyxYY u xyyxYYxyyXY cap 40 LM 29 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxyXXyxxYXXyXXXYYY u xxyXXyxxYXy cap 40 LM 26 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxyXYXyXYXyxxYxYxyy u xyxYxyxYxyyXY cap 40 LM 26 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxyXyXYXyXYYxxYxyy u xyxYxyxYXyyxY cap 38 LM 29 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxyXYYxyyxxYXYYY u xyXYYxyyxYY cap 36 LM 26 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxyxyyxYYxyyXyXyxYY u xyyxYYxyyXY cap 40 LM 26 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxyxyyxyxYYYXyyyXY u xxxxxyyyXYxxxxyyy cap 40 LM 26 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxyxYxyXXyyXXYXXYYY u xxxyxyxyxyXXyyXXYYY cap 38 LM 29 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxyxyxxyXYYYXyyy u xxyxxyxyxxyxyXYYYxyyy cap 38 LM 26 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxyxyxxyyxYYXyyXY u xxyxyxxyxyyxYYxyyXYxy cap 38 LM 26 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxxYxyxYYYXyyy u xxxxxxxxxxxyxxxxxxy cap 40 LM 26 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxyXXyxYxyxYXXXXYY u xxxxyXXyxYXXXXy cap 42 LM 26 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxyXXyxxyXYXyXYxxYXXYY u xxyXXyxxyXYxxYXXy cap 44 LM 26 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxyXyyyxYXXXYxyXYYXYYXy u xxxyXyxYXXXYxyXYYYXy cap 42 LM 32 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxyxYYxyXYXyyxxYXyyXYYXY u xyxYXyyXYXyxYYxyxYY cap 44 LM 29 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxYxyXXXXyyXXYXXYYY u xxxxxyxyxyxyXXXXyyXXYYY cap 42 LM 35 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxyxYxyXXXyyXXXYXXYxYY u xxxxyxyxyxyXXXyyXXXYxYY cap 42 LM 35 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxYXXYXXXXYxxxxyXYYYY u xxxxyXXyxYXXXXy cap 42 LM 32 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxyxxYYXXXXyxYXYxYYYxyXY u xxxxyxYYXXXXyxYXYxyXY cap 48 LM 38 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxyXXYYYxxYYXXYxyXXyxxyXy u xxyXXyxxYXXYxyXXy cap 40 LM 38 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxxYYXXXXXYYXYxYYYxyy u xxxxxyxYYXXXXXYYXYxyy cap 48 LM 35 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxYxYxYYxYYYYXXXXXyxY u xxxxxxyXyXyXYXXXXXy cap 44 LM 32 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxYxYxYYYYxYYXXXXXyxY u xxxxxxyXyXyXYXXXXXy cap 44 LM 32 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxYxyXXXXYYYYXXYXXyyy u xxxxxyxyxyxyXXXXYYYYXXyyy cap 44 LM 35 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxyxYxyXXXyyXYYXXYXXyxYY u xxxxyxyxyxyXXXyyXYYXXyxYY cap 44 LM 35 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxyXXYXXYYXXXyyXyxYxyxxYY u xxxyXXYYXXXyyXyxyxyxyxxYY cap 44 LM 35 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxyxYxyXXXXXXyXXYXXYY u xxxxxxxyxyxyxyXXXXXXyXXYY cap 45 LM 38 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxxyXXyxYxyxYXXXXXYY u xxxxxyXXyxYXXXXXy cap 46 LM 29 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxyXXyxYxyxYXXXYxxYYXXy u xxxyXXyxYXXXYxxyXXy cap 48 LM 29 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+# compare: 'ball at budget': 3, 'compared': 35, 'lines': 35,
+## [swapinfo]
+INFO e562_b32 xxxyXyXyXyxYxYxYXXXYxyyxyyxYXYY xyXYYXYYXyxyy 32 xyXyXyXyxYxYxY
+n 31 m 9 P2 14 P3 19 P4 23 P6 30 2P2<n
+u xyXyXyXyxYxYxY strong 1 cores 57 steps 471403
+13 XYYXYYXyxyyxy ladder/beads
+14 XYxYxYxYXyXyXy brick u
+INFO e562_b32 xxxyXyXyXyxYxYxYXXXYYXyxyyxyXYY xyXYYXYYXyxyy 32 xyXyXyXyxYxYxY
+n 31 m 9 P2 14 P3 19 P4 22 P6 30 2P2<n
+u xyXyXyXyxYxYxY strong 1 cores 9 steps 50599
+13 XYYXYYXyxyyxy ladder/beads
+14 XYxYxYxYXyXyXy brick u
+INFO e562_b32 xxxyxYYxYYxyXyyXXXyxyxyxYXYXYXY xyXyyXyxYYxYY 32 xyxyxyxYXYXYXY
+n 31 m 9 P2 14 P3 19 P4 23 P6 30 2P2<n
+u xyxyxyxYXYXYXY strong 1 cores 57 steps 536449
+13 XYxYYxYXyyXyy ladder/beads
+14 XYXYXYXyxyxyxy brick u
+INFO e562_b34 xxxyXyXyXyxYxYxYXXXYxyyxyyxYXYY xyXYYXYYXyxyy 34 xyXyXyXyxYxYxY
+n 31 m 9 P2 14 P3 19 P4 23 P6 30 2P2<n
+u xyXyXyXyxYxYxY strong 1 cores 137 steps 953672
+13 XYYXYYXyxyyxy ladder/beads
+14 XYxYxYxYXyXyXy brick u
+INFO e562_b34 xxxyXyXyXyxYxYxYXXXYYXyxyyxyXYY xyXYYXYYXyxyy 34 xyXyXyXyxYxYxY
+n 31 m 9 P2 14 P3 19 P4 22 P6 30 2P2<n
+u xyXyXyXyxYxYxY strong 1 cores 139 steps 904036
+13 XYYXYYXyxyyxy ladder/beads
+14 XYxYxYxYXyXyXy brick u
+INFO e562_b34 xxxyxYYxYYxyXyyXXXyxyxyxYXYXYXY xyXyyXyxYYxYY 34 xyxyxyxYXYXYXY
+n 31 m 9 P2 14 P3 19 P4 23 P6 30 2P2<n
+u xyxyxyxYXYXYXY strong 1 cores 144 steps 1069388
+13 XYxYYxYXyyXyy ladder/beads
+14 XYXYXYXyxyxyxy brick u
+INFO e562_b34 xxxxyXyXyXyxYxYxYXXXXYxyyxyyxYXYY xyXYYXYYXyxyy 34 xyXyXyXyxYxYxY
+n 33 m 10 P2 15 P3 21 P4 25 P6 32 2P2<n
+u xyXyXyXyxYxYxY strong 1 cores 130 steps 1194778
+13 XYYXYYXyxyyxy ladder/beads
+14 XYxYxYxYXyXyXy brick u
+INFO e562_b34 xxxxyXyXyXyxYxYxYXXXXYYXyxyyxyXYY xyXYYXYYXyxyy 34 xyXyXyXyxYxYxY
+n 33 m 10 P2 15 P3 21 P4 24 P6 32 2P2<n
+u xyXyXyXyxYxYxY strong 1 cores 130 steps 1129883
+13 XYYXYYXyxyyxy ladder/beads
+14 XYxYxYxYXyXyXy brick u
+INFO e562_b34 xxxxyxYYxYYxyXyyXXXXyxyxyxYXYXYXY xyXyyXyxYYxYY 34 xyxyxyxYXYXYXY
+n 33 m 10 P2 15 P3 21 P4 25 P6 32 2P2<n
+u xyxyxyxYXYXYXY strong 1 cores 133 steps 1318383
+13 XYxYYxYXyyXyy ladder/beads
+14 XYXYXYXyxyxyxy brick u
+INFO f3_b21 xxxyyxyyxYYxyyXXyxYY xxxyyyXyxYY 26 xyyxYYxyyXY
+n 20 m 5 P2 8 P3 10 P4 14 P6 19 2P2<n
+u xyyxYYxyyXY strong 1 cores 26 steps 42922
+11 XXXyyXYxYYY ladder/beads
+11 XYYXyxYYXyy u
+INFO f3_b21 xxxxyXXyxxYXXyXXXYYY xxxYxyXXyyy 26 xxyXXyxxYXy
+n 20 m 5 P2 8 P3 11 P4 14 P6 19 2P2<n
+u xxyXXyxxYXy strong 1 cores 91 steps 105710
+11 XXXYYYxxYXy ladder/beads
+11 XXYxxYXXYxy u
+INFO f3_b21 xxxyXYXyXYXyxxYxYxyy xxxxyyxYxYxyy 26 xyxYxyxYxyyXY
+n 20 m 5 P2 9 P3 11 P4 13 P6 19 2P2<n
+u xyxYxyxYxyyXY strong 1 cores 149 steps 286265
+13 XXXXYYXyXyXYY ladder/beads
+13 XYXyXYXyxYYXy u
+INFO f3_b21 xxxxyXyXYXyXYYxxYxyy xxxxyyxYxYxyy 26 xyxYxyxYXyyxY
+n 20 m 4 P2 8 P3 10 P4 14 P6 19 2P2<n
+u xyxYxyxYXyyxY strong 1 cores 12 steps 18331
+13 XXXXYYXyXyXYY ladder/beads
+13 XYXyXYXyXYYxy u
+INFO f3_b21 xxxxyXYYxyyxxYXYYY xxxyyxYXYYY 26 xyXYYxyyxYY
+n 18 m 3 P2 6 P3 9 P4 12 P6 17 2P2<n
+u xyXYYxyyxYY strong 1 cores 13 steps 14379
+11 XXXyyyxyXYY ladder/beads
+11 XYYXyyxYXyy u
+INFO f3_b21 xxxyxyyxYYxyyXyXyxYY xxxyyyXyxYY 26 xyyxYYxyyXY
+n 20 m 5 P2 8 P3 11 P4 15 P6 19 2P2<n
+u xyyxYYxyyXY strong 1 cores 90 steps 83267
+11 XXXyyXYxYYY ladder/beads
+11 XYYXyxYYXyy u
+INFO f3_b21 xxxxyxyyxyxYYYXyyyXY xxxxxxyyyXYXYYXyy 26 xxxxxyyyXYxxxxyyy
+n 20 m 5 P2 8 P3 11 P4 14 P6 19 2P2<n
+u xxxxxyyyXYxxxxyyy strong 1 cores 31 steps 163043
+17 XXXXXXYYxyyxyxYYY ladder/beads
+17 XXXXXYYYXXXXyxYYY u
+INFO f3_b21 xxxyxYxyXXyyXXYXXYYY xxYXyyxyxyXXyyyxxYY 26 xxxyxyxyxyXXyyXXYYY
+n 20 m 4 P2 7 P3 10 P4 14 P6 19 2P2<n
+u xxxyxyxyxyXXyyXXYYY strong 1 cores 14 steps 18927
+19 XXXyyyxxYYxxYXYXYXY u
+19 XXYYYxxYXYXYYxyXXyy ladder/beads
+INFO f3_b21 xxxxyxyxxyXYYYXyyy xxxyxyxxyxyxxyxyxxyxy 26 xxyxxyxyxxyxyXYYYxyyy
+n 18 m 4 P2 7 P3 9 P4 12 P6 17 2P2<n
+u xxyxxyxyxxyxyXYYYxyyy strong 1 cores 17 steps 216635
+21 XXXYXYXXYXYXXYXYXXYXY ladder/beads
+21 XXYXXYYYXyyyxYXYXXYXY u
+INFO f3_b21 xxxyxyxxyyxYYXyyXY xxxyxyxxyxyxxyxyxxyxy 26 xxyxyxxyxyyxYYxyyXYxy
+n 18 m 4 P2 7 P3 9 P4 12 P6 17 2P2<n
+u xxyxyxxyxyyxYYxyyXYxy strong 1 cores 17 steps 185432
+21 XXXYXYXXYXYXXYXYXXYXY ladder/beads
+21 XXYXYXXYXyxYYXyyXYYXY u
+INFO f3_b21 xxxxxxyxxYxyxYYYXyyy xxxxxxxxxYYxyyyXYXy 26 xxxxxxxxxxxyxxxxxxy
+n 20 m 5 P2 8 P3 11 P4 13 P6 19 2P2<n
+u xxxxxxxxxxxyxxxxxxy strong 1 cores 53 steps 357920
+19 XXXXXXXXXXXYXXXXXXY u
+19 XXXXXXXXXYxyxYYYXyy ladder/beads
+INFO v20b_b25 xxxxyXXyxYxyxYXXXXYY xxxxxyxYXXXXYYY 26 xxxxyXXyxYXXXXy
+n 20 m 6 P2 8 P3 11 P4 14 P6 19 2P2<n
+u xxxxyXXyxYXXXXy strong 1 cores 91 steps 231812
+15 XXXXXyyyxxxxyXY ladder/beads
+15 XXXXYxxxxyXYxxY u
+INFO v20b_b25 xxyXXyxxyXYXyXYxxYXXYY xxxYXXyyyxxyXXyxY 26 xxyXXyxxyXYxxYXXy
+n 22 m 7 P2 10 P3 13 P4 16 P6 21 2P2<n
+u xxyXXyxxyXYxxYXXy strong 1 cores 297 steps 1040052
+17 XXXyXYxxYXXYYYxxy ladder/beads
+17 XXYxxYXXYxxyXXyxY u
+INFO v20b_b25 xxxxyXyyyxYXXXYxyXYYXYYXy xxxxyXyxYXXXXYYYXy 26 xxxyXyxYXXXYxyXYYYXy
+n 25 m 6 P2 10 P3 14 P4 17 P6 24 2P2<n
+u xxxyXyxYXXXYxyXYYYXy strong 1 cores 11 steps 25119
+18 XXXXYYYXyxxxxyXyxY ladder/beads
+20 XXXYxyXYYYXyxxxyXyxY u
+INFO v20b_b25 xxyxYYxyXYXyyxxYXyyXYYXY xxxYXyyXYYXYxyxYYxy 26 xyxYXyyXYXyxYYxyxYY
+n 24 m 7 P2 11 P3 14 P4 19 P6 23 2P2<n
+u xyxYXyyXYXyxYYxyxYY strong 1 cores 38 steps 360836
+19 XXXYXyyXYXyxyyxYYxy ladder/beads
+19 XYXyxYYxyxYYxyxYXyy u
+INFO v20b_b25 xxxxxyxYxyXXXXyyXXYXXYYY xxxxYXyyxyxyXXXXyyyxxYY 26 xxxxxyxyxyxyXXXXyyXXYYY
+n 24 m 6 P2 9 P3 12 P4 18 P6 23 2P2<n
+u xxxxxyxyxyxyXXXXyyXXYYY strong 1 cores 0 steps 23264
+23 XXXXXyyyxxYYxxxxYXYXYXY u
+23 XXXXyyXXYYYxxxxYXYXYYxy ladder/beads
+INFO v20b_b25 xxxxyxYxyXXXyyXXXYXXYxYY xxxYXyyxyxyXXXyyXyxxxYY 26 xxxxyxyxyxyXXXyyXXXYxYY
+n 24 m 6 P2 9 P3 12 P4 18 P6 23 2P2<n
+u xxxxyxyxyxyXXXyyXXXYxYY strong 1 cores 0 steps 24848
+23 XXXXyyXyxxxYYxxxYXYXYXY u
+23 XXXYxYYxxxYXYXYYxyXXXyy ladder/beads
+INFO v20b_b26 xxxxxyxYXXYXXXXYxxxxyXYYYY xxxxxyxYXXXXYYY 26 xxxxyXXyxYXXXXy
+n 26 m 6 P2 11 P3 15 P4 19 P6 25 2P2<n
+u xxxxyXXyxYXXXXy strong 1 cores 7 steps 21172
+15 XXXXXyyyxxxxyXY ladder/beads
+15 XXXXYxxxxyXYxxY u
+INFO v20b_b26 xxxxyxxYYXXXXyxYXYxYYYxyXY xxxxyxYXXXXyxYYYYxyXY 26 xxxxyxYYXXXXyxYXYxyXY
+n 26 m 9 P2 11 P3 13 P4 21 P6 25 2P2<n
+u xxxxyxYYXXXXyxYXYxyXY strong 1 cores 31 steps 105290
+21 XXXXyxYXYxyXYxxxxyxYY u
+21 XXXXyxYXyyyyXYxxxxyXY ladder/beads
+INFO v20b_b26 xxxyXXYYYxxYYXXYxyXXyxxyXy xxxyXXYYYxxYXXYxy 26 xxyXXyxxYXXYxyXXy
+n 26 m 5 P2 9 P3 13 P4 17 P6 24 2P2<n
+u xxyXXyxxYXXYxyXXy strong 1 cores 0 steps 3530
+17 XXXYXyxxyXXyyyxxY ladder/beads
+17 XXYxxYXXYxxYXyxxy u
+INFO v20b_b26 xxxxxyxxYYXXXXXYYXYxYYYxyy xxxxxyxYXXXXXYYYYYxyy 26 xxxxxyxYYXXXXXYYXYxyy
+n 26 m 9 P2 11 P3 14 P4 21 P6 25 2P2<n
+u xxxxxyxYYXXXXXYYXYxyy strong 1 cores 7 steps 106256
+21 XXXXXYYXYxyyxxxxxyxYY u
+21 XXXXXYYXyyyyyxxxxxyXY ladder/beads
+INFO v20b_b26 xxxxxyxYxYxYYxYYYYXXXXXyxY xxxxxxxYxYYYYXXXXXy 26 xxxxxxyXyXyXYXXXXXy
+n 26 m 7 P2 11 P3 15 P4 19 P6 25 2P2<n
+u xxxxxxyXyXyXYXXXXXy strong 1 cores 1 steps 27063
+19 XXXXXXXYxxxxxyyyyXy ladder/beads
+19 XXXXXXYxxxxxyxYxYxY u
+INFO v20b_b26 xxxxxyxYxYxYYYYxYYXXXXXyxY xxxxxxxYYYxYYXXXXXy 26 xxxxxxyXyXyXYXXXXXy
+n 26 m 7 P2 11 P3 15 P4 19 P6 25 2P2<n
+u xxxxxxyXyXyXYXXXXXy strong 1 cores 1 steps 27304
+19 XXXXXXXYxxxxxyyXyyy ladder/beads
+19 XXXXXXYxxxxxyxYxYxY u
+INFO v20b_b26 xxxxxyxYxyXXXXYYYYXXYXXyyy xxxxYXyyxyxyXXXXYYYxxyyyy 26 xxxxxyxyxyxyXXXXYYYYXXyyy
+n 26 m 7 P2 11 P3 14 P4 20 P6 25 2P2<n
+u xxxxxyxyxyxyXXXXYYYYXXyyy strong 1 cores 0 steps 54169
+25 XXXXXYYYxxyyyyxxxxYXYXYXY u
+25 XXXXYYYYXXyyyxxxxYXYXYYxy ladder/beads
+INFO v20b_b26 xxxxyxYxyXXXyyXYYXXYXXyxYY xxxYXyyxyxyXXXyyXYxxyyxYY 26 xxxxyxyxyxyXXXyyXYYXXyxYY
+n 26 m 7 P2 11 P3 14 P4 20 P6 25 2P2<n
+u xxxxyxyxyxyXXXyyXYYXXyxYY strong 1 cores 0 steps 56147
+25 XXXXyyXYxxyyxYYxxxYXYXYXY u
+25 XXXyyXYYXXyxYYxxxYXYXYYxy ladder/beads
+INFO v20b_b26 xxxyXXYXXYYXXXyyXyxYxyxxYY xxxyXXYYXXXyyXyxYYXYXYxYY 26 xxxyXXYYXXXyyXyxyxyxyxxYY
+n 26 m 7 P2 11 P3 14 P4 20 P6 25 2P2<n
+u xxxyXXYYXXXyyXyxyxyxyxxYY strong 1 cores 0 steps 60870
+25 XXXyyXXYXYXYXYxYYxxxyyxxY u
+25 XXXyyXyxYYXYXYxYYxxxyXXYY ladder/beads
+INFO v20b_b27 xxxxyXyyyxYXXXYxyXYYXYYXy xxxxyXyxYXXXXYYYXy 27 xxxyXyxYXXXYxyXYYYXy
+n 25 m 6 P2 10 P3 14 P4 17 P6 24 2P2<n
+u xxxyXyxYXXXYxyXYYYXy strong 1 cores 11 steps 27766
+18 XXXXYYYXyxxxxyXyxY ladder/beads
+20 XXXYxyXYYYXyxxxyXyxY u
+INFO v20b_b27 xxxxxyxYxYxYYxYYYYXXXXXyxY xxxxxxxYxYYYYXXXXXy 27 xxxxxxyXyXyXYXXXXXy
+n 26 m 7 P2 11 P3 15 P4 19 P6 25 2P2<n
+u xxxxxxyXyXyXYXXXXXy strong 1 cores 1 steps 30119
+19 XXXXXXXYxxxxxyyyyXy ladder/beads
+19 XXXXXXYxxxxxyxYxYxY u
+INFO v20b_b27 xxxxxyxYxYxYYYYxYYXXXXXyxY xxxxxxxYYYxYYXXXXXy 27 xxxxxxyXyXyXYXXXXXy
+n 26 m 7 P2 11 P3 15 P4 19 P6 25 2P2<n
+u xxxxxxyXyXyXYXXXXXy strong 1 cores 1 steps 30379
+19 XXXXXXXYxxxxxyyXyyy ladder/beads
+19 XXXXXXYxxxxxyxYxYxY u
+INFO v20b_b27 xxxxxyxYXXYXXXXYxxxxyXYYYY xxxxxyxYXXXXYYY 27 xxxxyXXyxYXXXXy
+n 26 m 6 P2 11 P3 15 P4 19 P6 25 2P2<n
+u xxxxyXXyxYXXXXy strong 1 cores 9 steps 22532
+15 XXXXXyyyxxxxyXY ladder/beads
+15 XXXXYxxxxyXYxxY u
+INFO v20b_b27 xxxxyxxYYXXXXyxYXYxYYYxyXY xxxxyxYXXXXyxYYYYxyXY 27 xxxxyxYYXXXXyxYXYxyXY
+n 26 m 9 P2 11 P3 13 P4 21 P6 25 2P2<n
+u xxxxyxYYXXXXyxYXYxyXY strong 1 cores 31 steps 108141
+21 XXXXyxYXYxyXYxxxxyxYY u
+21 XXXXyxYXyyyyXYxxxxyXY ladder/beads
+INFO v20b_b27 xxxyXXYYYxxYYXXYxyXXyxxyXy xxxyXXYYYxxYXXYxy 27 xxyXXyxxYXXYxyXXy
+n 26 m 5 P2 9 P3 13 P4 17 P6 24 2P2<n
+u xxyXXyxxYXXYxyXXy strong 1 cores 0 steps 5292
+17 XXXYXyxxyXXyyyxxY ladder/beads
+17 XXYxxYXXYxxYXyxxy u
+INFO v20b_b27 xxyxYYxyXYXyyxxYXyyXYYXY xxxYXyyXYYXYxyxYYxy 27 xyxYXyyXYXyxYYxyxYY
+n 24 m 7 P2 11 P3 14 P4 19 P6 23 2P2<n
+u xyxYXyyXYXyxYYxyxYY strong 1 cores 55 steps 541104
+19 XXXYXyyXYXyxyyxYYxy ladder/beads
+19 XYXyxYYxyxYYxyxYXyy u
+INFO v20b_b27 xxxxxyxxYYXXXXXYYXYxYYYxyy xxxxxyxYXXXXXYYYYYxyy 27 xxxxxyxYYXXXXXYYXYxyy
+n 26 m 9 P2 11 P3 14 P4 21 P6 25 2P2<n
+u xxxxxyxYYXXXXXYYXYxyy strong 1 cores 8 steps 110444
+21 XXXXXYYXYxyyxxxxxyxYY u
+21 XXXXXYYXyyyyyxxxxxyXY ladder/beads
+INFO v20b_b27 xxxxyxYxyXXXyyXYYXXYXXyxYY xxxYXyyxyxyXXXyyXYxxyyxYY 27 xxxxyxyxyxyXXXyyXYYXXyxYY
+n 26 m 7 P2 11 P3 14 P4 20 P6 25 2P2<n
+u xxxxyxyxyxyXXXyyXYYXXyxYY strong 1 cores 1 steps 57789
+25 XXXXyyXYxxyyxYYxxxYXYXYXY u
+25 XXXyyXYYXXyxYYxxxYXYXYYxy ladder/beads
+INFO v20b_b27 xxxyXXYXXYYXXXyyXyxYxyxxYY xxxyXXYYXXXyyXyxYYXYXYxYY 27 xxxyXXYYXXXyyXyxyxyxyxxYY
+n 26 m 7 P2 11 P3 14 P4 20 P6 25 2P2<n
+u xxxyXXYYXXXyyXyxyxyxyxxYY strong 1 cores 1 steps 62654
+25 XXXyyXXYXYXYXYxYYxxxyyxxY u
+25 XXXyyXyxYYXYXYxYYxxxyXXYY ladder/beads
+INFO v20b_b27 xxxxxyxYxyXXXXyyXXYXXYYY xxxxYXyyxyxyXXXXyyyxxYY 27 xxxxxyxyxyxyXXXXyyXXYYY
+n 24 m 6 P2 9 P3 12 P4 18 P6 23 2P2<n
+u xxxxxyxyxyxyXXXXyyXXYYY strong 1 cores 0 steps 24141
+23 XXXXXyyyxxYYxxxxYXYXYXY u
+23 XXXXyyXXYYYxxxxYXYXYYxy ladder/beads
+INFO v20b_b27 xxxxxyxYxyXXXXYYYYXXYXXyyy xxxxYXyyxyxyXXXXYYYxxyyyy 27 xxxxxyxyxyxyXXXXYYYYXXyyy
+n 26 m 7 P2 11 P3 14 P4 20 P6 25 2P2<n
+u xxxxxyxyxyxyXXXXYYYYXXyyy strong 1 cores 1 steps 55808
+25 XXXXXYYYxxyyyyxxxxYXYXYXY u
+25 XXXXYYYYXXyyyxxxxYXYXYYxy ladder/beads
+INFO v20b_b27 xxxxyxYxyXXXyyXXXYXXYxYY xxxYXyyxyxyXXXyyXyxxxYY 27 xxxxyxyxyxyXXXyyXXXYxYY
+n 24 m 6 P2 9 P3 12 P4 18 P6 23 2P2<n
+u xxxxyxyxyxyXXXyyXXXYxYY strong 1 cores 0 steps 25785
+23 XXXXyyXyxxxYYxxxYXYXYXY u
+23 XXXYxYYxxxYXYXYYxyXXXyy ladder/beads
+INFO v20b_b27 xxxxxxxyxYxyXXXXXXyXXYXXYY xxxxxxYXyyxyxyXXXXXXyyxxY 27 xxxxxxxyxyxyxyXXXXXXyXXYY
+n 26 m 7 P2 10 P3 13 P4 20 P6 25 2P2<n
+u xxxxxxxyxyxyxyXXXXXXyXXYY strong 1 cores 0 steps 48283
+25 XXXXXXXyyxxYxxxxxxYXYXYXY u
+25 XXXXXXyXXYYxxxxxxYXYXYYxy ladder/beads
+INFO v22_b24 xxxxxyXXyxYxyxYXXXXXYY xxxxxxyxYXXXXXYYY 28 xxxxxyXXyxYXXXXXy
+n 22 m 7 P2 9 P3 12 P4 16 P6 21 2P2<n
+u xxxxxyXXyxYXXXXXy strong 1 cores 113 steps 412488
+17 XXXXXXyyyxxxxxyXY ladder/beads
+17 XXXXXYxxxxxyXYxxY u
+INFO v22_b24 xxxyXXyxYxyxYXXXYxxYYXXy xxxxyxYXXXYxxYYYXXy 28 xxxyXXyxYXXXYxxyXXy
+n 24 m 8 P2 11 P3 14 P4 18 P6 23 2P2<n
+u xxxyXXyxYXXXYxxyXXy strong 1 cores 349 steps 1535374
+19 XXXXYxxyyyXXyxxxyXY ladder/beads
+19 XXXYxxYXXyxxxyXYxxY u
+## [mincap.in]
+xxxyXyXyXyxYxYxYXXXYxyyxyyxYXYY xyXYYXYYXyxyy XYxYxYxYXyXyXy 32 3000000
+xxxyXyXyXyxYxYxYXXXYYXyxyyxyXYY xyXYYXYYXyxyy XYxYxYxYXyXyXy 32 3000000
+xxxyxYYxYYxyXyyXXXyxyxyxYXYXYXY xyXyyXyxYYxYY XYXYXYXyxyxyxy 32 3000000
+xxxyXyXyXyxYxYxYXXXYxyyxyyxYXYY xyXYYXYYXyxyy XYxYxYxYXyXyXy 34 3000000
+xxxyXyXyXyxYxYxYXXXYYXyxyyxyXYY xyXYYXYYXyxyy XYxYxYxYXyXyXy 34 3000000
+xxxyxYYxYYxyXyyXXXyxyxyxYXYXYXY xyXyyXyxYYxYY XYXYXYXyxyxyxy 34 3000000
+xxxxyXyXyXyxYxYxYXXXXYxyyxyyxYXYY xyXYYXYYXyxyy XYxYxYxYXyXyXy 34 3000000
+xxxxyXyXyXyxYxYxYXXXXYYXyxyyxyXYY xyXYYXYYXyxyy XYxYxYxYXyXyXy 34 3000000
+xxxxyxYYxYYxyXyyXXXXyxyxyxYXYXYXY xyXyyXyxYYxYY XYXYXYXyxyxyxy 34 3000000
+xxxyyxyyxYYxyyXXyxYY xxxyyyXyxYY XYYXyxYYXyy 26 3000000
+xxxxyXXyxxYXXyXXXYYY xxxYxyXXyyy XXYxxYXXYxy 26 3000000
+xxxyXYXyXYXyxxYxYxyy xxxxyyxYxYxyy XYXyXYXyxYYXy 26 3000000
+xxxxyXyXYXyXYYxxYxyy xxxxyyxYxYxyy XYXyXYXyXYYxy 26 3000000
+xxxxyXYYxyyxxYXYYY xxxyyxYXYYY XYYXyyxYXyy 26 3000000
+xxxyxyyxYYxyyXyXyxYY xxxyyyXyxYY XYYXyxYYXyy 26 3000000
+xxxxyxyyxyxYYYXyyyXY xxxxxxyyyXYXYYXyy XXXXXYYYXXXXyxYYY 26 3000000
+xxxyxYxyXXyyXXYXXYYY xxYXyyxyxyXXyyyxxYY XXXyyyxxYYxxYXYXYXY 26 3000000
+xxxxyxyxxyXYYYXyyy xxxyxyxxyxyxxyxyxxyxy XXYXXYYYXyyyxYXYXXYXY 26 3000000
+xxxyxyxxyyxYYXyyXY xxxyxyxxyxyxxyxyxxyxy XXYXYXXYXyxYYXyyXYYXY 26 3000000
+xxxxxxyxxYxyxYYYXyyy xxxxxxxxxYYxyyyXYXy XXXXXXXXXXXYXXXXXXY 26 3000000
+xxxxyXXyxYxyxYXXXXYY xxxxxyxYXXXXYYY XXXXYxxxxyXYxxY 26 3000000
+xxyXXyxxyXYXyXYxxYXXYY xxxYXXyyyxxyXXyxY XXYxxYXXYxxyXXyxY 26 3000000
+xxxxyXyyyxYXXXYxyXYYXYYXy xxxxyXyxYXXXXYYYXy XXXYxyXYYYXyxxxyXyxY 26 3000000
+xxyxYYxyXYXyyxxYXyyXYYXY xxxYXyyXYYXYxyxYYxy XYXyxYYxyxYYxyxYXyy 26 3000000
+xxxxxyxYxyXXXXyyXXYXXYYY xxxxYXyyxyxyXXXXyyyxxYY XXXXXyyyxxYYxxxxYXYXYXY 26 3000000
+xxxxyxYxyXXXyyXXXYXXYxYY xxxYXyyxyxyXXXyyXyxxxYY XXXXyyXyxxxYYxxxYXYXYXY 26 3000000
+xxxxxyxYXXYXXXXYxxxxyXYYYY xxxxxyxYXXXXYYY XXXXYxxxxyXYxxY 26 3000000
+xxxxyxxYYXXXXyxYXYxYYYxyXY xxxxyxYXXXXyxYYYYxyXY XXXXyxYXYxyXYxxxxyxYY 26 3000000
+xxxyXXYYYxxYYXXYxyXXyxxyXy xxxyXXYYYxxYXXYxy XXYxxYXXYxxYXyxxy 26 3000000
+xxxxxyxxYYXXXXXYYXYxYYYxyy xxxxxyxYXXXXXYYYYYxyy XXXXXYYXYxyyxxxxxyxYY 26 3000000
+xxxxxyxYxYxYYxYYYYXXXXXyxY xxxxxxxYxYYYYXXXXXy XXXXXXYxxxxxyxYxYxY 26 3000000
+xxxxxyxYxYxYYYYxYYXXXXXyxY xxxxxxxYYYxYYXXXXXy XXXXXXYxxxxxyxYxYxY 26 3000000
+xxxxxyxYxyXXXXYYYYXXYXXyyy xxxxYXyyxyxyXXXXYYYxxyyyy XXXXXYYYxxyyyyxxxxYXYXYXY 26 3000000
+xxxxyxYxyXXXyyXYYXXYXXyxYY xxxYXyyxyxyXXXyyXYxxyyxYY XXXXyyXYxxyyxYYxxxYXYXYXY 26 3000000
+xxxyXXYXXYYXXXyyXyxYxyxxYY xxxyXXYYXXXyyXyxYYXYXYxYY XXXyyXXYXYXYXYxYYxxxyyxxY 26 3000000
+xxxxyXyyyxYXXXYxyXYYXYYXy xxxxyXyxYXXXXYYYXy XXXYxyXYYYXyxxxyXyxY 27 3000000
+xxxxxyxYxYxYYxYYYYXXXXXyxY xxxxxxxYxYYYYXXXXXy XXXXXXYxxxxxyxYxYxY 27 3000000
+xxxxxyxYxYxYYYYxYYXXXXXyxY xxxxxxxYYYxYYXXXXXy XXXXXXYxxxxxyxYxYxY 27 3000000
+xxxxxyxYXXYXXXXYxxxxyXYYYY xxxxxyxYXXXXYYY XXXXYxxxxyXYxxY 27 3000000
+xxxxyxxYYXXXXyxYXYxYYYxyXY xxxxyxYXXXXyxYYYYxyXY XXXXyxYXYxyXYxxxxyxYY 27 3000000
+xxxyXXYYYxxYYXXYxyXXyxxyXy xxxyXXYYYxxYXXYxy XXYxxYXXYxxYXyxxy 27 3000000
+xxyxYYxyXYXyyxxYXyyXYYXY xxxYXyyXYYXYxyxYYxy XYXyxYYxyxYYxyxYXyy 27 3000000
+xxxxxyxxYYXXXXXYYXYxYYYxyy xxxxxyxYXXXXXYYYYYxyy XXXXXYYXYxyyxxxxxyxYY 27 3000000
+xxxxyxYxyXXXyyXYYXXYXXyxYY xxxYXyyxyxyXXXyyXYxxyyxYY XXXXyyXYxxyyxYYxxxYXYXYXY 27 3000000
+xxxyXXYXXYYXXXyyXyxYxyxxYY xxxyXXYYXXXyyXyxYYXYXYxYY XXXyyXXYXYXYXYxYYxxxyyxxY 27 3000000
+xxxxxyxYxyXXXXyyXXYXXYYY xxxxYXyyxyxyXXXXyyyxxYY XXXXXyyyxxYYxxxxYXYXYXY 27 3000000
+xxxxxyxYxyXXXXYYYYXXYXXyyy xxxxYXyyxyxyXXXXYYYxxyyyy XXXXXYYYxxyyyyxxxxYXYXYXY 27 3000000
+xxxxyxYxyXXXyyXXXYXXYxYY xxxYXyyxyxyXXXyyXyxxxYY XXXXyyXyxxxYYxxxYXYXYXY 27 3000000
+xxxxxxxyxYxyXXXXXXyXXYXXYY xxxxxxYXyyxyxyXXXXXXyyxxY XXXXXXXyyxxYxxxxxxYXYXYXY 27 3000000
+xxxxxyXXyxYxyxYXXXXXYY xxxxxxyxYXXXXXYYY XXXXXYxxxxxyXYxxY 28 3000000
+xxxyXXyxYxyxYXXXYxxYYXXy xxxxyxYXXXYxxYYYXXy XXXYxxYXXyxxxyXYxxY 28 3000000
+## [mincap.out]
+MINCAP W xxxyXyXyXyxYxYxYXXXYxyyxyyxYXYY u xyXYYXYYXyxyy v XYxYxYxYXyXyXy max 14 mincap 14 excess 0 ball 2
+MINCAP W xxxyXyXyXyxYxYxYXXXYYXyxyyxyXYY u xyXYYXYYXyxyy v XYxYxYxYXyXyXy max 14 mincap 14 excess 0 ball 2
+MINCAP W xxxyxYYxYYxyXyyXXXyxyxyxYXYXYXY u xyXyyXyxYYxYY v XYXYXYXyxyxyxy max 14 mincap 14 excess 0 ball 2
+MINCAP W xxxyXyXyXyxYxYxYXXXYxyyxyyxYXYY u xyXYYXYYXyxyy v XYxYxYxYXyXyXy max 14 mincap 14 excess 0 ball 2
+MINCAP W xxxyXyXyXyxYxYxYXXXYYXyxyyxyXYY u xyXYYXYYXyxyy v XYxYxYxYXyXyXy max 14 mincap 14 excess 0 ball 2
+MINCAP W xxxyxYYxYYxyXyyXXXyxyxyxYXYXYXY u xyXyyXyxYYxYY v XYXYXYXyxyxyxy max 14 mincap 14 excess 0 ball 2
+MINCAP W xxxxyXyXyXyxYxYxYXXXXYxyyxyyxYXYY u xyXYYXYYXyxyy v XYxYxYxYXyXyXy max 14 mincap 14 excess 0 ball 2
+MINCAP W xxxxyXyXyXyxYxYxYXXXXYYXyxyyxyXYY u xyXYYXYYXyxyy v XYxYxYxYXyXyXy max 14 mincap 14 excess 0 ball 2
+MINCAP W xxxxyxYYxYYxyXyyXXXXyxyxyxYXYXYXY u xyXyyXyxYYxYY v XYXYXYXyxyxyxy max 14 mincap 14 excess 0 ball 2
+MINCAP W xxxyyxyyxYYxyyXXyxYY u xxxyyyXyxYY v XYYXyxYYXyy max 11 mincap 11 excess 0 ball 2
+MINCAP W xxxxyXXyxxYXXyXXXYYY u xxxYxyXXyyy v XXYxxYXXYxy max 11 mincap 11 excess 0 ball 2
+MINCAP W xxxyXYXyXYXyxxYxYxyy u xxxxyyxYxYxyy v XYXyXYXyxYYXy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxyXyXYXyXYYxxYxyy u xxxxyyxYxYxyy v XYXyXYXyXYYxy max 13 mincap 13 excess 0 ball 2
+MINCAP W xxxxyXYYxyyxxYXYYY u xxxyyxYXYYY v XYYXyyxYXyy max 11 mincap 11 excess 0 ball 2
+MINCAP W xxxyxyyxYYxyyXyXyxYY u xxxyyyXyxYY v XYYXyxYYXyy max 11 mincap 11 excess 0 ball 2
+MINCAP W xxxxyxyyxyxYYYXyyyXY u xxxxxxyyyXYXYYXyy v XXXXXYYYXXXXyxYYY max 17 mincap 17 excess 0 ball 2
+MINCAP W xxxyxYxyXXyyXXYXXYYY u xxYXyyxyxyXXyyyxxYY v XXXyyyxxYYxxYXYXYXY max 19 mincap 19 excess 0 ball 2
+MINCAP W xxxxyxyxxyXYYYXyyy u xxxyxyxxyxyxxyxyxxyxy v XXYXXYYYXyyyxYXYXXYXY max 21 mincap 21 excess 0 ball 2
+MINCAP W xxxyxyxxyyxYYXyyXY u xxxyxyxxyxyxxyxyxxyxy v XXYXYXXYXyxYYXyyXYYXY max 21 mincap 21 excess 0 ball 2
+MINCAP W xxxxxxyxxYxyxYYYXyyy u xxxxxxxxxYYxyyyXYXy v XXXXXXXXXXXYXXXXXXY max 19 mincap 19 excess 0 ball 2
+MINCAP W xxxxyXXyxYxyxYXXXXYY u xxxxxyxYXXXXYYY v XXXXYxxxxyXYxxY max 15 mincap 15 excess 0 ball 2
+MINCAP W xxyXXyxxyXYXyXYxxYXXYY u xxxYXXyyyxxyXXyxY v XXYxxYXXYxxyXXyxY max 17 mincap 17 excess 0 ball 2
+MINCAP W xxxxyXyyyxYXXXYxyXYYXYYXy u xxxxyXyxYXXXXYYYXy v XXXYxyXYYYXyxxxyXyxY max 20 mincap 21 excess 1 ball 3
+MINCAP W xxyxYYxyXYXyyxxYXyyXYYXY u xxxYXyyXYYXYxyxYYxy v XYXyxYYxyxYYxyxYXyy max 19 mincap 19 excess 0 ball 2
+MINCAP W xxxxxyxYxyXXXXyyXXYXXYYY u xxxxYXyyxyxyXXXXyyyxxYY v XXXXXyyyxxYYxxxxYXYXYXY max 23 mincap 23 excess 0 ball 2
+MINCAP W xxxxyxYxyXXXyyXXXYXXYxYY u xxxYXyyxyxyXXXyyXyxxxYY v XXXXyyXyxxxYYxxxYXYXYXY max 23 mincap 23 excess 0 ball 2
+MINCAP W xxxxxyxYXXYXXXXYxxxxyXYYYY u xxxxxyxYXXXXYYY v XXXXYxxxxyXYxxY max 15 mincap 15 excess 0 ball 2
+MINCAP W xxxxyxxYYXXXXyxYXYxYYYxyXY u xxxxyxYXXXXyxYYYYxyXY v XXXXyxYXYxyXYxxxxyxYY max 21 mincap 21 excess 0 ball 2
+MINCAP W xxxyXXYYYxxYYXXYxyXXyxxyXy u xxxyXXYYYxxYXXYxy v XXYxxYXXYxxYXyxxy max 17 mincap 17 excess 0 ball 2
+MINCAP W xxxxxyxxYYXXXXXYYXYxYYYxyy u xxxxxyxYXXXXXYYYYYxyy v XXXXXYYXYxyyxxxxxyxYY max 21 mincap 21 excess 0 ball 2
+MINCAP W xxxxxyxYxYxYYxYYYYXXXXXyxY u xxxxxxxYxYYYYXXXXXy v XXXXXXYxxxxxyxYxYxY max 19 mincap 19 excess 0 ball 2
+MINCAP W xxxxxyxYxYxYYYYxYYXXXXXyxY u xxxxxxxYYYxYYXXXXXy v XXXXXXYxxxxxyxYxYxY max 19 mincap 19 excess 0 ball 2
+MINCAP W xxxxxyxYxyXXXXYYYYXXYXXyyy u xxxxYXyyxyxyXXXXYYYxxyyyy v XXXXXYYYxxyyyyxxxxYXYXYXY max 25 mincap 25 excess 0 ball 2
+MINCAP W xxxxyxYxyXXXyyXYYXXYXXyxYY u xxxYXyyxyxyXXXyyXYxxyyxYY v XXXXyyXYxxyyxYYxxxYXYXYXY max 25 mincap 25 excess 0 ball 2
+MINCAP W xxxyXXYXXYYXXXyyXyxYxyxxYY u xxxyXXYYXXXyyXyxYYXYXYxYY v XXXyyXXYXYXYXYxYYxxxyyxxY max 25 mincap 25 excess 0 ball 2
+MINCAP W xxxxyXyyyxYXXXYxyXYYXYYXy u xxxxyXyxYXXXXYYYXy v XXXYxyXYYYXyxxxyXyxY max 20 mincap 21 excess 1 ball 3
+MINCAP W xxxxxyxYxYxYYxYYYYXXXXXyxY u xxxxxxxYxYYYYXXXXXy v XXXXXXYxxxxxyxYxYxY max 19 mincap 19 excess 0 ball 2
+MINCAP W xxxxxyxYxYxYYYYxYYXXXXXyxY u xxxxxxxYYYxYYXXXXXy v XXXXXXYxxxxxyxYxYxY max 19 mincap 19 excess 0 ball 2
+MINCAP W xxxxxyxYXXYXXXXYxxxxyXYYYY u xxxxxyxYXXXXYYY v XXXXYxxxxyXYxxY max 15 mincap 15 excess 0 ball 2
+MINCAP W xxxxyxxYYXXXXyxYXYxYYYxyXY u xxxxyxYXXXXyxYYYYxyXY v XXXXyxYXYxyXYxxxxyxYY max 21 mincap 21 excess 0 ball 2
+MINCAP W xxxyXXYYYxxYYXXYxyXXyxxyXy u xxxyXXYYYxxYXXYxy v XXYxxYXXYxxYXyxxy max 17 mincap 17 excess 0 ball 2
+MINCAP W xxyxYYxyXYXyyxxYXyyXYYXY u xxxYXyyXYYXYxyxYYxy v XYXyxYYxyxYYxyxYXyy max 19 mincap 19 excess 0 ball 2
+MINCAP W xxxxxyxxYYXXXXXYYXYxYYYxyy u xxxxxyxYXXXXXYYYYYxyy v XXXXXYYXYxyyxxxxxyxYY max 21 mincap 21 excess 0 ball 2
+MINCAP W xxxxyxYxyXXXyyXYYXXYXXyxYY u xxxYXyyxyxyXXXyyXYxxyyxYY v XXXXyyXYxxyyxYYxxxYXYXYXY max 25 mincap 25 excess 0 ball 2
+MINCAP W xxxyXXYXXYYXXXyyXyxYxyxxYY u xxxyXXYYXXXyyXyxYYXYXYxYY v XXXyyXXYXYXYXYxYYxxxyyxxY max 25 mincap 25 excess 0 ball 2
+MINCAP W xxxxxyxYxyXXXXyyXXYXXYYY u xxxxYXyyxyxyXXXXyyyxxYY v XXXXXyyyxxYYxxxxYXYXYXY max 23 mincap 23 excess 0 ball 2
+MINCAP W xxxxxyxYxyXXXXYYYYXXYXXyyy u xxxxYXyyxyxyXXXXYYYxxyyyy v XXXXXYYYxxyyyyxxxxYXYXYXY max 25 mincap 25 excess 0 ball 2
+MINCAP W xxxxyxYxyXXXyyXXXYXXYxYY u xxxYXyyxyxyXXXyyXyxxxYY v XXXXyyXyxxxYYxxxYXYXYXY max 23 mincap 23 excess 0 ball 2
+MINCAP W xxxxxxxyxYxyXXXXXXyXXYXXYY u xxxxxxYXyyxyxyXXXXXXyyxxY v XXXXXXXyyxxYxxxxxxYXYXYXY max 25 mincap 25 excess 0 ball 2
+MINCAP W xxxxxyXXyxYxyxYXXXXXYY u xxxxxxyxYXXXXXYYY v XXXXXYxxxxxyXYxxY max 17 mincap 17 excess 0 ball 2
+MINCAP W xxxyXXyxYxyxYXXXYxxYYXXy u xxxxyxYXXXYxxYYYXXy v XXXYxxYXXyxxxyXYxxY max 19 mincap 19 excess 0 ball 2
+## [u3scan]
+U3SCAN xxxyxxxyXYxyxxxYYxyyyXXXYXyXYXy xxxyxxxyXYXXXYXy cap 52 full 0 ball 6246 dehnred 1 strong 0 
+U3SCAN xxxyXyXyXyxYxYxYXXXYxyyxyyxYXYY xyXYYXYYXyxyy cap 54 full 0 ball 133205 dehnred 2 strong 1 xyXyXyXyxYxYxY
+U3SCAN xxxyXyXyXyxYxYxYXXXYYXyxyyxyXYY xyXYYXYYXyxyy cap 54 full 0 ball 133204 dehnred 2 strong 1 xyXyXyXyxYxYxY
+U3SCAN xxxyxYYxYYxyXyyXXXyxyxyxYXYXYXY xyXyyXyxYYxYY cap 54 full 0 ball 133207 dehnred 2 strong 1 xyxyxyxYXYXYXY
+U3SCAN xxxxxyyxyxyyXXXYYYxxYYXYXYXXXyyyy xxxyxyxyyXXyyyxyyyxY cap 54 full 0 ball 1361 dehnred 1 strong 0 
+U3SCAN xxxxyyxyXXyyyxyyXXXXYYXYYxxxYYXYY xxxxYYXYYYxxYXXXyyyxyyXXXyy cap 54 full 0 ball 59 dehnred 1 strong 0 
+U3SCAN xxxxxyyxxxxYYXYYxyyyXXXYXXXXyyxyy xxxxxyxxxYYYXYxyyyXXXYXXXXyy cap 52 full 0 ball 19 dehnred 1 strong 0 
+U3SCAN xxxxxyyxxxxYYXYYxyyXXXXYXXXyyyxyy xxxxYYXyxyyXXXXYXXXyXYYYxxxy cap 54 full 0 ball 37 dehnred 1 strong 0 
+U3SCAN xxxxyXyXyXyxYxYxYXXXXYxyyxyyxYXYY xyXYYXYYXyxyy cap 58 full 1 ball 400000 dehnred 2 strong 1 xyXyXyXyxYxYxY
+U3SCAN xxxxyXyXyXyxYxYxYXXXXYYXyxyyxyXYY xyXYYXYYXyxyy cap 58 full 1 ball 400000 dehnred 2 strong 1 xyXyXyXyxYxYxY
+U3SCAN xxxxyxYYxYYxyXyyXXXXyxyxyxYXYXYXY xyXyyXyxYYxYY cap 58 full 1 ball 400000 dehnred 2 strong 1 xyxyxyxYXYXYXY
+U3SCAN xxxxxxxyxxyyXYYXYYYYY xxyyXYYYYxy cap 42 full 0 ball 66117 dehnred 1 strong 0 
+U3SCAN xxxyyxyyxYYxyyXXyxYY xxxyyyXyxYY cap 40 full 0 ball 36505 dehnred 2 strong 1 xyyxYYxyyXY
+U3SCAN xxxxyXXyxxYXXyXXXYYY xxxYxyXXyyy cap 40 full 0 ball 36478 dehnred 2 strong 1 xxyXXyxxYXy
+U3SCAN xxxxyXYYxyxxyxyxYYXyy xxyxYxyyXYYxy cap 40 full 0 ball 10181 dehnred 1 strong 0 
+U3SCAN xxxxyXXyXYYYXYYXyyy xxYYYxyyyxY cap 38 full 0 ball 23736 dehnred 1 strong 0 
+U3SCAN xxxyXYXyXYXyxxYxYxyy xxxxyyxYxYxyy cap 40 full 0 ball 14636 dehnred 2 strong 1 xyxYxyxYxyyXY
+U3SCAN xxxxyXyXYXyXYYxxYxyy xxxxyyxYxYxyy cap 38 full 0 ball 4852 dehnred 2 strong 1 xyxYxyxYXyyxY
+U3SCAN xxxxyXXyyXYXYYYXYXY xxxxxyXXyyy cap 38 full 0 ball 23763 dehnred 1 strong 0 
+U3SCAN xxxyxyxYXXXyyXYYYxyxy xxxyyyyyxYY cap 40 full 0 ball 25914 dehnred 1 strong 0 
+U3SCAN xxxyxyxyxYYXXXyyXYYxy xxxyyyyyxYY cap 40 full 0 ball 26551 dehnred 1 strong 0 
+U3SCAN xxxxyXyXyyyXyXXYYXY xxxxxYXYYXY cap 38 full 0 ball 23712 dehnred 1 strong 0 
+U3SCAN xxxyxyxYXyXXyXYYYxyxy xxYxyyyyyxY cap 40 full 0 ball 25849 dehnred 1 strong 0 
+U3SCAN xxxyxyxYYXyXXyXYYxyxy xxYxyyyyyxY cap 40 full 0 ball 25867 dehnred 1 strong 0 
+U3SCAN xxxxxyxYXXYYXXXXXyyyy xxxyxYXXYYY cap 42 full 0 ball 79143 dehnred 1 strong 0 
+U3SCAN xxxxxyxyxxYxxyyXXXY xxxyxxxyxxxyxxxYYXXyxy cap 38 full 0 ball 132 dehnred 1 strong 0 
+U3SCAN xxxxxxxyxxxyXyXXYYXXy xxyxxyxxyyxxYxYXy cap 42 full 0 ball 4594 dehnred 1 strong 0 
+U3SCAN xxxxxyXYYxyyxxYYYYY xyXYYxyyxYY cap 38 full 0 ball 23687 dehnred 1 strong 0 
+U3SCAN xxxyXYxYxxyxYYxYxyyXY xxxxxYxxYxxYxxYxyyXY cap 38 full 0 ball 103 dehnred 1 strong 0 
+U3SCAN xxxyXXYxyXXyyyxxYYYXy xxxYxyXXyyy cap 40 full 0 ball 25763 dehnred 1 strong 0 
+U3SCAN xxxyxyxyXXXYYXyXYYYXy xxxyXXXYYYXy cap 38 full 0 ball 5757 dehnred 1 strong 0 
+U3SCAN xxxxyxxyXXXXyXyyXYYYY xxxxyXXXYYYY cap 40 full 0 ball 14479 dehnred 1 strong 0 
+U3SCAN xxxxyxxYxYYYYxYXyyy xxxxYYYYXyyy cap 38 full 0 ball 13243 dehnred 1 strong 0 
+U3SCAN xxxxyxxYXXXyyyyXXyyxy xxxxYXXXyyyy cap 38 full 0 ball 4751 dehnred 1 strong 0 
+U3SCAN xxxxyxYXXXXyyyyXXyXyy xxxxyXXXYYYY cap 40 full 0 ball 14434 dehnred 1 strong 0 
+U3SCAN xxxxyXXyXXXYYXyxxxYYY xxxxyXXXYYYY cap 40 full 0 ball 14485 dehnred 1 strong 0 
+U3SCAN xxxxxxyyXXyXyyyxYYXYY xxyyyyyXYYYxY cap 40 full 0 ball 10115 dehnred 1 strong 0 
+U3SCAN xxxxxxyyXXYXYYYxYYXyy xxYYYYYXyyyxy cap 40 full 0 ball 10106 dehnred 1 strong 0 
+U3SCAN xxxyxYxyxYYxYYXXXyxY xxxxxYxYYXXXy cap 40 full 0 ball 9918 dehnred 1 strong 0 
+U3SCAN xxxxxxyyxYxxyyyyyXXYY xxyyyyyXYYYxY cap 40 full 0 ball 10523 dehnred 1 strong 0 
+U3SCAN xxxyxYXXYYxxyXYxYXXXy xxxyxYXXYYY cap 40 full 0 ball 28612 dehnred 1 strong 0 
+U3SCAN xxxyxyXyyXYYxyxxyyXYY xxxyXyyXYYxyyXYY cap 42 full 0 ball 9637 dehnred 1 strong 0 
+U3SCAN xxxxxxxxyXYxxYXXXYYXy xxxyXYxYxYxYxYxYxyy cap 44 full 0 ball 4238 dehnred 1 strong 0 
+U3SCAN xxxxxyXyXyyxyyXYxYYXY xyyXYYYYYYXyXyy cap 40 full 0 ball 3876 dehnred 1 strong 0 
+U3SCAN xxxxxxyxxxxYXyXYXyyxY xxxxxxxyyXYYxyxYxy cap 40 full 0 ball 1052 dehnred 2 strong 0 
+U3SCAN xxxxxxyxxxxYXyyXYXyxY xxxxxxxyyXYxyxYYxy cap 40 full 0 ball 1049 dehnred 2 strong 0 
+U3SCAN xxxyxxxyxyxYXXYYYXyyy xxxYYxyyyxxyxxy cap 42 full 0 ball 12297 dehnred 1 strong 0 
+U3SCAN xxxyxxxyxyxYYXXYYXyyy xxxYYxyyxxyyxxy cap 42 full 0 ball 12307 dehnred 1 strong 0 
+U3SCAN xxxxyXYYxyyxxYXYYY xxxyyxYXYYY cap 36 full 0 ball 11041 dehnred 2 strong 1 xyXYYxyyxYY
+U3SCAN xxxyxyxyXyXXYxYXXyxYY xxxyXYxxyXy cap 38 full 0 ball 8552 dehnred 1 strong 0 
+U3SCAN xxxyxyyxYYxyyXyXyxYY xxxyyyXyxYY cap 40 full 0 ball 36435 dehnred 2 strong 1 xyyxYYxyyXY
+U3SCAN xxxyxyXXyxYXXyyxYXXYY xxyXXyxYXXy cap 40 full 0 ball 25955 dehnred 1 strong 0 
+U3SCAN xxxxxyxxxyxYxYXXXyyXY xxxxyxYYxxxyXy cap 40 full 0 ball 5666 dehnred 1 strong 0 
+U3SCAN xxxxyxxxyxxYxYXXXyyXY xxxxyxYYxxxyXy cap 42 full 0 ball 17345 dehnred 1 strong 0 
+U3SCAN xxxxyxxxyxxYXyyXXXYxY xxxxyXyxxxYYxy cap 42 full 0 ball 17214 dehnred 1 strong 0 
+U3SCAN xxxxxyxxxyxYXyyXXXYxY xxxxyXyxxxYYxy cap 40 full 0 ball 5553 dehnred 1 strong 0 
+U3SCAN xxxxxxyxxxyyXyxYXXYY xxxxyyxxyXYxY cap 40 full 0 ball 10307 dehnred 1 strong 0 
+U3SCAN xxxxxxxyxxxYXXXyyyXYY xxxyyxxxyyxYYY cap 42 full 0 ball 17830 dehnred 1 strong 0 
+U3SCAN xxxxyXXYYXYXYxYXyXXYY xxYxyXXYYXYXYXYxyy cap 40 full 0 ball 877 dehnred 1 strong 0 
+U3SCAN xxxxyxyyxyxYYYXyyyXY xxxxxxyyyXYXYYXyy cap 40 full 0 ball 2077 dehnred 2 strong 1 xxxxxyyyXYxxxxyyy
+U3SCAN xxxxxxyxxyxYXYXXyyyXY xxyxyXYXyXYXyXYXYY cap 40 full 0 ball 782 dehnred 1 strong 0 
+U3SCAN xxxxxxxyxYYXYXXyXyXYY xxyxyyXYXyXYXyXYY cap 42 full 0 ball 4530 dehnred 1 strong 0 
+U3SCAN xxxxyyxYxYxyxyxYXYXyy xxxxyyxYxyxYxyxYxyxy cap 40 full 0 ball 281 dehnred 1 strong 0 
+U3SCAN xxxxxyXYXyyXXXYXXXYYY xxxxyXYXyyyxxxyXY cap 38 full 0 ball 559 dehnred 1 strong 0 
+U3SCAN xxxxyxyXYxYXXXYXyxYYY xxxyXyxYYYYXyxYYY cap 38 full 0 ball 546 dehnred 1 strong 0 
+U3SCAN xxxxyxyyyXXXyXXXYYXXY xxxxyXYxxxxyXYYYXXY cap 38 full 0 ball 244 dehnred 2 strong 0 
+U3SCAN xxxyxYxyXXyyXXYXXYYY xxYXyyxyxyXXyyyxxYY cap 38 full 0 ball 298 dehnred 2 strong 1 xxxyxyxyxyXXyyXXYYY
+U3SCAN xxxxyXXXYxyyyXYxxyyXy xxxYXYXYXYXYXYYYYXy cap 40 full 0 ball 548 dehnred 1 strong 0 
+U3SCAN xxxxxyxyXXXXYYYXXYxyy xxxxxyXXXXYYYxxYxyy cap 42 full 0 ball 1916 dehnred 1 strong 0 
+U3SCAN xxxyxyxxxyXYYxyyXYYXy xxxxyxxxxyyxYYXyy cap 40 full 0 ball 1490 dehnred 1 strong 0 
+U3SCAN xxxyxyxxxyXYXyyxYYYXy xxxxyxxxxyyyXYYxy cap 40 full 0 ball 1475 dehnred 1 strong 0 
+U3SCAN xxxxxyxxxxyyyXYXyXYYY xxxxyyyxYxyxYY cap 40 full 0 ball 6065 dehnred 1 strong 0 
+U3SCAN xxxxxyxxxxyyyXYYXyXYY xxxxyyxYxyyxYY cap 40 full 0 ball 6004 dehnred 1 strong 0 
+U3SCAN xxxyxxxyxyxyXYXyyXYYY xxxyyyyxYYxyxYxxy cap 40 full 0 ball 1743 dehnred 1 strong 0 
+U3SCAN xxxxyxyxxyXYYYXyyy xxxyxyxxyxyxxyxyxxyxy cap 38 full 0 ball 390 dehnred 2 strong 1 xxyxxyxyxxyxyXYYYxyyy
+U3SCAN xxxyxxxyxyxyXYYYXyyXY xxxyyxYYxyyyxYxxy cap 40 full 0 ball 1728 dehnred 1 strong 0 
+U3SCAN xxxyxxxyxyxyyyXYYYXXY xxxyyxxyyyxYYYxxy cap 40 full 0 ball 1720 dehnred 1 strong 0 
+U3SCAN xxxyxxxyxyxyyyXYYXXYY xxxyyyxxyyxYYYxxy cap 40 full 0 ball 1725 dehnred 1 strong 0 
+U3SCAN xxxxxxxyxxxyyXXyxYXYY xxxxyyxyXYxxYYxy cap 42 full 0 ball 6773 dehnred 1 strong 0 
+U3SCAN xxxxxxyxxxxYXyxYxyyxY xxxxxxxxxxyxxxyXYYXyXYxy cap 40 full 0 ball 124 dehnred 2 strong 0 
+U3SCAN xxxxxxyxYxxxxYxxxYYXY xxxxxxyXXXyXXXyXXXyXXXyXXXYXY cap 43 full 0 ball 69 dehnred 1 strong 0 
+U3SCAN xxxyxyxxyyxYYXyyXY xxxyxyxxyxyxxyxyxxyxy cap 38 full 0 ball 365 dehnred 2 strong 1 xxyxyxxyxyyxYYxyyXYxy
+U3SCAN xxxxxyXXXyXYXyXYXXXYY xxxyxxxyxxxyxYxy cap 40 full 0 ball 2255 dehnred 1 strong 0 
+U3SCAN xxxxxyXXXyXYXXXYXyXYY xxxyxxxyxxxyxYxy cap 38 full 0 ball 742 dehnred 1 strong 0 
+U3SCAN xxxxxyxxxxyyyXYYYXyXY xxxxyxYxyyyxYY cap 40 full 0 ball 5952 dehnred 1 strong 0 
+U3SCAN xxxxxyxxxxyXYYYXyyyXY xxxxxyxYYYxyyy cap 40 full 0 ball 6047 dehnred 1 strong 0 
+U3SCAN xxxxxxyxxYxyxYYYXyyy xxxxxxxxxYYxyyyXYXy cap 40 full 0 ball 920 dehnred 2 strong 1 xxxxxxxxxxxyxxxxxxy
+U3SCAN xxxxxxyxxxxYXXYXyyyxY xxxxxxxyyXYYYxyxxy cap 40 full 0 ball 1066 dehnred 2 strong 0 
+U3SCAN xxxxxyxxxxyyyXXyXYYYY xxxxyyyyxYxxYY cap 40 full 0 ball 6072 dehnred 1 strong 0 
+U3SCAN xxxxxyxxxxyXyyXYYYYXy xxxxxYxyyyyxYY cap 40 full 0 ball 5945 dehnred 1 strong 0 
+U3SCAN xxxxyXXyxYxyxYXXXXYY xxxxxyxYXXXXYYY cap 42 full 0 ball 18200 dehnred 2 strong 1 xxxxyXXyxYXXXXy
+U3SCAN xxxxyxYxYXyyyyXXXXyxY xxxxxxxyyyyXXXXy cap 40 full 0 ball 2170 dehnred 1 strong 0 
+U3SCAN xxxxyxxxxyyyyXXXXyXyxxyXY xxxxyXXXXyxxyXY cap 40 full 0 ball 438 dehnred 1 strong 0 
+U3SCAN xxxxyxxxyyyyXXXXyyxxyXY xxxxyXXXXyxxyXY cap 40 full 0 ball 1416 dehnred 1 strong 0 
+U3SCAN xxxxxyxyxyXXXXXYYXyXYYYXy xxxxxyXXXXXYYYXy cap 42 full 0 ball 924 dehnred 1 strong 0 
+U3SCAN xxxxxyxYxyxYYxYYXXXXXyxY xxxxxxxYxYYXXXXXy cap 44 full 0 ball 1739 dehnred 1 strong 0 
+U3SCAN xxyXXyxxyXYXyXYxxYXXYY xxxYXXyyyxxyXXyxY cap 44 full 0 ball 7482 dehnred 2 strong 1 xxyXXyxxyXYxxYXXy
+U3SCAN xxxxxxxyxxyXXXXYYXYYYYYYY xxxxxxyXXXXYYXY cap 42 full 0 ball 1284 dehnred 1 strong 0 
+U3SCAN xxxxxxxxyxYYYYYYXYYYXyyyy xxyxYYYYYYXyyyy cap 44 full 0 ball 3991 dehnred 1 strong 0 
+U3SCAN xxxxxxxyxxyXXXXYYYYYYYXYY xxxxxxxyXXXXXYXYY cap 42 full 0 ball 540 dehnred 1 strong 0 
+U3SCAN xxxxxxyyXXyXyyyyyxYYXYYYY xxyyyyyyyXYYYYYxY cap 40 full 0 ball 173 dehnred 1 strong 0 
+U3SCAN xxxxxxyXXyXyyyyyxYXYYYY xxyyyyyyyXYYYYYxY cap 40 full 0 ball 489 dehnred 1 strong 0 
+U3SCAN xxxxxxyXXYXYYYYYxYXyyyy xxYYYYYYYXyyyyyxy cap 40 full 0 ball 490 dehnred 1 strong 0 
+U3SCAN xxxxxxyyXXYXYYYYYxYYXyyyy xxYYYYYYYXyyyyyxy cap 40 full 0 ball 173 dehnred 1 strong 0 
+U3SCAN xxxxxxyyxYxyyyyXXYYYYxyyy xyyxYxyyyyXYYYY cap 40 full 0 ball 414 dehnred 1 strong 0 
+U3SCAN xxxxyXyyyxYXXXYxyXYYXYYXy xxxxyXyxYXXXXYYYXy cap 42 full 0 ball 234 dehnred 2 strong 1 xxxyXyxYXXXYxyXYYYXy
+U3SCAN xxxxyxYxyyxYxyyxyyyXYYYXy xyyxYxyyyXYYYXyxY cap 44 full 0 ball 1634 dehnred 1 strong 0 
+U3SCAN xxxxyyxYxyyxYxyxyyXYYYXyy xyyxYxyyXYYYXyyxY cap 44 full 0 ball 1634 dehnred 1 strong 0 
+U3SCAN xxxxxyyyxxYYXyXYYxyxyyy xyyxYYXyXYYxyyyxY cap 42 full 0 ball 1385 dehnred 1 strong 0 
+U3SCAN xxxxxyXyXyyxyyyyXYxYYYYXY xyyyyXYYYYYYYYXyXyy cap 44 full 0 ball 599 dehnred 1 strong 0 
+U3SCAN xxxxxyxYXXXXXYYXYXXYYYY xxxxxyXXXXXyxyy cap 42 full 0 ball 4314 dehnred 1 strong 0 
+U3SCAN xxxxxyxxYXXXXXYYXYXXXYYYY xxxxxyXXXXXyxyy cap 42 full 0 ball 1555 dehnred 1 strong 0 
+U3SCAN xxxxxyxxxyXXXXXYYYYXXyyXy xxxxxyXXXXXyyXy cap 42 full 0 ball 1558 dehnred 1 strong 0 
+U3SCAN xxxxxyxxyXXXXXYYYYXyyXy xxxxxyXXXXXyyXy cap 42 full 0 ball 4314 dehnred 1 strong 0 
+U3SCAN xxxxxxyxxyXXXXXXyXyyXYYYY xxxxxxyXXXXXYYYY cap 44 full 0 ball 2677 dehnred 1 strong 0 
+U3SCAN xxxxxxyxyyXyyyyXXXXXYxy xxxxxxyyyyXXXXXY cap 42 full 0 ball 2463 dehnred 1 strong 0 
+U3SCAN xxxxxxyxxYXXXXXyyyyXXyyxy xxxxxxYXXXXXyyyy cap 42 full 0 ball 733 dehnred 1 strong 0 
+U3SCAN xxxxxxyxYXXXXXXyyyyXXyXyy xxxxxxyXXXXXYYYY cap 44 full 0 ball 2674 dehnred 1 strong 0 
+U3SCAN xxxxyxxxyyyyXXXXyxyxyXXXY xxxxyyxyXXyxyXXXY cap 42 full 0 ball 588 dehnred 1 strong 0 
+U3SCAN xxxxyxxxxyyyyXXXXyXyxyXXY xxxxyyxyXXXyxyXXY cap 40 full 0 ball 221 dehnred 1 strong 0 
+U3SCAN xxxxxxyXyyyXyXyXXXXXYYY xYxYxYxYxYYY cap 40 full 0 ball 3668 dehnred 1 strong 0 
+U3SCAN xxxxyyyxyyyXYXyxYYxxyxYYY xxyyyXYXyxYYxyxYYxy cap 42 full 0 ball 221 dehnred 1 strong 0 
+U3SCAN xxxxxyXyxYXyxYXXXXYYYxxYY xxxxxyxYXXXXYYY cap 42 full 0 ball 1590 dehnred 1 strong 0 
+U3SCAN xxyxYYxyXYXyyxxYXyyXYYXY xxxYXyyXYYXYxyxYYxy cap 44 full 0 ball 930 dehnred 2 strong 1 xyxYXyyXYXyxYYxyxYY
+U3SCAN xxxxxyxyXXXXYYYYYXXYxyyyy xxxxxyXXXXYYYYYxxYxyyyy cap 46 full 0 ball 299 dehnred 1 strong 0 
+U3SCAN xxxxxxyxxyxyxYYYYXyXyyyXY xyxyxYYYYXyXYXyXYXyXYXy cap 40 full 0 ball 13 dehnred 1 strong 0 
+U3SCAN xxxxxxyXXXXXyyXYxyxYXYXYY xyxyxyXYXy cap 44 full 0 ball 29307 dehnred 1 strong 0 
+U3SCAN xxxxxxyXXXXXyyXYXYxyxYXYY xyxyxyXYXy cap 44 full 0 ball 29307 dehnred 1 strong 0 
+U3SCAN xxxxxyxYxyXXXXyyXXYXXYYY xxxxYXyyxyxyXXXXyyyxxYY cap 42 full 0 ball 59 dehnred 2 strong 1 xxxxxyxyxyxyXXXXyyXXYYY
+U3SCAN xxxxyxYxyXXXyyXXXYXXYxYY xxxYXyyxyxyXXXyyXyxxxYY cap 42 full 0 ball 43 dehnred 2 strong 1 xxxxyxyxyxyXXXyyXXXYxYY
+U3SCAN xxxyxYXXXyyXYYYXyyXyXyXyXY xxxxxxxYXXXyyXYYY cap 42 full 0 ball 166 dehnred 1 strong 0 
+U3SCAN xxyxYxYxYxYXXYxYYXXYYxyXyy xxyyXyxxYYYYYYYYXyy cap 42 full 0 ball 63 dehnred 1 strong 0 
+U3SCAN xxxxxyxYXXYXXXXYxxxxyXYYYY xxxxxyxYXXXXYYY cap 42 full 0 ball 688 dehnred 2 strong 1 xxxxyXXyxYXXXXy
+U3SCAN xxxxyxxYYXXXXyxYXYxYYYxyXY xxxxyxYXXXXyxYYYYxyXY cap 48 full 0 ball 1155 dehnred 2 strong 1 xxxxyxYYXXXXyxYXYxyXY
+U3SCAN xxxyXXYYYxxYYXXYxyXXyxxyXy xxxyXXYYYxxYXXYxy cap 40 full 0 ball 74 dehnred 2 strong 1 xxyXXyxxYXXYxyXXy
+U3SCAN xxxyxyxyXyxxyXyXXyyyXYxYYY xxyXyXXyyyXYYYYYYYY cap 42 full 0 ball 67 dehnred 1 strong 0 
+U3SCAN xxyxYxYxYXYxxYXYYXXYYXyxyy xxyyxyXXYYYYYYYYxyy cap 42 full 0 ball 58 dehnred 1 strong 0 
+U3SCAN xxxyxYYxyxYxYxYXXYYXYXyxyy xxxxxxxxyyXYXXXYYXY cap 42 full 0 ball 62 dehnred 1 strong 0 
+U3SCAN xxxxyxYYxyxYxYxYXXXYYYXyyy xxxxxxxxyyXYXXXXYYY cap 42 full 0 ball 66 dehnred 1 strong 0 
+U3SCAN xxxxxyxxYYXXXXXYYXYxYYYxyy xxxxxyxYXXXXXYYYYYxyy cap 48 full 0 ball 1199 dehnred 2 strong 1 xxxxxyxYYXXXXXYYXYxyy
+U3SCAN xxxxxyxYxYxYYxYYYYXXXXXyxY xxxxxxxYxYYYYXXXXXy cap 44 full 0 ball 304 dehnred 2 strong 1 xxxxxxyXyXyXYXXXXXy
+U3SCAN xxxxxyxYxYxYYYYxYYXXXXXyxY xxxxxxxYYYxYYXXXXXy cap 44 full 0 ball 305 dehnred 2 strong 1 xxxxxxyXyXyXYXXXXXy
+U3SCAN xxxxxyxYxyXXXXYYYYXXYXXyyy xxxxYXyyxyxyXXXXYYYxxyyyy cap 44 full 0 ball 21 dehnred 2 strong 1 xxxxxyxyxyxyXXXXYYYYXXyyy
+U3SCAN xxxxyxYxyXXXyyXYYXXYXXyxYY xxxYXyyxyxyXXXyyXYxxyyxYY cap 44 full 0 ball 15 dehnred 2 strong 1 xxxxyxyxyxyXXXyyXYYXXyxYY
+U3SCAN xxxyXXYXXYYXXXyyXyxYxyxxYY xxxyXXYYXXXyyXyxYYXYXYxYY cap 44 full 0 ball 19 dehnred 2 strong 1 xxxyXXYYXXXyyXyxyxyxyxxYY
+U3SCAN xxxxxxxyxYXXXXXXXYYYYXyXyXY xxxxxxxyXXXXyyyy cap 47 full 0 ball 5426 dehnred 1 strong 0 
+U3SCAN xxxxxxxyxxxxyXXXXYXyXyXyyyy xxxxxxxyXXXXyyyy cap 43 full 0 ball 534 dehnred 1 strong 0 
+U3SCAN xxxxxyxYXXYxxxxYXXyyyyXXXXy xxxxyXXXXyxxyXY cap 47 full 0 ball 7522 dehnred 1 strong 0 
+U3SCAN xxxxxxxyXXyXXXXyxxxxYXyyyyy xxxxYXXYxyXXXXY cap 43 full 0 ball 722 dehnred 1 strong 0 
+U3SCAN xxxxxyxYXXXXXYxyyyXYxYxyyXy xxxxxyXXXXXYYYXy cap 47 full 0 ball 4380 dehnred 1 strong 0 
+U3SCAN xxxxxxyxxxxyXXXXYYYYYYXYYXY xxxxxxyXXXXYYXY cap 41 full 0 ball 189 dehnred 1 strong 0 
+U3SCAN xxxxxxyXyXXXXYYYYYYxxxxYYXY xxxxxxyXXXXYYXY cap 41 full 0 ball 170 dehnred 1 strong 0 
+U3SCAN xxxxxxxyxxxyXXXXYXYXYYYYYYY xxxxxxxyXXXXYXYXY cap 43 full 0 ball 256 dehnred 1 strong 0 
+U3SCAN xxxxxxxyxxxyXXXXYYYYYYYXYXY xxxxxxxyXXXXYXYXY cap 43 full 0 ball 254 dehnred 1 strong 0 
+U3SCAN xxxxxxyyyXXyXyyyyyxYYYXYYYY xxyyyyyyyXYYYYYxY cap 41 full 0 ball 125 dehnred 1 strong 0 
+U3SCAN xxxxxxyyyXXYXYYYYYxYYYXyyyy xxYYYYYYYXyyyyyxy cap 41 full 0 ball 125 dehnred 1 strong 0 
+U3SCAN xxxxxxyxYXXXXXXyxyyXYxYYYYY xxxxxxyXXXXYYXY cap 47 full 0 ball 5164 dehnred 1 strong 0 
+U3SCAN xxxxxyxYXXXXXyxyXyXYxxYYYYY xxxxxyXXXXYxYXY cap 45 full 0 ball 1721 dehnred 1 strong 0 
+U3SCAN xxxxxyyyxYXYYXyXYYYYxyXyyyy xyyxYYYYXyyyyxY cap 43 full 0 ball 513 dehnred 1 strong 0 
+U3SCAN xxxxxyxxxxYYYXYxyyyXXXXXyXy xxxxxYYYXyyyyyyyxY cap 47 full 0 ball 1595 dehnred 1 strong 0 
+U3SCAN xxxxxxxyXyXyxxxyXyyyyyXXXYY xxxxxxxyXyXyXXXXY cap 43 full 0 ball 274 dehnred 1 strong 0 
+U3SCAN xxxxyxyXYxYXYXyxYYYXYxyyyXY xxxxyxYYYYYYxyyyXY cap 45 full 0 ball 658 dehnred 1 strong 0 
+U3SCAN xxxxxxxyxYxYXXXXXXyyyxYXyyy xxxxxxyXXXXXXyXYYY cap 45 full 0 ball 635 dehnred 1 strong 0 
+U3SCAN xxxxxxyxyxyXXXXXXyXYYYXyXYY xxxxxxyXXXXXXyXYYY cap 45 full 0 ball 1037 dehnred 2 strong 0 
+U3SCAN xxxxxxyxYYXXXXXYYXyyyXYYYxy xxxxxxyXXXXXXYYYxy cap 43 full 0 ball 187 dehnred 1 strong 0 
+U3SCAN xxxxxxyxyyXXXXXyyXYYYXyXYYY xxxxxxyXXXXXXyXYYY cap 45 full 0 ball 666 dehnred 1 strong 0 
+U3SCAN xxxxxxyxYYxyyXYXyXXXXXYXyXy xxxxxxyyXYXyXXXXXY cap 43 full 0 ball 208 dehnred 1 strong 0 
+U3SCAN xxxxxxyxyxyXXXXXYXyXYYYXyXY xxxxxxyXXXXXYXyXYY cap 41 full 0 ball 130 dehnred 2 strong 0 
+U3SCAN xxxxxxxyxxYYXyyyXYYXYYYYYxy xxYYXyyyXYYYYYxyyxy cap 43 full 0 ball 124 dehnred 1 strong 0 
+U3SCAN xxxxxyXyyyyxyyXYYYYxYYXYXYY xyxyyXyyyyxYYYYYYYY cap 45 full 0 ball 319 dehnred 1 strong 0 
+U3SCAN xxxxxxxxxyXXXXXYXYYYYxYXyyy xxxxxYYYYYYYYXyyyyxy cap 47 full 0 ball 718 dehnred 1 strong 0 
+U3SCAN xxxxxxxxxyXXXXXyXyyyyxYXYYY xxxxxyyyyyyyyXYYYYxY cap 47 full 0 ball 715 dehnred 1 strong 0 
+U3SCAN xxxxxxyxxxyXXXyXyXXXyXXYYYY xxxxxxyXXXyXyXXXYYYY cap 43 full 0 ball 145 dehnred 1 strong 0 
+U3SCAN xxxxxyXYxYYXYXYYXXXXyxxxxyy xxxxyyxyxyyXYYYYYYYY cap 45 full 0 ball 225 dehnred 1 strong 0 
+U3SCAN xxxxxxxxxyXXXXYXYXYYYxYXyyy xxxxYYYYYYYYXyyyxyxy cap 47 full 0 ball 727 dehnred 1 strong 0 
+U3SCAN xxxxxxxxxyXXXXyXyXyyyxYXYYY xxxxyyyyyyyyXYYYxYxY cap 47 full 0 ball 729 dehnred 1 strong 0 
+U3SCAN xxxxxxxxxyXYXYXXXXYYYxYXyyy xxxxyxyxYYYYYYYYXyyy cap 47 full 0 ball 747 dehnred 1 strong 0 
+U3SCAN xxxyXYYXXyyxYxyyxYxyxyxYxyy xyxYXyXYYXyyxYxyyxY cap 45 full 0 ball 370 dehnred 1 strong 0 
+U3SCAN xxxxxxxxxyXXXYXYXXYYYxYXyyy xxxYYYYYYYYXyyyxxyxy cap 47 full 0 ball 733 dehnred 1 strong 0 
+U3SCAN xxxxxxxxxyXXXyXyXXyyyxYXYYY xxxyyyyyyyyXYYYxxYxY cap 47 full 0 ball 735 dehnred 1 strong 0 
+U3SCAN xxxxxxxxxyXXYXYXXXYYYxYXyyy xxxyxyxxYYYYYYYYXyyy cap 47 full 0 ball 739 dehnred 1 strong 0 
+U3SCAN xxxxxxxxxyXXyXyXXXyyyxYXYYY xxxYxYxxyyyyyyyyXYYY cap 47 full 0 ball 741 dehnred 1 strong 0 
+U3SCAN xxxxxyxxyXXXXXYxYxxYYYXyXXy xxxxxyXXXXXYYXyXXy cap 45 full 0 ball 574 dehnred 1 strong 0 
+U3SCAN xxxxxxyxyXYxxYXXXXXYXXyxYYY xxxxxyXXyxYYYYXXyxYYY cap 43 full 0 ball 54 dehnred 1 strong 0 
+U3SCAN xxxxxyxxxYXXXXXYYXYXXXXYYYY xxxxxyXXXXXyxyy cap 43 full 0 ball 726 dehnred 1 strong 0 
+U3SCAN xxxxxyxxxxyXXXXXYYYYXXXyyXy xxxxxyXXXXXyyXy cap 43 full 0 ball 748 dehnred 1 strong 0 
+U3SCAN xxxxxxyxxxyXXXXXXyXyyXXYYYY xxxxxxyXXXXXYYYY cap 45 full 0 ball 1751 dehnred 1 strong 0 
+U3SCAN xxxxxxyxxxYXXXXXyyyyXXXyyxy xxxxxxYXXXXXyyyy cap 43 full 0 ball 506 dehnred 1 strong 0 
+U3SCAN xxxxxxyxxYXXXXXXyyyyXXXyXyy xxxxxxyXXXXXYYYY cap 45 full 0 ball 1756 dehnred 1 strong 0 
+U3SCAN xxxxxxyxxxyXXXXXyXyXyXXYYYY xxxxxxyXXXXXYYYY cap 43 full 0 ball 520 dehnred 1 strong 0 
+U3SCAN xxxxxxyxxYXXXXXXyyyyXXyXyXy xxxxxxyXXXXXYYYY cap 45 full 0 ball 1750 dehnred 1 strong 0 
+U3SCAN xxxxyxxyyyyXXXXyxxxyxyXXXXY xxxxyyxyXyxyXXXXY cap 47 full 0 ball 3085 dehnred 1 strong 0 
+U3SCAN xxxxxyXYYYYxxYxyyXyyyyxYYYY xxYxyyxYxyyyXYYYY cap 45 full 0 ball 662 dehnred 1 strong 0 
+U3SCAN xxxxxxxyXyyyXyXyXyXYXXXXYYY xYxYxYxYxYYY cap 43 full 0 ball 3322 dehnred 1 strong 0 
+U3SCAN xxxxxxxyXyXyyyXyXyXYXXXXYYY xYxYxYxYxYYY cap 43 full 0 ball 3303 dehnred 1 strong 0 
+U3SCAN xxxxxyxYXXXXXYxYXYXXYYYYYXy xxxxxyXXXXyxyXy cap 47 full 0 ball 5166 dehnred 1 strong 0 
+U3SCAN xxxxyXXXyxyxyXXXyxxxyyyyXYY xxxxyXXXyxYYYYXXXY cap 45 full 0 ball 659 dehnred 1 strong 0 
+U3SCAN xxxxyXXXYYYYXXXyxxxYXYYXYXY xxxxyXXyxyyxyXXXY cap 43 full 0 ball 301 dehnred 1 strong 0 
+U3SCAN xxxxxxxxyyyyxYYXYxxxxxYYYYY xxxxyyyyxYYXyXYYYY cap 45 full 0 ball 601 dehnred 1 strong 0 
+U3SCAN xxxxxxxxxyXXXyxyyyyyXYxYYYY xxxyyyyyyyxYYYYYXY cap 47 full 0 ball 1584 dehnred 1 strong 0 
+U3SCAN xxxxxyxyxyxyyXyyyXYXXXXXyxY xxxxxxxyyyXYXXXXXy cap 47 full 0 ball 1701 dehnred 1 strong 0 
+U3SCAN xxxxxyXyxYXXyxYXXXXYYYxxxYY xxxxxyxYXXXXYYY cap 43 full 0 ball 778 dehnred 1 strong 0 
+U3SCAN xxxxxyxYxxyXYxYXXXXXyyXXYYY xxxxxyxYXXXXYYY cap 47 full 0 ball 7536 dehnred 1 strong 0 
+U3SCAN xxxxxxxyxYXYxyxYXXXXXXyyyyy xxxxxxyXYXyXXXXXYY cap 45 full 0 ball 737 dehnred 1 strong 0 
+U3SCAN xxxxxyXyyyyXYxxYXXXXYYYxYYY xxxxxyXXyxYYYYXyxYYYYXy cap 43 full 0 ball 33 dehnred 2 strong 0 
+U3SCAN xxxxxxyxxxxyxYxyyxYXyXYXyXY xxxxyXXyxYxyxYxyXY cap 43 full 0 ball 224 dehnred 1 strong 0 
+U3SCAN xxxxxyxxxxyxYxyyxxYXyXYXyXY xxxxyXyxYxyxYxyXXY cap 43 full 0 ball 228 dehnred 1 strong 0 
+U3SCAN xxxxxyxxxxxyXYXXyyxYxyxYYXy xxxxxxyyXYXyXYYxy cap 45 full 0 ball 677 dehnred 2 strong 0 
+U3SCAN xxxxyxxyXYYYXXXXYYxYXXYXyXy xxxyXyxxxyXYxYXXYXyXy cap 43 full 0 ball 54 dehnred 2 strong 0 
+U3SCAN xxxxxyXYXyyyyXXXYXXXYYYYY xxxxyXYxxxxyXYXyyyyyxxxyXY cap 41 full 0 ball 18 dehnred 3 strong 0 
+U3SCAN xxxxxxyxyXYxYXXXXXYXyxYYY xxxxxyXyxYYYYXyxYYYYXyxYYY cap 43 full 0 ball 21 dehnred 1 strong 0 
+U3SCAN xxxxyxxxyyxYxyxYxyXYYXyXYXy xxxxyxxxxyxxxxyXYXy cap 45 full 0 ball 356 dehnred 1 strong 0 
+U3SCAN xxxyxYYXYXyXYXyXYxxyxYxyXXy xyxyXYXyXYXyXYXyxYxyxY cap 43 full 0 ball 34 dehnred 1 strong 0 
+U3SCAN xxxxyxxxyXYYxyxYxyyxYXyXYXy xxxxyxxxxyxxxxyXYXy cap 45 full 0 ball 353 dehnred 1 strong 0 
+U3SCAN xxxxxxyXXyXXXXXyyyyxYxYYYYY xxxxxxyxxyXXXXXyyyyxYYYYY cap 49 full 0 ball 232 dehnred 1 strong 0 
+U3SCAN xxxxxxyxyXXXXXYXyXXyXYYxYxy xxxxxxyXXXXXYXyXYYYYxYxy cap 49 full 0 ball 333 dehnred 1 strong 0 
+U3SCAN xxxxyxYxYXyyxYxyyxxxxYYxyXy xxxxxxyxxxxxyxxxxxyxYxYXyy cap 43 full 0 ball 15 dehnred 1 strong 0 
+U3SCAN xxxyxxYXyXYXyXYYxyxYxyyXYXy xxxyxxxyxxxyXYXy cap 45 full 0 ball 1354 dehnred 1 strong 0 
+U3SCAN xxxyXYXyxxYXyXYXyXYYxyxYxyy xxxyxxxyxxxyXYXy cap 45 full 0 ball 1357 dehnred 1 strong 0 
+U3SCAN xxxxxyXyXyyyxyyyyXYxYYYYXYY xyyyyXYYYYYYYYYXyXyyy cap 47 full 0 ball 346 dehnred 1 strong 0 
+U3SCAN xxxyxYXYYXXXyxYYYXyxYYXYXXY xxxyyxyXyxyXyxyXyxyyyyXY cap 43 full 0 ball 11 dehnred 1 strong 0 
+U3SCAN xxxxyyxyyyXYXXYYxyxyxxyxYYY xxyxYYYXXYXyXYXyXYXyy cap 47 full 0 ball 408 dehnred 1 strong 0 
+U3SCAN xxyxyxyxYYXyyXYxxYXyyxxyxYY xxxxYXyyxxxxYXyyxxyxYYxyy cap 41 full 0 ball 7 dehnred 1 strong 0 
+U3SCAN xxxxxyXYYxYYYXyxxxyxYXXYxyy xxxyxYxyxYxyxYxyxYxYxYYYXy cap 43 full 0 ball 6 dehnred 1 strong 0 
+U3SCAN xxxxxyxYXXYYXXXXXYYYxyxyyyy xxxxxyxYxxYYXXXXXYYYxyyyy cap 49 full 0 ball 224 dehnred 1 strong 0 
+U3SCAN xxxxxxxyxYxyXXXXXXyXXYXXYY xxxxxxYXyyxyxyXXXXXXyyxxY cap 45 full 0 ball 113 dehnred 2 strong 1 xxxxxxxyxyxyxyXXXXXXyXXYY
+U3SCAN xxxxxyXYXYYXXXXXYYYXyxxyyyy xxxxxyXYYXXXXXYYYXyXXyyyy cap 49 full 0 ball 220 dehnred 1 strong 0 
+U3SCAN xxxxxyyxYXXYYYXXXXXYYxyxyyy xxxxxyyxYxxYYYXXXXXYYxyyy cap 49 full 0 ball 230 dehnred 1 strong 0 
+U3SCAN xxxxxxxyXXXXXyXYXXXYXyXYY xxxyxxxyxxxyxYxy cap 43 full 0 ball 1405 dehnred 1 strong 0 
+U3SCAN xxxxxyXXyxYxyxYXXXXXYY xxxxxxyxYXXXXXYYY cap 46 full 0 ball 22730 dehnred 2 strong 1 xxxxxyXXyxYXXXXXy
+U3SCAN xxxxxyxYxYXyyyyXXXXXyxY xxxxxxxxyyyyXXXXXy cap 44 full 0 ball 2735 dehnred 1 strong 0 
+U3SCAN xxxyXXyxYxyxYXXXYxxYYXXy xxxxyxYXXXYxxYYYXXy cap 48 full 0 ball 9051 dehnred 2 strong 1 xxxyXXyxYXXXYxxyXXy
+## [u3pairs]
+e562_b32 xxxyxxxyXYxyxxxYYxyyyXXXYXyXYXy xxxyxxxyXYXXXYXy 32 xxxyxxxyXYXXXYXy 1
+e562_b32 xxxyXyXyXyxYxYxYXXXYxyyxyyxYXYY xyXYYXYYXyxyy 32 xyXYYXYYXyxyy 1
+e562_b32 xxxyXyXyXyxYxYxYXXXYYXyxyyxyXYY xyXYYXYYXyxyy 32 xyXYYXYYXyxyy 1
+e562_b32 xxxyxYYxYYxyXyyXXXyxyxyxYXYXYXY xyXyyXyxYYxYY 32 xyXyyXyxYYxYY 1
+e562_b34 xxxyxxxyXYxyxxxYYxyyyXXXYXyXYXy xxxyxxxyXYXXXYXy 34 xxxyxxxyXYXXXYXy 1
+e562_b34 xxxxxyyxyxyyXXXYYYxxYYXYXYXXXyyyy xxxyxyxyyXXyyyxyyyxY 34 xxxyxyxyyXXyyyxyyyxY 1
+e562_b34 xxxxyyxyXXyyyxyyXXXXYYXYYxxxYYXYY xxxxYYXYYYxxYXXXyyyxyyXXXyy 34 xxxxYYXYYYxxYXXXyyyxyyXXXyy 1
+e562_b34 xxxyXyXyXyxYxYxYXXXYxyyxyyxYXYY xyXYYXYYXyxyy 34 xyXYYXYYXyxyy 1
+e562_b34 xxxyXyXyXyxYxYxYXXXYYXyxyyxyXYY xyXYYXYYXyxyy 34 xyXYYXYYXyxyy 1
+e562_b34 xxxyxYYxYYxyXyyXXXyxyxyxYXYXYXY xyXyyXyxYYxYY 34 xyXyyXyxYYxYY 1
+e562_b34 xxxxxyyxxxxYYXYYxyyyXXXYXXXXyyxyy xxxxxyxxxYYYXYxyyyXXXYXXXXyy 34 xxxxxyxxxYYYXYxyyyXXXYXXXXyy 1
+e562_b34 xxxxxyyxxxxYYXYYxyyXXXXYXXXyyyxyy xxxxYYXyxyyXXXXYXXXyXYYYxxxy 34 xxxxYYXyxyyXXXXYXXXyXYYYxxxy 1
+e562_b34 xxxxyXyXyXyxYxYxYXXXXYxyyxyyxYXYY xyXYYXYYXyxyy 34 xyXYYXYYXyxyy 1
+e562_b34 xxxxyXyXyXyxYxYxYXXXXYYXyxyyxyXYY xyXYYXYYXyxyy 34 xyXYYXYYXyxyy 1
+e562_b34 xxxxyxYYxYYxyXyyXXXXyxyxyxYXYXYXY xyXyyXyxYYxYY 34 xyXyyXyxYYxYY 1
+f3_b21 xxxxxxxyxxyyXYYXYYYYY xxyyXYYYYxy 26 xxyyXYYYYxy 1
+f3_b21 xxxyyxyyxYYxyyXXyxYY xxxyyyXyxYY 26 xxxyyyXyxYY 1
+f3_b21 xxxxyXXyxxYXXyXXXYYY xxxYxyXXyyy 26 xxxYxyXXyyy 1
+f3_b21 xxxxyXYYxyxxyxyxYYXyy xxyxYxyyXYYxy 26 xxyxYxyyXYYxy 1
+f3_b21 xxxxyXXyXYYYXYYXyyy xxYYYxyyyxY 26 xxYYYxyyyxY 1
+f3_b21 xxxyXYXyXYXyxxYxYxyy xxxxyyxYxYxyy 26 xxxxyyxYxYxyy 1
+f3_b21 xxxxyXyXYXyXYYxxYxyy xxxxyyxYxYxyy 26 xxxxyyxYxYxyy 1
+f3_b21 xxxxyXXyyXYXYYYXYXY xxxxxyXXyyy 26 xxxxxyXXyyy 3
+f3_b21 xxxyxyxYXXXyyXYYYxyxy xxxyyyyyxYY 26 xxxyyyyyxYY 1
+f3_b21 xxxyxyxyxYYXXXyyXYYxy xxxyyyyyxYY 26 xxxyyyyyxYY 1
+f3_b21 xxxxyXyXyyyXyXXYYXY xxxxxYXYYXY 26 xxxxxYXYYXY 3
+f3_b21 xxxyxyxYXyXXyXYYYxyxy xxYxyyyyyxY 26 xxYxyyyyyxY 1
+f3_b21 xxxyxyxYYXyXXyXYYxyxy xxYxyyyyyxY 26 xxYxyyyyyxY 1
+f3_b21 xxxxxyxYXXYYXXXXXyyyy xxxyxYXXYYY 26 xxxyxYXXYYY 1
+f3_b21 xxxxxyxyxxYxxyyXXXY xxxyxxxyxxxyxxxYYXXyxy 26 xxxyxxxyxxxyxxxYYXXyxy 1
+f3_b21 xxxxxxxyxxxyXyXXYYXXy xxyxxyxxyyxxYxYXy 26 xxyxxyxxyyxxYxYXy 2
+f3_b21 xxxxxyXYYxyyxxYYYYY xyXYYxyyxYY 26 xyXYYxyyxYY 1
+f3_b21 xxxyXYxYxxyxYYxYxyyXY xxxxxYxxYxxYxxYxyyXY 26 xxxxxYxxYxxYxxYxyyXY 1
+f3_b21 xxxyXXYxyXXyyyxxYYYXy xxxYxyXXyyy 26 xxxYxyXXyyy 1
+f3_b21 xxxyxyxyXXXYYXyXYYYXy xxxyXXXYYYXy 26 xxxyXXXYYYXy 1
+f3_b21 xxxxyxxyXXXXyXyyXYYYY xxxxyXXXYYYY 26 xxxxyXXXYYYY 1
+f3_b21 xxxxyxxYxYYYYxYXyyy xxxxYYYYXyyy 26 xxxxYYYYXyyy 1
+f3_b21 xxxxyxxYXXXyyyyXXyyxy xxxxYXXXyyyy 26 xxxxYXXXyyyy 1
+f3_b21 xxxxyxYXXXXyyyyXXyXyy xxxxyXXXYYYY 26 xxxxyXXXYYYY 1
+f3_b21 xxxxyXXyXXXYYXyxxxYYY xxxxyXXXYYYY 26 xxxxyXXXYYYY 1
+f3_b21 xxxxxxyyXXyXyyyxYYXYY xxyyyyyXYYYxY 26 xxyyyyyXYYYxY 1
+f3_b21 xxxxxxyyXXYXYYYxYYXyy xxYYYYYXyyyxy 26 xxYYYYYXyyyxy 1
+f3_b21 xxxyxYxyxYYxYYXXXyxY xxxxxYxYYXXXy 26 xxxxxYxYYXXXy 1
+f3_b21 xxxxxxyyxYxxyyyyyXXYY xxyyyyyXYYYxY 26 xxyyyyyXYYYxY 1
+f3_b21 xxxyxYXXYYxxyXYxYXXXy xxxyxYXXYYY 26 xxxyxYXXYYY 1
+f3_b21 xxxyxyXyyXYYxyxxyyXYY xxxyXyyXYYxyyXYY 26 xxxyXyyXYYxyyXYY 1
+f3_b21 xxxxxxxxyXYxxYXXXYYXy xxxyXYxYxYxYxYxYxyy 26 xxxyXYxYxYxYxYxYxyy 1
+f3_b21 xxxxxyXyXyyxyyXYxYYXY xyyXYYYYYYXyXyy 26 xyyXYYYYYYXyXyy 1
+f3_b21 xxxxxxyxxxxYXyXYXyyxY xxxxxxxyyXYYxyxYxy 26 xxxxxxxyyXYYxyxYxy 1
+f3_b21 xxxxxxyxxxxYXyyXYXyxY xxxxxxxyyXYxyxYYxy 26 xxxxxxxyyXYxyxYYxy 1
+f3_b21 xxxyxxxyxyxYXXYYYXyyy xxxYYxyyyxxyxxy 26 xxxYYxyyyxxyxxy 1
+f3_b21 xxxyxxxyxyxYYXXYYXyyy xxxYYxyyxxyyxxy 26 xxxYYxyyxxyyxxy 1
+f3_b21 xxxxyXYYxyyxxYXYYY xxxyyxYXYYY 26 xxxyyxYXYYY 1
+f3_b21 xxxyxyxyXyXXYxYXXyxYY xxxyXYxxyXy 26 xxxyXYxxyXy 1
+f3_b21 xxxyxyyxYYxyyXyXyxYY xxxyyyXyxYY 26 xxxyyyXyxYY 1
+f3_b21 xxxyxyXXyxYXXyyxYXXYY xxyXXyxYXXy 26 xxyXXyxYXXy 1
+f3_b21 xxxxxyxxxyxYxYXXXyyXY xxxxyxYYxxxyXy 26 xxxxyxYYxxxyXy 1
+f3_b21 xxxxyxxxyxxYxYXXXyyXY xxxxyxYYxxxyXy 26 xxxxyxYYxxxyXy 1
+f3_b21 xxxxyxxxyxxYXyyXXXYxY xxxxyXyxxxYYxy 26 xxxxyXyxxxYYxy 1
+f3_b21 xxxxxyxxxyxYXyyXXXYxY xxxxyXyxxxYYxy 26 xxxxyXyxxxYYxy 1
+f3_b21 xxxxxxyxxxyyXyxYXXYY xxxxyyxxyXYxY 26 xxxxyyxxyXYxY 1
+f3_b21 xxxxxxxyxxxYXXXyyyXYY xxxyyxxxyyxYYY 26 xxxyyxxxyyxYYY 1
+f3_b21 xxxxyXXYYXYXYxYXyXXYY xxYxyXXYYXYXYXYxyy 26 xxYxyXXYYXYXYXYxyy 1
+f3_b21 xxxxyxyyxyxYYYXyyyXY xxxxxxyyyXYXYYXyy 26 xxxxxxyyyXYXYYXyy 1
+f3_b21 xxxxxxyxxyxYXYXXyyyXY xxyxyXYXyXYXyXYXYY 26 xxyxyXYXyXYXyXYXYY 1
+f3_b21 xxxxxxxyxYYXYXXyXyXYY xxyxyyXYXyXYXyXYY 26 xxyxyyXYXyXYXyXYY 1
+f3_b21 xxxxyyxYxYxyxyxYXYXyy xxxxyyxYxyxYxyxYxyxy 26 xxxxyyxYxyxYxyxYxyxy 1
+f3_b21 xxxxxyXYXyyXXXYXXXYYY xxxxyXYXyyyxxxyXY 26 xxxxyXYXyyyxxxyXY 1
+f3_b21 xxxxyxyXYxYXXXYXyxYYY xxxyXyxYYYYXyxYYY 26 xxxyXyxYYYYXyxYYY 1
+f3_b21 xxxxyxyyyXXXyXXXYYXXY xxxxyXYxxxxyXYYYXXY 26 xxxxyXYxxxxyXYYYXXY 1
+f3_b21 xxxyxYxyXXyyXXYXXYYY xxYXyyxyxyXXyyyxxYY 26 xxYXyyxyxyXXyyyxxYY 1
+f3_b21 xxxxyXXXYxyyyXYxxyyXy xxxYXYXYXYXYXYYYYXy 26 xxxYXYXYXYXYXYYYYXy 1
+f3_b21 xxxxxyxyXXXXYYYXXYxyy xxxxxyXXXXYYYxxYxyy 26 xxxxxyXXXXYYYxxYxyy 1
+f3_b21 xxxyxyxxxyXYYxyyXYYXy xxxxyxxxxyyxYYXyy 26 xxxxyxxxxyyxYYXyy 1
+f3_b21 xxxyxyxxxyXYXyyxYYYXy xxxxyxxxxyyyXYYxy 26 xxxxyxxxxyyyXYYxy 1
+f3_b21 xxxxxyxxxxyyyXYXyXYYY xxxxyyyxYxyxYY 26 xxxxyyyxYxyxYY 1
+f3_b21 xxxxxyxxxxyyyXYYXyXYY xxxxyyxYxyyxYY 26 xxxxyyxYxyyxYY 1
+f3_b21 xxxyxxxyxyxyXYXyyXYYY xxxyyyyxYYxyxYxxy 26 xxxyyyyxYYxyxYxxy 1
+f3_b21 xxxxyxyxxyXYYYXyyy xxxyxyxxyxyxxyxyxxyxy 26 xxxyxyxxyxyxxyxyxxyxy 1
+f3_b21 xxxyxxxyxyxyXYYYXyyXY xxxyyxYYxyyyxYxxy 26 xxxyyxYYxyyyxYxxy 1
+f3_b21 xxxyxxxyxyxyyyXYYYXXY xxxyyxxyyyxYYYxxy 26 xxxyyxxyyyxYYYxxy 1
+f3_b21 xxxyxxxyxyxyyyXYYXXYY xxxyyyxxyyxYYYxxy 26 xxxyyyxxyyxYYYxxy 1
+f3_b21 xxxxxxxyxxxyyXXyxYXYY xxxxyyxyXYxxYYxy 26 xxxxyyxyXYxxYYxy 1
+f3_b21 xxxxxxyxxxxYXyxYxyyxY xxxxxxxxxxyxxxyXYYXyXYxy 26 xxxxxxxxxxyxxxyXYYXyXYxy 1
+f3_b21 xxxxxxyxYxxxxYxxxYYXY xxxxxxyXXXyXXXyXXXyXXXyXXXYXY 26 xxxxxxyXXXyXXXyXXXyXXXyXXXYXY 1
+f3_b21 xxxyxyxxyyxYYXyyXY xxxyxyxxyxyxxyxyxxyxy 26 xxxyxyxxyxyxxyxyxxyxy 1
+f3_b21 xxxxxyXXXyXYXyXYXXXYY xxxyxxxyxxxyxYxy 26 xxxyxxxyxxxyxYxy 1
+f3_b21 xxxxxyXXXyXYXXXYXyXYY xxxyxxxyxxxyxYxy 26 xxxyxxxyxxxyxYxy 1
+f3_b21 xxxxxyxxxxyyyXYYYXyXY xxxxyxYxyyyxYY 26 xxxxyxYxyyyxYY 1
+f3_b21 xxxxxyxxxxyXYYYXyyyXY xxxxxyxYYYxyyy 26 xxxxxyxYYYxyyy 1
+f3_b21 xxxxxxyxxYxyxYYYXyyy xxxxxxxxxYYxyyyXYXy 26 xxxxxxxxxYYxyyyXYXy 1
+f3_b21 xxxxxxyxxxxYXXYXyyyxY xxxxxxxyyXYYYxyxxy 26 xxxxxxxyyXYYYxyxxy 1
+f3_b21 xxxxxyxxxxyyyXXyXYYYY xxxxyyyyxYxxYY 26 xxxxyyyyxYxxYY 1
+f3_b21 xxxxxyxxxxyXyyXYYYYXy xxxxxYxyyyyxYY 26 xxxxxYxyyyyxYY 1
+v20b_b25 xxxxyXXyxYxyxYXXXXYY xxxxxyxYXXXXYYY 26 xxxxxyxYXXXXYYY 1
+v20b_b25 xxxxyxYxYXyyyyXXXXyxY xxxxxxxyyyyXXXXy 26 xxxxxxxyyyyXXXXy 1
+v20b_b25 xxxxyxxxxyyyyXXXXyXyxxyXY xxxxyXXXXyxxyXY 26 xxxxyXXXXyxxyXY 1
+v20b_b25 xxxxyxxxyyyyXXXXyyxxyXY xxxxyXXXXyxxyXY 26 xxxxyXXXXyxxyXY 1
+v20b_b25 xxxxxyxyxyXXXXXYYXyXYYYXy xxxxxyXXXXXYYYXy 26 xxxxxyXXXXXYYYXy 1
+v20b_b25 xxxxxyxYxyxYYxYYXXXXXyxY xxxxxxxYxYYXXXXXy 26 xxxxxxxYxYYXXXXXy 1
+v20b_b25 xxyXXyxxyXYXyXYxxYXXYY xxxYXXyyyxxyXXyxY 26 xxxYXXyyyxxyXXyxY 2
+v20b_b25 xxxxxxxyxxyXXXXYYXYYYYYYY xxxxxxyXXXXYYXY 26 xxxxxxyXXXXYYXY 1
+v20b_b25 xxxxxxxxyxYYYYYYXYYYXyyyy xxyxYYYYYYXyyyy 26 xxyxYYYYYYXyyyy 1
+v20b_b25 xxxxxxxyxxyXXXXYYYYYYYXYY xxxxxxxyXXXXXYXYY 26 xxxxxxxyXXXXXYXYY 1
+v20b_b25 xxxxxxyyXXyXyyyyyxYYXYYYY xxyyyyyyyXYYYYYxY 26 xxyyyyyyyXYYYYYxY 1
+v20b_b25 xxxxxxyXXyXyyyyyxYXYYYY xxyyyyyyyXYYYYYxY 26 xxyyyyyyyXYYYYYxY 1
+v20b_b25 xxxxxxyXXYXYYYYYxYXyyyy xxYYYYYYYXyyyyyxy 26 xxYYYYYYYXyyyyyxy 1
+v20b_b25 xxxxxxyyXXYXYYYYYxYYXyyyy xxYYYYYYYXyyyyyxy 26 xxYYYYYYYXyyyyyxy 1
+v20b_b25 xxxxxxyyxYxyyyyXXYYYYxyyy xyyxYxyyyyXYYYY 26 xyyxYxyyyyXYYYY 1
+v20b_b25 xxxxyXyyyxYXXXYxyXYYXYYXy xxxxyXyxYXXXXYYYXy 26 xxxxyXyxYXXXXYYYXy 1
+v20b_b25 xxxxyxYxyyxYxyyxyyyXYYYXy xyyxYxyyyXYYYXyxY 26 xyyxYxyyyXYYYXyxY 1
+v20b_b25 xxxxyyxYxyyxYxyxyyXYYYXyy xyyxYxyyXYYYXyyxY 26 xyyxYxyyXYYYXyyxY 1
+v20b_b25 xxxxxyyyxxYYXyXYYxyxyyy xyyxYYXyXYYxyyyxY 26 xyyxYYXyXYYxyyyxY 1
+v20b_b25 xxxxxyXyXyyxyyyyXYxYYYYXY xyyyyXYYYYYYYYXyXyy 26 xyyyyXYYYYYYYYXyXyy 1
+v20b_b25 xxxxxyxYXXXXXYYXYXXYYYY xxxxxyXXXXXyxyy 26 xxxxxyXXXXXyxyy 1
+v20b_b25 xxxxxyxxYXXXXXYYXYXXXYYYY xxxxxyXXXXXyxyy 26 xxxxxyXXXXXyxyy 1
+v20b_b25 xxxxxyxxxyXXXXXYYYYXXyyXy xxxxxyXXXXXyyXy 26 xxxxxyXXXXXyyXy 1
+v20b_b25 xxxxxyxxyXXXXXYYYYXyyXy xxxxxyXXXXXyyXy 26 xxxxxyXXXXXyyXy 1
+v20b_b25 xxxxxxyxxyXXXXXXyXyyXYYYY xxxxxxyXXXXXYYYY 26 xxxxxxyXXXXXYYYY 1
+v20b_b25 xxxxxxyxyyXyyyyXXXXXYxy xxxxxxyyyyXXXXXY 26 xxxxxxyyyyXXXXXY 1
+v20b_b25 xxxxxxyxxYXXXXXyyyyXXyyxy xxxxxxYXXXXXyyyy 26 xxxxxxYXXXXXyyyy 1
+v20b_b25 xxxxxxyxYXXXXXXyyyyXXyXyy xxxxxxyXXXXXYYYY 26 xxxxxxyXXXXXYYYY 1
+v20b_b25 xxxxyxxxyyyyXXXXyxyxyXXXY xxxxyyxyXXyxyXXXY 26 xxxxyyxyXXyxyXXXY 1
+v20b_b25 xxxxyxxxxyyyyXXXXyXyxyXXY xxxxyyxyXXXyxyXXY 26 xxxxyyxyXXXyxyXXY 1
+v20b_b25 xxxxxxyXyyyXyXyXXXXXYYY xYxYxYxYxYYY 26 xYxYxYxYxYYY 3
+v20b_b25 xxxxyyyxyyyXYXyxYYxxyxYYY xxyyyXYXyxYYxyxYYxy 26 xxyyyXYXyxYYxyxYYxy 1
+v20b_b25 xxxxxyXyxYXyxYXXXXYYYxxYY xxxxxyxYXXXXYYY 26 xxxxxyxYXXXXYYY 1
+v20b_b25 xxyxYYxyXYXyyxxYXyyXYYXY xxxYXyyXYYXYxyxYYxy 26 xxxYXyyXYYXYxyxYYxy 1
+v20b_b25 xxxxxyxyXXXXYYYYYXXYxyyyy xxxxxyXXXXYYYYYxxYxyyyy 26 xxxxxyXXXXYYYYYxxYxyyyy 1
+v20b_b25 xxxxxxyxxyxyxYYYYXyXyyyXY xyxyxYYYYXyXYXyXYXyXYXy 26 xyxyxYYYYXyXYXyXYXyXYXy 1
+v20b_b25 xxxxxxyXXXXXyyXYxyxYXYXYY xyxyxyXYXy 26 xyxyxyXYXy 1
+v20b_b25 xxxxxxyXXXXXyyXYXYxyxYXYY xyxyxyXYXy 26 xyxyxyXYXy 1
+v20b_b25 xxxxxyxYxyXXXXyyXXYXXYYY xxxxYXyyxyxyXXXXyyyxxYY 26 xxxxYXyyxyxyXXXXyyyxxYY 1
+v20b_b25 xxxxyxYxyXXXyyXXXYXXYxYY xxxYXyyxyxyXXXyyXyxxxYY 26 xxxYXyyxyxyXXXyyXyxxxYY 1
+v20b_b26 xxxxyXXyxYxyxYXXXXYY xxxxxyxYXXXXYYY 26 xxxxxyxYXXXXYYY 1
+v20b_b26 xxxxyxYxYXyyyyXXXXyxY xxxxxxxyyyyXXXXy 26 xxxxxxxyyyyXXXXy 1
+v20b_b26 xxxxyxxxxyyyyXXXXyXyxxyXY xxxxyXXXXyxxyXY 26 xxxxyXXXXyxxyXY 1
+v20b_b26 xxxxyxxxyyyyXXXXyyxxyXY xxxxyXXXXyxxyXY 26 xxxxyXXXXyxxyXY 1
+v20b_b26 xxxxxyxyxyXXXXXYYXyXYYYXy xxxxxyXXXXXYYYXy 26 xxxxxyXXXXXYYYXy 1
+v20b_b26 xxxxxyxYxyxYYxYYXXXXXyxY xxxxxxxYxYYXXXXXy 26 xxxxxxxYxYYXXXXXy 1
+v20b_b26 xxyXXyxxyXYXyXYxxYXXYY xxxYXXyyyxxyXXyxY 26 xxxYXXyyyxxyXXyxY 2
+v20b_b26 xxxxxxxyxxyXXXXYYXYYYYYYY xxxxxxyXXXXYYXY 26 xxxxxxyXXXXYYXY 1
+v20b_b26 xxxxxxxxyxYYYYYYXYYYXyyyy xxyxYYYYYYXyyyy 26 xxyxYYYYYYXyyyy 1
+v20b_b26 xxxxxxxyxxyXXXXYYYYYYYXYY xxxxxxxyXXXXXYXYY 26 xxxxxxxyXXXXXYXYY 1
+v20b_b26 xxxxxxyyXXyXyyyyyxYYXYYYY xxyyyyyyyXYYYYYxY 26 xxyyyyyyyXYYYYYxY 1
+v20b_b26 xxxxxxyXXyXyyyyyxYXYYYY xxyyyyyyyXYYYYYxY 26 xxyyyyyyyXYYYYYxY 1
+v20b_b26 xxxxxxyXXYXYYYYYxYXyyyy xxYYYYYYYXyyyyyxy 26 xxYYYYYYYXyyyyyxy 1
+v20b_b26 xxxxxxyyXXYXYYYYYxYYXyyyy xxYYYYYYYXyyyyyxy 26 xxYYYYYYYXyyyyyxy 1
+v20b_b26 xxxxxxyyxYxyyyyXXYYYYxyyy xyyxYxyyyyXYYYY 26 xyyxYxyyyyXYYYY 1
+v20b_b26 xxxxyXyyyxYXXXYxyXYYXYYXy xxxxyXyxYXXXXYYYXy 26 xxxxyXyxYXXXXYYYXy 1
+v20b_b26 xxxyxYXXXyyXYYYXyyXyXyXyXY xxxxxxxYXXXyyXYYY 26 xxxxxxxYXXXyyXYYY 1
+v20b_b26 xxxxyxYxyyxYxyyxyyyXYYYXy xyyxYxyyyXYYYXyxY 26 xyyxYxyyyXYYYXyxY 1
+v20b_b26 xxxxyyxYxyyxYxyxyyXYYYXyy xyyxYxyyXYYYXyyxY 26 xyyxYxyyXYYYXyyxY 1
+v20b_b26 xxxxxyyyxxYYXyXYYxyxyyy xyyxYYXyXYYxyyyxY 26 xyyxYYXyXYYxyyyxY 1
+v20b_b26 xxxxxyXyXyyxyyyyXYxYYYYXY xyyyyXYYYYYYYYXyXyy 26 xyyyyXYYYYYYYYXyXyy 1
+v20b_b26 xxyxYxYxYxYXXYxYYXXYYxyXyy xxyyXyxxYYYYYYYYXyy 26 xxyyXyxxYYYYYYYYXyy 1
+v20b_b26 xxxxxyxYXXXXXYYXYXXYYYY xxxxxyXXXXXyxyy 26 xxxxxyXXXXXyxyy 1
+v20b_b26 xxxxxyxxYXXXXXYYXYXXXYYYY xxxxxyXXXXXyxyy 26 xxxxxyXXXXXyxyy 1
+v20b_b26 xxxxxyxxxyXXXXXYYYYXXyyXy xxxxxyXXXXXyyXy 26 xxxxxyXXXXXyyXy 1
+v20b_b26 xxxxxyxxyXXXXXYYYYXyyXy xxxxxyXXXXXyyXy 26 xxxxxyXXXXXyyXy 1
+v20b_b26 xxxxxxyxxyXXXXXXyXyyXYYYY xxxxxxyXXXXXYYYY 26 xxxxxxyXXXXXYYYY 1
+v20b_b26 xxxxxxyxyyXyyyyXXXXXYxy xxxxxxyyyyXXXXXY 26 xxxxxxyyyyXXXXXY 1
+v20b_b26 xxxxxxyxxYXXXXXyyyyXXyyxy xxxxxxYXXXXXyyyy 26 xxxxxxYXXXXXyyyy 1
+v20b_b26 xxxxxxyxYXXXXXXyyyyXXyXyy xxxxxxyXXXXXYYYY 26 xxxxxxyXXXXXYYYY 1
+v20b_b26 xxxxyxxxyyyyXXXXyxyxyXXXY xxxxyyxyXXyxyXXXY 26 xxxxyyxyXXyxyXXXY 1
+v20b_b26 xxxxyxxxxyyyyXXXXyXyxyXXY xxxxyyxyXXXyxyXXY 26 xxxxyyxyXXXyxyXXY 1
+v20b_b26 xxxxxxyXyyyXyXyXXXXXYYY xYxYxYxYxYYY 26 xYxYxYxYxYYY 3
+v20b_b26 xxxxyyyxyyyXYXyxYYxxyxYYY xxyyyXYXyxYYxyxYYxy 26 xxyyyXYXyxYYxyxYYxy 1
+v20b_b26 xxxxxyXyxYXyxYXXXXYYYxxYY xxxxxyxYXXXXYYY 26 xxxxxyxYXXXXYYY 1
+v20b_b26 xxxxxyxYXXYXXXXYxxxxyXYYYY xxxxxyxYXXXXYYY 26 xxxxxyxYXXXXYYY 1
+v20b_b26 xxxxyxxYYXXXXyxYXYxYYYxyXY xxxxyxYXXXXyxYYYYxyXY 26 xxxxyxYXXXXyxYYYYxyXY 1
+v20b_b26 xxxyXXYYYxxYYXXYxyXXyxxyXy xxxyXXYYYxxYXXYxy 26 xxxyXXYYYxxYXXYxy 1
+v20b_b26 xxxyxyxyXyxxyXyXXyyyXYxYYY xxyXyXXyyyXYYYYYYYY 26 xxyXyXXyyyXYYYYYYYY 1
+v20b_b26 xxyxYYxyXYXyyxxYXyyXYYXY xxxYXyyXYYXYxyxYYxy 26 xxxYXyyXYYXYxyxYYxy 1
+v20b_b26 xxyxYxYxYXYxxYXYYXXYYXyxyy xxyyxyXXYYYYYYYYxyy 26 xxyyxyXXYYYYYYYYxyy 1
+v20b_b26 xxxyxYYxyxYxYxYXXYYXYXyxyy xxxxxxxxyyXYXXXYYXY 26 xxxxxxxxyyXYXXXYYXY 1
+v20b_b26 xxxxyxYYxyxYxYxYXXXYYYXyyy xxxxxxxxyyXYXXXXYYY 26 xxxxxxxxyyXYXXXXYYY 1
+v20b_b26 xxxxxyxxYYXXXXXYYXYxYYYxyy xxxxxyxYXXXXXYYYYYxyy 26 xxxxxyxYXXXXXYYYYYxyy 1
+v20b_b26 xxxxxyxYxYxYYxYYYYXXXXXyxY xxxxxxxYxYYYYXXXXXy 26 xxxxxxxYxYYYYXXXXXy 1
+v20b_b26 xxxxxyxYxYxYYYYxYYXXXXXyxY xxxxxxxYYYxYYXXXXXy 26 xxxxxxxYYYxYYXXXXXy 1
+v20b_b26 xxxxxyxyXXXXYYYYYXXYxyyyy xxxxxyXXXXYYYYYxxYxyyyy 26 xxxxxyXXXXYYYYYxxYxyyyy 1
+v20b_b26 xxxxxxyxxyxyxYYYYXyXyyyXY xyxyxYYYYXyXYXyXYXyXYXy 26 xyxyxYYYYXyXYXyXYXyXYXy 1
+v20b_b26 xxxxxxyXXXXXyyXYxyxYXYXYY xyxyxyXYXy 26 xyxyxyXYXy 1
+v20b_b26 xxxxxxyXXXXXyyXYXYxyxYXYY xyxyxyXYXy 26 xyxyxyXYXy 1
+v20b_b26 xxxxxyxYxyXXXXyyXXYXXYYY xxxxYXyyxyxyXXXXyyyxxYY 26 xxxxYXyyxyxyXXXXyyyxxYY 1
+v20b_b26 xxxxxyxYxyXXXXYYYYXXYXXyyy xxxxYXyyxyxyXXXXYYYxxyyyy 26 xxxxYXyyxyxyXXXXYYYxxyyyy 1
+v20b_b26 xxxxyxYxyXXXyyXXXYXXYxYY xxxYXyyxyxyXXXyyXyxxxYY 26 xxxYXyyxyxyXXXyyXyxxxYY 1
+v20b_b26 xxxxyxYxyXXXyyXYYXXYXXyxYY xxxYXyyxyxyXXXyyXYxxyyxYY 26 xxxYXyyxyxyXXXyyXYxxyyxYY 1
+v20b_b26 xxxyXXYXXYYXXXyyXyxYxyxxYY xxxyXXYYXXXyyXyxYYXYXYxYY 26 xxxyXXYYXXXyyXyxYYXYXYxYY 1
+v20b_b27 xxxxxxxyxYXXXXXXXYYYYXyXyXY xxxxxxxyXXXXyyyy 27 xxxxxxxyXXXXyyyy 1
+v20b_b27 xxxxxxxyxxxxyXXXXYXyXyXyyyy xxxxxxxyXXXXyyyy 27 xxxxxxxyXXXXyyyy 1
+v20b_b27 xxxxyxYxYXyyyyXXXXyxY xxxxxxxyyyyXXXXy 27 xxxxxxxyyyyXXXXy 1
+v20b_b27 xxxxxyxYXXYxxxxYXXyyyyXXXXy xxxxyXXXXyxxyXY 27 xxxxyXXXXyxxyXY 1
+v20b_b27 xxxxyxxxxyyyyXXXXyXyxxyXY xxxxyXXXXyxxyXY 27 xxxxyXXXXyxxyXY 1
+v20b_b27 xxxxyxxxyyyyXXXXyyxxyXY xxxxyXXXXyxxyXY 27 xxxxyXXXXyxxyXY 1
+v20b_b27 xxxxxxxyXXyXXXXyxxxxYXyyyyy xxxxYXXYxyXXXXY 27 xxxxYXXYxyXXXXY 1
+v20b_b27 xxxxxyxYXXXXXYxyyyXYxYxyyXy xxxxxyXXXXXYYYXy 27 xxxxxyXXXXXYYYXy 1
+v20b_b27 xxxxxyxyxyXXXXXYYXyXYYYXy xxxxxyXXXXXYYYXy 27 xxxxxyXXXXXYYYXy 1
+v20b_b27 xxxxxxxyxxyXXXXYYXYYYYYYY xxxxxxyXXXXYYXY 27 xxxxxxyXXXXYYXY 1
+v20b_b27 xxxxxxyxxxxyXXXXYYYYYYXYYXY xxxxxxyXXXXYYXY 27 xxxxxxyXXXXYYXY 1
+v20b_b27 xxxxxxxxyxYYYYYYXYYYXyyyy xxyxYYYYYYXyyyy 27 xxyxYYYYYYXyyyy 1
+v20b_b27 xxxxxxyXyXXXXYYYYYYxxxxYYXY xxxxxxyXXXXYYXY 27 xxxxxxyXXXXYYXY 1
+v20b_b27 xxxxxxxyxxxyXXXXYXYXYYYYYYY xxxxxxxyXXXXYXYXY 27 xxxxxxxyXXXXYXYXY 1
+v20b_b27 xxxxxxxyxxxyXXXXYYYYYYYXYXY xxxxxxxyXXXXYXYXY 27 xxxxxxxyXXXXYXYXY 1
+v20b_b27 xxxxxxxyxxyXXXXYYYYYYYXYY xxxxxxxyXXXXXYXYY 27 xxxxxxxyXXXXXYXYY 1
+v20b_b27 xxxxxxyyyXXyXyyyyyxYYYXYYYY xxyyyyyyyXYYYYYxY 27 xxyyyyyyyXYYYYYxY 1
+v20b_b27 xxxxxxyyXXyXyyyyyxYYXYYYY xxyyyyyyyXYYYYYxY 27 xxyyyyyyyXYYYYYxY 1
+v20b_b27 xxxxxxyXXyXyyyyyxYXYYYY xxyyyyyyyXYYYYYxY 27 xxyyyyyyyXYYYYYxY 1
+v20b_b27 xxxxxxyXXYXYYYYYxYXyyyy xxYYYYYYYXyyyyyxy 27 xxYYYYYYYXyyyyyxy 1
+v20b_b27 xxxxxxyyXXYXYYYYYxYYXyyyy xxYYYYYYYXyyyyyxy 27 xxYYYYYYYXyyyyyxy 1
+v20b_b27 xxxxxxyyyXXYXYYYYYxYYYXyyyy xxYYYYYYYXyyyyyxy 27 xxYYYYYYYXyyyyyxy 1
+v20b_b27 xxxxxxyxYXXXXXXyxyyXYxYYYYY xxxxxxyXXXXYYXY 27 xxxxxxyXXXXYYXY 1
+v20b_b27 xxxxxyxYXXXXXyxyXyXYxxYYYYY xxxxxyXXXXYxYXY 27 xxxxxyXXXXYxYXY 1
+v20b_b27 xxxxxxyyxYxyyyyXXYYYYxyyy xyyxYxyyyyXYYYY 27 xyyxYxyyyyXYYYY 1
+v20b_b27 xxxxxyyyxYXYYXyXYYYYxyXyyyy xyyxYYYYXyyyyxY 27 xyyxYYYYXyyyyxY 1
+v20b_b27 xxxxxyxxxxYYYXYxyyyXXXXXyXy xxxxxYYYXyyyyyyyxY 27 xxxxxYYYXyyyyyyyxY 1
+v20b_b27 xxxxxxxyXyXyxxxyXyyyyyXXXYY xxxxxxxyXyXyXXXXY 27 xxxxxxxyXyXyXXXXY 1
+v20b_b27 xxxxyxyXYxYXYXyxYYYXYxyyyXY xxxxyxYYYYYYxyyyXY 27 xxxxyxYYYYYYxyyyXY 1
+v20b_b27 xxxyxYXXXyyXYYYXyyXyXyXyXY xxxxxxxYXXXyyXYYY 27 xxxxxxxYXXXyyXYYY 1
+v20b_b27 xxxxxxxyxYxYXXXXXXyyyxYXyyy xxxxxxyXXXXXXyXYYY 27 xxxxxxyXXXXXXyXYYY 1
+v20b_b27 xxxxxxyxyxyXXXXXXyXYYYXyXYY xxxxxxyXXXXXXyXYYY 27 xxxxxxyXXXXXXyXYYY 1
+v20b_b27 xxxxxxyxYYXXXXXYYXyyyXYYYxy xxxxxxyXXXXXXYYYxy 27 xxxxxxyXXXXXXYYYxy 1
+v20b_b27 xxxxxxyxyyXXXXXyyXYYYXyXYYY xxxxxxyXXXXXXyXYYY 27 xxxxxxyXXXXXXyXYYY 1
+v20b_b27 xxxxyXyyyxYXXXYxyXYYXYYXy xxxxyXyxYXXXXYYYXy 27 xxxxyXyxYXXXXYYYXy 1
+v20b_b27 xxxxxxyxYYxyyXYXyXXXXXYXyXy xxxxxxyyXYXyXXXXXY 27 xxxxxxyyXYXyXXXXXY 1
+v20b_b27 xxxxxxyxyxyXXXXXYXyXYYYXyXY xxxxxxyXXXXXYXyXYY 27 xxxxxxyXXXXXYXyXYY 1
+v20b_b27 xxxxxxxyxxYYXyyyXYYXYYYYYxy xxYYXyyyXYYYYYxyyxy 27 xxYYXyyyXYYYYYxyyxy 1
+v20b_b27 xxxxyxYxyyxYxyyxyyyXYYYXy xyyxYxyyyXYYYXyxY 27 xyyxYxyyyXYYYXyxY 1
+v20b_b27 xxxxyyxYxyyxYxyxyyXYYYXyy xyyxYxyyXYYYXyyxY 27 xyyxYxyyXYYYXyyxY 1
+v20b_b27 xxxxxyXyyyyxyyXYYYYxYYXYXYY xyxyyXyyyyxYYYYYYYY 27 xyxyyXyyyyxYYYYYYYY 1
+v20b_b27 xxxxxyXyXyyxyyyyXYxYYYYXY xyyyyXYYYYYYYYXyXyy 27 xyyyyXYYYYYYYYXyXyy 1
+v20b_b27 xxxxxxxxxyXXXXXYXYYYYxYXyyy xxxxxYYYYYYYYXyyyyxy 27 xxxxxYYYYYYYYXyyyyxy 1
+v20b_b27 xxxxxxxxxyXXXXXyXyyyyxYXYYY xxxxxyyyyyyyyXYYYYxY 27 xxxxxyyyyyyyyXYYYYxY 1
+v20b_b27 xxxxxxyxxxyXXXyXyXXXyXXYYYY xxxxxxyXXXyXyXXXYYYY 27 xxxxxxyXXXyXyXXXYYYY 1
+v20b_b27 xxxxxyXYxYYXYXYYXXXXyxxxxyy xxxxyyxyxyyXYYYYYYYY 27 xxxxyyxyxyyXYYYYYYYY 1
+v20b_b27 xxyxYxYxYxYXXYxYYXXYYxyXyy xxyyXyxxYYYYYYYYXyy 27 xxyyXyxxYYYYYYYYXyy 1
+v20b_b27 xxxxxxxxxyXXXXYXYXYYYxYXyyy xxxxYYYYYYYYXyyyxyxy 27 xxxxYYYYYYYYXyyyxyxy 1
+v20b_b27 xxxxxxxxxyXXXXyXyXyyyxYXYYY xxxxyyyyyyyyXYYYxYxY 27 xxxxyyyyyyyyXYYYxYxY 1
+v20b_b27 xxxxxxxxxyXYXYXXXXYYYxYXyyy xxxxyxyxYYYYYYYYXyyy 27 xxxxyxyxYYYYYYYYXyyy 1
+v20b_b27 xxxyXYYXXyyxYxyyxYxyxyxYxyy xyxYXyXYYXyyxYxyyxY 27 xyxYXyXYYXyyxYxyyxY 1
+v20b_b27 xxxxxxxxxyXXXYXYXXYYYxYXyyy xxxYYYYYYYYXyyyxxyxy 27 xxxYYYYYYYYXyyyxxyxy 1
+v20b_b27 xxxxxxxxxyXXXyXyXXyyyxYXYYY xxxyyyyyyyyXYYYxxYxY 27 xxxyyyyyyyyXYYYxxYxY 1
+v20b_b27 xxxxxxxxxyXXYXYXXXYYYxYXyyy xxxyxyxxYYYYYYYYXyyy 27 xxxyxyxxYYYYYYYYXyyy 1
+v20b_b27 xxxxxxxxxyXXyXyXXXyyyxYXYYY xxxYxYxxyyyyyyyyXYYY 27 xxxYxYxxyyyyyyyyXYYY 1
+v20b_b27 xxxxxyxxyXXXXXYxYxxYYYXyXXy xxxxxyXXXXXYYXyXXy 27 xxxxxyXXXXXYYXyXXy 1
+v20b_b27 xxxxxxyxyXYxxYXXXXXYXXyxYYY xxxxxyXXyxYYYYXXyxYYY 27 xxxxxyXXyxYYYYXXyxYYY 1
+v20b_b27 xxxxxyxYXXXXXYYXYXXYYYY xxxxxyXXXXXyxyy 27 xxxxxyXXXXXyxyy 1
+v20b_b27 xxxxxyxxYXXXXXYYXYXXXYYYY xxxxxyXXXXXyxyy 27 xxxxxyXXXXXyxyy 1
+v20b_b27 xxxxxyxxxYXXXXXYYXYXXXXYYYY xxxxxyXXXXXyxyy 27 xxxxxyXXXXXyxyy 1
+v20b_b27 xxxxxyxxxxyXXXXXYYYYXXXyyXy xxxxxyXXXXXyyXy 27 xxxxxyXXXXXyyXy 1
+v20b_b27 xxxxxyxxxyXXXXXYYYYXXyyXy xxxxxyXXXXXyyXy 27 xxxxxyXXXXXyyXy 1
+v20b_b27 xxxxxyxxyXXXXXYYYYXyyXy xxxxxyXXXXXyyXy 27 xxxxxyXXXXXyyXy 1
+v20b_b27 xxxxxxyxxxyXXXXXXyXyyXXYYYY xxxxxxyXXXXXYYYY 27 xxxxxxyXXXXXYYYY 1
+v20b_b27 xxxxxxyxxyXXXXXXyXyyXYYYY xxxxxxyXXXXXYYYY 27 xxxxxxyXXXXXYYYY 1
+v20b_b27 xxxxxxyxxYXXXXXyyyyXXyyxy xxxxxxYXXXXXyyyy 27 xxxxxxYXXXXXyyyy 1
+v20b_b27 xxxxxxyxxxYXXXXXyyyyXXXyyxy xxxxxxYXXXXXyyyy 27 xxxxxxYXXXXXyyyy 1
+v20b_b27 xxxxxxyxxYXXXXXXyyyyXXXyXyy xxxxxxyXXXXXYYYY 27 xxxxxxyXXXXXYYYY 1
+v20b_b27 xxxxxxyxYXXXXXXyyyyXXyXyy xxxxxxyXXXXXYYYY 27 xxxxxxyXXXXXYYYY 1
+v20b_b27 xxxxxxyxxxyXXXXXyXyXyXXYYYY xxxxxxyXXXXXYYYY 27 xxxxxxyXXXXXYYYY 1
+v20b_b27 xxxxxxyxxYXXXXXXyyyyXXyXyXy xxxxxxyXXXXXYYYY 27 xxxxxxyXXXXXYYYY 1
+v20b_b27 xxxxyxxyyyyXXXXyxxxyxyXXXXY xxxxyyxyXyxyXXXXY 27 xxxxyyxyXyxyXXXXY 1
+v20b_b27 xxxxxyXYYYYxxYxyyXyyyyxYYYY xxYxyyxYxyyyXYYYY 27 xxYxyyxYxyyyXYYYY 1
+v20b_b27 xxxxyxxxyyyyXXXXyxyxyXXXY xxxxyyxyXXyxyXXXY 27 xxxxyyxyXXyxyXXXY 1
+v20b_b27 xxxxyxxxxyyyyXXXXyXyxyXXY xxxxyyxyXXXyxyXXY 27 xxxxyyxyXXXyxyXXY 1
+v20b_b27 xxxxxxxyXyyyXyXyXyXYXXXXYYY xYxYxYxYxYYY 27 xYxYxYxYxYYY 1
+v20b_b27 xxxxxxxyXyXyyyXyXyXYXXXXYYY xYxYxYxYxYYY 27 xYxYxYxYxYYY 1
+v20b_b27 xxxxxyxYXXXXXYxYXYXXYYYYYXy xxxxxyXXXXyxyXy 27 xxxxxyXXXXyxyXy 1
+v20b_b27 xxxxyXXXyxyxyXXXyxxxyyyyXYY xxxxyXXXyxYYYYXXXY 27 xxxxyXXXyxYYYYXXXY 1
+v20b_b27 xxxxyXXXYYYYXXXyxxxYXYYXYXY xxxxyXXyxyyxyXXXY 27 xxxxyXXyxyyxyXXXY 1
+v20b_b27 xxxxxxxxyyyyxYYXYxxxxxYYYYY xxxxyyyyxYYXyXYYYY 27 xxxxyyyyxYYXyXYYYY 1
+v20b_b27 xxxxxxxxxyXXXyxyyyyyXYxYYYY xxxyyyyyyyxYYYYYXY 27 xxxyyyyyyyxYYYYYXY 1
+v20b_b27 xxxxxyxYxYxYYxYYYYXXXXXyxY xxxxxxxYxYYYYXXXXXy 27 xxxxxxxYxYYYYXXXXXy 2
+v20b_b27 xxxxxyxYxYxYYYYxYYXXXXXyxY xxxxxxxYYYxYYXXXXXy 27 xxxxxxxYYYxYYXXXXXy 2
+v20b_b27 xxxxxyxyxyxyyXyyyXYXXXXXyxY xxxxxxxyyyXYXXXXXy 27 xxxxxxxyyyXYXXXXXy 1
+v20b_b27 xxxxyyyxyyyXYXyxYYxxyxYYY xxyyyXYXyxYYxyxYYxy 27 xxyyyXYXyxYYxyxYYxy 1
+v20b_b27 xxxxxyXyxYXyxYXXXXYYYxxYY xxxxxyxYXXXXYYY 27 xxxxxyxYXXXXYYY 1
+v20b_b27 xxxxxyXyxYXXyxYXXXXYYYxxxYY xxxxxyxYXXXXYYY 27 xxxxxyxYXXXXYYY 1
+v20b_b27 xxxxxyxYxxyXYxYXXXXXyyXXYYY xxxxxyxYXXXXYYY 27 xxxxxyxYXXXXYYY 1
+v20b_b27 xxxxxyxYXXYXXXXYxxxxyXYYYY xxxxxyxYXXXXYYY 27 xxxxxyxYXXXXYYY 1
+v20b_b27 xxxxyxxYYXXXXyxYXYxYYYxyXY xxxxyxYXXXXyxYYYYxyXY 27 xxxxyxYXXXXyxYYYYxyXY 1
+v20b_b27 xxxyXXYYYxxYYXXYxyXXyxxyXy xxxyXXYYYxxYXXYxy 27 xxxyXXYYYxxYXXYxy 1
+v20b_b27 xxxxxxxyxYXYxyxYXXXXXXyyyyy xxxxxxyXYXyXXXXXYY 27 xxxxxxyXYXyXXXXXYY 1
+v20b_b27 xxxyxyxyXyxxyXyXXyyyXYxYYY xxyXyXXyyyXYYYYYYYY 27 xxyXyXXyyyXYYYYYYYY 1
+v20b_b27 xxyxYYxyXYXyyxxYXyyXYYXY xxxYXyyXYYXYxyxYYxy 27 xxxYXyyXYYXYxyxYYxy 1
+v20b_b27 xxyxYxYxYXYxxYXYYXXYYXyxyy xxyyxyXXYYYYYYYYxyy 27 xxyyxyXXYYYYYYYYxyy 1
+v20b_b27 xxxyxYYxyxYxYxYXXYYXYXyxyy xxxxxxxxyyXYXXXYYXY 27 xxxxxxxxyyXYXXXYYXY 1
+v20b_b27 xxxxyxYYxyxYxYxYXXXYYYXyyy xxxxxxxxyyXYXXXXYYY 27 xxxxxxxxyyXYXXXXYYY 1
+v20b_b27 xxxxxyxxYYXXXXXYYXYxYYYxyy xxxxxyxYXXXXXYYYYYxyy 27 xxxxxyxYXXXXXYYYYYxyy 1
+v20b_b27 xxxxxyXyyyyXYxxYXXXXYYYxYYY xxxxxyXXyxYYYYXyxYYYYXy 27 xxxxxyXXyxYYYYXyxYYYYXy 1
+v20b_b27 xxxxxxyxxxxyxYxyyxYXyXYXyXY xxxxyXXyxYxyxYxyXY 27 xxxxyXXyxYxyxYxyXY 3
+v20b_b27 xxxxxyxxxxyxYxyyxxYXyXYXyXY xxxxyXyxYxyxYxyXXY 27 xxxxyXyxYxyxYxyXXY 3
+v20b_b27 xxxxxyxxxxxyXYXXyyxYxyxYYXy xxxxxxyyXYXyXYYxy 27 xxxxxxyyXYXyXYYxy 1
+v20b_b27 xxxxyxxyXYYYXXXXYYxYXXYXyXy xxxyXyxxxyXYxYXXYXyXy 27 xxxyXyxxxyXYxYXXYXyXy 1
+v20b_b27 xxxxxyXYXyyyyXXXYXXXYYYYY xxxxyXYxxxxyXYXyyyyyxxxyXY 27 xxxxyXYxxxxyXYXyyyyyxxxyXY 1
+v20b_b27 xxxxxxyxyXYxYXXXXXYXyxYYY xxxxxyXyxYYYYXyxYYYYXyxYYY 27 xxxxxyXyxYYYYXyxYYYYXyxYYY 1
+v20b_b27 xxxxyxxxyyxYxyxYxyXYYXyXYXy xxxxyxxxxyxxxxyXYXy 27 xxxxyxxxxyxxxxyXYXy 1
+v20b_b27 xxxyxYYXYXyXYXyXYxxyxYxyXXy xyxyXYXyXYXyXYXyxYxyxY 27 xyxyXYXyXYXyXYXyxYxyxY 2
+v20b_b27 xxxxyxxxyXYYxyxYxyyxYXyXYXy xxxxyxxxxyxxxxyXYXy 27 xxxxyxxxxyxxxxyXYXy 1
+v20b_b27 xxxxxxyXXyXXXXXyyyyxYxYYYYY xxxxxxyxxyXXXXXyyyyxYYYYY 27 xxxxxxyxxyXXXXXyyyyxYYYYY 1
+v20b_b27 xxxxxxyxyXXXXXYXyXXyXYYxYxy xxxxxxyXXXXXYXyXYYYYxYxy 27 xxxxxxyXXXXXYXyXYYYYxYxy 1
+v20b_b27 xxxxyxYxYXyyxYxyyxxxxYYxyXy xxxxxxyxxxxxyxxxxxyxYxYXyy 27 xxxxxxyxxxxxyxxxxxyxYxYXyy 1
+v20b_b27 xxxyxxYXyXYXyXYYxyxYxyyXYXy xxxyxxxyxxxyXYXy 27 xxxyxxxyxxxyXYXy 1
+v20b_b27 xxxyXYXyxxYXyXYXyXYYxyxYxyy xxxyxxxyxxxyXYXy 27 xxxyxxxyxxxyXYXy 1
+v20b_b27 xxxxxyXyXyyyxyyyyXYxYYYYXYY xyyyyXYYYYYYYYYXyXyyy 27 xyyyyXYYYYYYYYYXyXyyy 1
+v20b_b27 xxxxxyxyXXXXYYYYYXXYxyyyy xxxxxyXXXXYYYYYxxYxyyyy 27 xxxxxyXXXXYYYYYxxYxyyyy 1
+v20b_b27 xxxxxxyxxyxyxYYYYXyXyyyXY xyxyxYYYYXyXYXyXYXyXYXy 27 xyxyxYYYYXyXYXyXYXyXYXy 1
+v20b_b27 xxxyxYXYYXXXyxYYYXyxYYXYXXY xxxyyxyXyxyXyxyXyxyyyyXY 27 xxxyyxyXyxyXyxyXyxyyyyXY 1
+v20b_b27 xxxxyyxyyyXYXXYYxyxyxxyxYYY xxyxYYYXXYXyXYXyXYXyy 27 xxyxYYYXXYXyXYXyXYXyy 1
+v20b_b27 xxyxyxyxYYXyyXYxxYXyyxxyxYY xxxxYXyyxxxxYXyyxxyxYYxyy 27 xxxxYXyyxxxxYXyyxxyxYYxyy 1
+v20b_b27 xxxxxyXYYxYYYXyxxxyxYXXYxyy xxxyxYxyxYxyxYxyxYxYxYYYXy 27 xxxyxYxyxYxyxYxyxYxYxYYYXy 1
+v20b_b27 xxxxxyxYXXYYXXXXXYYYxyxyyyy xxxxxyxYxxYYXXXXXYYYxyyyy 27 xxxxxyxYxxYYXXXXXYYYxyyyy 1
+v20b_b27 xxxxyxYxyXXXyyXYYXXYXXyxYY xxxYXyyxyxyXXXyyXYxxyyxYY 27 xxxYXyyxyxyXXXyyXYxxyyxYY 1
+v20b_b27 xxxyXXYXXYYXXXyyXyxYxyxxYY xxxyXXYYXXXyyXyxYYXYXYxYY 27 xxxyXXYYXXXyyXyxYYXYXYxYY 1
+v20b_b27 xxxxxyxYxyXXXXyyXXYXXYYY xxxxYXyyxyxyXXXXyyyxxYY 27 xxxxYXyyxyxyXXXXyyyxxYY 1
+v20b_b27 xxxxxyxYxyXXXXYYYYXXYXXyyy xxxxYXyyxyxyXXXXYYYxxyyyy 27 xxxxYXyyxyxyXXXXYYYxxyyyy 1
+v20b_b27 xxxxyxYxyXXXyyXXXYXXYxYY xxxYXyyxyxyXXXyyXyxxxYY 27 xxxYXyyxyxyXXXyyXyxxxYY 1
+v20b_b27 xxxxxxxyxYxyXXXXXXyXXYXXYY xxxxxxYXyyxyxyXXXXXXyyxxY 27 xxxxxxYXyyxyxyXXXXXXyyxxY 1
+v20b_b27 xxxxxyXYXYYXXXXXYYYXyxxyyyy xxxxxyXYYXXXXXYYYXyXXyyyy 27 xxxxxyXYYXXXXXYYYXyXXyyyy 1
+v20b_b27 xxxxxyyxYXXYYYXXXXXYYxyxyyy xxxxxyyxYxxYYYXXXXXYYxyyy 27 xxxxxyyxYxxYYYXXXXXYYxyyy 1
+v20b_b27 xxxxxxxyXXXXXyXYXXXYXyXYY xxxyxxxyxxxyxYxy 27 xxxyxxxyxxxyxYxy 1
+v22_b24 xxxxxyXXyxYxyxYXXXXXYY xxxxxxyxYXXXXXYYY 28 xxxxxxyxYXXXXXYYY 1
+v22_b24 xxxxxyxYxYXyyyyXXXXXyxY xxxxxxxxyyyyXXXXXy 28 xxxxxxxxyyyyXXXXXy 1
+v22_b24 xxxyXXyxYxyxYXXXYxxYYXXy xxxxyxYXXXYxxYYYXXy 28 xxxxyxYXXXYxxYYYXXy 1
+## [flipscan] python3 experiments/round47_exact_u3flip.py u3pairs 3 500 (section 3.1, site flips): U3SCAN-format lines for the (W, u) with a strongly reduced word after <= 3 flips
+U3SCAN xxxyXyXyXyxYxYxYXXXYxyyxyyxYXYY xyXYYXYYXyxyy cap 0 full 0 ball 0 dehnred 0 strong 1 xyXyXyXyxYxYxY
+U3SCAN xxxyXyXyXyxYxYxYXXXYYXyxyyxyXYY xyXYYXYYXyxyy cap 0 full 0 ball 0 dehnred 0 strong 1 yXyXyXYxYxYxYX
+U3SCAN xxxyxYYxYYxyXyyXXXyxyxyxYXYXYXY xyXyyXyxYYxYY cap 0 full 0 ball 0 dehnred 0 strong 1 XyxyxyxyXYXYXY
+U3SCAN xxxxyXyXyXyxYxYxYXXXXYxyyxyyxYXYY xyXYYXYYXyxyy cap 0 full 0 ball 0 dehnred 0 strong 1 xyXyXyXyxYxYxY
+U3SCAN xxxxyXyXyXyxYxYxYXXXXYYXyxyyxyXYY xyXYYXYYXyxyy cap 0 full 0 ball 0 dehnred 0 strong 1 yXyXyXYxYxYxYX
+U3SCAN xxxxyxYYxYYxyXyyXXXXyxyxyxYXYXYXY xyXyyXyxYYxYY cap 0 full 0 ball 0 dehnred 0 strong 1 XyxyxyxyXYXYXY
+U3SCAN xxxyyxyyxYYxyyXXyxYY xxxyyyXyxYY cap 0 full 0 ball 0 dehnred 0 strong 1 xYYXyyXYYXy
+U3SCAN xxxxyXXyxxYXXyXXXYYY xxxYxyXXyyy cap 0 full 0 ball 0 dehnred 0 strong 1 xxyXXyxxYXy
+U3SCAN xxxyXYXyXYXyxxYxYxyy xxxxyyxYxYxyy cap 0 full 0 ball 0 dehnred 0 strong 1 XYxyxYxyxYxyy
+U3SCAN xxxxyXyXYXyXYYxxYxyy xxxxyyxYxYxyy cap 0 full 0 ball 0 dehnred 0 strong 1 XyyxYxyxYxyxY
+U3SCAN xxxxyXYYxyyxxYXYYY xxxyyxYXYYY cap 0 full 0 ball 0 dehnred 0 strong 1 XYYXyyxYXyy
+U3SCAN xxxyxyyxYYxyyXyXyxYY xxxyyyXyxYY cap 0 full 0 ball 0 dehnred 0 strong 1 xYYXyyXYYXy
+U3SCAN xxxxyxyyxyxYYYXyyyXY xxxxxxyyyXYXYYXyy cap 0 full 0 ball 0 dehnred 0 strong 1 yyyXYxxxxyyyxxxxx
+U3SCAN xxxyxYxyXXyyXXYXXYYY xxYXyyxyxyXXyyyxxYY cap 0 full 0 ball 0 dehnred 0 strong 1 XXYYYxxxyxyxyxyXXyy
+U3SCAN xxxxyxyxxyXYYYXyyy xxxyxyxxyxyxxyxyxxyxy cap 0 full 0 ball 0 dehnred 0 strong 1 XYYYxyyyxxyxxyxyxxyxy
+U3SCAN xxxyxyxxyyxYYXyyXY xxxyxyxxyxyxxyxyxxyxy cap 0 full 0 ball 0 dehnred 0 strong 1 yxYYxyyXYxyxxyxyxxyxy
+U3SCAN xxxxxxyxxYxyxYYYXyyy xxxxxxxxxYYxyyyXYXy cap 0 full 0 ball 0 dehnred 0 strong 1 yxxxxxxyxxxxxxxxxxx
+U3SCAN xxxxyXXyxYxyxYXXXXYY xxxxxyxYXXXXYYY cap 0 full 0 ball 0 dehnred 0 strong 1 yXYxxYXXXXYxxxx
+U3SCAN xxyXXyxxyXYXyXYxxYXXYY xxxYXXyyyxxyXXyxY cap 0 full 0 ball 0 dehnred 0 strong 1 xxyXXyxxyXYxxYXXy
+U3SCAN xxyxYYxyXYXyyxxYXyyXYYXY xxxYXyyXYYXYxyxYYxy cap 0 full 0 ball 0 dehnred 0 strong 1 YYxyxYXyyXYXyxYYxyx
+U3SCAN xxxxxyxYxyXXXXyyXXYXXYYY xxxxYXyyxyxyXXXXyyyxxYY cap 0 full 0 ball 0 dehnred 0 strong 1 XXYYYxxxxxyxyxyxyXXXXyy
+U3SCAN xxxxyxYxyXXXyyXXXYXXYxYY xxxYXyyxyxyXXXyyXyxxxYY cap 0 full 0 ball 0 dehnred 0 strong 1 XXYxYYxxxxyxyxyxyXXXyyX
+U3SCAN xxxxxyxYXXYXXXXYxxxxyXYYYY xxxxxyxYXXXXYYY cap 0 full 0 ball 0 dehnred 0 strong 1 yxYXXXXyxxxxyXX
+U3SCAN xxxxyxxYYXXXXyxYXYxYYYxyXY xxxxyxYXXXXyxYYYYxyXY cap 0 full 0 ball 0 dehnred 0 strong 1 XyxyXYxxxxyyXYXXXXyxY
+U3SCAN xxxyXXYYYxxYYXXYxyXXyxxyXy xxxyXXYYYxxYXXYxy cap 0 full 0 ball 0 dehnred 0 strong 1 xYXXYxxYXyxxyXXYx
+U3SCAN xxxxxyxxYYXXXXXYYXYxYYYxyy xxxxxyxYXXXXXYYYYYxyy cap 0 full 0 ball 0 dehnred 0 strong 1 XyxyyxxxxxyyXYXXXXXYY
+U3SCAN xxxxxyxYxYxYYxYYYYXXXXXyxY xxxxxxxYxYYYYXXXXXy cap 0 full 0 ball 0 dehnred 0 strong 1 yXyXyXYXXXXXyxxxxxx
+U3SCAN xxxxxyxYxYxYYYYxYYXXXXXyxY xxxxxxxYYYxYYXXXXXy cap 0 full 0 ball 0 dehnred 0 strong 1 yXyXyXYXXXXXyxxxxxx
+U3SCAN xxxxxyxYxyXXXXYYYYXXYXXyyy xxxxYXyyxyxyXXXXYYYxxyyyy cap 0 full 0 ball 0 dehnred 0 strong 1 YXXyyyxxxxxyxyxyxyXXXXYYY
+U3SCAN xxxxyxYxyXXXyyXYYXXYXXyxYY xxxYXyyxyxyXXXyyXYxxyyxYY cap 0 full 0 ball 0 dehnred 0 strong 1 YXXyxYYxxxxyxyxyxyXXXyyXY
+U3SCAN xxxyXXYXXYYXXXyyXyxYxyxxYY xxxyXXYYXXXyyXyxYYXYXYxYY cap 0 full 0 ball 0 dehnred 0 strong 1 yxxYXXXyyXXYXYXYXYxYYxxxy
+U3SCAN xxxxxxxyxYxyXXXXXXyXXYXXYY xxxxxxYXyyxyxyXXXXXXyyxxY cap 0 full 0 ball 0 dehnred 0 strong 1 XXYYxxxxxxxyxyxyxyXXXXXXy
+U3SCAN xxxxxyXXyxYxyxYXXXXXYY xxxxxxyxYXXXXXYYY cap 0 full 0 ball 0 dehnred 0 strong 1 yXYxxYXXXXXYxxxxx
+U3SCAN xxxyXXyxYxyxYXXXYxxYYXXy xxxxyxYXXXYxxYYYXXy cap 0 full 0 ball 0 dehnred 0 strong 1 yXYxxYXXXYxxYXXyxxx
+## [flip.err]
+# FLIP W xxxyXyXyXyxYxYxYXXXYxyyxyyxYXYY u xyXYYXYYXyxyy u' xyXyXyXyxYxYxY |u'| 14 depth 1 met 2
+# FLIP W xxxyXyXyXyxYxYxYXXXYYXyxyyxyXYY u xyXYYXYYXyxyy u' yXyXyXYxYxYxYX |u'| 14 depth 1 met 2
+# FLIP W xxxyxYYxYYxyXyyXXXyxyxyxYXYXYXY u xyXyyXyxYYxYY u' XyxyxyxyXYXYXY |u'| 14 depth 1 met 2
+# FLIP W xxxxyXyXyXyxYxYxYXXXXYxyyxyyxYXYY u xyXYYXYYXyxyy u' xyXyXyXyxYxYxY |u'| 14 depth 1 met 2
+# FLIP W xxxxyXyXyXyxYxYxYXXXXYYXyxyyxyXYY u xyXYYXYYXyxyy u' yXyXyXYxYxYxYX |u'| 14 depth 1 met 2
+# FLIP W xxxxyxYYxYYxyXyyXXXXyxyxyxYXYXYXY u xyXyyXyxYYxYY u' XyxyxyxyXYXYXY |u'| 14 depth 1 met 2
+# FLIP W xxxyyxyyxYYxyyXXyxYY u xxxyyyXyxYY u' xYYXyyXYYXy |u'| 11 depth 1 met 2
+# FLIP W xxxxyXXyxxYXXyXXXYYY u xxxYxyXXyyy u' xxyXXyxxYXy |u'| 11 depth 1 met 2
+# FLIP W xxxyXYXyXYXyxxYxYxyy u xxxxyyxYxYxyy u' XYxyxYxyxYxyy |u'| 13 depth 1 met 2
+# FLIP W xxxxyXyXYXyXYYxxYxyy u xxxxyyxYxYxyy u' XyyxYxyxYxyxY |u'| 13 depth 1 met 2
+# FLIP W xxxxyXYYxyyxxYXYYY u xxxyyxYXYYY u' XYYXyyxYXyy |u'| 11 depth 1 met 2
+# FLIP W xxxyxyyxYYxyyXyXyxYY u xxxyyyXyxYY u' xYYXyyXYYXy |u'| 11 depth 1 met 2
+# FLIP W xxxxyxyyxyxYYYXyyyXY u xxxxxxyyyXYXYYXyy u' yyyXYxxxxyyyxxxxx |u'| 17 depth 1 met 2
+# FLIP W xxxyxYxyXXyyXXYXXYYY u xxYXyyxyxyXXyyyxxYY u' XXYYYxxxyxyxyxyXXyy |u'| 19 depth 1 met 2
+# FLIP W xxxxyxyxxyXYYYXyyy u xxxyxyxxyxyxxyxyxxyxy u' XYYYxyyyxxyxxyxyxxyxy |u'| 21 depth 1 met 2
+# FLIP W xxxyxyxxyyxYYXyyXY u xxxyxyxxyxyxxyxyxxyxy u' yxYYxyyXYxyxxyxyxxyxy |u'| 21 depth 1 met 2
+# FLIP W xxxxxxyxxYxyxYYYXyyy u xxxxxxxxxYYxyyyXYXy u' yxxxxxxyxxxxxxxxxxx |u'| 19 depth 1 met 2
+# FLIP W xxxxyXXyxYxyxYXXXXYY u xxxxxyxYXXXXYYY u' yXYxxYXXXXYxxxx |u'| 15 depth 1 met 2
+# FLIP W xxyXXyxxyXYXyXYxxYXXYY u xxxYXXyyyxxyXXyxY u' xxyXXyxxyXYxxYXXy |u'| 17 depth 1 met 2
+# FLIP W xxyxYYxyXYXyyxxYXyyXYYXY u xxxYXyyXYYXYxyxYYxy u' YYxyxYXyyXYXyxYYxyx |u'| 19 depth 1 met 2
+# FLIP W xxxxxyxYxyXXXXyyXXYXXYYY u xxxxYXyyxyxyXXXXyyyxxYY u' XXYYYxxxxxyxyxyxyXXXXyy |u'| 23 depth 1 met 2
+# FLIP W xxxxyxYxyXXXyyXXXYXXYxYY u xxxYXyyxyxyXXXyyXyxxxYY u' XXYxYYxxxxyxyxyxyXXXyyX |u'| 23 depth 1 met 2
+# FLIP W xxxxxyxYXXYXXXXYxxxxyXYYYY u xxxxxyxYXXXXYYY u' yxYXXXXyxxxxyXX |u'| 15 depth 1 met 2
+# FLIP W xxxxyxxYYXXXXyxYXYxYYYxyXY u xxxxyxYXXXXyxYYYYxyXY u' XyxyXYxxxxyyXYXXXXyxY |u'| 21 depth 1 met 2
+# FLIP W xxxyXXYYYxxYYXXYxyXXyxxyXy u xxxyXXYYYxxYXXYxy u' xYXXYxxYXyxxyXXYx |u'| 17 depth 1 met 2
+# FLIP W xxxxxyxxYYXXXXXYYXYxYYYxyy u xxxxxyxYXXXXXYYYYYxyy u' XyxyyxxxxxyyXYXXXXXYY |u'| 21 depth 1 met 2
+# FLIP W xxxxxyxYxYxYYxYYYYXXXXXyxY u xxxxxxxYxYYYYXXXXXy u' yXyXyXYXXXXXyxxxxxx |u'| 19 depth 1 met 2
+# FLIP W xxxxxyxYxYxYYYYxYYXXXXXyxY u xxxxxxxYYYxYYXXXXXy u' yXyXyXYXXXXXyxxxxxx |u'| 19 depth 1 met 2
+# FLIP W xxxxxyxYxyXXXXYYYYXXYXXyyy u xxxxYXyyxyxyXXXXYYYxxyyyy u' YXXyyyxxxxxyxyxyxyXXXXYYY |u'| 25 depth 1 met 2
+# FLIP W xxxxyxYxyXXXyyXYYXXYXXyxYY u xxxYXyyxyxyXXXyyXYxxyyxYY u' YXXyxYYxxxxyxyxyxyXXXyyXY |u'| 25 depth 1 met 2
+# FLIP W xxxyXXYXXYYXXXyyXyxYxyxxYY u xxxyXXYYXXXyyXyxYYXYXYxYY u' yxxYXXXyyXXYXYXYXYxYYxxxy |u'| 25 depth 1 met 2
+# FLIP W xxxxxxxyxYxyXXXXXXyXXYXXYY u xxxxxxYXyyxyxyXXXXXXyyxxY u' XXYYxxxxxxxyxyxyxyXXXXXXy |u'| 25 depth 1 met 2
+# FLIP W xxxxxyXXyxYxyxYXXXXXYY u xxxxxxyxYXXXXXYYY u' yXYxxYXXXXXYxxxxx |u'| 17 depth 1 met 2
+# FLIP W xxxyXXyxYxyxYXXXYxxYYXXy u xxxxyxYXXXYxxYYYXXy u' yXYxxYXXXYxxYXXyxxx |u'| 19 depth 1 met 2
+# u3flip {'none': 198, 'found': 34}
+## [open.cmp] dr2 --full compare on the complete balls of the 197 open (W, u), centre u (with its 3-site), LM = 3(n-P3)-1 (section 3.1)
+DR2CMP W xxxyxxxyXYxyxxxYYxyyyXXXYXyXYXy u xxxyxxxyXYXXXYXy cap 52 LM 38 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyyxyxyyXXXYYYxxYYXYXYXXXyyyy u xxxyxyxyyXXyyyxyyyxY cap 54 LM 38 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyyxyXXyyyxyyXXXXYYXYYxxxYYXYY u xxxxYYXYYYxxYXXXyyyxyyXXXyy cap 54 LM 38 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyyxxxxYYXYYxyyyXXXYXXXXyyxyy u xxxxxyxxxYYYXYxyyyXXXYXXXXyy cap 52 LM 38 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyyxxxxYYXYYxyyXXXXYXXXyyyxyy u xxxxYYXyxyyXXXXYXXXyXYYYxxxy cap 54 LM 38 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxyxxyyXYYXYYYYY u xxyyXYYYYxy cap 42 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyXYYxyxxyxyxYYXyy u xxyxYxyyXYYxy cap 40 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyXXyXYYYXYYXyyy u xxYYYxyyyxY cap 38 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyXXyyXYXYYYXYXY u xxxxxyXXyyy cap 38 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyxyxYXXXyyXYYYxyxy u xxxyyyyyxYY cap 40 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyxyxyxYYXXXyyXYYxy u xxxyyyyyxYY cap 40 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyXyXyyyXyXXYYXY u xxxxxYXYYXY cap 38 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyxyxYXyXXyXYYYxyxy u xxYxyyyyyxY cap 40 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyxyxYYXyXXyXYYxyxy u xxYxyyyyyxY cap 40 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxYXXYYXXXXXyyyy u xxxyxYXXYYY cap 42 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxyxxYxxyyXXXY u xxxyxxxyxxxyxxxYYXXyxy cap 38 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxyxxxyXyXXYYXXy u xxyxxyxxyyxxYxYXy cap 42 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyXYYxyyxxYYYYY u xyXYYxyyxYY cap 38 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyXYxYxxyxYYxYxyyXY u xxxxxYxxYxxYxxYxyyXY cap 38 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyXXYxyXXyyyxxYYYXy u xxxYxyXXyyy cap 40 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyxyxyXXXYYXyXYYYXy u xxxyXXXYYYXy cap 38 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyxxyXXXXyXyyXYYYY u xxxxyXXXYYYY cap 40 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyxxYxYYYYxYXyyy u xxxxYYYYXyyy cap 38 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyxxYXXXyyyyXXyyxy u xxxxYXXXyyyy cap 38 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyxYXXXXyyyyXXyXyy u xxxxyXXXYYYY cap 40 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyXXyXXXYYXyxxxYYY u xxxxyXXXYYYY cap 40 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyyXXyXyyyxYYXYY u xxyyyyyXYYYxY cap 40 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyyXXYXYYYxYYXyy u xxYYYYYXyyyxy cap 40 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyxYxyxYYxYYXXXyxY u xxxxxYxYYXXXy cap 40 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyyxYxxyyyyyXXYY u xxyyyyyXYYYxY cap 40 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyxYXXYYxxyXYxYXXXy u xxxyxYXXYYY cap 40 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyxyXyyXYYxyxxyyXYY u xxxyXyyXYYxyyXYY cap 42 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxxyXYxxYXXXYYXy u xxxyXYxYxYxYxYxYxyy cap 44 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyXyXyyxyyXYxYYXY u xyyXYYYYYYXyXyy cap 40 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxxxxYXyXYXyyxY u xxxxxxxyyXYYxyxYxy cap 40 LM 26 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxxxxYXyyXYXyxY u xxxxxxxyyXYxyxYYxy cap 40 LM 29 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxyxxxyxyxYXXYYYXyyy u xxxYYxyyyxxyxxy cap 42 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyxxxyxyxYYXXYYXyyy u xxxYYxyyxxyyxxy cap 42 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyxyxyXyXXYxYXXyxYY u xxxyXYxxyXy cap 38 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyxyXXyxYXXyyxYXXYY u xxyXXyxYXXy cap 40 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxxxyxYxYXXXyyXY u xxxxyxYYxxxyXy cap 40 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyxxxyxxYxYXXXyyXY u xxxxyxYYxxxyXy cap 42 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyxxxyxxYXyyXXXYxY u xxxxyXyxxxYYxy cap 42 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxxxyxYXyyXXXYxY u xxxxyXyxxxYYxy cap 40 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxxxyyXyxYXXYY u xxxxyyxxyXYxY cap 40 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxyxxxYXXXyyyXYY u xxxyyxxxyyxYYY cap 42 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyXXYYXYXYxYXyXXYY u xxYxyXXYYXYXYXYxyy cap 40 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxxyxYXYXXyyyXY u xxyxyXYXyXYXyXYXYY cap 40 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxyxYYXYXXyXyXYY u xxyxyyXYXyXYXyXYY cap 42 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyyxYxYxyxyxYXYXyy u xxxxyyxYxyxYxyxYxyxy cap 40 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyXYXyyXXXYXXXYYY u xxxxyXYXyyyxxxyXY cap 38 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyxyXYxYXXXYXyxYYY u xxxyXyxYYYYXyxYYY cap 38 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyxyyyXXXyXXXYYXXY u xxxxyXYxxxxyXYYYXXY cap 38 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyXXXYxyyyXYxxyyXy u xxxYXYXYXYXYXYYYYXy cap 40 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxyXXXXYYYXXYxyy u xxxxxyXXXXYYYxxYxyy cap 42 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyxyxxxyXYYxyyXYYXy u xxxxyxxxxyyxYYXyy cap 40 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyxyxxxyXYXyyxYYYXy u xxxxyxxxxyyyXYYxy cap 40 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxxxxyyyXYXyXYYY u xxxxyyyxYxyxYY cap 40 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxxxxyyyXYYXyXYY u xxxxyyxYxyyxYY cap 40 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyxxxyxyxyXYXyyXYYY u xxxyyyyxYYxyxYxxy cap 40 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyxxxyxyxyXYYYXyyXY u xxxyyxYYxyyyxYxxy cap 40 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyxxxyxyxyyyXYYYXXY u xxxyyxxyyyxYYYxxy cap 40 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyxxxyxyxyyyXYYXXYY u xxxyyyxxyyxYYYxxy cap 40 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxyxxxyyXXyxYXYY u xxxxyyxyXYxxYYxy cap 42 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxxxxYXyxYxyyxY u xxxxxxxxxxyxxxyXYYXyXYxy cap 40 LM 26 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxxyXXXyXYXyXYXXXYY u xxxyxxxyxxxyxYxy cap 40 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyXXXyXYXXXYXyXYY u xxxyxxxyxxxyxYxy cap 38 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxxxxyyyXYYYXyXY u xxxxyxYxyyyxYY cap 40 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxxxxyXYYYXyyyXY u xxxxxyxYYYxyyy cap 40 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxxxxYXXYXyyyxY u xxxxxxxyyXYYYxyxxy cap 40 LM 29 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxxxxyyyXXyXYYYY u xxxxyyyyxYxxYY cap 40 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxxxxyXyyXYYYYXy u xxxxxYxyyyyxYY cap 40 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyxYxYXyyyyXXXXyxY u xxxxxxxyyyyXXXXy cap 40 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyxxxxyyyyXXXXyXyxxyXY u xxxxyXXXXyxxyXY cap 40 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyxxxyyyyXXXXyyxxyXY u xxxxyXXXXyxxyXY cap 40 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxyxyXXXXXYYXyXYYYXy u xxxxxyXXXXXYYYXy cap 42 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxYxyxYYxYYXXXXXyxY u xxxxxxxYxYYXXXXXy cap 44 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxyxxyXXXXYYXYYYYYYY u xxxxxxyXXXXYYXY cap 42 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxxyxYYYYYYXYYYXyyyy u xxyxYYYYYYXyyyy cap 44 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxyxxyXXXXYYYYYYYXYY u xxxxxxxyXXXXXYXYY cap 42 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyyXXyXyyyyyxYYXYYYY u xxyyyyyyyXYYYYYxY cap 40 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyXXyXyyyyyxYXYYYY u xxyyyyyyyXYYYYYxY cap 40 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyXXYXYYYYYxYXyyyy u xxYYYYYYYXyyyyyxy cap 40 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyyXXYXYYYYYxYYXyyyy u xxYYYYYYYXyyyyyxy cap 40 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyyxYxyyyyXXYYYYxyyy u xyyxYxyyyyXYYYY cap 40 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyxYxyyxYxyyxyyyXYYYXy u xyyxYxyyyXYYYXyxY cap 44 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyyxYxyyxYxyxyyXYYYXyy u xyyxYxyyXYYYXyyxY cap 44 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyyyxxYYXyXYYxyxyyy u xyyxYYXyXYYxyyyxY cap 42 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyXyXyyxyyyyXYxYYYYXY u xyyyyXYYYYYYYYXyXyy cap 44 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxYXXXXXYYXYXXYYYY u xxxxxyXXXXXyxyy cap 42 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxxYXXXXXYYXYXXXYYYY u xxxxxyXXXXXyxyy cap 42 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxxxyXXXXXYYYYXXyyXy u xxxxxyXXXXXyyXy cap 42 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxxyXXXXXYYYYXyyXy u xxxxxyXXXXXyyXy cap 42 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxxyXXXXXXyXyyXYYYY u xxxxxxyXXXXXYYYY cap 44 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxyyXyyyyXXXXXYxy u xxxxxxyyyyXXXXXY cap 42 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxxYXXXXXyyyyXXyyxy u xxxxxxYXXXXXyyyy cap 42 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxYXXXXXXyyyyXXyXyy u xxxxxxyXXXXXYYYY cap 44 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyxxxyyyyXXXXyxyxyXXXY u xxxxyyxyXXyxyXXXY cap 42 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyxxxxyyyyXXXXyXyxyXXY u xxxxyyxyXXXyxyXXY cap 40 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyXyyyXyXyXXXXXYYY u xYxYxYxYxYYY cap 40 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyyyxyyyXYXyxYYxxyxYYY u xxyyyXYXyxYYxyxYYxy cap 42 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyXyxYXyxYXXXXYYYxxYY u xxxxxyxYXXXXYYY cap 42 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxyXXXXYYYYYXXYxyyyy u xxxxxyXXXXYYYYYxxYxyyyy cap 46 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxxyxyxYYYYXyXyyyXY u xyxyxYYYYXyXYXyXYXyXYXy cap 40 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyXXXXXyyXYxyxYXYXYY u xyxyxyXYXy cap 44 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyXXXXXyyXYXYxyxYXYY u xyxyxyXYXy cap 44 LM 26 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyxYXXXyyXYYYXyyXyXyXyXY u xxxxxxxYXXXyyXYYY cap 42 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxyxYxYxYxYXXYxYYXXYYxyXyy u xxyyXyxxYYYYYYYYXyy cap 42 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyxyxyXyxxyXyXXyyyXYxYYY u xxyXyXXyyyXYYYYYYYY cap 42 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxyxYxYxYXYxxYXYYXXYYXyxyy u xxyyxyXXYYYYYYYYxyy cap 42 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyxYYxyxYxYxYXXYYXYXyxyy u xxxxxxxxyyXYXXXYYXY cap 42 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyxYYxyxYxYxYXXXYYYXyyy u xxxxxxxxyyXYXXXXYYY cap 42 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxyxYXXXXXXXYYYYXyXyXY u xxxxxxxyXXXXyyyy cap 47 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxyxxxxyXXXXYXyXyXyyyy u xxxxxxxyXXXXyyyy cap 43 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxYXXYxxxxYXXyyyyXXXXy u xxxxyXXXXyxxyXY cap 47 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxyXXyXXXXyxxxxYXyyyyy u xxxxYXXYxyXXXXY cap 43 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxYXXXXXYxyyyXYxYxyyXy u xxxxxyXXXXXYYYXy cap 47 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxxxxyXXXXYYYYYYXYYXY u xxxxxxyXXXXYYXY cap 41 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyXyXXXXYYYYYYxxxxYYXY u xxxxxxyXXXXYYXY cap 41 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxyxxxyXXXXYXYXYYYYYYY u xxxxxxxyXXXXYXYXY cap 43 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxyxxxyXXXXYYYYYYYXYXY u xxxxxxxyXXXXYXYXY cap 43 LM 38 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyyyXXyXyyyyyxYYYXYYYY u xxyyyyyyyXYYYYYxY cap 41 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyyyXXYXYYYYYxYYYXyyyy u xxYYYYYYYXyyyyyxy cap 41 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxYXXXXXXyxyyXYxYYYYY u xxxxxxyXXXXYYXY cap 47 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxYXXXXXyxyXyXYxxYYYYY u xxxxxyXXXXYxYXY cap 45 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyyyxYXYYXyXYYYYxyXyyyy u xyyxYYYYXyyyyxY cap 43 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxxxxYYYXYxyyyXXXXXyXy u xxxxxYYYXyyyyyyyxY cap 47 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxyXyXyxxxyXyyyyyXXXYY u xxxxxxxyXyXyXXXXY cap 43 LM 38 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyxyXYxYXYXyxYYYXYxyyyXY u xxxxyxYYYYYYxyyyXY cap 45 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxyxYxYXXXXXXyyyxYXyyy u xxxxxxyXXXXXXyXYYY cap 45 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxyxyXXXXXXyXYYYXyXYY u xxxxxxyXXXXXXyXYYY cap 45 LM 38 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxYYXXXXXYYXyyyXYYYxy u xxxxxxyXXXXXXYYYxy cap 43 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxyyXXXXXyyXYYYXyXYYY u xxxxxxyXXXXXXyXYYY cap 45 LM 38 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxYYxyyXYXyXXXXXYXyXy u xxxxxxyyXYXyXXXXXY cap 43 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxyxyXXXXXYXyXYYYXyXY u xxxxxxyXXXXXYXyXYY cap 41 LM 38 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxyxxYYXyyyXYYXYYYYYxy u xxYYXyyyXYYYYYxyyxy cap 43 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyXyyyyxyyXYYYYxYYXYXYY u xyxyyXyyyyxYYYYYYYY cap 45 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxxxyXXXXXYXYYYYxYXyyy u xxxxxYYYYYYYYXyyyyxy cap 47 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxxxyXXXXXyXyyyyxYXYYY u xxxxxyyyyyyyyXYYYYxY cap 47 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxxxyXXXyXyXXXyXXYYYY u xxxxxxyXXXyXyXXXYYYY cap 43 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyXYxYYXYXYYXXXXyxxxxyy u xxxxyyxyxyyXYYYYYYYY cap 45 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxxxyXXXXYXYXYYYxYXyyy u xxxxYYYYYYYYXyyyxyxy cap 47 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxxxyXXXXyXyXyyyxYXYYY u xxxxyyyyyyyyXYYYxYxY cap 47 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxxxyXYXYXXXXYYYxYXyyy u xxxxyxyxYYYYYYYYXyyy cap 47 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyXYYXXyyxYxyyxYxyxyxYxyy u xyxYXyXYYXyyxYxyyxY cap 45 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxxxyXXXYXYXXYYYxYXyyy u xxxYYYYYYYYXyyyxxyxy cap 47 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxxxyXXXyXyXXyyyxYXYYY u xxxyyyyyyyyXYYYxxYxY cap 47 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxxxyXXYXYXXXYYYxYXyyy u xxxyxyxxYYYYYYYYXyyy cap 47 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxxxyXXyXyXXXyyyxYXYYY u xxxYxYxxyyyyyyyyXYYY cap 47 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxxyXXXXXYxYxxYYYXyXXy u xxxxxyXXXXXYYXyXXy cap 45 LM 38 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxyXYxxYXXXXXYXXyxYYY u xxxxxyXXyxYYYYXXyxYYY cap 43 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxxxYXXXXXYYXYXXXXYYYY u xxxxxyXXXXXyxyy cap 43 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxxxxyXXXXXYYYYXXXyyXy u xxxxxyXXXXXyyXy cap 43 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxxxyXXXXXXyXyyXXYYYY u xxxxxxyXXXXXYYYY cap 45 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxxxYXXXXXyyyyXXXyyxy u xxxxxxYXXXXXyyyy cap 43 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxxYXXXXXXyyyyXXXyXyy u xxxxxxyXXXXXYYYY cap 45 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxxxyXXXXXyXyXyXXYYYY u xxxxxxyXXXXXYYYY cap 43 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxxYXXXXXXyyyyXXyXyXy u xxxxxxyXXXXXYYYY cap 45 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyxxyyyyXXXXyxxxyxyXXXXY u xxxxyyxyXyxyXXXXY cap 47 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyXYYYYxxYxyyXyyyyxYYYY u xxYxyyxYxyyyXYYYY cap 45 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxyXyyyXyXyXyXYXXXXYYY u xYxYxYxYxYYY cap 43 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxyXyXyyyXyXyXYXXXXYYY u xYxYxYxYxYYY cap 43 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxYXXXXXYxYXYXXYYYYYXy u xxxxxyXXXXyxyXy cap 47 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyXXXyxyxyXXXyxxxyyyyXYY u xxxxyXXXyxYYYYXXXY cap 45 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyXXXYYYYXXXyxxxYXYYXYXY u xxxxyXXyxyyxyXXXY cap 43 LM 38 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxxyyyyxYYXYxxxxxYYYYY u xxxxyyyyxYYXyXYYYY cap 45 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxxxyXXXyxyyyyyXYxYYYY u xxxyyyyyyyxYYYYYXY cap 47 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxyxyxyyXyyyXYXXXXXyxY u xxxxxxxyyyXYXXXXXy cap 47 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyXyxYXXyxYXXXXYYYxxxYY u xxxxxyxYXXXXYYY cap 43 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxYxxyXYxYXXXXXyyXXYYY u xxxxxyxYXXXXYYY cap 47 LM 38 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxyxYXYxyxYXXXXXXyyyyy u xxxxxxyXYXyXXXXXYY cap 45 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyXyyyyXYxxYXXXXYYYxYYY u xxxxxyXXyxYYYYXyxYYYYXy cap 43 LM 38 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxxxxyxYxyyxYXyXYXyXY u xxxxyXXyxYxyxYxyXY cap 43 LM 38 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxxxxyxYxyyxxYXyXYXyXY u xxxxyXyxYxyxYxyXXY cap 43 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxxxxxyXYXXyyxYxyxYYXy u xxxxxxyyXYXyXYYxy cap 45 LM 29 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxyxxyXYYYXXXXYYxYXXYXyXy u xxxyXyxxxyXYxYXXYXyXy cap 43 LM 38 full 0: ball 2 DR2 2 ball-only 0 enum-only 0
+DR2CMP W xxxxxyXYXyyyyXXXYXXXYYYYY u xxxxyXYxxxxyXYXyyyyyxxxyXY cap 41 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxyXYxYXXXXXYXyxYYY u xxxxxyXyxYYYYXyxYYYYXyxYYY cap 43 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyxxxyyxYxyxYxyXYYXyXYXy u xxxxyxxxxyxxxxyXYXy cap 45 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyxYYXYXyXYXyXYxxyxYxyXXy u xyxyXYXyXYXyXYXyxYxyxY cap 43 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyxxxyXYYxyxYxyyxYXyXYXy u xxxxyxxxxyxxxxyXYXy cap 45 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyXXyXXXXXyyyyxYxYYYYY u xxxxxxyxxyXXXXXyyyyxYYYYY cap 49 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxyxyXXXXXYXyXXyXYYxYxy u xxxxxxyXXXXXYXyXYYYYxYxy cap 49 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyxYxYXyyxYxyyxxxxYYxyXy u xxxxxxyxxxxxyxxxxxyxYxYXyy cap 43 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyxxYXyXYXyXYYxyxYxyyXYXy u xxxyxxxyxxxyXYXy cap 45 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyXYXyxxYXyXYXyXYYxyxYxyy u xxxyxxxyxxxyXYXy cap 45 LM 32 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyXyXyyyxyyyyXYxYYYYXYY u xyyyyXYYYYYYYYYXyXyyy cap 47 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxyxYXYYXXXyxYYYXyxYYXYXXY u xxxyyxyXyxyXyxyXyxyyyyXY cap 43 LM 38 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxyyxyyyXYXXYYxyxyxxyxYYY u xxyxYYYXXYXyXYXyXYXyy cap 47 LM 38 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxyxyxyxYYXyyXYxxYXyyxxyxYY u xxxxYXyyxxxxYXyyxxyxYYxyy cap 41 LM 38 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyXYYxYYYXyxxxyxYXXYxyy u xxxyxYxyxYxyxYxyxYxYxYYYXy cap 43 LM 38 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxYXXYYXXXXXYYYxyxyyyy u xxxxxyxYxxYYXXXXXYYYxyyyy cap 49 LM 35 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyXYXYYXXXXXYYYXyxxyyyy u xxxxxyXYYXXXXXYYYXyXXyyyy cap 49 LM 38 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyyxYXXYYYXXXXXYYxyxyyy u xxxxxyyxYxxYYYXXXXXYYxyyy cap 49 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxxxyXXXXXyXYXXXYXyXYY u xxxyxxxyxxxyxYxy cap 43 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+DR2CMP W xxxxxyxYxYXyyyyXXXXXyxY u xxxxxxxxyyyyXXXXXy cap 44 LM 29 full 0: ball 1 DR2 1 ball-only 0 enum-only 0
+# compare: 'compared': 196, 'lines': 197, 'u longer than 3(n-P3)-1': 1,

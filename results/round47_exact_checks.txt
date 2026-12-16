@@ -1,0 +1,1368 @@
+# Round 47 exact, sections 2.2 and 3.3 of research/round-47-exact.md: independent checks of Theorem S and the sigma = 3 sample.
+# Reproduction: WD=<scratch> bash experiments/round47_exact_runs.sh rd   and   ... s3   (after build and u3).
+# [rd] random descent (round47_exact_randdesc.py, seed 4747, 2000 trials per (W,u)) vs dr2 --full info (round47_exact_rdcmp.py):
+#   RDCMP W u LM rd <#partners found> dr2 <|DR2^full(u;LM)|> rd-only <#found outside DR2^full>   (LM = 3(n-P3)-1).
+# [s3 150] 150 random sigma = 3 SKIP-SIGMA pairs of V20b bwl 27 (seed 4703), centre u, cap min(60, L+2m+2), budget 400000;
+# [s3 500] the first 500 sigma = 3 SKIP-SIGMA lines, centre s, same caps.  S3CMP ... ball <#Dehn-reduced ball words <= L>
+#   dr2 <|DR2^full(u;L)|> ball>=3(n-P3) <#ball words of length in [3(n-P3), L]> ball-only <#outside DR2^full> | enum-only.
+# ball.out md5 9b3df95dbaf6d3516b902b73cf9259af, t500.out md5 0e8d3d832e7d06be7ff140a898b212bb (scratch).
+## [rd]
+RDCMP xxxxxxxxxxyxxyxyyXXyXXXXY yxxyxyyXXYXYXXYX LM 29 rd 2 dr2 3 rd-only 0 
+RDCMP xxxxxxxxxxyxxyxyyXXyXXXXY yxyyXXyXXXyyXXyXX LM 29 rd 1 dr2 3 rd-only 0 
+RDCMP xxxxxxxxxxyyXXXYXXXYYXyyy xxxYYXXXXXXXY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxxxxyXYYXXYYYxyxYxyXYY XYYYxyxYxyXYxYxyXYY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxxxxyXYYXXYYYxyxYxyXYY YYYxyxYxyXYxYxyXYY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxxxxyXYYXXYYYxyxYxyXYY YYYxyxYxyXYxYxyXYYx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxxxxyxYYYYYXYXYYxyyyXY yxYYYYYXYXYYYX LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxxxxyxYYYYYXYXYYxyyyXY yxYYYYYXYXYYYXX LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxyxxyXyxyXyyXYYXYxYXXY xyXyxyXyyXYXyyXYY LM 32 rd 2 dr2 3 rd-only 0 
+RDCMP xxxxxxyxxyXyxyXyyXYYXYxYXXY yxxyXyxyyxYYXYx LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxyxxyXyxyXyyXYYXYxYXXY yxxyXyxyyxYYYxYXXYx LM 32 rd 1 dr2 2 rd-only 0 
+RDCMP xxxxxyxxyxxyXXXYxyyyyXyyXy XXXYxYYxYYXyyXyxxxxxy LM 35 rd 2 dr2 3 rd-only 0 
+RDCMP xxxxxyxxyxxyXXXYxyyyyXyyXy XXXYxYYxYYYXyyXyxxxxxy LM 35 rd 2 dr2 3 rd-only 0 
+RDCMP xxxxxyxxyxxyXXXYxyyyyXyyXy XXXYxyyyyXXyxxxYXX LM 35 rd 2 dr2 3 rd-only 0 
+RDCMP xxxxxyxxyxxyXXXYxyyyyXyyXy XXXYxyyyyXyXyxxxYXX LM 35 rd 2 dr2 3 rd-only 0 
+RDCMP xxxxxyxxyxxyXXXYxyyyyXyyXy XXYxyyyyXyyyyyyXyyXy LM 35 rd 2 dr2 3 rd-only 0 
+RDCMP xxxxxyxxyxxyXXXYxyyyyXyyXy XYxyyyyXyyyyyyXyyXy LM 35 rd 2 dr2 3 rd-only 0 
+RDCMP xxxyXyXyXyxYxYxYXXXYxyyxyyxYXYY xyXyXyXyxYxYxY LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyXyXyXyxYxYxYXXXYYXyxyyxyXYY xyXyXyXyxYxYxY LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxYYxYYxyXyyXXXyxyxyxYXYXYXY xyxyxyxYXYXYXY LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXyXyXyxYxYxYXXXXYxyyxyyxYXYY xyXyXyXyxYxYxY LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXyXyXyxYxYxYXXXXYYXyxyyxyXYY xyXyXyXyxYxYxY LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyxYYxYYxyXyyXXXXyxyxyxYXYXYXY xyxyxyxYXYXYXY LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyyxyyxYYxyyXXyxYY xyyxYYxyyXY LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXXyxxYXXyXXXYYY xxyXXyxxYXy LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyXYXyXYXyxxYxYxyy xyxYxyxYxyyXY LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXyXYXyXYYxxYxyy xyxYxyxYXyyxY LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXYYxyyxxYXYYY xyXYYxyyxYY LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxyyxYYxyyXyXyxYY xyyxYYxyyXY LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyxyyxyxYYYXyyyXY xxxxxyyyXYxxxxyyy LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxYxyXXyyXXYXXYYY xxxyxyxyxyXXyyXXYYY LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyxyxxyXYYYXyyy xxyxxyxyxxyxyXYYYxyyy LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxyxxyyxYYXyyXY xxyxyxxyxyyxYYxyyXYxy LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyxxYxyxYYYXyyy xxxxxxxxxxxyxxxxxxy LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXXyxYxyxYXXXXYY xxxxyXXyxYXXXXy LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxyXXyxxyXYXyXYxxYXXYY xxyXXyxxyXYxxYXXy LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXyyyxYXXXYxyXYYXYYXy xxxyXyxYXXXYxyXYYYXy LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxyxYYxyXYXyyxxYXyyXYYXY xyxYXyyXYXyxYYxyxYY LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyxYxyXXXXyyXXYXXYYY xxxxxyxyxyxyXXXXyyXXYYY LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyxYxyXXXyyXXXYXXYxYY xxxxyxyxyxyXXXyyXXXYxYY LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyxYXXYXXXXYxxxxyXYYYY xxxxyXXyxYXXXXy LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyxxYYXXXXyxYXYxYYYxyXY xxxxyxYYXXXXyxYXYxyXY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyXXYYYxxYYXXYxyXXyxxyXy xxyXXyxxYXXYxyXXy LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyxxYYXXXXXYYXYxYYYxyy xxxxxyxYYXXXXXYYXYxyy LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyxYxYxYYxYYYYXXXXXyxY xxxxxxyXyXyXYXXXXXy LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyxYxYxYYYYxYYXXXXXyxY xxxxxxyXyXyXYXXXXXy LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyxYxyXXXXYYYYXXYXXyyy xxxxxyxyxyxyXXXXYYYYXXyyy LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyxYxyXXXyyXYYXXYXXyxYY xxxxyxyxyxyXXXyyXYYXXyxYY LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyXXYXXYYXXXyyXyxYxyxxYY xxxyXXYYXXXyyXyxyxyxyxxYY LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxxyxYxyXXXXXXyXXYXXYY xxxxxxxyxyxyxyXXXXXXyXXYY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXXyxYxyxYXXXXXYY xxxxxyXXyxYXXXXXy LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyXXyxYxyxYXXXYxxYYXXy xxxyXXyxYXXXYxxyXXy LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyXXXyXXXYYYYXyxxYXXy xyyyyxY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxxyxxyXXXXXYYYXYXyXyy xxxxxxxyXXXXXYYxyyy LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyxyxYxYxYYYYYXXXXXXYY xxxxxxyxyxYYXYXXXXXXY LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXXXXXyxyxxyyxYxyyXXY xyyyyxY LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyxYXYYXyXYYxyXXXXXXy xyyyyxY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyyxyyxyXXXXXYYXYXYYY xxxxxyxyXXXXXYYXy LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyxxYYYxyxYXXYxYXXXXXY xyxYYYY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyXXXXYxxyXYYYYXXXyXy xyyyyxY LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyxyXXyXYYYYxYXXXXXXy xyyyyxY LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyXXXXYYXyyyyxYxxyyXy xyyyyxY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyXXXYxxyxYxyyyXXyXXy xyyyyxY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxxyXXXXYYYXYXyXYXYXyyy xyxyxyxyxY LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyxyxyxyXXXXyyyyxyyy xxxxxxyXXXXXy LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXXXXyxxyyyyXYXXXYXXy xyxYYYY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxxyXXXXYYxYxyxyxyxyyyy xyxyxyxyxY LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyXYYYXyyxyxYxyyyy xyyyyxYYYYXyyxY LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyxxxYXYxYYxyXXyxyXXy xxxxxxxxxxxxyxy LM 29 rd 1 dr2 2 rd-only 0 
+RDCMP xxxxxyxYXyXXyxYXXXXyxYYY xxxxxyxYXXXXYYY LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyXXXXYxxxYxyyyyXXyXy xyyyyxY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyXXXXXyyxxyyxYxyyXXY xyyyyxY LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyXXXyxxyyyxYxyXXYXXy xyyyyxY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyXYYYYYxYXXYXXXyyyyyy xxxyXyyyyyyXYYYYYY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXXXXXyxyyXYxyyyyxxYY xyyyyxY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyxyXyyyyyXYXXXYXXYYYYY xxyxYYYYYxyyyyy LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyxxYYYYxyXYXyXXXXXXy xyxYYYY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyXXXXXYXXYYXyXYYxxyy xyyyyxY LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyXXXXXYXXyxYxyyyxxyy xyyyyxY LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyxxxyxxxyyyXyXyyyXYYYY xxxxyXy LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXXXXXyxyxxxYxyyyyXXY xyyyyxY LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXXXXYXyxyxYYYYYxyXXy xyxYYYY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyXXXXXyyyXYxyyyyxxYY xyyyyxY LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyXyyxYxyyyyxyxYYYXyXY xyxYxyyyyxYYYXyXY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyxyxyXyXYYYYYxxyyyyy xxyXyXYYYYYxyyyyyxY LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxxxyXyXXYYYYYxyxyyyyyy xyyyyyyxYYYYY LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXXXXYXXyyyXYXyxxyXXy xyxYYYY LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyXXXYxxxyyyyxYXXyXXy xyyyyxY LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxxyxxyXXXXXyyyXYXYXYY xxxxxxxyXXXXXyyxY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyxxyXYXyyyXXYxYXXXXXY xyxYYYY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXXXyXXYYxyxYYxxYXXXy xyxYYYY LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxxyxYYxyxyXXXXXyxyyxyy xxxxxxxyxYXYXXXXXXyy LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyxyXXYXyyyxYYxxYXXYXyyy xyxyxyxyXy LM 38 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyXXXXYXYYxyyXyyxxxyy xyxyxyxyxyyy LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxxxyxyyXXyXyyyyXyyyXXY xyxyyyyyy LM 38 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxyXXXXyXYYYYXXXYYYYXyy xyyyyxY LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXXXYxyXyXYXYYYXYYYXy xyyyyxY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxxxyXyXYXYXyXyxyyyxyyy xyyyyxY LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyxxyXyxyyxYXXXXXYxYxY xxxxxxxxxxyXy LM 38 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyxYYYxyxYXXyyXYYYxxxYY xyxYxYxYxY LM 38 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyXyXYXYXXYYxYxYXXXXyyy xyxyxyxyxY LM 38 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyxxYYxxxxyXYYYYXyyyxYY xxxxxxYxY LM 38 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxxxxyyXYXYYXyyXyyXyXYY xyxyxyxyxY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyxyyXyxxyxyyXYYXXXYYXy xyxyxyxyxyyy LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyxYxyxYYxyxYYXyxyxyyy xxxxxxyxy LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxyXXXXXYXYXYXyyyyXXXXY xxxxxxxxxxxYY LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxxyyxxyxYYYXXXXYXyyy xxyxxyxxyxYxy LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxxyxyyxxyxxyyyyXYYYYY xxxxxxyxy LM 38 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyxYYXXXXyyXXXXYYYXYY xyxyxyxyxyyy LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXyXXYYXXYYYxyyxxyyyy xyxyxyxyXy LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyxYYXyyXXXyyXyxxxYY xyxyxyxyxY LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxyyXYxxxYYxyXXYYXyyXy xyxyxyxyxY LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXYXyyxyxYYXXYYXXXXYYXy xyxyxyxyxY LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyxyyXYYYXXYXyxxyyyyxY xxxyxyxyxyxy LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxyxyxyxYYXyxxyyyXXyyyXY xyxyxyxyXy LM 38 rd 1 dr2 1 rd-only 0 
+RDCMP xxyxyyxYYXyyXYxYXYxYXyyXYY xxxxYXY LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyXXYYXyyXyyXYYXXyxyy xYxYxYxYxYYY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxxyXYXyXYXyXyXXXyyXYYY xyxYxYxYxY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXXXyyXYYXyyxyxYYxxyy xyxyxyxyxyyy LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxyXyyXXYYYYXYXyyxxyyyy xyxyxyxyxyyy LM 38 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXyXyXYYxyxYxyxYYYXyXY xxxxxxYxY LM 38 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxyxyxyyyxYXYYXXXXXyXYY xyxyxyxyxY LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxYXXXYXyxYXyyyxYYYxyxyXYXXYxy xyyyyxYYY LM 44 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxYXYXYXYxyxyXXYxYYxyXyyXyxY xyXyyXyxYYxYY LM 44 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXXyxyXyyyxyyyxYXYYYXYxxYXYXy xxxxyXXXy LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXXXyyyyXYYXyxyyyxyXYYYXYxYYY xxxxyXXXy LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyxxxyXYXXXYXyXYXXYYYXyyyXYxxy xyyyyxYYY LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxyyxYXYYXYxyXXYxYxYxyXyXyXy xyXYYXYYXyxyy LM 41 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXXXYXYxyyxYXYYYXYxyyyxyXyxyy xxxxyXXXy LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxxxyXXYYxyyyxYYYxyXyyxYXXXYXy xyyyyxYYY LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyxYXYYXYxyyxyXXXYxYxYxyXyXyXy xyXYYXYYXyxyy LM 41 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXXXyyxyyyXYYYXYYYXyxyyyxYYXY xxxxyXXXy LM 41 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXXXyyxxYXYYYXYYYXyxyyyxyyXXY xxxxyXXXy LM 44 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXXXyyxxYxyyyxyXYYYXYYYXyyXXY xxxxyXXXy LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxyxxyxyxyXYXXYXXyXyXyXyyxYxYxYxy xxyxxyXYXXYXyXyXyXyxYxYxYxy LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyxyxxxyxYXXXYXXXYYXXXyyyyxYYY xyyyyxYYY LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyxxyXyyyXyyyXYxYYYxYYXXYYXXXY xxxxYXXXY LM 44 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxyxxxyXYXXXYXyxxYXXXyxYYYxyyy xyyyyxYYY LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXXXyyxyxyyxYXYYYXYxyyyxyXYXY xxxxyXXXy LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxxxyXXYYXYYXyyyXYYxyyxYXXXYXy xyyyyxYYY LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXXYXXyXYYYXYxyyyxyyyxYYxxyXy xxxxyXXXy LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxxxyXXXyxYYXyyyXYYXYxxYXXXYXy xyyyyxYYY LM 41 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyxyyyxyyyxYXYYYXYYXXXYXXXXY xxxxyXXXy LM 44 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyxyyyxYYYxYYYxyXyyyXYYXYYXXXY xxxxYXXXY LM 41 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxxxyXXXXyXXXXYYYxYYYxyXyyyXy xxxxYXXXY LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXXXXyXXYxyXyyyXYxYYYxYXyyXy xxxxYXXXY LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyxYXyyXYYYXYYYXyxyyyxYxyXXXXy xxxxyXXXy LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXXXYXXXyxyyyxYXYYYXYxyyxxxyy xxxxyXXXy LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxxyxyxxYYxYXyyXYYYYYXYXYXY xyxyxyxYXYXYXY LM 44 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXXyxxyXYYYXYxyyyxyyyxYYXXYXy xxxxyXXXy LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXXXyyxyyXYYYXYxyyyxyyyxYYYXY xxxxyXXXy LM 41 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxxxyXXyxxYYYXyyyXYXXYxYXXXYXy xyyyyxYYY LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXXXyXyxYYxyyyxyyyxYXYYYXyXY xxxxyXXXy LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXXXyXyyxyyxYXYYYXYxyyyxyXYY xxxxyXXXy LM 41 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyxYYYYxyyyxyyyxYXYYYXyyyXXXXy xxxxyXXXy LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxyxxxyXYXXXYXyxxYXXXYYYXyyyXY xyyyyxYYY LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxxxyXYXXXYXyyyXXYYYXyyyXYxxYY xyyyyxYYY LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxYXXXYXyxYxYYXyyyXYYXyXYXXYxy xyyyyxYYY LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXXyxxyyXYYYXYYYXyxyyyxYXXYXy xxxxyXXXy LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXXXyXYxyxyyyxyyyxYXYYYXYYXy xxxxyXXXy LM 44 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxYXXXYXyxYxyyxYYYxyyXyXYXXYxy xyyyyxYYY LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxxxyXXYxxYYYXyyyXYXXyxYXXXYXy xyyyyxYYY LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxxxyxxxyXyyxyxyyyXYXXYYxYYYXy xyyyxYY LM 44 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxyXyXYXXXYxYYxyXyyyXyxYYYxyXXy xxxxYXXXY LM 50 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxyyyxyyyXyxxYYYXYYYXYXyXXyyyy xxxyXXy LM 41 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxxYXyyyXXYXYXyyyXXYYxxYYYXXYXy xyyyyxYYY LM 50 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxxxyXYXXYYYxyyyXYYXyyyXY xyyyyxYYY LM 41 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxyyXYXYYxyxyxyyXYxYYYXYXXXyXY xyxyxYXYXY LM 47 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyXXXyyXYYxyXXXyyyxyxyxxxyxyyy xxxxyXXXy LM 50 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxYXXXYXyxyyXYxYYYxyXyXYXXYxy xyyyyxYYY LM 44 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyxYXyXXXyXYYYXYYYXyxyyyxyxYXy xxxxyXXXy LM 47 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyxxxyXXyXyxYYxYXXXyXyxYYYXXXy xxxxYXXXY LM 41 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyxYXXYXyXyyyXyyxyXYXXXYxYYxYYY xyyyyxYYY LM 47 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyxYXyxyXXXyyxxyyyxyXYYYXYYYXXy xxxxyXXXy LM 50 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxyxxyyyXyyyXYxYYYXXYXYXXXYXXy xxxxYXXXY LM 38 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXYXXXyyyXyXXXyXyxYxxxYxYYYXYY xxxxyXXXy LM 38 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxYxyxYYYxYXyyyXXyxxyXYXXXYXy xyyyyxYYY LM 47 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyxyXYYYXYYXXXXYxxxYYXyxyyyXXXy xxxxyXXXy LM 44 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyxYXYxyyxyxyyXXyyyXyxxxxyXyXy xxxxyXXXy LM 47 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxxyXXyXXXyyXYYYXYYYxxYXXXyy xxxxyXXXy LM 47 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxxxyXyyxYXXXYYXyXXXYYYxYXyyy xxxxYXXXY LM 44 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyyxyxyyxYXyXXXyxxxxYXYYXXXXyy xxxxyXXXy LM 44 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxyxyyyxyXXXyyXXXyxyXYYYXYYY xxxxyXXXy LM 47 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXXyyyxyyyxYXXXXyxyxyXYYxxxYXY xxxxyXXXy LM 50 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxxyyyxYYYXyyyXYXXyxxyxYYYXYXy xyyyyxYYY LM 47 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyxyyXyXXXyxxYYXYYYXyxyyyxyyy xxxxyXXXy LM 44 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxyXXXyXYxyyxyXXXYXYYxxxYYXYXYY xxxxyXXXy LM 47 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyxxYXXXyyyxyXYYYXYYYXXXy xxxxyXXXy LM 41 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxxxyxxYYxxyxyxxyxyxxyyyXXyXYY xyyyxYY LM 47 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyxYXXXYXyxYYXXYYxYxYYxyXyXyy xxxxYXXXY LM 44 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxYxYYxYXXXyxxyyXYXXXYxYYxYXyXy xxxxYXXXY LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyxyXYYYXYYYxxYYXXyXXXyxxyyXXXy xxxxyXXXy LM 50 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXXXYxyXYYYYXXyy xyyyyxY LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXXyxYXYYxyXYXy xyxYXyxyXYXyXY LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyxYxyyyXXyXXXy xyyyyxY LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXyXyyXYYYYXy xxxxyXy LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXXyyXYXYXYXyXYY xxxxxyXXy LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyXyxxyXXyxYYXXYYY xxxyxYXXYYY LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXXXyyXYxyxYXYXYY xxxxyXXXy LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyxyyyXYYYXyXYYXY xxxxYXY LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyxYYYYxyyXXYXY xxxxYXY LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyxyyxyXXXYYYXyyyy xyXyxyyxyyxyy LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyxxYxyyyyxYYXXXy xxxxyXy LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxYxyxYYYXYxYXXXY xyxYYYY LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyxyyyyXYXXYYXXXY xyxYYYY LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXYxyyxYYYxyyXyy xxxxyXy LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXXYXyyyyxYxxyXy xyyyyxY LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxYxyXXyxYXXyXYYY xxxyxYXXYYY LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXXyyXYXYXyXYXYY xxxxxyXXy LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxyxYXyXYYXXyyxYxYxyy xyXyxYxyXYxyyxY LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyxxyXXXyXyXYXYY xxxxxyXXXyyxY LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXXXyXyxYxyyy xyyyyxY LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXXXyyxyXYYYYXXY xyyyyxY LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXyXXYXyyyXXXYYY xxYXYXyyyxYYYxy LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXXXyyxYXyXYYYXY xyyyyxY LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXXyXYYYXyXYxYXy xyyyyxY LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXXXyyxyyxYxyyXY xyyyyxY LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXXyXXXXYYYxYxyy xxxxYxyXXXXYYYxyy LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxxyxxyXyxYYYXXyyy xxxyXYYYXyyy LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXyyxYXyyyXYYYXY xxxxyXy LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxYxYXXYYXXyXXyyy xxxYXXYYYxxyy LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyxyxxyyXYYYYxy xxxxxxxxxxxyxxxxxxy LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyXyxYxyXYXYXyyXY xxYXyyXYxYXyyXY LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXXyxxYxyyyyXYXy xyyyyxY LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXyXyxYYYxyyy xxxxyXy LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXYXYXyyyXYYYxyy xxxxyXy LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxxyXXXyXXYxyyyy xyyyyxY LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXXyxxyyyyxYXYXy xyyyyxY LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXyXyxyyyyxYYYY xxxxyXy LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyXyXXyyxYYYxyy xxxxyXy LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyxyXyXXYXXXXyxYY xxxxxyxxYXYXXXXXY LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyXXyXYYxyxYYxYXXy xyxYYYY LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyxyxyyXyXXXyxYY xyxyxyxyxyyy LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyXXYYYxyXXyxxyxxyy xxxyxyxyxyxy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXXyXXYxYXXYYYYXy xyxyxyxyXy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyXXyyyXYxYXYXYXXYY xxxyxyxyxyxy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXyyXYYXyXYxxxxyy xxxxyXy LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyxyyXyXYYxyyyxYY xxxxyXy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxyxYxYYYXyxYYxxYY xyxYxYxYxY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxyXYXXYYYXyyxxyXy xyxyxyxyXy LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyXXyxyXXYYxYXYXyXY xyxyxyxyxY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyxyyXYXyXYXXYYY xxxxYXY LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXYXyxxxyXyXyyxYY xxxxyXy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyyxYXYXyXXYXyyy xyxyyyyyy LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyXYXYYYYXyyyyXY xxxxYXY LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXYYYXXXyXyxYxYY xYxYYYYYY LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyXXYXyXyxxYYYXyXY xyyyyxY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyXyXyxyxxyyyyyXY xyxyxyxyXy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxyXYXyXyXYXyxxxYY xxxxxyy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyxxyXYxyyXYYYxy xxxxxxxxxyxxxxy LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyxYxYYYXYXyXyXy xxxxxYY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyXyxyXyXyXYxyyyy xxyyyyy LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxyXYYYxyXXyxYxyXy xxxyxyxyxyxy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXyXXXyxxyXYYYYXy xxxxyXXXy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxxxyyyxxYYxyxyxY xxxxxxxyy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyyxYxYxYXYXyyXYY xxxYxYxYxYxY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXyxYYXyXXYXYXyXy xyxYxYxYxY LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXXYxxYXYXyxYYYY xyxYYYY LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxyxYYYYXyXyXXY xyxYxYxYxY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXXXYXyXYxYYXyyXy xyxYxYxYxY LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyXyyxyxYxYYXXXYxYY xyxYxYxYxY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXyyXYYXYXYYYXYXy xyxyxyxyxyyy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxyxxYxYXYXXyyXyXYXYYXXyXyxyxxYY xxyxxYXYXXyyXXYXYxYXyXyxyxxYY LM 41 rd 3 dr2 3 rd-only 0 
+RDCMP xxyxxyxYxYxYYXYxyxyyxyXyXyXXYXXY xxyxYxYxYYXYxyyxyyXyXyXYXXYxy LM 47 rd 3 dr2 3 rd-only 0 
+RDCMP xxyxxyxyxyXYXXYXYxYxYxyyXyXyXyy xxyxxyXYXXYYxYxYxyXyXyXyy LM 44 rd 2 dr2 2 rd-only 0 
+RDCMP xxyxxyxyyXyxYxYxYxyXyXYXXYXXYXy xxyxxyXYXXYXy LM 41 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxYXYXYXYxyxyXyXyyXyxYYxYY xyXyyXyxYYxYY LM 41 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyXyXyXyxYxYxYXYXYYXYxyyxyy xyXYYXYYXyxyy LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXyyXyyXyXYXyyyxyxxYYxYYxYY xxYYxYYxYYxyyXyyXyyXXYXyxy LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXyyyXyyyXyXYxYYYxYYYXXXYY xxxxyXyyyXyyxYYYxYYYxYXXXXy LM 32 rd 3 dr2 3 rd-only 0 
+RDCMP xxxxyxyyxyyXXXYXyxyyyxyyyXYYYXY xxxxyxyXXXXyxyyyxyXYYYXY LM 41 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXyyXyyXXXXYYxYYYxyyyXyyyXy xxxxYYXXXYYxYYYxYXyyyXyy LM 41 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxyxyxxYYxYYxYxyXyyXYXYXYXY xxYYxYXyyXyyXXYXYXYXyxyxy LM 44 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyxyxyxYXYXYXYXXyXyyXyxYYxYY xyXyyXyxYYxYY LM 41 rd 2 dr2 2 rd-only 0 
+RDCMP xxyxyxyXyXXyXyxYYXYXYXyXyy xxYYXYXYXyXYxYxyxyxyyXY LM 38 rd 3 dr2 3 rd-only 0 
+RDCMP xxxxyXyXyXyxYxYxYXXyyxyyxYXYYXY xyXYYXYYXyxyy LM 41 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxxyxyxxYYxYXyyXYYYYYXYXYXY xyxyxyxYXYXYXY LM 44 rd 1 dr2 2 rd-only 0 
+RDCMP xxxyxyXYYXYYXyxyXXYxYxYxyXyXyXy xyXYYXYYXyxyy LM 41 rd 2 dr2 2 rd-only 0 
+RDCMP xxyxxyXYXXYXYYxYXyXyXyXYxYxyy xxyxxyXYXXYXy LM 41 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxyxyxYxYYxYYxYxyXyyXXYXYXY xxYYxYXyyXyyXXYXYXYXyxyxy LM 44 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxyyxYXYYXYxyXXYxYxYxyXyXyXy xyXYYXYYXyxyy LM 41 rd 2 dr2 2 rd-only 0 
+RDCMP xxyxxyxyxYxYxYXyXyXyXYYXXYXXYXy xxyxxyXYXXYXy LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxxxyxxyxyXXYXXXYXXyyyXXXYYY xxxyxxxyXXYXXXYXXyyyXYYYxxy LM 44 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXyXyXyxYxYxYXXYXYYXYxyyxyy xyXYYXYYXyxyy LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxyxxyxyyxYxYxYxyXyXyXYXXYXXYXy xxyxxyXYXXYXy LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxxxyxxYYYxxyxxyxyyyXXXYXXXY xxxyxxYYYxxyyyyXXYXXXYxy LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXYxYYxYYxYXXXyXyyyXYYYxYYY xxxyXyXXXyXyyyXyxYYYxY LM 44 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXyXyXyxYxYxYXXyyxYXYYXYxyy xyXYYXYYXyxyy LM 41 rd 2 dr2 2 rd-only 0 
+RDCMP xxyxxYxYXYXXyyXXYXYxYXXyyxyxYxYY xxyxxYXYXXyyXXYXYxYXyXyxyxxYY LM 41 rd 3 dr2 3 rd-only 0 
+RDCMP xxxxyXyXyXyxYxYxYXXyXYYXYYXyxyy xyXYYXYYXyxyy LM 41 rd 2 dr2 2 rd-only 0 
+RDCMP xxyxyxyXyxxYYXYXYXyXyxYxYY xxyxyxyXyxYYXYXYXyXyxYY LM 38 rd 3 dr2 3 rd-only 0 
+RDCMP xxxxyyxyyxyXXXyyyxyyyxyyXYYYXYY xxxxyyXXXyyxyyyxyXYYYXYY LM 41 rd 2 dr2 2 rd-only 0 
+RDCMP xxyxxyxyXyXyXyxyxyxYxYxYYXXY xxyyXyXyXYYxYxYYXXYXy LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxyxyxYYxYYxYYxYxYxyyXyyXXYXY xxYYxYYXyyyXyyXXYXYXyxy LM 44 rd 2 dr2 2 rd-only 0 
+RDCMP xxyxxyxyyXyXyxYxYxYxyXYXXYXXYXy xxyxxyXYXXYXy LM 41 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyxyyxyyXXXyyxyyyxyyXYYYXY xxxxyxyXXXXyxyyyxyXYYYXY LM 41 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXyyyXyyyXyXyXYxYYYxYYXXXXYY xxxxyXyyyXyyxYYYxYYYxYXXXXy LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxyxyxYYxYYxYYxYxyXyyXyXYXYXY xyxyxyxYxYYxYYxyXyyXyXYXYXY LM 47 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyxyXXXXYYYXYxyyxyyxyyyxyyyxY xxxxxyXXXXYYYXYxyyyxyyy LM 44 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXYxYYYxYYYXyyyXyXXXYxYYxYY xxxYxYYYxyXyyyXyXXXyXy LM 44 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyXyxYYxYYxyXyXXyxyxyxYXYXYXY xyXyyXyxYYxYY LM 41 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXyyyXyyxYxYYxYYYxYYXXXXyyy xxxxyXyyyXyyxYYYxYYYxYXXXXy LM 44 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxxxyxYYYXXYXYXXXYxyyyXyxYYY xxxxYXXXY LM 44 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyxxyXXXyXyXYYYXYxyyyxyyyxY xxxxyXXXy LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxxxxxyXXyyyxyyyyXXXyXXYXYYY xxxxyXXXy LM 41 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXXyXYYYXyxyyyxyXYYYYXy xxxxyXXXy LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyxYYXYYXXXXYxxxxyyyxyyyXXyyy xxxxyXXXy LM 47 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxYXXyXyXyyxxxYYxyXyyXXXYYYXy xxxxYXXXY LM 44 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxyxyyXyXXXyXYXYxxxyxyyyxY xxxxyXXXy LM 41 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyxYXYXYYxxYYXXXyyxyxyyXXXyyy xxxxyXXXy LM 38 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXyyxxxxYYXYxyyXXXXYYXYXYXy xxxxyXXXy LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyxYYXyXXXYXYXYYXyXXXYYxxxyy xxxxyXXXy LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxyyyXXyxxxYxyyXXXyxyyxyyxYXY xxxxyXXXy LM 44 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyyXXyXYXYxxxYYXXXyyxyyyxYXYY xxxxyXXXy LM 44 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxxxyxxYYYXyxyyXXYYxyyXXXYXy xyyyxYY LM 44 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXyxyXyxyyyxyyXYxYYXYYYXYXy xyXYYYXYYYXyxyyy LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxxyyyXYxYYYXXXyXYxYxYXXXy xxxxYXXXY LM 41 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyXyxyXXXyyXyxyXYYXYXYYxxYYY xxxxyXXXy LM 44 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxYYXXXyyXyxYXXyxxxyXXYYxYY xxxxYXXXY LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXXXYYYXXXYxyyXYxYYYxxxxyXY xxxxYXXXY LM 41 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyxxyyyXXXXYxYxYXYXXXYxYxYYY xxxxYXXXY LM 38 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXXXYXyyXyXyyxxyyXXXYY xxxxYXXXY LM 38 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyxxxyXXyXXXYYYxyXyyXXXYYxyXy xxxxYXXXY LM 44 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyxyxxxyxyyyXXyXXXyyXYYYXY xxxxyXXXy LM 41 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyxxyyyxyyXYYYXYYYXYYXyXXXXy xyXYYYXYYYXyxyyy LM 38 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxxxYXYXXyyyXYXXYYXYXXXyyyxYY xyyyyxYYY LM 47 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxxYXXXYxyXyyyXYxYYYxYXyyXXXy xxxxYXXXY LM 44 rd 1 dr2 1 rd-only 0 
+RDCMP xxyxxyxYXXYXXYYxYxxyXyXyXyyxY xyXyXyXyxYxYxY LM 38 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxyxyxYYXXyyXyyXYxYYYXYXYXXy xyxyxyxYXYXYXY LM 44 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxyxYYYxYYYxyXXXXYYXXXYxyy xxxxYXXXY LM 38 rd 1 dr2 1 rd-only 0 
+RDCMP xxyxxyxYxYxYxyyxyyXXyXyXYYXXYxy xyXyXyxYxY LM 44 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyxYYxxxyXXyyxxxYXXXyyyXXyyy xxxxyXXXy LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxxyXYYYXyyxyxyxYxyyyy xyyyyxYYYYXyyxY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyXXXXXyyxyyXYYYYXYXY xyyyyxY LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxxyxxYYYYxyXYXYXXXXXY xyxYYYY LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXXXXyxxxYYYYxyXXYXXy xyxYYYY LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyxYXYxxxYYxyXXXXyxyXY xxxxxxxxxxYXY LM 32 rd 1 dr2 2 rd-only 0 
+RDCMP xxxxxyxYYxYYYxYYYxyXXXXY xyxYYYY LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxxyXXXXXyXYxyyxYxyyXy xyyyyxY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyxyXyyyxYxyxYXXXXXXy xyyyyxY LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxxyXXXXXXyXXyxyxYYYYY xyxYYYY LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyxYXyXXyxYXXXXyxYYY xxxxxyxYXXXXYYY LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyyxxyyxYYxyxYXyXYYxyy xxyyxYYYXyyXYYxyy LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyXXXXXyyyxYXyXYYYXYY xyyyyxY LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyXXyxYxYYXXXyxYxyyxYXXy xyyyyxY LM 32 rd 1 dr2 2 rd-only 0 
+RDCMP xxxxyXyxYYYYXyxyXYXYXyxyXY xyxYYYY LM 32 rd 1 dr2 2 rd-only 0 
+RDCMP xxxxxxxxyXXXXXXyXXXYxyxYYY xyxYYYY LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyXXXXYYXyyyyxYxxyyXy xyyyyxY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyxyxyXXXXYYYYYXyyyyXy xxxxxyXXXXYxyXy LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyxYXYxyyyyxxyXXXXXXy xyyyyxY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyxxyXyyXXXyyXYXYXYxxxYY xxxxYYxxxyXyyXXXy LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyXXXXYxxxyyyyxYXXyXy xyyyyxY LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyxyxxyXXXXyyyyyy xxxxxxyXXXXXy LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxxyxyyyxYxyXYXyXXXXXy xyyyyxY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXXXXXyxyxxyXYYYYXXXY xyyyyxY LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyXXXXYxxyXYYYYXXXyXy xyyyyxY LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxxxyXXXXXXyXXXYYxyxYY xyxYYYY LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxxxxyXXXXXyXXXYYYXyXY xyyyyxY LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyXXXXYxxYYYYXyXXXyXy xyyyyxY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyXXXXYxxyyyxYxyXXyXy xyyyyxY LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyxyXXYYYYXyxYXXXXXXy xyyyyxY LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXXXXXyxyyyxyyyyxYYYY xyyyyxY LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXXXyxxxyxYYYYXXYXXXy xyxYYYY LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyXXXXXyyxxyyyxYxyXXY xyyyyxY LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxyXyyXXYXYxYYxYXXYxyy xxxyXyyXXYxYYxYXXXY LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXXXXYxxyyXYXyyXXyXXy xyxYYYY LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyxxYXYxxYYxyXXXyxyXXY xxxxxxxxxxYXY LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyxxyxYYYYXYXyXXXXXXy xyxYYYY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXXXXXyxyyxyyyxYxyXYY xyyyyxY LM 38 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxyXXXXXyxyxYxYxyyyyyXY xyyyyxY LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyXYYXyXYxyxyyxYxyyy xyyxYxyyyxYYYXyXY LM 35 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxxxyyxYYxxYYxYxYYXyyXYY xyxYYXyyXYYxyyxYY LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP xxxxyXyxxyyyXYYXXYYxyyyXY xyxyxyxyXy LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyXXXyxyXXYxxYXYxxyxYY xxxxxxxxxxYXY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxxyXXYxyyXyXXYYYYY xyxYxYxYxY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyxyXyXXyyxYXXXXXY xYxYYYYYY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxyXYXYXyxyXXYxYYYYY xyxYYYY LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXYxYxYxyyxYxyxYxyxYYY xxxxxxYxY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxyxxYXyXXyxYYYXXXXXY xyXyXyXyxY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyXyxYYYYXXXYxYYXyXy xYxYYYYYY LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXXXYxYYxyXXyXYYXy xyyyyxY LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxyXyXYxyxYYYYXyyyyy xxxxyXy LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyXXYYXyyXYXyyxxxYYxxYY xyxYxYxYxY LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxyxYxyXXXXYxyyyyyXYXy xxxxxxyXXXXXy LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXYxYXXyXYYYXyyyxxyyy xyxyxyxyXy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyXyxyXXYxYXXYYYXXyXYYY xyyyyxY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxyXXXXyxYxYYYYxyyXXY xyxYxYxYxY LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxyxyxYXyXyXYXYxYxyxYxYXyy xxxxxyy LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyXXXyyyyyXXYYYYYXy xyxYYYY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyxYxyyXXyxxxYXYxxYXXXy xxxxxxxxxyXXy LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyxYxyyXyxxxyXYxYXXXXY xxxxxxxxxxyXy LM 38 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxyXXyyXXYxxYYXyy xyxyxyxyxY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyXyxyyXYXyXYYxxYxyxYxyy xxxxyXy LM 38 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxyXXYYXXyyXYYxYxYY xYxYxYxYxYYY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyxYxyyyXyXYxYXXXXXY xyyyyxY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxyXYYXyyXXXyyxyxxxYY xyxyxyxyxY LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxxyXyxyxyxyxyyyXXyyy xyxyxyxyxyyy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyyxyXXYYXXYYXYYxYxyy xyxYxYxYxY LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyXXXXYxyxYXYXyyXXy xyxYYYY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxyXyyyyyxYxyXXXXyyyy xyxyyyyyy LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxyXXXyxxYXyyyyXYXY xyxyyyyyy LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxxyxYYYXXXXYYXY xyxYYYY LM 29 rd 1 dr2 1 rd-only 0 
+# rdcmp {'lines': 402, 'found words': 646, 'nontrivial lines': 238}
+## [s3 150]
+S3CMP xxxxxxxyXXXXyxYYXYYYY xYxYxYxYxYYY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxyxyyXyXXXyyXXyxYYxxYY xyxyxyxyxyyy L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyxyXyXYYXYxxYXYxxYXXXy xyxYYYY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXYYxyyXXyyy xyxyxyxyxyyy L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyyxxxYXXXXYYYXYY xYxYxYxYxYYY L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxyyXYxyyxYXXXXXYYxy xyxyxyxyxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyxxYYXYxyxYxyXXY xyxYxYxYxY L 27 3(n-P3) 24 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyXXyxyXYxxYXyyXYXXY xyxYYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyxyxYxyxyXyXYXYXyXyXYxYY xxxxxyy L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyyXyxYYYXYXyXYXYxYY xyxyxyxyxyyy L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxxyyxYXXXXYXyyXyy xyxyxyxyxyyy L 27 3(n-P3) 24 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyyXXyxyxYYXyXYXY xyxYxYxYxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyyXyxxYxyxYYXYXYxYY xyxYxYxYxY L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyyXXXYxyxyyXyxxxYYXYY xyxyxyxyxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyxyXXYxyxyyXYYYXYXy xyxYYYY L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyxyyXyXYYXXXY xyxYxYxYxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXyyXyyXyxxxYYYY xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYYYxYxyXXXXYYXXYxyy xYxYxYxYxYYY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXYxYXYYYYXyXy xYxYYYYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyxYxyyyxYYYXXXXXXYXyy xyxyxyxyxY L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyXYYXyyXXyxYYxxYYxYY xYxYxYxYxYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyyxxYxYYXYYYYXXXXyyy xyxYxYxYxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyXXyXYYXYxYXXYxxyXy xyyyyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYYYYXXYYXXYXyxxyy xyXyXyXyXy L 27 3(n-P3) 24 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxxyxYxyyxYYYYYYXy xxxxxxYxY L 27 3(n-P3) 24 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyxxyXyyXYYYXyxxxyxYxyyy xxxxyXy L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyXyyXyxxYXXYxYYxYYXyXYY xYxYYYYYY L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXXyyyyyXYXYY xyxyyyyyy L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyxyyXXXyyXXYxyyxxxYY xyxyxyxyxyyy L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxxxyyXXyXYYXXXyyy xyxyxyxyxyyy L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyxYYYXyyXYXyyXYXyXYYXYXy xxxxxxyxy L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYXyyxxyyXYYYXXYYYXY xyXyXyXyXy L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyyXYYYxyxyyXYxyyxYY xyxyxyxyxY L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyyyyXXXyxyXyyyy xyxyyyyyy L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxxyXyyXXXYXYYYY xyxYxYxYxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxYXXXXXyyXYXyXy xxxxxxYXXXXXY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXyxyyXYXYYYYXY xyxYYYY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXXYYxYxyxYYXy xyxYxYxYxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyyXXXXXyyXYXYYxYYXYY xyxyxyxyxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXYxyxyyyyXYXyXXY xyxyxyxyxyyy L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXYxYXyyyXYYYXyXy xyxYxYxYxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYXXXXyyXXyXYYYXYxYY xxxxxxYXXXXyyXy L 27 3(n-P3) 24 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyyxYxYYXyxYYYXXXXyyyxYY xyxYxYxYxY L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxyyXXyyXYYXXXXYxYYXyXy xyxYxYxYxY L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYXXXXyyyXYXyxxxxYYYY xxxxxxYxY L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyXyyXyXyXyxyXyyXXXYxyyy xYxYYYYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXYxyyyxyxYxyXXYYXy xyxyxyxyxyyy L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxxyXXyyXXYXYxYYXY xyxYxYxYxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyyXyxYxyXyxxyXYxYXyXYXyy xxxyXXy L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyyxyXYXyXYYYXXXXYYXYxyy xyxyxyxyxY L 27 3(n-P3) 24 cap 47 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYYXXXYYXXyxxxYY xYxYxYxYxYYY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxyXyxyXYXyXYxyxYxyxYXyXYY xxxxyXy L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYYXyXyXYYXXXyxxxxyy xyxyxyxyxY L 27 3(n-P3) 21 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXYYXXXXYxyyXYXyyy xyxYxYxYxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxyyXYYYxxxyXXXXYYY xyxYxYxYxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyXXYxxyXyXYxyyxYXYxYXXy xyyyyxY L 27 3(n-P3) 24 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyXXyyXYYXXYYXXYXyyxxyy xyxYxYxYxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXyXXyxYxxYXXXYxyyyxYY xxxxyXy L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyyxxyyxxyXyyXXXYXYY xyxyxyxyxyyy L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxyyyxYxYXXXYYXXXYxyy xyxyxyxyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXYYXYYXXXXyyyXYY xyxyxyxyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXYYXYxyyXyxyxxyy xyxyxyxyxyyy L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyXYXyxYxYxyxyxYxYxyyy xxxxxyy L 27 3(n-P3) 24 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXYYXYYXXXyyXYXyyxYY xyxyxyxyxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyyyxYXXyxyXYXXYYYXXXyyy xyXyXyXyXy L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxyxYxyyxYYXyXYXyXYYxyXy xxxxyXy L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXYYXyyXyxYYxyxyyXyxYY xyxyxyxyxY L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyxyxyyyxyxyyXXXXYxYY xyxyxyxyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYYxyxYYxyyXYXyXYxYXY xxxxYXY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyxyXYXYxYXXXXyxxYYYY xxxxxYXYxYXXXXy L 27 3(n-P3) 24 cap 47 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyXYxyxyxYxYYxyxyXyXYXy xyxyxYxYXYXyXYXyXYXyXY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXYxxyxYxyxYxyXYY xYxyxYxxxxxxxYxxxxxxxYxxxxxx L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 0 dr2 0 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxYxxYXXXYYYYXyyyy xxxxxxYxY L 27 3(n-P3) 24 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYXXXXYYxxYYYYXyyy xyXyXyXyXy L 27 3(n-P3) 24 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxyxYXyXyXYXYxyxYxyxYxYXyy xxxxxyy L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxyxYYXXyxyXXYYxyxYXyXYXyy xxxxYXY L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyyXXXyXXXXYYYXYYxyyy xxxxxyXYYYYYYYxyyy L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXXyyXYYYYXYXYY xyxyxyxyxyyy L 27 3(n-P3) 24 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyXYYXyyxYxyyxYxyxYXy xxxxyXy L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyyxxYXyyXXyyXyxYYxYY xyxyxyxyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxYYYYXXyyXXXyxxYY xyxYxYxYxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXyyXXyyyxYYYYXy xyxyxyxyXy L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXXXXYXyyxYxxyyy xyxyxyxyxyyy L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyXYXyXyXYXYxYxyxyxYYY xxxxxYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXYxyyyxYxYXyXYXy xyyyyxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxxyyxYYYXXYYYYXy xxxYxYxYxYxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXYXYXyXXYYXyyXXYxYYxyy xyxyxyxyxY L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXYxyxYYYxyyyxYXXXXYYXy xyxYxYxYxY L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxYYxYXXXXYYYXyyxYxyyy xxxxxxYxY L 27 3(n-P3) 21 cap 47 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXYXYYxyXXYYXy xyxYxYxYxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYYXXyyXXYYXXXXY xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyXXYYXXyxxYxYxYYXyXYxxyy xyxYxYxYxY L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyxYYYXXYYXYXXyyyyXY xxxxxxyxy L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXyyXXXXyyXXYYxxYYXy xyxYxYxYxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXYxyxYYxyXXYxyxYYYXY xyxYYYY L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXYYXXXXXYYxyyXXyXyyyy xYxYxYxYxYYY L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXXyyyxyyXyXYXYY xYxYYYYYY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyxYxyxYXXXYYYxYY xyxYxYxYxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxxxyXXXXyXXYxyyXY xyxyxyxyxY L 27 3(n-P3) 24 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyxYxyxYXXYYYXyXYXy xxYxxYxxYxyxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxYYXYXYXyyXXXyyXXXy xyxYxYxYxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyyXYYYXYXyXyxyyxYY xyxYxYxYxY L 27 3(n-P3) 24 cap 47 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyyxYXXXXYXYYxYYxyy xyxYxYxYxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyXXXyxYYYxyxYXYXYxxxYXY xyxYYYY L 27 3(n-P3) 24 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXYxyxYxYxYXXyxyyXYXy xyxyxyxyxY L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXXXyyXYxYxxYXYYY xYxYYYYYY L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyxyyXXYYYYXXXY xyxYxYxYxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXyXyXXYxyyyxYYYYXy xyyyyxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyxyxYxYXyyXXXXyxyxyxY xyxyxyxyxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXYYYYYXyXYXyyy xxxxyXy L 27 3(n-P3) 21 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXYXyXyXYXyXyxyxYxyxYYY xxxxxyy L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyxYxyyyxxYYYXyXYxyxyy xyyxYxyyyxYYYXyXY L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyyXyxyXYYYXyXYXYxYY xyxyxyxyxY L 27 3(n-P3) 21 cap 47 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXYYxYYYxyXXXXyXYY xYxYxYxYxYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyxYxyxyXXXyyXyyXXYxYYxYY xyxyxyxyxY L 27 3(n-P3) 21 cap 47 full 0 strong 0 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXyxxxyXyyxyXYY xyxyxyxyxyyy L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxxYXYXXXXYYYYYXyyyyy xxxxYXY L 27 3(n-P3) 21 cap 47 full 1 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyyXXXXXYxYYYxYxyyy xyxyxyxyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxyXyXYXYXyxYxYxYxyxyxyXYY xxxxxYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyxYYxxYYYXyyXXyyXYxyxyXy xxxyxyxyxyxy L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyxyXyxYYXXYYYXXYXyyxxyyy xyxyxyxyXy L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXyxxyxYYxyyXXY xyxyxyxyxY L 27 3(n-P3) 21 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyxxYXYYYXXYYYXyxxyyyXY xyXyXyXyXy L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXyxyXYXYYYXyXY xyxyxyxyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXYYYXXYxyyXXyyyy xyXyXyXyXy L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxxxyXYXyyxYxyxYxyyyXY xxxxxxyxy L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYxyyXYXXXXyyXXYYYYXXY xyxyxyxyxY L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXyyXXYYXYYXYYXy xyxyxyxyxY L 27 3(n-P3) 24 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXyxYxyyXyxYY xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxxxxYXXXXyyyyXYYXyXYY xxxxyXy L 27 3(n-P3) 24 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXyyyyXyxYY xyxyxyxyxyyy L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxYYYxyyyxYXXXXXyyXY xyxyxyxyxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyxYxyxyxYxyXXXyyXy xyxyxyxyxY L 27 3(n-P3) 21 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxyyXXXXyxyxYxYxYXXYYXY xyxYxYxYxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyXXyyXXyXYYxYXXXyxYxyyXY xyxYxYxYxY L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyxyxYxyxYxYxyxYXyXyXYxyy xxxxxyy L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXYYXXXXXyyyyxxyxYY xyxyxyxyxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxxyyXYXXXXYYYxyyXYY xyxYxYxYxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyxyxYxyxyXYXyXyXYXyXYxYY xxxxxyy L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyxyxYxyXXXyyXyyXXYxYYxYY xyxyxyxyxY L 27 3(n-P3) 21 cap 47 full 0 strong 0 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxyxyXYXyXyXYxyxyxYxYxyXYY xxxxxyy L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXYXyXyXYXyXyxYxyxyxYYY xxxxxyy L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxxYxYYXyXyyXXXXyyXXXXY xyxYxYxYxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyXyxyXyxYYxYXYxYXYYXyXY xYxYYYYYY L 27 3(n-P3) 24 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyyXYxyXyyxYxxYY xyxyxyxyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXyyxyxYXXXXXYYYYxyyy xyxyxyxyxY L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyXYXyyxYXYYXXXYYXXYxyy xyxyxyxyxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXYYYXXXyyyyyXY xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXyxYYYXyyyXyXyXY xYxYxYxYxYYY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXYYXyxYY xyxYxYxYxY L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+# s3cmp {'lines': 150, 'strong u': 148, 'ball at budget': 1, 'ball words >= 3(n-P3)': 0, 'lines with ball-only': 0, 'lines with a ball word >= 3(n-P3)': 0}
+## [s3 500]
+S3CMP xxxxxxyXXXYYYYxYXY xyxYYYY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXyyyyxYXy xyyyyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXyxYYYYXy xyxYYYY L 27 3(n-P3) 24 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyxyXXXXYYYY xyxYYYY L 27 3(n-P3) 24 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXYxyyyxyXy xyyyyxY L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXYYXyyyXY xyxYYYY L 27 3(n-P3) 24 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXYxyyyxYXY xyyyyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXYxyyyxYXXY xyyyyxY L 27 3(n-P3) 24 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXyyXXXYxyyy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyxyXXXYxyyy xyyyyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXyxyxYYXy xyxyxyxyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXYxyxyyXY xyxyxyxyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXYxxyxyyXY xyxyxyxyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXYxxxyxyyXY xyxyxyxyxY L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxyyXYxxxyXXXXY xyxyxyxyxY L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyxyyXYxYXXXXy xyxyxyxyxY L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxyyXYxxyXXXXY xyxyxyxyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyxyyXyxYXXXXY xyxyxyxyxY L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyxyyXYxyXXXXY xyxyxyxyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyxyXyyXXXYxYY xyyyyxY L 27 3(n-P3) 24 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyxYYXXXXXyxyy xyxyxyxyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXYxYYXyXY xyxYxYxYxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXyyXyXYXY xyyyyxY L 27 3(n-P3) 21 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXyXYYxYXY xyxYxYxYxY L 27 3(n-P3) 21 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXYXyXyyXY xyyyyxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyxYYXyxyXXXXy xyxyxyxyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXyxYXXYXyy xyxyxyXYXy L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXyXYXXYxyy xyxyxyXYXy L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXyxYYxyy xyxyxyxyxY L 27 3(n-P3) 21 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyxYYxxyy xyxyxyxyxY L 27 3(n-P3) 24 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyxxYYxyy xyxyxyxyxY L 27 3(n-P3) 24 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXYYXXXyxxxYY xyxYxYxYxY L 27 3(n-P3) 21 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXYYXyxxYY xyxYxYxYxY L 27 3(n-P3) 24 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXYYXyxYY xyxYxYxYxY L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXyyXYYXy xyxyxyxyxY L 27 3(n-P3) 21 cap 41 full 1 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXyXYXXXYxyy xxyxxyxxyXYXy L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyxYxxyyxxYXy xxxxxxyxxxxxxyxxxxxxyXYXy L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXyxYXXXYXyy xxyxxyxxyXYXy L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXYYXXyxYY xyxYxYxYxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxYxyXYYYXyyyyy xxxxyXy L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxYxyyyyyXYYYXy xxxxyXy L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxYXyXYYYxyyyyy xxxxyXy L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxYYXyXYYxyyyyy xxxxyXy L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxYYYXyXYxyyyyy xxxxyXy L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXYYYYXyXYXyyyy xxxxyXy L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyyXXXXYYYYYXy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXYYYYYXXyyXy xyyyyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyyXYXyXYYYYXyyy xxxxyXy L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyyXYYXyXYYYXyyy xxxxyXy L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyyXYYYXyxYxyyyy xxxxyXy L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyyXYYYXyXYYXyyy xxxxyXy L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyyXYYYYXyXYXyyy xxxxyXy L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXYYYYYXXXyyXy xyyyyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXYYYYYXyxyXy xyxYYYY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXyxyXYYYYYXXy xyxYYYY L 27 3(n-P3) 24 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXyxyXYYYYYXy xyxYYYY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXYYYxyxYYYYXyy xxxxYXY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyxxYXXyyyyyXY xyyyyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyxyXXXYYYYYXy xyxYYYY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXyxyXXYYYYYXy xyxYYYY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyyyyxYYxYXY xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyyyyxYYxYXXY xyyyyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyxyyxYYYYXXY xyxYYYY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXyyyxYxyyyxYYY xxxxyXy L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyxYxyyyyXXXXXy xyyyyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXXyxYxyyyy xyyyyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXXyxxYxyyyy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXYYYYXyXXy xyyyyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXyyyyXYXXXy xyxYYYY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXyXYYYYXXy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXXyXYYYYXy xyyyyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXYYYYxyXYYXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXYxyyyxYxyyyXYY xxxxyXy L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyxxYXXyyyyxYXy xyyyyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyxYXXyyyyxYXy xyyyyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXyxyXyxYYYYXXY xyxYYYY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXYXyyyxYxyyyxYY xxxxyXy L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXyyXXYxyyyyXY xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXYYxyyyxYxyyyXY xxxxyXy L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXYxyyyyXYxxyXy xyyyyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXyXyXXYYYY xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXYxYYxYXXXyyyy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXYxYYxYXXyyyy xyyyyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyyyyxYXYYXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXyyXXYxYXyyyy xyyyyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyyXXXYxYXYYYXy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyxyyyxYXXYxyXy xyyyyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXYXyXyxyyy xyyyyxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxYxyyyxyXXXXXy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXYxYXyyXYYYXy xyyyyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyXXXyxxYXYYXyyyXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyXXXyxxYXyyyXYYXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyxYXyyyXYYXY xyxYYYY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXYxYXXyyXYYYXy xyyyyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXYxYXXXyyXYYYXy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXXyyyxYxyy xyyyyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXXyyxYxyyy xyyyyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXXyxyxYxyyy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXYYYXyXYXy xyyyyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXYYYXyXYXXy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXyXYXyyyXXXy xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXYXyXYYYXXy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXYXyXYYYXy xyyyyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXyyyxYxyXy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXyyyxYxyXXy xyyyyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXyxYxyyyXXy xyyyyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXyxYxyyyXy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXYXYXyyyXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXYxxyyyXYXXY xyxYYYY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYYYXXXXYxxxYXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxYYYXyxyXXXXXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyXXYxyyyxYXyxxyXy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyXyxxyXXYxyyyxYXy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyXXYxYXXYxyyyxYXy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyXXXyxYXyyyXYxYXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXyXyXYxyyy xyyyyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyXXXyxYYYxyXyxYXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyXyxYXXXYxyyyxYXY xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXyXyXXYxyyy xyyyyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyxyXyxYXXYxyyy xyyyyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyXXyxYYYxxYXYxYXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXyxYYYxxYXYYXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyyXXYxYXXYYYXy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxxyXXXYYXYXYYY xyxYYYY L 27 3(n-P3) 24 cap 43 full 1 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXYxYXYYXyXXy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXXyxyyxYxyy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXYYXyXYYXXy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXyyXYXyyXXXy xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXyyxYxyyXy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXYYxyxYYXXy xyxYYYY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXYYxyxYYXXXy xyxYYYY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXYYXyXYXyy xyxYYYY L 27 3(n-P3) 21 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXYxxyyXYXyXY xyxYYYY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyxyXXyXYXyy xyxYYYY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYxyyXXXYxYXXXy xyyyyxY L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYxyyXXYxYXXXXy xyyyyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXyXYXyyxYXY xyxYYYY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyxYYxyxYXXY xyxYYYY L 27 3(n-P3) 21 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyyXYXyxxYXY xyxYYYY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXYxxyXYXyyXY xyxYYYY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyxYxyyxYXXXY xyyyyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXYxYXXXyxYxyy xyyyyxY L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyxyXXyyXYXy xyxYYYY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyxYxyyxYXXY xyyyyxY L 27 3(n-P3) 21 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXYxxyXYYXyXY xyyyyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXYxYXXyXYYXy xyyyyxY L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyxxYXXYXyyXY xyxYYYY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXyxYXyyXYXXY xyxYYYY L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXyXYYXXXYxYXy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXYxYXXXyXYYXy xyyyyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXYxyyXyXyy xyyyyxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxYXXXYYYYXyyyyy xxxxyXy L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXyyyyyXXYxyyy xyyyyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXYYYXXXyyyyyXY xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXYYYYxYYYYXY xyxYYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXyyyyxyyyyXY xyyyyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyxxYXXyyyyxyyy xyyyyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyyxyXXXXYYYYxYYY xyxYYYY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyxyXXXYYYYxYYY xyxYYYY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXyxyXXYYYYxYYY xyxYYYY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXyxyXYYYYxYYY xyxYYYY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXyxYXXyyyyxyyy xyyyyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyxyyyyXXXXYYYY xyyyyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXyxyyyyXXYxyyy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXYxyyyyXXyyyy xyyyyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyyyyXXXXyxyXYYYY xyyyyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXYxyyyyXyyyy xyyyyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyxxxyyyyXXYxyyy xyyyyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyyyxYXXXYxyyyXYYY xxxxyXy L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXYYYXyxxYXXXyyyy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyxYYYYXXXXyyyy xyyyyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyyyxYXYxYXXXyyyy xyyyyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyyyxYXXYxYXXyyyy xyyyyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyyyxYXXXYxYXyyyy xyyyyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXXYYYYXYXyy xyxYYYY L 27 3(n-P3) 21 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyyyXyyyXYYXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXYxYXYxyyyxyyy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXYxyyyxyyyxYXY xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyxxyXXYxyyyxyyy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXyxYYYxYYYxyXXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXYxYXXYxyyyxyyy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXyXYXyXyyyXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXYxYYYXYXyy xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXXyxyyyXYXYY xyxYYYY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXyxYYYXYXyXY xyxYYYY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXYXyXYXXXYxyyy xyyyyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXYxxYYYXYXyy xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXyyyXXYXyyXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyxxxYYYXYXyXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXYxxxyyyXyXYY xyyyyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXYxxxyyXYXYYY xyxYYYY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXYxxYYXyXyyy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXYxYXXXYXyXyyy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXYxYYXyXyyy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXyxxYXYYYXYXy xyxYYYY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXyyXXXYYxYxYY xyxYxYxYxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXyyXXYYxYxYY xyxYxYxYxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXyyXYXYYYXY xyxYYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXyyyXyXYYXY xyyyyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXYYXyXyyyXXY xyyyyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXyxyXyyXYXYY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXyyXXXYYxYxxYY xyxYxYxYxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXXYYxYXYXXy xyxYYYY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXXyXXYXYxYY xyxYYYY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXYYXYxyxyyXy xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXYYXYXyyxyXy xyxyxyxyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXyxyXXXYYXYXyy xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyxxYXXXyyXyXYY xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXYxYYXyXyxxYY xyxYxYxYxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXYYXYXyyxyXy xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyxxxYXXXYYXyXyy xyyyyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXyxyXXXyyXYXYY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyxxYXXXYYXyXyy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXyxYXXXYYXyXyy xyyyyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXYxyXYYxyxyy xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyxYYXyXyyXXXY xyxYxYxYxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyyXyXYYxyXXY xyxYxYxYxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXYxYXXXYxyXyXYY xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyxYYXyXyyXXY xyxYxYxYxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyxxyXXXYxyXyXYY xyyyyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyyXyXYYxyXXXY xyxYxYxYxY L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXYYxyxyXXXXYxyy xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyxyxYYXyXXXXXy xyxyxyxyxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyyxxyXXXYYXYXyy xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyyxyXXXYYXYXyy xyxyxyxyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyxYxYYXyXXXXXY xyxYxYxYxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXyyxyxYXXXYYXy xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyxYXXXYxyyXyXY xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXYYXXXXyxYYXYXy xyxyxyxyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXYYXXXyxYYXYXy xyxyxyxyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXYYXXXYXYYxyXy xyxyxyxyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXXyxyXyXXYY xyyyyxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyxyXyXXYYXXXXy xyyyyxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXyxyxxYYXXy xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXYXYYxyXXXXYYXy xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXYXYYxyXXyxyy xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyyxyxxxYXXXYYXy xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxyyXYxYXXXXYxyy xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxyyXXXXYxYXYYXY xyxYYYY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxyyXXXYYXXYYXXXY xyxyxyxyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxyyXYxxyyxYXXXXY xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxxyXXXXYXYxyyXy xyxyxyxyxY L 27 3(n-P3) 21 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxyyXYxyyxYXXXXY xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyxyXYYxyXXXXXy xyxyxyxyxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyxyXyyxYXXXXXY xyxyxyxyxY L 27 3(n-P3) 21 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxxyXXXXYXYXyXyy xyyyyxY L 27 3(n-P3) 21 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxxyxyyXYXyXXXXY xyxyxyxyxY L 27 3(n-P3) 24 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyyXXXYYXXYYXY xyxyxyxyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyyXXyyXXXXYYY xyxYxYxYxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXyyXyyXXXXYYY xyxYxYxYxY L 27 3(n-P3) 24 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyyXYYXYYXXY xyxyxyxyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXYxYYxyyxYY xyxYxYxYxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXYxyyxYYxYY xyxYxYxYxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXYYXXyyXYYXY xyxyxyxyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXYYXYYXyyXXY xyxyxyxyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyyXyyXYYXY xyxYxYxYxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXYYXXXyyXYYXY xyxyxyxyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXyyXYYXXYxYY xyxYxYxYxY L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyyXYYXXYxxYY xyxYxYxYxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyyXYYXXYxxxYY xyxYxYxYxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyyXyyXYYXXY xyxYxYxYxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXyyXYYXYxxyy xyxyxyxyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXyyXYYXYxyy xyxyxyxyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXYxyyxyyxYY xyxyxyxyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXYYXXXyyXyyXY xyxYxYxYxY L 27 3(n-P3) 24 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXYYXXyyXyyXY xyxYxYxYxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxYYXyxyyxYXXXXy xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXyyXYYXXXYYXY xyxyxyxyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyyXyyXXXYYY xyxYxYxYxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyyXyyXXYYXY xyxYxYxYxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXYYXXyyXyyXXY xyxYxYxYxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXyyXXYYXYxYY xyxYxYxYxY L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyyXXYYXYxxxYY xyxYxYxYxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyyXXYYXYxxxyy xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXYYXYYXXXyyXY xyxyxyxyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyyXXXXyyXYYXY xyxYxYxYxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXyyXXXYxYYYY xyxYxYxYxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXYYXyyXXXYYXY xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyyXXXYYYxxYY xyxYxYxYxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyyXXXYYXXyyXY xyxYxYxYxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyyXXXYxxYYYY xyxYxYxYxY L 27 3(n-P3) 24 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxYYXYxyXXXXyxyy xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXYxyxYYXyxyy xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyyXXXXYYXyyXY xyxYxYxYxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyyxyXXYYXXYXyy xyxyxyxyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXYYXXXYXyyxyy xyxyxyxyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXYYXXYXyyxyy xyxyxyxyxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXyyXXYYYxYY xyxYxYxYxY L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXYYXyyXYxYY xyxYxYxYxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXyyXXYxYYYY xyxYxYxYxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXyyXYxYYYY xyxYxYxYxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyxYXyXyyXXXXXY xyyyyxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxxyXXXXYXyxyyXY xyxyxyxyxY L 27 3(n-P3) 24 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXYXyyxyXXYYXy xyxyxyxyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXYYXyxyyXYXy xyxyxyxyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXYYXYXyXyxyXy xyxYYYY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyxyXXXYYXYXyXy xyxYYYY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXYXyyxyXYYXy xyxyxyxyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXyxyXXyXYXYYXy xyxYYYY L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXyxyXYYXYXyXXy xyxYYYY L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxxyXXXXyXYxYYXY xyxYxYxYxY L 27 3(n-P3) 21 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXYxYYXYXXy xyxYxYxYxY L 27 3(n-P3) 21 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXYXYYxYXy xyxYxYxYxY L 27 3(n-P3) 21 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXYYxYYXXy xyxYxYxYxY L 27 3(n-P3) 21 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYYXyxyXXXXYxxyy xyxyxyxyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxYYXyxyXXXXYxyy xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXyXyyxYXY xyxyxyxyxY L 27 3(n-P3) 21 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyxYYXYxYXXXXy xyxYxYxYxY L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyxxYYXXyxyXXXXy xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXXYYYXXYXXy xyxyxyXYXy L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXYxxYYXyXXyxYY xyXyXyXyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyxYYXyXXyyXXY xyxYxYxYxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXyxyXXYxyXXyXYY xyXyXyXyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyyXXyXYYxyXXY xyxYxYxYxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXyXYYxyXXXXyyXY xyxYxYxYxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXYxyxxyyXXY xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXyxxYXXYXXyy xyxyxyXYXy L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXYxxyxxyyXXY xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXYxxxyxxyyXXY xyxyxyxyxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxxyyXXYxxyXXXXY xyxyxyxyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyxxyyXXYxyXXXXY xyxyxyxyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXYXyXXyxYYxxYY xyXyXyXyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXYYXyyXYYXXY xyxyxyxyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXYYXXYYXyyXY xyxyxyxyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXyyXYYXYxxYY xyxYxYxYxY L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXyyXYYXYxxxYY xyxYxYxYxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyyXXyyXYYXY xyxYxYxYxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXYYXyyXXyyXY xyxYxYxYxY L 27 3(n-P3) 24 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXyyXXXyXYYxyXXY xyxYxYxYxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyyXXyxYYXyXY xyxYxYxYxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXYYXXXYXyyxxyy xyxyxyxyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXyxYYXyXYxxYY xyxYxYxYxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXyyXYxxYYYY xyxYxYxYxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXYxxYYXXyXY xyxYxYxYxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXyXXYYxxYXY xyxYxYxYxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXYxyxYxYY xxYxxYxxYxyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyyXYYXyyXXY xyxYxYxYxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXYYXyyXYxxyy xyxyxyxyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXYYXyyXXYxxyy xyxyxyxyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXYYXyyXXXyyXY xyxYxYxYxY L 27 3(n-P3) 24 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyxYYXyyXXXXy xyxyxyxyxY L 27 3(n-P3) 21 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyXYYxyXYxxxYY xyxYxYxYxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXYxyyXYXXXYxxxyy xyxyxyxyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyyXXXyXYYxyXY xyxYxYxYxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXXyyxYYXy xyxyxyxyxY L 27 3(n-P3) 21 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXXyxYYXyy xyxyxyxyxY L 27 3(n-P3) 21 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxxyXXyXYXYxyy xxyxxyxxyxYxy L 27 3(n-P3) 24 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXXyXYYxyy xyxyxyxyxY L 27 3(n-P3) 21 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxYxxxxYXyxxYY xxxxxYxxxxxYxxxxxYxyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXyyxYYXXy xyxyxyxyxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXYYxyyXXy xyxyxyxyxY L 27 3(n-P3) 21 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXyxxxYYXyy xyxyxyxyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXyxxYYXyy xyxyxyxyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxxxyyXYXXXXYXyy xyxyxyxyxY L 27 3(n-P3) 24 cap 45 full 1 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXYxxyxYxYY xxYxxYxxYxyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXYxyxyyXY xxyxxyxxyxYxy L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXYxxxyxYxYY xxYxxYxxYxyxY L 27 3(n-P3) 21 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXYxYxyxyy xxyxxyxxyxYxy L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYxYYxxxyXXXXY xxYxxYxxYxyxY L 27 3(n-P3) 21 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxYxYYxxyXXXXY xxYxxYxxYxyxY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXyXYYxxyy xyxyxyxyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyxYxYYxyXXXXY xxYxxYxxYxyxY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXYXYYxyXY xyxYxYxYxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXXyxYxYYY xxYxxYxxYxyxY L 27 3(n-P3) 21 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyxxYxxxyyxYXXy xxxxxxyxxxxxxyxxxxxxyXYXy L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXyxxYXXXYXXyy xxyxxyxxyXYXy L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXYxyyyyXY xyxyyyyyy L 27 3(n-P3) 24 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXYxyXYYYY xYxYYYYYY L 27 3(n-P3) 24 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXYxYXYYYXy xYxYYYYYY L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXYxYXXYYYXy xYxYYYYYY L 27 3(n-P3) 24 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXXyyyXyXY xYxYYYYYY L 27 3(n-P3) 21 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXYxYxYYXY xYxYxYxYxYYY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXyxyyXYXy xyxyxyxyxyyy L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyXXXYXyyxyXy xyxyxyxyxyyy L 27 3(n-P3) 21 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyxyyXYxyXXXXy xyxyxyxyxyyy L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxyyXYxxyXXXXy xyxyxyxyxyyy L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXyyxyxYXXXy xyxyyyyyy L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxyyXyxxyXXXXY xyxyxyxyxyyy L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyxyyXyxYXXXXy xyxyxyxyxyyy L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXYxxYxYYXY xYxYxYxYxYYY L 27 3(n-P3) 27 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyyxyXXYYXXyxyy xyxyxyxyxyyy L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXYYXYxYY xYxYxYxYxYYY L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXyyXYxyy xyxyxyxyxyyy L 27 3(n-P3) 21 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXyyXYxxyy xyxyxyxyxyyy L 27 3(n-P3) 24 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXYYXYxxYY xYxYxYxYxYYY L 27 3(n-P3) 24 cap 37 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxxyxYYYYYXYYXXXXy xyxYYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXYYXYXYXyyyy xyxYYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyyyxYxyXXYxYY xyyyyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyyxYxyyXXYxYY xyyyyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXYYXYxyyXYXyy xyxYYYY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXyxYYYYxYYXY xyxYYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXXXXXyyyyXYYYXY xyxYYYY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxxYxyyyXXXXyyXyXYxYY xxxxxxYXXXXyyXy L 27 3(n-P3) 24 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXYxyyyXXXXyyXyxxYxYY xxxxxxYXXXXyyXy L 27 3(n-P3) 21 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxyyyxYXXXyyXyXYxYY xxxxxxYXXXXyyXy L 27 3(n-P3) 24 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXyyyxYXXXyyXyxxYxYY xxxxxxYXXXXyyXy L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyxYxyXXXXyyXyxxyyXy xxxxxxYXXXXyyXy L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxyyxYxyXXXXyyXyXYxYY xxxxxxYXXXXyyXy L 27 3(n-P3) 24 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyxYXXXXXXyxYxyxYYxYY xxxxxxyXXXXYxYY L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyXYXyyxxyXXXXYY xxxxxxyxyxxyXXXXY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYxyxYxyXyyXXXXYXy xxxxxxyXyyXXXXY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXYYYxyxYXYxYXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyxyXXXXyyXYXyyXY xyxYYYY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxYYxyxYYXXXXXYxYXY xyxYYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXyyXYXyyXYxYXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyxYxyyyXYxYXY xyyyyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXXyyyyXYYxYXY xyxYYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXYXyyyyXXXXyxyXY xyxYYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyxYXXXXyxYxyyyy xyyyyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyxYXXXXyxyxYxyyy xyyyyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyxYXXXXyyxYxyyy xyyyyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyxYXXXXyxyyxYxyy xyyyyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyxYXXXXyyyxYxyy xyyyyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXYxyyxYxyyyXy xyyyyxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYxyyyxyXXXXYxyXy xyyyyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxYxyyyyXXXXYxyXy xyyyyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxYYYYxYXXXXyxYXY xyxYYYY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxyyyyxYXXXXYxyXy xyyyyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXXYxyyXYYYYXXy xyyyyxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxyyyxYxyXXXXXYxyXy xyyyyxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxyyxYxyyXXXXXYxyXy xyyyyxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxyxYxyyyXXXXXYxyXy xyyyyxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxxyxYYYYXyXXXXXyxyXY xyxYYYY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyxYXXXXyyXyXYYYYY xyyyyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYXXXXyxYYYxYxYxyxyXY xxxxxxYXXXXyxYY L 27 3(n-P3) 27 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxyXXXYxyyyxyyXy xxxxxyXXXXYxyXy L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXyxYxyXYYYXXXXXyy xxxxxyXyxYXXXXy L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXYXXXXyxYXYxyxYYY xxxxxYXXXXyxYXY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXyxYxyxYXXXXYY xxxxxyxYXXXXYYY L 27 3(n-P3) 27 cap 41 full 0 strong 0 ball 2 dr2 2 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxYXyXYYXXXXYxyyXy xxxxxyXXXXYxyXy L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyXYYYYXXYxYXXY xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXyxyXXXXyyyyXYXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXyxyXXyyyXYXyXXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXyxyXXyyXYXyyXXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXyxyXXyXYXyyyXXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxyyxYxyyyyXYYYYXy xxxxyXy L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYXyyyyXXXXyxyXXXXY xyxYYYY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyyyyXYxyxyXXXXY xyxYYYY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXYxxxYXyyyyXXYXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYYYYXyXXXyxxyXXXXY xyyyyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXYxxxxyXyXXYYYXyXY xyyyyxY L 27 3(n-P3) 24 cap 45 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXYxxxxyXyXXYYXyXYY xyyyyxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXYxxxxyXyXXYXyXYYY xyyyyxY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYxyXXXXyxxyXyyxxyXy xxxxyXXXXYxYXXY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXYxYXXXXYYYYXyXY xyyyyxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyxyXXYXyyyyXY xyxYYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyxyXYXyyyyXXY xyxYYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXYxYXXXXYYYXyXYY xyyyyxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyxyXyXYXyyyXY xyxYYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyxyyXYXyyyXXY xyxYYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXYxYXXXXYYXyXYYY xyyyyxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyxyyyXYXyyXXY xyxYYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYxyyyyXXXXYxxyXy xyyyyxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyxxYXXXyyyxYxyXy xyyyyxY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyxyXyyyXYXyXY xyxYYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYYYYxyyyyXYYxYXY xxxxYXY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYxyyyyxYYYYXyyXy xxxxyXy L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyxYYYYxyxyXXY xyxYYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyxyxYYYYxyXXY xyxYYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYYYYxyXXXXyxyXXY xyxYYYY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXYxYXXyxYxyyyXXY xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXYxYXXyyxYxyyXXY xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXYxyxYYYXXyxyXXY xyxYYYY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyxyxYXyyyyXXXXY xyxYYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxyyXYYYYxyyyyxYXy xxxxyXy L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXYxYXXXXYYxyyyy xyyyyxY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyxxyXYXyyyXyXXY xyxYYYY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyxxyyXYXyyXyXXY xyxYYYY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyxxyyyXYXyXyXXY xyxYYYY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyxxyyyyXYXXyXXY xyxYYYY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXXyxxxyxYYYYXyXXY xyxYYYY L 27 3(n-P3) 27 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyxyxxyyyxYXXXyy xxxxyXXYxYXXXXY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxyXXXXyxyXYYYxyXXY xxxxyXXXXyxyXXY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyXXYYxxYXXYxyXy xxxxyXXYxxYXXXY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 2 dr2 2 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXYXyxYxyyxYXXXXYY xxxxyXXYxYXXXXY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyxYYXXXXyxyXyXXY xxxxyXXXXyxyXXY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXyXYYYxyxxYXXXXyy xxxxyXXYxYXXXXY L 27 3(n-P3) 21 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXyyyxYYYXyXYYYXyy xxxxyXy L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYYYYxyXXXyxyXXXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyxYYYYxyxyXXXY xyxYYYY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyxyxYYYYxyXXXY xyxYYYY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyXXXyyyXYXyXYxxxYXY xyxYYYY L 27 3(n-P3) 21 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyxyXXYYxyxYYXY xyxYYYY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxyxYxyyyxYXXXYxYXXXy xyyyyxY L 27 3(n-P3) 21 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyxyXXYxyxYYYXY xyxYYYY L 27 3(n-P3) 24 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyyyyXYXyxyXXXY xyxYYYY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXYxYXXXYXyXYYYY xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyxyXXXYXyyyyXY xyxYYYY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXYxYXXXYYYYXyXY xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxYYYXyyyyxYYYxYXY xxxxYXY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXYxYXXXYYYXyXYY xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxyXYXyyyXXXXyxyXXXY xyxYYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyyXYXyyyxyXXXY xyxYYYY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXYxYXXXYYXyXYYY xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxyyXYXyyXXXXyxyXXXY xyxYYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyyyXYXyyxyXXXY xyxYYYY L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxyyyXYXyXXXXyxyXXXY xyxYYYY L 27 3(n-P3) 27 cap 41 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyXXXyxxxyxYYYYXyXXXY xyxYYYY L 27 3(n-P3) 24 cap 43 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxyxyyyxYYYYXyyyxYXy xxxxyXy L 27 3(n-P3) 24 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+S3CMP xxxxxyXXXYxYXXXYYxyyyy xyyyyxY L 27 3(n-P3) 27 cap 39 full 0 strong 1 ball 1 dr2 1 ball>=3(n-P3) 0 ball-only 0  | enum-only 0
+# s3cmp {'lines': 500, 'strong u': 499, 'ball at budget': 3, 'ball words >= 3(n-P3)': 0, 'lines with ball-only': 0, 'lines with a ball word >= 3(n-P3)': 0}
+## [rd synthetic] experiments/round47_exact_synth.py 4748 100 3 14 24 -> randdesc seed 4749, 2000 trials -> rdcmp (section 2.3)
+RDCMP XYYXXyyXyyXyXYXYYYXYYXYX XYxYYXyyXyyxyxyyXYY LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP XYYXXyyXyyXyXYXYYYXYYXYX XyyXYY LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP XYYXXyyXyyXyXYXYYYXYYXYX YxYYYxYxYYXXXXYYX LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xyyxYXyxxYYXXyxxYXyxYY XXXXYxYX LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xyyxYXyxxYYXXyxxYXyxYY YXyxYXX LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xyyxYXyxxYYXXyxxYXyxYY yXYxYXyyxyXyXX LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP yyyyXXyxxxYxYYYXYX XXyXXyxYYY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP yyyyXXyxxxYxYYYXYX XXyyXXYX LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP yyyyXXyxxxYxYYYXYX yyyyyXX LM 26 rd 2 dr2 2 rd-only 0 
+RDCMP yxyyXyXyXYXXXXXYxyx XYXXyX LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP yxyyXyXyXYXXXXXYxyx YxYxyxyxYxYXY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP yxyyXyXyXYXXXXXYxyx xYxyXy LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP YYxYXyyxyyxxyxyyxY XYXYYXYYXY LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP YYxYXyyxyyxxyxyyxY Xyyxyyyxy LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP YYxYXyyxyyxxyxyyxY YYXYYYYYYYxyyx LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP xYXYXyyXyyyxYxxy YYYXyyxY LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP xYXYXyyXyyyxYxxy xyxyXXY LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP xYXYXyyXyyyxYxxy xyyXXYXyy LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP yxxyxyyxxYxYYYYXyXyX XXXyXXy LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP yxxyxyyxxYxYYYYXyXyX XyyyyyXYxY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP yxxyxyyxxYxYYYYXyXyX yXXYxx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP yxxyyXYXyXyxxyXyxyxyxy XyXXyxyxy LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP yxxyyXYXyXyxxyXyxyxyxy xxYxxx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP yxxyyXYXyXyxxyXyxyxyxy yxxxxyxxxy LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xYYYxYYxYYxyxxxYXXyxxx XXyXXY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xYYYxYYxYYxyxxxYXXyxxx YxYYXyyXyyyXX LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xYYYxYYxYYxyxxxYXXyxxx YxYYYxxYXY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP yXXYXyxxyxxyxyxyyyyxxy xYXyxxY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP yXXYXyxxyxxyxyxyyyyxxy xyXYXyyyyxxyx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP yXXYXyxxyxxyxyxyyyyxxy xyyxyxyxyyxx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxyxYYYXYxxYXYxYYxxy YXXYxY LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxyxYYYXYxxYXYxYYxxy YYXyXXXX LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP xxxxxxyxYYYXYxxYXYxYYxxy xYYXYYXYXYXYxxxxxxx LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP yyxyyyxYYYYxyyxyxYYXYXy YXYYYYYYxYYXYYY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP yyxyyyxYYYYxyyxyxYYXYXy YYYxyyxYYYxY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP yyxyyyxYYYYxyyxyxYYXYXy yyyyyX LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP XYYYYYXYxxyxyxyxYxY YXYYYXYX LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP XYYYYYXYxxyxyxyxYxY YYXyyXyx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP XYYYYYXYxxyxyxyxYxY yyyyXy LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xyXXyxyyyXYYxyyyyyXy XYYYXYXYYYY LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xyXXyxyyyXYYxyyyyyXy Xyxyyy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xyXXyxyyyXYYxyyyyyXy xYYYYxYY LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP XyXXXyyXXyxyyXXYYXY XyxxYxyyyxYYXy LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP XyXXXyyXXyxyyXXYYXY xyxxYYXYxYY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP XyXXXyyXXyxyyXXYYXY yxYXyxyyxy LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP YXyxxxxyyXXyyXyyyXyyXX YYxYxYxxxYxYY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP YXyxxxxyyXXyyXyyyXyyXX yXyxYYX LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP YXyxxxxyyXXyyXyyyXyyXX yyXyyxxxxYYx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP yyXYxYxxxyxyXyxxyxyXYXyX YXXYxY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP yyXYxYxxxyxyXyxxyxyXYXyX YxyxyX LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP yyXYxYxxxyxyXyxxyxyXYXyX xyxYxYxYxYxxyxyXY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP yyXYXXyyXXyxyxxyxYxyy xYYxYx LM 29 rd 2 dr2 2 rd-only 0 
+RDCMP yyXYXXyyXXyxyxxyxYxyy xYxxyxYx LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP yyXYXXyyXXyxyxxyxYxyy yXXYXX LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP YYxYXXYYXXyXyyyyxyXyyxY XYYxYxyX LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP YYxYXXYYXXyXyyyyxyXyyxY xYXyyy LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP YYxYXXYYXXyXyyyyxyXyyxY xxyXyy LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP XyXYYxxyXYxYYxYY XXyXyyxYxY LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP XyXYYxxyXYxYYxYY yxxyyyy LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP XyXYYxxyXYxYYxYY yyXyxy LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP xxyyxxYXXYYYYxyxyxxxyx YXYXXXYXyxxxyxxxyxxyx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxyyxxYXXYYYYxyxyxxxyx xxxyxxxxyx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxyyxxYXXYYYYxyxyxxxyx yyXYXyXYXYYx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP yxYYYxxyxyxyXXX XYXyXX LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP yxYYYxxyxyxyXXX YYYxYxxYYXYX LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP yxYYYxxyxyxyXXX xyxYxxYxyyx LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP XXYYxxYXyyXYxYxYY XXYXYYxyyX LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP XXYYxxYXyyXYxYxYY YYxyyXyX LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP XXYYxxYXyyXYxYxYY YxYYXyX LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP YxyyxYYXXXXYYxYYXYXX YXXXXYx LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP YxyyxYYXXXXYYxYYXYXX xYYXYYXYxY LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP YxyyxYYXXXXYYxYYXYXX yyxYxxYxYx LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP yXyyxxyyXYXyXYXYxx XXyXYXXYX LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP yXyyxxyyXYXyXYXYxx XyyxyX LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP yXyyxxyyXYXyXYXYxx yXYXYXXYYYYx LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP xxyyxyxxYYYxxx XYYYxyXYXXXyy LM 17 rd 1 dr2 1 rd-only 0 
+RDCMP xxyyxyxxYYYxxx YXYXXY LM 17 rd 1 dr2 1 rd-only 0 
+RDCMP xxyyxyxxYYYxxx xxxYYXXyy LM 17 rd 1 dr2 1 rd-only 0 
+RDCMP xxyXyXyyXXXYXYXXXy XXYxyxxxy LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxyXyXyyXXXYXYXXXy xYXYxxyXyxx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxyXyXyyXXXYXYXXXy xYXYxyxYxYx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP YxYYYxxyxyxyxYYYYXXXXX XYxxxYYY LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP YxYYYxxyxyxyxYYYYXXXXX yxyxxxx LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP YxYYYxxyxyxyxYYYYXXXXX yyyXyXyXYxYx LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP XYxxYXyyXyxxYXYXYX yXXYxYxxyxYXYXy LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP XYxxYXyyXyxxYXYXYX yxyyxyxYXyX LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP XYxxYXyyXyxxYXYXYX yxyyxyxxyXyx LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP XYYYxxYxYYxyXXXYYYxYYXXY YYxxYYYxY LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP XYYYxxYxYYxyXXXYYYxYYXXY yyXyyX LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP XYYYxxYxYYxyXXXYYYxYYXXY yyXyyyxYYYYxYYYx LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP XyxxyXXyxYXyyxyxYY XyxYxyXYYXy LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP XyxxyXXyxYXyyxyxYY xxyXYx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP XyxxyXXyxYXyyxyxYY yXYxYXYXy LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP XyxxYxYXYXyyXXXYYxyxY YXyXXYxxyx LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP XyxxYxYXYXyyXXXYYxyxY xyxyXXYXy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP XyxxYxYXYXyyXXXYYxyxY yXyyyxxxYX LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP YXyyyXYXYYYYXYxYXyx XyxxYXX LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP YXyyyXYXYYYYXYxYXyx YXyxxyXYxYYxY LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP YXyyyXYXYYYYXYxYXyx YxyXYxyXYXYxyX LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP yXXYXYXXyxYXyy XYYxxYYYXYX LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP yXXYXYXXyxYXyy YXXYxx LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP yXXYXYXXyxYXyy yyyxxyXXyX LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP YXyxxxyyXyyyyXX xyXXyxxxYXY LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP YXyxxxyyXyyyyXX yxxyXyyxyyy LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP YXyxxxyyXyyyyXX yyXYXXXYYx LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP XXYYXYXyXYxxxyy YxYYXXYx LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP XXYYXYXyXYxxxyy xyyyxxy LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP XXYYXYXyXYxxxyy yXYXXX LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP xYxYYxyyXXyxYXXyxxyXYY XYxYxYXXXyy LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xYxYYxyyXXyxYXXyxxyXYY xxyXYxYXyyyxYxyXYxY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xYxYYxyyXXyxYXXyxxyXYY yXyyxyXXyxyX LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP yyyxYYXyXYYYxYxxyxxx XXyXyyxYxyyyxxyy LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP yyyxYYXyXYYYxYxxyxxx XyXXXYYYXy LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP yyyxYYXyXYYYxYxxyxxx yXYYYXy LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP yxyXyXyyxYxxyyxxyy XyyyxYXY LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP yxyXyXyyxYxxyyxxyy YxyyyXyX LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP yxyXyXyyxYxxyyxxyy xxyyxY LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP xyXXYxyxyXyyXyxYXyxy XXXYXy LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP xyXXYxyxyXyyXyxYXyxy YYXYXYXY LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP xyXXYxyxyXyyXyxYXyxy yxyXYxyy LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP XYxyXyXYYXXYXyyxYXX XYYxYYY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP XYxyXyXYYXXYXyyxYXX YXyyXYYxyxY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP XYxyXyXYYXXYXyyxYXX yyxyxYxyXYXyyxYYXX LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP XYxYxxYXyxyyXYXyxYXy XYxyxxYXyxY LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP XYxYxxYXyxyyXYXyxYXy xYXyXYxyxYYxyxYxYx LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP XYxYxxYXyxyyXYXyxYXy yxxYXYYxyxy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP XXYXyxYxYxYxYYxxyX XyXyXXyXyXX LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP XXYXyxYxYxYxYYxxyX YYxYxYxYxyX LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP XXYXyxYxYxYxYYxxyX yxyXyXyXyxyXX LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP XXXYYYxyXyxyxYX xyxYxYXY LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP XXXYYYxyXyxyxYX yXYXYYYXYXyx LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP XXXYYYxyXyxyxYX yxYYxYX LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP XyXyXXyxyXyXYxYxxyyXYxyX XyXXyX LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP XyXyXXyxyXyXYxYxxyyXYxyX XyxYxYxyXyX LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP XyXyXXyxyXyXYxYxxyyXYxyX YXXyXyXyyX LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP yXYXYXXyXYxyyyXXXXYX YYxxxYxYx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP yXYXYXXyXYxyyyXXXXYX xYxYxxyxY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP yXYXYXXyXYxyyyXXXXYX xxyxyxx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP yXyXYxyyxxyXyxyxyX XyXXYYXYxyX LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP yXyXYxyyxxyXyxyxyX YxYXyXyXXyXYxxYxYX LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP yXyXYxyyxxyXyxyxyX xYYxYXyyXXY LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP YYYxxYYxyyXXyxxxxyxyyxx YxyxxY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP YYYxxYYxyyXXyxxxxyxyyxx xxYYYxxYxxYxx LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP YYYxxYYxyyXXyxxxxyxyyxx yxxyXXYXy LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP YxYxYYxYXYXYYYxYXXyxyxYX XyxyyxyxYXYYYYYxYXY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP YxYxYYxYXYXYYYxYXXyxyxYX YYxYXYXYx LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP YxYxYYxYXYXYYYxYXXyxyxYX yXyyXyxyXyXYx LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP XyyxyxyyxyxxyXXyyyXYxxYY YXyyxYYxyyXXY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP XyyxyxyyxyxxyXXyyyXYxxYY xxYxyxyy LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP XyyxyxyyxyxxyXXyyyXYxxYY xyyxyx LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP XYxyXXXyxYXXYXXXXy YxxYXXXXYxx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP XYxyXXXyxYXXYXXXXy xxxYXXyxyXYx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP XYxyXXXyxYXXYXXXXy xyXXYxxxyxYXY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP yxYYxyxxyyyxYxxyXyyy XYYYxY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP yxYYxyxxyyyxYxxyXyyy XYYYxy LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP yxYYxyxxyyyxYxxyXyyy yyyyyXXyy LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP YxyxYYYXYYxYxyxxYXYXYYXY XyyxyyxyyXYXYXyXYX LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP YxyxYYYXYYxYxyxxYXYXYYXY YXXYYXyxyXyyx LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP YxyxYYYXYYxYxyxxYXYXYYXY YXyxyyyyxYxyx LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP XXyxyXyxyxYxYXyxyxyxxyXY XXYXYXY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP XXyxyXyxyxYxYXyxyxyxxyXY XYYYXYxxyXyyXy LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP XXyxyXyxyxYxYXyxyxyxxyXY yxYxyXX LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP XYxxyXXYxYXyXyxyyXX xYXXXYXYxxY LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP XYxxyXXYxYXyXyxyyXX yxyXXYXXYxyxx LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP XYxxyXXYxYXyXyxyyXX yyxYxyx LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP XYXYXYXYYxxyxyxYxxYxyyyX YXYXYXYXyxyyyxyXYXYXY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP XYXYXYXYYxxyxyxYxxYxyyyX YYXXYXYXY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP XYXYXYXYYxxyxyxYxxYxyyyX yyxxYXy LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP YXyXYXXYXyXyXYxYY XyxYxyX LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP YXyXYXXYXyXyXYxYY yxYxxyxYxYXy LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP YXyXYXXYXyXyXYxYY yxxyxy LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP YYXyyyxxxyXYYxyxYxyxyx xyXyyyxYYXyXYxy LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP YYXyyyxxxyXYYxyxYxyxyx yXXyyxy LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP YYXyyyxxxyXYYxyxYxyxyx yxYXyyyxxYxyx LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP YYXyXyyxyXyyXXYXYXXY XYXYXXyyyX LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP YYXyXyyxyXyyXXYXYXXY XYxYXYXyxYY LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP YYXyXyyxyXyyXXYXYXXY yXyyyXyy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP XyxYXXYYYYxxYYxYYYXyyyy XyyXyXYYxxxY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP XyxYXXYYYYxxYYxYYYXyyyy YYxxYY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP XyxYXXYYYYxxYYxYYYXyyyy xYXyyyyxYxY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xyyyXYxYxxyxxY YxYXXXyxxyxYx LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP xyyyXYxYxxyxxY YxxyXyxx LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP xyyyXYxYxxyxxY yyXyXyy LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP YXXXyxxxYxyyyxyxYxYXyX XyyXYYxxyyxYxy LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP YXXXyxxxYxyyyxyxYxYXyX xYxxxxxx LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP YXXXyxxxYxyyyxyxYxYXyX xxYxyyXyyXY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xyyyxyyXyxyXYXYYxxYYXY YXYYXyyyXYx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xyyyxyyXyxyXYXYYxxYYXY YYYYxYY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xyyyxyyXyxyXYXYYxxYYXY xxYYXXyx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP XXXYYxxxyXyxyXXYX YYXyXyXXXXyx LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP XXXYYxxxyXyxyXXYX yxYXXXXXy LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP XXXYYxxxyXyxyXXYX yxxxxyXyX LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP XXyyxxYxYYYxYYxyyxyXYY XyXYYX LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP XXyyxxYxYYYxYYxyyxyXYY XyxxyXXYXy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP XXyyxxYxYYYxYYxyyxyXYY xyXyXYY LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP XYXXyyyyXyxyXYxYYxyxy XYxYYxyyxxyXY LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP XYXXyyyyXyxyXYxYYxyxy YxYYYxyxYXY LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP XYXXyyyyXyxyXYxYYxyxy yyXyyXyyXXy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP XyXXyyxyXyXYXyxxY YXXXXX LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP XyXXyyxyXyXYXyxxY yXXYxyXYX LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP XyXXyyxyXyXYXyxxY yXyXyy LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP XYYxxyXXXYXYxYYxY XyyXyyxyyXYYxY LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP XYYxxyXXXYXYxYYxY YYxxYYXYY LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP XYYxxyXXXYXYxYYxY YxYxYXX LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP XXyXYYYxYXyxxxxYXXYxyxyX XyXyXXX LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP XXyXYYYxYXyxxxxYXXYxyxyX YXyxYXXYXXX LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP XXyXYYYxYXyxxxxYXXYxyxyX xxxYXyyy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xyXyxxxyxxxxxyyXYYxx XYYXXyyxxxyyX LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xyXyxxxyxxxxxyyXYYxx YxxxYYYY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xyXyxxxyxxxxxyyXYYxx xYxxxyyxx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxYYXXXyxyXyyXyyyxy YXYYXXyxY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxYYXXXyxyXyyXyyyxy YxYYYxYYYx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxYYXXXyxyXyyXyyyxy YxyxYYXY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP XXXYxyyxYXXXXyX XXXXXX LM 17 rd 1 dr2 1 rd-only 0 
+RDCMP XXXYxyyxYXXXXyX xxxYXXXXXy LM 17 rd 1 dr2 1 rd-only 0 
+RDCMP XXXYxyyxYXXXXyX xyxYXXXYx LM 17 rd 1 dr2 1 rd-only 0 
+RDCMP YXXXXXXyXYXXyxxYYYYXXY XXXXXYXyy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP YXXXXXXyXYXXyxxYYYYXXY xYXXyxy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP YXXXXXXyXYXXyxxYYYYXXY xxxxxYxYXYYxxxx LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xyXyXXXXXXyXYXYXYYXXyyy YxxyyXXXXyx LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xyXyXXXXXXyXYXYXYYXXyyy xYxxYYxxyxyx LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xyXyXXXXXXyXYXYXYYXXyyy xYxyXyXYxxx LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP XyyyyxxyxxxYXXXyXXYYXXYY XXXYYxxY LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP XyyyyxxyxxxYXXXyXXYYXXYY XYYxyxY LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP XyyyyxxyxxxYXXXyXXYYXXYY YYYXXY LM 35 rd 1 dr2 1 rd-only 0 
+RDCMP yxYxyXXYYYYYXYYxxyXX xyXyyxxxYYYYYXy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP yxYxyXXYYYYYXYYxxyXX xyyxyXY LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP yxYxyXXYYYYYXYYxxyXX yyxyXX LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP XXXyyxyXyyxxYXYXYxxxYY XXyxyyxxyX LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP XXXyyxyXyyxxYXYXYxxxYY XyxxYYXYYXXXy LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP XXXyyxyXyyxxYXYXYxxxYY yxxYxxxyyXX LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP YxyxxyyyxyxyyyxYYxxxYXYY XYYXyyxyyyxy LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP YxyxxyyyxyxyyyxYYxxxYXYY YXYYYYYXXX LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP YxyxxyyyxyxyyyxYYxxxYXYY YXYxYx LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP YXYYxxYxxYXyxxxYxyXyx XyXXyxYxxyX LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP YXYYxxYxxYXyxxxYxyXyx YxxYxxxY LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP YXYYxxYxxYXyxxxYxyXyx yyxYXYx LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP xxYXYYXyxyXYYXYYxxxY YXYxxxYXyyxxYXYXYY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxYXYYXyxyXYYXYYxxxY xYXYXYYXyXXyyx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxYXYYXyxyXYYXYYxxxY xyyyyyxyyxyxYY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxYxxxxxxxxYXXYYYxxyxY YXXYXXyxxxxx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxYxxxxxxxxYXXYYYxxyxY xxxxxxx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xxYxxxxxxxxYXXYYYxxyxY xxxxxyx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP yyXYXyyXyyxxxyxx XXYXXYXY LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP yyXYXyyXyyxxxyxx YYXXYX LM 23 rd 2 dr2 2 rd-only 0 
+RDCMP yyXYXyyXyyxxxyxx yyyXYXX LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP XYXyXyXYYXXXyxYX XXXyxYXyX LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP XYXyXyXYYXXXyxYX xxyxxy LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP XYXyXyXYYXXXyxYX yxxxyXYxyxy LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP YYXXyxYYXXXXyxxxYXYXYxY XXYxxyyXY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP YYXXyxYYXXXXyxxxYXYXYxY XXyyXyXYYYxYX LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP YYXXyxYYXXXXyxxxYXYXYxY xYxyyxxxx LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP yXyXyXXyyXYXYXyyyXXYYYx xyyXyXXy LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP yXyXyXXyyXYXYXyyyXXYYYx yXyxyx LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP yXyXyXXyyXYXYXyyyXXYYYx yxYxxYxxYx LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP YxxYYXYXXYXXYXyxxYxYX XYYXXYXYXX LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP YxxYYXYXXYXXYXyxxYxYX xxxyyxyxxxxxy LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP YxxYYXYXXYXXYXyxxYxYX xyxYxxY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP YXyXYXYXXXyXXXYXXyx YXyyXXYXX LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP YXyXYXYXXXyXXXYXXyx xYxYYXyx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP YXyXYXYXXXyXXXYXXyx xxyxYxYXXXYXXXXy LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP XXyxxyxYXYxyXyxYYX XyxxxY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP XXyxxyxYXYxyXyxYYX xxyxyxy LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP XXyxxyxYXYxyXyxYYX yXXYYXX LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xyyxxYXXyyyXyXXyxx XyXXYX LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xyyxxYXXyyyXyXXyxx YxyxxYX LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP xyyxxYXXyyyXyXXyxx xxyXyxxyx LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP yyxxxyXyyxYYxxyxYYYXXy YYxYYY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP yyxxxyXyyxYYxxyxYYYXXy YxyxYY LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP yyxxxyXyyxYYxxyxYYYXXy yxyxYYXyXyxyyy LM 26 rd 1 dr2 1 rd-only 0 
+RDCMP XXyyyXXXyXYYXYYYY XYxyyXYY LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP XXyyyXXXyXYYXYYYY YXYXYXyx LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP XXyyyXXXyXYYXYYYY YYYYXXyX LM 23 rd 2 dr2 2 rd-only 0 
+RDCMP yXXXyXXyxyXYxyXy xyXYXY LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP yXXXyXXyxyXYxyXy yXYXYxxyxyX LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP yXXXyXXyxyXYxyXy yXYXyxxYxyXYxx LM 20 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyXYxYxYXXXyyxYxyxyxxy YXXXXYXYYx LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyXYxYxYXXXyyxYxyxyxxy YxYXXYYY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xxxyXYxYxYXXXyyxYxyxyxxy xxyXyxxyXY LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP YYXXyxxYxyXXYYxYXXyXY xxYxYxY LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP YYXXyxxYxyXXYYxYXXyXY yXXXXXXyXyyxYx LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP YYXXyxxYxyXXYYxYXXyXY yXXYXyXyyxyyxYxy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP YYxxYxYXXYYYxYYX yXXYYYxyXXXyy LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP YYxxYxYXXYYYxYYX yXXYxyyx LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP YYxxYxYXXYYYxYYX yyXXyXyxxyy LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP yxYYYXXXyyXXYYYx YYYYYx LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP yxYYYXXXyyXXYYYx YxyyyyX LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP yxYYYXXXyyXXYYYx yyxYxyy LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP YYxyyxxYXYxxyXYXX XYYxyXXX LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP YYxyyxxYXYxxyXYXX yXXYYxyXYxxx LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP YYxyyxxYXYxxyXYXX yyxxxYXXYXYYx LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP YxyXyyxyxxxyxyxxyXXXY XYXYxxxYXXXYX LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP YxyXyyxyxxxyxyxxyXXXY xYXXXYXyxyxxxxxy LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP YxyXyyxyxxxyxyxxyXXXY yxxxyxYXXyyx LM 23 rd 1 dr2 1 rd-only 0 
+RDCMP xxYxxYXyXYYYxxyyXXYYxY YYYxxxx LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xxYxxYXyXYYYxxyyXXYYxY YxxYxyyX LM 32 rd 1 dr2 1 rd-only 0 
+RDCMP xxYxxYXyXYYYxxyyXXYYxY yXXYYxYxxYxYxyyyx LM 32 rd 2 dr2 2 rd-only 0 
+RDCMP YXYYYXyxYXyyyxxYXyxxY XYYXYXyyxxyy LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP YXYYYXyxYXyyyxxYXyxxY XYxyxxYXY LM 29 rd 1 dr2 1 rd-only 0 
+RDCMP YXYYYXyxYXyyyxxYXyxxY yyyxxyyyx LM 29 rd 1 dr2 1 rd-only 0 
+# rdcmp {'lines': 300, 'found words': 306, 'nontrivial lines': 6}

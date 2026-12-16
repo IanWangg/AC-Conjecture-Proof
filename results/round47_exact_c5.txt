@@ -1,0 +1,510 @@
+# Round 47 exact, section 4 of research/round-47-exact.md (Question 3, non-C(7)).
+# [brown] python3 experiments/round47_exact_brown.py results/round45_exact_nonc7.txt : for every row of Round 45's non-C(7) list
+#   (NONEXACT / INCONCL / MULTIDR), phi = abelianisation (phi(x) = e_y, phi(y) = -e_x), width w of the phi-path of W, number of
+#   vertices at its max / min, Brown verdict (fg-kernel = unique max and unique min = Lemma F's hypothesis), Alexander polynomial
+#   Delta (Fox calculus) degree / leading / constant coefficient, phi(s).  Check: deg Delta = w + 1 - |phi(x)| - |phi(y)| on all
+#   337 fg-kernel rows (Lemma F's rank); phi(s) = +-1 on all 345 rows.
+# [balls] open42 --ballwords (experiments/round42_exact_open.cpp, unchanged), lines 'W s CAP BUDGET 27', budget 4,000,000 or
+#   14,000,000, nice -n 10, ulimit -v 3000000.  BALLW W s CAP LMAX full F n N k K words: F = 1 iff the budget was hit; the K words
+#   of length <= 27 are listed only for the largest complete ball of each class (the smaller complete balls have the same set,
+#   checked: identical sets at every cap >= 31).
+## [balls]
+BALLW xxxxxxyXXXXYxyy xyxyxyxyxY 31 27 full 0 n 5252 k 554
+BALLW xxxxxxyXXXXYxyy xyxyxyxyxY 35 27 full 0 n 49520 k 554
+BALLW xxxxxxyXXXXYxyy xyxyxyxyxY 39 27 full 0 n 484811 k 554
+BALLW xxxxxxyXXXXYxyy xyxyxyxyxY 43 27 full 1 n 4000000 k 515
+BALLW xxxxxxyXXXXYxyy xyxyxyxyxY 43 27 full 0 n 4784768 k 554
+BALLW xxxxxyyxYXXXXYxyy xyxyxyxyxY 27 27 full 0 n 183 k 183
+BALLW xxxxxyyxYXXXXYxyy xyxyxyxyxY 31 27 full 0 n 1649 k 183
+BALLW xxxxxyyxYXXXXYxyy xyxyxyxyxY 35 27 full 0 n 14886 k 183
+BALLW xxxxxyyxYXXXXYxyy xyxyxyxyxY 39 27 full 0 n 136341 k 183
+BALLW xxxxxyyxYXXXXYxyy xyxyxyxyxY 43 27 full 0 n 1260057 k 183
+BALLW xxxxxyyxYXXXXYxyy xyxyxyxyxY 47 27 full 0 n 11676366 k 183
+BALLW xxxxxxyXXXXXYYxyxyy xyxyxyxyxY 27 27 full 0 n 79 k 79
+BALLW xxxxxxyXXXXXYYxyxyy xyxyxyxyxY 31 27 full 0 n 630 k 80
+BALLW xxxxxxyXXXXXYYxyxyy xyxyxyxyxY 35 27 full 0 n 5610 k 80
+BALLW xxxxxxyXXXXXYYxyxyy xyxyxyxyxY 39 27 full 0 n 50848 k 80
+BALLW xxxxxxyXXXXXYYxyxyy xyxyxyxyxY 43 27 full 0 n 462435 k 80
+BALLW xxxxxxyXXXXXYYxyxyy xyxyxyxyxY 47 27 full 0 n 4212133 k 80
+## [words] W1 cap 43, W2 cap 47, W3 cap 47
+BALLW xxxxxxyXXXXYxyy xyxyxyxyxY 43 27 full 0 n 4784768 k 554 xyxyxyxyxY xxxxxxyXXXXXYXYXYXy xxxxxxyxxyXXXXXYXYXy xxxxxxyXXXXYYXYXYXyXy xxxxxxyxxyxxyXXXXXYXy xxxxxxyXXXXYYXYXyXYXy xxxxxxyXXXXYYXyXYXYXy xxxxxyXXXXYxyXYXYXYXy xxxxxYxyxyxyXXXXXYYXy xxxxxyxYxyxyXXXXXYYXy xxxxxyxyxYxyXXXXXYYXy xxxxxyxyxyxYXXXXXYYXy xxxxxxyXXXYxyxyxyxxyy xxxxxxyXXXyxYxyxyxxyy xxxxxxyXXXyxyxYxyxxyy xxxxxxyXXXyxyxyxYxxyy xxxxxxxyxyxyxyXXXYxyy xxxxxyXXXXYxyXYXYXyXY xxxxxyXXXXYxyXYXyXYXY xxxxxyXXXXYxyXyXYXYXY xxxxxxyxxyxxyxxyXXXXXy xxxxxxyxxyXXXXYYXYXyXy xxxxxxyxxyXXXXYYXyXYXy xxxxxxyxyXXXXYxyXYXYXy xxxxxyxyxyXXXYxyyxYYXy xxxxxxyXXXXYxxyxyxyxyxy xxxxxxxyXXXXYxyxyxyxyxy xxxxxxyxxyxxyXXXXYYXyXy xxxxxxyxxyxyXXXXYxyXYXy xxxxyXXXXYxyyxYXYXYXYXy xxxxYXYxyxyxyxyXXXXYYXy xxxxYXyxYxyxyxyXXXXYYXy xxxxYXyxyxYxyxyXXXXYYXy xxxxYXyxyxyxYxyXXXXYYXy xxxxYXXYxyxyxyxyXXXYYXy xxxxYXXyxYxyxyxyXXXYYXy xxxxYXXyxyxYxyxyXXXYYXy xxxxYXXyxyxyxYxyXXXYYXy xxxxYXXyxyxyxyxYXXXYYXy xxxxYXXXYxyxyxyxyXXYYXy xxxxYXXXyxYxyxyxyXXYYXy xxxxYXXXyxyxYxyxyXXYYXy xxxxYXXXyxyxyxYxyXXYYXy xxxxYXXXyxyxyxyxYXXYYXy xxxxyXYXYXYXYxyXXXXYxyy xxxxxYXYXYXYXyyXXXXYxyy xxxxxxyyxYxyxyxyXXXYxyy xxxxxxyyxyxYxyxyXXXYxyy xxxxxxyyxyxyxYxyXXXYxyy xxxxxxyyxyxyxyxYXXXYxyy xxxxxxyXYxyxyxyxyXXYxyy xxxxxxyXyxYxyxyxyXXYxyy xxxxxxyXyxyxYxyxyXXYxyy xxxxxxyXyxyxyxYxyXXYxyy xxxxxxyXyxyxyxyxYXXYxyy xxxxxxyXXYxyxyxyxyXYxyy xxxxxxyXXyxYxyxyxyXYxyy xxxxxxyXXyxyxYxyxyXYxyy xxxxxxyXXyxyxyxYxyXYxyy xxxxxxyXXyxyxyxyxYXYxyy xxxxxxyXXXyxyxyxyxYYxyy xxxxxxyXXXXYYXYXYXYXyyy xxxxyXXXXYxyyxYXYXYXyXY xxxxyXXXXYxyyxYXYXyXYXY xxxxyXXXXYxyyxYXyXYXYXY xxxxyXXXXYxyyxyXYXYXYXY xxxxxyXXXXYxyyyXYXYXYXY xxxxxYXyXXXXYxyyxYxyxyxy xxxxxYxyXXXXYxyyXYxyxyxy xxxxxxyxxyxxyxyXXXXYxyXy xxxxYxyXXXXYxyxyxyxyxYXy xxxxxxyyXXXXYxyyxYXYXYXy xxxxxYxyxyXXXXXYYXyXYYXy xxxxxyxYxyXXXXXYYXyXYYXy xxxxxyxyxYXXXXXYYXyXYYXy xxxxxxyxYXXXXXXYxyxyxxyy xxxxxYXYXYXyxyXXXXYxyxyy xxxxxYXYXyXYxyXXXXYxyxyy xxxxxYXyXYXYxyXXXXYxyxyy xxxxxyXYXYXYxyXXXXYxyxyy xxxxxxyxxyXXXXYYXYXYXyyy xxxxyXXXXYxyyxxxYxyxyxyxy xxxxxyXXXXYxyyxxYxyxyxyxy xxxxxxyXXXXYxyyxYxyxyxyxy xxxxyXXXXYxyyxxxyxYxyxyxy xxxxxyXXXXYxyyxxyxYxyxyxy xxxxxxyXXXXYxyyxyxYxyxyxy xxxxxxxyXXXXYxyyyxYxyxyxy xxxxyXXXXYxyyxxxyxyxYxyxy xxxxxyXXXXYxyyxxyxyxYxyxy xxxxxxyXXXXYxyyxyxyxYxyxy xxxxxxxyXXXXYxyyyxyxYxyxy xxxxxYXXYXyXXXXYxyyxYxyxy xxxxxYXXYxyXXXXYxyyXYxyxy xxxxyXXXXYxyyxxxyxyxyxYxy xxxxxyXXXXYxyyxxyxyxyxYxy xxxxxxyXXXXYxyyxyxyxyxYxy xxxxxxxyXXXXYxyyyxyxyxYxy xxxxxxyxxyXYXXXXXXYYXXYXy xxxxxxyxxyyXXXXYxyyxYXYXy xxxxxxyXXXXYxyyXYXYXYXYXy xxxxYXyxyxyXXXYxyyxYYXYXy xxxxxyxyXXXYxyyxYYXyXYYXy xxxxxxyXXXXYYxyxyxyxyxxyy xxxxxxyXXXXYxYxyxyxyxyxyy xxxxxxyXXXXYxyxYxyxyxyxyy xxxxxxyXXXXYxyxyxYxyxyxyy xxxxxxyXXXXYxyxyxyxYxyxyy xxxxxxyXXXXYXYXYXYXYXyxyy xxxxxxyXXXXYxyxyxyxyxYxyy xxxxxxyXXXXyxYxyxyxyxYxyy xxxxxxyXXXXyxyxYxyxyxYxyy xxxxxxyXXXXyxyxyxYxyxYxyy xxxxxxyXXXXyxyxyxyxYxYxyy xxxxxxyyXYXYXYXYXXXXXYxyy xxxxYxyxyxyxyxxxyXXXXYxyy xxxxyxYxyxyxyxxxyXXXXYxyy xxxxyxyxYxyxyxxxyXXXXYxyy xxxxyxyxyxYxyxxxyXXXXYxyy xxxxyxyxyxyxYxxxyXXXXYxyy xxxxxYxyxyxyxyxxyXXXXYxyy xxxxxyxYxyxyxyxxyXXXXYxyy xxxxxyxyxYxyxyxxyXXXXYxyy xxxxxyxyxyxYxyxxyXXXXYxyy xxxxxyxyxyxyxYxxyXXXXYxyy xxxxxxYxyxyxyxyxyXXXXYxyy xxxxxxyxYxyxyxyxyXXXXYxyy xxxxxxyxyxYxyxyxyXXXXYxyy xxxxxxyxyxyxYxyxyXXXXYxyy xxxxxxyxyxyxyxYxyXXXXYxyy xxxxxxYXYXYXYXyXyXXXXYxyy xxxxxxYXYXYXyXYXyXXXXYxyy xxxxxxYXYXyXYXYXyXXXXYxyy xxxxxxYXyXYXYXYXyXXXXYxyy xxxxxxyXYXYXYXYXyXXXXYxyy xxxxxxxYxyxyxyxyyXXXXYxyy xxxxxxxyxYxyxyxyyXXXXYxyy xxxxxxxyxyxYxyxyyXXXXYxyy xxxxxxxyxyxyxYxyyXXXXYxyy xxxxxxyxyxyxyxyxYXXXXYxyy xxxxxxyXYXYXYXyXYXXXXYxyy xxxxxxyXYXYXyXYXYXXXXYxyy xxxxxxyXYXyXYXYXYXXXXYxyy xxxxxxyXyXYXYXYXYXXXXYxyy xxxxxxyXXYXYXYXYXyXXXYxyy xxxxxxyXXYXYXYXyXYXXXYxyy xxxxxxyXXYXYXyXYXYXXXYxyy xxxxxxyXXYXyXYXYXYXXXYxyy xxxxxxyXXyXYXYXYXYXXXYxyy xxxxxxyXXXYXYXYXYXyXXYxyy xxxxxxyXXXYXYXYXyXYXXYxyy xxxxxxyXXXYXYXyXYXYXXYxyy xxxxxxyXXXYXyXYXYXYXXYxyy xxxxxxyXXXyXYXYXYXYXXYxyy xxxxxxyXXXXYXYXYXYXyXYxyy xxxxxxyXXXXYXYXYXyXYXYxyy xxxxxxyXXXXYXYXyXYXYXYxyy xxxxxxyXXXXYXyXYXYXYXYxyy xxxxxxyXXXXyXYXYXYXYXYxyy xxxxxxyXXXXXYXYXYXyXYYxyy xxxxxxyXXXXXYXYXyXYXYYxyy xxxxxxyXXXXXYXyXYXYXYYxyy xxxxxxyXXXXXyXYXYXYXYYxyy xxxxxxyxxyxxyxxyxxyXXXXyy xxxxxxyXXXXYxYXYXYXYXyXyy xxxxxxyXXXXYxYXYXYXyXYXyy xxxxxxyXXXXYxYXYXyXYXYXyy xxxxxxyXXXXYxYXyXYXYXYXyy xxxxxxyXXXXYxyXYXYXYXYXyy xxxxxxyXXXXYxxYxyxyxyxyyy xxxxxxyXXXXYxxyxYxyxyxyyy xxxxxxyXXXXYxxyxyxYxyxyyy xxxxxxyXXXXYxxyxyxyxYxyyy xxxxxxyxxyxxyXXXXYYXYXyyy xxxxyXXXXYxyyxxxyxyxyxyxY xxxxxyXXXXYxyyxxyxyxyxyxY xxxxxxyXXXXYxyyxyxyxyxyxY xxxxxxxyXXXXYxyyyxyxyxyxY xxxxxxyXXXXYxyyXYXYXYXyXY xyyxYxyyxYxyyxYxyyXYYXyXY xxxxxxyXXXXYxyyXYXYXyXYXY xxxxxxyXXXXYxyyXYXyXYXYXY xxxxxxyXXXXYxyyXyXYXYXYXY xxxxxYXXyXXXXYxyyxxYxyxyxy xxxxxYxxyXXXXYxyyXXYxyxyxy xxxxxYXXYXXYXyXXXXYxyyxYxy xxxxxYXXYXXYxyXXXXYxyyXYxy xxxxxxyxxyxxyXYXXXXXXYYXXy xxxxYxyXXXXYxyyyxYxyxyxYXy xxxxYxyXXXXYxyyyxyxYxyxYXy xxxxxxyxxyxxyyXXXXYxyyxYXy xxxxYxyXXXXYxyyyxyxyxYxYXy xxxxxxyXyXXXXYxyyxxYXYXYXy xxxxxyxxyXXXXYxyxyXYXYXYXy xxxxxxyxxyXXXXYxyyXYXYXYXy xxxxYXyxyxyxyXXXYxyyxxYYXy xxxxYXyXXXYxyxyxyxxyyxYYXy xxxxYXyXXXyxYxyxyxxyyxYYXy xxxxYXyXXXyxyxYxyxxyyxYYXy xxxxYXyXXXyxyxyxYxxyyxYYXy xxxxxYxyxyxyyXXXXYxyyxYYXy xxxxxyxYxyxyyXXXXYxyyxYYXy xxxxxyxyxYxyyXXXXYxyyxYYXy xxxxYxyXXXXYYXYXYXyXyXYYXy xxxxYxyXXXXYYXYXyXYXyXYYXy xxxxYxyXXXXYYXyXYXYXyXYYXy xxxxYxyXXXYxyxyxyxxyyXYYXy xxxxYxyXXXyxYxyxyxxyyXYYXy xxxxYxyXXXyxyxYxyxxyyXYYXy xxxxYxyXXXyxyxyxYxxyyXYYXy xxxxYxxyxyxyxyXXXYxyyXYYXy xxxxxxyxxyXXXYxyxyxyxxyxyy xxxxxxyxxyXXXyxYxyxyxxyxyy xxxxxxyxxyXXXyxyxYxyxxyxyy xxxxxxyxxyXXXyxyxyxYxxyxyy xxxxYxyXXXXYxyyXYxYxyxyxyy xxxxYxyXXXXYxyyXYxyxYxyxyy xxxxxxyxYXYXYXyXXXXXYxyxyy xxxxxxyxYXYXyXYXXXXXYxyxyy xxxxxxyxYXyXYXYXXXXXYxyxyy xxxxxxyxyXYXYXYXXXXXYxyxyy xxxxxxyxxxyxyxyxyXXXYxyxyy xxxxxxyyXXXXXYXYXYXyxxYxyy xxxxYxyXXXXYxyyXYxyxyxYxyy xxxxxxyxyXXXXXYXYXYXyxYxyy xxxxxxxyxyxyXXXXXYYXyxYxyy xxxxxYXYXYXyyXXXXYxyyxYxyy xxxxxxyxxyxxyxxyXXXXYYXyyy xxxxxyxxyXXXXYxyxyXYXYXyXY xxxxxyxxyXXXXYxyxyXYXyXYXY xxxxxyxxyXXXXYxyxyXyXYXYXY xxxxxxyXXXXYxyXYxyxyxyxyxxy xxxxxxyXXXXYxyXyxYxyxyxyxxy xxxxxxyXXXXYxyXyxyxYxyxyxxy xxxxxxyXXXXYxyXyxyxyxYxyxxy xxxxxxyXXXXYxyXyxyxyxyxYxxy xxxxyXXXXYxyyxxYYxyxyxyxyxy xxxxxyXXXXYxyyxYYxyxyxyxyxy xxxxxxxxyXXXXYxyyXYxyxyxyxy xxxxxxxxyXXXXYxyyXyxYxyxyxy xxxxxYXXYXXyXXXXYxyyxxYxyxy xxxxxxxxyXXXXYxyyXyxyxYxyxy xxxxxYXXYxxyXXXXYxyyXXYxyxy xxxxxxyXXXXYxyXXYXYXYXYXyxy xxxxxxyxxyxxyxxyyXXXXYxyyxy xxxxxxxxyXXXXYxyyXyxyxyxYxy xxxxxxyXXXXYxyXXYXYXYXyXYxy xxxxxxyXXXXYxyXXYXYXyXYXYxy xxxxxxyXXXXYxyXXYXyXYXYXYxy xxxxxxyXXXXYxyXXyXYXYXYXYxy xxxxxxyXXXXYxyxYXYXYXYXyXXy xxxxxxyXXXXYxyxYXYXYXyXYXXy xxxxxxyXXXXYxyxYXYXyXYXYXXy xxxxxxyXXXXYxyxYXyXYXYXYXXy xxxxxxyXXXXYxyxyXYXYXYXYXXy xxxxxxyXXXXYxyxxYxyxyxyxyXy xxxxxxyXXXXYxyxxyxYxyxyxyXy xxxxxxyXXXXYxyxxyxyxYxyxyXy xxxxxxyXXXXYxyxxyxyxyxYxyXy xxxxyXXXXYxyyxxYYXYXYXYXyXy xxxxxyXXXXYxyyxYYXYXYXYXyXy xxxxxxyXXXXYxyxxyxyxyxyxYXy xxxxyXXXXYxyyxxYYXYXYXyXYXy xxxxxyXXXXYxyyxYYXYXYXyXYXy xxxxxxyxxyXyXXXXYxyyxxYXYXy xxxxxxyxyxxyXXXXYxyxyXYXYXy xxxxyXXXXYxyyxxYYXYXyXYXYXy xxxxxyXXXXYxyyxYYXYXyXYXYXy xxxxxxyxxyxxyXXXXYxyyXYXYXy xxxxyXXXXYxyyxxYYXyXYXYXYXy xxxxxyXXXXYxyyxYYXyXYXYXYXy xxxxxxxyXXXXYxyyXXYXYXYXYXy xxxxYXyxyXXXXYxyXYXYXyxYYXy xxxxxyxyXXXXXYYXyxYxyyxYYXy xxxxxxyxYxyxyxyXYXXXXXXYYXy xxxxxxyxyxYxyxyXYXXXXXXYYXy xxxxxxyxyxyxYxyXYXXXXXXYYXy xxxxxxyxyxyxyxYXYXXXXXXYYXy xxxxYXXYYxyxyxyxyxyXXXXYYXy xxxxYXXYxYxyxyxyxyyXXXXYYXy xxxxYXXYxyxYxyxyxyyXXXXYYXy xxxxYXXYxyxyxYxyxyyXXXXYYXy xxxxYXXYxyxyxyxYxyyXXXXYYXy xxxxYXXYXYXYXYXYXyyXXXXYYXy xxxxYXXXYYxyxyxyxyxyXXXYYXy xxxxYXXXYYXYXYXYXyXyXXXYYXy xxxxYXXXYYXYXYXyXYXyXXXYYXy xxxxYXXXYYXYXyXYXYXyXXXYYXy xxxxYXXXYYXyXYXYXYXyXXXYYXy xxxxYXXXYxYxyxyxyxyyXXXYYXy xxxxYXXXYxyxYxyxyxyyXXXYYXy xxxxYXXXYxyxyxYxyxyyXXXYYXy xxxxYXXXYxyxyxyxYxyyXXXYYXy xxxxYXXXYXYXYXYXYXyyXXXYYXy xxxxYXXXyyxYxyxyxyxYXXXYYXy xxxxYXXXyyxyxYxyxyxYXXXYYXy xxxxYXXXyyxyxyxYxyxYXXXYYXy xxxxYXXXyyxyxyxyxYxYXXXYYXy xxxxYXXXyyXYXYXYXYXYXXXYYXy xxxxYXXXyxyxyxyxyxYYXXXYYXy xxxxYXXXyXYXYXYXyXYYXXXYYXy xxxxYXXXyXYXYXyXYXYYXXXYYXy xxxxYXXXyXYXyXYXYXYYXXXYYXy xxxxYXXXyXyXYXYXYXYYXXXYYXy xxxxYxyxxyXXXXYYXYXyXyXYYXy xxxxYxyxxyXXXXYYXyXYXyXYYXy xxxxYxyxyXXXXYxyXYXYXyXYYXy xxxxxYxyXXXXXYYXyXYYXyXYYXy xxxxxyxYXXXXXYYXyXYYXyXYYXy xxxxxxyXXXXYXYxyxyxyxyxxxyy xxxxxxyXXXXYXyxYxyxyxyxxxyy xxxxxxyXXXXYXyxyxYxyxyxxxyy xxxxxxyXXXXYXyxyxyxYxyxxxyy xxxxxxyXXXXYXyxyxyxyxYxxxyy xxxxxxyXXXXYXXYXYXYXYXyxxyy xxxxxxyXXXXYXXYXYXYXyXYxxyy xxxxxxyXXXXYXXYXYXyXYXYxxyy xxxxxxyXXXXYXXYXyXYXYXYxxyy xxxxxxyXXXXYXXyXYXYXYXYxxyy xxxxxxyXXXXYYYxyxyxyxyxyxyy xxxxyXXXXYxyyxxYxYxyxyxyxyy xxxxxyXXXXYxyyxYxYxyxyxyxyy xxxxyXXXXYxyyxxYxyxYxyxyxyy xxxxxyXXXXYxyyxYxyxYxyxyxyy xxxxyXXXXYxyyxxYxyxyxYxyxyy xxxxxyXXXXYxyyxYxyxyxYxyxyy xxxxYXXYxyXXXXYxyyXYxYxyxyy xxxxxxyXXXXYYYXYXYXYXyXyxyy xxxxxxyXXXXYYYXYXYXyXYXyxyy xxxxxxyXXXXYYYXYXyXYXYXyxyy xxxxxxyXXXXYYYXyXYXYXYXyxyy xxxxxxyXXXXYYxYxyxyxyxyyxyy xxxxxxyXXXXYYxyxYxyxyxyyxyy xxxxxxyXXXXYYxyxyxYxyxyyxyy xxxxxxyXXXXYYxyxyxyxYxyyxyy xxxxxxyXXXXYYXYXYXYXYXyyxyy xxxxxxyXXXXXYxyxyxyxyxxYxyy xxxxxxyXXXXXyxYxyxyxyxxYxyy xxxxxxyXXXXXyxyxYxyxyxxYxyy xxxxxxyXXXXXyxyxyxYxyxxYxyy xxxxxxyyxxyXXXXXYXYXyxxYxyy xxxxxxyXXXXXyxyxyxyxYxxYxyy xxxxyXXXXYxyyxxYxyxyxyxYxyy xxxxxyXXXXYxyyxYxyxyxyxYxyy xxxxYXXYxyXXXXYxyyXYxyxYxyy xxxxxxyxyxxyXXXXXYXYXyxYxyy xxxxxxyXXXXXXYXYXYXYXyxYxyy xxxxxYXYXyxyXXXXYxyxyyxYxyy xxxxxYXyXYxyXXXXYxyxyyxYxyy xxxxxyXYXYxyXXXXYxyxyyxYxyy xxxxxxyXXXXXXYXYXYXyXYxYxyy xxxxxxyXXXXXXYXYXyXYXYxYxyy xxxxxxyXXXXXXYXyXYXYXYxYxyy xxxxxxyXXXXXXyXYXYXYXYxYxyy xxxxxxyxYXYXYXYXyXXXXXXYxyy xxxxxxyxxYxyxyxyxyXXXXXYxyy xxxxxxyxxyxYxyxyxyXXXXXYxyy xxxxxxyxxyxyxYxyxyXXXXXYxyy xxxxxxyxxyxyxyxYxyXXXXXYxyy xxxxxxyxxyxyxyxyxYXXXXXYxyy xxxxYxYxyxyxyxyyxxyXXXXYxyy xxxxYxyxYxyxyxyyxxyXXXXYxyy xxxxYxyxyxYxyxyyxxyXXXXYxyy xxxxYxyxyxyxYxyyxxyXXXXYxyy xxxxyyxYxyxyxyxYxxyXXXXYxyy xxxxyyxyxYxyxyxYxxyXXXXYxyy xxxxyyxyxyxYxyxYxxyXXXXYxyy xxxxyyxyxyxyxYxYxxyXXXXYxyy xxxxyyXYXYXYXYXYxxyXXXXYxyy xxxxyxyxyxyxyxYYxxyXXXXYxyy xxxxyXYXYXYXyXYYxxyXXXXYxyy xxxxyXYXYXyXYXYYxxyXXXXYxyy xxxxyXYXyXYXYXYYxxyXXXXYxyy xxxxyXyXYXYXYXYYxxyXXXXYxyy xxxxxYYxyxyxyxyxyxyXXXXYxyy xxxxxYYXYXYXYXyXyxyXXXXYxyy xxxxxYYXYXYXyXYXyxyXXXXYxyy xxxxxYYXYXyXYXYXyxyXXXXYxyy xxxxxYYXyXYXYXYXyxyXXXXYxyy xxxxxYxYxyxyxyxyyxyXXXXYxyy xxxxxYxyxYxyxyxyyxyXXXXYxyy xxxxxYxyxyxYxyxyyxyXXXXYxyy xxxxxYxyxyxyxYxyyxyXXXXYxyy xxxxxYXYXYXYXYXyyxyXXXXYxyy xxxxxyyxYxyxyxyxYxyXXXXYxyy xxxxxyyxyxYxyxyxYxyXXXXYxyy xxxxxyyxyxyxYxyxYxyXXXXYxyy xxxxxyyxyxyxyxYxYxyXXXXYxyy xxxxxyyXYXYXYXYXYxyXXXXYxyy xxxxxyxyxyxyxyxYYxyXXXXYxyy xxxxxyXYXYXYXyXYYxyXXXXYxyy xxxxxyXYXYXyXYXYYxyXXXXYxyy xxxxxyXYXyXYXYXYYxyXXXXYxyy xxxxxyXyXYXYXYXYYxyXXXXYxyy xxxxxxxYXYXYXYXyXXyXXXXYxyy xxxxxxxYXYXYXyXYXXyXXXXYxyy xxxxxxxYXYXyXYXYXXyXXXXYxyy xxxxxxxYXyXYXYXYXXyXXXXYxyy xxxxxxxyXYXYXYXYXXyXXXXYxyy xxxxxxxxYxyxyxyxyXyXXXXYxyy xxxxxxxxyxYxyxyxyXyXXXXYxyy xxxxxxxxyxyxYxyxyXyXXXXYxyy xxxxxxxxyxyxyxYxyXyXXXXYxyy xxxxxxxxyxyxyxyxYXyXXXXYxyy xxxxxxYYxyxyxyxyxyyXXXXYxyy xxxxxxYYXYXYXYXyXyyXXXXYxyy xxxxxxYYXYXYXyXYXyyXXXXYxyy xxxxxxYYXYXyXYXYXyyXXXXYxyy xxxxxxYYXyXYXYXYXyyXXXXYxyy xxxxxxYxYxyxyxyxyyyXXXXYxyy xxxxxxYxyxYxyxyxyyyXXXXYxyy xxxxxxYxyxyxYxyxyyyXXXXYxyy xxxxxxYxyxyxyxYxyyyXXXXYxyy xxxxxxYXYXYXYXYXyyyXXXXYxyy xxxxxxyyyxYxyxyxyxYXXXXYxyy xxxxxxyyyxyxYxyxyxYXXXXYxyy xxxxxxyyyxyxyxYxyxYXXXXYxyy xxxxxxyyyxyxyxyxYxYXXXXYxyy xxxxxxyyyXYXYXYXYXYXXXXYxyy xxxxxxyyxyxyxyxyxYYXXXXYxyy xxxxxxyyXYXYXYXyXYYXXXXYxyy xxxxxxyyXYXYXyXYXYYXXXXYxyy xxxxxxyyXYXyXYXYXYYXXXXYxyy xxxxxxyyXyXYXYXYXYYXXXXYxyy xxxxxxyXYYxyxyxyxyxyXXXYxyy xxxxxxyXYYXYXYXYXyXyXXXYxyy xxxxxxyXYYXYXYXyXYXyXXXYxyy xxxxxxyXYYXYXyXYXYXyXXXYxyy xxxxxxyXYYXyXYXYXYXyXXXYxyy xxxxxxyXYxYxyxyxyxyyXXXYxyy xxxxxxyXYxyxYxyxyxyyXXXYxyy xxxxxxyXYxyxyxYxyxyyXXXYxyy xxxxxxyXYxyxyxyxYxyyXXXYxyy xxxxxxyXYXYXYXYXYXyyXXXYxyy xxxxxxyXyyxYxyxyxyxYXXXYxyy xxxxxxyXyyxyxYxyxyxYXXXYxyy xxxxxxyXyyxyxyxYxyxYXXXYxyy xxxxxxyXyyxyxyxyxYxYXXXYxyy xxxxxxyXyyXYXYXYXYXYXXXYxyy xxxxxxyXyxyxyxyxyxYYXXXYxyy xxxxxxyXyXYXYXYXyXYYXXXYxyy xxxxxxyXyXYXYXyXYXYYXXXYxyy xxxxxxyXyXYXyXYXYXYYXXXYxyy xxxxxxyXyXyXYXYXYXYYXXXYxyy xxxxxxyXXYYxyxyxyxyxyXXYxyy xxxxxxyXXYYXYXYXYXyXyXXYxyy xxxxxxyXXYYXYXYXyXYXyXXYxyy xxxxxxyXXYYXYXyXYXYXyXXYxyy xxxxxxyXXYYXyXYXYXYXyXXYxyy xxxxxxyXXYxYxyxyxyxyyXXYxyy xxxxxxyXXYxyxYxyxyxyyXXYxyy xxxxxxyXXYxyxyxYxyxyyXXYxyy xxxxxxyXXYxyxyxyxYxyyXXYxyy xxxxxxyXXYXYXYXYXYXyyXXYxyy xxxxxxyXXyyxYxyxyxyxYXXYxyy xxxxxxyXXyyxyxYxyxyxYXXYxyy xxxxxxyXXyyxyxyxYxyxYXXYxyy xxxxxxyXXyyxyxyxyxYxYXXYxyy xxxxxxyXXyyXYXYXYXYXYXXYxyy xxxxxxyXXyxyxyxyxyxYYXXYxyy xxxxxxyXXyXYXYXYXyXYYXXYxyy xxxxxxyXXyXYXYXyXYXYYXXYxyy xxxxxxyXXyXYXyXYXYXYYXXYxyy xxxxxxyXXyXyXYXYXYXYYXXYxyy xxxxxxyXXXYYxyxyxyxyxyXYxyy xxxxxxyXXXYYXYXYXYXyXyXYxyy xxxxxxyXXXYYXYXYXyXYXyXYxyy xxxxxxyXXXYYXYXyXYXYXyXYxyy xxxxxxyXXXYYXyXYXYXYXyXYxyy xxxxxxyXXXYxYxyxyxyxyyXYxyy xxxxxxyXXXYxyxYxyxyxyyXYxyy xxxxxxyXXXYxyxyxYxyxyyXYxyy xxxxxxyXXXYxyxyxyxYxyyXYxyy xxxxxxyXXXYXYXYXYXYXyyXYxyy xxxxxxyXXXyyxYxyxyxyxYXYxyy xxxxxxyXXXyyxyxYxyxyxYXYxyy xxxxxxyXXXyyxyxyxYxyxYXYxyy xxxxxxyXXXyyxyxyxyxYxYXYxyy xxxxxxyXXXyyXYXYXYXYXYXYxyy xxxxxxyXXXyxyxyxyxyxYYXYxyy xxxxxxyXXXyXYXYXYXyXYYXYxyy xxxxxxyXXXyXYXYXyXYXYYXYxyy xxxxxxyXXXyXYXyXYXYXYYXYxyy xxxxxxyXXXyXyXYXYXYXYYXYxyy xxxxxxyXXXXyyxYxyxyxyxYYxyy xxxxxxyXXXXyyxyxYxyxyxYYxyy xxxxxxyXXXXyyxyxyxYxyxYYxyy xxxxxxyXXXXyyxyxyxyxYxYYxyy xxxxxxyXXXXyyXYXYXYXYXYYxyy xxxxxxyXXXXyxyxyxyxyxYYYxyy xxxxxxyXXXXyXYXYXYXyXYYYxyy xxxxxxyXXXXyXYXYXyXYXYYYxyy xxxxxxyXXXXyXYXyXYXYXYYYxyy xxxxxxyXXXXyXyXYXYXYXYYYxyy xxxxxxyXXXXYxxYXYXYXYXyXXyy xxxxxxyXXXXYxxYXYXYXyXYXXyy xxxxxxyXXXXYxxYXYXyXYXYXXyy xxxxxxyXXXXYxxYXyXYXYXYXXyy xxxxxxyXXXXYxxyXYXYXYXYXXyy xxxxxxyXXXXYxxxYxyxyxyxyXyy xxxxxxyXXXXYxxxyxYxyxyxyXyy xxxxxxyXXXXYxxxyxyxYxyxyXyy xxxxxxyXXXXYxxxyxyxyxYxyXyy xxxxxxyXXXXYxxxyxyxyxyxYXyy xxxxyXXXXYxyyxxYXYXYXYXYXyy xxxxxyXXXXYxyyxYXYXYXYXYXyy xxxxxxyXXXXYxYYxyxyxyxyxyyy xxxxxxyxxyxxyxxyxyXXXXYxyyy xxxxxxyXXXXYxYYXYXYXYXyXyyy xxxxxxyXXXXYxYYXYXYXyXYXyyy xxxxxxyXXXXYxYYXYXyXYXYXyyy xxxxxxyXXXXYxYYXyXYXYXYXyyy xxxxxxyXXXXYxYxYxyxyxyxyyyy xxxxxxyXXXXYxYxyxYxyxyxyyyy xxxxxxyXXXXYxYxyxyxYxyxyyyy xxxxxxyXXXXYxYxyxyxyxYxyyyy xxxxxxyXXXXYxYXYXYXYXYXyyyy xxxxxxxxyXXXXYxyyXyxyxyxyxY xxxxyXXXXYxyyxxyyxYxyxyxyxY xxxxxyXXXXYxyyxyyxYxyxyxyxY xxxxxxyXXXXYxyyyyxYxyxyxyxY xxxxyXXXXYxyyxxyyxyxYxyxyxY xxxxxyXXXXYxyyxyyxyxYxyxyxY xxxxxxyXXXXYxyyyyxyxYxyxyxY xxxxyXXXXYxyyxxyyxyxyxYxyxY xxxxxyXXXXYxyyxyyxyxyxYxyxY xxxxxxyXXXXYxyyyyxyxyxYxyxY xxxxxYXXYXXYXXYXyXXXXYxyyxY xxxxyXXXXYxyyxxyyxyxyxyxYxY xxxxxyXXXXYxyyxyyxyxyxyxYxY xxxxxxyXXXXYxyyyyxyxyxyxYxY xxxxxxxyXXXXYxyyXXYXYXYXyXY xxxxxYXXYXXYXXYxyXXXXYxyyXY xxxxxxxyXXXXYxyyXXYXYXyXYXY xxxxxxxyXXXXYxyyXXYXyXYXYXY xxxxxxxyXXXXYxyyXXyXYXYXYXY xxxxyXXXXYxyyxxyyXYXYXYXYXY xxxxxyXXXXYxyyxyyXYXYXYXYXY xxxxxxyXXXXYxyyyyXYXYXYXYXY xxxxyXXXXYxyyxxyxyxyxyxyxYY xxxxxyXXXXYxyyxyxyxyxyxyxYY xxxxxxyXXXXYxyyyxyxyxyxyxYY xxxxyXXXXYxyyxxyXYXYXYXyXYY xxxxxyXXXXYxyyxyXYXYXYXyXYY xxxxxxyXXXXYxyyyXYXYXYXyXYY xxxxyXXXXYxyyxxyXYXYXyXYXYY xxxxxyXXXXYxyyxyXYXYXyXYXYY xxxxxxyXXXXYxyyyXYXYXyXYXYY xxxxyXXXXYxyyxxyXYXyXYXYXYY xxxxxyXXXXYxyyxyXYXyXYXYXYY xxxxxxyXXXXYxyyyXYXyXYXYXYY xxxxyXXXXYxyyxxyXyXYXYXYXYY xxxxxyXXXXYxyyxyXyXYXYXYXYY xxxxxxyXXXXYxyyyXyXYXYXYXYY
+BALLW xxxxxyyxYXXXXYxyy xyxyxyxyxY 47 27 full 0 n 11676366 k 183 xyxyxyxyxY xxxxxyXYYXXXXXYxyxyxy xxxxxyxyxyxYXXXXXYYXy xxxxxyyxYXXXXYYXYXYXyXy xxxxyXYYXXXXYxyxyxyxYXy xxxxyXYYXXXXyxYxyxyxYXy xxxxyXYYXXXXyxyxYxyxYXy xxxxyXYYXXXXyxyxyxYxYXy xxxxxyyxYXXXXYYXYXyXYXy xxxxxyyxYXXXXYYXyXYXYXy xxxxyXYxYxyxyxyXXXXYYXy xxxxyXYxyxYxyxyXXXXYYXy xxxxyXYxyxyxYxyXXXXYYXy xxxxyXYxyxyxyxYXXXXYYXy xxxxxyyxYXXXYxyxyxyxxyy xxxxxyyxYXXXyxYxyxyxxyy xxxxxyyxYXXXyxyxYxyxxyy xxxxxyyxYXXXyxyxyxYxxyy xxxxxyXYXYXyXYYXXXXYxyy xxxxxyXYXyXYXYYXXXXYxyy xxxxxyXyXYXYXYYXXXXYxyy xxxxxyyxxYxyxyxyXXXYxyy xxxxxyyxxyxYxyxyXXXYxyy xxxxxyyxxyxyxYxyXXXYxyy xxxxxyyxxyxyxyxYXXXYxyy xxxxxyXYYXyXYYXXXXXYxyxy xxxxxyyxyxYXXXXYxyXYXYXy xxxxxyxyxYXXXXXYYXyXYYXy xxxxxyXYXYXyxYXXXXYxyxyy xxxxxyyxYXXXXYxxyxyxyxyxy xxxxxxyyxYXXXXYxyxyxyxyxy xxxxyXYYYxyxyxyxyXXXXYYXy xxxxyXYYXYxyxyxyxyXXXYYXy xxxxyXYYXyxYxyxyxyXXXYYXy xxxxyXYYXyxyxYxyxyXXXYYXy xxxxyXYYXyxyxyxYxyXXXYYXy xxxxyXYYXyxyxyxyxYXXXYYXy xxxxyXYYXXYxyxyxyxyXXYYXy xxxxyXYYXXyxYxyxyxyXXYYXy xxxxyXYYXXyxyxYxyxyXXYYXy xxxxyXYYXXyxyxyxYxyXXYYXy xxxxyXYYXXyxyxyxyxYXXYYXy xxxxyXYYXXXYxyxyxyxyXYYXy xxxxyXYYXXXyxYxyxyxyXYYXy xxxxyXYYXXXyxyxYxyxyXYYXy xxxxyXYYXXXyxyxyxYxyXYYXy xxxxyXYYXXXyxyxyxyxYXYYXy xxxxyXYYXXXXyxyxyxyxYYYXy xxxxxyxyxyxyxyxxYXXXXYxyy xxxxxxyxyxyxyxyxYXXXXYxyy xxxxxyyyXYXYXYXYYXXXXYxyy xxxxxyyxYYxyxyxyxyXXXYxyy xxxxxyyxYXYxyxyxyxyXXYxyy xxxxxyyxYXyxYxyxyxyXXYxyy xxxxxyyxYXyxyxYxyxyXXYxyy xxxxxyyxYXyxyxyxYxyXXYxyy xxxxxyyxYXyxyxyxyxYXXYxyy xxxxxyyxYXXYxyxyxyxyXYxyy xxxxxyyxYXXyxYxyxyxyXYxyy xxxxxyyxYXXyxyxYxyxyXYxyy xxxxxyyxYXXyxyxyxYxyXYxyy xxxxxyyxYXXyxyxyxyxYXYxyy xxxxxyyxYXXXyxyxyxyxYYxyy xxxxxyyxYXXXXYYXYXYXYXyyy xxxxxyyxYxyyxYXXXXYYXYXyXy xxxxxyyxYxyyxYXXXXYYXyXYXy xxxxxyXYXyXYYXXXXYxyyxYxyy xxxxxyXyXYXYYXXXXYxyyxYxyy xxxxxyyxYXXXXYxyyxYxyxyxyxy xxxxxyyxYXXXXYxyyxyxYxyxyxy xxxxxyXYYXXXXXYYXyyxYxyxyxy xxxxxxyyxYXXXXYxyyyxYxyxyxy xxxxxyyxYXXXXYxyyxyxyxYxyxy xxxxxyXYYXXXXXYYXyyxyxYxyxy xxxxxxyyxYXXXXYxyyyxyxYxyxy xxxxxyyxYXXXXYxyyxyxyxyxYxy xxxxxyXYYXXXXXYYXyyxyxyxYxy xxxxxxyyxYXXXXYxyyyxyxyxYxy xxxxxyXYYXyXYYXyXYYXXXXXYxy xxxxxyyxYxyyxyxYXXXXYxyXYXy xxxxxyyxYXXXXYxyyXYXYXYXYXy xxxxxyxYxyxyxyyXYYXXXXXYYXy xxxxxyxyxYxyxyyXYYXXXXXYYXy xxxxxyxyxyxYxyyXYYXXXXXYYXy xxxxyXYYXXYXYXYXYXyXXXXYYXy xxxxyXYYXXXYXYXYXYXyXXXYYXy xxxxyXYYXXXYXYXYXyXYXXXYYXy xxxxyXYYXXXYXYXyXYXYXXXYYXy xxxxyXYYXXXYXyXYXYXYXXXYYXy xxxxyXYYXXXyXYXYXYXYXXXYYXy xxxxyXYYXXXXYXYXYXYXyXXYYXy xxxxyXYYXXXXYXYXYXyXYXXYYXy xxxxyXYYXXXXYXYXyXYXYXXYYXy xxxxyXYYXXXXYXyXYXYXYXXYYXy xxxxyXYYXXXXyXYXYXYXYXXYYXy xxxxxyxYXXXXXYYXyXYYXyXYYXy xxxxxyyxYXXXXYYxyxyxyxyxxyy xxxxxyyxYXXXXYxYxyxyxyxyxyy xxxxxyyxYXXXXYxyxYxyxyxyxyy xxxxxyyxYXXXXYxyxyxYxyxyxyy xxxxxyyxYXXXXYxyxyxyxYxyxyy xxxxxyyxYXXXXYXYXYXYXYXyxyy xxxxxyyxYXXXXYxyxyxyxyxYxyy xxxxxyyxYXXXXyxYxyxyxyxYxyy xxxxxyyxYXXXXyxyxYxyxyxYxyy xxxxxyyxYXXXXyxyxyxYxyxYxyy xxxxxyXYXyxYXXXXYxyxyyxYxyy xxxxxyyxYXXXXyxyxyxyxYxYxyy xxxxxyyxYYXYXYXYXyXXXXXYxyy xxxxxyyxYxYxyxyxyxyXXXXYxyy xxxxxyyxYxyxYxyxyxyXXXXYxyy xxxxxyyxYxyxyxYxyxyXXXXYxyy xxxxxyyxYxyxyxyxYxyXXXXYxyy xxxxxyyxYXYXYXYXYXyXXXXYxyy xxxxxyyyxYxyxyxyxxYXXXXYxyy xxxxxyyyxyxYxyxyxxYXXXXYxyy xxxxxyyyxyxyxYxyxxYXXXXYxyy xxxxxyyyxyxyxyxYxxYXXXXYxyy xxxxxyyxYxyxyxyxyxYXXXXYxyy xxxxxyyxyxYxyxyxyxYXXXXYxyy xxxxxyyxyxyxYxyxyxYXXXXYxyy xxxxxyyxyxyxyxYxyxYXXXXYxyy xxxxxyyXYXYXYXYXyxYXXXXYxyy xxxxyxYxyxyxyxxyyxYXXXXYxyy xxxxyxyxYxyxyxxyyxYXXXXYxyy xxxxyxyxyxYxyxxyyxYXXXXYxyy xxxxyxyxyxyxYxxyyxYXXXXYxyy xxxxxYxyxyxyxyxyyxYXXXXYxyy xxxxxyxYxyxyxyxyyxYXXXXYxyy xxxxxyxyxYxyxyxyyxYXXXXYxyy xxxxxyxyxyxYxyxyyxYXXXXYxyy xxxxxyxyxyxyxYxyyxYXXXXYxyy xxxxxYXYXYXYXyXyyxYXXXXYxyy xxxxxYXYXYXyXYXyyxYXXXXYxyy xxxxxYXYXyXYXYXyyxYXXXXYxyy xxxxxYXyXYXYXYXyyxYXXXXYxyy xxxxxyXYXYXYXYXyyxYXXXXYxyy xxxxxxYxyxyxyxyyyxYXXXXYxyy xxxxxxyxYxyxyxyyyxYXXXXYxyy xxxxxxyxyxYxyxyyyxYXXXXYxyy xxxxxxyxyxyxYxyyyxYXXXXYxyy xxxxxyyxyxyxyxyxYxYXXXXYxyy xxxxxyyXYXYXYXyXYxYXXXXYxyy xxxxxyyXYXYXyXYXYxYXXXXYxyy xxxxxyyXYXyXYXYXYxYXXXXYxyy xxxxxyyXyXYXYXYXYxYXXXXYxyy xxxxxyyxYXYXYXYXyXYXXXXYxyy xxxxxyyxYXYXYXyXYXYXXXXYxyy xxxxxyyxYXYXyXYXYXYXXXXYxyy xxxxxyyxYXyXYXYXYXYXXXXYxyy xxxxxyyxyXYXYXYXYXYXXXXYxyy xxxxxyyxxyxyxyxyxYYXXXXYxyy xxxxxyyxYXXYXYXYXYXyXXXYxyy xxxxxyyxYXXYXYXYXyXYXXXYxyy xxxxxyyxYXXYXYXyXYXYXXXYxyy xxxxxyyxYXXYXyXYXYXYXXXYxyy xxxxxyyxYXXyXYXYXYXYXXXYxyy xxxxxyyxYXXXYXYXYXYXyXXYxyy xxxxxyyxYXXXYXYXYXyXYXXYxyy xxxxxyyxYXXXYXYXyXYXYXXYxyy xxxxxyyxYXXXYXyXYXYXYXXYxyy xxxxxyyxYXXXyXYXYXYXYXXYxyy xxxxxyyxYXXXXYXYXYXYXyXYxyy xxxxxyyxYXXXXYXYXYXyXYXYxyy xxxxxyyxYXXXXYXYXyXYXYXYxyy xxxxxyyxYXXXXYXyXYXYXYXYxyy xxxxxyyxYXXXXyXYXYXYXYXYxyy xxxxxyyxYXXXXYxYXYXYXYXyXyy xxxxxyyxYXXXXYxYXYXYXyXYXyy xxxxxyyxYXXXXYxYXYXyXYXYXyy xxxxxyyxYXXXXYxYXyXYXYXYXyy xxxxxyyxYXXXXYxyXYXYXYXYXyy xxxxxyyxYXXXXYxxYxyxyxyxyyy xxxxxyyxYXXXXYxxyxYxyxyxyyy xxxxxyyxYXXXXYxxyxyxYxyxyyy xxxxxyyxYXXXXYxxyxyxyxYxyyy xxxxxyyxYXXXXYxyyxyxyxyxyxY xxxxxyXYYXXXXXYYXyyxyxyxyxY xxxxxxyyxYXXXXYxyyyxyxyxyxY xxxxxyyxYXXXXYxyyXYXYXYXyXY xxxxxyyxYXXXXYxyyXYXYXyXYXY xxxxxyyxYXXXXYxyyXYXyXYXYXY xxxxxyyxYXXXXYxyyXyXYXYXYXY
+BALLW xxxxxxyXXXXXYYxyxyy xyxyxyxyxY 47 27 full 0 n 4212133 k 80 xyxyxyxyxY xxxxxxyXXXXXYXYXYXy xxxxxxyXXXXXYYYXYXyXy xxxxxxyXXXXXYYYXyXYXy xxxxxxyXXXXXYYYXYXYXyyy xxyxxyxxyxyyXYYXYXyyXYYxy xxxxxyXXXXXYYxyxyXYXYXYXy xxxxxxyXXXXXYYxyyXYXYXYXy xxxxxxyXXXXYxyxyxyxYxyxyy xxxxxxyXXXXyxYxyxyxYxyxyy xxxxxxyXXXXyxyxYxyxYxyxyy xxxxxxyXXXXyxyxyxYxYxyxyy xxxxxxxyxyxyxyXXXXYYxyxyy xxxxxxYxyxyxyXXXXXYYXYXyy xxxxxxyxYxyxyXXXXXYYXYXyy xxxxxxyxyxYxyXXXXXYYXYXyy xxxxxxyxyxyxYXXXXXYYXYXyy xxxxxyXXXXXYYxyxyXYXYXyXY xxxxxyXXXXXYYxyxyXYXyXYXY xxxxxyXXXXXYYxyxyXyXYXYXY xxxxxxyxyXXXXXYYxyxYXYXyXy xxxxxxyxyXXXXXYYxyxYXyXYXy xxxxxxyxyXXXXXYYxyxyXYXYXy xxxxxxyxyXXXXXYXYXYXYxyxyy xxxxxxYxyxyXXXXXYYXYXXYXyy xxxxxxyxYxyXXXXXYYXYXXYXyy xxxxxxyxyxYXXXXXYYXYXXYXyy xxxxxxyXXXXXYYxyxxyxyxyxyxy xxxxxxxyXXXXXYYxyxyxyxyxyxy xxxxxxyXXXXXYYxxyxyxyxyxxyy xxxxxxyXXXXXYxYxyxyxyxxyxyy xxxxxxyXXXXXYxyxYxyxyxxyxyy xxxxxxyXXXXXYxyxyxYxyxxyxyy xxxxxxyXXXXXYxyxyxyxYxxyxyy xxxxxxyXXXXXXYXYXYXYXYxyxyy xxxxxYXYXYXYXyyXXXXXYYxyxyy xxxxxxyyxYxyxyxyXXXXYYxyxyy xxxxxxyyxyxYxyxyXXXXYYxyxyy xxxxxxyyxyxyxYxyXXXXYYxyxyy xxxxxxyyxyxyxyxYXXXXYYxyxyy xxxxxxyXYxyxyxyxyXXXYYxyxyy xxxxxxyXyxYxyxyxyXXXYYxyxyy xxxxxxyXyxyxYxyxyXXXYYxyxyy xxxxxxyXyxyxyxYxyXXXYYxyxyy xxxxxxyXyxyxyxyxYXXXYYxyxyy xxxxxxyXXYxyxyxyxyXXYYxyxyy xxxxxxyXXyxYxyxyxyXXYYxyxyy xxxxxxyXXyxyxYxyxyXXYYxyxyy xxxxxxyXXyxyxyxYxyXXYYxyxyy xxxxxxyXXyxyxyxyxYXXYYxyxyy xxxxxxyXXXYxyxyxyxyXYYxyxyy xxxxxxyXXXyxYxyxyxyXYYxyxyy xxxxxxyXXXyxyxYxyxyXYYxyxyy xxxxxxyXXXyxyxyxYxyXYYxyxyy xxxxxxyXXXyxyxyxyxYXYYxyxyy xxxxxxyXXXXyxyxyxyxYYYxyxyy xxxxxxyXXXXXYYYXYXYXYXyyxyy xxxxxxYxyXXXXXYYXYXXYXXYXyy xxxxxxyxYXXXXXYYXYXXYXXYXyy xxxxxYXYxyxyxyxyXXXXYYXYXyy xxxxxYXyxYxyxyxyXXXXYYXYXyy xxxxxYXyxyxYxyxyXXXXYYXYXyy xxxxxYXyxyxyxYxyXXXXYYXYXyy xxxxxYXyxyxyxyxYXXXXYYXYXyy xxxxxYXXYxyxyxyxyXXXYYXYXyy xxxxxYXXyxYxyxyxyXXXYYXYXyy xxxxxYXXyxyxYxyxyXXXYYXYXyy xxxxxYXXyxyxyxYxyXXXYYXYXyy xxxxxYXXyxyxyxyxYXXXYYXYXyy xxxxxYXXXYxyxyxyxyXXYYXYXyy xxxxxYXXXyxYxyxyxyXXYYXYXyy xxxxxYXXXyxyxYxyxyXXYYXYXyy xxxxxYXXXyxyxyxYxyXXYYXYXyy xxxxxYXXXyxyxyxyxYXXYYXYXyy xxxxxYXXXXYxyxyxyxyXYYXYXyy xxxxxYXXXXyxYxyxyxyXYYXYXyy xxxxxYXXXXyxyxYxyxyXYYXYXyy xxxxxYXXXXyxyxyxYxyXYYXYXyy xxxxxYXXXXyxyxyxyxYXYYXYXyy xxxxxyXXXXXYYxyxyyyXYXYXYXY
+## [brown]
+BROWN INCONCL C(4) W xxxxxyy s xyxYxYxYxYxYxyXyXyXyXy lines 1 phi(x,y) 2 -5 width 10 max# 1 min# 1 fg-kernel deg 4 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(4) W xxxxxxxxxxxyy s xxxxxyxxxxxYxxxxxyxyxy lines 1 phi(x,y) 2 -11 width 22 max# 1 min# 1 fg-kernel deg 10 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(3) W xxxxxxxxxyyxxyy s xxxyxxxyxxxyxxxyxxxyxxYXyyxxyyxY lines 1 phi(x,y) 4 -11 width 36 max# 1 min# 1 fg-kernel deg 22 lead -1 const -1 phi(s) -1
+BROWN NONEXACT C(3) W xxxxxxxxxyyxxyy s xxxyxxxyxxxyxxxyxxxyxxYxyyxxyyXY lines 1 phi(x,y) 4 -11 width 36 max# 1 min# 1 fg-kernel deg 22 lead -1 const -1 phi(s) -1
+BROWN INCONCL C(5) W xxxxxxyXXXXYxyy s xxxxxxyXXXXXYxxxxyxxxxYXXXXXXYXXXXYxyXYXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN INCONCL C(5) W xxxxxxyXXXXYxyy s xxxxxxyXXXXYXXXXXYXXXXXYXYXYXyxxxxxyxxxxy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN INCONCL C(5) W xxxxxxyXXXXYxyy s xxxxxxyXXXXYXXXXXYXXXXXYYXyxxxxxyxyxxxxxy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN INCONCL C(5) W xxxxxxyXXXXYxyy s xxxxxxyXXXXYXXXXXYXXXXYxyXYXYXYXyxxxxyxxxxy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN INCONCL C(5) W xxxxxxyXXXXYxyy s xxxxxxyXXXXYXXXXXYxyXXXXXYYXyxxxxxyxxxxxy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN INCONCL C(5) W xxxxxxyXXXXYxyy s xxxxxxyXXXXYXXXXXYxyxYXyxxxxYXXXXXyxxxxxy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN INCONCL C(5) W xxxxxxyXXXXYxyy s xxxxxxyXXXXYXXXXXYxyyxxxxYXXXXXXYxyxxxxxy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN INCONCL C(5) W xxxxxxyXXXXYxyy s xxxxxyxxxxxyxyxyxYXXXXXYXXXXYXXXXXYYXyxxxxy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxxxyXXXXYxyy s xyxyxyxyxY lines 1116 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN INCONCL C(4) W xxxxxyXXXXYxxyy s xxxxxyXXXXYXXXYxyxYXXXXYYXXYXXyxxxyxxxxy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN INCONCL C(4) W xxxxxyXXXXYxxyy s xxxxxyxYXXXXYXXXXYxxyxxyyxxxxxyXYXXYXXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN INCONCL C(5) W xxxxxyXXXXXyxYYY s xxxxxyXXXXXyXXXXyxyXYxxxxxYXXXXyXYxxxxY lines 1 phi(x,y) -1 -1 width 6 max# 1 min# 1 fg-kernel deg 5 lead -1 const 1 phi(s) -1
+BROWN NONEXACT C(5) W xxxxxxxxyxYxxxxyy s xxxxxxxyXYXyXYYXXXXyxxxxxxy lines 1 phi(x,y) 2 -13 width 26 max# 1 min# 1 fg-kernel deg 12 lead -1 const -1 phi(s) -1
+BROWN NONEXACT C(5) W xxxxxyyxYXXXXYxyy s xxxxxyxxxxyyxyxYXXXXYXXXXYxyxy lines 1 phi(x,y) 2 -3 width 10 max# 1 min# 1 fg-kernel deg 6 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxxyyxYXXXXYxyy s xxxxxyxxxxyyxyxyxYXXXXYXXXXYxy lines 1 phi(x,y) 2 -3 width 10 max# 1 min# 1 fg-kernel deg 6 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxxyyxYXXXXYxyy s xxxxyxxxxyXYXyXYYXXXXYXXXXYYXYXy lines 1 phi(x,y) 2 -3 width 10 max# 1 min# 1 fg-kernel deg 6 lead -1 const -1 phi(s) -1
+BROWN NONEXACT C(5) W xxxxyXXXYxxYYxxYY s xxxxyXYxxYxYxYxYxYXyxxxYXXYY lines 1 phi(x,y) -4 -5 width 21 max# 1 min# 1 fg-kernel deg 13 lead -1 const 1 phi(s) -1
+BROWN NONEXACT C(5) W xxxxxxyXXXXXYYxyxyy s xyxyxyxyxY lines 136 phi(x,y) 2 -3 width 13 max# 1 min# 1 fg-kernel deg 9 lead -1 const 1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxxxyXXXXXyyxyxYY s xyxyxyxyxY lines 12 phi(x,y) 2 -3 width 20 max# 1 min# 1 fg-kernel deg 16 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(4) W xxxxyXXYYXXYYXXYYXy s xxxxyXXYxyxyxyxyxyXXXXYxyyxy lines 1 phi(x,y) -4 3 width 16 max# 1 min# 1 fg-kernel deg 10 lead 1 const 1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxyXYYxYXXXYXyXyy s xxxxxyxxxyXyxYXXXXY lines 1 phi(x,y) 0 1 width 4 max# 2 min# 2 phi-vanishes-on-a-generator deg 4 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxyyxyXYYXyyxyXYY s xyyxYYYxyyyyXYY lines 2 phi(x,y) 2 -3 width 14 max# 1 min# 1 fg-kernel deg 10 lead -1 const 1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxxxyXXXXXXyyxYYYY s xyxYYYY lines 1 phi(x,y) -1 -1 width 7 max# 1 min# 1 fg-kernel deg 6 lead -1 const 1 phi(s) 1
+BROWN NONEXACT C(4) W xxxxxxxyXXXXXXYYxxyyy s xyxyxyxyxY lines 7 phi(x,y) 2 -3 width 15 max# 1 min# 1 fg-kernel deg 11 lead -1 const 1 phi(s) 1
+BROWN NONEXACT C(6) W xxxxxxxyXXXXXyyyyxYYY s xyxyxyxyxY lines 1 phi(x,y) 2 -3 width 25 max# 1 min# 1 fg-kernel deg 21 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(6) W xxxxxxxyXXXXYYYxyxyyy s xxyxxyxxyxYxy lines 4 phi(x,y) 2 -5 width 18 max# 1 min# 1 fg-kernel deg 12 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(6) W xxxxxxxyXXXXyyyxyxYYY s xxyxxyxxyxYxy lines 1 phi(x,y) 2 -5 width 31 max# 1 min# 1 fg-kernel deg 25 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(6) W xxxxxxyXXXXyyyyyxYYYY s xyxyxyxyxY lines 1 phi(x,y) 2 -3 width 26 max# 1 min# 1 fg-kernel deg 22 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(6) W xxxxxxyXXXyxYYxyxyyXY s xxyxxyxxyxYxy lines 4 phi(x,y) 2 -5 width 17 max# 1 min# 1 fg-kernel deg 11 lead -1 const 1 phi(s) 1
+BROWN NONEXACT C(4) W xxxxyXXXYYYYXyyxxyyyy s xyxyxyxyXy lines 4 phi(x,y) 3 -2 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN NONEXACT C(5) W xxxyXXyyXXyyXXyyXYxYY s xxxyXXYYxYxYxYxYXXyyXyxYYxYxYY lines 1 phi(x,y) 4 3 width 15 max# 1 min# 1 fg-kernel deg 9 lead -1 const 1 phi(s) -1
+BROWN NONEXACT C(5) W xxxyXXyyXXyyXXyyXYxYY s xxxyXXyXXXyyXyxYXyXyXyXyyxYY lines 1 phi(x,y) 4 3 width 15 max# 1 min# 1 fg-kernel deg 9 lead -1 const 1 phi(s) 1
+BROWN NONEXACT C(5) W xxxyXXyyXXyyXXyyXYxYY s xxxyXYYYxYxYxYXXyyXyxYYxYxYY lines 1 phi(x,y) 4 3 width 15 max# 1 min# 1 fg-kernel deg 9 lead -1 const 1 phi(s) -1
+BROWN NONEXACT C(5) W xxxyXXyyXXyyXXyyXYxYY s xxxyXYxYYYxYxYXXyyXyxYYxYxYY lines 1 phi(x,y) 4 3 width 15 max# 1 min# 1 fg-kernel deg 9 lead -1 const 1 phi(s) -1
+BROWN NONEXACT C(5) W xxxyXXyyXXyyXXyyXYxYY s xxxyXYxYxYYYxYXXyyXyxYYxYxYY lines 1 phi(x,y) 4 3 width 15 max# 1 min# 1 fg-kernel deg 9 lead -1 const 1 phi(s) -1
+BROWN NONEXACT C(5) W xxxyXXyyXXyyXXyyXYxYY s xxxyXYxYxYxYYYXXyyXyxYYxYxYY lines 1 phi(x,y) 4 3 width 15 max# 1 min# 1 fg-kernel deg 9 lead -1 const 1 phi(s) -1
+BROWN NONEXACT C(4) W xxxyXYYXXYYXXYYXXYxyy s xxxyXYxyxyxyxyyXXXYYXyxxyxyy lines 1 phi(x,y) -4 3 width 13 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN NONEXACT C(4) W xxxyXYYXXYYXXYYXXYxyy s xxxyxyyxYXXXYxyxyxyxyyXXYxyy lines 1 phi(x,y) -4 3 width 13 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN NONEXACT C(4) W xxxyXYYXXYYXXYYXXYxyy s xyxyxyxyxyyy lines 65 phi(x,y) -4 3 width 13 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN NONEXACT C(3) W xxyXXyyXXyyXXyyXYxxYY s xYxYxYxYxYYY lines 69 phi(x,y) 4 3 width 13 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN NONEXACT C(3) W xxyXXyyXXyyXXyyXYxxYY s xxyXXYYxYxYxYxYXyyXXyxYYxYxxYY lines 1 phi(x,y) 4 3 width 13 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN NONEXACT C(3) W xxyXXyyXXyyXXyyXYxxYY s xxyXXyXXyyXXyxYXyXyXyXyyxxYY lines 1 phi(x,y) 4 3 width 13 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN NONEXACT C(3) W xxyXXyyXXyyXXyyXYxxYY s xxyXYYYxYxYxYXyyXXyxYYxYxxYY lines 1 phi(x,y) 4 3 width 13 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN NONEXACT C(3) W xxyXXyyXXyyXXyyXYxxYY s xxyXYxYYYxYxYXyyXXyxYYxYxxYY lines 1 phi(x,y) 4 3 width 13 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN NONEXACT C(3) W xxyXXyyXXyyXXyyXYxxYY s xxyXYxYxYYYxYXyyXXyxYYxYxxYY lines 1 phi(x,y) 4 3 width 13 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN NONEXACT C(3) W xxyXXyyXXyyXXyyXYxxYY s xxyXYxYxYxYYYXyyXXyxYYxYxxYY lines 1 phi(x,y) 4 3 width 13 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN NONEXACT C(5) W xxxxxxyXXXXXYXyyXXXXXY s xxxxxxYxyxxxxxYXYxxxxxYxxxxxY lines 1 phi(x,y) 1 5 width 11 max# 1 min# 2 Sigma-only deg 5 lead -1 const 1 phi(s) 1
+BROWN NONEXACT C(4) W xxxxyxYxyxYxyxYxyxYYYY s xxxxxxYxY lines 1 phi(x,y) -3 -11 width 44 max# 1 min# 1 fg-kernel deg 31 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxxxxyXXXXXYYYYxyyyyy s xyxyxyxyxY lines 1 phi(x,y) 2 -3 width 15 max# 1 min# 1 fg-kernel deg 11 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxxxyXXXXXYYYYxyyyyyy s xyxyxyxyXy lines 1 phi(x,y) 3 -2 width 18 max# 1 min# 1 fg-kernel deg 14 lead -1 const -1 phi(s) -1
+BROWN NONEXACT C(6) W xxxxxxyXXXyxyyyxyxYYYXY s xxyxxyxxyxYxy lines 1 phi(x,y) 2 -5 width 32 max# 1 min# 1 fg-kernel deg 26 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxxyXXXXyyyyxxyyXYYYY s xyxyxyxyXy lines 1 phi(x,y) 3 -2 width 23 max# 1 min# 1 fg-kernel deg 19 lead -1 const 1 phi(s) -1
+BROWN NONEXACT C(6) W xxxxxyXYYXXYYXXYYXXYXyy s xxxxxyXyxyxyxyXXXXYYxyxxyXyy lines 1 phi(x,y) -4 3 width 20 max# 1 min# 1 fg-kernel deg 14 lead 1 const 1 phi(s) 1
+BROWN NONEXACT C(3) W xxxxxyyXYYYXyyyxxxxxyyy s xxxxyXy lines 1 phi(x,y) 5 -8 width 29 max# 1 min# 1 fg-kernel deg 17 lead 1 const -1 phi(s) -1
+BROWN NONEXACT C(5) W xxxxyXXXYxyyxxYxyyXYYXy s xxxxxxxyxyxyxyXXXYxyy lines 2 phi(x,y) 2 -3 width 10 max# 1 min# 1 fg-kernel deg 6 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxyXYYXXYYXXYYXXYxyyy s xxxxyXYXyxyxyXXXYYYXyxxyxyyy lines 1 phi(x,y) -3 2 width 12 max# 1 min# 1 fg-kernel deg 8 lead 1 const 1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxyXYYXXYYXXYYXXYxyyy s xxxxyxyyxYXXXXYYXyxyxyXYxyyy lines 1 phi(x,y) -3 2 width 12 max# 1 min# 1 fg-kernel deg 8 lead 1 const 1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxyxxYYXXXYYXXXYYXXXy s xxxxxyyXXYXXXyxyxyxyXXyxxxxy lines 1 phi(x,y) -4 3 width 27 max# 1 min# 1 fg-kernel deg 21 lead 1 const -1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxyxyyXXYYXXYYXXYYXXY s xxxxyxyXYXYXYXYxYYXYXXXXYXXY lines 1 phi(x,y) -4 3 width 20 max# 1 min# 1 fg-kernel deg 14 lead -1 const 1 phi(s) -1
+BROWN NONEXACT C(4) W xxxxyyxYXXYYXXYYXXYYXyy s xxxxyxYXYXYxyXYYXXXXYYXYYXyy lines 1 phi(x,y) -3 2 width 13 max# 1 min# 1 fg-kernel deg 9 lead 1 const -1 phi(s) -1
+BROWN NONEXACT C(5) W xxxxyyyxyXYYYXyyyxyXYYY s xxxxxxxxxyyyyyyyyXYYY lines 1 phi(x,y) 2 -3 width 17 max# 1 min# 1 fg-kernel deg 13 lead -1 const 1 phi(s) 1
+BROWN NONEXACT C(5) W xxxyXXyyXXyyXXyyXYxxYYY s xxxyXXyXXXyyyXXyxYxyXyXyxYYY lines 1 phi(x,y) 3 2 width 11 max# 1 min# 2 Sigma-only deg 7 lead -1 const 2 phi(s) 1
+BROWN NONEXACT C(6) W xxxyXyxxxYYxYxyyXXXYxYY s xxxyXXXYxYXXXyXXXyXXXyXXXyyXy lines 1 phi(x,y) -2 -5 width 20 max# 1 min# 1 fg-kernel deg 14 lead -1 const -1 phi(s) -1
+BROWN NONEXACT C(6) W xxyxYYXXYYXXYYXXYxyXXyy s xxyxyXXyyxxyxYxyxyxyXYYxxYXy lines 1 phi(x,y) -3 4 width 18 max# 1 min# 1 fg-kernel deg 12 lead 1 const 1 phi(s) -1
+BROWN NONEXACT C(5) W xxyxYYXXYYXXYYXXYxyyXXy s xxyxyyXXyxxyxYxyxyxyXYxxYYXy lines 1 phi(x,y) -3 4 width 18 max# 1 min# 1 fg-kernel deg 12 lead 1 const 1 phi(s) -1
+BROWN NONEXACT C(6) W xxxxxxxyxYxyxYxxxxxYXyXYY s xxxxxxYxxxxxxYxxxxxxYxyxY lines 4 phi(x,y) -2 -13 width 33 max# 1 min# 1 fg-kernel deg 19 lead -1 const -1 phi(s) -1
+BROWN NONEXACT C(6) W xxxxxxxyxYxyxYxxxxxYXyXYY s xxxxxxxYxxxxxxxYxxxxxxyXYY lines 1 phi(x,y) -2 -13 width 33 max# 1 min# 1 fg-kernel deg 19 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(6) W xxxxxxyXXXXXyXXXXXyXYXYYY s xxxxxxxxxxxyy lines 1 phi(x,y) -1 6 width 29 max# 1 min# 1 fg-kernel deg 23 lead -1 const 1 phi(s) 1
+BROWN NONEXACT C(6) W xxxxxxyXXXXXyXXXXXyXYYYXY s xxxxxxxxxxxyy lines 1 phi(x,y) -1 6 width 29 max# 1 min# 1 fg-kernel deg 23 lead -1 const 1 phi(s) 1
+BROWN NONEXACT C(6) W xxxxxxyXXXXXyXXXXXyXYYYXy s xxxxxxxxxxxYY lines 1 phi(x,y) 1 6 width 20 max# 1 min# 1 fg-kernel deg 14 lead -1 const -1 phi(s) -1
+BROWN NONEXACT C(5) W xxxxxxyXXXXYYXyXyyxYxYxyy s xyxyxyxyxY lines 1 phi(x,y) 2 -3 width 18 max# 1 min# 1 fg-kernel deg 14 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(4) W xxxxxxyXYYYxyyyxYXXXXXyyy s xxxxxyXYYYXXXXXy lines 1 phi(x,y) 3 -2 width 22 max# 1 min# 1 fg-kernel deg 18 lead -1 const -1 phi(s) -1
+BROWN NONEXACT C(5) W xxxxxxyXyxyyyxyyyxyyyxyyy s xyyyyxY lines 1 phi(x,y) 14 -9 width 84 max# 1 min# 1 fg-kernel deg 62 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxxyXXXXyyxYxxyyxYXyXYY s xxxxxxxxyxyxyxyXXXXyyxY lines 1 phi(x,y) 2 -3 width 17 max# 1 min# 1 fg-kernel deg 13 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(4) W xxxxxyXXXYYXXyXyyxYxYxxyy s xyxyxyxyxY lines 1 phi(x,y) 2 -3 width 18 max# 1 min# 1 fg-kernel deg 14 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxxyXXyxYYYxYYYxYYYxYYY s xyxYYYY lines 1 phi(x,y) -10 -7 width 57 max# 1 min# 1 fg-kernel deg 41 lead -1 const 1 phi(s) 1
+BROWN NONEXACT C(6) W xxxxxyXyxxyyyxyyyxyyyxyyy s xyyyyxY lines 1 phi(x,y) 14 -9 width 70 max# 1 min# 1 fg-kernel deg 48 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(6) W xxxxxyxyxYYXYXXXXXYYYxxyy s xyxYxYxYxY lines 1 phi(x,y) -2 -3 width 30 max# 1 min# 1 fg-kernel deg 26 lead -1 const -1 phi(s) -1
+BROWN NONEXACT C(4) W xxxxyXXYYXXXyXyyxYxYxxxyy s xyxyxyxyxY lines 1 phi(x,y) 2 -3 width 18 max# 1 min# 1 fg-kernel deg 14 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(6) W xxxxyXXyxyyxyXyXyXyXXYYXY s xxxyXXXyxyyxyXXYYXY lines 1 phi(x,y) 5 2 width 30 max# 1 min# 1 fg-kernel deg 24 lead -1 const 1 phi(s) -1
+BROWN NONEXACT C(5) W xxxxyXyxxxyyyxyyyxyyyxyyy s xyyyyxY lines 1 phi(x,y) 14 -9 width 66 max# 1 min# 1 fg-kernel deg 44 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(6) W xxxxyXyxyXyxyXyxyXYYYXYXy s xyxyyyyyy lines 1 phi(x,y) 4 -1 width 16 max# 1 min# 1 fg-kernel deg 12 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(4) W xxxxyxyxYYXYXXXXyyXYxxxYY s xyxYxYxYxY lines 1 phi(x,y) -2 -3 width 19 max# 1 min# 1 fg-kernel deg 15 lead 1 const -1 phi(s) -1
+BROWN NONEXACT C(6) W xxxyxYYXXYYXXYYXXYYXXyxyy s xxxyxxxyyXYXXXYYXYYYXXXYXYXYXY lines 1 phi(x,y) -4 3 width 19 max# 1 min# 1 fg-kernel deg 13 lead 1 const -1 phi(s) -1
+BROWN NONEXACT C(6) W xxxyxYYXXYYXXYYXXYYXXyxyy s xxxyxxxyyXYXXXyxyxyxyxYYXXyxyy lines 1 phi(x,y) -4 3 width 19 max# 1 min# 1 fg-kernel deg 13 lead 1 const -1 phi(s) 1
+BROWN NONEXACT C(6) W xxxyxYYXXYYXXYYXXYYXXyxyy s xyxyxyxyxyyy lines 3 phi(x,y) -4 3 width 19 max# 1 min# 1 fg-kernel deg 13 lead 1 const -1 phi(s) 1
+BROWN NONEXACT C(6) W xxxxxxxxxxyXXXXXXyXXXXXYYY s xxxxxxyXXXXXy lines 1 phi(x,y) -1 1 width 13 max# 1 min# 1 fg-kernel deg 12 lead -1 const 1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxxxyXYXyXYXyxYxyxYxyxYY s xxxxxxxxxYxxxxY lines 1 phi(x,y) -1 -7 width 14 max# 1 min# 1 fg-kernel deg 7 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxxyXXXXYYXXyXXyXXyXXyyy s xxxxxYXXXXYYYxxyy lines 1 phi(x,y) 5 7 width 53 max# 1 min# 1 fg-kernel deg 42 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(4) W xxxxxyXyxYYYYXyxYYYYXyxYYY s xyxYYYY lines 1 phi(x,y) -7 -5 width 45 max# 1 min# 1 fg-kernel deg 34 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxxyxxxxxyxxxxxyxYYYxyyy s xxxxxxxxxxxyy lines 1 phi(x,y) 3 -17 width 57 max# 1 min# 1 fg-kernel deg 38 lead -1 const -1 phi(s) -1
+BROWN NONEXACT C(5) W xxxxxyxxyxxyxxyXXXyyXXyxYY s xxxxxyXXXyyXyxxYY lines 1 phi(x,y) 5 -7 width 53 max# 1 min# 1 fg-kernel deg 42 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(3) W xxxxxyxyxYxxxxyyxYxxxxyyxY s xxxxxxxxxxxyy lines 2 phi(x,y) 3 -17 width 36 max# 1 min# 1 fg-kernel deg 17 lead -1 const -1 phi(s) -1
+BROWN NONEXACT C(5) W xxxxxyxyyXYXyXYYxyyxYxyxYY s xxxxxxxxxyxxxxy lines 1 phi(x,y) 1 -7 width 23 max# 1 min# 1 fg-kernel deg 16 lead -1 const 1 phi(s) -1
+BROWN NONEXACT C(5) W xxxxxyxyyyxYxyxYxyXYXyXYYY s xxxxxxxxxyxxxxy lines 1 phi(x,y) 1 -7 width 27 max# 1 min# 1 fg-kernel deg 20 lead -1 const -1 phi(s) -1
+BROWN NONEXACT C(5) W xxxxyXXXYYXXXyXXyXXyXXyxyy s xxxxYXXXYYXYxxxyy lines 1 phi(x,y) 5 7 width 53 max# 1 min# 1 fg-kernel deg 42 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxyXXyXyxYxxYXXXXyyXYYYY s xyyyyxY lines 1 phi(x,y) -1 1 width 8 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxyxxyxxyxxyXXyyXXXyxxYY s xxxxyXXyyXXyxxxYY lines 1 phi(x,y) 5 -7 width 53 max# 1 min# 1 fg-kernel deg 42 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(6) W xxxxyxyxYxyxYxyxYxyxYYXyyy s xxxxxxyxy lines 1 phi(x,y) 3 -11 width 43 max# 1 min# 1 fg-kernel deg 30 lead 1 const -1 phi(s) -1
+BROWN NONEXACT C(5) W xxxyXXyXyxYxxYXXXYxyXYYYXy s xyyyyxY lines 1 phi(x,y) -1 1 width 6 max# 1 min# 1 fg-kernel deg 5 lead 1 const 1 phi(s) 1
+BROWN NONEXACT C(6) W xxxyxyxYxyxYxyxYxyxYxyyyXY s xxxxxxyxy lines 1 phi(x,y) 3 -11 width 36 max# 1 min# 1 fg-kernel deg 23 lead -1 const 1 phi(s) -1
+BROWN NONEXACT C(5) W xxyxYxYxyXYXyXYXyXYXyXYXyy s xxxxxYY lines 2 phi(x,y) 1 3 width 12 max# 1 min# 1 fg-kernel deg 9 lead 1 const -1 phi(s) -1
+BROWN NONEXACT C(4) W xxyxYxyxYXyXYXyXYXyXYXyXYY s xxxxxyy lines 1 phi(x,y) -1 3 width 11 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxxxxxyXYYXyXYXyXYxyxYxyy s xxxxxxxxxyxxxxy lines 1 phi(x,y) 1 -6 width 13 max# 1 min# 1 fg-kernel deg 7 lead 1 const -1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxxxxxyXYxyxYxyyXYYXyXYXy s xxxxxxxxxyxxxxy lines 1 phi(x,y) 1 -6 width 13 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN NONEXACT C(2) W xxxxxxxyXXXXyxxxxxxxyXXXXyy s xxxxxYXYxyXXXXyy lines 1 phi(x,y) 5 -6 width 38 max# 1 min# 1 fg-kernel deg 28 lead -1 const -1 phi(s) -1
+BROWN NONEXACT C(6) W xxxxxxxyxYYxYYxYYxYYYXXXXXy s xxxxxxyxYYYXXXXXXy lines 1 phi(x,y) -7 -6 width 68 max# 1 min# 1 fg-kernel deg 56 lead 1 const -1 phi(s) -1
+BROWN NONEXACT C(6) W xxxxxxxyxyyXyXyXyXYXYXXXXXy s xxxxxxyxyxYYXYXXXXXXY lines 1 phi(x,y) 5 2 width 48 max# 1 min# 1 fg-kernel deg 42 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(6) W xxxxxxyXXXXYYXYXyXyXyXyyxyy s xxxxxyXXXXXYYXYXyyxyy lines 1 phi(x,y) 5 2 width 45 max# 1 min# 1 fg-kernel deg 39 lead -1 const -1 phi(s) -1
+BROWN NONEXACT C(6) W xxxxxxyXXXXYYYYxYYxYYxYYxyy s xxxxxyXXXXXYYYYxyy lines 1 phi(x,y) -7 -6 width 67 max# 1 min# 1 fg-kernel deg 55 lead -1 const 1 phi(s) -1
+BROWN NONEXACT C(6) W xxxxxxyXXXXyyyyyXyXyXyXYYYY s xxxxxyXXXXXyyyyyXYYYY lines 1 phi(x,y) 5 2 width 32 max# 1 min# 1 fg-kernel deg 26 lead -1 const 1 phi(s) -1
+BROWN NONEXACT C(5) W xxxxxxyXYXYXXXXyyXYXXXXyyXY s xxxxxxxxxxxYY lines 1 phi(x,y) 1 6 width 18 max# 1 min# 1 fg-kernel deg 12 lead -1 const -1 phi(s) -1
+BROWN NONEXACT C(5) W xxxxxxyXYXyXXXXYYXyXXXXYYXy s xxxxxxxxxxxyy lines 1 phi(x,y) -1 6 width 13 max# 1 min# 1 fg-kernel deg 7 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxxxyXYYXyxYxyyxYXXXXXyyy s xxxxxxyXYYXyXXXXXY lines 1 phi(x,y) 3 -2 width 21 max# 1 min# 1 fg-kernel deg 17 lead 1 const -1 phi(s) -1
+BROWN NONEXACT C(5) W xxxxxxyXyXyXXXXYYXyXXXXYYXy s xxxxxxxxxxxYY lines 1 phi(x,y) 1 6 width 28 max# 1 min# 1 fg-kernel deg 22 lead -1 const -1 phi(s) -1
+BROWN NONEXACT C(5) W xxxxxxyxYxyxYYXyXYXXXXXyxYY s xyxYxYxYxY lines 1 phi(x,y) -2 -3 width 21 max# 1 min# 1 fg-kernel deg 17 lead -1 const -1 phi(s) -1
+BROWN NONEXACT C(6) W xxxxxxyxxxxxxYXXXXXXyXyxYYY s xxxxxxxxxxxxYxY lines 1 phi(x,y) -1 -6 width 18 max# 1 min# 2 Sigma-only deg 12 lead -1 const -2 phi(s) -1
+BROWN NONEXACT C(6) W xxxxxxyxxxxxxyxxxxxYYxyXyXy s xxxxxxxxxxxyy lines 1 phi(x,y) 3 -16 width 54 max# 1 min# 1 fg-kernel deg 36 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(4) W xxxxxxyxyXYXXXXXXyyyyyXYYYY s xyxYYYY lines 1 phi(x,y) 2 1 width 16 max# 1 min# 1 fg-kernel deg 14 lead -1 const 1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxxxyxyxYxxxxxYXXXXXXyXYY s xxxxxxxyxYxxxxxYY lines 1 phi(x,y) -1 -6 width 20 max# 1 min# 1 fg-kernel deg 14 lead -1 const -1 phi(s) -1
+BROWN NONEXACT C(5) W xxxxxxyyxYxYYYxxxxxyyXyXYYY s xxxxxyyyxYxYYYxxxxxYxxxxxY lines 1 phi(x,y) -2 -11 width 42 max# 1 min# 1 fg-kernel deg 30 lead -1 const -1 phi(s) -1
+BROWN NONEXACT C(5) W xxxxxxyyyXyXyxYYYYxxxxxYYYY s xxxxxxYxY lines 1 phi(x,y) -3 -10 width 65 max# 1 min# 1 fg-kernel deg 53 lead -1 const -1 phi(s) -1
+BROWN NONEXACT C(5) W xxxxxyXXXXXyxYYXyxYXXXXyyXY s xxxxxxYYxxxxyXY lines 1 phi(x,y) 1 4 width 12 max# 2 min# 1 Sigma+only deg 7 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(4) W xxxxxyXXXXyyyyxxYxyXyXXYYYY s xyyyyxY lines 1 phi(x,y) 2 -1 width 14 max# 1 min# 1 fg-kernel deg 12 lead -1 const 1 phi(s) 1
+BROWN NONEXACT C(6) W xxxxxyXXXYYYYxyXyXyXyXXyyyy s xxxxyXXXXYYYYxyXXyyyy lines 1 phi(x,y) 5 2 width 35 max# 1 min# 1 fg-kernel deg 29 lead -1 const -1 phi(s) -1
+BROWN NONEXACT C(6) W xxxxxyXXXyxYYYxYYxYYxYYxyXY s xxxxyXXXXyxYYYxyXY lines 1 phi(x,y) -7 -6 width 41 max# 2 min# 1 Sigma+only deg 29 lead -2 const 1 phi(s) -1
+BROWN NONEXACT C(5) W xxxxxyXyxyyxYXXXXXyyyyxYYYY s xxxxxyXyyXXXXXYYYY lines 1 phi(x,y) 3 -2 width 26 max# 1 min# 1 fg-kernel deg 22 lead -1 const -1 phi(s) -1
+BROWN NONEXACT C(5) W xxxxxyxYXXXXXyyXYXyyXYXyyXY s xxxxxxYXXXXyxYY lines 1 phi(x,y) 3 4 width 23 max# 1 min# 1 fg-kernel deg 17 lead 1 const -1 phi(s) 1
+BROWN NONEXACT C(4) W xxxxxyxyXYXXXXXYYYYxyXXyyyy s xyxYYYY lines 1 phi(x,y) 2 1 width 18 max# 1 min# 1 fg-kernel deg 16 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(6) W xxxxxyxyxYxyxYYXyXyXYXyXYXy s xyxYxyxYxyyXYXyXYXyxY lines 1 phi(x,y) 2 -3 width 18 max# 1 min# 1 fg-kernel deg 14 lead 1 const -1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxxyxyxyxyXXXXyyyyyXXYYYY s xxxxxyXXXXyyyyxyXYYYY lines 1 phi(x,y) 5 -2 width 42 max# 1 min# 1 fg-kernel deg 36 lead -1 const 1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxxyyxYYYXYXYxyyyxxxxxyyy s xxxxxxyxy lines 1 phi(x,y) 3 -10 width 50 max# 1 min# 1 fg-kernel deg 38 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxxyyxxxxxyyxYXYXYYYxyyyy s xxxxxxyxy lines 1 phi(x,y) 3 -10 width 50 max# 1 min# 1 fg-kernel deg 38 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(4) W xxxxyXXXYxyyyxxYxyXyXXYYYXy s xyyyyxY lines 1 phi(x,y) 2 -1 width 8 max# 2 min# 2 neither deg 5 lead -2 const 1 phi(s) 1
+BROWN NONEXACT C(4) W xxxxyxYYxxxxYXXXXyyXyyXYxYY s xxxxyXYxYYxxxxyyxYY lines 1 phi(x,y) -1 -4 width 15 max# 1 min# 1 fg-kernel deg 11 lead 1 const 1 phi(s) -1
+BROWN NONEXACT C(4) W xxxxyxyXYXXXXyxYYYxyXXyyyXY s xyxYYYY lines 1 phi(x,y) 2 1 width 12 max# 1 min# 2 Sigma-only deg 9 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(5) W xxxxyxyxyxyXXXYxyyyyXXYYYXy s xxxxyXXXYxyyyxyXYYYXy lines 1 phi(x,y) 5 -2 width 29 max# 1 min# 1 fg-kernel deg 23 lead -1 const -1 phi(s) 1
+BROWN NONEXACT C(3) W xxxyXXyxYxyyxYXXyxYxyyxYXXy s xyyyyxY lines 1 phi(x,y) 4 -3 width 14 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN NONEXACT C(6) W xxxyXyxyyxyXXyXyXyXyxYXYYXY s xxyXXyxyyxyXXyxYXYYXY lines 1 phi(x,y) 5 2 width 30 max# 1 min# 1 fg-kernel deg 24 lead -1 const 1 phi(s) -1
+BROWN NONEXACT C(6) W xxxyxyxyxyXXYxYYxYXXyyXyyXy s xxxyXXYxYYxYXyxyXyyXy lines 1 phi(x,y) 5 -2 width 30 max# 1 min# 1 fg-kernel deg 24 lead 1 const -1 phi(s) 1
+BROWN NONEXACT C(6) W xxxyyxxxyyxxyyxYYxYXyXYYxyy s xxyyxYYYXyyXYYxyy lines 1 phi(x,y) 4 -9 width 40 max# 1 min# 1 fg-kernel deg 28 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyy s xyxYxYxYxYxYxyXyXyXyXy lines 1 phi(x,y) 2 -5 width 10 max# 1 min# 1 fg-kernel deg 4 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxxxxxxxyy s xxxxxyxxxxxYxxxxxyxyxy lines 1 phi(x,y) 2 -11 width 22 max# 1 min# 1 fg-kernel deg 10 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXYXyXYY s xxxxYxxxxYxxxxYXyXY lines 335 phi(x,y) -1 -3 width 9 max# 1 min# 1 fg-kernel deg 6 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXYXyXYY s xxxxxyXYXyXXYXyXYYxxxxxYxxxxYxxxxYxxxxY lines 1 phi(x,y) -1 -3 width 9 max# 1 min# 1 fg-kernel deg 6 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXYXyXYY s xxxxyxYxyxYXyXYXyXYXYxxxxYxxxxY lines 1 phi(x,y) -1 -3 width 9 max# 1 min# 1 fg-kernel deg 6 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(6) W xxxxxxxyXXXXYYY s xyxYxYxYxY lines 102 phi(x,y) -2 -3 width 17 max# 1 min# 1 fg-kernel deg 13 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(6) W xxxxxxxyXXXYxYY s xxYxxYxxYxyxY lines 476 phi(x,y) -2 -5 width 19 max# 1 min# 1 fg-kernel deg 13 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(6) W xxxxxxxyXXXYxYY s xxxYxxYxxYxxYxxYxyXXyXXXYxYYxyyXy lines 1 phi(x,y) -2 -5 width 19 max# 1 min# 1 fg-kernel deg 13 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(6) W xxxxxxxyXXXYxYY s xxxYxyXXXYxYXyxYxxYxxYxxYxxYXyyXy lines 1 phi(x,y) -2 -5 width 19 max# 1 min# 1 fg-kernel deg 13 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(6) W xxxxxxxyXXXYxYY s xxxYxyXXXYxYYXyXXyXXyXXyXXyXYxyXy lines 1 phi(x,y) -2 -5 width 19 max# 1 min# 1 fg-kernel deg 13 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(6) W xxxxxxxyXXXYxYY s xxxYxyXXXYxYYXyXyXXyXXyXYXyXyXy lines 1 phi(x,y) -2 -5 width 19 max# 1 min# 1 fg-kernel deg 13 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(6) W xxxxxxxyXXXYxYY s xxxYxyXXXYxYYXyXyXXyXYXyXXyXyXy lines 1 phi(x,y) -2 -5 width 19 max# 1 min# 1 fg-kernel deg 13 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(6) W xxxxxxxyXXXYxYY s xxxYxyXXXYxYYXyXyXYXyXXyXXyXyXy lines 1 phi(x,y) -2 -5 width 19 max# 1 min# 1 fg-kernel deg 13 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(6) W xxxxxxxyXXXYxYY s xxxYxyXXXYxYYXyxYXyXXyXXyXXyXXyXy lines 1 phi(x,y) -2 -5 width 19 max# 1 min# 1 fg-kernel deg 13 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(6) W xxxxxxxyXXXYxYY s xxxYxyXXXYxYYXyyXyXyXXyXXyXXyXY lines 1 phi(x,y) -2 -5 width 19 max# 1 min# 1 fg-kernel deg 13 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(6) W xxxxxxxyXXXYxYY s xxxYxyXXXYxYxYxxYxxYxyxYxYXyyXy lines 1 phi(x,y) -2 -5 width 19 max# 1 min# 1 fg-kernel deg 13 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(6) W xxxxxxxyXXXYxYY s xxxYxyXXXYxYxYxxYxyxYxxYxYXyyXy lines 1 phi(x,y) -2 -5 width 19 max# 1 min# 1 fg-kernel deg 13 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(6) W xxxxxxxyXXXYxYY s xxxYxyXXXYxYxYxyxYxxYxxYxYXyyXy lines 1 phi(x,y) -2 -5 width 19 max# 1 min# 1 fg-kernel deg 13 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(6) W xxxxxxxyXXXYxYY s xxxYxyXXXYxYxxYxxYxxYxxYxyXYXyyXy lines 1 phi(x,y) -2 -5 width 19 max# 1 min# 1 fg-kernel deg 13 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(6) W xxxxxxxyXXXYxYY s xxxYxyXXXyxYxxYxxYxxYxYxYYXyyXy lines 1 phi(x,y) -2 -5 width 19 max# 1 min# 1 fg-kernel deg 13 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(6) W xxxxxxxyXXXYxYY s xxxxYXyXXXYxYYxyyXyXXyXXyXXyXXyXY lines 1 phi(x,y) -2 -5 width 19 max# 1 min# 1 fg-kernel deg 13 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(6) W xxxxxxxyXXXYxYY s xxxxYxyXXXYxYYXyyXyXXyXXyXXyXXyXY lines 1 phi(x,y) -2 -5 width 19 max# 1 min# 1 fg-kernel deg 13 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxxyXXXyyXY s xyxyxyxyxY lines 111 phi(x,y) 2 -3 width 17 max# 1 min# 1 fg-kernel deg 13 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxxyXXyyXXY s xyxyxyxyxY lines 91 phi(x,y) 2 -3 width 17 max# 1 min# 1 fg-kernel deg 13 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxYXXYXXXYXXYXYXYXYXyxyXXXYYXYXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxYXXYXXXYXYxyxyxyxyxxyXXXYYXYXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxYXXYXXXyxxyxyxyxyxYXYXXXYYXYXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxYXXYXXXyxyXYXYXYXYXXYXXXYYXYXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxYXXYXXYXXXYxyxyxyxyXXYYXYXYXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxYXXYXXYXXXyxyxyxyxYXXYYXYXYXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxYXXYXXYXXYXYXYXYXyxyXXXXYYXYXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxYXXYXXYXXYxyxyxyxyXXXYYXYXYXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxYXXYXXYXXyxyxyxyxYXXXYYXYXYXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxYXXYXXYXYxyxyxyxyXXXXYYXYXYXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxYXXYXXYXYxyxyxyxyxxyXXXXYYXYXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxYXXYXXYxyXXXXYxyxyxyxyxYXYXYXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxYXXYxyxxyXXXXYxyxyxyxyxyxYXYXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxYxyxxyxxyXXXXYxyxyxyxyxyxyxYXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxYXXYXYXYXYXyxyxyxxyXXXXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxYXYXYXyxyxxyxxyXXXXYxyxyxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxYXYxyxyxyxyxxyxyxxyXXXXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxxyxxyxxyXXXXYxyxyxyxyxyxyxy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxxyxyxyxyxYXXYXXYXXXXXXYYXYXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxxyxyxyxyxxxyxxyXXXXYxyxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxYXXYXYXYXYXyxyxyXXXXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxYXYXYXyxyxxyXXXXYxyxyxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxYXYxyxyxyxyxxyxyXXXXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxxyxxyXXXXYxyxyxyxyxyxxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXXXXYXXXXXYxyxyxYXyxxxxy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXXXXYXXXYXYXYXYXyxxxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXXXXYXXYxyxyxyxyxxxxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXXXXYXYXYXYXYXYXyyxxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXXXXYXYYxyxyxyxyxyxxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXXXXYYXXYXYXYXYXyxyxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXXXXYYXYxyxyxyxyxxyxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXXXXYxyxyXXXYXYXYXYXyxxy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXXXXYxyxyXXYxyxyxyxyxxxy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXXXXYxyxyXYXYXYXYXYXyyxy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXXXXYxyxyXYYxyxyxyxyxyxy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXXXXYxyxyxxxyxyxyxyxYXXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXXXXYxyxyxxyXYXYXYXYXXXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXXXXYxyxyxyxyxyxyxyxYYXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXXXXYxyxyxyyXYXYXYXYXYXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXXXYXXYXYXYXYXyxyXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXXXYXYxyxyxyxyxxyXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXXXyxxyxyxyxyxYXYXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXXXyxyXYXYXYXYXXYXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXXYXXYXYXYXYXyxyXXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXXYXYxyxyxyxyxxyXXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXXyxxyxyxyxyxYXYXXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXXyxyXYXYXYXYXXYXXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXYXXYXYXYXYXyxyXXXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXYXYxyxyxyxyxxyXXXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXyxxyxyxyxyxYXYXXXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyXyxyXYXYXYXYXXYXXXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyxYXYXYXyxyXXXXYxyxyxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyxxxyxyxyxyxYXXXXXXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyxxyXXXXYxxyxyxyxyxxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyxxyXXXXYxyxxyxyxyxyxxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyxxyXXXXYxyxyxxyxyxyxyxy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyxxyXXYxyxyxyxyXYxyxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyxxyXXyxyxyxyxYXYxyxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyxxyXYxyxyxyxyXXYxyxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyxxyXyxyxyxyxYXXYxyxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyxxyxYXXXXXXYxyxyxxyxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyxxyxxyXYXXYXXXXXXYYXYXyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyxxyxxyXyxxyXXXXYxyxyyxxy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyxxyxxyxxyXXXXYxyxyyXYXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyxxyxxyxxyxxyXXXXYxyxyyXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyxxyxyxxyxxyXXXXYxyxyxyXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyxxyyxyxyxyxYXXXYxyxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyxyXYXYXYxyXXXXYxyxyxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyxyxxyxxyXXXXXYXyxYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyxyxxyxxyXXXXYxyxyxyXYXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyxyxyxyxyxyxYYXXXXXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyxyyXYXYXYXYXYXXXXXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyyxxyxyxyxyxYXYXXXXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxxyyxyXYXYXYXYXXYXXXXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxyXYXYXYxyxxyXXXXYxyxyxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxyxxyxyxyxyxYXYxyXXXXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxxyxyxyXYXYXYXYXXYxyXXXXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxyXYXYXYxyxxyxxyXXXXYxyxyxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxyxxyXXXXYxyxyyxYXXYXYXYXYXyxy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxyxxyXXXXYxyxyyxYXYxyxyxyxyxxy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxyxxyXXXXYxyxyyxyxxyxyxyxyxYXY lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxyxxyXXXXYxyxyyxyxyXYXYXYXYXXY lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxyxxyxyxyxyxYXYxyxxyXXXXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxxyxyXYXYXYXYXXYxyxxyXXXXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxyXYXYXYXYxyxxyxxyXXXXYxyxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxyxxyXXXXYxyxyyxxYXXYXYXYXYXyxy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxyxxyXXXXYxyxyyxxYXYxyxyxyxyxxy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxyxxyXXXXYxyxyyxxyxxyxyxyxyxYXY lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxyxxyXXXXYxyxyyxxyxyXYXYXYXYXXY lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxyxxyxxyXXXXYxyxyxyyxYXYXYXYXy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxyxxyxxyXXXXYxyxyxyyxyXYXYXYXY lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxyxxyxyxyxyxYXYxxyxxyXXXXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xxxxyxyXYXYXYXYXXYxxyxxyXXXXYxyxyy lines 1 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) -1
+BROWN MULTIDR C(5) W xxxxxxyXXXXYxyy s xyxyxyxyxY lines 1116 phi(x,y) 2 -3 width 12 max# 1 min# 1 fg-kernel deg 8 lead -1 const -1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxYXXYXYXYXYXyxyxyxyXXXXYxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxYXYXXXYXXYXYXYXYXyxyXXYYXXYXXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxYXYXXXYXYxyxyxyxyxxyXXYYXXYXXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxYXYXXXyxxyxyxyxyxYXYXXYYXXYXXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxYXYXXXyxyXYXYXYXYXXYXXYYXXYXXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxYXYXXYXXYXYXYXYXyxyXXXYYXXYXXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxYXYXXYXYxyxyxyxyxxyXXXYYXXYXXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxYXYXXyxxyxyxyxyxYXYXXXYYXXYXXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxYXYXXyxyXYXYXYXYXXYXXXYYXXYXXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxYXYXYXXXYxyxyxyxyXYYXXYXXYXXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxYXYXYXXXyxyxyxyxYXYYXXYXXYXXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxYXYXYXXYxyxyxyxyXXYYXXYXXYXXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxYXYXYXXyxyxyxyxYXXYYXXYXXYXXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxYXYXYXYxyxyxyxyXXXYYXXYXXYXXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxYXYXYXyxyxyxyxYXXXYYXXYXXYXXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxYXYxyxyxyxyxxyxyxyXXXXYxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxxxxxxyXXXXYXXXYYXXYXXYXXYXXYXXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxxxyxyxyxyxYXXYXYXXXXXYYXXYXXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxxyXXXXYXXXYYXXYXXYXXYXXyxxxxxy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxxyXYXYXYXYXXXYXYXXXXXYYXXYXXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxxyxyxyXXXXYxxyxxyxxyxyxyxyxy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxxyxyxyxyxxyxyXXXXYxxyxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyXXXXYXXXYxyxYXXXXYYXXYXXyxxxyxxxxy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxYXXXXYXXXXYXXXYYXXyxxxxyxxxYXXYXXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxYXXXXYXXXXYxxyxxyyxxxxxyXYXXYXXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxxyXXXXYYXXYXXYXXyxYxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxxyxyXXXXYxxyxxyxyxyxyxxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxxyyxxxxxyxyXXXXYXXYxyxyxyxy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXXYXXXYXYXYXYXyxxxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXXYXYXYXYXYXYXyyxxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXXYXYYxyxyxyxyxyxxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXXYYXXYXYXYXYXyxyxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXXYYXYxyxyxyxyxxyxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXXYxYXXYXYXYXYXyxyxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXXYxYXYxyxyxyxyxxyxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXXYxxyxYXXYXYXYXYXyxyxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXXYxxyxYXYxyxyxyxyxxyxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXXYxxyxxyXXXYXYXYXYXyxxy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXXYxxyxxyXXYxyxyxyxyxxxy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXXYxxyxxyXYXYXYXYXYXyyxy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXXYxxyxxyXYYxyxyxyxyxyxy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXXYxxyxxyxxxyxyxyxyxYXXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXXYxxyxxyxxyXYXYXYXYXXXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXXYxxyxxyxyxyxyxyxyxYYXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXXYxxyxxyxyyXYXYXYXYXYXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXXYxxyxyxxyxyxyxyxYXYxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXXYxxyxyxyXYXYXYXYXXYxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXXYxyxxyxyxyxyxYXYxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXXYxyxyXYXYXYXYXXYxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXYXXYXYXYXYXyxyXYxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXYXYxyxyxyxyxxyXYxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXyxxyxyxyxyxYXYXYxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXXyxyXYXYXYXYXXYXYxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXYXXYXYXYXYXyxyXXYxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXYXYxyxyxyxyxxyXXYxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXyxxyxyxyxyxYXYXXYxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXXyxyXYXYXYXYXXYXXYxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXYXXYXYXYXYXyxyXXXYxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXYXYxyxyxyxyxxyXXXYxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXyxxyxyxyxyxYXYXXXYxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyXyxyXYXYXYXYXXYXXXYxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyxyXXXXYYXYXYXYXyxyxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyxyXXXXYxxxyxyxyxyxxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyxyXXXXYxxyxxxyxyxyxyxxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyxyXXXXYxxyxxyxxxyxyxyxyxy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyxyXXYxyxyxyxyXYxxyxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyxyXXyxyxyxyxYXYxxyxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyxyXYxyxyxyxyXXYxxyxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyxyXyxyxyxyxYXXYxxyxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyxyxyXXXXYxYXYXYXyxyxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyxyxyXXXXYxxyxYXYXYXyxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyxyxyXXXXYxxyxxyxYXYXYXyxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyxyxyXXXXYxxyxxyxyXYXYXYxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyxyxyXXXXYxxyxyXYXYXYxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyxyxyXXXXYxyXYXYXYxyxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyxyxyxyxYYXYXYXXXXXYYXXYXXy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyxyxyxyxyxyxYYXXXXXYxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyxyyxyxyxyxYXXXYxxyxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyyXXXXXYxxyxxyxxyxxyxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyyXYXXXXXYxxyxxyxxyxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyyxxyxyxyxyxYXYXXXXYxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) 1
+BROWN MULTIDR C(4) W xxxxxyXXXXYxxyy s xxxxxyxyyxyXYXYXYXYXXYXXXXYxxyxxyy lines 1 phi(x,y) 2 -3 width 11 max# 1 min# 1 fg-kernel deg 7 lead -1 const 1 phi(s) -1
+# summary (row type, Brown verdict, Delta monic with unit constant): rows per C(k)
+# ('INCONCL', 'fg-kernel', True) {'C(4)': 3, 'C(5)': 9}
+# ('MULTIDR', 'fg-kernel', True) {'C(4)': 84, 'C(5)': 99, 'C(6)': 17}
+# ('NONEXACT', 'Sigma+only', False) {'C(6)': 1}
+# ('NONEXACT', 'Sigma+only', True) {'C(5)': 1}
+# ('NONEXACT', 'Sigma-only', False) {'C(5)': 1, 'C(6)': 1}
+# ('NONEXACT', 'Sigma-only', True) {'C(4)': 1, 'C(5)': 1}
+# ('NONEXACT', 'fg-kernel', True) {'C(2)': 1, 'C(3)': 12, 'C(4)': 19, 'C(5)': 58, 'C(6)': 35}
+# ('NONEXACT', 'neither', False) {'C(4)': 1}
+# ('NONEXACT', 'phi-vanishes-on-a-generator', True) {'C(5)': 1}
+# classes W: 121  fg-kernel: 113
+CLASS xxxxxyy n 7 fg-kernel deg 4 Delta [-1, 1, -1, 1, -1]
+CLASS xxxxxxxxxxxyy n 13 fg-kernel deg 10 Delta [-1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1]
+CLASS xxxxxxyXYXyXYY n 14 fg-kernel deg 6 Delta [-1, 0, 0, -1, 1, -1, 1]
+CLASS xxxxxxxxxyyxxyy n 15 fg-kernel deg 22 Delta [-1, 1, 0, 0, -1, 1, 0, 0, -1, 1, 0, -1, 0, 1, -1, 0, 0, 1, -1, 0, 0, 1, -1]
+CLASS xxxxxxxyXXXXYYY n 15 fg-kernel deg 13 Delta [-1, 1, -1, 0, 0, 0, -1, 1, -1, 1, -1, 1, -1, 1]
+CLASS xxxxxxxyXXXYxYY n 15 fg-kernel deg 13 Delta [-1, 1, -1, 1, -1, 0, 0, 0, -1, 1, -1, 1, -1, 1]
+CLASS xxxxxxxyXXXyyXY n 15 fg-kernel deg 13 Delta [-1, 1, -1, 1, -1, 1, -1, 1, -1, 0, 0, 0, -1, 1]
+CLASS xxxxxxxyXXyyXXY n 15 fg-kernel deg 13 Delta [-1, 1, -1, 1, -1, 1, -1, 0, 0, 0, -1, 1, -1, 1]
+CLASS xxxxxxyXXXXYxyy n 15 fg-kernel deg 8 Delta [-1, 1, -1, 1, -1, 1, -2, 2, -1]
+CLASS xxxxxyXXXXYxxyy n 15 fg-kernel deg 7 Delta [-1, 1, -1, 1, -2, 2, -2, 1]
+CLASS xxxxxyXXXXXyxYYY n 16 fg-kernel deg 5 Delta [-1, 0, -1, 0, 0, 1]
+CLASS xxxxxxxxyxYxxxxyy n 17 fg-kernel deg 12 Delta [-1, 1, -1, 1, -1, 1, -1, 1, 0, 0, -1, 1, -1]
+CLASS xxxxxyyxYXXXXYxyy n 17 fg-kernel deg 6 Delta [-1, 2, -2, 1, -2, 2, -1]
+CLASS xxxxyXXXYxxYYxxYY n 17 fg-kernel deg 13 Delta [-1, 1, -1, 1, -2, 1, 0, 0, -1, 1, 0, 0, -1, 1]
+CLASS xxxxxxyXXXXXYYxyxyy n 19 fg-kernel deg 9 Delta [-1, 1, -1, 1, -1, 0, -1, 2, -2, 1]
+CLASS xxxxxxyXXXXXyyxyxYY n 19 fg-kernel deg 16 Delta [-1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, 0, -1, 1, 0, -1]
+CLASS xxxxyXXYYXXYYXXYYXy n 19 fg-kernel deg 10 Delta [1, -2, 1, -1, 1, -2, 1, 0, 0, -1, 1]
+CLASS xxxxyXYYxYXXXYXyXyy n 19 phi-vanishes-on-a-generator deg 4 Delta [-1, 4, 1, -4, -1]
+CLASS xxxxyyxyXYYXyyxyXYY n 19 fg-kernel deg 10 Delta [-1, 1, -1, 1, -2, 1, 0, 0, 0, -1, 1]
+CLASS xxxxxxyXXXXXXyyxYYYY n 20 fg-kernel deg 6 Delta [-1, 0, 0, -1, 0, 0, 1]
+CLASS xxxxxxxyXXXXXXYYxxyyy n 21 fg-kernel deg 11 Delta [-1, 1, -1, 1, -1, 0, 0, 0, -1, 2, -2, 1]
+CLASS xxxxxxxyXXXXXyyyyxYYY n 21 fg-kernel deg 21 Delta [-1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1]
+CLASS xxxxxxxyXXXXYYYxyxyyy n 21 fg-kernel deg 12 Delta [-1, 1, 0, -1, 0, 0, 0, 1, -2, 2, -2, 2, -1]
+CLASS xxxxxxxyXXXXyyyxyxYYY n 21 fg-kernel deg 25 Delta [-1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 0, 1, -1, 1, -1, 0, 1, -1, 1, -1, 0, 1, -1]
+CLASS xxxxxxyXXXXyyyyyxYYYY n 21 fg-kernel deg 22 Delta [-1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1]
+CLASS xxxxxxyXXXyxYYxyxyyXY n 21 fg-kernel deg 11 Delta [-1, 1, -2, 2, -1, 0, 0, 0, 0, 1, -2, 1]
+CLASS xxxxyXXXYYYYXyyxxyyyy n 21 fg-kernel deg 8 Delta [-1, 1, 0, 0, -1, 2, -3, 2, -1]
+CLASS xxxyXXyyXXyyXXyyXYxYY n 21 fg-kernel deg 9 Delta [-1, 1, -1, 1, -2, 1, -1, 1, -1, 1]
+CLASS xxxyXYYXXYYXXYYXXYxyy n 21 fg-kernel deg 7 Delta [-1, 2, -2, 1, -1, 1, -2, 1]
+CLASS xxyXXyyXXyyXXyyXYxxYY n 21 fg-kernel deg 7 Delta [-1, 1, -1, 1, -2, 2, -2, 1]
+CLASS xxxxxxyXXXXXYXyyXXXXXY n 22 Sigma-only deg 5 Delta [-1, -1, 0, 0, 0, 1]
+CLASS xxxxyxYxyxYxyxYxyxYYYY n 22 fg-kernel deg 31 Delta [-1, 1, 0, -1, 1, 0, -1, 1, 0, -1, 1, -1, 1, 0, -1, 0, 1, -1, 1, 0, -1, 0, 0, 0, 1, -1, 0, 0, 0, 0, 1, -1]
+CLASS xxxxxxxyXXXXXYYYYxyyyyy n 23 fg-kernel deg 11 Delta [-1, 0, 1, -2, 2, -1, 0, 0, 1, -2, 2, -1]
+CLASS xxxxxxyXXXXXYYYYxyyyyyy n 23 fg-kernel deg 14 Delta [-1, 1, 0, -1, 1, 0, -2, 2, -1, 0, 0, 1, -2, 2, -1]
+CLASS xxxxxxyXXXyxyyyxyxYYYXY n 23 fg-kernel deg 26 Delta [-1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 0, 1, -1, 0, 1, -1, 1, -1, 0, 1, -1, 1, -1, 0, 1, -1]
+CLASS xxxxxyXXXXyyyyxxyyXYYYY n 23 fg-kernel deg 19 Delta [-1, 1, 0, -1, 1, 0, -1, 1, 0, -1, 1, 0, -1, 1, -1, 1, -2, 2, -2, 1]
+CLASS xxxxxyXYYXXYYXXYYXXYXyy n 23 fg-kernel deg 14 Delta [1, -1, 0, 1, 0, -1, 0, 0, 1, -2, 1, -1, 1, -2, 1]
+CLASS xxxxxyyXYYYXyyyxxxxxyyy n 23 fg-kernel deg 17 Delta [1, -1, 0, -1, 0, 1, 0, 0, 0, -1, 1, -1, 0, 0, 0, 1, 0, -1]
+CLASS xxxxyXXXYxyyxxYxyyXYYXy n 23 fg-kernel deg 6 Delta [-1, 0, 0, 2, -4, 3, -1]
+CLASS xxxxyXYYXXYYXXYYXXYxyyy n 23 fg-kernel deg 8 Delta [1, -2, 2, -1, 0, -1, 1, -2, 1]
+CLASS xxxxyxxYYXXXYYXXXYYXXXy n 23 fg-kernel deg 21 Delta [1, -1, 0, 0, 1, -1, 0, 0, 1, -2, 1, 0, 0, 0, 0, -1, 1, 0, -1, 0, 1, -1]
+CLASS xxxxyxyyXXYYXXYYXXYYXXY n 23 fg-kernel deg 14 Delta [-1, 1, -1, 1, -2, 1, -1, 1, -1, 0, 0, 1, -1, 0, 1]
+CLASS xxxxyyxYXXYYXXYYXXYYXyy n 23 fg-kernel deg 9 Delta [1, -1, 1, -1, 0, -1, 1, -2, 2, -1]
+CLASS xxxxyyyxyXYYYXyyyxyXYYY n 23 fg-kernel deg 13 Delta [-1, 1, -1, 1, -1, 0, 0, -1, 1, 0, 0, 0, -1, 1]
+CLASS xxxyXXyyXXyyXXyyXYxxYYY n 23 Sigma-only deg 7 Delta [-1, 1, -1, 0, -1, 2, -3, 2]
+CLASS xxxyXyxxxYYxYxyyXXXYxYY n 23 fg-kernel deg 14 Delta [-1, 1, -1, 1, -1, 0, 1, -2, 1, 1, -2, 2, -2, 2, -1]
+CLASS xxyxYYXXYYXXYYXXYxyXXyy n 23 fg-kernel deg 12 Delta [1, -1, 1, 0, 0, -1, 1, -1, 0, -1, 1, -2, 1]
+CLASS xxyxYYXXYYXXYYXXYxyyXXy n 23 fg-kernel deg 12 Delta [1, -1, 1, 0, -1, 0, 1, -2, 1, -1, 1, -2, 1]
+CLASS xxxxxxxyxYxyxYxxxxxYXyXYY n 25 fg-kernel deg 19 Delta [-1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 0, 1, 0, -1, 0, 1, -1]
+CLASS xxxxxxyXXXXXyXXXXXyXYXYYY n 25 fg-kernel deg 23 Delta [-1, 1, 0, 0, 0, -1, 0, 0, 0, 0, 0, -1, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 1]
+CLASS xxxxxxyXXXXXyXXXXXyXYYYXY n 25 fg-kernel deg 23 Delta [-1, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 1]
+CLASS xxxxxxyXXXXXyXXXXXyXYYYXy n 25 fg-kernel deg 14 Delta [-1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, -1]
+CLASS xxxxxxyXXXXYYXyXyyxYxYxyy n 25 fg-kernel deg 14 Delta [-1, 1, -1, 1, -1, 2, -3, 2, 0, -1, 1, -1, 0, 1, -1]
+CLASS xxxxxxyXYYYxyyyxYXXXXXyyy n 25 fg-kernel deg 18 Delta [-1, 2, -2, 1, -1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, -1]
+CLASS xxxxxxyXyxyyyxyyyxyyyxyyy n 25 fg-kernel deg 62 Delta [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, 0, 0, -1, 1, 0, 0, 0, -1, 1, 0, 0, -1, 0, 1, 0, -1, 0, 1, 0, 0, -1, 0, 1, 0, -1, 0, 0, 1, -1, 0, 0, 1, 0, -1, 0, 0, 1, -1, 0, 0, 0, 0, 0, 0, 0, 1, -1]
+CLASS xxxxxyXXXXyyxYxxyyxYXyXYY n 25 fg-kernel deg 13 Delta [-1, 1, -1, 1, -1, 1, -1, 1, -2, 3, -2, -1, 2, -1]
+CLASS xxxxxyXXXYYXXyXyyxYxYxxyy n 25 fg-kernel deg 14 Delta [-1, 1, -1, 2, -3, 3, -2, 0, 1, -1, 1, -1, 0, 1, -1]
+CLASS xxxxxyXXyxYYYxYYYxYYYxYYY n 25 fg-kernel deg 41 Delta [-1, 1, 0, 0, 0, 0, 0, -1, 1, 0, -1, 0, 1, 0, -1, 1, 0, -1, 0, 1, -1, 0, 0, 1, -1, 0, 1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1, 0, -1, 1]
+CLASS xxxxxyXyxxyyyxyyyxyyyxyyy n 25 fg-kernel deg 48 Delta [-1, 1, 0, 0, -1, 1, 0, 0, 0, 0, 0, 0, 0, -1, 0, 1, 0, -1, 0, 1, 0, 0, -1, 0, 1, 0, -1, 0, 0, 1, -1, 0, 0, 1, 0, -1, 0, 0, 1, -1, 0, 0, 0, 0, 0, 0, 0, 1, -1]
+CLASS xxxxxyxyxYYXYXXXXXYYYxxyy n 25 fg-kernel deg 26 Delta [-1, 1, -1, 0, 1, -1, 0, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 0, 1, -1, 1, -1, 0, 1, -1]
+CLASS xxxxyXXYYXXXyXyyxYxYxxxyy n 25 fg-kernel deg 14 Delta [-1, 2, -3, 3, -2, 1, -1, 0, 1, -1, 1, -1, 0, 1, -1]
+CLASS xxxxyXXyxyyxyXyXyXyXXYYXY n 25 fg-kernel deg 24 Delta [-1, 1, 0, -1, 1, -1, 0, 0, -1, 0, 1, 0, 0, -1, 0, 1, -1, 1, -1, 1, 0, 0, 0, -1, 1]
+CLASS xxxxyXyxxxyyyxyyyxyyyxyyy n 25 fg-kernel deg 44 Delta [-1, 1, 0, 0, 0, 0, 0, 0, 0, -1, 0, 1, 0, -1, 0, 1, 0, 0, -1, 1, 0, 0, -1, 0, 0, 1, -1, 0, 0, 1, 0, -1, 0, 0, 1, -1, 0, 0, 0, 0, 0, 0, 0, 1, -1]
+CLASS xxxxyXyxyXyxyXyxyXYYYXYXy n 25 fg-kernel deg 12 Delta [-1, 1, -1, 1, -2, 1, -1, 1, 0, 0, 0, 1, -1]
+CLASS xxxxyxyxYYXYXXXXyyXYxxxYY n 25 fg-kernel deg 15 Delta [1, -3, 3, -2, 1, -1, 1, -1, 0, 1, -1, 1, -1, 0, 1, -1]
+CLASS xxxyxYYXXYYXXYYXXYYXXyxyy n 25 fg-kernel deg 13 Delta [1, -1, 1, 0, 0, -1, 1, -1, 1, -1, 0, -1, 1, -1]
+CLASS xxxxxxxxxxyXXXXXXyXXXXXYYY n 26 fg-kernel deg 12 Delta [-1, -1, -1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1]
+CLASS xxxxxxyXYXyXYXyxYxyxYxyxYY n 26 fg-kernel deg 7 Delta [-1, 0, 1, -2, 2, -2, 2, -1]
+CLASS xxxxxyXXXXYYXXyXXyXXyXXyyy n 26 fg-kernel deg 42 Delta [-1, 1, 0, 0, 0, -1, 1, 0, 0, 0, -1, 1, 0, 0, 0, -1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, -1, 0, 1, -1]
+CLASS xxxxxyXyxYYYYXyxYYYYXyxYYY n 26 fg-kernel deg 34 Delta [-1, 1, 0, 1, -1, -1, 1, -1, 1, 0, -1, 1, -1, 1, -1, 0, 1, -1, 2, -2, 0, 0, 0, 1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1]
+CLASS xxxxxyxxxxxyxxxxxyxYYYxyyy n 26 fg-kernel deg 38 Delta [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, -1, 1, -1]
+CLASS xxxxxyxxyxxyxxyXXXyyXXyxYY n 26 fg-kernel deg 42 Delta [-1, 1, 0, -1, 1, -1, 0, 1, -1, 0, 0, 0, 1, -1, 0, 0, 0, 1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1]
+CLASS xxxxxyxyxYxxxxyyxYxxxxyyxY n 26 fg-kernel deg 17 Delta [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1, 1, -1, 1, -1]
+CLASS xxxxxyxyyXYXyXYYxyyxYxyxYY n 26 fg-kernel deg 16 Delta [-1, 0, 0, 0, 0, 1, -1, 0, -1, 1, 0, 0, 1, -2, 2, -2, 1]
+CLASS xxxxxyxyyyxYxyxYxyXYXyXYYY n 26 fg-kernel deg 20 Delta [-1, 0, 0, 0, 0, 1, -1, 0, 0, 0, 0, 0, 1, -1, 0, 0, -1, 2, -2, 2, -1]
+CLASS xxxxyXXXYYXXXyXXyXXyXXyxyy n 26 fg-kernel deg 42 Delta [-1, 1, 0, 0, 0, -1, 1, 0, 0, 0, -1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, 0, -1, 1, -1, 0, 1, -1]
+CLASS xxxxyXXyXyxYxxYXXXXyyXYYYY n 26 fg-kernel deg 7 Delta [-1, 0, 1, -2, 1, 0, -1, 1]
+CLASS xxxxyxxyxxyxxyXXyyXXXyxxYY n 26 fg-kernel deg 42 Delta [-1, 1, 0, -1, 1, -1, 0, 1, -1, 0, 0, 0, 1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1, 0, 0, 0, 1, -1]
+CLASS xxxxyxyxYxyxYxyxYxyxYYXyyy n 26 fg-kernel deg 30 Delta [1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1, 0, -1, 1, 0, 0, 0, 0, -1, 1, 0, 0, -1, 0, 0, 0, 0, 1, -1]
+CLASS xxxyXXyXyxYxxYXXXYxyXYYYXy n 26 fg-kernel deg 5 Delta [1, -1, -1, 1, -2, 1]
+CLASS xxxyxyxYxyxYxyxYxyxYxyyyXY n 26 fg-kernel deg 23 Delta [-1, 1, 0, 0, 0, 0, -1, 1, 0, 0, 0, -1, 0, 1, -1, 1, -1, 0, 0, 0, 0, 1, -2, 1]
+CLASS xxyxYxYxyXYXyXYXyXYXyXYXyy n 26 fg-kernel deg 9 Delta [1, -2, 2, -1, 1, -1, 0, -1, 1, -1]
+CLASS xxyxYxyxYXyXYXyXYXyXYXyXYY n 26 fg-kernel deg 8 Delta [-1, 1, -1, 0, -1, 2, -2, 2, -1]
+CLASS xxxxxxxxyXYYXyXYXyXYxyxYxyy n 27 fg-kernel deg 7 Delta [1, -2, 2, -2, 1, -1, 1, -1]
+CLASS xxxxxxxxyXYxyxYxyyXYYXyXYXy n 27 fg-kernel deg 7 Delta [-1, 2, -3, 2, -1, 0, -1, 1]
+CLASS xxxxxxxyXXXXyxxxxxxxyXXXXyy n 27 fg-kernel deg 28 Delta [-1, 1, 0, -1, 1, -1, 1, 0, -1, 1, -1, 1, 0, -1, 1, -1, 1, 0, -1, 1, -1, 1, 0, -1, 1, -1, 0, 1, -1]
+CLASS xxxxxxxyxYYxYYxYYxYYYXXXXXy n 27 fg-kernel deg 56 Delta [1, -1, 0, 0, 0, 0, 0, 1, -1, 0, 0, 0, 0, 0, 1, -1, 0, 0, 0, 0, 0, 1, -1, 0, 0, 0, 0, 0, 1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, 0, 0, 0, -1, 0, 0, 1, 0, -1, 0, 0, 0, 1, -1]
+CLASS xxxxxxxyxyyXyXyXyXYXYXXXXXy n 27 fg-kernel deg 42 Delta [-1, 1, -1, 0, 1, -1, 0, 0, 0, -1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1, 0, 0, 0, 1, -1, 0, 0, 0, 1, -1, 0, 0, 0, 1, -1, 0, 0, 0, 1, -1]
+CLASS xxxxxxyXXXXYYXYXyXyXyXyyxyy n 27 fg-kernel deg 39 Delta [-1, 1, 0, 0, 0, -1, 1, 0, 0, 0, -1, 1, 0, 0, 0, -1, 1, 0, 0, 0, 0, 0, 1, -1, 0, 0, 0, 1, -1, 1, -1, 0, 0, 0, -1, 1, 0, -1, 1, -1]
+CLASS xxxxxxyXXXXYYYYxYYxYYxYYxyy n 27 fg-kernel deg 55 Delta [-1, 1, 0, 0, 0, -1, 0, 1, 0, 0, -1, 0, 0, 1, 0, -1, 0, 0, 0, 0, 1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, 0, 0, 0, 0, 0, -1, 1, 0, 0, 0, 0, 0, -1, 1, 0, 0, 0, 0, 0, -1, 1]
+CLASS xxxxxxyXXXXyyyyyXyXyXyXYYYY n 27 fg-kernel deg 26 Delta [-1, 1, 0, 0, 0, -1, 1, 0, 0, 0, -2, 2, -1, 0, 0, -1, 0, 1, -1, 0, 0, 0, 1, -1, 1, -1, 1]
+CLASS xxxxxxyXYXYXXXXyyXYXXXXyyXY n 27 fg-kernel deg 12 Delta [-1, 1, 0, 0, 0, -1, 0, 1, 1, 0, 0, -1, -1]
+CLASS xxxxxxyXYXyXXXXYYXyXXXXYYXy n 27 fg-kernel deg 7 Delta [-1, -1, 0, 0, 1, 0, 1, -1]
+CLASS xxxxxxyXYYXyxYxyyxYXXXXXyyy n 27 fg-kernel deg 17 Delta [1, -2, 1, -1, 2, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, -1]
+CLASS xxxxxxyXyXyXXXXYYXyXXXXYYXy n 27 fg-kernel deg 22 Delta [-1, 0, 0, 0, 1, -1, 0, 0, 0, 0, 0, -1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, -1]
+CLASS xxxxxxyxYxyxYYXyXYXXXXXyxYY n 27 fg-kernel deg 17 Delta [-1, 2, -2, 1, -1, 1, -1, 1, -1, 1, -1, 0, 1, 0, -1, 0, 1, -1]
+CLASS xxxxxxyxxxxxxYXXXXXXyXyxYYY n 27 Sigma-only deg 12 Delta [-1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -2]
+CLASS xxxxxxyxxxxxxyxxxxxYYxyXyXy n 27 fg-kernel deg 36 Delta [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, -1]
+CLASS xxxxxxyxyXYXXXXXXyyyyyXYYYY n 27 fg-kernel deg 14 Delta [-1, 1, 0, -1, 1, -1, 1, -1, 1, -1, 0, -1, 1, -1, 1]
+CLASS xxxxxxyxyxYxxxxxYXXXXXXyXYY n 27 fg-kernel deg 14 Delta [-1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, -1]
+CLASS xxxxxxyyxYxYYYxxxxxyyXyXYYY n 27 fg-kernel deg 30 Delta [-1, 1, -1, 1, -1, 1, -2, 2, -2, 2, -1, 0, 0, 0, 0, 0, 0, -1, 2, -2, 2, -1, 0, 0, 0, 0, 0, 0, -1, 2, -1]
+CLASS xxxxxxyyyXyXyxYYYYxxxxxYYYY n 27 fg-kernel deg 53 Delta [-1, 1, 0, -1, 1, 0, -1, 1, 0, -1, 0, 1, -1, 0, 1, -1, 0, 1, 0, -1, 0, 1, -1, 0, 1, -2, 1, 1, -1, 0, 0, 0, 0, 0, 0, -1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1]
+CLASS xxxxxyXXXXXyxYYXyxYXXXXyyXY n 27 Sigma+only deg 7 Delta [-1, 0, 0, 1, 0, 0, 0, -1]
+CLASS xxxxxyXXXXyyyyxxYxyXyXXYYYY n 27 fg-kernel deg 12 Delta [-1, 1, -1, 1, -1, 1, -2, 2, -1, -1, 1, -1, 1]
+CLASS xxxxxyXXXYYYYxyXyXyXyXXyyyy n 27 fg-kernel deg 29 Delta [-1, 1, 0, 0, 0, -1, 1, 0, 0, 0, -1, 1, 0, 0, 0, 0, -1, 2, -1, 0, 0, 0, 0, 0, 0, -1, 1, -1, 1, -1]
+CLASS xxxxxyXXXyxYYYxYYxYYxYYxyXY n 27 Sigma+only deg 29 Delta [-2, 2, 0, 0, 0, -1, 0, 0, 1, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -2, 1, 0, 0, 0, 0, 0, -1, 1]
+CLASS xxxxxyXyxyyxYXXXXXyyyyxYYYY n 27 fg-kernel deg 22 Delta [-1, 1, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1, 1, -1, 1, -1, 1, -1]
+CLASS xxxxxyxYXXXXXyyXYXyyXYXyyXY n 27 fg-kernel deg 17 Delta [1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, -1, 1, -2, 2, -1]
+CLASS xxxxxyxyXYXXXXXYYYYxyXXyyyy n 27 fg-kernel deg 16 Delta [-1, 1, 0, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, 0, -1, 1, -1]
+CLASS xxxxxyxyxYxyxYYXyXyXYXyXYXy n 27 fg-kernel deg 14 Delta [1, -1, 0, 1, -1, 0, 0, 0, -1, 1, -1, 0, 0, 1, -1]
+CLASS xxxxxyxyxyxyXXXXyyyyyXXYYYY n 27 fg-kernel deg 36 Delta [-1, 1, 0, -1, 1, -1, 0, 1, -1, 0, 0, 0, 1, -1, 0, 0, 0, 1, -1, 0, 0, 0, 0, 0, -1, 1, -1, 1, -1, 0, 0, 0, 1, -1, 1, -1, 1]
+CLASS xxxxxyyxYYYXYXYxyyyxxxxxyyy n 27 fg-kernel deg 38 Delta [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, 1, -2, 1, 0, -1, 1, 0, -1, 0, 1, 0, -1, 1, -1, 0, 1, -1, 0, 0, 0, 1, -1]
+CLASS xxxxxyyxxxxxyyxYXYXYYYxyyyy n 27 fg-kernel deg 38 Delta [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, 0, 0, 0, -1, 1, 0, -1, 1, -1, 0, 1, -1, 0, 0, 0, 1, -1]
+CLASS xxxxyXXXYxyyyxxYxyXyXXYYYXy n 27 neither deg 5 Delta [-2, 2, -1, 0, -1, 1]
+CLASS xxxxyxYYxxxxYXXXXyyXyyXYxYY n 27 fg-kernel deg 11 Delta [1, 0, 0, -1, -1, 0, 0, 1, -1, 0, -1, 1]
+CLASS xxxxyxyXYXXXXyxYYYxyXXyyyXY n 27 Sigma-only deg 9 Delta [-1, 1, 0, -1, 1, -1, 1, -1, 1, -1]
+CLASS xxxxyxyxyxyXXXYxyyyyXXYYYXy n 27 fg-kernel deg 23 Delta [-1, 1, 0, -1, 1, -1, 0, 1, -1, 0, -1, 1, 0, 0, -1, 1, -1, 1, 0, -1, 1, -1, 2, -1]
+CLASS xxxyXXyxYxyyxYXXyxYxyyxYXXy n 27 fg-kernel deg 8 Delta [-1, 2, -1, -1, 0, 1, 0, 0, -1]
+CLASS xxxyXyxyyxyXXyXyXyXyxYXYYXY n 27 fg-kernel deg 24 Delta [-1, 1, 0, 0, 0, -1, 1, -1, 0, 0, 0, 0, 1, -2, 0, 1, -1, 1, -1, 1, 0, 0, 0, -1, 1]
+CLASS xxxyxyxyxyXXYxYYxYXXyyXyyXy n 27 fg-kernel deg 24 Delta [1, -1, 0, 0, 0, 1, -2, 2, -1, 0, 0, -1, 0, 1, 0, -1, 1, -1, 1, -1, 0, 0, 0, 1, -1]
+CLASS xxxyyxxxyyxxyyxYYxYXyXYYxyy n 27 fg-kernel deg 28 Delta [-1, 1, 0, 0, 0, 1, -2, 1, 0, -1, 0, 1, -1, 1, -1, 0, 0, 1, 0, -1, 0, 0, 0, 0, 0, 0, 0, 1, -1]
