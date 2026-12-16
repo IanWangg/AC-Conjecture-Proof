@@ -1,0 +1,17 @@
+# Round 47 thick: independent wave check (experiments/round47_thick_wavecheck.py, distinguished domains) versus the
+# C++ criterion (cut vertex / loop of the Whitehead graphs) on all 13100 embeddings of all minimal representatives
+# of the 3591 S^3 orbits with minimal length <= 18.  Columns: count, C++ verdict, Python verdict.
+  13006 HAS_WAVE	HAS_WAVE
+     94 WAVE_FREE	WAVE_FREE
+# first wave-free diagram (m=11), Python output:
+xz,xYxx,yzzzz {'arcs': 11, 'faces': 7, 'turn': -1, 'alpha_distinguished': 0, 'beta_distinguished': 0, 'two_edge_domains': 3} WAVE_FREE
+# summary line:
+diagrams 13100 wave_free 94
+
+# wave types (experiments/round47_thick_wavetype.py):
+Lemma W check: single-side waves (side of curve j meeting only one side of curve k != j): 32589 ; r_k contains a cyclic rotation of r_j^(+-1): 30963
+orbit class / best wave type available at some minimal representative (single_other > single_own > loop > multi_only):
+  descending single_other 3451 e.g. ('m8', 'x,xY,xZZyz', {'loop': 6, 'single_other': 9})
+  stuck loop 56 e.g. ('m14', 'xY,xxZ,xyZYzzYZy', {'loop': 1})
+  stuck multi_only 62 e.g. ('m12', 'xY,xxZ,xyxyZZy', {'multi_only': 2})
+  stuck single_other 22 e.g. ('m15', 'xYY,yyZ,xxZZZZyyy', {'single_other': 2})

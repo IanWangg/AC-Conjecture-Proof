@@ -1,0 +1,163 @@
+# Round 47 thick: independent check of the two-conjugate descent (experiments/round47_thick_m3check.py, maxnodes 20000)
+# on the 140 S^3 orbits without pi-descent.  W = Whitehead automorphism (length non-increasing), P/Q = one/two
+# cyclic conjugates multiplied into one relator (strict decrease).  Path printed after the counts.
+m12 xY,xxZ,xyxyZZy DESCENDS nodes 17 ac_steps 2 Q:xY,xxZ,yxyZ > Q:xY,xxZ,y > W:xY,xZ,y > W:xY,Z,y > W:x,Z,y
+m13 xY,xxZ,xyxyZZZy DESCENDS nodes 18 ac_steps 2 Q:xY,xxZ,yxyZZ > Q:xY,xxZ,yZ > W:Y,xZ,yZ > W:Y,xZ,Z > W:Y,x,Z
+m13 xY,xyZy,xxyxxZZ DESCENDS nodes 17 ac_steps 2 Q:xY,xyZy,xxZ > Q:xY,y,xxZ > W:xY,y,xZ > W:xY,y,Z > W:x,y,Z
+m14 xY,xZZyy,xxZZZxy DESCENDS nodes 28 ac_steps 2 Q:xY,xZZyy,Zx > Q:xY,Zyx,Zx > W:xY,Zy,Z > W:x,Zy,Z > W:x,y,Z
+m14 xY,xxZ,xyZYzzYZy DESCENDS nodes 15 ac_steps 1 Q:xY,xxZ,Yz > W:Y,xZ,Yz > W:Y,xZ,z > W:Y,x,z
+m14 xY,xxZ,xyyxyZYZy DESCENDS nodes 17 ac_steps 2 Q:xY,xxZ,yxyZ > Q:xY,xxZ,y > W:xY,xZ,y > W:xY,Z,y > W:x,Z,y
+m14 xY,xxZZZ,xyZZZZy DESCENDS nodes 22 ac_steps 2 Q:xY,xxZZZ,yZ > Q:xY,xZZ,yZ > W:xY,xZ,y > W:xY,Z,y > W:x,Z,y
+m14 xY,xxxZZ,xxyZZZy DESCENDS nodes 18 ac_steps 2 Q:xY,xxxZZ,yZ > Q:xY,xxZ,yZ > W:Y,xZ,yZ > W:Y,xZ,Z > W:Y,x,Z
+m14 xYY,xYxZZ,xyxZZZ DESCENDS nodes 28 ac_steps 3 Q:xYY,xYxZZ,Zx > Q:xYY,Y,Zx > Q:x,Y,Zx > W:x,Y,Z
+m14 xYY,yyZ,xxxZZZZy DESCENDS nodes 34 ac_steps 3 Q:xYY,yyZ,yxxZZZ > Q:xYY,yyZ,yxZZ > Q:xYY,yyZ,Zy > W:xY,yZ,Z > W:x,yZ,Z > W:x,y,Z
+m14 xYY,yyyZZ,xyxZZZ DESCENDS nodes 23 ac_steps 2 Q:xYY,yyyZZ,xZ > Q:xYY,yZ,xZ > W:xY,Z,xZ > W:Y,Z,xZ > W:Y,Z,x
+m15 xY,xZYYZ,xyyzYzXz DESCENDS nodes 24 ac_steps 2 Q:xY,xZYYZ,z > Q:xY,YZ,z > W:x,YZ,z > W:x,Y,z
+m15 xY,xZYZy,xzXYYzyz DESCENDS nodes 33 ac_steps 2 Q:xY,xZYZy,z > Q:xY,x,z > W:Y,x,z
+m15 xY,xxZ,xyZZyZZyxz DESCENDS nodes 18 ac_steps 2 Q:xY,xxZ,yZZyx > Q:xY,xxZ,Zy > W:Y,xZ,Zy > W:Y,xZ,Z > W:Y,x,Z
+m15 xY,xxZZZ,xyZZZZZy DESCENDS nodes 29 ac_steps 2 Q:xY,xxZZZ,yZZ > Q:xY,xZ,yZZ > W:xY,x,yZ > W:Y,x,yZ > W:Y,x,Z
+m15 xY,xxxZ,xxyxxyZZy DESCENDS nodes 19 ac_steps 2 Q:xY,xxxZ,yxxyZ > Q:xY,xxxZ,y > W:xY,xxZ,y > W:xY,xZ,y > W:xY,Z,y > W:x,Z,y
+m15 xY,xyZZy,xxyxxZZZ DESCENDS nodes 18 ac_steps 2 Q:xY,xyZZy,xxZ > Q:xY,yZ,xxZ > W:Y,yZ,xZ > W:Y,Z,xZ > W:Y,Z,x
+m15 xY,xyZy,xxyyxxZYZ DESCENDS nodes 16 ac_steps 2 Q:xY,xyZy,xxZ > Q:xY,y,xxZ > W:xY,y,xZ > W:xY,y,Z > W:x,y,Z
+m15 xYY,yyZ,xxZZZZyyy DESCENDS nodes 49 ac_steps 3 Q:xYY,yyZ,YxxZZ > Q:xYY,yyZ,xZY > W:xY,yZ,xZY > W:x,Z,xZY > Q:x,Z,Y
+m15 xYY,yyZ,xxxxYZZZZ DESCENDS nodes 41 ac_steps 3 Q:xYY,yyZ,xxxYZZZ > Q:xYY,yyZ,xxYZZ > Q:xYY,yyZ,xYZ > W:xY,yyZ,xZ > W:x,yZ,xZ > W:x,yZ,Z > W:x,y,Z
+m15 xYY,yyyZ,xyxyxZZZ DESCENDS nodes 26 ac_steps 4 Q:xYY,yyyZ,xyxZZ > Q:xYY,yyyZ,xZ > Q:xYY,y,xZ > Q:x,y,xZ > W:x,y,Z
+m15 xYYZ,xxYYz,xxzzYz DESCENDS nodes 47 ac_steps 2 Q:xYYZ,xxYYz,Yzx > Q:xYYZ,Z,Yzx > W:xYZ,Z,zx > W:YZ,Z,zx > W:Y,Z,x
+m16 xY,xZYYZ,xxZYXZXYZ DESCENDS nodes 24 ac_steps 2 Q:xY,xZYYZ,YZ > Q:xY,Z,YZ > W:x,Z,YZ > W:x,Z,Y
+m16 xY,xZYZy,xyyZYZXZy DESCENDS nodes 32 ac_steps 2 Q:xY,xZYZy,Zy > Q:xY,Z,Zy > W:x,Z,Zy > W:x,Z,y
+m16 xY,xxZ,xyZXYzzYXZy DESCENDS nodes 16 ac_steps 1 Q:xY,xxZ,Zy > W:Y,xZ,Zy > W:Y,xZ,Z > W:Y,x,Z
+m16 xY,xxZ,xyxyZZZyXzy DESCENDS nodes 72 ac_steps 3 Q:xY,xxZ,xxyxyZZ > Q:xY,xxZ,xxyZ > Q:xY,xxZ,x > W:Y,xZ,x > W:Y,Z,x
+m16 xY,xxZ,xyyyxyZYYZy DESCENDS nodes 17 ac_steps 2 Q:xY,xxZ,yxyZ > Q:xY,xxZ,y > W:xY,xZ,y > W:xY,Z,y > W:x,Z,y
+m16 xY,xxZZZ,xyZXZyxZZ DESCENDS nodes 22 ac_steps 2 Q:xY,xxZZZ,Zy > Q:xY,xZZ,Zy > W:xY,xZ,y > W:xY,Z,y > W:x,Z,y
+m16 xY,xxZZZ,xyZZyxZYZ DESCENDS nodes 14 ac_steps 2 Q:xY,xxZZZ,xZ > Q:xY,Z,xZ > W:Y,Z,xZ > W:Y,Z,x
+m16 xY,xxxZZ,xxZZyzyZZ DESCENDS nodes 37 ac_steps 2 Q:xY,xxxZZ,yZ > Q:xY,xxZ,yZ > W:Y,xZ,yZ > W:Y,xZ,Z > W:Y,x,Z
+m16 xY,xxyZy,xxxyxxxZZ DESCENDS nodes 23 ac_steps 2 Q:xY,xxyZy,xxxZ > Q:xY,y,xxxZ > W:xY,y,xxZ > W:xY,y,xZ > W:xY,y,Z > W:x,y,Z
+m16 xY,xyZZy,xxZZyzyZZ DESCENDS nodes 24 ac_steps 2 Q:xY,xyZZy,Zy > Q:xY,x,Zy > W:Y,x,Zy > W:Y,x,Z
+m16 xYY,xYxZZ,xyZXZyxZ DESCENDS nodes 26 ac_steps 2 Q:xYY,xYxZZ,Zy > Q:xYY,xZ,Zy > W:xY,xZ,Z > W:Y,xZ,Z > W:Y,x,Z
+m16 xYY,xZZZ,xYZYZxzXy DESCENDS nodes 30 ac_steps 2 Q:xYY,xZZZ,YZx > W:YXY,xZZZ,YZ > W:YXYz,xZZ,Y > Q:YZ,xZZ,Y > W:YZ,xZ,Y > W:Z,xZ,Y > W:Z,x,Y
+m16 xYY,xZZyyy,xxZZZxy DESCENDS nodes 34 ac_steps 2 Q:xYY,xZZyyy,Zx > Q:xYY,Zyx,Zx > W:xYY,Zy,Z > W:xY,Zy,Z > W:x,Zy,Z > W:x,y,Z
+m16 xYY,xxYZ,xyxyZZZyy DESCENDS nodes 34 ac_steps 3 Q:xYY,xxYZ,yxyZZy > Q:xYY,xxYZ,yZy > Q:xYY,xY,yZy > W:xY,x,Zy > W:Y,x,Zy > W:Y,x,Z
+m16 xYY,xxYxZZ,xxyxZZZ DESCENDS nodes 41 ac_steps 3 Q:xYY,xxYxZZ,Zx > Q:xYY,xY,Zx > W:YXY,Y,Z > Q:X,Y,Z
+m16 xYY,yyZ,xxxZZZZyyy DESCENDS nodes 46 ac_steps 3 Q:xYY,yyZ,YxxxZZ > Q:xYY,yyZ,xxZY > Q:xYY,yyZ,xY > W:xY,yZ,x > W:Y,yZ,x > W:Y,Z,x
+m16 xYY,yyZ,xxxxZZZZZy DESCENDS nodes 38 ac_steps 4 Q:xYY,yyZ,yxxxZZZZ > Q:xYY,yyZ,yxxZZZ > Q:xYY,yyZ,yxZZ > Q:xYY,yyZ,Zy > W:xY,yZ,Z > W:x,yZ,Z > W:x,y,Z
+m16 xYY,yyyZ,xyxZXzzXZ DESCENDS nodes 22 ac_steps 3 Q:xYY,yyyZ,Xz > Q:xYY,y,Xz > Q:x,y,Xz > W:x,y,z
+m16 xYY,yyyZZ,xyZXZyxZ DESCENDS nodes 21 ac_steps 2 Q:xYY,yyyZZ,Zy > Q:xYY,y,Zy > W:xY,y,Z > W:x,y,Z
+m16 xYY,yyyZZ,xzxZZyZZ DESCENDS nodes 24 ac_steps 2 Q:xYY,yyyZZ,xZ > Q:xYY,yZ,xZ > W:xY,Z,xZ > W:Y,Z,xZ > W:Y,Z,x
+m16 xYYY,xYxZZ,xyyxZZZ DESCENDS nodes 28 ac_steps 3 Q:xYYY,xYxZZ,Zx > Q:xYYY,Y,Zx > Q:xY,Y,Zx > W:xY,Y,Z > W:x,Y,Z
+m16 xYYY,xZZyy,xxZZZxY DESCENDS nodes 33 ac_steps 2 Q:xYYY,xZZyy,Zx > Q:xYYY,ZYx,Zx > W:xYYY,ZY,Z > W:xYY,ZY,Z > W:xY,ZY,Z > W:x,ZY,Z > W:x,Y,Z
+m17 xY,xZYZy,xzXZYzyzYz DESCENDS nodes 43 ac_steps 2 Q:xY,xZYZy,z > Q:xY,x,z > W:Y,x,z
+m17 xY,xxZ,xyZZyxyZZyxz DESCENDS nodes 19 ac_steps 3 Q:xY,xxZ,yxyZZyx > Q:xY,xxZ,Zyxy > Q:xY,xxZ,y > W:xY,xZ,y > W:xY,Z,y > W:x,Z,y
+m17 xY,xxZ,xyxyZZZZyXzy DESCENDS nodes 79 ac_steps 3 Q:xY,xxZ,xxyxyZZZ > Q:xY,xxZ,xxyZZ > Q:xY,xxZ,Zx > W:Y,xZ,Z > W:Y,x,Z
+m17 xY,xxZZZ,xyZZXZZyxZ DESCENDS nodes 21 ac_steps 2 Q:xY,xxZZZ,ZZy > Q:xY,xZ,ZZy > W:xY,x,Zy > W:Y,x,Zy > W:Y,x,Z
+m17 xY,xxZZZ,xyZyxZZYZZ DESCENDS nodes 27 ac_steps 3 Q:xY,xxZZZ,xZZ > Q:xY,z,xZZ > Q:xY,z,x > W:Y,z,x
+m17 xY,xxxZ,xxZyzYYYzyZ DESCENDS nodes 24 ac_steps 2 Q:xY,xxxZ,YYz > W:Y,xxZ,YXYz > Q:Y,xxZ,zX > W:Y,xZ,z > W:Y,x,z
+m17 xY,xxxZ,xxZyzYZYzyZ DESCENDS nodes 16 ac_steps 1 Q:xY,xxxZ,Y > W:xY,xxZ,Y > W:xY,xZ,Y > W:xY,Z,Y > W:x,Z,Y
+m17 xY,xxxZ,xxyyxxyZYZy DESCENDS nodes 17 ac_steps 2 Q:xY,xxxZ,yxxyZ > Q:xY,xxxZ,y > W:xY,xxZ,y > W:xY,xZ,y > W:xY,Z,y > W:x,Z,y
+m17 xY,xxxZZ,xxyZyxxZYZ DESCENDS nodes 27 ac_steps 2 Q:xY,xxxZZ,xxZ > Q:xY,X,xxZ > W:Y,X,xZ > W:Y,X,Z
+m17 xY,xyZZy,xxyZyxxZYZ DESCENDS nodes 22 ac_steps 2 Q:xY,xyZZy,xxZ > Q:xY,yZ,xxZ > W:Y,yZ,xZ > W:Y,Z,xZ > W:Y,Z,x
+m17 xY,xyZZy,xxzxxZZyZZ DESCENDS nodes 23 ac_steps 2 Q:xY,xyZZy,xxZ > Q:xY,yZ,xxZ > W:Y,yZ,xZ > W:Y,Z,xZ > W:Y,Z,x
+m17 xY,xyZy,xxyxxZZZxYz DESCENDS nodes 42 ac_steps 4 Q:xY,xyZy,xxxxxZZ > Q:xY,xyZy,xxxZY > P:xY,xyZy,xxZ > Q:xY,y,xxZ > W:xY,y,xZ > W:xY,y,Z > W:x,y,Z
+m17 xY,xyZy,xxyyyxxZYYZ DESCENDS nodes 17 ac_steps 2 Q:xY,xyZy,xxZ > Q:xY,y,xxZ > W:xY,y,xZ > W:xY,y,Z > W:x,y,Z
+m17 xYY,xYZ,xyzxyZXZZXZ DESCENDS nodes 30 ac_steps 2 Q:xYY,xYZ,xyZXZ > Q:xYY,xYZ,Z > W:xY,xZ,Z > W:Y,xZ,Z > W:Y,x,Z
+m17 xYY,xZZZ,xYzXYzxZXy DESCENDS nodes 28 ac_steps 2 Q:xYY,xZZZ,Yz > W:xYZY,xZZ,Y > Q:Yz,xZZ,Y > W:Yz,xZ,Y > W:z,xZ,Y > W:z,x,Y
+m17 xYY,xxYZZ,xxyZZXyyZ DESCENDS nodes 43 ac_steps 2 Q:xYY,xxYZZ,yyZ > Q:xYY,xYZ,yyZ > W:xY,xZ,yyZ > W:x,xZ,yZ > W:x,Z,yZ > W:x,Z,y
+m17 xYY,xxYxZZ,xxyZZZxy DESCENDS nodes 34 ac_steps 2 Q:xYY,xxYxZZ,xyZ > Q:xYY,xZ,xyZ > W:YYx,Z,yZ > W:Yx,Z,yZ > W:x,Z,yZ > W:x,Z,y
+m17 xYY,xxZZZy,xxxYYZZY DESCENDS nodes 38 ac_steps 3 Q:xYY,xxZZZy,YYz > Q:xYY,yxZZ,YYz > Q:xYY,Zy,YYz > W:xY,Z,Yz > W:x,Z,Yz > W:x,Z,Y
+m17 xYY,xxZZZy,xxzYYXYY DESCENDS nodes 39 ac_steps 2 Q:xYY,xxZZZy,zX > Q:xYY,Zy,zX > W:xY,Z,zX > W:Y,Z,zX > W:Y,Z,X
+m17 xYY,xxZZy,xyyZZZyyy DESCENDS nodes 44 ac_steps 3 Q:xYY,xxZZy,yyZ > Q:xYY,yxZ,yyZ > W:xY,yxZ,yZ > W:x,yxZ,Z > Q:x,y,Z
+m17 xYY,xxxYZZ,xxyZZZyy DESCENDS nodes 34 ac_steps 3 Q:xYY,xxxYZZ,yZy > Q:xYY,xxYZ,yZy > Q:xYY,xY,yZy > W:xY,x,Zy > W:Y,x,Zy > W:Y,x,Z
+m17 xYY,xxxYZZ,xzzYYZYY DESCENDS nodes 40 ac_steps 3 Q:xYY,xxxYZZ,zX > Q:xYY,xY,zX > W:YXY,Y,z > Q:X,Y,z
+m17 xYY,xyZXZ,xxyZYYZXZ DESCENDS nodes 21 ac_steps 3 Q:xYY,xyZXZ,Z > Q:xYY,y,Z > Q:x,y,Z
+m17 xYY,yyZ,xxxZZZZZyyy DESCENDS nodes 56 ac_steps 4 Q:xYY,yyZ,YxxxZZZ > Q:xYY,yyZ,xxZZY > Q:xYY,yyZ,xZY > W:xY,yZ,xZY > W:x,Z,xZY > Q:x,Z,Y
+m17 xYY,yyZ,xxxxxYZZZZZ DESCENDS nodes 45 ac_steps 4 Q:xYY,yyZ,xxxxYZZZZ > Q:xYY,yyZ,xxxYZZZ > Q:xYY,yyZ,xxYZZ > Q:xYY,yyZ,xYZ > W:xY,yyZ,xZ > W:x,yZ,xZ > W:x,yZ,Z > W:x,y,Z
+m17 xYY,yyyZ,xxxZXzYzXZ DESCENDS nodes 27 ac_steps 3 Q:xYY,yyyZ,Zxx > Q:xYY,yX,Zxx > W:YXY,y,Zx > Q:X,y,Zx > W:X,y,Z
+m17 xYY,yyyZ,xyzyxZZxZZ DESCENDS nodes 26 ac_steps 4 Q:xYY,yyyZ,yxZZx > Q:xYY,yyyZ,xZ > Q:xYY,y,xZ > Q:x,y,xZ > W:x,y,Z
+m17 xYYY,yyyZ,xxxZZZZyy DESCENDS nodes 41 ac_steps 4 P:xZ,yyyZ,xxxZZZZyy > Q:xZ,yyyZ,ZZyyx > Q:xZ,yyyZ,Y > Q:xZ,yZ,Y > W:xZ,Z,Y > W:x,Z,Y
+m17 xYYY,yyyZ,xxxxYZZZZ DESCENDS nodes 24 ac_steps 4 P:xZ,yyyZ,xxxxYZZZZ > Q:xZ,yyyZ,xxYZZ > Q:xZ,yyyZ,Y > Q:xZ,yZ,Y > W:xZ,Z,Y > W:x,Z,Y
+m17 xYYY,yyyZZ,xxZZZZZy DESCENDS nodes 46 ac_steps 4 Q:xYYY,yyyZZ,yxZZZ > Q:xYYY,Yz,yxZZZ > P:xYYY,Yz,xZZ > W:xYY,z,xZYZ > Q:xYY,z,Zy > W:xY,z,Zy > W:x,z,Zy > W:x,z,y
+m17 xYYY,yyyyZ,xyxyxZZZ DESCENDS nodes 25 ac_steps 4 Q:xYYY,yyyyZ,xyxZZ > Q:xYYY,zX,xyxZZ > Q:xYYY,zX,y > Q:xY,zX,y > W:xY,z,y > W:x,z,y
+m17 xYYZ,xxYYz,xxzzXzyz DESCENDS nodes 41 ac_steps 4 Q:xYYZ,xxYYz,zyz > Q:xYYZ,xY,zyz > Q:z,xY,zyz > Q:z,xY,y > W:z,x,y
+m17 xYYZ,xxyxzz,xyxzzYZ DESCENDS nodes 45 ac_steps 3 Q:xYYZ,xxyxzz,xxz > Q:xYYZ,yX,xxz > P:YZ,yX,xxz > W:YZ,y,xz > W:Z,y,xz > W:Z,y,x
+m17 xYYZZ,xxYYz,xxzzzYz DESCENDS nodes 46 ac_steps 3 Q:xYYZZ,xxYYz,Yzx > Q:xYYZZ,Z,Yzx > W:xYZZ,Z,zx > Q:xY,Z,zx > W:Y,Z,zx > W:Y,Z,x
+m17 xxYYY,xYYYYZ,xxyxzz DESCENDS nodes 36 ac_steps 3 P:xxYYY,YZX,xxyxzz > Q:xxYYY,YZX,Yx > Q:Y,YZX,Yx > W:Y,YZ,Yx > W:Y,Z,x
+m18 xY,xZYYZ,xyzXZXzyxzz DESCENDS nodes 23 ac_steps 2 Q:xY,xZYYZ,zy > Q:xY,Z,zy > W:x,Z,zy > W:x,Z,y
+m18 xY,xZYZy,xzyyZYZZXZy DESCENDS nodes 33 ac_steps 2 Q:xY,xZYZy,Zy > Q:xY,Z,Zy > W:x,Z,Zy > W:x,Z,y
+m18 xY,xZZZZyy,xxZZZZZxy DESCENDS nodes 56 ac_steps 4 Q:xY,xZZZZyy,Zx > Q:xY,ZZZyx,Zx > Q:xY,xZZ,Zx > W:Y,ZXZ,Z > Q:Y,X,Z
+m18 xY,xZZZy,xxYZYZxxZZy DESCENDS nodes 60 ac_steps 3 Q:xY,xZZZy,YZxx > Q:xY,ZZy,YZxx > P:xY,ZZy,Zx > W:xY,Zy,x > W:Y,Zy,x > W:Y,Z,x
+m18 xY,xZZZyyy,xxZZZZxyy DESCENDS nodes 35 ac_steps 3 Q:xY,xZZZyyy,Zx > Q:xY,ZZyyx,Zx > Q:xY,yxZ,Zx > W:xY,yZ,Z > W:x,yZ,Z > W:x,y,Z
+m18 xY,xZZyy,xxyxYYZZZxy DESCENDS nodes 62 ac_steps 3 Q:xY,xZZyy,ZxyxYY > Q:xY,xZZyy,Zy > Q:xY,x,Zy > W:Y,x,Zy > W:Y,x,Z
+m18 xY,xxZ,xxYXZXYzzYXYz DESCENDS nodes 60 ac_steps 3 Q:xY,xxZ,YYzzYXY > Q:xY,xxZ,YYYz > W:x,xyxZ,YYz > Q:x,Zy,YYz > W:x,Z,Yz > W:x,Z,Y
+m18 xY,xxZ,xyZYzyZZyzYZy DESCENDS nodes 16 ac_steps 1 Q:xY,xxZ,yZ > W:Y,xZ,yZ > W:Y,xZ,Z > W:Y,x,Z
+m18 xY,xxZ,xyZZyxyZZyXzz DESCENDS nodes 73 ac_steps 3 Q:xY,xxZ,xxZZyxy > Q:xY,xxZ,Zyxx > Q:xY,xxZ,x > W:Y,xZ,x > W:Y,Z,x
+m18 xY,xxZ,xyyyyxyZYYYZy DESCENDS nodes 17 ac_steps 2 Q:xY,xxZ,yxyZ > Q:xY,xxZ,y > W:xY,xZ,y > W:xY,Z,y > W:x,Z,y
+m18 xY,xxZZZyy,xxxZZZZxy DESCENDS nodes 43 ac_steps 2 Q:xY,xxZZZyy,Zx > Q:xY,Zyy,Zx > W:x,Zy,Zx > W:x,Zy,Z > W:x,y,Z
+m18 xY,xxxZZZZ,xxyZZZZZy DESCENDS nodes 27 ac_steps 3 Q:xY,xxxZZZZ,yZ > Q:xY,xxZZZ,yZ > Q:xY,xZZ,yZ > W:xY,xZ,y > W:xY,Z,y > W:x,Z,y
+m18 xY,xxxxZ,xxxyxxxyZZy DESCENDS nodes 40 ac_steps 2 Q:xY,xxxxZ,yxxxyZ > Q:xY,xxxxZ,y > W:xY,xxxZ,y > W:xY,xxZ,y > W:xY,xZ,y > W:xY,Z,y > W:x,Z,y
+m18 xY,xxxxZZZ,xxxyZZZZy DESCENDS nodes 21 ac_steps 3 Q:xY,xxxxZZZ,yZ > Q:xY,xxxZZ,yZ > Q:xY,xxZ,yZ > W:Y,xZ,yZ > W:Y,xZ,Z > W:Y,x,Z
+m18 xY,xxyZy,xxxyyxxxZYZ DESCENDS nodes 26 ac_steps 2 Q:xY,xxyZy,xxxZ > Q:xY,y,xxxZ > W:xY,y,xxZ > W:xY,y,xZ > W:xY,y,Z > W:x,y,Z
+m18 xY,xyZZy,xxyZXXZyxxZ DESCENDS nodes 27 ac_steps 2 Q:xY,xyZZy,Zy > Q:xY,x,Zy > W:Y,x,Zy > W:Y,x,Z
+m18 xY,xyZZyxZ,xxZZyxyZZ DESCENDS nodes 30 ac_steps 2 Q:xY,xyZZyxZ,Zy > Q:xY,xZx,Zy > W:Y,Zx,Zy > W:Y,Zx,Z > W:Y,x,Z
+m18 xY,xyZZyxZ,xyZZyyZZy DESCENDS nodes 48 ac_steps 2 Q:xY,xyZZyxZ,yZ > Q:xY,xZx,yZ > W:Y,Zx,yZ > W:Y,Zx,Z > W:Y,x,Z
+m18 xY,xyxyZZy,xxZZZxYzz DESCENDS nodes 43 ac_steps 2 Q:xY,xyxyZZy,yxZ > Q:xY,y,yxZ > W:xY,y,yZ > W:x,y,Z
+m18 xYY,xYxZ,xyxyxyxZZZZ DESCENDS nodes 39 ac_steps 3 Q:xYY,xYxZ,xyxyxZZZ > Q:xYY,xYxZ,xyxZZ > Q:xYY,xYxZ,Zx > W:YXY,YZ,Z > W:YX,YZ,Z > W:X,YZ,Z > W:X,Y,Z
+m18 xYY,xYxZ,xyxyyXZZXyy DESCENDS nodes 49 ac_steps 2 Q:xYY,xYxZ,ZZxyx > Q:xYY,xYxZ,Zx > W:YXY,YZ,Z > W:YX,YZ,Z > W:X,YZ,Z > W:X,Y,Z
+m18 xYY,xYxZXZ,xxzYXzXYz DESCENDS nodes 22 ac_steps 2 Q:xYY,xYxZXZ,Yz > Q:xYY,Z,Yz > W:xY,Z,Yz > W:x,Z,Yz > W:x,Z,Y
+m18 xYY,xYxZZ,xyxyZZZZZy DESCENDS nodes 28 ac_steps 3 Q:xYY,xYxZZ,yxyZZZ > Q:xYY,xYxZZ,yZ > Q:xYY,xZ,yZ > W:xY,xZ,Z > W:Y,xZ,Z > W:Y,x,Z
+m18 xYY,xYxZZ,xyxyxZZZZZ DESCENDS nodes 33 ac_steps 4 Q:xYY,xYxZZ,xyxZZZ > Q:xYY,xYxZZ,Zx > Q:xYY,Y,Zx > Q:x,Y,Zx > W:x,Y,Z
+m18 xYY,xZYYYZ,xxZYXZXYZ DESCENDS nodes 25 ac_steps 2 Q:xYY,xZYYYZ,YZ > Q:xYY,Z,YZ > W:xY,Z,YZ > W:x,Z,YZ > W:x,Z,Y
+m18 xYY,xZYZ,xYzXZXzYxzz DESCENDS nodes 20 ac_steps 2 Q:xYY,xZYZ,zY > Q:xYY,Z,zY > W:xY,Z,zY > W:x,Z,zY > W:x,Z,Y
+m18 xYY,xZZZyyy,xxZZZZxy DESCENDS nodes 40 ac_steps 3 Q:xYY,xZZZyyy,Zx > Q:xYY,ZZyx,Zx > P:xYY,Zy,Zx > W:xY,Z,Zx > W:Y,Z,Zx > W:Y,Z,x
+m18 xYY,xZZy,xxYxxZZZZZy DESCENDS nodes 87 ac_steps 3 Q:xYY,xZZy,ZxYxY > P:xYY,xZZy,Zx > P:xYY,Zy,Zx > W:xY,Z,Zx > W:Y,Z,Zx > W:Y,Z,x
+m18 xYY,xxYxZZ,xyZZxzxZZ DESCENDS nodes 41 ac_steps 3 Q:xYY,xxYxZZ,Zx > Q:xYY,xY,Zx > W:YXY,Y,Z > Q:X,Y,Z
+m18 xYY,xxYxZZZ,xxyxZZZZ DESCENDS nodes 54 ac_steps 2 Q:xYY,xxYxZZZ,Zx > Q:xYY,YxZ,Zx > W:xYY,YZ,Z > W:xY,YZ,Z > W:x,YZ,Z > W:x,Y,Z
+m18 xYY,xxZYZ,xxZXyZYZxy DESCENDS nodes 28 ac_steps 3 Q:xYY,xxZYZ,xZ > Q:xYY,Y,xZ > Q:x,Y,xZ > W:x,Y,Z
+m18 xYY,xxZYZ,xxZyXZYZyy DESCENDS nodes 26 ac_steps 2 Q:xYY,xxZYZ,Zy > Q:xYY,xZ,Zy > W:xY,xZ,Z > W:Y,xZ,Z > W:Y,x,Z
+m18 xYY,xxZZZy,xxZZZZyyy DESCENDS nodes 59 ac_steps 2 Q:xYY,xxZZZy,xZ > Q:xYY,Zy,xZ > W:xY,Z,xZ > W:Y,Z,xZ > W:Y,Z,x
+m18 xYY,xxZZy,xyXYzzxZZZ DESCENDS nodes 28 ac_steps 3 Q:xYY,xxZZy,xZ > Q:xYY,y,xZ > Q:x,y,xZ > W:x,y,Z
+m18 xYY,xxxZyZ,xxxxYYZYY DESCENDS nodes 34 ac_steps 3 Q:xYY,xxxZyZ,Zxx > Q:xYY,yX,Zxx > W:YXY,y,Zx > Q:X,y,Zx > W:X,y,Z
+m18 xYY,xyZZyy,xxyxxYZZZ DESCENDS nodes 34 ac_steps 3 Q:xYY,xyZZyy,xxYZ > Q:xYY,yZy,xxYZ > Q:xYY,yZy,xY > W:xY,Zy,x > W:Y,Zy,x > W:Y,Z,x
+m18 xYY,xyxZZ,xyyyZZZyyy DESCENDS nodes 30 ac_steps 4 Q:xYY,xyxZZ,Zyyy > Q:xYY,xZ,Zyyy > Q:xYY,xZ,y > Q:x,xZ,y > W:x,Z,y
+m18 xYY,xyxZZ,xzxZZyyyZZ DESCENDS nodes 25 ac_steps 3 Q:xYY,xyxZZ,Zx > Q:xYY,y,Zx > Q:x,y,Zx > W:x,y,Z
+m18 xYY,yyZ,xxZZZZZyyyyy DESCENDS nodes 62 ac_steps 3 Q:xYY,yyZ,yxxZZZ > Q:xYY,yyZ,yxZZ > Q:xYY,yyZ,Zy > W:xY,yZ,Z > W:x,yZ,Z > W:x,y,Z
+m18 xYY,yyZ,xxxxYZZZXyyZ DESCENDS nodes 106 ac_steps 3 Q:xYY,yyZ,xxyZZZ > Q:xYY,yyZ,xyZZ > Q:xYY,yyZ,yZ > W:xY,yZ,Z > W:x,yZ,Z > W:x,y,Z
+m18 xYY,yyZ,xxxxZZZZZyyy DESCENDS nodes 52 ac_steps 4 Q:xYY,yyZ,YxxxxZZZ > Q:xYY,yyZ,xxxZZY > Q:xYY,yyZ,xxZY > Q:xYY,yyZ,xY > W:xY,yZ,x > W:Y,yZ,x > W:Y,Z,x
+m18 xYY,yyZ,xxxxxZZZZZZy DESCENDS nodes 42 ac_steps 5 Q:xYY,yyZ,yxxxxZZZZZ > Q:xYY,yyZ,yxxxZZZZ > Q:xYY,yyZ,yxxZZZ > Q:xYY,yyZ,yxZZ > Q:xYY,yyZ,Zy > W:xY,yZ,Z > W:x,yZ,Z > W:x,y,Z
+m18 xYY,yyZZZ,xxZZZZZZZy DESCENDS nodes 46 ac_steps 3 Q:xYY,yyZZZ,yxZZZZ > Q:xYY,yyZZZ,Zy > Q:xYY,Z,Zy > W:xY,Z,Zy > W:x,Z,Zy > W:x,Z,y
+m18 xYY,yyyZ,xyxZYXzzXYZ DESCENDS nodes 23 ac_steps 3 Q:xYY,yyyZ,Zx > Q:xYY,y,Zx > Q:x,y,Zx > W:x,y,Z
+m18 xYY,yyyZZ,xyxyxZZZZZ DESCENDS nodes 26 ac_steps 3 Q:xYY,yyyZZ,xyxZZZ > Q:xYY,yyyZZ,xZ > Q:xYY,yZ,xZ > W:xY,Z,xZ > W:Y,Z,xZ > W:Y,Z,x
+m18 xYY,yyyyyZZ,xyyyxZZZ DESCENDS nodes 37 ac_steps 4 Q:xYY,yyyyyZZ,xZ > Q:xYY,yyyZ,xZ > Q:xYY,y,xZ > Q:x,y,xZ > W:x,y,Z
+m18 xYYY,xYxZZ,xzxZZyyZZ DESCENDS nodes 27 ac_steps 3 Q:xYYY,xYxZZ,xZ > Q:xYYY,Y,xZ > Q:xY,Y,xZ > W:xY,Y,Z > W:x,Y,Z
+m18 xYYY,xZYYZ,xxZyXZXyZ DESCENDS nodes 18 ac_steps 2 Q:xYYY,xZYYZ,yZ > Q:xYYY,Z,yZ > W:xYY,Z,yZ > W:xY,Z,yZ > W:x,Z,yZ > W:x,Z,y
+m18 xYYY,xZZyyyy,xxZZZxy DESCENDS nodes 32 ac_steps 2 Q:xYYY,Xz,xxZZZxy > Q:xYYY,Xz,Zxy > W:YYYx,z,Zy > W:YYx,z,Zy > W:Yx,z,Zy > W:x,z,Zy > W:x,z,y
+m18 xYYY,xxYYxZZ,xxyxZZZ DESCENDS nodes 37 ac_steps 2 Q:xYYY,Xz,xxyxZZZ > Q:xYYY,Xz,yxZ > W:xYYY,z,yZ > W:xYY,z,yZ > W:xY,z,yZ > W:x,z,yZ > W:x,z,y
+m18 xYYY,xxZZy,xxxZZZxYY DESCENDS nodes 28 ac_steps 3 Q:xYYY,xxZZy,Zx > Q:xYYY,y,Zx > Q:xY,y,Zx > W:xY,y,Z > W:x,y,Z
+m18 xYYY,xyyxZZZ,yyyyyZZ DESCENDS nodes 36 ac_steps 4 Q:xYYY,xZ,yyyyyZZ > Q:xYYY,xZ,yyZ > Q:Y,xZ,yyZ > Q:Y,xZ,Z > W:Y,x,Z
+m18 xYYY,yyyZZ,xxZZZZZyy DESCENDS nodes 52 ac_steps 3 Q:xYYY,yyyZZ,yyxZZZ > Q:xYYY,yyyZZ,Zyy > Q:xYYY,Y,Zyy > W:xYY,Y,Zy > W:xY,Y,Z > W:x,Y,Z
+m18 xYYY,yyyyZ,xyxZXzzXZ DESCENDS nodes 25 ac_steps 3 Q:xYYY,yyyyZ,Xz > Q:xYYY,y,Xz > Q:xY,y,Xz > W:xY,y,z > W:x,y,z
+m18 xYYYY,xYxZZ,xyyyxZZZ DESCENDS nodes 31 ac_steps 4 Q:xYYYY,xYxZZ,Zx > Q:xYYYY,Y,Zx > Q:xYY,Y,Zx > Q:x,Y,Zx > W:x,Y,Z
+m18 xYYYY,xZZyyy,xxZZZxY DESCENDS nodes 38 ac_steps 2 Q:xYYYY,xZZyyy,Zx > Q:xYYYY,ZYx,Zx > W:xYYYY,ZY,Z > W:xYYY,ZY,Z > W:xYY,ZY,Z > W:xY,ZY,Z > W:x,ZY,Z > W:x,Y,Z
+m18 xYYYZ,xxxYY,xxxyxxzz DESCENDS nodes 39 ac_steps 4 Q:xYYYZ,xxxYY,xxzx > Q:Yx,xxxYY,xxzx > Q:Yx,x,xxzx > W:Y,x,xzx > Q:Y,x,z
+m18 xYYZ,xxYYY,xxYXZYxzz DESCENDS nodes 39 ac_steps 3 Q:xYYZ,xxYYY,Yx > Q:xYYZ,z,Yx > Q:Y,z,Yx > W:Y,z,x
+m18 xYYZY,xxxYzz,xxyXyzz DESCENDS nodes 43 ac_steps 2 Q:xYYZY,xxxYzz,ZX > Q:xYYZY,xY,ZX > W:xYZ,x,ZX > W:YZ,x,ZX > W:YZ,x,Z > W:Y,x,Z
+m18 xYYZZ,xzzyyy,xxyyyxz DESCENDS nodes 40 ac_steps 4 P:xYYZZ,xzzyyy,xxZ > Q:xYYZZ,zy,xxZ > Q:x,zy,xxZ > Q:x,zy,Z > W:x,y,Z
+m18 xxYYY,xxxYYZ,xyZZyyy DESCENDS nodes 43 ac_steps 3 P:xxYYY,Zxy,xyZZyyy > Q:xxYYY,Zxy,Zxx > W:xYYYx,Zy,Zx > Q:YYx,Zy,Zx > W:Yx,Z,Zx > W:Y,Z,Zx > W:Y,Z,x
+triples 140 descend 140
+
+# consistency sample: every 10th of the 324 certified non-trivial orbits, maxnodes 1500, 110 s budget (17 finished):
+m13 xYZ,xZZy,xzYYYY NOT_FOUND nodes 1 ac_steps
+m14 xY,xzxZZ,xyyyZXZ NOT_FOUND nodes 1 ac_steps
+m15 xY,xZZyz,xxZZZyyy NOT_FOUND nodes 53 ac_steps
+m15 xYZ,xZZy,xzYYYYYY NOT_FOUND nodes 1 ac_steps
+m16 xY,xZZyz,xxZXZyyyy NOT_FOUND nodes 21 ac_steps
+m16 xY,xzxZZ,xyyyyyZXZ NOT_FOUND nodes 1 ac_steps
+m16 xYZy,xyzXZ,xYZxZyz NOT_FOUND nodes 7 ac_steps
+m17 x,xYzxYZZ,xyyyyyzzz NOT_FOUND nodes 214 ac_steps
+m17 xY,xZYYZ,xyxzzzzzzz NOT_FOUND nodes 4 ac_steps
+m17 xY,xxZXZyy,xxZZZxyy NOT_FOUND nodes 509 ac_steps
+m17 xY,xxyZYZy,xxxZYzYZ NOT_FOUND nodes 17 ac_steps
+m17 xY,xzxZZ,xxxZZZxyyy NOT_FOUND nodes 29 ac_steps
+m17 xYY,xxZXzXZ,xyzXZXz NOT_FOUND nodes 9 ac_steps
+m17 xYYYZ,xxzYY,xYZxzzz NOT_FOUND nodes 2 ac_steps
+m17 xYZ,xYYxZZy,xzYYxZZ NOT_FOUND nodes 331 ac_steps
+m17 xYZXy,xzXYZ,xyXzxyz NOT_FOUND nodes 2 ac_steps
+m17 xxYXY,xxxYZZ,yzyZyZ NOT_FOUND nodes 2 ac_steps

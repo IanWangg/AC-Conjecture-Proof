@@ -1,0 +1,98 @@
+# Round 47 thick: stabilised walks (experiments/round47_thick_g3x.cpp --walk PAIR SLACK --fast [--zmix 1] --timelimit T).
+# State = Aut(F_3)-orbit of a Whitehead-minimal triple (r1, r2, z) (orbit key over the level set); products
+# r_i <- cyc(rot(r_i) rot(r_j)^{+-1}) at every level-set member (<= 256), kept if minimal length <= cap =
+# |start| + slack; exact genus-3 thickenability test at every expanded state.  complete 1 = the whole component under
+# the cap was explored.  Thickenable states (with parent index and move) are listed in the .pos lines below.
+## AK2_s2
+walk xxYYY,xyxYXY,z slack 2 cap 14 zmix 0 prodslack 1000 expcap 256: states 4713 expanded 1231 products 890028 cachehits 164807 leveloverflow 0 complete 0 timeout 1 capped 0 basis 1 seconds 60.0
+  verdicts: NOT/DISKBUSTING=1157 NOT/SEPARABLE=72 THICKENABLE/SEPARABLE=2
+  tested by minimal length: 3:1 7:1 8:3 9:2 10:6 11:30 12:56 13:215 14:917
+## F3_s2
+walk xxxxyXy,xyyyyxYYY,z slack 2 cap 19 zmix 0 prodslack 1000 expcap 256: states 1529 expanded 1529 products 1049356 cachehits 43805 leveloverflow 0 complete 1 timeout 0 capped 0 basis 0 seconds 9.4
+  verdicts: NOT/DISKBUSTING=1528 NOT/SEPARABLE=1
+  tested by minimal length: 16:4 17:44 18:327 19:1154
+## F3_s3
+walk xxxxyXy,xyyyyxYYY,z slack 3 cap 20 zmix 0 prodslack 1000 expcap 256: states 13654 expanded 13654 products 10532572 cachehits 455809 leveloverflow 0 complete 1 timeout 0 capped 0 basis 0 seconds 100.0
+  verdicts: NOT/DISKBUSTING=13647 NOT/SEPARABLE=7
+  tested by minimal length: 16:4 17:44 18:328 19:1238 20:12040
+## F3_s4
+walk xxxxyXy,xyyyyxYYY,z slack 4 cap 21 zmix 0 prodslack 1000 expcap 256: states 63767 expanded 63767 products 48018380 cachehits 1831469 leveloverflow 0 complete 1 timeout 0 capped 0 basis 0 seconds 285.7
+  verdicts: NOT/DISKBUSTING=63757 NOT/SEPARABLE=10
+  tested by minimal length: 16:4 17:44 18:328 19:1297 20:12837 21:49257
+## C4_s2
+walk xxxxyXy,xyyyxYY,z slack 2 cap 17 zmix 0 prodslack 1000 expcap 256: states 2296 expanded 2296 products 1609028 cachehits 91235 leveloverflow 0 complete 1 timeout 0 capped 0 basis 0 seconds 18.2
+  verdicts: NOT/DISKBUSTING=2290 NOT/SEPARABLE=6
+  tested by minimal length: 14:1 15:38 16:306 17:1951
+## C4_s3
+walk xxxxyXy,xyyyxYY,z slack 3 cap 18 zmix 0 prodslack 1000 expcap 256: states 15124 expanded 15124 products 9937396 cachehits 536497 leveloverflow 0 complete 1 timeout 0 capped 0 basis 0 seconds 70.5
+  verdicts: NOT/DISKBUSTING=15084 NOT/SEPARABLE=40
+  tested by minimal length: 14:1 15:38 16:308 17:2057 18:12720
+## C4_s4_part1
+walk xxxxyXy,xyyyxYY,z slack 4 cap 19 zmix 0 prodslack 1000 expcap 256: states 64344 expanded 50448 products 42083312 cachehits 2716079 leveloverflow 1 complete 0 timeout 1 capped 0 basis 0 seconds 450.0
+  verdicts: NOT/DISKBUSTING=50412 NOT/SEPARABLE=36
+  tested by minimal length: 15:31 16:218 17:1265 18:7574 19:41360
+## C4_s4_part2
+walk xxxxyXy,xyyyxYY,z slack 4 cap 19 zmix 0 prodslack 1000 expcap 256: states 103656 expanded 53208 products 37376924 cachehits 1772403 leveloverflow 0 complete 1 timeout 0 capped 0 basis 0 seconds 307.5
+  verdicts: NOT/DISKBUSTING=53175 NOT/SEPARABLE=33
+  tested by minimal length: 14:1 15:7 16:90 17:819 18:5753 19:46538
+## AK3_s2
+walk xxxYYYY,xyxYXY,z slack 2 cap 16 zmix 0 prodslack 1000 expcap 256: states 4039 expanded 4039 products 2208364 cachehits 153244 leveloverflow 0 complete 1 timeout 0 capped 0 basis 0 seconds 30.2
+  verdicts: NOT/DISKBUSTING=4006 NOT/SEPARABLE=33
+  tested by minimal length: 13:2 14:56 15:670 16:3311
+## AK3_s3
+walk xxxYYYY,xyxYXY,z slack 3 cap 17 zmix 0 prodslack 1000 expcap 256: states 34082 expanded 34082 products 25275692 cachehits 1852358 leveloverflow 0 complete 1 timeout 0 capped 0 basis 0 seconds 347.8
+  verdicts: NOT/DISKBUSTING=34003 NOT/SEPARABLE=79
+  tested by minimal length: 13:2 14:56 15:670 16:3465 17:29889
+## U18a_s2
+walk xxxyXXy,xyyyyyyxYYY,z slack 2 cap 21 zmix 0 prodslack 1000 expcap 256: states 29834 expanded 16938 products 15352944 cachehits 778176 leveloverflow 0 complete 0 timeout 1 capped 0 basis 0 seconds 120.0
+  verdicts: NOT/DISKBUSTING=16929 NOT/SEPARABLE=9
+  tested by minimal length: 16:6 17:32 18:138 19:714 20:3197 21:12851
+## V20a_s2
+walk xxxxYXXXY,xyyyxYYYYYY,z slack 2 cap 23 zmix 0 prodslack 1000 expcap 256: states 24979 expanded 23502 products 21079676 cachehits 704339 leveloverflow 0 complete 0 timeout 1 capped 0 basis 0 seconds 120.0
+  verdicts: NOT/DISKBUSTING=23499 NOT/SEPARABLE=3
+  tested by minimal length: 18:6 19:36 20:135 21:818 22:4023 23:18484
+## V20b_s2
+walk xxxxYXY,xyyyyyxYYYYYY,z slack 2 cap 23 zmix 0 prodslack 1000 expcap 256: states 28127 expanded 28127 products 21847288 cachehits 577267 leveloverflow 0 complete 1 timeout 0 capped 0 basis 0 seconds 85.8
+  verdicts: NOT/DISKBUSTING=28126 NOT/SEPARABLE=1
+  tested by minimal length: 18:9 19:39 20:248 21:998 22:6621 23:20212
+## V20c_s2
+walk xxxYXXY,xyyyyxYYYYYYY,z slack 2 cap 23 zmix 0 prodslack 1000 expcap 256: states 43540 expanded 19423 products 17343104 cachehits 790305 leveloverflow 0 complete 0 timeout 1 capped 0 basis 0 seconds 120.0
+  verdicts: NOT/DISKBUSTING=19422 NOT/SEPARABLE=1
+  tested by minimal length: 17:3 18:22 19:83 20:320 21:1183 22:4964 23:12848
+## V22_s2
+walk xxxxYXY,xyyyyyyxYYYYYYY,z slack 2 cap 25 zmix 0 prodslack 1000 expcap 256: states 56315 expanded 20810 products 21012180 cachehits 826604 leveloverflow 0 complete 0 timeout 1 capped 0 basis 0 seconds 120.0
+  verdicts: NOT/DISKBUSTING=20809 NOT/SEPARABLE=1
+  tested by minimal length: 18:2 19:3 20:69 21:103 22:754 23:1276 24:7753 25:10850
+## E4_s2
+walk xxxxyXXXy,xyXYYYXYYYXyxyyy,z slack 2 cap 28 zmix 0 prodslack 1000 expcap 256: states 34563 expanded 15654 products 20078940 cachehits 648159 leveloverflow 0 complete 0 timeout 1 capped 0 basis 0 seconds 120.0
+  verdicts: NOT/DISKBUSTING=15653 NOT/SEPARABLE=1
+  tested by minimal length: 21:4 22:8 23:12 24:67 25:315 26:958 27:4705 28:9585
+## F3_s2z1
+walk xxxxyXy,xyyyyxYYY,z slack 2 cap 19 zmix 1 prodslack 1000 expcap 256: states 1529 expanded 1529 products 5696972 cachehits 175081 leveloverflow 0 complete 1 timeout 0 capped 0 basis 0 seconds 37.8
+  verdicts: NOT/DISKBUSTING=1528 NOT/SEPARABLE=1
+  tested by minimal length: 16:4 17:44 18:327 19:1154
+## C4_s2z1
+walk xxxxyXy,xyyyxYY,z slack 2 cap 17 zmix 1 prodslack 1000 expcap 256: states 2296 expanded 2296 products 8623732 cachehits 392312 leveloverflow 0 complete 1 timeout 0 capped 0 basis 0 seconds 66.1
+  verdicts: NOT/DISKBUSTING=2290 NOT/SEPARABLE=6
+  tested by minimal length: 14:1 15:38 16:306 17:1951
+## C4_s4_part2 is the continuation (--resume from the checkpoint) of C4_s4_part1; its counts cover the newly expanded states.
+## positive (thickenable / basis) lines of the control AK2_s2:
+BASIS	x,y,z	idx 247 parent 59
+THICKENABLE/SEPARABLE	x,y,z	3	idx 247 parent 59	L0:r2<-rot2*rot0(r0)^+1	pairs=0:1.9:1.14:1 rot=0|1|2|3|4|5 t=0,0,0
+THICKENABLE/SEPARABLE	x,y,xzzxZZZ	9	idx 269 parent 64	L0:r2<-rot0*rot0(r0)^-1	pairs=0:1.3:1.4:1.7:1.8:1.9:1.14:3 rot=0,4,2|1,6,8|10|11|3,12,7|5,9,13 t=0,0,2
+## F3_s2.pos lines: 0
+## F3_s3.pos lines: 0
+## F3_s4.pos lines: 0
+## C4_s2.pos lines: 0
+## C4_s3.pos lines: 0
+## C4_s4.pos lines: 0
+## AK3_s2.pos lines: 0
+## AK3_s3.pos lines: 0
+## U18a_s2.pos lines: 0
+## V20a_s2.pos lines: 0
+## V20b_s2.pos lines: 0
+## V20c_s2.pos lines: 0
+## V22_s2.pos lines: 0
+## E4_s2.pos lines: 0
+## F3_s2z1.pos lines: 0
+## C4_s2z1.pos lines: 0

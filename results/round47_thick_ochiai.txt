@@ -1,0 +1,68 @@
+# Round 47 thick: Ochiai, 'A Heegaard-diagram of the 3-sphere', Osaka J. Math. 22 (1985) 871-873 -- triples as transcribed
+# (lower case = generator; H'' as printed).  Orbit analysis: experiments/round47_thick_g3x.cpp --orbit --fast
+# input: H xyyXYzYzYz,yxxYXZXZXZ,zxyXY
+# input: Hp xzyyZXYZYZYZ,zyxzxzYZXXX,xzyyyZXYZYZYZYZ
+# input: Hpp xyzzXYZZZ,xyxyxzXYXYXYXZ,zxyzzXYZXYXYXYX
+# input: G xyyXYYY,yxxYXXX,z
+H start_len 25 minlen 11 key x,xyxYY,xzxZZ levelset 1 det -1 thick THICKENABLE wave DESCENDS steps 2 monotone YES (states 0)
+Hp start_len 38 minlen 18 key xxYXY,yzyZZ,xxxYXYXY levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 3 monotone YES (states 0)
+Hpp start_len 38 minlen 16 key xYZy,xyzXZ,xYZxzXy levelset 2 det 1 thick NO_TWIST wave DESCENDS steps 2 monotone YES (states 0)
+G start_len 15 minlen 15 key x,yyyZYYz,yzzYZZZ levelset 1 det -1 thick NO_TWIST wave STUCK monotone NO(closed) (states 1)
+## --dual (diagram found by the exact embedding test; dual = alpha curves read in the beta discs)
+H xyyXYzYzYz,yxxYXZXZXZ,zxyXY dual yZXzYYYxy,yZXXXYxxz,xxxzYYY alpha_cut 0 beta_loops 0 beta_cut 0 wave_free 1 dual_len 25 dual_minlen 10 dual_geometric 1
+Hp xzyyZXYZYZYZ,zyxzxzYZXXX,xzyyyZXYZYZYZYZ dual YYYXZyyxz,zxzxzYZXZXZXZy,ZXZXZXZyXZyyxzY alpha_cut 0 beta_loops 0 beta_cut 0 wave_free 1 dual_len 38 dual_minlen 16 dual_geometric 1
+## AC certificates (round47_thick_acpath.py, cap = start length, checked by round24_coordinator_acverify.py): certificates/round47_thick_ac_ochiai.json
+H xyyXYzYzYz,yxxYXZXZXZ,zxyXY cap 25 found True acverify_ok True peak 27 moves 13
+Hp xzyyZXYZYZYZ,zyxzxzYZXXX,xzyyyZXYZYZYZYZ cap 38 found True acverify_ok True peak 46 moves 21
+Hpp xyzzXYZZZ,xyxyxzXYXYXYXZ,zxyzzXYZXYXYXYX cap 38 found True acverify_ok True peak 70 moves 22
+H3_3 xzyyZXYZYZYZ,zyxzxzYZXXX,xzyyyZXYZYZYZYZ cap 38 found True acverify_ok True peak 46 moves 21
+## H(n,m) = (xz y^(n-1) Z X (YZ)^n, zy (xz)^(m-1) Y Z X^m, xz y^n Z X (YZ)^(n+1)), 1<=n,m<=7 (name Hn_m)
+H1_1 start_len 12 minlen 3 key x,y,z levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 0 monotone
+H1_2 start_len 19 minlen 3 key x,y,z levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 0 monotone
+H1_3 start_len 22 minlen 8 key x,xY,yzyZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 2 monotone
+H1_4 start_len 25 minlen 11 key x,xY,yzyzyZZZ levelset 3 det 1 thick THICKENABLE wave DESCENDS steps 3 monotone
+H1_5 start_len 28 minlen 13 key x,xYZ,yyyyyzzzz levelset 2 det 1 thick THICKENABLE wave DESCENDS steps 4 monotone
+H1_6 start_len 31 minlen 15 key x,xYZ,yyyyyyzzzzz levelset 2 det 1 thick THICKENABLE wave DESCENDS steps 5 monotone
+H1_7 start_len 34 minlen 17 key x,xYZ,yyyyyyyzzzzzz levelset 2 det 1 thick THICKENABLE wave DESCENDS steps 6 monotone
+H2_1 start_len 22 minlen 7 key x,y,xzxZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 1 monotone
+H2_2 start_len 29 minlen 7 key x,y,xzxZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 1 monotone
+H2_3 start_len 32 minlen 12 key x,yyZYZ,xzXzxZ levelset 2 det 1 thick THICKENABLE wave DESCENDS steps 2 monotone
+H2_4 start_len 35 minlen 15 key x,xyXyxY,yzyzyZZZ levelset 2 det 1 thick THICKENABLE wave DESCENDS steps 3 monotone
+H2_5 start_len 38 minlen 18 key x,xyXyxY,yzyzyzyZZZZ levelset 2 det 1 thick THICKENABLE wave DESCENDS steps 4 monotone
+H2_6 start_len 41 minlen 21 key x,xYZXYZxzy,yyyyyyzzzzz levelset 6 det 1 thick THICKENABLE wave DESCENDS steps 5 monotone
+H2_7 start_len 44 minlen 23 key x,xYZXYZxzy,yyyyyyyzzzzzz levelset 4 det 1 thick THICKENABLE wave DESCENDS steps 6 monotone
+H3_1 start_len 28 minlen 13 key x,yyZZZ,yyyZZZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 2 monotone
+H3_2 start_len 35 minlen 13 key x,yyZZZ,yyyZZZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 2 monotone
+H3_3 start_len 38 minlen 18 key xxYXY,yzyZZ,xxxYXYXY levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 3 monotone
+H3_4 start_len 41 minlen 21 key xxYXY,xxxYXYXY,yzyzyZZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 4 monotone
+H3_5 start_len 44 minlen 24 key xxYXY,xxxYXYXY,yzyzyzyZZZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 5 monotone
+H3_6 start_len 47 minlen 27 key xxYXY,xxxYXYXY,yzyzyzyzyZZZZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 6 monotone
+H3_7 start_len 50 minlen 30 key xxYXY,xxxYXYXY,yzyzyzyzyzyZZZZZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 7 monotone
+H4_1 start_len 34 minlen 17 key x,yyyZZZZ,yyyyZZZZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 3 monotone
+H4_2 start_len 41 minlen 17 key x,yyyZZZZ,yyyyZZZZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 3 monotone
+H4_3 start_len 44 minlen 23 key xYzxYZZ,xxxYYYY,xxxxYYYYY levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 4 monotone
+H4_4 start_len 47 minlen 27 key xxxYXYXY,yzyzyZZZ,xxxxYXYXYXY levelset 2 det 1 thick THICKENABLE wave DESCENDS steps 5 monotone
+H4_5 start_len 50 minlen 30 key xxxYXYXY,xxxxYXYXYXY,yzyzyzyZZZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 6 monotone
+H4_6 start_len 53 minlen 33 key xxxYXYXY,xxxxYXYXYXY,yzyzyzyzyZZZZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 7 monotone
+H4_7 start_len 56 minlen 36 key xxxYXYXY,xxxxYXYXYXY,yzyzyzyzyzyZZZZZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 8 monotone
+H5_1 start_len 40 minlen 21 key x,yyyyZZZZZ,yyyyyZZZZZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 4 monotone
+H5_2 start_len 47 minlen 21 key x,yyyyZZZZZ,yyyyyZZZZZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 4 monotone
+H5_3 start_len 50 minlen 27 key xYzxYZZ,xxxxYYYYY,xxxxxYYYYYY levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 5 monotone
+H5_4 start_len 53 minlen 31 key xxxxYYYYY,xYzxYzxYZZZ,xxxxxYYYYYY levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 6 monotone
+H5_5 start_len 56 minlen 35 key xxxxYYYYY,xxxxxYYYYYY,xYzxYzxYzxYZZZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 7 monotone
+H5_6 start_len 59 minlen 39 key xxxxYXYXYXY,xxxxxYXYXYXYXY,yzyzyzyzyZZZZZ levelset 2 det 1 thick THICKENABLE wave DESCENDS steps 8 monotone
+H5_7 start_len 62 minlen 42 key xxxxYXYXYXY,xxxxxYXYXYXYXY,yzyzyzyzyzyZZZZZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 9 monotone
+H6_1 start_len 46 minlen 25 key x,yyyyyZZZZZZ,yyyyyyZZZZZZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 5 monotone
+H6_2 start_len 53 minlen 25 key x,yyyyyZZZZZZ,yyyyyyZZZZZZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 5 monotone
+H6_3 start_len 56 minlen 31 key xYzxYZZ,xxxxxYYYYYY,xxxxxxYYYYYYY levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 6 monotone
+H6_4 start_len 59 minlen 35 key xYzxYzxYZZZ,xxxxxYYYYYY,xxxxxxYYYYYYY levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 7 monotone
+H6_5 start_len 62 minlen 39 key xxxxxYYYYYY,xxxxxxYYYYYYY,xYzxYzxYzxYZZZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 8 monotone
+H6_6 start_len 65 minlen 43 key xxxxxYYYYYY,xxxxxxYYYYYYY,xYzxYzxYzxYzxYZZZZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 9 monotone
+H6_7 start_len 68 minlen 47 key xxxxxYYYYYY,xxxxxxYYYYYYY,xYzxYzxYzxYzxYzxYZZZZZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 10 monotone
+H7_1 start_len 52 minlen 29 key x,yyyyyyZZZZZZZ,yyyyyyyZZZZZZZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 6 monotone
+H7_2 start_len 59 minlen 29 key x,yyyyyyZZZZZZZ,yyyyyyyZZZZZZZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 6 monotone
+H7_3 start_len 62 minlen 35 key xYzxYZZ,xxxxxxYYYYYYY,xxxxxxxYYYYYYYY levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 7 monotone
+H7_4 start_len 65 minlen 39 key xYzxYzxYZZZ,xxxxxxYYYYYYY,xxxxxxxYYYYYYYY levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 8 monotone
+H7_5 start_len 68 minlen 43 key xxxxxxYYYYYYY,xYzxYzxYzxYZZZZ,xxxxxxxYYYYYYYY levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 9 monotone
+H7_6 start_len 71 minlen 47 key xxxxxxYYYYYYY,xxxxxxxYYYYYYYY,xYzxYzxYzxYzxYZZZZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 10 monotone
+H7_7 start_len 74 minlen 51 key xxxxxxYYYYYYY,xxxxxxxYYYYYYYY,xYzxYzxYzxYzxYzxYZZZZZZ levelset 1 det 1 thick THICKENABLE wave DESCENDS steps 11 monotone
