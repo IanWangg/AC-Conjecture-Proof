@@ -1,0 +1,80 @@
+# Round 46 twfam: checks (research/round-46-twfam.md sections 3.2, 3.3, 4.1, 4.5, 4.6, 5); reproduce with experiments/round46_twfam_run.sh
+#
+# --- Lemma N: random words, identification, Round 45 data, funnel words (round46_twfam_near52.py)
+# random: 293 ok, 0 mismatches, 7 degenerate (V = (xY)^m type)
+# ident: 40 random (eps, S', k), 0 mismatches
+# r45: 510 families of the form top.R^k.L.S' compared with Round 45 data, 0 mismatches
+# r45: 32 families of the form top.R^k.L.S' compared with Round 45 data, 0 mismatches
+# r45: 16 families of the form top.R^k.L.S' compared with Round 45 data, 0 mismatches
+# c5 eps=x,y s(eps w)=2 done
+# c5 eps=X,y s(eps w)=32 done
+# c5 eps=x,Y s(eps w)=32 done
+# c5 eps=X,Y s(eps w)=2 done
+# c5 eps=y,x s(eps w)=2 done
+# c5 eps=Y,x s(eps w)=32 done
+# c5 eps=y,X s(eps w)=32 done
+# c5 eps=Y,X s(eps w)=2 done
+# funnel c5 depth 4: 248 (eps, S') pairs, 0 mismatches/violations; max k1(V) = 4 at ('X,y', 'LRLL', 12, 5)
+#
+# --- axis geometry, Whitehead reduction, lambda = 0 words (round46_twfam_near52.py geom)
+# ||g|| = 4  ||p|| = 2
+# ||g^M p g^(+-M) p^-1|| - 8M = [0, -4]   (min = -2 * overlap of A and p.A)
+# ||g^M p^-1 g^(+-M) p^-1^-1|| - 8M = [0, -4]   (min = -2 * overlap of A and p^-1.A)
+# ||g^M p^2 g^(+-M) p^2^-1|| - 8M = [0, 0]   (min = -2 * overlap of A and p^2.A)
+# dist(p^-1 A, g^j p A), j = -3..3: [8, 4, 0, 0, 4, 8, 12]  formula 2|2j+1|-2: [8, 4, 0, 0, 4, 8, 12]
+# p g^-1 p = [0, 4, 0] (syllables: 0 = b, e = a^e)
+# greedy Whitehead reduction of c5: [59, 44, 29, 19, 14, 9] minimal word xYXXXYxxx
+# lambda = 0 word: eps=X,y S'=L: |V|=44 N_long=10 k1=3 lengths k=0..4: [44, 4, 44, 84, 124]
+# lambda = 0 word: eps=x,Y S'=L: |V|=44 N_long=10 k1=3 lengths k=0..4: [44, 4, 44, 84, 124]
+# lambda = 0 word: eps=Y,x S'=R: |V|=44 N_long=10 k1=1 lengths k=0..4: [124, 164, 204, 244, 284]
+# lambda = 0 word: eps=y,X S'=R: |V|=44 N_long=10 k1=1 lengths k=0..4: [124, 164, 204, 244, 284]
+#
+# --- Python re-checks of C rows (round46_twfam_xcheck.py), outputs recorded during the round
+# xcheck c5 o_c5_12_K114.txt: 31872 rows, re-checked 928 (528 HIT rows + 400 other random rows), 0 mismatches
+# xcheck c5 o_c5_chi_K24_N210_KM4.txt: 12432 rows, re-checked 258 (58 HIT rows + 200 random), 0 mismatches
+# xcheck m344 o_m344_12_fast.txt: 129 rows, re-checked 129 (129 HIT rows + 0 other random rows), 0 mismatches
+# xcheck m504 o_m504_12_fast.txt: 193 rows, re-checked 193 (193 HIT rows + 0 other random rows), 0 mismatches
+# hits c5: half-plane u with ||Bu||_1 <= 114: 7968; W_0-hits (Python) 70, (C, o_c5_12_K114.txt) 70, symmetric difference 0
+# hits m344: half-plane u with ||Bu||_1 <= 100: 6088; W_0-hits (Python) 21, (C, o_m344_12_fast.txt) 21, symmetric difference 0
+# hits m504: half-plane u with ||Bu||_1 <= 80: 3932; W_0-hits (Python) 15, (C, o_m504_12_fast.txt) 15, symmetric difference 0
+#
+# --- chih self-consistency: the half-plane certificate mode on the chi box (|2m-5n| <= 24, |n| <= 210) of c5
+# chih K=24 n=0..210 KM=4: primitive u (half-plane) 3108, elliptic 13, loxodromic orbits non-constant 6190 (max |k| needed 2), constant on the window 0
+#
+# --- Lemma N' (section 4.8): python3 experiments/round46_twfam_near52.py nprime 30000 2
+# nprime: 76910 pairs (V, k >= 1); with degenerate blocks 18452, with >= 2 consecutive 2357, with >= 3 consecutive 287; no alternating triple: 76869 pairs (of which 706 with an alternating adjacent pair, i.e. coinciding touching vertices), 0 violations of ||W_k|| >= sum of bridges >= 4 #interior >= 4(|V| - 2s(V)); alternating triple: 41 pairs, 7 of them with ||W_k|| < sum of bridges
+# --- members, slice bound ||W_k|| >= 4(|V| - 2s(V)) for 1 <= k < k1(V) on the Round 45 lengths (independent code): python3 experiments/round46_twfam_near52.py slices
+# slices m344: 2040 families top.R^k.L.S' (Round 45 data); 184 pairs (family, k) with 1 <= k < k1(V): min length 1416, min(length - 4(|V| - 2s(V))) = 844, 0 violations; 24296 pairs with k >= k1(V); min k1(V) = 1; min length at k = 0: 760
+# slices m504: 1016 families top.R^k.L.S' (Round 45 data); 128 pairs (family, k) with 1 <= k < k1(V): min length 2048, min(length - 4(|V| - 2s(V))) = 1184, 0 violations; 10032 pairs with k >= k1(V); min k1(V) = 1; min length at k = 0: 1064
+# --- k1(V) and alternating triples for |S'| <= 8: python3 experiments/round46_twfam_near52.py k1dist {c5,m344,m504} 8
+# k1dist c5 eps=x,y: s(eps w)=2 k1(eps w)=1 N_long(eps w)=55 max k1 over |S'|<=8: 1 at S'=''; histogram {1: 511}; slices 1 <= k < k1(V): 0, with an alternating triple: 0
+ALTERNATING TRIPLE c5 X,y L 1
+# k1dist c5 eps=X,y: s(eps w)=32 k1(eps w)=2 N_long(eps w)=25 max k1 over |S'|<=8: 4 at S'='LRLL'; histogram {1: 505, 2: 4, 3: 1, 4: 1}; slices 1 <= k < k1(V): 9, with an alternating triple: 1
+ALTERNATING TRIPLE c5 x,Y L 1
+# k1dist c5 eps=x,Y: s(eps w)=32 k1(eps w)=2 N_long(eps w)=25 max k1 over |S'|<=8: 4 at S'='LRLL'; histogram {1: 505, 2: 4, 3: 1, 4: 1}; slices 1 <= k < k1(V): 9, with an alternating triple: 1
+# k1dist c5 eps=X,Y: s(eps w)=2 k1(eps w)=1 N_long(eps w)=55 max k1 over |S'|<=8: 1 at S'=''; histogram {1: 511}; slices 1 <= k < k1(V): 0, with an alternating triple: 0
+# k1dist c5 eps=y,x: s(eps w)=2 k1(eps w)=1 N_long(eps w)=55 max k1 over |S'|<=8: 1 at S'=''; histogram {1: 511}; slices 1 <= k < k1(V): 0, with an alternating triple: 0
+# k1dist c5 eps=Y,x: s(eps w)=32 k1(eps w)=1 N_long(eps w)=25 max k1 over |S'|<=8: 4 at S'='RLRR'; histogram {1: 507, 2: 2, 3: 1, 4: 1}; slices 1 <= k < k1(V): 7, with an alternating triple: 0
+# k1dist c5 eps=y,X: s(eps w)=32 k1(eps w)=1 N_long(eps w)=25 max k1 over |S'|<=8: 4 at S'='RLRR'; histogram {1: 507, 2: 2, 3: 1, 4: 1}; slices 1 <= k < k1(V): 7, with an alternating triple: 0
+# k1dist c5 eps=Y,X: s(eps w)=2 k1(eps w)=1 N_long(eps w)=55 max k1 over |S'|<=8: 1 at S'=''; histogram {1: 511}; slices 1 <= k < k1(V): 0, with an alternating triple: 0
+# k1dist m344 eps=x,y: s(eps w)=98 k1(eps w)=1 N_long(eps w)=172 max k1 over |S'|<=8: 2 at S'='R'; histogram {1: 490, 2: 21}; slices 1 <= k < k1(V): 21, with an alternating triple: 0
+# k1dist m344 eps=X,y: s(eps w)=108 k1(eps w)=3 N_long(eps w)=170 max k1 over |S'|<=8: 3 at S'=''; histogram {1: 464, 2: 43, 3: 4}; slices 1 <= k < k1(V): 51, with an alternating triple: 0
+# k1dist m344 eps=x,Y: s(eps w)=108 k1(eps w)=3 N_long(eps w)=170 max k1 over |S'|<=8: 3 at S'=''; histogram {1: 464, 2: 43, 3: 4}; slices 1 <= k < k1(V): 51, with an alternating triple: 0
+# k1dist m344 eps=X,Y: s(eps w)=98 k1(eps w)=1 N_long(eps w)=172 max k1 over |S'|<=8: 2 at S'='R'; histogram {1: 490, 2: 21}; slices 1 <= k < k1(V): 21, with an alternating triple: 0
+# k1dist m344 eps=y,x: s(eps w)=98 k1(eps w)=2 N_long(eps w)=172 max k1 over |S'|<=8: 2 at S'=''; histogram {1: 487, 2: 24}; slices 1 <= k < k1(V): 24, with an alternating triple: 0
+# k1dist m344 eps=Y,x: s(eps w)=108 k1(eps w)=2 N_long(eps w)=170 max k1 over |S'|<=8: 2 at S'=''; histogram {1: 501, 2: 10}; slices 1 <= k < k1(V): 10, with an alternating triple: 0
+# k1dist m344 eps=y,X: s(eps w)=108 k1(eps w)=2 N_long(eps w)=170 max k1 over |S'|<=8: 2 at S'=''; histogram {1: 501, 2: 10}; slices 1 <= k < k1(V): 10, with an alternating triple: 0
+# k1dist m344 eps=Y,X: s(eps w)=98 k1(eps w)=2 N_long(eps w)=172 max k1 over |S'|<=8: 2 at S'=''; histogram {1: 487, 2: 24}; slices 1 <= k < k1(V): 24, with an alternating triple: 0
+# k1dist m504 eps=x,y: s(eps w)=144 k1(eps w)=1 N_long(eps w)=256 max k1 over |S'|<=8: 2 at S'='R'; histogram {1: 490, 2: 21}; slices 1 <= k < k1(V): 21, with an alternating triple: 0
+# k1dist m504 eps=X,y: s(eps w)=136 k1(eps w)=3 N_long(eps w)=258 max k1 over |S'|<=8: 4 at S'='RL'; histogram {1: 471, 2: 38, 3: 1, 4: 1}; slices 1 <= k < k1(V): 43, with an alternating triple: 0
+# k1dist m504 eps=x,Y: s(eps w)=136 k1(eps w)=3 N_long(eps w)=258 max k1 over |S'|<=8: 4 at S'='RL'; histogram {1: 471, 2: 38, 3: 1, 4: 1}; slices 1 <= k < k1(V): 43, with an alternating triple: 0
+# k1dist m504 eps=X,Y: s(eps w)=144 k1(eps w)=1 N_long(eps w)=256 max k1 over |S'|<=8: 2 at S'='R'; histogram {1: 490, 2: 21}; slices 1 <= k < k1(V): 21, with an alternating triple: 0
+# k1dist m504 eps=y,x: s(eps w)=144 k1(eps w)=2 N_long(eps w)=256 max k1 over |S'|<=8: 2 at S'=''; histogram {1: 502, 2: 9}; slices 1 <= k < k1(V): 9, with an alternating triple: 0
+# k1dist m504 eps=Y,x: s(eps w)=136 k1(eps w)=1 N_long(eps w)=258 max k1 over |S'|<=8: 2 at S'='R'; histogram {1: 495, 2: 16}; slices 1 <= k < k1(V): 16, with an alternating triple: 0
+# k1dist m504 eps=y,X: s(eps w)=136 k1(eps w)=1 N_long(eps w)=258 max k1 over |S'|<=8: 2 at S'='R'; histogram {1: 495, 2: 16}; slices 1 <= k < k1(V): 16, with an alternating triple: 0
+# k1dist m504 eps=Y,X: s(eps w)=144 k1(eps w)=2 N_long(eps w)=256 max k1 over |S'|<=8: 2 at S'=''; histogram {1: 502, 2: 9}; slices 1 <= k < k1(V): 9, with an alternating triple: 0
+# --- Python re-check of the chih verdicts of the big c5 box (step 5) at random u: python3 experiments/round46_twfam_xcheck.py box c5 114 4440 8 46
+# box c5 K=114 NMAX=4440: 8 random half-plane u (max n 4423), elliptic 0, loxodromic orbits with two lengths in k in (0, 1, -1, 2) 16, constant on that window 0 (319 s)
+# --- 344-member slice-0 box (mode chif, step 5d) and Python re-check of all hit rows
+# chif K=342 n=0..1086 KM=1: primitive u (half-plane) 225936, elliptic 665, loxodromic orbits with W_0 not ~ rho(c5)^{+-1}: 450439; W_0-hit orbits non-constant on [-KM, KM]: 103, constant on [-KM, KM]: 0
+# xcheck m344 o_m344_chif.txt: 103 rows, re-checked 103 (103 HIT rows + 0 other random rows), 0 mismatches

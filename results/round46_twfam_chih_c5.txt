@@ -1,0 +1,18 @@
+# Round 46 twfam: derivation 2 of result #7, c5 on the {2,5/2}-funnel, mixed orderings (s(eps w) = 32): every primitive u in the
+# half-plane box |2m - 5n| <= 114, 0 <= n <= 4440 (Corollary N box for L = 34, k1* = 17). Mode chih of experiments/round46_twfam_orbits.c:
+# elliptic twisted element g -> orbit has <= 5 cosets (Corollary G1); otherwise W_k evaluated at k = 0, 1, -1, 2, ... until two lengths differ;
+# rows 'C m n s L CONSTWIN' would list orbits constant on the window (none occurred). Computed; exact integer arithmetic in Zbar = Z/5 * Z/2.
+# Reproduce: gcc -O2 -o $WD/orbits experiments/round46_twfam_orbits.c; $WD/orbits <c5> yX YxY chih 114 4 4440 0  (about 22 minutes)
+# where <c5> = YXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYxyxxyxxxyxxxyxxyxxxyxxxyxxyx
+# c5 mixed box chih K=114 KM=4 n=0..4440 start Wed Dec 16 01:21:12 UTC 2026
+# progress n=0 u=1 ell=1 var=0 constwin=0
+# progress n=500 u=34834 ell=127 var=69414 constwin=0
+# progress n=1000 u=69626 ell=127 var=138998 constwin=0
+# progress n=1500 u=104420 ell=127 var=208586 constwin=0
+# progress n=2000 u=139242 ell=127 var=278230 constwin=0
+# progress n=2500 u=174002 ell=127 var=347750 constwin=0
+# progress n=3000 u=208812 ell=127 var=417370 constwin=0
+# progress n=3500 u=243626 ell=127 var=486998 constwin=0
+# progress n=4000 u=278400 ell=127 var=556546 constwin=0
+# chih K=114 n=0..4440 KM=4: primitive u (half-plane) 309022, elliptic 127, loxodromic orbits non-constant 617790 (max |k| needed 2), constant on the window 0
+# end Wed Dec 16 01:43:33 UTC 2026
