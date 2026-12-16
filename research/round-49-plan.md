@@ -3,7 +3,7 @@
 2026-12-16. This is the twenty-sixth disproof-directed round. The standard, conventions and compute rules of the [Round 24 plan](round-24-plan.md) carry over unchanged:
 - every heavy job uses `nice -n 10`, `ulimit -v 3000000` and at most 90 minutes, with one heavy job per researcher at a time;
 - a computation that needs more than 90 minutes must be split into resumable segments (checkpoint to disk, restart from the checkpoint), each under 90 minutes;
-- each researcher keeps its scratch directory under 3.5 GB of disk;
+- each researcher keeps its scratch directory under 2 GB of disk (about 13 GB free in all);
 - Lean compiles use `nice` but no `ulimit`.
 
 The starting point is the [Round 48 synthesis](round-48.md).
