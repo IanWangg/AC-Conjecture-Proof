@@ -1,0 +1,63 @@
+# experiments/round51_en_bridge.cpp: exhaustive branch-and-bound minimal bridge cost (report §1.3, Lemma 1.5). Build: g++ -O2 -std=c++17 -o bridge experiments/round51_en_bridge.cpp; run: bridge x|X BUDGET 63
+## bridge_x_190.txt
+# bridge search: s = x, budget 190, max letters 63, DFS nodes 43620722
+j=0 (N(B) = P^0): min cost 144, witness xyXYYYXYYYXyxyyy (16 letters)
+j=1 (N(B) = P^1): min cost 126, witness YxyyyxyyyxYXYYY (15 letters)
+j=2 (N(B) = P^2): min cost 126, witness xyxyyyxyXYYYXYYY (16 letters)
+j=3 (N(B) = P^3): min cost 162, witness xyxyyyxyyXYYXyyxyyyxy (21 letters)
+minimum over j: 126 (j = 1)
+exit 0 wall 33 s
+## bridge_X_190.txt
+# bridge search: s = X, budget 190, max letters 63, DFS nodes 46790644
+j=0 (N(B) = P^0): min cost 144, witness XyxyyyxyXYYYXYYY (16 letters)
+j=1 (N(B) = P^1): min cost 126, witness yXYYYXYYYXyxyyy (15 letters)
+j=2 (N(B) = P^2): min cost 126, witness XYXYYYXYxyyyxyyy (16 letters)
+j=3 (N(B) = P^3): min cost 162, witness XYXYYYXYYxyyxYYXYYYXY (21 letters)
+minimum over j: 126 (j = 1)
+exit 0 wall 18 s
+## bridge_x_215.txt
+# bridge search: s = x, budget 215, max letters 63, DFS nodes 427617889
+j=0 (N(B) = P^0): min cost 144, witness xyXYYYXYYYXyxyyy (16 letters)
+j=1 (N(B) = P^1): min cost 126, witness YxyyyxyyyxYXYYY (15 letters)
+j=2 (N(B) = P^2): min cost 126, witness xyxyyyxyXYYYXYYY (16 letters)
+j=3 (N(B) = P^3): min cost 162, witness xyxyyyxyyXYYXyyxyyyxy (21 letters)
+j=4 (N(B) = P^4): min cost 198, witness xyxyyyxyyXYYXYXYYXyyxyyyxy (26 letters)
+minimum over j: 126 (j = 1)
+exit 0 wall 248 s
+## bridge_X_215.txt
+# bridge search: s = X, budget 215, max letters 63, DFS nodes 457577318
+j=0 (N(B) = P^0): min cost 144, witness XyxyyyxyXYYYXYYY (16 letters)
+j=1 (N(B) = P^1): min cost 126, witness yXYYYXYYYXyxyyy (15 letters)
+j=2 (N(B) = P^2): min cost 126, witness XYXYYYXYxyyyxyyy (16 letters)
+j=3 (N(B) = P^3): min cost 162, witness XYXYYYXYYxyyxYYXYYYXY (21 letters)
+j=4 (N(B) = P^4): min cost 198, witness XYXYYYXYYxyyxyxyyxYYXYYYXY (26 letters)
+minimum over j: 126 (j = 1)
+exit 0 wall 180 s
+## second check: budgets 130 and 160 (bridge x|X 130|160 63)
+# bridge search: s = x, budget 130, max letters 63, DFS nodes 183028
+j=1 (N(B) = P^1): min cost 126, witness YxyyyxyyyxYXYYY (15 letters)
+j=2 (N(B) = P^2): min cost 126, witness xyxyyyxyXYYYXYYY (16 letters)
+minimum over j: 126 (j = 1)
+# bridge search: s = x, budget 160, max letters 63, DFS nodes 2822153
+j=0 (N(B) = P^0): min cost 144, witness xyXYYYXYYYXyxyyy (16 letters)
+j=1 (N(B) = P^1): min cost 126, witness YxyyyxyyyxYXYYY (15 letters)
+j=2 (N(B) = P^2): min cost 126, witness xyxyyyxyXYYYXYYY (16 letters)
+minimum over j: 126 (j = 1)
+# bridge search: s = X, budget 130, max letters 63, DFS nodes 186769
+j=1 (N(B) = P^1): min cost 126, witness yXYYYXYYYXyxyyy (15 letters)
+j=2 (N(B) = P^2): min cost 126, witness XYXYYYXYxyyyxyyy (16 letters)
+minimum over j: 126 (j = 1)
+# bridge search: s = X, budget 160, max letters 63, DFS nodes 2963328
+j=0 (N(B) = P^0): min cost 144, witness XyxyyyxyXYYYXYYY (16 letters)
+j=1 (N(B) = P^1): min cost 126, witness yXYYYXYYYXyxyyy (15 letters)
+j=2 (N(B) = P^2): min cost 126, witness XYXYYYXYxyyyxyyy (16 letters)
+minimum over j: 126 (j = 1)
+## independent second check: experiments/round51_en_bridgecheck.py x|X 161 (fresh Python DFS; junk and intact-letter bounds only; exhaustive, the cap is never reached; no bridge with j >= 3 of cost <= 161)
+# bridgecheck s = x, budget 161, cap 63: nodes 3138675, nodes at the cap 0, 69 s
+j=0: min cost 144, witness xyXYYYXYYYXyxyyy
+j=1: min cost 126, witness YxyyyxyyyxYXYYY
+j=2: min cost 126, witness xyxyyyxyXYYYXYYY
+# bridgecheck s = X, budget 161, cap 63: nodes 3482605, nodes at the cap 0, 77 s
+j=0: min cost 144, witness XyxyyyxyXYYYXYYY
+j=1: min cost 126, witness yXYYYXYYYXyxyyy
+j=2: min cost 126, witness XYXYYYXYxyyyxyyy
