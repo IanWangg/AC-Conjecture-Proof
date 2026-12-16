@@ -1,0 +1,84 @@
+# Round 52 stable, section 2.1: graph52 on R107's V <= 12 component (26,479 classes, Round 51's r107c12.sorted.lt)
+# bash experiments/round52_stable_runs.sh graph S   (outputs g/r107c12{,u,u2}.out; edges in g/r107c12.edges, T-components in *.tcomp)
+
+## inside the cap: ./graph52 r107c12.sorted.lt 12 T,Tinv,N,Ninv,L,Linv g/r107c12
+classes 26479, cap 12
+  moves T: 12376 (0 leave the list)
+  moves N: 18834 (0 leave the list)
+  moves L: 180 (0 leave the list)
+  moves Tinv: 147900 (0 leave the list)
+  moves Ninv: 150096 (0 leave the list)
+  moves Linv: 720 (0 leave the list)
+T-components: 15361 (components containing classes of different tw: 0)
+  size distribution: 1:15153 14:2 15:1 22:36 23:81 60:48 63:23 103:7 114:1 143:5 183:1 214:1 547:1 1805:1
+N/L edges inside the list: 169830 (inside one T-component: 0, joining two: 169830; distinct component pairs 17014)
+
+real	0m6.408s
+user	0m3.145s
+sys	0m0.012s
+
+## + common T-neighbours at V = 13: ... g/r107c12u --tup 1
+tup 1: 612858 T-moves from the top level, 497966 distinct classes at V = 13, 7188 joins
+classes 26479, cap 12
+  moves T: 12376 (0 leave the list)
+  moves N: 18834 (0 leave the list)
+  moves L: 180 (0 leave the list)
+  moves Tinv: 147900 (0 leave the list)
+  moves Ninv: 150096 (0 leave the list)
+  moves Linv: 720 (0 leave the list)
+T-components: 8173 (components containing classes of different tw: 0)
+  size distribution: 1:5830 2:228 3:1455 4:66 5:167 6:60 7:42 8:14 9:13 10:22 11:11 12:14 13:6 14:13 15:5 16:5 17:4 19:2 21:2 22:42 23:22 25:10 27:6 28:22 29:3 30:1 31:1 32:1 33:7 34:1 37:3 38:3 39:1 40:1 43:1 53:1 57:1 60:36 65:7 67:4 69:2 70:1 73:9 74:1 75:2 76:2 77:1 81:1 82:1 99:2 104:1 107:1 110:1 111:2 112:1 133:1 137:1 145:1 151:1 155:1 167:1 170:1 187:1 221:1 281:1 597:1 1853:1
+N/L edges inside the list: 169830 (inside one T-component: 150, joining two: 169680; distinct component pairs 10068)
+
+real	0m19.872s
+user	0m10.995s
+sys	0m0.107s
+
+## + common T-neighbours at V = 13 and V = 14: ... g/r107c12u2 --tup 2
+tup 1: 612858 T-moves from the top level, 497966 distinct classes at V = 13, 7188 joins
+tup 2: 12748069 T-moves from level 1, 7789055 distinct classes at V = 14, 213 joins (each verified by exact codes)
+classes 26479, cap 12
+  moves T: 12376 (0 leave the list)
+  moves N: 18834 (0 leave the list)
+  moves L: 180 (0 leave the list)
+  moves Tinv: 147900 (0 leave the list)
+  moves Ninv: 150096 (0 leave the list)
+  moves Linv: 720 (0 leave the list)
+T-components: 7960 (components containing classes of different tw: 0)
+  size distribution: 1:5641 2:240 3:1410 4:75 5:168 6:58 7:38 8:15 9:15 10:21 11:11 12:14 13:5 14:14 15:5 16:5 17:6 19:2 21:2 22:40 23:19 24:4 25:10 27:5 28:24 29:3 30:1 31:1 32:1 33:5 34:3 37:3 38:1 39:1 40:3 43:1 53:1 57:1 60:36 65:5 67:3 68:1 69:2 70:1 73:9 74:1 75:2 76:2 77:1 81:3 82:1 99:2 104:1 107:1 110:1 111:2 112:1 133:1 137:1 145:1 151:1 157:1 167:1 172:1 180:1 187:1 222:1 281:1 597:1 1865:1
+N/L edges inside the list: 169830 (inside one T-component: 210, joining two: 169620; distinct component pairs 9936)
+
+real	4m15.784s
+user	3m12.152s
+sys	0m0.592s
+
+## tw change along the N / L edges inside the list (kind, tw(target) - tw(source)): count
+L 0 81
+L 2 99
+Linv -2 396
+Linv 0 324
+N -5 150
+N -3 1509
+N -1 3864
+N 1 6813
+N 3 4584
+N 5 1581
+N 7 333
+Ninv -7 2640
+Ninv -5 12576
+Ninv -3 36576
+Ninv -1 54328
+Ninv 1 30760
+Ninv 3 12016
+Ninv 5 1200
+
+## B3's ten D7 classes (section 3.3): ./graph52 bing5_d7.lt 5 T,Tinv,N,Ninv,L,Linv d7g
+classes 10, cap 5
+  moves T: 13 (0 leave the list)
+  moves N: 24 (24 leave the list)
+  moves Tinv: 108 (0 leave the list)
+  moves Ninv: 64 (64 leave the list)
+  moves Linv: 4 (4 leave the list)
+T-components: 3 (components containing classes of different tw: 0)
+  size distribution: 1:1 4:1 5:1
+N/L edges inside the list: 0 (inside one T-component: 0, joining two: 0; distinct component pairs 0)

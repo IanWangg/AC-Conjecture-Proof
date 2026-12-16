@@ -1,0 +1,1051 @@
+# Round 52 stable, section 2.3: transport of S5 / A5 witnesses along T (control), N and Ninv edges of R107's V <= 12 component
+# bash experiments/round52_stable_runs.sh transport S
+# per-edge fields: source target kind param  wP = witnesses of the source used, ext = homomorphisms of the target group
+#   obtained by the transport rule (N: (rho, t) with labels (1,t)/(t,1) on the bigon edges; Ninv: gauge one bigon edge
+#   to 1 (both choices) and restrict; T: gauge the moved edge to 1, new edges 1), wQ = how many of them are witnesses,
+#   hit = 1 if some witness of the source gives a witness of the target
+
+## (a) 300 random N / Ninv edges, the first S5 witness found by qfix52 (--sample 300 --seed 1)
+witness lines used: 26479 (rejected by the own check: 0)
+# witness lines used: 26479 (rejected by the own check: 0)
+10 2 Ninv 4  wP=1 ext=1 wQ=0 hit=0
+24 16074 N 72  wP=1 ext=1 wQ=0 hit=0
+41 3421 N 10  wP=1 ext=0 wQ=0 hit=0
+53 6986 N 9  wP=1 ext=0 wQ=0 hit=0
+67 17849 N 72  wP=1 ext=0 wQ=0 hit=0
+75 7699 N 32  wP=1 ext=0 wQ=0 hit=0
+75 7703 N 41  wP=1 ext=0 wQ=0 hit=0
+77 7733 N 49  wP=1 ext=0 wQ=0 hit=0
+79 7804 N 40  wP=1 ext=0 wQ=0 hit=0
+102 25012 N 33  wP=1 ext=1 wQ=0 hit=0
+127 18949 N 26  wP=1 ext=0 wQ=0 hit=0
+156 19805 N 24  wP=1 ext=0 wQ=0 hit=0
+196 1018 N 48  wP=1 ext=0 wQ=0 hit=0
+211 2427 N 65  wP=1 ext=0 wQ=0 hit=0
+244 22233 N 64  wP=1 ext=0 wQ=0 hit=0
+254 22688 N 8  wP=1 ext=0 wQ=0 hit=0
+267 23322 N 82  wP=1 ext=0 wQ=0 hit=0
+297 26287 N 82  wP=1 ext=0 wQ=0 hit=0
+345 17679 N 48  wP=1 ext=0 wQ=0 hit=0
+370 25234 N 49  wP=1 ext=0 wQ=0 hit=0
+417 21001 N 9  wP=1 ext=0 wQ=0 hit=0
+469 22502 N 18  wP=1 ext=0 wQ=0 hit=0
+490 12398 N 74  wP=1 ext=0 wQ=0 hit=0
+509 12844 N 8  wP=1 ext=0 wQ=0 hit=0
+555 17668 N 56  wP=1 ext=0 wQ=0 hit=0
+566 23409 N 65  wP=1 ext=0 wQ=0 hit=0
+584 62 Ninv 4  wP=1 ext=1 wQ=0 hit=0
+584 62 Ninv 6  wP=1 ext=1 wQ=0 hit=0
+618 76 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+879 133 Ninv 4  wP=1 ext=1 wQ=0 hit=0
+928 175 Ninv 7  wP=1 ext=1 wQ=0 hit=0
+1240 246 Ninv 2  wP=1 ext=1 wQ=0 hit=0
+1501 305 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+1741 117 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+1847 128 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+1883 131 Ninv 7  wP=1 ext=0 wQ=0 hit=0
+1901 361 Ninv 7  wP=1 ext=0 wQ=0 hit=0
+1981 141 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+2162 389 Ninv 3  wP=1 ext=1 wQ=0 hit=0
+2190 396 Ninv 2  wP=1 ext=1 wQ=0 hit=0
+2274 407 Ninv 2  wP=1 ext=2 wQ=0 hit=0
+2378 200 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+2501 219 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+2502 219 Ninv 2  wP=1 ext=0 wQ=0 hit=0
+2691 460 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+2695 461 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+2874 259 Ninv 7  wP=1 ext=0 wQ=0 hit=0
+3042 532 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+3281 498 Ninv 15  wP=1 ext=1 wQ=0 hit=0
+3283 498 Ninv 14  wP=1 ext=2 wQ=0 hit=0
+3305 275 Ninv 9  wP=1 ext=0 wQ=0 hit=0
+3320 503 Ninv 13  wP=1 ext=0 wQ=0 hit=0
+3370 274 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+3643 537 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+3808 516 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+3814 517 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+3832 283 Ninv 7  wP=1 ext=0 wQ=0 hit=0
+4221 300 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+4229 529 Ninv 7  wP=1 ext=0 wQ=0 hit=0
+4237 304 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+4266 44 Ninv 14  wP=1 ext=0 wQ=0 hit=0
+4273 46 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+4275 44 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+4473 535 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+5188 50 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+5258 537 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+5297 322 Ninv 2  wP=1 ext=0 wQ=0 hit=0
+5788 17 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+6636 25 Ninv 2  wP=1 ext=0 wQ=0 hit=0
+6974 30 Ninv 7  wP=1 ext=0 wQ=0 hit=0
+6981 33 Ninv 7  wP=1 ext=0 wQ=0 hit=0
+7219 339 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+7248 36 Ninv 2  wP=1 ext=0 wQ=0 hit=0
+7536 59 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+7565 62 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+7584 63 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+7673 72 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+7870 85 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+7947 90 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+7968 91 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+8148 99 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+8157 99 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+8192 100 Ninv 2  wP=1 ext=0 wQ=0 hit=0
+8228 103 Ninv 2  wP=1 ext=0 wQ=0 hit=0
+8245 104 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+8262 105 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+8339 109 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+8448 115 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+8456 115 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+8635 121 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+8825 347 Ninv 6  wP=1 ext=2 wQ=0 hit=0
+8842 127 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+9064 363 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+9111 366 Ninv 1  wP=1 ext=2 wQ=0 hit=0
+9134 368 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+9237 373 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+9297 148 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+9321 149 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+9377 379 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+9385 154 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+9629 164 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+9759 168 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+9762 168 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+9790 170 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+9807 392 Ninv 4  wP=1 ext=2 wQ=0 hit=0
+9814 393 Ninv 7  wP=1 ext=2 wQ=0 hit=0
+9843 395 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+9987 177 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+10136 184 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+10178 186 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+10356 191 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+10416 195 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+10451 198 Ninv 2  wP=1 ext=0 wQ=0 hit=0
+10460 199 Ninv 2  wP=1 ext=0 wQ=0 hit=0
+10518 202 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+10602 418 Ninv 0  wP=1 ext=2 wQ=0 hit=0
+10667 208 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+10800 424 Ninv 2  wP=1 ext=0 wQ=0 hit=0
+10841 212 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+10868 214 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+11155 438 Ninv 6  wP=1 ext=2 wQ=0 hit=0
+11217 227 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+11299 231 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+11353 449 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+11502 556 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+11507 556 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+11532 451 Ninv 7  wP=1 ext=0 wQ=0 hit=0
+11537 452 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+11579 453 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+11597 557 Ninv 2  wP=1 ext=0 wQ=0 hit=0
+11675 459 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+11709 245 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+11859 251 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+11909 559 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+11918 560 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+11925 560 Ninv 0  wP=1 ext=2 wQ=0 hit=0
+12038 474 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+12148 255 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+12174 256 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+12278 260 Ninv 2  wP=1 ext=0 wQ=0 hit=0
+12377 489 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+12478 494 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+12515 496 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+12803 503 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+12893 4 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+12918 511 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+12929 277 Ninv 14  wP=1 ext=0 wQ=0 hit=0
+12938 277 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+13035 280 Ninv 15  wP=1 ext=0 wQ=0 hit=0
+13046 43 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+13054 516 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+13115 517 Ninv 8  wP=1 ext=0 wQ=0 hit=0
+13129 282 Ninv 13  wP=1 ext=0 wQ=0 hit=0
+13137 282 Ninv 12  wP=1 ext=0 wQ=0 hit=0
+13140 524 Ninv 7  wP=1 ext=0 wQ=0 hit=0
+13153 521 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+13222 524 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+13274 292 Ninv 2  wP=1 ext=0 wQ=0 hit=0
+13315 310 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+13318 294 Ninv 10  wP=1 ext=0 wQ=0 hit=0
+13416 527 Ninv 9  wP=1 ext=0 wQ=0 hit=0
+13452 11 Ninv 12  wP=1 ext=0 wQ=0 hit=0
+13569 13 Ninv 7  wP=1 ext=0 wQ=0 hit=0
+13628 535 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+13653 313 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+13659 313 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+13731 316 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+13753 317 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+14442 318 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+14470 319 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+14497 320 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+14504 320 Ninv 2  wP=1 ext=0 wQ=0 hit=0
+15218 19 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+15944 22 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+15997 51 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+16015 568 Ninv 6  wP=1 ext=1 wQ=0 hit=0
+16019 568 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+16403 27 Ninv 2  wP=1 ext=0 wQ=0 hit=0
+16492 52 Ninv 7  wP=1 ext=0 wQ=0 hit=0
+16657 31 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+16698 32 Ninv 2  wP=1 ext=0 wQ=0 hit=0
+17080 336 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+17087 336 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+17267 36 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+17339 340 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+17685 345 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+17746 60 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+17785 63 Ninv 7  wP=1 ext=0 wQ=0 hit=0
+17852 67 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+17873 69 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+17886 69 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+17893 70 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+17943 73 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+17949 73 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+17991 75 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+17993 76 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+18375 97 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+18644 117 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+18736 570 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+18770 121 Ninv 7  wP=1 ext=0 wQ=0 hit=0
+18934 348 Ninv 2  wP=1 ext=0 wQ=0 hit=0
+18947 127 Ninv 7  wP=1 ext=0 wQ=0 hit=0
+18974 349 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+19053 352 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+19172 358 Ninv 7  wP=1 ext=0 wQ=0 hit=0
+19224 360 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+19326 366 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+19351 367 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+19360 368 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+19383 369 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+19401 138 Ninv 7  wP=1 ext=0 wQ=0 hit=0
+19425 139 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+19432 370 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+19437 370 Ninv 7  wP=1 ext=0 wQ=0 hit=0
+19465 141 Ninv 7  wP=1 ext=0 wQ=0 hit=0
+19467 141 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+19621 375 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+19777 154 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+19790 155 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+19868 159 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+20018 383 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+20263 394 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+20283 395 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+20423 176 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+20453 402 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+20666 185 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+20681 410 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+20706 186 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+20793 189 Ninv 2  wP=1 ext=0 wQ=0 hit=0
+20811 569 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+20827 569 Ninv 4  wP=1 ext=2 wQ=0 hit=0
+20835 415 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+20845 192 Ninv 2  wP=1 ext=0 wQ=0 hit=0
+20865 193 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+20954 203 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+20971 204 Ninv 2  wP=1 ext=0 wQ=0 hit=0
+20992 416 Ninv 2  wP=1 ext=0 wQ=0 hit=0
+21048 207 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+21103 211 Ninv 2  wP=1 ext=0 wQ=0 hit=0
+21283 430 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+21351 219 Ninv 7  wP=1 ext=0 wQ=0 hit=0
+21516 436 Ninv 2  wP=1 ext=0 wQ=0 hit=0
+21576 439 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+21648 443 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+21816 447 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+21972 450 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+22064 452 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+22072 240 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+22092 557 Ninv 7  wP=1 ext=0 wQ=0 hit=0
+22153 456 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+22203 459 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+22216 558 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+22239 245 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+22322 249 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+22552 560 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+22631 253 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+23019 486 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+23052 488 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+23355 269 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+23453 501 Ninv 8  wP=1 ext=0 wQ=0 hit=0
+23455 501 Ninv 8  wP=1 ext=0 wQ=0 hit=0
+23502 507 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+23505 507 Ninv 7  wP=1 ext=0 wQ=0 hit=0
+23567 38 Ninv 14  wP=1 ext=0 wQ=0 hit=0
+23575 39 Ninv 15  wP=1 ext=0 wQ=0 hit=0
+23592 3 Ninv 12  wP=1 ext=0 wQ=0 hit=0
+23617 513 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+23685 520 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+23732 288 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+23743 9 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+23860 45 Ninv 10  wP=1 ext=0 wQ=0 hit=0
+23862 525 Ninv 10  wP=1 ext=0 wQ=0 hit=0
+23877 527 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+23878 529 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+23909 13 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+24013 14 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+24073 49 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+24123 319 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+24199 324 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+24442 27 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+24449 331 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+24731 548 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+24878 342 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+24974 61 Ninv 7  wP=1 ext=0 wQ=0 hit=0
+25077 130 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+25083 351 Ninv 7  wP=1 ext=0 wQ=0 hit=0
+25092 354 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+25093 354 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+25174 136 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+25284 373 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+25383 157 Ninv 1  wP=1 ext=0 wQ=0 hit=0
+25444 167 Ninv 3  wP=1 ext=0 wQ=0 hit=0
+25511 171 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+25534 174 Ninv 4  wP=1 ext=0 wQ=0 hit=0
+25652 186 Ninv 6  wP=1 ext=0 wQ=0 hit=0
+25954 455 Ninv 2  wP=1 ext=0 wQ=0 hit=0
+26077 474 Ninv 0  wP=1 ext=0 wQ=0 hit=0
+26099 479 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+26248 497 Ninv 7  wP=1 ext=0 wQ=0 hit=0
+26364 542 Ninv 5  wP=1 ext=0 wQ=0 hit=0
+# kind N: edges tested 25, with a witness of the source 25, transported (some witness extends / restricts to a witness) 0, move mismatches 0, no homomorphism extension at all 23
+# kind Ninv: edges tested 275, with a witness of the source 275, transported (some witness extends / restricts to a witness) 0, move mismatches 0, no homomorphism extension at all 255
+
+## (b) 150 N + 150 Ninv edges with source tw <= 4 (random.seed(52); 1,815 N and 13,704 Ninv such edges), with ALL S5
+##     witnesses on 5 points (fixing 0) of the sources: qfix52 --actions S5on5 --all 1 (one exhaustive run per class);
+##     the enumeration was stopped by hand after 91 of the 196 source classes; witnesses per class:
+#   70 classes with 48 witnesses
+#   2 classes with 120 witnesses
+#   18 classes with 1296 witnesses
+#   1 classes with 2160 witnesses
+##     tw(target) - tw(source) on these edges (kind, change, count):
+#   N 1 22
+#   N 3 25
+#   N 5 79
+#   N 7 24
+#   Ninv -1 1
+#   Ninv 1 60
+#   Ninv 3 75
+#   Ninv 5 14
+#   edges whose source witnesses were enumerated: N 150
+#   edges whose source witnesses were enumerated: Ninv 39
+#   edges with some homomorphism: N 90
+#   edges with some homomorphism: Ninv 25
+#   sum over edges: N ext 129456
+#   sum over edges: N hit 0
+#   sum over edges: N wP 77184
+#   sum over edges: N wQ 0
+#   sum over edges: Ninv ext 2112
+#   sum over edges: Ninv hit 0
+#   sum over edges: Ninv wP 2088
+#   sum over edges: Ninv wQ 0
+witness lines used: 29088 (rejected by the own check: 0)
+# witness lines used: 29088 (rejected by the own check: 0)
+3 2959 N 2  wP=48 ext=0 wQ=0 hit=0
+3 12921 N 50  wP=48 ext=0 wQ=0 hit=0
+3 23484 N 26  wP=48 ext=2448 wQ=0 hit=0
+4 12771 N 50  wP=48 ext=0 wQ=0 hit=0
+4 12803 N 80  wP=48 ext=48 wQ=0 hit=0
+4 12902 N 24  wP=48 ext=1296 wQ=0 hit=0
+4 12910 N 57  wP=48 ext=48 wQ=0 hit=0
+4 23494 N 17  wP=48 ext=2448 wQ=0 hit=0
+5 3397 N 8  wP=48 ext=0 wQ=0 hit=0
+5 12794 N 65  wP=48 ext=0 wQ=0 hit=0
+5 12903 N 26  wP=48 ext=1296 wQ=0 hit=0
+5 12919 N 57  wP=48 ext=0 wQ=0 hit=0
+5 23504 N 80  wP=48 ext=2448 wQ=0 hit=0
+6 13131 N 18  wP=48 ext=0 wQ=0 hit=0
+6 23650 N 64  wP=48 ext=2448 wQ=0 hit=0
+6 23721 N 26  wP=48 ext=2448 wQ=0 hit=0
+6 23726 N 25  wP=48 ext=2448 wQ=0 hit=0
+7 13165 N 16  wP=48 ext=48 wQ=0 hit=0
+7 23691 N 82  wP=48 ext=2448 wQ=0 hit=0
+8 1 Ninv 6  wP=48 ext=48 wQ=0 hit=0
+8 3768 N 81  wP=48 ext=0 wQ=0 hit=0
+8 23727 N 26  wP=48 ext=2448 wQ=0 hit=0
+9 13242 N 0  wP=48 ext=48 wQ=0 hit=0
+9 13243 N 1  wP=48 ext=48 wQ=0 hit=0
+9 13252 N 57  wP=48 ext=48 wQ=0 hit=0
+10 13504 N 42  wP=48 ext=48 wQ=0 hit=0
+10 13522 N 40  wP=48 ext=48 wQ=0 hit=0
+10 23848 N 25  wP=48 ext=2448 wQ=0 hit=0
+11 13469 N 48  wP=48 ext=48 wQ=0 hit=0
+11 23817 N 66  wP=48 ext=2448 wQ=0 hit=0
+11 23889 N 26  wP=48 ext=2448 wQ=0 hit=0
+12 13470 N 56  wP=48 ext=48 wQ=0 hit=0
+12 23819 N 81  wP=48 ext=2448 wQ=0 hit=0
+13 13562 N 1  wP=48 ext=48 wQ=0 hit=0
+14 4534 N 0  wP=48 ext=0 wQ=0 hit=0
+14 13681 N 80  wP=48 ext=0 wQ=0 hit=0
+14 24012 N 26  wP=48 ext=2448 wQ=0 hit=0
+14 24014 N 41  wP=48 ext=2448 wQ=0 hit=0
+15 13719 N 66  wP=48 ext=48 wQ=0 hit=0
+15 13721 N 73  wP=48 ext=48 wQ=0 hit=0
+16 15175 N 64  wP=48 ext=0 wQ=0 hit=0
+17 5786 N 24  wP=48 ext=0 wQ=0 hit=0
+17 15188 N 33  wP=48 ext=48 wQ=0 hit=0
+17 24165 N 50  wP=48 ext=2448 wQ=0 hit=0
+18 15196 N 0  wP=48 ext=48 wQ=0 hit=0
+18 15200 N 25  wP=48 ext=0 wQ=0 hit=0
+18 15205 N 56  wP=48 ext=48 wQ=0 hit=0
+18 24174 N 34  wP=48 ext=2448 wQ=0 hit=0
+19 3909 N 10  wP=48 ext=0 wQ=0 hit=0
+19 5804 N 1  wP=48 ext=0 wQ=0 hit=0
+19 5807 N 9  wP=48 ext=48 wQ=0 hit=0
+20 15893 N 48  wP=48 ext=48 wQ=0 hit=0
+20 15896 N 64  wP=48 ext=48 wQ=0 hit=0
+21 15900 N 9  wP=48 ext=48 wQ=0 hit=0
+21 15907 N 34  wP=48 ext=48 wQ=0 hit=0
+21 15917 N 64  wP=48 ext=48 wQ=0 hit=0
+21 15919 N 66  wP=48 ext=0 wQ=0 hit=0
+21 15920 N 72  wP=48 ext=48 wQ=0 hit=0
+22 6525 N 9  wP=48 ext=48 wQ=0 hit=0
+22 15927 N 1  wP=48 ext=48 wQ=0 hit=0
+23 15953 N 24  wP=48 ext=1392 wQ=0 hit=0
+24 16074 N 72  wP=48 ext=48 wQ=0 hit=0
+25 16142 N 50  wP=48 ext=0 wQ=0 hit=0
+25 16150 N 73  wP=48 ext=48 wQ=0 hit=0
+25 16153 N 81  wP=48 ext=1536 wQ=0 hit=0
+25 24372 N 34  wP=48 ext=2448 wQ=0 hit=0
+26 6792 N 56  wP=48 ext=0 wQ=0 hit=0
+26 16384 N 10  wP=48 ext=48 wQ=0 hit=0
+26 16391 N 80  wP=48 ext=1296 wQ=0 hit=0
+27 6800 N 18  wP=48 ext=0 wQ=0 hit=0
+27 16399 N 42  wP=48 ext=48 wQ=0 hit=0
+28 16438 N 66  wP=48 ext=0 wQ=0 hit=0
+28 16440 N 73  wP=48 ext=1296 wQ=0 hit=0
+28 16441 N 74  wP=48 ext=1296 wQ=0 hit=0
+28 16442 N 80  wP=48 ext=48 wQ=0 hit=0
+29 16626 N 74  wP=48 ext=48 wQ=0 hit=0
+30 6978 N 74  wP=48 ext=0 wQ=0 hit=0
+30 24500 N 17  wP=48 ext=2448 wQ=0 hit=0
+30 24510 N 66  wP=48 ext=2448 wQ=0 hit=0
+31 16668 N 82  wP=48 ext=0 wQ=0 hit=0
+32 16670 N 1  wP=48 ext=0 wQ=0 hit=0
+32 16675 N 16  wP=48 ext=1296 wQ=0 hit=0
+32 16690 N 64  wP=48 ext=0 wQ=0 hit=0
+33 16701 N 2  wP=48 ext=0 wQ=0 hit=0
+33 16702 N 16  wP=48 ext=48 wQ=0 hit=0
+33 16716 N 74  wP=48 ext=2448 wQ=0 hit=0
+34 16915 N 58  wP=48 ext=48 wQ=0 hit=0
+35 17250 N 66  wP=48 ext=48 wQ=0 hit=0
+35 17253 N 82  wP=48 ext=0 wQ=0 hit=0
+35 24773 N 24  wP=48 ext=2448 wQ=0 hit=0
+35 24780 N 57  wP=48 ext=2448 wQ=0 hit=0
+36 17255 N 9  wP=48 ext=48 wQ=0 hit=0
+36 17261 N 49  wP=48 ext=48 wQ=0 hit=0
+37 17529 N 81  wP=48 ext=0 wQ=0 hit=0
+37 24861 N 72  wP=48 ext=2448 wQ=0 hit=0
+37 24862 N 24  wP=48 ext=2448 wQ=0 hit=0
+37 24863 N 25  wP=48 ext=2448 wQ=0 hit=0
+39 3336 N 50  wP=1296 ext=0 wQ=0 hit=0
+39 23469 N 74  wP=1296 ext=0 wQ=0 hit=0
+39 23514 N 66  wP=1296 ext=1296 wQ=0 hit=0
+40 3346 N 58  wP=1296 ext=0 wQ=0 hit=0
+40 3354 N 57  wP=1296 ext=0 wQ=0 hit=0
+40 3401 N 42  wP=1296 ext=0 wQ=0 hit=0
+41 3842 N 40  wP=1296 ext=0 wQ=0 hit=0
+41 3846 N 57  wP=1296 ext=0 wQ=0 hit=0
+41 3847 N 58  wP=1296 ext=0 wQ=0 hit=0
+41 13109 N 82  wP=1296 ext=72 wQ=0 hit=0
+41 23671 N 73  wP=1296 ext=0 wQ=0 hit=0
+42 3852 N 42  wP=1296 ext=0 wQ=0 hit=0
+42 23617 N 16  wP=1296 ext=0 wQ=0 hit=0
+43 13208 N 26  wP=1296 ext=0 wQ=0 hit=0
+44 4266 N 72  wP=1296 ext=0 wQ=0 hit=0
+44 4275 N 33  wP=1296 ext=0 wQ=0 hit=0
+44 13481 N 58  wP=1296 ext=1320 wQ=0 hit=0
+44 13542 N 9  wP=1296 ext=24 wQ=0 hit=0
+45 4279 N 8  wP=1296 ext=0 wQ=0 hit=0
+45 13374 N 48  wP=1296 ext=0 wQ=0 hit=0
+45 23847 N 82  wP=1296 ext=1296 wQ=0 hit=0
+46 4287 N 41  wP=1296 ext=0 wQ=0 hit=0
+46 13415 N 26  wP=1296 ext=0 wQ=0 hit=0
+47 23969 N 9  wP=1296 ext=1896 wQ=0 hit=0
+47 23971 N 48  wP=1296 ext=1296 wQ=0 hit=0
+47 23976 N 58  wP=1296 ext=0 wQ=0 hit=0
+48 13667 N 25  wP=1296 ext=0 wQ=0 hit=0
+48 23996 N 41  wP=1296 ext=1296 wQ=0 hit=0
+48 24006 N 74  wP=1296 ext=1896 wQ=0 hit=0
+49 24073 N 24  wP=1296 ext=1224 wQ=0 hit=0
+50 5183 N 16  wP=1296 ext=0 wQ=0 hit=0
+50 5184 N 17  wP=1296 ext=0 wQ=0 hit=0
+50 14460 N 34  wP=1296 ext=48 wQ=0 hit=0
+50 24105 N 26  wP=1296 ext=0 wQ=0 hit=0
+50 24111 N 82  wP=1296 ext=1296 wQ=0 hit=0
+51 6542 N 50  wP=1296 ext=0 wQ=0 hit=0
+51 15999 N 33  wP=1296 ext=0 wQ=0 hit=0
+52 6870 N 17  wP=1296 ext=0 wQ=0 hit=0
+52 6875 N 81  wP=1296 ext=0 wQ=0 hit=0
+52 24470 N 25  wP=1296 ext=1896 wQ=0 hit=0
+53 6994 N 73  wP=1296 ext=0 wQ=0 hit=0
+53 16786 N 81  wP=1296 ext=0 wQ=0 hit=0
+54 16789 N 1  wP=1296 ext=24 wQ=0 hit=0
+54 16791 N 24  wP=1296 ext=0 wQ=0 hit=0
+54 24578 N 17  wP=1296 ext=1224 wQ=0 hit=0
+54 24588 N 66  wP=1296 ext=35856 wQ=0 hit=0
+55 7007 N 10  wP=1296 ext=0 wQ=0 hit=0
+55 7009 N 57  wP=1296 ext=0 wQ=0 hit=0
+55 24593 N 41  wP=1296 ext=1296 wQ=0 hit=0
+55 24594 N 42  wP=1296 ext=1296 wQ=0 hit=0
+56 24668 N 33  wP=1296 ext=1224 wQ=0 hit=0
+57 7200 N 9  wP=2160 ext=0 wQ=0 hit=0
+57 7201 N 10  wP=2160 ext=24 wQ=0 hit=0
+57 17147 N 0  wP=2160 ext=24 wQ=0 hit=0
+592 65 Ninv 6  wP=48 ext=48 wQ=0 hit=0
+595 66 Ninv 1  wP=48 ext=0 wQ=0 hit=0
+598 68 Ninv 2  wP=48 ext=48 wQ=0 hit=0
+614 75 Ninv 3  wP=48 ext=0 wQ=0 hit=0
+639 78 Ninv 1  wP=48 ext=48 wQ=0 hit=0
+660 88 Ninv 6  wP=48 ext=48 wQ=0 hit=0
+706 414 Ninv 5  wP=48 ext=96 wQ=0 hit=0
+731 100 Ninv 0  wP=48 ext=48 wQ=0 hit=0
+734 101 Ninv 2  wP=48 ext=0 wQ=0 hit=0
+744 105 Ninv 2  wP=48 ext=48 wQ=0 hit=0
+760 113 Ninv 5  wP=48 ext=0 wQ=0 hit=0
+819 122 Ninv 1  wP=48 ext=0 wQ=0 hit=0
+825 124 Ninv 4  wP=48 ext=48 wQ=0 hit=0
+895 156 Ninv 3  wP=48 ext=48 wQ=0 hit=0
+902 159 Ninv 2  wP=48 ext=48 wQ=0 hit=0
+925 168 Ninv 3  wP=48 ext=0 wQ=0 hit=0
+926 175 Ninv 7  wP=48 ext=0 wQ=0 hit=0
+930 190 Ninv 4  wP=48 ext=0 wQ=0 hit=0
+931 414 Ninv 7  wP=48 ext=96 wQ=0 hit=0
+986 460 Ninv 3  wP=48 ext=96 wQ=0 hit=0
+1009 193 Ninv 6  wP=48 ext=48 wQ=0 hit=0
+1032 200 Ninv 3  wP=48 ext=0 wQ=0 hit=0
+1035 201 Ninv 5  wP=48 ext=0 wQ=0 hit=0
+1036 202 Ninv 7  wP=48 ext=48 wQ=0 hit=0
+1043 204 Ninv 3  wP=48 ext=0 wQ=0 hit=0
+1097 464 Ninv 4  wP=48 ext=96 wQ=0 hit=0
+1137 235 Ninv 4  wP=48 ext=48 wQ=0 hit=0
+1139 236 Ninv 6  wP=48 ext=48 wQ=0 hit=0
+1143 237 Ninv 6  wP=48 ext=48 wQ=0 hit=0
+1185 239 Ninv 4  wP=48 ext=0 wQ=0 hit=0
+1190 241 Ninv 7  wP=48 ext=0 wQ=0 hit=0
+1243 247 Ninv 6  wP=48 ext=0 wQ=0 hit=0
+1372 485 Ninv 3  wP=48 ext=96 wQ=0 hit=0
+1397 480 Ninv 7  wP=48 ext=96 wQ=0 hit=0
+1454 486 Ninv 6  wP=48 ext=96 wQ=0 hit=0
+1483 500 Ninv 11  wP=120 ext=240 wQ=0 hit=0
+1483 507 Ninv 2  wP=120 ext=240 wQ=0 hit=0
+1485 509 Ninv 7  wP=120 ext=240 wQ=0 hit=0
+1488 285 Ninv 10  wP=0
+1491 286 Ninv 5  wP=0
+1505 302 Ninv 7  wP=0
+1522 322 Ninv 4  wP=0
+1527 26 Ninv 3  wP=0
+1534 59 Ninv 3  wP=0
+1540 61 Ninv 6  wP=0
+1553 65 Ninv 5  wP=0
+1559 66 Ninv 2  wP=0
+1582 73 Ninv 7  wP=0
+1586 74 Ninv 3  wP=0
+1648 93 Ninv 5  wP=0
+1659 96 Ninv 6  wP=0
+1702 104 Ninv 3  wP=0
+1708 106 Ninv 6  wP=0
+1732 115 Ninv 1  wP=0
+1739 116 Ninv 5  wP=0
+1763 118 Ninv 7  wP=0
+1768 120 Ninv 5  wP=0
+1778 122 Ninv 4  wP=0
+1780 123 Ninv 2  wP=0
+1793 126 Ninv 0  wP=0
+1815 239 Ninv 5  wP=0
+1838 348 Ninv 6  wP=0
+1843 127 Ninv 2  wP=0
+1850 128 Ninv 7  wP=0
+1856 350 Ninv 4  wP=0
+1864 353 Ninv 7  wP=0
+1886 132 Ninv 6  wP=0
+1904 361 Ninv 2  wP=0
+1919 363 Ninv 1  wP=0
+1919 363 Ninv 6  wP=0
+1927 136 Ninv 4  wP=0
+1939 366 Ninv 1  wP=0
+1954 137 Ninv 2  wP=0
+1954 137 Ninv 7  wP=0
+1956 138 Ninv 6  wP=0
+1963 370 Ninv 7  wP=0
+1964 370 Ninv 5  wP=0
+1969 371 Ninv 0  wP=0
+1981 141 Ninv 2  wP=0
+1983 142 Ninv 3  wP=0
+1995 144 Ninv 6  wP=0
+2011 147 Ninv 5  wP=0
+2023 150 Ninv 1  wP=0
+2030 377 Ninv 2  wP=0
+2057 157 Ninv 2  wP=0
+2058 454 Ninv 5  wP=0
+2111 162 Ninv 7  wP=0
+2128 383 Ninv 4  wP=0
+2140 167 Ninv 6  wP=0
+2149 386 Ninv 7  wP=0
+2179 392 Ninv 7  wP=0
+2189 396 Ninv 1  wP=0
+2189 396 Ninv 5  wP=0
+2194 171 Ninv 5  wP=0
+2199 172 Ninv 1  wP=0
+2211 397 Ninv 4  wP=0
+2211 397 Ninv 6  wP=0
+2218 399 Ninv 6  wP=0
+2231 176 Ninv 0  wP=0
+2240 177 Ninv 3  wP=0
+2265 181 Ninv 3  wP=0
+2273 407 Ninv 0  wP=0
+2274 407 Ninv 2  wP=0
+2284 409 Ninv 2  wP=0
+2284 409 Ninv 3  wP=0
+2304 185 Ninv 0  wP=0
+2308 410 Ninv 7  wP=0
+2309 411 Ninv 5  wP=0
+2313 186 Ninv 1  wP=0
+2314 186 Ninv 0  wP=0
+2321 188 Ninv 3  wP=0
+2349 192 Ninv 0  wP=0
+2353 193 Ninv 3  wP=0
+2355 194 Ninv 2  wP=0
+2366 197 Ninv 5  wP=0
+2379 200 Ninv 7  wP=0
+2386 202 Ninv 4  wP=0
+2416 206 Ninv 5  wP=0
+2472 427 Ninv 1  wP=0
+2481 429 Ninv 2  wP=0
+2485 429 Ninv 1  wP=0
+2489 431 Ninv 6  wP=0
+2491 431 Ninv 1  wP=0
+2494 216 Ninv 4  wP=0
+2498 218 Ninv 3  wP=0
+2540 435 Ninv 7  wP=0
+2562 441 Ninv 2  wP=0
+2563 441 Ninv 2  wP=0
+2564 227 Ninv 3  wP=0
+2574 443 Ninv 4  wP=0
+2579 444 Ninv 3  wP=0
+2588 230 Ninv 1  wP=0
+2593 231 Ninv 1  wP=0
+2609 233 Ninv 7  wP=0
+2613 447 Ninv 0  wP=0
+2619 449 Ninv 7  wP=0
+2641 249 Ninv 5  wP=0
+2682 455 Ninv 6  wP=0
+2705 247 Ninv 6  wP=0
+2738 250 Ninv 4  wP=0
+2743 251 Ninv 4  wP=0
+2764 468 Ninv 5  wP=0
+2772 563 Ninv 2  wP=0
+2772 563 Ninv 6  wP=0
+2831 472 Ninv 5  wP=0
+2839 478 Ninv 6  wP=0
+2869 258 Ninv 4  wP=0
+2876 564 Ninv 1  wP=0
+2933 565 Ninv 2  wP=0
+# kind N: edges tested 150, with a witness of the source 150, transported (some witness extends / restricts to a witness) 0, move mismatches 0, no homomorphism extension at all 60
+# kind Ninv: edges tested 150, with a witness of the source 39, transported (some witness extends / restricts to a witness) 0, move mismatches 0, no homomorphism extension at all 14
+
+## (c) positive control: 400 random T edges, the qfix52 witnesses (S5, then A5)
+witness lines used: 26479 (rejected by the own check: 0)
+# witness lines used: 26479 (rejected by the own check: 0)
+108 4050 T 18  wP=1 ext=1 wQ=1 hit=1
+509 18007 T 19  wP=1 ext=1 wQ=1 hit=1
+23 1119 T 6  wP=1 ext=1 wQ=1 hit=1
+116 4151 T 20  wP=1 ext=1 wQ=1 hit=1
+420 14659 T 20  wP=1 ext=1 wQ=1 hit=1
+276 7727 T 12  wP=1 ext=1 wQ=1 hit=1
+105 4052 T 18  wP=1 ext=1 wQ=1 hit=1
+127 4589 T 19  wP=1 ext=1 wQ=1 hit=1
+256 7093 T 15  wP=1 ext=1 wQ=1 hit=1
+533 18848 T 13  wP=1 ext=1 wQ=1 hit=1
+92 3624 T 35  wP=1 ext=1 wQ=1 hit=1
+355 12780 T 2  wP=1 ext=1 wQ=1 hit=1
+269 7447 T 0  wP=1 ext=1 wQ=1 hit=1
+104 4029 T 11  wP=1 ext=1 wQ=1 hit=1
+1 89 T 5  wP=1 ext=1 wQ=1 hit=1
+90 3674 T 2  wP=1 ext=1 wQ=1 hit=1
+285 7980 T 11  wP=1 ext=1 wQ=1 hit=1
+87 3639 T 32  wP=1 ext=1 wQ=1 hit=1
+61 3040 T 12  wP=1 ext=1 wQ=1 hit=1
+23 1131 T 32  wP=1 ext=1 wQ=1 hit=1
+469 16751 T 16  wP=1 ext=1 wQ=1 hit=1
+14 839 T 7  wP=1 ext=1 wQ=1 hit=1
+361 14026 T 5  wP=1 ext=1 wQ=1 hit=1
+476 16983 T 16  wP=1 ext=1 wQ=1 hit=1
+91 3690 T 3  wP=1 ext=1 wQ=1 hit=1
+30 1302 T 3  wP=1 ext=1 wQ=1 hit=1
+268 7438 T 6  wP=1 ext=1 wQ=1 hit=1
+474 16945 T 6  wP=1 ext=1 wQ=1 hit=1
+79 3482 T 3  wP=1 ext=1 wQ=1 hit=1
+474 16955 T 27  wP=1 ext=1 wQ=1 hit=1
+106 4068 T 21  wP=1 ext=1 wQ=1 hit=1
+8 666 T 19  wP=1 ext=1 wQ=1 hit=1
+477 17001 T 18  wP=1 ext=1 wQ=1 hit=1
+93 3669 T 31  wP=1 ext=1 wQ=1 hit=1
+53 2780 T 16  wP=1 ext=1 wQ=1 hit=1
+253 7015 T 8  wP=1 ext=1 wQ=1 hit=1
+14 834 T 0  wP=1 ext=1 wQ=1 hit=1
+237 4375 T 15  wP=1 ext=1 wQ=1 hit=1
+219 5665 T 31  wP=1 ext=1 wQ=1 hit=1
+534 18841 T 2  wP=1 ext=1 wQ=1 hit=1
+438 15677 T 37  wP=1 ext=1 wQ=1 hit=1
+534 18860 T 1  wP=1 ext=1 wQ=1 hit=1
+21 1092 T 17  wP=1 ext=1 wQ=1 hit=1
+53 2727 T 24  wP=1 ext=1 wQ=1 hit=1
+526 18663 T 1  wP=1 ext=1 wQ=1 hit=1
+486 17387 T 13  wP=1 ext=1 wQ=1 hit=1
+4 585 T 36  wP=1 ext=1 wQ=1 hit=1
+6 689 T 6  wP=1 ext=1 wQ=1 hit=1
+269 7453 T 11  wP=1 ext=1 wQ=1 hit=1
+113 4154 T 1  wP=1 ext=1 wQ=1 hit=1
+4 588 T 14  wP=1 ext=1 wQ=1 hit=1
+40 1549 T 8  wP=1 ext=1 wQ=1 hit=1
+62 3053 T 0  wP=1 ext=1 wQ=1 hit=1
+26 1207 T 6  wP=1 ext=1 wQ=1 hit=1
+268 7444 T 25  wP=1 ext=1 wQ=1 hit=1
+344 12665 T 17  wP=1 ext=1 wQ=1 hit=1
+507 17719 T 14  wP=1 ext=1 wQ=1 hit=1
+217 5049 T 33  wP=1 ext=1 wQ=1 hit=1
+495 17572 T 3  wP=1 ext=1 wQ=1 hit=1
+4 604 T 19  wP=1 ext=1 wQ=1 hit=1
+354 13907 T 29  wP=1 ext=1 wQ=1 hit=1
+57 2877 T 1  wP=1 ext=1 wQ=1 hit=1
+533 18855 T 28  wP=1 ext=1 wQ=1 hit=1
+141 4854 T 16  wP=1 ext=1 wQ=1 hit=1
+346 12715 T 23  wP=1 ext=1 wQ=1 hit=1
+354 13895 T 8  wP=1 ext=1 wQ=1 hit=1
+284 7867 T 35  wP=1 ext=1 wQ=1 hit=1
+475 16106 T 1  wP=1 ext=1 wQ=1 hit=1
+355 13920 T 16  wP=1 ext=1 wQ=1 hit=1
+8 680 T 34  wP=1 ext=1 wQ=1 hit=1
+238 4501 T 1  wP=1 ext=1 wQ=1 hit=1
+113 4161 T 11  wP=1 ext=1 wQ=1 hit=1
+268 7358 T 7  wP=1 ext=1 wQ=1 hit=1
+2 104 T 23  wP=1 ext=1 wQ=1 hit=1
+524 18462 T 6  wP=1 ext=1 wQ=1 hit=1
+38 1543 T 30  wP=1 ext=1 wQ=1 hit=1
+86 3612 T 5  wP=1 ext=1 wQ=1 hit=1
+61 3031 T 0  wP=1 ext=1 wQ=1 hit=1
+34 1374 T 3  wP=1 ext=1 wQ=1 hit=1
+56 2856 T 23  wP=1 ext=1 wQ=1 hit=1
+477 16992 T 2  wP=1 ext=1 wQ=1 hit=1
+473 16859 T 11  wP=1 ext=1 wQ=1 hit=1
+282 7981 T 12  wP=1 ext=1 wQ=1 hit=1
+522 18366 T 12  wP=1 ext=1 wQ=1 hit=1
+57 2890 T 29  wP=1 ext=1 wQ=1 hit=1
+47 1795 T 1  wP=1 ext=1 wQ=1 hit=1
+13 622 T 12  wP=1 ext=1 wQ=1 hit=1
+75 3046 T 18  wP=1 ext=1 wQ=1 hit=1
+61 3037 T 7  wP=1 ext=1 wQ=1 hit=1
+38 1554 T 14  wP=1 ext=1 wQ=1 hit=1
+264 7350 T 28  wP=1 ext=1 wQ=1 hit=1
+55 2787 T 1  wP=1 ext=1 wQ=1 hit=1
+473 16864 T 18  wP=1 ext=1 wQ=1 hit=1
+118 4325 T 17  wP=1 ext=1 wQ=1 hit=1
+122 4396 T 34  wP=1 ext=1 wQ=1 hit=1
+37 1415 T 13  wP=1 ext=1 wQ=1 hit=1
+75 3089 T 13  wP=1 ext=1 wQ=1 hit=1
+533 18859 T 38  wP=1 ext=1 wQ=1 hit=1
+99 3935 T 17  wP=1 ext=1 wQ=1 hit=1
+11 781 T 6  wP=1 ext=1 wQ=1 hit=1
+565 24929 T 17  wP=1 ext=1 wQ=1 hit=1
+119 3093 T 2  wP=1 ext=1 wQ=1 hit=1
+140 4844 T 39  wP=1 ext=1 wQ=1 hit=1
+129 4628 T 19  wP=1 ext=1 wQ=1 hit=1
+5 633 T 2  wP=1 ext=1 wQ=1 hit=1
+14 840 T 10  wP=1 ext=1 wQ=1 hit=1
+509 17967 T 17  wP=1 ext=1 wQ=1 hit=1
+55 2820 T 25  wP=1 ext=1 wQ=1 hit=1
+108 3025 T 29  wP=1 ext=1 wQ=1 hit=1
+403 14967 T 33  wP=1 ext=1 wQ=1 hit=1
+57 2885 T 16  wP=1 ext=1 wQ=1 hit=1
+16 940 T 12  wP=1 ext=1 wQ=1 hit=1
+176 5529 T 15  wP=1 ext=1 wQ=1 hit=1
+29 1283 T 0  wP=1 ext=1 wQ=1 hit=1
+236 6552 T 6  wP=1 ext=1 wQ=1 hit=1
+498 18026 T 33  wP=1 ext=1 wQ=1 hit=1
+543 22278 T 10  wP=1 ext=1 wQ=1 hit=1
+9 720 T 30  wP=1 ext=1 wQ=1 hit=1
+557 24413 T 38  wP=1 ext=1 wQ=1 hit=1
+100 3949 T 3  wP=1 ext=1 wQ=1 hit=1
+272 7585 T 29  wP=1 ext=1 wQ=1 hit=1
+420 15377 T 13  wP=1 ext=1 wQ=1 hit=1
+82 3552 T 20  wP=1 ext=1 wQ=1 hit=1
+13 793 T 10  wP=1 ext=1 wQ=1 hit=1
+64 3094 T 3  wP=1 ext=1 wQ=1 hit=1
+354 13906 T 27  wP=1 ext=1 wQ=1 hit=1
+332 11795 T 7  wP=1 ext=1 wQ=1 hit=1
+1 86 T 26  wP=1 ext=1 wQ=1 hit=1
+564 24832 T 13  wP=1 ext=1 wQ=1 hit=1
+351 13848 T 25  wP=1 ext=1 wQ=1 hit=1
+201 6005 T 18  wP=1 ext=1 wQ=1 hit=1
+20 1081 T 29  wP=1 ext=1 wQ=1 hit=1
+122 4387 T 12  wP=1 ext=1 wQ=1 hit=1
+9 621 T 17  wP=1 ext=1 wQ=1 hit=1
+52 2721 T 18  wP=1 ext=1 wQ=1 hit=1
+34 1377 T 7  wP=1 ext=1 wQ=1 hit=1
+193 5875 T 17  wP=1 ext=1 wQ=1 hit=1
+117 3733 T 17  wP=1 ext=1 wQ=1 hit=1
+107 4019 T 35  wP=1 ext=1 wQ=1 hit=1
+509 17717 T 8  wP=1 ext=1 wQ=1 hit=1
+99 3937 T 20  wP=1 ext=1 wQ=1 hit=1
+478 17018 T 16  wP=1 ext=1 wQ=1 hit=1
+283 8015 T 27  wP=1 ext=1 wQ=1 hit=1
+87 3585 T 13  wP=1 ext=1 wQ=1 hit=1
+24 1154 T 13  wP=1 ext=1 wQ=1 hit=1
+544 22759 T 12  wP=1 ext=1 wQ=1 hit=1
+2 115 T 3  wP=1 ext=1 wQ=1 hit=1
+224 6353 T 5  wP=1 ext=1 wQ=1 hit=1
+420 15387 T 33  wP=1 ext=1 wQ=1 hit=1
+35 1426 T 29  wP=1 ext=1 wQ=1 hit=1
+508 17850 T 24  wP=1 ext=1 wQ=1 hit=1
+36 1430 T 2  wP=1 ext=1 wQ=1 hit=1
+12 742 T 21  wP=1 ext=1 wQ=1 hit=1
+29 1101 T 5  wP=1 ext=1 wQ=1 hit=1
+285 7895 T 20  wP=1 ext=1 wQ=1 hit=1
+13 799 T 18  wP=1 ext=1 wQ=1 hit=1
+63 3077 T 6  wP=1 ext=1 wQ=1 hit=1
+94 3725 T 0  wP=1 ext=1 wQ=1 hit=1
+19 1001 T 29  wP=1 ext=1 wQ=1 hit=1
+28 1252 T 11  wP=1 ext=1 wQ=1 hit=1
+52 2726 T 32  wP=1 ext=1 wQ=1 hit=1
+11 777 T 0  wP=1 ext=1 wQ=1 hit=1
+112 4016 T 12  wP=1 ext=1 wQ=1 hit=1
+354 13901 T 16  wP=1 ext=1 wQ=1 hit=1
+62 3069 T 28  wP=1 ext=1 wQ=1 hit=1
+54 2795 T 15  wP=1 ext=1 wQ=1 hit=1
+38 1592 T 6  wP=1 ext=1 wQ=1 hit=1
+525 18658 T 2  wP=1 ext=1 wQ=1 hit=1
+261 7257 T 1  wP=1 ext=1 wQ=1 hit=1
+58 2970 T 6  wP=1 ext=1 wQ=1 hit=1
+109 4106 T 6  wP=1 ext=1 wQ=1 hit=1
+345 12686 T 6  wP=1 ext=1 wQ=1 hit=1
+8 660 T 16  wP=1 ext=1 wQ=1 hit=1
+199 4042 T 11  wP=1 ext=1 wQ=1 hit=1
+1 85 T 13  wP=1 ext=1 wQ=1 hit=1
+203 6028 T 22  wP=1 ext=1 wQ=1 hit=1
+128 3274 T 3  wP=1 ext=1 wQ=1 hit=1
+258 7170 T 15  wP=1 ext=1 wQ=1 hit=1
+107 4079 T 11  wP=1 ext=1 wQ=1 hit=1
+100 3962 T 28  wP=1 ext=1 wQ=1 hit=1
+24 860 T 22  wP=1 ext=1 wQ=1 hit=1
+117 4200 T 5  wP=1 ext=1 wQ=1 hit=1
+88 3653 T 21  wP=1 ext=1 wQ=1 hit=1
+108 4093 T 7  wP=1 ext=1 wQ=1 hit=1
+438 15673 T 21  wP=1 ext=1 wQ=1 hit=1
+266 7383 T 18  wP=1 ext=1 wQ=1 hit=1
+58 2969 T 5  wP=1 ext=1 wQ=1 hit=1
+1 68 T 1  wP=1 ext=1 wQ=1 hit=1
+56 2721 T 3  wP=1 ext=1 wQ=1 hit=1
+74 3240 T 6  wP=1 ext=1 wQ=1 hit=1
+262 7293 T 35  wP=1 ext=1 wQ=1 hit=1
+257 7161 T 29  wP=1 ext=1 wQ=1 hit=1
+54 2787 T 1  wP=1 ext=1 wQ=1 hit=1
+45 1695 T 11  wP=1 ext=1 wQ=1 hit=1
+7 696 T 7  wP=1 ext=1 wQ=1 hit=1
+57 2893 T 37  wP=1 ext=1 wQ=1 hit=1
+72 3221 T 23  wP=1 ext=1 wQ=1 hit=1
+374 14272 T 4  wP=1 ext=1 wQ=1 hit=1
+550 22536 T 21  wP=1 ext=1 wQ=1 hit=1
+125 4442 T 18  wP=1 ext=1 wQ=1 hit=1
+9 719 T 28  wP=1 ext=1 wQ=1 hit=1
+51 2641 T 31  wP=1 ext=1 wQ=1 hit=1
+237 6596 T 1  wP=1 ext=1 wQ=1 hit=1
+192 5859 T 18  wP=1 ext=1 wQ=1 hit=1
+262 7280 T 7  wP=1 ext=1 wQ=1 hit=1
+282 7961 T 21  wP=1 ext=1 wQ=1 hit=1
+123 4413 T 35  wP=1 ext=1 wQ=1 hit=1
+15 856 T 5  wP=1 ext=1 wQ=1 hit=1
+176 5535 T 31  wP=1 ext=1 wQ=1 hit=1
+534 18865 T 11  wP=1 ext=1 wQ=1 hit=1
+112 4143 T 2  wP=1 ext=1 wQ=1 hit=1
+156 5131 T 7  wP=1 ext=1 wQ=1 hit=1
+89 3584 T 15  wP=1 ext=1 wQ=1 hit=1
+352 13862 T 15  wP=1 ext=1 wQ=1 hit=1
+474 16951 T 15  wP=1 ext=1 wQ=1 hit=1
+1 83 T 21  wP=1 ext=1 wQ=1 hit=1
+283 7952 T 17  wP=1 ext=1 wQ=1 hit=1
+438 15669 T 13  wP=1 ext=1 wQ=1 hit=1
+261 7269 T 21  wP=1 ext=1 wQ=1 hit=1
+118 4318 T 7  wP=1 ext=1 wQ=1 hit=1
+72 2984 T 13  wP=1 ext=1 wQ=1 hit=1
+83 3565 T 10  wP=1 ext=1 wQ=1 hit=1
+7 682 T 21  wP=1 ext=1 wQ=1 hit=1
+458 14457 T 5  wP=1 ext=1 wQ=1 hit=1
+473 16856 T 6  wP=1 ext=1 wQ=1 hit=1
+176 5521 T 4  wP=1 ext=1 wQ=1 hit=1
+126 4491 T 12  wP=1 ext=1 wQ=1 hit=1
+16 935 T 2  wP=1 ext=1 wQ=1 hit=1
+57 2879 T 3  wP=1 ext=1 wQ=1 hit=1
+236 6580 T 0  wP=1 ext=1 wQ=1 hit=1
+276 7653 T 14  wP=1 ext=1 wQ=1 hit=1
+250 5925 T 23  wP=1 ext=1 wQ=1 hit=1
+89 3666 T 22  wP=1 ext=1 wQ=1 hit=1
+476 16978 T 3  wP=1 ext=1 wQ=1 hit=1
+58 2965 T 0  wP=1 ext=1 wQ=1 hit=1
+5 581 T 9  wP=1 ext=1 wQ=1 hit=1
+76 3045 T 21  wP=1 ext=1 wQ=1 hit=1
+51 2632 T 16  wP=1 ext=1 wQ=1 hit=1
+110 3027 T 28  wP=1 ext=1 wQ=1 hit=1
+16 944 T 18  wP=1 ext=1 wQ=1 hit=1
+353 13881 T 15  wP=1 ext=1 wQ=1 hit=1
+108 4095 T 11  wP=1 ext=1 wQ=1 hit=1
+63 3085 T 25  wP=1 ext=1 wQ=1 hit=1
+35 1412 T 5  wP=1 ext=1 wQ=1 hit=1
+75 3065 T 12  wP=1 ext=1 wQ=1 hit=1
+140 3362 T 2  wP=1 ext=1 wQ=1 hit=1
+260 7229 T 11  wP=1 ext=1 wQ=1 hit=1
+156 4381 T 2  wP=1 ext=1 wQ=1 hit=1
+35 1413 T 6  wP=1 ext=1 wQ=1 hit=1
+20 798 T 23  wP=1 ext=1 wQ=1 hit=1
+473 16870 T 37  wP=1 ext=1 wQ=1 hit=1
+30 1307 T 12  wP=1 ext=1 wQ=1 hit=1
+110 4119 T 5  wP=1 ext=1 wQ=1 hit=1
+235 6577 T 30  wP=1 ext=1 wQ=1 hit=1
+270 7549 T 12  wP=1 ext=1 wQ=1 hit=1
+282 8066 T 6  wP=1 ext=1 wQ=1 hit=1
+477 16157 T 1  wP=1 ext=1 wQ=1 hit=1
+508 18091 T 2  wP=1 ext=1 wQ=1 hit=1
+498 17883 T 21  wP=1 ext=1 wQ=1 hit=1
+195 5913 T 23  wP=1 ext=1 wQ=1 hit=1
+353 13876 T 8  wP=1 ext=1 wQ=1 hit=1
+476 16976 T 12  wP=1 ext=1 wQ=1 hit=1
+34 1180 T 16  wP=1 ext=1 wQ=1 hit=1
+53 2779 T 15  wP=1 ext=1 wQ=1 hit=1
+209 6114 T 8  wP=1 ext=1 wQ=1 hit=1
+499 18040 T 7  wP=1 ext=1 wQ=1 hit=1
+157 5154 T 23  wP=1 ext=1 wQ=1 hit=1
+17 965 T 33  wP=1 ext=1 wQ=1 hit=1
+4 598 T 13  wP=1 ext=1 wQ=1 hit=1
+33 1099 T 3  wP=1 ext=1 wQ=1 hit=1
+71 3123 T 13  wP=1 ext=1 wQ=1 hit=1
+18 968 T 2  wP=1 ext=1 wQ=1 hit=1
+32 1088 T 31  wP=1 ext=1 wQ=1 hit=1
+87 3628 T 3  wP=1 ext=1 wQ=1 hit=1
+259 6936 T 2  wP=1 ext=1 wQ=1 hit=1
+79 3484 T 7  wP=1 ext=1 wQ=1 hit=1
+237 6608 T 34  wP=1 ext=1 wQ=1 hit=1
+266 7304 T 3  wP=1 ext=1 wQ=1 hit=1
+58 2971 T 7  wP=1 ext=1 wQ=1 hit=1
+264 7337 T 6  wP=1 ext=1 wQ=1 hit=1
+506 17744 T 12  wP=1 ext=1 wQ=1 hit=1
+63 3089 T 34  wP=1 ext=1 wQ=1 hit=1
+52 2727 T 33  wP=1 ext=1 wQ=1 hit=1
+284 8074 T 0  wP=1 ext=1 wQ=1 hit=1
+22 1099 T 3  wP=1 ext=1 wQ=1 hit=1
+89 3665 T 11  wP=1 ext=1 wQ=1 hit=1
+3 614 T 16  wP=1 ext=1 wQ=1 hit=1
+266 7386 T 25  wP=1 ext=1 wQ=1 hit=1
+14 843 T 15  wP=1 ext=1 wQ=1 hit=1
+13 804 T 32  wP=1 ext=1 wQ=1 hit=1
+527 18601 T 22  wP=1 ext=1 wQ=1 hit=1
+265 7362 T 13  wP=1 ext=1 wQ=1 hit=1
+475 16969 T 18  wP=1 ext=1 wQ=1 hit=1
+284 7960 T 13  wP=1 ext=1 wQ=1 hit=1
+124 4423 T 12  wP=1 ext=1 wQ=1 hit=1
+348 12782 T 3  wP=1 ext=1 wQ=1 hit=1
+119 4336 T 7  wP=1 ext=1 wQ=1 hit=1
+100 3956 T 16  wP=1 ext=1 wQ=1 hit=1
+404 14971 T 7  wP=1 ext=1 wQ=1 hit=1
+7 645 T 11  wP=1 ext=1 wQ=1 hit=1
+195 5907 T 11  wP=1 ext=1 wQ=1 hit=1
+51 2636 T 23  wP=1 ext=1 wQ=1 hit=1
+284 8001 T 24  wP=1 ext=1 wQ=1 hit=1
+8 571 T 13  wP=1 ext=1 wQ=1 hit=1
+9 576 T 1  wP=1 ext=1 wQ=1 hit=1
+15 858 T 10  wP=1 ext=1 wQ=1 hit=1
+127 4581 T 7  wP=1 ext=1 wQ=1 hit=1
+253 7027 T 34  wP=1 ext=1 wQ=1 hit=1
+2 63 T 6  wP=1 ext=1 wQ=1 hit=1
+202 6007 T 25  wP=1 ext=1 wQ=1 hit=1
+62 3059 T 7  wP=1 ext=1 wQ=1 hit=1
+29 1067 T 25  wP=1 ext=1 wQ=1 hit=1
+507 17898 T 34  wP=1 ext=1 wQ=1 hit=1
+522 17869 T 11  wP=1 ext=1 wQ=1 hit=1
+465 16566 T 23  wP=1 ext=1 wQ=1 hit=1
+52 2712 T 5  wP=1 ext=1 wQ=1 hit=1
+63 3083 T 22  wP=1 ext=1 wQ=1 hit=1
+53 2770 T 2  wP=1 ext=1 wQ=1 hit=1
+356 13934 T 9  wP=1 ext=1 wQ=1 hit=1
+121 4323 T 3  wP=1 ext=1 wQ=1 hit=1
+141 4850 T 10  wP=1 ext=1 wQ=1 hit=1
+194 5887 T 7  wP=1 ext=1 wQ=1 hit=1
+24 827 T 1  wP=1 ext=1 wQ=1 hit=1
+20 952 T 10  wP=1 ext=1 wQ=1 hit=1
+475 16974 T 32  wP=1 ext=1 wQ=1 hit=1
+536 19829 T 10  wP=1 ext=1 wQ=1 hit=1
+477 16997 T 11  wP=1 ext=1 wQ=1 hit=1
+38 1575 T 8  wP=1 ext=1 wQ=1 hit=1
+62 3066 T 21  wP=1 ext=1 wQ=1 hit=1
+1 92 T 3  wP=1 ext=1 wQ=1 hit=1
+63 3075 T 2  wP=1 ext=1 wQ=1 hit=1
+38 1550 T 21  wP=1 ext=1 wQ=1 hit=1
+0 74 T 23  wP=1 ext=1 wQ=1 hit=1
+2 105 T 24  wP=1 ext=1 wQ=1 hit=1
+355 13925 T 26  wP=1 ext=1 wQ=1 hit=1
+119 4337 T 12  wP=1 ext=1 wQ=1 hit=1
+123 4414 T 39  wP=1 ext=1 wQ=1 hit=1
+125 3190 T 11  wP=1 ext=1 wQ=1 hit=1
+476 16988 T 25  wP=1 ext=1 wQ=1 hit=1
+15 869 T 31  wP=1 ext=1 wQ=1 hit=1
+217 5639 T 35  wP=1 ext=1 wQ=1 hit=1
+87 3629 T 5  wP=1 ext=1 wQ=1 hit=1
+177 5547 T 20  wP=1 ext=1 wQ=1 hit=1
+564 24826 T 3  wP=1 ext=1 wQ=1 hit=1
+62 3072 T 38  wP=1 ext=1 wQ=1 hit=1
+63 3006 T 11  wP=1 ext=1 wQ=1 hit=1
+20 844 T 13  wP=1 ext=1 wQ=1 hit=1
+252 6960 T 20  wP=1 ext=1 wQ=1 hit=1
+257 7147 T 3  wP=1 ext=1 wQ=1 hit=1
+3 599 T 21  wP=1 ext=1 wQ=1 hit=1
+106 4071 T 34  wP=1 ext=1 wQ=1 hit=1
+81 3522 T 3  wP=1 ext=1 wQ=1 hit=1
+13 797 T 16  wP=1 ext=1 wQ=1 hit=1
+348 13782 T 9  wP=1 ext=1 wQ=1 hit=1
+72 3211 T 0  wP=1 ext=1 wQ=1 hit=1
+73 2973 T 25  wP=1 ext=1 wQ=1 hit=1
+6 687 T 2  wP=1 ext=1 wQ=1 hit=1
+29 1108 T 1  wP=1 ext=1 wQ=1 hit=1
+457 16307 T 34  wP=1 ext=1 wQ=1 hit=1
+2 94 T 0  wP=1 ext=1 wQ=1 hit=1
+111 4131 T 3  wP=1 ext=1 wQ=1 hit=1
+47 1798 T 5  wP=1 ext=1 wQ=1 hit=1
+57 2889 T 24  wP=1 ext=1 wQ=1 hit=1
+93 3723 T 16  wP=1 ext=1 wQ=1 hit=1
+475 16964 T 10  wP=1 ext=1 wQ=1 hit=1
+544 22753 T 2  wP=1 ext=1 wQ=1 hit=1
+506 17999 T 9  wP=1 ext=1 wQ=1 hit=1
+506 17901 T 30  wP=1 ext=1 wQ=1 hit=1
+28 1257 T 18  wP=1 ext=1 wQ=1 hit=1
+283 8026 T 9  wP=1 ext=1 wQ=1 hit=1
+114 4034 T 15  wP=1 ext=1 wQ=1 hit=1
+523 18210 T 8  wP=1 ext=1 wQ=1 hit=1
+328 11455 T 15  wP=1 ext=1 wQ=1 hit=1
+52 2718 T 13  wP=1 ext=1 wQ=1 hit=1
+254 7057 T 16  wP=1 ext=1 wQ=1 hit=1
+120 4354 T 13  wP=1 ext=1 wQ=1 hit=1
+100 3953 T 11  wP=1 ext=1 wQ=1 hit=1
+74 3237 T 2  wP=1 ext=1 wQ=1 hit=1
+7 691 T 0  wP=1 ext=1 wQ=1 hit=1
+80 3501 T 3  wP=1 ext=1 wQ=1 hit=1
+109 3082 T 33  wP=1 ext=1 wQ=1 hit=1
+75 3209 T 17  wP=1 ext=1 wQ=1 hit=1
+106 3602 T 27  wP=1 ext=1 wQ=1 hit=1
+14 853 T 39  wP=1 ext=1 wQ=1 hit=1
+83 3559 T 1  wP=1 ext=1 wQ=1 hit=1
+141 4858 T 22  wP=1 ext=1 wQ=1 hit=1
+347 13763 T 9  wP=1 ext=1 wQ=1 hit=1
+38 1593 T 7  wP=1 ext=1 wQ=1 hit=1
+388 14704 T 30  wP=1 ext=1 wQ=1 hit=1
+56 2853 T 13  wP=1 ext=1 wQ=1 hit=1
+11 747 T 9  wP=1 ext=1 wQ=1 hit=1
+123 4404 T 7  wP=1 ext=1 wQ=1 hit=1
+457 16301 T 20  wP=1 ext=1 wQ=1 hit=1
+210 4960 T 20  wP=1 ext=1 wQ=1 hit=1
+498 17845 T 11  wP=1 ext=1 wQ=1 hit=1
+7 681 T 35  wP=1 ext=1 wQ=1 hit=1
+2 106 T 26  wP=1 ext=1 wQ=1 hit=1
+252 6947 T 0  wP=1 ext=1 wQ=1 hit=1
+285 8083 T 3  wP=1 ext=1 wQ=1 hit=1
+108 4086 T 15  wP=1 ext=1 wQ=1 hit=1
+# kind T: edges tested 400, with a witness of the source 400, transported (some witness extends / restricts to a witness) 400, move mismatches 0, no homomorphism extension at all 0
+# kind T: edges tested 400, with a witness of the source 400, transported (some witness extends / restricts to a witness) 400, move mismatches 0, no homomorphism extension at all 0

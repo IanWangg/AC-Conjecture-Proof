@@ -1,0 +1,117 @@
+# Round 52 stable, section 2.2: Q_S5 and Q_A5 on R107's V <= 12 component (26,479 classes)
+# bash experiments/round52_stable_runs.sh qfix S ; bash experiments/round52_stable_runs.sh check S
+
+## (a) Round 51's deterministic qfix51 on a 1-in-280 sample of the T-component representatives not decided by Round 51
+##     (python3 -I experiments/round52_stable_reps.py ... -> 13,968 representatives; awk 'NR%280==1' -> 50 classes)
+##     fields: tw V S5on5:R:nodes S5on6 S5on10 QS5 (time); R = 1 witness, 0 none (exhaustive), -1 node limit 2e7
+5 11 S5on5:1:27243 S5on6:. S5on10:. QS5=1 (0.0s)
+5 12 S5on5:1:17951 S5on6:. S5on10:. QS5=1 (0.0s)
+5 12 S5on5:1:525893 S5on6:. S5on10:. QS5=1 (0.1s)
+5 12 S5on5:1:7018 S5on6:. S5on10:. QS5=1 (0.0s)
+6 12 S5on5:1:10785 S5on6:. S5on10:. QS5=1 (0.0s)
+6 12 S5on5:1:82856 S5on6:. S5on10:. QS5=1 (0.0s)
+6 12 S5on5:1:9734 S5on6:. S5on10:. QS5=1 (0.0s)
+6 12 S5on5:1:1315525 S5on6:. S5on10:. QS5=1 (0.3s)
+6 12 S5on5:1:44149 S5on6:. S5on10:. QS5=1 (0.0s)
+6 12 S5on5:1:100291 S5on6:. S5on10:. QS5=1 (0.0s)
+6 12 S5on5:1:1895 S5on6:. S5on10:. QS5=1 (0.0s)
+6 12 S5on5:1:1778955 S5on6:. S5on10:. QS5=1 (0.7s)
+6 12 S5on5:1:180729 S5on6:. S5on10:. QS5=1 (0.0s)
+6 12 S5on5:1:797753 S5on6:. S5on10:. QS5=1 (0.2s)
+6 12 S5on5:1:18060 S5on6:. S5on10:. QS5=1 (0.0s)
+6 12 S5on5:1:51810 S5on6:. S5on10:. QS5=1 (0.0s)
+6 12 S5on5:1:26827 S5on6:. S5on10:. QS5=1 (0.0s)
+7 12 S5on5:1:428471 S5on6:. S5on10:. QS5=1 (0.2s)
+7 12 S5on5:1:5554 S5on6:. S5on10:. QS5=1 (0.0s)
+7 12 S5on5:1:12435553 S5on6:. S5on10:. QS5=1 (2.3s)
+7 12 S5on5:1:486639 S5on6:. S5on10:. QS5=1 (1.0s)
+7 12 S5on5:1:43638 S5on6:. S5on10:. QS5=1 (0.1s)
+7 12 S5on5:1:73887 S5on6:. S5on10:. QS5=1 (0.0s)
+7 12 S5on5:1:2825239 S5on6:. S5on10:. QS5=1 (1.0s)
+8 12 S5on5:1:123701 S5on6:. S5on10:. QS5=1 (0.1s)
+8 12 S5on5:1:170442 S5on6:. S5on10:. QS5=1 (0.2s)
+8 12 S5on5:1:110643 S5on6:. S5on10:. QS5=1 (0.1s)
+8 12 S5on5:1:274882 S5on6:. S5on10:. QS5=1 (0.1s)
+8 12 S5on5:-1:20000001 S5on6:1:6959229 S5on10:. QS5=1 (5.8s)
+8 12 S5on5:1:2396165 S5on6:. S5on10:. QS5=1 (1.9s)
+8 12 S5on5:-1:20000001 S5on6:1:6674179 S5on10:. QS5=1 (10.0s)
+8 12 S5on5:1:5509545 S5on6:. S5on10:. QS5=1 (1.2s)
+8 12 S5on5:1:2221422 S5on6:. S5on10:. QS5=1 (0.4s)
+8 12 S5on5:-1:20000001 S5on6:1:3794199 S5on10:. QS5=1 (7.4s)
+8 12 S5on5:1:677113 S5on6:. S5on10:. QS5=1 (0.2s)
+8 12 S5on5:1:32175 S5on6:. S5on10:. QS5=1 (0.0s)
+8 12 S5on5:1:4942085 S5on6:. S5on10:. QS5=1 (9.3s)
+8 12 S5on5:1:89923 S5on6:. S5on10:. QS5=1 (0.0s)
+8 12 S5on5:1:3803503 S5on6:. S5on10:. QS5=1 (7.9s)
+8 12 S5on5:-1:20000001 S5on6:1:2081497 S5on10:. QS5=1 (5.1s)
+8 12 S5on5:1:607109 S5on6:. S5on10:. QS5=1 (0.7s)
+9 12 S5on5:-1:20000001 S5on6:1:1181824 S5on10:. QS5=1 (6.2s)
+9 12 S5on5:1:6671075 S5on6:. S5on10:. QS5=1 (2.2s)
+9 12 S5on5:-1:20000001 S5on6:1:5274794 S5on10:. QS5=1 (8.5s)
+9 12 S5on5:1:668228 S5on6:. S5on10:. QS5=1 (0.6s)
+10 12 S5on5:-1:20000001 S5on6:1:13851914 S5on10:. QS5=1 (81.7s)
+10 12 S5on5:-1:20000001 S5on6:-1:20000001 S5on10:-1:20000001 QS5=? (19.1s)
+10 12 S5on5:-1:20000001 S5on6:1:6304969 S5on10:. QS5=1 (52.4s)
+10 12 S5on5:1:12629367 S5on6:. S5on10:. QS5=1 (16.4s)
+10 12 S5on5:1:9601685 S5on6:. S5on10:. QS5=1 (15.1s)
+
+## (b) qfix52 (randomised value order, restarts 1e5, 2e5, ...; seed 52) on the last five (tw 10): fields name:R:nodes:restarts
+10 12 S5on5:1:168:1 S5on6:. S5on10:. QS5=1  (0.0s)
+10 12 S5on5:1:154:1 S5on6:. S5on10:. QS5=1  (0.0s)
+10 12 S5on5:1:58764:1 S5on6:. S5on10:. QS5=1  (0.2s)
+10 12 S5on5:1:104:1 S5on6:. S5on10:. QS5=1  (0.0s)
+10 12 S5on5:1:440:1 S5on6:. S5on10:. QS5=1  (0.0s)
+
+## (c) the whole component: ./qfix52 r107c12.sorted.lt --groups A5,S5 --maxnodes 50000000 --restart 100000 --seed 52 --cert q/r107c12_all.cert
+##     per-class lines: results/round52_stable_qfix_r107c12.txt.gz (same order as r107c12.sorted.lt); certificates: certificates/round52_stable_qfix_r107c12_bcert.txt.gz
+action A5on5: degree 5, order 60
+action A5on6: degree 6, order 60
+action A5on10: degree 10, order 60
+action S5on5: degree 5, order 120
+action S5on6: degree 6, order 120
+action S5on10: degree 10, order 120
+
+real	11m37.906s
+user	8m3.043s
+sys	0m0.317s
+
+V tw classes QS5=1 QA5=1 max_nodes_to_S5_witness max_restarts(any action)
+10 5 3 3 3 938 1
+11 2 35 35 35 1424965 4
+11 4 20 20 20 55961 1
+11 5 212 212 212 103305 2
+11 6 77 77 77 300030 3
+11 7 151 151 151 105830 2
+11 8 58 58 58 300196 3
+11 9 11 11 11 78643 2
+11 10 2 2 2 1408 1
+11 11 2 2 2 4908 1
+12 2 906 906 906 5656716 6
+12 3 54 54 39 2377531 6
+12 4 1407 1407 1407 1746165 5
+12 5 4575 4575 4575 4655112 6
+12 6 5217 5217 5217 25902161 9
+12 7 4984 4984 4984 5573873 6
+12 8 5705 5705 5705 1568209 5
+12 9 1550 1550 1550 825220 4
+12 10 1280 1280 1280 1756089 5
+12 11 164 164 164 702658 4
+12 12 66 66 66 300093 3
+total classes 26479 QS5=1 26479 QA5=1 26464 QA5=0 15
+witness actions (R=1): {'A5on5': 26461, 'S5on5': 26479, 'A5on6': 3}
+max time per class 13.2 s, sum of per-class times 599 s
+
+## (d) Round 48's line checker: python3 -B experiments/round48_stable_bcheck.py q/r107c12_all.cert  (49 s)
+r107c12_all.cert: 52943 certificate lines, 52943 accepted; accepted by kind {'qfix_A5on5': 26461, 'qfix_S5on5': 26479, 'qfix_A5on6': 3}; rejections {}
+
+## (e) own gauge-free check (transport52 with an empty edge list: cell relations, holonomy group of the singular graph = G, of the Sigma graph proper)
+#   ./transport52 r107c12.sorted.lt g/empty.edges q/r107c12_all.cert --group A5 ; ... --group S5
+# witness lines used: 26461 (rejected by the own check: 0)
+# witness lines used: 26479 (rejected by the own check: 0)
+
+## (f) the 15 classes outside Q_A5 against Round 51's 15 and against the T-components (section 2.1)
+QS5=1: 26479 QA5=1: 26464 QA5=0: 15
+g/r107c12.tcomp components of the 15: 15 sizes [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] members not QA5=0: 0
+g/r107c12u.tcomp components of the 15: 9 sizes [1, 1, 1, 1, 1, 1, 3, 3, 3] members not QA5=0: 0
+g/r107c12u2.tcomp components of the 15: 9 sizes [1, 1, 1, 1, 1, 1, 3, 3, 3] members not QA5=0: 0
+same 15 as Round 51: True

@@ -1,0 +1,116 @@
+# Round 52 stable, section 1: least-(V, tw)-first searches with a transient top level (down52)
+# bash experiments/round52_stable_runs.sh down S ; ... e562 S ; ... ak3 S
+
+## 1.1 validation: R107small cap 12, transient 0 and 1 (exhaustive; Round 51: 26,479 classes, same (V, tw) table)
+R107small: V=10 cap=12 moves=T,Tinv,N,Ninv,L,Linv target=9 order=V transient=0 fpbits=0 recbytes=67
+status=exhausted stored=26479 top=0 topexpanded=0 topstored=0 expanded=26479 queued=0 minV=10 secs=5.3 byV={10: 3, 11: 568, 12: 25908} minTw=2
+  (V,tw)={(10,5): 3, (11,2): 35, (11,4): 20, (11,5): 212, (11,6): 77, (11,7): 151, (11,8): 58, (11,9): 11, (11,10): 2, (11,11): 2, (12,2): 906, (12,3): 54, (12,4): 1407, (12,5): 4575, (12,6): 5217, (12,7): 4984, (12,8): 5705, (12,9): 1550, (12,10): 1280, (12,11): 164, (12,12): 66}
+  queue by V={}
+R107small: V=10 cap=12 moves=T,Tinv,N,Ninv,L,Linv target=9 order=V transient=1 fpbits=20 recbytes=67
+status=exhausted stored=1066 top=25908 topexpanded=25908 topstored=495 expanded=571 queued=0 minV=10 secs=5.4 byV={10: 3, 11: 568, 12: 25908} minTw=2
+  (V,tw)={(10,5): 3, (11,2): 35, (11,4): 20, (11,5): 212, (11,6): 77, (11,7): 151, (11,8): 58, (11,9): 11, (11,10): 2, (11,11): 2, (12,2): 906, (12,3): 54, (12,4): 1407, (12,5): 4575, (12,6): 5217, (12,7): 4984, (12,8): 5705, (12,9): 1550, (12,10): 1280, (12,11): 164, (12,12): 66}
+  queue by V={}
+
+## 1.2 E562v13 (13 vertices, tw 4; the end of certificates/round51_stable_e562_desc.path) at slack 3, cap 16, order (V, tw), top level transient
+# nice -n 10 ulimit -v 3000000; timeout 2900 ../down52 search e562_13.txt E562v13 16 T,Tinv,N,Ninv,L,Linv --target 12 --tw0 1 --order Vtw --transient 1 --fpbits 26 --timelimit 2700 --maxstates 14000000 --path E562v13_c16.path
+E562v13: V=13 cap=16 moves=T,Tinv,N,Ninv,L,Linv target=12 order=Vtw transient=1 fpbits=26 recbytes=89
+status=timelimit stored=1727830 top=8431426 topexpanded=8431426 topstored=539398 expanded=134464 queued=1053968 minV=13 secs=2700.7 byV={13: 281, 14: 20705, 15: 1167446, 16: 8431426} minTw=2
+  (V,tw)={(13,4): 44, (13,5): 32, (13,6): 22, (13,7): 93, (13,8): 49, (13,9): 16, (13,10): 23, (13,11): 2, (14,4): 2723, (14,5): 2111, (14,6): 1502, (14,7): 6276, (14,8): 3076, (14,9): 2378, (14,10): 1892, (14,11): 585, (14,12): 114, (14,13): 48, (15,2): 158, (15,4): 92002, (15,5): 81783, (15,6): 121713, (15,7): 319041, (15,8): 178492, (15,9): 166100, (15,10): 135253, (15,11): 42096, (15,12): 24101, (15,13): 5699, (15,14): 960, (15,15): 48, (16,2): 4167, (16,4): 1749244, (16,5): 900495, (16,6): 458368, (16,7): 2383086, (16,8): 576638, (16,9): 1589561, (16,10): 435241, (16,11): 236817, (16,12): 76725, (16,13): 18206, (16,14): 2150, (16,15): 728}
+  queue by V={15: 1053968}
+path: 0 moves written
+# progress (stderr):
+   expanded 7384 stored 400987 top 600684 (expanded 600684, stored 30136) minV 13 minTw 4 (300s)
+   new minimum twisted count 2 (V=15) after 672870 states
+   expanded 16311 stored 681537 top 1325729 (expanded 1325729, stored 50047) minV 13 minTw 2 (600s)
+   expanded 28098 stored 758859 top 2002707 (expanded 2002707, stored 87385) minV 13 minTw 2 (900s)
+   expanded 42131 stored 875743 top 2833400 (expanded 2833400, stored 138779) minV 13 minTw 2 (1200s)
+   expanded 54760 stored 1035892 top 3631855 (expanded 3631855, stored 206221) minV 13 minTw 2 (1500s)
+   expanded 75740 stored 1232992 top 4957034 (expanded 4957034, stored 301491) minV 13 minTw 2 (1800s)
+   expanded 96480 stored 1442938 top 6284979 (expanded 6284979, stored 399688) minV 13 minTw 2 (2100s)
+   expanded 114578 stored 1615401 top 7415319 (expanded 7415319, stored 484457) minV 13 minTw 2 (2400s)
+   expanded 134421 stored 1727602 top 8429116 (expanded 8429116, stored 539284) minV 13 minTw 2 (2700s)
+
+## 1.3 AK3 (Round 49's certified 7-vertex spine, tw 2): cap 9 (slack 2) as a validation (Round 50: exhausted, 31,971 classes)
+AK3: V=7 cap=9 moves=T,Tinv,N,Ninv,L,Linv target=6 order=Vtw transient=1 fpbits=22 recbytes=51
+status=exhausted stored=1829 top=30988 topexpanded=30988 topstored=846 expanded=983 queued=0 minV=7 secs=3.5 byV={7: 11, 8: 972, 9: 30988} minTw=2
+  (V,tw)={(7,2): 11, (8,2): 283, (8,3): 14, (8,4): 347, (8,5): 163, (8,6): 31, (8,7): 118, (8,8): 7, (8,9): 9, (9,2): 3560, (9,3): 1631, (9,4): 6137, (9,5): 6389, (9,6): 2473, (9,7): 8601, (9,8): 613, (9,9): 1566, (9,10): 18}
+  queue by V={}
+
+## 1.3 AK3 at slack 3: cap 10 (all moves, tw unrestricted), top level transient
+# nice -n 10 ulimit -v 3000000; timeout 1600 ../down52 search ../ak3.txt AK3 10 T,Tinv,N,Ninv,L,Linv --target 6 --tw0 1 --order Vtw --transient 1 --fpbits 25 --timelimit 1500 --maxstates 14000000 --path AK3_c10.path
+AK3: V=7 cap=10 moves=T,Tinv,N,Ninv,L,Linv target=6 order=Vtw transient=1 fpbits=25 recbytes=56
+status=exhausted stored=117772 top=2065684 topexpanded=2065684 topstored=52915 expanded=64857 queued=0 minV=7 secs=204.4 byV={7: 11, 8: 1005, 9: 63841, 10: 2065684} minTw=2
+  (V,tw)={(7,2): 11, (8,2): 284, (8,3): 15, (8,4): 362, (8,5): 169, (8,6): 36, (8,7): 121, (8,8): 9, (8,9): 9, (9,2): 5884, (9,3): 2024, (9,4): 16983, (9,5): 10796, (9,6): 11322, (9,7): 12518, (9,8): 2248, (9,9): 1972, (9,10): 94, (10,2): 75651, (10,3): 62926, (10,4): 302807, (10,5): 356068, (10,6): 377088, (10,7): 531438, (10,8): 167873, (10,9): 171273, (10,10): 15073, (10,11): 5487}
+  queue by V={}
+path: 0 moves written
+
+## 1.3 second check: down51 (Round 51's exact store, every class stored, no fingerprints), AK3 cap 10, order V
+# nice -n 10 ulimit -v 3000000; timeout 700 ../down51 search ../ak3.txt AK3 10 T,Tinv,N,Ninv,L,Linv --target 6 --tw0 1 --order V --timelimit 650 --maxstates 6000000 --quiet 1
+AK3: V=7 cap=10 moves=T,Tinv,N,Ninv,L,Linv target=6 order=V recbytes=56
+status=exhausted states=2130541 expanded=2130541 minV=7 secs=216.2 byV={7: 11, 8: 1005, 9: 63841, 10: 2065684} minTw=2
+  (V,tw)={(7,2): 11, (8,2): 284, (8,3): 15, (8,4): 362, (8,5): 169, (8,6): 36, (8,7): 121, (8,8): 9, (8,9): 9, (9,2): 5884, (9,3): 2024, (9,4): 16983, (9,5): 10796, (9,6): 11322, (9,7): 12518, (9,8): 2248, (9,9): 1972, (9,10): 94, (10,2): 75651, (10,3): 62926, (10,4): 302807, (10,5): 356068, (10,6): 377088, (10,7): 531438, (10,8): 167873, (10,9): 171273, (10,10): 15073, (10,11): 5487}
+
+## 1.4 other spines at slack 3 (bash experiments/round52_stable_runs.sh slack3 S), C4 first at slack 2 (Round 50: 16,422)
+# C4_c10
+C4: V=8 cap=10 moves=T,Tinv,N,Ninv,L,Linv target=7 order=Vtw transient=1 fpbits=25 recbytes=56
+status=exhausted stored=862 top=15963 topexpanded=15963 topstored=403 expanded=459 queued=0 minV=8 secs=1.6 byV={8: 5, 9: 454, 10: 15963} minTw=2
+  (V,tw)={(8,4): 5, (9,2): 6, (9,3): 24, (9,4): 162, (9,5): 90, (9,6): 119, (9,7): 41, (9,8): 9, (9,9): 3, (10,2): 162, (10,3): 540, (10,4): 2640, (10,5): 3980, (10,6): 3024, (10,7): 3730, (10,8): 885, (10,9): 912, (10,10): 66, (10,11): 24}
+  queue by V={}
+path: 0 moves written
+   new minimum twisted count 3 (V=9) after 27 states
+   new minimum twisted count 2 (V=9) after 752 states
+# C4_c11
+C4: V=8 cap=11 moves=T,Tinv,N,Ninv,L,Linv target=7 order=Vtw transient=1 fpbits=25 recbytes=62
+status=exhausted stored=91117 top=1751871 topexpanded=1751871 topstored=41212 expanded=49905 queued=0 minV=8 secs=188.5 byV={8: 8, 9: 708, 10: 49189, 11: 1751871} minTw=2
+  (V,tw)={(8,3): 2, (8,4): 5, (8,7): 1, (9,2): 7, (9,3): 79, (9,4): 190, (9,5): 142, (9,6): 150, (9,7): 93, (9,8): 36, (9,9): 11, (10,2): 410, (10,3): 2177, (10,4): 6917, (10,5): 9553, (10,6): 11349, (10,7): 9899, (10,8): 5930, (10,9): 2341, (10,10): 548, (10,11): 65, (11,2): 7851, (11,3): 39098, (11,4): 146333, (11,5): 266739, (11,6): 348084, (11,7): 407662, (11,8): 293919, (11,9): 167444, (11,10): 61022, (11,11): 12477, (11,12): 1242}
+  queue by V={}
+path: 0 moves written
+   new minimum twisted count 3 (V=9) after 27 states
+   new minimum twisted count 2 (V=10) after 5009 states
+# V20csmall_c13
+V20csmall: V=10 cap=13 moves=T,Tinv,N,Ninv,L,Linv target=9 order=Vtw transient=1 fpbits=25 recbytes=73
+status=exhausted stored=21178 top=478398 topexpanded=478398 topstored=9851 expanded=11327 queued=0 minV=10 secs=57.6 byV={10: 1, 11: 127, 12: 11199, 13: 478398} minTw=3
+  (V,tw)={(10,5): 1, (11,4): 6, (11,5): 50, (11,6): 10, (11,7): 32, (11,8): 21, (11,9): 4, (11,10): 4, (12,3): 1, (12,4): 232, (12,5): 1747, (12,6): 1145, (12,7): 3117, (12,8): 2520, (12,9): 1393, (12,10): 850, (12,11): 134, (12,12): 59, (12,13): 1, (13,3): 147, (13,4): 4123, (13,5): 34057, (13,6): 45599, (13,7): 91199, (13,8): 128389, (13,9): 77534, (13,10): 69608, (13,11): 17496, (13,12): 9307, (13,13): 775, (13,14): 164}
+  queue by V={}
+path: 0 moves written
+   new minimum twisted count 4 (V=12) after 1328 states
+   new minimum twisted count 3 (V=12) after 15793 states
+# R137small_c12
+R137small: V=9 cap=12 moves=T,Tinv,N,Ninv,L,Linv target=8 order=Vtw transient=1 fpbits=25 recbytes=67
+status=timelimit stored=239925 top=4402401 topexpanded=4402401 topstored=112194 expanded=112128 queued=15603 minV=9 secs=600.0 byV={9: 12, 10: 1498, 11: 126221, 12: 4402401} minTw=2
+  (V,tw)={(9,4): 2, (9,6): 2, (9,7): 7, (9,9): 1, (10,3): 2, (10,4): 112, (10,5): 83, (10,6): 382, (10,7): 571, (10,8): 143, (10,9): 180, (10,10): 17, (10,11): 8, (11,2): 71, (11,3): 176, (11,4): 5367, (11,5): 7048, (11,6): 25822, (11,7): 36745, (11,8): 24064, (11,9): 20184, (11,10): 4680, (11,11): 1944, (11,12): 120, (12,2): 2812, (12,3): 4500, (12,4): 135359, (12,5): 233020, (12,6): 775328, (12,7): 1186850, (12,8): 1015752, (12,9): 685581, (12,10): 259622, (12,11): 83065, (12,12): 19136, (12,13): 1376}
+  queue by V={11: 15603}
+path: 0 moves written
+   new minimum twisted count 2 (V=11) after 15462 states
+   expanded 49127 stored 173944 top 2107654 (expanded 2107654, stored 79504) minV 9 minTw 2 (300s)
+   expanded 112110 stored 239917 top 4402128 (expanded 4402128, stored 112190) minV 9 minTw 2 (600s)
+# R107small_c13
+R107small: V=10 cap=13 moves=T,Tinv,N,Ninv,L,Linv target=9 order=Vtw transient=1 fpbits=25 recbytes=73
+status=timelimit stored=616861 top=5840970 topexpanded=5840970 topstored=270045 expanded=123136 queued=223680 minV=10 secs=900.2 byV={10: 44, 11: 5121, 12: 341651, 13: 5840970} minTw=2
+  (V,tw)={(10,3): 1, (10,4): 23, (10,5): 5, (10,7): 10, (10,8): 5, (11,2): 72, (11,3): 89, (11,4): 927, (11,5): 681, (11,6): 1059, (11,7): 1367, (11,8): 538, (11,9): 290, (11,10): 93, (11,11): 2, (11,12): 3, (12,2): 2991, (12,3): 2939, (12,4): 33597, (12,5): 36873, (12,6): 61865, (12,7): 89966, (12,8): 51294, (12,9): 42940, (12,10): 15302, (12,11): 2921, (12,12): 933, (12,13): 30, (13,2): 55402, (13,3): 71608, (13,4): 618968, (13,5): 894698, (13,6): 1070757, (13,7): 1171610, (13,8): 608755, (13,9): 877565, (13,10): 271411, (13,11): 160861, (13,12): 35564, (13,13): 3771}
+  queue by V={12: 223680}
+path: 0 moves written
+   new minimum twisted count 2 (V=11) after 46 states
+   expanded 36007 stored 310476 top 1836484 (expanded 1836484, stored 119604) minV 10 minTw 2 (300s)
+   expanded 75435 stored 515143 top 3701550 (expanded 3701550, stored 219770) minV 10 minTw 2 (600s)
+   expanded 123091 stored 616837 top 5838699 (expanded 5838699, stored 270033) minV 10 minTw 2 (900s)
+# U18asmall_c13 (time limit 642 s = what was left before the 17:36 UTC deadline)
+U18asmall: V=10 cap=13 moves=T,Tinv,N,Ninv,L,Linv target=9 order=Vtw transient=1 fpbits=25 recbytes=73
+status=timelimit stored=306452 top=4906817 topexpanded=4906817 topstored=138746 expanded=114240 queued=53466 minV=10 secs=642.3 byV={10: 18, 11: 2142, 12: 165546, 13: 4906817} minTw=2
+  (V,tw)={(10,4): 3, (10,6): 4, (10,7): 11, (11,4): 120, (11,5): 26, (11,6): 504, (11,7): 786, (11,8): 334, (11,9): 332, (11,10): 33, (11,11): 7, (12,2): 1, (12,3): 3, (12,4): 3642, (12,5): 3766, (12,6): 26351, (12,7): 40499, (12,8): 38612, (12,9): 36567, (12,10): 10170, (12,11): 5448, (12,12): 431, (12,13): 56, (13,2): 51, (13,3): 404, (13,4): 68980, (13,5): 148291, (13,6): 645777, (13,7): 1241595, (13,8): 1261718, (13,9): 901684, (13,10): 332568, (13,11): 256828, (13,12): 34711, (13,13): 13824, (13,14): 386}
+  queue by V={12: 53466}
+path: 0 moves written
+   new minimum twisted count 3 (V=12) after 2591 states
+   expanded 44209 stored 236681 top 2040337 (expanded 2040337, stored 104088) minV 10 minTw 3 (300s)
+   new minimum twisted count 2 (V=12) after 274463 states
+   expanded 105319 stored 305048 top 4462775 (expanded 4462775, stored 138044) minV 10 minTw 2 (600s)
+
+## slack-3 summary table
+| spine | V₀ | slack 2 (Round 50) | cap (slack 3) | status | classes by V (top level transient) | all | least V | least tw | time |
+|---|---|---|---|---|---|---|---|---|---|
+| AK3 | 7 | 31,971 | 10 | **exhausted** | 7: 11, 8: 1,005, 9: 63,841, 10: 2,065,684 | 2,130,541 | 7 | 2 | 204 s |
+| C4 | 8 | 16,422 | 11 | **exhausted** | 8: 8, 9: 708, 10: 49,189, 11: 1,751,871 | 1,801,776 | 8 | 2 | 188 s |
+| R137small | 9 | 24,325 | 12 | **timelimit** (queued {11: 15603}) | 9: 12, 10: 1,498, 11: 126,221, 12: 4,402,401 | 4,530,132 | 9 | 2 | 600 s |
+| R107small | 10 | 26,479 | 13 | **timelimit** (queued {12: 223680}) | 10: 44, 11: 5,121, 12: 341,651, 13: 5,840,970 | 6,187,786 | 10 | 2 | 900 s |
+| U18asmall | 10 | 80,492 | 13 | **timelimit** (queued {12: 53466}) | 10: 18, 11: 2,142, 12: 165,546, 13: 4,906,817 | 5,074,523 | 10 | 2 | 642 s |
+| V20csmall | 10 | 4,326 | 13 | **exhausted** | 10: 1, 11: 127, 12: 11,199, 13: 478,398 | 489,725 | 10 | 3 | 58 s |
