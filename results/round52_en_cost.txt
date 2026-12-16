@@ -1,0 +1,206 @@
+# Round 52 en §1.1 (research/round-52-en.md): second and third implementations of the computed inputs of Theorem 1.12
+# (Round 50 segment-cost tables c+-(l) at budget 221, Round 51 bridge table).  Neither program reads Round 50/51 code or output.
+# Build: g++ -O2 -std=c++17 -o costgram experiments/round52_en_costgram.cpp; g++ -O2 -std=c++17 -o costdij experiments/round52_en_costdij.cpp
+# Runs: costgram x|X 221 0|1 ; costgram x|X 215|400 bridge 12 ; costdij x|X 60|100|120 0|1
+
+## 1. costgram (excursion grammar + Dijkstra over (matched length, phase, candidate, pending letter)) at the full budget 221
+grammar fixpoint after 14 sweeps; least nonempty excursion cost over an a-base 2, over a b-base 4
+round52_en_costgram stretch x B=221 MODE=1 positions=24 states=10374 maxlen=42
+min cost by length: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:48 14:60 15:60 16:70 17:70 18:70 19:84 20:94 21:94 22:94 23:106 24:106 25:120 26:130 27:130 28:130 29:142 30:142 31:156 32:166 33:166 34:166 35:178 36:178 37:192 38:202 39:202 40:202 41:214 42:214
+wall .031990238 s
+grammar fixpoint after 14 sweeps; least nonempty excursion cost over an a-base 2, over a b-base 4
+round52_en_costgram stretch x B=221 MODE=0 positions=24 states=9899 maxlen=41
+min cost by length: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:48 13:48 14:60 15:60 16:70 17:70 18:84 19:84 20:94 21:94 22:106 23:106 24:120 25:120 26:130 27:130 28:142 29:142 30:156 31:156 32:166 33:166 34:178 35:178 36:192 37:192 38:202 39:202 40:214 41:214
+wall .040106549 s
+grammar fixpoint after 14 sweeps; least nonempty excursion cost over an a-base 2, over a b-base 4
+round52_en_costgram stretch X B=221 MODE=1 positions=24 states=10553 maxlen=43
+min cost by length: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:12 14:60 15:60 16:68 17:68 18:68 19:68 20:92 21:92 22:92 23:92 24:104 25:104 26:128 27:128 28:128 29:128 30:140 31:140 32:164 33:164 34:164 35:164 36:176 37:176 38:200 39:200 40:200 41:200 42:212 43:212
+wall .027895833 s
+grammar fixpoint after 14 sweeps; least nonempty excursion cost over an a-base 2, over a b-base 4
+round52_en_costgram stretch X B=221 MODE=0 positions=24 states=10117 maxlen=42
+min cost by length: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:12 13:48 14:60 15:60 16:68 17:68 18:68 19:84 20:92 21:92 22:92 23:104 24:104 25:120 26:128 27:128 28:128 29:140 30:140 31:156 32:164 33:164 34:164 35:176 36:176 37:192 38:200 39:200 40:200 41:212 42:212
+wall .032085157 s
+
+## 2. comparison with results/round50_en_xfree.txt (lengths >= 1; the length-0 entry 0:8 is computed by costdij only)
+stretch X MODE=0: Round 50 maxlen 42, costgram maxlen 42, lengths compared 42, differences 0 AGREE
+stretch X MODE=1: Round 50 maxlen 43, costgram maxlen 43, lengths compared 43, differences 0 AGREE
+stretch x MODE=0: Round 50 maxlen 41, costgram maxlen 41, lengths compared 41, differences 0 AGREE
+stretch x MODE=1: Round 50 maxlen 42, costgram maxlen 42, lengths compared 42, differences 0 AGREE
+
+## 3. costgram bridge mode (bridges B for s: s B s with both copies literal, normal form P^j; cost = loss + 6 f - 9 j)
+## costgram x 215 bridge 12
+grammar fixpoint after 14 sweeps; least nonempty excursion cost over an a-base 2, over a b-base 4
+round52_en_costgram bridge mode: stretch x budget 215, states 1303
+j=0: min cost 144
+j=1: min cost 126
+j=2: min cost 126
+j=3: min cost 162
+j=4: min cost 198
+j=5: no bridge of cost <= 215
+j=6: no bridge of cost <= 215
+j=7: no bridge of cost <= 215
+j=8: no bridge of cost <= 215
+j=9: no bridge of cost <= 215
+j=10: no bridge of cost <= 215
+j=11: no bridge of cost <= 215
+j=12: no bridge of cost <= 215
+## costgram x 400 bridge 12
+grammar fixpoint after 14 sweeps; least nonempty excursion cost over an a-base 2, over a b-base 4
+round52_en_costgram bridge mode: stretch x budget 400, states 3346
+j=0: min cost 144
+j=1: min cost 126
+j=2: min cost 126
+j=3: min cost 162
+j=4: min cost 198
+j=5: min cost 234
+j=6: min cost 270
+j=7: min cost 306
+j=8: min cost 342
+j=9: min cost 378
+j=10: no bridge of cost <= 400
+j=11: no bridge of cost <= 400
+j=12: no bridge of cost <= 400
+## costgram X 215 bridge 12
+grammar fixpoint after 14 sweeps; least nonempty excursion cost over an a-base 2, over a b-base 4
+round52_en_costgram bridge mode: stretch X budget 215, states 1311
+j=0: min cost 144
+j=1: min cost 126
+j=2: min cost 126
+j=3: min cost 162
+j=4: min cost 198
+j=5: no bridge of cost <= 215
+j=6: no bridge of cost <= 215
+j=7: no bridge of cost <= 215
+j=8: no bridge of cost <= 215
+j=9: no bridge of cost <= 215
+j=10: no bridge of cost <= 215
+j=11: no bridge of cost <= 215
+j=12: no bridge of cost <= 215
+## costgram X 400 bridge 12
+grammar fixpoint after 14 sweeps; least nonempty excursion cost over an a-base 2, over a b-base 4
+round52_en_costgram bridge mode: stretch X budget 400, states 3381
+j=0: min cost 144
+j=1: min cost 126
+j=2: min cost 126
+j=3: min cost 162
+j=4: min cost 198
+j=5: min cost 234
+j=6: min cost 270
+j=7: min cost 306
+j=8: min cost 342
+j=9: min cost 378
+j=10: no bridge of cost <= 400
+j=11: no bridge of cost <= 400
+j=12: no bridge of cost <= 400
+# j >= 7 also follows from the MODE-0 table: a j-bridge gives a segment with 6j >= 42 > 41 = maxlen syllables, cost > 221.
+
+## 4. costdij (uniform-cost search over exact stack states, junk bound + return table): tables up to budget 120
+round52_en_costdij stretch x B=60 MODE=1 D=8 states=3381 expanded=3381 peakmap=623 maxlen=15
+min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:48 14:60 15:60
+round52_en_costdij stretch x B=100 MODE=1 D=8 states=69065 expanded=69065 peakmap=12845 maxlen=22
+min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:48 14:60 15:60 16:70 17:70 18:70 19:84 20:94 21:94 22:94
+round52_en_costdij stretch x B=120 MODE=1 D=8 states=388332 expanded=388332 peakmap=72054 maxlen=25
+min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:48 14:60 15:60 16:70 17:70 18:70 19:84 20:94 21:94 22:94 23:106 24:106 25:120
+round52_en_costdij stretch x B=60 MODE=0 D=8 states=3246 expanded=3246 peakmap=607 maxlen=15
+min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:48 13:48 14:60 15:60
+round52_en_costdij stretch x B=100 MODE=0 D=8 states=66363 expanded=66363 peakmap=12017 maxlen=21
+min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:48 13:48 14:60 15:60 16:70 17:70 18:84 19:84 20:94 21:94
+round52_en_costdij stretch x B=120 MODE=0 D=8 states=374563 expanded=374563 peakmap=67749 maxlen=25
+min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:48 13:48 14:60 15:60 16:70 17:70 18:84 19:84 20:94 21:94 22:106 23:106 24:120 25:120
+round52_en_costdij stretch X B=60 MODE=1 D=8 states=3521 expanded=3521 peakmap=659 maxlen=15
+min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:12 14:60 15:60
+round52_en_costdij stretch X B=100 MODE=1 D=8 states=69051 expanded=69051 peakmap=12833 maxlen=23
+min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:12 14:60 15:60 16:68 17:68 18:68 19:68 20:92 21:92 22:92 23:92
+round52_en_costdij stretch X B=120 MODE=1 D=8 states=407451 expanded=407451 peakmap=76259 maxlen=25
+min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:12 14:60 15:60 16:68 17:68 18:68 19:68 20:92 21:92 22:92 23:92 24:104 25:104
+round52_en_costdij stretch X B=60 MODE=0 D=8 states=3387 expanded=3387 peakmap=630 maxlen=15
+min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:12 13:48 14:60 15:60
+round52_en_costdij stretch X B=100 MODE=0 D=8 states=66694 expanded=66694 peakmap=12127 maxlen=22
+min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:12 13:48 14:60 15:60 16:68 17:68 18:68 19:84 20:92 21:92 22:92
+round52_en_costdij stretch X B=120 MODE=0 D=8 states=392629 expanded=392629 peakmap=71848 maxlen=25
+min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:12 13:48 14:60 15:60 16:68 17:68 18:68 19:84 20:92 21:92 22:92 23:104 24:104 25:120
+
+## 5. comparison of costdij with Round 50 (all entries of cost <= B)
+costdij x MODE=1 B=60: entries 16, Round 50 entries with cost <= B 16, AGREE
+costdij x MODE=1 B=100: entries 23, Round 50 entries with cost <= B 23, AGREE
+costdij x MODE=1 B=120: entries 26, Round 50 entries with cost <= B 26, AGREE
+costdij x MODE=0 B=60: entries 16, Round 50 entries with cost <= B 16, AGREE
+costdij x MODE=0 B=100: entries 22, Round 50 entries with cost <= B 22, AGREE
+costdij x MODE=0 B=120: entries 26, Round 50 entries with cost <= B 26, AGREE
+costdij X MODE=1 B=60: entries 16, Round 50 entries with cost <= B 16, AGREE
+costdij X MODE=1 B=100: entries 24, Round 50 entries with cost <= B 24, AGREE
+costdij X MODE=1 B=120: entries 26, Round 50 entries with cost <= B 26, AGREE
+costdij X MODE=0 B=60: entries 16, Round 50 entries with cost <= B 16, AGREE
+costdij X MODE=0 B=100: entries 23, Round 50 entries with cost <= B 23, AGREE
+costdij X MODE=0 B=120: entries 26, Round 50 entries with cost <= B 26, AGREE
+# Note: the first costdij runs of this round recorded, in MODE 0 only, segments ending with an intact stretch letter (c(11) = 0
+# instead of 12); fixed (the last letter is excused only in MODE 1); MODE 1 (the report mode) was not affected.
+
+## 6. costdij at B = 40, 80 (all four tables)
+round52_en_costdij stretch x B=40 MODE=1 D=8 states=747 expanded=747 peakmap=138 maxlen=12
+min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0
+round52_en_costdij stretch x B=80 MODE=1 D=8 states=14109 expanded=14109 peakmap=2628 maxlen=18
+min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:48 14:60 15:60 16:70 17:70 18:70
+round52_en_costdij stretch x B=40 MODE=0 D=8 states=715 expanded=715 peakmap=133 maxlen=11
+min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12
+round52_en_costdij stretch x B=80 MODE=0 D=8 states=13536 expanded=13536 peakmap=2458 maxlen=17
+min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:48 13:48 14:60 15:60 16:70 17:70
+round52_en_costdij stretch X B=40 MODE=1 D=8 states=745 expanded=745 peakmap=139 maxlen=13
+min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:12
+round52_en_costdij stretch X B=80 MODE=1 D=8 states=14587 expanded=14587 peakmap=2716 maxlen=19
+min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:12 14:60 15:60 16:68 17:68 18:68 19:68
+round52_en_costdij stretch X B=40 MODE=0 D=8 states=717 expanded=717 peakmap=132 maxlen=12
+min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:12
+round52_en_costdij stretch X B=80 MODE=0 D=8 states=14056 expanded=14056 peakmap=2574 maxlen=18
+min cost by length: 0:8 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:12 13:48 14:60 15:60 16:68 17:68 18:68
+costdij x MODE=1 B=40: entries 13, Round 50 entries with cost <= B 13, AGREE
+costdij x MODE=1 B=80: entries 19, Round 50 entries with cost <= B 19, AGREE
+costdij x MODE=0 B=40: entries 12, Round 50 entries with cost <= B 12, AGREE
+costdij x MODE=0 B=80: entries 18, Round 50 entries with cost <= B 18, AGREE
+costdij X MODE=1 B=40: entries 14, Round 50 entries with cost <= B 14, AGREE
+costdij X MODE=1 B=80: entries 20, Round 50 entries with cost <= B 20, AGREE
+costdij X MODE=0 B=40: entries 13, Round 50 entries with cost <= B 13, AGREE
+costdij X MODE=0 B=80: entries 19, Round 50 entries with cost <= B 19, AGREE
+
+## 7. costgram at lower budgets (B = 40, 60, 80, 120, 160)
+round52_en_costgram stretch x B=40 MODE=1 positions=24 states=823 maxlen=12
+min cost by length: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0
+round52_en_costgram stretch x B=60 MODE=1 positions=24 states=1310 maxlen=15
+min cost by length: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:48 14:60 15:60
+round52_en_costgram stretch x B=80 MODE=1 positions=24 states=2107 maxlen=18
+min cost by length: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:48 14:60 15:60 16:70 17:70 18:70
+round52_en_costgram stretch x B=120 MODE=1 positions=24 states=4371 maxlen=25
+min cost by length: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:48 14:60 15:60 16:70 17:70 18:70 19:84 20:94 21:94 22:94 23:106 24:106 25:120
+round52_en_costgram stretch x B=160 MODE=1 positions=24 states=6425 maxlen=31
+min cost by length: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:48 14:60 15:60 16:70 17:70 18:70 19:84 20:94 21:94 22:94 23:106 24:106 25:120 26:130 27:130 28:130 29:142 30:142 31:156
+round52_en_costgram stretch x B=40 MODE=0 positions=24 states=777 maxlen=11
+min cost by length: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12
+round52_en_costgram stretch x B=60 MODE=0 positions=24 states=1241 maxlen=15
+min cost by length: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:48 13:48 14:60 15:60
+round52_en_costgram stretch x B=80 MODE=0 positions=24 states=1953 maxlen=17
+min cost by length: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:48 13:48 14:60 15:60 16:70 17:70
+round52_en_costgram stretch x B=120 MODE=0 positions=24 states=4067 maxlen=25
+min cost by length: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:48 13:48 14:60 15:60 16:70 17:70 18:84 19:84 20:94 21:94 22:106 23:106 24:120 25:120
+round52_en_costgram stretch x B=160 MODE=0 positions=24 states=6099 maxlen=31
+min cost by length: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:48 13:48 14:60 15:60 16:70 17:70 18:84 19:84 20:94 21:94 22:106 23:106 24:120 25:120 26:130 27:130 28:142 29:142 30:156 31:156
+round52_en_costgram stretch X B=40 MODE=1 positions=24 states=815 maxlen=13
+min cost by length: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:12
+round52_en_costgram stretch X B=60 MODE=1 positions=24 states=1305 maxlen=15
+min cost by length: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:12 14:60 15:60
+round52_en_costgram stretch X B=80 MODE=1 positions=24 states=2090 maxlen=19
+min cost by length: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:12 14:60 15:60 16:68 17:68 18:68 19:68
+round52_en_costgram stretch X B=120 MODE=1 positions=24 states=4314 maxlen=25
+min cost by length: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:12 14:60 15:60 16:68 17:68 18:68 19:68 20:92 21:92 22:92 23:92 24:104 25:104
+round52_en_costgram stretch X B=160 MODE=1 positions=24 states=6523 maxlen=31
+min cost by length: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:12 14:60 15:60 16:68 17:68 18:68 19:68 20:92 21:92 22:92 23:92 24:104 25:104 26:128 27:128 28:128 29:128 30:140 31:140
+round52_en_costgram stretch X B=40 MODE=0 positions=24 states=773 maxlen=12
+min cost by length: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:12
+round52_en_costgram stretch X B=60 MODE=0 positions=24 states=1246 maxlen=15
+min cost by length: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:12 13:48 14:60 15:60
+round52_en_costgram stretch X B=80 MODE=0 positions=24 states=1954 maxlen=18
+min cost by length: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:12 13:48 14:60 15:60 16:68 17:68 18:68
+round52_en_costgram stretch X B=120 MODE=0 positions=24 states=4031 maxlen=25
+min cost by length: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:12 13:48 14:60 15:60 16:68 17:68 18:68 19:84 20:92 21:92 22:92 23:104 24:104 25:120
+round52_en_costgram stretch X B=160 MODE=0 positions=24 states=6222 maxlen=31
+min cost by length: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:12 12:12 13:48 14:60 15:60 16:68 17:68 18:68 19:84 20:92 21:92 22:92 23:104 24:104 25:120 26:128 27:128 28:128 29:140 30:140 31:156
+costgram at B = 40, 60, 80, 120, 160, four tables: 20 agree with Round 50 (entries of cost <= B, l >= 1), 0 differ

@@ -1,0 +1,163 @@
+# Round 52 en §3.3 (research/round-52-en.md): do the stored closure skeletons pump?  Signatures: Round 45 capr runs (en45/capr/runs,
+# the same closures as the en48 reruns), Cl(n, c) for n = 9..14, c = 0, 2, 4 (no Cl(12, 4)); Cl(n, 6) of this round appended below.
+
+## (a) strict run pumping: every maximal x/X-run of length >= n - 4 lengthened by one (torus classes: x^5y^2 fixed, x^(2n-1)y^2 -> x^(2n+1)y^2)
+## command: python3 experiments/round52_en_pump.py n SIG(n,c) SIG(n+1,c) ...
+n=9 -> 10: sig_en9_und.txt classes 1921 nodes 2791 end states 2120 | sig_en10_und.txt classes 1921 nodes 2791 end states 2120 | pumped images 1921 (injective: True), not classes at n+1: 0, classes at n+1 not pumped images: 0
+n=10 -> 11: sig_en10_und.txt classes 1921 nodes 2791 end states 2120 | sig_en11_und.txt classes 1921 nodes 2791 end states 2120 | pumped images 1921 (injective: True), not classes at n+1: 0, classes at n+1 not pumped images: 0
+n=11 -> 12: sig_en11_und.txt classes 1921 nodes 2791 end states 2120 | sig_en12_und.txt classes 1921 nodes 2791 end states 2120 | pumped images 1921 (injective: True), not classes at n+1: 0, classes at n+1 not pumped images: 0
+n=12 -> 13: sig_en12_und.txt classes 1921 nodes 2791 end states 2120 | sig_en13_und.txt classes 1921 nodes 2791 end states 2120 | pumped images 1921 (injective: True), not classes at n+1: 0, classes at n+1 not pumped images: 0
+n=13 -> 14: sig_en13_und.txt classes 1921 nodes 2791 end states 2120 | sig_en14_und.txt classes 1921 nodes 2791 end states 2120 | pumped images 1921 (injective: True), not classes at n+1: 0, classes at n+1 not pumped images: 0
+n=9 -> 10: sig_en9_undd2.txt classes 8047 nodes 11789 end states 8791 | sig_en10_undd2.txt classes 8047 nodes 11789 end states 8791 | pumped images 8047 (injective: True), not classes at n+1: 173, classes at n+1 not pumped images: 173
+n=10 -> 11: sig_en10_undd2.txt classes 8047 nodes 11789 end states 8791 | sig_en11_undd2.txt classes 8047 nodes 11789 end states 8791 | pumped images 8047 (injective: True), not classes at n+1: 146, classes at n+1 not pumped images: 146
+n=11 -> 12: sig_en11_undd2.txt classes 8047 nodes 11789 end states 8791 | sig_en12_undd2.txt classes 8047 nodes 11789 end states 8791 | pumped images 8047 (injective: True), not classes at n+1: 146, classes at n+1 not pumped images: 146
+n=12 -> 13: sig_en12_undd2.txt classes 8047 nodes 11789 end states 8791 | sig_en13_undd2.txt classes 8047 nodes 11789 end states 8791 | pumped images 8047 (injective: True), not classes at n+1: 146, classes at n+1 not pumped images: 146
+n=13 -> 14: sig_en13_undd2.txt classes 8047 nodes 11789 end states 8791 | sig_en14_undd2.txt classes 8047 nodes 11789 end states 8791 | pumped images 8047 (injective: True), not classes at n+1: 146, classes at n+1 not pumped images: 146
+n=9 -> 10: sig_en9_undd4.txt classes 29550 nodes 44237 end states 31748 | sig_en10_undd4.txt classes 30716 nodes 45524 end states 32983 | pumped images 29550 (injective: True), not classes at n+1: 1318, classes at n+1 not pumped images: 2484
+n=10 -> 11: sig_en10_undd4.txt classes 30716 nodes 45524 end states 32983 | sig_en11_undd4.txt classes 31855 nodes 46786 end states 34188 | pumped images 30716 (injective: True), not classes at n+1: 2285, classes at n+1 not pumped images: 3424
+n=13 -> 14: sig_en13_undd4.txt classes 34130 nodes 49304 end states 36595 | sig_en14_undd4.txt classes 35268 nodes 50564 end states 37799 | pumped images 34130 (injective: True), not classes at n+1: 5691, classes at n+1 not pumped images: 6829
+
+## (b) weak pumping (--subsets T: runs >= T lengthened by 0 or 1), with maximum matching, c = 2
+n=9 -> 10 (variants: runs >= 5 lengthened by 0/1): classes 8047 -> 8047; classes at n+1 reached 7898, new (reached by no variant) 149; classes at n with no variant among the classes at n+1 149; maximum matching 7898 (perfect: False)
+n=10 -> 11 (variants: runs >= 5 lengthened by 0/1): classes 8047 -> 8047; classes at n+1 reached 8043, new (reached by no variant) 4; classes at n with no variant among the classes at n+1 4; maximum matching 8043 (perfect: False)
+n=11 -> 12 (variants: runs >= 5 lengthened by 0/1): classes 8047 -> 8047; classes at n+1 reached 8047, new (reached by no variant) 0; classes at n with no variant among the classes at n+1 0; maximum matching 8047 (perfect: True)
+n=9 -> 10 (variants: runs >= 4 lengthened by 0/1): classes 8047 -> 8047; classes at n+1 reached 8020, new (reached by no variant) 27; classes at n with no variant among the classes at n+1 30; maximum matching 8017 (perfect: False)
+n=10 -> 11 (variants: runs >= 4 lengthened by 0/1): classes 8047 -> 8047; classes at n+1 reached 8046, new (reached by no variant) 1; classes at n with no variant among the classes at n+1 3; maximum matching 8044 (perfect: False)
+n=11 -> 12 (variants: runs >= 4 lengthened by 0/1): classes 8047 -> 8047; classes at n+1 reached 8047, new (reached by no variant) 0; classes at n with no variant among the classes at n+1 0; maximum matching 8047 (perfect: True)
+n=9 -> 10 (variants: runs >= 3 lengthened by 0/1): classes 8047 -> 8047; classes at n+1 reached 8047, new (reached by no variant) 0; classes at n with no variant among the classes at n+1 28; maximum matching 8019 (perfect: False)
+n=10 -> 11 (variants: runs >= 3 lengthened by 0/1): classes 8047 -> 8047; classes at n+1 reached 8047, new (reached by no variant) 0; classes at n with no variant among the classes at n+1 3; maximum matching 8044 (perfect: False)
+n=11 -> 12 (variants: runs >= 3 lengthened by 0/1): classes 8047 -> 8047; classes at n+1 reached 8047, new (reached by no variant) 0; classes at n with no variant among the classes at n+1 0; maximum matching 8047 (perfect: True)
+
+## (c) skeleton counts (python3 experiments/round52_en_skelcount.py 3 SIG ...)
+# c = 0, n = 9..14:
+T=3: skeletons 1907; per-file skeleton counts [1907, 1907, 1907, 1907, 1907, 1907]; skeletons with the same class count in all files 1907
+# c = 2, n = 9..14:
+T=3: skeletons 7605; per-file skeleton counts [7605, 7605, 7604, 7604, 7604, 7604]; skeletons with the same class count in all files 7543
+   X*Yx*yyyXyyyXyyXyyXYYxYYYxYx*Y [1, 1, 0, 0, 0, 0]
+   X*Yx*YxYYYxYYXyyXyyXyyyXyyyx*Y [1, 1, 2, 2, 2, 2]
+   X*Yx*yxyXYxYYYxYYYYxyyXyyyx*Y [1, 2, 2, 2, 2, 2]
+   X*Yx*yxyXYYxYYYxYXYxyyXyyyx*Y [1, 2, 2, 2, 2, 2]
+   X*Yx*yyxYYxYYYxYYYxYxyXyyyx*Y [1, 2, 2, 2, 2, 2]
+   X*Yx*yxYYYYxYYYxYXyyyyXyyyx*Y [1, 2, 2, 2, 2, 2]
+   X*YXYxYYYxYYXyxyXyyyXyyX*yx*y [1, 2, 2, 2, 2, 2]
+   X*Yx*YYxYYYxYXyXyyyXyyyXyyx*Y [1, 2, 2, 2, 2, 2]
+   X*Yx*yxYYxYYYxYYYxyyXyyyx*Y [1, 2, 2, 2, 2, 2]
+   X*Yx*YxYYYxYYXyyXyyyXyyyXyx*Y [1, 2, 2, 2, 2, 2]
+   X*Yx*yxYYYxYYYxyXyyyx*Y [1, 2, 2, 2, 2, 2]
+   X*Yx*yxYxYYYxYYYxYYxyyXyyyx*Y [1, 2, 2, 2, 2, 2]
+# c = 2, n = 11..14:
+T=3: skeletons 7604; per-file skeleton counts [7604, 7604, 7604, 7604]; skeletons with the same class count in all files 7604
+# c = 4, n = 9, 10, 11, 13, 14:
+T=3: skeletons 27079; per-file skeleton counts [27073, 27077, 27078, 27077, 27077]; skeletons with the same class count in all files 25532
+   X*YYX*YYX*YYX*YYXXYYY [0, 0, 1, 0, 0]
+   X*YXYYYXYYxyyxYXyxyyyxyyyyX*yx*y [0, 1, 1, 2, 3]
+   X*YXYYYXYYxyyxYXyyxyyyxyXyX*yx*y [0, 1, 1, 2, 3]
+   X*Yx*YYYXYYYXYYXYYXYXyxyyyxyyx*Y [0, 1, 1, 2, 3]
+   X*YXYYYXYYxyyxyxyyyxyyyxyyX*yx*y [0, 1, 1, 2, 3]
+   X*YXYYYXYYxyyxyyxyyyxyyyX*yx*y [0, 1, 1, 2, 3]
+   X*Yx*YYYXYYYx*YX*yyy [1, 0, 0, 0, 0]
+   X*Yx*yxYYXYYYXYxYXYXyxyyyxyyx*Y [1, 1, 2, 3, 3]
+   X*Yx*YYXYYXYYYXYYYXXyxyyyxyyx*Y [1, 1, 2, 3, 3]
+   X*YXYYYXYYxYXyyxyyyxyXyxyX*yx*y [1, 1, 2, 3, 3]
+   X*YXYYYXYYYYXYXyxyyyxyyXyX*yx*y [1, 1, 2, 3, 3]
+   X*YXYYYXYYxyyyxyyyxyyX*yx*y [1, 1, 2, 3, 3]
+
+## (b') weak pumping T = 5, c = 2, n = 12 -> 13 -> 14
+n=12 -> 13 (variants: runs >= 5 lengthened by 0/1): classes 8047 -> 8047; classes at n+1 reached 8047, new (reached by no variant) 0; classes at n with no variant among the classes at n+1 0; maximum matching 8047 (perfect: True)
+n=13 -> 14 (variants: runs >= 5 lengthened by 0/1): classes 8047 -> 8047; classes at n+1 reached 8047, new (reached by no variant) 0; classes at n with no variant among the classes at n+1 0; maximum matching 8047 (perfect: True)
+
+## (d) c = 6 (this round's runs, scratch en52/capr/rerun): strict pumping 9 -> 10 and skeleton counts
+n=9 -> 10: sig_en9_undd6.txt classes 104618 nodes 159525 end states 111481 | sig_en10_undd6.txt classes 108896 nodes 164283 end states 115915 | pumped images 104618 (injective: True), not classes at n+1: 5530, classes at n+1 not pumped images: 9808
+T=3: skeletons 94370; per-file skeleton counts [94347, 94287]; skeletons with the same class count in all files 89868
+
+## (e) the f0 slice: Round 47's exact slices S0(n) (f0slice n 2n+22, files all_n{n}_C{2n+22}.txt of scratch en47/f0), n = 9..20
+## (e1) strict run pumping (python3 experiments/round52_en_pump.py --words n S0(n) S0(n+1) ...): injective, but NOT the right rule (x-pieces of split runs are short)
+n=9 -> 10: all_n9_C40.txt classes 19274 nodes 0 end states 0 | all_n10_C42.txt classes 20278 nodes 0 end states 0 | pumped images 19274 (injective: True), not classes at n+1: 842, classes at n+1 not pumped images: 1846
+n=10 -> 11: all_n10_C42.txt classes 20278 nodes 0 end states 0 | all_n11_C44.txt classes 21282 nodes 0 end states 0 | pumped images 20278 (injective: True), not classes at n+1: 1744, classes at n+1 not pumped images: 2748
+n=11 -> 12: all_n11_C44.txt classes 21282 nodes 0 end states 0 | all_n12_C46.txt classes 22286 nodes 0 end states 0 | pumped images 21282 (injective: True), not classes at n+1: 2748, classes at n+1 not pumped images: 3752
+n=12 -> 13: all_n12_C46.txt classes 22286 nodes 0 end states 0 | all_n13_C48.txt classes 23290 nodes 0 end states 0 | pumped images 22286 (injective: True), not classes at n+1: 3752, classes at n+1 not pumped images: 4756
+n=13 -> 14: all_n13_C48.txt classes 23290 nodes 0 end states 0 | all_n14_C50.txt classes 24294 nodes 0 end states 0 | pumped images 23290 (injective: True), not classes at n+1: 4756, classes at n+1 not pumped images: 5760
+n=14 -> 15: all_n14_C50.txt classes 24294 nodes 0 end states 0 | all_n15_C52.txt classes 25298 nodes 0 end states 0 | pumped images 24294 (injective: True), not classes at n+1: 5760, classes at n+1 not pumped images: 6764
+n=15 -> 16: all_n15_C52.txt classes 25298 nodes 0 end states 0 | all_n16_C54.txt classes 26302 nodes 0 end states 0 | pumped images 25298 (injective: True), not classes at n+1: 6764, classes at n+1 not pumped images: 7768
+n=16 -> 17: all_n16_C54.txt classes 26302 nodes 0 end states 0 | all_n17_C56.txt classes 27306 nodes 0 end states 0 | pumped images 26302 (injective: True), not classes at n+1: 7768, classes at n+1 not pumped images: 8772
+n=17 -> 18: all_n17_C56.txt classes 27306 nodes 0 end states 0 | all_n18_C58.txt classes 28310 nodes 0 end states 0 | pumped images 27306 (injective: True), not classes at n+1: 8772, classes at n+1 not pumped images: 9776
+n=18 -> 19: all_n18_C58.txt classes 28310 nodes 0 end states 0 | all_n19_C60.txt classes 29314 nodes 0 end states 0 | pumped images 28310 (injective: True), not classes at n+1: 9776, classes at n+1 not pumped images: 10780
+n=19 -> 20: all_n19_C60.txt classes 29314 nodes 0 end states 0 | all_n20_C62.txt classes 30318 nodes 0 end states 0 | pumped images 29314 (injective: True), not classes at n+1: 10780, classes at n+1 not pumped images: 11784
+## (e2) pumping relation without c-literal flags: lengthen ONE x-run and ONE X-run by one letter (python3 experiments/round52_en_pump.py --words --subsets 0 n S0(n) S0(n+1) ...)
+n=9 -> 10 (variants: one x-run and one X-run lengthened by 1): classes 19274 -> 20278; classes at n+1 reached 20276, new (reached by no variant) 2; classes at n with no variant among the classes at n+1 2; maximum matching 19272 (perfect: False)
+   new class at n+1: XYXYYXYXYxyyxyxyyxY
+   new class at n+1: XYYYXYYYXyxyyyxy
+   dead class at n: XYXYYXYXYxyyxyxyyxY
+n=10 -> 11 (variants: one x-run and one X-run lengthened by 1): classes 20278 -> 21282; classes at n+1 reached 21280, new (reached by no variant) 2; classes at n with no variant among the classes at n+1 2; maximum matching 20276 (perfect: False)
+   new class at n+1: XYXYYXYXYxyyxyxyyxY
+   new class at n+1: XYYYXYYYXyxyyyxy
+   dead class at n: XYXYYXYXYxyyxyxyyxY
+n=11 -> 12 (variants: one x-run and one X-run lengthened by 1): classes 21282 -> 22286; classes at n+1 reached 22284, new (reached by no variant) 2; classes at n with no variant among the classes at n+1 2; maximum matching 21280 (perfect: False)
+   new class at n+1: XYXYYXYXYxyyxyxyyxY
+   new class at n+1: XYYYXYYYXyxyyyxy
+   dead class at n: XYXYYXYXYxyyxyxyyxY
+n=12 -> 13 (variants: one x-run and one X-run lengthened by 1): classes 22286 -> 23290; classes at n+1 reached 23288, new (reached by no variant) 2; classes at n with no variant among the classes at n+1 2; maximum matching 22284 (perfect: False)
+   new class at n+1: XYXYYXYXYxyyxyxyyxY
+   new class at n+1: XYYYXYYYXyxyyyxy
+   dead class at n: XYXYYXYXYxyyxyxyyxY
+n=13 -> 14 (variants: one x-run and one X-run lengthened by 1): classes 23290 -> 24294; classes at n+1 reached 24292, new (reached by no variant) 2; classes at n with no variant among the classes at n+1 2; maximum matching 23288 (perfect: False)
+   new class at n+1: XYXYYXYXYxyyxyxyyxY
+   new class at n+1: XYYYXYYYXyxyyyxy
+   dead class at n: XYXYYXYXYxyyxyxyyxY
+n=14 -> 15 (variants: one x-run and one X-run lengthened by 1): classes 24294 -> 25298; classes at n+1 reached 25296, new (reached by no variant) 2; classes at n with no variant among the classes at n+1 2; maximum matching 24292 (perfect: False)
+   new class at n+1: XYXYYXYXYxyyxyxyyxY
+   new class at n+1: XYYYXYYYXyxyyyxy
+   dead class at n: XYXYYXYXYxyyxyxyyxY
+n=15 -> 16 (variants: one x-run and one X-run lengthened by 1): classes 25298 -> 26302; classes at n+1 reached 26300, new (reached by no variant) 2; classes at n with no variant among the classes at n+1 2; maximum matching 25296 (perfect: False)
+   new class at n+1: XYXYYXYXYxyyxyxyyxY
+   new class at n+1: XYYYXYYYXyxyyyxy
+   dead class at n: XYXYYXYXYxyyxyxyyxY
+n=16 -> 17 (variants: one x-run and one X-run lengthened by 1): classes 26302 -> 27306; classes at n+1 reached 27304, new (reached by no variant) 2; classes at n with no variant among the classes at n+1 2; maximum matching 26300 (perfect: False)
+   new class at n+1: XYXYYXYXYxyyxyxyyxY
+   new class at n+1: XYYYXYYYXyxyyyxy
+   dead class at n: XYXYYXYXYxyyxyxyyxY
+n=17 -> 18 (variants: one x-run and one X-run lengthened by 1): classes 27306 -> 28310; classes at n+1 reached 28308, new (reached by no variant) 2; classes at n with no variant among the classes at n+1 2; maximum matching 27304 (perfect: False)
+   new class at n+1: XYXYYXYXYxyyxyxyyxY
+   new class at n+1: XYYYXYYYXyxyyyxy
+   dead class at n: XYXYYXYXYxyyxyxyyxY
+n=18 -> 19 (variants: one x-run and one X-run lengthened by 1): classes 28310 -> 29314; classes at n+1 reached 29312, new (reached by no variant) 2; classes at n with no variant among the classes at n+1 2; maximum matching 28308 (perfect: False)
+   new class at n+1: XYXYYXYXYxyyxyxyyxY
+   new class at n+1: XYYYXYYYXyxyyyxy
+   dead class at n: XYXYYXYXYxyyxyxyyxY
+n=19 -> 20 (variants: one x-run and one X-run lengthened by 1): classes 29314 -> 30318; classes at n+1 reached 30316, new (reached by no variant) 2; classes at n with no variant among the classes at n+1 2; maximum matching 29312 (perfect: False)
+   new class at n+1: XYXYYXYXYxyyxyxyyxY
+   new class at n+1: XYYYXYYYXyxyyyxy
+   dead class at n: XYXYYXYXYxyyxyxyyxY
+## (e3) independent second check, deletion direction (python3 experiments/round52_en_f0depump.py n S0(n) S0(n+1) ..., own canonical form)
+n=10 -> 11: |S(n)| = 20278, |S(n+1)| = 21282, difference 1004; words of S(n+1) without a depumping into S(n): 2 XYXYYXYXYxyyxyxyyxY XYYYXYYYXyxyyyxy
+n=11 -> 12: |S(n)| = 21282, |S(n+1)| = 22286, difference 1004; words of S(n+1) without a depumping into S(n): 2 XYXYYXYXYxyyxyxyyxY XYYYXYYYXyxyyyxy
+n=12 -> 13: |S(n)| = 22286, |S(n+1)| = 23290, difference 1004; words of S(n+1) without a depumping into S(n): 2 XYXYYXYXYxyyxyxyyxY XYYYXYYYXyxyyyxy
+n=13 -> 14: |S(n)| = 23290, |S(n+1)| = 24294, difference 1004; words of S(n+1) without a depumping into S(n): 2 XYXYYXYXYxyyxyxyyxY XYYYXYYYXyxyyyxy
+n=14 -> 15: |S(n)| = 24294, |S(n+1)| = 25298, difference 1004; words of S(n+1) without a depumping into S(n): 2 XYXYYXYXYxyyxyxyyxY XYYYXYYYXyxyyyxy
+n=15 -> 16: |S(n)| = 25298, |S(n+1)| = 26302, difference 1004; words of S(n+1) without a depumping into S(n): 2 XYXYYXYXYxyyxyxyyxY XYYYXYYYXyxyyyxy
+n=16 -> 17: |S(n)| = 26302, |S(n+1)| = 27306, difference 1004; words of S(n+1) without a depumping into S(n): 2 XYXYYXYXYxyyxyxyyxY XYYYXYYYXyxyyyxy
+n=17 -> 18: |S(n)| = 27306, |S(n+1)| = 28310, difference 1004; words of S(n+1) without a depumping into S(n): 2 XYXYYXYXYxyyxyxyyxY XYYYXYYYXyxyyyxy
+n=18 -> 19: |S(n)| = 28310, |S(n+1)| = 29314, difference 1004; words of S(n+1) without a depumping into S(n): 2 XYXYYXYXYxyyxyxyyxY XYYYXYYYXyxyyyxy
+n=19 -> 20: |S(n)| = 29314, |S(n+1)| = 30318, difference 1004; words of S(n+1) without a depumping into S(n): 2 XYXYYXYXYxyyxyxyyxY XYYYXYYYXyxyyyxy
+# n = 9 -> 10 line of (e3) from a separate first call: n=9 -> 10: |S(n)| = 19274, |S(n+1)| = 20278, difference 1004; words of S(n+1) without a depumping into S(n): 2 XYXYYXYXYxyyxyxyyxY XYYYXYYYXyxyyyxy
+# Reading: for every n = 9..19, every word of S0(n+1) except the two n-independent words XYYYXYYYXyxyyyxy (= W_E up to rotation/inversion) and
+# XYXYYXYXYxyyxyxyyxY arises from a word of S0(n) by lengthening one x-run and one X-run; every word of S0(n) except these two has such an image in
+# S0(n+1); a matching of size |S0(n)| - 2 exists, so with the two fixed words S0(n) -> S0(n+1) has an injective pumping, and the 1,004 surplus words
+# per step are further images.  Not shown: that the c-literal pumping of Round 51 Lemma 1.9 (frame f0) maps S0(n) INTO S0(n+1).
+## (e4) the same two tests at n = 30 -> 31, 39 -> 40, 59 -> 60 (Round 47's slices all_n30_C82 ... all_n60_C142)
+n=30 -> 31 (variants: one x-run and one X-run lengthened by 1): classes 40358 -> 41362; classes at n+1 reached 41360, new (reached by no variant) 2; classes at n with no variant among the classes at n+1 2; maximum matching 40356 (perfect: False)
+   new class at n+1: XYXYYXYXYxyyxyxyyxY
+   new class at n+1: XYYYXYYYXyxyyyxy
+   dead class at n: XYXYYXYXYxyyxyxyyxY
+n=39 -> 40 (variants: one x-run and one X-run lengthened by 1): classes 49394 -> 50398; classes at n+1 reached 50396, new (reached by no variant) 2; classes at n with no variant among the classes at n+1 2; maximum matching 49392 (perfect: False)
+   new class at n+1: XYXYYXYXYxyyxyxyyxY
+   new class at n+1: XYYYXYYYXyxyyyxy
+   dead class at n: XYXYYXYXYxyyxyxyyxY
+n=59 -> 60 (variants: one x-run and one X-run lengthened by 1): classes 69474 -> 70478; classes at n+1 reached 70476, new (reached by no variant) 2; classes at n with no variant among the classes at n+1 2; maximum matching 69472 (perfect: False)
+   new class at n+1: XYXYYXYXYxyyxyxyyxY
+   new class at n+1: XYYYXYYYXyxyyyxy
+   dead class at n: XYXYYXYXYxyyxyxyyxY
+n=30 -> 31: |S(n)| = 40358, |S(n+1)| = 41362, difference 1004; words of S(n+1) without a depumping into S(n): 2 XYXYYXYXYxyyxyxyyxY XYYYXYYYXyxyyyxy
+n=39 -> 40: |S(n)| = 49394, |S(n+1)| = 50398, difference 1004; words of S(n+1) without a depumping into S(n): 2 XYXYYXYXYxyyxyxyyxY XYYYXYYYXyxyyyxy
+n=59 -> 60: |S(n)| = 69474, |S(n+1)| = 70478, difference 1004; words of S(n+1) without a depumping into S(n): 2 XYXYYXYXYxyyxyxyyxY XYYYXYYYXyxyyyxy
+# Same reading at these n: the two fixed words are the only exceptions; matching of size |S0(n)| - 2.

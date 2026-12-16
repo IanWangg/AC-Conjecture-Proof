@@ -1,0 +1,111 @@
+# Round 52 en §3 (research/round-52-en.md): raised-cap closures Cl(n, c), guarded 128-bit engine (experiments/round40_en_open.cpp
+# rebuilt by experiments/round48_en_guard.py), run script experiments/round40_en_run.sh with WLX = 2n+20+c, LX = 2n+22+c, TAGX = dc,
+# mode und, seeds en{n}_s12.seeds (Round 48); nice -n 10, ulimit -v 3000000, timeout 5400 s.  Signatures in scratch en52/capr/rerun/.
+# Whitehead test: python3 experiments/round51_en_whitehead.py n SIG; other torus words: python3 experiments/round52_en_othertorus.py SIG
+
+## Cl(9, 6): summary lines of the run (run_en9_undd6.txt, all '#' lines after the start)
+# round36_torus_open exacttorus=1 wl<=44 bwl<=44 L=46 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: runs/en9_s12.seeds
+# seeds 10: torus partners skipped 6, partner WL > 44 skipped 0; seed T(2,P) reflections checked 6 (outside D: 0); seed frame coincidences outside D 0; start nodes 4 (classes 4)
+# Round 48: exact torus family start word of 90 letters processed unpacked
+# Round 48: exact torus family start word of 168 letters processed unpacked
+# nodes 159525 (by depth: 1:4 2:503 3:3147 4:18519 5:35637 6:59307 7:27009 8:12739 9:1660 10:783 11:99 12:100 13:10 14:8; by kind: plain:159282 torus-reentry:243), classes 104618, frozen-family searches 104619 (hit budget: 0; skipped as explored components: 54906), states 747762, recorded states 747565
+# torus states met: T(2,17):90669 T(2,5):20813
+# torus re-entry nodes created 243 (hub partners 0): T(2,17):4 T(2,5):239
+# hub classes met 1; hub nodes 1; Lemma-S T(2,.) partner tests 1: R in D 0, R outside D 1 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 1, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 48 guard: exact torus family start words longer than 60 letters (processed unpacked): 2
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 0, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 0, directed fallback 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 8, shortened 8, to length <= L 8, plateau steps 0, descended word in an explored component (not re-explored) 1
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 2), words 0, block sequences 0; re-entries into a known family skipped 241, spawns into a known family 111234, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 1; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 111482, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 822.4s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 104619 (budget-full 0), classes with a component 104618, (class, double coset D F Stab(W)) pairs 104618, distinct T(2,.) end states 111481, nodes not processed (depth/maxnodes) 0
+# family test (cap 50, budget 100000): classes 104618 (Stab infinite/large: 0), (component pair, tau) triples 104635, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+# Round 40: Whitehead-minimal words longer than the torus levels (exact torus_info used): 0, of them torus 0
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 0, connected 0, fallbacks to the directed search (words > 60) 0
+## Whitehead test
+capr/rerun/c6_n9/runs/sig_en9_undd6.txt: n=9; (end state, alpha) pairs 222962; end states with transported partner in f1 / f0 111481; ('Aut.R_n', 'signed-permutation image') 90668; ('Aut.W_E', 'NOT a signed-permutation image') 622; ('Aut.W_E', 'signed-permutation image') 20191
+   Aut.R_n: transported frame D-cosets {((-2, 1), (-3, 1)): 181336} (1 coset(s))
+   Aut.W_E: transported frame D-cosets {((-2, 1), (-3, 1)): 41626} (1 coset(s))
+## non-signed-permutation torus end states
+# capr/rerun/c6_n9/runs/sig_en9_undd6.txt: 622 end states with a torus word that is not a signed-permutation image of W_E or R_9; 2 distinct words (up to rotation, inversion)
+# by length: {19: 2}
+XYXYYXYXYxyyxyxyyxY len 19 x407 orbit-min-length 7 key XXXXXYY = key(W_E)
+XYxYxYYxYxYXyyXyXyy len 19 x215 orbit-min-length 7 key XXXXXYY = key(W_E)
+
+## Cl(9, 8), full run: stopped by the researcher (kill of the engine PID) after 1,327 s at node 143,000 of 354,848 created
+## (frontier still growing, VmHWM 770 MB; projected beyond the 90-minute limit); no signature written.
+
+## Cl(10, 6): summary lines of the run (run_en10_undd6.txt); VmHWM 659004 kB
+# round36_torus_open exacttorus=1 wl<=46 bwl<=46 L=48 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: runs/en10_s12.seeds
+# seeds 10: torus partners skipped 6, partner WL > 46 skipped 0; seed T(2,P) reflections checked 6 (outside D: 0); seed frame coincidences outside D 0; start nodes 4 (classes 4)
+# Round 48: exact torus family start word of 99 letters processed unpacked
+# Round 48: exact torus family start word of 188 letters processed unpacked
+# nodes 164283 (by depth: 1:4 2:505 3:3152 4:18693 5:36295 6:60887 7:28112 8:13502 9:1806 10:943 11:150 12:192 13:22 14:20; by kind: plain:164030 torus-reentry:253), classes 108896, frozen-family searches 108897 (hit budget: 0; skipped as explored components: 55386), states 769842, recorded states 769665
+# torus states met: T(2,19):93779 T(2,5):22137
+# torus re-entry nodes created 253 (hub partners 0): T(2,19):4 T(2,5):249
+# hub classes met 1; hub nodes 1; Lemma-S T(2,.) partner tests 1: R in D 0, R outside D 1 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 1, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 48 guard: exact torus family start words longer than 60 letters (processed unpacked): 2
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 0, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 0, directed fallback 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 8, shortened 8, to length <= L 8, plateau steps 0, descended word in an explored component (not re-explored) 1
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 2), words 0, block sequences 0; re-entries into a known family skipped 251, spawns into a known family 115658, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 1; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 115916, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 1201.0s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 108897 (budget-full 0), classes with a component 108896, (class, double coset D F Stab(W)) pairs 108896, distinct T(2,.) end states 115915, nodes not processed (depth/maxnodes) 0
+# family test (cap 52, budget 100000): classes 108896 (Stab infinite/large: 0), (component pair, tau) triples 108911, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+# Round 40: Whitehead-minimal words longer than the torus levels (exact torus_info used): 0, of them torus 0
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 0, connected 0, fallbacks to the directed search (words > 60) 0
+EXIT 0
+## Whitehead test
+capr/rerun/c6_n10/runs/sig_en10_undd6.txt: n=10; (end state, alpha) pairs 231830; end states with transported partner in f1 / f0 115915; ('Aut.R_n', 'signed-permutation image') 93778; ('Aut.W_E', 'NOT a signed-permutation image') 656; ('Aut.W_E', 'signed-permutation image') 21481
+   Aut.R_n: transported frame D-cosets {((-2, 1), (-3, 1)): 187556} (1 coset(s))
+   Aut.W_E: transported frame D-cosets {((-2, 1), (-3, 1)): 44274} (1 coset(s))
+## non-signed-permutation torus end states
+# capr/rerun/c6_n10/runs/sig_en10_undd6.txt: 656 end states with a torus word that is not a signed-permutation image of W_E or R_10; 2 distinct words (up to rotation, inversion)
+# by length: {19: 2}
+XYXYYXYXYxyyxyxyyxY len 19 x429 orbit-min-length 7 key XXXXXYY = key(W_E)
+XYxYxYYxYxYXyyXyXyy len 19 x227 orbit-min-length 7 key XXXXXYY = key(W_E)
+
+## Cl(9, 8) PARTIAL (--maxnodes 150000; NOT A CLOSURE: 715,856 spawns refused at the node cap): summary lines; VmHWM 667284 kB
+# round36_torus_open exacttorus=1 wl<=46 bwl<=46 L=48 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: runs/en9_s12.seeds
+# seeds 10: torus partners skipped 6, partner WL > 46 skipped 0; seed T(2,P) reflections checked 6 (outside D: 0); seed frame coincidences outside D 0; start nodes 4 (classes 4)
+# Round 48: exact torus family start word of 90 letters processed unpacked
+# Round 48: exact torus family start word of 181 letters processed unpacked
+# nodes 150000 (by depth: 1:4 2:1389 3:6555 4:39439 5:98789 6:3824; by kind: plain:149044 torus-reentry:956), classes 99815, frozen-family searches 99831 (hit budget: 0; skipped as explored components: 50169), states 1100411, recorded states 1099365
+# torus states met: T(2,17):89596 T(2,5):15205
+# torus re-entry nodes created 956 (hub partners 0): T(2,17):4 T(2,5):952
+# hub classes met 1; hub nodes 1; Lemma-S T(2,.) partner tests 1: R in D 0, R outside D 1 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 1, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 48 guard: exact torus family start words longer than 60 letters (processed unpacked): 2
+# Round 37: states not expanded because the node cap --maxnodes 150000 was reached: 715856 (NOT A CLOSURE)
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 844, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 0, directed fallback 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 24, shortened 24, to length <= L 24, plateau steps 0, descended word in an explored component (not re-explored) 16
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 2), words 0, block sequences 0; re-entries into a known family skipped 954, spawns into a known family 32800, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 1; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 104801, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 836.2s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 99831 (budget-full 0), classes with a component 99815, (class, double coset D F Stab(W)) pairs 99815, distinct T(2,.) end states 104785, nodes not processed (depth/maxnodes) 0
+# family test (cap 52, budget 100000): classes 99815 (Stab infinite/large: 0), (component pair, tau) triples 99866, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+# Round 40: Whitehead-minimal words longer than the torus levels (exact torus_info used): 0, of them torus 0
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 0, connected 0, fallbacks to the directed search (words > 60) 0
+EXIT 0
+## Whitehead test
+capr/rerun/c8_n9/runs/sig_en9_undd8.txt: n=9; (end state, alpha) pairs 209570; end states with transported partner in f1 / f0 104785; ('Aut.R_n', 'signed-permutation image') 89580; ('Aut.W_E', 'NOT a signed-permutation image') 64; ('Aut.W_E', 'signed-permutation image') 15141
+   Aut.R_n: transported frame D-cosets {((-2, 1), (-3, 1)): 179160} (1 coset(s))
+   Aut.W_E: transported frame D-cosets {((-2, 1), (-3, 1)): 30410} (1 coset(s))
+## non-signed-permutation torus end states
+# capr/rerun/c8_n9/runs/sig_en9_undd8.txt: 64 end states with a torus word that is not a signed-permutation image of W_E or R_9; 2 distinct words (up to rotation, inversion)
+# by length: {19: 2}
+XYXYYXYXYxyyxyxyyxY len 19 x24 orbit-min-length 7 key XXXXXYY = key(W_E)
+XYxYxYYxYxYXyyXyXyy len 19 x40 orbit-min-length 7 key XXXXXYY = key(W_E)

@@ -1,0 +1,141 @@
+# Round 52 en §2.3 (research/round-52-en.md): finite-quotient family test for the frozen classes of Cl(9, 0)
+# Closure: en48 rerun r17_n9_und_b3dbc9b1 (Cl(9, 0), 1,921 classes, 2,120 end states).  Commands:
+#   python3 experiments/round52_en_torusorbit.py ... > torusorbit_48.txt     (Aut-orbits of x^5y^2 and x^17y^2, cyclic words <= 48)
+#   python3 experiments/round52_en_famcand.py SIG torusorbit_48.txt n9c0     (candidates and controls)
+#   permsep 5,6,7 < n9c0.cand > n9c0.cand.out ; permsep 5,6,7 < n9c0.ctrl > n9c0.ctrl.out   (experiments/round52_en_permsep.cpp)
+#   python3 experiments/round52_en_permcheck.py certificates/round52_en_permsep_n9c0.txt.gz   (independent line check)
+#   python3 experiments/round52_en_famxref.py n9c0.cand.out c2:SIG(9,2) c4:SIG(9,4) c6:SIG(9,6)
+
+## torus orbit lists
+# Aut-orbit of x^5 y^2: 850 cyclic words (up to rotation, inversion) of length <= 48
+# words with P=5: 850, with P=17: 142
+
+## candidates
+en48/rerun/r17_n9_und_b3dbc9b1/runs/sig_en9_und.txt: classes 1921; candidate torus partners (det +-1, not met) 68655; met torus partners in the list (controls) 2120
+
+## permsep: degrees used per class (permsep stops once every candidate of a class is separated; a count S_K:0 means
+## degree K was not run, not that there is no homomorphism)
+classes 1921: S7 run: 1755, all candidates separated by S5, S6 (S7 not run): 70, all candidates separated by S5 (S6, S7 not run): 96
+
+## independent check of the certificates
+certificates verified 52531, failed 0, open lines 16124
+certificates verified 0, failed 0, open lines 2120
+
+## tally and cross-reference of the OPEN candidates with the raised-cap closures of n = 9
+candidates: 68655
+classes: 1921
+open, not met (length 10): 533
+open, not met (length 11): 1
+open, not met (length 12): 62
+open, not met (length 13): 977
+open, not met (length 16): 548
+open, not met (length 17): 28
+open, not met (length 18): 14
+open, not met (length 19): 2054
+open, not met (length 20): 2
+open, not met (length 21): 65
+open, not met (length 22): 368
+open, not met (length 23): 15
+open, not met (length 24): 1
+open, not met (length 25): 1622
+open, not met (length 27): 16
+open, not met (length 28): 935
+open, not met (length 29): 4
+open, not met (length 30): 21
+open, not met (length 31): 1203
+open, not met (length 34): 1095
+open, not met (length 35): 3
+open, not met (length 36): 1
+open, not met (length 37): 1920
+open, not met (length 39): 12
+open, not met (length 40): 860
+open, not met (length 43): 2077
+open, not met (length 45): 1
+open, not met (length 46): 632
+open, not met (length 47): 1
+open, not met (length 48): 13
+open, not met (length 7): 990
+open, not met (length 9): 50
+separated by S_5: 32957
+separated by S_6: 4895
+separated by S_7: 14679
+# open and not met (first 40):
+xxxxxxxxyxYYYxYYYxyXyyXXXXXXXXY XXXyxxy
+xxxxxxxxyxYYYxYYYxyXyyXXXXXXXXY XYXYXyxyxy
+xxxxxxxxyxYYYxYYYxyXyyXXXXXXXXY XYxYxYxYxY
+xxxxxxxxyxYYYxYYYxyXyyXXXXXXXXY XyXyXyXyXyyy
+xxxxxxxxyxYYYxYYYxyXyyXXXXXXXXY XXyyXyyXyyXyy
+xxxxxxxxyxYYYxYYYxyXyyXXXXXXXXY XYxYXyyXyyXyy
+xxxxxxxxyxYYYxYYYxyXyyXXXXXXXXY XXXyXXXyxYxxxYxy
+xxxxxxxxyxYYYxYYYxyXyyXXXXXXXXY XYxYYYYxYXyyyyXyyyy
+xxxxxxxxyxYYYxYYYxyXyyXXXXXXXXY XYxYxYxYYxYxYxYXyyXyXyXyy
+xxxxxxxxyxYYYxYYYxyXyyXXXXXXXXY XYxYxYxYYxYxYxYYxYxYxYXyy
+xxxxxxxxyxYYYxYYYxyXyyXXXXXXXXY XXyXXyXyXXyXXyxYxYxxYxxYxYxy
+xxxxxxxxyxYYYxYYYxyXyyXXXXXXXXY XYxYxYXyyXyyXyXyyXyyXyXyyXyy
+xxxxxxxxyxYYYxYYYxyXyyXXXXXXXXY XYxYxYYxYYxYxYXyyXyyXyXyyXyy
+xxxxxxxxyxYYYxYYYxyXyyXXXXXXXXY XYxYYxYYYxYYYxYYxYXyyyXyyyXyyXyyyXyyy
+xxxxxxxxyxYYYxYYYxyXyyXXXXXXXXY XYxYxYxYxYxYYxYxYxYxYxYXyyXyXyXyXyXyy
+xxxxxxxxyxYYYxYYYxyXyyXXXXXXXXY XXyXyXXyXyXyXXyXyXXyxYxYxYxxYxYxxYxYxYxy
+xxxxxxxxyxYYYxYYYxyXyyXXXXXXXXY XYxYxYxYYxYxYYxYxYxYXyyXyXyyXyXyXyyXyXyy
+xxxxxxxxyxYYYxYYYxyXyyXXXXXXXXY XYxYxYxYYxYxYYxYxYxYYxYxYYxYxYxYXyyXyXyy
+xxxxxxxxyxYYYxYYYxyXyyXXXXXXXXY XYxYxYYxYxYXyyXyyXyXyyXyXyyXyyXyXyyXyXyyXyy
+xxxxxxxxyxYYYxYYYxyXyyXXXXXXXXY XYxYxYYxYxYYxYYxYxYYxYxYXyyXyyXyXyyXyXyyXyy
+xxxxxxxxyxYYYxYYYxyXyyXXXXXXXXY XYxYxYYxYYxYYxYYxYxYXyyXyyXyyXyyXyXyyXyyXyyXyy
+xxxxxxxxyxYYYxYYYxyXyyXXXXXXXXY XYXYXYXYXYXYXYXYXyxyxyxyxyxyxyxyxy
+xxxxxxxxyxYYYxYYYxyXyyXXXXXXXXY XYxYxYxYxYxYxYxYxYxYxYXyXyXyXyXyXy
+xxxxxxxxyxYYYxYYYxyXyyXXXXXXXXY XYxYxYxYxYxYxYxYxYxYxYxYXyXyXyXyXy
+xxxxxxxxyXXXXXXXyyyxyyyxYXYYY XXXYxxY
+xxxxxxxxyxyyyxyXYYYXYYXXXXXXXXy XYxYYYYYYxYYYYYYxYXyyyyyy
+xxxxxxxxyxyyyxyXYYYXYYXXXXXXXXy XYYYYYYYYYXYYYYYYYYYXyxyyyyyyyyyxy
+xxxxxxxxyxyyyxyXYYYXYYXXXXXXXXy XYxYYYYYYYYYYYYxYYYYYYYYYYYYxYXyyyyyyyyyyyy
+xxxxxxxxyXXXXXXXXYYXyxyyyxyXYYY XXXyxxy
+xxxxxxxxyXXXXXXXXYYXyxyyyxyXYYY XYXYXYxyxY
+xxxxxxxxyXXXXXXXXYYXyxyyyxyXYYY XYxYYxYXyyXyy
+xxxxxxxxyXXXXXXXXYYXyxyyyxyXYYY XYxYYYxYYYxYXyyy
+xxxxxxxxyXXXXXXXXYYXyxyyyxyXYYY XXyXyXXyxYxYxxYxYxy
+xxxxxxxxyXXXXXXXXYYXyxyyyxyXYYY XYYYYXYYYYXYxyyyyxY
+xxxxxxxxyXXXXXXXXYYXyxyyyxyXYYY XYxYYYYYxYXyyyyyXyyyyy
+xxxxxxxxyXXXXXXXXYYXyxyyyxyXYYY XXXYXXYXXXYxyxxyxxxyxxyxY
+xxxxxxxxyXXXXXXXXYYXyxyyyxyXYYY XYYYYYYXYYYYYYXyxyyyyyyxy
+xxxxxxxxyXXXXXXXXYYXyxyyyxyXYYY XYxYYYYYYxYYYYYYxYXyyyyyy
+xxxxxxxxyXXXXXXXXYYXyxyyyxyXYYY XYxYxYxYYxYxYxYXyyXyXyXyy
+xxxxxxxxyXXXXXXXXYYXyxyyyxyXYYY XXYXXYXYXXYXXYxyxyxxyxxyxyxY
+
+## end states of the raised-cap closures Cl(9, 2), Cl(9, 4), Cl(9, 6) whose class is a class of Cl(9, 0)
+c2 classes 8047 of which Cl(9,0) classes 1921 Cl(9,0) classes missing 0 {'E: class not a Cl(9,0) class': 6671, 'E: met at c0 (control)': 2120}
+c4 classes 29550 of which Cl(9,0) classes 1921 Cl(9,0) classes missing 0 {'E: class not a Cl(9,0) class': 29628, 'E: met at c0 (control)': 2120}
+c6 classes 104618 of which Cl(9,0) classes 1921 Cl(9,0) classes missing 0 {'E: class not a Cl(9,0) class': 109361, 'E: met at c0 (control)': 2120}
+# (scratch script en52/py/xref2.py, same canon as above: every end state of a Cl(9, 0) class at caps +2, +4, +6 is one of the 2,120
+#  end states of Cl(9, 0) itself; raising the cap adds no torus partner to the old classes.)
+
+## transport test of the candidates (python3 experiments/round52_en_candframe.py 9 SIG(9,0) OUT --all)
+## controls (the 2,120 end states):
+fam/n9c0.ctrl.out: n=9; ('open', 'Aut.R_n'): 1764; ('open', 'Aut.W_E'): 356; ('open', 'transported partner in f1/f0 for some alpha'): 2120
+# (candidate kind, partner in f1/f0, transported frame D-coset): count over (candidate, alpha, component frame)
+   ('open', True, ((-2, 1), (-3, 1))) 4240
+## candidates (separated and open): first line; the (kind, partner in f1/f0, D-coset) histogram has 250 lines (full output results/round52_en_candframe_n9c0.txt.gz), all with partner NOT in f1/f0
+en52/fam/n9c0.cand.out: n=9; ('open', 'Aut.R_n'): 1063; ('open', 'Aut.W_E'): 15061; ('open', 'transported partner in f1/f0 for NO alpha'): 16124; ('separated', 'Aut.R_n'): 3344; ('separated', 'Aut.W_E'): 49187; ('separated', 'transported partner in f1/f0 for NO alpha'): 52531
+# histogram lines with partner in f1/f0: 0
+
+## reflection a candidate would carry (experiments/round52_en_candrefl.cpp: engine functions torus_info, refl_U, in_ref; input 'W t F1;F2;...')
+## R = refl_U(t, F) for every component frame F of W; 'allInD' = R in D for every F, 'allOutD' = R outside D for every F
+# ctrl:    2120 allInD 
+# open:    1421 allInD   14703 allOutD 
+# sep:    3825 allInD   48706 allOutD 
+# (ctrl = the 2,120 end states: all in D, as the engine reports; open = the 16,124 open candidates; sep = the 52,531 separated ones)
+
+## S8 on the 16,124 candidates left open by S5-S7 (permsep 8; certificates/round52_en_permsep_n9c0_s8.txt.gz; 1,335 s)
+certificates verified 10440, failed 0, open lines 5684
+# tally: python3 experiments/round52_en_opentally.py certificates/round52_en_permsep_n9c0_s8.txt.gz results/round52_en_candrefl_open_n9c0.txt.gz
+pairs processed by S8: 16124 of 16124
+  ('open after S8', 'R in D') 580
+  ('open after S8', 'R outside D') 5104
+  ('separated by S8', 'R in D') 841
+  ('separated by S8', 'R outside D') 9599
+decisive pairs open after S8 by |t|: [(7, 83), (9, 15), (10, 174), (12, 21), (13, 282), (16, 180), (17, 12), (18, 6), (19, 561), (21, 16), (22, 126), (23, 6), (24, 1), (25, 530), (27, 7), (28, 370), (30, 8), (31, 391), (34, 375), (35, 2), (37, 614), (39, 5), (40, 349), (43, 729), (45, 1), (46, 234), (47, 1), (48, 5)]
+# total: 68,655 candidates = 62,971 separated (52,531 S5-S7 + 10,440 S8) + 5,684 open (580 with R in D, 5,104 decisive: R outside D)
+
+## membership searches for the decisive pairs open after S8 with |t| <= 19 (1,334 pairs): guarded engine
+## round40_en_open_g48 --symconnect --connect W s t 56 300000 (undirected frozen-family search of W from s to t, cap 56, 3e5 states)
+   1334 not found
+# (ENGINE=guarded open40 bash experiments/round52_en_conn.sh PAIRS 56 300000; PAIRS = the decisive S8-open pairs with |t| <= 19)
