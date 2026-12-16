@@ -1,0 +1,195 @@
+# Round 53 stable, section 3: certificate degree in B3's class (steps bing6, d11, d7, dsearch)
+
+== 3.1 B3's V <= 6 component (down51 from Bing's house, all six moves, cap 6)
+Bing: V=2 cap=6 moves=T,Tinv,N,Ninv,L,Linv target=0 order=bfs recbytes=34
+status=exhausted states=1795452 expanded=1795452 minV=1 secs=280.9 byV={1: 2, 2: 17, 3: 239, 4: 4676, 5: 109080, 6: 1681438} minTw=0
+  (V,tw)={(1,0): 1, (1,1): 1, (2,0): 3, (2,1): 6, (2,2): 6, (2,3): 2, (3,0): 20, (3,1): 55, (3,2): 89, (3,3): 62, (3,4): 13, (4,0): 128, (4,1): 610, (4,2): 1468, (4,3): 1563, (4,4): 751, (4,5): 156, (5,0): 1100, (5,1): 7577, (5,2): 23387, (5,3): 35523, (5,4): 28314, (5,5): 11419, (5,6): 1760, (6,0): 5853, (6,1): 53039, (6,2): 213226, (6,3): 441310, (6,4): 504299, (6,5): 328859, (6,6): 117215, (6,7): 17637}
+classes with tw = 2: 238176, with tw = 1: 61288
+
+-- walk49 dtest at p = 3, 5, 7: verdicts by V (tw = 2)
+V=2 D3 1
+V=2 SURV 4
+V=2 THMC 1
+V=3 D3 5
+V=3 D5 2
+V=3 SURV 82
+V=4 D3 68
+V=4 D5 8
+V=4 D7 2
+V=4 SURV 1380
+V=4 THMC 10
+V=5 D3 749
+V=5 D5 148
+V=5 D7 13
+V=5 SURV 22477
+V=6 D3 6803
+V=6 D5 1118
+V=6 D7 168
+V=6 SURV 204931
+V=6 THMC 206
+classified 238176
+  tw=2 D3: 7626
+  tw=2 D5: 1276
+  tw=2 D7: 183
+  tw=2 SURV: 228874
+  tw=2 THMC: 217
+-- tw = 1:
+classified 61288
+  tw=1 SURV: 61288
+
+-- survivors at p = 11..41 (walk49 dtest; verdict names are positional: D3 = first prime of the list, D5 = second, D7 = third)
+b6t2.surv.dt11,13,17: classified 228874   tw=2 D3: 2   tw=2 SURV: 228872 
+b6t2.surv.dt19,23,29: classified 228874   tw=2 SURV: 228874 
+b6t2.surv.dt31,37,41: classified 228874   tw=2 SURV: 228874 
+b6t1.surv.dt11,13,17: classified 61288   tw=1 SURV: 61288 
+b6t1.surv.dt19,23,29: classified 61288   tw=1 SURV: 61288 
+b6t1.surv.dt31,37,41: classified 61288   tw=1 SURV: 61288 
+the two classes with Delta_11 = 2 (results/round53_stable_d11.lt):
+2 6 2 0 0 0 D3
+2 6 2 0 0 0 D3
+
+== 3.2 the two Delta_11 classes
+-- cdeg51 --dmax 6 (split transitive actions of degree 2..6; none)
+2 6  0 0 0 0 0  dmin=>6  (0.2s)
+2 6  0 0 0 0 0  dmin=>6  (0.1s)
+-- GAP low index on the simplified presentation (experiments/round53_stable_lowidx.py), index 2..10:
+ROW 1 k=2 V=6 ngen=3 sub=[3, 1, 3, 1, 3, 1, 3, 1, 3] cert=[0, 0, 0, 0, 0, 0, 0, 0, 0] dmin=>10 imgs=[]
+ROW 2 k=2 V=6 ngen=3 sub=[3, 1, 3, 1, 3, 1, 3, 1, 3] cert=[0, 0, 0, 0, 0, 0, 0, 0, 0] dmin=>10 imgs=[]
+-- the same up to index 11, row 1 (real 13m51.607s): conjugacy classes and certificates per index, and the images of the certificate actions by order
+ROW 1 k=2 V=6 ngen=3 sub=[3, 1, 3, 1, 3, 1, 3, 1, 3, 96616] cert=[0, 0, 0, 0, 0, 0, 0, 0, 0, 92820] dmin=11
+   certificate actions of degree 11 by order of the image: {39916800: 67518, 19958400: 25190, 7920: 66, 660: 44, 22: 2}
+-- dihedral quotients D_p (GAP GQuotients onto DihedralGroup(IsPermGroup, 2p)); imgs = [p, |rho(H)|, H-orbit lengths]
+p = 11:
+ROW 1 k=2 V=6 ngen=3 dmin=11 imgs=[[11,2,[1,2,2,2,2,2]],[11,2,[1,2,2,2,2,2]],[11,22,[11]]]
+ROW 2 k=2 V=6 ngen=3 dmin=11 imgs=[[11,2,[1,2,2,2,2,2]],[11,2,[1,2,2,2,2,2]],[11,22,[11]]]
+p = 13:
+ROW 1 k=2 V=6 ngen=3 dmin=>13 imgs=[[13,26,[13]]]
+ROW 2 k=2 V=6 ngen=3 dmin=>13 imgs=[[13,26,[13]]]
+p = 17:
+ROW 1 k=2 V=6 ngen=3 dmin=>17 imgs=[[17,34,[17]]]
+ROW 2 k=2 V=6 ngen=3 dmin=>17 imgs=[[17,34,[17]]]
+p = 19:
+ROW 1 k=2 V=6 ngen=3 dmin=>19 imgs=[[19,38,[19]]]
+ROW 2 k=2 V=6 ngen=3 dmin=>19 imgs=[[19,38,[19]]]
+p = 23:
+ROW 1 k=2 V=6 ngen=3 dmin=>23 imgs=[[23,46,[23]]]
+ROW 2 k=2 V=6 ngen=3 dmin=>23 imgs=[[23,46,[23]]]
+p11_D11.bcert: 2 certificate lines, 2 accepted; accepted by kind {'dihedral53': 2}; rejections {}
+-- simplified presentations (GAP):
+ROW 1 ngen 3 rels [ g1^2, g2^2, g2*g4^-5*g1*g2*g4^6*g1 ]
+   abel [ 2, 2 ]
+ROW 2 ngen 3 rels [ g1^2, g2^2, g4^5*g2*g1*g4^-6*g2*g1 ]
+   abel [ 2, 2 ]
+
+== 3.3 classes with Delta_7 > 0 = Delta_3 = Delta_5 (183): cdeg51 --dmax 6, least degree by V
+      2 V=4 dmin=>6
+      4 V=5 dmin=5
+      9 V=5 dmin=>6
+     37 V=6 dmin=5
+    131 V=6 dmin=>6
+-- the 142 with no certificate of degree <= 6 (results/round53_stable_d7.lt): D_7 quotients (lowidx --dihedral 7)
+    142 dmin=7
+d7only_d7.bcert: 142 certificate lines, 142 accepted; accepted by kind {'dihedral53': 142}; rejections {}
+-- simplified presentations of the first 12 (GAP):
+ROW 1 V=6 ngen 3 rels [ g2^2, g3^2, g2*g7^4*g3*g2*g7^-3*g3 ]
+ROW 2 V=5 ngen 3 rels [ g1^2, g3^2, g5^-3*g3*g1*g5^4*g3*g1 ]
+ROW 3 V=6 ngen 3 rels [ g1^2, g3^2, g4^-4*g1*g3*g4^3*g1*g3 ]
+ROW 4 V=6 ngen 3 rels [ g1^2, g3^2, g3*g4^-3*g1*g3*g4^4*g1 ]
+ROW 5 V=6 ngen 3 rels [ g1^2, (g5*g2^-1*g1)^2, (g2^-2*g5^2)^3*g2^-1 ]
+ROW 6 V=6 ngen 3 rels [ g1^2, g2^2, g2*g1*g6^4*g2*g1*g6^-3 ]
+ROW 7 V=6 ngen 3 rels [ g1^2, g3^2, g5^-3*g3*g1*g5^4*g3*g1 ]
+ROW 8 V=5 ngen 3 rels [ g1^2, g2^2, g2*g5^4*g1*g2*g5^-3*g1 ]
+ROW 9 V=6 ngen 3 rels [ g2^2, g4^2, g2*g4*g6^-3*g2*g4*g6^4 ]
+ROW 10 V=6 ngen 3 rels [ g2^2, g4^2, g2*g4*g6^4*g2*g4*g6^-3 ]
+ROW 11 V=6 ngen 3 rels [ g1^2, g6^2, g5^-4*g6*g1*g5^3*g6*g1 ]
+ROW 12 V=6 ngen 3 rels [ g1^2, g3^2, (g6*g3)^3*g6*g1*(g3*g6^-1)^3*g3*g1 ]
+
+-- simplified presentations of Round 52's ten d = 7 classes (stable52 b3/bing5_d7.lt):
+ROW 1 V=5 ngen 3 rels [ g1^2, g3^2, g5^-3*g3*g1*g5^4*g3*g1 ]
+ROW 2 V=5 ngen 3 rels [ g1^2, g2^2, g2*g5^4*g1*g2*g5^-3*g1 ]
+ROW 3 V=4 ngen 3 rels [ g1^2, g2^2, g4^3*g2*g1*g4^-4*g2*g1 ]
+ROW 4 V=5 ngen 3 rels [ g1^2, g3^2, (g3*g1*g4^-1*g1*g3*g4)^3*g3*g4 ]
+ROW 5 V=5 ngen 3 rels [ g1^2, g2^2, g4^3*g2*g1*g4^-4*g2*g1 ]
+ROW 6 V=4 ngen 3 rels [ g1^2, g2^2, g2*g4^-3*g1*g2*g4^4*g1 ]
+ROW 7 V=5 ngen 3 rels [ g1^2, g2^2, g2*g4^-3*g1*g2*g4^4*g1 ]
+ROW 8 V=5 ngen 3 rels [ g1^2, g2^2, g2*g5^-4*g1*g2*g5^3*g1 ]
+ROW 9 V=5 ngen 3 rels [ g1^2, (g2*g1)^2, g5^3*g2^-1*g5^-4*g2^-1 ]
+ROW 10 V=5 ngen 3 rels [ g4^2, g5^2, g1^-3*g5*g4*g1^3*g5*g4*g1^-1 ]
+== 3.4 dsearch53 from the two Delta_11 classes: V <= 7, tw <= 2 (stopped by hand after 470 s)
+   expanded 1400000 states 2009062 out 53 (367s)
+   expanded 1600000 states 2225809 out 54 (417s)
+   expanded 1800000 states 2468080 out 58 (469s)
+classes with least defect prime >= 11 found: 58; by V:      10 6      48 7 ; defect vectors (D11 D13 ... D41):       3  0 2 0 0 0 0 0 0 0;     55  2 0 0 0 0 0 0 0 0;
+-- the three with Delta_13 = 2 (results/round53_stable_d13.lt): dtest at 11, 13, 17; cdeg51; simplified presentations
+2 7 0 2 0 0 D5
+2 6 0 2 0 0 D5
+2 6 0 2 0 0 D5
+classified 3
+  tw=2 D5: 3
+2 7  0 0 1 1 1  dmin=4  (0.9s)
+2 6  0 0 1 1 1  dmin=4  (0.8s)
+2 6  0 0 1 1 1  dmin=4  (0.9s)
+ROW 1 V=7 ngen 4 rels [ g2^2, (g8^-1*g7^-1*g2)^2, g5^-3*g7^2*g8^-2, 
+  g7^-1*g5^-2*g7*g8^-3 ]
+ROW 2 V=6 ngen 3 rels 
+[ g1^2, g2^2, (g1*g2*g4^-2*g1*g2*g4^3)^2*g1*g2*g4^-2*g1*g2*g4 ]
+ROW 3 V=6 ngen 3 rels 
+[ g1^2, g2^2, (g1*g2*g4^-2*g1*g2*g4^3)^2*g1*g2*g4^-2*g1*g2*g4 ]
+
+-- all 58 classes found (c7all.lt): cdeg51 --dmax 6, by defect and V
+      6 Delta11=2 V=6 dmin=4
+      2 Delta11=2 V=6 dmin=>6
+     33 Delta11=2 V=7 dmin=4
+     14 Delta11=2 V=7 dmin=>6
+      2 Delta13=2 V=6 dmin=4
+      1 Delta13=2 V=7 dmin=4
+-- the 16 with no certificate of degree <= 6 (results/round53_stable_c7_d11.lt; rows 1-2 = the V <= 6 pair): simplified presentations
+ROW 1 V=6 ngen 3 rels [ g1^2, g2^2, g2*g4^-5*g1*g2*g4^6*g1 ] 
+ROW 2 V=6 ngen 3 rels [ g1^2, g2^2, g4^5*g2*g1*g4^-6*g2*g1 ] 
+ROW 3 V=7 ngen 3 rels [ g1^2, g2^2, g2*g5^-6*g1*g2*g5^5*g1 ] 
+ROW 4 V=7 ngen 3 rels [ g1^2, (g2*g1)^2, g5^5*g2^-1*g5^-6*g2^-1 ] 
+ROW 5 V=7 ngen 3 rels [ g8^2, (g6^-1*g1^-1)^2, g6*g8*g1^6*g6*g8*g1^-5 ] 
+ROW 6 V=7 ngen 3 rels [ g1^2, g2^2, g2*g4^-5*g1*g2*g4^6*g1 ] 
+ROW 7 V=7 ngen 3 rels [ g1^2, g2^2, g2*g4^5*g1*g2*g4^-6*g1 ] 
+ROW 8 V=7 ngen 3 rels [ g1^2, g2^2, g2*g4^-5*g1*g2*g4^6*g1 ] 
+ROW 9 V=7 ngen 3 rels [ g1^2, g2^2, g2*g5^6*g1*g2*g5^-5*g1 ] 
+ROW 10 V=7 ngen 3 rels [ g1^2, g3^2, g3*g6^5*g1*g3*g6^-6*g1 ] 
+ROW 11 V=7 ngen 3 rels [ g1^2, g2^2, g4^5*g2*g1*g4^-6*g2*g1 ] 
+ROW 12 V=7 ngen 3 rels [ g1^2, g2^2, g4^-5*g2*g1*g4^6*g2*g1 ] 
+ROW 13 V=7 ngen 3 rels [ g1^2, g2^2, g4^5*g2*g1*g4^-6*g2*g1 ] 
+ROW 14 V=7 ngen 3 rels [ g1^2, g2^2, (g3*g1*g2*g3^-1*g1*g2)^5*g3 ] 
+ROW 15 V=7 ngen 3 rels [ g1^2, g2^2, (g3^-1*g2*g1*g3*g2*g1)^5*g3^-1 ] 
+ROW 16 V=7 ngen 3 rels [ g1^2, g3^2, g5^-5*g3*g1*g5^6*g3*g1 ]
+-- their D_11 quotients (lowidx --dihedral 11); BCERT lines: certificates/round53_stable_d11_bcert.txt
+ROW 1 k=2 V=6 ngen=3 dmin=11 imgs=[[11,2,[1,2,2,2,2,2]],[11,2,[1,2,2,2,2,2]],[11,22,[11]]]
+ROW 2 k=2 V=6 ngen=3 dmin=11 imgs=[[11,2,[1,2,2,2,2,2]],[11,2,[1,2,2,2,2,2]],[11,22,[11]]]
+ROW 3 k=2 V=7 ngen=3 dmin=11 imgs=[[11,2,[1,2,2,2,2,2]],[11,2,[1,2,2,2,2,2]],[11,22,[11]]]
+ROW 4 k=2 V=7 ngen=3 dmin=11 imgs=[[11,2,[2,1,2,2,2,2]],[11,22,[11]],[11,2,[2,1,2,2,2,2]]]
+ROW 5 k=2 V=7 ngen=3 dmin=11 imgs=[[11,2,[2,1,2,2,2,2]],[11,2,[1,2,2,2,2,2]],[11,22,[11]]]
+ROW 6 k=2 V=7 ngen=3 dmin=11 imgs=[[11,2,[1,2,2,2,2,2]],[11,2,[1,2,2,2,2,2]],[11,22,[11]]]
+ROW 7 k=2 V=7 ngen=3 dmin=11 imgs=[[11,2,[1,2,2,2,2,2]],[11,2,[1,2,2,2,2,2]],[11,22,[11]]]
+ROW 8 k=2 V=7 ngen=3 dmin=11 imgs=[[11,2,[1,2,2,2,2,2]],[11,2,[1,2,2,2,2,2]],[11,22,[11]]]
+ROW 9 k=2 V=7 ngen=3 dmin=11 imgs=[[11,2,[2,2,2,2,2,1]],[11,2,[2,2,2,2,2,1]],[11,22,[11]]]
+ROW 10 k=2 V=7 ngen=3 dmin=11 imgs=[[11,2,[1,2,2,2,2,2]],[11,2,[1,2,2,2,2,2]],[11,22,[11]]]
+ROW 11 k=2 V=7 ngen=3 dmin=11 imgs=[[11,2,[1,2,2,2,2,2]],[11,2,[1,2,2,2,2,2]],[11,22,[11]]]
+ROW 12 k=2 V=7 ngen=3 dmin=11 imgs=[[11,2,[1,2,2,2,2,2]],[11,2,[1,2,2,2,2,2]],[11,22,[11]]]
+ROW 13 k=2 V=7 ngen=3 dmin=11 imgs=[[11,2,[1,2,2,2,2,2]],[11,2,[1,2,2,2,2,2]],[11,22,[11]]]
+ROW 14 k=2 V=7 ngen=3 dmin=11 imgs=[[11,2,[1,2,2,2,2,2]],[11,2,[1,2,2,2,2,2]],[11,22,[11]]]
+ROW 15 k=2 V=7 ngen=3 dmin=11 imgs=[[11,2,[1,2,2,2,2,2]],[11,2,[1,2,2,2,2,2]],[11,22,[11]]]
+ROW 16 k=2 V=7 ngen=3 dmin=11 imgs=[[11,2,[2,1,2,2,2,2]],[11,2,[2,2,2,2,2,1]],[11,22,[11]]]
+c7_d11cand_D11.bcert: 16 certificate lines, 16 accepted; accepted by kind {'dihedral53': 16}; rejections {}
+-- the 14 new ones (V = 7; rows 3-16 of results/round53_stable_c7_d11.lt): GAP low index up to index 10 (real 11m34.456s)
+ROW 1 k=2 V=7 ngen=3 sub=[3, 1, 3, 1, 3, 1, 3, 1, 3] cert=[0, 0, 0, 0, 0, 0, 0, 0, 0] dmin=>10 imgs=[]
+ROW 2 k=2 V=7 ngen=3 sub=[3, 1, 3, 1, 3, 1, 3, 1, 3] cert=[0, 0, 0, 0, 0, 0, 0, 0, 0] dmin=>10 imgs=[]
+ROW 3 k=2 V=7 ngen=3 sub=[3, 1, 3, 1, 3, 1, 3, 1, 3] cert=[0, 0, 0, 0, 0, 0, 0, 0, 0] dmin=>10 imgs=[]
+ROW 4 k=2 V=7 ngen=3 sub=[3, 1, 3, 1, 3, 1, 3, 1, 3] cert=[0, 0, 0, 0, 0, 0, 0, 0, 0] dmin=>10 imgs=[]
+ROW 5 k=2 V=7 ngen=3 sub=[3, 1, 3, 1, 3, 1, 3, 1, 3] cert=[0, 0, 0, 0, 0, 0, 0, 0, 0] dmin=>10 imgs=[]
+ROW 6 k=2 V=7 ngen=3 sub=[3, 1, 3, 1, 3, 1, 3, 1, 3] cert=[0, 0, 0, 0, 0, 0, 0, 0, 0] dmin=>10 imgs=[]
+ROW 7 k=2 V=7 ngen=3 sub=[3, 1, 3, 1, 3, 1, 3, 1, 3] cert=[0, 0, 0, 0, 0, 0, 0, 0, 0] dmin=>10 imgs=[]
+ROW 8 k=2 V=7 ngen=3 sub=[3, 1, 3, 1, 3, 1, 3, 1, 3] cert=[0, 0, 0, 0, 0, 0, 0, 0, 0] dmin=>10 imgs=[]
+ROW 9 k=2 V=7 ngen=3 sub=[3, 1, 3, 1, 3, 1, 3, 1, 3] cert=[0, 0, 0, 0, 0, 0, 0, 0, 0] dmin=>10 imgs=[]
+ROW 10 k=2 V=7 ngen=3 sub=[3, 1, 3, 1, 3, 1, 3, 1, 3] cert=[0, 0, 0, 0, 0, 0, 0, 0, 0] dmin=>10 imgs=[]
+ROW 11 k=2 V=7 ngen=3 sub=[3, 1, 3, 1, 3, 1, 3, 1, 3] cert=[0, 0, 0, 0, 0, 0, 0, 0, 0] dmin=>10 imgs=[]
+ROW 12 k=2 V=7 ngen=3 sub=[3, 1, 3, 1, 3, 1, 3, 1, 3] cert=[0, 0, 0, 0, 0, 0, 0, 0, 0] dmin=>10 imgs=[]
+ROW 13 k=2 V=7 ngen=3 sub=[3, 1, 3, 1, 3, 1, 3, 1, 3] cert=[0, 0, 0, 0, 0, 0, 0, 0, 0] dmin=>10 imgs=[]
+ROW 14 k=2 V=7 ngen=3 sub=[3, 1, 3, 1, 3, 1, 3, 1, 3] cert=[0, 0, 0, 0, 0, 0, 0, 0, 0] dmin=>10 imgs=[]

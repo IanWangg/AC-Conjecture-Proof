@@ -1,0 +1,42 @@
+# Round 53 stable, section 2.3: C4w12, a member of C4's class outside Q_S5 (step c4w12)
+# class (tw V code): results/round53_stable_c4w12.lt; path C4 -> C4w12: certificates/round53_stable_c4w12.path
+
+== qfix52 (A5 and S5; R = 0 means exhaustive search without witness; fields action:R:nodes:restarts)
+action A5on5: degree 5, order 60
+action A5on6: degree 6, order 60
+action A5on10: degree 10, order 60
+action S5on5: degree 5, order 120
+action S5on6: degree 6, order 120
+action S5on10: degree 10, order 120
+2 12 A5on5:1:3362:1 A5on6:. A5on10:. S5on5:0:1105468:4 S5on6:0:630187:3 S5on10:0:295850:2  QA5=1 QS5=0  (2.1s)
+
+real	0m2.188s
+user	0m1.375s
+sys	0m0.000s
+-- the A5 witness, checked:
+c4_noS5.cert: 1 certificate lines, 1 accepted; accepted by kind {'qfix_A5on5': 1}; rejections {}
+-- the A5 witness line:
+BCERT qfix_A5on5 n=5 rho=0.1.2.3.4;0.1.2.3.4;0.1.2.3.4;0.1.2.3.4;0.1.2.3.4;0.1.2.3.4;0.1.2.3.4;0.1.2.3.4;0.1.2.3.4;3.4.2.0.1;0.1.2.3.4;0.2.4.3.1;0.1.2.3.4;1.2.0.3.4;0.1.2.3.4;2.3.0.1.4;2.0.1.3.4;0.4.3.2.1;2.3.0.1.4;0.3.1.2.4;0.1.2.3.4;3.1.0.2.4;0.2.4.3.1;0.3.1.2.4 code=12 2 0 2 0 8 0 8 0 8 0 10 0 1 0 1 2 3 1 1 0 2 3 2 2 0 1 3 2 3 0 1 2 0 0 1 2 3 0 1 0 2 3 3 2 0 1 3 4 3 0 1 2 5 0 1 2 3 6 1 0 2 3 0 
+
+== walk49 dtest (dihedral defects at 3, 5, 7)
+2 12 2 0 0 0 D3
+classified 1
+  tw=2 D3: 1
+
+== cdeg51 (numbers of split transitive actions of degree 2..6, least degree)
+2 12  0 1 1 1 1  dmin=3  (0.1s)
+
+== GAP (experiments/round51_stable_gq.py): [class, generators after simplification, [60, #epis onto A5 up to Aut, orders of the boundary images], [120, #epis onto S5, ...]]
+[ 1, 3, [ 60, 9, [ 6, 4, 10, 10, 10, 10, 10, 6, 6 ] ], [ 120, 0, [  ] ] ]
+
+== path (walk53 replay: seed 2, mu 1.0, cap 13; loop-erased) and Round 33's verifier (experiments/round33_stable_pathverify.py --cand C4)
+path: 176 moves, every step confirmed in both directions; V 8 -> 12; kinds L L T Linv T Tinv T T Tinv T Tinv Tinv N T Ninv Ninv T Ninv Tinv Tinv L T T Tinv N Tinv Ninv L Ninv Ninv T T Tinv T Tinv Tinv L Ninv N Ninv T Ninv T Tinv T Tinv Tinv T T Tinv Tinv N T Tinv N Tinv Tinv L Tinv T Linv Tinv L N Ninv T Tinv Ninv Ninv T T Tinv T T Tinv T Tinv N Ninv T Tinv Ninv T Tinv N T Tinv Ninv T T Tinv N Tinv Ninv N T Tinv N Tinv T Ninv T Ninv Tinv T T Tinv T Tinv N Ninv T Ninv T Tinv T Tinv Tinv T Tinv N T Tinv Ninv N Tinv T Ninv T T Ninv Ninv Tinv T T Ninv Tinv L Tinv Ninv T T T Tinv Tinv Tinv T T Tinv T T Tinv T Tinv T Tinv T Tinv T Tinv T Tinv N Tinv T Tinv T Tinv T Tinv Tinv T T Tinv Tinv N
+end polyhedron: {'V': 12, 'E': 24, 'F': 13, 'chi': 1, 'H1': 0, 'tors': (), 'H2': 0, 'tw': 2}
+Round 31 certifier on start (V=8): verified=True attempts=2 rels2=['BabAbAbaBa', 'aBAbABaBAbABa'] auto={1: 'vUvv', 2: 'Uvv'}
+Round 31 certifier on end (V=12): verified=False attempts=3001 rels2=['bAbbbABaBaBA', 'bABaaBA'] auto=None
+
+real	0m38.580s
+user	0m22.426s
+sys	0m0.016s
+moves by kind:       8 L       2 Linv      16 N      26 Ninv      63 T      61 Tinv       1 start 
+V along the path: 8 10 12 13 11 12 11 12 13 12 13 12 11 12 13 12 11 12 11 10 9 11 12 13 12 13 12 11 13 12 11 12 13 12 13 12 11 13 12 13 12 13 12 13 12 13 12 11 12 13 12 11 12 13 12 13 12 11 13 12 13 11 10 12 13 12 13 12 11 10 11 12 11 12 13 12 13 12 13 12 13 12 11 12 11 12 13 12 11 12 13 12 13 12 11 12 13 12 13 12 13 12 13 12 11 12 13 12 13 12 13 12 13 12 13 12 13 12 11 12 11 12 13 12 11 12 11 12 11 12 13 12 11 10 11 12 11 10 12 11 10 11 12 13 12 11 10 11 12 11 12 13 12 13 12 13 12 13 12 13 12 13 12 13 12 13 12 13 12 13 12 11 12 13 12 11 12 

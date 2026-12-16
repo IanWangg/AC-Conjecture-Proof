@@ -1,0 +1,49 @@
+# Round 53 stable, section 2.2: random walks (walk53; step walks). 10 walks x 4000 steps per run, a class every 20 steps.
+# log line: printed classes and the number of steps spent at each V
+AK3_c12_s1: lines 2000; steps by V: 7:52 8:381 9:2142 10:7610 11:16556 12:13259
+AK3_c12_s2: lines 1257; steps by V: 7:325 8:1103 9:3000 10:5890 11:8690 12:6009
+C4_c13_s1: lines 2000; steps by V: 8:42 9:374 10:1965 11:7596 12:16728 13:13295
+C4_c13_s2: lines 1300; steps by V: 8:189 9:854 10:2434 11:5725 12:9460 13:6780
+E562v13_c18_s1: lines 2000; steps by V: 13:116 14:728 15:3062 16:8755 17:15582 18:11757
+E562v13_c18_s2: lines 1261; steps by V: 13:382 14:1336 15:3117 16:6006 17:8592 18:5821
+R107small_c16_s1: lines 2000; steps by V: 10:16 11:138 12:649 13:2682 14:8381 15:15942 16:12192
+R107small_c16_s2: lines 1220; steps by V: 10:33 11:235 12:1150 13:2901 14:5921 15:8335 16:5616
+R107small_c16_s3: lines 1045; steps by V: 10:6 11:363 12:1589 13:3208 14:5155 15:6554 16:3941
+R137small_c14_s1: lines 2000; steps by V: 9:33 10:332 11:1898 12:7617 13:16728 14:13392
+R137small_c14_s2: lines 1291; steps by V: 9:130 10:734 11:2516 12:6109 13:9525 14:6627
+U18asmall_c15_s1: lines 2000; steps by V: 10:83 11:570 12:2427 13:8116 14:16182 15:12622
+U18asmall_c15_s2: lines 1281; steps by V: 10:248 11:1014 12:2587 13:5930 14:9491 15:6710
+V20a11_c16_s1: lines 2000; steps by V: 11:40 12:415 13:2194 14:7863 15:16450 16:13038
+V20b13_c18_s1: lines 2000; steps by V: 13:99 14:566 15:2697 16:8237 17:16040 18:12361
+V20csmall_c15_s1: lines 2000; steps by V: 10:51 11:456 12:2260 13:8007 14:16416 15:12810
+V20csmall_c15_s2: lines 1350; steps by V: 10:149 11:790 12:2790 13:6376 14:9728 15:6796
+V22small_c18_s1: lines 2000; steps by V: 13:33 14:382 15:2118 16:7878 17:16558 18:13031
+V22small_c18_s2: lines 1337; steps by V: 13:156 14:811 15:2670 16:6220 17:9879 18:6980
+
+== distinct classes per spine (u_), tw <= 5 (low_), tw > 5 (high_)
+AK3_c12: 3128 distinct; low 1633 (V 7-12; tw 2:644 3:105 4:580 5:304 ); high 1495
+C4_c13: 3166 distinct; low 1362 (V 8-13; tw 2:192 3:178 4:544 5:448 ); high 1804
+E562v13_c18: 3181 distinct; low 718 (V 13-18; tw 4:479 5:239 ); high 2463
+R107small_c16: 4163 distinct; low 1973 (V 10-16; tw 2:986 3:124 4:507 5:356 ); high 2190
+R137small_c14: 3169 distinct; low 667 (V 9-14; tw 2:10 3:8 4:465 5:184 ); high 2502
+U18asmall_c15: 3146 distinct; low 504 (V 10-15; tw 3:1 4:381 5:122 ); high 2642
+V20a11_c16: 1918 distinct; low 10 (V 14-15; tw 5:10 ); high 1908
+V20b13_c18: 1936 distinct; low 23 (V 14-18; tw 4:4 5:19 ); high 1913
+V20csmall_c15: 3202 distinct; low 929 (V 10-15; tw 3:6 4:298 5:625 ); high 2273
+V22small_c18: 3230 distinct; low 161 (V 15-18; tw 3:38 4:10 5:113 ); high 3069
+all: 30239 distinct (no class occurs for two spines: the union has the same size)
+by tw: 2:1832 3:460 4:3268 5:2420 6:3365 7:4423 8:4140 9:3919 10:2888 11:1864 12:1018 13:436 14:141 15:48 16:13 17:4 
+by V: 7:9 8:68 9:305 10:864 11:2155 12:3536 13:4150 14:4951 15:4936 16:3611 17:3187 18:2467 
+classes with tw = 0: 0
+
+== class lists of the tw <= 5 classes: results/round53_stable_walk_low.lt.gz = concatenation, in this order and with these line counts:
+low_AK3_c12.lt 1633
+low_C4_c13.lt 1362
+low_E562v13_c18.lt 718
+low_R107small_c16.lt 1973
+low_R137small_c14.lt 667
+low_U18asmall_c15.lt 504
+low_V20a11_c16.lt 10
+low_V20b13_c18.lt 23
+low_V20csmall_c15.lt 929
+low_V22small_c18.lt 161

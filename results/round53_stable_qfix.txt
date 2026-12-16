@@ -1,0 +1,68 @@
+# Round 53 stable, section 2: Q_S5 / Q_A5 (qfix52; witnesses checked by experiments/round48_stable_bcheck.py)
+# per-class lines: results/round53_stable_qfix_lines.txt.gz; witness lines: certificates/round53_stable_qfix_slack2_S5_bcert.txt.gz, certificates/round53_stable_walk_low_bcert.txt.gz
+
+== 2.1 slack-2 components, S5 only (step qfix2)
+AK3_c9: QS5=1 31971 / 31971; QS5=0 0; undecided 0; real	6m49.945s
+   witness actions:   31971 S5on5 
+AK3_c9.S5.cert: 31971 certificate lines, 31971 accepted; accepted by kind {'qfix_S5on5': 31971}; rejections {}
+C4_c10: QS5=1 16422 / 16422; QS5=0 0; undecided 0; real	3m32.339s
+   witness actions:   16422 S5on5 
+C4_c10.S5.cert: 16422 certificate lines, 16422 accepted; accepted by kind {'qfix_S5on5': 16422}; rejections {}
+R137small_c11: QS5=1 24325 / 24325; QS5=0 0; undecided 0; real	10m31.502s
+   witness actions:   24325 S5on5 
+R137small_c11.S5.cert: 24325 certificate lines, 24325 accepted; accepted by kind {'qfix_S5on5': 24325}; rejections {}
+
+U18asmall_c12: QS5=1 80492 / 80492; QS5=0 0; undecided 0; 1218 s (19:25:38-19:45:56 UTC)
+   witness actions: 80492 S5on5
+U18asmall_c12.S5.cert: 80492 certificate lines, 80492 accepted; accepted by kind {'qfix_S5on5': 80492}; rejections {}
+== 2.2 random-walk classes with tw <= 5, A5 and S5 (step walkq)
+low_AK3_c12: classes 1633; QS5=1 1633 QS5=0 0 QS5=-1 0; QA5=1 1633 QA5=0 0 QA5=-1 0
+low_AK3_c12.cert: 3266 certificate lines, 3266 accepted; accepted by kind {'qfix_A5on5': 1632, 'qfix_S5on5': 1633, 'qfix_A5on6': 1}; rejections {}
+low_C4_c13: classes 1362; QS5=1 1361 QS5=0 1 QS5=-1 0; QA5=1 1362 QA5=0 0 QA5=-1 0
+low_C4_c13.cert: 2723 certificate lines, 2723 accepted; accepted by kind {'qfix_A5on5': 1359, 'qfix_S5on5': 1361, 'qfix_A5on6': 3}; rejections {}
+low_E562v13_c18: classes 718; QS5=1 718 QS5=0 0 QS5=-1 0; QA5=1 718 QA5=0 0 QA5=-1 0
+low_E562v13_c18.cert: 1436 certificate lines, 1436 accepted; accepted by kind {'qfix_A5on5': 718, 'qfix_S5on5': 718}; rejections {}
+low_R107small_c16: classes 1973; QS5=1 1973 QS5=0 0 QS5=-1 0; QA5=1 1957 QA5=0 16 QA5=-1 0
+low_R107small_c16.cert: 3930 certificate lines, 3930 accepted; accepted by kind {'qfix_A5on5': 1955, 'qfix_S5on5': 1973, 'qfix_A5on6': 2}; rejections {}
+low_R137small_c14: classes 667; QS5=1 667 QS5=0 0 QS5=-1 0; QA5=1 667 QA5=0 0 QA5=-1 0
+low_R137small_c14.cert: 1334 certificate lines, 1334 accepted; accepted by kind {'qfix_A5on5': 667, 'qfix_S5on5': 667}; rejections {}
+low_U18asmall_c15: classes 504; QS5=1 504 QS5=0 0 QS5=-1 0; QA5=1 504 QA5=0 0 QA5=-1 0
+low_U18asmall_c15.cert: 1008 certificate lines, 1008 accepted; accepted by kind {'qfix_A5on5': 504, 'qfix_S5on5': 504}; rejections {}
+low_V20a11_c16: classes 10; QS5=1 10 QS5=0 0 QS5=-1 0; QA5=1 10 QA5=0 0 QA5=-1 0
+low_V20a11_c16.cert: 20 certificate lines, 20 accepted; accepted by kind {'qfix_A5on5': 10, 'qfix_S5on5': 10}; rejections {}
+low_V20b13_c18: classes 23; QS5=1 23 QS5=0 0 QS5=-1 0; QA5=1 23 QA5=0 0 QA5=-1 0
+low_V20b13_c18.cert: 46 certificate lines, 46 accepted; accepted by kind {'qfix_A5on5': 23, 'qfix_S5on5': 23}; rejections {}
+low_V20csmall_c15: classes 929; QS5=1 929 QS5=0 0 QS5=-1 0; QA5=1 929 QA5=0 0 QA5=-1 0
+low_V20csmall_c15.cert: 1858 certificate lines, 1858 accepted; accepted by kind {'qfix_A5on5': 929, 'qfix_S5on5': 929}; rejections {}
+low_V22small_c18: classes 161; QS5=1 161 QS5=0 0 QS5=-1 0; QA5=1 161 QA5=0 0 QA5=-1 0
+low_V22small_c18.cert: 322 certificate lines, 322 accepted; accepted by kind {'qfix_A5on5': 161, 'qfix_S5on5': 161}; rejections {}
+
+-- R107small walk classes outside Q_A5 (tw V):
+3 13 A5on5:0:257235:2 A5on6:0:220655:2 A5on10:0:52834:1 S5on5:1:6498:1 S5on6:. S5on10:.  QA5=0 QS5=1  (0.2s)
+3 13 A5on5:0:239870:2 A5on6:0:226774:2 A5on10:0:97395:1 S5on5:1:13501:1 S5on6:. S5on10:.  QA5=0 QS5=1  (0.4s)
+3 13 A5on5:0:682579:3 A5on6:0:605747:3 A5on10:0:265906:2 S5on5:1:205768:2 S5on6:. S5on10:.  QA5=0 QS5=1  (1.9s)
+3 14 A5on5:0:245821:2 A5on6:0:222969:2 A5on10:0:83360:1 S5on5:1:9449:1 S5on6:. S5on10:.  QA5=0 QS5=1  (0.2s)
+3 14 A5on5:0:688928:3 A5on6:0:613848:3 A5on10:0:279557:2 S5on5:1:113825:2 S5on6:. S5on10:.  QA5=0 QS5=1  (0.6s)
+3 14 A5on5:0:1209911:4 A5on6:0:695034:3 A5on10:0:218625:2 S5on5:1:43092:1 S5on6:. S5on10:.  QA5=0 QS5=1  (1.3s)
+3 14 A5on5:0:23201307:8 A5on6:0:21056679:8 A5on10:0:10892122:7 S5on5:1:1673077:5 S5on6:. S5on10:.  QA5=0 QS5=1  (68.1s)
+3 14 A5on5:0:1207219:4 A5on6:0:1112139:4 A5on10:0:532400:3 S5on5:1:77333:1 S5on6:. S5on10:.  QA5=0 QS5=1  (0.7s)
+3 14 A5on5:0:1171127:4 A5on6:0:696054:3 A5on10:0:544326:3 S5on5:1:106646:2 S5on6:. S5on10:.  QA5=0 QS5=1  (0.8s)
+3 15 A5on5:0:82236:1 A5on6:0:69336:1 A5on10:0:39792:1 S5on5:1:1961:1 S5on6:. S5on10:.  QA5=0 QS5=1  (0.2s)
+3 15 A5on5:0:1213679:4 A5on6:0:1132295:4 A5on10:0:543210:3 S5on5:1:449033:3 S5on6:. S5on10:.  QA5=0 QS5=1  (3.6s)
+3 15 A5on5:0:298137:2 A5on6:0:264473:2 A5on10:0:208251:2 S5on5:1:2601:1 S5on6:. S5on10:.  QA5=0 QS5=1  (0.3s)
+3 15 A5on5:0:504334:3 A5on6:0:260169:2 A5on10:0:87152:1 S5on5:1:401719:3 S5on6:. S5on10:.  QA5=0 QS5=1  (0.8s)
+3 15 A5on5:0:205275:2 A5on6:0:88534:1 A5on10:0:51310:1 S5on5:1:4630:1 S5on6:. S5on10:.  QA5=0 QS5=1  (0.3s)
+3 16 A5on5:0:1182838:4 A5on6:0:673493:3 A5on10:0:265508:2 S5on5:1:114398:2 S5on6:. S5on10:.  QA5=0 QS5=1  (0.9s)
+3 16 A5on5:0:230734:2 A5on6:0:207882:2 A5on10:0:68273:1 S5on5:1:2331:1 S5on6:. S5on10:.  QA5=0 QS5=1  (0.2s)
+
+-- GAP second check of these 16 (step r107gap; 10 finished in 600 s): per class, epimorphisms onto A5 (up to Aut) and how many have a proper boundary image; the same for S5
+class 1 gens 5 | onto A5: 28 proper boundary image: 0 | onto S5: 68 proper: 11
+class 2 gens 5 | onto A5: 28 proper boundary image: 0 | onto S5: 68 proper: 11
+class 3 gens 5 | onto A5: 28 proper boundary image: 0 | onto S5: 68 proper: 11
+class 4 gens 4 | onto A5: 28 proper boundary image: 0 | onto S5: 68 proper: 11
+class 5 gens 5 | onto A5: 28 proper boundary image: 0 | onto S5: 68 proper: 11
+class 6 gens 5 | onto A5: 28 proper boundary image: 0 | onto S5: 68 proper: 11
+class 7 gens 5 | onto A5: 28 proper boundary image: 0 | onto S5: 68 proper: 11
+class 8 gens 5 | onto A5: 28 proper boundary image: 0 | onto S5: 68 proper: 11
+class 9 gens 4 | onto A5: 28 proper boundary image: 0 | onto S5: 68 proper: 11
+class 10 gens 5 | onto A5: 28 proper boundary image: 0 | onto S5: 68 proper: 11
