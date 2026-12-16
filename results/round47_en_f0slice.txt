@@ -1,0 +1,1844 @@
+# Round 47, track en: results for research/round-47-en.md (exact f0 slice for every n, descent, closures, packing artifact)
+# Generated Wed Dec 16 04:24:57 UTC 2026. Lines longer than 400 characters are cut (marked by the cut, not by an ellipsis).
+
+## (1) Exact f0 slices n = 9..130 at C = L = 2n + 22 (experiments/round47_en_f0slice.cpp)
+# reproduction: g++ -O2 -march=native -std=c++17 -o f0slice experiments/round47_en_f0slice.cpp
+#   for n in $(seq 9 130); do echo "== n=$n"; ./f0slice $n $((2*n+22)) | grep -E '^n=|^level|^slice|^by|^iota'; done > batch.out
+#   python3 -B experiments/round47_en_affine.py batch.out
+# affine check:
+n checked: 122 (9..130), all formulas hold: True, failures: []
+# batch output:
+== n=9
+n=9 P=17 C=40 K0=16 9 9 8 9 9 16 9 8 8 9 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 176, min c'' 32, new words 4700, slice so far 4922 (0.0s)
+level 2: residue sequences 3627, min c'' 35, new words 11792, slice so far 16714 (0.2s)
+level 3: residue sequences 3006, min c'' 38, new words 2560, slice so far 19274 (0.3s)
+level 4: residue sequences 80, min c'' 40, new words 0, slice so far 19274 (0.3s)
+slice n=9 C=40: 19274 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 29:2 30:6 31:16 32:30 33:147 34:120 35:457 36:764 37:1156 38:2806 39:5540 40:8228
+by number of splits (y-count = 11 + 2k): 0:222 1:4700 2:11792 3:2560
+iota-image inside the slice: 19274 of 19274
+== n=10
+n=10 P=19 C=42 K0=18 10 10 9 10 10 18 10 9 9 10 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 198, min c'' 34, new words 4788, slice so far 5010 (0.0s)
+level 2: residue sequences 3973, min c'' 37, new words 12468, slice so far 17478 (0.2s)
+level 3: residue sequences 3374, min c'' 40, new words 2800, slice so far 20278 (0.3s)
+level 4: residue sequences 90, min c'' 42, new words 0, slice so far 20278 (0.3s)
+slice n=10 C=42: 20278 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 31:2 32:6 33:16 34:30 35:157 36:120 37:491 38:810 39:1196 40:2976 41:5884 42:8588
+by number of splits (y-count = 11 + 2k): 0:222 1:4788 2:12468 3:2800
+iota-image inside the slice: 20278 of 20278
+== n=11
+n=11 P=21 C=44 K0=20 11 11 10 11 11 20 11 10 10 11 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 220, min c'' 36, new words 4876, slice so far 5098 (0.0s)
+level 2: residue sequences 4319, min c'' 39, new words 13144, slice so far 18242 (0.2s)
+level 3: residue sequences 3742, min c'' 42, new words 3040, slice so far 21282 (0.3s)
+level 4: residue sequences 100, min c'' 44, new words 0, slice so far 21282 (0.4s)
+slice n=11 C=44: 21282 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 33:2 34:6 35:16 36:30 37:167 38:120 39:525 40:856 41:1236 42:3146 43:6228 44:8948
+by number of splits (y-count = 11 + 2k): 0:222 1:4876 2:13144 3:3040
+iota-image inside the slice: 21282 of 21282
+== n=12
+n=12 P=23 C=46 K0=22 12 12 11 12 12 22 12 11 11 12 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 242, min c'' 38, new words 4964, slice so far 5186 (0.0s)
+level 2: residue sequences 4665, min c'' 41, new words 13820, slice so far 19006 (0.2s)
+level 3: residue sequences 4110, min c'' 44, new words 3280, slice so far 22286 (0.3s)
+level 4: residue sequences 110, min c'' 46, new words 0, slice so far 22286 (0.4s)
+slice n=12 C=46: 22286 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 35:2 36:6 37:16 38:30 39:177 40:120 41:559 42:902 43:1276 44:3316 45:6572 46:9308
+by number of splits (y-count = 11 + 2k): 0:222 1:4964 2:13820 3:3280
+iota-image inside the slice: 22286 of 22286
+== n=13
+n=13 P=25 C=48 K0=24 13 13 12 13 13 24 13 12 12 13 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 264, min c'' 40, new words 5052, slice so far 5274 (0.0s)
+level 2: residue sequences 5011, min c'' 43, new words 14496, slice so far 19770 (0.2s)
+level 3: residue sequences 4478, min c'' 46, new words 3520, slice so far 23290 (0.3s)
+level 4: residue sequences 120, min c'' 48, new words 0, slice so far 23290 (0.4s)
+slice n=13 C=48: 23290 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 37:2 38:6 39:16 40:30 41:187 42:120 43:593 44:948 45:1316 46:3486 47:6916 48:9668
+by number of splits (y-count = 11 + 2k): 0:222 1:5052 2:14496 3:3520
+iota-image inside the slice: 23290 of 23290
+== n=14
+n=14 P=27 C=50 K0=26 14 14 13 14 14 26 14 13 13 14 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 286, min c'' 42, new words 5140, slice so far 5362 (0.1s)
+level 2: residue sequences 5357, min c'' 45, new words 15172, slice so far 20534 (0.2s)
+level 3: residue sequences 4846, min c'' 48, new words 3760, slice so far 24294 (0.4s)
+level 4: residue sequences 130, min c'' 50, new words 0, slice so far 24294 (0.4s)
+slice n=14 C=50: 24294 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 39:2 40:6 41:16 42:30 43:197 44:120 45:627 46:994 47:1356 48:3656 49:7260 50:10028
+by number of splits (y-count = 11 + 2k): 0:222 1:5140 2:15172 3:3760
+iota-image inside the slice: 24294 of 24294
+== n=15
+n=15 P=29 C=52 K0=28 15 15 14 15 15 28 15 14 14 15 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 308, min c'' 44, new words 5228, slice so far 5450 (0.1s)
+level 2: residue sequences 5703, min c'' 47, new words 15848, slice so far 21298 (0.3s)
+level 3: residue sequences 5214, min c'' 50, new words 4000, slice so far 25298 (0.4s)
+level 4: residue sequences 140, min c'' 52, new words 0, slice so far 25298 (0.5s)
+slice n=15 C=52: 25298 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 41:2 42:6 43:16 44:30 45:207 46:120 47:661 48:1040 49:1396 50:3826 51:7604 52:10388
+by number of splits (y-count = 11 + 2k): 0:222 1:5228 2:15848 3:4000
+iota-image inside the slice: 25298 of 25298
+== n=16
+n=16 P=31 C=54 K0=30 16 16 15 16 16 30 16 15 15 16 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 330, min c'' 46, new words 5316, slice so far 5538 (0.1s)
+level 2: residue sequences 6049, min c'' 49, new words 16524, slice so far 22062 (0.3s)
+level 3: residue sequences 5582, min c'' 52, new words 4240, slice so far 26302 (0.4s)
+level 4: residue sequences 150, min c'' 54, new words 0, slice so far 26302 (0.5s)
+slice n=16 C=54: 26302 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 43:2 44:6 45:16 46:30 47:217 48:120 49:695 50:1086 51:1436 52:3996 53:7948 54:10748
+by number of splits (y-count = 11 + 2k): 0:222 1:5316 2:16524 3:4240
+iota-image inside the slice: 26302 of 26302
+== n=17
+n=17 P=33 C=56 K0=32 17 17 16 17 17 32 17 16 16 17 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 352, min c'' 48, new words 5404, slice so far 5626 (0.1s)
+level 2: residue sequences 6395, min c'' 51, new words 17200, slice so far 22826 (0.3s)
+level 3: residue sequences 5950, min c'' 54, new words 4480, slice so far 27306 (0.5s)
+level 4: residue sequences 160, min c'' 56, new words 0, slice so far 27306 (0.6s)
+slice n=17 C=56: 27306 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 45:2 46:6 47:16 48:30 49:227 50:120 51:729 52:1132 53:1476 54:4166 55:8292 56:11108
+by number of splits (y-count = 11 + 2k): 0:222 1:5404 2:17200 3:4480
+iota-image inside the slice: 27306 of 27306
+== n=18
+n=18 P=35 C=58 K0=34 18 18 17 18 18 34 18 17 17 18 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 374, min c'' 50, new words 5492, slice so far 5714 (0.1s)
+level 2: residue sequences 6741, min c'' 53, new words 17876, slice so far 23590 (0.3s)
+level 3: residue sequences 6318, min c'' 56, new words 4720, slice so far 28310 (0.5s)
+level 4: residue sequences 170, min c'' 58, new words 0, slice so far 28310 (0.6s)
+slice n=18 C=58: 28310 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 47:2 48:6 49:16 50:30 51:237 52:120 53:763 54:1178 55:1516 56:4336 57:8636 58:11468
+by number of splits (y-count = 11 + 2k): 0:222 1:5492 2:17876 3:4720
+iota-image inside the slice: 28310 of 28310
+== n=19
+n=19 P=37 C=60 K0=36 19 19 18 19 19 36 19 18 18 19 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 396, min c'' 52, new words 5580, slice so far 5802 (0.1s)
+level 2: residue sequences 7087, min c'' 55, new words 18552, slice so far 24354 (0.3s)
+level 3: residue sequences 6686, min c'' 58, new words 4960, slice so far 29314 (0.5s)
+level 4: residue sequences 180, min c'' 60, new words 0, slice so far 29314 (0.6s)
+slice n=19 C=60: 29314 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 49:2 50:6 51:16 52:30 53:247 54:120 55:797 56:1224 57:1556 58:4506 59:8980 60:11828
+by number of splits (y-count = 11 + 2k): 0:222 1:5580 2:18552 3:4960
+iota-image inside the slice: 29314 of 29314
+== n=20
+n=20 P=39 C=62 K0=38 20 20 19 20 20 38 20 19 19 20 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 418, min c'' 54, new words 5668, slice so far 5890 (0.1s)
+level 2: residue sequences 7433, min c'' 57, new words 19228, slice so far 25118 (0.3s)
+level 3: residue sequences 7054, min c'' 60, new words 5200, slice so far 30318 (0.5s)
+level 4: residue sequences 190, min c'' 62, new words 0, slice so far 30318 (0.6s)
+slice n=20 C=62: 30318 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 51:2 52:6 53:16 54:30 55:257 56:120 57:831 58:1270 59:1596 60:4676 61:9324 62:12188
+by number of splits (y-count = 11 + 2k): 0:222 1:5668 2:19228 3:5200
+iota-image inside the slice: 30318 of 30318
+== n=21
+n=21 P=41 C=64 K0=40 21 21 20 21 21 40 21 20 20 21 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 440, min c'' 56, new words 5756, slice so far 5978 (0.1s)
+level 2: residue sequences 7779, min c'' 59, new words 19904, slice so far 25882 (0.4s)
+level 3: residue sequences 7422, min c'' 62, new words 5440, slice so far 31322 (0.6s)
+level 4: residue sequences 200, min c'' 64, new words 0, slice so far 31322 (0.7s)
+slice n=21 C=64: 31322 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 53:2 54:6 55:16 56:30 57:267 58:120 59:865 60:1316 61:1636 62:4846 63:9668 64:12548
+by number of splits (y-count = 11 + 2k): 0:222 1:5756 2:19904 3:5440
+iota-image inside the slice: 31322 of 31322
+== n=22
+n=22 P=43 C=66 K0=42 22 22 21 22 22 42 22 21 21 22 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 462, min c'' 58, new words 5844, slice so far 6066 (0.1s)
+level 2: residue sequences 8125, min c'' 61, new words 20580, slice so far 26646 (0.4s)
+level 3: residue sequences 7790, min c'' 64, new words 5680, slice so far 32326 (0.6s)
+level 4: residue sequences 210, min c'' 66, new words 0, slice so far 32326 (0.8s)
+slice n=22 C=66: 32326 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 55:2 56:6 57:16 58:30 59:277 60:120 61:899 62:1362 63:1676 64:5016 65:10012 66:12908
+by number of splits (y-count = 11 + 2k): 0:222 1:5844 2:20580 3:5680
+iota-image inside the slice: 32326 of 32326
+== n=23
+n=23 P=45 C=68 K0=44 23 23 22 23 23 44 23 22 22 23 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 484, min c'' 60, new words 5932, slice so far 6154 (0.1s)
+level 2: residue sequences 8471, min c'' 63, new words 21256, slice so far 27410 (0.4s)
+level 3: residue sequences 8158, min c'' 66, new words 5920, slice so far 33330 (0.7s)
+level 4: residue sequences 220, min c'' 68, new words 0, slice so far 33330 (0.8s)
+slice n=23 C=68: 33330 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 57:2 58:6 59:16 60:30 61:287 62:120 63:933 64:1408 65:1716 66:5186 67:10356 68:13268
+by number of splits (y-count = 11 + 2k): 0:222 1:5932 2:21256 3:5920
+iota-image inside the slice: 33330 of 33330
+== n=24
+n=24 P=47 C=70 K0=46 24 24 23 24 24 46 24 23 23 24 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 506, min c'' 62, new words 6020, slice so far 6242 (0.1s)
+level 2: residue sequences 8817, min c'' 65, new words 21932, slice so far 28174 (0.4s)
+level 3: residue sequences 8526, min c'' 68, new words 6160, slice so far 34334 (0.7s)
+level 4: residue sequences 230, min c'' 70, new words 0, slice so far 34334 (0.8s)
+slice n=24 C=70: 34334 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 59:2 60:6 61:16 62:30 63:297 64:120 65:967 66:1454 67:1756 68:5356 69:10700 70:13628
+by number of splits (y-count = 11 + 2k): 0:222 1:6020 2:21932 3:6160
+iota-image inside the slice: 34334 of 34334
+== n=25
+n=25 P=49 C=72 K0=48 25 25 24 25 25 48 25 24 24 25 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 528, min c'' 64, new words 6108, slice so far 6330 (0.1s)
+level 2: residue sequences 9163, min c'' 67, new words 22608, slice so far 28938 (0.4s)
+level 3: residue sequences 8894, min c'' 70, new words 6400, slice so far 35338 (0.7s)
+level 4: residue sequences 240, min c'' 72, new words 0, slice so far 35338 (0.9s)
+slice n=25 C=72: 35338 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 61:2 62:6 63:16 64:30 65:307 66:120 67:1001 68:1500 69:1796 70:5526 71:11044 72:13988
+by number of splits (y-count = 11 + 2k): 0:222 1:6108 2:22608 3:6400
+iota-image inside the slice: 35338 of 35338
+== n=26
+n=26 P=51 C=74 K0=50 26 26 25 26 26 50 26 25 25 26 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 550, min c'' 66, new words 6196, slice so far 6418 (0.1s)
+level 2: residue sequences 9509, min c'' 69, new words 23284, slice so far 29702 (0.5s)
+level 3: residue sequences 9262, min c'' 72, new words 6640, slice so far 36342 (0.8s)
+level 4: residue sequences 250, min c'' 74, new words 0, slice so far 36342 (0.9s)
+slice n=26 C=74: 36342 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 63:2 64:6 65:16 66:30 67:317 68:120 69:1035 70:1546 71:1836 72:5696 73:11388 74:14348
+by number of splits (y-count = 11 + 2k): 0:222 1:6196 2:23284 3:6640
+iota-image inside the slice: 36342 of 36342
+== n=27
+n=27 P=53 C=76 K0=52 27 27 26 27 27 52 27 26 26 27 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 572, min c'' 68, new words 6284, slice so far 6506 (0.1s)
+level 2: residue sequences 9855, min c'' 71, new words 23960, slice so far 30466 (0.5s)
+level 3: residue sequences 9630, min c'' 74, new words 6880, slice so far 37346 (0.9s)
+level 4: residue sequences 260, min c'' 76, new words 0, slice so far 37346 (1.1s)
+slice n=27 C=76: 37346 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 65:2 66:6 67:16 68:30 69:327 70:120 71:1069 72:1592 73:1876 74:5866 75:11732 76:14708
+by number of splits (y-count = 11 + 2k): 0:222 1:6284 2:23960 3:6880
+iota-image inside the slice: 37346 of 37346
+== n=28
+n=28 P=55 C=78 K0=54 28 28 27 28 28 54 28 27 27 28 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 594, min c'' 70, new words 6372, slice so far 6594 (0.2s)
+level 2: residue sequences 10201, min c'' 73, new words 24636, slice so far 31230 (0.8s)
+level 3: residue sequences 9998, min c'' 76, new words 7120, slice so far 38350 (1.4s)
+level 4: residue sequences 270, min c'' 78, new words 0, slice so far 38350 (1.6s)
+slice n=28 C=78: 38350 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 67:2 68:6 69:16 70:30 71:337 72:120 73:1103 74:1638 75:1916 76:6036 77:12076 78:15068
+by number of splits (y-count = 11 + 2k): 0:222 1:6372 2:24636 3:7120
+iota-image inside the slice: 38350 of 38350
+== n=29
+n=29 P=57 C=80 K0=56 29 29 28 29 29 56 29 28 28 29 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 616, min c'' 72, new words 6460, slice so far 6682 (0.2s)
+level 2: residue sequences 10547, min c'' 75, new words 25312, slice so far 31994 (0.8s)
+level 3: residue sequences 10366, min c'' 78, new words 7360, slice so far 39354 (1.2s)
+level 4: residue sequences 280, min c'' 80, new words 0, slice so far 39354 (1.4s)
+slice n=29 C=80: 39354 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 69:2 70:6 71:16 72:30 73:347 74:120 75:1137 76:1684 77:1956 78:6206 79:12420 80:15428
+by number of splits (y-count = 11 + 2k): 0:222 1:6460 2:25312 3:7360
+iota-image inside the slice: 39354 of 39354
+== n=30
+n=30 P=59 C=82 K0=58 30 30 29 30 30 58 30 29 29 30 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 638, min c'' 74, new words 6548, slice so far 6770 (0.2s)
+level 2: residue sequences 10893, min c'' 77, new words 25988, slice so far 32758 (0.8s)
+level 3: residue sequences 10734, min c'' 80, new words 7600, slice so far 40358 (1.2s)
+level 4: residue sequences 290, min c'' 82, new words 0, slice so far 40358 (1.5s)
+slice n=30 C=82: 40358 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 71:2 72:6 73:16 74:30 75:357 76:120 77:1171 78:1730 79:1996 80:6376 81:12764 82:15788
+by number of splits (y-count = 11 + 2k): 0:222 1:6548 2:25988 3:7600
+iota-image inside the slice: 40358 of 40358
+== n=31
+n=31 P=61 C=84 K0=60 31 31 30 31 31 60 31 30 30 31 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 660, min c'' 76, new words 6636, slice so far 6858 (0.1s)
+level 2: residue sequences 11239, min c'' 79, new words 26664, slice so far 33522 (0.7s)
+level 3: residue sequences 11102, min c'' 82, new words 7840, slice so far 41362 (1.2s)
+level 4: residue sequences 300, min c'' 84, new words 0, slice so far 41362 (1.4s)
+slice n=31 C=84: 41362 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 73:2 74:6 75:16 76:30 77:367 78:120 79:1205 80:1776 81:2036 82:6546 83:13108 84:16148
+by number of splits (y-count = 11 + 2k): 0:222 1:6636 2:26664 3:7840
+iota-image inside the slice: 41362 of 41362
+== n=32
+n=32 P=63 C=86 K0=62 32 32 31 32 32 62 32 31 31 32 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 682, min c'' 78, new words 6724, slice so far 6946 (0.1s)
+level 2: residue sequences 11585, min c'' 81, new words 27340, slice so far 34286 (0.8s)
+level 3: residue sequences 11470, min c'' 84, new words 8080, slice so far 42366 (1.3s)
+level 4: residue sequences 310, min c'' 86, new words 0, slice so far 42366 (1.7s)
+slice n=32 C=86: 42366 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 75:2 76:6 77:16 78:30 79:377 80:120 81:1239 82:1822 83:2076 84:6716 85:13452 86:16508
+by number of splits (y-count = 11 + 2k): 0:222 1:6724 2:27340 3:8080
+iota-image inside the slice: 42366 of 42366
+== n=33
+n=33 P=65 C=88 K0=64 33 33 32 33 33 64 33 32 32 33 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 704, min c'' 80, new words 6812, slice so far 7034 (0.1s)
+level 2: residue sequences 11931, min c'' 83, new words 28016, slice so far 35050 (0.8s)
+level 3: residue sequences 11838, min c'' 86, new words 8320, slice so far 43370 (1.4s)
+level 4: residue sequences 320, min c'' 88, new words 0, slice so far 43370 (1.7s)
+slice n=33 C=88: 43370 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 77:2 78:6 79:16 80:30 81:387 82:120 83:1273 84:1868 85:2116 86:6886 87:13796 88:16868
+by number of splits (y-count = 11 + 2k): 0:222 1:6812 2:28016 3:8320
+iota-image inside the slice: 43370 of 43370
+== n=34
+n=34 P=67 C=90 K0=66 34 34 33 34 34 66 34 33 33 34 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 726, min c'' 82, new words 6900, slice so far 7122 (0.1s)
+level 2: residue sequences 12277, min c'' 85, new words 28692, slice so far 35814 (0.7s)
+level 3: residue sequences 12206, min c'' 88, new words 8560, slice so far 44374 (1.1s)
+level 4: residue sequences 330, min c'' 90, new words 0, slice so far 44374 (1.4s)
+slice n=34 C=90: 44374 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 79:2 80:6 81:16 82:30 83:397 84:120 85:1307 86:1914 87:2156 88:7056 89:14140 90:17228
+by number of splits (y-count = 11 + 2k): 0:222 1:6900 2:28692 3:8560
+iota-image inside the slice: 44374 of 44374
+== n=35
+n=35 P=69 C=92 K0=68 35 35 34 35 35 68 35 34 34 35 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 748, min c'' 84, new words 6988, slice so far 7210 (0.1s)
+level 2: residue sequences 12623, min c'' 87, new words 29368, slice so far 36578 (0.7s)
+level 3: residue sequences 12574, min c'' 90, new words 8800, slice so far 45378 (1.2s)
+level 4: residue sequences 340, min c'' 92, new words 0, slice so far 45378 (1.4s)
+slice n=35 C=92: 45378 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 81:2 82:6 83:16 84:30 85:407 86:120 87:1341 88:1960 89:2196 90:7226 91:14484 92:17588
+by number of splits (y-count = 11 + 2k): 0:222 1:6988 2:29368 3:8800
+iota-image inside the slice: 45378 of 45378
+== n=36
+n=36 P=71 C=94 K0=70 36 36 35 36 36 70 36 35 35 36 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 770, min c'' 86, new words 7076, slice so far 7298 (0.1s)
+level 2: residue sequences 12969, min c'' 89, new words 30044, slice so far 37342 (0.7s)
+level 3: residue sequences 12942, min c'' 92, new words 9040, slice so far 46382 (1.2s)
+level 4: residue sequences 350, min c'' 94, new words 0, slice so far 46382 (1.5s)
+slice n=36 C=94: 46382 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 83:2 84:6 85:16 86:30 87:417 88:120 89:1375 90:2006 91:2236 92:7396 93:14828 94:17948
+by number of splits (y-count = 11 + 2k): 0:222 1:7076 2:30044 3:9040
+iota-image inside the slice: 46382 of 46382
+== n=37
+n=37 P=73 C=96 K0=72 37 37 36 37 37 72 37 36 36 37 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 792, min c'' 88, new words 7164, slice so far 7386 (0.1s)
+level 2: residue sequences 13315, min c'' 91, new words 30720, slice so far 38106 (0.7s)
+level 3: residue sequences 13310, min c'' 94, new words 9280, slice so far 47386 (1.3s)
+level 4: residue sequences 360, min c'' 96, new words 0, slice so far 47386 (1.6s)
+slice n=37 C=96: 47386 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 85:2 86:6 87:16 88:30 89:427 90:120 91:1409 92:2052 93:2276 94:7566 95:15172 96:18308
+by number of splits (y-count = 11 + 2k): 0:222 1:7164 2:30720 3:9280
+iota-image inside the slice: 47386 of 47386
+== n=38
+n=38 P=75 C=98 K0=74 38 38 37 38 38 74 38 37 37 38 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 814, min c'' 90, new words 7252, slice so far 7474 (0.1s)
+level 2: residue sequences 13661, min c'' 93, new words 31396, slice so far 38870 (0.8s)
+level 3: residue sequences 13678, min c'' 96, new words 9520, slice so far 48390 (1.3s)
+level 4: residue sequences 370, min c'' 98, new words 0, slice so far 48390 (1.7s)
+slice n=38 C=98: 48390 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 87:2 88:6 89:16 90:30 91:437 92:120 93:1443 94:2098 95:2316 96:7736 97:15516 98:18668
+by number of splits (y-count = 11 + 2k): 0:222 1:7252 2:31396 3:9520
+iota-image inside the slice: 48390 of 48390
+== n=39
+n=39 P=77 C=100 K0=76 39 39 38 39 39 76 39 38 38 39 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 836, min c'' 92, new words 7340, slice so far 7562 (0.1s)
+level 2: residue sequences 14007, min c'' 95, new words 32072, slice so far 39634 (0.8s)
+level 3: residue sequences 14046, min c'' 98, new words 9760, slice so far 49394 (1.4s)
+level 4: residue sequences 380, min c'' 100, new words 0, slice so far 49394 (1.7s)
+slice n=39 C=100: 49394 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 89:2 90:6 91:16 92:30 93:447 94:120 95:1477 96:2144 97:2356 98:7906 99:15860 100:19028
+by number of splits (y-count = 11 + 2k): 0:222 1:7340 2:32072 3:9760
+iota-image inside the slice: 49394 of 49394
+== n=40
+n=40 P=79 C=102 K0=78 40 40 39 40 40 78 40 39 39 40 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 858, min c'' 94, new words 7428, slice so far 7650 (0.1s)
+level 2: residue sequences 14353, min c'' 97, new words 32748, slice so far 40398 (0.8s)
+level 3: residue sequences 14414, min c'' 100, new words 10000, slice so far 50398 (1.5s)
+level 4: residue sequences 390, min c'' 102, new words 0, slice so far 50398 (1.8s)
+slice n=40 C=102: 50398 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 91:2 92:6 93:16 94:30 95:457 96:120 97:1511 98:2190 99:2396 100:8076 101:16204 102:19388
+by number of splits (y-count = 11 + 2k): 0:222 1:7428 2:32748 3:10000
+iota-image inside the slice: 50398 of 50398
+== n=41
+n=41 P=81 C=104 K0=80 41 41 40 41 41 80 41 40 40 41 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 880, min c'' 96, new words 7516, slice so far 7738 (0.2s)
+level 2: residue sequences 14699, min c'' 99, new words 33424, slice so far 41162 (0.9s)
+level 3: residue sequences 14782, min c'' 102, new words 10240, slice so far 51402 (1.6s)
+level 4: residue sequences 400, min c'' 104, new words 0, slice so far 51402 (1.9s)
+slice n=41 C=104: 51402 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 93:2 94:6 95:16 96:30 97:467 98:120 99:1545 100:2236 101:2436 102:8246 103:16548 104:19748
+by number of splits (y-count = 11 + 2k): 0:222 1:7516 2:33424 3:10240
+iota-image inside the slice: 51402 of 51402
+== n=42
+n=42 P=83 C=106 K0=82 42 42 41 42 42 82 42 41 41 42 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 902, min c'' 98, new words 7604, slice so far 7826 (0.1s)
+level 2: residue sequences 15045, min c'' 101, new words 34100, slice so far 41926 (0.9s)
+level 3: residue sequences 15150, min c'' 104, new words 10480, slice so far 52406 (1.5s)
+level 4: residue sequences 410, min c'' 106, new words 0, slice so far 52406 (1.9s)
+slice n=42 C=106: 52406 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 95:2 96:6 97:16 98:30 99:477 100:120 101:1579 102:2282 103:2476 104:8416 105:16892 106:20108
+by number of splits (y-count = 11 + 2k): 0:222 1:7604 2:34100 3:10480
+iota-image inside the slice: 52406 of 52406
+== n=43
+n=43 P=85 C=108 K0=84 43 43 42 43 43 84 43 42 42 43 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 924, min c'' 100, new words 7692, slice so far 7914 (0.1s)
+level 2: residue sequences 15391, min c'' 103, new words 34776, slice so far 42690 (1.0s)
+level 3: residue sequences 15518, min c'' 106, new words 10720, slice so far 53410 (1.7s)
+level 4: residue sequences 420, min c'' 108, new words 0, slice so far 53410 (2.1s)
+slice n=43 C=108: 53410 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 97:2 98:6 99:16 100:30 101:487 102:120 103:1613 104:2328 105:2516 106:8586 107:17236 108:20468
+by number of splits (y-count = 11 + 2k): 0:222 1:7692 2:34776 3:10720
+iota-image inside the slice: 53410 of 53410
+== n=44
+n=44 P=87 C=110 K0=86 44 44 43 44 44 86 44 43 43 44 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 946, min c'' 102, new words 7780, slice so far 8002 (0.2s)
+level 2: residue sequences 15737, min c'' 105, new words 35452, slice so far 43454 (1.2s)
+level 3: residue sequences 15886, min c'' 108, new words 10960, slice so far 54414 (2.0s)
+level 4: residue sequences 430, min c'' 110, new words 0, slice so far 54414 (2.6s)
+slice n=44 C=110: 54414 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 99:2 100:6 101:16 102:30 103:497 104:120 105:1647 106:2374 107:2556 108:8756 109:17580 110:20828
+by number of splits (y-count = 11 + 2k): 0:222 1:7780 2:35452 3:10960
+iota-image inside the slice: 54414 of 54414
+== n=45
+n=45 P=89 C=112 K0=88 45 45 44 45 45 88 45 44 44 45 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 968, min c'' 104, new words 7868, slice so far 8090 (0.2s)
+level 2: residue sequences 16083, min c'' 107, new words 36128, slice so far 44218 (1.0s)
+level 3: residue sequences 16254, min c'' 110, new words 11200, slice so far 55418 (1.7s)
+level 4: residue sequences 440, min c'' 112, new words 0, slice so far 55418 (2.2s)
+slice n=45 C=112: 55418 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 101:2 102:6 103:16 104:30 105:507 106:120 107:1681 108:2420 109:2596 110:8926 111:17924 112:21188
+by number of splits (y-count = 11 + 2k): 0:222 1:7868 2:36128 3:11200
+iota-image inside the slice: 55418 of 55418
+== n=46
+n=46 P=91 C=114 K0=90 46 46 45 46 46 90 46 45 45 46 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 990, min c'' 106, new words 7956, slice so far 8178 (0.2s)
+level 2: residue sequences 16429, min c'' 109, new words 36804, slice so far 44982 (1.0s)
+level 3: residue sequences 16622, min c'' 112, new words 11440, slice so far 56422 (1.8s)
+level 4: residue sequences 450, min c'' 114, new words 0, slice so far 56422 (2.2s)
+slice n=46 C=114: 56422 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 103:2 104:6 105:16 106:30 107:517 108:120 109:1715 110:2466 111:2636 112:9096 113:18268 114:21548
+by number of splits (y-count = 11 + 2k): 0:222 1:7956 2:36804 3:11440
+iota-image inside the slice: 56422 of 56422
+== n=47
+n=47 P=93 C=116 K0=92 47 47 46 47 47 92 47 46 46 47 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1012, min c'' 108, new words 8044, slice so far 8266 (0.2s)
+level 2: residue sequences 16775, min c'' 111, new words 37480, slice so far 45746 (1.2s)
+level 3: residue sequences 16990, min c'' 114, new words 11680, slice so far 57426 (2.0s)
+level 4: residue sequences 460, min c'' 116, new words 0, slice so far 57426 (2.5s)
+slice n=47 C=116: 57426 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 105:2 106:6 107:16 108:30 109:527 110:120 111:1749 112:2512 113:2676 114:9266 115:18612 116:21908
+by number of splits (y-count = 11 + 2k): 0:222 1:8044 2:37480 3:11680
+iota-image inside the slice: 57426 of 57426
+== n=48
+n=48 P=95 C=118 K0=94 48 48 47 48 48 94 48 47 47 48 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1034, min c'' 110, new words 8132, slice so far 8354 (0.2s)
+level 2: residue sequences 17121, min c'' 113, new words 38156, slice so far 46510 (1.1s)
+level 3: residue sequences 17358, min c'' 116, new words 11920, slice so far 58430 (2.0s)
+level 4: residue sequences 470, min c'' 118, new words 0, slice so far 58430 (2.6s)
+slice n=48 C=118: 58430 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 107:2 108:6 109:16 110:30 111:537 112:120 113:1783 114:2558 115:2716 116:9436 117:18956 118:22268
+by number of splits (y-count = 11 + 2k): 0:222 1:8132 2:38156 3:11920
+iota-image inside the slice: 58430 of 58430
+== n=49
+n=49 P=97 C=120 K0=96 49 49 48 49 49 96 49 48 48 49 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1056, min c'' 112, new words 8220, slice so far 8442 (0.2s)
+level 2: residue sequences 17467, min c'' 115, new words 38832, slice so far 47274 (1.2s)
+level 3: residue sequences 17726, min c'' 118, new words 12160, slice so far 59434 (2.2s)
+level 4: residue sequences 480, min c'' 120, new words 0, slice so far 59434 (2.8s)
+slice n=49 C=120: 59434 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 109:2 110:6 111:16 112:30 113:547 114:120 115:1817 116:2604 117:2756 118:9606 119:19300 120:22628
+by number of splits (y-count = 11 + 2k): 0:222 1:8220 2:38832 3:12160
+iota-image inside the slice: 59434 of 59434
+== n=50
+n=50 P=99 C=122 K0=98 50 50 49 50 50 98 50 49 49 50 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1078, min c'' 114, new words 8308, slice so far 8530 (0.2s)
+level 2: residue sequences 17813, min c'' 117, new words 39508, slice so far 48038 (1.3s)
+level 3: residue sequences 18094, min c'' 120, new words 12400, slice so far 60438 (2.1s)
+level 4: residue sequences 490, min c'' 122, new words 0, slice so far 60438 (2.7s)
+slice n=50 C=122: 60438 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 111:2 112:6 113:16 114:30 115:557 116:120 117:1851 118:2650 119:2796 120:9776 121:19644 122:22988
+by number of splits (y-count = 11 + 2k): 0:222 1:8308 2:39508 3:12400
+iota-image inside the slice: 60438 of 60438
+== n=51
+n=51 P=101 C=124 K0=100 51 51 50 51 51 100 51 50 50 51 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1100, min c'' 116, new words 8396, slice so far 8618 (0.2s)
+level 2: residue sequences 18159, min c'' 119, new words 40184, slice so far 48802 (1.2s)
+level 3: residue sequences 18462, min c'' 122, new words 12640, slice so far 61442 (2.1s)
+level 4: residue sequences 500, min c'' 124, new words 0, slice so far 61442 (2.6s)
+slice n=51 C=124: 61442 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 113:2 114:6 115:16 116:30 117:567 118:120 119:1885 120:2696 121:2836 122:9946 123:19988 124:23348
+by number of splits (y-count = 11 + 2k): 0:222 1:8396 2:40184 3:12640
+iota-image inside the slice: 61442 of 61442
+== n=52
+n=52 P=103 C=126 K0=102 52 52 51 52 52 102 52 51 51 52 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1122, min c'' 118, new words 8484, slice so far 8706 (0.2s)
+level 2: residue sequences 18505, min c'' 121, new words 40860, slice so far 49566 (1.3s)
+level 3: residue sequences 18830, min c'' 124, new words 12880, slice so far 62446 (2.2s)
+level 4: residue sequences 510, min c'' 126, new words 0, slice so far 62446 (2.8s)
+slice n=52 C=126: 62446 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 115:2 116:6 117:16 118:30 119:577 120:120 121:1919 122:2742 123:2876 124:10116 125:20332 126:23708
+by number of splits (y-count = 11 + 2k): 0:222 1:8484 2:40860 3:12880
+iota-image inside the slice: 62446 of 62446
+== n=53
+n=53 P=105 C=128 K0=104 53 53 52 53 53 104 53 52 52 53 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1144, min c'' 120, new words 8572, slice so far 8794 (0.3s)
+level 2: residue sequences 18851, min c'' 123, new words 41536, slice so far 50330 (1.6s)
+level 3: residue sequences 19198, min c'' 126, new words 13120, slice so far 63450 (2.5s)
+level 4: residue sequences 520, min c'' 128, new words 0, slice so far 63450 (3.2s)
+slice n=53 C=128: 63450 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 117:2 118:6 119:16 120:30 121:587 122:120 123:1953 124:2788 125:2916 126:10286 127:20676 128:24068
+by number of splits (y-count = 11 + 2k): 0:222 1:8572 2:41536 3:13120
+iota-image inside the slice: 63450 of 63450
+== n=54
+n=54 P=107 C=130 K0=106 54 54 53 54 54 106 54 53 53 54 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1166, min c'' 122, new words 8660, slice so far 8882 (0.2s)
+level 2: residue sequences 19197, min c'' 125, new words 42212, slice so far 51094 (1.4s)
+level 3: residue sequences 19566, min c'' 128, new words 13360, slice so far 64454 (2.4s)
+level 4: residue sequences 530, min c'' 130, new words 0, slice so far 64454 (3.0s)
+slice n=54 C=130: 64454 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 119:2 120:6 121:16 122:30 123:597 124:120 125:1987 126:2834 127:2956 128:10456 129:21020 130:24428
+by number of splits (y-count = 11 + 2k): 0:222 1:8660 2:42212 3:13360
+iota-image inside the slice: 64454 of 64454
+== n=55
+n=55 P=109 C=132 K0=108 55 55 54 55 55 108 55 54 54 55 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1188, min c'' 124, new words 8748, slice so far 8970 (0.2s)
+level 2: residue sequences 19543, min c'' 127, new words 42888, slice so far 51858 (1.4s)
+level 3: residue sequences 19934, min c'' 130, new words 13600, slice so far 65458 (2.6s)
+level 4: residue sequences 540, min c'' 132, new words 0, slice so far 65458 (3.5s)
+slice n=55 C=132: 65458 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 121:2 122:6 123:16 124:30 125:607 126:120 127:2021 128:2880 129:2996 130:10626 131:21364 132:24788
+by number of splits (y-count = 11 + 2k): 0:222 1:8748 2:42888 3:13600
+iota-image inside the slice: 65458 of 65458
+== n=56
+n=56 P=111 C=134 K0=110 56 56 55 56 56 110 56 55 55 56 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1210, min c'' 126, new words 8836, slice so far 9058 (0.2s)
+level 2: residue sequences 19889, min c'' 129, new words 43564, slice so far 52622 (1.5s)
+level 3: residue sequences 20302, min c'' 132, new words 13840, slice so far 66462 (2.5s)
+level 4: residue sequences 550, min c'' 134, new words 0, slice so far 66462 (3.2s)
+slice n=56 C=134: 66462 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 123:2 124:6 125:16 126:30 127:617 128:120 129:2055 130:2926 131:3036 132:10796 133:21708 134:25148
+by number of splits (y-count = 11 + 2k): 0:222 1:8836 2:43564 3:13840
+iota-image inside the slice: 66462 of 66462
+== n=57
+n=57 P=113 C=136 K0=112 57 57 56 57 57 112 57 56 56 57 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1232, min c'' 128, new words 8924, slice so far 9146 (0.2s)
+level 2: residue sequences 20235, min c'' 131, new words 44240, slice so far 53386 (1.4s)
+level 3: residue sequences 20670, min c'' 134, new words 14080, slice so far 67466 (2.5s)
+level 4: residue sequences 560, min c'' 136, new words 0, slice so far 67466 (3.4s)
+slice n=57 C=136: 67466 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 125:2 126:6 127:16 128:30 129:627 130:120 131:2089 132:2972 133:3076 134:10966 135:22052 136:25508
+by number of splits (y-count = 11 + 2k): 0:222 1:8924 2:44240 3:14080
+iota-image inside the slice: 67466 of 67466
+== n=58
+n=58 P=115 C=138 K0=114 58 58 57 58 58 114 58 57 57 58 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1254, min c'' 130, new words 9012, slice so far 9234 (0.4s)
+level 2: residue sequences 20581, min c'' 133, new words 44916, slice so far 54150 (2.0s)
+level 3: residue sequences 21038, min c'' 136, new words 14320, slice so far 68470 (3.4s)
+level 4: residue sequences 570, min c'' 138, new words 0, slice so far 68470 (4.3s)
+slice n=58 C=138: 68470 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 127:2 128:6 129:16 130:30 131:637 132:120 133:2123 134:3018 135:3116 136:11136 137:22396 138:25868
+by number of splits (y-count = 11 + 2k): 0:222 1:9012 2:44916 3:14320
+iota-image inside the slice: 68470 of 68470
+== n=59
+n=59 P=117 C=140 K0=116 59 59 58 59 59 116 59 58 58 59 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1276, min c'' 132, new words 9100, slice so far 9322 (0.4s)
+level 2: residue sequences 20927, min c'' 135, new words 45592, slice so far 54914 (2.4s)
+level 3: residue sequences 21406, min c'' 138, new words 14560, slice so far 69474 (4.0s)
+level 4: residue sequences 580, min c'' 140, new words 0, slice so far 69474 (5.1s)
+slice n=59 C=140: 69474 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 129:2 130:6 131:16 132:30 133:647 134:120 135:2157 136:3064 137:3156 138:11306 139:22740 140:26228
+by number of splits (y-count = 11 + 2k): 0:222 1:9100 2:45592 3:14560
+iota-image inside the slice: 69474 of 69474
+== n=60
+n=60 P=119 C=142 K0=118 60 60 59 60 60 118 60 59 59 60 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1298, min c'' 134, new words 9188, slice so far 9410 (0.5s)
+level 2: residue sequences 21273, min c'' 137, new words 46268, slice so far 55678 (2.2s)
+level 3: residue sequences 21774, min c'' 140, new words 14800, slice so far 70478 (3.9s)
+level 4: residue sequences 590, min c'' 142, new words 0, slice so far 70478 (5.1s)
+slice n=60 C=142: 70478 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 131:2 132:6 133:16 134:30 135:657 136:120 137:2191 138:3110 139:3196 140:11476 141:23084 142:26588
+by number of splits (y-count = 11 + 2k): 0:222 1:9188 2:46268 3:14800
+iota-image inside the slice: 70478 of 70478
+== n=61
+n=61 P=121 C=144 K0=120 61 61 60 61 61 120 61 60 60 61 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1320, min c'' 136, new words 9276, slice so far 9498 (0.4s)
+level 2: residue sequences 21619, min c'' 139, new words 46944, slice so far 56442 (2.2s)
+level 3: residue sequences 22142, min c'' 142, new words 15040, slice so far 71482 (3.8s)
+level 4: residue sequences 600, min c'' 144, new words 0, slice so far 71482 (4.9s)
+slice n=61 C=144: 71482 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 133:2 134:6 135:16 136:30 137:667 138:120 139:2225 140:3156 141:3236 142:11646 143:23428 144:26948
+by number of splits (y-count = 11 + 2k): 0:222 1:9276 2:46944 3:15040
+iota-image inside the slice: 71482 of 71482
+== n=62
+n=62 P=123 C=146 K0=122 62 62 61 62 62 122 62 61 61 62 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1342, min c'' 138, new words 9364, slice so far 9586 (0.4s)
+level 2: residue sequences 21965, min c'' 141, new words 47620, slice so far 57206 (1.9s)
+level 3: residue sequences 22510, min c'' 144, new words 15280, slice so far 72486 (3.3s)
+level 4: residue sequences 610, min c'' 146, new words 0, slice so far 72486 (4.5s)
+slice n=62 C=146: 72486 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 135:2 136:6 137:16 138:30 139:677 140:120 141:2259 142:3202 143:3276 144:11816 145:23772 146:27308
+by number of splits (y-count = 11 + 2k): 0:222 1:9364 2:47620 3:15280
+iota-image inside the slice: 72486 of 72486
+== n=63
+n=63 P=125 C=148 K0=124 63 63 62 63 63 124 63 62 62 63 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1364, min c'' 140, new words 9452, slice so far 9674 (0.3s)
+level 2: residue sequences 22311, min c'' 143, new words 48296, slice so far 57970 (2.1s)
+level 3: residue sequences 22878, min c'' 146, new words 15520, slice so far 73490 (3.7s)
+level 4: residue sequences 620, min c'' 148, new words 0, slice so far 73490 (4.8s)
+slice n=63 C=148: 73490 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 137:2 138:6 139:16 140:30 141:687 142:120 143:2293 144:3248 145:3316 146:11986 147:24116 148:27668
+by number of splits (y-count = 11 + 2k): 0:222 1:9452 2:48296 3:15520
+iota-image inside the slice: 73490 of 73490
+== n=64
+n=64 P=127 C=150 K0=126 64 64 63 64 64 126 64 63 63 64 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1386, min c'' 142, new words 9540, slice so far 9762 (0.2s)
+level 2: residue sequences 22657, min c'' 145, new words 48972, slice so far 58734 (1.6s)
+level 3: residue sequences 23246, min c'' 148, new words 15760, slice so far 74494 (2.9s)
+level 4: residue sequences 630, min c'' 150, new words 0, slice so far 74494 (3.7s)
+slice n=64 C=150: 74494 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 139:2 140:6 141:16 142:30 143:697 144:120 145:2327 146:3294 147:3356 148:12156 149:24460 150:28028
+by number of splits (y-count = 11 + 2k): 0:222 1:9540 2:48972 3:15760
+iota-image inside the slice: 74494 of 74494
+== n=65
+n=65 P=129 C=152 K0=128 65 65 64 65 65 128 65 64 64 65 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1408, min c'' 144, new words 9628, slice so far 9850 (0.2s)
+level 2: residue sequences 23003, min c'' 147, new words 49648, slice so far 59498 (1.8s)
+level 3: residue sequences 23614, min c'' 150, new words 16000, slice so far 75498 (3.5s)
+level 4: residue sequences 640, min c'' 152, new words 0, slice so far 75498 (4.6s)
+slice n=65 C=152: 75498 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 141:2 142:6 143:16 144:30 145:707 146:120 147:2361 148:3340 149:3396 150:12326 151:24804 152:28388
+by number of splits (y-count = 11 + 2k): 0:222 1:9628 2:49648 3:16000
+iota-image inside the slice: 75498 of 75498
+== n=66
+n=66 P=131 C=154 K0=130 66 66 65 66 66 130 66 65 65 66 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1430, min c'' 146, new words 9716, slice so far 9938 (0.4s)
+level 2: residue sequences 23349, min c'' 149, new words 50324, slice so far 60262 (2.7s)
+level 3: residue sequences 23982, min c'' 152, new words 16240, slice so far 76502 (4.7s)
+level 4: residue sequences 650, min c'' 154, new words 0, slice so far 76502 (6.1s)
+slice n=66 C=154: 76502 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 143:2 144:6 145:16 146:30 147:717 148:120 149:2395 150:3386 151:3436 152:12496 153:25148 154:28748
+by number of splits (y-count = 11 + 2k): 0:222 1:9716 2:50324 3:16240
+iota-image inside the slice: 76502 of 76502
+== n=67
+n=67 P=133 C=156 K0=132 67 67 66 67 67 132 67 66 66 67 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1452, min c'' 148, new words 9804, slice so far 10026 (0.3s)
+level 2: residue sequences 23695, min c'' 151, new words 51000, slice so far 61026 (2.2s)
+level 3: residue sequences 24350, min c'' 154, new words 16480, slice so far 77506 (4.0s)
+level 4: residue sequences 660, min c'' 156, new words 0, slice so far 77506 (5.7s)
+slice n=67 C=156: 77506 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 145:2 146:6 147:16 148:30 149:727 150:120 151:2429 152:3432 153:3476 154:12666 155:25492 156:29108
+by number of splits (y-count = 11 + 2k): 0:222 1:9804 2:51000 3:16480
+iota-image inside the slice: 77506 of 77506
+== n=68
+n=68 P=135 C=158 K0=134 68 68 67 68 68 134 68 67 67 68 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1474, min c'' 150, new words 9892, slice so far 10114 (0.7s)
+level 2: residue sequences 24041, min c'' 153, new words 51676, slice so far 61790 (3.5s)
+level 3: residue sequences 24718, min c'' 156, new words 16720, slice so far 78510 (6.2s)
+level 4: residue sequences 670, min c'' 158, new words 0, slice so far 78510 (8.1s)
+slice n=68 C=158: 78510 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 147:2 148:6 149:16 150:30 151:737 152:120 153:2463 154:3478 155:3516 156:12836 157:25836 158:29468
+by number of splits (y-count = 11 + 2k): 0:222 1:9892 2:51676 3:16720
+iota-image inside the slice: 78510 of 78510
+== n=69
+n=69 P=137 C=160 K0=136 69 69 68 69 69 136 69 68 68 69 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1496, min c'' 152, new words 9980, slice so far 10202 (0.3s)
+level 2: residue sequences 24387, min c'' 155, new words 52352, slice so far 62554 (3.2s)
+level 3: residue sequences 25086, min c'' 158, new words 16960, slice so far 79514 (5.6s)
+level 4: residue sequences 680, min c'' 160, new words 0, slice so far 79514 (7.2s)
+slice n=69 C=160: 79514 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 149:2 150:6 151:16 152:30 153:747 154:120 155:2497 156:3524 157:3556 158:13006 159:26180 160:29828
+by number of splits (y-count = 11 + 2k): 0:222 1:9980 2:52352 3:16960
+iota-image inside the slice: 79514 of 79514
+== n=70
+n=70 P=139 C=162 K0=138 70 70 69 70 70 138 70 69 69 70 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1518, min c'' 154, new words 10068, slice so far 10290 (0.6s)
+level 2: residue sequences 24733, min c'' 157, new words 53028, slice so far 63318 (2.6s)
+level 3: residue sequences 25454, min c'' 160, new words 17200, slice so far 80518 (4.6s)
+level 4: residue sequences 690, min c'' 162, new words 0, slice so far 80518 (6.3s)
+slice n=70 C=162: 80518 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 151:2 152:6 153:16 154:30 155:757 156:120 157:2531 158:3570 159:3596 160:13176 161:26524 162:30188
+by number of splits (y-count = 11 + 2k): 0:222 1:10068 2:53028 3:17200
+iota-image inside the slice: 80518 of 80518
+== n=71
+n=71 P=141 C=164 K0=140 71 71 70 71 71 140 71 70 70 71 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1540, min c'' 156, new words 10156, slice so far 10378 (0.6s)
+level 2: residue sequences 25079, min c'' 159, new words 53704, slice so far 64082 (2.9s)
+level 3: residue sequences 25822, min c'' 162, new words 17440, slice so far 81522 (5.7s)
+level 4: residue sequences 700, min c'' 164, new words 0, slice so far 81522 (7.4s)
+slice n=71 C=164: 81522 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 153:2 154:6 155:16 156:30 157:767 158:120 159:2565 160:3616 161:3636 162:13346 163:26868 164:30548
+by number of splits (y-count = 11 + 2k): 0:222 1:10156 2:53704 3:17440
+iota-image inside the slice: 81522 of 81522
+== n=72
+n=72 P=143 C=166 K0=142 72 72 71 72 72 142 72 71 71 72 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1562, min c'' 158, new words 10244, slice so far 10466 (0.3s)
+level 2: residue sequences 25425, min c'' 161, new words 54380, slice so far 64846 (2.9s)
+level 3: residue sequences 26190, min c'' 164, new words 17680, slice so far 82526 (5.3s)
+level 4: residue sequences 710, min c'' 166, new words 0, slice so far 82526 (6.7s)
+slice n=72 C=166: 82526 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 155:2 156:6 157:16 158:30 159:777 160:120 161:2599 162:3662 163:3676 164:13516 165:27212 166:30908
+by number of splits (y-count = 11 + 2k): 0:222 1:10244 2:54380 3:17680
+iota-image inside the slice: 82526 of 82526
+== n=73
+n=73 P=145 C=168 K0=144 73 73 72 73 73 144 73 72 72 73 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1584, min c'' 160, new words 10332, slice so far 10554 (0.4s)
+level 2: residue sequences 25771, min c'' 163, new words 55056, slice so far 65610 (2.6s)
+level 3: residue sequences 26558, min c'' 166, new words 17920, slice so far 83530 (4.6s)
+level 4: residue sequences 720, min c'' 168, new words 0, slice so far 83530 (6.1s)
+slice n=73 C=168: 83530 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 157:2 158:6 159:16 160:30 161:787 162:120 163:2633 164:3708 165:3716 166:13686 167:27556 168:31268
+by number of splits (y-count = 11 + 2k): 0:222 1:10332 2:55056 3:17920
+iota-image inside the slice: 83530 of 83530
+== n=74
+n=74 P=147 C=170 K0=146 74 74 73 74 74 146 74 73 73 74 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1606, min c'' 162, new words 10420, slice so far 10642 (0.4s)
+level 2: residue sequences 26117, min c'' 165, new words 55732, slice so far 66374 (3.0s)
+level 3: residue sequences 26926, min c'' 168, new words 18160, slice so far 84534 (5.5s)
+level 4: residue sequences 730, min c'' 170, new words 0, slice so far 84534 (6.9s)
+slice n=74 C=170: 84534 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 159:2 160:6 161:16 162:30 163:797 164:120 165:2667 166:3754 167:3756 168:13856 169:27900 170:31628
+by number of splits (y-count = 11 + 2k): 0:222 1:10420 2:55732 3:18160
+iota-image inside the slice: 84534 of 84534
+== n=75
+n=75 P=149 C=172 K0=148 75 75 74 75 75 148 75 74 74 75 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1628, min c'' 164, new words 10508, slice so far 10730 (0.5s)
+level 2: residue sequences 26463, min c'' 167, new words 56408, slice so far 67138 (3.3s)
+level 3: residue sequences 27294, min c'' 170, new words 18400, slice so far 85538 (5.6s)
+level 4: residue sequences 740, min c'' 172, new words 0, slice so far 85538 (7.3s)
+slice n=75 C=172: 85538 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 161:2 162:6 163:16 164:30 165:807 166:120 167:2701 168:3800 169:3796 170:14026 171:28244 172:31988
+by number of splits (y-count = 11 + 2k): 0:222 1:10508 2:56408 3:18400
+iota-image inside the slice: 85538 of 85538
+== n=76
+n=76 P=151 C=174 K0=150 76 76 75 76 76 150 76 75 75 76 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1650, min c'' 166, new words 10596, slice so far 10818 (0.5s)
+level 2: residue sequences 26809, min c'' 169, new words 57084, slice so far 67902 (3.2s)
+level 3: residue sequences 27662, min c'' 172, new words 18640, slice so far 86542 (6.1s)
+level 4: residue sequences 750, min c'' 174, new words 0, slice so far 86542 (8.1s)
+slice n=76 C=174: 86542 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 163:2 164:6 165:16 166:30 167:817 168:120 169:2735 170:3846 171:3836 172:14196 173:28588 174:32348
+by number of splits (y-count = 11 + 2k): 0:222 1:10596 2:57084 3:18640
+iota-image inside the slice: 86542 of 86542
+== n=77
+n=77 P=153 C=176 K0=152 77 77 76 77 77 152 77 76 76 77 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1672, min c'' 168, new words 10684, slice so far 10906 (0.4s)
+level 2: residue sequences 27155, min c'' 171, new words 57760, slice so far 68666 (3.3s)
+level 3: residue sequences 28030, min c'' 174, new words 18880, slice so far 87546 (6.1s)
+level 4: residue sequences 760, min c'' 176, new words 0, slice so far 87546 (7.9s)
+slice n=77 C=176: 87546 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 165:2 166:6 167:16 168:30 169:827 170:120 171:2769 172:3892 173:3876 174:14366 175:28932 176:32708
+by number of splits (y-count = 11 + 2k): 0:222 1:10684 2:57760 3:18880
+iota-image inside the slice: 87546 of 87546
+== n=78
+n=78 P=155 C=178 K0=154 78 78 77 78 78 154 78 77 77 78 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1694, min c'' 170, new words 10772, slice so far 10994 (0.4s)
+level 2: residue sequences 27501, min c'' 173, new words 58436, slice so far 69430 (2.9s)
+level 3: residue sequences 28398, min c'' 176, new words 19120, slice so far 88550 (5.3s)
+level 4: residue sequences 770, min c'' 178, new words 0, slice so far 88550 (7.2s)
+slice n=78 C=178: 88550 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 167:2 168:6 169:16 170:30 171:837 172:120 173:2803 174:3938 175:3916 176:14536 177:29276 178:33068
+by number of splits (y-count = 11 + 2k): 0:222 1:10772 2:58436 3:19120
+iota-image inside the slice: 88550 of 88550
+== n=79
+n=79 P=157 C=180 K0=156 79 79 78 79 79 156 79 78 78 79 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1716, min c'' 172, new words 10860, slice so far 11082 (0.5s)
+level 2: residue sequences 27847, min c'' 175, new words 59112, slice so far 70194 (3.2s)
+level 3: residue sequences 28766, min c'' 178, new words 19360, slice so far 89554 (5.3s)
+level 4: residue sequences 780, min c'' 180, new words 0, slice so far 89554 (6.8s)
+slice n=79 C=180: 89554 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 169:2 170:6 171:16 172:30 173:847 174:120 175:2837 176:3984 177:3956 178:14706 179:29620 180:33428
+by number of splits (y-count = 11 + 2k): 0:222 1:10860 2:59112 3:19360
+iota-image inside the slice: 89554 of 89554
+== n=80
+n=80 P=159 C=182 K0=158 80 80 79 80 80 158 80 79 79 80 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1738, min c'' 174, new words 10948, slice so far 11170 (0.5s)
+level 2: residue sequences 28193, min c'' 177, new words 59788, slice so far 70958 (3.1s)
+level 3: residue sequences 29134, min c'' 180, new words 19600, slice so far 90558 (5.4s)
+level 4: residue sequences 790, min c'' 182, new words 0, slice so far 90558 (7.2s)
+slice n=80 C=182: 90558 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 171:2 172:6 173:16 174:30 175:857 176:120 177:2871 178:4030 179:3996 180:14876 181:29964 182:33788
+by number of splits (y-count = 11 + 2k): 0:222 1:10948 2:59788 3:19600
+iota-image inside the slice: 90558 of 90558
+== n=81
+n=81 P=161 C=184 K0=160 81 81 80 81 81 160 81 80 80 81 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1760, min c'' 176, new words 11036, slice so far 11258 (0.7s)
+level 2: residue sequences 28539, min c'' 179, new words 60464, slice so far 71722 (3.6s)
+level 3: residue sequences 29502, min c'' 182, new words 19840, slice so far 91562 (6.8s)
+level 4: residue sequences 800, min c'' 184, new words 0, slice so far 91562 (8.7s)
+slice n=81 C=184: 91562 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 173:2 174:6 175:16 176:30 177:867 178:120 179:2905 180:4076 181:4036 182:15046 183:30308 184:34148
+by number of splits (y-count = 11 + 2k): 0:222 1:11036 2:60464 3:19840
+iota-image inside the slice: 91562 of 91562
+== n=82
+n=82 P=163 C=186 K0=162 82 82 81 82 82 162 82 81 81 82 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1782, min c'' 178, new words 11124, slice so far 11346 (0.6s)
+level 2: residue sequences 28885, min c'' 181, new words 61140, slice so far 72486 (4.0s)
+level 3: residue sequences 29870, min c'' 184, new words 20080, slice so far 92566 (7.1s)
+level 4: residue sequences 810, min c'' 186, new words 0, slice so far 92566 (9.2s)
+slice n=82 C=186: 92566 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 175:2 176:6 177:16 178:30 179:877 180:120 181:2939 182:4122 183:4076 184:15216 185:30652 186:34508
+by number of splits (y-count = 11 + 2k): 0:222 1:11124 2:61140 3:20080
+iota-image inside the slice: 92566 of 92566
+== n=83
+n=83 P=165 C=188 K0=164 83 83 82 83 83 164 83 82 82 83 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1804, min c'' 180, new words 11212, slice so far 11434 (0.6s)
+level 2: residue sequences 29231, min c'' 183, new words 61816, slice so far 73250 (3.7s)
+level 3: residue sequences 30238, min c'' 186, new words 20320, slice so far 93570 (6.3s)
+level 4: residue sequences 820, min c'' 188, new words 0, slice so far 93570 (8.4s)
+slice n=83 C=188: 93570 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 177:2 178:6 179:16 180:30 181:887 182:120 183:2973 184:4168 185:4116 186:15386 187:30996 188:34868
+by number of splits (y-count = 11 + 2k): 0:222 1:11212 2:61816 3:20320
+iota-image inside the slice: 93570 of 93570
+== n=84
+n=84 P=167 C=190 K0=166 84 84 83 84 84 166 84 83 83 84 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1826, min c'' 182, new words 11300, slice so far 11522 (0.4s)
+level 2: residue sequences 29577, min c'' 185, new words 62492, slice so far 74014 (3.1s)
+level 3: residue sequences 30606, min c'' 188, new words 20560, slice so far 94574 (5.8s)
+level 4: residue sequences 830, min c'' 190, new words 0, slice so far 94574 (7.9s)
+slice n=84 C=190: 94574 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 179:2 180:6 181:16 182:30 183:897 184:120 185:3007 186:4214 187:4156 188:15556 189:31340 190:35228
+by number of splits (y-count = 11 + 2k): 0:222 1:11300 2:62492 3:20560
+iota-image inside the slice: 94574 of 94574
+== n=85
+n=85 P=169 C=192 K0=168 85 85 84 85 85 168 85 84 84 85 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1848, min c'' 184, new words 11388, slice so far 11610 (0.5s)
+level 2: residue sequences 29923, min c'' 187, new words 63168, slice so far 74778 (3.5s)
+level 3: residue sequences 30974, min c'' 190, new words 20800, slice so far 95578 (6.2s)
+level 4: residue sequences 840, min c'' 192, new words 0, slice so far 95578 (8.1s)
+slice n=85 C=192: 95578 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 181:2 182:6 183:16 184:30 185:907 186:120 187:3041 188:4260 189:4196 190:15726 191:31684 192:35588
+by number of splits (y-count = 11 + 2k): 0:222 1:11388 2:63168 3:20800
+iota-image inside the slice: 95578 of 95578
+== n=86
+n=86 P=171 C=194 K0=170 86 86 85 86 86 170 86 85 85 86 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1870, min c'' 186, new words 11476, slice so far 11698 (0.5s)
+level 2: residue sequences 30269, min c'' 189, new words 63844, slice so far 75542 (3.2s)
+level 3: residue sequences 31342, min c'' 192, new words 21040, slice so far 96582 (5.9s)
+level 4: residue sequences 850, min c'' 194, new words 0, slice so far 96582 (8.0s)
+slice n=86 C=194: 96582 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 183:2 184:6 185:16 186:30 187:917 188:120 189:3075 190:4306 191:4236 192:15896 193:32028 194:35948
+by number of splits (y-count = 11 + 2k): 0:222 1:11476 2:63844 3:21040
+iota-image inside the slice: 96582 of 96582
+== n=87
+n=87 P=173 C=196 K0=172 87 87 86 87 87 172 87 86 86 87 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1892, min c'' 188, new words 11564, slice so far 11786 (0.5s)
+level 2: residue sequences 30615, min c'' 191, new words 64520, slice so far 76306 (3.3s)
+level 3: residue sequences 31710, min c'' 194, new words 21280, slice so far 97586 (6.2s)
+level 4: residue sequences 860, min c'' 196, new words 0, slice so far 97586 (8.4s)
+slice n=87 C=196: 97586 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 185:2 186:6 187:16 188:30 189:927 190:120 191:3109 192:4352 193:4276 194:16066 195:32372 196:36308
+by number of splits (y-count = 11 + 2k): 0:222 1:11564 2:64520 3:21280
+iota-image inside the slice: 97586 of 97586
+== n=88
+n=88 P=175 C=198 K0=174 88 88 87 88 88 174 88 87 87 88 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1914, min c'' 190, new words 11652, slice so far 11874 (0.6s)
+level 2: residue sequences 30961, min c'' 193, new words 65196, slice so far 77070 (4.5s)
+level 3: residue sequences 32078, min c'' 196, new words 21520, slice so far 98590 (7.9s)
+level 4: residue sequences 870, min c'' 198, new words 0, slice so far 98590 (10.1s)
+slice n=88 C=198: 98590 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 187:2 188:6 189:16 190:30 191:937 192:120 193:3143 194:4398 195:4316 196:16236 197:32716 198:36668
+by number of splits (y-count = 11 + 2k): 0:222 1:11652 2:65196 3:21520
+iota-image inside the slice: 98590 of 98590
+== n=89
+n=89 P=177 C=200 K0=176 89 89 88 89 89 176 89 88 88 89 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1936, min c'' 192, new words 11740, slice so far 11962 (0.5s)
+level 2: residue sequences 31307, min c'' 195, new words 65872, slice so far 77834 (3.6s)
+level 3: residue sequences 32446, min c'' 198, new words 21760, slice so far 99594 (6.5s)
+level 4: residue sequences 880, min c'' 200, new words 0, slice so far 99594 (8.6s)
+slice n=89 C=200: 99594 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 189:2 190:6 191:16 192:30 193:947 194:120 195:3177 196:4444 197:4356 198:16406 199:33060 200:37028
+by number of splits (y-count = 11 + 2k): 0:222 1:11740 2:65872 3:21760
+iota-image inside the slice: 99594 of 99594
+== n=90
+n=90 P=179 C=202 K0=178 90 90 89 90 90 178 90 89 89 90 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1958, min c'' 194, new words 11828, slice so far 12050 (0.5s)
+level 2: residue sequences 31653, min c'' 197, new words 66548, slice so far 78598 (3.9s)
+level 3: residue sequences 32814, min c'' 200, new words 22000, slice so far 100598 (7.1s)
+level 4: residue sequences 890, min c'' 202, new words 0, slice so far 100598 (9.4s)
+slice n=90 C=202: 100598 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 191:2 192:6 193:16 194:30 195:957 196:120 197:3211 198:4490 199:4396 200:16576 201:33404 202:37388
+by number of splits (y-count = 11 + 2k): 0:222 1:11828 2:66548 3:22000
+iota-image inside the slice: 100598 of 100598
+== n=91
+n=91 P=181 C=204 K0=180 91 91 90 91 91 180 91 90 90 91 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1980, min c'' 196, new words 11916, slice so far 12138 (0.7s)
+level 2: residue sequences 31999, min c'' 199, new words 67224, slice so far 79362 (5.6s)
+level 3: residue sequences 33182, min c'' 202, new words 22240, slice so far 101602 (9.8s)
+level 4: residue sequences 900, min c'' 204, new words 0, slice so far 101602 (12.9s)
+slice n=91 C=204: 101602 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 193:2 194:6 195:16 196:30 197:967 198:120 199:3245 200:4536 201:4436 202:16746 203:33748 204:37748
+by number of splits (y-count = 11 + 2k): 0:222 1:11916 2:67224 3:22240
+iota-image inside the slice: 101602 of 101602
+== n=92
+n=92 P=183 C=206 K0=182 92 92 91 92 92 182 92 91 91 92 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2002, min c'' 198, new words 12004, slice so far 12226 (0.6s)
+level 2: residue sequences 32345, min c'' 201, new words 67900, slice so far 80126 (4.4s)
+level 3: residue sequences 33550, min c'' 204, new words 22480, slice so far 102606 (8.5s)
+level 4: residue sequences 910, min c'' 206, new words 0, slice so far 102606 (10.5s)
+slice n=92 C=206: 102606 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 195:2 196:6 197:16 198:30 199:977 200:120 201:3279 202:4582 203:4476 204:16916 205:34092 206:38108
+by number of splits (y-count = 11 + 2k): 0:222 1:12004 2:67900 3:22480
+iota-image inside the slice: 102606 of 102606
+== n=93
+n=93 P=185 C=208 K0=184 93 93 92 93 93 184 93 92 92 93 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2024, min c'' 200, new words 12092, slice so far 12314 (0.4s)
+level 2: residue sequences 32691, min c'' 203, new words 68576, slice so far 80890 (3.1s)
+level 3: residue sequences 33918, min c'' 206, new words 22720, slice so far 103610 (5.6s)
+level 4: residue sequences 920, min c'' 208, new words 0, slice so far 103610 (7.4s)
+slice n=93 C=208: 103610 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 197:2 198:6 199:16 200:30 201:987 202:120 203:3313 204:4628 205:4516 206:17086 207:34436 208:38468
+by number of splits (y-count = 11 + 2k): 0:222 1:12092 2:68576 3:22720
+iota-image inside the slice: 103610 of 103610
+== n=94
+n=94 P=187 C=210 K0=186 94 94 93 94 94 186 94 93 93 94 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2046, min c'' 202, new words 12180, slice so far 12402 (0.7s)
+level 2: residue sequences 33037, min c'' 205, new words 69252, slice so far 81654 (4.9s)
+level 3: residue sequences 34286, min c'' 208, new words 22960, slice so far 104614 (9.6s)
+level 4: residue sequences 930, min c'' 210, new words 0, slice so far 104614 (13.1s)
+slice n=94 C=210: 104614 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 199:2 200:6 201:16 202:30 203:997 204:120 205:3347 206:4674 207:4556 208:17256 209:34780 210:38828
+by number of splits (y-count = 11 + 2k): 0:222 1:12180 2:69252 3:22960
+iota-image inside the slice: 104614 of 104614
+== n=95
+n=95 P=189 C=212 K0=188 95 95 94 95 95 188 95 94 94 95 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2068, min c'' 204, new words 12268, slice so far 12490 (0.9s)
+level 2: residue sequences 33383, min c'' 207, new words 69928, slice so far 82418 (4.9s)
+level 3: residue sequences 34654, min c'' 210, new words 23200, slice so far 105618 (9.2s)
+level 4: residue sequences 940, min c'' 212, new words 0, slice so far 105618 (12.7s)
+slice n=95 C=212: 105618 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 201:2 202:6 203:16 204:30 205:1007 206:120 207:3381 208:4720 209:4596 210:17426 211:35124 212:39188
+by number of splits (y-count = 11 + 2k): 0:222 1:12268 2:69928 3:23200
+iota-image inside the slice: 105618 of 105618
+== n=96
+n=96 P=191 C=214 K0=190 96 96 95 96 96 190 96 95 95 96 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2090, min c'' 206, new words 12356, slice so far 12578 (0.6s)
+level 2: residue sequences 33729, min c'' 209, new words 70604, slice so far 83182 (5.2s)
+level 3: residue sequences 35022, min c'' 212, new words 23440, slice so far 106622 (8.6s)
+level 4: residue sequences 950, min c'' 214, new words 0, slice so far 106622 (12.0s)
+slice n=96 C=214: 106622 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 203:2 204:6 205:16 206:30 207:1017 208:120 209:3415 210:4766 211:4636 212:17596 213:35468 214:39548
+by number of splits (y-count = 11 + 2k): 0:222 1:12356 2:70604 3:23440
+iota-image inside the slice: 106622 of 106622
+== n=97
+n=97 P=193 C=216 K0=192 97 97 96 97 97 192 97 96 96 97 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2112, min c'' 208, new words 12444, slice so far 12666 (0.7s)
+level 2: residue sequences 34075, min c'' 211, new words 71280, slice so far 83946 (4.7s)
+level 3: residue sequences 35390, min c'' 214, new words 23680, slice so far 107626 (9.4s)
+level 4: residue sequences 960, min c'' 216, new words 0, slice so far 107626 (12.3s)
+slice n=97 C=216: 107626 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 205:2 206:6 207:16 208:30 209:1027 210:120 211:3449 212:4812 213:4676 214:17766 215:35812 216:39908
+by number of splits (y-count = 11 + 2k): 0:222 1:12444 2:71280 3:23680
+iota-image inside the slice: 107626 of 107626
+== n=98
+n=98 P=195 C=218 K0=194 98 98 97 98 98 194 98 97 97 98 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2134, min c'' 210, new words 12532, slice so far 12754 (0.9s)
+level 2: residue sequences 34421, min c'' 213, new words 71956, slice so far 84710 (5.6s)
+level 3: residue sequences 35758, min c'' 216, new words 23920, slice so far 108630 (10.2s)
+level 4: residue sequences 970, min c'' 218, new words 0, slice so far 108630 (13.5s)
+slice n=98 C=218: 108630 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 207:2 208:6 209:16 210:30 211:1037 212:120 213:3483 214:4858 215:4716 216:17936 217:36156 218:40268
+by number of splits (y-count = 11 + 2k): 0:222 1:12532 2:71956 3:23920
+iota-image inside the slice: 108630 of 108630
+== n=99
+n=99 P=197 C=220 K0=196 99 99 98 99 99 196 99 98 98 99 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2156, min c'' 212, new words 12620, slice so far 12842 (0.7s)
+level 2: residue sequences 34767, min c'' 215, new words 72632, slice so far 85474 (5.5s)
+level 3: residue sequences 36126, min c'' 218, new words 24160, slice so far 109634 (10.0s)
+level 4: residue sequences 980, min c'' 220, new words 0, slice so far 109634 (13.2s)
+slice n=99 C=220: 109634 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 209:2 210:6 211:16 212:30 213:1047 214:120 215:3517 216:4904 217:4756 218:18106 219:36500 220:40628
+by number of splits (y-count = 11 + 2k): 0:222 1:12620 2:72632 3:24160
+iota-image inside the slice: 109634 of 109634
+== n=100
+n=100 P=199 C=222 K0=198 100 100 99 100 100 198 100 99 99 100 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2178, min c'' 214, new words 12708, slice so far 12930 (0.8s)
+level 2: residue sequences 35113, min c'' 217, new words 73308, slice so far 86238 (5.0s)
+level 3: residue sequences 36494, min c'' 220, new words 24400, slice so far 110638 (8.5s)
+level 4: residue sequences 990, min c'' 222, new words 0, slice so far 110638 (11.2s)
+slice n=100 C=222: 110638 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 211:2 212:6 213:16 214:30 215:1057 216:120 217:3551 218:4950 219:4796 220:18276 221:36844 222:40988
+by number of splits (y-count = 11 + 2k): 0:222 1:12708 2:73308 3:24400
+iota-image inside the slice: 110638 of 110638
+== n=101
+n=101 P=201 C=224 K0=200 101 101 100 101 101 200 101 100 100 101 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2200, min c'' 216, new words 12796, slice so far 13018 (0.6s)
+level 2: residue sequences 35459, min c'' 219, new words 73984, slice so far 87002 (4.5s)
+level 3: residue sequences 36862, min c'' 222, new words 24640, slice so far 111642 (7.5s)
+level 4: residue sequences 1000, min c'' 224, new words 0, slice so far 111642 (9.7s)
+slice n=101 C=224: 111642 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 213:2 214:6 215:16 216:30 217:1067 218:120 219:3585 220:4996 221:4836 222:18446 223:37188 224:41348
+by number of splits (y-count = 11 + 2k): 0:222 1:12796 2:73984 3:24640
+iota-image inside the slice: 111642 of 111642
+== n=102
+n=102 P=203 C=226 K0=202 102 102 101 102 102 202 102 101 101 102 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2222, min c'' 218, new words 12884, slice so far 13106 (1.2s)
+level 2: residue sequences 35805, min c'' 221, new words 74660, slice so far 87766 (6.2s)
+level 3: residue sequences 37230, min c'' 224, new words 24880, slice so far 112646 (11.2s)
+level 4: residue sequences 1010, min c'' 226, new words 0, slice so far 112646 (14.1s)
+slice n=102 C=226: 112646 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 215:2 216:6 217:16 218:30 219:1077 220:120 221:3619 222:5042 223:4876 224:18616 225:37532 226:41708
+by number of splits (y-count = 11 + 2k): 0:222 1:12884 2:74660 3:24880
+iota-image inside the slice: 112646 of 112646
+== n=103
+n=103 P=205 C=228 K0=204 103 103 102 103 103 204 103 102 102 103 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2244, min c'' 220, new words 12972, slice so far 13194 (0.6s)
+level 2: residue sequences 36151, min c'' 223, new words 75336, slice so far 88530 (5.0s)
+level 3: residue sequences 37598, min c'' 226, new words 25120, slice so far 113650 (9.0s)
+level 4: residue sequences 1020, min c'' 228, new words 0, slice so far 113650 (12.0s)
+slice n=103 C=228: 113650 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 217:2 218:6 219:16 220:30 221:1087 222:120 223:3653 224:5088 225:4916 226:18786 227:37876 228:42068
+by number of splits (y-count = 11 + 2k): 0:222 1:12972 2:75336 3:25120
+iota-image inside the slice: 113650 of 113650
+== n=104
+n=104 P=207 C=230 K0=206 104 104 103 104 104 206 104 103 103 104 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2266, min c'' 222, new words 13060, slice so far 13282 (0.8s)
+level 2: residue sequences 36497, min c'' 225, new words 76012, slice so far 89294 (5.8s)
+level 3: residue sequences 37966, min c'' 228, new words 25360, slice so far 114654 (9.8s)
+level 4: residue sequences 1030, min c'' 230, new words 0, slice so far 114654 (12.4s)
+slice n=104 C=230: 114654 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 219:2 220:6 221:16 222:30 223:1097 224:120 225:3687 226:5134 227:4956 228:18956 229:38220 230:42428
+by number of splits (y-count = 11 + 2k): 0:222 1:13060 2:76012 3:25360
+iota-image inside the slice: 114654 of 114654
+== n=105
+n=105 P=209 C=232 K0=208 105 105 104 105 105 208 105 104 104 105 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2288, min c'' 224, new words 13148, slice so far 13370 (0.5s)
+level 2: residue sequences 36843, min c'' 227, new words 76688, slice so far 90058 (4.0s)
+level 3: residue sequences 38334, min c'' 230, new words 25600, slice so far 115658 (7.5s)
+level 4: residue sequences 1040, min c'' 232, new words 0, slice so far 115658 (9.9s)
+slice n=105 C=232: 115658 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 221:2 222:6 223:16 224:30 225:1107 226:120 227:3721 228:5180 229:4996 230:19126 231:38564 232:42788
+by number of splits (y-count = 11 + 2k): 0:222 1:13148 2:76688 3:25600
+iota-image inside the slice: 115658 of 115658
+== n=106
+n=106 P=211 C=234 K0=210 106 106 105 106 106 210 106 105 105 106 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2310, min c'' 226, new words 13236, slice so far 13458 (0.5s)
+level 2: residue sequences 37189, min c'' 229, new words 77364, slice so far 90822 (4.0s)
+level 3: residue sequences 38702, min c'' 232, new words 25840, slice so far 116662 (7.8s)
+level 4: residue sequences 1050, min c'' 234, new words 0, slice so far 116662 (10.5s)
+slice n=106 C=234: 116662 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 223:2 224:6 225:16 226:30 227:1117 228:120 229:3755 230:5226 231:5036 232:19296 233:38908 234:43148
+by number of splits (y-count = 11 + 2k): 0:222 1:13236 2:77364 3:25840
+iota-image inside the slice: 116662 of 116662
+== n=107
+n=107 P=213 C=236 K0=212 107 107 106 107 107 212 107 106 106 107 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2332, min c'' 228, new words 13324, slice so far 13546 (0.6s)
+level 2: residue sequences 37535, min c'' 231, new words 78040, slice so far 91586 (4.6s)
+level 3: residue sequences 39070, min c'' 234, new words 26080, slice so far 117666 (8.0s)
+level 4: residue sequences 1060, min c'' 236, new words 0, slice so far 117666 (10.5s)
+slice n=107 C=236: 117666 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 225:2 226:6 227:16 228:30 229:1127 230:120 231:3789 232:5272 233:5076 234:19466 235:39252 236:43508
+by number of splits (y-count = 11 + 2k): 0:222 1:13324 2:78040 3:26080
+iota-image inside the slice: 117666 of 117666
+== n=108
+n=108 P=215 C=238 K0=214 108 108 107 108 108 214 108 107 107 108 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2354, min c'' 230, new words 13412, slice so far 13634 (0.5s)
+level 2: residue sequences 37881, min c'' 233, new words 78716, slice so far 92350 (4.1s)
+level 3: residue sequences 39438, min c'' 236, new words 26320, slice so far 118670 (7.5s)
+level 4: residue sequences 1070, min c'' 238, new words 0, slice so far 118670 (10.0s)
+slice n=108 C=238: 118670 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 227:2 228:6 229:16 230:30 231:1137 232:120 233:3823 234:5318 235:5116 236:19636 237:39596 238:43868
+by number of splits (y-count = 11 + 2k): 0:222 1:13412 2:78716 3:26320
+iota-image inside the slice: 118670 of 118670
+== n=109
+n=109 P=217 C=240 K0=216 109 109 108 109 109 216 109 108 108 109 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2376, min c'' 232, new words 13500, slice so far 13722 (0.6s)
+level 2: residue sequences 38227, min c'' 235, new words 79392, slice so far 93114 (4.2s)
+level 3: residue sequences 39806, min c'' 238, new words 26560, slice so far 119674 (7.6s)
+level 4: residue sequences 1080, min c'' 240, new words 0, slice so far 119674 (10.1s)
+slice n=109 C=240: 119674 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 229:2 230:6 231:16 232:30 233:1147 234:120 235:3857 236:5364 237:5156 238:19806 239:39940 240:44228
+by number of splits (y-count = 11 + 2k): 0:222 1:13500 2:79392 3:26560
+iota-image inside the slice: 119674 of 119674
+== n=110
+n=110 P=219 C=242 K0=218 110 110 109 110 110 218 110 109 109 110 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2398, min c'' 234, new words 13588, slice so far 13810 (0.6s)
+level 2: residue sequences 38573, min c'' 237, new words 80068, slice so far 93878 (4.2s)
+level 3: residue sequences 40174, min c'' 240, new words 26800, slice so far 120678 (7.7s)
+level 4: residue sequences 1090, min c'' 242, new words 0, slice so far 120678 (10.2s)
+slice n=110 C=242: 120678 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 231:2 232:6 233:16 234:30 235:1157 236:120 237:3891 238:5410 239:5196 240:19976 241:40284 242:44588
+by number of splits (y-count = 11 + 2k): 0:222 1:13588 2:80068 3:26800
+iota-image inside the slice: 120678 of 120678
+== n=111
+n=111 P=221 C=244 K0=220 111 111 110 111 111 220 111 110 110 111 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2420, min c'' 236, new words 13676, slice so far 13898 (0.6s)
+level 2: residue sequences 38919, min c'' 239, new words 80744, slice so far 94642 (4.2s)
+level 3: residue sequences 40542, min c'' 242, new words 27040, slice so far 121682 (7.6s)
+level 4: residue sequences 1100, min c'' 244, new words 0, slice so far 121682 (10.3s)
+slice n=111 C=244: 121682 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 233:2 234:6 235:16 236:30 237:1167 238:120 239:3925 240:5456 241:5236 242:20146 243:40628 244:44948
+by number of splits (y-count = 11 + 2k): 0:222 1:13676 2:80744 3:27040
+iota-image inside the slice: 121682 of 121682
+== n=112
+n=112 P=223 C=246 K0=222 112 112 111 112 112 222 112 111 111 112 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2442, min c'' 238, new words 13764, slice so far 13986 (0.7s)
+level 2: residue sequences 39265, min c'' 241, new words 81420, slice so far 95406 (5.3s)
+level 3: residue sequences 40910, min c'' 244, new words 27280, slice so far 122686 (9.7s)
+level 4: residue sequences 1110, min c'' 246, new words 0, slice so far 122686 (13.1s)
+slice n=112 C=246: 122686 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 235:2 236:6 237:16 238:30 239:1177 240:120 241:3959 242:5502 243:5276 244:20316 245:40972 246:45308
+by number of splits (y-count = 11 + 2k): 0:222 1:13764 2:81420 3:27280
+iota-image inside the slice: 122686 of 122686
+== n=113
+n=113 P=225 C=248 K0=224 113 113 112 113 113 224 113 112 112 113 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2464, min c'' 240, new words 13852, slice so far 14074 (1.2s)
+level 2: residue sequences 39611, min c'' 243, new words 82096, slice so far 96170 (7.3s)
+level 3: residue sequences 41278, min c'' 246, new words 27520, slice so far 123690 (12.6s)
+level 4: residue sequences 1120, min c'' 248, new words 0, slice so far 123690 (16.9s)
+slice n=113 C=248: 123690 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 237:2 238:6 239:16 240:30 241:1187 242:120 243:3993 244:5548 245:5316 246:20486 247:41316 248:45668
+by number of splits (y-count = 11 + 2k): 0:222 1:13852 2:82096 3:27520
+iota-image inside the slice: 123690 of 123690
+== n=114
+n=114 P=227 C=250 K0=226 114 114 113 114 114 226 114 113 113 114 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2486, min c'' 242, new words 13940, slice so far 14162 (1.2s)
+level 2: residue sequences 39957, min c'' 245, new words 82772, slice so far 96934 (8.2s)
+level 3: residue sequences 41646, min c'' 248, new words 27760, slice so far 124694 (14.7s)
+level 4: residue sequences 1130, min c'' 250, new words 0, slice so far 124694 (20.1s)
+slice n=114 C=250: 124694 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 239:2 240:6 241:16 242:30 243:1197 244:120 245:4027 246:5594 247:5356 248:20656 249:41660 250:46028
+by number of splits (y-count = 11 + 2k): 0:222 1:13940 2:82772 3:27760
+iota-image inside the slice: 124694 of 124694
+== n=115
+n=115 P=229 C=252 K0=228 115 115 114 115 115 228 115 114 114 115 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2508, min c'' 244, new words 14028, slice so far 14250 (1.0s)
+level 2: residue sequences 40303, min c'' 247, new words 83448, slice so far 97698 (7.8s)
+level 3: residue sequences 42014, min c'' 250, new words 28000, slice so far 125698 (13.8s)
+level 4: residue sequences 1140, min c'' 252, new words 0, slice so far 125698 (18.4s)
+slice n=115 C=252: 125698 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 241:2 242:6 243:16 244:30 245:1207 246:120 247:4061 248:5640 249:5396 250:20826 251:42004 252:46388
+by number of splits (y-count = 11 + 2k): 0:222 1:14028 2:83448 3:28000
+iota-image inside the slice: 125698 of 125698
+== n=116
+n=116 P=231 C=254 K0=230 116 116 115 116 116 230 116 115 115 116 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2530, min c'' 246, new words 14116, slice so far 14338 (0.9s)
+level 2: residue sequences 40649, min c'' 249, new words 84124, slice so far 98462 (7.7s)
+level 3: residue sequences 42382, min c'' 252, new words 28240, slice so far 126702 (14.1s)
+level 4: residue sequences 1150, min c'' 254, new words 0, slice so far 126702 (19.4s)
+slice n=116 C=254: 126702 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 243:2 244:6 245:16 246:30 247:1217 248:120 249:4095 250:5686 251:5436 252:20996 253:42348 254:46748
+by number of splits (y-count = 11 + 2k): 0:222 1:14116 2:84124 3:28240
+iota-image inside the slice: 126702 of 126702
+== n=117
+n=117 P=233 C=256 K0=232 117 117 116 117 117 232 117 116 116 117 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2552, min c'' 248, new words 14204, slice so far 14426 (1.3s)
+level 2: residue sequences 40995, min c'' 251, new words 84800, slice so far 99226 (9.3s)
+level 3: residue sequences 42750, min c'' 254, new words 28480, slice so far 127706 (17.3s)
+level 4: residue sequences 1160, min c'' 256, new words 0, slice so far 127706 (23.2s)
+slice n=117 C=256: 127706 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 245:2 246:6 247:16 248:30 249:1227 250:120 251:4129 252:5732 253:5476 254:21166 255:42692 256:47108
+by number of splits (y-count = 11 + 2k): 0:222 1:14204 2:84800 3:28480
+iota-image inside the slice: 127706 of 127706
+== n=118
+n=118 P=235 C=258 K0=234 118 118 117 118 118 234 118 117 117 118 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2574, min c'' 250, new words 14292, slice so far 14514 (1.1s)
+level 2: residue sequences 41341, min c'' 253, new words 85476, slice so far 99990 (7.5s)
+level 3: residue sequences 43118, min c'' 256, new words 28720, slice so far 128710 (14.1s)
+level 4: residue sequences 1170, min c'' 258, new words 0, slice so far 128710 (18.2s)
+slice n=118 C=258: 128710 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 247:2 248:6 249:16 250:30 251:1237 252:120 253:4163 254:5778 255:5516 256:21336 257:43036 258:47468
+by number of splits (y-count = 11 + 2k): 0:222 1:14292 2:85476 3:28720
+iota-image inside the slice: 128710 of 128710
+== n=119
+n=119 P=237 C=260 K0=236 119 119 118 119 119 236 119 118 118 119 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2596, min c'' 252, new words 14380, slice so far 14602 (1.2s)
+level 2: residue sequences 41687, min c'' 255, new words 86152, slice so far 100754 (7.8s)
+level 3: residue sequences 43486, min c'' 258, new words 28960, slice so far 129714 (13.1s)
+level 4: residue sequences 1180, min c'' 260, new words 0, slice so far 129714 (17.4s)
+slice n=119 C=260: 129714 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 249:2 250:6 251:16 252:30 253:1247 254:120 255:4197 256:5824 257:5556 258:21506 259:43380 260:47828
+by number of splits (y-count = 11 + 2k): 0:222 1:14380 2:86152 3:28960
+iota-image inside the slice: 129714 of 129714
+== n=120
+n=120 P=239 C=262 K0=238 120 120 119 120 120 238 120 119 119 120 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2618, min c'' 254, new words 14468, slice so far 14690 (0.8s)
+level 2: residue sequences 42033, min c'' 257, new words 86828, slice so far 101518 (7.1s)
+level 3: residue sequences 43854, min c'' 260, new words 29200, slice so far 130718 (13.1s)
+level 4: residue sequences 1190, min c'' 262, new words 0, slice so far 130718 (18.9s)
+slice n=120 C=262: 130718 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 251:2 252:6 253:16 254:30 255:1257 256:120 257:4231 258:5870 259:5596 260:21676 261:43724 262:48188
+by number of splits (y-count = 11 + 2k): 0:222 1:14468 2:86828 3:29200
+iota-image inside the slice: 130718 of 130718
+== n=121
+n=121 P=241 C=264 K0=240 121 121 120 121 121 240 121 120 120 121 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2640, min c'' 256, new words 14556, slice so far 14778 (1.3s)
+level 2: residue sequences 42379, min c'' 259, new words 87504, slice so far 102282 (8.1s)
+level 3: residue sequences 44222, min c'' 262, new words 29440, slice so far 131722 (15.1s)
+level 4: residue sequences 1200, min c'' 264, new words 0, slice so far 131722 (19.6s)
+slice n=121 C=264: 131722 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 253:2 254:6 255:16 256:30 257:1267 258:120 259:4265 260:5916 261:5636 262:21846 263:44068 264:48548
+by number of splits (y-count = 11 + 2k): 0:222 1:14556 2:87504 3:29440
+iota-image inside the slice: 131722 of 131722
+== n=122
+n=122 P=243 C=266 K0=242 122 122 121 122 122 242 122 121 121 122 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2662, min c'' 258, new words 14644, slice so far 14866 (1.2s)
+level 2: residue sequences 42725, min c'' 261, new words 88180, slice so far 103046 (7.7s)
+level 3: residue sequences 44590, min c'' 264, new words 29680, slice so far 132726 (14.0s)
+level 4: residue sequences 1210, min c'' 266, new words 0, slice so far 132726 (19.5s)
+slice n=122 C=266: 132726 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 255:2 256:6 257:16 258:30 259:1277 260:120 261:4299 262:5962 263:5676 264:22016 265:44412 266:48908
+by number of splits (y-count = 11 + 2k): 0:222 1:14644 2:88180 3:29680
+iota-image inside the slice: 132726 of 132726
+== n=123
+n=123 P=245 C=268 K0=244 123 123 122 123 123 244 123 122 122 123 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2684, min c'' 260, new words 14732, slice so far 14954 (1.1s)
+level 2: residue sequences 43071, min c'' 263, new words 88856, slice so far 103810 (9.3s)
+level 3: residue sequences 44958, min c'' 266, new words 29920, slice so far 133730 (17.1s)
+level 4: residue sequences 1220, min c'' 268, new words 0, slice so far 133730 (23.0s)
+slice n=123 C=268: 133730 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 257:2 258:6 259:16 260:30 261:1287 262:120 263:4333 264:6008 265:5716 266:22186 267:44756 268:49268
+by number of splits (y-count = 11 + 2k): 0:222 1:14732 2:88856 3:29920
+iota-image inside the slice: 133730 of 133730
+== n=124
+n=124 P=247 C=270 K0=246 124 124 123 124 124 246 124 123 123 124 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2706, min c'' 262, new words 14820, slice so far 15042 (1.0s)
+level 2: residue sequences 43417, min c'' 265, new words 89532, slice so far 104574 (7.6s)
+level 3: residue sequences 45326, min c'' 268, new words 30160, slice so far 134734 (14.8s)
+level 4: residue sequences 1230, min c'' 270, new words 0, slice so far 134734 (20.3s)
+slice n=124 C=270: 134734 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 259:2 260:6 261:16 262:30 263:1297 264:120 265:4367 266:6054 267:5756 268:22356 269:45100 270:49628
+by number of splits (y-count = 11 + 2k): 0:222 1:14820 2:89532 3:30160
+iota-image inside the slice: 134734 of 134734
+== n=125
+n=125 P=249 C=272 K0=248 125 125 124 125 125 248 125 124 124 125 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2728, min c'' 264, new words 14908, slice so far 15130 (1.1s)
+level 2: residue sequences 43763, min c'' 267, new words 90208, slice so far 105338 (9.5s)
+level 3: residue sequences 45694, min c'' 270, new words 30400, slice so far 135738 (16.5s)
+level 4: residue sequences 1240, min c'' 272, new words 0, slice so far 135738 (22.9s)
+slice n=125 C=272: 135738 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 261:2 262:6 263:16 264:30 265:1307 266:120 267:4401 268:6100 269:5796 270:22526 271:45444 272:49988
+by number of splits (y-count = 11 + 2k): 0:222 1:14908 2:90208 3:30400
+iota-image inside the slice: 135738 of 135738
+== n=126
+n=126 P=251 C=274 K0=250 126 126 125 126 126 250 126 125 125 126 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2750, min c'' 266, new words 14996, slice so far 15218 (1.5s)
+level 2: residue sequences 44109, min c'' 269, new words 90884, slice so far 106102 (10.3s)
+level 3: residue sequences 46062, min c'' 272, new words 30640, slice so far 136742 (18.4s)
+level 4: residue sequences 1250, min c'' 274, new words 0, slice so far 136742 (24.5s)
+slice n=126 C=274: 136742 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 263:2 264:6 265:16 266:30 267:1317 268:120 269:4435 270:6146 271:5836 272:22696 273:45788 274:50348
+by number of splits (y-count = 11 + 2k): 0:222 1:14996 2:90884 3:30640
+iota-image inside the slice: 136742 of 136742
+== n=127
+n=127 P=253 C=276 K0=252 127 127 126 127 127 252 127 126 126 127 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2772, min c'' 268, new words 15084, slice so far 15306 (1.2s)
+level 2: residue sequences 44455, min c'' 271, new words 91560, slice so far 106866 (10.2s)
+level 3: residue sequences 46430, min c'' 274, new words 30880, slice so far 137746 (19.0s)
+level 4: residue sequences 1260, min c'' 276, new words 0, slice so far 137746 (25.6s)
+slice n=127 C=276: 137746 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 265:2 266:6 267:16 268:30 269:1327 270:120 271:4469 272:6192 273:5876 274:22866 275:46132 276:50708
+by number of splits (y-count = 11 + 2k): 0:222 1:15084 2:91560 3:30880
+iota-image inside the slice: 137746 of 137746
+== n=128
+n=128 P=255 C=278 K0=254 128 128 127 128 128 254 128 127 127 128 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2794, min c'' 270, new words 15172, slice so far 15394 (1.2s)
+level 2: residue sequences 44801, min c'' 273, new words 92236, slice so far 107630 (9.3s)
+level 3: residue sequences 46798, min c'' 276, new words 31120, slice so far 138750 (18.3s)
+level 4: residue sequences 1270, min c'' 278, new words 0, slice so far 138750 (24.1s)
+slice n=128 C=278: 138750 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 267:2 268:6 269:16 270:30 271:1337 272:120 273:4503 274:6238 275:5916 276:23036 277:46476 278:51068
+by number of splits (y-count = 11 + 2k): 0:222 1:15172 2:92236 3:31120
+iota-image inside the slice: 138750 of 138750
+== n=129
+n=129 P=257 C=280 K0=256 129 129 128 129 129 256 129 128 128 129 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2816, min c'' 272, new words 15260, slice so far 15482 (1.1s)
+level 2: residue sequences 45147, min c'' 275, new words 92912, slice so far 108394 (8.1s)
+level 3: residue sequences 47166, min c'' 278, new words 31360, slice so far 139754 (14.6s)
+level 4: residue sequences 1280, min c'' 280, new words 0, slice so far 139754 (19.4s)
+slice n=129 C=280: 139754 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 269:2 270:6 271:16 272:30 273:1347 274:120 275:4537 276:6284 277:5956 278:23206 279:46820 280:51428
+by number of splits (y-count = 11 + 2k): 0:222 1:15260 2:92912 3:31360
+iota-image inside the slice: 139754 of 139754
+== n=130
+n=130 P=259 C=282 K0=258 130 130 129 130 130 258 130 129 129 130 (c''(K0)=16)
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 2838, min c'' 274, new words 15348, slice so far 15570 (0.9s)
+level 2: residue sequences 45493, min c'' 277, new words 93588, slice so far 109158 (7.2s)
+level 3: residue sequences 47534, min c'' 280, new words 31600, slice so far 140758 (13.6s)
+level 4: residue sequences 1290, min c'' 282, new words 0, slice so far 140758 (18.5s)
+slice n=130 C=282: 140758 words (up to rotation and inversion); levels processed 5
+by length: 16:1 19:1 271:2 272:6 273:16 274:30 275:1357 276:120 277:4571 278:6330 279:5996 280:23376 281:47164 282:51788
+by number of splits (y-count = 11 + 2k): 0:222 1:15348 2:93588 3:31600
+iota-image inside the slice: 140758 of 140758
+DONE
+
+## (2) Height 2: f0 slices at cap 2n + 24, n = 9..40 and 60 (./f0slice n 2n+24)
+height 2: n=9 total 69235 levels {0: 223, 1: 6636, 2: 33316, 3: 25960, 4: 3100} | n=10..40,60: total 73002+3768(n-10), levels k=0..4 affine {0: (222, 0), 1: (6724, 88), 2: (34668, 1352), 3: (27928, 1968), 4: (3460, 360)} (value at n=10, slope); level 5 at min c'' = cap with 0 words, level 6 empty: True
+== n=9 cap 42
+level 0: residue sequences 1, min c'' 16, new words 223, slice so far 223 (0.0s)
+level 1: residue sequences 176, min c'' 32, new words 6636, slice so far 6859 (0.1s)
+level 2: residue sequences 6609, min c'' 35, new words 33316, slice so far 40175 (0.5s)
+level 3: residue sequences 15008, min c'' 38, new words 25960, slice so far 66135 (1.0s)
+level 4: residue sequences 3410, min c'' 40, new words 3100, slice so far 69235 (1.2s)
+level 5: residue sequences 80, min c'' 42, new words 0, slice so far 69235 (1.3s)
+slice n=9 C=42: 69235 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:223 1:6636 2:33316 3:25960 4:3100
+== n=10 cap 44
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 198, min c'' 34, new words 6724, slice so far 6946 (0.1s)
+level 2: residue sequences 7131, min c'' 37, new words 34668, slice so far 41614 (0.4s)
+level 3: residue sequences 16590, min c'' 40, new words 27928, slice so far 69542 (0.9s)
+level 4: residue sequences 3854, min c'' 42, new words 3460, slice so far 73002 (1.2s)
+level 5: residue sequences 90, min c'' 44, new words 0, slice so far 73002 (1.3s)
+slice n=10 C=44: 73002 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:6724 2:34668 3:27928 4:3460
+== n=11 cap 46
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 220, min c'' 36, new words 6812, slice so far 7034 (0.1s)
+level 2: residue sequences 7653, min c'' 39, new words 36020, slice so far 43054 (0.5s)
+level 3: residue sequences 18172, min c'' 42, new words 29896, slice so far 72950 (1.0s)
+level 4: residue sequences 4298, min c'' 44, new words 3820, slice so far 76770 (1.3s)
+level 5: residue sequences 100, min c'' 46, new words 0, slice so far 76770 (1.4s)
+slice n=11 C=46: 76770 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:6812 2:36020 3:29896 4:3820
+== n=12 cap 48
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 242, min c'' 38, new words 6900, slice so far 7122 (0.1s)
+level 2: residue sequences 8175, min c'' 41, new words 37372, slice so far 44494 (0.5s)
+level 3: residue sequences 19754, min c'' 44, new words 31864, slice so far 76358 (1.2s)
+level 4: residue sequences 4742, min c'' 46, new words 4180, slice so far 80538 (1.6s)
+level 5: residue sequences 110, min c'' 48, new words 0, slice so far 80538 (1.7s)
+slice n=12 C=48: 80538 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:6900 2:37372 3:31864 4:4180
+== n=13 cap 50
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 264, min c'' 40, new words 6988, slice so far 7210 (0.1s)
+level 2: residue sequences 8697, min c'' 43, new words 38724, slice so far 45934 (0.6s)
+level 3: residue sequences 21336, min c'' 46, new words 33832, slice so far 79766 (1.3s)
+level 4: residue sequences 5186, min c'' 48, new words 4540, slice so far 84306 (1.7s)
+level 5: residue sequences 120, min c'' 50, new words 0, slice so far 84306 (1.8s)
+slice n=13 C=50: 84306 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:6988 2:38724 3:33832 4:4540
+== n=14 cap 52
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 286, min c'' 42, new words 7076, slice so far 7298 (0.1s)
+level 2: residue sequences 9219, min c'' 45, new words 40076, slice so far 47374 (0.5s)
+level 3: residue sequences 22918, min c'' 48, new words 35800, slice so far 83174 (1.5s)
+level 4: residue sequences 5630, min c'' 50, new words 4900, slice so far 88074 (1.9s)
+level 5: residue sequences 130, min c'' 52, new words 0, slice so far 88074 (1.9s)
+slice n=14 C=52: 88074 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:7076 2:40076 3:35800 4:4900
+== n=15 cap 54
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 308, min c'' 44, new words 7164, slice so far 7386 (0.1s)
+level 2: residue sequences 9741, min c'' 47, new words 41428, slice so far 48814 (0.6s)
+level 3: residue sequences 24500, min c'' 50, new words 37768, slice so far 86582 (1.3s)
+level 4: residue sequences 6074, min c'' 52, new words 5260, slice so far 91842 (1.7s)
+level 5: residue sequences 140, min c'' 54, new words 0, slice so far 91842 (1.8s)
+slice n=15 C=54: 91842 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:7164 2:41428 3:37768 4:5260
+== n=16 cap 56
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 330, min c'' 46, new words 7252, slice so far 7474 (0.1s)
+level 2: residue sequences 10263, min c'' 49, new words 42780, slice so far 50254 (0.6s)
+level 3: residue sequences 26082, min c'' 52, new words 39736, slice so far 89990 (1.4s)
+level 4: residue sequences 6518, min c'' 54, new words 5620, slice so far 95610 (1.9s)
+level 5: residue sequences 150, min c'' 56, new words 0, slice so far 95610 (2.0s)
+slice n=16 C=56: 95610 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:7252 2:42780 3:39736 4:5620
+== n=17 cap 58
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 352, min c'' 48, new words 7340, slice so far 7562 (0.1s)
+level 2: residue sequences 10785, min c'' 51, new words 44132, slice so far 51694 (0.7s)
+level 3: residue sequences 27664, min c'' 54, new words 41704, slice so far 93398 (1.6s)
+level 4: residue sequences 6962, min c'' 56, new words 5980, slice so far 99378 (2.2s)
+level 5: residue sequences 160, min c'' 58, new words 0, slice so far 99378 (2.4s)
+slice n=17 C=58: 99378 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:7340 2:44132 3:41704 4:5980
+== n=18 cap 60
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 374, min c'' 50, new words 7428, slice so far 7650 (0.1s)
+level 2: residue sequences 11307, min c'' 53, new words 45484, slice so far 53134 (0.7s)
+level 3: residue sequences 29246, min c'' 56, new words 43672, slice so far 96806 (1.5s)
+level 4: residue sequences 7406, min c'' 58, new words 6340, slice so far 103146 (2.2s)
+level 5: residue sequences 170, min c'' 60, new words 0, slice so far 103146 (2.3s)
+slice n=18 C=60: 103146 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:7428 2:45484 3:43672 4:6340
+== n=19 cap 62
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 396, min c'' 52, new words 7516, slice so far 7738 (0.1s)
+level 2: residue sequences 11829, min c'' 55, new words 46836, slice so far 54574 (0.7s)
+level 3: residue sequences 30828, min c'' 58, new words 45640, slice so far 100214 (1.7s)
+level 4: residue sequences 7850, min c'' 60, new words 6700, slice so far 106914 (2.5s)
+level 5: residue sequences 180, min c'' 62, new words 0, slice so far 106914 (2.6s)
+slice n=19 C=62: 106914 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:7516 2:46836 3:45640 4:6700
+== n=20 cap 64
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 418, min c'' 54, new words 7604, slice so far 7826 (0.1s)
+level 2: residue sequences 12351, min c'' 57, new words 48188, slice so far 56014 (0.8s)
+level 3: residue sequences 32410, min c'' 60, new words 47608, slice so far 103622 (1.9s)
+level 4: residue sequences 8294, min c'' 62, new words 7060, slice so far 110682 (2.7s)
+level 5: residue sequences 190, min c'' 64, new words 0, slice so far 110682 (2.9s)
+slice n=20 C=64: 110682 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:7604 2:48188 3:47608 4:7060
+== n=21 cap 66
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 440, min c'' 56, new words 7692, slice so far 7914 (0.1s)
+level 2: residue sequences 12873, min c'' 59, new words 49540, slice so far 57454 (1.2s)
+level 3: residue sequences 33992, min c'' 62, new words 49576, slice so far 107030 (2.3s)
+level 4: residue sequences 8738, min c'' 64, new words 7420, slice so far 114450 (3.1s)
+level 5: residue sequences 200, min c'' 66, new words 0, slice so far 114450 (3.3s)
+slice n=21 C=66: 114450 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:7692 2:49540 3:49576 4:7420
+== n=22 cap 68
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 462, min c'' 58, new words 7780, slice so far 8002 (0.1s)
+level 2: residue sequences 13395, min c'' 61, new words 50892, slice so far 58894 (1.1s)
+level 3: residue sequences 35574, min c'' 64, new words 51544, slice so far 110438 (2.2s)
+level 4: residue sequences 9182, min c'' 66, new words 7780, slice so far 118218 (2.9s)
+level 5: residue sequences 210, min c'' 68, new words 0, slice so far 118218 (3.1s)
+slice n=22 C=68: 118218 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:7780 2:50892 3:51544 4:7780
+== n=23 cap 70
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 484, min c'' 60, new words 7868, slice so far 8090 (0.1s)
+level 2: residue sequences 13917, min c'' 63, new words 52244, slice so far 60334 (0.9s)
+level 3: residue sequences 37156, min c'' 66, new words 53512, slice so far 113846 (2.2s)
+level 4: residue sequences 9626, min c'' 68, new words 8140, slice so far 121986 (3.1s)
+level 5: residue sequences 220, min c'' 70, new words 0, slice so far 121986 (3.4s)
+slice n=23 C=70: 121986 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:7868 2:52244 3:53512 4:8140
+== n=24 cap 72
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 506, min c'' 62, new words 7956, slice so far 8178 (0.1s)
+level 2: residue sequences 14439, min c'' 65, new words 53596, slice so far 61774 (1.0s)
+level 3: residue sequences 38738, min c'' 68, new words 55480, slice so far 117254 (2.2s)
+level 4: residue sequences 10070, min c'' 70, new words 8500, slice so far 125754 (3.1s)
+level 5: residue sequences 230, min c'' 72, new words 0, slice so far 125754 (3.3s)
+slice n=24 C=72: 125754 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:7956 2:53596 3:55480 4:8500
+== n=25 cap 74
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 528, min c'' 64, new words 8044, slice so far 8266 (0.1s)
+level 2: residue sequences 14961, min c'' 67, new words 54948, slice so far 63214 (0.9s)
+level 3: residue sequences 40320, min c'' 70, new words 57448, slice so far 120662 (2.3s)
+level 4: residue sequences 10514, min c'' 72, new words 8860, slice so far 129522 (3.2s)
+level 5: residue sequences 240, min c'' 74, new words 0, slice so far 129522 (3.4s)
+slice n=25 C=74: 129522 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:8044 2:54948 3:57448 4:8860
+== n=26 cap 76
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 550, min c'' 66, new words 8132, slice so far 8354 (0.1s)
+level 2: residue sequences 15483, min c'' 69, new words 56300, slice so far 64654 (1.2s)
+level 3: residue sequences 41902, min c'' 72, new words 59416, slice so far 124070 (2.5s)
+level 4: residue sequences 10958, min c'' 74, new words 9220, slice so far 133290 (3.5s)
+level 5: residue sequences 250, min c'' 76, new words 0, slice so far 133290 (3.7s)
+slice n=26 C=76: 133290 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:8132 2:56300 3:59416 4:9220
+== n=27 cap 78
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 572, min c'' 68, new words 8220, slice so far 8442 (0.1s)
+level 2: residue sequences 16005, min c'' 71, new words 57652, slice so far 66094 (1.1s)
+level 3: residue sequences 43484, min c'' 74, new words 61384, slice so far 127478 (2.7s)
+level 4: residue sequences 11402, min c'' 76, new words 9580, slice so far 137058 (3.6s)
+level 5: residue sequences 260, min c'' 78, new words 0, slice so far 137058 (3.9s)
+slice n=27 C=78: 137058 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:8220 2:57652 3:61384 4:9580
+== n=28 cap 80
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 594, min c'' 70, new words 8308, slice so far 8530 (0.1s)
+level 2: residue sequences 16527, min c'' 73, new words 59004, slice so far 67534 (1.1s)
+level 3: residue sequences 45066, min c'' 76, new words 63352, slice so far 130886 (2.6s)
+level 4: residue sequences 11846, min c'' 78, new words 9940, slice so far 140826 (3.6s)
+level 5: residue sequences 270, min c'' 80, new words 0, slice so far 140826 (4.0s)
+slice n=28 C=80: 140826 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:8308 2:59004 3:63352 4:9940
+== n=29 cap 82
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 616, min c'' 72, new words 8396, slice so far 8618 (0.1s)
+level 2: residue sequences 17049, min c'' 75, new words 60356, slice so far 68974 (1.2s)
+level 3: residue sequences 46648, min c'' 78, new words 65320, slice so far 134294 (2.8s)
+level 4: residue sequences 12290, min c'' 80, new words 10300, slice so far 144594 (4.0s)
+level 5: residue sequences 280, min c'' 82, new words 0, slice so far 144594 (4.2s)
+slice n=29 C=82: 144594 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:8396 2:60356 3:65320 4:10300
+== n=30 cap 84
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 638, min c'' 74, new words 8484, slice so far 8706 (0.2s)
+level 2: residue sequences 17571, min c'' 77, new words 61708, slice so far 70414 (1.2s)
+level 3: residue sequences 48230, min c'' 80, new words 67288, slice so far 137702 (2.8s)
+level 4: residue sequences 12734, min c'' 82, new words 10660, slice so far 148362 (4.0s)
+level 5: residue sequences 290, min c'' 84, new words 0, slice so far 148362 (4.3s)
+slice n=30 C=84: 148362 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:8484 2:61708 3:67288 4:10660
+== n=31 cap 86
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 660, min c'' 76, new words 8572, slice so far 8794 (0.1s)
+level 2: residue sequences 18093, min c'' 79, new words 63060, slice so far 71854 (1.2s)
+level 3: residue sequences 49812, min c'' 82, new words 69256, slice so far 141110 (3.0s)
+level 4: residue sequences 13178, min c'' 84, new words 11020, slice so far 152130 (4.2s)
+level 5: residue sequences 300, min c'' 86, new words 0, slice so far 152130 (4.5s)
+slice n=31 C=86: 152130 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:8572 2:63060 3:69256 4:11020
+== n=32 cap 88
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 682, min c'' 78, new words 8660, slice so far 8882 (0.1s)
+level 2: residue sequences 18615, min c'' 81, new words 64412, slice so far 73294 (1.3s)
+level 3: residue sequences 51394, min c'' 84, new words 71224, slice so far 144518 (3.1s)
+level 4: residue sequences 13622, min c'' 86, new words 11380, slice so far 155898 (4.4s)
+level 5: residue sequences 310, min c'' 88, new words 0, slice so far 155898 (4.7s)
+slice n=32 C=88: 155898 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:8660 2:64412 3:71224 4:11380
+== n=33 cap 90
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 704, min c'' 80, new words 8748, slice so far 8970 (0.1s)
+level 2: residue sequences 19137, min c'' 83, new words 65764, slice so far 74734 (1.3s)
+level 3: residue sequences 52976, min c'' 86, new words 73192, slice so far 147926 (3.2s)
+level 4: residue sequences 14066, min c'' 88, new words 11740, slice so far 159666 (4.7s)
+level 5: residue sequences 320, min c'' 90, new words 0, slice so far 159666 (5.0s)
+slice n=33 C=90: 159666 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:8748 2:65764 3:73192 4:11740
+== n=34 cap 92
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 726, min c'' 82, new words 8836, slice so far 9058 (0.1s)
+level 2: residue sequences 19659, min c'' 85, new words 67116, slice so far 76174 (1.4s)
+level 3: residue sequences 54558, min c'' 88, new words 75160, slice so far 151334 (3.4s)
+level 4: residue sequences 14510, min c'' 90, new words 12100, slice so far 163434 (4.9s)
+level 5: residue sequences 330, min c'' 92, new words 0, slice so far 163434 (5.2s)
+slice n=34 C=92: 163434 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:8836 2:67116 3:75160 4:12100
+== n=35 cap 94
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 748, min c'' 84, new words 8924, slice so far 9146 (0.1s)
+level 2: residue sequences 20181, min c'' 87, new words 68468, slice so far 77614 (1.5s)
+level 3: residue sequences 56140, min c'' 90, new words 77128, slice so far 154742 (3.7s)
+level 4: residue sequences 14954, min c'' 92, new words 12460, slice so far 167202 (5.6s)
+level 5: residue sequences 340, min c'' 94, new words 0, slice so far 167202 (6.1s)
+slice n=35 C=94: 167202 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:8924 2:68468 3:77128 4:12460
+== n=36 cap 96
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 770, min c'' 86, new words 9012, slice so far 9234 (0.2s)
+level 2: residue sequences 20703, min c'' 89, new words 69820, slice so far 79054 (1.5s)
+level 3: residue sequences 57722, min c'' 92, new words 79096, slice so far 158150 (3.9s)
+level 4: residue sequences 15398, min c'' 94, new words 12820, slice so far 170970 (5.5s)
+level 5: residue sequences 350, min c'' 96, new words 0, slice so far 170970 (6.0s)
+slice n=36 C=96: 170970 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:9012 2:69820 3:79096 4:12820
+== n=37 cap 98
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 792, min c'' 88, new words 9100, slice so far 9322 (0.2s)
+level 2: residue sequences 21225, min c'' 91, new words 71172, slice so far 80494 (1.5s)
+level 3: residue sequences 59304, min c'' 94, new words 81064, slice so far 161558 (4.0s)
+level 4: residue sequences 15842, min c'' 96, new words 13180, slice so far 174738 (5.7s)
+level 5: residue sequences 360, min c'' 98, new words 0, slice so far 174738 (6.2s)
+slice n=37 C=98: 174738 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:9100 2:71172 3:81064 4:13180
+== n=38 cap 100
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 814, min c'' 90, new words 9188, slice so far 9410 (0.2s)
+level 2: residue sequences 21747, min c'' 93, new words 72524, slice so far 81934 (1.7s)
+level 3: residue sequences 60886, min c'' 96, new words 83032, slice so far 164966 (4.2s)
+level 4: residue sequences 16286, min c'' 98, new words 13540, slice so far 178506 (6.1s)
+level 5: residue sequences 370, min c'' 100, new words 0, slice so far 178506 (6.6s)
+slice n=38 C=100: 178506 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:9188 2:72524 3:83032 4:13540
+== n=39 cap 102
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 836, min c'' 92, new words 9276, slice so far 9498 (0.2s)
+level 2: residue sequences 22269, min c'' 95, new words 73876, slice so far 83374 (1.7s)
+level 3: residue sequences 62468, min c'' 98, new words 85000, slice so far 168374 (4.1s)
+level 4: residue sequences 16730, min c'' 100, new words 13900, slice so far 182274 (6.1s)
+level 5: residue sequences 380, min c'' 102, new words 0, slice so far 182274 (6.6s)
+slice n=39 C=102: 182274 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:9276 2:73876 3:85000 4:13900
+== n=40 cap 104
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 858, min c'' 94, new words 9364, slice so far 9586 (0.2s)
+level 2: residue sequences 22791, min c'' 97, new words 75228, slice so far 84814 (1.7s)
+level 3: residue sequences 64050, min c'' 100, new words 86968, slice so far 171782 (4.1s)
+level 4: residue sequences 17174, min c'' 102, new words 14260, slice so far 186042 (6.1s)
+level 5: residue sequences 390, min c'' 104, new words 0, slice so far 186042 (6.6s)
+slice n=40 C=104: 186042 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:9364 2:75228 3:86968 4:14260
+== n=60 cap 144
+level 0: residue sequences 1, min c'' 16, new words 222, slice so far 222 (0.0s)
+level 1: residue sequences 1298, min c'' 134, new words 11124, slice so far 11346 (0.3s)
+level 2: residue sequences 33231, min c'' 137, new words 102268, slice so far 113614 (3.0s)
+level 3: residue sequences 95690, min c'' 140, new words 126328, slice so far 239942 (7.9s)
+level 4: residue sequences 26054, min c'' 142, new words 21460, slice so far 261402 (12.3s)
+level 5: residue sequences 590, min c'' 144, new words 0, slice so far 261402 (13.4s)
+slice n=60 C=144: 261402 words (up to rotation and inversion); levels processed 6
+by number of splits (y-count = 11 + 2k): 0:222 1:11124 2:102268 3:126328 4:21460
+DONE
+
+## (3) slice(n) minus the ball B0(n) (experiments/round47_en_missing.py n DUMP OUT ./bball), n = 9..20
+n=9 L=40: slice 19274 words, ball B0 16898 words, ball inside slice True, slice minus ball 2376, by length [(37, 160), (39, 1188), (40, 1028)]
+n=10 L=42: slice 20278 words, ball B0 17462 words, ball inside slice True, slice minus ball 2816, by length [(39, 200), (41, 1404), (42, 1212)]
+n=11 L=44: slice 21282 words, ball B0 18026 words, ball inside slice True, slice minus ball 3256, by length [(41, 240), (43, 1620), (44, 1396)]
+n=12 L=46: slice 22286 words, ball B0 18590 words, ball inside slice True, slice minus ball 3696, by length [(43, 280), (45, 1836), (46, 1580)]
+n=13 L=48: slice 23290 words, ball B0 19154 words, ball inside slice True, slice minus ball 4136, by length [(45, 320), (47, 2052), (48, 1764)]
+n=14 L=50: slice 24294 words, ball B0 19718 words, ball inside slice True, slice minus ball 4576, by length [(47, 360), (49, 2268), (50, 1948)]
+n=15 L=52: slice 25298 words, ball B0 20282 words, ball inside slice True, slice minus ball 5016, by length [(49, 400), (51, 2484), (52, 2132)]
+n=16 L=54: slice 26302 words, ball B0 20846 words, ball inside slice True, slice minus ball 5456, by length [(51, 440), (53, 2700), (54, 2316)]
+n=17 L=56: slice 27306 words, ball B0 21410 words, ball inside slice True, slice minus ball 5896, by length [(53, 480), (55, 2916), (56, 2500)]
+n=18 L=58: slice 28310 words, ball B0 21974 words, ball inside slice True, slice minus ball 6336, by length [(55, 520), (57, 3132), (58, 2684)]
+n=19 L=60: slice 29314 words, ball B0 22538 words, ball inside slice True, slice minus ball 6776, by length [(57, 560), (59, 3348), (60, 2868)]
+n=20 L=62: slice 30318 words, ball B0 23102 words, ball inside slice True, slice minus ball 7216, by length [(59, 600), (61, 3564), (62, 3052)]
+# n = 9: the 2,376 words outside B0(9) are identical to Round 46's file slice_n9_C40.txt (cmp of sorted files: equal)
+
+## (4) Descent checks (python3 -B experiments/round47_en_descent.py n slice_n slice_{n-1})
+# n = 20
+  level0 short (skipped) 2
+  ('level', 0, 'drop', 2, 'chi', -1, 'key ok at n-1', True, 'in slice n-1', True) 103
+  ('level', 0, 'drop', 2, 'chi', 1, 'key ok at n-1', True, 'in slice n-1', True) 117
+  ('level', 1, 'drop', 2, 'chi', -1, 'key ok at n-1', True, 'in slice n-1', True) 2956
+  ('level', 1, 'drop', 2, 'chi', 1, 'key ok at n-1', True, 'in slice n-1', True) 2712
+  ('level', 2, 'drop', 2, 'chi', -1, 'key ok at n-1', True, 'in slice n-1', True) 10144
+  ('level', 2, 'drop', 2, 'chi', 1, 'key ok at n-1', True, 'in slice n-1', True) 9084
+  ('level', 3, 'drop', 2, 'chi', -1, 'key ok at n-1', True, 'in slice n-1', True) 2868
+  ('level', 3, 'drop', 2, 'chi', 1, 'key ok at n-1', True, 'in slice n-1', True) 2332
+n=20: words 30318, violations 0, max |beta| 2, max children per node 2
+n=20: images 29312 distinct, slice(n-1) 29314 words (2 of them short level 0, fixed), images = slice(n-1) minus the short words: True; fibre sizes [(1, 28308), (2, 1004)]
+# n = 31
+  level0 short (skipped) 2
+  ('level', 0, 'drop', 2, 'chi', -1, 'key ok at n-1', True, 'in slice n-1', True) 103
+  ('level', 0, 'drop', 2, 'chi', 1, 'key ok at n-1', True, 'in slice n-1', True) 117
+  ('level', 1, 'drop', 2, 'chi', -1, 'key ok at n-1', True, 'in slice n-1', True) 3440
+  ('level', 1, 'drop', 2, 'chi', 1, 'key ok at n-1', True, 'in slice n-1', True) 3196
+  ('level', 2, 'drop', 2, 'chi', -1, 'key ok at n-1', True, 'in slice n-1', True) 13906
+  ('level', 2, 'drop', 2, 'chi', 1, 'key ok at n-1', True, 'in slice n-1', True) 12758
+  ('level', 3, 'drop', 2, 'chi', -1, 'key ok at n-1', True, 'in slice n-1', True) 4276
+  ('level', 3, 'drop', 2, 'chi', 1, 'key ok at n-1', True, 'in slice n-1', True) 3564
+n=31: words 41362, violations 0, max |beta| 2, max children per node 2
+n=31: images 40356 distinct, slice(n-1) 40358 words (2 of them short level 0, fixed), images = slice(n-1) minus the short words: True; fibre sizes [(1, 39352), (2, 1004)]
+# n = 40
+  level0 short (skipped) 2
+  ('level', 0, 'drop', 2, 'chi', -1, 'key ok at n-1', True, 'in slice n-1', True) 103
+  ('level', 0, 'drop', 2, 'chi', 1, 'key ok at n-1', True, 'in slice n-1', True) 117
+  ('level', 1, 'drop', 2, 'chi', -1, 'key ok at n-1', True, 'in slice n-1', True) 3836
+  ('level', 1, 'drop', 2, 'chi', 1, 'key ok at n-1', True, 'in slice n-1', True) 3592
+  ('level', 2, 'drop', 2, 'chi', -1, 'key ok at n-1', True, 'in slice n-1', True) 16984
+  ('level', 2, 'drop', 2, 'chi', 1, 'key ok at n-1', True, 'in slice n-1', True) 15764
+  ('level', 3, 'drop', 2, 'chi', -1, 'key ok at n-1', True, 'in slice n-1', True) 5428
+  ('level', 3, 'drop', 2, 'chi', 1, 'key ok at n-1', True, 'in slice n-1', True) 4572
+n=40: words 50398, violations 0, max |beta| 2, max children per node 2
+n=40: images 49392 distinct, slice(n-1) 49394 words (2 of them short level 0, fixed), images = slice(n-1) minus the short words: True; fibre sizes [(1, 48388), (2, 1004)]
+# n = 60
+  level0 short (skipped) 2
+  ('level', 0, 'drop', 2, 'chi', -1, 'key ok at n-1', True, 'in slice n-1', True) 103
+  ('level', 0, 'drop', 2, 'chi', 1, 'key ok at n-1', True, 'in slice n-1', True) 117
+  ('level', 1, 'drop', 2, 'chi', -1, 'key ok at n-1', True, 'in slice n-1', True) 4716
+  ('level', 1, 'drop', 2, 'chi', 1, 'key ok at n-1', True, 'in slice n-1', True) 4472
+  ('level', 2, 'drop', 2, 'chi', -1, 'key ok at n-1', True, 'in slice n-1', True) 23824
+  ('level', 2, 'drop', 2, 'chi', 1, 'key ok at n-1', True, 'in slice n-1', True) 22444
+  ('level', 3, 'drop', 2, 'chi', -1, 'key ok at n-1', True, 'in slice n-1', True) 7988
+  ('level', 3, 'drop', 2, 'chi', 1, 'key ok at n-1', True, 'in slice n-1', True) 6812
+n=60: words 70478, violations 0, max |beta| 2, max children per node 2
+n=60: images 69472 distinct, slice(n-1) 69474 words (2 of them short level 0, fixed), images = slice(n-1) minus the short words: True; fibre sizes [(1, 68468), (2, 1004)]
+
+## (5) Second check at n = 30 with Round 46's Python enumerator (experiments/round46_en_f0slice.py 30 82 FAKEBALL; stopped during level 4 for time)
+  level 0 done: 1 sequences, slice so far 222 (0.0s)
+  level 1 done: 638 sequences, slice so far 6770 (1.7s)
+  level 2 done: 33556 sequences, slice so far 32758 (26.1s)
+  level 3 done: 614884 sequences, slice so far 40358 (384.7s)
+# C++ at n = 30: cumulative 222 / 6,770 / 32,758 / 40,358 after levels 0-3; level 4: 290 sequences (min c'' 82), 0 words; level 5 empty
+
+## (6) Closures Cl^K(n,0) (experiments/round46_en_slclose.sh, experiments/round47_en_clk.sh), engine as is
+# slclose_13.out
+n=13: base seed lines 23082, extra f0 slice words 4136
+/home/user/ac-conjecture-proof/experiments/round40_en_run.sh: line 23: 25887 Aborted                 ./open40 --exacttorus --ref "$REFC" --wl $WL --bwl $WL --L $L --budget 20000 --depth 60 --hub --hslack 4 --hbudget 30000 --reenter --twl 40 --show 30 --hubshow 100000 --sig runs/sig_$tag.txt --famtest $((L+4)) 100000 --famtestmax 20000 --famshow 100000 --maxnodes 3000000 --infstab runs/inf_$tag.txt
+n=13 closure 188s
+# seeds 27218: torus partners skipped 9, partner WL > 46 skipped 17955; seed T(2,P) reflections checked 27214 (outside D: 0); seed frame coincidences outside D 0; start nodes 3390 (classes 2976)
+EXIT 134
+# slclose_14_16.out
+n=14: base seed lines 23926, extra f0 slice words 4576
+n=14 closure 44s
+# seeds 28502: torus partners skipped 9, partner WL > 48 skipped 18807; seed T(2,P) reflections checked 28498 (outside D: 0); seed frame coincidences outside D 0; start nodes 3562 (classes 3116)
+HUBSEP xxxxxyy xxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYYXXyxxyxxy xyxyxY R 5,-3,8,-5 T(2,3): family keys differ (exact, Lemma K)
+HUBSEP xxxxxyy xyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyyxyyxyyxyyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyy xyxyxY R 5,-3,8,-5 T(2,3): family keys differ (exact, Lemma K)
+# nodes 7378 (by depth: 1:3562 2:3814 3:1 4:1; by kind: plain:7201 torus-reentry:177), classes 3143, frozen-family searches 3144 (hit budget: 0; skipped as explored components: 4234), states 19667, recorded states 19653
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 2), words 2, block sequences 0; re-entries into a known family skipped 175, spawns into a known family 0, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 2; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 3739, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 29.2s
+# family test (cap 54, budget 100000): classes 3143 (Stab infinite/large: 0), (component pair, tau) triples 3156, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+EXIT 0
+n=14: Cl+ 3053 classes, slice closure 3143; Cl+ minus slice closure ['xxxxxxxxxxxxxxxxxxxxxxxxxxxyy']; slice closure minus Cl+ 91, by WL-2n [(19, 91)]
+n=15: base seed lines 24770, extra f0 slice words 5016
+n=15 closure 43s
+# seeds 29786: torus partners skipped 9, partner WL > 50 skipped 19659; seed T(2,P) reflections checked 29782 (outside D: 0); seed frame coincidences outside D 0; start nodes 3734 (classes 3256)
+HUBSEP xxxxxyy xxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYYXXyxxyxxy xyxyxY R 5,-3,8,-5 T(2,3): family keys differ (exact, Lemma K)
+# nodes 7662 (by depth: 1:3734 2:3928; by kind: plain:7476 torus-reentry:186), classes 3282, frozen-family searches 3282 (hit budget: 0; skipped as explored components: 4380), states 20333, recorded states 20322
+# exact torus families (Round 36): enumerated 1 (start word longer than every partner bound: 1), words 1, block sequences 0; re-entries into a known family skipped 185, spawns into a known family 0, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 1; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 3920, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 26.9s
+# family test (cap 56, budget 100000): classes 3282 (Stab infinite/large: 0), (component pair, tau) triples 3287, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+EXIT 0
+n=15: Cl+ 3182 classes, slice closure 3282; Cl+ minus slice closure ['xxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy']; slice closure minus Cl+ 101, by WL-2n [(19, 101)]
+n=16: base seed lines 25614, extra f0 slice words 5456
+n=16 closure 56s
+# seeds 31070: torus partners skipped 9, partner WL > 52 skipped 20511; seed T(2,P) reflections checked 31066 (outside D: 0); seed frame coincidences outside D 0; start nodes 3906 (classes 3396)
+HUBSEP xxxxxyy xxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYYXXyxxyxxy xyxyxY R 5,-3,8,-5 T(2,3): family keys differ (exac
+# nodes 7948 (by depth: 1:3906 2:4042; by kind: plain:7752 torus-reentry:196), classes 3422, frozen-family searches 3422 (hit budget: 0; skipped as explored components: 4526), states 21005, recorded states 20992
+# exact torus families (Round 36): enumerated 1 (start word longer than every partner bound: 1), words 1, block sequences 0; re-entries into a known family skipped 195, spawns into a known family 0, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 1; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 4102, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 41.3s
+# family test (cap 58, budget 100000): classes 3422 (Stab infinite/large: 0), (component pair, tau) triples 3427, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+EXIT 0
+n=16: Cl+ 3312 classes, slice closure 3422; Cl+ minus slice closure ['xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy']; slice closure minus Cl+ 111, by WL-2n [(19, 111)]
+# clk17.out
+n=17 L=56: slice 27306 words, ball B0 21410 words, ball inside slice True, slice minus ball 5896, by length [(53, 480), (55, 2916), (56, 2500)]
+n=17 C=56 X=0: ball words of length <= C (W_E frozen, R_n frozen): [5038, 21410]; seed lines 26458
+n=17 Cl+ closure 47s
+# nodes 7994 (by depth: 1:3838 2:4154 3:1 4:1; by kind: plain:7789 torus-reentry:205), classes 3443, frozen-family searches 3444 (hit budget: 0; skipped as explored components: 4550), states 21066, recorded states 21053
+# T(2,P) end states: reflection in D 4043, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 32.5s
+# family test (cap 60, budget 100000): classes 3443 (Stab infinite/large: 0), (component pair, tau) triples 3459, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+EXIT 0
+n=17: base seed lines 26458, extra f0 slice words 5896
+n=17 closure 58s
+# seeds 32354: torus partners skipped 9, partner WL > 54 skipped 21363; seed T(2,P) reflections checked 32350 (outside D: 0); seed frame coincidences outside D 0; start nodes 4078 (classes 3536)
+HUBSEP xxxxxyy xxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxxxyxxyxxyxYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYXXYXXYXXXYYXXyxxyxxy xyxyxY R 5,-3,8,-5 T(2,3): fami
+HUBSEP xxxxxyy xyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyyxyyxyyxyyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyxyyxyyyxyyy xyxyxY R 5,-3,8,-5 T(2,3): family keys differ (exact, Lemma K)
+# nodes 8236 (by depth: 1:4078 2:4156 3:1 4:1; by kind: plain:8029 torus-reentry:207), classes 3563, frozen-family searches 3564 (hit budget: 0; skipped as explored components: 4672), states 21675, recorded states 21663
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 2), words 2, block sequences 0; re-entries into a known family skipped 205, spawns into a known family 0, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 2; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 4285, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 41.7s
+# family test (cap 60, budget 100000): classes 3563 (Stab infinite/large: 0), (component pair, tau) triples 3576, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+EXIT 0
+n=17: Cl+ 3443 classes, slice closure 3563; Cl+ minus slice closure ['xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy']; slice closure minus Cl+ 121, by WL-2n [(19, 121)]
+# clk_18_20.out
+=== n=18
+n=18 L=58: slice 28310 words, ball B0 21974 words, ball inside slice True, slice minus ball 6336, by length [(55, 520), (57, 3132), (58, 2684)]
+n=18 C=58 X=0: ball words of length <= C (W_E frozen, R_n frozen): [5318, 21974]; seed lines 27292
+n=18 Cl+ closure 57s
+EXIT 3
+n=18: base seed lines 27292, extra f0 slice words 6336
+n=18 closure 73s
+# seeds 33628: torus partners skipped 3, partner WL > 56 skipped 22215; seed T(2,P) reflections checked 33628 (outside D: 0); seed frame coincidences outside D 0; start nodes 4250 (classes 3676)
+EXIT 3
+=== n=19
+n=19 L=60: slice 29314 words, ball B0 22538 words, ball inside slice True, slice minus ball 6776, by length [(57, 560), (59, 3348), (60, 2868)]
+n=19 C=60 X=0: ball words of length <= C (W_E frozen, R_n frozen): [5598, 22538]; seed lines 28136
+n=19 Cl+ closure 82s
+EXIT 3
+n=19: base seed lines 28136, extra f0 slice words 6776
+n=19 closure 67s
+# seeds 34912: torus partners skipped 3, partner WL > 58 skipped 23067; seed T(2,P) reflections checked 34912 (outside D: 0); seed frame coincidences outside D 0; start nodes 4422 (classes 3816)
+EXIT 3
+=== n=20
+n=20 L=62: slice 30318 words, ball B0 23102 words, ball inside slice True, slice minus ball 7216, by length [(59, 600), (61, 3564), (62, 3052)]
+
+## (7) Closures with the pack_w fix (experiments/round47_en_openfix.sh n SEEDS): Cl+(14,0), Cl+(17,0), then Cl^K(14,0), Cl^K(17,0)
+1
+# exact torus family 1: key 27,2:x13y1x13y1x14y1x26y1x14y1x14y1x13y1x14y1x14y1x26y1x14y1|-1, start (xxxxxxxxxxxxxxxxxxxxxxxxxxxyy, xxxxxxxxxxxxxxxxxxxxxxxxxxxyXXXXXXXXXXXYXXXXXXXXXXXXXYXXXXXXXXXXXXXXYXXXXXXXXXXXXXYXXXXXXXXXXXXXYXXXXXXXXXXXXXXYxyxxxxx
+# exact torus family 2: key 5,2:x1y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x1y1x2y1x3y1x3y1x2y1x3y1x3y1x2y1x3y1x3y1x2y1x3y1x3y1x2y1x3y1x3
+# nodes 7194 (by depth: 1:3382 2:3812; by kind: plain:7020 torus-reentry:174), classes 3052, frozen-family searches 3052 (hit budget: 0; skipped as explored components: 4142), states 19204, recorded states 19192
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 2), words 0, block sequences 0; re-entries into a known family skipped 172, spawns into a known family 0, torus-key coincidences outside D 0; hub partners de
+# T(2,P) end states: reflection in D 3556, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 27.3s
+# family test (cap 54, budget 100000): classes 3052 (Stab infinite/large: 0), (component pair, tau) triples 3060, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+EXIT 0
+# exact torus family 1: key 33,2:x16y1x16y1x17y1x32y1x17y1x17y1x16y1x17y1x17y1x32y1x17y1|-1, start (xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy, xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyXXXXXXXXXXXXXXYXXXXXXXXXXXXXXXXYXXXXXXXXXXXXXXXXXYXXXXXXXXXXXXXXXXYXXXXXXXXXXXX
+# exact torus family 2: key 5,2:x1y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x1y1x2y1x3y1x3y1x2y1x3y1x3
+# nodes 7992 (by depth: 1:3838 2:4154; by kind: plain:7788 torus-reentry:204), classes 3442, frozen-family searches 3442 (hit budget: 0; skipped as explored components: 4550), states 21062, recorded states 21052
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 2), words 0, block sequences 0; re-entries into a known family skipped 202, spawns into a known family 0, torus-key coincidences outside D 0; hub partners de
+# T(2,P) end states: reflection in D 4042, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 42.0s
+# family test (cap 60, budget 100000): classes 3442 (Stab infinite/large: 0), (component pair, tau) triples 3450, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+EXIT 0
+# nodes 7376 (by depth: 1:3562 2:3814; by kind: plain:7200 torus-reentry:176), classes 3142, frozen-family searches 3142 (hit budget: 0; skipped as explored components: 4234), states 19664, recorded states 19652
+# exact torus families (Round 36): enumerated 1 (start word longer than every partner bound: 1), words 0, block sequences 0; re-entries into a known family skipped 175, spawns into a known family 0, torus-key coincidences outside D 0; hub partners de
+# T(2,P) end states: reflection in D 3738, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 29.5s
+# family test (cap 54, budget 100000): classes 3142 (Stab infinite/large: 0), (component pair, tau) triples 3147, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+EXIT 0
+# nodes 8234 (by depth: 1:4078 2:4156; by kind: plain:8028 torus-reentry:206), classes 3562, frozen-family searches 3562 (hit budget: 0; skipped as explored components: 4672), states 21672, recorded states 21662
+# exact torus families (Round 36): enumerated 1 (start word longer than every partner bound: 1), words 0, block sequences 0; re-entries into a known family skipped 205, spawns into a known family 0, torus-key coincidences outside D 0; hub partners de
+# T(2,P) end states: reflection in D 4284, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 38.4s
+# family test (cap 60, budget 100000): classes 3562 (Stab infinite/large: 0), (component pair, tau) triples 3567, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+EXIT 0
+
+## (8) The packing overflow (WD=... bash experiments/round47_en_packtest.sh SIG:NODE ...): f1 re-entry start words W2(n) of
+##     Round 45 Cl(11,4) node 262, Round 46 Cl+(14,0) node 5392, Cl+(15,0) node 5658, Round 47 Cl+(17,0) node 6190
+W2: 293 letters, key 154 syllables, chi 1 | unpacked u: 247 letters, key 52 syllables, chi 724 | Whitehead-minimal (u, x5y2): 39, 37 letters; level pairs [('xxxYYYYYxxYYYYYYYxxYYYYYYYxxYYYYYYYxxYY', 'xxxxxYxxxYxxxxYxxxYxxxxYxxxYxxxxYxxxY'), ('xxxYYxxYYYYYYYxxYYYYYYYxxYYYYYYYxxYYYYY', 'xxxxxYxxxYxxxxYxxxYxxxxYxxxYxxxxYxxxY')]
+W2: 353 letters, key 190 syllables, chi 1 | unpacked u: 247 letters, key 52 syllables, chi 724 | Whitehead-minimal (u, x5y2): 39, 37 letters; level pairs [('xxxYYYYYxxYYYYYYYxxYYYYYYYxxYYYYYYYxxYY', 'xxxxxYxxxYxxxxYxxxYxxxxYxxxYxxxxYxxxY'), ('xxxYYxxYYYYYYYxxYYYYYYYxxYYYYYYYxxYYYYY', 'xxxxxYxxxYxxxxYxxxYxxxxYxxxYxxxxYxxxY')]
+W2: 313 letters, key 166 syllables, chi 1 | unpacked u: 255 letters, key 38 syllables, chi 771 | Whitehead-minimal (u, x5y2): 84, 37 letters; level pairs [('xxxYxxxYxxxYYYxxYYYYxYxxxYxxxYxxxYYYxxYYYYxYxxxYxxxYxxxYYYxxYYYYxYxxxYxxxYYYxxYYYYxY', 'xxxxxYxxxYxxxxYxxxYxxxxYxxxYxxxxYxxxY'), ('xxxYxxxYxxxYxYYYYxxYYYxxxYxxxYxxxYxYYYYxxYYYxxxYxxxYxxxYxYYYYxxYYYxxxYxxxYxYYYYxxYYY', 'xxxxxYxxxYxxxxYxxxYxxxxY
+W2: 208 letters, key 118 syllables, chi 1 | unpacked u: 247 letters, key 52 syllables, chi 724 | Whitehead-minimal (u, x5y2): 39, 37 letters; level pairs [('xxxYYYYYxxYYYYYYYxxYYYYYYYxxYYYYYYYxxYY', 'xxxxxYxxxYxxxxYxxxYxxxxYxxxYxxxxYxxxY'), ('xxxYYxxYYYYYYYxxYYYYYYYxxYYYYYYYxxYYYYY', 'xxxxxYxxxYxxxxYxxxYxxxxYxxxYxxxxYxxxY')]
+# artifact nodes in the signature files (children of exact torus re-entry nodes; the only such children in all runs n = 9-17):
+N 1908 kind 0 depth 4 xxxxxxxyyxxxxxxxyyxxxxxxxyyxxxxxyyyxxyy xyyyxyyyyxyyyxyyyyxyyyxyyyyxyyyxyyyyy coset 11,-3,-7,2 comp 1444 parent 262
+N 7194 kind 0 depth 3 xxxxxxxyyxxxxxxxyyxxxxxxxyyxxxxxyyyxxyy xyyyxyyyyxyyyxyyyyxyyyxyyyyxyyyxyyyyy coset 11,-3,-7,2 comp 3052 parent 5392
+N 7992 kind 0 depth 3 xxxxxxxyyxxxxxxxyyxxxxxxxyyxxxxxyyyxxyy xyyyxyyyyxyyyxyyyyxyyyxyyyyxyyyxyyyyy coset 11,-3,-7,2 comp 3442 parent 6190
