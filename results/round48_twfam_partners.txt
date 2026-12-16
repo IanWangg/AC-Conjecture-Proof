@@ -1,0 +1,108 @@
+# Round 48 twfam: partners of the two known members, coset by coset (research/round-48-twfam.md section 3)
+# command: python3 experiments/round48_twfam_partners.py
+[m344] |w| = 344, ab(w) = (-7, -3), w in C_5 (fullkey): True
+   Gamma I: M = (1, 0, 0, 1), eps = 1, u = (-7, -3), u0 = (-7, -3), k = 0, lambda = (2, -5); transporter mu(psi) = (1, 0, 0, 1), psi(w) in C_5 (literal fullkey): True; partner t = XXXXXYY (|t| = 7), psi(t) ~ T^(+-1): True; frame (1, -1, 0, -1) (allowed, = D)
+   Gamma diag(-1,1): M = (-1, 0, 0, 1), eps = -1, u = (7, -3), u0 = (7, -3), k = 1, lambda = (2, 5); transporter mu(psi) = (-1, 5, 0, 1), psi(w) in C_5 (literal fullkey): True; partner t = XXXXXYY (|t| = 7), psi(t) ~ T^(+-1): True; frame (1, -1, 0, -1) (allowed, = D)
+   Gamma (2,1;1,0): M = (2, 1, 1, 0), eps = 1, u = (-17, -7), u0 = (-17, -7), k = 0, lambda = (2, -5); transporter mu(psi) = (2, 1, 1, 0), psi(w) in C_5 (literal fullkey): True; partner t = XYYYXyy (|t| = 7), psi(t) ~ T^(+-1): True; frame (2, -1, -1, 0) (NOT in D)
+   Gamma (-2,-1;-1,0): M = (-2, -1, -1, 0), eps = -1, u = (17, 7), u0 = (17, 7), k = 0, lambda = (2, -5); transporter mu(psi) = (-2, -1, -1, 0), psi(w) in C_5 (literal fullkey): True; partner t = XYYYXyy (|t| = 7), psi(t) ~ T^(+-1): True; frame (2, -1, -1, 0) (NOT in D)
+[m344] partners up to conjugacy and inversion: 2
+   XXXXXYY: from ['Gamma I', 'Gamma diag(-1,1)'], frames [(1, -1, 0, -1)]
+   XYYYXyy: from ['Gamma (2,1;1,0)', 'Gamma (-2,-1;-1,0)'], frames [(2, -1, -1, 0)]
+[m504] |w| = 504, ab(w) = (-7, -3), w in C_5 (fullkey): True
+   Gamma I: M = (1, 0, 0, 1), eps = 1, u = (-7, -3), u0 = (-7, -3), k = 0, lambda = (2, -5); transporter mu(psi) = (1, 0, 0, 1), psi(w) in C_5 (literal fullkey): True; partner t = XXXXXYY (|t| = 7), psi(t) ~ T^(+-1): True; frame (1, -1, 0, -1) (allowed, = D)
+   Gamma diag(-1,1): M = (-1, 0, 0, 1), eps = -1, u = (7, -3), u0 = (7, -3), k = 1, lambda = (2, 5); transporter mu(psi) = (-1, 5, 0, 1), psi(w) in C_5 (literal fullkey): True; partner t = XXXXXYY (|t| = 7), psi(t) ~ T^(+-1): True; frame (1, -1, 0, -1) (allowed, = D)
+   Gamma (2,1;1,0): M = (2, 1, 1, 0), eps = 1, u = (-17, -7), u0 = (-17, -7), k = 0, lambda = (2, -5); transporter mu(psi) = (2, 1, 1, 0), psi(w) in C_5 (literal fullkey): True; partner t = XYYYXyy (|t| = 7), psi(t) ~ T^(+-1): True; frame (2, -1, -1, 0) (NOT in D)
+   Gamma (-2,-1;-1,0): M = (-2, -1, -1, 0), eps = -1, u = (17, 7), u0 = (17, 7), k = 0, lambda = (2, -5); transporter mu(psi) = (-2, -1, -1, 0), psi(w) in C_5 (literal fullkey): True; partner t = XYYYXyy (|t| = 7), psi(t) ~ T^(+-1): True; frame (2, -1, -1, 0) (NOT in D)
+[m504] partners up to conjugacy and inversion: 2
+   XXXXXYY: from ['Gamma I', 'Gamma diag(-1,1)'], frames [(1, -1, 0, -1)]
+   XYYYXyy: from ['Gamma (2,1;1,0)', 'Gamma (-2,-1;-1,0)'], frames [(2, -1, -1, 0)]
+ALL OK
+
+# bounded torus-partner search: python3 experiments/round48_twfam_p7bounded.py 30
+# m344 type T(2,5): 310 torus words of length <= 30, 8 with |det(ab t, ab w)| = 1, partners 2: [('XXXXXYY', 7, (1, -1, 0, -1)), ('XYYYXyy', 7, (2, -1, -1, 0))]
+# m344 type T(2,7): 206 torus words of length <= 30, 5 with |det(ab t, ab w)| = 1, partners 0: []
+# m504 type T(2,5): 310 torus words of length <= 30, 8 with |det(ab t, ab w)| = 1, partners 2: [('XXXXXYY', 7, (1, -1, 0, -1)), ('XYYYXyy', 7, (2, -1, -1, 0))]
+# m504 type T(2,7): 206 torus words of length <= 30, 5 with |det(ab t, ab w)| = 1, partners 0: []
+
+# R43 separation certificate, coordinator checkers (re-run in Round 48):
+# python3 experiments/round36_coord_sepcheck.py certificates/round43_twfam_members_sep.txt
+2 PERM OK
+ALL OK
+# python3 experiments/round39_kadj_permcheck.py certificates/round43_twfam_members_sep.txt --order
+OK n 14 u xxxxxyy v XYYYXyy ctype(u) {1: 2, 12: 1} ctype(v) {2: 1, 6: 2}  |<x,y>| = 2688
+OK n 7 u xxxxxyy v XYYYXyy ctype(u) {7: 1} ctype(v) {1: 1, 2: 1, 4: 1}  |<x,y>| = 168
+# lines OK 2, FAIL 0
+
+# finite-quotient test for torus partners (section 3.4): python3 experiments/round48_twfam_p7quot.py 7 40 2 20000 7-14
+P=7 d=7 a=3,2,5,4,6,0,1 b=0,3,2,1,4,5,6 orbit 144 target (3, 4): m344 found 21 (14 cycle types) m504 found 8 (14 cycle types)
+P=7 d=7 a=3,5,0,4,6,2,1 b=4,6,3,2,0,5,1 orbit 360 target (1, 1, 1, 4): m344 found 13 (14 cycle types) m504 found 13 (14 cycle types)
+P=7 d=7 a=3,6,0,5,1,4,2 b=2,5,0,3,6,1,4 orbit 360 target (1, 1, 1, 4): m344 found 13 (14 cycle types) m504 found 13 (14 cycle types)
+P=7 d=8 a=0,2,6,1,5,3,7,4 b=4,3,7,1,0,5,6,2 orbit 1152 target (1, 2, 5): m344 found 153 (20 cycle types) m504 found 163 (20 cycle types)
+P=7 d=10 a=0,6,2,7,3,1,4,8,5,9 b=7,8,6,3,4,9,2,0,1,5 orbit 5832 target (1, 9): m344 found 1285 (21 cycle types) m504 found 1343 (21 cycle types)
+P=7 d=8 a=5,7,1,3,6,2,0,4 b=0,4,5,6,1,2,3,7 orbit 1152 target (1, 2, 5): m344 found 153 (20 cycle types) m504 found 163 (20 cycle types)
+P=7 d=9 a=6,7,2,3,8,4,1,5,0 b=6,2,1,5,4,3,0,8,7 orbit 9288 target (9,): m344 found 2087 (15 cycle types) m504 found 2031 (15 cycle types)
+P=7 d=7 a=5,6,1,2,3,4,0 b=2,3,0,1,5,4,6 orbit 144 target (1, 6): m344 found 36 (13 cycle types) m504 found 36 (13 cycle types)
+P=7 d=8 a=0,3,7,5,2,6,4,1 b=2,1,0,3,4,6,5,7 orbit 72 target (1, 7): m344 found 16 (7 cycle types) m504 found 28 (7 cycle types)
+P=7 d=8 a=6,1,4,0,5,3,7,2 b=0,7,3,2,4,5,6,1 orbit 768 target (1, 1, 1, 5): m344 found 45 (11 cycle types) m504 found 46 (11 cycle types)
+P=7 d=8 a=4,1,5,7,3,0,2,6 b=0,5,2,3,4,1,6,7 orbit 108 target (8,): m344 found 21 (17 cycle types) m504 found 15 (17 cycle types)
+P=7 d=8 a=7,5,2,4,6,3,0,1 b=0,3,7,1,4,6,5,2 orbit 1800 target (2, 2, 4): m344 found 97 (21 cycle types) m504 found 74 (21 cycle types)
+P=7 d=7 a=3,0,6,4,2,1,5 b=0,4,2,3,1,5,6 orbit 144 target (3, 4): m344 found 21 (14 cycle types) m504 found 8 (14 cycle types)
+P=7 d=8 a=6,4,0,1,2,3,5,7 b=7,1,5,6,4,2,3,0 orbit 1680 target (2, 2, 4): m344 found 81 (21 cycle types) m504 found 78 (21 cycle types)
+P=7 d=7 a=5,2,6,0,1,4,3 b=0,1,2,6,4,5,3 orbit 54 target (2, 5): m344 found 8 (11 cycle types) m504 found 9 (12 cycle types)
+P=7 d=8 a=4,2,0,1,5,6,3,7 b=6,5,4,7,2,1,0,3 orbit 96 target (4, 4): m344 found 14 (7 cycle types) m504 found 16 (5 cycle types)
+P=7 d=7 a=5,2,4,1,0,6,3 b=0,1,2,3,5,4,6 orbit 144 target (1, 6): m344 found 27 (14 cycle types) m504 found 32 (14 cycle types)
+P=7 d=7 a=4,5,0,6,1,3,2 b=0,3,2,1,4,5,6 orbit 144 target (1, 6): m344 found 27 (14 cycle types) m504 found 32 (14 cycle types)
+P=7 d=7 a=3,5,1,4,6,0,2 b=3,1,4,0,2,5,6 orbit 32 target (1, 2, 4): m344 found 2 (4 cycle types) m504 found 12 (5 cycle types)
+P=7 d=7 a=5,2,4,0,6,1,3 b=2,4,0,5,1,3,6 orbit 189 target (1, 1, 2, 3): m344 found 23 (14 cycle types) m504 found 16 (13 cycle types)
+P=7 d=8 a=6,7,1,3,5,0,2,4 b=0,3,2,1,7,5,6,4 orbit 260 target (3, 5): m344 found 35 (10 cycle types) m504 found 34 (11 cycle types)
+P=7 d=7 a=5,0,4,2,6,3,1 b=3,4,5,0,1,2,6 orbit 105 target (1, 6): m344 found 19 (12 cycle types) m504 found 16 (13 cycle types)
+P=7 d=7 a=4,2,6,5,1,0,3 b=3,1,2,0,5,4,6 orbit 36 target (7,): m344 found 7 (6 cycle types) m504 found 9 (6 cycle types)
+P=7 d=7 a=2,5,6,4,0,3,1 b=0,1,3,2,4,5,6 orbit 144 target (3, 4): m344 found 21 (14 cycle types) m504 found 8 (14 cycle types)
+P=7 d=9 a=0,8,5,4,7,3,6,1,2 b=7,1,2,6,5,4,3,0,8 orbit 13440 target (1, 1, 3, 4): m344 found 712 (29 cycle types) m504 found 731 (29 cycle types)
+P=7 d=7 a=1,6,4,0,3,2,5 b=2,1,0,5,6,3,4 orbit 54 target (2, 5): m344 found 8 (11 cycle types) m504 found 9 (12 cycle types)
+P=7 d=7 a=1,4,0,6,5,3,2 b=0,5,2,3,4,1,6 orbit 144 target (1, 6): m344 found 27 (14 cycle types) m504 found 32 (14 cycle types)
+P=7 d=8 a=4,1,5,7,2,3,0,6 b=7,5,3,2,6,1,4,0 orbit 198 target (1, 7): m344 found 53 (11 cycle types) m504 found 61 (11 cycle types)
+P=7 d=10 a=0,8,2,1,4,7,5,3,9,6 b=7,1,5,3,6,2,4,0,8,9 orbit 2352 target (10,): m344 found 336 (38 cycle types) m504 found 319 (38 cycle types)
+P=7 d=9 a=5,3,0,8,4,7,6,1,2 b=4,3,2,1,0,6,5,7,8 orbit 16560 target (2, 7): m344 found 1559 (29 cycle types) m504 found 1589 (29 cycle types)
+P=7 d=9 a=3,6,2,8,1,4,0,7,5 b=1,0,6,7,8,5,2,3,4 orbit 9288 target (9,): m344 found 2087 (15 cycle types) m504 found 2031 (15 cycle types)
+P=7 d=8 a=3,7,4,1,6,5,0,2 b=7,5,6,4,3,1,2,0 orbit 96 target (4, 4): m344 found 14 (7 cycle types) m504 found 16 (5 cycle types)
+P=7 d=8 a=6,3,7,4,2,5,1,0 b=4,7,3,2,0,6,5,1 orbit 96 target (4, 4): m344 found 14 (7 cycle types) m504 found 16 (5 cycle types)
+P=7 d=7 a=4,6,1,2,5,3,0 b=0,6,2,3,5,4,1 orbit 72 target (7,): m344 found 23 (7 cycle types) m504 found 26 (6 cycle types)
+P=7 d=7 a=3,0,1,4,5,6,2 b=1,0,5,6,4,2,3 orbit 144 target (1, 6): m344 found 36 (13 cycle types) m504 found 36 (13 cycle types)
+P=7 d=14 a=6,5,8,0,1,2,12,4,13,3,11,9,10,7 b=0,1,2,5,4,3,6,7,8,9,10,11,12,13 orbit 72 target (14,): m344 found 42 (8 cycle types) m504 found 42 (8 cycle types)
+P=7 d=8 a=1,4,6,5,3,2,0,7 b=0,2,1,4,3,5,7,6 orbit 4320 target (1, 2, 5): m344 found 590 (20 cycle types) m504 found 589 (21 cycle types)
+P=7 d=7 a=4,3,5,2,6,0,1 b=2,1,0,3,5,4,6 orbit 36 target (7,): m344 found 7 (6 cycle types) m504 found 9 (6 cycle types)
+P=7 d=8 a=0,7,4,5,6,1,3,2 b=7,1,2,3,4,5,6,0 orbit 108 target (8,): m344 found 21 (17 cycle types) m504 found 15 (17 cycle types)
+P=7 d=9 a=7,3,1,0,6,5,2,4,8 b=5,1,8,3,6,0,4,7,2 orbit 16560 target (4, 5): m344 found 1163 (29 cycle types) m504 found 1076 (29 cycle types)
+# P=7: 40 actions with Nielsen orbit <= 20000 pairs (tried 183); obstructions: {'m344': 0, 'm504': 0}
+
+# sanity (P = 5, partners exist, so no obstruction may occur): python3 experiments/round48_twfam_p7quot.py 5 20 3 20000 6-12
+P=5 d=7 a=1,3,2,5,4,6,0 b=0,2,1,4,3,5,6 orbit 40 target (7,): m344 found 14 (6 cycle types) m504 found 10 (7 cycle types)
+P=5 d=6 a=0,3,4,5,1,2 b=4,1,2,5,0,3 orbit 9 target (1, 5): m344 found 6 (3 cycle types) m504 found 4 (3 cycle types)
+P=5 d=7 a=2,0,4,3,6,5,1 b=2,3,0,1,5,4,6 orbit 189 target (2, 5): m344 found 28 (14 cycle types) m504 found 27 (13 cycle types)
+P=5 d=10 a=4,6,7,2,1,9,8,5,0,3 b=0,6,2,3,7,5,1,4,8,9 orbit 7776 target (2, 8): m344 found 1002 (20 cycle types) m504 found 984 (21 cycle types)
+P=5 d=6 a=2,4,1,3,5,0 b=5,3,4,1,2,0 orbit 36 target (1, 2, 3): m344 found 4 (9 cycle types) m504 found 9 (8 cycle types)
+P=5 d=6 a=0,5,1,4,2,3 b=5,3,4,1,2,0 orbit 36 target (1, 2, 3): m344 found 4 (9 cycle types) m504 found 9 (8 cycle types)
+P=5 d=7 a=0,4,5,1,2,3,6 b=5,6,2,4,3,0,1 orbit 336 target (2, 5): m344 found 49 (14 cycle types) m504 found 46 (14 cycle types)
+P=5 d=8 a=5,0,4,3,1,2,6,7 b=7,2,1,5,6,3,4,0 orbit 384 target (3, 5): m344 found 51 (10 cycle types) m504 found 66 (11 cycle types)
+P=5 d=6 a=5,0,3,1,4,2 b=5,4,3,2,1,0 orbit 18 target (2, 2, 2): m344 found 3 (6 cycle types) m504 found 3 (6 cycle types)
+P=5 d=8 a=3,1,2,4,6,0,5,7 b=7,4,3,2,1,6,5,0 orbit 384 target (2, 6): m344 found 76 (10 cycle types) m504 found 63 (11 cycle types)
+P=5 d=8 a=0,6,2,3,5,1,7,4 b=1,0,6,5,7,3,2,4 orbit 384 target (2, 6): m344 found 76 (10 cycle types) m504 found 63 (11 cycle types)
+P=5 d=9 a=5,4,2,3,0,8,6,7,1 b=6,1,4,8,2,7,0,5,3 orbit 432 target (9,): m344 found 101 (14 cycle types) m504 found 92 (14 cycle types)
+P=5 d=8 a=1,3,2,7,4,5,0,6 b=2,4,0,3,1,7,6,5 orbit 180 target (8,): m344 found 33 (18 cycle types) m504 found 31 (17 cycle types)
+P=5 d=9 a=0,4,3,6,2,5,1,7,8 b=6,8,2,5,7,3,0,4,1 orbit 432 target (9,): m344 found 101 (14 cycle types) m504 found 92 (14 cycle types)
+P=5 d=8 a=0,4,2,1,5,7,6,3 b=3,5,4,0,2,1,7,6 orbit 384 target (3, 5): m344 found 51 (10 cycle types) m504 found 66 (11 cycle types)
+P=5 d=6 a=0,4,5,1,2,3 b=3,1,2,0,4,5 orbit 36 target (6,): m344 found 4 (9 cycle types) m504 found 9 (8 cycle types)
+P=5 d=7 a=4,6,1,3,2,5,0 b=5,3,4,1,2,0,6 orbit 189 target (2, 5): m344 found 28 (14 cycle types) m504 found 27 (13 cycle types)
+P=5 d=8 a=3,6,2,1,4,0,5,7 b=4,7,5,6,0,2,3,1 orbit 384 target (3, 5): m344 found 51 (10 cycle types) m504 found 66 (11 cycle types)
+P=5 d=10 a=8,4,9,0,2,1,7,3,6,5 b=0,1,2,3,8,5,9,7,4,6 orbit 1908 target (5, 5): m344 found 61 (19 cycle types) m504 found 74 (20 cycle types)
+P=5 d=10 a=2,0,7,8,1,9,3,4,5,6 b=0,1,2,6,4,7,3,5,8,9 orbit 1908 target (4, 6): m344 found 167 (19 cycle types) m504 found 161 (20 cycle types)
+# P=5: 20 actions with Nielsen orbit <= 20000 pairs (tried 119); obstructions: {'m344': 0, 'm504': 0}
+
+# Nielsen-ball heuristic (section 3.3): python3 experiments/round48_twfam_p7ball.py P DEPTH  (P = 5 sanity at depth 10; P = 7 at depths 10 and 14)
+# P=5 m344: Nielsen ball of depth 10: 5988 pairs; ||rho_P(c)|| = 34; min ||w(g,h)|| = 34 (first at depth 0); pairs with w(g,h) ~ rho_P(c)^(+-1): 136; smallest lengths (length: count) [(34, 136), (88, 56), (182, 58), (234, 84), (242, 80), (270, 62)]
+# P=5 m504: Nielsen ball of depth 10: 5988 pairs; ||rho_P(c)|| = 34; min ||w(g,h)|| = 34 (first at depth 0); pairs with w(g,h) ~ rho_P(c)^(+-1): 136; smallest lengths (length: count) [(34, 136), (124, 56), (250, 58), (302, 84), (342, 80), (378, 62)]
+# P=7 m344: Nielsen ball of depth 10: 7483 pairs; ||rho_P(c)|| = 22; min ||w(g,h)|| = 42 (first at depth 0); pairs with w(g,h) ~ rho_P(c)^(+-1): 0; smallest lengths (length: count) [(42, 52), (88, 62), (146, 80), (182, 64), (234, 168), (250, 62)]
+# P=7 m504: Nielsen ball of depth 10: 7483 pairs; ||rho_P(c)|| = 22; min ||w(g,h)|| = 78 (first at depth 0); pairs with w(g,h) ~ rho_P(c)^(+-1): 0; smallest lengths (length: count) [(78, 52), (124, 62), (186, 80), (258, 64), (322, 100), (342, 62)]
+# P=7 m344: Nielsen ball of depth 14: 173796 pairs; ||rho_P(c)|| = 22; min ||w(g,h)|| = 42 (first at depth 0); pairs with w(g,h) ~ rho_P(c)^(+-1): 0; smallest lengths (length: count) [(42, 304), (88, 278), (146, 520), (182, 380), (234, 1172), (250, 576)]
+# P=7 m504: Nielsen ball of depth 14: 173796 pairs; ||rho_P(c)|| = 22; min ||w(g,h)|| = 78 (first at depth 0); pairs with w(g,h) ~ rho_P(c)^(+-1): 0; smallest lengths (length: count) [(78, 304), (124, 278), (186, 520), (258, 380), (322, 588), (342, 576)]
