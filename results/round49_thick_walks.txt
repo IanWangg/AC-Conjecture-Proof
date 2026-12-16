@@ -1,0 +1,19 @@
+# Round 49 thick: stabilised walks (round48_thick_g3w --walk ... --notest) with every discovered state looked up in the
+# classification tables (results/round48_thick_classify_L22.txt.gz + results/round49_thick_classify_L24.txt.gz) by experiments/round49_thick_walkhits.py
+## C4 = (xxxxyXy, xyyyxYY), slack 5, cap 20, time limit 2400 s
+walk xxxxyXy,xyyyxYY,z slack 5 cap 20 zmix 0 prodslack 1000 expcap 256: states 278406 expanded 222301 products 166206304 cachehits 8879293 leveloverflow 1 complete 0 timeout 1 capped 0 basis 0 seconds 2400.2
+  verdicts:
+  tested by minimal length: 15:27 16:198 17:1072 18:6591 19:33143 20:181270
+walk C4_s5.ckpt states 278406 expanded (queue head) 222301
+table rows 77403 states in table by class {} S3 hits 0
+states with a one-letter relator 57781
+states by total length {15: 31, 16: 221, 17: 1322, 18: 7836, 19: 44127, 20: 224869}
+## AK3 = (xxxYYYY, xyxYXY), slack 5, cap 19, time limit 1500 s
+walk xxxYYYY,xyxYXY,z slack 5 cap 19 zmix 0 prodslack 1000 expcap 256: states 148128 expanded 54737 products 47815724 cachehits 4279740 leveloverflow 0 complete 0 timeout 1 capped 0 basis 0 seconds 1500.1
+  verdicts:
+  tested by minimal length: 13:1 14:14 15:110 16:365 17:2855 18:8746 19:42646
+walk AK3_s5.ckpt states 148128 expanded (queue head) 54737
+table rows 77403 states in table by class {} S3 hits 0
+states with a one-letter relator 46401
+states by total length {13: 2, 14: 50, 15: 278, 16: 1062, 17: 6603, 18: 19275, 19: 120858}
+## positive control: a fake checkpoint with O*, (x, xYYZ, xZyyzzyz) and a non-S3 key is detected (2 S3 hits, 1 NONS3)

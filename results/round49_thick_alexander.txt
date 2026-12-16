@@ -1,0 +1,39 @@
+# Lehmer polynomial L(t) = t**10 + t**9 - t**7 - t**6 - t**5 - t**4 - t**3 + t + 1
+# L(-t) = t**10 - t**9 + t**7 - t**6 + t**5 - t**4 + t**3 - t + 1
+
+## O* = (xYYZY, xZZyZZy, xYzzXZXyzy)
+knot K_1 (meridian r1): group <x,y,z | r2, r3>, phi = {'x': 8, 'y': 2, 'z': 3}, Delta = t**2 - t + 1 (degree 2)
+knot K_2 (meridian r2): group <x,y,z | r1, r3>, phi = {'x': 5, 'y': 1, 'z': 2}, Delta = 1 (degree 0)
+knot K_3 (meridian r3): group <x,y,z | r1, r2>, phi = {'x': 14, 'y': 3, 'z': 5}, Delta = t**10 - t**9 + t**7 - t**6 + t**5 - t**4 + t**3 - t + 1 (degree 10)  [= L(-t)]
+x = yzyy (from r1); in F(y,z): r2 -> yzyyZZyZZy (length 10), r3 -> cyclically zYY (length 3)
+  exponent sums: r2 {'x': 0, 'y': 5, 'z': -3}, r3 {'x': 0, 'y': -2, 'z': 1}; det = -1
+
+## U24 = (xYYZY, xZZyZZy, xYzyxZZyZXZY)
+knot K_1 (meridian r1): group <x,y,z | r2, r3>, phi = {'x': 6, 'y': 1, 'z': 2}, Delta = 1 (degree 0)
+knot K_2 (meridian r2): group <x,y,z | r1, r3>, phi = {'x': 9, 'y': 2, 'z': 3}, Delta = t**2 - t + 1 (degree 2)
+knot K_3 (meridian r3): group <x,y,z | r1, r2>, phi = {'x': 14, 'y': 3, 'z': 5}, Delta = t**10 - t**9 + t**7 - t**6 + t**5 - t**4 + t**3 - t + 1 (degree 10)  [= L(-t)]
+x = yzyy (from r1); in F(y,z): r2 -> yzyyZZyZZy (length 10), r3 -> cyclically yyZZy (length 5)
+  exponent sums: r2 {'x': 0, 'y': 5, 'z': -3}, r3 {'x': 0, 'y': 3, 'z': -2}; det = -1
+
+# S_5: 480 homomorphisms G -> S_5; cycle types of rho(zYY) and rho(yyyZZ):
+  (1, 1, 1, 1, 1): zYY 1, yyyZZ 1
+  (2, 1, 1, 1): zYY 10, yyyZZ 10
+  (2, 2, 1): zYY 15, yyyZZ 15
+  (3, 1, 1): zYY 20, yyyZZ 20
+  (3, 2): zYY 260, yyyZZ 260
+  (4, 1): zYY 30, yyyZZ 30
+  (5,): zYY 144, yyyZZ 144
+  distributions equal: True
+# S_6: 6480 homomorphisms G -> S_6; cycle types of rho(zYY) and rho(yyyZZ):
+  (1, 1, 1, 1, 1, 1): zYY 1, yyyZZ 1
+  (2, 1, 1, 1, 1): zYY 15, yyyZZ 15
+  (2, 2, 1, 1): zYY 45, yyyZZ 45
+  (2, 2, 2): zYY 15, yyyZZ 15
+  (3, 1, 1, 1): zYY 40, yyyZZ 40
+  (3, 2, 1): zYY 1560, yyyZZ 1560
+  (3, 3): zYY 40, yyyZZ 40
+  (4, 1, 1): zYY 90, yyyZZ 90
+  (4, 2): zYY 1530, yyyZZ 1530
+  (5, 1): zYY 1584, yyyZZ 1584
+  (6,): zYY 1560, yyyZZ 1560
+  distributions equal: True
