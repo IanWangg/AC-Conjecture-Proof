@@ -1,0 +1,19 @@
+# Round 50 track thick: exact thickenability test (Round 46's thick_test) of the walk states NOT covered by Round 49's table lookup
+# experiments/round50_thick_merid.cpp --stest CKPT --every 100000 (SEPARABLE = disconnected Whitehead graph, CUTVERTEX = cut vertex, ONELETTER =
+# a one-letter relator; every SEPARABLE / CUTVERTEX state is tested; of the 2-connected ONELETTER states only the first one is tested (sample);
+# 2-connected states (with or without a one-letter relator) are covered by Round 49's lookup in the m <= 24 classification table).
+# All separable states found have a one-letter relator; no state has a cut vertex.
+# Checkpoints: Round 49's C4 = (xxxxyXy, xyyyxYY) slack 5 (cap 20) and AK3 = (xxxYYYY, xyxYXY) slack 5 (cap 19), read-only copies.
+## C4
+# stest /tmp/claude-0/s/481689775154/scratchpad/thick49/walk/C4_s5.ckpt: states read 278406, 5.0s
+# ONELETTER/NOT 1
+# SEPARABLE+ONELETTER/NOT 115
+# skipped_ONELETTER_sample 57665
+# skipped_TWOCONN 220625
+## AK3
+# stest /tmp/claude-0/s/481689775154/scratchpad/thick49/walk/AK3_s5.ckpt: states read 148128, 3.1s
+# ONELETTER/NOT 1
+# SEPARABLE+ONELETTER/NOT 389
+# skipped_ONELETTER_sample 46011
+# skipped_TWOCONN 101727
+## verdict: no tested state is THICKENABLE (no line 'THICKENABLE' above); 0 states INCOMPLETE.

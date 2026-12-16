@@ -1,0 +1,51 @@
+# Round 50 track thick: the orbit U26 = (xYYZXZy,xyzyyXzYz,xyxYYZXzYz), m = 26 (computed; commands in experiments/round50_thick_runs.sh)
+## g3w --orbit (level set, det, exact thickenability test, pi-descent, monotone AC search)
+- start_len 26 minlen 26 key xYYZXZy,xyzyyXzYz,xyxYYZXzYz levelset 1 det 1 thick THICKENABLE wave STUCK monotone YES (states 473)
+## wave-freeness: g3w --wavefree (all embeddings of all level-set members)
+U26 xYYZXZy,xyzyyXzYz,xyxYYZXzYz levelset 1 embeddings 1 wave_free 1 dual_fail 0 xYYZXZy,xyzyyXzYz,xyxYYZXzYz dual xzYZXzy,zyyZXyZXYZx,zyyZXXzy [pairs=2:2.3:2.4:3.5:2.6:3.7:2.9:3.10:3.11:3.12:1.13:2 rot=0,2,4|6,10,8|7,12,16,14|1,20,13,9,18|3,19,11,15|5,17,21 t=6,0,7]
+## wave-freeness: round47_thick_wavecheck.py (independent Python, distinguished domains) on the witness
+xYYZXZy,xyzyyXzYz,xyxYYZXzYz {'arcs': 26, 'faces': 22, 'turn': -1, 'alpha_distinguished': 0, 'beta_distinguished': 0, 'two_edge_domains': 15} WAVE_FREE
+diagrams 1 wave_free 1
+## wave-freeness: g3w --wavewit on the witness
+xYYZXZy,xyzyyXzYz,xyxYYZXzYz	WAVE_FREE	0	0	22
+## Lemma D test: round50_thick_merid --dtest (all embeddings; WAVE / BOND / NONBOND / DUALMIN)
+U26 xYYZXZy,xyzyyXzYz,xyxYYZXzYz m 26 levelset 1 stab 0 embeddings 1 wave 0 bond 1 dualmin 0 nonbond 0 dual_fail 0 D_OK | bondex xYYZXZy,xyzyyXzYz,xyxYYZXzYz dual xzYZXzy,zyyZXyZXYZx,zyyZXXzy
+## dual reduction path: round49_thick_dualcheck.py --path on the dual reading
+start	xzYZXzy,zyyZXyZXYZx,zyyZXXzy	26	cut vertices	none
+step 1	(A,a)=({Y,y},z)	images {'x': 'x', 'y': 'Zyz', 'z': 'z'}	cut S=YZy	delta -6	BOND	xYXyz,yyXZyXZYx,yyXXyz	20	cut vertices of new: none
+step 2	(A,a)=({Z,x},y)	images {'x': 'xy', 'y': 'y', 'z': 'Yz'}	cut S=XYz	delta -3	BOND	xYXz,yXZyXZxy,yXYXz	17	cut vertices of new: none
+step 3	(A,a)=({Y,y},x)	images {'x': 'x', 'y': 'Xyx', 'z': 'z'}	cut S=XYy	delta -4	BOND	Yz,yZXyZy,XyXYz	13	cut vertices of new: none
+step 4	(A,a)=({x,z},y)	images {'x': 'xy', 'y': 'y', 'z': 'zy'}	cut S=XYZ	delta -3	BOND	z,ZYXZy,XXYz	10	cut vertices of new: none
+step 5	(A,a)=({Y},Z)	images {'x': 'x', 'y': 'zy', 'z': 'z'}	cut S=yz	delta -1	BOND	z,ZYZXy,XXY	9	cut vertices of new: none
+final	z,ZYZXy,XXY	9
+## M3 one-conjugate steps: round49_thick_m3s --steps (Round 49 L24 classification table) --one
+table /tmp/claude-0/s/481689775154/scratchpad/thick49/enum/class24_final.txt: 77403 rows
+ORBIT	U26	xYYZXZy,xyzyyXzYz,xyxYYZXzYz	m=26	members=1	one: OUT=3 S3=5	two: (not run)	M3STEP=yes	cand1=76/584 cand2=0/0	0.0s
+STEP	U26	one	OUT	xYZy,xxYXZZyxZ,xxYXZXYzzxyZ	25	xYYZXZy,xyzyyXzYz,xyxYYZXzYz	->	XZyzYzxy,xyzyyXzYz,xyxYYZXzYz	r1<-rot0(r1)*rot6(r2)
+STEP	U26	one	S3	x,xYYZXzYzz,xYYZXzyzyyXZZy	24	xYYZXZy,xyzyyXzYz,xyxYYZXzYz	->	ZXZyZ,xyzyyXzYz,xyxYYZXzYz	r1<-rot0(r1)*rot8(r3^-1)
+STEP	U26	one	OUT	xYZy,xYxZZyz,xYxZZZYzzXyxz	24	xYYZXZy,xyzyyXzYz,xyxYYZXzYz	->	xYYZXZy,yzyyXzxYYZ,xyxYYZXzYz	r2<-rot0(r2)*rot5(r1)
+STEP	U26	one	OUT	xYZXY,xzXyyyz,xzyzXZYYYxZ	23	xYYZXZy,xyzyyXzYz,xyxYYZXzYz	->	xYYZXZy,zYzxyXZy,xyxYYZXzYz	r2<-rot2(r2)*rot4(r1)
+STEP	U26	one	S3	x,xyXZZyZ,xyXYzzzYzzxYYZ	22	xYYZXZy,xyzyyXzYz,xyxYYZXzYz	->	xYYZXZy,zyyzyyX,xyxYYZXzYz	r2<-rot0(r2)*rot0(r3^-1)
+STEP	U26	one	S3	xYYZXZy,xyxYYZXz,xYYYZXZyZ	24	xYYZXZy,xyzyyXzYz,xyxYYZXzYz	->	xYYZXZy,xyzyyXzYz,yxYYZXzxYYZ	r3<-rot0(r3)*rot5(r1)
+STEP	U26	one	S3	xY,xYZZXYz,xzzyzXyZy	18	xYYZXZy,xyzyyXzYz,xyxYYZXzYz	->	xYYZXZy,xyzyyXzYz,zYzxz	r3<-rot1(r3)*rot1(r1^-1)
+STEP	U26	one	S3	xYYZXyZ,xyxyXzYz,xyzyyXzYz	24	xYYZXZy,xyzyyXzYz,xyxYYZXzYz	->	xYYZXZy,xyzyyXzYz,XzYzxyzYzxy	r3<-rot2(r3)*rot6(r2)
+## knots K1, K2, K3 (round49_thick_alexander.py: alexander() on each pair of relators)
+K_1 (meridian r1): phi={'x': -8, 'y': -3, 'z': 2} Delta=t**2 - t + 1 degree 2
+K_2 (meridian r2): phi={'x': -5, 'y': -2, 'z': 1} Delta=1 degree 0
+K_3 (meridian r3): phi={'x': 1, 'y': 0, 'z': 0} Delta=t**2 - t + 1 degree 2
+## meridian-family landscape of the dual reading (round50_thick_family.py, box 3)
+beta_1 (letter x): F(0)=26 |beta cap alpha|=7; best subset step delta=-2 (T=(2,), sign +1); steepest descent [26, 24] to u=(0, 0, 1, 0) (|beta cap alpha|=5, reading zYZXzy,zyyZyZYZx,XzyyZXXzy); box[-3,3]^4 minimum 24; descent property violations 0
+beta_2 (letter y): F(0)=26 |beta cap alpha|=9; best subset step delta=-2 (T=(3,), sign -1); steepest descent [26, 24] to u=(0, 0, 0, -1) (|beta cap alpha|=7, reading xzYZXz,zyyZXyyZXZx,zyyZXXz); box[-3,3]^4 minimum 24; descent property violations 0
+beta_3 (letter z): F(0)=26 |beta cap alpha|=10; best subset step delta=-6 (T=(0, 1), sign -1); steepest descent [26, 20] to u=(-1, -1, 0, 0) (|beta cap alpha|=4, reading zxYXy,yyXZyXZYx,zyyXXy); box[-3,3]^4 minimum 20; descent property violations 0
+## AC certificate: certificates/round50_thick_ac_U26.json (round47_thick_acpath.py; checked by round24_coordinator_acverify.py)
+{
+ "ok": true,
+ "final": [
+  "x",
+  "y",
+  "z"
+ ],
+ "moves": 21,
+ "peak_total_length": 37,
+ "generators": "xyz"
+}
