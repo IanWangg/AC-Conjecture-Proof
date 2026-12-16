@@ -1,0 +1,158 @@
+# Round 51 stable: down51 search summaries (experiments/round51_stable_down.cpp; commands in experiments/round51_stable_runs.sh)
+# all six moves T,Tinv,N,Ninv,L,Linv; tw unrestricted; --tw0 1 (stop at a tw = 0 class); status=target means a class with V <= target was reached
+
+## R107small_c12
+R107small: V=10 cap=12 moves=T,Tinv,N,Ninv,L,Linv target=9 order=bfs recbytes=67
+status=exhausted states=26479 expanded=26479 minV=10 secs=5.2 byV={10: 3, 11: 568, 12: 25908} minTw=2
+  (V,tw)={(10,5): 3, (11,2): 35, (11,4): 20, (11,5): 212, (11,6): 77, (11,7): 151, (11,8): 58, (11,9): 11, (11,10): 2, (11,11): 2, (12,2): 906, (12,3): 54, (12,4): 1407, (12,5): 4575, (12,6): 5217, (12,7): 4984, (12,8): 5705, (12,9): 1550, (12,10): 1280, (12,11): 164, (12,12): 66}
+
+## F8small_c18
+F8small: V=16 cap=18 moves=T,Tinv,N,Ninv,L,Linv target=15 order=V recbytes=100
+status=exhausted states=2029002 expanded=2029002 minV=16 secs=510.0 byV={16: 136, 17: 29677, 18: 1999189} minTw=3
+  (V,tw)={(16,5): 34, (16,6): 39, (16,7): 8, (16,8): 12, (16,9): 16, (16,10): 3, (16,11): 23, (16,12): 1, (17,3): 23, (17,4): 277, (17,5): 3021, (17,6): 4197, (17,7): 4327, (17,8): 5920, (17,9): 3544, (17,10): 2528, (17,11): 3803, (17,12): 1008, (17,13): 856, (17,14): 149, (17,15): 15, (17,16): 9, (18,3): 2115, (18,4): 12198, (18,5): 103931, (18,6): 172926, (18,7): 230004, (18,8): 332663, (18,9): 270316, (18,10): 280024, (18,11): 270451, (18,12): 173896, (18,13): 90750, (18,14): 44459, (18,15): 10590, (18,16): 4185, (18,17): 573, (18,18): 108}
+path: 0 moves written
+  log:    new minimum twisted count 4 (V=17) after 64 states
+  log:    new minimum twisted count 3 (V=17) after 27881 states
+  log:    expanded 500000 states 1108162 minV 16 (163s)
+  log:    expanded 1000000 states 1474551 minV 16 (287s)
+  log:    expanded 1500000 states 1804365 minV 16 (388s)
+  log:    expanded 2000000 states 2005177 minV 16 (502s)
+
+## E562small_c22
+E562small: V=20 cap=22 moves=T,Tinv,N,Ninv,L,Linv target=19 order=V recbytes=122
+status=target states=1065419 expanded=571124 minV=19 secs=197.5 byV={19: 1, 20: 62, 21: 13697, 22: 1051659} minTw=4
+  (V,tw)={(19,10): 1, (20,8): 5, (20,9): 2, (20,10): 4, (20,11): 7, (20,12): 8, (20,13): 11, (20,14): 8, (20,15): 14, (20,16): 3, (21,4): 1, (21,6): 15, (21,7): 105, (21,8): 510, (21,9): 379, (21,10): 728, (21,11): 976, (21,12): 1867, (21,13): 2106, (21,14): 2352, (21,15): 2747, (21,16): 1187, (21,17): 588, (21,18): 125, (21,19): 9, (21,20): 2, (22,4): 66, (22,6): 717, (22,7): 6108, (22,8): 20696, (22,9): 28852, (22,10): 42861, (22,11): 79174, (22,12): 133776, (22,13): 165802, (22,14): 191273, (22,15): 185356, (22,16): 119132, (22,17): 52795, (22,18): 20095, (22,19): 4006, (22,20): 803, (22,21): 144, (22,22): 3}
+path: 17 moves written
+  log:    new minimum twisted count 7 (V=21) after 69 states
+  log:    new minimum twisted count 6 (V=22) after 6850 states
+  log:    new minimum twisted count 4 (V=22) after 265837 states
+  log:    expanded 500000 states 1032375 minV 20 (185s)
+  log:    new minimum V=19 after 1065419 states (198s)
+
+## E562v19_c20
+E562v19: V=19 cap=20 moves=T,Tinv,N,Ninv,L,Linv target=18 order=V recbytes=111
+status=exhausted states=839 expanded=839 minV=19 secs=0.3 byV={19: 9, 20: 830} minTw=7
+  (V,tw)={(19,9): 3, (19,10): 4, (19,11): 1, (19,13): 1, (20,7): 30, (20,8): 45, (20,9): 147, (20,10): 241, (20,11): 86, (20,12): 96, (20,13): 113, (20,14): 27, (20,15): 27, (20,16): 12, (20,18): 6}
+path: 0 moves written
+  log:    new minimum twisted count 9 (V=20) after 40 states
+  log:    new minimum twisted count 7 (V=20) after 67 states
+
+## E562v19_c21
+E562v19: V=19 cap=21 moves=T,Tinv,N,Ninv,L,Linv target=18 order=V recbytes=117
+status=target states=1244651 expanded=106379 minV=18 secs=106.0 byV={18: 1, 19: 262, 20: 25370, 21: 1219018} minTw=4
+  (V,tw)={(18,10): 1, (19,6): 14, (19,7): 11, (19,8): 17, (19,9): 55, (19,10): 38, (19,11): 68, (19,12): 43, (19,13): 12, (19,14): 4, (20,4): 9, (20,5): 18, (20,6): 669, (20,7): 690, (20,8): 1529, (20,9): 3611, (20,10): 4174, (20,11): 5099, (20,12): 4949, (20,13): 2388, (20,14): 1393, (20,15): 615, (20,16): 167, (20,17): 24, (20,18): 35, (21,4): 51, (21,5): 663, (21,6): 13902, (21,7): 17295, (21,8): 49726, (21,9): 129593, (21,10): 170971, (21,11): 217731, (21,12): 238996, (21,13): 168110, (21,14): 107627, (21,15): 67265, (21,16): 23711, (21,17): 8046, (21,18): 4776, (21,19): 354, (21,20): 201}
+path: 27 moves written
+  log:    new minimum twisted count 9 (V=20) after 40 states
+  log:    new minimum twisted count 7 (V=20) after 67 states
+  log:    new minimum twisted count 6 (V=21) after 18044 states
+  log:    new minimum twisted count 5 (V=20) after 98550 states
+  log:    new minimum twisted count 4 (V=21) after 511459 states
+  log:    new minimum V=18 after 1244651 states (106s)
+
+## E562v18_c19
+E562v18: V=18 cap=19 moves=T,Tinv,N,Ninv,L,Linv target=17 order=V recbytes=106
+status=exhausted states=89 expanded=89 minV=18 secs=0.0 byV={18: 1, 19: 88} minTw=7
+  (V,tw)={(18,10): 1, (19,7): 3, (19,9): 24, (19,10): 34, (19,11): 6, (19,13): 18, (19,15): 3}
+path: 0 moves written
+  log:    new minimum twisted count 9 (V=19) after 45 states
+  log:    new minimum twisted count 7 (V=19) after 57 states
+
+## E562v18_c20
+E562v18: V=18 cap=20 moves=T,Tinv,N,Ninv,L,Linv target=17 order=V recbytes=111
+status=target states=592052 expanded=16776 minV=17 secs=37.1 byV={17: 1, 18: 202, 19: 16989, 20: 574860} minTw=4
+  (V,tw)={(17,6): 1, (18,5): 20, (18,6): 36, (18,7): 14, (18,8): 34, (18,9): 46, (18,10): 17, (18,11): 9, (18,12): 19, (18,13): 6, (18,14): 1, (19,4): 30, (19,5): 642, (19,6): 1607, (19,7): 1251, (19,8): 2275, (19,9): 3780, (19,10): 2317, (19,11): 1781, (19,12): 1853, (19,13): 937, (19,14): 334, (19,15): 137, (19,16): 24, (19,17): 18, (19,19): 3, (20,4): 1356, (20,5): 7980, (20,6): 18341, (20,7): 26234, (20,8): 64291, (20,9): 103360, (20,10): 88997, (20,11): 83384, (20,12): 81838, (20,13): 52053, (20,14): 27456, (20,15): 13351, (20,16): 3663, (20,17): 1914, (20,18): 453, (20,19): 186, (20,20): 3}
+path: 25 moves written
+  log:    new minimum twisted count 9 (V=19) after 45 states
+  log:    new minimum twisted count 7 (V=19) after 57 states
+  log:    new minimum twisted count 6 (V=20) after 3447 states
+  log:    new minimum twisted count 4 (V=20) after 4005 states
+  log:    new minimum V=17 after 592052 states (37s)
+
+## E562v17_c18
+E562v17: V=17 cap=18 moves=T,Tinv,N,Ninv,L,Linv target=16 order=V recbytes=100
+status=target states=805 expanded=94 minV=16 secs=0.1 byV={16: 1, 17: 10, 18: 794} minTw=5
+  (V,tw)={(16,7): 1, (17,6): 8, (17,7): 1, (17,9): 1, (18,5): 12, (18,6): 228, (18,7): 172, (18,8): 30, (18,9): 265, (18,10): 48, (18,11): 15, (18,12): 18, (18,13): 6}
+path: 5 moves written
+  log:    new minimum twisted count 5 (V=18) after 47 states
+  log:    new minimum V=16 after 805 states (0s)
+
+## E562v16_c17
+E562v16: V=16 cap=17 moves=T,Tinv,N,Ninv,L,Linv target=15 order=V recbytes=95
+status=target states=67245 expanded=55467 minV=15 secs=14.4 byV={15: 1, 16: 938, 17: 66306} minTw=5
+  (V,tw)={(15,9): 1, (16,6): 8, (16,7): 143, (16,8): 213, (16,9): 193, (16,10): 206, (16,11): 115, (16,12): 46, (16,13): 13, (16,14): 1, (17,5): 12, (17,6): 807, (17,7): 6524, (17,8): 11820, (17,9): 12997, (17,10): 14526, (17,11): 10787, (17,12): 5157, (17,13): 2660, (17,14): 752, (17,15): 195, (17,16): 69}
+path: 21 moves written
+  log:    new minimum twisted count 6 (V=17) after 40 states
+  log:    new minimum twisted count 5 (V=17) after 55511 states
+  log:    new minimum V=15 after 67245 states (14s)
+
+## E562v15_c16
+E562v15: V=15 cap=16 moves=T,Tinv,N,Ninv,L,Linv target=14 order=V recbytes=89
+status=target states=911 expanded=92 minV=14 secs=0.1 byV={14: 1, 15: 13, 16: 897} minTw=5
+  (V,tw)={(14,5): 1, (15,5): 1, (15,6): 1, (15,7): 2, (15,8): 2, (15,9): 7, (16,5): 39, (16,6): 52, (16,7): 80, (16,8): 234, (16,9): 273, (16,10): 168, (16,11): 18, (16,12): 33}
+path: 5 moves written
+  log:    new minimum twisted count 8 (V=16) after 32 states
+  log:    new minimum twisted count 6 (V=16) after 38 states
+  log:    new minimum twisted count 5 (V=16) after 107 states
+  log:    new minimum V=14 after 911 states (0s)
+
+## E562v14_c15
+E562v14: V=14 cap=15 moves=T,Tinv,N,Ninv,L,Linv target=13 order=V recbytes=84
+status=target states=141 expanded=4 minV=13 secs=0.0 byV={13: 1, 14: 2, 15: 138} minTw=4
+  (V,tw)={(13,4): 1, (14,5): 2, (15,5): 54, (15,6): 27, (15,8): 42, (15,10): 15}
+path: 3 moves written
+  log:    new minimum twisted count 4 (V=13) after 141 states
+  log:    new minimum V=13 after 141 states (0s)
+
+## E562v13_c14
+E562v13: V=13 cap=14 moves=T,Tinv,N,Ninv,L,Linv target=12 order=V recbytes=78
+status=exhausted states=15360 expanded=15360 minV=13 secs=2.9 byV={13: 264, 14: 15096} minTw=4
+  (V,tw)={(13,4): 40, (13,5): 32, (13,6): 22, (13,7): 82, (13,8): 48, (13,9): 16, (13,10): 22, (13,11): 2, (14,4): 1448, (14,5): 1222, (14,6): 1440, (14,7): 4040, (14,8): 2764, (14,9): 1682, (14,10): 1798, (14,11): 558, (14,12): 96, (14,13): 48}
+path: 0 moves written
+
+## E562v13_c15
+E562v13: V=13 cap=15 moves=T,Tinv,N,Ninv,L,Linv target=12 order=V recbytes=84
+status=exhausted states=2237261 expanded=2237261 minV=13 secs=494.9 byV={13: 281, 14: 42225, 15: 2194755} minTw=2
+  (V,tw)={(13,4): 44, (13,5): 32, (13,6): 22, (13,7): 93, (13,8): 49, (13,9): 16, (13,10): 23, (13,11): 2, (14,4): 2723, (14,5): 2422, (14,6): 5151, (14,7): 10568, (14,8): 7086, (14,9): 6857, (14,10): 5243, (14,11): 1340, (14,12): 734, (14,13): 101, (15,2): 120, (15,4): 71993, (15,5): 83265, (15,6): 217666, (15,7): 408413, (15,8): 381247, (15,9): 418976, (15,10): 342243, (15,11): 155704, (15,12): 84858, (15,13): 25962, (15,14): 3405, (15,15): 903}
+path: 0 moves written
+  log:    new minimum twisted count 2 (V=15) after 597201 states
+  log:    expanded 500000 states 1736933 minV 13 (236s)
+  log:    expanded 1000000 states 2060095 minV 13 (338s)
+  log:    expanded 1500000 states 2110798 minV 13 (405s)
+  log:    expanded 2000000 states 2130763 minV 13 (462s)
+
+## E562v13_c16 (slack 3, order V): stopped by hand after 8 min (13:36-13:44 UTC) to free the machine; not exhausted, no drop; log:
+  log:    new minimum twisted count 2 (V=15) after 1900671 states
+
+## F8small_c18 second check: Round 35's mm35 (string store, breadth-first), same component
+F8small: V=16 cap=18 moves=T,Tinv,N,Ninv,L,Linv target=15
+status=exhausted states=2029002 expanded=2029002 minV=16 secs=575.8 byV={16: 136, 17: 29677, 18: 1999189} minTw=3
+  (V,tw)={(16,5): 34, (16,6): 39, (16,7): 8, (16,8): 12, (16,9): 16, (16,10): 3, (16,11): 23, (16,12): 1, (17,3): 23, (17,4): 277, (17,5): 3021, (17,6): 4197, (17,7): 4327, (17,8): 5920, (17,9): 3544, (17,10): 2528, (17,11): 3803, (17,12): 1008, (17,13): 856, (17,14): 149, (17,15): 15, (17,16): 9, (18,3): 2115, (18,4): 12198, (18,5): 103931, (18,6): 172926, (18,7): 230004, (18,8): 332663, (18,9): 270316, (18,10): 280024, (18,11): 270451, (18,12): 173896, (18,13): 90750, (18,14): 44459, (18,15): 10590, (18,16): 4185, (18,17): 573, (18,18): 108}
+  log:    new minimum twisted count 4 (V=17) after 63 states
+  log:    new minimum twisted count 3 (V=18) after 14405 states
+  log:    expanded 200000 states 205332 minV 16 (63s)
+  log:    expanded 400000 states 497204 minV 16 (138s)
+  log:    expanded 600000 states 705084 minV 16 (216s)
+  log:    expanded 800000 states 972739 minV 16 (273s)
+  log:    expanded 1000000 states 1258398 minV 16 (332s)
+  log:    expanded 1200000 states 1261444 minV 16 (378s)
+  log:    expanded 1400000 states 1509467 minV 16 (420s)
+  log:    expanded 1600000 states 1694018 minV 16 (470s)
+  log:    expanded 1800000 states 1821847 minV 16 (513s)
+  log:    expanded 2000000 states 2003801 minV 16 (568s)
+
+## V20a11_c15 (slack 4, order V, 600 s; section 1.4)
+V20a11: V=11 cap=15 moves=T,Tinv,N,Ninv,L,Linv target=10 order=V recbytes=84
+status=timelimit states=16019677 expanded=405248 minV=11 secs=600.0 byV={11: 7, 12: 978, 13: 53267, 14: 2032145, 15: 13933280} minTw=3
+  (V,tw)={(11,7): 7, (12,4): 3, (12,6): 111, (12,7): 417, (12,8): 174, (12,9): 241, (12,10): 30, (12,11): 2, (13,4): 133, (13,5): 605, (13,6): 5825, (13,7): 12913, (13,8): 15445, (13,9): 10450, (13,10): 6025, (13,11): 1396, (13,12): 414, (13,13): 58, (13,14): 3, (14,3): 63, (14,4): 3826, (14,5): 25940, (14,6): 158044, (14,7): 376149, (14,8): 507377, (14,9): 455461, (14,10): 305505, (14,11): 135388, (14,12): 48802, (14,13): 14048, (14,14): 1350, (14,15): 192, (15,3): 1050, (15,4): 9426, (15,5): 121633, (15,6): 739792, (15,7): 1974307, (15,8): 3069220, (15,9): 3117574, (15,10): 2576751, (15,11): 1464417, (15,12): 610874, (15,13): 202792, (15,14): 40032, (15,15): 4857, (15,16): 555}
+path: 0 moves written
+  log:    new minimum twisted count 6 (V=12) after 36 states
+  log:    new minimum twisted count 4 (V=13) after 931 states
+  log:    new minimum twisted count 3 (V=14) after 794636 states
+
+## V20b13_c16 (slack 3, order V, 600 s; section 1.4)
+V20b13: V=13 cap=16 moves=T,Tinv,N,Ninv,L,Linv target=12 order=V recbytes=89
+status=timelimit states=17249719 expanded=441600 minV=13 secs=600.1 byV={13: 95, 14: 13630, 15: 723201, 16: 16512793} minTw=3
+  (V,tw)={(13,6): 3, (13,7): 34, (13,8): 30, (13,9): 24, (13,10): 2, (13,11): 2, (14,3): 82, (14,4): 5, (14,5): 169, (14,6): 590, (14,7): 2664, (14,8): 4027, (14,9): 3561, (14,10): 1644, (14,11): 712, (14,12): 111, (14,13): 53, (14,14): 9, (14,15): 3, (15,3): 3210, (15,4): 678, (15,5): 13478, (15,6): 28467, (15,7): 94095, (15,8): 184070, (15,9): 161238, (15,10): 131937, (15,11): 63164, (15,12): 26142, (15,13): 12579, (15,14): 3066, (15,15): 1035, (15,16): 42, (16,3): 42232, (16,4): 8158, (16,5): 221897, (16,6): 544658, (16,7): 1907782, (16,8): 3422197, (16,9): 3608439, (16,10): 3029590, (16,11): 2030565, (16,12): 934374, (16,13): 574631, (16,14): 129920, (16,15): 54372, (16,16): 3411, (16,17): 567}
+path: 0 moves written
+  log:    new minimum twisted count 5 (V=14) after 37 states
+  log:    new minimum twisted count 3 (V=14) after 9758 states
