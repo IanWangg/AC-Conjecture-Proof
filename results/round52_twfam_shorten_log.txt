@@ -1,0 +1,40 @@
+# Round 52 twfam: R41 C shortener runs (experiments/round41_twfam_shorten.c, insertables from experiments/round41_twfam_mkins.py xxxxxyy XYYYXyy 4|5); each run: ( cat START; cat insK.txt ) | timeout T ./shorten 100000000 MAXLOSS SEED BEST
+# stage 1 from A318 (R51), stage 2 from A268
+=== cfg ins=ins5 maxloss=6 seed=21 start 15:39:35
+    end 15:40:02 best: 312
+=== cfg ins=ins4 maxloss=8 seed=22 start 15:40:02
+    end 15:55:02 best: 312
+=== cfg ins=ins5 maxloss=8 seed=23 start 15:55:02
+    end 16:07:48 best: 268
+=== cfg ins=ins4 maxloss=6 seed=24 start 16:07:48
+=== stage2 cfg ins=ins5 maxloss=8 seed=25 start 16:08:27
+    end 16:17:15 best: 268
+=== stage2 cfg ins=ins5 maxloss=10 seed=26 start 16:17:15
+    end 16:29:15 best: 262
+=== stage2 cfg ins=ins5 maxloss=8 seed=27 start 16:29:15
+    end 16:38:17 best: 268
+DONE2
+## shorten_ins5_8_23.err
+start |w| = 318, 76896 insertables
+step 0 |w| = 326
+step 1 |w| = 318
+step 9 |w| = 316
+step 57 |w| = 312
+step 59 |w| = 310
+step 169 |w| = 306
+step 179 |w| = 302
+step 185 |w| = 300
+step 211 |w| = 298
+step 313 |w| = 296
+step 334 |w| = 294
+step 335 |w| = 292
+step 336 |w| = 282
+step 340 |w| = 280
+step 410 |w| = 278
+step 480 |w| = 270
+step 756 |w| = 268
+## shorten2_ins5_10_26.err
+start |w| = 268, 76896 insertables
+step 0 |w| = 278
+step 1 |w| = 268
+step 653 |w| = 262
