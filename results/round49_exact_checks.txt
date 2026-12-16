@@ -1,0 +1,35 @@
+# Round 49 exact: checks of the tiling filter (research/round-49-exact.md section 1.5)
+# (1) sigma = 2 strip / wrap-strip partners of results/round46_exact_validate.txt (C(7), not P3, 2P2<n): verdicts of T_0..T_3
+#     (Python round49_exact_gapfilter.py; 'Y' = tiling found, 'n' = none, '-' = g_max < 0).  T_2 must be Y.
+0:Y 1:Y 2:Y 3:n W xxxxxxxxxxyyXXXYXXXYYXyyy u xxxYYXXXXXXXY v YXXXYYXyyyXYYYxyyxxxYXyyyxxxx ['in DR2 1 strip2,']
+0:Y 1:Y 2:Y 3:- W xxxxxxyxxyXyxyXyyXYYXYxYXXY u xyXyxyXyyXYXyyXYY v yxxyXyxyXyyXYXyyXYYXYxYXXYXyxxy ['in DR2 1 strip2,']
+0:Y 1:Y 2:Y 3:- W xxxxxxyxxyXyxyXyyXYYXYxYXXY u yxxyXyxyyxYYYxYXXYx v yxYYxYXYxYXXYxyxxyXyxyXyyXyxYYx ['in DR2 1 strip2,']
+0:Y 1:Y 2:Y 3:n W xxxxxxyxxyXyxyXyyXYYXYxYXXY u yxxyXyxyyxYYXYx v yxYYxYXYxYXXYxyxxyXyxyXyyXXyxyyxYYx ['in DR2 1 strip2,']
+0:Y 1:Y 2:Y 3:n W xxxxxxxxxyxYYYYYXYXYYxyyyXY u yxYYYYYXYXYYYX v YYXYXYYxyyyXYXyxYYYXyyxyxYYYXYXYYx ['in DR2 1 strip2,']
+0:Y 1:Y 2:Y 3:n W xxxxxxxxxyxYYYYYXYXYYxyyyXY u yxYYYYYXYXYYYXX v YYXYXYYxyyyXYXXyxYYYXyyxyxYYYXYXYYx ['in DR2 1 strip2,']
+0:Y 1:Y 2:Y 3:- W xxxxxxxxxxyxxyxyyXXyXXXXY u yxyyXXyXXXyyXXyXX v yxxyxyyXXyXXyxyyXXyXXXXYYXX ['in DR2 1 strip2,']
+0:Y 1:Y 2:Y 3:- W xxxxxxxxxxyxxyxyyXXyXXXXY u yxyyXXyXXXyyXXyXX v yxxyxyyXXyXXyxyyXXyXXXXYXYX ['in DR2 1 strip2,']
+0:Y 1:n 2:Y 3:- W xxxxxxxxxxyxxyxyyXXyXXXXY u yxxyxyyXXYXYXXYX v yxyyXXyXXXXYXyxxxxYxxYYXXX ['in DR2 1 strip2,']
+0:Y 1:Y 2:Y 3:- W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXYxyyyyXyyyyyyXyyXy v yXXXYxyyyyXyyyyyyXyyXyxxxYXX ['in DR2 1 strip2,']
+0:Y 1:Y 2:Y 3:- W xxxxxyxxyxxyXXXYxyyyyXyyXy u XYxyyyyXyyyyyyXyyXy v yXXXYxyyyyXyyyyyyXyyXyxxxYX ['in DR2 1 strip2,']
+0:Y 1:Y 2:Y 3:- W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXXYxyyyyXyXyxxxYXX v yyyyXyyXyxxxYXXXXXYxYYxYXyy ['in DR2 1 strip2,']
+0:Y 1:Y 2:Y 3:- W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXXYxyyyyXXyxxxYXX v yyyyXyyXyxxxYXXXXXYxYYxYYXyy ['in DR2 1 strip2,']
+0:Y 1:n 2:Y 3:- W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXXYxYYxYYXyyXyxxxxxy v YYxYYYYXyxxxxxyXXXYxyyyyX ['in DR2 1 wrapstrip,']
+0:Y 1:n 2:Y 3:- W xxxxxyxxyxxyXXXYxyyyyXyyXy u XXXYxYYxYYYXyyXyxxxxxy v YYxYYYYXyxxxxxyXXXYxyyyyXY ['in DR2 1 strip2,']
+0:Y 1:Y 2:Y 3:n W xxxxxxxxxyXYYXXYYYxyxYxyXYY u XYYYxyxYxyXYxYxyXYY v xyXYYXXYYYxYXXYYYxyxYxyXyxxyyxY ['in DR2 1 strip2,']
+0:Y 1:Y 2:Y 3:n W xxxxxxxxxyXYYXXYYYxyxYxyXYY u YYYxyxYxyXYxYxyXYY v xxyXYYXXYYYxYXXYYYxyxYxyXyxxyyxY ['in DR2 1 strip2,']
+0:Y 1:Y 2:Y 3:n W xxxxxxxxxyXYYXXYYYxyxYxyXYY u YYYxyxYxyXYxYxyXYYx v xxxyXYYXXYYYxYXXYYYxyxYxyXyxxyyxY ['in DR2 1 strip2,']
+# (2) 40 sigma = 0 ladder / bead partners (R46 MULTI lines of V20b bwl 27, E562 bwl 34, F3 bwl 21, random.seed(49)): verdict string T_0 T_1 T_2
+{'Yn-': 35, 'Y--': 5}
+# (3) C++ (round49_exact_tile test) vs Python (round49_exact_gapfilter.py test) on the 47 words of left40 (first 40 CERT3 lines of the leftover)
+#     identical KEEP / DROP lists (4 KEEP, 43 DROP):
+     43 DROP
+      4 KEEP
+# (4) C++ vs Python on 340 words of the full T_3 run (300 random KEEP/DROP lines, shuf --random-source=<(yes 49), and 40 random KEEP lines,
+#     --random-source=<(yes 7)); Python verdict compared with the C++ verdict:
+# xcheck same 340 diff 0
+# (5) monotonicity: an earlier C++ build with pocket tiles at sigma = 3 processed 14,482 words (chunk 0 of 2) before it was stopped;
+#     words it dropped that the final build keeps: 0
+# (6) C++ vs Python on 180 words of the V22 bwl 24 T_3 runs (150 random KEEP/DROP lines of both lambda3 files, --random-source=<(yes 49),
+#     and 30 random KEEP lines of lambda3 = 4, --random-source=<(yes 7)):
+# xcheck same 180 diff 0

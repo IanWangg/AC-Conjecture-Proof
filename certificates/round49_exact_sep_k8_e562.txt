@@ -1,0 +1,633 @@
+# Round 49 exact: finite-quotient separations (homomorphisms rho: G_W -> S_k, k <= 8, rho(x) = X, rho(y) = Y as 0-based images, words act
+# on the right letter by letter; cycletype(rho(v)) != cycletype(rho(u)), so v is conjugate to neither u nor u^-1).
+# Produced by experiments/round48_exact_permsep.cpp (KMAX 8) on the 629 T_3-tileable weak-C3 candidates of E562 bwl 32 (L = 32, sigma_max = 3,
+# lambda3 in {2, 5}), research/round-49-exact.md section 4: 580 SEP, 49 UNSEP.  Check: python3 experiments/round48_exact_sepcheck.py FILE
+SEP W xxxyxxxYYxyyyXXXyyyxYY u xyyyyxYYY v XXXYYXXXyyXYYYYXXXyyXYYYYYYYXyy k 5 X 1 2 0 4 3 Y 1 3 4 0 2
+SEP W xxxyxxxYYxyyyXXXyyyxYY u xyyyyxYYY v XXXYYXXXyyXYYYYYYYXyyXXXYYYYXyy k 5 X 1 2 0 4 3 Y 1 3 4 0 2
+SEP W xxxyxxxYYxyyyXXXyyyxYY u xyyyyxYYY v XXXYYYYXyyXXXYYYYXyyXXXYYYYYXyy k 5 X 1 2 0 4 3 Y 1 3 4 0 2
+SEP W xxxyxxxYYxyyyXXXyyyxYY u xyyyyxYYY v XXXyyXYYYYXXXyyXYYYYXXXyyXYYYYY k 5 X 1 2 0 4 3 Y 1 3 4 0 2
+SEP W xxxxyXXXYXYYYxxYXXXyyyxyXY u xxxxyXXXy v XXXXYxxxxyXXXXYxxxxyXXXyXYxxxxy k 8 X 1 2 3 4 5 0 7 6 Y 1 6 4 0 2 3 7 5
+UNSEP W xxxxyXXXYXYYYxxYXXXyyyxyXY u xxxxyXXXy v XXXXXYxxxxyXXXXYxxxxyXXXXYxxxxy
+UNSEP W xxxxyXXXYXYYYxxYXXXyyyxyXY u xxxxyXXXy v XXXXYxxxxyXXXXYxxxxyXXXYXYxxxxy
+UNSEP W xxxyxxxYXyyyXYYXYXXXyyyxYY u xyyyyxYYY v XXXyyxYYYxyXXyyxYYYxyXXyyxYYYxy
+SEP W xxxyxxxYYxyyyXXXYXYXyyyXYY u xyyyyxYYY v XXXyyxYYYxyXXyyxYYYxyXXyyxYYYxy k 8 X 1 2 3 4 5 0 7 6 Y 0 2 6 3 5 7 1 4
+SEP W xxxyxYXXyyxYYYxyyXYXXXyyXYYY u xyyyyxYYY v XXyyxYYYxyXXyyxYYYxyXXyyxYYYxyy k 4 X 1 2 3 0 Y 1 3 0 2
+SEP W xxxyxYXXyxYYYxyyyXYXXXyyXYYY u xyyyyxYYY v XXyxYYYxyyXXyxYYYxyyXXyxYYYxyyy k 5 X 1 2 0 4 3 Y 0 3 1 4 2
+SEP W xxxxyXXXyyxYXYYYxxYXXXyyyxyXYYXY u xxxxyXXXy v XXXXYxxxxyXXXXYxxxxyXXXYXYxxxxy k 5 X 1 2 0 3 4 Y 1 3 4 2 0
+SEP W xxxxyXXXyyxYXYYYxxYXXXyyyxyXYYXY u xxxxyXXXy v XXXXYxxxxyXXXXYxxxxyXXXyXYxxxxy k 5 X 1 2 0 3 4 Y 1 3 4 2 0
+SEP W xxxxyXXXyyxYXYYYxxYXXXyyyxyXYYXY u xxxxyXXXy v XXXXXYxxxxyXXXXYxxxxyXXXXYxxxxy k 8 X 1 2 3 4 5 6 7 0 Y 0 1 4 6 5 7 2 3
+SEP W xxxyxxxyxxYXyyyXYYYXXXYXXXyyyxYY u xyyyyxYYY v XXyyxYYYxyXXyyxYYYxyXXyyyxYYYxy k 4 X 1 2 3 0 Y 0 1 3 2
+SEP W xxxyxxxyxxYXyyyXYYYXXXYXXXyyyxYY u xyyyyxYYY v XXXyyxYYYxyXXyyxYYYxyXXyyxYYYxy k 4 X 1 2 3 0 Y 1 3 0 2
+SEP W xxxyxxxyxxYYXyyyXYYXXXYXXXyyyxYY u xyyyyxYYY v XXyxYYYxyyXXyxYYYxyyXXyyxYYYxyy k 5 X 1 2 0 3 4 Y 1 2 3 4 0
+SEP W xxxyxxxyxxYYXyyyXYYXXXYXXXyyyxYY u xyyyyxYYY v XXXyxYYYxyyXXyxYYYxyyXXyxYYYxyy k 7 X 1 2 3 4 5 6 0 Y 0 1 3 2 6 5 4
+SEP W xxxxyXXyyxyyyxyyyXXyxxxYYYXYYYXy u xxxxyXXXy v XXXXYXYYxxYXXXXYYYxxYXXXXYYYxxY k 5 X 1 2 3 4 0 Y 0 2 4 3 1
+SEP W xxxyxxxyXYxyxYXXXYXXXYxyXyyyxYY u xxxyxxxyXYXXXYXy v XYYYxYXyyyXYYYxYXyyyXYYYxYXyyyy k 5 X 1 2 3 4 0 Y 0 2 4 3 1
+SEP W xxxyxxxyXYxyxYXXXYXXXYxyXyyyxYY u xxxyxxxyXYXXXYXy v XXyyXYYYxYXyyyXYYYxYXyyyXYYYxYXy k 5 X 1 2 3 0 4 Y 3 0 1 4 2
+SEP W xxxyxxxyXYxyxYXXXYXXXYxyXyyyxYY u xxxyxxxyXYXXXYXy v XYYYxYXyyyXYYYxYXyyyXYYYxYXyyyyy k 5 X 1 2 3 0 4 Y 3 0 1 4 2
+SEP W xxxyxxyxxxYxyXyXXXYXXYYXyXyXY u xyXyXyxYxY v XXXyxYxYxyXXXyxYxYxyXXXyxYxYxyXY k 5 X 1 2 3 0 4 Y 0 1 4 2 3
+SEP W xxxyxxyxxxYxyXyXXXYXXYYXyXyXY u xyXyXyxYxY v XXXyxYxYxyXXXyxYxYxyXXXyxYxYxyxy k 5 X 1 2 3 0 4 Y 0 1 4 2 3
+SEP W xxxxyXyXyxYYxYxYYXXYYY u xxxxYXXXY v XXXXXyyyxxyXXXXyyyxxyXXXXyyyxxy k 5 X 1 2 0 4 3 Y 2 3 4 1 0
+SEP W xxxyxxyyyXyxxYYYXXYXYXyyyXYY u xyyyyxYYY v XXXyyxYYYxyXXyyxYYYxyXXyyxYYYxy k 4 X 1 0 2 3 Y 1 2 3 0
+SEP W xxxyxxyyyXyxxYYYXXYXYXyyyXYY u xyyyyxYYY v XXyyxYYYxyXXyyxYYYxyXXyyxYYYxyy k 5 X 1 0 3 2 4 Y 1 2 3 4 0
+SEP W xxxyxYYXXXyyXyxYYXyxxxyXXXYxYY u xxxxYXXXY v XXXYYXyxxxyXXYYXyxxxyXXYYXyxxxy k 7 X 1 2 3 0 4 5 6 Y 2 3 4 5 0 6 1
+SEP W xxxyxxyyyXyxxYYYXXYXYYXyyyXY u xyyyyxYYY v XXXyxYYYxyyXXyxYYYxyyXXyxYYYxyy k 5 X 1 2 3 4 0 Y 0 1 3 4 2
+SEP W xxxyxYYXXXyyXyxYYXXyxxxyXXYxYY u xxxxYXXXY v XXXYxxyyxYXXXYxxyyxYXXXYxxyyxxY k 5 X 1 2 3 4 0 Y 0 2 1 4 3
+UNSEP W xxxxyXXXYXYYXXXyXYYxxxyyxyXY u xxxxyXXXy v XXXXXYxxxxyXXXXYxxxxyXXXXYxxxxy
+UNSEP W xxxxyXXXYXYYXXXyXYYxxxyyxyXY u xxxxyXXXy v XXXXYxxxxyXXXXYxxxxyXXXYXYxxxxy
+UNSEP W xxxxyXXXYXYYXXXyXYYxxxyyxyXY u xxxxyXXXy v XXXXYxxxxyXXXXYxxxxyXXXyXYxxxxy
+SEP W xxxxyXXXyyyxyyxxxYYXyXXXYYXYYYXY u xxxxyXXXy v XXXXXYxxxxyXXXXYxxxxyXXXXYxxxxy k 7 X 1 2 3 4 5 6 0 Y 3 0 1 6 2 4 5
+SEP W xxxxyXXXyyyxyyxxxYYXyXXXYYXYYYXY u xxxxyXXXy v XXXXYxxxxyXXXXYxxxxyXXXYXYxxxxy k 7 X 1 2 3 4 5 6 0 Y 3 0 1 6 2 4 5
+SEP W xxxxyXXXyyyxyyxxxYYXyXXXYYXYYYXY u xxxxyXXXy v XXXXYxxxxyXXXXYxxxxyXXXyXYxxxxy k 7 X 1 2 3 4 5 6 0 Y 3 0 1 6 2 4 5
+SEP W xxxxyXXXyyxyxyyxYXYXYYxxxyyXXy u xxxxyXXXy v XXXXYxxYYXYXXXXYxxYYYXXXXYxxYYY k 5 X 1 2 3 4 0 Y 0 2 4 3 1
+SEP W xxxxyXXyXXXYXYYYXyxyyyxyxxxyy u xxxxyXXXy v XXXXYYYxYxxYXXXXYYYxxYXXXXYYYxxY k 5 X 1 2 3 0 4 Y 3 0 1 4 2
+SEP W xxxxyXXyXXXYXYYYXyxyyyxyxxxyy u xxxxyXXXy v XXXXYYYxxYXXXXYYYxxYXXXXYYxYxxY k 8 X 1 2 3 4 5 6 0 7 Y 0 4 7 6 5 2 1 3
+SEP W xxxxyXyXYYYXYXXXyxyxxxyxyyyXy u xxxxyXXXy v XXXXYxxYxYXXXXYxxYxYXXXXYxyxYxY k 5 X 1 2 0 3 4 Y 1 2 3 4 0
+SEP W xxxxyXyXYYYXYXXXyxyxxxyxyyyXy u xxxxyXXXy v XXXXYxxYxYXXXXYxxYxYXXXXYxyyxYxY k 5 X 1 2 0 3 4 Y 1 2 3 4 0
+SEP W xxxyxyxYXXYXYXXyyXXyxYYY u xyyyyxYYY v XXyxYYYxxyyXXyxYYYxyyXXyxYYYxyy k 6 X 1 2 3 4 5 0 Y 0 4 5 3 2 1
+SEP W xxxxyXXXyxxYYXXXyyxyxyXYYXYXYY u xxxxyXXXy v XXXyxxYYYxyXXXyxxYYxyXXXyxxYYxy k 5 X 1 2 3 4 0 Y 0 3 4 1 2
+SEP W xxxxyXXXyxxYYXXXyyxyxyXYYXYXYY u xxxxyXXXy v XXXyxxYYxxyXXXyxxYYxyXXXyxxYYxy k 5 X 1 2 3 4 0 Y 0 3 4 1 2
+SEP W xxxxxyXXXyxYYXXXyyxyxyXYYXYXYY u xxxxyXXXy v XXXyxYYxxxyXXXyxYYxxyXXXyxYYxxy k 4 X 1 0 2 3 Y 1 2 3 0
+SEP W xxxxxyXXXyxYYXXXyyxyxyXYYXYXYY u xxxxyXXXy v XXXyxYYYxxyXXXyxYYxxyXXXyxYYxxy k 8 X 1 2 3 4 5 6 7 0 Y 1 6 5 0 7 4 2 3
+SEP W xxxyxyyXyXyxYYxYxYYXXYYXXy u xxxxYXXXY v XXXYxxyyxYXXXYxxyyxYXXXYxxyyxxY k 5 X 1 2 3 4 0 Y 0 3 4 1 2
+SEP W xxxxyXXXYXYYYXyxyyyxyXY u xxxxyXXXy v XXXXYXYxxxxyXXXXYxxxxyXXXXYxxxxy k 5 X 1 2 3 4 0 Y 1 3 0 4 2
+SEP W xxxyxyyyxyXYYYXYXXXyXYxxxYXXy u xxxxyXXXy v XXXyxYYXYxxyXXXyxYYxxyXXXyxYYxxy k 5 X 1 2 3 0 4 Y 2 0 4 1 3
+SEP W xxxyxyyyxyXYYYXYXXXyXYxxxYXXy u xxxxyXXXy v XXXyxYYxxyXXXyxYYxxyXXXyxYxYYxxy k 5 X 1 2 3 0 4 Y 2 0 4 1 3
+SEP W xxxyxyyyxyXYYYXYXXXyXYxxxYXXy u xxxxyXXXy v XXXyxYYxxyXXXyxYYxxyXXXyxYxYxxy k 5 X 1 2 3 0 4 Y 2 0 4 1 3
+SEP W xxxyxyyyxyXYYYXYXXXyXYxxxYXXy u xxxxyXXXy v XXXyxYXYxxyXXXyxYYxxyXXXyxYYxxy k 5 X 1 2 0 4 3 Y 2 3 4 0 1
+SEP W xxxyxyyyxyXYYYXYXXXyXYxxxYXXy u xxxxyXXXy v XXXyxYYxYxxyXXXyxYYxxyXXXyxYYxxy k 5 X 1 2 0 4 3 Y 2 3 4 0 1
+SEP W xxxyxxYXXXYxyXXXyXyyyXyxYYYxY u xxxxYXXXY v XXXYxyXyxxYXXXYxyyxxYXXXYxyyxxY k 8 X 1 2 3 4 5 6 7 0 Y 0 3 4 7 6 5 2 1
+SEP W xxxyxxYXXXYxyXXXyXyyyXyxYYYxY u xxxxYXXXY v XXXYxyxyxxYXXXYxyyxxYXXXYxyyxxY k 8 X 1 2 3 4 5 6 7 0 Y 0 3 4 7 6 5 2 1
+SEP W xxxyxxYXXXYxyXXXyXyyyXyxYYYxY u xxxxYXXXY v XXXYxyxyyxxYXXXYxyyxxYXXXYxyyxxY k 8 X 1 2 3 4 5 6 7 0 Y 0 3 4 7 6 5 2 1
+SEP W xxxyxxYXXXYxyXXXyXyyyXyxYYYxY u xxxxYXXXY v XXXYxyyxxYXXXYxyyxxYXXXYxyyxyxxY k 8 X 1 2 3 4 5 6 7 0 Y 0 3 4 7 6 5 2 1
+SEP W xxxyxxYXXXYxyXXXyXyyyXyxYYYxY u xxxxYXXXY v XXXYxyXyyxxYXXXYxyyxxYXXXYxyyxxY k 8 X 1 2 3 4 5 6 7 0 Y 2 5 0 6 7 1 3 4
+SEP W xxxxyXXXyyXXyyxyxyXYYXYXYYxxYYXY u xxxxyXXXy v XXXXXYxxxxyXXXXYxxxxyXXXXYxxxxy k 5 X 1 2 3 4 0 Y 1 3 0 4 2
+SEP W xxxxyXXXyyXXyyxyxyXYYXYXYYxxYYXY u xxxxyXXXy v XXXXYxxxxyXXXXYxxxxyXXXYXYxxxxy k 6 X 1 2 3 4 5 0 Y 0 2 5 4 3 1
+SEP W xxxxyXXXyyXXyyxyxyXYYXYXYYxxYYXY u xxxxyXXXy v XXXXYxxxxyXXXXYxxxxyXXXyXYxxxxy k 6 X 1 2 3 4 5 0 Y 0 2 5 4 3 1
+SEP W xxxxyXyyyxyyyxYXYYYXYXy u xxxxyXXXy v XXXXYxyxYXYXyxxxxyXXYXyxxxxyXyxY k 6 X 1 2 3 4 5 0 Y 0 5 3 1 2 4
+SEP W xxxxyXyyyxyyyxYXYYYXYXy u xxxxyXXXy v XXXXYxyxYxYXXXXYxyxxYXXXXYxyxxY k 6 X 1 2 3 4 5 0 Y 0 5 3 1 2 4
+SEP W xxxxyXyyyXXXYxxxyyXXyxxxYYYXYXy u xxxxyXXXy v XXXXYxyxYYxYXXXXYxyxxYXXXXYxyxxY k 5 X 1 2 3 4 0 Y 0 1 3 4 2
+SEP W xxxxyXyyyXXXYxxxyyXXyxxxYYYXYXy u xxxxyXXXy v XXXXYxyxYxYXXXXYxyxxYXXXXYxyxxY k 5 X 1 2 3 4 0 Y 0 1 3 4 2
+SEP W xxxxyxYXXXyyyxYXYYYxxxyXXyyXy u xxxxyXXXy v XXXXYxYYxYXXXXYxYYxYXXXXYxYYxyXY k 6 X 1 2 3 4 5 0 Y 0 1 2 4 5 3
+SEP W xxxxxxyyXXXXyXXXYYYxYYYxyXyyy u xxxxYXXXY v XXXXXYxxxxYYXXXYxxxxYYXXXYxxxxYY k 5 X 1 2 3 4 0 Y 1 3 0 4 2
+SEP W xxxxxxyxyXXXXyXXXXYYYxYYYxyXyyy u xxxxYXXXY v XXXXYxxxxYXYXXYxxxxYXYXXYxxxxYXY k 7 X 1 2 3 0 5 4 6 Y 0 1 4 5 3 6 2
+SEP W xxxxyXXXYYYXYYYXyxyyyxyXy u xxxxyXXXy v XXXXYxYxxYXXXXYxYxxYXXXXYxYxxxxY k 4 X 1 2 3 0 Y 0 2 3 1
+SEP W xxxyxYXXXyyyxxYYYxyXXyyXYYY u xyyyyxYYY v XXyyXYxYYYxyXXyyxYYYxyXXyyxYYYxy k 7 X 1 2 3 4 0 5 6 Y 1 2 4 5 6 3 0
+SEP W xxxyxYXXXyyyxxYYYxyXXyyXYYY u xyyyyxYYY v XXyyxYYYxyXXyyxYYYxyXXyyxYxYYYxy k 7 X 1 2 3 4 0 5 6 Y 1 2 4 5 6 3 0
+SEP W xxxyxyXXXYYYxyXyyyxxxYXXYYXXy u xxxxYXXXY v XXXYxxyyxYXXXYxxyyxYXXXYxxyyxYXY k 8 X 1 2 3 4 5 6 7 0 Y 0 6 4 5 7 1 2 3
+SEP W xxxyxyXXXYYYxyXyyyxxxYXXYYXXy u xxxxYXXXY v XXXYxxyyxYXXXYxxyyxYXXXYxxyyxyxY k 8 X 1 2 3 4 5 6 7 0 Y 0 6 4 5 7 1 2 3
+SEP W xxxyxyXXXYYYxyXyyyxxxYXXYYXXy u xxxxYXXXY v XXXYxxyyxYXXXYxxyyxYXXXYxxyyxxY k 8 X 1 2 3 4 5 0 7 6 Y 0 2 5 4 6 7 1 3
+SEP W xxxxyXXyyyXXXYxxYYXXXyxxxYYYXyy u xxxxyXXXy v XXXXXyyxxxxyXXXyyxxxxyXXXyyxxxxy k 5 X 1 2 0 4 3 Y 1 2 3 4 0
+SEP W xxxxyxYxxYYYXYxyyyxyyyXXyXXXYXy u xxxxyXXXy v XXXXYxyxxYXXXXYxyxxYXXXXYxyxxYY k 7 X 1 2 0 4 3 5 6 Y 0 3 5 6 4 1 2
+SEP W xxxxxyXXXyyXYYYXYYYXyxyyy u xxxxyXXXy v XXXXXyyyxYYxxxYxyXXXyyXYYYYYxxxY k 4 X 1 2 3 0 Y 0 3 1 2
+SEP W xxxyxxxyXYXXXYXYYXyyyXY u xyyyyxYYY v XXyxYYYxyyXXyxYYYxyyXXyxYYYxyyxY k 7 X 1 2 3 4 5 6 0 Y 1 2 5 6 3 0 4
+SEP W xxxyxxxyXYXXXYXYYXyyyXY u xyyyyxYYY v XXyxYYYxyyXXyxYYYxyyXXyxYYYxyyy k 7 X 1 2 3 4 5 6 0 Y 1 2 5 6 3 0 4
+SEP W xxxyxxxyXYXXXYXYYXyyyXY u xyyyyxYYY v XYXYYXyyyXYXyxYYYxyyxyyxYYYxyyxy k 7 X 1 2 3 4 5 6 0 Y 1 2 5 6 3 0 4
+SEP W xxxyxxxyXYXXXYXYYXyyyXY u xyyyyxYYY v XYXYYXyyyXYYXYYXyyyXYxyxYYYxyyxy k 7 X 1 2 3 4 5 6 0 Y 1 2 5 6 3 0 4
+SEP W xxxyxxxyXYXXXYXYYXyyyXY u xyyyyxYYY v XXXyxYYYxyyXXyxYYYxyyXXyxYYYxyyy k 8 X 1 2 3 4 5 6 0 7 Y 1 2 5 7 0 3 4 6
+UNSEP W xxxyxxxyXYXXXYXYYXyyyXY u xyyyyxYYY v XYXYYXyyyXYYXYYXyyyXYXyxYYYxyyxy
+SEP W xxxyxYXXXYXyyyxYYYxyXXYxy u xyyyyxYYY v XXyyxYYYxyXXyyxYYYxyXXyyyxYYYxy k 4 X 1 2 0 3 Y 0 1 3 2
+SEP W xxxyxYXXXYXyyyxYYYxyXXYxy u xyyyyxYYY v XXXyyyxYYYxyXXyyxYYYxyXXyyxYYYxy k 5 X 1 2 3 4 0 Y 2 4 0 1 3
+SEP W xxxyxYXXXYXyyyxYYYxyXXYxy u xyyyyxYYY v XXYXyyxYYYxyXXyyxYYYxyXXyyxYYYxy k 8 X 1 2 0 4 3 6 5 7 Y 3 4 5 0 7 2 1 6
+SEP W xxxyxxxyXYXXXYXYXyyyXYY u xyyyyxYYY v XXXyyxYYYxyXXyyxYYYxyXXyyxYYYxyy k 5 X 1 0 3 2 4 Y 2 3 0 4 1
+SEP W xxxyxxxyXYXXXYXYXyyyXYY u xyyyyxYYY v XXyyxYYYxyXXyyxYYYxyXXyyxYYYxyXy k 5 X 1 0 3 2 4 Y 2 3 0 4 1
+SEP W xxxyxxxyXYXXXYXYXyyyXYY u xyyyyxYYY v XXyyxYYYxyXXyyxYYYxyXXyyxYYYxyxY k 5 X 1 0 3 2 4 Y 2 3 0 4 1
+SEP W xxxyxxxyXYXXXYXYXyyyXYY u xyyyyxYYY v XYXYXyyyXYYXyyxYYYxyxyyyxYYYxyxy k 5 X 1 0 3 2 4 Y 2 3 0 4 1
+SEP W xxxyxxxyXYXXXYXYXyyyXYY u xyyyyxYYY v XYXYXyyyXYYYXYXyyyXYYXyyxYYYxyxy k 5 X 1 0 3 2 4 Y 2 3 0 4 1
+SEP W xxxyxxxyXYXXXYXYXyyyXYY u xyyyyxYYY v XYXYXyyyXYYYXYXyyyXYYxyyxYYYxyxy k 5 X 1 0 3 2 4 Y 2 3 0 4 1
+SEP W xxxyxxxyXYXXXYXYXyyyXYY u xyyyyxYYY v XXyyxYYYxyXXyyxYYYxyXXyyxYYYxyy k 7 X 1 2 3 0 5 4 6 Y 0 4 5 2 1 6 3
+SEP W xxxyxYXXXYXyyxYYYxyyXXYxy u xyyyyxYYY v XXYXyxYYYxyyXXyxYYYxyyXXyxYYYxyy k 4 X 1 2 0 3 Y 1 2 3 0
+SEP W xxxyxYXXXYXyyxYYYxyyXXYxy u xyyyyxYYY v XXyxYYYxyyXXyxYYYxyyXXyxyxYYYxyy k 4 X 1 2 0 3 Y 1 2 3 0
+SEP W xxxyxYXXXYXyyxYYYxyyXXYxy u xyyyyxYYY v XXyxYYYxyyXXyxYYYxyyXXyyxYYYxyy k 4 X 1 2 0 3 Y 1 2 3 0
+SEP W xxxyxYXXXYXyyxYYYxyyXXYxy u xyyyyxYYY v XXXyyxYYYxyyXXyxYYYxyyXXyxYYYxyy k 5 X 1 0 3 2 4 Y 2 3 0 4 1
+SEP W xxxyxYXXXYXyyxYYYxyyXXYxy u xyyyyxYYY v XXyXyxYYYxyyXXyxYYYxyyXXyxYYYxyy k 5 X 1 0 3 2 4 Y 2 3 0 4 1
+SEP W xxxxyXXXyxyyyxyXYYYXYYYXy u xxxxyXXXy v XXXXYYYYXyxxxxyXXYxxxYXXXXYYxxxY k 7 X 1 2 3 4 5 0 6 Y 0 1 5 3 4 6 2
+SEP W xxxxyXXyxyyyxyXYYYXYYYXXy u xxxxyXXXy v XXXXYxYYYXXyxxxxyXYxxYXXXXYxYxxY k 7 X 1 2 3 4 5 6 0 Y 0 2 3 6 5 4 1
+UNSEP W xxxxyxYXXXYXyxxyyyXyxYYYxYYYXXY u xxxxYXXXY v XXXYYxxxyxYXXXYxxxyxYXXXYxxxyxY
+SEP W xxxxyXXXYxyyyxyXYYYXYYYXyyy u xxxxyXXXy v XXXXXyyxxxxyXXXyyxxxxyXXXyyxxxxy k 7 X 1 2 3 0 5 6 4 Y 1 2 4 5 6 0 3
+SEP W xxxxyXXXyyxYXYYYXyxyyyxyXYYXY u xxxxyXXXy v XXXXXYxxxxyXXXXYxxxxyXXXXYxxxxy k 7 X 1 2 3 4 5 6 0 Y 0 1 3 6 4 5 2
+SEP W xxxxyXXXyyxYXYYYXyxyyyxyXYYXY u xxxxyXXXy v XXXXYXYxxxxyXXXXYxxxxyXXXXYxxxxy k 7 X 1 2 3 4 5 6 0 Y 0 1 3 6 4 5 2
+SEP W xxxxyXXYxyyyxyXYYYXYYYXyyXy u xxxxyXXXy v XXXXYxYxxYXXXXYxYxxYXXXXYxYxxxxY k 4 X 1 2 3 0 Y 0 2 3 1
+SEP W xxxxyXXYYxyyyxyXYYYXYYYXyyyXy u xxxxyXXXy v XXXXYxYxxYXXXXYxYxxYXXXXYxYxxxxY k 7 X 1 2 3 4 0 6 5 Y 0 3 5 1 6 4 2
+SEP W xxxxyxxxyxYXyXYXXXYXyyyyxYY u xxxyxxxyXYXXXYXy v XXXyyXYYYYXXXyyXYYYYXXXyyXYYYYxY k 7 X 1 2 3 4 5 6 0 Y 0 1 6 4 3 2 5
+SEP W xxxxyxxxyxYXYYxyyyXXXYXXy u xxxyxxxyXYXXXYXy v XXYYYXyyxyXYYYYXyyxyXYYYYXyyxyXY k 7 X 1 2 3 0 5 4 6 Y 0 4 6 5 2 3 1
+SEP W xxxxyxxxyxYXYYxyyyXXXYXXy u xxxyxxxyXYXXXYXy v XYXYYYXyyxyXYYYYXyyxyXYYYYXyyxy k 7 X 1 2 3 0 5 4 6 Y 0 4 6 5 2 3 1
+SEP W xxxxyXYYXXXXyyxyxxyXXXyxYYYXYY u xxxxyXXXy v XXXyxYYYxxyXXXyxYYxxyXXXyxYYxxy k 4 X 1 2 3 0 Y 0 1 3 2
+SEP W xxxxyXYYXXXXyyxyxyXXXyxxYYYXYY u xxxxyXXXy v XXXyxxYYxxyXXXyxxYYxyXXXyxxYYxy k 8 X 1 2 3 4 5 0 7 6 Y 0 3 2 6 7 4 1 5
+UNSEP W xxxxyXYYXXXXyyxyxyXXXyxxYYYXYY u xxxxyXXXy v XXXyxxYYYxyXXXyxxYYxyXXXyxxYYxy
+SEP W xxxxyXYYXXXXyyxyXYYxxyXXXyxxYXYY u xxxxyXXXy v XXXyxYYxxyXXXyxYYxxyXXXyxxYYxxy k 7 X 1 2 3 4 5 6 0 Y 1 3 6 5 0 2 4
+SEP W xxxxyXYYXXXXyyxyXYYxyXXXyxxxYXYY u xxxxyXXXy v XXXYxxxYXyyXXYxxxYXyyXXYxxxYXyy k 4 X 1 0 2 3 Y 1 2 3 0
+SEP W xxxxyXXXXYxxxyxYYXXXyxxxxYYXXYYY u xxxxYXXXY v XXXXXyyyxxyXXXXyyyxxyXXXXyyyxxy k 7 X 1 2 3 4 5 0 6 Y 0 3 5 6 4 2 1
+SEP W xxxyxxYYxYYxYXyyXyyXYXYXY u xyxyxYXYXY v XXXyxxYXYXYxxxyxYXYXYxxxyxyyXXY k 5 X 1 2 0 4 3 Y 1 0 3 2 4
+SEP W xxxyxxYYxYYxYXyyXyyXYXYXY u xyxyxYXYXY v XXXyxyxYXYXYxxxyxYXYXYxxxyxyyXXY k 5 X 1 2 0 4 3 Y 1 0 3 2 4
+SEP W xxxyxxYYxYYxYXyyXyyXYXYXY u xyxyxYXYXY v XXXyxyxyXYXXXyxyxyXYXXXyxyxyxyXY k 5 X 1 2 0 4 3 Y 1 0 3 2 4
+SEP W xxxxyxyXXXYYXYYYXyxyyxxxYXXXyXy u xxxxyXXXy v XXXXYxYxxYXXXXYxYxxYXXXXYxYxxxxY k 5 X 1 2 3 4 0 Y 1 2 4 0 3
+SEP W xxxxxxxyXXXXYXXXyyXyyyXYxYYYxYY u xxxxYXXXY v XXXXXyxxxxYXXXXyxxxxYXXXXyxxxxY k 5 X 1 2 0 3 4 Y 1 3 4 2 0
+SEP W xxxxxxxyXXXXYXXXyyXyyyXYxYYYxYY u xxxxYXXXY v XXXXYxYxxxxyXXXXYxxxxyXXXXYxxxxy k 5 X 1 2 0 3 4 Y 1 3 4 2 0
+SEP W xxxxxxxyXXXXYXXXyyXyyyXYxYYYxYY u xxxxYXXXY v XXXXYXYxxxxyXXXXYxxxxyXXXXYxxxxy k 8 X 1 2 3 4 5 0 7 6 Y 3 0 1 6 2 7 4 5
+SEP W xxxyxYXXYYxYxYXyyXyXyyxxyXXXYYXy u xxxxYXXXY v XXXYYXyxxxyXXYYXyxxxyXXYYXyxxxy k 7 X 1 2 0 4 5 3 6 Y 1 3 4 2 6 0 5
+SEP W xxxyxYXXYYxYxYXyyXyXyyxxyXXXYYXy u xxxxYXXXY v XXXYxyyxxYXXXYxyyxxYXXXYxyyxxYY k 7 X 1 2 0 4 5 3 6 Y 1 3 4 2 6 0 5
+SEP W xxxxyXyyyxyyxxxYYXXXXYYXYYYXYXy u xxxxyXXXy v XXXXYXyxxxxyXXYXyxxxxyXXYXyxxxxy k 5 X 1 2 3 4 0 Y 0 3 4 1 2
+SEP W xxxxyyxyyyxyxxyXXXyxYYYXYYXXXyy u xxxxyXXXy v XXXyxYxyxxyXXXyxxyxxyXXXyxxyxxy k 5 X 1 0 2 3 4 Y 1 2 3 4 0
+SEP W xxxxyyxyyyxyxxyXXXyxYYYXYYXXXyy u xxxxyXXXy v XXXyxYYxyxxyXXXyxxyxxyXXXyxxyxxy k 8 X 1 2 3 4 0 6 5 7 Y 3 5 1 2 7 6 0 4
+SEP W xxxxyyxyyyxyxyXXXyxxYYYXYYXXXyy u xxxxyXXXy v XXXYxxxYXYXXXYxxxYXYXyXXYxxxYXY k 5 X 1 2 3 4 0 Y 0 4 1 3 2
+SEP W xxxxyyxyyyxyxyXXXyxxYYYXYYXXXyy u xxxxyXXXy v XXXYxxxYXYXXXYxxxYXYXyyXXYxxxYXY k 5 X 1 2 3 4 0 Y 0 4 1 3 2
+SEP W xxxxyxxxyyxyyyxyXYYYXYYXXXyyXXy u xxxxyXXXy v XXXXYxxYYYXXXXYxxYYYXXXXYxxYYxY k 8 X 1 2 3 4 5 0 7 6 Y 0 6 1 2 5 7 4 3
+SEP W xxxxyxxxyyxyyyxyXYYYXYYXXXyyXXy u xxxxyXXXy v XXXXYxxYYYXXXXYxxYYYXXXXYxxYYxYY k 8 X 1 2 3 4 5 0 7 6 Y 0 6 1 2 5 7 4 3
+SEP W xxxxyxxyyxyyyxyXYYYXYYXXXyyXy u xxxxyXXXy v XXXXYxYYxYXXXXYxYYxYXXXXYxYYxYxY k 7 X 1 2 3 4 5 0 6 Y 3 5 6 1 2 4 0
+SEP W xxxxyxxyyxyyyxyXYYYXYYXXXyyXy u xxxxyXXXy v XXXXYxYYxYXXXXYxYYxYXXXXYxYYxxY k 7 X 1 2 3 4 5 0 6 Y 3 5 6 1 2 4 0
+SEP W xxxxyXyXYYYXYYXXXyyxxxxyyxyyyXy u xxxxyXXXy v XXXXYxxYxYXXXXYxxYxYXXXXYxyxYxY k 5 X 1 2 0 4 3 Y 1 3 4 2 0
+SEP W xxxxyXyXYYYXYYXXXyyxxxxyyxyyyXy u xxxxyXXXy v XXXXYxxYxYXXXXYxxYxYXXXXYxyyxYxY k 5 X 1 2 0 4 3 Y 1 3 4 2 0
+SEP W xxxyxxyXyyyXYxxYYYXXYXXXYxy u xyyyyxYYY v XXyxYYYxYXyyXXyxYYYxyyXXyxYYYxyy k 7 X 1 2 3 4 5 6 0 Y 1 6 0 5 2 4 3
+SEP W xxxyxxyXyyyXYxxYYYXXYXXXYxy u xyyyyxYYY v XXyxYYYxYxyyXXyxYYYxyyXXyxYYYxyy k 7 X 1 2 3 4 5 6 0 Y 1 6 0 5 2 4 3
+SEP W xxxyxxyXyyyXYxxYYYXXYXXXYxy u xyyyyxYYY v XXyxYYYxxyyyXXyxYYYxyyXXyxYYYxyy k 7 X 1 2 0 4 3 6 5 Y 0 3 5 4 6 2 1
+SEP W xxxyxxyXyyyXYxxYYYXXYXXXYxy u xyyyyxYYY v XXyxYYYxyyXXyxYYYxyyXXyxYYYxyyy k 7 X 1 2 0 4 3 6 5 Y 0 3 5 4 6 2 1
+SEP W xxxyxxyyXyyyXYYxxYYYXXYXXXYxy u xyyyyxYYY v XXyyxYYYxyXXyyxYYYxyXXyyxYYYxyy k 5 X 1 2 0 3 4 Y 0 3 4 2 1
+SEP W xxxyxxyyXyyyXYYxxYYYXXYXXXYxy u xyyyyxYYY v XXyyxYYYxYxyXXyyxYYYxyXXyyxYYYxy k 8 X 1 2 3 0 5 6 7 4 Y 0 2 4 1 3 7 5 6
+SEP W xxxyxxyyXyyyXYYxxYYYXXYXXXYxy u xyyyyxYYY v XXyyxYYYxyXXyyxYYYxyXXyyxYYYxyXy k 8 X 1 2 3 0 5 6 7 4 Y 0 2 4 1 3 7 5 6
+SEP W xxxyxxyyyXYYYxxyXXYXXXYXyxy u xxxyxxxyXYXXXYXy v XXyyyxYYYYXXyyyxYYYYXXyyyxYYYYYY k 7 X 1 2 3 4 5 6 0 Y 0 1 3 6 5 2 4
+SEP W xxxyxxyyyXYYYxxyXXYXXXYXyxy u xxxyxxxyXYXXXYXy v XXyyyxYYYYXXyyyxYYYYXXyyyxYYYxY k 7 X 1 2 3 4 5 6 0 Y 0 1 3 6 5 2 4
+SEP W xxxyxxyyyXYYYxxyXXYXXXYXyxy u xxxyxxxyXYXXXYXy v XXyyyXYYYxxyyyyXYYYxxyyyyXYYYxxy k 7 X 1 2 0 4 5 3 6 Y 3 4 5 1 2 6 0
+SEP W xxxyxxYYxYYxYXyyXyyXXYYXYXYxy u xyxyxYXYXY v XXXYXyxyxyXXXYXyxyxyXXXYXyxyxyxy k 4 X 1 0 2 3 Y 0 2 3 1
+SEP W xxyxxyxYXXYXXYYxYxxYxyXyXyxyXyy u xyXyXyxYxY v XXXYxYxYXyXXXYxYxYXyXXyXXYxYxYXy k 5 X 1 2 3 4 0 Y 1 3 4 0 2
+SEP W xxyxxyxYXXYXXYYxYxxYXyXyXYxyXyy u xyXyXyxYxY v XXXYXyxYxYxyXXXyxYxYxyXXXyxYxYxy k 4 X 1 2 0 3 Y 0 1 3 2
+SEP W xxyxxyxYXXYXXYYxYxxYXyXyXYxyXyy u xyXyXyxYxY v XXXyXyxYxYxyXXXyxYxYxyXXXyxYxYxy k 4 X 1 2 0 3 Y 0 1 3 2
+SEP W xxyxxyxYXXYXXYYxYxxYXyXyXYxyXyy u xyXyXyxYxY v XXXyxYxYxyXXXyxYxYxyXXyXXyxYxYxy k 4 X 1 2 0 3 Y 0 1 3 2
+SEP W xxyxxyxYXXYXXYYxYxxYXyXyXYxyXyy u xyXyXyxYxY v XXXyxYxYxyXXXyxYxYxyXXYXyxYxYxy k 8 X 1 2 3 4 5 6 0 7 Y 0 3 2 7 6 4 5 1
+SEP W xxyxxyxYXXYXXYYxYxxYXyXyXYxyXyy u xyXyXyxYxY v XXXyxYxYxyXXXyxYxYxyXXyXyxYxYxy k 8 X 1 2 3 4 5 6 0 7 Y 0 3 2 7 6 4 5 1
+SEP W xxxyxxYYxYYxYXyyXyyXXXYXYXy u xyxyxYXYXY v XXXYxyxyxYXXXYxyxyxYXXXYxyxyxYXY k 6 X 1 2 3 4 0 5 Y 0 3 5 2 1 4
+SEP W xxxyxxYYxYYxYXyyXyyXXXYXYXy u xyxyxYXYXY v XXXYxyxyxYXXXYxyxyxYXXXYxyxyxxY k 6 X 1 2 3 4 0 5 Y 0 3 5 2 1 4
+SEP W xxxyxxYYxYYxYXyyXyyXXXYXYXy u xyxyxYXYXY v XXXYxyxyxYXXXYxyxyxYXXXYxyxyxyxY k 7 X 1 2 3 0 5 4 6 Y 0 6 4 2 3 1 5
+SEP W xxxxyXyXyyxxxyXXXYYxYxYYXXYYY u xxxxYXXXY v XXXXyyyxxyXXXXyyyxxyXXXXyyyxxyXY k 5 X 1 2 3 0 4 Y 0 3 4 1 2
+SEP W xxxxyXyXyxYXXXyxxxyXYxYxYYXXYYY u xxxxYXXXY v XXXXyyyxxyXXXXyyyxxyXXXXyyyxxyXY k 8 X 1 2 3 4 5 6 0 7 Y 1 0 3 6 2 4 7 5
+SEP W xxxyxxxyxxyxxyXyyyxYYYXXYXXXy u xxxyxxxyXYXXXYXy v XXyyXYYYxYXXyyXYYYxYXXyyyXYYYxY k 5 X 1 2 3 4 0 Y 1 0 3 4 2
+SEP W xxxyxyxyyXXyyXYxxxYYYXYXYXXXY u xxxxyXXXy v XXXyxYYxxyXXXyxYYxxyXXXyxYYxxyXy k 5 X 1 2 0 4 3 Y 2 3 4 0 1
+SEP W xxxxyXXXXyxyxyyyXXXyxYYxxYYXYXY u xxxxyXXXy v XXXyxYYxxyXXXyxYYxxyXXXyxYYxxyXy k 7 X 1 2 0 4 3 6 5 Y 1 0 3 4 5 2 6
+SEP W xxxyxxYXXXYxyXXXyXyyyxxxYXXYYYxY u xxxxYXXXY v XXXYxyXyxxYXXXYxyyxxYXXXYxyyxxY k 4 X 1 0 2 3 Y 1 2 3 0
+SEP W xxxyxxYXXXYxyXXXyXyyyxxxYXXYYYxY u xxxxYXXXY v XXXYxyxyxxYXXXYxyyxxYXXXYxyyxxY k 4 X 1 0 2 3 Y 1 2 3 0
+SEP W xxxyxxYXXXYxyXXXyXyyyxxxYXXYYYxY u xxxxYXXXY v XXXYxyyxxYXXXYxyyxxYXXXYxyyyxxY k 5 X 1 2 3 4 0 Y 0 3 4 1 2
+SEP W xxxyxyyyxYYXyyyXYxYYYXYXXXyyXYYY u xyyyyxYYY v XXXyxYYYxyyXXyxYYYxyyXXyxYYYxyy k 7 X 1 2 3 0 4 5 6 Y 3 0 4 5 6 1 2
+SEP W xxxyxyyyxYYXyyyXYxYYYXYXXXyyXYYY u xyyyyxYYY v XXyxYYYxyyXXyxYYYxyyXYXyxYYYxyy k 7 X 1 2 3 0 4 5 6 Y 3 0 4 5 6 1 2
+SEP W xxxyxyyyxYYXyyyXYxYYYXYXXXyyXYYY u xyyyyxYYY v XXyxYYYxyyXXyxYYYxyyXyXyxYYYxyy k 7 X 1 2 3 0 4 5 6 Y 3 0 4 5 6 1 2
+SEP W xxxyxyxyyXXyyXXYxxxYxYYXYXYXXXY u xxxxyXXXy v XXXyxxYYxxyXXXyxxYYxyXXXyxxYYxy k 4 X 1 2 3 0 Y 0 2 3 1
+SEP W xxxyxyxyyXXyyXXYxxxYxYYXYXYXXXY u xxxxyXXXy v XXXyxxYYxYxyXXXyxxYYxyXXXyxxYYxy k 7 X 1 2 3 4 5 0 6 Y 0 6 3 4 5 2 1
+SEP W xxxyxyxyyXXyyXXYxxxYxYYXYXYXXXY u xxxxyXXXy v XXXyxxYYxyXXXyxxYYxyXXXyxxYYxyXy k 7 X 1 2 3 4 5 0 6 Y 0 6 3 4 5 2 1
+SEP W xxyxxyxxyXXyXyyxYxYYXXYXy u xyXyXyxYxY v XXXXyXyyxYxYXXyXyyxYxYxyXYYxYxxY k 7 X 1 2 3 4 0 6 5 Y 0 3 5 6 1 2 4
+SEP W xxyxxyxxyXXyXyyxYxYYXXYXy u xyXyXyxYxY v XXXXyXyyxYxYxxyXXyXyyxYYXYYxYxxY k 7 X 1 2 3 4 0 6 5 Y 0 3 5 6 1 2 4
+SEP W xxxyxxxYXyyyXyyxYxYYYxyXXXyyyxYY u xyyyyxYYY v XXXyyXYYYYXXXyyXYYYYXXXyyXYYYYY k 5 X 1 2 0 4 3 Y 1 3 4 0 2
+UNSEP W xxxxxyXXXXYYYXYxyyXXyxxxxyXyxyyy u xxxxyXXXy v XXXXYxxYYXYXXXXYxxYYYXXXXYxxYYY
+SEP W xxxxyxxxYYxyyyXXXXyyyXYxyyxYYY u xyyyyxYYY v XXXYYYYXyyXXXYYYYXyyXXXYYYYYXyy k 7 X 1 2 0 4 3 5 6 Y 3 4 5 0 2 6 1
+SEP W xxxxxxxyXYXXXXXXYYYxYXyyyXyy u xxxxYXXXY v XYYYxYXyyyXYxYXyyyXyyxYYYxYXyyy k 7 X 1 2 3 0 5 4 6 Y 3 0 4 6 5 1 2
+SEP W xxxyxxyXyyyXYxxYYYXXYXXXyyXYYY u xyyyyxYYY v XXyxYYYxyyXXyxYYYxyyXXyxYYYxyyy k 7 X 1 2 3 0 5 4 6 Y 0 4 6 5 2 3 1
+UNSEP W xxxyxxyXyyyXYxxYYYXXYXXXyyXYYY u xyyyyxYYY v XXyxYYYxxyyXXyxYYYxyyXXyxYYYxyy
+SEP W xxxyxxyyXyyyXYYxxYYYXXYXXXyyXYYY u xyyyyxYYY v XXyyxYYYxyXXyyxYYYxyXXyyxYYYxyy k 4 X 1 2 3 0 Y 0 1 3 2
+SEP W xxxyxxyyXyyyXYYxxYYYXXYXXXyyXYYY u xyyyyxYYY v XXyyxYYYxxyXXyyxYYYxyXXyyxYYYxy k 5 X 1 2 3 4 0 Y 0 1 3 4 2
+UNSEP W xxxxyXXXYYYxYYYxYYxyyXyyyXy u xyXyyyXyxYYYxYYY v XXXXXXyyxxxYXXXXyyxxxYXXXXyyxxxY
+SEP W xxxyxxxyxxYYYXyyyXXXYXXXYXyxy u xxxyxxxyXYXXXYXy v XXYYYYxyyyXXYYYYxyyyXXYxYYYxyyy k 7 X 1 2 3 4 5 6 0 Y 1 4 6 0 3 2 5
+SEP W xxxyxxxyxxYYYXyyyXXXYXXXYXyxy u xxxyxxxyXYXXXYXy v XXYYYYxyyyXXYYYYxyyyXXYxxYYYxyyy k 7 X 1 2 3 4 5 6 0 Y 1 4 6 0 3 2 5
+SEP W xxxyxxxyxxYYYXyyyXXXYXXXYXyxy u xxxyxxxyXYXXXYXy v XXYYYYYYxyyyXXYYYYxyyyXXYYYYxyyy k 7 X 1 2 3 4 0 5 6 Y 1 5 0 6 3 4 2
+SEP W xxxyxxxyxYXXYYxyyXXXYXXXyXYY u xyyyxYY v XXYYxyyxyxYXXYYxyyyxYXXYYxyyyxY k 8 X 1 2 3 4 5 0 7 6 Y 0 2 6 3 5 7 1 4
+SEP W xxxyxxxyxYXXYYxyyXXXYXXXyXYY u xyyyxYY v XXYYxyyyxYXXYYxyyyxYXXYYxyyyyxY k 8 X 1 2 3 4 0 6 7 5 Y 2 4 5 7 6 0 3 1
+UNSEP W xxxyxxxyxYXXYYxyyXXXYXXXyXYY u xyyyxYY v XXYYxyyXyxYXXYYxyyyxYXXYYxyyyxY
+SEP W xxxyxxyyXyyyXYxYxYYYXXYXXXyXYxY u xyXyXyxYxY v XYxYxYXyXyyyXYxYxYXyyyXYxYxYXyyy k 5 X 1 0 3 2 4 Y 1 2 3 4 0
+SEP W xxxyxxyyXyyyXYxYxYYYXXYXXXyXYxY u xyXyXyxYxY v XYxYxYXyyyXYxYxYXyyyXYxYxYxYXyyy k 5 X 1 0 3 2 4 Y 1 2 3 4 0
+SEP W xxxyxxyyXyyyXYxYxYYYXXYXXXyXYxY u xyXyXyxYxY v XXyyyXYxYxYXyyyXYxYxYXyyyXYxYxY k 6 X 1 2 3 4 0 5 Y 0 1 2 4 5 3
+SEP W xxxxyxxxyxxxYxyyXXXYXXXYXyyyyxYY u xyyyxYY v XXXyyXYYYYXXXyyXYYYYXXXyyXYYYYY k 6 X 1 2 3 4 5 0 Y 0 5 4 2 3 1
+SEP W xxxyxxxyxYXXyyyxYYYXXXYXXXyXYY u xyyyxYY v XXyyXYYYxxyXyyXYYYxxyXyyXYYYxxy k 5 X 1 2 3 4 0 Y 0 3 4 1 2
+SEP W xxxyxxxyxYXXyyyxYYYXXXYXXXyXYY u xyyyxYY v XXyyyxYYYxYXXyyyxYYxYXXyyyxYYxY k 5 X 1 2 3 4 0 Y 0 3 4 1 2
+SEP W xxxyxxxyXYXXXyyxyxyxxYxxyyXYY u xyyyxYY v XXYXYXYYXXyXXYXYYYXXyXXYXYYYXXy k 5 X 1 0 3 2 4 Y 1 2 3 4 0
+UNSEP W xxxxyyXXyyXYxxxYYYXXXXyyxYXYY u xxxxyXXXy v XXXyxYYxxyXXXyxYYxxyXXXyxYYxxyXy
+SEP W xxxxyyXXyyXXYxxxYxYYXXXXyyxYXYY u xxxxyXXXy v XXXyxxYYxxyXXXyxxYYxyXXXyxxYYxy k 5 X 1 2 3 0 4 Y 0 3 2 4 1
+SEP W xxxxyyXXyyXXYxxxYxYYXXXXyyxYXYY u xxxxyXXXy v XXXyxxYYxYxyXXXyxxYYxyXXXyxxYYxy k 6 X 1 2 3 4 5 0 Y 0 1 3 5 4 2
+SEP W xxxxyyXXyyXXYxxxYxYYXXXXyyxYXYY u xxxxyXXXy v XXXyxxYYxyXXXyxxYYxyXXXyxxYYxyXy k 6 X 1 2 3 4 5 0 Y 0 1 3 5 4 2
+SEP W xxxxxxxyXyXXXyXXXXYYxYYYxyXyy u xxxxYXXXY v XXXXXYxxxYxYXXXYxxxYxYXXXYxxxYxY k 5 X 1 2 0 4 3 Y 2 3 4 0 1
+SEP W xxxxxxxyXYXXXyXXXXYYxYXyyyXyy u xxxxYXXXY v XXXYYxxxyxYXXXYxxxyxYXXXYxxxyxY k 5 X 1 2 0 3 4 Y 2 3 4 0 1
+SEP W xxxxyyxyxyXYYXXXXyyxyxxyXXXyxYY u xxxxyXXXy v XXXyxYxyxxyXXXyxxyxxyXXXyxxyxxy k 8 X 1 2 3 4 5 6 7 0 Y 1 0 4 7 2 6 5 3
+UNSEP W xxxxyyxyxyXYYXXXXyyxyxxyXXXyxYY u xxxxyXXXy v XXXyxYYxyxxyXXXyxxyxxyXXXyxxyxxy
+SEP W xxxxyXyXYYxxxxyyxyxyXYYXXXXyyXy u xxxxyXXXy v XXXXYxxYxYXXXXYxxYxYXXXXYxyxYxY k 5 X 1 2 0 4 3 Y 1 3 4 2 0
+SEP W xxxxyXyXYYxxxxyyxyxyXYYXXXXyyXy u xxxxyXXXy v XXXXYxxYxYXXXXYxxYxYXXXXYxyyxYxY k 5 X 1 2 0 4 3 Y 1 3 4 2 0
+SEP W xxxxyyxyXYxxxYXXyXYYXXXXyyxyXYY u xxxxyXXXy v XXXyxYXYYxxyXXXyxYYxxyXXXyxYYxxy k 8 X 1 2 3 4 5 0 7 6 Y 0 6 1 7 3 2 4 5
+SEP W xxxxyyxyXYxxxYXXyXYYXXXXyyxyXYY u xxxxyXXXy v XXXyxYXYxxyXXXyxYYxxyXXXyxYYxxy k 8 X 1 2 3 4 5 0 7 6 Y 0 6 1 7 3 2 4 5
+SEP W xxxxyyxyXYxxxYXXyXYYXXXXyyxyXYY u xxxxyXXXy v XXXyxYYxYxxyXXXyxYYxxyXXXyxYYxxy k 8 X 1 2 3 4 5 0 7 6 Y 0 6 1 7 3 2 4 5
+SEP W xxxxyyxyXYxxxYXXyXYYXXXXyyxyXYY u xxxxyXXXy v XXXyxYYxxyXXXyxYYxxyXXXyxYxYxxy k 8 X 1 2 3 4 5 0 7 6 Y 0 6 1 7 3 2 4 5
+SEP W xxxxyyxyXYxxxYXXyXYYXXXXyyxyXYY u xxxxyXXXy v XXXyxYYxxyXXXyxYYxxyXXXyxYxYYxxy k 8 X 1 2 0 4 5 3 7 6 Y 0 3 6 2 5 7 4 1
+SEP W xxxxyyxyXXYxxxYXyXYYXXXXyyxyXYY u xxxxyXXXy v XXXyxxYXYYxyXXXyxxYYxyXXXyxxYYxy k 5 X 1 2 0 4 3 Y 2 0 3 4 1
+SEP W xxxxyyxyXXYxxxYXyXYYXXXXyyxyXYY u xxxxyXXXy v XXXyxxYYxYxyXXXyxxYYxyXXXyxxYYxy k 5 X 1 2 0 4 3 Y 2 0 3 4 1
+SEP W xxxxyyxyXXYxxxYXyXYYXXXXyyxyXYY u xxxxyXXXy v XXXyxxYYxyXXXyxxYYxyXXXyxxYxYYxy k 5 X 1 2 0 4 3 Y 2 0 3 4 1
+SEP W xxxxyyxyXXYxxxYXyXYYXXXXyyxyXYY u xxxxyXXXy v XXXyxxYYxyXXXyxxYYxyXXXyxxYxYxy k 5 X 1 2 0 4 3 Y 2 0 3 4 1
+SEP W xxxxyyxyXXYxxxYXyXYYXXXXyyxyXYY u xxxxyXXXy v XXXyxxYXYxyXXXyxxYYxyXXXyxxYYxy k 8 X 1 2 3 4 5 6 7 0 Y 1 5 6 0 2 3 7 4
+SEP W xxxyxxYYxYYxYXyyXyXYXYY u xyxyxYXYXY v XXXyyxyxYXYXXXyyxyxYYYxxxyxxYYXY k 7 X 1 2 0 4 3 6 5 Y 2 3 5 0 1 6 4
+SEP W xxyxxyyXyXYxYxYXYXXYXyXY u xxyxxyXYXXYXy v XYxYxYXyXyXYxYxYXyXyXYxYxYXyyXy k 4 X 1 2 3 0 Y 0 1 3 2
+SEP W xxyxxyyXyXYxYxYXYXXYXyXY u xxyxxyXYXXYXy v XXyXyXYxYxYXyXyXYxYxYXyXyXYxYxY k 7 X 1 2 3 4 0 5 6 Y 0 1 2 3 5 6 4
+SEP W xxxyxxyxyXyXXyxxYxYXYXXYYXyXyXY u xyXyXyxYxY v XXXXyxYxYxyXXXyxYxYxyXXXyxYxYxy k 5 X 1 2 3 0 4 Y 0 1 4 2 3
+SEP W xxxyxxyxyXyXXyxxYxYXYXXYYXyXyXY u xyXyXyxYxY v XXXyxYxYxyXXXyxYxYxyXXXyxYxYxyXY k 5 X 1 2 3 0 4 Y 0 1 4 2 3
+SEP W xxxyxxyxyXyXXyxxYxYXYXXYYXyXyXY u xyXyXyxYxY v XXXyxYxYxyXXXyxYxYxyXXXyxYxYxyxy k 5 X 1 2 3 0 4 Y 0 1 4 2 3
+SEP W xxxxyXyxxxYXXYxxxyXXXYxYYXXYYY u xxxxYXXXY v XXXXXyyyxxyXXXXyyyxxyXXXXyyyxxy k 5 X 1 2 3 4 0 Y 0 4 1 3 2
+SEP W xxxyXXyXyyXXXYYxyXyXyyxxxYYXy u xxxxYXXXY v XXXYxxYxxYXXXYxxYxxYXXXYxyxYxxY k 8 X 1 2 3 4 5 6 7 0 Y 4 7 1 0 3 2 5 6
+SEP W xxxyXXyXyyXXXYYxyXyXyyxxxYYXy u xxxxYXXXY v XXXYxxYxxYXXXYxxYxxYXXXYxyyxYxxY k 8 X 1 2 3 4 5 6 7 0 Y 4 7 1 0 3 2 5 6
+SEP W xxxxyXyXyxYXXXXyyyxyXXXXyxyxYYY u xxxxYXXXY v XXXXyxyxYYxyXXXXyxyxxyXXXXyxyxxy k 5 X 1 2 3 4 0 Y 0 2 1 4 3
+SEP W xxxxyXyXyxYXXXXyyyxyXXXXyxyxYYY u xxxxYXXXY v XXXXyxyxYxyXXXXyxyxxyXXXXyxyxxy k 5 X 1 2 3 4 0 Y 0 2 1 4 3
+SEP W xxxxyXyxxYXXXYxyxYXXXXyyyXyxYYY u xxxxYXXXY v XXXYxyXyxxYXXXYxyyxxYXXXYxyyxxY k 5 X 1 2 0 4 3 Y 2 3 4 0 1
+SEP W xxxxyXyxxYXXXYxyxYXXXXyyyXyxYYY u xxxxYXXXY v XXXYxyxyxxYXXXYxyyxxYXXXYxyyxxY k 5 X 1 0 3 2 4 Y 1 2 3 4 0
+SEP W xxxxyXyxxYXXXYxyxYXXXXyyyXyxYYY u xxxxYXXXY v XXXYxyyXyxxYXXXYxyyxxYXXXYxyyxxY k 5 X 1 0 3 2 4 Y 1 2 3 4 0
+SEP W xxxxyXyxxYXXXYxyxYXXXXyyyXyxYYY u xxxxYXXXY v XXXYxyyxxYXXXYxyyxxYXXXYxyyxyxxY k 5 X 1 0 3 2 4 Y 1 2 3 4 0
+SEP W xxxxyXyxxYXXXYxyxYXXXXyyyXyxYYY u xxxxYXXXY v XXXYxyxyyxxYXXXYxyyxxYXXXYxyyxxY k 6 X 1 2 0 4 5 3 Y 0 3 4 2 5 1
+SEP W xxxxyXyXYYXXXyyxyxyXYYxxxyyXy u xxxxyXXXy v XXXXYxxYxYXXXXYxxYxYXXXXYxyxYxY k 7 X 1 2 3 0 4 5 6 Y 2 4 0 5 1 6 3
+SEP W xxxxyXyXYYXXXyyxyxyXYYxxxyyXy u xxxxyXXXy v XXXXYxxYxYXXXXYxxYxYXXXXYxyyxYxY k 7 X 1 2 3 0 4 5 6 Y 2 4 0 5 1 6 3
+SEP W xxxxyXXyxyyXXXYYXyxyyxxxYYXyy u xxxxyXXXy v XXXXYYYxxYXXXXYYYxxYXXXXYYxYxxY k 4 X 1 0 2 3 Y 0 2 3 1
+SEP W xxxxyXXyxyyXXXYYXyxyyxxxYYXyy u xxxxyXXXy v XXXXYYYxYxxYXXXXYYYxxYXXXXYYYxxY k 8 X 1 2 3 4 5 0 6 7 Y 0 5 6 3 2 7 4 1
+UNSEP W xxxxyXXXyXYYxxxyyxYXYYXXXyyxYXY u xxxxyXXXy v XXXXXYxxxxyXXXXYxxxxyXXXXYxxxxy
+UNSEP W xxxxyXXXyXYYxxxyyxYXYYXXXyyxYXY u xxxxyXXXy v XXXXYXYxxxxyXXXXYxxxxyXXXXYxxxxy
+UNSEP W xxxxyXXXyXYYxxxyyxYXYYXXXyyxYXY u xxxxyXXXy v XXXXYxxxxyXXXXYxxxxyXXXyXXYxxxxy
+SEP W xxxyXXYXyyxxxYYxYXyyXXXYYxYXy u xxxxYXXXY v XXXYxyxyyxxYXXXYxyyxxYXXXYxyyxxY k 7 X 1 2 0 4 3 6 5 Y 1 0 3 5 4 6 2
+SEP W xxxyXXYXyyxxxYYxYXyyXXXYYxYXy u xxxxYXXXY v XXXYxyxyxxYXXXYxyyxxYXXXYxyyxxY k 8 X 1 2 3 4 5 6 7 0 Y 0 7 1 4 5 2 3 6
+SEP W xxxyXXYXyyxxxYYxYXyyXXXYYxYXy u xxxxYXXXY v XXXYxyyxxYXXXYxyyxxYXXXYxyyxyxxY k 8 X 1 2 3 4 5 6 7 0 Y 0 7 1 4 5 2 3 6
+SEP W xxxyXXYXyyxxxYYxYXyyXXXYYxYXy u xxxxYXXXY v XXXYxyXyxxYXXXYxyyxxYXXXYxyyxxY k 8 X 1 2 3 0 5 4 7 6 Y 2 4 5 6 1 0 3 7
+SEP W xxxyXXYxYYXXXyyXYxYYxxxyyXYXy u xxxxYXXXY v XXXYxyXyxxYXXXYxyyxxYXXXYxyyxxY k 6 X 1 2 3 0 5 4 Y 0 4 1 2 5 3
+SEP W xxxyXXYxYYXXXyyXYxYYxxxyyXYXy u xxxxYXXXY v XXXYxyxyxxYXXXYxyyxxYXXXYxyyxxY k 6 X 1 2 3 0 5 4 Y 0 4 1 2 5 3
+SEP W xxxyXXYxYYXXXyyXYxYYxxxyyXYXy u xxxxYXXXY v XXXYxyxyyxxYXXXYxyyxxYXXXYxyyxxY k 6 X 1 2 3 0 5 4 Y 0 4 1 2 5 3
+SEP W xxxyXXYxYYXXXyyXYxYYxxxyyXYXy u xxxxYXXXY v XXXYxyyXyxxYXXXYxyyxxYXXXYxyyxxY k 6 X 1 2 3 0 5 4 Y 0 4 1 2 5 3
+UNSEP W xxxyXXYxYYXXXyyXYxYYxxxyyXYXy u xxxxYXXXY v XXXYxyyxxYXXXYxyyxxYXXXYxyyxyxxY
+SEP W xxxxyXyyxxxYYXYXYxyyXXXYYXYXy u xxxxyXXXy v XXXXYXyxxxxyXXYXyxxxxyXXYXyxxxxy k 7 X 1 2 3 0 5 6 4 Y 1 0 4 2 6 5 3
+SEP W xxxxyXXXYYXXXyyxYXYXYYxxxyyxYXy u xxxxyXXXy v XXXXYXyxxxxyXXYXyxxxxyXXYXyxxxxy k 8 X 1 2 3 4 5 6 7 0 Y 0 3 6 4 5 7 1 2
+UNSEP W xxxxyxxxyxxYYYxyyyXyXYXXXYXXy u xxxyxxxyXYXXXYXy v XXYxYYYXyyyXYxYYYXyyyXYxYYYXyyy
+UNSEP W xxxyxxYXyyyXXyxxxYYYxyXXyyyxYY u xyyyyxYYY v XXXyyXYYYYXXXyyXYYYYXXXyyXYYYYY
+SEP W xxxyxyXYXXXyxyyyXXXyxYYxxYYXY u xxxxyXXXy v XXXyxYYxxyXXXyxYYxxyXXXyxYYxxyXy k 5 X 1 2 0 4 3 Y 2 3 4 0 1
+SEP W xxxyxyXYXXXyxyyXyXXXyxxYYxxYYXY u xxxxyXXXy v XXXyxxYYxYxyXXXyxxYYxyXXXyxxYYxy k 8 X 1 2 3 4 5 6 0 7 Y 0 3 7 1 4 2 5 6
+SEP W xxxyxyXYXXXyxyyXyXXXyxxYYxxYYXY u xxxxyXXXy v XXXyxxYYxyXXXyxxYYxyXXXyxxYYxyXy k 8 X 1 2 3 4 5 6 0 7 Y 0 3 7 1 4 2 5 6
+SEP W xxxyxyXYXXXyxyyXyXXXyxxYYxxYYXY u xxxxyXXXy v XXXyxxYYxxyXXXyxxYYxyXXXyxxYYxy k 8 X 1 2 3 4 0 6 7 5 Y 2 3 5 0 7 6 1 4
+SEP W xxxxyXyxxxYxyXyXXXYxYYXXYYY u xxxxYXXXY v XXXXyyyxxyXXXXyyyxxyXXXXyyyxxyXY k 5 X 1 0 3 2 4 Y 2 3 1 4 0
+SEP W xxxxyxxYXyxyyyxyXYYYXYxyXXXyyXy u xxxxyXXXy v XXXXYxYYxYXXXXYxYYxYXXXXYxYYxxY k 5 X 1 2 3 4 0 Y 1 3 0 4 2
+SEP W xxxxyxxYXyxyyyxyXYYYXYxyXXXyyXy u xxxxyXXXy v XXXXYxYYxYXXXXYxYYxYXXXXYxYYxYxY k 8 X 1 2 3 4 5 6 7 0 Y 1 5 6 0 2 3 7 4
+SEP W xxxxyxYXyxyyyxyXYYYXYxyXXXyyy u xxxxyXXXy v XXXXYYYxxYXXXXYYYxxYXXXXYYYxxxY k 7 X 1 2 0 4 5 3 6 Y 1 2 3 6 0 4 5
+SEP W xxxxyxYXyxyyyxyXYYYXYxyXXXyyy u xxxxyXXXy v XXXXYYYxxYXXXXYYYxxYXXXXYYYxxxYY k 8 X 1 2 3 0 5 4 7 6 Y 0 2 4 5 3 6 7 1
+UNSEP W xxxyxYYYXyyXYYYxyyyXYXXyyXXyxYYY u xyyyyxYYY v XXyxYYYxxyyXXyxYYYxyyXXyxYYYxyy
+SEP W xxxyXXyyxxxYYXYxxyXXXyxYxyyXXXYY u xxxxyXXXy v XXXyxYXYxxyXXXyxYYxxyXXXyxYYxxy k 4 X 1 2 3 0 Y 1 3 0 2
+SEP W xxxyXXyyxxxYYXYxxyXXXyxYxyyXXXYY u xxxxyXXXy v XXXyxYYYxxyXXXyxYYxxyXXXyxYYxxy k 4 X 1 2 3 0 Y 1 3 0 2
+SEP W xxxyXXyyxxxYYXYxxyXXXyxYxyyXXXYY u xxxxyXXXy v XXXyxYYxxyXXXyxYYxxyXXXyxYxYxxy k 4 X 1 2 3 0 Y 1 3 0 2
+SEP W xxxxxxyxyyyxyXYYYXYXXXXyXXXyxYY u xxxxyXXXy v XXXyxYYxxyXXXyxYYxxyXXXyxYYxxyXy k 5 X 1 2 0 4 3 Y 0 3 4 1 2
+SEP W xxxxxxyxyyyxyXYYYXYXXXXyXXXyxYY u xxxxyXXXy v XXXyxYYxxxyXXXyxYYxxyXXXyxYYxxy k 7 X 1 2 3 4 0 6 5 Y 0 2 3 5 1 4 6
+SEP W xxxxyXXXYYXYYYXYxyXyxyyyxyyXY u xyXYYYXYYYXyxyyy v XXXXYXYxxxxyXXXXYxxxxyXXXXYxxxxy k 8 X 1 2 3 4 0 6 5 7 Y 0 4 1 5 7 2 3 6
+UNSEP W xxxxyxxxyxYXXYYYYXyyyyXYXXXYXXy u xxxyxxxyXYXXXYXy v XXYYYYXyyyXXYYYYXyyyXXYYYYXyyyyy
+SEP W xxxxyXXXyyxyyyxyXYxYXYYYXYYxyyy u xyXYYYXYYYXyxyyy v XXXXYYYXyxxYXXXXYYYxxYXXXXYYYxxY k 5 X 1 0 2 3 4 Y 2 3 1 4 0
+SEP W xxxxyxxxyxyyXYYYYXXyXYXXXYXXy u xxxyxxxyXYXXXYXy v XXyyyXYYYYXXyyyXYYYYXXyyyyyXYYYY k 7 X 1 2 0 4 3 6 5 Y 2 3 5 0 4 1 6
+SEP W xxxxyXXXYYYxxxyxYXYXYXXXyyyxYXy u xxxxyXXXy v XXXXYXyxxxxyXXYXyxxxxyXXYXyxxxxy k 5 X 1 2 0 3 4 Y 1 2 3 4 0
+SEP W xxxxyyxxYXXXYXXXyyXyXyyXYxYxYY u xxxxYXXXY v XXXYYxyyxxYXXXYxyyxxYXXXYxyyxxY k 5 X 1 2 3 4 0 Y 0 2 1 4 3
+SEP W xxxxyyxxYXXXYXXXyyXyXyyXYxYxYY u xxxxYXXXY v XXXYxxyyxxYXXXYxyyxxYXXXYxyyxxY k 5 X 1 2 3 4 0 Y 0 2 1 4 3
+SEP W xxxxyyxyxyXYYXYXYYXXyXXXyxYY u xxxxyXXXy v XXXyxYYxxxyXXXyxYYxxyXXXyxYYxxy k 8 X 1 2 3 4 5 6 7 0 Y 0 2 1 7 5 4 6 3
+SEP W xxxxyyxyxyXYYXYXYYXXyXXXyxYY u xxxxyXXXy v XXXyxYYxxyXXXyxYYxxyXXXyxYYxxyy k 8 X 1 2 3 4 5 6 7 0 Y 0 2 1 7 5 4 6 3
+SEP W xxxxyXyyyxyyXXXXYYxxxYYXYYYXYXy u xxxxyXXXy v XXXXYXyxxxxyXXYXyxxxxyXXYXyxxxxy k 5 X 1 2 3 4 0 Y 0 3 4 1 2
+SEP W xxxxyXXyyxyyyxyXYxYXYYYXYYxyyXy u xyXYYYXYYYXyxyyy v XXXXYxYYXyxYXXXXYxYYxYXXXXYxYYxY k 7 X 1 2 3 4 5 6 0 Y 1 2 5 0 3 6 4
+SEP W xxxxyxxxyxYXyXYYYYXyyyXYXXXYXXy u xxxyxxxyXYXXXYXy v XYYYYXyyXyXYYYYXyyXyXYYYYXyyyyXy k 6 X 1 2 3 0 5 4 Y 1 3 4 2 0 5
+SEP W xxxyxyxyXYXXXyyyxyxxyXXXyxYYY u xxxxyXXXy v XXXyxYYxyxxyXXXyxxyxxyXXXyxxyxxy k 5 X 1 2 3 4 0 Y 1 2 4 0 3
+SEP W xxxyxyxyXYXXXyyyxyxxyXXXyxYYY u xxxxyXXXy v XXXyxYxyxxyXXXyxxyxxyXXXyxxyxxy k 5 X 1 2 3 4 0 Y 1 2 4 0 3
+SEP W xxxyxxYYYxyyyXXXyyyxyxyxYXYYY u xyyyyxYYY v XXYYYYXyyyXXYYYYXyyyXXYxYYYXyyy k 8 X 1 2 3 4 5 6 0 7 Y 2 0 7 1 6 3 5 4
+SEP W xxxyxxYYYxyyyXXXyyyxyxyxYXYYY u xyyyyxYYY v XXYYYYXyyyXXYYYYXyyyXXYxxYYYXyyy k 8 X 1 2 3 4 5 6 0 7 Y 2 0 7 1 6 3 5 4
+SEP W xxxxyXXyxyxxxYYYXyxyyyXXXYXyy u xxxxyXXXy v XXXXYYYxYxxYXXXXYYYxxYXXXXYYYxxY k 7 X 1 2 3 4 5 6 0 Y 0 3 4 2 1 6 5
+SEP W xxxxyXXyxyxxxYYYXyxyyyXXXYXyy u xxxxyXXXy v XXXXYYYxxYXXXXYYYxxYXXXXYYxYYxxY k 7 X 1 2 3 4 5 6 0 Y 0 3 4 2 1 6 5
+SEP W xxxxyXXyxyxxxYYYXyxyyyXXXYXyy u xxxxyXXXy v XXXXYYYxxYXXXXYYYxxYXXXXYYxYxxY k 7 X 1 2 3 4 5 6 0 Y 0 3 4 2 1 6 5
+SEP W xxxxyXXyyyXXXYXyxyxyxxxYYYXyy u xxxxyXXXy v XXXXYYxxxYXXXXYYxxxYXXXXYYxyxxY k 8 X 1 2 3 4 5 6 7 0 Y 2 4 0 6 1 7 3 5
+SEP W xxxxyXXyyyXXXYXyxyxyxxxYYYXyy u xxxxyXXXy v XXXXYYxxxYXXXXYYxxxYXXXXYYxyyxxY k 8 X 1 2 3 4 5 6 7 0 Y 2 4 0 6 1 7 3 5
+SEP W xxxxyXyXYYYxxxyxyxyXYXXXyyyXy u xxxxyXXXy v XXXXYxxYxYXXXXYxxYxYXXXXYxyyxYxY k 5 X 1 2 0 4 3 Y 1 0 3 2 4
+SEP W xxxxyXyXYYYxxxyxyxyXYXXXyyyXy u xxxxyXXXy v XXXXYxxYxYXXXXYxxYxYXXXXYxyxYxY k 7 X 1 2 3 4 0 6 5 Y 1 0 5 2 3 4 6
+SEP W xxxxyXXXyXYXXXyyyxYXYYYxxxyxYXY u xxxxyXXXy v XXXXYXYxxxxyXXXXYxxxxyXXXXYxxxxy k 7 X 1 2 3 4 0 6 5 Y 1 0 3 5 2 4 6
+SEP W xxxxyXXXyXYXXXyyyxYXYYYxxxyxYXY u xxxxyXXXy v XXXXYxxxxyXXXXYxxxxyXXXyXXYxxxxy k 7 X 1 2 3 4 0 6 5 Y 1 0 3 5 2 4 6
+SEP W xxxxyXXXyXYXXXyyyxYXYYYxxxyxYXY u xxxxyXXXy v XXXXXYxxxxyXXXXYxxxxyXXXXYxxxxy k 7 X 1 2 3 4 0 5 6 Y 0 1 4 2 5 6 3
+SEP W xxxyxyXYxxxYXXyXYXXXyyyxyXYYY u xxxxyXXXy v XXXyxYXYYxxyXXXyxYYxxyXXXyxYYxxy k 5 X 1 2 3 0 4 Y 2 0 4 1 3
+SEP W xxxyxyXYxxxYXXyXYXXXyyyxyXYYY u xxxxyXXXy v XXXyxYYxxyXXXyxYYxxyXXXyxYxYYxxy k 5 X 1 2 3 0 4 Y 2 0 4 1 3
+SEP W xxxyxyXYxxxYXXyXYXXXyyyxyXYYY u xxxxyXXXy v XXXyxYYxxyXXXyxYYxxyXXXyxYxYxxy k 5 X 1 2 3 0 4 Y 2 0 4 1 3
+SEP W xxxyxyXYxxxYXXyXYXXXyyyxyXYYY u xxxxyXXXy v XXXyxYXYxxyXXXyxYYxxyXXXyxYYxxy k 5 X 1 2 0 4 3 Y 2 3 4 0 1
+SEP W xxxyxyXYxxxYXXyXYXXXyyyxyXYYY u xxxxyXXXy v XXXyxYYxYxxyXXXyxYYxxyXXXyxYYxxy k 5 X 1 2 0 4 3 Y 2 3 4 0 1
+SEP W xxxyxyXXYxxxYXyXYXXXyyyxyXYYY u xxxxyXXXy v XXXyxxYXYYxyXXXyxxYYxyXXXyxxYYxy k 7 X 1 2 3 4 5 6 0 Y 0 2 6 5 1 3 4
+SEP W xxxyxyXXYxxxYXyXYXXXyyyxyXYYY u xxxxyXXXy v XXXyxxYXYxyXXXyxxYYxyXXXyxxYYxy k 7 X 1 2 3 4 5 6 0 Y 0 2 6 5 1 3 4
+SEP W xxxyxyXXYxxxYXyXYXXXyyyxyXYYY u xxxxyXXXy v XXXyxxYYxYxyXXXyxxYYxyXXXyxxYYxy k 7 X 1 2 3 4 5 6 0 Y 0 2 6 5 1 3 4
+SEP W xxxyxyXXYxxxYXyXYXXXyyyxyXYYY u xxxxyXXXy v XXXyxxYYxyXXXyxxYYxyXXXyxxYxYYxy k 7 X 1 2 3 4 5 6 0 Y 0 2 6 5 1 3 4
+SEP W xxxyxyXXYxxxYXyXYXXXyyyxyXYYY u xxxxyXXXy v XXXyxxYYxyXXXyxxYYxyXXXyxxYxYxy k 7 X 1 2 3 4 5 6 0 Y 0 2 6 5 1 3 4
+SEP W xxxxyXXyxxxxyyXXXXyxyyyxyXYYYXY u xxxxyXXXy v XXXXYxxYYYXXXXYxxYYYXXXXYxxYYxYY k 8 X 1 2 3 4 5 6 0 7 Y 0 4 3 6 7 2 1 5
+SEP W xxxxyXXyxxxxyyXXXXyxyyyxyXYYYXY u xxxxyXXXy v XXXXYxxYYYXXXXYxxYYYXXXXYxxYxYY k 8 X 1 2 3 4 5 6 0 7 Y 0 4 3 6 7 2 1 5
+SEP W xxxxyXXyxxxxyyXXXXyxyyyxyXYYYXY u xxxxyXXXy v XXXXYxxYYYXXXXYxxYYYXXXXYxxYxYYY k 8 X 1 2 3 4 5 6 0 7 Y 0 4 3 6 7 2 1 5
+SEP W xxxxyxyXXXXyxyyyXyxxxxyXyXYYYXY u xxxxyXXXy v XXXXYxxYxYXXXXYxxYxYXXXXYxyxYxY k 4 X 1 2 3 0 Y 0 2 3 1
+SEP W xxxxyxyXXXXyxyyyXyxxxxyXyXYYYXY u xxxxyXXXy v XXXXYxxYxYXXXXYxxYxYXXXXYxyyxYxY k 4 X 1 2 3 0 Y 0 2 3 1
+SEP W xxxxyxYXXXYxxyXXXXYxYYYxyXyyyXy u xxxxYXXXY v XXXYxxyXyxYXXXYxxyyxYXXXYxxyyxY k 8 X 1 2 3 4 5 6 7 0 Y 2 4 7 6 0 1 3 5
+SEP W xxxxyxYXXXYxxyXXXXYxYYYxyXyyyXy u xxxxYXXXY v XXXYxxyxyxYXXXYxxyyxYXXXYxxyyxY k 8 X 1 2 3 4 5 6 7 0 Y 2 4 7 6 0 1 3 5
+SEP W xxxxyxYXXXYxxyXXXXYxYYYxyXyyyXy u xxxxYXXXY v XXXYxxyxyyxYXXXYxxyyxYXXXYxxyyxY k 8 X 1 2 3 4 5 6 7 0 Y 2 4 7 6 0 1 3 5
+SEP W xxxxyxYXXXYxxyXXXXYxYYYxyXyyyXy u xxxxYXXXY v XXXYxxyyxYXXXYxxyyxYXXXYxxyyxyxY k 8 X 1 2 3 4 5 6 7 0 Y 2 4 7 6 0 1 3 5
+SEP W xxxxyyXXXyyxyyyxyxxyXXXyxYYYXYY u xxxxyXXXy v XXXyxYxyxxyXXXyxxyxxyXXXyxxyxxy k 5 X 1 2 3 4 0 Y 2 0 4 1 3
+SEP W xxxxyyXXXyyxyyyxyxxyXXXyxYYYXYY u xxxxyXXXy v XXXyxYYxyxxyXXXyxxyxxyXXXyxxyxxy k 7 X 1 2 3 4 0 5 6 Y 2 0 4 1 5 6 3
+SEP W xxxxyyXXXyyxyyyxyxyXXXyxxYYYXYY u xxxxyXXXy v XXXYxxxYXYXXXYxxxYXYXyXXYxxxYXY k 4 X 1 2 3 0 Y 0 2 3 1
+SEP W xxxxyyXXXyyxyyyxyxyXXXyxxYYYXYY u xxxxyXXXy v XXXYxxxYXYXXXYxxxYXYXyyXXYxxxYXY k 4 X 1 2 3 0 Y 0 2 3 1
+UNSEP W xxxxyxYYXYYYXyxyyyxyyXXXyyy u xxxxyXXXy v XXXXYYYxxYXXXXYYYxxYXXXXYYYxxxY
+SEP W xxxxyxxYYXYYYXyxyyyxyyXXXyyXy u xxxxyXXXy v XXXXYxYYxYXXXXYxYYxYXXXXYxYYxxY k 8 X 1 2 3 4 5 6 7 0 Y 0 3 6 4 5 7 1 2
+UNSEP W xxxxyxxYYXYYYXyxyyyxyyXXXyyXy u xxxxyXXXy v XXXXYxYYxYXXXXYxYYxYXXXXYxYYxYxY
+SEP W xxxxyXyXYYYXYYxxxxyyXXXyyxyyyXy u xxxxyXXXy v XXXXYxxYxYXXXXYxxYxYXXXXYxyxYxY k 4 X 1 2 3 0 Y 0 2 3 1
+SEP W xxxxyXyXYYYXYYxxxxyyXXXyyxyyyXy u xxxxyXXXy v XXXXYxxYxYXXXXYxxYxYXXXXYxyyxYxY k 4 X 1 2 3 0 Y 0 2 3 1
+SEP W xxxxyxxyxYXYYYXyxyyyxyXYXXXyyXy u xxxxyXXXy v XXXXYxYYxYXXXXYxYYxYXXXXYxYYxxY k 7 X 1 2 3 0 5 4 6 Y 0 4 1 6 2 3 5
+SEP W xxxxyxxyxYXYYYXyxyyyxyXYXXXyyXy u xxxxyXXXy v XXXXYxYYxYXXXXYxYYxYXXXXYxYYxYxY k 8 X 1 2 3 4 5 6 7 0 Y 0 1 3 5 6 2 7 4
+SEP W xxxyxYxyXyyyXYxYYYxYXyXXXYYXy u xxxxYXXXY v XXXYYXyxxxyXXYYXyxxxyXXYYXyxxxy k 6 X 1 2 3 4 5 0 Y 0 3 5 4 2 1
+SEP W xxxyxYxyXyyyXYxYYYxYXyXXXYYXy u xxxxYXXXY v XXXYYXyxxxyXXYYXyxxxyXXYYXyxxxyy k 6 X 1 2 3 4 5 0 Y 0 3 5 4 2 1
+SEP W xxxyxYxyXyyyXYxYYYxYXyXXXYYXy u xxxxYXXXY v XXXYxyyxxYXXXYxyyxxYXXXYxyyxxYXY k 8 X 1 2 0 4 5 3 6 7 Y 0 2 3 4 6 1 7 5
+SEP W xxxyxYxyXyyyXYxYYYxYXyXXXYYXy u xxxxYXXXY v XXXYxyyxxYXXXYxyyxxYXXXYxyyxxyXY k 8 X 1 2 0 4 5 3 6 7 Y 0 2 3 4 6 1 7 5
+SEP W xxxyxxYxyXyyyXYxYYYxYXyXXXYYXXy u xxxxYXXXY v XXXYxxyyxYXXXYxxyyxYXXXYxxyyxxY k 4 X 1 2 3 0 Y 0 3 1 2
+SEP W xxxyxxYxyXyyyXYxYYYxYXyXXXYYXXy u xxxxYXXXY v XXXYxxyyxYXXXYxxyyxYXXXYxxyyxYXY k 5 X 1 2 0 4 3 Y 2 3 4 0 1
+SEP W xxxyxxYxyXyyyXYxYYYxYXyXXXYYXXy u xxxxYXXXY v XXXYxxyyxYXXXYxxyyxYXXXYxxyyxyxY k 8 X 1 2 0 4 3 5 6 7 Y 0 2 5 1 3 6 7 4
+UNSEP W xxxyxxxyxxyXXYXXXYXXyyyXYYYxy u xxxyxxxyXYXXXYXy v XYXyyyxYYYXYXyyyxYYYXYXyyyxYYYYY
+SEP W xxxxyxxxyxYXyXYXXXYXXYYXyyyXY u xxxyxxxyXYXXXYXy v XXyxYYYxyyXXyxYYYxyyXXyxYYYxyyy k 4 X 1 2 0 3 Y 0 1 3 2
+SEP W xxxxyxxxyxYXyXYXXXYXXYYXyyyXY u xxxyxxxyXYXXXYXy v XXyxYYYxyyXXyxYYYxyyXXyxYYYxyyxy k 5 X 1 2 3 4 0 Y 2 4 0 1 3
+SEP W xxxxyxxxyxyyxYYYxyXyXYXXXYXXy u xxxyxxxyXYXXXYXy v XYYXYxYXyyyXYYYxYXyyyXYYYxYXyyy k 7 X 1 2 3 4 5 6 0 Y 1 3 5 2 6 0 4
+SEP W xxxyxxYXXYXyyyxYYYxyXXYXXXYXYxy u xxxyxxxyXYXXXYXy v XYXyyyxYYYXYXyyyxYYYXYXyyyxYYYYY k 7 X 1 2 3 0 5 4 6 Y 0 4 6 1 5 3 2
+SEP W xxxyxxyXXYXXXYXyxyxxYYYXyyyXYxy u xxxyxxxyXYXXXYXy v XXYYYYYYxyyyXXYYYYxyyyXXYYYYxyyy k 7 X 1 2 3 4 5 6 0 Y 1 4 6 5 0 2 3
+SEP W xxxyxxyXXYXXXYXyxyxxYYYXyyyXYxy u xxxyxxxyXYXXXYXy v XXYYYYxyyyXXYYYYxyyyXXYxYYYxyyy k 7 X 1 2 3 4 5 6 0 Y 1 4 6 5 0 2 3
+SEP W xxxyxxYXXyxYYYxyyyXXYXXXYXyxYxy u xxxyxxxyXYXXXYXy v XXXyxYYYxyyXXyxYYYxyyXXyxYYYxyyy k 5 X 1 2 3 4 0 Y 1 3 4 0 2
+SEP W xxxyxxYXXyxYYYxyyyXXYXXXYXyxYxy u xxxyxxxyXYXXXYXy v XXyxYYYxyyXXyxYYYxyyXXyxYYYxyyXY k 5 X 1 2 3 4 0 Y 1 3 4 0 2
+SEP W xxxyxxYXXyxYYYxyyyXXYXXXYXyxYxy u xxxyxxxyXYXXXYXy v XXyxYYYxyyXXyxYYYxyyXXyxYYYxyyxY k 5 X 1 2 3 4 0 Y 1 3 4 0 2
+SEP W xxxyxxYXXyxYYYxyyyXXYXXXYXyxYxy u xxxyxxxyXYXXXYXy v XXyxYYYxyyXXyxYYYxyyXXyxYYYxyyy k 5 X 1 2 3 4 0 Y 1 3 4 0 2
+SEP W xxxyxYXXXYXyxxyyyxYYYxyXXYXXYxy u xyyyyxYYY v XXYXyyxYYYxyXXyyxYYYxyXXyyxYYYxy k 6 X 1 2 3 4 0 5 Y 0 2 4 1 5 3
+SEP W xxxyxYXXXYXyxxyyyxYYYxyXXYXXYxy u xyyyyxYYY v XXyyxYYYxyXXyyxYYYxyXXyyyxYYYxy k 6 X 1 2 3 4 0 5 Y 0 2 4 1 5 3
+SEP W xxxxyxxxyxYXyXYXXXYXXYXyyyXYY u xxxyxxxyXYXXXYXy v XXyyxYYYxyXXyyxYYYxyXXyyxYYYxyxy k 4 X 1 2 0 3 Y 1 2 3 0
+SEP W xxxxyxxxyxYXyXYXXXYXXYXyyyXYY u xxxyxxxyXYXXXYXy v XXyyxYYYxyXXyyxYYYxyXXyyxYYYxyy k 4 X 1 2 0 3 Y 1 2 3 0
+SEP W xxxxyxxxyxYXyXYXXXYXXYXyyyXYY u xxxyxxxyXYXXXYXy v XXyyxYYYxyXXyyxYYYxyXXyyxYYYxyXy k 8 X 1 2 0 4 3 6 5 7 Y 3 4 5 0 7 2 1 6
+SEP W xxxxyxxxyxyxYYYxyyXyXYXXXYXXy u xxxyxxxyXYXXXYXy v XYXYxYYXyyyXYYxYYXyyyXYYxYYXyyy k 5 X 1 2 3 4 0 Y 0 1 4 2 3
+SEP W xxxyxxYXXyyxYYYxyyXXYXXXYXyxYxy u xxxyxxxyXYXXXYXy v XXyyxYYYxyXXyyxYYYxyXXyyxYYYxyxY k 5 X 1 2 3 4 0 Y 1 0 4 2 3
+SEP W xxxyxxYXXyyxYYYxyyXXYXXXYXyxYxy u xxxyxxxyXYXXXYXy v XXyyxYYYxyXXyyxYYYxyXXyyxYYYxyy k 5 X 1 2 3 4 0 Y 1 0 4 2 3
+SEP W xxxyxxYXXyyxYYYxyyXXYXXXYXyxYxy u xxxyxxxyXYXXXYXy v XXXyyxYYYxyXXyyxYYYxyXXyyxYYYxyy k 8 X 1 2 3 4 5 6 0 7 Y 0 1 3 6 5 7 2 4
+SEP W xxxyxxYXXyyxYYYxyyXXYXXXYXyxYxy u xxxyxxxyXYXXXYXy v XXyyxYYYxyXXyyxYYYxyXXyyxYYYxyXy k 8 X 1 2 3 4 5 6 0 7 Y 0 3 5 6 4 7 1 2
+SEP W xxxyxxYXXyyxYYYxyyXXYXXXYXyxYxy u xxxyxxxyXYXXXYXy v XXyyxYYYxyXXyyxYYYxyXXyyxYYYxyxy k 8 X 1 2 3 4 5 6 0 7 Y 0 3 5 6 4 7 1 2
+UNSEP W xxxyxxYXXyyxYYYxyyXXYXXXYXyxYxy u xxxyxxxyXYXXXYXy v XXyyxYYYxyXXyyxYYYxyXXyyxYYYxyXY
+SEP W xxxyxYXXXYXyxxyyxYYYxyyXXYXXYxy u xyyyyxYYY v XXYXyxYYYxyyXXyxYYYxyyXXyxYYYxyy k 6 X 1 2 3 4 0 5 Y 0 2 4 1 5 3
+SEP W xxxyxYXXXYXyxxyyxYYYxyyXXYXXYxy u xyyyyxYYY v XXyxYYYxyyXXyxYYYxyyXXyyxYYYxyy k 6 X 1 2 3 4 0 5 Y 0 2 4 1 5 3
+SEP W xxxyxYXXXYXyxxyyxYYYxyyXXYXXYxy u xyyyyxYYY v XXyXyxYYYxyyXXyxYYYxyyXXyxYYYxyy k 7 X 1 2 3 0 5 4 6 Y 1 3 4 5 0 6 2
+SEP W xxxyxYXXXYXyxxyyxYYYxyyXXYXXYxy u xyyyyxYYY v XXyxYYYxyyXXyxYYYxyyXXyxyxYYYxyy k 7 X 1 2 0 4 5 3 6 Y 0 2 3 5 6 1 4
+SEP W xxxxyxyyyXyyXYxYYxYYYXYXyxYXYXY u xyxyxYXYXY v XXXyxyxyXYXXXyxyxyXYXXXyxyxyXYxy k 5 X 1 2 3 4 0 Y 0 1 4 2 3
+SEP W xxxyxxxYxxyxyyyXYXXXyyxYxxyyXYY u xyyyxYY v XXXYYYXYXXyXXYYYXYXXyXXYYYXYXXy k 6 X 1 2 3 0 5 4 Y 1 2 0 4 3 5
+SEP W xxxxyXXYXyyxyyyxyXyxyxYXYYYXY u xyXYYYXYYYXyxyyy v XXXXYYYxyxxYXXXXYxyxxYXXXXYxyxxY k 7 X 1 2 3 0 5 4 6 Y 3 4 1 5 0 6 2
+SEP W xxxxyXXYXyyxyyyxyXyxyxYXYYYXY u xyXYYYXYYYXyxyyy v XXXXYYxyxxYXXXXYxyxxYXXXXYxyxxY k 7 X 1 2 3 0 5 4 6 Y 3 4 1 5 0 6 2
+SEP W xxxyxxYxYYYxyXyxxYXyyyXyXXyyyxYY u xyyyyxYYY v XXXyyXYYYYXXXyyXYYYYXXXyyXYYYYY k 7 X 1 2 3 4 0 6 5 Y 2 4 1 5 3 0 6
+SEP W xxxyxxyXXYXXXyXyXyXYYXYxyyxxYxY u xyXyXyXyxYxYxY v XXYYXyxyyxYXYYXyxyyxYXYYXyxyyxY k 5 X 1 2 3 4 0 Y 1 2 4 0 3
+SEP W xxxyxxyXXYXXXyXyXyXYYXYxyyxxYxY u xyXyXyXyxYxYxY v XYYXYxyyxyXYYXYxyyxyXYYXYxyyxyXy k 5 X 1 2 3 4 0 Y 1 2 4 0 3
+SEP W xxyxyxyxYxYYXyyXyXYXYXYYXyXXyxY u xyxyxyxYXYXYXY v XXyXYxxYxyXXyXYxxYxyXXyXYxxYxyXy k 5 X 1 2 0 3 4 Y 0 2 3 4 1
+SEP W xxyxyxyxYxYYXyyXyXYXYXYYXyXXyxY u xyxyxyxYXYXYXY v XXyXYxxYxyXXyXYxxYxyXXyXYxxYxyy k 5 X 1 2 0 3 4 Y 0 2 3 4 1
+SEP W xxyxyxyxYxYYXyyXyXYXYXYYXyXXyxY u xyxyxyxYXYXYXY v XXyXYxxYxyXXyXYxxYxyXXyXYxxYxyxy k 6 X 1 2 3 0 5 4 Y 0 3 1 4 2 5
+SEP W xxyxyxyxYxYYXyyXyXYXYXYYXyXXyxY u xyxyxyxYXYXYXY v XXyXYxxYxyXXyXYxxYxyXXyXYxxYxyXY k 7 X 1 2 3 0 5 4 6 Y 1 0 4 5 3 6 2
+SEP W xxxyxYXYXyxyxYxYYxYXyyXyXYXYY u xyxyxYXYXY v XXXyxyxyXYXXXyxyxyXYXXXyxyxyxyXY k 5 X 1 2 3 4 0 Y 1 4 0 2 3
+SEP W xxxyxYXYXyxyxYxYYxYXyyXyXYXYY u xyxyxYXYXY v XXXyxyxyXYXXXyxyxyXYXXXyyxxyxyXY k 5 X 1 2 3 4 0 Y 1 4 0 2 3
+SEP W xxxxyXXXyXyyyXyyxyXYYxYYYxYXY u xyXyyyXyxYYYxYYY v XXXXXYxxxxyXXXXYxxxxyXXXXYxxxxy k 5 X 1 2 0 3 4 Y 1 3 4 2 0
+SEP W xxxxyXXXyXyyyXyyxyXYYxYYYxYXY u xyXyyyXyxYYYxYYY v XXXXYXYxxxxyXXXXYxxxxyXXXXYxxxxy k 7 X 1 2 3 4 5 0 6 Y 0 6 5 2 1 3 4
+SEP W xxxxyXXXyXyyyXyyxyXYYxYYYxYXY u xyXyyyXyxYYYxYYY v XXXXYxxxxyXXXXYxxxxyXXXyXXYxxxxy k 7 X 1 2 3 4 5 0 6 Y 0 6 5 2 1 3 4
+UNSEP W xxxxyyXXYYXYYYXYxyyyxyyxxYXXyyy u xxxyXXy v XXXXYYYxxYXXXXYYYxxYXXXXYYYxxyXY
+SEP W xxxyxyxxYYxYXyXyyXXYXYXYXyXXyxY u xyxyxyxYXYXYXY v XXyXYxxYxyXXyXYxxYxyXXyXYxxYxyXy k 6 X 1 2 3 4 0 5 Y 1 0 5 2 3 4
+SEP W xxxyxyxxYYxYXyXyyXXYXYXYXyXXyxY u xyxyxyxYXYXYXY v XXyXYxxYxyXXyXYxxYxyXXyXYxxYxyxy k 6 X 1 2 3 4 0 5 Y 1 0 5 2 3 4
+SEP W xxxxyyxYXXXYXXyyxxxYYxYXyyXXXYY u xxxxYXXXY v XXXYxxxyyxYXXXYxxyyxYXXXYxxyyxY k 7 X 1 2 3 0 5 4 6 Y 0 2 4 6 1 3 5
+UNSEP W xxxxyyxYXXXYXXyyxxxYYxYXyyXXXYY u xxxxYXXXY v XXXYXYxxyyxYXXXYxxyyxYXXXYxxyyxY
+SEP W xxxyxxyyXXYYYxxyXyyxYYXXYXXXYXy u xyyyxYY v XXyyyxYYxYXXyyyxYYxYXXyyyxyXYYxY k 7 X 1 2 3 4 5 6 0 Y 0 6 1 5 3 2 4
+SEP W xxxyxxyyXXYYYxxyXyyxYYXXYXXXYXy u xyyyxYY v XXyyyxYYxYXXyyyxYYxYXXyyyxyxYYxY k 7 X 1 2 3 4 5 6 0 Y 0 6 1 5 3 2 4
+SEP W xxxyxxyyXXYYYxxyXyyxYYXXYXXXYXy u xyyyxYY v XXYYYxxyXyyXYYYxxyXyyXYYYxxyXyyy k 7 X 1 2 0 4 5 3 6 Y 1 3 4 5 6 2 0
+SEP W xxxyxyXXYxxxYXyXYXXXyyyXXXYxxYYY u xxxxyXXXy v XXXyxxYXYxyXXXyxxYYxyXXXyxxYYxy k 4 X 1 2 3 0 Y 1 3 0 2
+SEP W xxxyxyXXYxxxYXyXYXXXyyyXXXYxxYYY u xxxxyXXXy v XXXyxxYYYxyXXXyxxYYxyXXXyxxYYxy k 4 X 1 2 3 0 Y 1 3 0 2
+SEP W xxxyxyXXYxxxYXyXYXXXyyyXXXYxxYYY u xxxxyXXXy v XXXyxxYYxyXXXyxxYYxyXXXyxxYxYxy k 4 X 1 2 3 0 Y 1 3 0 2
+SEP W xxxyxxxyxYxyxyXYXXXYXXyXyyyxYYY u xxxyxxxyXYXXXYXy v XXXyyyXYYYxYXyyyXYYYxYXyyyXYYYxY k 6 X 1 2 3 0 5 4 Y 0 4 5 2 1 3
+SEP W xxxyxxxyxYxyxyXYXXXYXXyXyyyxYYY u xxxyxxxyXYXXXYXy v XXyyyXYYYxYXyyyXYYYxYXyyyXYYYxY k 6 X 1 2 3 0 5 4 Y 0 4 5 2 1 3
+SEP W xxxyxxyyXXYYYxxyXyyxYYXXYXXXyyxY u xyyyxYY v XXYYYxxyXyyXYYYxxyXyyXYYYxxyXyy k 5 X 1 2 0 3 4 Y 1 3 4 2 0
+SEP W xxxxyXXYxYXyXXYYYxYYYXXyxyyyXyyy u xxxYXXY v XXYYxyXyxxYXXYxyXyxxYXXYxyXyxxY k 6 X 1 2 3 4 5 0 Y 0 5 3 4 2 1
+UNSEP W xxxxyXXYxYXyXXYYYxYYYXXyxyyyXyyy u xxxYXXY v XXXYxyXyxxYXXYxyXyxxYXXYxyXyxxY
+SEP W xxxyxxyyXXYxyxYYXyyxYYXXYXXXyXYY u xyyyxYY v XYXyxYYYxyyXYXyxYYxyyXYXyxYYxyy k 6 X 1 2 3 4 5 0 Y 0 3 4 1 5 2
+SEP W xxxyxxyyXXYxyxYYXyyxYYXXYXXXyXYY u xyyyxYY v XXYxyxYYXyyXYxyxYYXyyXYxyxYYXyy k 8 X 1 2 3 4 5 0 7 6 Y 0 4 5 2 6 3 1 7
+SEP W xxxyxxYYYXXyyxxYxxyxyxxyyyXXYXy u xyyyxYY v XXYYXYXYXXyXXYYYXYXXyXXYYYXYXXy k 5 X 1 2 0 3 4 Y 1 2 3 4 0
+SEP W xxxyxxyyXyXYXyxyxYxYYXXYYXyXyXY u xyXyXyxYxY v XXXyxYxYxyXXXyxYxYxyXXXyxYxYxyXY k 7 X 1 2 3 4 5 0 6 Y 1 6 0 5 3 2 4
+SEP W xxxyxxyyXyXYXyxyxYxYYXXYYXyXyXY u xyXyXyxYxY v XXXyxYxYxyXXXyxYxYxyXXXyxYxYxyxy k 8 X 1 2 3 4 5 6 0 7 Y 1 2 5 4 7 0 3 6
+UNSEP W xxxyxxyyXyXYXyxyxYxYYXXYYXyXyXY u xyXyXyxYxY v XXXXyxYxYxyXXXyxYxYxyXXXyxYxYxy
+SEP W xxxxyxxxYYXXYxxxyyXXXYYXXYYY u xxxxYXXXY v XXXXXyyyxxyXXXXyyyxxyXXXXyyyxxy k 8 X 1 2 3 4 5 6 7 0 Y 0 1 6 7 2 4 3 5
+SEP W xxxxyxxyyxxYXXXYXYXXXXyyyXYxYYY u xxxxYXXXY v XXXYxxyyxxYXXXYxyyxxYXXXYxyyxxY k 4 X 1 0 2 3 Y 0 2 3 1
+SEP W xxxxyxxyyxxYXXXYXYXXXXyyyXYxYYY u xxxxYXXXY v XXXYXYxyyxxYXXXYxyyxxYXXXYxyyxxY k 8 X 1 2 3 4 5 6 7 0 Y 0 1 4 7 6 3 2 5
+SEP W xxxxyxxyyxxYXXXYXYXXXXyyyXYxYYY u xxxxYXXXY v XXXYxyxyyxxYXXXYxyyxxYXXXYxyyxxY k 8 X 1 2 3 4 5 6 7 0 Y 0 1 4 7 6 3 2 5
+SEP W xxxxyxxyyxyXXXXyXYXXXXyyyXYxYYY u xxxxYXXXY v XXXXyXYxyyxyXXXXyxyyxyXXXXyxyyxy k 5 X 1 2 0 4 3 Y 1 3 4 2 0
+SEP W xxxyXXYXyyXXXYYXXXyyxxyyxxxYYXy u xxxxYXXXY v XXXYxYxyxxYXXXYxxyxxYXXXYxxyxxY k 7 X 1 2 3 0 5 4 6 Y 1 3 4 5 0 6 2
+SEP W xxxyXXYXyyXXXYYXXXyyxxyyxxxYYXy u xxxxYXXXY v XXXYxYYxyxxYXXXYxxyxxYXXXYxxyxxY k 8 X 1 2 3 4 5 0 7 6 Y 1 2 5 4 0 6 3 7
+SEP W xxxyXXYYxxxyyxxyyXXXYYXXXyyXYXy u xxxxYXXXY v XXXYXyxxxyXXXYXyxxxyXXyXYXyxxxy k 5 X 1 2 0 3 4 Y 2 3 4 0 1
+SEP W xxxyXXYYxxxyyxxyyXXXYYXXXyyXYXy u xxxxYXXXY v XXXYXyxxxyXXXYXyxxxyXXyyXYXyxxxy k 7 X 1 2 3 0 5 6 4 Y 0 4 1 5 2 6 3
+SEP W xxxxyxxxYYxyXyyXXXYYXXYYY u xxxxYXXXY v XXXXyyyxxyXXXXyyyxxyXXXXyyyxxyXY k 7 X 1 2 3 4 5 0 6 Y 3 5 0 1 2 6 4
+SEP W xxxxyXyyxxxYYxxxyyXXyyXXXYYXYXy u xxxxyXXXy v XXXXYxyxYYxYXXXXYxyxxYXXXXYxyxxY k 5 X 1 2 3 4 0 Y 0 1 3 4 2
+SEP W xxxxyXyyxxxYYxxxyyXXyyXXXYYXYXy u xxxxyXXXy v XXXXYxyxYxYXXXXYxyxxYXXXXYxyxxY k 5 X 1 2 3 4 0 Y 0 1 3 4 2
+UNSEP W xxxxyXXYXYYXXXyyXXyyxxxYYxxxyyy u xxxxyXXXy v XXXXYYYxyxxYXXXXYxyxxYXXXXYxyxxY
+UNSEP W xxxxyXXYXYYXXXyyXXyyxxxYYxxxyyy u xxxxyXXXy v XXXXYYxyxxYXXXXYxyxxYXXXXYxyxxY
+SEP W xxxxyXXYYXYYYXYxYXYXyxyyyxyyXyy u xyXYYYXYYYXyxyyy v XXXXXyyxxxxyXXXyyxxxxyXXXyyxxxxy k 7 X 1 2 0 4 5 3 6 Y 1 3 5 2 0 6 4
+SEP W xxxxxyXXXXYXyxyyyxyyXyxYYXYYYXY u xyXYYYXYYYXyxyyy v XXXXXyyxxxxYXXXXyxxxxYXXXXyxxxxY k 5 X 1 2 0 4 3 Y 0 1 3 4 2
+SEP W xxxxxyXXXXYXyxyyyxyyXyxYYXYYYXY u xyXYYYXYYYXyxyyy v XXXXYXYxxxxyXXXXYxxxxyXXXXYxxxxy k 5 X 1 2 0 4 3 Y 0 1 3 4 2
+SEP W xxxxxyXXXXYXyxyyyxyyXyxYYXYYYXY u xyXYYYXYYYXyxyyy v XXXXYXyxxxxyXXXXYxxxxyXXXXYxxxxy k 5 X 1 2 0 4 3 Y 0 1 3 4 2
+SEP W xxxxxyXXXXYXyxyyyxyyXyxYYXYYYXY u xyXYYYXYYYXyxyyy v XXXXYxYxxxxyXXXXYxxxxyXXXXYxxxxy k 5 X 1 2 0 4 3 Y 0 1 3 4 2
+SEP W xxxxxyXXXXYXyxyyyxyyXyxYYXYYYXY u xyXYYYXYYYXyxyyy v XXXXXyxxxxYXXXXyxxxxYXXXXyxxxxY k 5 X 1 2 0 3 4 Y 2 3 4 0 1
+SEP W xxxxyxxxYYYXyxyyyXXXYXXyXXXyxYY u xxxxyXXXy v XXXyxYYxxxyXXXyxYYxxyXXXyxYYxxy k 8 X 1 2 3 4 5 0 6 7 Y 0 1 6 3 2 7 5 4
+SEP W xxxxyxxxYYYXyxyyyXXXYXXyXXXyxYY u xxxxyXXXy v XXXyxYYxxyXXXyxYYxxyXXXyxYYxxyXy k 8 X 1 2 3 4 5 0 6 7 Y 0 1 6 3 2 7 5 4
+SEP W xxxyxxyyxYYYxyXyXXYXXXYXyxyxYxy u xxxyxxxyXYXXXYXy v XYYXYxYXyyyXYYYxYXyyyXYYYxYXyyy k 6 X 1 2 3 4 0 5 Y 1 0 3 4 5 2
+SEP W xxxyxxyyxYYYxyXyXXYXXXYXyxyxYxy u xxxyxxxyXYXXXYXy v XXYxYXyyyXYYYxYXyyyXYYYxYXyyyXYY k 7 X 1 2 3 4 5 6 0 Y 0 5 3 1 6 2 4
+SEP W xxxyxxYxyXXYXXXYXyXyyxYYYxyXYxy u xxxyxxxyXYXXXYXy v XXyXyyxYYYxyXXyyxYYYxyXXyyxYYYxy k 8 X 1 2 3 4 5 6 0 7 Y 0 3 2 7 6 4 5 1
+SEP W xxxyxxYxyXXYXXXYXyXyyxYYYxyXYxy u xxxyxxxyXYXXXYXy v XXyyxYYYxyXXyyxYYYxyXyXyyxYYYxy k 8 X 1 2 3 4 5 6 0 7 Y 0 3 2 7 6 4 5 1
+SEP W xxxyxxYxyXXYXXXYXyXyyxYYYxyXYxy u xxxyxxxyXYXXXYXy v XXyyxYYYxyXXyyxYYYxyXXyyxYYYxyXy k 8 X 1 2 3 4 5 6 0 7 Y 1 2 5 7 0 3 4 6
+SEP W xxxyxxYxyXXYXXXYXyXyyxYYYxyXYxy u xxxyxxxyXYXXXYXy v XXyyxYYYxyXXyyxYYYxyXYXyyxYYYxy k 8 X 1 2 3 4 5 6 0 7 Y 1 2 5 7 0 3 4 6
+SEP W xxxyxxyxYYYxyyXyXXYXXXYXyxyxYxy u xxxyxxxyXYXXXYXy v XXYxYYXyyyXYYxYYXyyyXYYxYYXyyyXY k 8 X 1 2 3 4 5 6 0 7 Y 0 7 6 5 2 4 1 3
+SEP W xxxyxxyxYYYxyyXyXXYXXXYXyxyxYxy u xxxyxxxyXYXXXYXy v XYXYxYYXyyyXYYxYYXyyyXYYxYYXyyy k 8 X 1 2 3 4 5 6 0 7 Y 0 7 6 5 2 4 1 3
+SEP W xxxxyxyXYXXXyXXXYXYYYxyXyyyxy u xyxyxYXYXY v XXXyxyxyXYXXXyxyxyXYXXXyxyxyxyXY k 7 X 1 2 3 0 5 6 4 Y 1 0 4 6 5 2 3
+SEP W xxxyxxxYxYYYXyxyyyXyXXXYYXyXyXY u xyXyXyxYxY v XXXyxYxYxyXXXyxYxYxyXXXyxYxYxyXY k 6 X 1 2 3 4 0 5 Y 0 4 3 1 5 2
+SEP W xxxyxxxYxYYYXyxyyyXyXXXYYXyXyXY u xyXyXyxYxY v XXXyxYxYxyXXXyxYxYxyXXXyxYxYxyxy k 7 X 1 2 3 4 0 5 6 Y 0 5 3 6 1 4 2
+SEP W xxxyxyxyxYYxyXyxYYYXYXYXXXyxYxY u xyxyxyxYXYXYXY v XYXyyXYxYXyyXyyXYxYXyyXyyXYxYXyy k 7 X 1 0 3 2 5 4 6 Y 0 2 4 1 6 5 3
+SEP W xxxyxyXyXXYYXyxyyxxYxYXXyXyxY u xyXyXyxYxY v XXXyXYxYxYXXXyXYxYxYXXXyXYxYxYxY k 5 X 1 2 0 4 3 Y 1 2 3 4 0
+SEP W xxxxyXXXYYXXXyXXXYXyyxxxYxxxyyXY u xxxxYXXXY v XXXXYxxxxyXXXXYxxxxyXXXYXYxxxxy k 5 X 1 2 0 3 4 Y 2 3 4 0 1
+SEP W xxxxyXXXYYXXXyXXXYXyyxxxYxxxyyXY u xxxxYXXXY v XXXXYxxxxyXXXXYxxxxyXXXyXYxxxxy k 5 X 1 2 0 3 4 Y 2 3 4 0 1
+SEP W xxxxyXXXYYXXXyXXXYXyyxxxYxxxyyXY u xxxxYXXXY v XXXXXYxxxxyXXXXYxxxxyXXXXYxxxxy k 6 X 1 2 3 4 5 0 Y 0 3 1 2 5 4
+SEP W xxyxxyxYXyXyXYxYYXXYXXyxyXYY u xxyxxyXYXXYXy v XYxYYxYXyXyXYxYxYXyXyXYxYxYXyXy k 8 X 1 2 3 4 5 6 7 0 Y 1 7 5 2 6 0 3 4
+SEP W xxxyxxxyxYYYxyXyyyXYXXXYxYXXYYY u xxxxYXXXY v XXXXyyyxxyXXXXyyyxxyXXYXXXyyyxxy k 5 X 1 0 3 2 4 Y 2 3 1 4 0
+SEP W xxxxyyxxxyXYYxyXyyxYXXXYYYXXYYY u xxxxYXXXY v XXXXyyyxxyXXXXyyyxxyXXXXyyyxxyXY k 8 X 1 2 3 4 5 6 0 7 Y 0 7 6 5 1 2 4 3
+SEP W xxxxxxxxyyxxxYxyyXXXYYXXXXyXXyyy u xxxxyXXXy v XXXXXYYYxxYXXXXYYYxxYXXXXYYYxxY k 7 X 1 2 3 4 5 0 6 Y 0 1 2 5 6 4 3
+SEP W xxxxyxYYXXXyXXYYYxYYYxyXyyyXyyy u xxxYXXY v XXXYxxxyyXYXXYxxxyyXYXXYxxxyyXY k 7 X 1 2 0 4 5 3 6 Y 0 1 3 4 5 6 2
+SEP W xxxxyxYYXXXyXXYYYxYYYxyXyyyXyyy u xxxYXXY v XXXyXyxxyxYYXXXyxxyxYYXXXyxxyxYY k 7 X 1 2 0 4 5 3 6 Y 0 1 3 4 5 6 2
+SEP W xxxyxxyyXXyyxxyXYYYxYYXXYXXXYXy u xyyyxYY v XXYYxYxyyyxYXXYYxyyyxYXXYYxyyyxY k 7 X 1 2 3 4 0 5 6 Y 2 5 0 1 3 6 4
+SEP W xxxyxxyyXXyyxxyXYYYxYYXXYXXXYXy u xyyyxYY v XXYYxyXyyyxYXXYYxyyyxYXXYYxyyyxY k 7 X 1 2 3 4 0 5 6 Y 2 5 0 1 3 6 4
+SEP W xxxyxxyyXXyyxxyXYYYxYYXXYXXXYXy u xyyyxYY v XXYYxyxyyyxYXXYYxyyyxYXXYYxyyyxY k 7 X 1 2 3 4 0 5 6 Y 2 5 0 1 3 6 4
+SEP W xxxyxxyyXXyyxxyXYYYxYYXXYXXXYXy u xyyyxYY v XXYYxyyyxYXXYYxyyyxYXXYYxyyyyxY k 7 X 1 2 3 4 0 5 6 Y 2 5 0 1 3 6 4
+SEP W xxxyxxxyXYXXXYYYxyxyxxYxxyyXyyy u xyyyxYY v XXYXYXYYXXyXXYXYYYXXyXXYXYYYXXy k 5 X 1 0 3 2 4 Y 1 2 3 4 0
+SEP W xxxxyxyyyxyyyxyXYYYXYXXyXXYXYYY u xxxyXXy v XXXXyyyxyxxYXXyyyxyxxYXXyyyxyxxY k 5 X 1 2 3 4 0 Y 2 0 4 1 3
+SEP W xxxxyxxxYxxxyxYYXXXyXXXYYXXYYY u xxxxYXXXY v XXXXXyyyxxyXXXXyyyxxyXXXXyyyxxy k 5 X 1 2 3 4 0 Y 1 4 0 2 3
+SEP W xxxxyxYYXXXyXXYYYxYYYXYxxyyyXyyy u xxxYXXY v XXXYxxxyyXYXXYxxxyyXYXXYxxxyyXY k 5 X 1 2 3 4 0 Y 0 3 4 1 2
+SEP W xxxxyxYYXXXyXXYYYxYYYXYxxyyyXyyy u xxxYXXY v XXXyxxyxYYXXXyxxyxYYXXXyyxxyxYY k 5 X 1 2 3 4 0 Y 0 3 4 1 2
+SEP W xxxyxxyyXXyyxxyXYYYxYYXXYXXXyyxY u xyyyxYY v XXYYxxyyyxYXXYYxyyyxYXXYYxyyyxY k 5 X 1 2 0 3 4 Y 1 3 4 2 0
+SEP W xxxyxxyyXXyyxxyXYYYxYYXXYXXXyyxY u xyyyxYY v XXYYxyyyxYXXYYxyyyxYXXYYxyyyyxY k 5 X 1 2 0 3 4 Y 2 3 4 0 1
+SEP W xxxyxxyyXXyyxxYxxyxyxxYYXXYXy u xyyyxYY v XXYYXYXYXXyXXYYYXYXXyXXYYYXYXXy k 5 X 1 2 0 3 4 Y 1 2 3 4 0
+SEP W xxxyxxxyXYXXXyyXYYYXyyyXYxyxYY u xyyyyxYYY v XYXyxYYYxyyXyxYYYxyyXyxYYYxyyXy k 5 X 1 2 3 4 0 Y 0 2 1 4 3
+SEP W xxxyxxxyXYXXXyyXYYYXyyyXYxyxYY u xyyyyxYYY v XYYYXyyyXYxYYXyyyXYxYYXyyyXYxYY k 5 X 1 2 3 4 0 Y 0 2 1 4 3
+SEP W xxxyxxxyXYXXXyyXYYYXyyyXYxyxYY u xyyyyxYYY v XYxYXYxYYXyyyXYxYYXyyyXYxYYXyyy k 5 X 1 2 3 4 0 Y 0 2 1 4 3
+SEP W xxxyxxxyXYXXXyyXYYYXyyyXYxyxYY u xyyyyxYYY v XYXyxYYYxyyXyxYYYxyyXyxYYYxyyyy k 7 X 1 2 3 0 5 6 4 Y 0 4 6 5 2 1 3
+SEP W xxxyxxxyXYXXXyyXYYYXyyyXYxyxYY u xyyyyxYYY v XYxYYXyyyXYxYYXyyyXYxYYYYXyyy k 7 X 1 2 3 0 5 6 4 Y 0 4 6 5 2 1 3
+SEP W xxxyxxxyXYXXXyyXYYYXyyyXYxyxYY u xyyyyxYYY v XYxYYXyyyXYxYYXyyyXYxYxYYXyyy k 8 X 1 2 3 4 5 6 7 0 Y 0 1 7 2 5 3 4 6
+SEP W xxxxyXXyyyxyyyxyyxYXYYYXY u xyXYYYXYYYXyxyyy v XXXXXYYxxYXXXXYYxxYXXXXYYxxY k 7 X 1 2 3 4 5 6 0 Y 0 6 5 1 2 4 3
+SEP W xxxxyXXyyyxyyyxyyxYXYYYXY u xyXYYYXYYYXyxyyy v XXXXYYXXYYxxYXXXXYYxxYXXXXYYxxY k 7 X 1 2 3 4 5 6 0 Y 0 6 5 1 2 4 3
+UNSEP W xxxxyXXyyyxyyyxyyxYXYYYXY u xyXYYYXYYYXyxyyy v XXXXYYxxYXXXXYYxxYXXXXyXYYYxxY
+SEP W xxxxyxxxyxYXXYYYxyyyyXYXXXYXy u xxxyxxxyXYXXXYXy v XXYYYXXYYYxyyyXXYYYxyyyXXYYYxyyy k 7 X 1 2 3 4 5 6 0 Y 0 2 5 6 3 1 4
+SEP W xxxxyxxxyxYXXYYYxyyyyXYXXXYXy u xxxyxxxyXYXXXYXy v XXYYYxyyyXXYYYxyyyXXYYYxyyyyXYxY k 7 X 1 2 3 4 5 6 0 Y 0 2 5 6 3 1 4
+SEP W xxxxyxxxyxYXXYYYxyyyyXYXXXYXy u xxxyxxxyXYXXXYXy v XXYYYxyyyXXYYYxyyyXXYYYxyyyxyxY k 7 X 1 2 3 4 5 0 6 Y 2 4 1 0 6 3 5
+SEP W xxxxyxxxyxYXXYYYxyyyyXYXXXYXy u xxxyxxxyXYXXXYXy v XXYYXXYYYxyyyXXYYYxyyyXXYYYxyyy k 7 X 1 2 3 4 0 5 6 Y 3 0 5 2 6 4 1
+SEP W xxxxyxxxyxYXXXyyyxYYYxyXYXXXYXy u xxxyxxxyXYXXXYXy v XXXyyyxYYYXXyyyxYYYXXyyyxYYYxY k 7 X 1 2 3 4 5 6 0 Y 0 2 4 6 3 5 1
+SEP W xxxxyxxxyxYXXXyyyxYYYxyXYXXXYXy u xxxyxxxyXYXXXYXy v XXYYXXyyyxYYYXXyyyxYYYXXyyyxYYY k 7 X 1 2 3 4 5 6 0 Y 0 2 4 6 3 5 1
+SEP W xxxxyxxxyxYXXXyyyxYYYxyXYXXXYXy u xxxyxxxyXYXXXYXy v XXyyyxYYYXXyyyxYYYXXyyyxYYYYY k 7 X 1 2 3 4 5 6 0 Y 0 2 4 6 3 5 1
+SEP W xxxxyxxxyxYXXXyyyxYYYxyXYXXXYXy u xxxyxxxyXYXXXYXy v XXyyyxYYYXXyyyxYYYXXyyyxYYYxyXYY k 7 X 1 2 3 4 5 6 0 Y 0 2 4 6 3 5 1
+SEP W xxxxyXyyXXXYYXYxyyyxyyxxxYXy u xxxxyXXXy v XXXXYxYxYXXXXYxYxYXXXXYxyxYxY k 5 X 1 2 0 3 4 Y 1 3 4 2 0
+SEP W xxxyxxxYXXXYxyXYXXXyyXyyyXYxYY u xxxxYXXXY v XXXYYXyxxxyXXYXyxxxyXXYXyxxxy k 4 X 1 2 3 0 Y 0 1 3 2
+SEP W xxxyxxxYXXXYxyXYXXXyyXyyyXYxYY u xxxxYXXXY v XXXYxyxxYXXXYxyxxYXXXYxyxyxxY k 4 X 1 2 3 0 Y 0 1 3 2
+SEP W xxxyxxxYXXXYxyXYXXXyyXyyyXYxYY u xxxxYXXXY v XXXYXXYXyxxxyXXYXyxxxyXXYXyxxxy k 5 X 1 2 3 4 0 Y 0 1 4 2 3
+SEP W xxxyxxxYXXXYxyXYXXXyyXyyyXYxYY u xxxxYXXXY v XXXXYXyxxxyXXYXyxxxyXXYXyxxxy k 5 X 1 2 3 4 0 Y 0 3 4 1 2
+SEP W xxxyxxxYXXXYxyXYXXXyyXyyyXYxYY u xxxxYXXXY v XXXYxyxxYXXXYxyxxYXXXYxyxxYxxxY k 5 X 1 2 3 4 0 Y 0 3 4 1 2
+SEP W xxxyxxxYXXXYxyXYXXXyyXyyyXYxYY u xxxxYXXXY v XXXYxyxYxyxxYXXXYxyxxYXXXYxyxxY k 7 X 1 2 3 4 5 6 0 Y 2 4 6 1 0 3 5
+SEP W xxxxyXXYYxxxyyxyyyxYXYYXXXyyxyXy u xxxxyXXXy v XXXXYxYxYXXXXYxYxYXXXXYxYxyyxxY k 4 X 1 2 3 0 Y 0 1 3 2
+SEP W xxxxyXXYYxxxyyxyyyxYXYYXXXyyxyXy u xxxxyXXXy v XXXXYxYXYYYxYXXXXYxYxYXXXXYxYxY k 5 X 1 2 3 4 0 Y 0 3 4 1 2
+UNSEP W xxxxyXXyxyyXXXYYXYxyyyxyyxxxYYXy u xxxxyXXXy v XXXXYYYYXYxxYXXXXYYxxYXXXXYYxxY
+SEP W xxxxyXyyxyxyyXXyyxxxYYXYXYXy u xxxxyXXXy v XXXXYxYxYXXXXYxYxYXXXXYxyxYxY k 5 X 1 2 3 4 0 Y 0 2 4 3 1
+SEP W xxxxyXyyxyxyyXXyyxxxYYXYXYXy u xxxxyXXXy v XXXXYxYYXYYxYXXXXYxYxYXXXXYxYxY k 7 X 1 2 0 4 3 5 6 Y 0 2 3 4 5 6 1
+SEP W xxxxyXyyxyxyyXXyyxxxYYXYXYXy u xxxxyXXXy v XXXXYxYxYXXXXYxYxYXXXXYxyxyxYxY k 7 X 1 2 0 4 3 5 6 Y 0 2 3 4 5 6 1
+SEP W xxxxyXXYYXYXYYxxxyyXXyyxyxyyxyXy u xxxxyXXXy v XXXXYxYXYYYxYXXXXYxYxYXXXXYxYxY k 5 X 1 2 3 4 0 Y 0 3 4 1 2
+SEP W xxxxyXXYYXYXYYxxxyyXXyyxyxyyxyXy u xxxxyXXXy v XXXXYxYxYXXXXYxYxYXXXXYxYxyyxxY k 5 X 1 2 3 4 0 Y 0 3 4 1 2
+SEP W xxxyxxxyXyyxYYYxyXXXYXy u xyyyyxYYY v XXXXyyxYYYxyyXyyxYYYxyxxyyyXYYxY k 4 X 1 2 0 3 Y 0 1 3 2
+SEP W xxxyxxxyXyyxYYYxyXXXYXy u xyyyyxYYY v XYXyyyXYYxYYXyyyXYYxYYXyyyXYYxY k 4 X 1 2 0 3 Y 0 1 3 2
+SEP W xxxyxxxyXyxYYYxyyXXXYXy u xyyyyxYYY v XYYXyyyXYxYYYXyyyXYxYYYXyyyXYxY k 7 X 1 2 3 4 5 6 0 Y 0 1 3 6 5 2 4
+SEP W xxxxyxYXXXYXXXYxYYxyyyy u xyyyyxYYY v XXXXYxYYxyyyxYYxyyyyxYXXXYYYYXyy k 7 X 1 2 3 4 0 5 6 Y 1 0 4 5 2 6 3
+SEP W xxxxyxYXXXYXXXYxYYxyyyy u xyyyyxYYY v XXXXYxYYxyyyxYYxyyyyxYXXYYYYXyy k 7 X 1 2 3 4 0 5 6 Y 1 0 4 5 2 6 3
+SEP W xxxxyxYXXXYXXXYxYYxyyyy u xyyyyxYYY v XXXXYxYYxyyyxYYxyyyyxYXYYYYXyy k 7 X 1 2 3 4 0 5 6 Y 1 0 4 5 2 6 3
+SEP W xxxxyxYXXXYXXXYxYYxyyyy u xyyyyxYYY v XXXXYxYYxyyyxYYxyyyyxxxyXYYYYXyy k 7 X 1 2 3 4 0 5 6 Y 1 0 4 5 2 6 3
+SEP W xxxxyxYXXXYXXXYxYYxyyyy u xyyyyxYYY v XXXXYxYYxyyyxYYxyyyyxxyXYYYYXyy k 7 X 1 2 3 4 0 5 6 Y 1 0 4 5 2 6 3
+SEP W xxxxyxYXXXYXXXYxYYxyyyy u xyyyyxYYY v XXXXYxYYxyyyxYYxyyyyxyXYYYYXyy k 8 X 1 2 3 4 0 6 7 5 Y 1 0 4 5 2 7 6 3
+SEP W xxxxyXXyyyxyXYYYXYYYXyy u xxxxyXXXy v XXXXXyyxxxxyXXXyyxxxxyXXXyyxxxxy k 7 X 1 2 3 4 0 5 6 Y 2 4 0 5 6 3 1
+SEP W xxxxyXXyyyxyXYYYXYYYXyy u xxxxyXXXy v XXXXYYYYYXyyxxxxyxxYXXXXYYxyxxxY k 7 X 1 2 3 4 0 5 6 Y 2 4 0 5 6 3 1
+SEP W xxxxyXXyyyxyXYYYXYYYXyy u xxxxyXXXy v XXXXYYYYYXyyxxxxyxyxxYXXXXYYxxxY k 7 X 1 2 3 4 0 5 6 Y 2 4 0 5 6 3 1
+UNSEP W xxxxyXXyyyxyXYYYXYYYXyy u xxxxyXXXy v XXXXYYYYYXyyxxxxyxxxYXXXXYYxxxY
+UNSEP W xxxxyXXXYxxxyxYYYXXXyxxxYYXXYY u xxxxYXXXY v XXXXyyxxyXXXXyyxxyXXXXyyxxyxY
+SEP W xxxxyxYXXXXYxYYXXXXyyxyXYYYXYY u xxxxyXXXy v XXXXYxYxYXXXXYxYxYXXXXYxYxyxY k 5 X 1 2 3 4 0 Y 0 2 4 3 1
+SEP W xxxxyyXXyyyxyxxxYXYXXXYXYY u xxxxyXXXy v XXXXYxxYYXXXXYxxYYXXXXyXYxxYY k 8 X 1 2 3 4 5 0 7 6 Y 3 5 6 0 2 7 1 4
+SEP W xxxxyyXXyyyxyxxxYXYXXXYXYY u xxxxyXXXy v XXXXYxxYYXXXXYxxYYXXXXyyXXYxxYY k 8 X 1 2 3 4 5 0 7 6 Y 3 5 6 0 2 7 1 4
+UNSEP W xxxxyyXXyyyxyxxxYXYXXXYXYY u xxxxyXXXy v XXXXXXXXYxxYYXXXXYxxYYXXXXYxxYY
+UNSEP W xxxxyyXXyyyxyxxxYXYXXXYXYY u xxxxyXXXy v XXXXXXYxxYYXXXXYxxYYXXXXYxxYY
+UNSEP W xxxxyyXXyyyxyxxxYXYXXXYXYY u xxxxyXXXy v XXXXYXXXYxxYYXXXXYxxYYXXXXYxxYY
+UNSEP W xxxxyyXXyyyxyxxxYXYXXXYXYY u xxxxyXXXy v XXXXYxxYYXXXXYxxYYXXXXyXXXYxxYY
+SEP W xxxxyXXXYxxxYXyxYXXXXyyxyyyxYXYY u xxxxyXXXy v XXXXYxxxYXyXXYxxxYXyXXYxxxYXy k 6 X 1 2 3 4 5 0 Y 1 4 5 0 2 3
+SEP W xxxxyXXXYxxxYXyxYXXXXyyxyyyxYXYY u xxxxyXXXy v XXXYxxxYXyXXYxxxYXyXXYxxxYXyXXY k 6 X 1 2 3 4 5 0 Y 1 4 5 0 2 3
+SEP W xxxxyXXXYxxxYXyxYXXXXyyxyyyxYXYY u xxxxyXXXy v XXXYxxxYXyXXYxxxYXyXXYxxxYXyXXy k 6 X 1 2 3 4 5 0 Y 1 4 5 0 2 3
+SEP W xxxxyXXXYxxxYXyxYXXXXyyxyyyxYXYY u xxxxyXXXy v XXXYxxxYXyXXYxxxYXyXXYxxxYXyy k 6 X 1 2 3 4 5 0 Y 1 4 5 0 2 3
+SEP W xxxxyXXXYxxxYXyxYXXXXyyxyyyxYXYY u xxxxyXXXy v XXXyxxYxYxyXXXyxxYxyXXXyxxYxy k 6 X 1 2 3 4 5 0 Y 1 4 5 0 2 3
+SEP W xxxxyXXXYxxxYXyxYXXXXyyxyyyxYXYY u xxxxyXXXy v XXXyxxYxyXXXyxxYxyXXXyxxYxyxYxy k 6 X 1 2 3 4 5 0 Y 1 4 5 0 2 3
+SEP W xxxxyyXXyyyxyXYYxxxYXYXXXyyxYXYY u xxxxyXXXy v XXXXXXXXYxxYYXXXXYxxYYXXXXYxxYY k 5 X 1 2 0 4 3 Y 2 3 4 1 0
+SEP W xxxxyyXXyyyxyXYYxxxYXYXXXyyxYXYY u xxxxyXXXy v XXXXXXYxxYYXXXXYxxYYXXXXYxxYY k 5 X 1 2 0 4 3 Y 2 3 4 1 0
+SEP W xxxxyyXXyyyxyXYYxxxYXYXXXyyxYXYY u xxxxyXXXy v XXXXYXXXYxxYYXXXXYxxYYXXXXYxxYY k 5 X 1 2 0 4 3 Y 2 3 4 1 0
+SEP W xxxxyyXXyyyxyXYYxxxYXYXXXyyxYXYY u xxxxyXXXy v XXXXYxxYYXXXXYxxYYXXXXyXXXYxxYY k 5 X 1 2 0 4 3 Y 2 3 4 1 0
+SEP W xxxxyyXXyyyxyXYYxxxYXYXXXyyxYXYY u xxxxyXXXy v XXXXYxxYYXXXXYxxYYXXXXyXYxxYY k 5 X 1 2 0 4 3 Y 2 3 4 1 0
+SEP W xxxxyyXXyyyxyXYYxxxYXYXXXyyxYXYY u xxxxyXXXy v XXXXYxxYYXXXXYxxYYXXXXyyXXYxxYY k 5 X 1 2 0 4 3 Y 2 3 4 1 0
+SEP W xxxxyXXXyyxyyyxyyxYXYYYXYYxyy u xyXYYYXYYYXyxyyy v XXXXYYXXYYxxYXXXXYYxxYXXXXYYxxY k 8 X 1 2 3 4 5 0 7 6 Y 0 6 1 5 2 4 7 3
+SEP W xxxxyXXXyyxyyyxyyxYXYYYXYYxyy u xyXYYYXYYYXyxyyy v XXXXYYXyyxxxxYXXXXYYxxYXXXXYYxxY k 8 X 1 2 3 4 5 0 7 6 Y 0 6 1 5 2 4 7 3
+SEP W xxxxxxxyXXXyxYXXXXXYYYXYYYXyxyyy u xxxxyXXXy v XXXyxYxYxxyXXXyxYxxyXXXyxYxxy k 8 X 1 2 3 4 5 0 7 6 Y 3 5 6 0 2 7 1 4
+SEP W xxxxxxxyXXXyxYXXXXXYYYXYYYXyxyyy u xxxxyXXXy v XXXyxYxxyXXXyxYxxyXXXyxYxyxYxxy k 8 X 1 2 3 4 5 0 7 6 Y 3 5 6 0 2 7 1 4
+UNSEP W xxxxxxxyXXXyxYXXXXXYYYXYYYXyxyyy u xxxxyXXXy v XXXXXXyXYxxxYXXyXYxxxYXXyXYxxxY
+UNSEP W xxxxxxxyXXXyxYXXXXXYYYXYYYXyxyyy u xxxxyXXXy v XXXXyXYxxxYXXyXYxxxYXXyXYxxxY
+UNSEP W xxxxxxxyXXXyxYXXXXXYYYXYYYXyxyyy u xxxxyXXXy v XXXYXXyXYxxxYXXyXYxxxYXXyXYxxxY
+SEP W xxxxyxxxyXYXXXXyyyXYxYxyyyyxxYYY u xyyyyxYYY v XYYYYXyXyXYYYYXyXyXYYYYXyXyxy k 5 X 1 2 0 4 3 Y 0 3 1 4 2
+SEP W xxxyxxxyXYXXXYxyXyyyXYxYYYXy u xyyyyxYYY v XYxYYXyyyXYxYYXyyyXYxYYYYxyXyyy k 4 X 1 0 2 3 Y 1 2 3 0
+SEP W xxxyxxxyXYXXXYxyXyyyXYxYYYXy u xyyyyxYYY v XYxYYXyyyXYxYYXyyyXYxYYYxYYXyyy k 5 X 1 2 0 3 4 Y 1 2 3 4 0
+SEP W xxxyxxxyXYXXXYxyXyyyXYxYYYXy u xyyyyxYYY v XYxYYXyyyXYxYYXyyyXYxYYYYXyyy k 5 X 1 0 3 2 4 Y 2 3 1 4 0
+SEP W xxxyxxxyXYXXXYxyXyyyXYxYYYXy u xyyyyxYYY v XYYXyyyXYxYYXyyyXYxYYXyyyXYxYYY k 6 X 1 2 3 0 5 4 Y 0 4 5 1 2 3
+SEP W xxxxyXXyxYYXYYYXYxyyxyyyxyyXy u xyXYYYXYYYXyxyyy v XXXXYYxxYXXXXYYxxYXXXXYxxyyXYxxY k 4 X 1 2 0 3 Y 0 1 3 2
+SEP W xxxxyXXyxYYXYYYXYxyyxyyyxyyXy u xyXYYYXYYYXyxyyy v XXXXYYXXYYxxYXXXXYYxxYXXXXYYxxY k 5 X 1 2 0 3 4 Y 0 3 4 1 2
+SEP W xxxxyXXyxYYXYYYXYxyyxyyyxyyXy u xyXYYYXYYYXyxyyy v XXXXYXYxxYXXXXYYxxYXXXXYYxxY k 7 X 1 2 3 4 5 6 0 Y 0 3 5 6 4 2 1
+SEP W xxxxyXXyyxyyyxyyxYXYYYXYYxyXy u xyXYYYXYYYXyxyyy v XXXXYxYXyyxxxYXXXXYxYxYXXXXYxYxY k 7 X 1 2 3 4 5 6 0 Y 0 4 6 1 5 3 2
+SEP W xxxyxxyXYXXXYXXyxYXyyyXYYYxxy u xxxyxxxyXYXXXYXy v XXyyyxYYYxyXyyxYYYxyXyyxYYYxyXYY k 4 X 1 2 3 0 Y 0 3 1 2
+SEP W xxxyxxyXYXXXYXXyxYXyyyXYYYxxy u xxxyxxxyXYXXXYXy v XXyyyxYYYxyXyyxYYYxyXyyxYYYxyXy k 4 X 1 2 3 0 Y 0 3 1 2
+SEP W xxxyxxyXYXXXYXXyxYXyyyXYYYxxy u xxxyxxxyXYXXXYXy v XXXyyyxYYYxyXyyxYYYxyXyyxYYYxy k 6 X 1 2 0 4 5 3 Y 1 3 4 5 2 0
+SEP W xxxyxxyXYXXXYXXyxYXyyyXYYYxxy u xxxyxxxyXYXXXYXy v XXyyyxYYYxyXyyxYYYxyXyyxYYYxyXY k 6 X 1 2 0 4 5 3 Y 1 3 4 5 2 0
+SEP W xxxyxxyXYXXXYXXyxYXyyyXYYYxxy u xxxyxxxyXYXXXYXy v XXyyyxYYYxyXyyxYYYxyXyyxYYYxyXyy k 6 X 1 2 0 4 5 3 Y 1 3 4 5 2 0
+SEP W xxxyxxxyXXYYYxYXyyyXyxxYXXXYXy u xyyyyxYYY v XXYxYYYxyXyyxYYYxyXyyxYYYxyXyyy k 5 X 1 2 3 4 0 Y 0 4 1 3 2
+SEP W xxxyxxxyXXYYYxYXyyyXyxxYXXXYXy u xyyyyxYYY v XYYXYYYxYXyyyXYYxYXyyyXYYxYXyyy k 5 X 1 2 3 4 0 Y 0 4 1 3 2
+SEP W xxxyxxxyXXYYYxYXyyyXyxxYXXXYXy u xyyyyxYYY v XYYxYXyyyXYYxYXyyyXYYxYYYxYXyyy k 5 X 1 2 3 4 0 Y 0 4 1 3 2
+SEP W xxxyxxxyXXYYYxYXyyyXyxxYXXXYXy u xyyyyxYYY v XYYYYxYXyyyXYYxYXyyyXYYxYXyyy k 7 X 1 2 3 0 5 4 6 Y 0 1 3 4 5 6 2
+SEP W xxxyxxxyXXXYYYxYXyyyXyxxxYXXXYXy u xyyyyxYYY v XXXYxYYYxyXyyxYYYxyXyyxYYYxyXyy k 4 X 1 2 3 0 Y 0 1 3 2
+SEP W xxxyxxxyXXXYYYxYXyyyXyxxxYXXXYXy u xyyyyxYYY v XXYxYYYxyXyyxYYYxyXyyxYYYxyXyyy k 4 X 1 2 3 0 Y 0 1 3 2
+SEP W xxxyxxxyXXXYYYxYXyyyXyxxxYXXXYXy u xyyyyxYYY v XYYxYXyyyXYYxYXyyyXYYxYYYxYXyyy k 5 X 1 2 0 3 4 Y 1 2 3 4 0
+SEP W xxxyxxxyXXXYYYxYXyyyXyxxxYXXXYXy u xyyyyxYYY v XYYYYxYXyyyXYYxYXyyyXYYxYXyyy k 5 X 1 0 3 2 4 Y 2 3 1 4 0
+SEP W xxxyxxxyXXXYYYxYXyyyXyxxxYXXXYXy u xyyyyxYYY v XYYXYYYxYXyyyXYYxYXyyyXYYxYXyyy k 7 X 1 2 3 4 5 0 6 Y 0 5 3 6 2 4 1
+SEP W xxxyxxxYYXyXXYYxyyXXXYXXyyyxYXYY u xyyyxYY v XYYYXYYYXyyxyXYYYXyyxyXYYYXyyxy k 5 X 1 2 3 4 0 Y 0 2 1 4 3
+SEP W xxxyxxxYYXyXXYYxyyXXXYXXyyyxYXYY u xyyyxYY v XXyyyxYXYYxyyyxYXYYxyyyxYXYYxyy k 5 X 1 0 3 2 4 Y 2 3 1 4 0
+SEP W xxxyxxxYYXyXXYYxyyXXXYXXyyyxYXYY u xyyyxYY v XYYYXyyxyXYYYXyyxyXYYYYYXyyxy k 5 X 1 0 3 2 4 Y 2 3 1 4 0
+SEP W xxxyxxxYYXyXXYYxyyXXXYXXyyyxYXYY u xyyyxYY v XYYYXyyxyXYYYXyyxyXYYYxYXyyxy k 5 X 1 0 3 2 4 Y 2 3 1 4 0
+SEP W xxxyxxxYYXyXXYYxyyXXXYXXyyyxYXYY u xyyyxYY v XYYYXyyxyXYYYXyyxyXYYYxYYYXyyxy k 5 X 1 0 3 2 4 Y 2 3 1 4 0
+SEP W xxxxyxxyyXyyxYxYYXXYXXXyXXyxYxY u xyXyXyxYxY v XXyXXyxYxYxyXXyxYxYxyXXyxYxYxy k 5 X 1 2 0 3 4 Y 1 2 3 4 0
+SEP W xxxxyxxyyXyyxYxYYXXYXXXyXXyxYxY u xyXyXyxYxY v XXyxYxYxyXXyxYxYxyXXyxYxYxyy k 5 X 1 0 2 3 4 Y 2 3 1 4 0
+SEP W xxxyxxxyxYYYxyxxyxyxYXXyyyXYXXy u xyyyyxYYY v XXXYxyXYXYXXYxyXYXYXXYxyXYXYXXY k 5 X 1 2 0 3 4 Y 0 3 4 1 2
+SEP W xxxyxxxyxYYYxyxxyxyxYXXyyyXYXXy u xyyyyxYYY v XXYXyxxyXYXYXXYxyXYXYXXYxyXYXY k 5 X 1 2 0 3 4 Y 0 3 4 1 2
+SEP W xxxyxyxxYYxyyyXYXXXyyyXYxxyyxYYY u xyyyyxYYY v XXYXYXXYYYXyyXXYYYYXyyXXYYYYXyy k 5 X 1 2 3 0 4 Y 1 0 4 2 3
+SEP W xxxyxyxxYYxyyyXYXXXyyyXYxxyyxYYY u xyyyyxYYY v XXXYYYYXyyXXYYYYXyyXXYYYYXyyXXY k 8 X 1 2 3 4 0 6 7 5 Y 0 5 3 6 2 4 7 1
+SEP W xxxxyxYYXXXyyxYXYXYYxxxyyXXyXy u xxxxyXXXy v XXXXYxYxYXXXXYxYxYXXXXYxYxYXXXY k 7 X 1 2 3 4 5 6 0 Y 0 3 2 5 6 4 1
+SEP W xxxxyxYYXXXyyxYXYXYYxxxyyXXyXy u xxxxyXXXy v XXXXYxYxYXXXXYxYxYXXXXYxYxYXyXY k 7 X 1 2 3 4 5 6 0 Y 0 3 2 5 6 4 1
+SEP W xxxxyxYYXXXyyxYXYXYYxxxyyXXyXy u xxxxyXXXy v XXXXYxYxYXXXXYxYxYXXXXYxYxyXY k 7 X 1 2 3 4 5 6 0 Y 0 6 1 2 5 4 3
+SEP W xxxxyxYYXXXyyxYXYXYYxxxyyXXyXy u xxxxyXXXy v XXXXYxYxYXXXXYxYxYXXXXYxYxxyyXY k 7 X 1 2 3 4 0 5 6 Y 3 4 5 1 6 0 2
+SEP W xxxyXYXXYYxxxyyXyXyxYYXXXyyy u xxxxYXXXY v XXXXyyyxxxyXYXXyxxxyXYXXyxxxyXY k 5 X 1 2 3 4 0 Y 0 3 4 1 2
+SEP W xxxyXYXXYYxxxyyXyXyxYYXXXyyy u xxxxYXXXY v XXXYYYxyxxyxYXXXYxxyxYXXXYxxyxY k 5 X 1 2 3 4 0 Y 0 3 4 1 2
+SEP W xxxyxxyyXyxYxYXYXXXyXyyyxYYxY u xyXyXyxYxY v XXYYXyXyXYxYYXyXyXYxYYXyXyXYxYY k 5 X 1 2 0 3 4 Y 1 2 3 4 0
+SEP W xxxyxxyyXyxYxYXYXXXyXyyyxYYxY u xyXyXyxYxY v XYYXyXyXYxYYXyXyXYxYYXyXyXYxYY k 5 X 1 2 0 3 4 Y 1 2 3 4 0
+SEP W xxxyxxyyXyxYxYXYXXXyXyyyxYYxY u xyXyXyxYxY v XXYxyxyXyXYxYYXyXyXYxYYXyXyXYxYY k 6 X 1 2 0 4 5 3 Y 0 2 3 4 5 1
+SEP W xxxyxxyXYXXXyXyyyxxYxyXyXYYxY u xyXyXyxYxY v XXYXXYxYxYXyXXYxYxYXyXXYxYxYXy k 5 X 1 2 3 4 0 Y 1 3 0 4 2
+SEP W xxxyxxyXYXXXyXyyyxxYxyXyXYYxY u xyXyXyxYxY v XXYxYXyyxYxYXyXXYxYxYXyXXYxYxYXy k 5 X 1 2 3 4 0 Y 1 3 0 4 2
+SEP W xxxyxxyXYXXXyXyyyxxYxyXyXYYxY u xyXyXyxYxY v XXYYXXYxYxYXyXXYxYxYXyXXYxYxYXy k 8 X 1 2 3 4 5 6 7 0 Y 0 6 4 1 7 3 2 5
+SEP W xxxyxxYXXYxyXXYXXXYXyXyXYYY u xxxyxxxyXYXXXYXy v XXXyyyxYxYxyyyyxYxYxyyyyxYxYxyxY k 8 X 1 2 3 4 5 6 7 0 Y 0 3 2 7 5 6 4 1
+SEP W xxxyxxYXXYxyXXYXXXYXyXyXYYY u xxxyxxxyXYXXXYXy v XYYYYXyXyXYYYYXyXyXYYYYYXyXy k 8 X 1 2 3 4 5 6 7 0 Y 0 3 2 7 5 6 4 1
+SEP W xxxxyyxxxYxyXyXyXXXYYYXXYY u xxxxYXXXY v XXXXXXXXyyxxyXXXXyyxxyXXXXyyxxy k 6 X 1 2 3 4 0 5 Y 0 1 2 4 5 3
+SEP W xxxxyyxxxYxyXyXyXXXYYYXXYY u xxxxYXXXY v XXXXXXyyxxyXXXXyyxxyXXXXyyxxy k 6 X 1 2 3 4 0 5 Y 0 1 2 4 5 3
+SEP W xxxxyyxxxYxyXyXyXXXYYYXXYY u xxxxYXXXY v XXXXyyxxyXXXXyyxxyXXXXyyxxyXXXy k 6 X 1 2 3 4 0 5 Y 0 1 2 4 5 3
+SEP W xxxxyyxxxYxyXyXyXXXYYYXXYY u xxxxYXXXY v XXXXyyxxyXXXXyyxxyXXXXyyxxyXY k 6 X 1 2 3 4 0 5 Y 0 1 2 4 5 3
+SEP W xxxxyyxxxYxyXyXyXXXYYYXXYY u xxxxYXXXY v XXXXyyxxyXXXXyyxxyXXXXyyxxyyXYY k 6 X 1 2 3 4 0 5 Y 0 1 2 4 5 3
+SEP W xxxxyyxxxYxyXyXyXXXYYYXXYY u xxxxYXXXY v XXXXyyxxyXXXXyyxxyXXXXyyxxyXXXY k 8 X 1 2 3 4 5 6 7 0 Y 0 2 3 4 6 7 1 5
+SEP W xxxxyyxxxYxyXyXyXXXYYYXXYY u xxxxYXXXY v XXXXyyxxyXXXXyyxxyXXXXyyxxyXXYY k 8 X 1 2 3 4 5 0 7 6 Y 2 4 6 5 1 7 3 0
+SEP W xxxxyXYXXXyyyxxxyXYxYxYXyXXXYYY u xxxxYXXXY v XXyxYYxyXyXyxYYxyXyXyxYYxyXyXyxY k 6 X 1 2 3 4 0 5 Y 0 3 2 1 5 4
+SEP W xxxxyXYXXXyyyxxxyXYxYxYXyXXXYYY u xxxxYXXXY v XYxYxYXyXyXYxYxYXyyXYxYxYXyy k 6 X 1 2 3 4 0 5 Y 0 3 2 1 5 4
+SEP W xxxxyXYXXXyyyxxxyXYxYxYXyXXXYYY u xxxxYXXXY v XYxYxYXyXyyXYxYxYXyyXYxYxYXyy k 6 X 1 2 3 4 0 5 Y 0 3 2 1 5 4
+SEP W xxxxyXYXXXyyyxxxyXYxYxYXyXXXYYY u xxxxYXXXY v XYxYxYXyxyXYxYxYXyyXYxYxYXyy k 6 X 1 2 3 4 0 5 Y 0 3 2 1 5 4
+SEP W xxxxyXYXXXyyyxxxyXYxYxYXyXXXYYY u xxxxYXXXY v XYxYxYXyyXYxYxYXyyXYxYxYXyyXy k 6 X 1 2 3 4 0 5 Y 0 3 2 1 5 4
+SEP W xxxxyyxxyxYXXXYYYXXXXyyXYxYxYY u xxxxYXXXY v XXXYYxyyxxyxYXXXYxxyxYXXXYxxyxY k 5 X 1 2 3 4 0 Y 0 1 4 2 3
+SEP W xxxxxyxxxyxYXYYYxyyyXyXYXXXYXXy u xxxyxxxyXYXXXYXy v XXYYYxyyyXXYYYxyyyXXYxYXYYYxyyy k 4 X 1 2 3 0 Y 0 3 1 2
+SEP W xxxxxyxxxyxYXYYYxyyyXyXYXXXYXXy u xxxyxxxyXYXXXYXy v XXYYYxyyyXXYYYxyyyXyXYxYXYYYxyyy k 4 X 1 2 3 0 Y 0 3 1 2
+SEP W xxxxxyxxxyxYXYYYxyyyXyXYXXXYXXy u xxxyxxxyXYXXXYXy v XXYYYXXYYYxyyyXXYYYxyyyXXYYYxyyy k 7 X 1 2 3 4 5 6 0 Y 1 3 6 2 0 4 5
+SEP W xxxxxyxxxyxYXYYYxyyyXyXYXXXYXXy u xxxyxxxyXYXXXYXy v XXYYYxyyyXXYYYxyyyXYXYYYxyyy k 7 X 1 2 3 4 5 6 0 Y 1 3 6 2 0 4 5
+SEP W xxxxxyxxxyxYXYYYxyyyXyXYXXXYXXy u xxxyxxxyXYXXXYXy v XXYYXXYYYxyyyXXYYYxyyyXXYYYxyyy k 7 X 1 2 0 4 5 3 6 Y 0 2 3 5 6 1 4
+SEP W xxxxxxxyXXYXyXXXXyyyyXyxYYYxYYYY u xxxxYXXXY v XXXYxxxYxyxxYXXXYxyxxYXXXYxyxxY k 4 X 1 2 3 0 Y 0 1 3 2
+SEP W xxxxxxxyXXYXyXXXXyyyyXyxYYYxYYYY u xxxxYXXXY v XXXYxyxYxyxxYXXXYxyxxYXXXYxyxxY k 7 X 1 2 3 0 5 4 6 Y 1 6 4 5 2 3 0
+SEP W xxxxyxYYYxxxyxYXYXYXXXyyyXXyXy u xxxxyXXXy v XXXXYxYxYXXXXYxYxYXXXXYxYxYXXXY k 7 X 1 2 3 4 5 6 0 Y 1 5 0 2 6 4 3
+SEP W xxxxyxYYYxxxyxYXYXYXXXyyyXXyXy u xxxxyXXXy v XXXXYxYxYXXXXYxYxYXXXXYxYxYXyXY k 7 X 1 2 3 4 5 6 0 Y 1 5 0 2 6 4 3
+SEP W xxxxyxYYYxxxyxYXYXYXXXyyyXXyXy u xxxxyXXXy v XXXXYxYxYXXXXYxYxYXXXXYxYxxyyXY k 7 X 1 2 3 4 5 6 0 Y 1 5 0 2 6 4 3
+SEP W xxxxyxYYYxxxyxYXYXYXXXyyyXXyXy u xxxxyXXXy v XXXXYxYxYXXXXYxYxYXXXXYxYxyXY k 7 X 1 2 3 4 5 6 0 Y 1 5 0 2 6 4 3
+SEP W xxxxyxYYYxxxyxYXYXYXXXyyyXXyXy u xxxxyXXXy v XXXXYxYxYXXXXYxYxYXXXXYxYxyyyXY k 7 X 1 2 3 4 5 6 0 Y 1 5 0 2 6 4 3
+SEP W xxxxyyXXYYXYYYxxyxYXYXYXXyyyxyyy u xxxyXXy v XXXXYXXXYxxYYXXXXYxxYYXXXXYxxYY k 8 X 1 2 3 4 0 6 5 7 Y 0 2 1 4 7 3 5 6
+SEP W xxxyxxyyyxYYxxyXXYXXXYXyyxYxy u xxxyxxxyXYXXXYXy v XXYYXXyyXYYYYXXyyXYYYYXXyyXYYYY k 8 X 1 2 3 0 5 6 7 4 Y 0 4 2 6 5 1 7 3
+SEP W xxxyxxyyyxYYxxyXXYXXXYXyyxYxy u xxxyxxxyXYXXXYXy v XXYYYXXyyXYYYYXXyyXYYYYXXyyXYYY k 8 X 1 2 3 0 5 6 7 4 Y 0 4 2 6 5 1 7 3
+SEP W xxxyxxyyyxYYxxyXXYXXXYXyyxYxy u xxxyxxxyXYXXXYXy v XXYxxYXXyyXYYYYXXyyXYYYYXXyyXYYY k 8 X 1 2 3 0 5 4 7 6 Y 1 4 3 6 2 7 0 5
+SEP W xxxyxxyyyxYYxxyXXYXXXYXyyxYxy u xxxyxxxyXYXXXYXy v XXyyXYYYYXXyyXYYYYXXyyXYYYYY k 8 X 1 2 3 0 5 4 7 6 Y 1 4 3 6 2 7 0 5
+SEP W xxxxyxyyyXyyXYxYYYXYXXXyyxYXYXY u xyxyxYXYXY v XXyyxYXYXYxyyxYXYXYxyyxYXYXYxyy k 5 X 1 2 0 3 4 Y 2 0 3 4 1
+SEP W xxxxyxyyyXyyXYxYYYXYXXXyyxYXYXY u xyxyxYXYXY v XYXYxyyxYXYXYxyyxYXYXYxyyxyyxY k 5 X 1 2 0 3 4 Y 2 0 3 4 1
+SEP W xxxxyxyyyXyyXYxYYYXYXXXyyxYXYXY u xyxyxYXYXY v XXXYYXyxyxyXYYXyxyxyXYYXyxyxyXYY k 7 X 1 2 3 4 0 5 6 Y 0 2 5 6 1 4 3
+SEP W xxxxyxyyyXyyXYxYYYXYXXXyyxYXYXY u xyxyxYXYXY v XXXyyxYXYXYxyyxYXYXYxyyxYXYXYxyy k 7 X 1 2 3 4 0 5 6 Y 0 2 5 6 1 4 3
+SEP W xxxxyxyyyXyyXYxYYYXYXXXyyxYXYXY u xyxyxYXYXY v XXYYXyxyxyXYYXyxyxyXYYXyxyxyXYY k 7 X 1 2 3 4 0 5 6 Y 0 2 5 6 1 4 3
+SEP W xxxxyxyyyXyyXYxYYYXYXXXyyxYXYXY u xyxyxYXYXY v XYXYxyyXyyxYXYXYxyyxYXYXYxyyxY k 7 X 1 2 3 4 0 5 6 Y 0 2 5 6 1 4 3
+SEP W xxxxyxyyyXyyXYxYYYXYXXXyyxYXYXY u xyxyxYXYXY v XYXYxyyxYXYXYxyyxYXYXYxyyyyxY k 8 X 1 2 3 4 5 6 0 7 Y 1 4 7 6 5 2 3 0
+SEP W xxxxyyxxYYYYXXXYYYXyxYXyXyXYxyyy u xyyyxYYYY v XXYYXyyxxyyyyXXYYXyyyyXXYYXyyyy k 5 X 1 2 0 3 4 Y 2 3 4 0 1
+SEP W xxxxyyxxYYYYXXXYYYXyxYXyXyXYxyyy u xyyyxYYYY v XXYYXyyyyXXYYXyyyyXXYYXyyyyyy k 5 X 1 2 0 3 4 Y 2 3 4 0 1
+SEP W xxxxyyxxYYYYXXXYYYXyxYXyXyXYxyyy u xyyyxYYYY v XXXYxyyxxYYYYxyyxxYYYYxyyxxYYYY k 5 X 1 0 3 2 4 Y 1 2 3 4 0
+SEP W xxxxyyxxYYYYXXXYYYXyxYXyXyXYxyyy u xyyyxYYYY v XXYYXyxyyyyXXYYXyyyyXXYYXyyyy k 5 X 1 0 3 2 4 Y 1 2 3 4 0
+SEP W xxxxyyxxYYYYXXXYYYXyxYXyXyXYxyyy u xyyyxYYYY v XXYYXyyyXyyyyXXYYXyyyyXXYYXyyyy k 7 X 1 2 3 0 5 4 6 Y 0 2 4 5 6 3 1
+SEP W xxxxyyxxYYYYXXXYYYXyxYXyXyXYxyyy u xyyyxYYYY v XXYYXyyyxyyyyXXYYXyyyyXXYYXyyyy k 7 X 1 2 3 0 5 4 6 Y 0 2 4 5 6 3 1
+SEP W xxxxyyxxYYYYXXXYYYXyxYXyXyXYxyyy u xyyyxYYYY v XXYYXyyyyXXYYXyyyyXXYYXyyyyyyyy k 7 X 1 2 3 0 5 4 6 Y 0 6 4 5 2 1 3
+SEP W xxxyxxYXXYxyXXYXXXYXyXyyxYYYxxy u xxxyxxxyXYXXXYXy v XYXyXyyxYYYxyXyyxYYYxyXyyxYYYxy k 8 X 1 2 3 4 5 6 7 0 Y 2 0 6 5 7 4 1 3
+SEP W xxxyxxYXXYxyXXYXXXYXyXyyxYYYxxy u xxxyxxxyXYXXXYXy v XYYxYXyyyXYYxYXyyyXYYxYxYYxYXyyy k 8 X 1 2 3 4 5 6 7 0 Y 2 0 6 5 7 4 1 3
+SEP W xxxyxxYXXYxyXXYXXXYXyXyyxYYYxxy u xxxyxxxyXYXXXYXy v XXyXyyxYYYxyXyyxYYYxyXyyxYYYxy k 8 X 1 2 3 4 5 0 7 6 Y 0 3 4 2 5 6 7 1
+SEP W xxxyxxYXXYxyXXYXXXYXyXyyxYYYxxy u xxxyxxxyXYXXXYXy v XYYxYXyyyXYYxYXyyyXYYxYxYxYXyyy k 8 X 1 2 3 4 5 0 7 6 Y 0 3 4 2 5 6 7 1
+SEP W xxxyxxYXXYxyXXYXXXYXyXyyxYYYxxy u xxxyxxxyXYXXXYXy v XYYxYXyyyXYYxYXyyyXYYxYYxYxYXyyy k 8 X 1 2 3 4 5 0 7 6 Y 0 4 6 5 7 1 3 2
+SEP W xxxyxxyyXXYxyxyxxYYXXYXXyyyxYXYY u xyyyxYY v XXXyyxyXYYYXyyxyXYYYXyyxyXYYYxY k 4 X 1 2 3 0 Y 1 3 0 2
+SEP W xxxyxxyyXXYxyxyxxYYXXYXXyyyxYXYY u xyyyxYY v XYYYXyyxyXYYYXyyxyXYYYxYXyyxy k 4 X 1 2 3 0 Y 1 3 0 2
+SEP W xxxyxxyyXXYxyxyxxYYXXYXXyyyxYXYY u xyyyxYY v XYXyyxyXYYYXyyxyXYYYXyyxyXYYY k 5 X 1 2 0 4 3 Y 0 2 3 4 1
+SEP W xxyxyXyXXyxYxYXYXXyyXXYXyxyxY u xyxyxYXYXY v XXYXyxyxyXXYXyxyxyXXYXyxyxyXXy k 8 X 1 2 3 4 5 6 7 0 Y 0 2 6 7 5 4 1 3
+SEP W xxyxyXyXXyxYxYXYXXyyXXYXyxyxY u xyxyxYXYXY v XXYXyxyxyXXYXyxyxyXXYXyxyxyXXyy k 8 X 1 2 3 4 5 6 7 0 Y 0 2 6 7 5 4 1 3
+UNSEP W xxxyxxyyXXyXXYYxxYYXXYXXyyyxYXYY u xyyyxYY v XXyyyxYXYYxyyyxYXYYxyyyxYXYYxyy
+UNSEP W xxxyxxyyXXyXXYYxxYYXXYXXyyyxYXYY u xyyyxYY v XYYYXYYYXyyxyXYYYXyyxyXYYYXyyxy
+UNSEP W xxxyxxyyXXyXXYYxxYYXXYXXyyyxYXYY u xyyyxYY v XYYYXyyxyXYYYXyyxyXYYYYYXyyxy
+UNSEP W xxxyxxyyXXyXXYYxxYYXXYXXyyyxYXYY u xyyyxYY v XYYYXyyxyXYYYXyyxyXYYYxYXyyxy
+UNSEP W xxxyxxyyXXyXXYYxxYYXXYXXyyyxYXYY u xyyyxYY v XYYYXyyxyXYYYXyyxyXYYYxYYYXyyxy
+SEP W xxxyxxxyxxyyXyxyyXXYYxxYYXXYXy u xyyyxYY v XXYYxxYYxyxyyXXYYxyxyyXXYYxyxyy k 8 X 1 2 3 4 5 0 7 6 Y 0 3 2 6 1 7 4 5
+SEP W xxxyxxyyXXyXXYYxxYYXXYXXYYxYXyyy u xyyyxYY v XYYYXYYYxyXyyXYYYxyXyyXYYYxyXyy k 8 X 1 2 3 4 5 0 7 6 Y 0 2 6 3 5 7 1 4
