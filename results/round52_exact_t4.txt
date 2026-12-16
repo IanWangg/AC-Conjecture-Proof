@@ -1,0 +1,1153 @@
+# Round 52 exact: rigorous T_4 (Lemma NP_4; research/round-52-exact.md section 3) on the seven sigma_max = 4 split files
+# filter: experiments/round52_exact_t4patch.py experiments/round49_exact_tile.cpp tile4r.cpp (two changes: no pocket tiles, no hanging-disc condition)
+# run: tile4r cand split/X_s4.txt L 4 ; tally: experiments/round52_exact_t4tally.py (DR2^full verdicts of Rounds 49-50; per-verdict counts checked
+# against each file's certify3 summary).  S4-NONE = DR2 EXACT1 and no T_4-tileable weak C4 candidate (no partner with sigma <= 2 other than u,
+# none with sigma = 4; the sigma = 3 component of these lines is not examined).
+## (1) per-pair tallies
+### v20b_b27
+# round52_exact_t4tally.py /tmp/claude-0/s/481689775154/scratchpad/exact52/t4/cand4r_v20b_b27.out results/round49_exact_sigma4_b27.txt (3) results/round49_exact_sigma4_b27.txt
+T4R W xxxxxxyXXXXXYXyXYY u xyyyyxY lines 28 dr2 U3SITE weakC4 119 T4kept 70 r49kept 77 common 70 U3SITE
+T4R W xxxxxxyXXXXXYYXyXY u xyyyyxY lines 28 dr2 U3SITE weakC4 119 T4kept 71 r49kept 71 common 71 U3SITE
+T4R W xxxxxxyXXXXXYXyyXY u xyxYYYY lines 2 dr2 EXACT1 weakC4 24 T4kept 17 r49kept 17 common 17 S4-OPEN
+T4R W xxxxxxxyXXXXYYYXYXy u xyxYYYY lines 2 dr2 EXACT1 weakC4 0 T4kept 0 r49kept 0 common 0 S4-NONE
+T4R W xxxxxxyXXXXYxYYXYXy u xyxYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 r49kept 0 common 0 S4-NONE
+T4R W xxxxxxyXXXXyxYxYYXY u xyxYxYxYxY lines 92 dr2 EXACT1 weakC4 3 T4kept 0 r49kept 0 common 0 S4-NONE
+T4R W xxxxyxYxyyXXXXYxYXXy u xyyyyxY lines 1 dr2 U3SITE weakC4 119 T4kept 22 r49kept 23 common 22 U3SITE
+T4R W xxxxyXXYxYXXXXyxYxyy u xyyyyxY lines 3 dr2 U3SITE weakC4 119 T4kept 22 r49kept 23 common 22 U3SITE
+T4R W xxxxxxyxYYxyXXXXXy u xxyxxyxxyxYxy lines 140 dr2 EXACT1 weakC4 47 T4kept 23 r49kept 23 common 23 S4-OPEN
+T4R W xxxxxxxyxyyXyXYXXXXXY u xyyyyxY lines 1 dr2 EXACT1 weakC4 6 T4kept 0 r49kept 0 common 0 S4-NONE
+T4R W xxxxxxxxyxyyXyXYXXXXY u xyxyxyxyxY lines 36 dr2 EXACT1 weakC4 3 T4kept 0 r49kept 0 common 0 S4-NONE
+T4R W xxxxxxxyXXXYxYYXYXy u xyxYxYxYxY lines 8 dr2 EXACT1 weakC4 0 T4kept 0 r49kept 0 common 0 S4-NONE
+T4R W xxxxxxxyXXXyxYxYYXY u xxYxxYxxYxyxY lines 40 dr2 EXACT1 weakC4 3 T4kept 0 r49kept 0 common 0 S4-NONE
+T4R W xxxxxxxyXXXXyXYXyy u xyxyyyyyy lines 1 dr2 EXACT1 weakC4 6 T4kept 0 r49kept 0 common 0 S4-NONE
+T4R W xxxxxxxyXXXXyyXYXy u xyxyyyyyy lines 1 dr2 EXACT1 weakC4 7 T4kept 0 r49kept 0 common 0 S4-NONE
+T4R W xxxxyXXXXYxxxYxYYXY u xYxYxYxYxYYY lines 26 dr2 EXACT1 weakC4 0 T4kept 0 r49kept 0 common 0 S4-NONE
+T4R W xxxxxxyXXXXYxyxyyXy u xyxyxyxyxyyy lines 26 dr2 EXACT1 weakC4 0 T4kept 0 r49kept 0 common 0 S4-NONE
+T4R W xxxyXXYxYXXYXyXYYxxyXy u xyyyyxY lines 1 dr2 U3SITE weakC4 119 T4kept 22 r49kept 23 common 22 U3SITE
+T4R W xxxyXXYxYXXYYXyXYxxyXy u xyyyyxY lines 1 dr2 U3SITE weakC4 119 T4kept 22 r49kept 23 common 22 U3SITE
+T4R W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY lines 40 dr2 EXACT1 weakC4 47 T4kept 0 r49kept 0 common 0 S4-NONE
+T4R W xxxyxYYxyXXXyxyXXYxYXY u xyxYYYY lines 1 dr2 EXACT1 weakC4 23 T4kept 4 r49kept 4 common 4 S4-OPEN
+T4R W xxxxxxxyxYxYYXYXXXXXy u xyxYxYxYxY lines 4 dr2 EXACT1 weakC4 0 T4kept 0 r49kept 0 common 0 S4-NONE
+T4R W xxxxxyxYXyyXXXXXYxYXXy u xxxxxxYXXXXXY lines 1 dr2 EXACT1 weakC4 23 T4kept 4 r49kept 4 common 4 S4-OPEN
+T4R W xxxxxyxxxxxYxyxYY u xxxxxxxxxxxxxxxxxYxxxxxxY lines 23 dr2 SKIP-BUDGET weakC4 8 T4kept 3 r49kept 3 common 3 SKIP-BUDGET
+T4R W xxxxxxyxxxxxxYXyXYY u xxxxxxxxxxxxxxxxYxxxxxY lines 23 dr2 SKIP-BUDGET weakC4 8 T4kept 3 r49kept 3 common 3 SKIP-BUDGET
+T4R W xxxxxxxxyxYxYYXYXXXXy u xxYxxYxxYxyxY lines 3 dr2 EXACT1 weakC4 0 T4kept 0 r49kept 0 common 0 S4-NONE
+T4R W xxxxxxxyXXXyxyyXyXY u xyxyxyxyxyyy lines 7 dr2 EXACT1 weakC4 0 T4kept 0 r49kept 0 common 0 S4-NONE
+T4R W xxxxxxxxyxyyXyXYXXXXy u xyxyxyxyxyyy lines 7 dr2 EXACT1 weakC4 0 T4kept 0 r49kept 0 common 0 S4-NONE
+T4R W xxxyyxxyyxyyxyXXYYXXYYY u xyxyxyxyxY lines 14 dr2 EXACT1 weakC4 4 T4kept 0 r49kept 0 common 0 S4-NONE
+T4R W xxxyXyxyxYxYxYXYXyXyXYXYxyy u xxxxxyy lines 1 dr2 EXACT1 weakC4 8 T4kept 0 r49kept 0 common 0 S4-NONE
+T4R W xxxyXyxYxYxyxYXYXYXyXyXYxyy u xxxxxyy lines 1 dr2 EXACT1 weakC4 8 T4kept 0 r49kept 0 common 0 S4-NONE
+T4R W xxxyXYxyxYxYxYXYXyXyXYXyxyy u xxxxxyy lines 1 dr2 EXACT1 weakC4 8 T4kept 0 r49kept 0 common 0 S4-NONE
+T4R W xxxyXYxYxyxYxYXYXyXYXyXyxyy u xxxxxyy lines 1 dr2 EXACT1 weakC4 8 T4kept 0 r49kept 0 common 0 S4-NONE
+T4R W xxxyXYxYxYxyxYXYXYXyXyXyxyy u xxxxxyy lines 1 dr2 EXACT1 weakC4 8 T4kept 0 r49kept 0 common 0 S4-NONE
+T4R W xxxyXXYxYXYxxyxYXyyXXyxyXy u xxyyxyXyxyXyxyXXYxYXY lines 1 dr2 SKIP-BUDGET weakC4 24 T4kept 5 r49kept 5 common 5 SKIP-BUDGET
+T4R W xxxxxxyxxxxxxYXyXYY u XXXXXyXXXXXyXXXXXXXXXXX lines 1 dr2 SKIP-BUDGET weakC4 8 T4kept 3 r49kept 3 common 3 SKIP-BUDGET
+T4R W xxxxxyxxxxxYxyxYY u xxxxxxxxxxxxYxxxxxxYxxxxx lines 1 dr2 SKIP-BUDGET weakC4 8 T4kept 3 r49kept 3 common 3 SKIP-BUDGET
+T4R W xxxxxyxxxxxYxyxYY u xxxxxxxxxxxYxxxxxxYxxxxxx lines 1 dr2 SKIP-BUDGET weakC4 8 T4kept 3 r49kept 3 common 3 SKIP-BUDGET
+T4R W xxxxxxyxxxxxxYXyXYY u XXXXXXyXXXXXyXXXXXXXXXX lines 1 dr2 SKIP-BUDGET weakC4 8 T4kept 3 r49kept 3 common 3 SKIP-BUDGET
+T4R W xxxyxYYxyXXXyxyXyxxYXY u xxyxxyxxyxYxy lines 1 dr2 EXACT1 weakC4 47 T4kept 8 r49kept 8 common 8 S4-OPEN
+# DR2 verdicts match the certify3 summary: pairs {'EXACT1': 27, 'SKIP-BUDGET': 7, 'U3SITE': 6} lines {'EXACT1': 459, 'SKIP-BUDGET': 51, 'U3SITE': 62}
+# S4-NONE pairs 22 lines 314 weakC4 119 T4kept 0 (Round 49 heuristic T4 kept 0)
+# S4-OPEN pairs 5 lines 145 weakC4 164 T4kept 56 (Round 49 heuristic T4 kept 56)
+# SKIP-BUDGET pairs 7 lines 51 weakC4 72 T4kept 23 (Round 49 heuristic T4 kept 23)
+# U3SITE pairs 6 lines 62 weakC4 714 T4kept 229 (Round 49 heuristic T4 kept 240)
+# total pairs 40 lines 572 weakC4 1069 T4kept 308
+### v20b_b25
+# round52_exact_t4tally.py /tmp/claude-0/s/481689775154/scratchpad/exact52/t4/cand4r_v20b_b25.out results/round50_exact_dr2.txt v20b_b25_s4
+T4R W xxxxxxyXXXXXYXyXYY u xyyyyxY lines 16 dr2 U3SITE weakC4 3 T4kept 3 U3SITE
+T4R W xxxxxxyXXXXXYYXyXY u xyyyyxY lines 18 dr2 U3SITE weakC4 3 T4kept 3 U3SITE
+T4R W xxxxxxyXXXXXYXyyXY u xyxYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXYYYXYXy u xyxYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyXXXXYxYYXYXy u xyxYYYY lines 2 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyXXXXyxYxYYXY u xyxYxYxYxY lines 24 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyxYxyyXXXXYxYXXy u xyyyyxY lines 1 dr2 U3SITE weakC4 3 T4kept 3 U3SITE
+T4R W xxxxyXXYxYXXXXyxYxyy u xyyyyxY lines 1 dr2 U3SITE weakC4 3 T4kept 3 U3SITE
+T4R W xxxxxxyxYYxyXXXXXy u xxyxxyxxyxYxy lines 38 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyxyyXyXYXXXXXY u xyyyyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyxyyXyXYXXXXY u xyxyxyxyxY lines 5 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXYxYYXYXy u xyxYxYxYxY lines 2 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXyxYxYYXY u xxYxxYxxYxyxY lines 9 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXyXYXyy u xyxyyyyyy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXyyXYXy u xyxyyyyyy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyXXXXYxxxYxYYXY u xYxYxYxYxYYY lines 7 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyXXXXYxyxyyXy u xyxyxyxyxyyy lines 8 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyXXYxYXXYXyXYYxxyXy u xyyyyxY lines 1 dr2 U3SITE weakC4 3 T4kept 3 U3SITE
+T4R W xxxyXXYxYXXYYXyXYxxyXy u xyyyyxY lines 1 dr2 U3SITE weakC4 3 T4kept 3 U3SITE
+T4R W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY lines 8 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxYYxyXXXyxyXXYxYXY u xyxYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyxYxYYXYXXXXXy u xyxYxYxYxY lines 2 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxyxYXyyXXXXXYxYXXy u xxxxxxYXXXXXY lines 2 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxyxxxxxYxyxYY u xxxxxxxxxxxxxxxxxYxxxxxxY lines 8 dr2 SKIP-BUDGET weakC4 0 T4kept 0 SKIP-BUDGET
+T4R W xxxxxxyxxxxxxYXyXYY u xxxxxxxxxxxxxxxxYxxxxxY lines 14 dr2 SKIP-BUDGET weakC4 0 T4kept 0 SKIP-BUDGET
+T4R W xxxxxxxxyxYxYYXYXXXXy u xxYxxYxxYxyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyxyyXyXYXXXXy u xyxyxyxyxyyy lines 2 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyyxxyyxyyxyXXYYXXYYY u xyxyxyxyxY lines 1 dr2 EXACT1 weakC4 1 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXyxyyXyXY u xyxyxyxyxyyy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxyxxxxxYxyxYY u xxxxxxxxxxxxYxxxxxxYxxxxx lines 1 dr2 SKIP-BUDGET weakC4 0 T4kept 0 SKIP-BUDGET
+T4R W xxxyxYYxyXXXyxyXyxxYXY u xxyxxyxxyxYxy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+# DR2 verdicts match the certify3 summary: pairs {'EXACT1': 22, 'SKIP-BUDGET': 3, 'U3SITE': 6} lines {'EXACT1': 119, 'SKIP-BUDGET': 23, 'U3SITE': 38}
+# S4-NONE pairs 22 lines 119 weakC4 1 T4kept 0
+# SKIP-BUDGET pairs 3 lines 23 weakC4 0 T4kept 0
+# U3SITE pairs 6 lines 38 weakC4 18 T4kept 18
+# total pairs 31 lines 180 weakC4 19 T4kept 18
+### v20b_b26
+# round52_exact_t4tally.py /tmp/claude-0/s/481689775154/scratchpad/exact52/t4/cand4r_v20b_b26.out results/round50_exact_dr2.txt v20b_b26_s4
+T4R W xxxxxxyXXXXXYXyXYY u xyyyyxY lines 24 dr2 U3SITE weakC4 3 T4kept 3 U3SITE
+T4R W xxxxxxyXXXXXYYXyXY u xyyyyxY lines 26 dr2 U3SITE weakC4 3 T4kept 3 U3SITE
+T4R W xxxxxxyXXXXXYXyyXY u xyxYYYY lines 5 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXYYYXYXy u xyxYYYY lines 2 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyXXXXYxYYXYXy u xyxYYYY lines 2 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyXXXXyxYxYYXY u xyxYxYxYxY lines 125 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyxYxyyXXXXYxYXXy u xyyyyxY lines 1 dr2 U3SITE weakC4 3 T4kept 3 U3SITE
+T4R W xxxxyXXYxYXXXXyxYxyy u xyyyyxY lines 1 dr2 U3SITE weakC4 3 T4kept 3 U3SITE
+T4R W xxxxxxyxYYxyXXXXXy u xxyxxyxxyxYxy lines 40 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyxyyXyXYXXXXXY u xyyyyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyxyyXyXYXXXXY u xyxyxyxyxY lines 34 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXYxYYXYXy u xyxYxYxYxY lines 25 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXyxYxYYXY u xxYxxYxxYxyxY lines 13 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXyXYXyy u xyxyyyyyy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXyyXYXy u xyxyyyyyy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyXXXXYxxxYxYYXY u xYxYxYxYxYYY lines 38 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyXXXXYxyxyyXy u xyxyxyxyxyyy lines 39 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyXXYxYXXYXyXYYxxyXy u xyyyyxY lines 1 dr2 U3SITE weakC4 3 T4kept 3 U3SITE
+T4R W xxxyXXYxYXXYYXyXYxxyXy u xyyyyxY lines 1 dr2 U3SITE weakC4 3 T4kept 3 U3SITE
+T4R W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY lines 8 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxYYxyXXXyxyXXYxYXY u xyxYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyxYxYYXYXXXXXy u xyxYxYxYxY lines 5 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxyxYXyyXXXXXYxYXXy u xxxxxxYXXXXXY lines 5 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxyxxxxxYxyxYY u xxxxxxxxxxxxxxxxxYxxxxxxY lines 22 dr2 SKIP-BUDGET weakC4 0 T4kept 0 SKIP-BUDGET
+T4R W xxxxxxyxxxxxxYXyXYY u xxxxxxxxxxxxxxxxYxxxxxY lines 16 dr2 SKIP-BUDGET weakC4 0 T4kept 0 SKIP-BUDGET
+T4R W xxxxxxxxyxYxYYXYXXXXy u xxYxxYxxYxyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyxyyXyXYXXXXy u xyxyxyxyxyyy lines 6 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyyxxyyxyyxyXXYYXXYYY u xyxyxyxyxY lines 2 dr2 EXACT1 weakC4 1 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXyxyyXyXY u xyxyxyxyxyyy lines 7 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyXXYxYXYxxyxYXyyXXyxyXy u xxyyxyXyxyXyxyXXYxYXY lines 1 dr2 SKIP-BUDGET weakC4 0 T4kept 0 SKIP-BUDGET
+T4R W xxxxxyxxxxxYxyxYY u xxxxxxxxxxxxYxxxxxxYxxxxx lines 1 dr2 SKIP-BUDGET weakC4 0 T4kept 0 SKIP-BUDGET
+T4R W xxxyxYYxyXXXyxyXyxxYXY u xxyxxyxxyxYxy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+# DR2 verdicts match the certify3 summary: pairs {'EXACT1': 22, 'SKIP-BUDGET': 4, 'U3SITE': 6} lines {'EXACT1': 362, 'SKIP-BUDGET': 40, 'U3SITE': 54}
+# S4-NONE pairs 22 lines 362 weakC4 1 T4kept 0
+# SKIP-BUDGET pairs 4 lines 40 weakC4 0 T4kept 0
+# U3SITE pairs 6 lines 54 weakC4 18 T4kept 18
+# total pairs 32 lines 456 weakC4 19 T4kept 18
+### v22_b24
+# round52_exact_t4tally.py /tmp/claude-0/s/481689775154/scratchpad/exact52/t4/cand4r_v22_b24.out results/round49_exact_q3.txt v22_b24_s4
+T4R W xxxxxxyXXXXYxyyyxyXy u xyyyyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXXXYXyXYY u xyyyyxY lines 1 dr2 U3SITE weakC4 119 T4kept 70 U3SITE
+T4R W xxxxxxxyXXXXXXYYXyXY u xyyyyxY lines 1 dr2 U3SITE weakC4 119 T4kept 71 U3SITE
+T4R W xxxxxxxyXXXXXXYXyyXY u xyxYYYY lines 1 dr2 EXACT1 weakC4 23 T4kept 16 S4-OPEN
+T4R W xxxxxxxxyXXXXXYYYXYXy u xyxYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXXYxYYXYXy u xyxYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY lines 1 dr2 EXACT1 weakC4 36 T4kept 0 S4-NONE
+T4R W xxxxxxxyxyyXYxYXXXXXy u xyxyxyxyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyxyyXyxYXXXXXY u xyxyxyxyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXXXyyXyXYXY u xyyyyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXXXyXYYxYXY u xyxYxYxYxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyXXXXXyxYYxyy u xyxyxyxyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxyXYYXXXXyxxxYY u xyxYxYxYxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXYYXyxYY u xyxYxYxYxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXXyyXYYXy u xyxyxyxyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXXYYXyXYXyy u xyxYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxyXXXXXyxYxyyxYXXY u xyyyyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxyXXXXXyxYYxyxYXXY u xyxYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxyXXYxYXXXXXyxYxyy u xyyyyxY lines 1 dr2 U3SITE weakC4 119 T4kept 22 U3SITE
+T4R W xxxxxyxYxyyXXXXXYxYXXy u xyyyyxY lines 1 dr2 U3SITE weakC4 119 T4kept 22 U3SITE
+T4R W xxxxyXXXYxYXXXXYxyxYxyyy u xyyyyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxyXXXYxYXXXXyxYxyy u xyyyyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxyxYxyyXXXXYxYXXXy u xyyyyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyxYxyyyxYXXXXYxYXXXy u xyyyyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyxxYXXXXXXYXyxYYY u xxxxxxxYXXXXXXY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyXYYYxyXXXXXXyy u xxxxxxxyXXXXXXy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXXXXXyyXYXyXYY u xyxYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyXXXXyxYXyyXYXXY u xyxYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyXXXXYxYXXyXYYXy u xyyyyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxyXXXYxYXXXyXYYYxyXy u xyyyyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxyXXXYxYXXYXyXYYxyXy u xyyyyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyXXXXyxyXXYYxyxYxYXY u xyxYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyXXXXyxyXXYxyxYYxYXY u xyxYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyxYxyyXXXYxYXXXYxyXy u xyyyyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyXXXXyxyXYXyyXYxxYXY u xyxYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyXXYxYXXXYXyXYYxxyXy u xyyyyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyXXYxYXXXYYXyXYxxyXy u xyyyyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyXyxxyXXYxYXXXYYXyXY u xyyyyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyXXXYxYXXYXyXYYxxyXy u xyyyyxY lines 1 dr2 U3SITE weakC4 119 T4kept 22 U3SITE
+T4R W xxxxyXyxxyXXYxYXXXYXyXYY u xyyyyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyXXXYxYXXYYXyXYxxyXy u xyyyyxY lines 1 dr2 U3SITE weakC4 119 T4kept 22 U3SITE
+T4R W xxxxxxxxyXXXXXYYYYXYXyy u xyxYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyxYYYXyXXXXXXXyy u xxxxxxxYXXXXXXY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyxYYxyXXXXXXy u xxyxxyxxyxYxy lines 1 dr2 SKIP-BUDGET weakC4 47 T4kept 23 SKIP-BUDGET
+T4R W xxxxxxxyXXXXXXYXyXYYYXy u xyxyxyxyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXXXYYYXyXYXy u xyxyxyxyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXXXYYYXYXyXy u xyxyxyxyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxyXXXyxxyxYYxyXXXY u xxyxxyxxyxYxy lines 2 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxyXXyxYxYYXXXXXYxyyy u xyyyyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxyXXXXXyxxyxYYxyXY u xxyxxyxxyxYxy lines 2 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyxYYxyXXXXyxyXXYxYXY u xyxYYYY lines 1 dr2 EXACT1 weakC4 23 T4kept 4 S4-OPEN
+T4R W xxxxyXyxxYXXYxYXXXyXYYXy u xyyyyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyxyxYXXXXyxYYYxyXXXY u xyxYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyXYYYxyXXXXXXyy u xxxxxxyXyyXXXXXXy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXXXyyyXyXY u xYxYYYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyyxyXXXXXXYYXYYY u xxxxxxxyXXXXXXYYYY lines 1 dr2 U3SITE weakC4 0 T4kept 0 U3SITE
+T4R W xxxxxxxyxyyXXXXXXYYYXYY u xxxxxxxyXXXXXXYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXXXyXYXYYYXY u xyxyxyxyxyyy lines 1 dr2 U3SITE weakC4 0 T4kept 0 U3SITE
+T4R W xxxxxxxyXXXXXXyXYYYXYXY u xyxyxyxyxyyy lines 1 dr2 U3SITE weakC4 0 T4kept 0 U3SITE
+T4R W xxxxxxxyxYYYXyXXXXXXXyy u xxxxxxxyxyyXXXXXXXy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyxYYXYxYXXXXXy u xyxYxYxYxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyxYXyyXXXXXXYxYXXy u xxxxxxxYXXXXXXY lines 1 dr2 SKIP-BUDGET weakC4 23 T4kept 4 SKIP-BUDGET
+T4R W xxxxxxxyXXXXXYxYxyxyy u xxyxxyxxyxYxy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyxxxxxxYxyxYY u xxxxxxxxxxxxxxxxxxxxYxxxxxxxY lines 1 dr2 SKIP-BUDGET weakC4 8 T4kept 3 SKIP-BUDGET
+T4R W xxxxxxxyxxxxxxxYXyXYY u xxxxxxxxxxxxxxxxxxxYxxxxxxY lines 1 dr2 SKIP-BUDGET weakC4 8 T4kept 3 SKIP-BUDGET
+T4R W xxxxxxyXYxyxYYxxxxxxyy u xxxxxxxxxxxxxxxxxxxyxxxxxxy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyxYxyyXXXXXyxYXXY u xxxxxxxxyXXXXXy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyxYxYYXXXXXYxyXXy u xxxxxxxxYXXXXXY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXXXYXYYYXyXy u xyxyxyxyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXXXXXYYxxYYXy u xyxYxYxYxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY lines 1 dr2 EXACT1 weakC4 49 T4kept 0 S4-NONE
+T4R W xxxxxxxxyxyXyyxYXXXXXXY u xyxyxyxyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyxYxYYXYXXXXXXy u xyxYxYxYxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXXXyXyyxYXY u xyxyxyxyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxxyXXXXyyyyXYXYY u xyxyxyxyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXXyxYxYYXXY u xxYxxYxxYxyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXXXXyxYxYYY u xxYxxYxxYxyxY lines 2 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyxYXyXYYYXXXXXXXy u xyyyyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxyxyyXyxxYXXXXXyxYY u xyxyxyxyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyXXXXXYYXXyyXYXyy u xyxYxYxYxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxxyxyyXyXYXXXXXY u xyxyxyxyxY lines 2 dr2 SKIP-BUDGET weakC4 36 T4kept 0 SKIP-BUDGET
+T4R W xxxxxxxxyXXXXYxYYXYXy u xyxYxYxYxY lines 1 dr2 SKIP-BUDGET weakC4 0 T4kept 0 SKIP-BUDGET
+T4R W xxxxxxyXYYYxyXXXXXXyy u xxxxxxyyxyXXXXXXy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy lines 1 dr2 EXACT1 weakC4 33 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXyyXYxyy u xyxyxyxyxyyy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyXXXXXXyyXYXYYxYYY u xyxyyyyyy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyxYxYXYYYXXXXXXy u xYxYYYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXXXXyXYXyy u xyxyyyyyy lines 1 dr2 EXACT1 weakC4 6 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXXXXyyXYXy u xyxyyyyyy lines 1 dr2 EXACT1 weakC4 6 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXXXyyyXyXYXY u xYxYxYxYxYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXXXyXyyyXYXY u xYxYxYxYxYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXXXyyyXYXyXY u xYxYxYxYxYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXXXyXYXyyyXY u xYxYxYxYxYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyxYYYXyXXXXXXXyy u xxxxxxxyyXyXXXXXXXy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyxyyXyxYXXXXXy u xyxyxyxyxyyy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXXXXYYXyyxyyy u xyxyxyxyxyyy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXYYXYxYY u xYxYxYxYxYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXYYXXyyyxyy u xyxyxyxyxyyy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyXXXyyXYYXYxxxYYxxYY u xYxYxYxYxYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXYYXyxyyyy u xyxyxyxyxyyy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxxyXXXXXYXYXyXyy u xyyyyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxxyXXXXYYXYXyyyy u xyxyxyxyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyxYYXyyXXXXXy u xyxyxyxyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXXXXyxYYXyy u xyxyxyxyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyxYYxyxYxyXXy u xxxxxxxyxxxxxxxyxxxxxxxyxYxy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXXXXyyxYYXy u xyxyxyxyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyxYYxyXXXXXyxyXY u xxyxxyxxyxYxy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyXXXXYxYXYYYXy u xYxYYYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXXXYXXyXyxyy u xYxYYYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXXXXYxYYXYY u xYxYxYxYxYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyxYXYYxYXXXXXXy u xyxYxYxYxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXXXXyXYYxyy u xyxyxyxyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXYYXYYXXy u xyxYxYxYxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXXXYYxYYXXy u xyxYxYxYxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXXXYXYYxYXy u xyxYxYxYxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXXYxYYXYXXy u xyxYxYxYxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyxYXYYxYXXXXXXY u xYxYxYxYxYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxxyxyyXyXYXXXXXy u xyxyxyxyxyyy lines 1 dr2 SKIP-BUDGET weakC4 33 T4kept 0 SKIP-BUDGET
+T4R W xxxxxxxxyXXXXyxyyXyXY u xyxyxyxyxyyy lines 1 dr2 SKIP-BUDGET weakC4 0 T4kept 0 SKIP-BUDGET
+T4R W xxxxxxyXXXXXYYXXyyXyXyy u xYxYxYxYxYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXXXXYYxYYXY u xYxYxYxYxYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXXXXYXYYYYXy u xYxYYYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxxyXXXXXYXyxyyXy u xyxyxyxyxyyy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXXXyyxyyXXY u xyxyxyxyxyyy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXXXyXyyxyXY u xyxyxyxyxyyy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXXyxyyXyXXY u xyxyxyxyxyyy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxxyXXXYxxYxYYXY u xxYxxYxxYxxYxxYxYxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+# DR2 verdicts match the certify3 summary: pairs {'EXACT1': 110, 'SKIP-BUDGET': 8, 'U3SITE': 9} lines {'EXACT1': 113, 'SKIP-BUDGET': 9, 'U3SITE': 9}
+# S4-NONE pairs 108 lines 111 weakC4 130 T4kept 0
+# S4-OPEN pairs 2 lines 2 weakC4 46 T4kept 20
+# SKIP-BUDGET pairs 8 lines 9 weakC4 155 T4kept 33
+# U3SITE pairs 9 lines 9 weakC4 714 T4kept 229
+# total pairs 127 lines 131 weakC4 1045 T4kept 282
+### f3_b21
+# round52_exact_t4tally.py /tmp/claude-0/s/481689775154/scratchpad/exact52/t4/cand4r_f3_b21.out results/round49_exact_q3b.txt f3_b21_s4
+T4R W xxxxyxYXXYxyyyy u xxxyxyxyxyxy lines 7 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyXXYxYYXYXy u xyxYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyXXyxYxYYXY u xyxYxYxYxY lines 1 dr2 EXACT1 weakC4 1 T4kept 0 S4-NONE
+T4R W xxxxyXXYxyxyyXy u xyxyxyxyxyyy lines 1 dr2 EXACT1 weakC4 1 T4kept 0 S4-NONE
+T4R W xxxxxyXyxyyXYXy u xyxyxyxyxyyy lines 3 dr2 EXACT1 weakC4 12 T4kept 0 S4-NONE
+T4R W xxxxxyXXYYYXYXy u xyxYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyXXXYYXyXY u xyyyyxY lines 1 dr2 U3SITE weakC4 4 T4kept 4 U3SITE
+T4R W xxyXXyyXYXyxxYXY u xyxYYYY lines 1 dr2 U3SITE weakC4 3 T4kept 3 U3SITE
+T4R W xxyxYYxyXXYxYXXy u xyxYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyXXXYXyyXY u xyxYYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyXXXYXyXYY u xyyyyxY lines 2 dr2 U3SITE weakC4 3 T4kept 3 U3SITE
+T4R W xxyxYxyyXXYxYXXy u xyyyyxY lines 1 dr2 U3SITE weakC4 3 T4kept 3 U3SITE
+T4R W xxxxxyXYxYYXYXy u xyxYxYxYxY lines 1 dr2 EXACT1 weakC4 39 T4kept 0 S4-NONE
+T4R W xxxxxyyXYXXYYYY u xyXyXyXyXy lines 1 dr2 EXACT1 weakC4 32 T4kept 1 S4-OPEN
+T4R W xxxxyxYYxyXXXy u xxyxxyxxyxYxy lines 9 dr2 EXACT1 weakC4 1 T4kept 1 S4-OPEN
+T4R W xxyxYYxyXXYxxyXy u xxyxxyxxyxYxy lines 1 dr2 EXACT1 weakC4 1 T4kept 1 S4-OPEN
+T4R W xxyxYYxyXyxxYXXy u xxyxxyxxyxYxy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyyXYXXYYY u xyxYxYxYxY lines 1 dr2 EXACT1 weakC4 89 T4kept 1 S4-OPEN
+T4R W xxxyxxxYxyxYY u xxxxxxxxxxxYxxxxY lines 15 dr2 EXACT1 weakC4 6 T4kept 0 S4-NONE
+T4R W xxxyxYxyxxxYY u xxxxxxxxxxxYxxxxY lines 8 dr2 EXACT1 weakC4 14 T4kept 0 S4-NONE
+T4R W xxxxyxxxxYXyXYY u xxxxxxxxxxYxxxY lines 11 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxyxYxyyXXyxY u xxxxxyXXy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxYxyxyyXXyxY u xxxxxyXXy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyyXYYXYXyyy u xyyxYYXyyxY lines 1 dr2 EXACT1 weakC4 1 T4kept 0 S4-NONE
+T4R W xxxyXYxYxYXYXyXyxyy u xxxxxyy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyXXyyXYxyxxYXXy u xxyXXYYXYxYXY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxyxxyxxYYXyXy u xyxYxyxYxyyXY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyXYxxxYXXXXyxyy u xxxxyxyxyxyxyxYXY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyXXXYxYXXXXYxyXYY u xxxxyXXXy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxyxYYYXXXYxyy u xxxxxxYxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyXXXXXXXyxYxyy u xxxxyXXXy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyxyyXyXYXXY u xyxyxyxyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxxyxYxyyXXXXXXXy u xxxxyXXXy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxYxyyxyXXXyXY u xxxxyXXXy lines 1 dr2 EXACT1 weakC4 1 T4kept 0 S4-NONE
+T4R W xxxxxxyxyyXyXYXXy u xyxyxyxyxyyy lines 2 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxyxYxYYXYXXXy u xyxYxYxYxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxyxyyXyXYXXXY u xyyyyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyXXXyxYYXyxyXXXY u xxxxxxYXY lines 1 dr2 EXACT1 weakC4 7 T4kept 0 S4-NONE
+T4R W xxxyxYXyyXXXYxYXXy u xxxxYXXXY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyXXXYxxxxyXYYXyXy u xxxxxxyXy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyXyXYXYxYxYXYxyy u xxxxxYY lines 1 dr2 EXACT1 weakC4 1 T4kept 0 S4-NONE
+T4R W xxxyxxxyxYxYXyyXXXY u xxxxxxxyy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxxxyxYxYYXYXXy u xxYxxYxxYxyxY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxxxyxYXYxYYxyXY u xxxxyXYxxxxyXYXXXYxyXY lines 1 dr2 SKIP-BUDGET weakC4 0 T4kept 0 SKIP-BUDGET
+T4R W xxxyXYxYxyXYXyXyxyy u xxyyxyyxyyxyy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyXyXYXyxYxYXyxyy u xxyyxyyxyyxyy lines 1 dr2 U3SITE weakC4 2 T4kept 0 U3SITE
+T4R W xxxyxYxYXyXyXYXyxyy u xxyyxyyxyyxyy lines 1 dr2 U3SITE weakC4 2 T4kept 0 U3SITE
+T4R W xxxyxYxYXyXYXyXyxyy u xxyyxyyxyyxyy lines 1 dr2 U3SITE weakC4 2 T4kept 0 U3SITE
+T4R W xxxyXYXyXyXYxYxyxyy u xxyyxyyxyyxyy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyXyXYXyXYxYxyxyy u xxyyxyyxyyxyy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxYxyxYXXXyyXy u xyxyxyxyxyyy lines 1 dr2 EXACT1 weakC4 2 T4kept 0 S4-NONE
+T4R W xxxyXYXyXYxyxYXYxYY u xxYYxYYxYYxYY lines 1 dr2 U3SITE weakC4 2 T4kept 0 U3SITE
+T4R W xxxyXYXyxYxyXYXYxYY u xxYYxYYxYYxYY lines 1 dr2 U3SITE weakC4 2 T4kept 0 U3SITE
+T4R W xxxyxYxyXYXyXYXYxYY u xxYYxYYxYYxYY lines 1 dr2 U3SITE weakC4 2 T4kept 0 U3SITE
+T4R W xxxyXyxYxyXYXyXYxyy u xxyyxyyxyyxyy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyXyyXXyyyy u xyyyyxyyyyyyyyy lines 1 dr2 MULTI weakC4 7 T4kept 1 MULTI
+# DR2 verdicts match the certify3 summary: pairs {'EXACT1': 44, 'MULTI': 1, 'SKIP-BUDGET': 1, 'U3SITE': 10} lines {'EXACT1': 92, 'MULTI': 1, 'SKIP-BUDGET': 1, 'U3SITE': 11}
+# MULTI pairs 1 lines 1 weakC4 7 T4kept 1
+# S4-NONE pairs 40 lines 80 weakC4 85 T4kept 0
+# S4-OPEN pairs 4 lines 12 weakC4 123 T4kept 4
+# SKIP-BUDGET pairs 1 lines 1 weakC4 0 T4kept 0
+# U3SITE pairs 10 lines 11 weakC4 25 T4kept 13
+# total pairs 56 lines 105 weakC4 240 T4kept 18
+### e562_b32
+# round52_exact_t4tally.py /tmp/claude-0/s/481689775154/scratchpad/exact52/t4/cand4r_e562_b32.out results/round50_exact_dr2.txt e562_b32_s4
+T4R W xxxyxxxyXyyyxYYYXXYXy u xyyyyxYYY lines 10 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyxxxyXYXXXYXYYxyyyy u xyyyyxYYY lines 33 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyXXXYxxYXXXyyxxxYXXXyXYYYXY u xxxxyXXXy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyXXXYXyxyyyxyXYYYXY u xxxxyXXXy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxxxyxyyXYYYxyXYXXXYXXXyyxY u xyyyxYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyXXXYXyyxyyyxyXyxYXYYYXYY u xyXYYYXYYYXyxyyy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxxYxyXXYXXXYXYYxyyyXYxy u xxxyxxxyXYXXXYXy lines 5 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxxYxYxYYXXXYYxyxxxyyXyXyXYYY u xyyxYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyxxyyXXYxyxyxxYYXXYXXXyXyxYY u xyyyxYY lines 1 dr2 EXACT1 weakC4 40 T4kept 3 S4-OPEN
+T4R W xxxyxxYxYxxyyXXyXYxxYYXXyXyXYYY u xyyxYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxxYxyyXyXXXYYxyxxxYxYYXyXYYY u xyyxYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxxyyXXyXXyyxxYXYYxxYxxYYXYYY u xyyxYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyyyxxYXYYYxYYYXXXXYYYXYxxyyy u xxxYXXY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+# DR2 verdicts match the certify3 summary: pairs {'EXACT1': 13} lines {'EXACT1': 58}
+# S4-NONE pairs 12 lines 57 weakC4 0 T4kept 0
+# S4-OPEN pairs 1 lines 1 weakC4 40 T4kept 3
+# total pairs 13 lines 58 weakC4 40 T4kept 3
+### e562_b34
+# round52_exact_t4tally.py /tmp/claude-0/s/481689775154/scratchpad/exact52/t4/cand4r_e562_b34.out results/round50_exact_dr2.txt e562_b34_s4
+T4R W xxxyxxxyXyyyxYYYXXYXy u xyyyyxYYY lines 33 dr2 EXACT1 weakC4 6 T4kept 0 S4-NONE
+T4R W xxxxyxxxyXYXXXYXYYxyyyy u xyyyyxYYY lines 116 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyXXXYxxYXXXyyxxxYXXXyXYYYXY u xxxxyXXXy lines 1 dr2 EXACT1 weakC4 2 T4kept 0 S4-NONE
+T4R W xxxxyXXXYXyxyyyxyXYYYXY u xxxxyXXXy lines 2 dr2 EXACT1 weakC4 15 T4kept 5 S4-OPEN
+T4R W xxxyxxxyXXYYYXyXXXYXXXyyxYxxyyXYY u xyyyxYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyXXyyXXyyyyxxxxyXXyyyxYxxxyxyy u xxxxyXXXy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyXXXYXyyyXyyyXyyXyxYYxYYYxYYY u xyXyyyXyxYYYxYYY lines 2 dr2 SKIP-BUDGET weakC4 15 T4kept 5 SKIP-BUDGET
+T4R W xxxyxxxyxxYYYXyxxyyyXXYXXXYXYXyyXY u xyyyxYY lines 1 dr2 EXACT1 weakC4 2 T4kept 2 S4-OPEN
+T4R W xxxyxxxyxyyXYYYxyXYXXXYXXXyyxY u xyyyxYY lines 2 dr2 EXACT1 weakC4 3 T4kept 3 S4-OPEN
+T4R W xxxyxxxyxxyXyyXYxxYYXXYXXXYXXXyXYY u xyyyxYY lines 1 dr2 EXACT1 weakC4 2 T4kept 2 S4-OPEN
+T4R W xxxxyxxxyxxyyyxxYYXXYXXXYXXXyXyxYY u xyyyxYY lines 1 dr2 EXACT1 weakC4 1067 T4kept 19 S4-OPEN
+T4R W xxxxyXXXyXYYYXYYYXYYXYYXyxyyyxyyy u xyXYYYXYYYXyxyyy lines 2 dr2 EXACT1 weakC4 1 T4kept 0 S4-NONE
+T4R W xxxxyxYYYXYYYXYxyyxyyxyyyxyyyXXXy u xyXYYYXYYYXyxyyy lines 1 dr2 EXACT1 weakC4 6 T4kept 2 S4-OPEN
+T4R W xxxxyXXXYXyyxyyyxyXyxYXYYYXYY u xyXYYYXYYYXyxyyy lines 1 dr2 SKIP-BUDGET weakC4 15 T4kept 5 SKIP-BUDGET
+T4R W xxxxyxxxYYXYxyxyxyyXXXYXXXYxYxyyy u xyyyxYY lines 1 dr2 EXACT1 weakC4 2 T4kept 1 S4-OPEN
+T4R W xxxyxxxyXXYYYXyXXXYXXXyyxyXYXYXYY u xyyyxYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxxxyXyxYYxyXXXYXXXyyxyXYXYXYY u xyyyxYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxxYYYXXXyyXYxxYxxyyyXXYXXXYXy u xyyyxYY lines 1 dr2 EXACT1 weakC4 15 T4kept 4 S4-OPEN
+T4R W xxxyxxYxyXXYXXXYXYYxyyyXYxy u xxxyxxxyXYXXXYXy lines 15 dr2 EXACT1 weakC4 11 T4kept 5 S4-OPEN
+T4R W xxxxyxxxYXXXXyxYxxxyXXXYXXXyXyxYYY u xxxxYXXXY lines 1 dr2 EXACT1 weakC4 2 T4kept 2 S4-OPEN
+T4R W xxxxyxxxYYXYxyxyxyyXXXYXXXyXyxYY u xyyyxYY lines 1 dr2 EXACT1 weakC4 1067 T4kept 20 S4-OPEN
+T4R W xxxyxxxyxyyxYXyyXYxYYXYXXXYXXXyXYY u xyyyxYY lines 1 dr2 EXACT1 weakC4 3 T4kept 3 S4-OPEN
+T4R W xxxyxxYYYXXyXXyyxxYXYYxxYxxyyyXYYY u xyyxYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxxyyXXYxYYXXYXXXYXYYxyyyXYxy u xyyyxYY lines 1 dr2 EXACT1 weakC4 3 T4kept 3 S4-OPEN
+T4R W xxxyxxYxyxxyXXyyyxYYYXXYXyXXYXYxy u xxxyxxxyXYXXXYXy lines 1 dr2 EXACT1 weakC4 1 T4kept 0 S4-NONE
+T4R W xxxyxxYxYxYYXXXYYxyxxxyyXyXyXYYY u xyyxYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxxyyXXYxYXyyXYxyxxYYXXYXXXYxy u xyyyxYY lines 1 dr2 EXACT1 weakC4 12 T4kept 5 S4-OPEN
+T4R W xxxyxxyyXXYxyxyxxYYXXYXXXYxYXyyXY u xyyyxYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxxyyXXYxyxyxxYYXXYXXXYxxyyyxY u xyyyxYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyxxyyXXYxyxyxxYYXXYXXXYxYxyyy u xyyyxYY lines 1 dr2 EXACT1 weakC4 2 T4kept 1 S4-OPEN
+T4R W xxxyxyyxyyxyyxxxyxYxYxyXXYYXYYXYY u xyXYYXYYXYYXyxyyxyy lines 1 dr2 EXACT1 weakC4 2 T4kept 0 S4-NONE
+T4R W xxxyXXyXyXXyyxxyyxYxYYXXYYxxYxYXY u xxxxxYXXY lines 1 dr2 EXACT1 weakC4 6 T4kept 2 S4-OPEN
+T4R W xxxyxxYxYxxYYYXXyXYxxyyyXXyXyXYYY u xyyxYYY lines 1 dr2 EXACT1 weakC4 2 T4kept 0 S4-NONE
+T4R W xxxxyxxYYYXXYxyxyxxyyyXXYXXXyXyxYY u xyyyxYY lines 1 dr2 EXACT1 weakC4 1067 T4kept 20 S4-OPEN
+T4R W xxxxyxxyyXXYxyxyxxYYXXYXXXyXyxYY u xyyyxYY lines 1 dr2 EXACT1 weakC4 1067 T4kept 20 S4-OPEN
+T4R W xxxyxxYxYxxyyXXyXYxxYYXXyXyXYYY u xyyxYYY lines 2 dr2 EXACT1 weakC4 2 T4kept 0 S4-NONE
+T4R W xxxyxxYYYXXYXYXyxxyxyxxyyyXXyyxY u xyyyxYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxxYxYxYYXXyyxxYXYYxxyyXyXyXYYY u xyyxYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxxyyXXyXXYYxxYYXXYXXXYxxyyyxY u xyyyxYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxxyyXXyXXYYxxYYXXYXXXyxYYxyxy u xyyyxYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyxxyyXXyXXYYxxYYXXYXXXYxYxyyy u xyyyxYY lines 1 dr2 EXACT1 weakC4 4 T4kept 0 S4-NONE
+T4R W xxxyxxyyXXyXXYYxxYYXXYXXXYxYXyyXY u xyyyxYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyxxyyXXyyxxYxxYYXXYXXXYXYxyyy u xyyyxYY lines 1 dr2 EXACT1 weakC4 8 T4kept 2 S4-OPEN
+T4R W xxxyxxyxYXyxYxYYXXYXXXYYXYYXYYXyy u xxyxxyXYXXYXy lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyXXYYXXyyXyyXXYXyyxxYYxYYxxyyXY u xxxYXXY lines 1 dr2 EXACT1 weakC4 3 T4kept 3 S4-OPEN
+T4R W xxxxyyXXYXyyxxYYXXXXYYYXXyxyyyXyyy u xxxYXXY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxxYxyyXyXXXYYxyxxxYxYYXyXYYY u xyyxYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxyyXYXXXyyXYxxYxxyxYYXYXXXyyxY u xyyyxYY lines 1 dr2 EXACT1 weakC4 2 T4kept 2 S4-OPEN
+T4R W xxxyxxyyXXYYxYxYxxYXyXyXyyxxYYXYYY u xyyxYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxxYxYxxyyXyyxxYXYYxYYXXyXyXYYY u xyyxYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxxyyXXyXXyyxxYXYYxxYxxYYXYYY u xyyxYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxyyXyyxyxxxYxyyXXXYXYYxYYXyyxY u xyyyxYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxxYxyyXyXXyyxxYXYYxxYxYYXyXYYY u xyyxYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxxyyyxxYXYYYxYYYXXXXYYYXYxxyyy u xxxYXXY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+T4R W xxxyxxyyXyyxxYxYxxYXyXyXXYYxYYXYYY u xyyxYYY lines 1 dr2 EXACT1 weakC4 0 T4kept 0 S4-NONE
+# DR2 verdicts match the certify3 summary: pairs {'EXACT1': 53, 'SKIP-BUDGET': 2} lines {'EXACT1': 218, 'SKIP-BUDGET': 3}
+# S4-NONE pairs 32 lines 181 weakC4 20 T4kept 0
+# S4-OPEN pairs 21 lines 37 weakC4 4365 T4kept 126
+# SKIP-BUDGET pairs 2 lines 3 weakC4 30 T4kept 10
+# total pairs 55 lines 221 weakC4 4415 T4kept 136
+## (2) raw filter output (CAND lines: weak C4 candidates 'cands', T_4-tileable 'kept' followed by the kept words)
+### v20b_b27
+# round49_exact_tile cand split/v20b_b27_s4.txt L 27 sigma 4 chunk 0/1
+CAND W xxxxxxyXXXXXYXyXYY s xyyyyxY L 27 sigma 4 u xyyyyxY lines 28 gmax 3 arcs 28 nodes 15100 raw 4008 cands 119 hang 0 limit 0 kept 70 XXYXyXYYYXyXYYYXyXYYYXyXYYY XXYXyXYYYXyXYYYXyXYYxYXyXYY XXYXyXYYYXyXYYYXyXYYxyyxYxy XXYXyXYYYXyXYYxYXyXYYYXyXYY XXYXyXYYYXyXYYxyyxYxyyyxYxy XXYXyXYYxYXyXYYYXyXYYYXyXYY XXYXyXYYxyyxYxyyyxYxyyyxYxy XXyyxYxyxYXyXYYYXyXYYYXyXYY XXyyxYxyxyyxYxyyyxYxyyyxYxy XXyyxYxyyyxYxyxYXyXYYYXyXYY XXyyxYxyyyxYxyxyyxYxyyyxYxy XXyyxYxyyyxYxyyyxYxyxYXyXYY XXyyxYxyyyxYxyyyxYxyxyyxYxy XYXYXyXYYYXyXYYYXyXYYYXyXYY XYXyXYYXYXyXYYYXyXYYxYXyXYY XYXyXYYXYXyXYYYXyXYYxyyxYxy XYXyXYYXYXyXYYxYXyXYYYXyXYY XYXyXYYXYXyXYYxyyxYxyyyxYxy XYXyXYYXyyxYxyxYXyXYYYXyXYY XYXyXYYXyyxYxyxyyxYxyyyxYxy XYXyXYYXyyxYxyyyxYxyxYXyXYY XYXyXYYXyyxYxyyyxYxyxyyxYxy XYXyXYYYXyXYYXYXyXYYxYXyXYY XYXyXYYYXyXYYXYXyXYYxyyxYxy XYXyXYYYXyXYYXyyxYxyxYXyXYY XYXyXYYYXyXYYXyyxYxyxyyxYxy XYXyXYYYXyXYYYXyXYYYXyXYY XYXyXYYYXyXYYYXyXYYYXyXYYYY XYXyXYYYXyXYYYXyXYYYXyXYYxY XYXyXYYYXyXYYYXyXYYYXyXYYxy XYXyXYYYXyXYYYXyXYYYXyyxYxy XYXyXYYYXyXYYYXyXYYYYYXyXYY XYXyXYYYXyXYYYXyXYYxYXyXYYY XYXyXYYYXyXYYYXyXYYxyyxYxyy XYXyXYYYXyXYYYYXyXYYXyyxYxy XYXyXYYYXyXYYYYYXyXYYYXyXYY XYXyXYYYXyXYYxYXyXYYXyyxYxy XYXyXYYYXyXYYxYXyXYYYXyXYYY XYXyXYYYXyXYYxYXyXYYxYXyXYY XYXyXYYYXyXYYxYXyXYYxyyxYxy XYXyXYYYXyXYYxyyxYxyXyyxYxy XYXyXYYYXyXYYxyyxYxyyyxYxyy XYXyXYYYYXyXYYYXyXYYXyyxYxy XYXyXYYYYYXyXYYYXyXYYYXyXYY XYXyXYYxYXyXYYXyyxYxyyyxYxy XYXyXYYxYXyXYYYXyXYYXyyxYxy XYXyXYYxYXyXYYYXyXYYYXyXYYY XYXyXYYxYXyXYYYXyXYYxYXyXYY XYXyXYYxYXyXYYYXyXYYxyyxYxy XYXyXYYxYXyXYYxYXyXYYYXyXYY XYXyXYYxYXyXYYxyyxYxyyyxYxy XYXyXYYxyyxYxyXyyxYxyyyxYxy XYXyXYYxyyxYxyyyxYxyXyyxYxy XYXyXYYxyyxYxyyyxYxyyyxYxyy XYXyyxYxyyyxYxyyyxYxyyyxYxy XYYXYYXyXYYYXyXYYYXyXYYxYXy XYYXYYXyXYYYXyXYYxYXyXYYYXy XYYXYYXyXYYxYXyXYYYXyXYYYXy XYYXYYYXyXYYYXyXYYYXyXYYYXy XYYXYxYXyXYYYXyXYYYXyXYYYXy XYYXyXYYXyyxYxyyyxYxyyyxYxy XYYXyXYYYXyXYYXyyxYxyyyxYxy XYYXyXYYYXyXYYYXyXYYXyyxYxy XYYXyXYYYXyXYYYXyXYYYXyXYYY XYYXyXYYYXyXYYYXyXYYxyyxYxy XYYXyXYYYXyXYYxyyxYxyyyxYxy XYYXyXYYxyyxYxyyyxYxyyyxYxy XYYXyxYXyXYYYXyXYYYXyXYYYXy XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYYxYXy
+CAND W xxxxxxyXXXXXYYXyXY s xyyyyxY L 27 sigma 4 u xyyyyxY lines 28 gmax 3 arcs 28 nodes 15118 raw 4008 cands 119 hang 0 limit 0 kept 71 XXYYXyXYYYXyXYYYXyXYYYXyXYY XXYYXyXYYYXyXYYYXyXYxYYXyXY XXYYXyXYYYXyXYYYXyXYxyxYxyy XXYYXyXYYYXyXYxYYXyXYYYXyXY XXYYXyXYYYXyXYxyxYxyyyxYxyy XXYYXyXYxYYXyXYYYXyXYYYXyXY XXYYXyXYxyxYxyyyxYxyyyxYxyy XXYYYXyXYYYXyXYYYXyXYYYXyXY XXyxYxyyxYYXyXYYYXyXYYYXyXY XXyxYxyyxyxYxyyyxYxyyyxYxyy XXyxYxyyyxYxyyxYYXyXYYYXyXY XXyxYxyyyxYxyyxyxYxyyyxYxyy XXyxYxyyyxYxyyyxYxyyxYYXyXY XXyxYxyyyxYxyyyxYxyyxyxYxyy XYXYXYYXyXYYYXyXYYYXyXYYYXy XYXYYXyXYXYYXyXYYYXyXYxYYXy XYXYYXyXYXYYXyXYxYYXyXYYYXy XYXYYXyXYXyxYxyyxYYXyXYYYXy XYXYYXyXYXyxYxyyyxYxyyxYYXy XYXYYXyXYYYXyXYXYYXyXYxYYXy XYXYYXyXYYYXyXYXyxYxyyxYYXy XYXYYXyXYYYXyXYYYXyXYYYXy XYXYYXyXYYYXyXYYYXyXYYYYYXy XYXYYXyXYYYXyXYYYYYXyXYYYXy XYXYYXyXYYYXyXYxYYXyXYxYYXy XYXYYXyXYYYXyXYxyxYxyyXYYXy XYXYYXyXYYYXyXYxyxYxyyxYYXy XYXYYXyXYYYYYXyXYYYXyXYYYXy XYXYYXyXYxYYXyXYYYXyXYxYYXy XYXYYXyXYxYYXyXYxYYXyXYYYXy XYXYYXyXYxyxYxyyXYYXyXYYYXy XYXYYXyXYxyxYxyyxYYXyXYYYXy XYXYYXyXYxyxYxyyyxYxyyXYYXy XYXYYXyXYxyxYxyyyxYxyyxYYXy XYXYYYXyXYYYXyXYYYXyXYxYYXy XYXYYYXyXYYYXyXYxYYXyXYYYXy XYXYYYXyXYxYYXyXYYYXyXYYYXy XYXYYYYXyXYYYXyXYYYXyXYYYXy XYXYxYYXyXYYYXyXYYYXyXYYYXy XYXyxYYXyXYYYXyXYYYXyXYYYXy XYXyxYxyyXYYXyXYYYXyXYYYYXy XYXyxYxyyXYYXyXYYYXyXYxYYXy XYXyxYxyyXYYXyXYYYYXyXYYYXy XYXyxYxyyXYYXyXYxYYXyXYYYXy XYXyxYxyyXYYYXyXYYYXyXYYYXy XYXyxYxyyXyxYxyyxYYXyXYYYXy XYXyxYxyyXyxYxyyyxYxyyxYYXy XYXyxYxyyxYYXyXYYYXyXYxYYXy XYXyxYxyyxYYXyXYxYYXyXYYYXy XYXyxYxyyxYYYXyXYYYXyXYYYXy XYXyxYxyyyxYYXyXYYYXyXYYYXy XYXyxYxyyyxYxyyXYYXyXYxYYXy XYXyxYxyyyxYxyyXYYYXyXYYYXy XYXyxYxyyyxYxyyXyxYxyyxYYXy XYXyxYxyyyxYxyyxYYXyXYxYYXy XYXyxYxyyyxYxyyxYYYXyXYYYXy XYXyxYxyyyxYxyyyxYYXyXYYYXy XYXyxYxyyyxYxyyyxYxyyXYYYXy XYXyxYxyyyxYxyyyxYxyyxYYYXy XYXyxYxyyyxYxyyyxYxyyyxYYXy XYXyxYxyyyxYxyyyxYxyyyxYxyy XYYXYYXyXYYYXyXYYYXyXYxYYXy XYYXYYXyXYYYXyXYxYYXyXYYYXy XYYXYYXyXYxYYXyXYYYXyXYYYXy XYYXYYYXyXYYYXyXYYYXyXYYYXy XYYXyXYYYXyXYYYXyXYYXyxYxyy XYYXyXYYYXyXYYYXyXYYYXyXYYY XYYXyXYYYXyXYYYXyXYYYXyXYxY XYYXyXYYYXyXYYYXyXYYYXyXYxy XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYxYYXy
+CAND W xxxxxxyXXXXXYXyyXY s xyxYYYY L 27 sigma 4 u xyxYYYY lines 2 gmax 3 arcs 28 nodes 15106 raw 1000 cands 24 hang 0 limit 0 kept 17 XXXXYXyyXyxYYxyyxYYxyyxYYxy XXYXyyXYXyxYYxyyxYYxyyxYYxy XXYXyyXYYXyyXYxyxYYxyyxYYxy XXyxYYxyyxYYxyxYXyyXYYXyyXY XXyxYYxyyxYYxyyxYYxyXYXyyXY XYXYXyyXYXyxYYxyyxYYxyxYXyy XYXYXyyXYxyxYYxyyxYYxyXYXyy XYXYXyyXYxyxYYxyyxYYxyxYXyy XYXyxYYxyXyxYYxyxYXyyXYYXyy XYXyxYYxyXyxYYxyyxYYxyXYXyy XYXyxYYxyyxYYxyXYXyyXYxYXyy XYXyxYYxyyxYYxyXyxYYxyXYXyy XYXyxYYxyyxYYxyxYXyyXYxYXyy XYXyxYYxyyxYYxyxYYXyyXYYXyy XYXyxYYxyyxYYxyyXYXyyXYYXyy XYXyxYYxyyxYYxyyxYXyyXYYXyy XYXyxYYxyyxYYxyyxYYxyXYYXyy
+CAND W xxxxxxxyXXXXYYYXYXy s xyxYYYY L 27 sigma 4 u xyxYYYY lines 2 gmax 3 arcs 22 nodes 2354 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyXXXXYxYYXYXy s xyxYYYY L 27 sigma 4 u xyxYYYY lines 1 gmax 3 arcs 24 nodes 3564 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyXXXXyxYxYYXY s xyxYxYxYxY L 27 sigma 4 u xyxYxYxYxY lines 92 gmax 3 arcs 24 nodes 14010 raw 64 cands 3 hang 0 limit 0 kept 0
+CAND W xxxxyxYxyyXXXXYxYXXy s xyyyyxY L 27 sigma 4 u xyyyyxY lines 1 gmax 3 arcs 36 nodes 15030 raw 4008 cands 119 hang 0 limit 0 kept 22 XXYYXyXYYYXyXYYYXyXYxYYXyXY XXYYXyXYYYXyXYYYXyXYxyxYxyy XXYYXyXYYYXyXYxYYXyXYYYXyXY XXYYXyXYYYXyXYxyxYxyyyxYxyy XXYYXyXYxYYXyXYYYXyXYYYXyXY XXYYXyXYxyxYxyyyxYxyyyxYxyy XXYYYXyXYYYXyXYYYXyXYYYXyXY XXyxYxyyxYYXyXYYYXyXYYYXyXY XXyxYxyyxyxYxyyyxYxyyyxYxyy XXyxYxyyyxYxyyxYYXyXYYYXyXY XXyxYxyyyxYxyyxyxYxyyyxYxyy XXyxYxyyyxYxyyyxYxyyxYYXyXY XXyxYxyyyxYxyyyxYxyyxyxYxyy XYXYYXyXYYYXyXYYYXyXYYYXy XYXYYXyXYYYXyXYYYXyXYYYYYXy XYXYYXyXYYYXyXYYYYYXyXYYYXy XYXYYXyXYYYYYXyXYYYXyXYYYXy XYXYYYYXyXYYYXyXYYYXyXYYYXy XYYXYYYXyXYYYXyXYYYXyXYYYXy XYYXyXYYYXyXYYYXyXYYYXyXYYY XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYxYYXy
+CAND W xxxxyXXYxYXXXXyxYxyy s xyyyyxY L 27 sigma 4 u xyyyyxY lines 3 gmax 3 arcs 40 nodes 15052 raw 4008 cands 119 hang 0 limit 0 kept 22 XXYYXyXYYYXyXYYYXyXYYYXyXYY XXYYXyXYYYXyXYYYXyXYxYYXyXY XXYYXyXYYYXyXYYYXyXYxyxYxyy XXYYXyXYYYXyXYxYYXyXYYYXyXY XXYYXyXYYYXyXYxyxYxyyyxYxyy XXYYXyXYxYYXyXYYYXyXYYYXyXY XXYYXyXYxyxYxyyyxYxyyyxYxyy XXyxYxyyxYYXyXYYYXyXYYYXyXY XXyxYxyyxyxYxyyyxYxyyyxYxyy XXyxYxyyyxYxyyxYYXyXYYYXyXY XXyxYxyyyxYxyyxyxYxyyyxYxyy XXyxYxyyyxYxyyyxYxyyxYYXyXY XXyxYxyyyxYxyyyxYxyyxyxYxyy XYXYYXyXYYYXyXYYYXyXYYYXy XYXYYXyXYYYXyXYYYXyXYYYYYXy XYXYYXyXYYYXyXYYYYYXyXYYYXy XYXYYXyXYYYYYXyXYYYXyXYYYXy XYXYYYYXyXYYYXyXYYYXyXYYYXy XYYXYYYXyXYYYXyXYYYXyXYYYXy XYYXyXYYYXyXYYYXyXYYYXyXYYY XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYxYYXy
+CAND W xxxxxxyxYYxyXXXXXy s xxyxxyxxyxYxy L 27 sigma 4 u xxyxxyxxyxYxy lines 140 gmax 3 arcs 28 nodes 15106 raw 1360 cands 47 hang 0 limit 0 kept 23 XXYXyyXYXyxYYxyyxYYxyyxYYxy XXYXyyXYYXyyXYxyxYYxyyxYYxy XXyxYYxyyxYYxyxYXyyXYYXyyXY XXyxYYxyyxYYxyyxYYxyXYXyyXY XYXYXyyXYXyxYYxyyxYYxyxYXyy XYXYXyyXYxyxYYxyyxYYxyXYXyy XYXYXyyXYxyxYYxyyxYYxyxYXyy XYXyxYYxyXyxYYxyxYXyyXYYXyy XYXyxYYxyXyxYYxyyxYYxyXYXyy XYXyxYYxyxYYXyyXYYXyyXYYXyy XYXyxYYxyyxYYxyXYXyyXYxYXyy XYXyxYYxyyxYYxyXYYXyyXYYXyy XYXyxYYxyyxYYxyXyxYYxyXYXyy XYXyxYYxyyxYYxyxYXyyXYxYXyy XYXyxYYxyyxYYxyyxYYxyyXYXyy XYXyxYYxyyxYYxyyxYYxyyxYXyy XYXyxYYxyyxYYxyyyxYYxyXYXyy XYXyxYYxyyyxYYxyyxYYxyXYXyy XYXyyXYXyyxYYxyyxYYxyyxYYxy XYYXyyXYYXyyXYYXyyXYYYYYXyy XYYXyyXYYXyyXYYXyyXYYYxYXyy XYYXyyXYYXyyXYYXyyXYYxYYXyy XYYXyyXYYXyyXYYXyyXYxYYYXyy
+CAND W xxxxxxxyxyyXyXYXXXXXY s xyyyyxY L 27 sigma 4 u xyyyyxY lines 1 gmax 3 arcs 34 nodes 14848 raw 176 cands 6 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyxyyXyXYXXXXY s xyxyxyxyxY L 27 sigma 4 u xyxyxyxyxY lines 36 gmax 3 arcs 38 nodes 14882 raw 96 cands 3 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXYxYYXYXy s xyxYxYxYxY L 27 sigma 4 u xyxYxYxYxY lines 8 gmax 3 arcs 32 nodes 4290 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXyxYxYYXY s xxYxxYxxYxyxY L 27 sigma 4 u xxYxxYxxYxyxY lines 40 gmax 3 arcs 28 nodes 14554 raw 64 cands 3 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXyXYXyy s xyxyyyyyy L 27 sigma 4 u xyxyyyyyy lines 1 gmax 3 arcs 30 nodes 16023 raw 160 cands 6 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXyyXYXy s xyxyyyyyy L 27 sigma 4 u xyxyyyyyy lines 1 gmax 3 arcs 36 nodes 17571 raw 176 cands 7 hang 0 limit 0 kept 0
+CAND W xxxxyXXXXYxxxYxYYXY s xYxYxYxYxYYY L 27 sigma 4 u xYxYxYxYxYYY lines 26 gmax 3 arcs 32 nodes 16148 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyXXXXYxyxyyXy s xyxyxyxyxyyy L 27 sigma 4 u xyxyxyxyxyyy lines 26 gmax 3 arcs 24 nodes 14010 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyXXYxYXXYXyXYYxxyXy s xyyyyxY L 27 sigma 4 u xyyyyxY lines 1 gmax 3 arcs 52 nodes 15022 raw 4016 cands 119 hang 0 limit 0 kept 22 XXYXyXYYYXyXYYYXyXYYYXyXYYY XXYXyXYYYXyXYYYXyXYYxYXyXYY XXYXyXYYYXyXYYYXyXYYxyyxYxy XXYXyXYYYXyXYYxYXyXYYYXyXYY XXYXyXYYYXyXYYxyyxYxyyyxYxy XXYXyXYYxYXyXYYYXyXYYYXyXYY XXYXyXYYxyyxYxyyyxYxyyyxYxy XXyyxYxyxYXyXYYYXyXYYYXyXYY XXyyxYxyxyyxYxyyyxYxyyyxYxy XXyyxYxyyyxYxyxYXyXYYYXyXYY XXyyxYxyyyxYxyxyyxYxyyyxYxy XXyyxYxyyyxYxyyyxYxyxYXyXYY XXyyxYxyyyxYxyyyxYxyxyyxYxy XYXyXYYYXyXYYYXyXYYYXyXYY XYXyXYYYXyXYYYXyXYYYXyXYYYY XYXyXYYYXyXYYYXyXYYYYYXyXYY XYXyXYYYXyXYYYYYXyXYYYXyXYY XYXyXYYYYYXyXYYYXyXYYYXyXYY XYYXYYYXyXYYYXyXYYYXyXYYYXy XYYXyXYYYXyXYYYXyXYYYXyXYYY XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYYxYXy
+CAND W xxxyXXYxYXXYYXyXYxxyXy s xyyyyxY L 27 sigma 4 u xyyyyxY lines 1 gmax 3 arcs 52 nodes 15022 raw 4016 cands 119 hang 0 limit 0 kept 22 XXYYXyXYYYXyXYYYXyXYYYXyXYY XXYYXyXYYYXyXYYYXyXYxYYXyXY XXYYXyXYYYXyXYYYXyXYxyxYxyy XXYYXyXYYYXyXYxYYXyXYYYXyXY XXYYXyXYYYXyXYxyxYxyyyxYxyy XXYYXyXYxYYXyXYYYXyXYYYXyXY XXYYXyXYxyxYxyyyxYxyyyxYxyy XXyxYxyyxYYXyXYYYXyXYYYXyXY XXyxYxyyxyxYxyyyxYxyyyxYxyy XXyxYxyyyxYxyyxYYXyXYYYXyXY XXyxYxyyyxYxyyxyxYxyyyxYxyy XXyxYxyyyxYxyyyxYxyyxYYXyXY XXyxYxyyyxYxyyyxYxyyxyxYxyy XYXYYXyXYYYXyXYYYXyXYYYXy XYXYYXyXYYYXyXYYYXyXYYYYYXy XYXYYXyXYYYXyXYYYYYXyXYYYXy XYXYYXyXYYYYYXyXYYYXyXYYYXy XYXYYYYXyXYYYXyXYYYXyXYYYXy XYYXYYYXyXYYYXyXYYYXyXYYYXy XYYXyXYYYXyXYYYXyXYYYXyXYYY XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYxYYXy
+CAND W xxxxyXXXYxxYxyyxYXXY s xxYxxYxxYxyxY L 27 sigma 4 u xxYxxYxxYxyxY lines 40 gmax 3 arcs 42 nodes 14949 raw 1360 cands 47 hang 0 limit 0 kept 0
+CAND W xxxyxYYxyXXXyxyXXYxYXY s xyxYYYY L 27 sigma 4 u xyxYYYY lines 1 gmax 3 arcs 50 nodes 15044 raw 992 cands 23 hang 0 limit 0 kept 4 XXYXyyXYXyxYYxyyxYYxyyxYYxy XXYXyyXYYXyyXYxyxYYxyyxYYxy XXyxYYxyyxYYxyxYXyyXYYXyyXY XXyxYYxyyxYYxyyxYYxyXYXyyXY
+CAND W xxxxxxxyxYxYYXYXXXXXy s xyxYxYxYxY L 27 sigma 4 u xyxYxYxYxY lines 4 gmax 3 arcs 34 nodes 3494 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxyxYXyyXXXXXYxYXXy s xxxxxxYXXXXXY L 27 sigma 4 u xxxxxxYXXXXXY lines 1 gmax 3 arcs 52 nodes 15046 raw 992 cands 23 hang 0 limit 0 kept 4 XXYYxyXYXyxYXyyyxYXyyyxYXyy XXYYxyXYYYxyXYxyxYXyyyxYXyy XXyxYXyyyxYXyyxYYxyXYYYxyXY XXyxYXyyyxYXyyyxYXyyXYYxyXY
+CAND W xxxxxyxxxxxYxyxYY s xxxxxxxxxxxxxxxxxYxxxxxxY L 27 sigma 4 u xxxxxxxxxxxxxxxxxYxxxxxxY lines 23 gmax 3 arcs 16 nodes 14826 raw 480 cands 8 hang 0 limit 0 kept 3 XYXyXYxyxYYYxyxYYxyyXYXyXyy XYXyXYxyxYYxYxyxYYXyyXYXyyy XYXyXYxyxYYxYxyxYYxyyXYXyyy
+CAND W xxxxxxyxxxxxxYXyXYY s xxxxxxxxxxxxxxxxYxxxxxY L 27 sigma 4 u xxxxxxxxxxxxxxxxYxxxxxY lines 23 gmax 3 arcs 24 nodes 15306 raw 480 cands 8 hang 0 limit 0 kept 3 XYXyXYYYXyXYYxyyxYxyXyyxYxy XYXyXYYxYXyXYYXyyxYxyyyxYxy XYXyXYYxYXyXYYxyyxYxyyyxYxy
+CAND W xxxxxxxxyxYxYYXYXXXXy s xxYxxYxxYxyxY L 27 sigma 4 u xxYxxYxxYxyxY lines 3 gmax 3 arcs 42 nodes 3534 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXyxyyXyXY s xyxyxyxyxyyy L 27 sigma 4 u xyxyxyxyxyyy lines 7 gmax 3 arcs 32 nodes 4056 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyxyyXyXYXXXXy s xyxyxyxyxyyy L 27 sigma 4 u xyxyxyxyxyyy lines 7 gmax 3 arcs 38 nodes 14882 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyyxxyyxyyxyXXYYXXYYY s xyxyxyxyxY L 27 sigma 4 u xyxyxyxyxY lines 14 gmax 3 arcs 54 nodes 9594 raw 128 cands 4 hang 0 limit 0 kept 0
+CAND W xxxyXyxyxYxYxYXYXyXyXYXYxyy s xxxxxyy L 27 sigma 4 u xxxxxyy lines 1 gmax 3 arcs 74 nodes 14708 raw 448 cands 8 hang 0 limit 0 kept 0
+CAND W xxxyXyxYxYxyxYXYXYXyXyXYxyy s xxxxxyy L 27 sigma 4 u xxxxxyy lines 1 gmax 3 arcs 78 nodes 14712 raw 448 cands 8 hang 0 limit 0 kept 0
+CAND W xxxyXYxyxYxYxYXYXyXyXYXyxyy s xxxxxyy L 27 sigma 4 u xxxxxyy lines 1 gmax 3 arcs 74 nodes 14708 raw 448 cands 8 hang 0 limit 0 kept 0
+CAND W xxxyXYxYxyxYxYXYXyXYXyXyxyy s xxxxxyy L 27 sigma 4 u xxxxxyy lines 1 gmax 3 arcs 74 nodes 14708 raw 448 cands 8 hang 0 limit 0 kept 0
+CAND W xxxyXYxYxYxyxYXYXYXyXyXyxyy s xxxxxyy L 27 sigma 4 u xxxxxyy lines 1 gmax 3 arcs 78 nodes 14712 raw 448 cands 8 hang 0 limit 0 kept 0
+CAND W xxxyXXYxYXYxxyxYXyyXXyxyXy s xxyyxyXyxyXyxyXXYxYXY L 27 sigma 4 u xxyyxyXyxyXyxyXXYxYXY lines 1 gmax 3 arcs 82 nodes 15052 raw 1000 cands 24 hang 0 limit 0 kept 5 XXYYxyXYXYYxyXYYYxyXYYYxyXY XXYYxyXYYYxyXYXYYxyXYYYxyXY XXYYxyXYYYxyXYYYxyXYXYYxyXY XXYYxyXYYYxyXYYYxyXYxyxYXyy XXyxYXyyxYYxyXYYYxyXYYYxyXY
+CAND W xxxxxxyxxxxxxYXyXYY s xxxxxxYXyXYxxxxxxYXyXYYxyXXXXXyXXXXXy L 27 sigma 4 u XXXXXyXXXXXyXXXXXXXXXXX lines 1 gmax 3 arcs 24 nodes 15306 raw 480 cands 8 hang 0 limit 0 kept 3 XYXyXYYYXyXYYxyyxYxyXyyxYxy XYXyXYYxYXyXYYXyyxYxyyyxYxy XYXyXYYxYXyXYYxyyxYxyyyxYxy
+CAND W xxxxxyxxxxxYxyxYY s xxxxxxxYxxxxxxyXYXyXXXXXyXYXyXXXXXY L 27 sigma 4 u xxxxxxxxxxxxYxxxxxxYxxxxx lines 1 gmax 3 arcs 16 nodes 14826 raw 480 cands 8 hang 0 limit 0 kept 3 XYXyXYxyxYYYxyxYYxyyXYXyXyy XYXyXYxyxYYxYxyxYYXyyXYXyyy XYXyXYxyxYYxYxyxYYxyyXYXyyy
+CAND W xxxxxyxxxxxYxyxYY s xxxxxxYxxxxxxYxyyXYXyXXXXXyXYXyXXXXXY L 27 sigma 4 u xxxxxxxxxxxYxxxxxxYxxxxxx lines 1 gmax 3 arcs 16 nodes 14826 raw 480 cands 8 hang 0 limit 0 kept 3 XYXyXYxyxYYYxyxYYxyyXYXyXyy XYXyXYxyxYYxYxyxYYXyyXYXyyy XYXyXYxyxYYxYxyxYYxyyXYXyyy
+CAND W xxxxxxyxxxxxxYXyXYY s xxxxxxYXyXYxxxxxxYXyXYXXXXXyXXXXy L 27 sigma 4 u XXXXXXyXXXXXyXXXXXXXXXX lines 1 gmax 3 arcs 24 nodes 15306 raw 480 cands 8 hang 0 limit 0 kept 3 XYXyXYYYXyXYYxyyxYxyXyyxYxy XYXyXYYxYXyXYYXyyxYxyyyxYxy XYXyXYYxYXyXYYxyyxYxyyyxYxy
+CAND W xxxyxYYxyXXXyxyXyxxYXY s xxyxxyxxyxYxy L 27 sigma 4 u xxyxxyxxyxYxy lines 1 gmax 3 arcs 50 nodes 15044 raw 1360 cands 47 hang 0 limit 0 kept 8 XXYXyyXYXyxYYxyyxYYxyyxYYxy XXYXyyXYYXyyXYxyxYYxyyxYYxy XXyxYYxyyxYYxyxYXyyXYYXyyXY XXyxYYxyyxYYxyyxYYxyXYXyyXY XYYXyyXYYXyyXYYXyyXYYYYYXyy XYYXyyXYYXyyXYYXyyXYYYxYXyy XYYXyyXYYXyyXYYXyyXYYxYYXyy XYYXyyXYYXyyXYYXyyXYxYYYXyy
+### v20b_b25
+# round49_exact_tile cand split/v20b_b25_s4.txt L 26 sigma 4 chunk 0/1
+CAND W xxxxxxyXXXXXYXyXYY s xyyyyxY L 26 sigma 4 u xyyyyxY lines 16 gmax 2 arcs 28 nodes 1804 raw 40 cands 3 hang 0 limit 0 kept 3 XYXyXYYYXyXYYYXyXYYYXyXYY XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYYxYXy
+CAND W xxxxxxyXXXXXYYXyXY s xyyyyxY L 26 sigma 4 u xyyyyxY lines 18 gmax 2 arcs 28 nodes 1804 raw 40 cands 3 hang 0 limit 0 kept 3 XYXYYXyXYYYXyXYYYXyXYYYXy XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYxYYXy
+CAND W xxxxxxyXXXXXYXyyXY s xyxYYYY L 26 sigma 4 u xyxYYYY lines 1 gmax 2 arcs 28 nodes 1804 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXYYYXYXy s xyxYYYY L 26 sigma 4 u xyxYYYY lines 1 gmax 2 arcs 22 nodes 250 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyXXXXYxYYXYXy s xyxYYYY L 26 sigma 4 u xyxYYYY lines 2 gmax 2 arcs 24 nodes 330 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyXXXXyxYxYYXY s xyxYxYxYxY L 26 sigma 4 u xyxYxYxYxY lines 24 gmax 2 arcs 24 nodes 1722 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyxYxyyXXXXYxYXXy s xyyyyxY L 26 sigma 4 u xyyyyxY lines 1 gmax 2 arcs 36 nodes 1812 raw 40 cands 3 hang 0 limit 0 kept 3 XYXYYXyXYYYXyXYYYXyXYYYXy XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYxYYXy
+CAND W xxxxyXXYxYXXXXyxYxyy s xyyyyxY L 26 sigma 4 u xyyyyxY lines 1 gmax 2 arcs 40 nodes 1816 raw 40 cands 3 hang 0 limit 0 kept 3 XYXYYXyXYYYXyXYYYXyXYYYXy XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYxYYXy
+CAND W xxxxxxyxYYxyXXXXXy s xxyxxyxxyxYxy L 26 sigma 4 u xxyxxyxxyxYxy lines 38 gmax 2 arcs 28 nodes 1804 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyxyyXyXYXXXXXY s xyyyyxY L 26 sigma 4 u xyyyyxY lines 1 gmax 2 arcs 34 nodes 1798 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyxyyXyXYXXXXY s xyxyxyxyxY L 26 sigma 4 u xyxyxyxyxY lines 5 gmax 2 arcs 38 nodes 1802 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXYxYYXYXy s xyxYxYxYxY L 26 sigma 4 u xyxYxYxYxY lines 2 gmax 2 arcs 32 nodes 370 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXyxYxYYXY s xxYxxYxxYxyxY L 26 sigma 4 u xxYxxYxxYxyxY lines 9 gmax 2 arcs 28 nodes 1756 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXyXYXyy s xyxyyyyyy L 26 sigma 4 u xyxyyyyyy lines 1 gmax 2 arcs 30 nodes 1854 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXyyXYXy s xyxyyyyyy L 26 sigma 4 u xyxyyyyyy lines 1 gmax 2 arcs 36 nodes 1950 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyXXXXYxxxYxYYXY s xYxYxYxYxYYY L 26 sigma 4 u xYxYxYxYxYYY lines 7 gmax 2 arcs 32 nodes 1868 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyXXXXYxyxyyXy s xyxyxyxyxyyy L 26 sigma 4 u xyxyxyxyxyyy lines 8 gmax 2 arcs 24 nodes 1722 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyXXYxYXXYXyXYYxxyXy s xyyyyxY L 26 sigma 4 u xyyyyxY lines 1 gmax 2 arcs 52 nodes 1828 raw 40 cands 3 hang 0 limit 0 kept 3 XYXyXYYYXyXYYYXyXYYYXyXYY XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYYxYXy
+CAND W xxxyXXYxYXXYYXyXYxxyXy s xyyyyxY L 26 sigma 4 u xyyyyxY lines 1 gmax 2 arcs 52 nodes 1828 raw 40 cands 3 hang 0 limit 0 kept 3 XYXYYXyXYYYXyXYYYXyXYYYXy XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYxYYXy
+CAND W xxxxyXXXYxxYxyyxYXXY s xxYxxYxxYxyxY L 26 sigma 4 u xxYxxYxxYxyxY lines 8 gmax 2 arcs 42 nodes 1818 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxYYxyXXXyxyXXYxYXY s xyxYYYY L 26 sigma 4 u xyxYYYY lines 1 gmax 2 arcs 50 nodes 1826 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyxYxYYXYXXXXXy s xyxYxYxYxY L 26 sigma 4 u xyxYxYxYxY lines 2 gmax 2 arcs 34 nodes 338 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxyxYXyyXXXXXYxYXXy s xxxxxxYXXXXXY L 26 sigma 4 u xxxxxxYXXXXXY lines 2 gmax 2 arcs 52 nodes 1828 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxyxxxxxYxyxYY s xxxxxxxxxxxxxxxxxYxxxxxxY L 26 sigma 4 u xxxxxxxxxxxxxxxxxYxxxxxxY lines 8 gmax 2 arcs 16 nodes 1840 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyxxxxxxYXyXYY s xxxxxxxxxxxxxxxxYxxxxxY L 26 sigma 4 u xxxxxxxxxxxxxxxxYxxxxxY lines 14 gmax 2 arcs 24 nodes 1812 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyxYxYYXYXXXXy s xxYxxYxxYxyxY L 26 sigma 4 u xxYxxYxxYxyxY lines 1 gmax 2 arcs 42 nodes 346 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyxyyXyXYXXXXy s xyxyxyxyxyyy L 26 sigma 4 u xyxyxyxyxyyy lines 2 gmax 2 arcs 38 nodes 1802 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyyxxyyxyyxyXXYYXXYYY s xyxyxyxyxY L 26 sigma 4 u xyxyxyxyxY lines 1 gmax 2 arcs 54 nodes 1242 raw 32 cands 1 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXyxyyXyXY s xyxyxyxyxyyy L 26 sigma 4 u xyxyxyxyxyyy lines 1 gmax 2 arcs 32 nodes 358 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxyxxxxxYxyxYY s xxxxxxxYxxxxxxyXYXyXXXXXyXYXyXXXXXY L 26 sigma 4 u xxxxxxxxxxxxYxxxxxxYxxxxx lines 1 gmax 2 arcs 16 nodes 1840 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxYYxyXXXyxyXyxxYXY s xxyxxyxxyxYxy L 26 sigma 4 u xxyxxyxxyxYxy lines 1 gmax 2 arcs 50 nodes 1826 raw 0 cands 0 hang 0 limit 0 kept 0
+### v20b_b26
+# round49_exact_tile cand split/v20b_b26_s4.txt L 26 sigma 4 chunk 0/1
+CAND W xxxxxxyXXXXXYXyXYY s xyyyyxY L 26 sigma 4 u xyyyyxY lines 24 gmax 2 arcs 28 nodes 1804 raw 40 cands 3 hang 0 limit 0 kept 3 XYXyXYYYXyXYYYXyXYYYXyXYY XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYYxYXy
+CAND W xxxxxxyXXXXXYYXyXY s xyyyyxY L 26 sigma 4 u xyyyyxY lines 26 gmax 2 arcs 28 nodes 1804 raw 40 cands 3 hang 0 limit 0 kept 3 XYXYYXyXYYYXyXYYYXyXYYYXy XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYxYYXy
+CAND W xxxxxxyXXXXXYXyyXY s xyxYYYY L 26 sigma 4 u xyxYYYY lines 5 gmax 2 arcs 28 nodes 1804 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXYYYXYXy s xyxYYYY L 26 sigma 4 u xyxYYYY lines 2 gmax 2 arcs 22 nodes 250 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyXXXXYxYYXYXy s xyxYYYY L 26 sigma 4 u xyxYYYY lines 2 gmax 2 arcs 24 nodes 330 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyXXXXyxYxYYXY s xyxYxYxYxY L 26 sigma 4 u xyxYxYxYxY lines 125 gmax 2 arcs 24 nodes 1722 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyxYxyyXXXXYxYXXy s xyyyyxY L 26 sigma 4 u xyyyyxY lines 1 gmax 2 arcs 36 nodes 1812 raw 40 cands 3 hang 0 limit 0 kept 3 XYXYYXyXYYYXyXYYYXyXYYYXy XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYxYYXy
+CAND W xxxxyXXYxYXXXXyxYxyy s xyyyyxY L 26 sigma 4 u xyyyyxY lines 1 gmax 2 arcs 40 nodes 1816 raw 40 cands 3 hang 0 limit 0 kept 3 XYXYYXyXYYYXyXYYYXyXYYYXy XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYxYYXy
+CAND W xxxxxxyxYYxyXXXXXy s xxyxxyxxyxYxy L 26 sigma 4 u xxyxxyxxyxYxy lines 40 gmax 2 arcs 28 nodes 1804 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyxyyXyXYXXXXXY s xyyyyxY L 26 sigma 4 u xyyyyxY lines 1 gmax 2 arcs 34 nodes 1798 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyxyyXyXYXXXXY s xyxyxyxyxY L 26 sigma 4 u xyxyxyxyxY lines 34 gmax 2 arcs 38 nodes 1802 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXYxYYXYXy s xyxYxYxYxY L 26 sigma 4 u xyxYxYxYxY lines 25 gmax 2 arcs 32 nodes 370 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXyxYxYYXY s xxYxxYxxYxyxY L 26 sigma 4 u xxYxxYxxYxyxY lines 13 gmax 2 arcs 28 nodes 1756 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXyXYXyy s xyxyyyyyy L 26 sigma 4 u xyxyyyyyy lines 1 gmax 2 arcs 30 nodes 1854 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXyyXYXy s xyxyyyyyy L 26 sigma 4 u xyxyyyyyy lines 1 gmax 2 arcs 36 nodes 1950 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyXXXXYxxxYxYYXY s xYxYxYxYxYYY L 26 sigma 4 u xYxYxYxYxYYY lines 38 gmax 2 arcs 32 nodes 1868 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyXXXXYxyxyyXy s xyxyxyxyxyyy L 26 sigma 4 u xyxyxyxyxyyy lines 39 gmax 2 arcs 24 nodes 1722 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyXXYxYXXYXyXYYxxyXy s xyyyyxY L 26 sigma 4 u xyyyyxY lines 1 gmax 2 arcs 52 nodes 1828 raw 40 cands 3 hang 0 limit 0 kept 3 XYXyXYYYXyXYYYXyXYYYXyXYY XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYYxYXy
+CAND W xxxyXXYxYXXYYXyXYxxyXy s xyyyyxY L 26 sigma 4 u xyyyyxY lines 1 gmax 2 arcs 52 nodes 1828 raw 40 cands 3 hang 0 limit 0 kept 3 XYXYYXyXYYYXyXYYYXyXYYYXy XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYxYYXy
+CAND W xxxxyXXXYxxYxyyxYXXY s xxYxxYxxYxyxY L 26 sigma 4 u xxYxxYxxYxyxY lines 8 gmax 2 arcs 42 nodes 1818 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxYYxyXXXyxyXXYxYXY s xyxYYYY L 26 sigma 4 u xyxYYYY lines 1 gmax 2 arcs 50 nodes 1826 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyxYxYYXYXXXXXy s xyxYxYxYxY L 26 sigma 4 u xyxYxYxYxY lines 5 gmax 2 arcs 34 nodes 338 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxyxYXyyXXXXXYxYXXy s xxxxxxYXXXXXY L 26 sigma 4 u xxxxxxYXXXXXY lines 5 gmax 2 arcs 52 nodes 1828 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxyxxxxxYxyxYY s xxxxxxxxxxxxxxxxxYxxxxxxY L 26 sigma 4 u xxxxxxxxxxxxxxxxxYxxxxxxY lines 22 gmax 2 arcs 16 nodes 1840 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyxxxxxxYXyXYY s xxxxxxxxxxxxxxxxYxxxxxY L 26 sigma 4 u xxxxxxxxxxxxxxxxYxxxxxY lines 16 gmax 2 arcs 24 nodes 1812 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyxYxYYXYXXXXy s xxYxxYxxYxyxY L 26 sigma 4 u xxYxxYxxYxyxY lines 1 gmax 2 arcs 42 nodes 346 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyxyyXyXYXXXXy s xyxyxyxyxyyy L 26 sigma 4 u xyxyxyxyxyyy lines 6 gmax 2 arcs 38 nodes 1802 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyyxxyyxyyxyXXYYXXYYY s xyxyxyxyxY L 26 sigma 4 u xyxyxyxyxY lines 2 gmax 2 arcs 54 nodes 1242 raw 32 cands 1 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXyxyyXyXY s xyxyxyxyxyyy L 26 sigma 4 u xyxyxyxyxyyy lines 7 gmax 2 arcs 32 nodes 358 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyXXYxYXYxxyxYXyyXXyxyXy s xxyyxyXyxyXyxyXXYxYXY L 26 sigma 4 u xxyyxyXyxyXyxyXXYxYXY lines 1 gmax 2 arcs 82 nodes 1858 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxyxxxxxYxyxYY s xxxxxxxYxxxxxxyXYXyXXXXXyXYXyXXXXXY L 26 sigma 4 u xxxxxxxxxxxxYxxxxxxYxxxxx lines 1 gmax 2 arcs 16 nodes 1840 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxYYxyXXXyxyXyxxYXY s xxyxxyxxyxYxy L 26 sigma 4 u xxyxxyxxyxYxy lines 1 gmax 2 arcs 50 nodes 1826 raw 0 cands 0 hang 0 limit 0 kept 0
+### v22_b24
+# round49_exact_tile cand split/v22_b24_s4.txt L 28 sigma 4 chunk 0/1
+CAND W xxxxxxyXXXXYxyyyxyXy s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 0 arcs 30 nodes 36 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXXXYXyXYY s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 4 arcs 38 nodes 102772 raw 4008 cands 119 hang 0 limit 0 kept 70 XXYXyXYYYXyXYYYXyXYYYXyXYYY XXYXyXYYYXyXYYYXyXYYxYXyXYY XXYXyXYYYXyXYYYXyXYYxyyxYxy XXYXyXYYYXyXYYxYXyXYYYXyXYY XXYXyXYYYXyXYYxyyxYxyyyxYxy XXYXyXYYxYXyXYYYXyXYYYXyXYY XXYXyXYYxyyxYxyyyxYxyyyxYxy XXyyxYxyxYXyXYYYXyXYYYXyXYY XXyyxYxyxyyxYxyyyxYxyyyxYxy XXyyxYxyyyxYxyxYXyXYYYXyXYY XXyyxYxyyyxYxyxyyxYxyyyxYxy XXyyxYxyyyxYxyyyxYxyxYXyXYY XXyyxYxyyyxYxyyyxYxyxyyxYxy XYXYXyXYYYXyXYYYXyXYYYXyXYY XYXyXYYXYXyXYYYXyXYYxYXyXYY XYXyXYYXYXyXYYYXyXYYxyyxYxy XYXyXYYXYXyXYYxYXyXYYYXyXYY XYXyXYYXYXyXYYxyyxYxyyyxYxy XYXyXYYXyyxYxyxYXyXYYYXyXYY XYXyXYYXyyxYxyxyyxYxyyyxYxy XYXyXYYXyyxYxyyyxYxyxYXyXYY XYXyXYYXyyxYxyyyxYxyxyyxYxy XYXyXYYYXyXYYXYXyXYYxYXyXYY XYXyXYYYXyXYYXYXyXYYxyyxYxy XYXyXYYYXyXYYXyyxYxyxYXyXYY XYXyXYYYXyXYYXyyxYxyxyyxYxy XYXyXYYYXyXYYYXyXYYYXyXYY XYXyXYYYXyXYYYXyXYYYXyXYYYY XYXyXYYYXyXYYYXyXYYYXyXYYxY XYXyXYYYXyXYYYXyXYYYXyXYYxy XYXyXYYYXyXYYYXyXYYYXyyxYxy XYXyXYYYXyXYYYXyXYYYYYXyXYY XYXyXYYYXyXYYYXyXYYxYXyXYYY XYXyXYYYXyXYYYXyXYYxyyxYxyy XYXyXYYYXyXYYYYXyXYYXyyxYxy XYXyXYYYXyXYYYYYXyXYYYXyXYY XYXyXYYYXyXYYxYXyXYYXyyxYxy XYXyXYYYXyXYYxYXyXYYYXyXYYY XYXyXYYYXyXYYxYXyXYYxYXyXYY XYXyXYYYXyXYYxYXyXYYxyyxYxy XYXyXYYYXyXYYxyyxYxyXyyxYxy XYXyXYYYXyXYYxyyxYxyyyxYxyy XYXyXYYYYXyXYYYXyXYYXyyxYxy XYXyXYYYYYXyXYYYXyXYYYXyXYY XYXyXYYxYXyXYYXyyxYxyyyxYxy XYXyXYYxYXyXYYYXyXYYXyyxYxy XYXyXYYxYXyXYYYXyXYYYXyXYYY XYXyXYYxYXyXYYYXyXYYxYXyXYY XYXyXYYxYXyXYYYXyXYYxyyxYxy XYXyXYYxYXyXYYxYXyXYYYXyXYY XYXyXYYxYXyXYYxyyxYxyyyxYxy XYXyXYYxyyxYxyXyyxYxyyyxYxy XYXyXYYxyyxYxyyyxYxyXyyxYxy XYXyXYYxyyxYxyyyxYxyyyxYxyy XYXyyxYxyyyxYxyyyxYxyyyxYxy XYYXYYXyXYYYXyXYYYXyXYYxYXy XYYXYYXyXYYYXyXYYxYXyXYYYXy XYYXYYXyXYYxYXyXYYYXyXYYYXy XYYXYYYXyXYYYXyXYYYXyXYYYXy XYYXYxYXyXYYYXyXYYYXyXYYYXy XYYXyXYYXyyxYxyyyxYxyyyxYxy XYYXyXYYYXyXYYXyyxYxyyyxYxy XYYXyXYYYXyXYYYXyXYYXyyxYxy XYYXyXYYYXyXYYYXyXYYYXyXYYY XYYXyXYYYXyXYYYXyXYYxyyxYxy XYYXyXYYYXyXYYxyyxYxyyyxYxy XYYXyXYYxyyxYxyyyxYxyyyxYxy XYYXyxYXyXYYYXyXYYYXyXYYYXy XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYYxYXy
+CAND W xxxxxxxyXXXXXXYYXyXY s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 4 arcs 38 nodes 102790 raw 4008 cands 119 hang 0 limit 0 kept 71 XXYYXyXYYYXyXYYYXyXYYYXyXYY XXYYXyXYYYXyXYYYXyXYxYYXyXY XXYYXyXYYYXyXYYYXyXYxyxYxyy XXYYXyXYYYXyXYxYYXyXYYYXyXY XXYYXyXYYYXyXYxyxYxyyyxYxyy XXYYXyXYxYYXyXYYYXyXYYYXyXY XXYYXyXYxyxYxyyyxYxyyyxYxyy XXYYYXyXYYYXyXYYYXyXYYYXyXY XXyxYxyyxYYXyXYYYXyXYYYXyXY XXyxYxyyxyxYxyyyxYxyyyxYxyy XXyxYxyyyxYxyyxYYXyXYYYXyXY XXyxYxyyyxYxyyxyxYxyyyxYxyy XXyxYxyyyxYxyyyxYxyyxYYXyXY XXyxYxyyyxYxyyyxYxyyxyxYxyy XYXYXYYXyXYYYXyXYYYXyXYYYXy XYXYYXyXYXYYXyXYYYXyXYxYYXy XYXYYXyXYXYYXyXYxYYXyXYYYXy XYXYYXyXYXyxYxyyxYYXyXYYYXy XYXYYXyXYXyxYxyyyxYxyyxYYXy XYXYYXyXYYYXyXYXYYXyXYxYYXy XYXYYXyXYYYXyXYXyxYxyyxYYXy XYXYYXyXYYYXyXYYYXyXYYYXy XYXYYXyXYYYXyXYYYXyXYYYYYXy XYXYYXyXYYYXyXYYYYYXyXYYYXy XYXYYXyXYYYXyXYxYYXyXYxYYXy XYXYYXyXYYYXyXYxyxYxyyXYYXy XYXYYXyXYYYXyXYxyxYxyyxYYXy XYXYYXyXYYYYYXyXYYYXyXYYYXy XYXYYXyXYxYYXyXYYYXyXYxYYXy XYXYYXyXYxYYXyXYxYYXyXYYYXy XYXYYXyXYxyxYxyyXYYXyXYYYXy XYXYYXyXYxyxYxyyxYYXyXYYYXy XYXYYXyXYxyxYxyyyxYxyyXYYXy XYXYYXyXYxyxYxyyyxYxyyxYYXy XYXYYYXyXYYYXyXYYYXyXYxYYXy XYXYYYXyXYYYXyXYxYYXyXYYYXy XYXYYYXyXYxYYXyXYYYXyXYYYXy XYXYYYYXyXYYYXyXYYYXyXYYYXy XYXYxYYXyXYYYXyXYYYXyXYYYXy XYXyxYYXyXYYYXyXYYYXyXYYYXy XYXyxYxyyXYYXyXYYYXyXYYYYXy XYXyxYxyyXYYXyXYYYXyXYxYYXy XYXyxYxyyXYYXyXYYYYXyXYYYXy XYXyxYxyyXYYXyXYxYYXyXYYYXy XYXyxYxyyXYYYXyXYYYXyXYYYXy XYXyxYxyyXyxYxyyxYYXyXYYYXy XYXyxYxyyXyxYxyyyxYxyyxYYXy XYXyxYxyyxYYXyXYYYXyXYxYYXy XYXyxYxyyxYYXyXYxYYXyXYYYXy XYXyxYxyyxYYYXyXYYYXyXYYYXy XYXyxYxyyyxYYXyXYYYXyXYYYXy XYXyxYxyyyxYxyyXYYXyXYxYYXy XYXyxYxyyyxYxyyXYYYXyXYYYXy XYXyxYxyyyxYxyyXyxYxyyxYYXy XYXyxYxyyyxYxyyxYYXyXYxYYXy XYXyxYxyyyxYxyyxYYYXyXYYYXy XYXyxYxyyyxYxyyyxYYXyXYYYXy XYXyxYxyyyxYxyyyxYxyyXYYYXy XYXyxYxyyyxYxyyyxYxyyxYYYXy XYXyxYxyyyxYxyyyxYxyyyxYYXy XYXyxYxyyyxYxyyyxYxyyyxYxyy XYYXYYXyXYYYXyXYYYXyXYxYYXy XYYXYYXyXYYYXyXYxYYXyXYYYXy XYYXYYXyXYxYYXyXYYYXyXYYYXy XYYXYYYXyXYYYXyXYYYXyXYYYXy XYYXyXYYYXyXYYYXyXYYXyxYxyy XYYXyXYYYXyXYYYXyXYYYXyXYYY XYYXyXYYYXyXYYYXyXYYYXyXYxY XYYXyXYYYXyXYYYXyXYYYXyXYxy XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYxYYXy
+CAND W xxxxxxxyXXXXXXYXyyXY s xyxYYYY L 28 sigma 4 u xyxYYYY lines 1 gmax 4 arcs 38 nodes 102778 raw 992 cands 23 hang 0 limit 0 kept 16 XXYXyyXYXyxYYxyyxYYxyyxYYxy XXYXyyXYYXyyXYxyxYYxyyxYYxy XXyxYYxyyxYYxyxYXyyXYYXyyXY XXyxYYxyyxYYxyyxYYxyXYXyyXY XYXYXyyXYXyxYYxyyxYYxyxYXyy XYXYXyyXYxyxYYxyyxYYxyXYXyy XYXYXyyXYxyxYYxyyxYYxyxYXyy XYXyxYYxyXyxYYxyxYXyyXYYXyy XYXyxYYxyXyxYYxyyxYYxyXYXyy XYXyxYYxyyxYYxyXYXyyXYxYXyy XYXyxYYxyyxYYxyXyxYYxyXYXyy XYXyxYYxyyxYYxyxYXyyXYxYXyy XYXyxYYxyyxYYxyxYYXyyXYYXyy XYXyxYYxyyxYYxyyXYXyyXYYXyy XYXyxYYxyyxYYxyyxYXyyXYYXyy XYXyxYYxyyxYYxyyxYYxyXYYXyy
+CAND W xxxxxxxxyXXXXXYYYXYXy s xyxYYYY L 28 sigma 4 u xyxYYYY lines 1 gmax 4 arcs 32 nodes 20538 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXXYxYYXYXy s xyxYYYY L 28 sigma 4 u xyxYYYY lines 1 gmax 4 arcs 34 nodes 30892 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXXyxYxYYXY s xyxYxYxYxY L 28 sigma 4 u xyxYxYxYxY lines 1 gmax 4 arcs 34 nodes 102174 raw 1608 cands 36 hang 0 limit 0 kept 0
+CAND W xxxxxxxyxyyXYxYXXXXXy s xyxyxyxyxY L 28 sigma 4 u xyxyxyxyxY lines 1 gmax 0 arcs 24 nodes 30 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyxyyXyxYXXXXXY s xyxyxyxyxY L 28 sigma 4 u xyxyxyxyxY lines 1 gmax 0 arcs 24 nodes 30 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXXyyXyXYXY s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 0 arcs 28 nodes 28 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXXyXYYxYXY s xyxYxYxYxY L 28 sigma 4 u xyxYxYxYxY lines 1 gmax 0 arcs 32 nodes 38 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyXXXXXyxYYxyy s xyxyxyxyxY L 28 sigma 4 u xyxyxyxyxY lines 1 gmax 0 arcs 12 nodes 18 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxyXYYXXXXyxxxYY s xyxYxYxYxY L 28 sigma 4 u xyxYxYxYxY lines 1 gmax 0 arcs 16 nodes 22 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXYYXyxYY s xyxYxYxYxY L 28 sigma 4 u xyxYxYxYxY lines 1 gmax 0 arcs 20 nodes 26 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXyyXYYXy s xyxyxyxyxY L 28 sigma 4 u xyxyxyxyxY lines 1 gmax 0 arcs 28 nodes 34 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXXYYXyXYXyy s xyxYYYY L 28 sigma 4 u xyxYYYY lines 1 gmax 0 arcs 40 nodes 46 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxyXXXXXyxYxyyxYXXY s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 0 arcs 44 nodes 50 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxyXXXXXyxYYxyxYXXY s xyxYYYY L 28 sigma 4 u xyxYYYY lines 1 gmax 0 arcs 44 nodes 50 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxyXXYxYXXXXXyxYxyy s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 4 arcs 52 nodes 102726 raw 4008 cands 119 hang 0 limit 0 kept 22 XXYYXyXYYYXyXYYYXyXYYYXyXYY XXYYXyXYYYXyXYYYXyXYxYYXyXY XXYYXyXYYYXyXYYYXyXYxyxYxyy XXYYXyXYYYXyXYxYYXyXYYYXyXY XXYYXyXYYYXyXYxyxYxyyyxYxyy XXYYXyXYxYYXyXYYYXyXYYYXyXY XXYYXyXYxyxYxyyyxYxyyyxYxyy XXyxYxyyxYYXyXYYYXyXYYYXyXY XXyxYxyyxyxYxyyyxYxyyyxYxyy XXyxYxyyyxYxyyxYYXyXYYYXyXY XXyxYxyyyxYxyyxyxYxyyyxYxyy XXyxYxyyyxYxyyyxYxyyxYYXyXY XXyxYxyyyxYxyyyxYxyyxyxYxyy XYXYYXyXYYYXyXYYYXyXYYYXy XYXYYXyXYYYXyXYYYXyXYYYYYXy XYXYYXyXYYYXyXYYYYYXyXYYYXy XYXYYXyXYYYYYXyXYYYXyXYYYXy XYXYYYYXyXYYYXyXYYYXyXYYYXy XYYXYYYXyXYYYXyXYYYXyXYYYXy XYYXyXYYYXyXYYYXyXYYYXyXYYY XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYxYYXy
+CAND W xxxxxyxYxyyXXXXXYxYXXy s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 4 arcs 48 nodes 102704 raw 4008 cands 119 hang 0 limit 0 kept 22 XXYYXyXYYYXyXYYYXyXYxYYXyXY XXYYXyXYYYXyXYYYXyXYxyxYxyy XXYYXyXYYYXyXYxYYXyXYYYXyXY XXYYXyXYYYXyXYxyxYxyyyxYxyy XXYYXyXYxYYXyXYYYXyXYYYXyXY XXYYXyXYxyxYxyyyxYxyyyxYxyy XXYYYXyXYYYXyXYYYXyXYYYXyXY XXyxYxyyxYYXyXYYYXyXYYYXyXY XXyxYxyyxyxYxyyyxYxyyyxYxyy XXyxYxyyyxYxyyxYYXyXYYYXyXY XXyxYxyyyxYxyyxyxYxyyyxYxyy XXyxYxyyyxYxyyyxYxyyxYYXyXY XXyxYxyyyxYxyyyxYxyyxyxYxyy XYXYYXyXYYYXyXYYYXyXYYYXy XYXYYXyXYYYXyXYYYXyXYYYYYXy XYXYYXyXYYYXyXYYYYYXyXYYYXy XYXYYXyXYYYYYXyXYYYXyXYYYXy XYXYYYYXyXYYYXyXYYYXyXYYYXy XYYXYYYXyXYYYXyXYYYXyXYYYXy XYYXyXYYYXyXYYYXyXYYYXyXYYY XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYxYYXy
+CAND W xxxxyXXXYxYXXXXYxyxYxyyy s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 0 arcs 54 nodes 60 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxyXXXYxYXXXXyxYxyy s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 0 arcs 38 nodes 44 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxyxYxyyXXXXYxYXXXy s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 0 arcs 34 nodes 40 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyxYxyyyxYXXXXYxYXXXy s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 0 arcs 54 nodes 60 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyxxYXXXXXXYXyxYYY s xxxxxxxYXXXXXXY L 28 sigma 4 u xxxxxxxYXXXXXXY lines 1 gmax 0 arcs 36 nodes 42 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyXYYYxyXXXXXXyy s xxxxxxxyXXXXXXy L 28 sigma 4 u xxxxxxxyXXXXXXy lines 1 gmax 0 arcs 24 nodes 30 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXXXXyyXYXyXYY s xyxYYYY L 28 sigma 4 u xyxYYYY lines 1 gmax 0 arcs 52 nodes 58 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyXXXXyxYXyyXYXXY s xyxYYYY L 28 sigma 4 u xyxYYYY lines 1 gmax 0 arcs 34 nodes 40 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyXXXXYxYXXyXYYXy s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 0 arcs 40 nodes 46 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxyXXXYxYXXXyXYYYxyXy s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 0 arcs 54 nodes 60 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxyXXXYxYXXYXyXYYxyXy s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 0 arcs 46 nodes 52 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyXXXXyxyXXYYxyxYxYXY s xyxYYYY L 28 sigma 4 u xyxYYYY lines 1 gmax 0 arcs 54 nodes 60 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyXXXXyxyXXYxyxYYxYXY s xyxYYYY L 28 sigma 4 u xyxYYYY lines 1 gmax 0 arcs 56 nodes 62 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyxYxyyXXXYxYXXXYxyXy s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 0 arcs 50 nodes 56 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyXXXXyxyXYXyyXYxxYXY s xyxYYYY L 28 sigma 4 u xyxYYYY lines 1 gmax 0 arcs 58 nodes 64 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyXXYxYXXXYXyXYYxxyXy s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 0 arcs 50 nodes 56 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyXXYxYXXXYYXyXYxxyXy s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 0 arcs 54 nodes 60 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyXyxxyXXYxYXXXYYXyXY s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 0 arcs 56 nodes 62 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyXXXYxYXXYXyXYYxxyXy s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 4 arcs 66 nodes 102362 raw 4016 cands 119 hang 0 limit 0 kept 22 XXYXyXYYYXyXYYYXyXYYYXyXYYY XXYXyXYYYXyXYYYXyXYYxYXyXYY XXYXyXYYYXyXYYYXyXYYxyyxYxy XXYXyXYYYXyXYYxYXyXYYYXyXYY XXYXyXYYYXyXYYxyyxYxyyyxYxy XXYXyXYYxYXyXYYYXyXYYYXyXYY XXYXyXYYxyyxYxyyyxYxyyyxYxy XXyyxYxyxYXyXYYYXyXYYYXyXYY XXyyxYxyxyyxYxyyyxYxyyyxYxy XXyyxYxyyyxYxyxYXyXYYYXyXYY XXyyxYxyyyxYxyxyyxYxyyyxYxy XXyyxYxyyyxYxyyyxYxyxYXyXYY XXyyxYxyyyxYxyyyxYxyxyyxYxy XYXyXYYYXyXYYYXyXYYYXyXYY XYXyXYYYXyXYYYXyXYYYXyXYYYY XYXyXYYYXyXYYYXyXYYYYYXyXYY XYXyXYYYXyXYYYYYXyXYYYXyXYY XYXyXYYYYYXyXYYYXyXYYYXyXYY XYYXYYYXyXYYYXyXYYYXyXYYYXy XYYXyXYYYXyXYYYXyXYYYXyXYYY XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYYxYXy
+CAND W xxxxyXyxxyXXYxYXXXYXyXYY s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 0 arcs 54 nodes 60 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyXXXYxYXXYYXyXYxxyXy s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 4 arcs 66 nodes 102362 raw 4016 cands 119 hang 0 limit 0 kept 22 XXYYXyXYYYXyXYYYXyXYYYXyXYY XXYYXyXYYYXyXYYYXyXYxYYXyXY XXYYXyXYYYXyXYYYXyXYxyxYxyy XXYYXyXYYYXyXYxYYXyXYYYXyXY XXYYXyXYYYXyXYxyxYxyyyxYxyy XXYYXyXYxYYXyXYYYXyXYYYXyXY XXYYXyXYxyxYxyyyxYxyyyxYxyy XXyxYxyyxYYXyXYYYXyXYYYXyXY XXyxYxyyxyxYxyyyxYxyyyxYxyy XXyxYxyyyxYxyyxYYXyXYYYXyXY XXyxYxyyyxYxyyxyxYxyyyxYxyy XXyxYxyyyxYxyyyxYxyyxYYXyXY XXyxYxyyyxYxyyyxYxyyxyxYxyy XYXYYXyXYYYXyXYYYXyXYYYXy XYXYYXyXYYYXyXYYYXyXYYYYYXy XYXYYXyXYYYXyXYYYYYXyXYYYXy XYXYYXyXYYYYYXyXYYYXyXYYYXy XYXYYYYXyXYYYXyXYYYXyXYYYXy XYYXYYYXyXYYYXyXYYYXyXYYYXy XYYXyXYYYXyXYYYXyXYYYXyXYYY XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYxYYXy
+CAND W xxxxxxxxyXXXXXYYYYXYXyy s xyxYYYY L 28 sigma 4 u xyxYYYY lines 1 gmax 0 arcs 32 nodes 32 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyxYYYXyXXXXXXXyy s xxxxxxxYXXXXXXY L 28 sigma 4 u xxxxxxxYXXXXXXY lines 1 gmax 0 arcs 30 nodes 36 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyxYYxyXXXXXXy s xxyxxyxxyxYxy L 28 sigma 4 u xxyxxyxxyxYxy lines 1 gmax 4 arcs 38 nodes 102778 raw 1360 cands 47 hang 0 limit 0 kept 23 XXYXyyXYXyxYYxyyxYYxyyxYYxy XXYXyyXYYXyyXYxyxYYxyyxYYxy XXyxYYxyyxYYxyxYXyyXYYXyyXY XXyxYYxyyxYYxyyxYYxyXYXyyXY XYXYXyyXYXyxYYxyyxYYxyxYXyy XYXYXyyXYxyxYYxyyxYYxyXYXyy XYXYXyyXYxyxYYxyyxYYxyxYXyy XYXyxYYxyXyxYYxyxYXyyXYYXyy XYXyxYYxyXyxYYxyyxYYxyXYXyy XYXyxYYxyxYYXyyXYYXyyXYYXyy XYXyxYYxyyxYYxyXYXyyXYxYXyy XYXyxYYxyyxYYxyXYYXyyXYYXyy XYXyxYYxyyxYYxyXyxYYxyXYXyy XYXyxYYxyyxYYxyxYXyyXYxYXyy XYXyxYYxyyxYYxyyxYYxyyXYXyy XYXyxYYxyyxYYxyyxYYxyyxYXyy XYXyxYYxyyxYYxyyyxYYxyXYXyy XYXyxYYxyyyxYYxyyxYYxyXYXyy XYXyyXYXyyxYYxyyxYYxyyxYYxy XYYXyyXYYXyyXYYXyyXYYYYYXyy XYYXyyXYYXyyXYYXyyXYYYxYXyy XYYXyyXYYXyyXYYXyyXYYxYYXyy XYYXyyXYYXyyXYYXyyXYxYYYXyy
+CAND W xxxxxxxyXXXXXXYXyXYYYXy s xyxyxyxyxY L 28 sigma 4 u xyxyxyxyxY lines 1 gmax 0 arcs 30 nodes 36 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXXXYYYXyXYXy s xyxyxyxyxY L 28 sigma 4 u xyxyxyxyxY lines 1 gmax 0 arcs 30 nodes 36 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXXXYYYXYXyXy s xyxyxyxyxY L 28 sigma 4 u xyxyxyxyxY lines 1 gmax 0 arcs 30 nodes 36 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxyXXXyxxyxYYxyXXXY s xxyxxyxxyxYxy L 28 sigma 4 u xxyxxyxxyxYxy lines 2 gmax 0 arcs 38 nodes 44 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxyXXyxYxYYXXXXXYxyyy s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 0 arcs 46 nodes 52 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxyXXXXXyxxyxYYxyXY s xxyxxyxxyxYxy L 28 sigma 4 u xxyxxyxxyxYxy lines 2 gmax 0 arcs 40 nodes 46 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyxYYxyXXXXyxyXXYxYXY s xyxYYYY L 28 sigma 4 u xyxYYYY lines 1 gmax 4 arcs 64 nodes 102720 raw 992 cands 23 hang 0 limit 0 kept 4 XXYXyyXYXyxYYxyyxYYxyyxYYxy XXYXyyXYYXyyXYxyxYYxyyxYYxy XXyxYYxyyxYYxyxYXyyXYYXyyXY XXyxYYxyyxYYxyyxYYxyXYXyyXY
+CAND W xxxxyXyxxYXXYxYXXXyXYYXy s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 0 arcs 58 nodes 64 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyxyxYXXXXyxYYYxyXXXY s xyxYYYY L 28 sigma 4 u xyxYYYY lines 1 gmax 0 arcs 46 nodes 52 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyXYYYxyXXXXXXyy s xxxxxxyXyyXXXXXXy L 28 sigma 4 u xxxxxxyXyyXXXXXXy lines 1 gmax 0 arcs 24 nodes 30 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXXXyyyXyXY s xYxYYYYYY L 28 sigma 4 u xYxYYYYYY lines 1 gmax 0 arcs 24 nodes 30 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyyxyXXXXXXYYXYYY s xxxxxxxyXXXXXXYYYY L 28 sigma 4 u xxxxxxxyXXXXXXYYYY lines 1 gmax 0 arcs 38 nodes 44 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyxyyXXXXXXYYYXYY s xxxxxxxyXXXXXXYYYY L 28 sigma 4 u xxxxxxxyXXXXXXYYYY lines 1 gmax 0 arcs 32 nodes 38 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXXXyXYXYYYXY s xyxyxyxyxyyy L 28 sigma 4 u xyxyxyxyxyyy lines 1 gmax 0 arcs 30 nodes 36 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXXXyXYYYXYXY s xyxyxyxyxyyy L 28 sigma 4 u xyxyxyxyxyyy lines 1 gmax 0 arcs 30 nodes 36 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyxYYYXyXXXXXXXyy s xxxxxxxyxyyXXXXXXXy L 28 sigma 4 u xxxxxxxyxyyXXXXXXXy lines 1 gmax 0 arcs 30 nodes 36 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyxYYXYxYXXXXXy s xyxYxYxYxY L 28 sigma 4 u xyxYxYxYxY lines 1 gmax 0 arcs 24 nodes 30 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyxYXyyXXXXXXYxYXXy s xxxxxxxYXXXXXXY L 28 sigma 4 u xxxxxxxYXXXXXXY lines 1 gmax 4 arcs 66 nodes 102722 raw 992 cands 23 hang 0 limit 0 kept 4 XXYYxyXYXyxYXyyyxYXyyyxYXyy XXYYxyXYYYxyXYxyxYXyyyxYXyy XXyxYXyyyxYXyyxYYxyXYYYxyXY XXyxYXyyyxYXyyyxYXyyXYYxyXY
+CAND W xxxxxxxyXXXXXYxYxyxyy s xxyxxyxxyxYxy L 28 sigma 4 u xxyxxyxxyxYxy lines 1 gmax 0 arcs 20 nodes 26 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyxxxxxxYxyxYY s xxxxxxxxxxxxxxxxxxxxYxxxxxxxY L 28 sigma 4 u xxxxxxxxxxxxxxxxxxxxYxxxxxxxY lines 1 gmax 4 arcs 24 nodes 103790 raw 480 cands 8 hang 0 limit 0 kept 3 XYXyXYxyxYYYxyxYYxyyXYXyXyy XYXyXYxyxYYxYxyxYYXyyXYXyyy XYXyXYxyxYYxYxyxYYxyyXYXyyy
+CAND W xxxxxxxyxxxxxxxYXyXYY s xxxxxxxxxxxxxxxxxxxYxxxxxxY L 28 sigma 4 u xxxxxxxxxxxxxxxxxxxYxxxxxxY lines 1 gmax 4 arcs 34 nodes 105492 raw 480 cands 8 hang 0 limit 0 kept 3 XYXyXYYYXyXYYxyyxYxyXyyxYxy XYXyXYYxYXyXYYXyyxYxyyyxYxy XYXyXYYxYXyXYYxyyxYxyyyxYxy
+CAND W xxxxxxyXYxyxYYxxxxxxyy s xxxxxxxxxxxxxxxxxxxyxxxxxxy L 28 sigma 4 u xxxxxxxxxxxxxxxxxxxyxxxxxxy lines 1 gmax 0 arcs 38 nodes 44 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyxYxyyXXXXXyxYXXY s xxxxxxxxyXXXXXy L 28 sigma 4 u xxxxxxxxyXXXXXy lines 1 gmax 0 arcs 30 nodes 36 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyxYxYYXXXXXYxyXXy s xxxxxxxxYXXXXXY L 28 sigma 4 u xxxxxxxxYXXXXXY lines 1 gmax 0 arcs 30 nodes 36 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXXXYXYYYXyXy s xyxyxyxyxY L 28 sigma 4 u xyxyxyxyxY lines 1 gmax 0 arcs 30 nodes 36 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXXXXYYxxYYXy s xyxYxYxYxY L 28 sigma 4 u xyxYxYxYxY lines 1 gmax 0 arcs 34 nodes 34 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyxyyXyXYXXXXXXY s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 4 arcs 46 nodes 101320 raw 2208 cands 49 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyxyXyyxYXXXXXXY s xyxyxyxyxY L 28 sigma 4 u xyxyxyxyxY lines 1 gmax 0 arcs 32 nodes 38 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyxYxYYXYXXXXXXy s xyxYxYxYxY L 28 sigma 4 u xyxYxYxYxY lines 1 gmax 4 arcs 46 nodes 30062 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXXyXyyxYXY s xyxyxyxyxY L 28 sigma 4 u xyxyxyxyxY lines 1 gmax 0 arcs 32 nodes 38 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxxyXXXXyyyyXYXYY s xyxyxyxyxY L 28 sigma 4 u xyxyxyxyxY lines 1 gmax 0 arcs 42 nodes 42 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXyxYxYYXXY s xxYxxYxxYxyxY L 28 sigma 4 u xxYxxYxxYxyxY lines 1 gmax 0 arcs 32 nodes 38 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXXXyxYxYYY s xxYxxYxxYxyxY L 28 sigma 4 u xxYxxYxxYxyxY lines 2 gmax 0 arcs 26 nodes 32 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyxYXyXYYYXXXXXXXy s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 0 arcs 50 nodes 56 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxyxyyXyxxYXXXXXyxYY s xyxyxyxyxY L 28 sigma 4 u xyxyxyxyxY lines 1 gmax 0 arcs 32 nodes 38 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyXXXXXYYXXyyXYXyy s xyxYxYxYxY L 28 sigma 4 u xyxYxYxYxY lines 1 gmax 0 arcs 32 nodes 38 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxxyxyyXyXYXXXXXY s xyxyxyxyxY L 28 sigma 4 u xyxyxyxyxY lines 2 gmax 4 arcs 50 nodes 101354 raw 1752 cands 36 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXXYxYYXYXy s xyxYxYxYxY L 28 sigma 4 u xyxYxYxYxY lines 1 gmax 4 arcs 42 nodes 31618 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyXYYYxyXXXXXXyy s xxxxxxyyxyXXXXXXy L 28 sigma 4 u xxxxxxyyxyXXXXXXy lines 1 gmax 0 arcs 24 nodes 30 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXXYxyxyyXy s xyxyxyxyxyyy L 28 sigma 4 u xyxyxyxyxyyy lines 1 gmax 4 arcs 34 nodes 102174 raw 1544 cands 33 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXyyXYxyy s xyxyxyxyxyyy L 28 sigma 4 u xyxyxyxyxyyy lines 1 gmax 0 arcs 20 nodes 26 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyXXXXXXyyXYXYYxYYY s xyxyyyyyy L 28 sigma 4 u xyxyyyyyy lines 1 gmax 0 arcs 50 nodes 56 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyxYxYXYYYXXXXXXy s xYxYYYYYY L 28 sigma 4 u xYxYYYYYY lines 1 gmax 0 arcs 38 nodes 44 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXXXyXYXyy s xyxyyyyyy L 28 sigma 4 u xyxyyyyyy lines 1 gmax 4 arcs 40 nodes 103695 raw 160 cands 6 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXXXyyXYXy s xyxyyyyyy L 28 sigma 4 u xyxyyyyyy lines 1 gmax 4 arcs 46 nodes 105243 raw 160 cands 6 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXXXyyyXyXYXY s xYxYxYxYxYYY L 28 sigma 4 u xYxYxYxYxYYY lines 1 gmax 0 arcs 30 nodes 36 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXXXyXyyyXYXY s xYxYxYxYxYYY L 28 sigma 4 u xYxYxYxYxYYY lines 1 gmax 0 arcs 30 nodes 36 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXXXyyyXYXyXY s xYxYxYxYxYYY L 28 sigma 4 u xYxYxYxYxYYY lines 1 gmax 0 arcs 30 nodes 36 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXXXyXYXyyyXY s xYxYxYxYxYYY L 28 sigma 4 u xYxYxYxYxYYY lines 1 gmax 0 arcs 30 nodes 36 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyxYYYXyXXXXXXXyy s xxxxxxxyyXyXXXXXXXy L 28 sigma 4 u xxxxxxxyyXyXXXXXXXy lines 1 gmax 0 arcs 30 nodes 36 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyxyyXyxYXXXXXy s xyxyxyxyxyyy L 28 sigma 4 u xyxyxyxyxyyy lines 1 gmax 0 arcs 24 nodes 30 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXXXYYXyyxyyy s xyxyxyxyxyyy L 28 sigma 4 u xyxyxyxyxyyy lines 1 gmax 0 arcs 32 nodes 38 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXYYXYxYY s xYxYxYxYxYYY L 28 sigma 4 u xYxYxYxYxYYY lines 1 gmax 0 arcs 20 nodes 26 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXYYXXyyyxyy s xyxyxyxyxyyy L 28 sigma 4 u xyxyxyxyxyyy lines 1 gmax 0 arcs 28 nodes 34 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyXXXyyXYYXYxxxYYxxYY s xYxYxYxYxYYY L 28 sigma 4 u xYxYxYxYxYYY lines 1 gmax 0 arcs 46 nodes 52 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXYYXyxyyyy s xyxyxyxyxyyy L 28 sigma 4 u xyxyxyxyxyyy lines 1 gmax 0 arcs 28 nodes 34 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxxyXXXXXYXYXyXyy s xyyyyxY L 28 sigma 4 u xyyyyxY lines 1 gmax 0 arcs 34 nodes 40 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxxyXXXXYYXYXyyyy s xyxyxyxyxY L 28 sigma 4 u xyxyxyxyxY lines 1 gmax 0 arcs 40 nodes 46 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyxYYXyyXXXXXy s xyxyxyxyxY L 28 sigma 4 u xyxyxyxyxY lines 1 gmax 0 arcs 30 nodes 36 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXXXyxYYXyy s xyxyxyxyxY L 28 sigma 4 u xyxyxyxyxY lines 1 gmax 0 arcs 28 nodes 34 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyxYYxyxYxyXXy s xxxxxxxyxxxxxxxyxxxxxxxyxYxy L 28 sigma 4 u xxxxxxxyxxxxxxxyxxxxxxxyxYxy lines 1 gmax 0 arcs 18 nodes 24 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXXXyyxYYXy s xyxyxyxyxY L 28 sigma 4 u xyxyxyxyxY lines 1 gmax 0 arcs 28 nodes 34 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyxYYxyXXXXXyxyXY s xxyxxyxxyxYxy L 28 sigma 4 u xxyxxyxxyxYxy lines 1 gmax 0 arcs 40 nodes 46 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyXXXXYxYXYYYXy s xYxYYYYYY L 28 sigma 4 u xYxYYYYYY lines 1 gmax 0 arcs 30 nodes 30 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXXXYXXyXyxyy s xYxYYYYYY L 28 sigma 4 u xYxYYYYYY lines 1 gmax 0 arcs 32 nodes 38 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXXXYxYYXYY s xYxYxYxYxYYY L 28 sigma 4 u xYxYxYxYxYYY lines 1 gmax 0 arcs 28 nodes 34 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyxYXYYxYXXXXXXy s xyxYxYxYxY L 28 sigma 4 u xyxYxYxYxY lines 1 gmax 0 arcs 32 nodes 38 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXXXyXYYxyy s xyxyxyxyxY L 28 sigma 4 u xyxyxyxyxY lines 1 gmax 0 arcs 32 nodes 38 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXYYXYYXXy s xyxYxYxYxY L 28 sigma 4 u xyxYxYxYxY lines 1 gmax 0 arcs 26 nodes 82 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXXYYxYYXXy s xyxYxYxYxY L 28 sigma 4 u xyxYxYxYxY lines 1 gmax 0 arcs 30 nodes 30 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXXYXYYxYXy s xyxYxYxYxY L 28 sigma 4 u xyxYxYxYxY lines 1 gmax 0 arcs 32 nodes 38 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXYxYYXYXXy s xyxYxYxYxY L 28 sigma 4 u xyxYxYxYxY lines 1 gmax 0 arcs 32 nodes 32 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyxYXYYxYXXXXXXY s xYxYxYxYxYYY L 28 sigma 4 u xYxYxYxYxYYY lines 1 gmax 0 arcs 32 nodes 38 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxxyxyyXyXYXXXXXy s xyxyxyxyxyyy L 28 sigma 4 u xyxyxyxyxyyy lines 1 gmax 4 arcs 50 nodes 101354 raw 1656 cands 33 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXXyxyyXyXY s xyxyxyxyxyyy L 28 sigma 4 u xyxyxyxyxyyy lines 1 gmax 4 arcs 42 nodes 31384 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyXXXXXYYXXyyXyXyy s xYxYxYxYxYYY L 28 sigma 4 u xYxYxYxYxYYY lines 1 gmax 0 arcs 32 nodes 38 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXXXYYxYYXY s xYxYxYxYxYYY L 28 sigma 4 u xYxYxYxYxYYY lines 1 gmax 0 arcs 28 nodes 34 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXXXYXYYYYXy s xYxYYYYYY L 28 sigma 4 u xYxYYYYYY lines 1 gmax 0 arcs 36 nodes 42 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxxyXXXXXYXyxyyXy s xyxyxyxyxyyy L 28 sigma 4 u xyxyxyxyxyyy lines 1 gmax 0 arcs 38 nodes 44 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXXyyxyyXXY s xyxyxyxyxyyy L 28 sigma 4 u xyxyxyxyxyyy lines 1 gmax 0 arcs 32 nodes 32 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXXyXyyxyXY s xyxyxyxyxyyy L 28 sigma 4 u xyxyxyxyxyyy lines 1 gmax 0 arcs 32 nodes 38 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXyxyyXyXXY s xyxyxyxyxyyy L 28 sigma 4 u xyxyxyxyxyyy lines 1 gmax 0 arcs 36 nodes 36 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxxyXXXYxxYxYYXY s xxYxxYxxYxxYxxYxYxY L 28 sigma 4 u xxYxxYxxYxxYxxYxYxY lines 1 gmax 0 arcs 36 nodes 42 raw 0 cands 0 hang 0 limit 0 kept 0
+### f3_b21
+# round49_exact_tile cand split/f3_b21_s4.txt L 26 sigma 4 chunk 0/1
+CAND W xxxxyxYXXYxyyyy s xxxyxyxyxyxy L 26 sigma 4 u xxxyxyxyxyxy lines 7 gmax 2 arcs 12 nodes 1595 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyXXYxYYXYXy s xyxYYYY L 26 sigma 4 u xyxYYYY lines 1 gmax 2 arcs 10 nodes 961 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyXXyxYxYYXY s xyxYxYxYxY L 26 sigma 4 u xyxYxYxYxY lines 1 gmax 2 arcs 10 nodes 1896 raw 8 cands 1 hang 0 limit 0 kept 0
+CAND W xxxxyXXYxyxyyXy s xyxyxyxyxyyy L 26 sigma 4 u xyxyxyxyxyyy lines 1 gmax 2 arcs 10 nodes 1896 raw 8 cands 1 hang 0 limit 0 kept 0
+CAND W xxxxxyXyxyyXYXy s xyxyxyxyxyyy L 26 sigma 4 u xyxyxyxyxyyy lines 3 gmax 2 arcs 18 nodes 44816 raw 192 cands 12 hang 0 limit 0 kept 0
+CAND W xxxxxyXXYYYXYXy s xyxYYYY L 26 sigma 4 u xyxYYYY lines 1 gmax 2 arcs 8 nodes 253 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyXXXYYXyXY s xyyyyxY L 26 sigma 4 u xyyyyxY lines 1 gmax 2 arcs 14 nodes 3150 raw 48 cands 4 hang 0 limit 0 kept 4 XXXYYYYXyXYYYXyXYYYXyXYxy XYXYYXyXYYYXyXYYYXyXYYYXy XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYxYYXy
+CAND W xxyXXyyXYXyxxYXY s xyxYYYY L 26 sigma 4 u xyxYYYY lines 1 gmax 2 arcs 22 nodes 2188 raw 40 cands 3 hang 0 limit 0 kept 3 XYXyXyyXYXyyyXYXyyyXYXyyy XYXyxyyXYXyyyXYXyyyXYXyyy XYXyyyXYXyyyXYXyyyXYXyyyy
+CAND W xxyxYYxyXXYxYXXy s xyxYYYY L 26 sigma 4 u xyxYYYY lines 1 gmax 2 arcs 24 nodes 2640 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyXXXYXyyXY s xyxYYYY L 26 sigma 4 u xyxYYYY lines 1 gmax 2 arcs 14 nodes 3122 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyXXXYXyXYY s xyyyyxY L 26 sigma 4 u xyyyyxY lines 2 gmax 2 arcs 14 nodes 3199 raw 40 cands 3 hang 0 limit 0 kept 3 XYXyXYYYXyXYYYXyXYYYXyXYY XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYYxYXy
+CAND W xxyxYxyyXXYxYXXy s xyyyyxY L 26 sigma 4 u xyyyyxY lines 1 gmax 2 arcs 18 nodes 1776 raw 40 cands 3 hang 0 limit 0 kept 3 XYXYYXyXYYYXyXYYYXyXYYYXy XYYYXyXYYYXyXYYYXyXYYYYXy XYYYXyXYYYXyXYYYXyXYxYYXy
+CAND W xxxxxyXYxYYXYXy s xyxYxYxYxY L 26 sigma 4 u xyxYxYxYxY lines 1 gmax 2 arcs 18 nodes 50780 raw 464 cands 39 hang 0 limit 0 kept 0
+CAND W xxxxxyyXYXXYYYY s xyXyXyXyXy L 26 sigma 4 u xyXyXyXyXy lines 1 gmax 2 arcs 14 nodes 12980 raw 560 cands 32 hang 0 limit 0 kept 1 XXYxxyxYYXyxxyxYYxyyXYXyXY
+CAND W xxxxyxYYxyXXXy s xxyxxyxxyxYxy L 26 sigma 4 u xxyxxyxxyxYxy lines 9 gmax 2 arcs 14 nodes 3165 raw 8 cands 1 hang 0 limit 0 kept 1 XXXyxYYxyyxYYxyyxYYxyyyXY
+CAND W xxyxYYxyXXYxxyXy s xxyxxyxxyxYxy L 26 sigma 4 u xxyxxyxxyxYxy lines 1 gmax 2 arcs 24 nodes 2640 raw 8 cands 1 hang 0 limit 0 kept 1 XXYYXyyXYYXyyXYYXyyXYYYxy
+CAND W xxyxYYxyXyxxYXXy s xxyxxyxxyxYxy L 26 sigma 4 u xxyxxyxxyxYxy lines 1 gmax 2 arcs 24 nodes 2354 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyyXYXXYYY s xyxYxYxYxY L 26 sigma 4 u xyxYxYxYxY lines 1 gmax 2 arcs 20 nodes 48895 raw 1296 cands 89 hang 0 limit 0 kept 1 XXYxxyxYYXyxxyxYYxyyXYXyXY
+CAND W xxxyxxxYxyxYY s xxxxxxxxxxxYxxxxY L 26 sigma 4 u xxxxxxxxxxxYxxxxY lines 15 gmax 2 arcs 6 nodes 8884 raw 48 cands 6 hang 0 limit 0 kept 0
+CAND W xxxyxYxyxxxYY s xxxxxxxxxxxYxxxxY L 26 sigma 4 u xxxxxxxxxxxYxxxxY lines 8 gmax 2 arcs 6 nodes 10266 raw 112 cands 14 hang 0 limit 0 kept 0
+CAND W xxxxyxxxxYXyXYY s xxxxxxxxxxYxxxY L 26 sigma 4 u xxxxxxxxxxYxxxY lines 11 gmax 2 arcs 10 nodes 2112 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxyxYxyyXXyxY s xxxxxyXXy L 26 sigma 4 u xxxxxyXXy lines 1 gmax 2 arcs 18 nodes 1310 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxYxyxyyXXyxY s xxxxxyXXy L 26 sigma 4 u xxxxxyXXy lines 1 gmax 2 arcs 16 nodes 1030 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyyXYYXYXyyy s xyyxYYXyyxY L 26 sigma 4 u xyyxYYXyyxY lines 1 gmax 2 arcs 20 nodes 1418 raw 32 cands 1 hang 0 limit 0 kept 0
+CAND W xxxyXYxYxYXYXyXyxyy s xxxxxyy L 26 sigma 4 u xxxxxyy lines 1 gmax 2 arcs 22 nodes 1750 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyXXyyXYxyxxYXXy s xxyXXYYXYxYXY L 26 sigma 4 u xxyXXYYXYxYXY lines 1 gmax 2 arcs 30 nodes 1764 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxyxxyxxYYXyXy s xyxYxyxYxyyXY L 26 sigma 4 u xyxYxyxYxyyXY lines 1 gmax 2 arcs 20 nodes 454 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyXYxxxYXXXXyxyy s xxxxyxyxyxyxyxYXY L 26 sigma 4 u xxxxyxyxyxyxyxYXY lines 1 gmax 2 arcs 42 nodes 1210 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyXXXYxYXXXXYxyXYY s xxxxyXXXy L 26 sigma 4 u xxxxyXXXy lines 1 gmax 2 arcs 38 nodes 1814 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxyxYYYXXXYxyy s xxxxxxYxY L 26 sigma 4 u xxxxxxYxY lines 1 gmax 2 arcs 16 nodes 1208 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyXXXXXXXyxYxyy s xxxxyXXXy L 26 sigma 4 u xxxxyXXXy lines 1 gmax 2 arcs 34 nodes 1810 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyxyyXyXYXXY s xyxyxyxyxY L 26 sigma 4 u xyxyxyxyxY lines 1 gmax 2 arcs 20 nodes 2354 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxxyxYxyyXXXXXXXy s xxxxyXXXy L 26 sigma 4 u xxxxyXXXy lines 1 gmax 2 arcs 34 nodes 1810 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxYxyyxyXXXyXY s xxxxyXXXy L 26 sigma 4 u xxxxyXXXy lines 1 gmax 2 arcs 16 nodes 1196 raw 16 cands 1 hang 0 limit 0 kept 0
+CAND W xxxxxxyxyyXyXYXXy s xyxyxyxyxyyy L 26 sigma 4 u xyxyxyxyxyyy lines 2 gmax 2 arcs 20 nodes 2354 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxyxYxYYXYXXXy s xyxYxYxYxY L 26 sigma 4 u xyxYxYxYxY lines 1 gmax 2 arcs 16 nodes 352 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxyxyyXyXYXXXY s xyyyyxY L 26 sigma 4 u xyyyyxY lines 1 gmax 2 arcs 16 nodes 1774 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyXXXyxYYXyxyXXXY s xxxxxxYXY L 26 sigma 4 u xxxxxxYXY lines 1 gmax 2 arcs 32 nodes 1844 raw 104 cands 7 hang 0 limit 0 kept 0
+CAND W xxxyxYXyyXXXYxYXXy s xxxxYXXXY L 26 sigma 4 u xxxxYXXXY lines 1 gmax 2 arcs 30 nodes 1824 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyXXXYxxxxyXYYXyXy s xxxxxxyXy L 26 sigma 4 u xxxxxxyXy lines 1 gmax 2 arcs 38 nodes 346 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyXyXYXYxYxYXYxyy s xxxxxYY L 26 sigma 4 u xxxxxYY lines 1 gmax 2 arcs 28 nodes 1214 raw 16 cands 1 hang 0 limit 0 kept 0
+CAND W xxxyxxxyxYxYXyyXXXY s xxxxxxxyy L 26 sigma 4 u xxxxxxxyy lines 1 gmax 2 arcs 28 nodes 340 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxxxyxYxYYXYXXy s xxYxxYxxYxyxY L 26 sigma 4 u xxYxxYxxYxyxY lines 1 gmax 2 arcs 24 nodes 1298 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxxxyxYXYxYYxyXY s xxxxyXYxxxxyXYXXXYxyXY L 26 sigma 4 u xxxxyXYxxxxyXYXXXYxyXY lines 1 gmax 2 arcs 28 nodes 1732 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyXYxYxyXYXyXyxyy s xxyyxyyxyyxyy L 26 sigma 4 u xxyyxyyxyyxyy lines 1 gmax 2 arcs 26 nodes 1754 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyXyXYXyxYxYXyxyy s xxyyxyyxyyxyy L 26 sigma 4 u xxyyxyyxyyxyy lines 1 gmax 2 arcs 28 nodes 1244 raw 32 cands 2 hang 0 limit 0 kept 0
+CAND W xxxyxYxYXyXyXYXyxyy s xxyyxyyxyyxyy L 26 sigma 4 u xxyyxyyxyyxyy lines 1 gmax 2 arcs 28 nodes 1190 raw 32 cands 2 hang 0 limit 0 kept 0
+CAND W xxxyxYxYXyXYXyXyxyy s xxyyxyyxyyxyy L 26 sigma 4 u xxyyxyyxyyxyy lines 1 gmax 2 arcs 34 nodes 1250 raw 32 cands 2 hang 0 limit 0 kept 0
+CAND W xxxyXYXyXyXYxYxyxyy s xxyyxyyxyyxyy L 26 sigma 4 u xxyyxyyxyyxyy lines 1 gmax 2 arcs 26 nodes 1670 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyXyXYXyXYxYxyxyy s xxyyxyyxyyxyy L 26 sigma 4 u xxyyxyyxyyxyy lines 1 gmax 2 arcs 30 nodes 1758 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxYxyxYXXXyyXy s xyxyxyxyxyyy L 26 sigma 4 u xyxyxyxyxyyy lines 1 gmax 2 arcs 18 nodes 1671 raw 32 cands 2 hang 0 limit 0 kept 0
+CAND W xxxyXYXyXYxyxYXYxYY s xxYYxYYxYYxYY L 26 sigma 4 u xxYYxYYxYYxYY lines 1 gmax 2 arcs 28 nodes 1244 raw 32 cands 2 hang 0 limit 0 kept 0
+CAND W xxxyXYXyxYxyXYXYxYY s xxYYxYYxYYxYY L 26 sigma 4 u xxYYxYYxYYxYY lines 1 gmax 2 arcs 24 nodes 1192 raw 32 cands 2 hang 0 limit 0 kept 0
+CAND W xxxyxYxyXYXyXYXYxYY s xxYYxYYxYYxYY L 26 sigma 4 u xxYYxYYxYYxYY lines 1 gmax 2 arcs 28 nodes 1244 raw 32 cands 2 hang 0 limit 0 kept 0
+CAND W xxxyXyxYxyXYXyXYxyy s xxyyxyyxyyxyy L 26 sigma 4 u xxyyxyyxyyxyy lines 1 gmax 2 arcs 26 nodes 1754 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyXyyXXyyyy s xyyyyxyyyyyyyyy L 26 sigma 4 u xyyyyxyyyyyyyyy lines 1 gmax 2 arcs 18 nodes 19343 raw 72 cands 7 hang 0 limit 0 kept 1 XXXXYxYYxYXYxxYYxYxyXyyXY
+### e562_b32
+# round49_exact_tile cand split/e562_b32_s4.txt L 32 sigma 4 chunk 0/1
+CAND W xxxyxxxyXyyyxYYYXXYXy s xyyyyxYYY L 32 sigma 4 u xyyyyxYYY lines 10 gmax 0 arcs 20 nodes 26 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyxxxyXYXXXYXYYxyyyy s xyyyyxYYY L 32 sigma 4 u xyyyyxYYY lines 33 gmax 0 arcs 32 nodes 32 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyXXXYxxYXXXyyxxxYXXXyXYYYXY s xxxxyXXXy L 32 sigma 4 u xxxxyXXXy lines 1 gmax 0 arcs 90 nodes 96 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyXXXYXyxyyyxyXYYYXY s xxxxyXXXy L 32 sigma 4 u xxxxyXXXy lines 1 gmax 0 arcs 28 nodes 34 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxxxyxyyXYYYxyXYXXXYXXXyyxY s xyyyxYY L 32 sigma 4 u xyyyxYY lines 1 gmax 0 arcs 78 nodes 84 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyXXXYXyyxyyyxyXyxYXYYYXYY s xyXYYYXYYYXyxyyy L 32 sigma 4 u xyXYYYXYYYXyxyyy lines 1 gmax 0 arcs 60 nodes 66 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxxYxyXXYXXXYXYYxyyyXYxy s xxxyxxxyXYXXXYXy L 32 sigma 4 u xxxyxxxyXYXXXYXy lines 5 gmax 0 arcs 42 nodes 48 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxxYxYxYYXXXYYxyxxxyyXyXyXYYY s xyyxYYY L 32 sigma 4 u xyyxYYY lines 1 gmax 0 arcs 96 nodes 102 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyxxyyXXYxyxyxxYYXXYXXXyXyxYY s xyyyxYY L 32 sigma 4 u xyyyxYY lines 1 gmax 4 arcs 114 nodes 62586 raw 808 cands 40 hang 0 limit 0 kept 3 XXyXyxYYxyXyxYYxyXyxYYxyXyxYYxy XYYXyyXYxYXyyXYxYXyyXYxYXyyXYxY XYxYXyyXYxYXyyXYxYXyyXYxYYXyy
+CAND W xxxyxxYxYxxyyXXyXYxxYYXXyXyXYYY s xyyxYYY L 32 sigma 4 u xyyxYYY lines 1 gmax 0 arcs 80 nodes 86 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxxYxyyXyXXXYYxyxxxYxYYXyXYYY s xyyxYYY L 32 sigma 4 u xyyxYYY lines 1 gmax 0 arcs 100 nodes 106 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxxyyXXyXXyyxxYXYYxxYxxYYXYYY s xyyxYYY L 32 sigma 4 u xyyxYYY lines 1 gmax 0 arcs 94 nodes 100 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyyyxxYXYYYxYYYXXXXYYYXYxxyyy s xxxYXXY L 32 sigma 4 u xxxYXXY lines 1 gmax 0 arcs 104 nodes 110 raw 0 cands 0 hang 0 limit 0 kept 0
+### e562_b34
+# round49_exact_tile cand split/e562_b34_s4.txt L 34 sigma 4 chunk 0/1
+CAND W xxxyxxxyXyyyxYYYXXYXy s xyyyyxYYY L 34 sigma 4 u xyyyyxYYY lines 33 gmax 2 arcs 20 nodes 1666 raw 104 cands 6 hang 0 limit 0 kept 0
+CAND W xxxxyxxxyXYXXXYXYYxyyyy s xyyyyxYYY L 34 sigma 4 u xyyyyxYYY lines 116 gmax 2 arcs 32 nodes 274 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyXXXYxxYXXXyyxxxYXXXyXYYYXY s xxxxyXXXy L 34 sigma 4 u xxxxyXXXy lines 1 gmax 2 arcs 90 nodes 1258 raw 32 cands 2 hang 0 limit 0 kept 0
+CAND W xxxxyXXXYXyxyyyxyXYYYXY s xxxxyXXXy L 34 sigma 4 u xxxxyXXXy lines 2 gmax 2 arcs 28 nodes 1178 raw 240 cands 15 hang 0 limit 0 kept 5 XXXXyxxxYXXXyxxxYXXXyxxxYXXXyxxxY XXXXyyxxxYXXXyxxxYXXXyxxxYXXXyxxxY XXXYXYxxxyXXXYxxxyXXXYxxxyXXXYxxxy XXXYXyxxxyXXXYxxxyXXXYxxxyXXXYxxxy XXXYxYxxxyXXXYxxxyXXXYxxxyXXXYxxxy
+CAND W xxxyxxxyXXYYYXyXXXYXXXyyxYxxyyXYY s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 2 arcs 92 nodes 1868 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyXXyyXXyyyyxxxxyXXyyyxYxxxyxyy s xxxxyXXXy L 34 sigma 4 u xxxxyXXXy lines 1 gmax 2 arcs 122 nodes 1502 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyXXXYXyyyXyyyXyyXyxYYxYYYxYYY s xyXyyyXyxYYYxYYY L 34 sigma 4 u xyXyyyXyxYYYxYYY lines 2 gmax 2 arcs 104 nodes 1296 raw 240 cands 15 hang 0 limit 0 kept 5 XXXXyxxxYXXXyxxxYXXXyxxxYXXXyxxxY XXXXyyxxxYXXXyxxxYXXXyxxxYXXXyxxxY XXXYXYxxxyXXXYxxxyXXXYxxxyXXXYxxxy XXXYXyxxxyXXXYxxxyXXXYxxxyXXXYxxxy XXXYxYxxxyXXXYxxxyXXXYxxxyXXXYxxxy
+CAND W xxxyxxxyxxYYYXyxxyyyXXYXXXYXYXyyXY s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 2 arcs 120 nodes 1288 raw 24 cands 2 hang 0 limit 0 kept 2 XXXyxYYxyXXyxYYxyXXyxYYxyXXyxYYxy XXyxYYxyXXyxYYxyXXyxYYxyXXyxYYxyy
+CAND W xxxyxxxyxyyXYYYxyXYXXXYXXXyyxY s xyyyxYY L 34 sigma 4 u xyyyxYY lines 2 gmax 2 arcs 78 nodes 1830 raw 40 cands 3 hang 0 limit 0 kept 3 XYXyyyxYYYXyyyxYYYXyyyxYYYXyyyxYY XYYYxyXyyXYYYxyyyXYYYxyyyXYYYxyyy XYYYxyyyXYYYxyyyXYYYxyyyXYYYxyyyy
+CAND W xxxyxxxyxxyXyyXYxxYYXXYXXXYXXXyXYY s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 2 arcs 118 nodes 1310 raw 24 cands 2 hang 0 limit 0 kept 2 XXyxYYxxyXXyxYYxyXXyxYYxyXXyxYYxy XXyxYYxyXXyxYYxyXXyxYYxyXXyxYYxyy
+CAND W xxxxyxxxyxxyyyxxYYXXYXXXYXXXyXyxYY s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 6 arcs 136 nodes 2050762 raw 36464 cands 1067 hang 0 limit 0 kept 19 XXXXyyXYxYXyXyxYYxyXyxYYxyXyxYYxY XXXXyyXYxYXyyXYxYXyXyxYYxyXyxYYxY XXXXyyXYxYXyyXYxYXyyXYxYxyXyxYYxY XXXXyyXYxYXyyXYxYxyXyxYYxyXyxYYxY XXXyyXYxYXyyXYxYXyyXYxYXyyXYxYYxY XXXyyXYxYXyyXYxYXyyXYxYYxYXyyXYxY XXXyyXYxYXyyXYxYYxYXyyXYxYXyyXYxY XXXyyXYxYYxYXyyXYxYXyyXYxYXyyXYxY XXYxYXyyXYxYXyyXYxYXyyXYxYXyyXYxY XXyXyxYYxyXyxYYxyXyxYYxyXyxYYxy XXyXyxYYxyXyxYYxyXyxYYxyXyxYYxyXY XXyyXYxYXYxYXyyXYxYXyyXYxYXyyXYxY XXyyXYxYXyyXYxYXYxYXyyXYxYXyyXYxY XXyyXYxYXyyXYxYXyyXYxYXYxYXyyXYxY XXyyXYxYXyyXYxYXyyXYxYXyyXYxYXYxY XYXyXyxYYxyXyxYYxyXyxYYxyXyxYYxyy XYYXyyXYxYXyyXYxYXyyXYxYXyyXYxY XYxYXyxYYXyyXYxYXyyXYxYXyyXYxYXyy XYxYXyyXYxYXyyXYxYXyyXYxYYXyy
+CAND W xxxxyXXXyXYYYXYYYXYYXYYXyxyyyxyyy s xyXYYYXYYYXyxyyy L 34 sigma 4 u xyXYYYXYYYXyxyyy lines 2 gmax 2 arcs 104 nodes 1296 raw 16 cands 1 hang 0 limit 0 kept 0
+CAND W xxxxyxYYYXYYYXYxyyxyyxyyyxyyyXXXy s xyXYYYXYYYXyxyyy L 34 sigma 4 u xyXYYYXYYYXyxyyy lines 1 gmax 2 arcs 98 nodes 1290 raw 96 cands 6 hang 0 limit 0 kept 2 XXXXYxxYXXXXYxxYXXXXYxxYXXXXYxxYxY XXXXYxxYXXXXYxxYXXXXYxxYXXXXYxxxYY
+CAND W xxxxyXXXYXyyxyyyxyXyxYXYYYXYY s xyXYYYXYYYXyxyyy L 34 sigma 4 u xyXYYYXYYYXyxyyy lines 1 gmax 2 arcs 60 nodes 1252 raw 240 cands 15 hang 0 limit 0 kept 5 XXXXyxxxYXXXyxxxYXXXyxxxYXXXyxxxY XXXXyyxxxYXXXyxxxYXXXyxxxYXXXyxxxY XXXYXYxxxyXXXYxxxyXXXYxxxyXXXYxxxy XXXYXyxxxyXXXYxxxyXXXYxxxyXXXYxxxy XXXYxYxxxyXXXYxxxyXXXYxxxyXXXYxxxy
+CAND W xxxxyxxxYYXYxyxyxyyXXXYXXXYxYxyyy s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 2 arcs 92 nodes 1260 raw 24 cands 2 hang 0 limit 0 kept 1 XYXYYYXyXyXYYYXyXyXYYYXyXyXYYYXyXy
+CAND W xxxyxxxyXXYYYXyXXXYXXXyyxyXYXYXYY s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 2 arcs 94 nodes 1870 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxxxyXyxYYxyXXXYXXXyyxyXYXYXYY s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 2 arcs 92 nodes 1868 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxxYYYXXXyyXYxxYxxyyyXXYXXXYXy s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 2 arcs 104 nodes 1272 raw 216 cands 15 hang 0 limit 0 kept 4 XXyxYYxYxyXXyxYYxyXXyxYYxyXXyxYYxy XXyxYYxyXXyxYYxyXXyxYYxyXXyxYYxyXy XXyxYYxyXXyxYYxyXXyxYYxyXXyxYYxyxy XXyxYYxyXXyxYYxyXXyxYYxyXXyxYYxyy
+CAND W xxxyxxYxyXXYXXXYXYYxyyyXYxy s xxxyxxxyXYXXXYXy L 34 sigma 4 u xxxyxxxyXYXXXYXy lines 15 gmax 2 arcs 42 nodes 1770 raw 160 cands 11 hang 0 limit 0 kept 5 XYXYYYxyyyXYYYxyyyXYYYxyyyXYYYxyyy XYYXYYxyyyXYYYxyyyXYYYxyyyXYYYxyyy XYYYYxyyyXYYYxyyyXYYYxyyyXYYYxyyy XYYYxyyyXYYYxyyyXYYYxyyyXYYxYYxyyy XYYYxyyyXYYYxyyyXYYYxyyyXYxYYYxyyy
+CAND W xxxxyxxxYXXXXyxYxxxyXXXYXXXyXyxYYY s xxxxYXXXY L 34 sigma 4 u xxxxYXXXY lines 1 gmax 2 arcs 114 nodes 1282 raw 24 cands 2 hang 0 limit 0 kept 2 XXyyyXYxYXyyyXYxYXyyyXYxYXyyyXYxY XYxYXyyyXYxYXyyyXYxYXyyyXYxYYXyyy
+CAND W xxxxyxxxYYXYxyxyxyyXXXYXXXyXyxYY s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 6 arcs 118 nodes 2050744 raw 36464 cands 1067 hang 0 limit 0 kept 20 XXXXyyXYxYXyXyxYYxyXyxYYxyXyxYYxY XXXXyyXYxYXyyXYxYXyXyxYYxyXyxYYxY XXXXyyXYxYXyyXYxYXyyXYxYxyXyxYYxY XXXXyyXYxYXyyXYxYxyXyxYYxyXyxYYxY XXXyyXYxYXyyXYxYXyyXYxYXyyXYxYYxY XXXyyXYxYXyyXYxYXyyXYxYYxYXyyXYxY XXXyyXYxYXyyXYxYYxYXyyXYxYXyyXYxY XXXyyXYxYYxYXyyXYxYXyyXYxYXyyXYxY XXYXyXyxYYxyXyxYYxyXyxYYxyXyxYYxy XXYxYXyyXYxYXyyXYxYXyyXYxYXyyXYxY XXyXyxYYxyXyxYYxyXyxYYxyXyxYYxy XXyXyxYYxyXyxYYxyXyxYYxyXyxYYxyXY XXyyXYxYXYxYXyyXYxYXyyXYxYXyyXYxY XXyyXYxYXyyXYxYXYxYXyyXYxYXyyXYxY XXyyXYxYXyyXYxYXyyXYxYXYxYXyyXYxY XXyyXYxYXyyXYxYXyyXYxYXyyXYxYXYxY XYXyXyxYYxyXyxYYxyXyxYYxyXyxYYxyy XYYXyyXYxYXyyXYxYXyyXYxYXyyXYxY XYxYXyxYYXyyXYxYXyyXYxYXyyXYxYXyy XYxYXyyXYxYXyyXYxYXyyXYxYYXyy
+CAND W xxxyxxxyxyyxYXyyXYxYYXYXXXYXXXyXYY s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 2 arcs 118 nodes 1894 raw 40 cands 3 hang 0 limit 0 kept 3 XXXyxYYxyXXyxYYxyXXyxYYxyXXyxYYxy XXyxYYxyXXyxYYxyXXyxYYxyXYXyxYYxy XXyxYYxyXXyxYYxyXXyxYYxyXyXyxYYxy
+CAND W xxxyxxYYYXXyXXyyxxYXYYxxYxxyyyXYYY s xyyxYYY L 34 sigma 4 u xyyxYYY lines 1 gmax 2 arcs 124 nodes 1316 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxxyyXXYxYYXXYXXXYXYYxyyyXYxy s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 2 arcs 96 nodes 1848 raw 40 cands 3 hang 0 limit 0 kept 3 XYXYYxyyyXYYYxyyyXYYYxyyyXYYYxyyy XYYYYxyyyXYYYxyyyXYYYxyyyXYYYxyyy XYYYxyyyXYYYxyyyXYYYxyyyXYxYYxyyy
+CAND W xxxyxxYxyxxyXXyyyxYYYXXYXyXXYXYxy s xxxyxxxyXYXXXYXy L 34 sigma 4 u xxxyxxxyXYXXXYXy lines 1 gmax 2 arcs 94 nodes 1286 raw 16 cands 1 hang 0 limit 0 kept 0
+CAND W xxxyxxYxYxYYXXXYYxyxxxyyXyXyXYYY s xyyxYYY L 34 sigma 4 u xyyxYYY lines 1 gmax 2 arcs 96 nodes 1288 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxxyyXXYxYXyyXYxyxxYYXXYXXXYxy s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 2 arcs 110 nodes 1862 raw 184 cands 12 hang 0 limit 0 kept 5 XXYXyxYYxyXXyxYYxyXXyxYYxyXXyxYYxy XXyXyxYYxyXXyxYYxyXXyxYYxyXXyxYYxy XXyxYYxyXXyxYYxyXXyxYYxyXXyxYYxyXy XXyxYYxyXXyxYYxyXXyxYYxyXYXyxYYxy XXyxYYxyXXyxYYxyXXyxYYxyXyXyxYYxy
+CAND W xxxyxxyyXXYxyxyxxYYXXYXXXYxYXyyXY s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 2 arcs 90 nodes 1866 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxxyyXXYxyxyxxYYXXYXXXYxxyyyxY s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 2 arcs 92 nodes 1868 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyxxyyXXYxyxyxxYYXXYXXXYxYxyyy s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 2 arcs 90 nodes 1258 raw 24 cands 2 hang 0 limit 0 kept 1 XYXYYYXyXyXYYYXyXyXYYYXyXyXYYYXyXy
+CAND W xxxyxyyxyyxyyxxxyxYxYxyXXYYXYYXYY s xyXYYXYYXYYXyxyyxyy L 34 sigma 4 u xyXYYXYYXYYXyxyyxyy lines 1 gmax 2 arcs 98 nodes 1266 raw 32 cands 2 hang 0 limit 0 kept 0
+CAND W xxxyXXyXyXXyyxxyyxYxYYXXYYxxYxYXY s xxxxxYXXY L 34 sigma 4 u xxxxxYXXY lines 1 gmax 2 arcs 96 nodes 1848 raw 88 cands 6 hang 0 limit 0 kept 2 XXXXYxxxyXXXYxxxyXXXYxxxyXXXYxxxy XXXYxxxyXXXYxxxyXXXYxxxyXXyXXYxxxy
+CAND W xxxyxxYxYxxYYYXXyXYxxyyyXXyXyXYYY s xyyxYYY L 34 sigma 4 u xyyxYYY lines 1 gmax 2 arcs 104 nodes 1296 raw 32 cands 2 hang 0 limit 0 kept 0
+CAND W xxxxyxxYYYXXYxyxyxxyyyXXYXXXyXyxYY s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 6 arcs 136 nodes 2050762 raw 36464 cands 1067 hang 0 limit 0 kept 20 XXXXyyXYxYXyXyxYYxyXyxYYxyXyxYYxY XXXXyyXYxYXyyXYxYXyXyxYYxyXyxYYxY XXXXyyXYxYXyyXYxYXyyXYxYxyXyxYYxY XXXXyyXYxYXyyXYxYxyXyxYYxyXyxYYxY XXXyyXYxYXyyXYxYXyyXYxYXyyXYxYYxY XXXyyXYxYXyyXYxYXyyXYxYYxYXyyXYxY XXXyyXYxYXyyXYxYYxYXyyXYxYXyyXYxY XXXyyXYxYYxYXyyXYxYXyyXYxYXyyXYxY XXYXyXyxYYxyXyxYYxyXyxYYxyXyxYYxy XXYxYXyyXYxYXyyXYxYXyyXYxYXyyXYxY XXyXyxYYxyXyxYYxyXyxYYxyXyxYYxy XXyXyxYYxyXyxYYxyXyxYYxyXyxYYxyXY XXyyXYxYXYxYXyyXYxYXyyXYxYXyyXYxY XXyyXYxYXyyXYxYXYxYXyyXYxYXyyXYxY XXyyXYxYXyyXYxYXyyXYxYXYxYXyyXYxY XXyyXYxYXyyXYxYXyyXYxYXyyXYxYXYxY XYXyXyxYYxyXyxYYxyXyxYYxyXyxYYxyy XYYXyyXYxYXyyXYxYXyyXYxYXyyXYxY XYxYXyxYYXyyXYxYXyyXYxYXyyXYxYXyy XYxYXyyXYxYXyyXYxYXyyXYxYYXyy
+CAND W xxxxyxxyyXXYxyxyxxYYXXYXXXyXyxYY s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 6 arcs 114 nodes 2050740 raw 36464 cands 1067 hang 0 limit 0 kept 20 XXXXyyXYxYXyXyxYYxyXyxYYxyXyxYYxY XXXXyyXYxYXyyXYxYXyXyxYYxyXyxYYxY XXXXyyXYxYXyyXYxYXyyXYxYxyXyxYYxY XXXXyyXYxYXyyXYxYxyXyxYYxyXyxYYxY XXXyyXYxYXyyXYxYXyyXYxYXyyXYxYYxY XXXyyXYxYXyyXYxYXyyXYxYYxYXyyXYxY XXXyyXYxYXyyXYxYYxYXyyXYxYXyyXYxY XXXyyXYxYYxYXyyXYxYXyyXYxYXyyXYxY XXYXyXyxYYxyXyxYYxyXyxYYxyXyxYYxy XXYxYXyyXYxYXyyXYxYXyyXYxYXyyXYxY XXyXyxYYxyXyxYYxyXyxYYxyXyxYYxy XXyXyxYYxyXyxYYxyXyxYYxyXyxYYxyXY XXyyXYxYXYxYXyyXYxYXyyXYxYXyyXYxY XXyyXYxYXyyXYxYXYxYXyyXYxYXyyXYxY XXyyXYxYXyyXYxYXyyXYxYXYxYXyyXYxY XXyyXYxYXyyXYxYXyyXYxYXyyXYxYXYxY XYXyXyxYYxyXyxYYxyXyxYYxyXyxYYxyy XYYXyyXYxYXyyXYxYXyyXYxYXyyXYxY XYxYXyxYYXyyXYxYXyyXYxYXyyXYxYXyy XYxYXyyXYxYXyyXYxYXyyXYxYYXyy
+CAND W xxxyxxYxYxxyyXXyXYxxYYXXyXyXYYY s xyyxYYY L 34 sigma 4 u xyyxYYY lines 2 gmax 2 arcs 80 nodes 1272 raw 32 cands 2 hang 0 limit 0 kept 0
+CAND W xxxyxxYYYXXYXYXyxxyxyxxyyyXXyyxY s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 2 arcs 104 nodes 1880 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxxYxYxYYXXyyxxYXYYxxyyXyXyXYYY s xyyxYYY L 34 sigma 4 u xyyxYYY lines 1 gmax 2 arcs 118 nodes 1310 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxxyyXXyXXYYxxYYXXYXXXYxxyyyxY s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 2 arcs 92 nodes 1868 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxxyyXXyXXYYxxYYXXYXXXyxYYxyxy s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 2 arcs 90 nodes 1866 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyxxyyXXyXXYYxxYYXXYXXXYxYxyyy s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 2 arcs 96 nodes 1264 raw 64 cands 4 hang 0 limit 0 kept 0
+CAND W xxxyxxyyXXyXXYYxxYYXXYXXXYxYXyyXY s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 2 arcs 90 nodes 1866 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyxxyyXXyyxxYxxYYXXYXXXYXYxyyy s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 2 arcs 94 nodes 1262 raw 112 cands 8 hang 0 limit 0 kept 2 XYYYXyxyXYYYXyxyXYYYXyxyXYYYXyxyXy XYYYXyxyXYYYXyxyXYYYXyxyXYYYXyxyy
+CAND W xxxyxxyxYXyxYxYYXXYXXXYYXYYXYYXyy s xxyxxyXYXXYXy L 34 sigma 4 u xxyxxyXYXXYXy lines 1 gmax 2 arcs 102 nodes 1270 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyXXYYXXyyXyyXXYXyyxxYYxYYxxyyXY s xxxYXXY L 34 sigma 4 u xxxYXXY lines 1 gmax 2 arcs 118 nodes 1894 raw 40 cands 3 hang 0 limit 0 kept 3 XXXXYxxxyXXXYxxxyXXXYxxxyXXXYxxxy XXXYxxxyXXXYxxxyXXXYxxxyXXYXYxxxy XXXYxxxyXXXYxxxyXXXYxxxyXXyXYxxxy
+CAND W xxxxyyXXYXyyxxYYXXXXYYYXXyxyyyXyyy s xxxYXXY L 34 sigma 4 u xxxYXXY lines 1 gmax 2 arcs 118 nodes 1894 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxxYxyyXyXXXYYxyxxxYxYYXyXYYY s xyyxYYY L 34 sigma 4 u xyyxYYY lines 1 gmax 2 arcs 100 nodes 1292 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxyyXYXXXyyXYxxYxxyxYYXYXXXyyxY s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 2 arcs 116 nodes 1284 raw 24 cands 2 hang 0 limit 0 kept 2 XXyxYYxxyXXyxYYxyXXyxYYxyXXyxYYxy XXyxYYxyXXyxYYxyXXyxYYxyXXyxYYxyy
+CAND W xxxyxxyyXXYYxYxYxxYXyXyXyyxxYYXYYY s xyyxYYY L 34 sigma 4 u xyyxYYY lines 1 gmax 2 arcs 114 nodes 1282 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxxYxYxxyyXyyxxYXYYxYYXXyXyXYYY s xyyxYYY L 34 sigma 4 u xyyxYYY lines 1 gmax 2 arcs 118 nodes 1310 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxxyyXXyXXyyxxYXYYxxYxxYYXYYY s xyyxYYY L 34 sigma 4 u xyyxYYY lines 1 gmax 2 arcs 94 nodes 1262 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxyyXyyxyxxxYxyyXXXYXYYxYYXyyxY s xyyyxYY L 34 sigma 4 u xyyyxYY lines 1 gmax 2 arcs 124 nodes 1876 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxxYxyyXyXXyyxxYXYYxxYxYYXyXYYY s xyyxYYY L 34 sigma 4 u xyyxYYY lines 1 gmax 2 arcs 118 nodes 1310 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxxyyyxxYXYYYxYYYXXXXYYYXYxxyyy s xxxYXXY L 34 sigma 4 u xxxYXXY lines 1 gmax 2 arcs 104 nodes 1880 raw 0 cands 0 hang 0 limit 0 kept 0
+CAND W xxxyxxyyXyyxxYxYxxYXyXyXXYYxYYXYYY s xyyxYYY L 34 sigma 4 u xyyxYYY lines 1 gmax 2 arcs 114 nodes 1282 raw 0 cands 0 hang 0 limit 0 kept 0
+## (3) second implementation: experiments/round52_exact_t4py.py (Round 49's Python filter with the same two changes)
+# listing build: round52_exact_t4patch.py round49_exact_tile.cpp tile4v.cpp --list ; tile4v cand split/X_s4.txt L 4 (six files; CAND lines
+# byte-identical to tile4r's).  Word lists: all kept words of the seven files (783); every rejected candidate of the S4-NONE pairs of the six
+# listed files (336); a random sample (seed 52) of 500 of their 1,785 rejected candidates; the 11 words kept only by Round 49's heuristic T_4.
+### all 783 kept words
+# rigorous T_4 (Python, Round 49 gapfilter patched) sigma 4 {'KEEP': 783, 'DROP': 0, 'HANG': 0}
+### the 336 rejected candidates of the S4-NONE pairs
+# rigorous T_4 (Python, Round 49 gapfilter patched) sigma 4 {'KEEP': 0, 'DROP': 336, 'HANG': 0}
+### 500 sampled rejected candidates
+# rigorous T_4 (Python, Round 49 gapfilter patched) sigma 4 {'KEEP': 0, 'DROP': 500, 'HANG': 0}
+### the 11 words kept only by Round 49's heuristic T_4 (V20b bwl 27, U3SITE pairs): patched / unchanged Python filter
+DROP W xxxxxxyXXXXXYXyXYY u xyyyyxY v XXYYXyXYYYXyXYYYXyXYYYXyXYY
+DROP W xxxxxxyXXXXXYXyXYY u xyyyyxY v XYXyXYYXYYXyXYYYXyXYYYXyXYY
+DROP W xxxxxxyXXXXXYXyXYY u xyyyyxY v XYXyXYYYXyXYYXYYXyXYYYXyXYY
+DROP W xxxxxxyXXXXXYXyXYY u xyyyyxY v XYXyXYYYXyXYYYXyXYYXYYXyXYY
+DROP W xxxxxxyXXXXXYXyXYY u xyyyyxY v XYYXYYXyXYYYXyXYYYXyXYYYYXy
+DROP W xxxxxxyXXXXXYXyXYY u xyyyyxY v XYYXYYXyXYYYXyXYYYYXyXYYYXy
+DROP W xxxxxxyXXXXXYXyXYY u xyyyyxY v XYYXYYXyXYYYYXyXYYYXyXYYYXy
+DROP W xxxxyxYxyyXXXXYxYXXy u xyyyyxY v XXYYXyXYYYXyXYYYXyXYYYXyXYY
+DROP W xxxxyXXYxYXXXXyxYxyy u xyyyyxY v XXYYYXyXYYYXyXYYYXyXYYYXyXY
+DROP W xxxyXXYxYXXYXyXYYxxyXy u xyyyyxY v XXYYXyXYYYXyXYYYXyXYYYXyXYY
+DROP W xxxyXXYxYXXYYXyXYxxyXy u xyyyyxY v XXYYYXyXYYYXyXYYYXyXYYYXyXY
+# rigorous T_4 (Python, Round 49 gapfilter patched) sigma 4 {'KEEP': 0, 'DROP': 11, 'HANG': 0}
+KEEP W xxxxxxyXXXXXYXyXYY u xyyyyxY v XXYYXyXYYYXyXYYYXyXYYYXyXYY
+KEEP W xxxxxxyXXXXXYXyXYY u xyyyyxY v XYXyXYYXYYXyXYYYXyXYYYXyXYY
+KEEP W xxxxxxyXXXXXYXyXYY u xyyyyxY v XYXyXYYYXyXYYXYYXyXYYYXyXYY
+KEEP W xxxxxxyXXXXXYXyXYY u xyyyyxY v XYXyXYYYXyXYYYXyXYYXYYXyXYY
+KEEP W xxxxxxyXXXXXYXyXYY u xyyyyxY v XYYXYYXyXYYYXyXYYYXyXYYYYXy
+KEEP W xxxxxxyXXXXXYXyXYY u xyyyyxY v XYYXYYXyXYYYXyXYYYYXyXYYYXy
+KEEP W xxxxxxyXXXXXYXyXYY u xyyyyxY v XYYXYYXyXYYYYXyXYYYXyXYYYXy
+KEEP W xxxxyxYxyyXXXXYxYXXy u xyyyyxY v XXYYXyXYYYXyXYYYXyXYYYXyXYY
+KEEP W xxxxyXXYxYXXXXyxYxyy u xyyyyxY v XXYYYXyXYYYXyXYYYXyXYYYXyXY
+KEEP W xxxyXXYxYXXYXyXYYxxyXy u xyyyyxY v XXYYXyXYYYXyXYYYXyXYYYXyXYY
+KEEP W xxxyXXYxYXXYYXyXYxxyXy u xyyyyxY v XXYYYXyXYYYXyXYYYXyXYYYXyXY
+# Round 49 heuristic T_4 sigma 4 {'KEEP': 11, 'DROP': 0, 'HANG': 0}
+### per-word verdicts of the 336 S4-NONE candidates
+DROP W xxxxxxyXXXXyxYxYYXY u xyxYxYxYxY v XYXyxyyXyyxyyXyyXYxYYXYYxYY
+DROP W xxxxxxyXXXXyxYxYYXY u xyxYxYxYxY v XYXyxyyXyyyxyyXyXYxYYXYYxYY
+DROP W xxxxxxyXXXXyxYxYYXY u xyxYxYxYxY v XYXyyxyyXyyxyyXyXYxYYXYYxYY
+DROP W xxxxxxxyxyyXyXYXXXXXY u xyyyyxY v XYXyxyyXyyxyyXyxYYxYYXYYxYY
+DROP W xxxxxxxyxyyXyXYXXXXXY u xyyyyxY v XYXyxyyXyyxyyXyxYxYYXYYYxYY
+DROP W xxxxxxxyxyyXyXYXXXXXY u xyyyyxY v XYXyxyyXyyxyyXyyxYxYYXYYxYY
+DROP W xxxxxxxyxyyXyXYXXXXXY u xyyyyxY v XYXyxyyXyyyxyyXyxYxYYXYYxYY
+DROP W xxxxxxxyxyyXyXYXXXXXY u xyyyyxY v XYXyyxyyXyyxyyXyxYxYYXYYxYY
+DROP W xxxxxxxyxyyXyXYXXXXXY u xyyyyxY v XYYXyxyyXyyxyyXyxYxYYXYYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXY u xyxyxyxyxY v XYXyxyyXyyxyyXyXYYxYYXYYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXY u xyxyxyxyxY v XYXyxyyXyyxyyXyXYxYYXYYYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXY u xyxyxyxyxY v XYYXyxyyXyyxyyXyXYxYYXYYxYY
+DROP W xxxxxxxyXXXyxYxYYXY u xxYxxYxxYxyxY v XYXyxyyXyyxyyXyyXYxYYXYYxYY
+DROP W xxxxxxxyXXXyxYxYYXY u xxYxxYxxYxyxY v XYXyxyyXyyyxyyXyXYxYYXYYxYY
+DROP W xxxxxxxyXXXyxYxYYXY u xxYxxYxxYxyxY v XYXyyxyyXyyxyyXyXYxYYXYYxYY
+DROP W xxxxxxxyXXXXyXYXyy u xyxyyyyyy v XYXyyXYYYxyxYYYxyxYxyXYXyyy
+DROP W xxxxxxxyXXXXyXYXyy u xyxyyyyyy v XYXyyXYYxyxYYYYxyxYxyXYXyyy
+DROP W xxxxxxxyXXXXyXYXyy u xyxyyyyyy v XYXyyXYYxyxYYYxyxYYxyXYXyyy
+DROP W xxxxxxxyXXXXyXYXyy u xyxyyyyyy v XYXyyXYYxyxYYYxyxYxyXYXyyyy
+DROP W xxxxxxxyXXXXyXYXyy u xyxyyyyyy v XYXyyXYYxyxYYYxyxYxyyXYXyyy
+DROP W xxxxxxxyXXXXyXYXyy u xyxyyyyyy v XYXyyxYYYxyxYYYxyxYXyXYXyyy
+DROP W xxxxxxxyXXXXyyXYXy u xyxyyyyyy v XXXXyyyyXYXyxYxyxYYYxyxYYxy
+DROP W xxxxxxxyXXXXyyXYXy u xyxyyyyyy v XYXyXYYxyxYYYxyxYYxyyXYXyyy
+DROP W xxxxxxxyXXXXyyXYXy u xyxyyyyyy v XYXyXYxyxYYYYxyxYYxyyXYXyyy
+DROP W xxxxxxxyXXXXyyXYXy u xyxyyyyyy v XYXyXYxyxYYYxyxYYYxyyXYXyyy
+DROP W xxxxxxxyXXXXyyXYXy u xyxyyyyyy v XYXyXYxyxYYYxyxYYxyyXYXyyyy
+DROP W xxxxxxxyXXXXyyXYXy u xyxyyyyyy v XYXyXYxyxYYYxyxYYxyyyXYXyyy
+DROP W xxxxxxxyXXXXyyXYXy u xyxyyyyyy v XYXyxYYxyxYYYxyxYYXyyXYXyyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XXYxyyxYYxyyxYYxyyxYXyXYYXy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XXYxyyxYYxyyxYxyXYYXyyXYYXy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XXyXYYXyXYxyyxYYxyyxYYxyyxY
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XXyXYYXyyXYYXyxYxyyxYYxyyxY
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyXYYxyyxYYxyyxYYxyyxYXy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyXYYxyyxYYxyyxYYxyyxYxy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyXYxyyxYXYxyyxYYxyyxYXy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyXYxyyxYXYxyyxYxyXYYXyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyXYxyyxYYYxyyxYYxyyxYXy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyXYxyyxYYYxyyxYYxyyxYxy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyXYxyyxYYxyyxYXYxyyxYXy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyXYxyyxYYxyyxYXyXYYXyxy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyXYxyyxYYxyyxYXyXYYXyyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyXYxyyxYYxyyxYXyyXYYXyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyXYxyyxYYxyyxYYYxyyxYXy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyXYxyyxYYxyyxYYYxyyxYxy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyXYxyyxYYxyyxYYxyyxYYXy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyXYxyyxYYxyyxYYxyyxYYxy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyXYxyyxYYxyyxYxyXYYXyXy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyXYxyyxYYxyyxYxyXYYXyxy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyXYxyyxYxYxyyxYXyXYYXyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyXYxyyxYxYxyyxYxyXYYXyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyXYxyyxYxyXYYXyyXYYXyyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyXYxyyxYxyXYYXyyyXYYXyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyXYxyyxYxyyXYYXyyXYYXyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyxYYxyyxYYxyyxYYxyyxYXy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyxYYxyyxYYxyyxYxyXYYXyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyxyXYYXyyXYYXyyXYYXyyyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyxyXYYXyyXYYXyyyXYYXyyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyxyXYYXyyXYYXyyyyXYYXyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyxyXYYXyyyXYYXyyXYYXyyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyxyXYYXyyyXYYXyyyXYYXyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyxyXYYXyyyyXYYXyyXYYXyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyxyyXYYXyyXYYXyyXYYXyyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyxyyXYYXyyXYYXyyyXYYXyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyxyyXYYXyyyXYYXyyXYYXyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyxyyyXYYXyyXYYXyyXYYXyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyyXYYXyyXYYXyyXYYXyyxyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyyXYYXyyXYYXyyXYYXyyyxy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyyXYYXyyXYYXyyXYYXyyyyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyyXYYXyyXYYXyyxyXYYXyyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyyXYYXyyXYYXyyyXYYXyyxy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyyXYYXyyXYYXyyyXYYXyyyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyyXYYXyyXYYXyyyyXYYXyyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyyXYYXyyxyXYYXyyXYYXyyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyyXYYXyyyXYYXyyXYYXyyyy
+DROP W xxxxyXXXYxxYxyyxYXXY u xxYxxYxxYxyxY v XYYXyyXYYXyyyXYYXyyyXYYXyyy
+DROP W xxxyyxxyyxyyxyXXYYXXYYY u xyxyxyxyxY v XXXXyyyXXXyyyXYYYxxxYYYxxxY
+DROP W xxxyyxxyyxyyxyXXYYXXYYY u xyxyxyxyxY v XXXXyyyXYYYxxxYYYxxxYXXXyyy
+DROP W xxxyyxxyyxyyxyXXYYXXYYY u xyxyxyxyxY v XXXyyyXXXyyyXXYYYxxxYYYxxxY
+DROP W xxxyyxxyyxyyxyXXYYXXYYY u xyxyxyxyxY v XXXyyyXXXyyyXYYYxxxYYYxxxY
+DROP W xxxyXyxyxYxYxYXYXyXyXYXYxyy u xxxxxyy v XXXYYXXyyxxxyyyxxxyxYXXXYYY
+DROP W xxxyXyxyxYxYxYXYXyXyXYXYxyy u xxxxxyy v XXXYYXYXXXYYXyyxxxyyyxxxyxY
+DROP W xxxyXyxyxYxYxYXYXyXyXYXYxyy u xxxxxyy v XXXYYXYXXXYYxyyxxxyyyxxxyXY
+DROP W xxxyXyxyxYxYxYXYXyXyXYXYxyy u xxxxxyy v XXXYYXYXXXYYxyyxxxyyyxxxyxY
+DROP W xxxyXyxyxYxYxYXYXyXyXYXYxyy u xxxxxyy v XXXYYXyyxxxyXyyxxxyxYXXXYYY
+DROP W xxxyXyxyxYxYxYXYXyXyXYXYxyy u xxxxxyy v XXXYYXyyxxxyyyxxxyXYXXXYYxY
+DROP W xxxyXyxyxYxYxYXYXyXyXYXYxyy u xxxxxyy v XXXYYXyyxxxyyyxxxyxYXXXYYxY
+DROP W xxxyXyxyxYxYxYXYXyXyXYXYxyy u xxxxxyy v XXXYYXyyxxxyyyxxxyxxYXXXYYY
+DROP W xxxyXyxYxYxyxYXYXYXyXyXYxyy u xxxxxyy v XXXYYXXyyxxxyyyxxxyxYXXXYYY
+DROP W xxxyXyxYxYxyxYXYXYXyXyXYxyy u xxxxxyy v XXXYYXYXXXYYXyyxxxyyyxxxyxY
+DROP W xxxyXyxYxYxyxYXYXYXyXyXYxyy u xxxxxyy v XXXYYXYXXXYYxyyxxxyyyxxxyXY
+DROP W xxxyXyxYxYxyxYXYXYXyXyXYxyy u xxxxxyy v XXXYYXYXXXYYxyyxxxyyyxxxyxY
+DROP W xxxyXyxYxYxyxYXYXYXyXyXYxyy u xxxxxyy v XXXYYXyyxxxyXyyxxxyxYXXXYYY
+DROP W xxxyXyxYxYxyxYXYXYXyXyXYxyy u xxxxxyy v XXXYYXyyxxxyyyxxxyXYXXXYYxY
+DROP W xxxyXyxYxYxyxYXYXYXyXyXYxyy u xxxxxyy v XXXYYXyyxxxyyyxxxyxYXXXYYxY
+DROP W xxxyXyxYxYxyxYXYXYXyXyXYxyy u xxxxxyy v XXXYYXyyxxxyyyxxxyxxYXXXYYY
+DROP W xxxyXYxyxYxYxYXYXyXyXYXyxyy u xxxxxyy v XXXYYXXyyxxxyyyxxxyxYXXXYYY
+DROP W xxxyXYxyxYxYxYXYXyXyXYXyxyy u xxxxxyy v XXXYYXYXXXYYXyyxxxyyyxxxyxY
+DROP W xxxyXYxyxYxYxYXYXyXyXYXyxyy u xxxxxyy v XXXYYXYXXXYYxyyxxxyyyxxxyXY
+DROP W xxxyXYxyxYxYxYXYXyXyXYXyxyy u xxxxxyy v XXXYYXYXXXYYxyyxxxyyyxxxyxY
+DROP W xxxyXYxyxYxYxYXYXyXyXYXyxyy u xxxxxyy v XXXYYXyyxxxyXyyxxxyxYXXXYYY
+DROP W xxxyXYxyxYxYxYXYXyXyXYXyxyy u xxxxxyy v XXXYYXyyxxxyyyxxxyXYXXXYYxY
+DROP W xxxyXYxyxYxYxYXYXyXyXYXyxyy u xxxxxyy v XXXYYXyyxxxyyyxxxyxYXXXYYxY
+DROP W xxxyXYxyxYxYxYXYXyXyXYXyxyy u xxxxxyy v XXXYYXyyxxxyyyxxxyxxYXXXYYY
+DROP W xxxyXYxYxyxYxYXYXyXYXyXyxyy u xxxxxyy v XXXYYXXyyxxxyyyxxxyxYXXXYYY
+DROP W xxxyXYxYxyxYxYXYXyXYXyXyxyy u xxxxxyy v XXXYYXYXXXYYXyyxxxyyyxxxyxY
+DROP W xxxyXYxYxyxYxYXYXyXYXyXyxyy u xxxxxyy v XXXYYXYXXXYYxyyxxxyyyxxxyXY
+DROP W xxxyXYxYxyxYxYXYXyXYXyXyxyy u xxxxxyy v XXXYYXYXXXYYxyyxxxyyyxxxyxY
+DROP W xxxyXYxYxyxYxYXYXyXYXyXyxyy u xxxxxyy v XXXYYXyyxxxyXyyxxxyxYXXXYYY
+DROP W xxxyXYxYxyxYxYXYXyXYXyXyxyy u xxxxxyy v XXXYYXyyxxxyyyxxxyXYXXXYYxY
+DROP W xxxyXYxYxyxYxYXYXyXYXyXyxyy u xxxxxyy v XXXYYXyyxxxyyyxxxyxYXXXYYxY
+DROP W xxxyXYxYxyxYxYXYXyXYXyXyxyy u xxxxxyy v XXXYYXyyxxxyyyxxxyxxYXXXYYY
+DROP W xxxyXYxYxYxyxYXYXYXyXyXyxyy u xxxxxyy v XXXYYXXyyxxxyyyxxxyxYXXXYYY
+DROP W xxxyXYxYxYxyxYXYXYXyXyXyxyy u xxxxxyy v XXXYYXYXXXYYXyyxxxyyyxxxyxY
+DROP W xxxyXYxYxYxyxYXYXYXyXyXyxyy u xxxxxyy v XXXYYXYXXXYYxyyxxxyyyxxxyXY
+DROP W xxxyXYxYxYxyxYXYXYXyXyXyxyy u xxxxxyy v XXXYYXYXXXYYxyyxxxyyyxxxyxY
+DROP W xxxyXYxYxYxyxYXYXYXyXyXyxyy u xxxxxyy v XXXYYXyyxxxyXyyxxxyxYXXXYYY
+DROP W xxxyXYxYxYxyxYXYXYXyXyXyxyy u xxxxxyy v XXXYYXyyxxxyyyxxxyXYXXXYYxY
+DROP W xxxyXYxYxYxyxYXYXYXyXyXyxyy u xxxxxyy v XXXYYXyyxxxyyyxxxyxYXXXYYxY
+DROP W xxxyXYxYxYxyxYXYXYXyXyXyxyy u xxxxxyy v XXXYYXyyxxxyyyxxxyxxYXXXYYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XXYxYYXYYxYYXYxyxyyXyyxyyXyy
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XXYxYYXYYxYYXYxyxyyXyyyxyyXy
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XXYxYYXYYxYYXYxyyxyyXyyxyyXy
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XXyxyyXyyxyyXyyxYxYYXYYxYYXY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XXyxyyXyyyxyyXyxYxYYXYYxYYXY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XXyyxyyXyyxyyXyxYxYYXYYxYYXY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXYYxYYXYxyxyyXyyxyyXyxYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXYxYYXYXyxyyXyyxyyXyyxYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXYxYYXYXyxyyXyyyxyyXyxYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXYxYYXYXyyxyyXyyxyyXyxYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXYxYYXYYxyxyyXyyxyyXyxYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXYxYYXYxyxyyXyyxyyXyxYYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXYxYYXYxyxyyXyyxyyXyyXYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXYxYYXYxyxyyXyyyxyyXyXYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXYxYYXYxyyxyyXyyxyyXyXYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXYxyxyyXyyxyyXyxYxYYXYYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXyXyxyyXyyxyyXyxYxYYXYYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXyxyyXyXyxyyXyyxYxYYXYYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXyxyyXyXyyxyyXyxYxYYXYYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXyxyyXyxyyxyyXyXYxYYXYYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXyxyyXyyXyxyyXyxYxYYXYYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXyxyyXyyxyyXyXyxYxYYXYYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXyxyyXyyxyyXyxYYxYYXYxYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXyxyyXyyxyyXyxYxYYXYYxYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXyxyyXyyxyyXyxYxYYXYxYYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXyxyyXyyxyyXyxYxYxYYXYYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXyxyyXyyxyyXyxyXYxYYXYYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXyxyyXyyxyyXyyXYxYYXYYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXyxyyXyyxyyXyyXYxYYXYxYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXyxyyXyyyxyyXyXYxYYXYYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXyxyyXyyyxyyXyXYxYYXYxYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXyyxyyXyXyxyyXyxYxYYXYYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXyyxyyXyyxyyXyXYxYYXYYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYXyyxyyXyyxyyXyXYxYYXYxYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYYXyxyyXyyxyyXyxYxYYXYxYxYY
+DROP W xxxxxxxyXXXXXyxYxYYXY u xyxYxYxYxY v XYYxYYXYxYXyxyyXyyxyyXyxYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XXYYxYYXYYxYYXYxyxyyXyyxyyXy
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XXYxYYXYYYxYYXYxyxyyXyyxyyXy
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XXYxYYXYYxYYXYYxYYXYXyxyyXyy
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XXYxYYXYYxYYXYYxYYXYXyyxyyXy
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XXYxYYXYYxYYXYYxyxyyXyyxyyXy
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XXyxyyXyyXYxYYXYYxYYXYYxYYXY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XXyxyyXyyxyyXyxYYxYYXYYxYYXY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XXyxyyXyyxyyXyxYxYYXYYYxYYXY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XXyxyyXyyxyyXyxYxYYXYYxYYXYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XXyyxyyXyXYxYYXYYxYYXYYxYYXY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXYXyxyyXyyxyyXyxYxYYXYYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXYYxYYXYXyxyyXyyxyyXyxYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXYYxYYXYxyxyyXyyxyyXyXYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXYxYYXYXyxyyXyyXYxYYXYYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXYxYYXYXyxyyXyyxyyXyxYYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXYxYYXYXyyxyyXyXYxYYXYYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXYxYYXYYXyxyyXyyxyyXyxYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXYxYYXYYxYYXYXyxyyXyyXYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXYxYYXYYxYYXYXyyxyyXyXYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXYxYYXYYxYYXYxyxyyXyyxyyXy
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXYxYYXYYxyxyyXyyxyyXyXYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXYxYYXYxyxyyXyyxyyXyXYYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXYxYYXYxyxyyXyyxyyXyyxYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXYxYYXYxyxyyXyyyxyyXyxYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXYxYYXYxyyxyyXyyxyyXyxYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXYxyxyyXyyxyyXyXYxYYXYYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXyXyxyyXyXYxYYXYYxYYXYYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXyxyyXyXyXYxYYXYYxYYXYYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXyxyyXyXyxyyXyxYYxYYXYYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXyxyyXyXyxyyXyxYxYYXYYYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXyxyyXyxyyxyyXyxYxYYXYYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXyxyyXyyxyyXyXYYxYYXYxYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXyxyyXyyxyyXyXYxYYXYYxYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXyxyyXyyxyyXyXYxYYXYxYYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXyxyyXyyxyyXyXYxYxYYXYYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXyxyyXyyxyyXyxYXYxYYXYYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXyxyyXyyxyyXyxYYxYYXYYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXyxyyXyyxyyXyxYxYYXYYXYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXyxyyXyyxyyXyxYxYYXYYYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXyxyyXyyxyyXyyxYxYYXYYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXyxyyXyyxyyXyyxYxYYXYxYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXyxyyXyyyxyyXyxYxYYXYYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXyxyyXyyyxyyXyxYxYYXYxYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXyyxyyXyyxyyXyxYxYYXYYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYXyyxyyXyyxyyXyxYxYYXYxYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYYXyxyyXyXyxyyXyxYxYYXYYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYYXyxyyXyyxyyXyXYxYYXYxYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYYXyxyyXyyxyyXyxYxYYXYYxYY
+DROP W xxxxxxxxyxyyXyXYXXXXXXY u xyyyyxY v XYYxYYXYxYXyxyyXyyxyyXyXYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XXYYxYYXYYxYYXYxyxyyXyyxyyXy
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XXYxYYXYYYxYYXYxyxyyXyyxyyXy
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XXYxYYXYYxYYXYYxyxyyXyyxyyXy
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XXyxyyXyyxyyXyxYYxYYXYYxYYXY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XXyxyyXyyxyyXyxYxYYXYYYxYYXY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XXyxyyXyyxyyXyxYxYYXYYxYYXYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYXYXyxyyXyyxyyXyxYxYYXYYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYXYYxYYXYXyxyyXyyxyyXyxYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYXYYxYYXYxyxyyXyyxyyXyXYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYXYxYYXYXyxyyXyyxyyXyxYYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYXYxYYXYYXyxyyXyyxyyXyxYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYXYxYYXYYxYYXYxyxyyXyyxyyXy
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYXYxYYXYYxyxyyXyyxyyXyXYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYXYxYYXYxyxyyXyyxyyXyXYYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYXYxYYXYxyxyyXyyxyyXyyxYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYXYxYYXYxyxyyXyyyxyyXyxYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYXYxYYXYxyyxyyXyyxyyXyxYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYXYxyxyyXyyxyyXyXYxYYXYYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYXyxyyXyXyxyyXyxYYxYYXYYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYXyxyyXyXyxyyXyxYxYYXYYYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYXyxyyXyxyyxyyXyxYxYYXYYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYXyxyyXyyxyyXyXYYxYYXYxYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYXyxyyXyyxyyXyXYxYYXYYxYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYXyxyyXyyxyyXyXYxYYXYxYYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYXyxyyXyyxyyXyXYxYxYYXYYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYXyxyyXyyxyyXyxYXYxYYXYYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYXyxyyXyyxyyXyxYxYYXYYXYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYXyxyyXyyxyyXyyxYxYYXYxYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYXyxyyXyyyxyyXyxYxYYXYxYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYXyyxyyXyyxyyXyxYxYYXYxYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYYXyxyyXyXyxyyXyxYxYYXYYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYYXyxyyXyyxyyXyXYxYYXYxYxYY
+DROP W xxxxxxxyXXXXXYxyxyyXy u xyxyxyxyxyyy v XYYxYYXYxYXyxyyXyyxyyXyXYxYY
+DROP W xxxxxxxxyXXXXXyXYXyy u xyxyyyyyy v XYXyyXYYYxyxYYYxyxYxyXYXyyy
+DROP W xxxxxxxxyXXXXXyXYXyy u xyxyyyyyy v XYXyyXYYxyxYYYYxyxYxyXYXyyy
+DROP W xxxxxxxxyXXXXXyXYXyy u xyxyyyyyy v XYXyyXYYxyxYYYxyxYYxyXYXyyy
+DROP W xxxxxxxxyXXXXXyXYXyy u xyxyyyyyy v XYXyyXYYxyxYYYxyxYxyXYXyyyy
+DROP W xxxxxxxxyXXXXXyXYXyy u xyxyyyyyy v XYXyyXYYxyxYYYxyxYxyyXYXyyy
+DROP W xxxxxxxxyXXXXXyXYXyy u xyxyyyyyy v XYXyyxYYYxyxYYYxyxYXyXYXyyy
+DROP W xxxxxxxxyXXXXXyyXYXy u xyxyyyyyy v XYXyXYYxyxYYYxyxYYxyyXYXyyy
+DROP W xxxxxxxxyXXXXXyyXYXy u xyxyyyyyy v XYXyXYxyxYYYYxyxYYxyyXYXyyy
+DROP W xxxxxxxxyXXXXXyyXYXy u xyxyyyyyy v XYXyXYxyxYYYxyxYYYxyyXYXyyy
+DROP W xxxxxxxxyXXXXXyyXYXy u xyxyyyyyy v XYXyXYxyxYYYxyxYYxyyXYXyyyy
+DROP W xxxxxxxxyXXXXXyyXYXy u xyxyyyyyy v XYXyXYxyxYYYxyxYYxyyyXYXyyy
+DROP W xxxxxxxxyXXXXXyyXYXy u xyxyyyyyy v XYXyxYYxyxYYYxyxYYXyyXYXyyy
+DROP W xxxxyXXyxYxYYXY u xyxYxYxYxY v XXXyxyyyxyyXyXyxYxYYYxYYXY
+DROP W xxxxyXXYxyxyyXy u xyxyxyxyxyyy v XXXYxYYYxYYXYXYxyxyyyxyyXy
+DROP W xxxxxyXyxyyXYXy u xyxyxyxyxyyy v XYXyyXyxyyyxYYXYYYXYxYYxyy
+DROP W xxxxxyXyxyyXYXy u xyxyxyxyxyyy v XYXyyXyxyyyxYYXYYYYXYxYxyy
+DROP W xxxxxyXyxyyXYXy u xyxyxyxyxyyy v XYXyyXyxyyyxYYXYYYxyxYYxyy
+DROP W xxxxxyXyxyyXYXy u xyxyxyxyxyyy v XYXyyXyxyyyxYYXYYxyxYYYxyy
+DROP W xxxxxyXyxyyXYXy u xyxyxyxyxyyy v XYXyyxYYXYYYXYxYYxyXyxyyyy
+DROP W xxxxxyXyxyyXYXy u xyxyxyxyxyyy v XYXyyxYYXYYYYXYxYxyXyxyyyy
+DROP W xxxxxyXyxyyXYXy u xyxyxyxyxyyy v XYXyyxYYXYYYxyxYYxyXyxyyyy
+DROP W xxxxxyXyxyyXYXy u xyxyxyxyxyyy v XYXyyxYYXYYYxyxYYxyyXYXyyy
+DROP W xxxxxyXyxyyXYXy u xyxyxyxyxyyy v XYXyyxYYXYYxyxYYYxyXyxyyyy
+DROP W xxxxxyXyxyyXYXy u xyxyxyxyxyyy v XYXyyxYYXYYxyxYYYxyyXYXyyy
+DROP W xxxxxyXyxyyXYXy u xyxyxyxyxyyy v XYYYXYxYYYXYxYXyXyxyyyyxyy
+DROP W xxxxxyXyxyyXYXy u xyxyxyxyxyyy v XYYYXYxYYYXYxYXyyXyxyyyxyy
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXYYxyxyyyxyyXyyXYxYYYxYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXYxyxyyyxyyXyyXYxYYYYxYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyXYYXYXyyxyyXyyyyXyxYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyXYYXYXyyyxyyXyyyXyxYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyXYYxyxyyyxyyXyyXYxYYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyXYxyxyyyxyyXyyXYxYYYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyXyXYxYYYxyxyyyyyXyxYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyXyyXYxYYYxyxyyyyXyxYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyXyyXyxYYxyxyyyyXYxYYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyXyyyXyxYYxyxyyyXYxYYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyxYxYYXYYxyxyyyyyXyxYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyxyXYxYYYYxyxyyyyXyxYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyxyXYxYYYxyxyyyyXyxYYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyxyyxyyXyyyXyxYYxYYXYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyyXYYXYXyyxyyXyyyXyxYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyyXYxYYYYxyxyyyxyyXyXYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyyXYxYYYxyxyyyXyyXyxYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyyXYxYYYxyxyyyxyyXyXYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyyXYxYYYxyxyyyyXyxYxYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyyXYxYYYxyxyyyyyXyxYXYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyyXYxYYxYYxyxyyyyXyxYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyyXyXYxYYYxyxyyyyXyxYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyyxYxYYXYYxyxyyyyXyxYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyyxyyXyXYYXYXyyyyXyxYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyyxyyXyxyyyXyxYYxYYXYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyyxyyXyyXYYXYXyyyXyxYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyyxyyXyyXYxYYYYxyxyyXYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyyxyyXyyXYxYYYxyxyyXYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyyxyyXyyXYxYYYxyyXyxYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyyxyyXyyXYxYYxyyXyxYYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyyxyyXyyyXyxYYxyXYxYYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyyxyyXyyyXyxYxyXYxYYYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyyxyyXyyyyXyxYYxYYXYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyyxyyXyyyyXyxYxYxYYXYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyyyXYxYYYxyxyyyyXyxYXYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyyyXyxYYYXYXyyyxyyXyXYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyyyxyyXyyyXyxYYxYYXYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYXyyyxyyXyyyXyxYxYxYYXYYY
+DROP W xxxxxyXYxYYXYXy u xyxYxYxYxY v XYYXyxyyXyyxyyXyyXYxYYYxYY
+DROP W xxxyxxxYxyxYY u xxxxxxxxxxxYxxxxY v XXXyyyXXyyXYYXXyyXYYxyxYYY
+DROP W xxxyxxxYxyxYY u xxxxxxxxxxxYxxxxY v XXXyyyXXyyXYYYxyxYYXXyyXYY
+DROP W xxxyxxxYxyxYY u xxxxxxxxxxxYxxxxY v XXXyyyXXyyXYYxyxYYXXyyXYYY
+DROP W xxxyxxxYxyxYY u xxxxxxxxxxxYxxxxY v XXXyyyXXyyXYYxyxYYYXXyyXYY
+DROP W xxxyxxxYxyxYY u xxxxxxxxxxxYxxxxY v XXXyyyxYYxxyXXyyXYYxyxYYY
+DROP W xxxyxxxYxyxYY u xxxxxxxxxxxYxxxxY v XXXyyyxYYxxyyXYXyyxYYxxYY
+DROP W xxxyxYxyxxxYY u xxxxxxxxxxxYxxxxY v XXXYYXXXyyyxxxYYXYYXXXyyyy
+DROP W xxxyxYxyxxxYY u xxxxxxxxxxxYxxxxY v XXXYYXXXyyyxxxYYXYYxxxyyy
+DROP W xxxyxYxyxxxYY u xxxxxxxxxxxYxxxxY v XXXYYXXXyyyyXXXYYXYYxxxyyy
+DROP W xxxyxYxyxxxYY u xxxxxxxxxxxYxxxxY v XXXYYXXyyXXyxxxYYYYXXXyyyy
+DROP W xxxyxYxyxxxYY u xxxxxxxxxxxYxxxxY v XXXYYXXyyXXyxxxYYYYxxxyyy
+DROP W xxxyxYxyxxxYY u xxxxxxxxxxxYxxxxY v XXXYYYXXyyXXyxxxYYYXXXyyyy
+DROP W xxxyxYxyxxxYY u xxxxxxxxxxxYxxxxY v XXXYYYYxxxyXXyyXXYYXXXyyyy
+DROP W xxxyxYxyxxxYY u xxxxxxxxxxxYxxxxY v XXXYYYYxxxyXXyyXXYYxxxyyy
+DROP W xxxyxYxyxxxYY u xxxxxxxxxxxYxxxxY v XXXYYYxxxyXXyyXXYYYXXXyyyy
+DROP W xxxyxYxyxxxYY u xxxxxxxxxxxYxxxxY v XXXYYYxxxyXXyyXXYYYxxxyyy
+DROP W xxxyxYxyxxxYY u xxxxxxxxxxxYxxxxY v XXXYYYxxxyXyxxxYYYXXXyyyy
+DROP W xxxyxYxyxxxYY u xxxxxxxxxxxYxxxxY v XXXYYYxxxyyxxYYxxYXXXyyyy
+DROP W xxxyxYxyxxxYY u xxxxxxxxxxxYxxxxY v XXXYYYxxxyyyXXXYxxYYxxyyy
+DROP W xxxyxYxyxxxYY u xxxxxxxxxxxYxxxxY v XXXYYYxxxyyyyXXXYxxYYxxyy
+DROP W xxxxxxyyXYYXYXyyy u xyyxYYXyyxY v XYXyyyXYXyyyXYYYxyxYYYxyxY
+DROP W xxxyxYxyyxyXXXyXY u xxxxyXXXy v XXYxxYXYYxxYXYYXyyxyXXyyxy
+DROP W xxxyXXXyxYYXyxyXXXY u xxxxxxYXY v XYXYxyyXYYxyyXYYxyyXYYxyy
+DROP W xxxyXXXyxYYXyxyXXXY u xxxxxxYXY v XYYYxyyXYYxyyXYYxyyXYxYxyy
+DROP W xxxyXXXyxYYXyxyXXXY u xxxxxxYXY v XYYYxyyXYYxyyXYxYxyyXYYxyy
+DROP W xxxyXXXyxYYXyxyXXXY u xxxxxxYXY v XYYYxyyXYxYxyyXYYxyyXYYxyy
+DROP W xxxyXXXyxYYXyxyXXXY u xxxxxxYXY v XYYxYxyyXYYxyyXYYxyyXYYxyy
+DROP W xxxyXXXyxYYXyxyXXXY u xxxxxxYXY v XYYxyyXYYxyyXYYxyyXYxYYxyy
+DROP W xxxyXXXyxYYXyxyXXXY u xxxxxxYXY v XYYxyyXYYxyyXYYxyyXYxYxyy
+DROP W xxxyXyXYXYxYxYXYxyy u xxxxxYY v XXYYXyXXYYXyXYxyyxxYxyyxxy
+DROP W xxxyxYxyxYXXXyyXy u xyxyxyxyxyyy v XXYxYYXXYxYYXXYxYYXyyXyxxy
+DROP W xxxyxYxyxYXXXyyXy u xyxyxyxyxyyy v XXYxYYXXYxYYXyyXyxxyyXyxxY
+DROP W xxxyyxxyyxyyxyXXYYXXYYY u xyxyxyxyxY v XXXyyyXXXyyyXYYYxxxYYYxxxY
+DROP W xxxyyxxyyxyyxyXXYYXXYYY u xyxyxyxyxY v XXXyyyXXXyyyXYYYxxxYYYxxxY

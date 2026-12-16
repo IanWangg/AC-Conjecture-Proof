@@ -1,0 +1,117 @@
+# Round 52 exact: Lemma NF (no folds at r <= 2, sigma <= 3) -- research/round-52-exact.md section 1
+# reproduction: experiments/round52_exact_runs.sh nofold  (experiments/round52_exact_nofold.py: Round 51's Lemma 1L' / S0 program with the fold escape removed)
+## (1) independent brute-force check of the tree / cherry step: round52_exact_nofold.py pocket 13
+# pocket k = 3: plane trivalent trees with m = 2..13 leaves, all pi-leaf positions and splits: 2077770 configurations, 0 with every region i >= 3
+# pocket k = 2: c = 0, one region with i = 2 (no enumeration needed)
+## (2) positive controls without any fold escape: round52_exact_nofold.py controls (Round 46 genuine sigma = 2 partners; every applicable control must stay OPEN)
+NFCTRL OPEN xxxxxxxxxxyyXXXYXXXYYXyyy xxxYYXXXXXXXY YXXXYYXyyyXYYYxyyxxxYXyyyxxxx {'tilings': 6, 'alive': 2, 'stats': {'cost': 8, 'u-annulus': 15, 'sector-ok': 1, 'arc': 2, 'edges': 8, 'r2-t>0': 1}}
+NFCTRL OPEN xxxxxxyxxyXyxyXyyXYYXYxYXXY xyXyxyXyyXYXyyXYY yxxyXyxyXyyXYXyyXYYXYxYXXYXyxxy {'tilings': 5, 'alive': 1, 'stats': {'u-annulus': 13, 'sector-ok': 1}}
+NFCTRL OPEN xxxxxxyxxyXyxyXyyXYYXYxYXXY yxxyXyxyyxYYYxYXXYx yxYYxYXYxYXXYxyxxyXyxyXyyXyxYYx {'tilings': 15, 'alive': 1, 'stats': {'cost': 40, 'arc': 151, 'u-annulus': 4, 'identity': 24, 'sector-ok': 1, 'edges': 7}}
+NFCTRL OPEN xxxxxxyxxyXyxyXyyXYYXYxYXXY yxxyXyxyyxYYXYx yxYYxYXYxYXXYxyxxyXyxyXyyXXyxyyxYYx {'tilings': 15, 'alive': 2, 'stats': {'cost': 24, 'arc': 91, 'u-annulus': 4, 'identity': 8, 'sector-ok': 1, 'edges': 10, 'r2-t>0': 1}}
+NFCTRL OPEN xxxxxxxxxyxYYYYYXYXYYxyyyXY yxYYYYYXYXYYYX YYXYXYYxyyyXYXyxYYYXyyxyxYYYXYXYYx {'tilings': 38, 'alive': 2, 'stats': {'cost': 65, 'arc': 175, 'u-annulus': 7, 'identity': 22, 'sector-ok': 1, 'edges': 15, 'r2-t>0': 1}}
+NFCTRL OPEN xxxxxxxxxyxYYYYYXYXYYxyyyXY yxYYYYYXYXYYYXX YYXYXYYxyyyXYXXyxYYYXyyxyxYYYXYXYYx {'tilings': 19, 'alive': 1, 'stats': {'cost': 29, 'u-annulus': 6, 'identity': 20, 'sector-ok': 1, 'arc': 106, 'edges': 14}}
+NFCTRL OPEN xxxxxxxxxxyxxyxyyXXyXXXXY yxyyXXyXXXyyXXyXX yxxyxyyXXyXXyxyyXXyXXXXYYXX {'tilings': 16, 'alive': 1, 'stats': {'arc': 16, 'u-annulus': 5, 'sector-ok': 1}}
+NFCTRL OPEN xxxxxxxxxxyxxyxyyXXyXXXXY yxyyXXyXXXyyXXyXX yxxyxyyXXyXXyxyyXXyXXXXYXYX {'tilings': 9, 'alive': 1, 'stats': {'arc': 4, 'u-annulus': 5, 'sector-ok': 1}}
+NFCTRL OPEN xxxxxxxxxxyxxyxyyXXyXXXXY yxxyxyyXXYXYXXYX yxyyXXyXXXXYXyxxxxYxxYYXXX {'tilings': 3, 'alive': 1, 'stats': {'arc': 2, 'u-annulus': 22, 'sector-ok': 1}}
+NFCTRL OPEN xxxxxyxxyxxyXXXYxyyyyXyyXy XXYxyyyyXyyyyyyXyyXy yXXXYxyyyyXyyyyyyXyyXyxxxYXX {'tilings': 4, 'alive': 1, 'stats': {'u-annulus': 4, 'sector-ok': 1, 'arc': 3}}
+NFCTRL OPEN xxxxxyxxyxxyXXXYxyyyyXyyXy XYxyyyyXyyyyyyXyyXy yXXXYxyyyyXyyyyyyXyyXyxxxYX {'tilings': 4, 'alive': 1, 'stats': {'u-annulus': 9, 'sector-ok': 1, 'arc': 4}}
+NFCTRL OPEN xxxxxyxxyxxyXXXYxyyyyXyyXy XXXYxyyyyXyXyxxxYXX yyyyXyyXyxxxYXXXXXYxYYxYXyy {'tilings': 5, 'alive': 1, 'stats': {'cost': 6, 'u-annulus': 5, 'identity': 5, 'sector-ok': 1, 'arc': 4, 'edges': 4}}
+NFCTRL OPEN xxxxxyxxyxxyXXXYxyyyyXyyXy XXXYxyyyyXXyxxxYXX yyyyXyyXyxxxYXXXXXYxYYxYYXyy {'tilings': 3, 'alive': 1, 'stats': {'u-annulus': 11, 'sector-ok': 1, 'edges': 4, 'cost': 1}}
+NFCTRL OPEN xxxxxyxxyxxyXXXYxyyyyXyyXy XXXYxYYxYYXyyXyxxxxxy YYxYYYYXyxxxxxyXXXYxyyyyX {'tilings': 2, 'alive': 1, 'stats': {'closed-ok': 1, 'arc': 1}}
+NFCTRL OPEN xxxxxyxxyxxyXXXYxyyyyXyyXy XXXYxYYxYYYXyyXyxxxxxy YYxYYYYXyxxxxxyXXXYxyyyyXY {'tilings': 1, 'alive': 1, 'stats': {'u-annulus': 5, 'identity': 10, 'sector-ok': 1}}
+NFCTRL OPEN xxxxxxxxxyXYYXXYYYxyxYxyXYY XYYYxyxYxyXYxYxyXYY xyXYYXXYYYxYXXYYYxyxYxyXyxxyyxY {'tilings': 6, 'alive': 1, 'stats': {'cost': 5, 'sector-ok': 1, 'arc': 23, 'edges': 1}}
+NFCTRL NA xxxxxxxxxyXYYXXYYYxyxYxyXYY YYYxyxYxyXYxYxyXYY xxyXYYXXYYYxYXXYYYxyxYxyXyxxyyxY {}
+NFCTRL NA xxxxxxxxxyXYYXXYYYxyxYxyXYY YYYxyxYxyXYxYxyXYYx xxxyXYYXXYYYxYXXYYYxyxYxyXyxxyyxY {}
+# controls (no fold escape) {'OPEN': 16, 'NA': 2}
+## (3) the 44 distinct candidates that Round 51's loose-escape run kept open (31 of Round 50's sets: results/round51_exact_onelayer.txt '### ol*';
+##     6 of V20b bwl 25 / 26 lambda3 = 2 and 7 of F3 bwl 21 lambda3 = 5: results/round51_exact_closures.txt); input file:
+SURV W xxxxxxyXXXXXXyyxYxYYXYYY u xYxYYYYYY v XYxYxYYXYxYxYYXYxYxYxYxYY
+SURV W xxxxxxyXXXXXXyyxyyyXYXYYY u xyxYYYY v XYXYxyyxyyyXYXYxyyyXYXYxyyy
+SURV W xxxxxxyXXXXXXyyyXYXYYxYYYY u xyxyyyyyy v XYXYXYXYYxYXYXYYxYXYXYYxY
+SURV W xxxxxxyXXXXXXyyyXyXYYxYYYY u xyyyyxY v XYXyXYYxYXyXYYxYXyXYYxYXy
+SURV W xxxxxxyXXXXYxYxyxyy u xxyxxyxxyxYxy v XXYYXYXyXYYYXYXyXyXYYXYXyXy
+SURV W xxxxxxyxYYxyyXXXXXyyyxYYY u xxxxxxyxy v XXXYYXyyXYXYYXyyXYXYYXyyXY
+SURV W xxxxxxyxYxxYXXXXyyyyXYYYY u xxxxxxYxY v XXyXXyXYXXyXXyXYXXyyXXyXY
+SURV W xxxxxxyyyXXYXYYYY u xyxYxYxYxY v XXYXYXXYXYYYYXyyyyxyxyyyyy
+SURV W xxxxxyXXXXXyxYYYXYYxYxyyXY u xYxYYYYYY v XYYxYxYXYYxYxYXYYxYxYxYxY
+SURV W xxxxxyXXXXXyyXYXYYxYYY u xyxyyyyyy v XYXYXYXYYxYXYXYYxYXYXYYxY
+SURV W xxxxxyXXXXXyyyxYxYYXYYYY u xYxYYYYYY v XYxYxYYXYxYxYYXYxYxYxYxYY
+SURV W xxxxxyXXXXyxYYxyy u xyxyxyxyxY v XYXYYXyyXYYYXyxYYxyyXYYXyy
+SURV W xxxxxyXXyXyXXXyyyyxyXYYYY u xYxYYYYYY v XXXYxYxxYXXYxYxxYXXYxYxxY
+SURV W xxxxxyXyxYXXXXXYYYxYxyyyXyy u xyyyyxY v XYxYxyyyXYxYxyyyXYxYxyyyXyy
+SURV W xxxxxyXyxYXXXXXyyxYxYYXYYY u xYxYYYYYY v XYxYxYYXYxYxYYXYxYxYxYxYY
+SURV W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYxYxYXYYxYxYXYYxYxYYYxYxY
+SURV W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYxYxYXYYxYxYXYYxYxYxYxY
+SURV W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYxYxYXYYxYxYXYYxYxyXYxYxY
+SURV W xxxxxyxxYXYXXXXYYYYYXyyyyy u xxxxYXY v XXXYxyxxYXYxyxxYXYxyxxYXY
+SURV W xxxxxyxxYXYXXXXYYYYYXyyyyy u xxxxYXY v XXYXyxyXXYXyxyXXYXyxyXyxy
+SURV W xxxxxyxxYXYXXXXYYYYYXyyyyy u xxxxYXY v XXYXyxyXXYXyxyXXYXyxyxy
+SURV W xxxxxyxxYXYXXXXYYYYYXyyyyy u xxxxYXY v XXYXyxyXXYXyxyXXYXyxyxyxy
+SURV W xxxxxyyxYYxYXXXXYYYYxyyyy u xxxxxxYxY v XXXyXyyXYYXyXyyXYYXyXyyXYY
+SURV W xxxxyXXXXyxYYYxYYXYXyyXY u xyxyyyyyy v XYXYXYXYxYYXYXYxYYXYXYxYY
+SURV W xxxxyXXXXyxxyyXYXYYxYYYXXY u xyxyyyyyy v XYXYXYXYYxYXYXYYxYXYXYYxY
+SURV W xxxxyXXXXyyxYxYYXYYY u xYxYYYYYY v XYxYxYYXYxYxYYXYxYxYxYxYY
+SURV W xxxxyXXyXYYYxyxYXXXXyyXYY u xxxxyXy v XXXyXYYYxyXyXYYYxyXyXYYYxy
+SURV W xxxxyXXyXYYYxyxYXXXXyyXYY u xxxxyXy v XYYYxyXyXYYYxyXyXYYYxyyXy
+SURV W xxxxyXyxYXXXXYYYXYYxYxyy u xYxYYYYYY v XYYxYxYXYYxYxYXYYxYxYxYxY
+SURV W xxxxyxxYxYXXXyXYYYYXyyyyxY u xxxxxxYxY v XXYXyXyXXYXyXyXXYXyXyXyXy
+SURV W xxxxyxxYxYXXXyyyXYYY u xxxxxxYxY v XXYXyXyXXYXyXyXXYXyXyXyXy
+SURV W xxxxyxxYxYXXXyyyyxYXyXYYYY u xxxxxxYxY v XXYXyXyXXYXyXyXXYXyXyXyXy
+SURV W xxxxyxyXYXXXXyxxxYXyyyXY u xyxyyyyyy v XXYYYxYXYYYxyXXYYYxyXXYYYxy
+SURV W xxxxyxyXyXyXYYXXXXYYYYxyyyy u xyXyXyXyXy v XXyxYxYxYXyxYxYxYXyxYxYxYXY
+SURV W xxxxyxyXyxxYYXXXXyyyyXYYYY u xxxxyXy v XXYxYXYxYXyXXYxYXyXXYxYXy
+SURV W xxxxyyyXYxyxYYYXXXyxyXYYY u xxxxYXY v XXYXyyyxYXYXyyyxYXYXyyyxYXY
+SURV W xxxyxYXyXYXyyxYYxyxYxyXXYXY u xxxxYXY v XXXyxyxYXXXyxyxYXXXyxyxYXXY
+SURV W xxxyxYxYXYYYXXXy u xYxYYYYYY v XYYxYxYXYYxYxYXYYxYxYxYxY
+SURV W xxxyxYxxYxyxYXyXXyXYYYXy u xxxxxxYxY v XXXYxyyXXXYxyyXXXYxyyXXXyXY
+SURV W xxxyxxYxYXXYYXyXYxyy u xxxxxxYxY v XXYXyXyXXYXyXyXXYXyXyXyXy
+SURV W xxxyxxYxYXXYYYXyyy u xxxxxxYxY v XXYXyXyXXYXyXyXXYXyXyXyXy
+SURV W xxxyxxYxYXXYxyyXYYXy u xxxxxxYxY v XXYXyXyXXYXyXyXXYXyXyXyXy
+SURV W xxxyxxYxYXXYxyyyxYXyXYYYXy u xxxxxxYxY v XXYXyXyXXYXyXyXXYXyXyXyXy
+SURV W xxxyxxYxYXXYxyyyxYXyXYYYXy u xxxxxxYxY v XXYXyXyXXYXyXyXXYXyXyxYXyXy
+## round52_exact_nofold.py test on them (no fold escape): verdicts
+NF-DEAD W xxxxxxyXXXXXXyyxYxYYXYYY u xYxYYYYYY v XYxYxYYXYxYxYYXYxYxYxYxYY {'tilings': 26, 'alive': 0, 'stats': {'arc': 199, 'edges': 32, 'cost': 8}}
+NF-DEAD W xxxxxxyXXXXXXyyxyyyXYXYYY u xyxYYYY v XYXYxyyxyyyXYXYxyyyXYXYxyyy {'tilings': 20, 'alive': 0, 'stats': {'edges': 38, 'arc': 69, 'cost': 8}}
+NF-DEAD W xxxxxxyXXXXXXyyyXYXYYxYYYY u xyxyyyyyy v XYXYXYXYYxYXYXYYxYXYXYYxY {'tilings': 26, 'alive': 0, 'stats': {'edges': 56, 'arc': 222, 'cost': 8}}
+NF-DEAD W xxxxxxyXXXXXXyyyXyXYYxYYYY u xyyyyxY v XYXyXYYxYXyXYYxYXyXYYxYXy {'tilings': 6, 'alive': 0, 'stats': {'edges': 26, 'arc': 60, 'cost': 4}}
+NF-DEAD W xxxxxxyXXXXYxYxyxyy u xxyxxyxxyxYxy v XXYYXYXyXYYYXYXyXyXYYXYXyXy {'tilings': 2, 'alive': 0, 'stats': {'edges': 2, 'arc': 2}}
+NF-DEAD W xxxxxxyxYYxyyXXXXXyyyxYYY u xxxxxxyxy v XXXYYXyyXYXYYXyyXYXYYXyyXY {'tilings': 12, 'alive': 0, 'stats': {'arc': 150, 'edges': 18}}
+NF-DEAD W xxxxxxyxYxxYXXXXyyyyXYYYY u xxxxxxYxY v XXyXXyXYXXyXXyXYXXyyXXyXY {'tilings': 8, 'alive': 0, 'stats': {'arc': 60, 'edges': 4}}
+NF-DEAD W xxxxxxyyyXXYXYYYY u xyxYxYxYxY v XXYXYXXYXYYYYXyyyyxyxyyyyy {'tilings': 4, 'alive': 0, 'stats': {'edges': 10}}
+NF-DEAD W xxxxxyXXXXXyxYYYXYYxYxyyXY u xYxYYYYYY v XYYxYxYXYYxYxYXYYxYxYxYxY {'tilings': 26, 'alive': 0, 'stats': {'arc': 164, 'edges': 88, 'cost': 8}}
+NF-DEAD W xxxxxyXXXXXyyXYXYYxYYY u xyxyyyyyy v XYXYXYXYYxYXYXYYxYXYXYYxY {'tilings': 26, 'alive': 0, 'stats': {'edges': 44, 'arc': 166, 'cost': 8}}
+NF-DEAD W xxxxxyXXXXXyyyxYxYYXYYYY u xYxYYYYYY v XYxYxYYXYxYxYYXYxYxYxYxYY {'tilings': 26, 'alive': 0, 'stats': {'arc': 225, 'edges': 32, 'cost': 8}}
+NF-DEAD W xxxxxyXXXXyxYYxyy u xyxyxyxyxY v XYXYYXyyXYYYXyxYYxyyXYYXyy {'tilings': 8, 'alive': 0, 'stats': {'arc': 9, 'edges': 11, 'cost': 2}}
+NF-DEAD W xxxxxyXXyXyXXXyyyyxyXYYYY u xYxYYYYYY v XXXYxYxxYXXYxYxxYXXYxYxxY {'tilings': 12, 'alive': 0, 'stats': {'arc': 76, 'edges': 4}}
+NF-DEAD W xxxxxyXyxYXXXXXYYYxYxyyyXyy u xyyyyxY v XYxYxyyyXYxYxyyyXYxYxyyyXyy {'tilings': 20, 'alive': 0, 'stats': {'edges': 57, 'arc': 91, 'cost': 11}}
+NF-DEAD W xxxxxyXyxYXXXXXyyxYxYYXYYY u xYxYYYYYY v XYxYxYYXYxYxYYXYxYxYxYxYY {'tilings': 64, 'alive': 0, 'stats': {'arc': 751, 'edges': 132, 'cost': 21}}
+NF-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYxYxYXYYxYxYXYYxYxYYYxYxY {'tilings': 40, 'alive': 0, 'stats': {'cost': 8, 'edges': 120, 'arc': 300}}
+NF-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYxYxYXYYxYxYXYYxYxYxYxY {'tilings': 26, 'alive': 0, 'stats': {'arc': 138, 'edges': 38, 'cost': 8}}
+NF-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYxYxYXYYxYxYXYYxYxyXYxYxY {'tilings': 8, 'alive': 0, 'stats': {'edges': 30, 'arc': 75}}
+NF-DEAD W xxxxxyxxYXYXXXXYYYYYXyyyyy u xxxxYXY v XXXYxyxxYXYxyxxYXYxyxxYXY {'tilings': 2, 'alive': 0, 'stats': {'edges': 4}}
+NF-DEAD W xxxxxyxxYXYXXXXYYYYYXyyyyy u xxxxYXY v XXYXyxyXXYXyxyXXYXyxyXyxy {'tilings': 6, 'alive': 0, 'stats': {'edges': 28, 'arc': 76, 'cost': 4}}
+NF-DEAD W xxxxxyxxYXYXXXXYYYYYXyyyyy u xxxxYXY v XXYXyxyXXYXyxyXXYXyxyxy {'tilings': 2, 'alive': 0, 'stats': {'edges': 4}}
+NF-DEAD W xxxxxyxxYXYXXXXYYYYYXyyyyy u xxxxYXY v XXYXyxyXXYXyxyXXYXyxyxyxy {'tilings': 2, 'alive': 0, 'stats': {'edges': 6, 'arc': 24}}
+NF-DEAD W xxxxxyyxYYxYXXXXYYYYxyyyy u xxxxxxYxY v XXXyXyyXYYXyXyyXYYXyXyyXYY {'tilings': 16, 'alive': 0, 'stats': {'arc': 55, 'edges': 9}}
+NF-DEAD W xxxxyXXXXyxYYYxYYXYXyyXY u xyxyyyyyy v XYXYXYXYxYYXYXYxYYXYXYxYY {'tilings': 26, 'alive': 0, 'stats': {'arc': 181, 'edges': 50, 'cost': 8}}
+NF-DEAD W xxxxyXXXXyxxyyXYXYYxYYYXXY u xyxyyyyyy v XYXYXYXYYxYXYXYYxYXYXYYxY {'tilings': 31, 'alive': 0, 'stats': {'edges': 124, 'arc': 234, 'cost': 11}}
+NF-DEAD W xxxxyXXXXyyxYxYYXYYY u xYxYYYYYY v XYxYxYYXYxYxYYXYxYxYxYxYY {'tilings': 26, 'alive': 0, 'stats': {'arc': 165, 'edges': 24, 'cost': 8}}
+NF-DEAD W xxxxyXXyXYYYxyxYXXXXyyXYY u xxxxyXy v XXXyXYYYxyXyXYYYxyXyXYYYxy {'tilings': 8, 'alive': 0, 'stats': {'arc': 138, 'edges': 6}}
+NF-DEAD W xxxxyXXyXYYYxyxYXXXXyyXYY u xxxxyXy v XYYYxyXyXYYYxyXyXYYYxyyXy {'tilings': 12, 'alive': 0, 'stats': {'arc': 90, 'edges': 6, 'cost': 8}}
+NF-DEAD W xxxxyXyxYXXXXYYYXYYxYxyy u xYxYYYYYY v XYYxYxYXYYxYxYXYYxYxYxYxY {'tilings': 29, 'alive': 0, 'stats': {'arc': 228, 'edges': 62, 'cost': 11}}
+NF-DEAD W xxxxyxxYxYXXXyXYYYYXyyyyxY u xxxxxxYxY v XXYXyXyXXYXyXyXXYXyXyXyXy {'tilings': 26, 'alive': 0, 'stats': {'arc': 190, 'edges': 88, 'cost': 8}}
+NF-DEAD W xxxxyxxYxYXXXyyyXYYY u xxxxxxYxY v XXYXyXyXXYXyXyXXYXyXyXyXy {'tilings': 26, 'alive': 0, 'stats': {'arc': 191, 'edges': 24, 'cost': 8}}
+NF-DEAD W xxxxyxxYxYXXXyyyyxYXyXYYYY u xxxxxxYxY v XXYXyXyXXYXyXyXXYXyXyXyXy {'tilings': 64, 'alive': 0, 'stats': {'arc': 799, 'edges': 170, 'cost': 21}}
+NF-DEAD W xxxxyxyXYXXXXyxxxYXyyyXY u xyxyyyyyy v XXYYYxYXYYYxyXXYYYxyXXYYYxy {'tilings': 16, 'alive': 0, 'stats': {'edges': 70, 'arc': 490}}
+NF-DEAD W xxxxyxyXyXyXYYXXXXYYYYxyyyy u xyXyXyXyXy v XXyxYxYxYXyxYxYxYXyxYxYxYXY {'tilings': 8, 'alive': 0, 'stats': {'arc': 47, 'edges': 18}}
+NF-DEAD W xxxxyxyXyxxYYXXXXyyyyXYYYY u xxxxyXy v XXYxYXYxYXyXXYxYXyXXYxYXy {'tilings': 24, 'alive': 0, 'stats': {'arc': 191, 'edges': 16, 'cost': 8}}
+NF-DEAD W xxxxyyyXYxyxYYYXXXyxyXYYY u xxxxYXY v XXYXyyyxYXYXyyyxYXYXyyyxYXY {'tilings': 8, 'alive': 0, 'stats': {'edges': 108, 'arc': 153}}
+NF-DEAD W xxxyxYXyXYXyyxYYxyxYxyXXYXY u xxxxYXY v XXXyxyxYXXXyxyxYXXXyxyxYXXY {'tilings': 24, 'alive': 0, 'stats': {'arc': 160, 'edges': 8, 'cost': 16}}
+NF-DEAD W xxxyxYxYXYYYXXXy u xYxYYYYYY v XYYxYxYXYYxYxYXYYxYxYxYxY {'tilings': 26, 'alive': 0, 'stats': {'arc': 108, 'edges': 26, 'cost': 8}}
+NF-DEAD W xxxyxYxxYxyxYXyXXyXYYYXy u xxxxxxYxY v XXXYxyyXXXYxyyXXXYxyyXXXyXY {'tilings': 40, 'alive': 0, 'stats': {'arc': 453, 'edges': 27, 'cost': 24}}
+NF-DEAD W xxxyxxYxYXXYYXyXYxyy u xxxxxxYxY v XXYXyXyXXYXyXyXXYXyXyXyXy {'tilings': 29, 'alive': 0, 'stats': {'arc': 188, 'edges': 44, 'cost': 11}}
+NF-DEAD W xxxyxxYxYXXYYYXyyy u xxxxxxYxY v XXYXyXyXXYXyXyXXYXyXyXyXy {'tilings': 26, 'alive': 0, 'stats': {'arc': 136, 'edges': 32, 'cost': 8}}
+NF-DEAD W xxxyxxYxYXXYxyyXYYXy u xxxxxxYxY v XXYXyXyXXYXyXyXXYXyXyXyXy {'tilings': 26, 'alive': 0, 'stats': {'arc': 151, 'edges': 38, 'cost': 8}}
+NF-DEAD W xxxyxxYxYXXYxyyyxYXyXYYYXy u xxxxxxYxY v XXYXyXyXXYXyXyXXYXyXyXyXy {'tilings': 90, 'alive': 0, 'stats': {'arc': 1448, 'edges': 117, 'cost': 31}}
+NF-DEAD W xxxyxxYxYXXYxyyyxYXyXYYYXy u xxxxxxYxY v XXYXyXyXXYXyXyXXYXyXyxYXyXy {'tilings': 62, 'alive': 0, 'stats': {'edges': 210, 'arc': 1988}}
+# summary: 44 NF-DEAD, 0 NF-OPEN of 44
