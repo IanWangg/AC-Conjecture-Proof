@@ -1,0 +1,598 @@
+# Round 52 track thick, section 4: S3 members of the 1,551 PRE_D_OK orbits (m = 27, 28) with DM diagrams.
+# Steps: pslq 13 7 --trace (all 1,551); round52_thick_trivial.py (Tietze) on the 500 without PSL(2,p<=13) image;
+# GAP Todd-Coxeter (CosetTableFromGensAndRels over the trivial subgroup) as second check; pslq 31 11 --trace and
+# GAP Todd-Coxeter (max 200000 cosets) on the 483 Tietze-stuck orbits.
+#
+# pslq13 verdict counts (1,551 orbits):
+#   NONE  500
+#   QUOT PSL(2,11) 151
+#   QUOT PSL(2,13) 172
+#   QUOT PSL(2,5) 460
+#   QUOT PSL(2,7) 268
+#
+## 1. the 17 S3 orbits: key, Tietze steps, GAP index
+x,xY,xZZZZZxZZZZZyzzzzzzzzzzz	TRIVIAL	x=1;y=1;z=1	GAP_INDEX_1
+x,xY,xzXZZXZZXzxZxzzzxZxzzzyZ	TRIVIAL	x=1;y=1;z=1	GAP_INDEX_1
+x,xY,xzXZZXzxZxzXZZXzxZxzYzxZ	TRIVIAL	x=1;y=1;z=1	GAP_INDEX_1
+x,xY,xzXZxzzzxZXzxZxzXZxZYzxZ	TRIVIAL	x=1;y=1;z=1	GAP_INDEX_1
+x,xY,xzxZZXzzXZZxzxZZXzzXZZyz	TRIVIAL	x=1;y=1;z=1	GAP_INDEX_1
+x,xY,xzxZxzxZxzxZxzxZZxzyzxZZ	TRIVIAL	x=1;y=1;z=1	GAP_INDEX_1
+x,xY,xzxZxzxZyzxZZxzyzxZZxzyZ	TRIVIAL	x=1;y=1;z=1	GAP_INDEX_1
+x,xY,xzyZxzzxZyZxzzxZyzxZyzyZ	TRIVIAL	x=1;y=1;z=1	GAP_INDEX_1
+x,xY,xzzXZZZZZXzzxZZxzzYzzxZZ	TRIVIAL	x=1;y=1;z=1	GAP_INDEX_1
+x,xY,xzzxZZZxzzxZZZxzzxZZZyzz	TRIVIAL	x=1;y=1;z=1	GAP_INDEX_1
+x,xY,xzzyzzxZZZyzzxZZZxzzyZZZ	TRIVIAL	x=1;y=1;z=1	GAP_INDEX_1
+x,xY,xzzzxZZZZZxzzzxZZZZZyzzz	TRIVIAL	x=1;y=1;z=1	GAP_INDEX_1
+x,xYYYZZZxzzxzz,xYZZZxzzxZxzz	TRIVIAL	x=1;z=yyy;y=1	GAP_INDEX_1
+x,yZ,xYYYYYYYYYYYYzzzzzzzzzzz	TRIVIAL	y=z;x=1;z=1	GAP_INDEX_1
+x,yZZZ,xYYYYYzzzzzzzzzzzzzzzz	TRIVIAL	y=zzz;x=1;z=1	GAP_INDEX_1
+x,yZZZ,xYYzYYzzzyzzzYYzzzyzzz	TRIVIAL	y=zzz;x=1;z=1	GAP_INDEX_1
+xY,xYYYYYZ,xxxxyXzxxxxzxxxxzy	TRIVIAL	x=y;z=YYYY;y=1	GAP_INDEX_1
+#
+## 2. knots (round51_thick_knots.py on the first DM reading of each S3 orbit) + matches (round52_thick_knotid.py)
+s1 xxxxxyxxxxxxx,xxxzxxxxzyzx,xZ lens 13,12,2 once y,y,xz Delta 1 | 1 | 1,-1,0,1,-1,0,1,-1,0,1,-1,0,1,-1,0,1,0,-1,1,0,-1,1,0,-1,1,0,-1,1,0,-1,1
+s2 xzXXYXXzxxzXXzx,xzyzxZXZXZ,xZ lens 15,10,2 once y,y,xz Delta 1 | 1 | 1,-2,1,1,0,-1,0,1,1,-2,1
+s3 xZXZxxyx,xZXzzzXZYZXzzzXZx,xZ lens 8,17,2 once y,y,xz Delta 1 | 1 | 1,-1,-1,-1,1
+s4 xZXzxzXZxxyx,xZ,xzyzxZXzzzzXZ lens 12,2,13 once y,xz,y Delta 1 | 2,-3,1,1,1,-3,2 | 1
+s5 xZZXYXZZxx,xZZXzzzyzzzXZZx,xZ lens 10,15,2 once y,y,xz Delta 1 | 1 | 1,0,-1,0,1
+s6 xxxy,xz,xzzzYzzzxxzzxxzzxxzzx lens 4,2,21 once y,xz,y Delta 1 | 1,-1,0,1,-1,1,-1,1,-1,1,-1,1,0,-1,1 | 1
+s7 xyxx,xZZXYZZZYZZZYXZZxxZZx,xZ lens 4,21,2 once y,-,xz Delta 1 | 1 | 1,-1,0,1,-1,1,-1,1,-1,1,-1,1,0,-1,1
+s8 xyxx,xzzxyzzxyzzzyzzzyxzzy,xZ lens 4,21,2 once y,-,xz Delta 1 | 1 | 1,-1,0,1,-1,1,-1,1,-1,1,-1,1,0,-1,1
+s9 xxZXXYXXZxxxx,xxzxxZXZYZXZ,xZ lens 13,12,2 once y,y,xz Delta 1 | 1 | 1,-1,-1,1,-1,-1,1
+s10 xxyxxxxZXZxxxxZXZxx,xZ,xzxzyz lens 19,2,6 once y,xz,y Delta 1 | 1,-1,0,0,0,1,-1,1,-1,0,1,-1,1,-1,1,0,-1,1,-1,1,0,0,0,-1,1 | 1
+s11 xzyxxxxyzxxxxxyxxxx,xZ,xzxzyz lens 19,2,6 once -,xz,y Delta 1 | 1,-1,0,0,0,1,-1,1,-1,0,1,-1,1,-1,1,0,-1,1,-1,1,0,0,0,-1,1 | 1,-1,1
+s12 xxxyxxxxxxZXXZxxx,xZ,xzxxzyzx lens 17,2,8 once y,xz,y Delta 1 | 1,-1,0,0,0,1,-1,0,1,-1,1,-1,0,1,-1,1,0,-1,1,-1,1,0,-1,1,0,0,0,-1,1 | 1
+s13 xxyxxxxyzxzxzyxx,xxZXZYZXZ,xZ lens 16,9,2 once -,y,xz Delta 1 | 1 | 1,-1,0,0,1,-1,0,1,-1,1,-1,1,-1,1,-1,1,0,-1,1,0,0,-1,1
+s14 xxxxxxxxxxxy,xz,yZZZZZZZZZZZZ lens 12,2,13 once y,xz,y Delta 1 | 1,-1,0,0,0,0,0,0,0,0,0,1,0,-1,0,0,0,0,0,0,0,0,1,0,0,-1,0,0,0,0,0,0,0,1,0,0,0,-1,0,0,0,0,0,0,1,0,0,0,0,-1,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,1,0,0,0,0,0,0,-1,0,0,0,1,0,0,0,0,0,0,0,-1,0,0,1,0,0,0,0,0,0,0,0,-1,0,1,0,0,0,0,0,0,0,0,0,-1,1 | 1
+s15 xxxxxxxxxxxzxxx,xxxy,xZxyyyyy lens 15,4,8 once z,y,z Delta 1 | 1,-1,0,0,0,1,-1,0,0,0,1,-1,0,0,0,1,0,-1,0,0,1,0,-1,0,0,1,0,-1,0,0,1,0,0,-1,0,1,0,0,-1,0,1,0,0,-1,0,1,0,0,0,-1,1,0,0,0,-1,1,0,0,0,-1,1 | 1
+s16 xxYxxzxxYxxxyyx,xxxy,xZxyyxyy lens 15,4,8 once z,y,z Delta 1 | 1,-1,0,0,1,-1,0,0,1,-1,0,1,-1,1,-1,1,-1,1,-1,1,-1,1,0,-1,1,0,0,-1,1,0,0,-1,1 | 1
+s17 xyxxxx,xzzzzxyzzzzzyzzzzzy,xZ lens 6,19,2 once y,-,xz Delta 1 | 1 | 1,-1,0,0,0,1,-1,0,0,1,-1,0,0,1,0,-1,0,0,1,0,-1,0,1,0,-1,0,1,0,0,-1,0,1,0,0,-1,1,0,0,-1,1,0,0,0,-1,1
+# matches for the non-torus rows:
+s2 xzXXYXXzxxzXXzx,xzyzxZXZXZ,xZ lens 15,10,2 once y,y,xz Delta 1 | 1 | 1,-2,1,1,0,-1,0,1,1,-2,1	Delta=1 | Delta=1 | ?deg10
+s3 xZXZxxyx,xZXzzzXZYZXzzzXZx,xZ lens 8,17,2 once y,y,xz Delta 1 | 1 | 1,-1,-1,-1,1	Delta=1 | Delta=1 | ?deg4
+s4 xZXzxzXZxxyx,xZ,xzyzxZXzzzzXZ lens 12,2,13 once y,xz,y Delta 1 | 2,-3,1,1,1,-3,2 | 1	Delta=1 | ?deg6 | Delta=1
+s5 xZZXYXZZxx,xZZXzzzyzzzXZZx,xZ lens 10,15,2 once y,y,xz Delta 1 | 1 | 1,0,-1,0,1	Delta=1 | Delta=1 | ?deg4
+s6 xxxy,xz,xzzzYzzzxxzzxxzzxxzzx lens 4,2,21 once y,xz,y Delta 1 | 1,-1,0,1,-1,1,-1,1,-1,1,-1,1,0,-1,1 | 1	Delta=1 | P(-2,3,11)/T(3,4;2,4)=P(-2,3,11)?/T(3,5;2,3) | Delta=1
+s9 xxZXXYXXZxxxx,xxzxxZXZYZXZ,xZ lens 13,12,2 once y,y,xz Delta 1 | 1 | 1,-1,-1,1,-1,-1,1	Delta=1 | Delta=1 | ?deg6
+s13 xxyxxxxyzxzxzyxx,xxZXZYZXZ,xZ lens 16,9,2 once -,y,xz Delta 1 | 1 | 1,-1,0,0,1,-1,0,1,-1,1,-1,1,-1,1,-1,1,0,-1,1,0,0,-1,1	Delta=1 | Delta=1 | T(4,9;2,-1)
+s16 xxYxxzxxYxxxyyx,xxxy,xZxyyxyy lens 15,4,8 once z,y,z Delta 1 | 1,-1,0,0,1,-1,0,0,1,-1,0,1,-1,1,-1,1,-1,1,-1,1,-1,1,0,-1,1,0,0,-1,1,0,0,-1,1 | 1	Delta=1 | T(4,11;2,1) | Delta=1
+s17 xyxxxx,xzzzzxyzzzzzyzzzzzy,xZ lens 6,19,2 once y,-,xz Delta 1 | 1 | 1,-1,0,0,0,1,-1,0,0,1,-1,0,0,1,0,-1,0,0,1,0,-1,0,1,0,-1,0,1,0,0,-1,0,1,0,0,-1,1,0,0,-1,1,0,0,0,-1,1	Delta=1 | Delta=1 | ?deg44
+#
+## 3. level-set features (round52_thick_shapes.py)
+x,xY,xZZZZZxZZZZZyzzzzzzzzzzz	S3	2920		L L:k=21 S S2 U minocc=2 minrel=1 minrel=2 minrel=3 minrel=4 minrel=5 minrel=6
+x,xY,xzXZZXZZXzxZxzzzxZxzzzyZ	S3	1658		L L:k=10 L:k=15 S S2 U minocc=2 minrel=1 minrel=2 minrel=3
+x,xY,xzXZZXzxZxzXZZXzxZxzYzxZ	S3	1152		L L:k=12 L:k=13 S S2 U minocc=2 minrel=1 minrel=2
+x,xY,xzXZxzzzxZXzxZxzXZxZYzxZ	S3	1152		L L:k=12 L:k=13 S S2 U minocc=2 minrel=1 minrel=2
+x,xY,xzxZZXzzXZZxzxZZXzzXZZyz	S3	1152		L L:k=10 L:k=15 S S2 U minocc=2 minrel=1 minrel=2
+x,xY,xzxZxzxZxzxZxzxZZxzyzxZZ	S3	1152		L L:k=13 S S2 U minocc=2 minrel=1 minrel=2
+x,xY,xzxZxzxZyzxZZxzyzxZZxzyZ	S3	49		L L:k=13 S2 U minocc=4 minrel=1 minrel=2
+x,xY,xzyZxzzxZyZxzzxZyzxZyzyZ	S3	35		L L:k=13 S2 U minocc=6 minrel=1 minrel=2
+x,xY,xzzXZZZZZXzzxZZxzzYzzxZZ	S3	1658		L L:k=17 L:k=8 S S2 U minocc=2 minrel=1 minrel=2 minrel=3
+x,xY,xzzxZZZxzzxZZZxzzxZZZyzz	S3	1658		L L:k=17 S S2 U minocc=2 minrel=1 minrel=2 minrel=3
+x,xY,xzzyzzxZZZyzzxZZZxzzyZZZ	S3	116		L L:k=17 S2 U minocc=4 minrel=1 minrel=2 minrel=3
+x,xY,xzzzxZZZZZxzzzxZZZZZyzzz	S3	2120		L L:k=19 S S2 U minocc=2 minrel=1 minrel=2 minrel=3 minrel=4
+x,xYYYZZZxzzxzz,xYZZZxzzxZxzz	S3	196		L L:k=15 S2 U minocc=4 minrel=1 minrel=2 minrel=3
+x,yZ,xYYYYYYYYYYYYzzzzzzzzzzz	S3	552		S S2 U minocc=2 minrel=1 minrel=2
+x,yZZZ,xYYYYYzzzzzzzzzzzzzzzz	S3	462		S S2 U minocc=2 minrel=1 minrel=2 minrel=3 minrel=4
+x,yZZZ,xYYzYYzzzyzzzYYzzzyzzz	S3	462		L L:k=9 S S2 U minocc=2 minrel=1 minrel=2 minrel=3 minrel=4
+xY,xYYYYYZ,xxxxyXzxxxxzxxxxzy	S3	36		S2 minocc=4 minrel=2
+#
+## 4. S17: dm52 --dtest --list
+- xY,xYYYYYZ,xxxxyXzxxxxzxxxxzy m 27 levelset 20 okey xY,xYYYYYZ,xxxxyXzxxxxzxxxxzy stab 20 embeddings 32 wave 31 bond 0 dualmin 1 nonbond 0 dual_fail 0 D_OK | dualminex Yx,YYYYYZ,xxxyzxxxxxzxxxxxzyx dual zzzzzzzzzzzzzzx,XzYYYYYz,zzYz
+-	xY,xYYYYYZ,xxxxyXzxxxxzxxxxzy	pairs=0:9.1:1.2:1.3:2.4:2.5:1.6:3.7:2.9:4.11:2 rot=0,4,8,2,6|1,14,10,12|3,18,16,11|5,13,17|7,15|9,19 t=11,1,2	WAVE	-2	-2	zzzzzzzzzzzzxZy,XzYYYYYz,Yzzz
+-	Yx,YYYYYZ,xxxyzxxxxxzxxxxxzyx	pairs=0:11.1:1.2:1.4:2.5:1.6:1.7:2.9:4.11:2.12:2 rot=0,4,6,2|1,8,12,10|3,16,14,9|5,11,18,15|13,19|7,17 t=13,1,0	DUALMIN	0	0	zzzzzzzzzzzzzzx,XzYYYYYz,zzYz
+-	xY,xYYYYYZx,xxxxyXXzxxxzxxxzy	pairs=0:3.0:6.1:1.2:1.3:2.4:2.5:1.6:3.7:2.9:4.11:2 rot=0,8,2,6,10,4|1,12,14,3,16|5,20,18,13|7,15,19|9,17|11,21 t=5,1,2	WAVE	0	0	ZyzZyzzzzzzzzzx,XzYYYYYz,Yzzz
+-	xY,xYYYYYZx,xxxxyXXzxxxzxxxzy	pairs=0:6.0:3.1:1.2:1.3:2.4:2.5:1.6:3.7:2.9:4.11:2 rot=0,6,10,4,2,8|1,16,3,12,14|5,20,18,13|7,15,19|9,17|11,21 t=8,1,2	WAVE	0	0	zzzzzzzzzxZyzZy,XzYYYYYz,Yzzz
+-	Yx,YYYYYxZx,xxxyXzxxxzxxxzXyx	pairs=0:7.1:3.2:1.3:2.4:2.5:1.6:3.7:2.8:2.9:4 rot=0,8,4,2,6|1,14,10,12,16|3,18,11|5,13,19|7,15|9,17 t=9,1,2	WAVE	-2	-2	zzzzzzzzzzyZxZy,XzYYYYYz,Yzzz
+-	Yx,xYYYYZ,xxxxyXzYxxxxzYxxxxz	pairs=0:9.1:3.3:2.4:1.5:1.6:3.7:2.9:3.11:1.13:2 rot=0,4,2,6|1,10,8,12|3,9,14,16|11,18,15|5,13|7,17,19 t=5,4,2	WAVE	-4	-4	zzzzzzzzzyZxzzz,ZZXzYYYY,zYzz
+-	Yx,YYYYZ,xxxzxxxxxYzxxxxxYzyx	pairs=0:11.1:1.2:1.4:2.6:3.7:1.9:3.10:2.11:2.12:1 rot=0,4,6,2|1,10,8|3,16,12,14|5,9,18,13|11,15,19|7,17 t=13,1,1	WAVE	-2	-2	zzzzzzzzzzzzzzx,XzYYYYZZ,zzzY
+-	xY,xYYYYYZxx,xxxxyXXXzxxzxxzy	pairs=0:6.0:3.1:1.2:1.3:2.4:2.5:1.6:3.7:2.9:4.11:2 rot=0,8,2,6,10,4|1,12,14,3,16|5,20,18,13|7,15,19|9,17|11,21 t=8,1,2	WAVE	0	0	ZyzZyzZyzzzzzzx,XzYYYYYz,Yzzz
+-	xY,xYYYYYZxx,xxxxyXXXzxxzxxzy	pairs=0:3.0:6.1:1.2:1.3:2.4:2.5:1.6:3.7:2.9:4.11:2 rot=0,6,10,4,2,8|1,16,3,12,14|5,20,18,13|7,15,19|9,17|11,21 t=5,1,2	WAVE	0	0	zzzzzzxZyzZyzZy,XzYYYYYz,Yzzz
+-	Yx,YYYYYxZxx,xxxyXXzxxzxxzXyx	pairs=0:3.0:4.1:3.2:1.3:2.4:2.5:1.6:3.7:2.8:2.9:4 rot=0,8,2,10,6,4|1,12,14,18,3,16|5,20,13|7,15,21|9,17|11,19 t=5,1,2	WAVE	0	0	ZyzZyzzzzzzzyZx,XzYYYYYz,Yzzz
+-	Yx,YYYYYxZxx,xxxyXXzxxzxxzXyx	pairs=0:4.0:3.1:3.2:1.3:2.4:2.5:1.6:3.7:2.8:2.9:4 rot=0,10,6,4,2,8|1,16,3,12,14,18|5,20,13|7,15,21|9,17|11,19 t=6,1,2	WAVE	0	0	zzzzzzzyZxZyzZy,XzYYYYYz,Yzzz
+-	Yx,xYYYYZx,xxxxyXXzYxxxzYxxxz	pairs=0:6.0:3.1:3.3:2.4:1.5:1.6:3.7:2.9:3.11:1.13:2 rot=0,6,2,4,8|1,12,10,3,14|5,11,16,18|13,20,17|7,15|9,19,21 t=2,4,2	WAVE	0	0	zzzzzzyZzyZxzzz,ZZXzYYYY,zYzz
+-	Yx,xYYYYZx,xxxxyXXzYxxxzYxxxz	pairs=0:3.0:6.1:3.3:2.4:1.5:1.6:3.7:2.9:3.11:1.13:2 rot=0,4,8,2,6|1,14,3,12,10|5,11,16,18|13,20,17|7,15|9,19,21 t=14,4,2	WAVE	0	0	zyZxzzzzzzzzzyZ,ZZXzYYYY,zYzz
+-	Yx,YYYZ,xxxzYxxxxxYzYxxxxxYzx	pairs=0:11.1:3.4:1.6:3.7:1.9:2.10:2.11:1.12:1.13:2 rot=0,2,4|1,6,8|3,12,10,14|7,18,11,16|9,17,13|5,15,19 t=7,4,2	WAVE	-2	-2	zzzzzzzzzzzxzzz,ZZXZZYYY,zYzz
+-	xY,xYYYYYZxxx,xxxxyXXXXzxzxzy	pairs=0:9.1:1.2:1.3:2.4:2.5:1.6:3.7:2.9:4.11:2 rot=0,6,4,8,2|1,10,12,14|3,18,16,11|5,13,17|7,15|9,19 t=11,1,2	WAVE	0	0	ZyzZyzZyzZyzzzx,XzYYYYYz,Yzzz
+-	Yx,YYYYYxZxxx,xxxyXXXzxzxzXyx	pairs=0:6.0:1.1:3.2:1.3:2.4:2.5:1.6:3.7:2.8:2.9:4 rot=0,8,2,10,6,4|1,12,14,18,3,16|5,20,13|7,15,21|9,17|11,19 t=8,1,2	WAVE	0	0	ZyzZyzZyzzzzyZx,XzYYYYYz,Yzzz
+-	Yx,YYYYYxZxxx,xxxyXXXzxzxzXyx	pairs=0:1.0:6.1:3.2:1.3:2.4:2.5:1.6:3.7:2.8:2.9:4 rot=0,10,6,4,2,8|1,16,3,12,14,18|5,20,13|7,15,21|9,17|11,19 t=3,1,2	WAVE	0	0	zzzzyZxZyzZyzZy,XzYYYYYz,Yzzz
+-	Yx,xYYYYZxx,xxxxyXXXzYxxzYxxz	pairs=0:3.0:6.1:3.3:2.4:1.5:1.6:3.7:2.9:3.11:1.13:2 rot=0,6,2,4,8|1,12,10,3,14|5,11,16,18|13,20,17|7,15|9,19,21 t=14,4,2	WAVE	0	0	zzzyZzyZzyZxzzz,ZZXzYYYY,zYzz
+-	Yx,xYYYYZxx,xxxxyXXXzYxxzYxxz	pairs=0:6.0:3.1:3.3:2.4:1.5:1.6:3.7:2.9:3.11:1.13:2 rot=0,4,8,2,6|1,14,3,12,10|5,11,16,18|13,20,17|7,15|9,19,21 t=2,4,2	WAVE	0	0	zyZzyZxzzzzzzyZ,ZZXzYYYY,zYzz
+-	Yx,YYYYYxxZxx,xxyXXzxzxzXXyxx	pairs=0:3.0:3.0:1.1:3.2:1.3:2.4:2.5:1.6:3.7:2.8:2.9:4 rot=0,10,4,12,2,8,6|1,14,16,3,20,5,18|7,22,15|9,17,23|11,19|13,21 t=5,1,2	WAVE	0	0	ZyzZyzzzzyZzyZx,XzYYYYYz,Yzzz
+-	Yx,YYYYYxxZxx,xxyXXzxzxzXXyxx	pairs=0:3.0:1.0:3.1:3.2:1.3:2.4:2.5:1.6:3.7:2.8:2.9:4 rot=0,10,2,12,4,8,6|1,14,16,5,20,3,18|7,22,15|9,17,23|11,19|13,21 t=5,1,2	WAVE	0	0	ZyzZyzzzzyZzyZx,XzYYYYYz,Yzzz
+-	Yx,YYYYYxxZxx,xxyXXzxzxzXXyxx	pairs=0:1.0:3.0:3.1:3.2:1.3:2.4:2.5:1.6:3.7:2.8:2.9:4 rot=0,12,4,8,6,2,10|1,18,3,14,16,5,20|7,22,15|9,17,23|11,19|13,21 t=3,1,2	WAVE	0	0	zzzzyZzyZxZyzZy,XzYYYYYz,Yzzz
+-	Yx,YYYYYxxZxx,xxyXXzxzxzXXyxx	pairs=0:1.0:3.0:3.1:3.2:1.3:2.4:2.5:1.6:3.7:2.8:2.9:4 rot=0,12,2,8,6,4,10|1,18,5,14,16,3,20|7,22,15|9,17,23|11,19|13,21 t=3,1,2	WAVE	0	0	zzzzyZzyZxZyzZy,XzYYYYYz,Yzzz
+-	Yx,YYYYYxxZxx,xxyXXzxzxzXXyxx	pairs=0:3.0:1.0:3.1:3.2:1.3:2.4:2.5:1.6:3.7:2.8:2.9:4 rot=0,8,6,4,10,2,12|1,20,3,18,5,14,16|7,22,15|9,17,23|11,19|13,21 t=5,1,2	WAVE	0	0	zyZzyZxZyzZyzzz,XzYYYYYz,Yzzz
+-	Yx,YYYYYxxZxx,xxyXXzxzxzXXyxx	pairs=0:3.0:3.0:1.1:3.2:1.3:2.4:2.5:1.6:3.7:2.8:2.9:4 rot=0,8,6,2,10,4,12|1,20,5,18,3,14,16|7,22,15|9,17,23|11,19|13,21 t=5,1,2	WAVE	0	0	zyZzyZxZyzZyzzz,XzYYYYYz,Yzzz
+-	xY,xYYYYYZxxxx,xxxxyXXXXXzzzy	pairs=0:11.1:1.2:1.3:2.5:1.6:3.9:4.11:2.14:2 rot=0,4,6,2|1,8,10|3,14,12,9|5,11,13|7,16|15,17 t=13,1,0	WAVE	0	0	ZyzZyzZyzZyzZyx,XzYYYYYz,Yzzz
+-	Yx,YYYYYxZxxxx,xxxyXXXXzzzXyx	pairs=0:9.1:3.2:1.3:2.5:1.6:3.8:2.9:4.14:2 rot=0,6,4,2|1,8,10,12|3,14,9|5,11,15|7,16|13,17 t=11,1,0	WAVE	0	0	ZyzZyzZyzZyzyZx,XzYYYYYz,Yzzz
+-	Yx,xYYYYZxxx,xxxxyXXXXzYxzYxz	pairs=0:9.1:3.3:2.4:1.5:1.6:3.7:2.9:3.11:1.13:2 rot=0,2,6,4|1,12,10,8|3,9,14,16|11,18,15|5,13|7,17,19 t=5,4,2	WAVE	0	0	zyZzyZzyZxzzzyZ,ZZXzYYYY,zYzz
+-	Yx,YYYYYxxZxxx,xxyXXXzzzXXyxx	pairs=0:6.0:3.1:3.2:1.3:2.5:1.6:3.8:2.9:4.14:2 rot=0,8,2,6,4|1,10,12,3,14|5,16,11|7,13,17|9,18|15,19 t=8,1,0	WAVE	0	0	ZyzZyzZyzyZzyZx,XzYYYYYz,Yzzz
+-	Yx,YYYYYxxZxxx,xxyXXXzzzXXyxx	pairs=0:3.0:6.1:3.2:1.3:2.5:1.6:3.8:2.9:4.14:2 rot=0,6,4,2,8|1,14,3,10,12|5,16,11|7,13,17|9,18|15,19 t=5,1,0	WAVE	0	0	zyZzyZxZyzZyzZy,XzYYYYYz,Yzzz
+-	Yx,xYYYYZYxxxx,xxxxyXXXXXyzzz	pairs=0:11.1:3.4:1.5:1.6:3.9:3.11:1.12:2.14:2 rot=0,2,4|1,8,6|3,7,10,12|9,14,11|15,16|5,13,17 t=7,4,2	WAVE	0	0	yZzyZzyZzyZxyZz,zYXzYYYY,zYzz
+-	Yx,xYYYYZxxxx,xxxxyXXXXXzYzYz	pairs=0:11.1:1.3:2.4:1.5:1.6:3.9:3.10:2.11:1.13:2 rot=0,2,4,6|1,10,8|3,9,12,16,14|11,18,13|5,15|7,17,19 t=7,2,2	WAVE	0	0	yZzyZzyZzyZxyZz,XzYYYYZZ,zYzz
+#
+## 5. the 483 Tietze-stuck orbits: pslq 31 verdict and GAP Todd-Coxeter (max 200000) verdict
+x,xYYYYYYYZZZZ,yzzzyZyzzzyZyZ	QUOT PSL(2,29)	FAIL
+x,xYYYYYYYZZZZZ,yzzyzzyzzyZZZ	QUOT PSL(2,29)	FAIL
+x,xYYYYZZYZYZZ,yyyzYZZYzYZZYz	QUOT PSL(2,17)	FAIL
+x,xYYYYZyzyZ,yzYzyZyzzyZyzzyZ	QUOT PSL(2,19)	FAIL
+x,xYYYYZyzyZ,yzyzyZyzzyZyzzyZ	QUOT PSL(2,17)	FAIL
+x,xYYYZYYYzyyyz,yyyzYYzyyyZZZ	QUOT PSL(2,17)	FAIL
+x,xYYYZYYYzyyyz,yyyzYzyyyZZZZ	QUOT PSL(2,19)	FAIL
+x,xYYYZYYYzyyyz,yyyzyzyyyZZZZ	QUOT PSL(2,17)	FAIL
+x,xYYYZZYzzzYZZ,yyzzyZyZyZyzz	QUOT PSL(2,17)	FAIL
+x,xYYYZZYzzzYZZ,yzzyZZYzYzYZZ	QUOT PSL(2,17)	FAIL
+x,xYYYZZyzzzyZZ,yyyyzzzyzyzzz	QUOT PSL(2,17)	FAIL
+x,xYYZYYZyZZyZ,yyyzYzyZYYZyzYz	QUOT PSL(2,17)	FAIL
+x,xYYZYzYzYzYZ,yyyzyZZyzyZZyz	QUOT PSL(2,17)	FAIL
+x,xYYZZYYZyZyZ,yyzYYZyZYZyZYYz	QUOT PSL(2,17)	FAIL
+x,yyZYZYZyyZZ,xYYZyyZYYzyzYzyz	QUOT PSL(2,17)	FAIL
+x,yyZyZyyZZZZ,xYYzyZZZyzYYzyz	QUOT PSL(2,17)	FAIL
+x,yyZyyZYZZYZ,xYYYzyzYZyyZYzyz	QUOT PSL(2,17)	FAIL
+x,yyZyzyzyzyZ,xYYYzYZZYzYZZYz	QUOT PSL(2,17)	FAIL
+x,yyyZYYZZZYYZ,xYYZZYYZyZyZyZ	QUOT PSL(2,17)	FAIL
+x,yyyZYYZZZYYZ,xYYZyZyZYYzyyz	QUOT PSL(2,17)	FAIL
+x,yyyZYYzzzYYZ,xYYYzYzYYYzzzz	QUOT PSL(2,17)	FAIL
+x,yyyZYzYZ,xYZYzyzYZYzyzYZYzz	QUOT PSL(2,17)	FAIL
+x,yyyyZYzYZ,xYZYzyzYZYzzYZYzz	QUOT PSL(2,19)	FAIL
+x,yyyyZZZZZZZ,xYYYzyzYYYzyzyz	QUOT PSL(2,29)	FAIL
+x,yyyyyZYYZ,xYYYYYzYYYYYzzzzzz	QUOT PSL(2,29)	FAIL
+x,yyyyyZZZZZZZ,xYYYZyyZyyZyyZ	QUOT PSL(2,29)	FAIL
+x,yyyzYYYzyyyZ,xYYYZZZYYYzyyz	QUOT PSL(2,17)	FAIL
+x,yyyzYYYzyyyZ,xYYYZZZZYYYzYz	QUOT PSL(2,17)	FAIL
+x,yyyzYYYzyyyZ,xYYYZZZZYYYzyz	QUOT PSL(2,19)	FAIL
+xY,xZYYZYYZyZZ,xyyzYzxZYYZyzYz	QUOT PSL(2,17)	FAIL
+xY,xZYYZZZYYZyy,xzzyyzXzYzYzy	QUOT PSL(2,17)	FAIL
+xY,xZYZYZYZyZZ,xyzXzzzYzyyzYz	QUOT PSL(2,17)	FAIL
+xY,xZYZYZYZyZZ,xyzYzxyzYzzzYz	QUOT PSL(2,17)	FAIL
+xY,xZZZYZZZyzzz,xxZZZYZXZZZyy	QUOT PSL(2,17)	FAIL
+xY,xZZZYZZZyzzz,xxZZZYzYZZZyy	QUOT PSL(2,19)	FAIL
+xY,xZZZYZZZyzzz,xxZZZYzzYZZZy	QUOT PSL(2,17)	FAIL
+xY,xZZZYZZZyzzz,xxxZZZYzYZZZy	QUOT PSL(2,19)	FAIL
+xY,xZZZYZZZyzzz,xzyzzzXYYYzzz	QUOT PSL(2,17)	FAIL
+xY,xZZZYzzzYZZZ,xzxZZZYYYYZZZ	QUOT PSL(2,19)	FAIL
+xY,xZZZYzzzYZZZ,xzzxZZZYYYZZZ	QUOT PSL(2,17)	FAIL
+xY,xZZZZZZZyyy,xzXYYzxzXYYzyz	QUOT PSL(2,29)	FAIL
+xY,xZZZZZZZyyy,xzXYYzyzYYYzyz	QUOT PSL(2,29)	FAIL
+xY,xZZZZZZZyyy,xzYYYzxzYYYzyz	QUOT PSL(2,29)	FAIL
+xY,xZZZZZZZyyy,xzxzXYYzxzYYYz	QUOT PSL(2,29)	FAIL
+xY,xZZZZyyyyyy,xzxZZZxzxZZZyz	QUOT PSL(2,29)	FAIL
+xY,xZZyzyyzyZZ,xzYZYzzzYZYzxZZ	QUOT PSL(2,17)	FAIL
+xY,xZyyyyyyZ,xxZxxZyzyZxxZyzyZ	QUOT PSL(2,29)	FAIL
+xY,xZyzyzyzyZy,xxZyzzyZyzzyZy	QUOT PSL(2,17)	FAIL
+xY,xZyzzyyzzyZ,xzxZxzzYZZYzzxZ	QUOT PSL(2,17)	FAIL
+xY,xZyzzyyzzyZ,xzxZyzzYZZYzzyZ	QUOT PSL(2,17)	FAIL
+xY,xxZXYXZxxZZZ,xxZXYzxzxzYXZ	QUOT PSL(2,17)	FAIL
+xY,xxZXYXZxxZZZ,xyZXZXZXZyxZZ	QUOT PSL(2,17)	FAIL
+xY,xxZXYZZZXYZy,xxzzyxzYzYzYz	QUOT PSL(2,17)	FAIL
+xY,xxZXzXZyy,xzxZXZyzxZZxzxZZ	QUOT PSL(2,19)	FAIL
+xY,xxZXzXZyy,xzxZxZxzxZZxzxZZ	QUOT PSL(2,17)	FAIL
+xY,xxZYZXZxyZZ,xxZXZxZXZxyzXXz	QUOT PSL(2,17)	FAIL
+xY,xxZYZXZxyZZ,xxZYZxZXZxyzYXz	QUOT PSL(2,17)	FAIL
+xY,xxZYZZXZyxZ,xxZYzyzXXYzxzXZ	QUOT PSL(2,17)	FAIL
+xY,xxZZZZZZZxy,xzxzXYYzxzXYYz	QUOT PSL(2,29)	FAIL
+xY,xxZZZZZZZyy,xxZXZXZyyxZXZy	QUOT PSL(2,29)	FAIL
+xY,xxZZZZZZZyy,xxZXZyxxZXZYZy	QUOT PSL(2,29)	FAIL
+xY,xxZZZZZxyyyy,xzzzxZZxZZxZZ	QUOT PSL(2,29)	FAIL
+xY,xxZZZZZyyyyy,xZZyZZyZZyzzz	QUOT PSL(2,29)	FAIL
+xY,xxZZZZyyyyy,xZZZyzyZZZyzyz	QUOT PSL(2,29)	FAIL
+xY,xxZZZZyyyyy,xzxZZZxzxZZZyz	QUOT PSL(2,29)	FAIL
+xY,xxZZyzyzyZZ,xzzYZYzYZYzzxZZ	QUOT PSL(2,17)	FAIL
+xY,xxZZyzyzyZZ,yzyZyzyZZYzzYZZ	QUOT PSL(2,17)	FAIL
+xY,xxZZyzzzyZZy,xZZyzyzyzyZZy	QUOT PSL(2,17)	FAIL
+xY,xxZZyzzzyZZy,xZZyzzYZYZYzz	QUOT PSL(2,17)	FAIL
+xY,xxZZyzzzyZZy,xxZZyzyzyzyZZ	QUOT PSL(2,17)	FAIL
+xY,xxZxZxxZZZZ,xxZYzzzYZxxZYZ	QUOT PSL(2,17)	FAIL
+xY,xxZyzyzyzyZ,xxZyzzyZyzzyZy	QUOT PSL(2,17)	FAIL
+xY,xxZyzzyzzyZ,xzYZZYzxZxzzzxZ	QUOT PSL(2,17)	FAIL
+xY,xxZyzzyzzyZ,xzYZZYzxZyzzzyZ	QUOT PSL(2,17)	FAIL
+xY,xxZyzzyzzyZ,yzYZZYzyZyzzzyZ	QUOT PSL(2,17)	FAIL
+xY,xxxZXXYzYXXZ,xxxZXXZyxxzzz	QUOT PSL(2,17)	FAIL
+xY,xxxZXXYzYXXZ,xxxzzzzxxxZyZ	QUOT PSL(2,17)	FAIL
+xY,xxxZXXYzYXXZ,xxyZyZyxxzzzz	QUOT PSL(2,17)	FAIL
+xY,xxxZXXzzzXXZ,xxyZyZyxxZZZZ	QUOT PSL(2,17)	FAIL
+xY,xxxZYXXzXXYZ,xxxzzzzxxxZYZ	QUOT PSL(2,19)	FAIL
+xY,xxxZYzYZy,xZYZyzyZZyzyZZyz	QUOT PSL(2,19)	FAIL
+xY,xxxZZZZZyyyy,xZZxZZyZZyzzz	QUOT PSL(2,29)	FAIL
+xY,xxxZZZZZyyyy,xZZyZZyZZyzzz	QUOT PSL(2,29)	FAIL
+xY,xxxZZZZyyyy,xZZZyzyZZZyzyz	QUOT PSL(2,29)	FAIL
+xY,xxxZZZZyyyy,xzxZZZxzxZZZyz	QUOT PSL(2,29)	FAIL
+xY,xxxZZxzzzxZZ,xzzYZYZYzzxZZ	QUOT PSL(2,17)	FAIL
+xY,xxxZZyzzzyZZ,xzzYZYZYzzxZZ	QUOT PSL(2,17)	FAIL
+xY,xxxZZyzzzyZZ,yzyzyZZYzzYZZ	QUOT PSL(2,17)	FAIL
+xY,xxxZyzzzyZ,xzYZZYzxZyzYzyZ	QUOT PSL(2,17)	FAIL
+xY,xxxZyzzzyZ,xzYzxZxzYZZYzxZ	QUOT PSL(2,17)	FAIL
+xY,xxxZyzzzyZ,yzYzyZyzYZZYzyZ	QUOT PSL(2,17)	FAIL
+xY,xxxxZYzYZ,xzxZYZxzxZZxzxZZ	QUOT PSL(2,19)	FAIL
+xY,xxxxZYzYZ,xzxZZxzyZyZyzxZZ	QUOT PSL(2,17)	FAIL
+xY,xxxxZYzYZ,xzxZZyzxZYZxzyZZ	QUOT PSL(2,19)	FAIL
+xY,xxxxZYzYZ,xzxZyZxzxZZxzxZZ	QUOT PSL(2,17)	FAIL
+xY,xxxxZYzYZ,xzyZZyzyZZyzxZYZ	QUOT PSL(2,19)	FAIL
+xY,xxxxZYzYZ,xzyZyZyzxZZyzyZZ	QUOT PSL(2,17)	FAIL
+xY,xxxxZYzYZ,yzyZYZyzyZZyzyZZ	QUOT PSL(2,19)	FAIL
+xY,xxxxZYzYZ,yzyZyZyzyZZyzyZZ	QUOT PSL(2,17)	FAIL
+xY,xxxxxxxZZZZ,xzyzxZZZyzyZZZ	QUOT PSL(2,29)	FAIL
+xY,xxxxxxxZZZZ,yzyzyZZZyzyZZZ	QUOT PSL(2,29)	FAIL
+xY,xxyZXXYZyxxz,xxxZZZZyxxzYz	QUOT PSL(2,19)	FAIL
+xY,xxyZXXYZyxxz,xxyZZZZyxxzYz	QUOT PSL(2,19)	FAIL
+xY,xxyZXXYZyxxz,xxzYzyxyZZZZy	QUOT PSL(2,19)	FAIL
+xY,xxyZXXYzYXXZ,xxyZyZyxyzzzz	QUOT PSL(2,17)	FAIL
+xY,xxyZXXZZZYXZ,xxzYzYzXzxyzz	QUOT PSL(2,17)	FAIL
+xY,xxyZYXYZyxxz,xyzYzyxyZZZZy	QUOT PSL(2,19)	FAIL
+xY,xxyZZZZZZZy,xxxZYZxxxZYZYZ	QUOT PSL(2,29)	FAIL
+xY,xxyZyxxzYXYz,xxyZyZyxyzzzz	QUOT PSL(2,17)	FAIL
+xY,xxyxxZZZZZZZ,xxZxxZxxZYXYZ	QUOT PSL(2,29)	FAIL
+xY,xxzYXYzxxZZZ,xxyZyZyxxZZZZ	QUOT PSL(2,17)	FAIL
+xY,xxzYXYzxxZZZ,xyZyZyxyZZZZy	QUOT PSL(2,17)	FAIL
+xY,xyxyZZZZZZZy,xxZxxZxxZYXYZ	QUOT PSL(2,29)	FAIL
+xY,xyxyZZZZZZZy,xxZxyZYXYZyxZ	QUOT PSL(2,29)	FAIL
+xY,xzYzXzXzyzz,xyZXZxyZXZZZYZ	QUOT PSL(2,17)	FAIL
+xY,xzzzXzzzxZZZ,xxyyzzzXzXzzz	QUOT PSL(2,17)	FAIL
+xY,xzzzXzzzxZZZ,xzxZZZYYYYZZZ	QUOT PSL(2,19)	FAIL
+xY,xzzzXzzzxZZZ,xzzxZZZYYYZZZ	QUOT PSL(2,17)	FAIL
+xYY,xZxZxZyyzz,xxxxxxxxxxxZZZy	QUOT PSL(2,23)	FAIL
+xYY,xZxZyyzzz,xxxxxxxxxxxyzzzz	QUOT PSL(2,23)	FAIL
+xYY,xxZXzyzXZ,xyzXZXzxZxzXZXz	QUOT PSL(2,17)	FAIL
+xYY,xxZXzyzXZ,xyzXZXzxZyyzXZXz	QUOT PSL(2,17)	FAIL
+xYY,xxZXzyzXZ,xyzXZxZXzyxzXZXz	QUOT PSL(2,17)	FAIL
+xYY,xxZXzzXZy,xzxZXZxzXYzxZXZ	QUOT PSL(2,17)	FAIL
+xYY,xxZZXzzzXZZy,xxZZXzXzXZZxy	QUOT PSL(2,17)	FAIL
+xYY,xxZZXzzzXZZy,xzzXYzzxZZXZZ	QUOT PSL(2,17)	FAIL
+xYY,xxZZXzzzXZZy,xzzXZZYYzzxZ	QUOT PSL(2,17)	FAIL
+xYY,xxZZZZyyyxzy,xxyxxZXXYZyyy	NONE	FAIL
+xYY,xxZZZZyyyxzy,xxyxxZXYYYZxy	NONE	FAIL
+xYY,xxyzxxyZZZZ,xxyyyxyyyZYXXZ	NONE	FAIL
+xYY,xyZYYYZyxz,xyZYYYzzzYYYZy	QUOT PSL(2,19)	FAIL
+xYY,xyyyZXzzXZ,xzxZXZxzyyZXzXZ	QUOT PSL(2,17)	FAIL
+xYY,xzXZyZXz,xyZXzzXZxzxZXzzXZ	QUOT PSL(2,17)	FAIL
+xYY,xzYYYYYzxZZ,xzxZXzXZxzxZXZ	QUOT PSL(2,17)	FAIL
+xYY,xzxZZXzzXZZ,xyyyzzXZZZXzz	QUOT PSL(2,17)	FAIL
+xYY,xzxZZXzzXZZ,xzzXzzxZZYYYZZ	QUOT PSL(2,17)	FAIL
+xYY,xzxZyZxzyyZ,xxxxxxxxxZXyZ	QUOT PSL(2,19)	FAIL
+xYY,xzzXZZyZZXzz,xyZZXzzzzzXZZ	QUOT PSL(2,17)	FAIL
+xYY,xzzXZZyZZXzz,xzzxZZXzzzXZZ	QUOT PSL(2,17)	FAIL
+xYYY,xYZZXZZxzzy,xxxxYZZXzXZZ	NONE	FAIL
+xYYY,xYZZZZxzxzy,xxxxxxxYZXZXZ	NONE	FAIL
+xYYY,xYZZZxzzy,xxxxxxxxxYZZXZZ	QUOT PSL(2,29)	FAIL
+xYYY,xYZZxzxZxzy,xxxxxxxxxYZXZ	QUOT PSL(2,29)	FAIL
+xYYY,xYZZxzzzy,xxxxxxxxxzzXzzy	QUOT PSL(2,31)	FAIL
+xYYY,xYZxZXYZy,xxZZZZZZZZZZZy	NONE	FAIL
+xYYY,xYZxzxZxzzy,xxxxxxxxxzXzy	QUOT PSL(2,31)	FAIL
+xYYY,xYxZZZZyyxz,xyyxYxZXYYZyy	NONE	FAIL
+xYYY,xZYYYzzzXZy,xxZXZyxxZZZZy	QUOT PSL(2,19)	FAIL
+xYYY,xZZZyyyzz,xxxxxxxxZZXZZyy	QUOT PSL(2,29)	FAIL
+xYYY,xZZZyyyzz,xxxxxxxxxZZXZZY	QUOT PSL(2,29)	FAIL
+xYYY,xZZZyyyzz,xxxxxxxxxZZXZZy	QUOT PSL(2,31)	FAIL
+xYYY,xZZyyyzzXzz,xxxxYzzXZXzz	NONE	FAIL
+xYYY,xZZyyyzzXzz,xxxyyzzXZXzz	NONE	FAIL
+xYYY,xZxZyyyzzzz,xxxxxxxYzXzXz	NONE	FAIL
+xYYY,xZxZyyyzzzz,xxxxxxyyzXzXz	NONE	FAIL
+xYYY,xxxZXzXZyy,xzxZXZyyyzxZZ	NONE	FAIL
+xYYY,xxxxYZXzXZ,xYZXZxzxZZxzy	NONE	FAIL
+xYYY,xxxxYZXzXZ,xzxZZxzyyyZXZ	NONE	FAIL
+xYYY,xxxxZXzYYYZ,xzxZXyZxzxZyZ	NONE	FAIL
+xYYY,xxxxZXzYYYZ,xzxZyZxzxZYYZ	NONE	FAIL
+xYYY,xxxxxxxYYZZ,yyyzyyyZyyyZ	QUOT PSL(2,19)	FAIL
+xYYY,xyZXzzzXZ,xxyZZZZxzxZZZZ	QUOT PSL(2,19)	FAIL
+xYYY,xyyZZZZyyxz,xyyxyyZXyXZyy	NONE	FAIL
+xYYY,xyyzxyyZZZZ,xxYZYYXZxyyxY	NONE	FAIL
+xYYY,xzYYYYYzxZ,xzYYYZyyZYYYz	QUOT PSL(2,17)	FAIL
+xYYY,xzxZZyyyzxZ,xxxxxxxxZXZyy	QUOT PSL(2,29)	FAIL
+xYYY,xzxZZyyyzxZ,xxxxxxxxxZXZY	QUOT PSL(2,29)	FAIL
+xYYY,xzxZZyyyzxZ,xxxxxxxxxZXZy	QUOT PSL(2,31)	FAIL
+xYYY,xzxZyZ,xyZxzXzxZyxZyyyyZ	QUOT PSL(2,17)	FAIL
+xYYY,xzyzxZZZZ,xzyzyzxZZZxZZZ	QUOT PSL(2,17)	FAIL
+xYYY,xzzXzzxZZ,xzzzzzzzxZZYYZZ	NONE	FAIL
+xYYYY,xYYYZxzzyyy,xxxxxzzzyyy	QUOT PSL(2,23)	FAIL
+xYYYY,xYZxzXZZXzy,xzXzyyyyZXYZ	QUOT PSL(2,23)	FAIL
+xYYYY,xZYYYYYYYZ,xzzzzzxZYYYZ	NONE	FAIL
+xYYYY,xxxxYZZXZZ,xzzyyyyZZZZZ	NONE	FAIL
+xYYYY,xyZXzxzXZ,xyyyyyZXzzzXZ	QUOT PSL(2,23)	FAIL
+xYYYY,xyyyZXzXZ,xzYYYYZyyyZXz	QUOT PSL(2,23)	FAIL
+xYYYY,xzYYYzxZZZ,xzYYYYZYYYYz	QUOT PSL(2,23)	FAIL
+xYYYYY,xYZxzXzy,xzYYYYYZZZXzy	QUOT PSL(2,31)	FAIL
+xYYYYY,xyyZXzzzXZ,xyyZyyxZZZZ	QUOT PSL(2,17)	FAIL
+xYYYYY,xyyxZZxZZ,xyyZyyxZXzzXZ	QUOT PSL(2,17)	FAIL
+xYYYYYY,xxZZZZZy,xzxZZZZxZZZZ	NONE	FAIL
+xYYYYYY,xyZXZXZ,xxzYzYzYzxYXz	NONE	FAIL
+xYYYYYY,xyZXZyxzzz,xyZyZyxzzzz	NONE	FAIL
+xYYYYYY,xyzXzxyZZZ,xyzyzyxZZZZ	NONE	FAIL
+xYYYYYYY,xxZXzYzXZ,xzXzxZyZyZ	NONE	FAIL
+xYYYYYYY,xxZXzyzXZ,xzXzxZYZYZ	NONE	FAIL
+xYYYYYYY,xxZZZZyyy,xzxZZZxZZZ	QUOT PSL(2,17)	FAIL
+xYYYYYYYY,xYZXzzzXZ,xzyzxZZZZ	NONE	FAIL
+xYYYYYYYY,xxZXzYzXZ,xzXzxZyZyZ	NONE	FAIL
+xYYYYYYYY,xxZZZZyyy,xzxZZZxZZZ	QUOT PSL(2,19)	FAIL
+xYYYYYYYY,xyZZyxZYZ,xZYzYZYzYZ	QUOT PSL(2,19)	FAIL
+xYYYYYYZ,xxyZYXyZ,xxxyZZZZZyZ	NONE	FAIL
+xYYYYYZZ,xxxxxxxxz,xYzyyyyzYZ	NONE	FAIL
+xYYYYYZZ,xxzxxzzY,xxzzzyZZXyz	QUOT PSL(2,17)	FAIL
+xYYYYYZyZ,xxxxyzYxy,xyxYXzYZZY	QUOT PSL(2,29)	FAIL
+xYYYYYxZ,xYZYxzXz,xYxYxzYYYYz	QUOT PSL(2,17)	FAIL
+xYYYYYxZ,xyXzzzXy,xYzzYzzYzzY	QUOT PSL(2,19)	FAIL
+xYYYYYxZ,xzXzxzyz,xxYXzxYZXZY	QUOT PSL(2,17)	FAIL
+xYYYYYxZ,xzXzxzyz,xxYXzxzxzXY	QUOT PSL(2,17)	FAIL
+xYYYYZ,xYzXZZYYYY,xZyyyyzYYYY	QUOT PSL(2,23)	FAIL
+xYYYYZ,xxZYYYXZ,xYzyyyzXZYYYY	QUOT PSL(2,23)	FAIL
+xYYYYZ,xxxZYYYYzXZ,xyyyzXZYYYY	QUOT PSL(2,23)	FAIL
+xYYYYZ,xyZXzxzXZ,xxzXyZyZyZXz	QUOT PSL(2,23)	FAIL
+xYYYYZ,xyyyyzYYY,xxxxzXYZYYYY	NONE	FAIL
+xYYYYZY,xxxyXZXZ,xxxxyXyZZZZZZ	QUOT PSL(2,29)	FAIL
+xYYYYZY,xxxyXZXZ,xyXyZZZZZxzxY	QUOT PSL(2,29)	FAIL
+xYYYYZZZ,xzxzxzyZZ,xxYxYxYxZZ	QUOT PSL(2,19)	FAIL
+xYYYYZZxZ,xxxxxxZxZ,yyyzyyyzYz	NONE	FAIL
+xYYYYZZy,xxYYXyZZY,xyyxYYXYZY	QUOT PSL(2,17)	FAIL
+xYYYYZZy,xxYYXyZZY,xyzzyyXYZY	QUOT PSL(2,17)	FAIL
+xYYYYZy,xxxzYzzxy,xxzxyXYXzxy	QUOT PSL(2,17)	FAIL
+xYYYYZy,xyyyzYYY,xxYzXYZZZYYY	NONE	FAIL
+xYYYYxYZ,xYzxYZxz,xxxzzyxxzzy	QUOT PSL(2,31)	FAIL
+xYYYYxZ,xxxzxZxyz,xxzyxyxyxyz	QUOT PSL(2,17)	FAIL
+xYYYYxZZZ,xZyZyzzXY,xyXyxyZyZy	QUOT PSL(2,11)	FAIL
+xYYYYxZZZ,xxyyyxxZZ,xYxZxYxZXZ	NONE	FAIL
+xYYYYxZZy,xYZYzYzYZ,xZZyzyZZy	QUOT PSL(2,17)	FAIL
+xYYYYxZy,xYYYxzzXy,xYzzYzzYzz	QUOT PSL(2,19)	FAIL
+xYYYYxZy,xyxYZXYZ,xxzYYYYzXzy	QUOT PSL(2,17)	FAIL
+xYYYYxZyZ,xYzXYxZxZ,xxxzxxzxxz	QUOT PSL(2,11)	FAIL
+xYYYZ,xYYxzzzyyy,xzYYZZYYZZYY	QUOT PSL(2,17)	FAIL
+xYYYZ,xYYxzzzzyyy,xzzzyyzzzyyy	QUOT PSL(2,17)	FAIL
+xYYYZ,xxYXZYXZY,xxzzxxzzxxzzyz	QUOT PSL(2,17)	FAIL
+xYYYZ,xxZxyxzz,xxyxxyxxyxzXYYY	QUOT PSL(2,19)	FAIL
+xYYYZ,xxZxyxzz,xxyxxyxzXXZXXz	QUOT PSL(2,19)	FAIL
+xYYYZ,xxZxyxzz,xxyxxyxzXXZXYYY	QUOT PSL(2,19)	FAIL
+xYYYZ,xxZxyxzz,xxyxzXXZXXZXXz	QUOT PSL(2,19)	FAIL
+xYYYZ,xxxZXXZ,xxxYxxZZZZZZZZZZ	QUOT PSL(2,31)	FAIL
+xYYYZ,xxxZXXZ,xxzXzyxxZZZZZZZZ	QUOT PSL(2,29)	FAIL
+xYYYZ,xxxxxzzYYz,xZyyyzzyzzyz	QUOT PSL(2,19)	FAIL
+xYYYZ,xxxzYXZZXzY,xyzxyZXzYXZ	QUOT PSL(2,23)	FAIL
+xYYYZ,xxxzzYzzYz,xxzzXZyZZYYYz	QUOT PSL(2,17)	FAIL
+xYYYZ,xxzxYYz,xYYZxzxYYZXYYZxz	QUOT PSL(2,17)	FAIL
+xYYYZXZ,xxZXZxyxzz,xxyZxyxzXXz	QUOT PSL(2,19)	FAIL
+xYYYZXZ,xxzyyXYZxz,xxYYxyxYYxZ	QUOT PSL(2,19)	FAIL
+xYYYZXZ,xyXyZXZyz,xyXyZXyZXZy	QUOT PSL(2,11)	FAIL
+xYYYZXZxZ,xyXZxyzxZ,xyzxzyZXZ	QUOT PSL(2,11)	FAIL
+xYYYZXy,xYYYYZxzYZ,xyzxyzYxyzY	NONE	FAIL
+xYYYZXy,xyXyzxyz,xyXzxzyxyXzy	QUOT PSL(2,17)	FAIL
+xYYYZXy,xyzxyzY,xYYYYZxzYZxzYZ	NONE	FAIL
+xYYYZYYY,xxzXyyyXz,xzxzXZyyZXz	NONE	FAIL
+xYYYZYYYZ,xxxzXYZXz,xxzXyyZXz	NONE	FAIL
+xYYYZYYZ,xyZxYzYzY,xxxzyyzXzY	QUOT PSL(2,19)	FAIL
+xYYYZYzyZ,xyXyxyXzY,xyXyzYZXy	QUOT PSL(2,17)	FAIL
+xYYYZYzyZ,xyXyzYZXy,xyXzYYxzyZ	QUOT PSL(2,17)	FAIL
+xYYYZZ,xYxYxYZXZ,xyyzxZxzxZxz	QUOT PSL(2,17)	FAIL
+xYYYZZ,xYzyyzYZxYZ,xxxzxxxzxxz	QUOT PSL(2,19)	FAIL
+xYYYZZ,xxxzxxzxxz,xYzyyzYZxYZ	QUOT PSL(2,17)	FAIL
+xYYYZZ,xxzzyZZZy,xzzyZZYzYZZy	QUOT PSL(2,17)	FAIL
+xYYYZZ,xyyzzyXZYY,xxzzyXZZZYY	QUOT PSL(2,17)	FAIL
+xYYYZZ,xzzXYYY,xZZZZZZZyyyzzYY	NONE	FAIL
+xYYYZZ,xzzXYYY,xzzYYxZZZZZZZZZ	NONE	FAIL
+xYYYZZ,xzzXzzYxZ,xYxZZXZXZXyZZ	QUOT PSL(2,19)	FAIL
+xYYYZZ,xzzYYYYxZ,xzxzzXyZZYYY	QUOT PSL(2,19)	FAIL
+xYYYZZXYZ,xyxyXYZZy,xyXZZxYYZZ	NONE	FAIL
+xYYYZZXZY,xyXyZxYYZ,xyXZZyzxyz	NONE	FAIL
+xYYYZZY,xYxYYZyzyZ,xxxxyXzYZZ	QUOT PSL(2,17)	FAIL
+xYYYZZY,xxyXzYzYZZ,xyXzYZZxYXY	QUOT PSL(2,17)	FAIL
+xYYYZZYYY,xYYYxZyyZ,xzxZYZxZYZ	QUOT PSL(2,17)	FAIL
+xYYYZZYZZ,xxYXZYZZY,xyXyxYXzz	QUOT PSL(2,17)	FAIL
+xYYYZZYZZ,xyXyxYXzz,xyxYXzYZZY	QUOT PSL(2,17)	FAIL
+xYYYZZYz,xyXYZYzYZ,xzzyZZYzYZ	QUOT PSL(2,17)	FAIL
+xYYYZZYzz,xyXyZyzzY,xyXzYxyzz	QUOT PSL(2,17)	FAIL
+xYYYZZZ,xxxyxxxYY,xxxYYZZXXXzy	QUOT PSL(2,17)	FAIL
+xYYYZZZ,xxxyxxzz,xxxYYxxxYYZZy	QUOT PSL(2,17)	FAIL
+xYYYZZZY,xxyzYZZY,xxyxxyxxYYZ	QUOT PSL(2,19)	FAIL
+xYYYZZxZ,xxxYYZyXz,xxxzYzyyzYZ	NONE	FAIL
+xYYYZZxZ,xxxZxyxxz,xxxzYZZXXYZ	QUOT PSL(2,17)	FAIL
+xYYYZZxz,xyXzzxYYY,xzzYzzYzzY	QUOT PSL(2,19)	FAIL
+xYYYZZxz,xyZXzXZxz,xxxZXzzYXZ	QUOT PSL(2,23)	FAIL
+xYYYZZy,xzyyyzzYYY,xzzXZZyZZYY	QUOT PSL(2,19)	FAIL
+xYYYZZy,xzzYYYxZy,xYYYxZZXyyzz	QUOT PSL(2,19)	FAIL
+xYYYZxZZ,xxzzYZxYz,xxYYZZyXzz	NONE	FAIL
+xYYYZxZZ,xzXzxzyy,xxzXzyZXyXz	QUOT PSL(2,11)	FAIL
+xYYYZxzYZ,xxzyyXzyz,xyzxyzzyz	QUOT PSL(2,11)	FAIL
+xYYYZyZ,xyXzzyZyxY,xxxxxyXzyZy	QUOT PSL(2,17)	FAIL
+xYYYZyZ,xyXzzyZyxY,xxxxyXZxYXy	QUOT PSL(2,17)	FAIL
+xYYYZyZ,xyxyzzyZ,xxyxxyxzYZZZ	QUOT PSL(2,19)	FAIL
+xYYYZyZ,yzzzzyZ,xYxzYzyyxzYzyy	NONE	FAIL
+xYYYZyy,xxYYzYYzz,xzYYzzzYYzzz	QUOT PSL(2,17)	FAIL
+xYYYZyzyZ,xxYXyzyZY,xyxYXzYZZY	QUOT PSL(2,17)	FAIL
+xYYYxZ,xYzzzYzzzxZ,xzzxzzzXzzz	QUOT PSL(2,17)	FAIL
+xYYYxZ,xzzzyzzz,xyXZZXyxYYxYY	QUOT PSL(2,19)	FAIL
+xYYYxZ,xzzzzzz,xyXzyXzyzXyxYY	NONE	FAIL
+xYYYxZ,xzzzzzz,xyXzyzXyxYYxYY	NONE	FAIL
+xYYYxZZ,xYZXZYxZ,xYxzXzxzxzXz	QUOT PSL(2,19)	FAIL
+xYYYxZZ,xxZZxyxzXz,xxzxzxxZZZ	QUOT PSL(2,19)	FAIL
+xYYYxZZ,xxxZZZZZ,xyyyyyxZZXZZ	QUOT PSL(2,11)	FAIL
+xYYYxZZZ,xYYZyZyXz,xzXzxzYzYz	NONE	FAIL
+xYYYxZyyZ,xxyyyXyyy,yyyzyzyyyZ	NONE	FAIL
+xYYZ,xYYzxZZyy,xxxxxxxxZZYZZyy	QUOT PSL(2,19)	FAIL
+xYYZ,xYzXZxZYY,xyzXZXzxyzXZZXz	QUOT PSL(2,17)	FAIL
+xYYZ,xxYxxYxxYYz,xxYYzyzxxzzyy	QUOT PSL(2,17)	FAIL
+xYYZ,xxYxxYxxYYz,xzzyyxzzyzzyy	QUOT PSL(2,17)	FAIL
+xYYZ,xxYxzyXzzY,xxYXyZYxzyXzY	QUOT PSL(2,17)	FAIL
+xYYZ,xxYxzzzyyxY,xzzyyxzzyzzyy	QUOT PSL(2,17)	FAIL
+xYYZ,xxZZYYzzXZZ,xyyyzzXZZXzz	QUOT PSL(2,17)	FAIL
+xYYZ,xxxYYXXYY,xxYxxZZZZZZZZyy	QUOT PSL(2,19)	FAIL
+xYYZ,xxxZYYYYYXZ,xxZYYzXZXzzXZ	QUOT PSL(2,17)	FAIL
+xYYZ,xxxzYZYZY,xyzxyzzyZxzYZY	QUOT PSL(2,19)	FAIL
+xYYZ,xxyXZyZZy,xyxyXZZyxyXZZy	QUOT PSL(2,17)	FAIL
+xYYZ,xxzyZyZy,xxyxzyZZyxxyXZy	QUOT PSL(2,17)	FAIL
+xYYZ,xyzXZXz,xxxZYYzXZxxZXzzXZ	QUOT PSL(2,17)	FAIL
+xYYZXYY,xyyXZxz,xxxxxZXzyyXYXZ	QUOT PSL(2,19)	FAIL
+xYYZXYzyy,xyyXYzxZY,xzyyZYxZY	NONE	FAIL
+xYYZXYzyy,xyyzxZXYY,xyyzYYZyyz	QUOT PSL(2,17)	FAIL
+xYYZXYzz,xxzyxYzy,xyXZxyXZXYz	QUOT PSL(2,11)	FAIL
+xYYZXZXYY,xYYZZZZxz,xxzxyyyyy	QUOT PSL(2,31)	FAIL
+xYYZXZY,xZYYzyyyz,xxxZYYYxzzyy	QUOT PSL(2,17)	FAIL
+xYYZXy,xxYXYZ,xxzYZxzYZxzxyXz	QUOT PSL(2,23)	FAIL
+xYYZXy,xyXzYZyXz,xxYXYZxzYZXZ	QUOT PSL(2,17)	FAIL
+xYYZXy,xyXzxyz,xyXYzxzyZXzxzy	QUOT PSL(2,17)	FAIL
+xYYZXy,xyzYZyz,xyXYzxzyZXzxyz	QUOT PSL(2,17)	FAIL
+xYYZXy,xyzxyzYxyzY,xzyyzYZxzYZ	NONE	FAIL
+xYYZXy,xzYZxzYZy,xyzxYYZyzxyzY	NONE	FAIL
+xYYZXyy,xYYzXyZZyy,xYYzXyyxZZ	QUOT PSL(2,17)	FAIL
+xYYZXyy,xYYzYYZZ,xZyyzzYYYYYYY	QUOT PSL(2,17)	FAIL
+xYYZXyy,xYYzxZy,xxxxxxYYZZXYz	QUOT PSL(2,17)	FAIL
+xYYZXyy,xYxZZXzzy,xYYxzzzyxZZ	QUOT PSL(2,23)	FAIL
+xYYZXyy,xYxZZXzzy,xxYYxzzXyZZ	QUOT PSL(2,23)	FAIL
+xYYZXyy,xZZZYYzzz,xYYxZZZXyzzz	QUOT PSL(2,29)	FAIL
+xYYZXyy,xxYYzXyZZ,xYYzXYYxZyy	QUOT PSL(2,17)	FAIL
+xYYZXyy,xxZXYYYXyy,xyyzxyyzXYY	QUOT PSL(2,17)	FAIL
+xYYZXyy,xyyzxZXYz,xyyzxyyzXYY	QUOT PSL(2,17)	FAIL
+xYYZXyy,xzXZyyzXZY,xZYYzyyZYYz	QUOT PSL(2,17)	FAIL
+xYYZXyz,xyxzXZY,xYxzXZyZYxzXZy	NONE	FAIL
+xYYZXyz,xyyXZXYz,xzXZYZyxzYYZy	QUOT PSL(2,11)	FAIL
+xYYZXzXyy,xYYZZxzzy,xYxZyyXzzy	NONE	FAIL
+xYYZXzXyy,xYYzyxZyy,xxxYYzYYZZ	NONE	FAIL
+xYYZXzy,xxZXzYYZ,xYYxZYYxZYYxZ	NONE	FAIL
+xYYZXzy,xxzXYZyy,xzXyZxzXzyxZ	QUOT PSL(2,11)	FAIL
+xYYZXzy,xzXyZYZ,xzXYZyyzXYZyZ	QUOT PSL(2,11)	FAIL
+xYYZXzy,xzXyyzXyZ,xxxZXzyzXYZ	QUOT PSL(2,11)	FAIL
+xYYZXzy,xzxZYYxZ,xxxxxxxZXYXYZ	QUOT PSL(2,11)	FAIL
+xYYZXzyZ,xyXzxyXzY,xYYZXyzYZXy	QUOT PSL(2,11)	FAIL
+xYYZYYZ,xYxZXzXyy,xxzXyZYYZYY	QUOT PSL(2,17)	FAIL
+xYYZYYZ,xzXYYxZZ,xzXyyyZYYZYY	QUOT PSL(2,17)	FAIL
+xYYZYYzyy,xZyxZYxZY,xxxxYYZXYY	NONE	FAIL
+xYYZYZ,xYzXZYZYYxZ,xxZyXzYzXyy	QUOT PSL(2,17)	FAIL
+xYYZZ,xyZZxzzzzz,xxxxxxxxzzYYY	QUOT PSL(2,29)	FAIL
+xYYZZY,xxxxyXzYZZ,xxxxxYZyzyZ	QUOT PSL(2,17)	FAIL
+xYYZZY,xxzzyZZZxY,xzzyZZYzYZZ	QUOT PSL(2,17)	FAIL
+xYYZZxz,xxxxxxZXZ,xyyyyyyyZxz	NONE	FAIL
+xYYZZy,xyxYXYZ,xxYXzyZZxxYXZZ	QUOT PSL(2,17)	FAIL
+xYYZZy,xzyyzzXZZY,xxZZYYzXZZy	QUOT PSL(2,17)	FAIL
+xYYZZyy,xyyyXyzzY,xxxyZZXyzyy	NONE	FAIL
+xYYZZyy,xyyyXyzzY,xxyZZXyzzzyy	NONE	FAIL
+xYYZZyz,xyXZYXyz,xyXzYxyXZXzY	QUOT PSL(2,17)	FAIL
+xYYZZyz,xyXZYXyz,xyXzYxyXzYZY	QUOT PSL(2,17)	FAIL
+xYYZxYZ,xxYXZYZZY,xxxYXZYxxzz	QUOT PSL(2,11)	FAIL
+xYYZxzy,xYYxZxzYYZ,xxxxzXyZXz	QUOT PSL(2,17)	FAIL
+xYYZxzy,xYYzXyZXyy,xYxZZyyXzy	NONE	FAIL
+xYYZxzy,xYzzyXZy,xxxxxxYzxzzYZ	NONE	FAIL
+xYYZxzy,xxYYzzXYZ,xYYxzYxzXYZ	NONE	FAIL
+xYYZxzy,xyXYxyXYz,xxxYzxyXYzYZ	QUOT PSL(2,17)	FAIL
+xYYZxzy,xzXyZXz,xYYxZZZZxzYYZ	QUOT PSL(2,17)	FAIL
+xYYZxzy,xzYxzYxZZ,xYxYxZZyyzy	NONE	FAIL
+xYYZxzyyz,yyyyyZYYZ,xyyyZXzxYY	NONE	FAIL
+xYYZy,xYZXZXzxz,xxYXZXzzzyZXZ	QUOT PSL(2,17)	FAIL
+xYYZy,xxxYXZXZXZ,xxxYzYxxxYzYZ	QUOT PSL(2,19)	FAIL
+xYYZy,xxxYYxZXyz,xyxYxzXyyXYY	QUOT PSL(2,17)	FAIL
+xYYZy,xxxxYXYzzz,xyxYXYzzzzxz	QUOT PSL(2,17)	FAIL
+xYYZy,xyXzY,xxYXYxzYZxzYZxzYZ	QUOT PSL(2,23)	FAIL
+xYYZy,xyZXyyzYY,xyZXZyZXyyzzzy	QUOT PSL(2,17)	FAIL
+xYYZy,xyxYXZXZxz,xxYXZXzzzyZXZ	QUOT PSL(2,17)	FAIL
+xYYZy,xyxYXZXZxz,xyXzxzYZZZZxz	QUOT PSL(2,17)	FAIL
+xYYZy,xyxzYxyzY,xYZXyxYZXzyZXz	QUOT PSL(2,19)	FAIL
+xYYZy,xyyyzY,xyXzxyXzxyXzyZyz	NONE	FAIL
+xYYZyZ,xYzYZZZZZ,xxxxxxxxxZxY	NONE	FAIL
+xYYZyZ,xYzYZZZZZ,xxxxxxxxxxZxY	NONE	FAIL
+xYYZyZ,xYzYZZZZZ,xxxxxxxxxxyXz	NONE	FAIL
+xYYZyZ,xYzYZZZZZ,xxxxxxzYzyZy	NONE	FAIL
+xYYZyZ,xYzYZZZxZxZ,xxxxxxzzzyy	NONE	FAIL
+xYYZyZ,xYzyzYZZZxZ,xxxxxxzzzyy	NONE	FAIL
+xYYZyZ,xxxYZYZyXz,xxxzYxxxzYZ	QUOT PSL(2,19)	FAIL
+xYYZyZ,xxxYZyXzXz,xxxzYxxxzYZ	QUOT PSL(2,19)	FAIL
+xYYZyZ,xxxxYYZ,yyyzzzzzzzzzzz	NONE	FAIL
+xYYZyZ,xxxxxxxxzY,xYzyzYZxZxZ	NONE	FAIL
+xYYZyZ,xxxxxxxxzY,xYzyzyzYZxZ	NONE	FAIL
+xYYZyZ,xxxyxxxzyy,xxxxYYZZZZZ	QUOT PSL(2,19)	FAIL
+xYYZyZ,xxxyxxxzyy,xxxyzzzzyyy	QUOT PSL(2,19)	FAIL
+xYYZyZ,xxyxxYYzz,xxYZXXzxxYZy	QUOT PSL(2,19)	FAIL
+xYYZyZ,yzyzyzYzYz,xxxzYzxxzYz	QUOT PSL(2,17)	FAIL
+xYYZyZ,yzzzzyZ,xxyzYzyyxzYzyyy	NONE	FAIL
+xYYZyZY,xYxYZXYZ,xxzYZZZZZYzy	QUOT PSL(2,17)	FAIL
+xYYZyZy,xxYXzxyXY,xxxYXZZZyyXZ	QUOT PSL(2,17)	FAIL
+xYYZyZy,xyXzYzYZ,xxYXZxzYzyXZ	QUOT PSL(2,17)	FAIL
+xYYZyZyZ,yyyzYzzYz,xxxzyyxxzyy	QUOT PSL(2,17)	FAIL
+xYYZyy,xyyXzxZYXz,xyyyzxYYZZZ	QUOT PSL(2,17)	FAIL
+xYYxZ,xZyyzYYZYYz,xxzYYZyZYYz	QUOT PSL(2,17)	FAIL
+xYYxZ,xzxZXzyzXZ,xxxzxZXzXYZxz	QUOT PSL(2,17)	FAIL
+xYYxZ,xzxZXzyzXZ,xyXzyzXZXZXzy	QUOT PSL(2,17)	FAIL
+xYYxZ,xzxZXzyzXZ,xyzXZXZXzyxY	QUOT PSL(2,17)	FAIL
+xYYxZXZ,xZYZYZYZ,xxYXzxxzXyXz	QUOT PSL(2,19)	FAIL
+xYYxZXy,xYZXZxzy,xyXYZxYZXzzXy	QUOT PSL(2,17)	FAIL
+xYYxZXy,xZyzyzXY,xYZYZxzXyZYZ	QUOT PSL(2,17)	FAIL
+xYYxZXy,xzXYxZy,xzXyZYZYZYZYZ	QUOT PSL(2,31)	FAIL
+xYYxZZXy,xzzyzzyzz,xyXzzzXyxY	NONE	FAIL
+xYYxZy,xYYzXzzyzzY,xYZZxzzXyZZ	QUOT PSL(2,19)	FAIL
+xYYxZy,xYzzzzzzzz,xxYXYxZxZxZ	NONE	FAIL
+xYYxZy,xYzzzzzzzzz,xxYXYxZxZxZ	NONE	FAIL
+xYYxZy,xxxxYXYxZ,xxxYzzzzzzzzz	NONE	FAIL
+xYYxZy,xxxxYZZZZ,xxxYzYxYYzXz	QUOT PSL(2,17)	FAIL
+xYZ,xYYYYxzzzy,xzzzzyzXYzyzXY	QUOT PSL(2,17)	FAIL
+xYZ,xYYYzXZYZZY,xyXyzzxZyzXZY	QUOT PSL(2,17)	FAIL
+xYZ,xYYxZZZy,xYxZXyxZYZyxZYZy	QUOT PSL(2,19)	FAIL
+xYZ,xxYxZyyyXyz,xYxZyzXZYxZyz	QUOT PSL(2,17)	FAIL
+xYZXY,xZYYYYY,xxzzyxzzxYzxzXY	QUOT PSL(2,23)	FAIL
+xYZXY,xZZxZZY,xYZYZYZYzzyyyyy	QUOT PSL(2,19)	FAIL
+xYZXY,xZZxZZY,xyyyyxYZYZYZYzXY	QUOT PSL(2,19)	FAIL
+xYZXY,xxYYYYYYY,xxzzyxzzxYzXY	NONE	FAIL
+xYZXY,xxZXYYYZ,xzXyzXyzYZxZXY	QUOT PSL(2,19)	FAIL
+xYZXY,xxxxyXYZ,xYxZYxZYxZxzyy	NONE	FAIL
+xYZXY,xxyXYYZ,xYxZYxZYxZxzyyy	QUOT PSL(2,23)	FAIL
+xYZXY,xyzXyzXyzYZ,xxyXZxxyzyXZ	QUOT PSL(2,19)	FAIL
+xYZXY,xzXzyyy,xzXyzYZyzXyxZXY	QUOT PSL(2,17)	FAIL
+xYZXY,xzyZZxZZ,xYZYZYzzyyyyyy	QUOT PSL(2,19)	FAIL
+xYZXY,xzyzXyyyyz,xyzXyxZXZyzXy	QUOT PSL(2,17)	FAIL
+xYZXYZXZ,xxyXzYXXZ,xxyyZxYzzz	NONE	FAIL
+xYZXYzy,xyXYxyz,xyzYZXyxzYZXz	QUOT PSL(2,17)	FAIL
+xYZXYzy,xyXYxyz,xyzYZXzxyzYZyz	QUOT PSL(2,17)	FAIL
+xYZXYzy,xyzYZXz,xyzxZXYzzzzzzz	NONE	FAIL
+xYZXZXy,xxyXYYzy,xyzxzXYZyzxz	QUOT PSL(2,17)	FAIL
+xYZXZxz,xxYZXzzXZ,xYZXzzyyyyy	QUOT PSL(2,31)	FAIL
+xYZXZxz,xxxxYYYYXZ,xzYYYYzzzzz	QUOT PSL(2,17)	FAIL
+xYZXZyz,xyXYzxyXz,xYZXyZYzyZXy	NONE	FAIL
+xYZXy,xYzXZZ,xxZZXzXyxxZZYzXy	QUOT PSL(2,17)	FAIL
+xYZXy,xYzxZxzXyZy,xxxxxzXyXZy	QUOT PSL(2,17)	FAIL
+xYZXy,xYzyZ,xzXZyzXYZyzXYZyzXZ	QUOT PSL(2,23)	FAIL
+xYZXy,xYzyZ,xzXyZxzXZxzXZxzXZ	QUOT PSL(2,23)	FAIL
+xYZXy,xYzzYYYxZZy,xxYzzXYxZyXY	QUOT PSL(2,17)	FAIL
+xYZXy,xYzzzXZZZZ,xxZZZZXzzzzy	QUOT PSL(2,23)	FAIL
+xYZXy,xYzzzXZZZZ,xxxZZZZXzzzXy	QUOT PSL(2,23)	FAIL
+xYZXy,xZyzzYYY,xYzXYxZyxYzYZZ	QUOT PSL(2,17)	FAIL
+xYZXy,xxZXzy,xyzxyzxyzyxYZyxz	QUOT PSL(2,23)	FAIL
+xYZXy,xxZYXy,xyXYzxyXzxZXzxZXz	QUOT PSL(2,23)	FAIL
+xYZXy,xxZYXy,xyXzxZXzxZXzxZXz	QUOT PSL(2,23)	FAIL
+xYZXy,xyXYzYxyXzY,xZYzyZYzyZYz	QUOT PSL(2,29)	FAIL
+xYZXy,xzyZYz,xyXYzxyXzxZXzxZXz	QUOT PSL(2,23)	FAIL
+xYZXzXZ,xYYYYYYYzz,xxxzyXZyXz	NONE	FAIL
+xYZXzXZ,xxxzXZXz,xYYYYYYYYYYYY	NONE	FAIL
+xYZXzXZ,xxxzXZXz,xyyyyyyyyyyy	NONE	FAIL
+xYZXzXZ,xxxzXZXz,xyyyyyyyyyyyy	NONE	FAIL
+xYZXzXZ,xxxzyXZyXz,xYYYYYYYYzz	NONE	FAIL
+xYZXzXZ,xxxzyXZyXz,xxzYYYYYYXz	NONE	FAIL
+xYZXzXZ,xxxzyXZyXz,xyyyyyyyzz	NONE	FAIL
+xYZXzXZ,xyyyyzzz,xxxxZxYYYYYZ	QUOT PSL(2,17)	FAIL
+xYZXzXy,xYZyzXz,xyXYzxZxZXYzxZ	QUOT PSL(2,11)	FAIL
+xYZXzXy,xxYZZXYz,xYzyxYZZYzxZy	NONE	FAIL
+xYZXzXy,xyXYzyZ,xYZyzXzYYYYYYY	NONE	FAIL
+xYZXzxZ,xxYZxZXz,xYZyzXyzXyzXy	QUOT PSL(2,23)	FAIL
+xYZXzxZ,xyxYZyxY,xxZxzyzyzXZy	QUOT PSL(2,17)	FAIL
+xYZXzzXZ,xyZXzzzXZ,xyyxyyzxyyz	NONE	FAIL
+xYZYZYZ,xYzXzzxZy,xxxxYzXyXYz	NONE	FAIL
+xYZYZy,xyZyxzY,xxxxxxxyZXZyxzy	QUOT PSL(2,19)	FAIL
+xYZYxZXZ,xZYZyZYZ,xYYxZXzzzXZ	QUOT PSL(2,17)	FAIL
+xYZYzYZ,xxZyzxYZ,xZYYYYYYYYZy	QUOT PSL(2,19)	FAIL
+xYZYzxZ,xxxxxZZyzy,yyyyyyyyzyz	NONE	FAIL
+xYZYzxZ,xxxxxxZxZ,xyyyyyyyzzxZ	NONE	FAIL
+xYZZZy,xyyXyzzzY,xxxxyZZZXyZy	NONE	FAIL
+xYZZZy,xyyXyzzzY,xxxyZZZXyzzy	NONE	FAIL
+xYZZy,xYzXZZXZZ,xxxxxxZZXZZXy	QUOT PSL(2,19)	FAIL
+xYZxzXy,xYZyzXZ,xYzzzzzzXyzXYZ	NONE	FAIL
+xYZxzXy,xYZyzXZ,xxYxZYZZZZZXyz	NONE	FAIL
+xYZyzY,xYZXzxzXz,xzXyZZZZxzXz	QUOT PSL(2,17)	FAIL
+xYxYY,xxZXzXZ,xxxZXXYZxzxZXXYZ	NONE	FAIL
+xYxYY,xxZXzXZ,xxxZXXYZxzxZXYXZ	NONE	FAIL
+xYxYY,xxZXzXZ,xyzXZxZXzxyzXZXz	NONE	FAIL
+xYxYY,xxZXzXZ,xyzXZxZXzyxzXZXz	NONE	FAIL
+xYxYY,xxZXzXZxy,xxxZXZxzxZXZxy	NONE	FAIL
+xxYXY,xYYYYYYYZ,xxxyXzxxzyxxz	QUOT PSL(2,19)	FAIL
+xxYXY,xYYYYxZy,xyXYZxYZXyxZZy	QUOT PSL(2,23)	FAIL
+xxYXY,xYZXYZyz,xYZyzXyzxYZyzXz	QUOT PSL(2,11)	FAIL
+xxYXY,xYzxYZxYZ,xyxZZyxyyxZZy	QUOT PSL(2,11)	FAIL
+xxYXY,xxYxYxxYZZZ,yzzyZyZyZyZ	NONE	FAIL
+xxYXY,yzyzyZZZZ,xyXyxZZZZZyyy	NONE	FAIL
+xxYYXYY,yyZyyZZ,xyyxYYYYYYYYYZ	NONE	FAIL
+xxYYXZZ,xxYxZZXyy,xyyzzXYYxZZZ	NONE	FAIL
+xxYYY,xYYZyZyXz,xxYzXzxzXzxzXz	QUOT PSL(2,17)	FAIL
+xxYYY,xZZZZyy,xxZXyZxxZXyZXyZ	QUOT PSL(2,17)	FAIL
+xxYYY,xxxZXXzXXZ,xxxxyyzXXZXXz	NONE	FAIL
+xxYYY,xxzXXzxxZ,xxYxzXXZZZXXz	NONE	FAIL

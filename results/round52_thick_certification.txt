@@ -1,0 +1,130 @@
+# Round 52 track thick: certification of the 2,893 D_FAIL orbits m = 29, 30 (research/round-52-thick.md section 2.5).
+
+## log of experiments/round52_thick_certify.py (first invocation: passes 1 5 3 2; second: 6 4 8, stopped in pass 8)
+rows 2893, already certified 0
+pslq61: input 2893, certified 2653 (495 s)
+subst+pslq: input 240 orbits, 325 transformed presentations, certified 82 (136 s)
+m3s: input 158, steps into certified targets 39, certified 39 (410 s)
+lowidx8: input 119, certified 55 (299 s)
+rows 2893, already certified 2829
+m3s_own: input 64, steps into certified targets 1, certified 1 (229 s)
+pslq211: input 63, certified 2 (331 s)
+
+## torus-relation search (experiments/round52_thick_torusq.py 5 1200; round52_thick_torusq_subst.py with 1 and 2 transvections)
+# identity: 12 of 61; one transvection: 24 of 49; two: 8 of 25
+
+## GAP GQuotients (round51_thick_gapone.py, timeout 50 s per orbit) on the last 17
+xYYYYYZXZ,xxyyyyZXZ,xzxZZZZZZZZ	NONE	DONE PSL(2,17) 0 12389ms | DONE PSL(2,19) 0 21396ms
+xYYYYYxZZ,xxZZxyyyxz,xxxxxxxZZZ	NONE	DONE PSL(2,17) 0 10491ms | DONE PSL(2,19) 0 18142ms
+xYYxZXzy,xyyZYZxzYY,xxxxyyZYYYZ	QUOT PSL(2,17)	DONE PSL(2,17) 1 12179ms
+xYZyyyZY,xxxyzYYzy,xxxxzxxxxzyz	NONE	DONE PSL(2,17) 0 12972ms | DONE PSL(2,19) 0 22816ms
+xxYYXYY,yyZZZZZ,xyyxYYYYYYYYYZZ	NONE	DONE PSL(2,17) 0 706ms | DONE PSL(2,19) 0 1361ms | DONE PSL(2,23) 0 2628ms | DONE PSL(2,29) 0 7864ms | DONE PSL(2,31) 0 10980ms | DONE PSL(2,37) 0 21311ms
+xxYYYxZZ,xYYYYZXZXZ,xyxyxyXzzzy	QUOT PSL(2,17)	DONE PSL(2,17) 1 12090ms
+xYYY,xxZZZXZZZyy,xzzzxZZZZZZZZZZ	NONE	DONE PSL(2,17) 0 11304ms | DONE PSL(2,19) 0 19399ms
+xYYYYYYY,xxZXzXZxyyy,xzxZXZxzxZZ	NONE	DONE PSL(2,17) 0 11201ms | DONE PSL(2,19) 0 19338ms
+xYYYYYYY,xzzXzzxZZ,xxxyyyzzXZXzz	NONE	DONE PSL(2,17) 0 11408ms | DONE PSL(2,19) 0 19404ms
+xYYYYYYYY,xzzxZZZZZ,xxYYYxxZZXZZ	NONE	DONE PSL(2,17) 0 11954ms | DONE PSL(2,19) 0 19247ms
+xYYYYYxZZ,xxxZZXZXZZ,xyyxZZXzXZZ	NONE	DONE PSL(2,17) 0 12408ms | DONE PSL(2,19) 0 21824ms
+xYYYZyzyZ,xxxyxxyxxy,yzYzyZyzzyZ	NONE	DONE PSL(2,17) 0 928ms | DONE PSL(2,19) 0 1425ms | DONE PSL(2,23) 0 3188ms | DONE PSL(2,29) 0 8190ms | DONE PSL(2,31) 0 11187ms
+xYYxZXZXZ,xYYYxYzxzY,xyXyxzzzzzz	NONE	DONE PSL(2,17) 0 15025ms | DONE PSL(2,19) 0 26649ms
+xYZYzxZy,xYZXzXzXy,xxYZZYzxYZZYz	QUOT PSL(2,19)	DONE PSL(2,17) 0 14984ms | DONE PSL(2,19) 1 25452ms
+xxYXZZZXY,xyxYXzXzXY,xyXyxYZZZZY	QUOT PSL(2,19)	DONE PSL(2,17) 0 13976ms | DONE PSL(2,19) 1 24461ms
+xxYYXYY,yyZZZZZ,xyyxYYYYYYYYYZZZ	NONE	DONE PSL(2,17) 0 747ms | DONE PSL(2,19) 0 1450ms | DONE PSL(2,23) 0 2710ms | DONE PSL(2,29) 0 8057ms | DONE PSL(2,31) 0 10931ms | DONE PSL(2,37) 0 22597ms
+xxyXXyxxY,yZZyZZyZZZ,xxYXYxxzyyy	NONE	DONE PSL(2,17) 0 737ms | DONE PSL(2,19) 0 1176ms | DONE PSL(2,23) 0 2666ms | DONE PSL(2,29) 0 7376ms | DONE PSL(2,31) 0 9998ms | DONE PSL(2,37) 0 22529ms
+
+## certified orbits by method and length
+2	gap-GQuotients m=29
+2	gap-GQuotients m=30
+21	lowidx8 m=29
+34	lowidx8 m=30
+29	m3s+transport m=29
+10	m3s+transport m=30
+1	m3s_own m=30
+2	pslq211 m=29
+1308	pslq61 m=29
+1345	pslq61 m=30
+36	subst+pslq61 m=29
+46	subst+pslq61 m=30
+10	torus-search m=29
+2	torus-search m=30
+1	torus-search+1 transvection m=29
+23	torus-search+1 transvection m=30
+2	torus-search+2 transvections m=29
+6	torus-search+2 transvections m=30
+
+## by image group / action degree
+939	PSL(2,5)
+554	PSL(2,7)
+320	PSL(2,13)
+293	PSL(2,11)
+279	PSL(2,17)
+70	PSL(2,19)
+60	PSL(2,29)
+51	PSL(2,23)
+47	PSL(2,37)
+45	PSL(2,31)
+40	PSL(2,41)
+25	PSL(2,43)
+24	degree 6
+23	degree 8
+21	PSL(2,79)
+17	PSL(2,59)
+14	degree 7
+11	PSL(2,61)
+8	PSL(2,131)
+7	PSL(2,419)
+5	PSL(2,223)
+5	PSL(2,139)
+3	PSL(2,83)
+3	PSL(2,25)
+3	PSL(2,101)
+2	PSL(2,47)
+2	PSL(2,431)
+2	PSL(2,167)
+1	PSL(2,71)
+1	PSL(2,67)
+1	PSL(2,569)
+1	PSL(2,433)
+1	PSL(2,179)
+1	PSL(2,16)
+1	PSL(2,149)
+
+## UNCERTIFIED orbits (key, m) and their Tietze residues (round52_thick_trivial.py); GAP Todd-Coxeter (max 300000 cosets): FAIL for all
+xYYY,xxZZZXZZZyy,xzzzxZZZZZZZZZZ	30	yz:yyyyyyZZZYYYZZZyy,yyyzzzyyyZZZZZZZZZZ
+xYYYYYYY,xxZXzXZxyyy,xzxZXZxzxZZ	30	yz:yyyyyyyyyyyyyyZYYYYYYYzYYYYYYYZyyyyyyyyyy,yyyyyyyzyyyyyyyZYYYYYYYZyyyyyyyzyyyyyyyZZ
+xYYYYYYY,xzzXzzxZZ,xxxyyyzzXZXzz	30	yz:yyyyyyyzzYYYYYYYzzyyyyyyyZZ,yyyyyyyyyyyyyyyyyyyyyyyyzzYYYYYYYZYYYYYYYzz
+xYYYYYYYY,xzzxZZZZZ,xxYYYxxZZXZZ	30	yz:yyyyyyyyzzyyyyyyyyZZZZZ,yyyyyyyyyyyyyyyyyyyyyyyyyyyyyZZYYYYYYYYZZ
+xYYYYYZXZ,xxyyyyZXZ,xzxZZZZZZZZ	29	xyz:xYYYYYZXZ,xxyyyyZXZ,xzxZZZZZZZZ
+xYYYYYxZZ,xxZZxyyyxz,xxxxxxxZZZ	29	xyz:xYYYYYxZZ,xxZZxyyyxz,xxxxxxxZZZ
+xYYYYYxZZ,xxxZZXZXZZ,xyyxZZXzXZZ	30	xyz:xYYYYYxZZ,xxxZZXZXZZ,xyyxZZXzXZZ
+xYYYZyzyZ,xxxyxxyxxy,yzYzyZyzzyZ	30	yz:zYZYzyyyzYZYzyyyzYZYzyyyyzYZYzyyyzYZYzyyyyzYZYzyyyzYZYzyyyy,yzYzyZyzzyZ
+xYYxZXZXZ,xYYYxYzxzY,xyXyxzzzzzz	30	xyz:xYYxZXZXZ,xYYYxYzxzY,xyXyxzzzzzz
+xYZyyyZY,xxxyzYYzy,xxxxzxxxxzyz	29	yz:yzYYYzyyzYYYzyyzYYYzyyzYYzy,yzYYYzyyzYYYzyyzYYYzyyzYYYzyzyzYYYzyyzYYYzyyzYYYzyyzYYYzyzyz
+xxYYXYY,yyZZZZZ,xyyxYYYYYYYYYZZ	29	xyz:xxYYXYY,yyZZZZZ,xyyxYYYYYYYYYZZ
+xxYYXYY,yyZZZZZ,xyyxYYYYYYYYYZZZ	30	xyz:xxYYXYY,yyZZZZZ,xyyxYYYYYYYYYZZZ
+xxyXXyxxY,yZZyZZyZZZ,xxYXYxxzyyy	30	xy:xxyXXyxxY,yyyyxxYXYxxyyyxxYXYxxyyyyxxYXYxxyyyxxYXYxxyyyyxxYXYxxyyyxxYXYxxyyyxxYXYxx
+
+## permcheck of certificates/round52_thick_nontrivial_m29_30.json
+{"certificates": 2880, "certificates_ok": 2880, "bad": []}
+
+## validation: the torus-relation search on Round 51's hand-certified orbits t1, t12, t13, t14 (round52_thick_torusq_subst.py)
+xYYYYYY,xxZZXZZy,xzzxZZZZZZZZZ	QUOT PSL(2,419) (via a Nielsen substitution) IMG (1,212,234,332,38,291,362,215,346,333,53
+xYYZZxz,xxxxxxZXZ,yyyyyyyyyyyz	QUOT PSL(2,433) (via a Nielsen substitution) IMG (1,347,180,4,404,278,156)(2,174,228,206,
+xYYZyZ,xxxxxxy,yzzzzyZyzzzzzyZ	QUOT PSL(2,419) (via a Nielsen substitution) IMG (1,150,142,49,280,343,80,383,47,419,83,3
+xYYZyZ,yzzzzzzyZ,xxxxxxYxxxxxY	QUOT PSL(2,433) (via a Nielsen substitution) IMG (1,213,402,99,53,218,383,337,34,223,2,25
+# permcheck: {"certificates": 4, "certificates_ok": 4, "bad": []}
+
+## lowidx 10 (budget 4000000) on the 13 uncertified orbits: 12 BUDGET, 1 NONE (complete), no certificate
+xYYY,xxZZZXZZZyy,xzzzxZZZZZZZZZZ	NONE
+xYYYYYYY,xxZXzXZxyyy,xzxZXZxzxZZ	BUDGET
+xYYYYYYY,xzzXzzxZZ,xxxyyyzzXZXzz	BUDGET
+xYYYYYYYY,xzzxZZZZZ,xxYYYxxZZXZZ	BUDGET
+xYYYYYZXZ,xxyyyyZXZ,xzxZZZZZZZZ	BUDGET
+xYYYYYxZZ,xxZZxyyyxz,xxxxxxxZZZ	BUDGET
+xYYYYYxZZ,xxxZZXZXZZ,xyyxZZXzXZZ	BUDGET
+xYYYZyzyZ,xxxyxxyxxy,yzYzyZyzzyZ	BUDGET
+xYYxZXZXZ,xYYYxYzxzY,xyXyxzzzzzz	BUDGET
+xYZyyyZY,xxxyzYYzy,xxxxzxxxxzyz	BUDGET
+xxYYXYY,yyZZZZZ,xyyxYYYYYYYYYZZ	BUDGET
+xxYYXYY,yyZZZZZ,xyyxYYYYYYYYYZZZ	BUDGET
+xxyXXyxxY,yZZyZZyZZZ,xxYXYxxzyyy	BUDGET

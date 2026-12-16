@@ -1,0 +1,36 @@
+# Round 52, track thick: summary of computed results (research/round-52-thick.md; commands in experiments/round52_thick_runs.sh)
+
+## Direct enumeration of doubly minimal (DM) genus-3 diagrams, det +-1 (experiments/round52_thick_dm.cpp --dmenum)
+# L  skeleta traces     three_curve det_pm1  DM_traces loop    cutvertex disconnected reducing_cut HOT_wave DM_diagrams orbits  seconds
+29   1261    264732821  38062364    1435577  13952     1195218 52843     0            173564       0        4853        2792    959
+30   1261    378055428  54383248    1171603  12499     971902  36219     0            150983       0        4281        2437    2029
+# second check (experiments/round51_thick_dmcheck.py --cols 3,4, re-traces every witness): m = 29: 4,853 DM; m = 30: 4,281 DM
+# validation: --dmenum 8 16 = 123 DM diagrams in 49 orbits (= Round 51), also as two segments (--timelimit / --from) + --dmmerge
+
+## Filter and Lemma D test
+# m   CAND  PRE_D_OK  overflow  dtest(CAND): D_FAIL  D_OK
+29    1415  1377      0         1415                0
+30    1478  959       0         1478                0
+# (Round 51: m = 27: 829 CAND = 829 D_FAIL; m = 28: 816 = 816)
+
+## Certification of the 2,893 D_FAIL orbits m = 29, 30 (experiments/round52_thick_certify.py; details
+## results/round52_thick_certification.txt, certificates certificates/round52_thick_nontrivial_m29_30.json)
+# certified 2880 of 2,893 (m = 29: 1411 of 1,415; m = 30: 1469 of 1,478); uncertified 13 (m = 29: 4, m = 30: 9)
+# by method: gap-GQuotients 4; lowidx8 55; m3s+transport 39; m3s_own 1; pslq211 2; pslq61 2653; subst+pslq61 82; torus-search 12; torus-search+1 transvection 24; torus-search+2 transvections 8
+# permcheck: {"certificates": 2880, "certificates_ok": 2880, "bad": []}
+
+## Lemma T / Corollary US'' data (experiments/round52_thick_shapes.py; results/round52_thick_shapes.txt)
+# D_FAIL orbits with some level-set member having U (one-letter relator) / S (generator exactly twice in two relators) /
+# L (forced loop): 0 / 0 / 0 in each of: m <= 16 (21), Round 50 list m = 25, 26 (895), m = 27, 28 (1,645), m = 29 (1,415),
+# m = 30 (1,478).  D_OK m <= 16 (1,188): U 1,013, S 53, L 922, U or S or L 1,060.
+# forced-loop exactness: experiments/round52_thick_forcedcheck.py, 1,709 label multisets, 0 mismatches
+# diagram level (experiments/round52_thick_ltcheck.py on dm52 --dtest --list of 400 D_OK orbits m <= 16 with a forced-loop
+# member): 2,139 diagrams, 1,500 with a forced-loop reading, all 1,500 with a wave (0 violations)
+
+## S3 members of the 1,551 PRE_D_OK orbits m = 27, 28 (results/round52_thick_q3.txt)
+# pslq 13: 1,051 with PSL(2,p) image p <= 13; Tietze (round52_thick_trivial.py) on the 500 others: 17 TRIVIAL (all m = 27),
+# GAP Todd-Coxeter index 1 for all 17; pslq 31 on the 483 stuck: 369 more images; undecided 114 (m = 27: 49, m = 28: 65)
+# knots of the 17 S3 orbits' first DM diagrams: torus T(3,16), T(5,7) (2x, once with T(2,3)), T(5,8), T(5,16), T(11,12);
+# non-torus in 11 orbits (one non-fibred: Delta = 2 -3t +t^2 +t^3 +t^4 -3t^5 +2t^6); Delta matches P(-2,3,11) (3 orbits),
+# T(4,9;2,-1), T(4,11;2,1)
+# S17 = xY,xYYYYYZ,xxxxyXzxxxxzxxxxzy (m = 27, S3): level set 36, no U / S / L member; dtest: 32 diagrams, 31 wave, 1 DM

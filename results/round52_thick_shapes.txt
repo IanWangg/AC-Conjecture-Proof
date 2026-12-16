@@ -1,0 +1,232 @@
+# Round 52 track thick: occurrence shapes of Whitehead level sets (experiments/round52_thick_shapes.py --cap 3000).
+# Per data set: number of orbits having SOME level-set member with each feature (U = one-letter relator, S = generator
+# exactly twice in two relators, S2 = relator of length 2, L = forced loop (Lemma T), T:... = shapes of generators
+# occurring exactly three times, minocc / minrel = minimum occurrence count / relator length over the level set).
+
+## shapes_m16  (input: all 1,209 orbits with m <= 16, Lemma D verdicts of Round 51)
+# orbits by verdict: D_FAIL 21, D_OK 1188
+# feature (some level-set member has it)	D_FAIL	D_OK
+# L	0	922
+# L:k=10	0	1
+# L:k=11	0	2
+# L:k=3	0	156
+# L:k=4	0	219
+# L:k=5	0	589
+# L:k=6	0	257
+# L:k=7	0	148
+# L:k=8	0	18
+# L:k=9	0	19
+# S	0	53
+# S2	6	742
+# T:1+1+1	6	34
+# T:1+1+1:mixed	2	0
+# T:1+1+1:same	6	34
+# T:2+1	4	230
+# T:2+1:g.G:-	0	65
+# T:2+1:g.g:opp	0	31
+# T:2+1:g.g:same	0	111
+# T:2+1:gg:opp	4	52
+# T:2+1:gg:same	0	31
+# T:3	0	94
+# T:3:gGG	0	43
+# T:3:gGg	0	30
+# T:3:ggG	0	34
+# U	0	1013
+# minocc=2	0	53
+# minocc=3	10	331
+# minocc=4	6	405
+# minocc=5	5	399
+# minrel=1	0	1013
+# minrel=2	6	392
+# minrel=3	8	154
+# minrel=4	8	33
+# minrel=5	3	9
+
+## shapes_r50dfail  (input: the 895 Round 50 D_FAIL orbits m = 25, 26 (results/round50_thick_dtest_wfonly.txt.gz))
+# orbits by verdict: D_FAIL 895
+# feature (some level-set member has it)	D_FAIL
+# S2	78
+# T:1+1+1	8
+# T:1+1+1:mixed	2
+# T:1+1+1:same	6
+# T:2+1	15
+# T:2+1:g.g:opp	4
+# T:2+1:g.g:same	4
+# T:2+1:gg:opp	4
+# T:2+1:gg:same	5
+# minocc=3	23
+# minocc=4	22
+# minocc=5	173
+# minocc=6	123
+# minocc=7	422
+# minocc=8	132
+# minrel=2	78
+# minrel=3	13
+# minrel=4	140
+# minrel=5	131
+# minrel=6	273
+# minrel=7	259
+# minrel=8	135
+
+## shapes_dfail2728  (input: the 1,645 Round 51 D_FAIL orbits m = 27, 28)
+# orbits by verdict: D_FAIL 1645
+# feature (some level-set member has it)	D_FAIL
+# S2	119
+# T:1+1+1	8
+# T:1+1+1:mixed	2
+# T:1+1+1:same	6
+# T:2+1	27
+# T:2+1:g.g:same	2
+# T:2+1:gg:opp	20
+# T:2+1:gg:same	7
+# minocc=3	35
+# minocc=4	29
+# minocc=5	258
+# minocc=6	178
+# minocc=7	584
+# minocc=8	341
+# minocc=9	220
+# minrel=2	119
+# minrel=3	17
+# minrel=4	241
+# minrel=5	226
+# minrel=6	427
+# minrel=7	369
+# minrel=8	352
+# minrel=9	136
+
+## shapes_dfail29  (input: the 1,415 D_FAIL orbits m = 29 (this round))
+# orbits by verdict: D_FAIL 1415
+# feature (some level-set member has it)	D_FAIL
+# S2	32
+# T:1+1+1	5
+# T:1+1+1:mixed	1
+# T:1+1+1:same	4
+# T:2+1	14
+# T:2+1:g.g:same	2
+# T:2+1:gg:opp	11
+# T:2+1:gg:same	3
+# minocc=3	19
+# minocc=4	18
+# minocc=5	109
+# minocc=6	140
+# minocc=7	410
+# minocc=8	331
+# minocc=9	388
+# minrel=2	32
+# minrel=3	16
+# minrel=4	165
+# minrel=5	99
+# minrel=6	342
+# minrel=7	287
+# minrel=8	463
+# minrel=9	233
+
+## shapes_pre2728  (input: the 1,551 PRE_D_OK orbits m = 27, 28 with DM diagrams)
+# orbits by verdict: PRE_D_OK 1551
+# feature (some level-set member has it)	PRE_D_OK
+# L	14
+# L:k=10	2
+# L:k=12	2
+# L:k=13	5
+# L:k=15	3
+# L:k=17	3
+# L:k=19	1
+# L:k=21	1
+# L:k=8	1
+# L:k=9	1
+# S	81
+# S2	311
+# T:2+1	15
+# T:2+1:g.g:same	1
+# T:2+1:gg:opp	8
+# T:2+1:gg:same	9
+# U	88
+# minocc=2	81
+# minocc=3	15
+# minocc=4	213
+# minocc=5	126
+# minocc=6	429
+# minocc=7	278
+# minocc=8	371
+# minocc=9	38
+# minrel=1	88
+# minrel=2	311
+# minrel=3	410
+# minrel=4	582
+# minrel=5	787
+# minrel=6	878
+# minrel=7	822
+# minrel=8	477
+# minrel=9	176
+
+## the 17 S3 orbits among the m = 27, 28 PRE_D_OK orbits (section 4), one line per orbit
+x,xY,xZZZZZxZZZZZyzzzzzzzzzzz	S3	2920		L L:k=21 S S2 U minocc=2 minrel=1 minrel=2 minrel=3 minrel=4 minrel=5 minrel=6
+x,xY,xzXZZXZZXzxZxzzzxZxzzzyZ	S3	1658		L L:k=10 L:k=15 S S2 U minocc=2 minrel=1 minrel=2 minrel=3
+x,xY,xzXZZXzxZxzXZZXzxZxzYzxZ	S3	1152		L L:k=12 L:k=13 S S2 U minocc=2 minrel=1 minrel=2
+x,xY,xzXZxzzzxZXzxZxzXZxZYzxZ	S3	1152		L L:k=12 L:k=13 S S2 U minocc=2 minrel=1 minrel=2
+x,xY,xzxZZXzzXZZxzxZZXzzXZZyz	S3	1152		L L:k=10 L:k=15 S S2 U minocc=2 minrel=1 minrel=2
+x,xY,xzxZxzxZxzxZxzxZZxzyzxZZ	S3	1152		L L:k=13 S S2 U minocc=2 minrel=1 minrel=2
+x,xY,xzxZxzxZyzxZZxzyzxZZxzyZ	S3	49		L L:k=13 S2 U minocc=4 minrel=1 minrel=2
+x,xY,xzyZxzzxZyZxzzxZyzxZyzyZ	S3	35		L L:k=13 S2 U minocc=6 minrel=1 minrel=2
+x,xY,xzzXZZZZZXzzxZZxzzYzzxZZ	S3	1658		L L:k=17 L:k=8 S S2 U minocc=2 minrel=1 minrel=2 minrel=3
+x,xY,xzzxZZZxzzxZZZxzzxZZZyzz	S3	1658		L L:k=17 S S2 U minocc=2 minrel=1 minrel=2 minrel=3
+x,xY,xzzyzzxZZZyzzxZZZxzzyZZZ	S3	116		L L:k=17 S2 U minocc=4 minrel=1 minrel=2 minrel=3
+x,xY,xzzzxZZZZZxzzzxZZZZZyzzz	S3	2120		L L:k=19 S S2 U minocc=2 minrel=1 minrel=2 minrel=3 minrel=4
+x,xYYYZZZxzzxzz,xYZZZxzzxZxzz	S3	196		L L:k=15 S2 U minocc=4 minrel=1 minrel=2 minrel=3
+x,yZ,xYYYYYYYYYYYYzzzzzzzzzzz	S3	552		S S2 U minocc=2 minrel=1 minrel=2
+x,yZZZ,xYYYYYzzzzzzzzzzzzzzzz	S3	462		S S2 U minocc=2 minrel=1 minrel=2 minrel=3 minrel=4
+x,yZZZ,xYYzYYzzzyzzzYYzzzyzzz	S3	462		L L:k=9 S S2 U minocc=2 minrel=1 minrel=2 minrel=3 minrel=4
+xY,xYYYYYZ,xxxxyXzxxxxzxxxxzy	S3	36		S2 minocc=4 minrel=2
+# orbits by verdict: S3 17
+# feature (some level-set member has it)	S3
+# L	14
+# L:k=10	2
+# L:k=12	2
+# L:k=13	5
+# L:k=15	3
+# L:k=17	3
+# L:k=19	1
+# L:k=21	1
+# L:k=8	1
+# L:k=9	1
+# S	12
+# S2	17
+# U	16
+# minocc=2	12
+# minocc=4	4
+# minocc=6	1
+# minrel=1	16
+# minrel=2	17
+# minrel=3	9
+# minrel=4	4
+# minrel=5	1
+# minrel=6	1
+
+## shapes_dfail30  (input: the 1,478 CAND orbits m = 30 of this round; --dtest: all 1,478 are D_FAIL; label CAND30)
+# orbits by verdict: CAND30 1478
+# feature (some level-set member has it)	CAND30
+# S2	84
+# T:1+1+1	2
+# T:1+1+1:mixed	1
+# T:1+1+1:same	1
+# T:2+1	16
+# T:2+1:g.g:opp	1
+# T:2+1:g.g:same	3
+# T:2+1:gg:opp	9
+# T:2+1:gg:same	3
+# minocc=3	18
+# minocc=4	26
+# minocc=5	170
+# minocc=6	75
+# minocc=7	464
+# minocc=8	237
+# minocc=9	488
+# minrel=2	84
+# minrel=3	5
+# minrel=4	90
+# minrel=5	168
+# minrel=6	232
+# minrel=7	360
+# minrel=8	340
+# minrel=9	381
