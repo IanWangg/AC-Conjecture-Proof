@@ -1,0 +1,465 @@
+# Round 46, track exact: the non-C(7) lines of V20b bwl 27 L 27, re-exploration at cap + 8 (research/round-46-exact.md section 3)
+# runs steps cap8 (open43, ball budget 20,000), cap8b (open46 --capbudget 100000), p2 (family test), sep
+
+## c8: classes and caps (W CAP)
+xxxxxxxxxxyXXXXXXyXXXXXYYY 35
+xxxxxxxxxyyxxyy 40
+xxxxxxxxyXYYXyXYXyXYxyxYxyy 35
+xxxxxxxxyXYxyxYxyyXYYXyXYXy 35
+xxxxxxxxyxYxxxxyy 35
+xxxxxxxyXXXXXXYYxxyyy 35
+xxxxxxxyXXXXXYYYYxyyyyy 35
+xxxxxxxyXXXXXyyyyxYYY 35
+xxxxxxxyXXXXYYYxyxyyy 35
+xxxxxxxyXXXXyxxxxxxxyXXXXyy 35
+xxxxxxxyXXXXyyyxyxYYY 35
+xxxxxxxyxYYxYYxYYxYYYXXXXXy 35
+xxxxxxxyxYxyxYxxxxxYXyXYY 35
+xxxxxxxyxyyXyXyXyXYXYXXXXXy 35
+xxxxxxyXXXXXXyyxYYYY 35
+xxxxxxyXXXXXYXyyXXXXXY 37
+xxxxxxyXXXXXYYYYxyyyyyy 35
+xxxxxxyXXXXXYYxyxyy 35
+xxxxxxyXXXXXyXXXXXyXYXYYY 35
+xxxxxxyXXXXXyXXXXXyXYYYXY 35
+xxxxxxyXXXXXyXXXXXyXYYYXy 35
+xxxxxxyXXXXXyyxyxYY 35
+xxxxxxyXXXXYYXYXyXyXyXyyxyy 35
+xxxxxxyXXXXYYXyXyyxYxYxyy 35
+xxxxxxyXXXXYYYYxYYxYYxYYxyy 35
+xxxxxxyXXXXYxyy 35
+xxxxxxyXXXXyyyyyXyXyXyXYYYY 35
+xxxxxxyXXXXyyyyyxYYYY 35
+xxxxxxyXXXyxYYxyxyyXY 35
+xxxxxxyXXXyxyyyxyxYYYXY 35
+xxxxxxyXYXYXXXXyyXYXXXXyyXY 35
+xxxxxxyXYXyXXXXYYXyXXXXYYXy 35
+xxxxxxyXYXyXYXyxYxyxYxyxYY 35
+xxxxxxyXYYXyxYxyyxYXXXXXyyy 35
+xxxxxxyXYYYxyyyxYXXXXXyyy 35
+xxxxxxyXyXyXXXXYYXyXXXXYYXy 35
+xxxxxxyXyxyyyxyyyxyyyxyyy 35
+xxxxxxyxYxyxYYXyXYXXXXXyxYY 35
+xxxxxxyxxxxxxYXXXXXXyXyxYYY 35
+xxxxxxyxxxxxxyxxxxxYYxyXyXy 35
+xxxxxxyxyXYXXXXXXyyyyyXYYYY 35
+xxxxxxyxyxYxxxxxYXXXXXXyXYY 35
+xxxxxxyyxYxYYYxxxxxyyXyXYYY 35
+xxxxxxyyyXyXyxYYYYxxxxxYYYY 35
+xxxxxyXXXXXyxYYXyxYXXXXyyXY 35
+xxxxxyXXXXYYXXyXXyXXyXXyyy 35
+xxxxxyXXXXyyxYxxyyxYXyXYY 35
+xxxxxyXXXXyyyyxxYxyXyXXYYYY 35
+xxxxxyXXXXyyyyxxyyXYYYY 35
+xxxxxyXXXYYXXyXyyxYxYxxyy 35
+xxxxxyXXXYYYYxyXyXyXyXXyyyy 35
+xxxxxyXXXyxYYYxYYxYYxYYxyXY 35
+xxxxxyXXyxYYYxYYYxYYYxYYY 35
+xxxxxyXYYXXYYXXYYXXYXyy 36
+xxxxxyXyxYYYYXyxYYYYXyxYYY 35
+xxxxxyXyxxyyyxyyyxyyyxyyy 35
+xxxxxyXyxyyxYXXXXXyyyyxYYYY 35
+xxxxxyxYXXXXXyyXYXyyXYXyyXY 35
+xxxxxyxxxxxyxxxxxyxYYYxyyy 35
+xxxxxyxxyxxyxxyXXXyyXXyxYY 35
+xxxxxyxyXYXXXXXYYYYxyXXyyyy 35
+xxxxxyxyxYYXYXXXXXYYYxxyy 35
+xxxxxyxyxYxxxxyyxYxxxxyyxY 35
+xxxxxyxyxYxyxYYXyXyXYXyXYXy 35
+xxxxxyxyxyxyXXXXyyyyyXXYYYY 35
+xxxxxyxyyXYXyXYYxyyxYxyxYY 35
+xxxxxyxyyyxYxyxYxyXYXyXYYY 35
+xxxxxyyXYYYXyyyxxxxxyyy 35
+xxxxxyyxYXXXXYxyy 40
+xxxxxyyxYYYXYXYxyyyxxxxxyyy 35
+xxxxxyyxxxxxyyxYXYXYYYxyyyy 35
+xxxxyXXXYYXXXyXXyXXyXXyxyy 35
+xxxxyXXXYYYYXyyxxyyyy 35
+xxxxyXXXYxxYYxxYY 36
+xxxxyXXXYxyyxxYxyyXYYXy 35
+xxxxyXXXYxyyyxxYxyXyXXYYYXy 35
+xxxxyXXYYXXXyXyyxYxYxxxyy 35
+xxxxyXXYYXXYYXXYYXy 36
+xxxxyXXyXyxYxxYXXXXyyXYYYY 35
+xxxxyXXyxyyxyXyXyXyXXYYXY 35
+xxxxyXYYXXYYXXYYXXYxyyy 36
+xxxxyXYYxYXXXYXyXyy 35
+xxxxyXyxxxyyyxyyyxyyyxyyy 35
+xxxxyXyxyXyxyXyxyXYYYXYXy 35
+xxxxyxYYxxxxYXXXXyyXyyXYxYY 35
+xxxxyxYxyxYxyxYxyxYYYY 35
+xxxxyxxYYXXXYYXXXYYXXXy 36
+xxxxyxxyxxyxxyXXyyXXXyxxYY 35
+xxxxyxyXYXXXXyxYYYxyXXyyyXY 35
+xxxxyxyxYYXYXXXXyyXYxxxYY 35
+xxxxyxyxYxyxYxyxYxyxYYXyyy 35
+xxxxyxyxyxyXXXYxyyyyXXYYYXy 35
+xxxxyxyyXXYYXXYYXXYYXXY 36
+xxxxyyxYXXYYXXYYXXYYXyy 36
+xxxxyyxyXYYXyyxyXYY 35
+xxxxyyyxyXYYYXyyyxyXYYY 35
+xxxyXXyXyxYxxYXXXYxyXYYYXy 35
+xxxyXXyxYxyyxYXXyxYxyyxYXXy 35
+xxxyXXyyXXyyXXyyXYxYY 38
+xxxyXXyyXXyyXXyyXYxxYYY 36
+xxxyXYYXXYYXXYYXXYxyy 36
+xxxyXyxxxYYxYxyyXXXYxYY 37
+xxxyXyxyyxyXXyXyXyXyxYXYYXY 35
+xxxyxYYXXYYXXYYXXYYXXyxyy 38
+xxxyxyxYxyxYxyxYxyxYxyyyXY 35
+xxxyxyxyxyXXYxYYxYXXyyXyyXy 35
+xxxyyxxxyyxxyyxYYxYXyXYYxyy 35
+xxyXXyyXXyyXXyyXYxxYY 38
+xxyxYYXXYYXXYYXXYxyXXyy 36
+xxyxYYXXYYXXYYXXYxyyXXy 36
+xxyxYxYxyXYXyXYXyXYXyXYXyy 35
+xxyxYxyxYXyXYXyXYXyXYXyXYY 35
+
+## c8: segment summary (open43/open46 stdout '#' lines after the resume)
+# Round 43 extracap: BFS queue exhausted after 2366492 nodes; listed classes 112, found 112; components re-explored 2915
+# Round 43 extracap: re-explorations 2915, new words <= L added to their components 268, words met in other components 466891
+# nodes 2369669 (by depth: 1:1690 2:156141 3:711251 4:568296 5:460756 6:195801 7:132126 8:60550 9:33437 10:17903 11:11548 12:6689 13:4575 14:2966 15:1863 16:1360 17:915 18:616 19:345 20:206 21:151 22:80 23:69 24:63 25:84 26:41 27:43 28:38 29:31 30:18 31:13 32:1 33:3; by kind: plain:2235231 torus-reentry:131523 extracap:2915), classes 1327998, frozen-family searches 1578156 (hit budget: 1380; skipped as explored components: 791513), states 12096016, recorded states 5684044
+# hub classes met 5; hub nodes 11; Lemma-S T(2,.) partner tests 29: R in D 26, R outside D 3 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 3; extra membership searches 0; hub reading checks failed 0
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 0), words 124054, block sequences 124052; re-entries into a known family skipped 131521, spawns into a known family 1185145, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 0; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 1561801, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 5263.1s
+# signature: components 1575241 (budget-full 1380), classes with a component 1327998, (class, double coset D F Stab(W)) pairs 1328974, distinct T(2,.) end states 1318360, nodes not processed (depth/maxnodes) 0
+# re-explorations: 2915, at the ball budget: 1380
+# budget hits by class:
+   1260 of class xxxxxxyXXXXYxyy
+    120 of class xxxxxyyxYXXXXYxyy
+
+## c8: re-explorations with new words <= 27
+# Round 43 extracap: node 2366496 re-explores component 312 (node 312, depth 1) of class xxxxxxyXXXXXXyyxYYYY from xyxYYYY at cap 35: ball 14701 words; words <= L already in the component 210, in other components 0, NEW 1: xyyxYYxYYxYYxYYYYxyyyyXYY
+# Round 43 extracap: node 2366501 re-explores component 3102 (node 3205, depth 2) of class xxxxxyxYXXXXXyyXYXyyXYXyyXY from xxxxxxYXXXXyxYY at cap 35: ball 24 words; words <= L already in the component 5, in other components 0, NEW 1: xxxxxxyxYxyxYYXyXYXXXXXyxYY
+# Round 43 extracap: node 2366502 re-explores component 4004 (node 4178, depth 2) of class xxxxyyxyXYYXyyxyXYY from xyyxYYYxyyyyXYY at cap 35: ball 522 words; words <= L already in the component 0, in other components 11, NEW 6: xxxxxyyxxyyyyyXYYXyyxYYXYY xxxxxyyxyyyXYYXyyxYYxyyXYY xxxxxyyxyyyyXYYXyyxYYxyXYY xyXYYXyyyyXYYxyyxYYYYXYYXyy xxxxxyyxyyyyXYYXXXXyyxYYYYY xxxxxyyxyyyyyXYYXyyxYYYY
+# Round 43 extracap: node 2366504 re-explores component 6930 (node 7215, depth 2) of class xxxxxxyXYYYxyyyxYXXXXXyyy from xxxxxyXYYYXXXXXy at cap 35: ball 45 words; words <= L already in the component 7, in other components 0, NEW 1: xxxxxxyXyxyyyxyyyxyyyxyyy
+# Round 43 extracap: node 2366506 re-explores component 16707 (node 17422, depth 2) of class xxxxxxyXXXXYYYYxYYxYYxYYxyy from xxxxxyXXXXXYYYYxyy at cap 35: ball 18 words; words <= L already in the component 6, in other components 0, NEW 1: xxxxYXXYXyxyxxyXXXXYYYYxyy
+# Round 43 extracap: node 2366507 re-explores component 21182 (node 22134, depth 2) of class xxxxxyXyxyyxYXXXXXyyyyxYYYY from xxxxxyXyyXXXXXYYYY at cap 35: ball 11 words; words <= L already in the component 6, in other components 0, NEW 1: xxxxxxyXyxyyyxyyyxyyyxyyy
+# Round 43 extracap: node 2366508 re-explores component 23061 (node 24089, depth 2) of class xxxxyXXXYxyyxxYxyyXYYXy from xxxxxxxyxyxyxyXXXYxyy at cap 35: ball 18 words; words <= L already in the component 0, in other components 3, NEW 1: xyyxYxyyxYxyyxYxyyXYYXyXY
+# Round 43 extracap: node 2366509 re-explores component 24642 (node 25759, depth 2) of class xxxxxxxyxYYxYYxYYxYYYXXXXXy from xxxxxxyxYYYXXXXXXy at cap 35: ball 23 words; words <= L already in the component 6, in other components 0, NEW 1: xxxxxyxYYYXXXXXyxxyxyXYXXY
+# Round 43 extracap: node 2366510 re-explores component 25077 (node 26217, depth 2) of class xxxxxyXXXyxYYYxYYxYYxYYxyXY from xxxxyXXXXyxYYYxyXY at cap 35: ball 15 words; words <= L already in the component 5, in other components 0, NEW 1: xxxYXXYXyxyxxyXXXyxYYYxyXY
+# Round 43 extracap: node 2366511 re-explores component 31026 (node 32502, depth 2) of class xxxxxxyXYYXyxYxyyxYXXXXXyyy from xxxxxxyXYYXyXXXXXY at cap 35: ball 18 words; words <= L already in the component 6, in other components 0, NEW 1: xxxxxxyXyxyyyxyyyxyyyxyyy
+# Round 43 extracap: node 2366512 re-explores component 41848 (node 43982, depth 2) of class xxxxxxyxyxYxxxxxYXXXXXXyXYY from xxxxxxxyxYxxxxxYY at cap 35: ball 23 words; words <= L already in the component 3, in other components 0, NEW 1: xxxxxxyxyXXXXXyXYXYXYYxyyxY
+# Round 43 extracap: node 2366513 re-explores component 47933 (node 50423, depth 2) of class xxxxxyyXYYYXyyyxxxxxyyy from xxxxxyyxYxyyXYYYXyyy at cap 35: ball 2068 words; words <= L already in the component 26, in other components 0, NEW 1: xxxxxyxyXYYYXyyyXYYYxyyyxy
+# Round 43 extracap: node 2366519 re-explores component 92061 (node 103549, depth 2) of class xxxxyyyxyXYYYXyyyxyXYYY from xxxxxxxxxyyyyyyyyXYYY at cap 35: ball 53 words; words <= L already in the component 2, in other components 0, NEW 4: xxxxxxyyyxYXyyyyXYYY xxyyyxYXyyyXYYYxyyyxYXYYY xxyyyxYXYYYxyyyxYYXyyyyXYYY xxxxxyyyxyyyyyyyyXYYYxxxYYY
+# Round 43 extracap: node 2366520 re-explores component 92448 (node 104017, depth 2) of class xxxxxxyXXXXyyyyyXyXyXyXYYYY from xxxxxyXXXXXyyyyyXYYYY at cap 35: ball 13 words; words <= L already in the component 3, in other components 0, NEW 1: xxxxxxyxyXYXXXXXXyyyyyXYYYY
+# Round 43 extracap: node 2366521 re-explores component 94603 (node 106684, depth 2) of class xxxxxyxyxyxyXXXXyyyyyXXYYYY from xxxxxyXXXXyyyyxyXYYYY at cap 35: ball 12 words; words <= L already in the component 3, in other components 0, NEW 1: xxxxxyXXXXyyyyxxYxyXyXXYYYY
+# Round 43 extracap: node 2366522 re-explores component 94902 (node 107213, depth 2) of class xxxxxyXyxYYYYXyxYYYYXyxYYY from xxxxxyXyxYYYYXXXyxYYY at cap 35: ball 1111 words; words <= L already in the component 17, in other components 0, NEW 1: xxxxxyXyxYYXYXyXXXXXyyyXYxy
+# Round 43 extracap: node 2366523 re-explores component 95044 (node 107473, depth 2) of class xxxxxyXXXYYYYxyXyXyXyXXyyyy from xxxxyXXXXYYYYxyXXyyyy at cap 35: ball 13 words; words <= L already in the component 3, in other components 0, NEW 1: xxxxxyxyXYXXXXXYYYYxyXXyyyy
+# Round 43 extracap: node 2366524 re-explores component 97223 (node 110499, depth 2) of class xxxxyxyxyxyXXXYxyyyyXXYYYXy from xxxxyXXXYxyyyxyXYYYXy at cap 35: ball 12 words; words <= L already in the component 3, in other components 0, NEW 1: xxxxyXXXYxyyyxxYxyXyXXYYYXy
+# Round 43 extracap: node 2366525 re-explores component 100934 (node 115138, depth 2) of class xxxxxxyXXXXYYXYXyXyXyXyyxyy from xxxxxyXXXXXYYXYXyyxyy at cap 35: ball 13 words; words <= L already in the component 3, in other components 0, NEW 1: xxxxxxyxyXYXXXXXXYYXYXyyxyy
+# Round 43 extracap: node 2366526 re-explores component 126250 (node 143289, depth 2) of class xxxxxyxxyxxyxxyXXXyyXXyxYY from xxxxxyXXXyyXyxxYY at cap 35: ball 21 words; words <= L already in the component 7, in other components 0, NEW 2: xxxxxyXXXyyXXyXyyxYxYxxYY xxxxxyXXXyyXYxYxYxyyXyXyxYY
+# Round 43 extracap: node 2366527 re-explores component 126425 (node 143471, depth 2) of class xxxxxyXXXXYYXXyXXyXXyXXyyy from xxxxxYXXXXYYYxxyy at cap 35: ball 24 words; words <= L already in the component 8, in other components 0, NEW 2: xxxxxyxyxYYXYXXXXXYYYxxyy xxxxYXYXYXyyxyxyXXXXYYXXyyy
+# Round 43 extracap: node 2366528 re-explores component 127153 (node 144242, depth 2) of class xxxxyXXXYYXXXyXXyXXyXXyxyy from xxxxYXXXYYXYxxxyy at cap 35: ball 22 words; words <= L already in the component 7, in other components 0, NEW 2: xxxxyxyxYYXYXXXXYYXYxxxyy xxxyyxxxYXYXYYxyxyxyXXXYYXY
+# Round 43 extracap: node 2366532 re-explores component 139779 (node 157357, depth 2) of class xxxxyxyxYxyxYxyxYxyxYYXyyy from xyxYxyxYxyxYYXyyyXY at cap 35: ball 315 words; words <= L already in the component 8, in other components 0, NEW 1: xxxxyxyxYYXXXXYYYxyyxxxxyyy
+# Round 43 extracap: node 2366533 re-explores component 139942 (node 157550, depth 2) of class xxxxxxxxxxyXXXXXXyXXXXXYYY from xxxxxYxyXXXXyyy at cap 35: ball 111 words; words <= L already in the component 11, in other components 0, NEW 1: xxxxxYxxyyyXyXXXXXYYYxyyy
+# Round 43 extracap: node 2366534 re-explores component 140104 (node 157786, depth 2) of class xxxxxyXXyxYYYxYYYxYYYxYYY from xxxxxyxYXXXXYYY at cap 35: ball 1117 words; words <= L already in the component 14, in other components 0, NEW 11: xxxxxyXXyyyyXyyyXYxYXXXXYYY xxxxxyXXyyyyXYxxYXXXYYYYxYY xxxxxyXXyyyyXYxYXyyyXXXXYYY xxxxxYYYxyXyyyyXYxxYXXXXYYY xxxxxyXXYYxyxyyXYxxYXXXXYYY xxxxxyXXyyyyXYxxYXXXXyyXYXY xxxxxyXXYxyxyXYxxYXXXXYYY xxxxxyXXyyxyxYYXYxxYXXXXYYY xxxxxyXXyyyyXYxxxYYYYXXXYYY xxxxyXXyxYYYYxxxYYYYXXXXyyy xxxxxyXXyyyyXYxxYXXXXYXYXyy
+# Round 43 extracap: node 2366535 re-explores component 141881 (node 164883, depth 3) of class xxxxxxyXyxyyyxyyyxyyyxyyy from xxxxxxyXyxyyxYXXXXXXyxY at cap 35: ball 1142 words; words <= L already in the component 13, in other components 0, NEW 45: xxxxxxyXYYXYYYYYXXXXXXyyy xxxxxxxyyXYxYXXXXXyyy xxxxxxyXYYXXYYYYYXXXXXyyy xxxxxxyyyyyxYYYXYxYXXXXXyyy xxxxxxyXYXYYYYXXYxYXXXXXyyy xxxxxxyXXYYYYXYXYxYXXXXXyyy xxxxxxyXYYXYxYXXXXyyyyxyy xxxxxxyXYYXYxYXXXXXyxyyyyxy xxxxxxxyXYYXYxYXXXXXyyxyyyy xxxxxxyXyyyxYxYXYxYXXXXXyyy xxxxxxyXYYXYxYXXXXXYYXyXy xxxxxxyXYYXYxYXXXXXYYYXyXyy xxxxxxyXYYXYxYXXXXYxyyyyyyy xxxxxyXyxyyxYXXXXXyyyyxYYYY xxxxxxyXYYXYxyyyxYXXXXyyy xxxxxyXyxyyxyyyxYXXXXXYYY xxxxxxyXYYXYxYXyyyyxYXXXyyy xxxxxyXyxyyxYXyyyyxYXXXXYYY xxxxxxyXYYXYxYXXyyyyxYXXyyy xxxxxyXyxyyxYXXyyyyxYXXXYYY xxxxxyXyxyyxYXXXyyyyxYXXYYY xxxxxxyXYYXYxYXXXyyyyxYXyyy xxxxxyXyxyyxYXXXXyyyyxYXYYY xxxxxxyXYYXYxYXXXXXyyXyXYYY xxxxxxyXYYXYxYXXXXXyXyXYY xxxxxxyXYYXyyyxYxxYXXXXXyyy xxxxxxyXYYXyyxYxyxYXXXXXyyy xxxxxxyXYYXYxyyxYxyXXXXXyyy xxxxxxYXyXYYXYYXYxYXXXXXyyy xxxxxxyXYYXyxYxyyxYXXXXXyyy xxxxxxyXYYXYxyxYxyyXXXXXyyy xxxxxxYYXyXYXYYXYxYXXXXXyyy xxxxxxyXYxYxyyyXYxYXXXXXyyy xxxxxxyXYYYxyyyxYXXXXXyyy xxxxxxyXYYXYxxYxyyyXXXXXyyy xxxxxxYYYXyXXYYXYxYXXXXXyyy xxxxxxyXYYXYxYYxyyyyXXXXyyy xxxxxyXyxyyxYYxyyyyXXXXXYYY xxxxxxyXYYXYxYXYxyyyyXXXyyy xxxxxyXyxyyxYXYxyyyyXXXXYYY xxxxxxyXYYXYxYXXYxyyyyXXyyy xxxxxyXyxyyxYXXYxyyyyXXXYYY xxxxxyXyxyyxYXXXYxyyyyXXYYY xxxxxxyXYYXYxYXXXYxyyyyXyyy xxxxxyXyxyyxYXXXXYxyyyyXYYY
+# Round 43 extracap: node 2366536 re-explores component 143378 (node 171808, depth 3) of class xxxxxyXyxxyyyxyyyxyyyxyyy from xxxxxyXyxxyyyXYxYXXXXXyxY at cap 35: ball 1088 words; words <= L already in the component 13, in other components 0, NEW 13: xxxxxyXyxYYYXXYYYYYXXXXXyyy xxxxxxyyyyyxYYYXXYxYXXXXyyy xxxxxyXyxYYYXXXYYYYYXXXXyyy xxxxxyyyyyxxYYYXXYxYXXXXyyy xxxxxyXYYYXYYXXYxYXXXXyyy xxxxxyXyxYYYXXYxYXXXyyyyxyy xxxxxyXyxYYYXXYxYXXXXYYXyXy xxxxxyXyxyyxYxYXXYxYXXXXyyy xxxxxyXyxYYYXXYxyyyxYXXXyyy xxxxyXyxxyyyXYxyyyxYXXXXYYY xxxxxyXyxYYYXXYxYXXXXyXyXYY xxxxxyXyxYxYxyyXXYxYXXXXyyy xxxxxyXyxYYYXYxyyyxYXXXXyyy
+# Round 43 extracap: node 2366537 re-explores component 145145 (node 179187, depth 3) of class xxxxyXYYxYXXXYXyXyy from xxxxxyxxxyXyxYXXXXY at cap 35: ball 84 words; words <= L already in the component 5, in other components 0, NEW 1: xxxxyxxxyXyyyxYXXXXYxYYxYxy
+# Round 43 extracap: node 2366538 re-explores component 146828 (node 186524, depth 3) of class xxxxyXyxxxyyyxyyyxyyyxyyy from xxxxyXyxxxyyyXXYxYXXXXyxY at cap 35: ball 1089 words; words <= L already in the component 13, in other components 0, NEW 14: xxxxyXyxxYYYXXXYYYYYXXXXyyy xxxxxyyyyyxxYYYXXXYxYXXXyyy xxxxyyyyyxxxYYYXXXYxYXXXyyy xxxxyXyxxYYYXXXXYYYYYXXXyyy xxxxyXyxYYYYXYYXXXYxYXXXyyy xxxxyXyxxYYYXXXYxYXXyyyyxyy xxxxyXyxxYYYXXXYxYXXXYYXyXy xxxxyXyxxyyxYxYXXXYxYXXXyyy xxxxyXyxxYYYXXXYxyyyxYXXyyy xxxyXyxxxyyyXXYxyyyxYXXXYYY xxxxyXyxxYYYXXXYxYXXXyXyXYY xxxxyXyxxYxYxyyXXXYxYXXXyyy xxxxyXyxxYYYXXYxyyyxYXXXyyy xxxxyXYYYXyxYYYXXXYxYXXXyyy
+# Round 43 extracap: node 2366539 re-explores component 150716 (node 202137, depth 3) of class xxxxxxyXXXXXyXXXXXyXYXYYY from xxxxxxxxxxxyy at cap 35: ball 63 words; words <= L already in the component 9, in other components 0, NEW 1: xxxxxxyxyyXyyyxyxYxxxxYXYYY
+# Round 43 extracap: node 2366540 re-explores component 150717 (node 202138, depth 3) of class xxxxxxyXXXXXyXXXXXyXYYYXY from xxxxxxxxxxxyy at cap 35: ball 62 words; words <= L already in the component 9, in other components 0, NEW 1: xxxxxxyxyyXyxyyyxYxxxxYYYXY
+# Round 43 extracap: node 2366541 re-explores component 150962 (node 202390, depth 3) of class xxxxxxyXXXXXyXXXXXyXYYYXy from xxxxxxxxxxxYY at cap 35: ball 66 words; words <= L already in the component 13, in other components 0, NEW 1: xxxxxxyxYYXYxyyyxYxxxxYYYXy
+# Round 43 extracap: node 2366542 re-explores component 151538 (node 202982, depth 3) of class xxxxxyxyxYxxxxyyxYxxxxyyxY from xxxxxxxxxxxyy at cap 35: ball 119 words; words <= L already in the component 0, in other components 6, NEW 15: xxxxxxyyyXYYxyxyxYxxxxyXY xxxxxxxyyyXYXYXyyxYxxxxxyxY xxxxxxxyyXyXYYxyxyxYxxxxyXY xxxxxyyxyXYYxyxyxYxxxxyXY xxxxxxyyxyXYXYXyyxYxxxxxyxY xxxxyXYxxxxyyxxyXYYxyxyxY xxxxxyxYxxxxxyyxxyXYXYXyyxY xxxxyXYxxxyyxxxyXYYxyxyxY xxxxxyxYxxxxyyxxxyXYXYXyyxY xxxxyXYxxyyxxxxyXYYxyxyxY xxxxxyxYxxxyyxxxxyXYXYXyyxY xxxxxyXYYxyxyxYxxxxyXYxyy xxxxxyxYxxyyxxxxxyXYXYXyyxY xxxxxxyXYXYXyyxYxxxxxyxYxyy xxxxxxxyXYYxyxyxYxxxxyXYXyy
+# Round 43 extracap: node 2366543 re-explores component 151825 (node 203273, depth 3) of class xxxxxyxxxxxyxxxxxyxYYYxyyy from xxxxxxxxxxxyy at cap 35: ball 82 words; words <= L already in the component 10, in other components 0, NEW 6: xxxxxxxYxyyyxxxxxYYXyyyXY xxxxxyyxYYYXyyyxxxxyxYYYxyy xxxxyxYYYxyyxxxxyyxxYYYXyyy xxxxyxYYYxyyxxxyyxxxYYYXyyy xxxxyxYYYxyyxxyyxxxxYYYXyyy xxxxxYYYXyyyxxxxyxYYYxyyxyy
+# Round 43 extracap: node 2366544 re-explores component 152412 (node 203862, depth 3) of class xxxxxxyxxxxxxyxxxxxYYxyXyXy from xxxxxxxxxxxyy at cap 35: ball 59 words; words <= L already in the component 6, in other components 0, NEW 4: xxxxxYYxyXyxxxyyxYxYxYXyyxy xxxxxYYxyXyxxyyxxYxYxYXyyxy xxxxxYYxyXyxyyxxxYxYxYXyyxy xxxxxYYxyXyyyxxxxYxYxYXyyxy
+# Round 43 extracap: node 2366545 re-explores component 155158 (node 206623, depth 3) of class xxxxxxyXYXyXXXXYYXyXXXXYYXy from xxxxxxxxxxxyy at cap 35: ball 66 words; words <= L already in the component 7, in other components 0, NEW 2: xxxxxxyXyxxxxYxyxYxxyyXYYXy xxxxxxyXyxxxxYxyxYXyyxxYYXy
+# Round 43 extracap: node 2366546 re-explores component 155380 (node 206846, depth 3) of class xxxxxxyXYXYXXXXyyXYXXXXyyXY from xxxxxxxxxxxYY at cap 35: ball 54 words; words <= L already in the component 5, in other components 0, NEW 1: xxxxxxyXYYYxxxxyxyxYYYxyyXY
+# Round 43 extracap: node 2366548 re-explores component 156973 (node 208442, depth 3) of class xxxxxxyXyXyXXXXYYXyXXXXYYXy from xxxxxxxxxxxYY at cap 35: ball 49 words; words <= L already in the component 1, in other components 0, NEW 2: xxxxxxyXyyyxxxxYxYxYxYYYYXy xxxxxxyXyyyxxxxYxYxYYYxYYXy
+# Round 43 extracap: node 2366624 re-explores component 176027 (node 265274, depth 3) of class xxxxyXXXYYYYXyyxxyyyy from xxxYXYXYXYXXYYYYXyyxxyyyy at cap 35: ball 1998 words; words <= L already in the component 0, in other components 28, NEW 1: xxyyyyxxYYYYXyyxyyxyyxyyxyy
+# Round 43 extracap: node 2366625 re-explores component 177546 (node 270329, depth 3) of class xxxyXXyxYxyyxYXXyxYxyyxYXXy from xxxyXXYxYXXyxYxyyxYXXy at cap 35: ball 413 words; words <= L already in the component 9, in other components 0, NEW 1: xxyXXyxYxyyxyyxYXXYxxyXYYXy
+# Round 43 extracap: node 2366706 re-explores component 228096 (node 405722, depth 3) of class xxxxyXXyxyyxyXyXyXyXXYYXY from xxxYxyXXyxyyxyXyXyXXYYXY at cap 35: ball 17 words; words <= L already in the component 5, in other components 0, NEW 1: xxyXXyxyyxxYXYYXYxxYXXYXYxy
+# Round 43 extracap: node 2366744 re-explores component 276396 (node 521823, depth 3) of class xxxxyXXyXyxYxxYXXXXyyXYYYY from xxxxyXXyXYYYxYXXXXyyXYYYY at cap 35: ball 616 words; words <= L already in the component 8, in other components 0, NEW 1: xxxxxxYXXXXyyyyxyyxyyxyyxYY
+# Round 43 extracap: node 2366809 re-explores component 288982 (node 575336, depth 3) of class xxxyXXyXyxYxxYXXXYxyXYYYXy from xxxyXXyXYYYYYxYXXXYxyyyxYXy at cap 35: ball 618 words; words <= L already in the component 8, in other components 0, NEW 1: xxxxxYXXXYxyyyxyyxyyxyyxYXy
+# Round 43 extracap: node 2366813 re-explores component 291076 (node 583535, depth 3) of class xxxyyxxxyyxxyyxYYxYXyXYYxyy from xxxyyxxyyxYYxyxYXyXYYxyy at cap 35: ball 14 words; words <= L already in the component 5, in other components 0, NEW 1: xxyyxYxyXyxyXYYXYxYXyXYYxyy
+# Round 43 extracap: node 2366844 re-explores component 297669 (node 610768, depth 3) of class xxxxxxyxyXYXXXXXXyyyyyXYYYY from xxxxxxyxYYYXXXXXyyyyyXYYYY at cap 35: ball 282 words; words <= L already in the component 9, in other components 0, NEW 1: xxxxxxyXXXXyyyyyXyXyXyXYYYY
+# Round 43 extracap: node 2366859 re-explores component 303438 (node 626984, depth 3) of class xxxxxyXXXXyyyyxxYxyXyXXYYYY from xxxxxyXXXXyyyyxYYYXyXXYYYY at cap 35: ball 280 words; words <= L already in the component 7, in other components 0, NEW 1: xxxxxyxyxyxyXXXXyyyyyXXYYYY
+# Round 43 extracap: node 2366868 re-explores component 304369 (node 630290, depth 3) of class xxxxxyxyXYXXXXXYYYYxyXXyyyy from xxxxxyxYYYXXXXYYYYxyXXyyyy at cap 35: ball 281 words; words <= L already in the component 7, in other components 0, NEW 1: xxxxxyXXXYYYYxyXyXyXyXXyyyy
+# Round 43 extracap: node 2366878 re-explores component 308758 (node 643000, depth 3) of class xxxxyXXXYxyyyxxYxyXyXXYYYXy from xxxxyXXXYxyyyxYYYXyXXYYYXy at cap 35: ball 282 words; words <= L already in the component 9, in other components 0, NEW 1: xxxxyxyxyxyXXXYxyyyyXXYYYXy
+# Round 43 extracap: node 2366887 re-explores component 309626 (node 645061, depth 3) of class xxxxyxyXYXXXXyxYYYxyXXyyyXY from xxxxyxYYYXXXyxYYYxyXXyyyXY at cap 35: ball 282 words; words <= L already in the component 10, in other components 0, NEW 1: xxxxyXXyxYYYxyXyXyXyXXyyyXY
+# Round 43 extracap: node 2366891 re-explores component 319278 (node 666969, depth 3) of class xxxxxxxyxyyXyXyXyXYXYXXXXXy from xxxxxxyxyyXyXyXYXYXXXXXyxY at cap 35: ball 13 words; words <= L already in the component 4, in other components 0, NEW 1: xxxxxxxyxyxYYXYXXXXXXXYXYxy
+# Round 43 extracap: node 2366893 re-explores component 322629 (node 674947, depth 3) of class xxxxxxxyXXXXXXYYxxyyy from xxxxxxyXXXXXXYYxxyyXYXYXYXy at cap 35: ball 2013 words; words <= L already in the component 0, in other components 19, NEW 1: xxyxxyxxyxxyyyXYYYXXyyXYY
+# Round 43 extracap: node 2366905 re-explores component 372609 (node 783310, depth 3) of class xxxxxxyXXXXyyyyyxYYYY from xxxxxxyXXXXyyyyXYXYXYXYYY at cap 35: ball 2013 words; words <= L already in the component 14, in other components 0, NEW 1: xxxxxxyxxyxxyxxyxxyXXXXyy
+# Round 43 extracap: node 2366906 re-explores component 375115 (node 789420, depth 3) of class xxxxxxxyXXXXXYYYYxyyyyy from xxxxxxxyXXXXXYYYXYXYXYXyyyy at cap 35: ball 720 words; words <= L already in the component 2, in other components 0, NEW 1: xxxxxxxyxxyxxyxxyxxyXXXXXyy
+# Round 43 extracap: node 2366910 re-explores component 376736 (node 793331, depth 3) of class xxxxxxyxYxyxYYXyXYXXXXXyxYY from xxxxxxyyXyXYXyXYXXXXXyxYY at cap 35: ball 101 words; words <= L already in the component 4, in other components 0, NEW 1: xxxxxyxYXXXXXyyXYXyyXYXyyXY
+# Round 43 extracap: node 2366911 re-explores component 381163 (node 802185, depth 3) of class xxxxyxxyxxyxxyXXyyXXXyxxYY from xxxxyxxyxxyXXyyXXXyXYxxYY at cap 35: ball 22 words; words <= L already in the component 7, in other components 0, NEW 2: xxxxyXXyyXXXyXyyxYxYxxxYY xxxxyXXyyXXYxYxYxyyXyXyxxYY
+# Round 43 extracap: node 2366914 re-explores component 383129 (node 806305, depth 3) of class xxxxxxxyXXXXyxxxxxxxyXXXXyy from xxxxxYXYxyXXXXyy at cap 35: ball 230 words; words <= L already in the component 2, in other components 0, NEW 24: xxxxxxxyxxxyxYXYxyXXXXyyyyy xxxxxxxyxxYxyXXXXyyxyyy xxxxxYXYxyxxxyxxxyXXXXyyyyy xxxxxYXYxyxxyxxxyXXXXyyyxyy xxxxxYXYxyxyxxxyXXXXyyyxxyy xxxxxYXYxyyxxxyXXXXyyyxxxyy xxxxYXXXYXXYXYxyXXXXY xxxxxxxyxxyxyXXXXXy xxxxYXXXYxYXYxyXXXXyyXXXYYY xxxxYXXXYYXYxyXXXXyyXXYYY xxxxYXXXYXYXYxyXXXXyyXYYY xxxxYXXXYXXXYXYxyXXXXyyxYYY xxxxxxxyxYXYXXXXXXyy xxxxYXXXYXyxyxxyXXXXYY xxxxYXXXYxyxyxxyXXXXyXXYYY xxxxYXXyxxyXXXXyXYYY xxxxYXXXYXXyxyxxyXXXXyxYYY xxxxxxxyxxyXXYXXXXXXXYYYXy xxxxxYXYXXYXyxxxyXXXXyyyxY xxxxxYXYXXYxyxxxyXXXXyyyXY xxxxxxxyxYxxyXXXXyyyxyy xxxxxxxyxYXYxyxxxyXXXXyyyyy xxxxxxyxyXYXyxxxyXXXXyyyxYY xxxxxxyxyXYxyxxxyXXXXyyyXYY
+# Round 43 extracap: node 2366925 re-explores component 414501 (node 862960, depth 3) of class xxxxxxyyyXyXyxYYYYxxxxxYYYY from xxxxxYYYXyyyyXyXyxYYYY at cap 35: ball 75 words; words <= L already in the component 6, in other components 0, NEW 1: xxxxxxyyyxyyyyXYxYxYYYXYYYY
+# Round 43 extracap: node 2366954 re-explores component 419016 (node 870454, depth 4) of class xxxxyxYxyxYxyxYxyxYYYY from xxxxxxYxY at cap 35: ball 3742 words; words <= L already in the component 40, in other components 0, NEW 35: xxxxxxxxxxYxxYXXXyyyyXYXYYY xxxxxxxYxxYYYYxxxyXYXXXXyyy xxxxyxYXXXyyyyXYxxxxYxYxYYY xxxxyxYXXXyyyyXYxxxYxYxxYYY xxxxyxYXXXyyyyXYxxYxYxxxYYY xxxxyxYXXXyyyyXYxYxYxxxxYYY xxxxxYYYxxxxyxYXXXyyyyXYYxY xxxxxxxYXXXyyyyXYXYYYxxxxxY xxxxxxxyxYYYYxxxyXYXXXXyyxY xxxxxxxYYYYxxxyXYXXXXyyyxxY xxxxxxYXXyyyyXYXYYYxxxxyxYY xxxxxxYxxyxYYYYxxxyXYXXXXyy xxxxxxYxyxyxYYYYxxxyXYXXXXy xxxxxxYxyyXYXYYYxxxxyxYXXXy xxxxxxYxyXYXYYYxxxxyxYXXXyy xxxxxYxYYXYYYxxxxyxYXXXyyyy xxxxxYxYYXXXXyyyxyxYYYYxxxy xxxxxYxYXXXyyyxyxYYYYxxxyXY xxxxyxYXXXyyyyxxxxYxYxYXYYY xxxxyXyXyXXXXYXXXyyyyXYXYYY xxxxyxYXXXyyyyxxxYxYxxYXYYY xxxxyXXyXyXXXYXXXyyyyXYXYYY xxxxyxYXXXyyyyxxYxYxxxYXYYY xxxxyXXXyXyXXYXXXyyyyXYXYYY xxxxyxYXXXyyyyxYxYxxxxYXYYY xxxxyXXXXyXyXYXXXyyyyXYXYYY xxxxxyyyxyxYYYYxxxyXYXXXYxY xxxxxyyyyXYXYYYxxxxyxYXXYxY xxxxxxyxyxYYYYxxxyXYXXXXyxY xxxxxxyyXYXYYYxxxxyxYXXXyxY xxxxxxyXYXYYYxxxxyxYXXXyyxY xxxxxxYXXXyyyxyxYYYYxxxyXYY xxxxxxYXXyyyxyxYYYYxxxyXYXY xxxxxxYXyyyxyxYYYYxxxyXYXXY xxxxxxYXyyyyXYXYYYxxxxyxYXY
+# Round 43 extracap: node 2366955 re-explores component 420572 (node 873060, depth 4) of class xxyxYxyxYXyXYXyXYXyXYXyXYY from xxxxxyy at cap 35: ball 1103 words; words <= L already in the component 6, in other components 0, NEW 1: xxxyXyXYXXyyxYxYxxyxYxyxYXy
+# Round 43 extracap: node 2366956 re-explores component 422584 (node 876272, depth 4) of class xxxxyXyxyXyxyXyxyXYYYXYXy from xyxyyyyyy at cap 35: ball 311 words; words <= L already in the component 5, in other components 0, NEW 1: xxxxyXyXXXYxyxyyyxxyyXYXy
+# Round 43 extracap: node 2366958 re-explores component 425057 (node 881411, depth 4) of class xxyxYxYxyXYXyXYXyXYXyXYXyy from xxxxxYY at cap 35: ball 1101 words; words <= L already in the component 0, in other components 3, NEW 1: xxxYXyXYXXYYxyxyxxyxYxYxyXY
+# Round 43 extracap: node 2366960 re-explores component 427369 (node 884318, depth 4) of class xxxyxYYXXYYXXYYXXYYXXyxyy from xyxyxyxyxyyy at cap 38: ball 622 words; words <= L already in the component 0, in other components 1, NEW 1: xxxyxxxyyXYXXXYxyxyxyXyxyy
+# Round 43 extracap: node 2366961 re-explores component 445962 (node 904764, depth 4) of class xxxyxyxYxyxYxyxYxyxYxyyyXY from xxxxxxyxy at cap 35: ball 486 words; words <= L already in the component 5, in other components 0, NEW 8: xxxyxyyxYYxYxyyyXYxxxyyXYXY xxxyxyxYYxxxyxyyxYYYXyXyyXY xxxxxyXXyxYYxYxyyyXYxxxyyXY xxxyyXYXYxxyxyxyxYYxYxyyyXY xxxyxyxYYxxyxyxyxYYYXyXyyXY xxxyyXYXYxyxyxxyxYYxYxyyyXY xxxyxyxYYxyxyxxyxYYYXyXyyXY xxxxxYXXXyxYYxYxyyyXYxxxyyy
+# Round 43 extracap: node 2367242 re-explores component 460379 (node 924356, depth 4) of class xxxxxxyXXXXYxyy from xxxxxxyxyXYXYXXXXXYxyyxYxyxyy at cap 35: ball 20000 words (BUDGET HIT); words <= L already in the component 0, in other components 344, NEW 1: xyyxYxyyxYxyyxYxyyXYYXyXY
+# Round 43 extracap: node 2367358 re-explores component 468498 (node 939189, depth 4) of class xxxxxxyxxxxxxYXXXXXXyXyxYYY from xxxxxxxYYYxxxxxxyxxxxxxY at cap 35: ball 43 words; words <= L already in the component 2, in other components 0, NEW 1: xxxxxxxYYXXXXXXyyyXYxyyXYxY
+# Round 43 extracap: node 2367359 re-explores component 469125 (node 942983, depth 4) of class xxxxxxyyxYxYYYxxxxxyyXyXYYY from xxxxxyyyxYxYYYxxxxxYxxxxxY at cap 35: ball 4 words; words <= L already in the component 2, in other components 0, NEW 1: xxxxxxyXyXYYYxxxxxxYxxxxxxY
+# Round 43 extracap: node 2368131 re-explores component 478743 (node 957524, depth 4) of class xxxxxyXXXXXyxYYXyxYXXXXyyXY from xxxxxyyXXXXXyxYYXyxYY at cap 35: ball 25 words; words <= L already in the component 5, in other components 0, NEW 1: xxxxxYYYXyXYxyyXYxxxxYxyyXY
+# Round 43 extracap: node 2368192 re-explores component 530751 (node 1039599, depth 4) of class xxxxxxxyXXXXXyyyyxYYY from xxxxxxxyXXXXXyyyXYXYXYXYY at cap 35: ball 2022 words; words <= L already in the component 14, in other components 0, NEW 1: xxxxxxxyxxyxxyxxyxxyXXXXXyy
+# Round 43 extracap: node 2368326 re-explores component 577247 (node 1112227, depth 4) of class xxxxxyxyxYxyxYYXyXyXYXyXYXy from xxxxxyyxxxxxyyxYxyyXYXyXYXy at cap 35: ball 13 words; words <= L already in the component 3, in other components 0, NEW 1: xyxyxYxyxYYXyyxYxyyXYXyXYXY
+# Round 43 extracap: node 2368363 re-explores component 653171 (node 1225043, depth 4) of class xxxxxxyXXXXYYXyXyyxYxYxyy from xxxxxxyXXXXYYXyXyXYXYXYYxyy at cap 35: ball 266 words; words <= L already in the component 4, in other components 0, NEW 1: xxxxxxyxxyxxyxxyXXXXYYXyyy
+# Round 43 extracap: node 2368383 re-explores component 660365 (node 1235814, depth 4) of class xxxxxyXXXXyyxYxxyyxYXyXYY from xxxxxxyxyxyXXXXyyxYxyXYY at cap 35: ball 11 words; words <= L already in the component 3, in other components 0, NEW 1: xyXYYXyXYYXyXYYXyXYYxyyxY
+# Round 43 extracap: node 2368553 re-explores component 795848 (node 1435083, depth 4) of class xxxxyxYYxxxxYXXXXyyXyyXYxYY from xxxxyXYxYYxxxxyyxYY at cap 35: ball 14 words; words <= L already in the component 3, in other components 0, NEW 1: xxxxyyxYYxYYxxxxyyXyXYxYY
+# Round 43 extracap: node 2368671 re-explores component 833565 (node 1491236, depth 5) of class xxxxxyyxYYYXYXYxyyyxxxxxyyy from xxxxxyyxYYYXYXYxyyyXYXyy at cap 35: ball 80 words; words <= L already in the component 5, in other components 0, NEW 1: xxxxxyyxYYYxYYYXyxyxyyyXy
+# Round 43 extracap: node 2368675 re-explores component 833797 (node 1491510, depth 5) of class xxxxxyyxxxxxyyxYXYXYYYxyyyy from xxxxxyyxYXYXYYYxyyyyXYXy at cap 35: ball 75 words; words <= L already in the component 5, in other components 0, NEW 1: xxxxxYYXyyyxyxyXYYxYYYxyyyy
+# Round 43 extracap: node 2368880 re-explores component 880647 (node 1551676, depth 5) of class xxxxxxyXXXXXYYYYxyyyyyy from xxxxxYXYXYXYXXXXYYYYxyyyyyy at cap 35: ball 720 words; words <= L already in the component 2, in other components 0, NEW 1: xxYYYYxyyxyyxyyxyyxyyyyyy
+# Round 43 extracap: node 2368913 re-explores component 886593 (node 1558506, depth 5) of class xxxxxyXXXXyyyyxxyyXYYYY from xxxxYXYXYXYXXXyyyyxxyyXYYYY at cap 35: ball 722 words; words <= L already in the component 2, in other components 0, NEW 1: xxyyxyyxyyxyyxyyXYYYYxxyyyy
+# Round 43 extracap: node 2368926 re-explores component 892269 (node 1565724, depth 5) of class xxxxxxxyXXXXyyyxyxYYY from xxxxxxxyxxxyXXXXyyyXYXXYXYY at cap 35: ball 281 words; words <= L already in the component 3, in other components 0, NEW 1: xxxxxxxyxxxyxxxyxxxyXXXXy
+# Round 43 extracap: node 2368998 re-explores component 903510 (node 1579118, depth 5) of class xxxxxyXXXYYXXyXyyxYxYxxyy from xxxxxyXXXYYXXyXyXYXYXYYxxyy at cap 35: ball 266 words; words <= L already in the component 2, in other components 0, NEW 1: xxxxxyxxyxxyxxyXXXYYXXyxyy
+# Round 43 extracap: node 2369000 re-explores component 909002 (node 1585578, depth 5) of class xxxxyxyxYYXYXXXXyyXYxxxYY from xxxxyxyxYxYxYYXXXXyyXXXyxYY at cap 35: ball 267 words; words <= L already in the component 2, in other components 0, NEW 1: xxxxyXXXyyXXXyXXyXXyXXyxYY
+# Round 43 extracap: node 2369003 re-explores component 912957 (node 1590398, depth 5) of class xxxxyXXYYXXXyXyyxYxYxxxyy from xxxxyXXYYXXXyXyXYXYXYYxxxyy at cap 35: ball 266 words; words <= L already in the component 2, in other components 0, NEW 1: xxxxyxxyxxyxxyXXYYXXXyxxyy
+# Round 43 extracap: node 2369010 re-explores component 1043262 (node 1749014, depth 5) of class xxxyxyxyxyXXYxYYxYXXyyXyyXy from xxxyxyxyXXYxYYxYXYXyyXyyXy at cap 35: ball 12 words; words <= L already in the component 3, in other components 0, NEW 1: xxxyXXYxYYxYXXyXyxYxxyXyyXy
+# Round 43 extracap: node 2369011 re-explores component 1050435 (node 1757606, depth 5) of class xxxyXyxyyxyXXyXyXyXyxYXYYXY from xxYxyXyxyyxyXXyXyXyxYXYYXY at cap 35: ball 12 words; words <= L already in the component 3, in other components 0, NEW 1: xxxyxyXYXXXyxyyxyXXyxYXYYXY
+# Round 43 extracap: node 2369014 re-explores component 1080413 (node 1792715, depth 5) of class xxxxxxyXXXyxyyyxyxYYYXY from xxxxxxyXXXyxyyyXYXXYXXYXYYXY at cap 35: ball 108 words; words <= L already in the component 1, in other components 0, NEW 1: xxxxxxyxxxyxxxyxxxyXXXyxyXY
+# Round 43 extracap: node 2369017 re-explores component 1087540 (node 1801640, depth 5) of class xxxxxyxyxYYXYXXXXXYYYxxyy from xxxxxyxyxYxYxYYXXXXXYYXXyyy at cap 35: ball 266 words; words <= L already in the component 2, in other components 0, NEW 1: xxxxxyXXXXYYXXyXXyXXyXXyyy
+# Round 43 extracap: node 2369078 re-explores component 1167559 (node 1899331, depth 6) of class xxxxxxyXYXyXYXyxYxyxYxyxYY from xxxYXXyyXYXyXYXyXXYxyxYxyxY at cap 35: ball 29 words; words <= L already in the component 3, in other components 0, NEW 1: xxxyyXYXyXYXyXXYxyxYxyxYXXY
+# Round 43 extracap: node 2369092 re-explores component 1171650 (node 1904856, depth 6) of class xxxxxxxxyXYYXyXYXyXYxyxYxyy from xxxxYXyXYXyxYxyxYxyyxYxy at cap 35: ball 21 words; words <= L already in the component 4, in other components 0, NEW 1: xxxxYXXyXYYXyXYXyXXYxyxYxyy
+# Round 43 extracap: node 2369404 re-explores component 1545961 (node 2334833, depth 11) of class xxxxxyxyyyxYxyxYxyXYXyXYYY from xxxxyyyxYxyxYXyXYXyXYYYxxxy at cap 35: ball 24 words; words <= L already in the component 2, in other components 0, NEW 1: xxxyXyyyxYxyxYXXyXYXyXYYYXY
+# Round 43 extracap: node 2369405 re-explores component 1556545 (node 2346370, depth 12) of class xxxxxxxxyXYxyxYxyyXYYXyXYXy from xxxxxyxYxyyxYYXyXYXyxYxy at cap 35: ball 21 words; words <= L already in the component 4, in other components 0, NEW 1: xxxxYXXyXYxyxYxyyXXYYXyXYXy
+# Round 43 extracap: node 2369406 re-explores component 1572459 (node 2363786, depth 17) of class xxxxxyxyyXYXyXYYxyyxYxyxYY from xxxxyyXYXyXYYXyyxYxyxYYxxxy at cap 35: ball 24 words; words <= L already in the component 2, in other components 0, NEW 1: xxxyXyyXYXyXYYXXyyxYxyxYYXY
+
+## c8: phase 2
+# round42 famfromsig: signature /tmp/claude-0/s/481689775154/scratchpad/exact46/c8/sig_cap.txt, classes /tmp/claude-0/s/481689775154/scratchpad/exact46/c8/cls_cap.txt, exacttorus=1 symconnect=1 |ref|=12 famtest cap 31 budget 100000 max 20000 show 100000
+# signature read: components 1575241, nodes 2369669, end states 1318360, classes with a component 1327998 (class dump: 1327998 classes); 5.9s
+# family test (cap 31, budget 100000): classes 1327998 (Stab infinite/large: 1), (component pair, tau) triples 7141260, with g outside D 2483: connected (FAMESC) 0, not connected (FAMOPEN) 2483, skipped by --famtestmax 0; 125.0s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 2483, connected 0, fallbacks to the directed search (words > 60) 0
+# Round 42 famfromsig: classes with |Stab(W)| > 1: 612 (elements 1228); total 130.9s
+# FAMOPEN 2483 FAMESC 0
+
+## c8: FAM lines not in Round 45's list (exact45/q3cap/fam45.sorted)
+FAMOPEN W xxxxxyxxYYXXXXXYxyXXyXXy s1 xxxxxxyXYXXXXXYxxYxxY tau - -> xxxxxxyXYXXXXXYxxYxxY s2 xxxxxxYXXXXXYxxxxxxYXXXXXYxxY g 3,2,-4,-3 (cap 31, budget 100000)
+FAMOPEN W xxxxxyxxYYXXXXXYxyXXyXXy s1 xxxxxxyXyXXYXXXXXYxxYxxYxYxxY tau - -> xxxxxxyXyXXYXXXXXYxxYxxYxYxxY s2 xxxxxxYXXXXXYxxxxxxYXXXXXYxxY g 3,2,-4,-3 (cap 31, budget 100000)
+## c8: Round 45 FAM lines gone
+
+## c8b: classes and caps (W CAP)
+xxxxxxxxxxyXXXXXXyXXXXXYYY 35
+xxxxxxxxxyyxxyy 40
+xxxxxxxxyXYYXyXYXyXYxyxYxyy 35
+xxxxxxxxyXYxyxYxyyXYYXyXYXy 35
+xxxxxxxxyxYxxxxyy 35
+xxxxxxxyXXXXXXYYxxyyy 35
+xxxxxxxyXXXXXYYYYxyyyyy 35
+xxxxxxxyXXXXXyyyyxYYY 35
+xxxxxxxyXXXXYYYxyxyyy 35
+xxxxxxxyXXXXyxxxxxxxyXXXXyy 35
+xxxxxxxyXXXXyyyxyxYYY 35
+xxxxxxxyxYYxYYxYYxYYYXXXXXy 35
+xxxxxxxyxYxyxYxxxxxYXyXYY 35
+xxxxxxxyxyyXyXyXyXYXYXXXXXy 35
+xxxxxxyXXXXXXyyxYYYY 35
+xxxxxxyXXXXXYXyyXXXXXY 37
+xxxxxxyXXXXXYYYYxyyyyyy 35
+xxxxxxyXXXXXYYxyxyy 35
+xxxxxxyXXXXXyXXXXXyXYXYYY 35
+xxxxxxyXXXXXyXXXXXyXYYYXY 35
+xxxxxxyXXXXXyXXXXXyXYYYXy 35
+xxxxxxyXXXXXyyxyxYY 35
+xxxxxxyXXXXYYXYXyXyXyXyyxyy 35
+xxxxxxyXXXXYYXyXyyxYxYxyy 35
+xxxxxxyXXXXYYYYxYYxYYxYYxyy 35
+xxxxxxyXXXXYxyy 35
+xxxxxxyXXXXyyyyyXyXyXyXYYYY 35
+xxxxxxyXXXXyyyyyxYYYY 35
+xxxxxxyXXXyxYYxyxyyXY 35
+xxxxxxyXXXyxyyyxyxYYYXY 35
+xxxxxxyXYXYXXXXyyXYXXXXyyXY 35
+xxxxxxyXYXyXXXXYYXyXXXXYYXy 35
+xxxxxxyXYXyXYXyxYxyxYxyxYY 35
+xxxxxxyXYYXyxYxyyxYXXXXXyyy 35
+xxxxxxyXYYYxyyyxYXXXXXyyy 35
+xxxxxxyXyXyXXXXYYXyXXXXYYXy 35
+xxxxxxyXyxyyyxyyyxyyyxyyy 35
+xxxxxxyxYxyxYYXyXYXXXXXyxYY 35
+xxxxxxyxxxxxxYXXXXXXyXyxYYY 35
+xxxxxxyxxxxxxyxxxxxYYxyXyXy 35
+xxxxxxyxyXYXXXXXXyyyyyXYYYY 35
+xxxxxxyxyxYxxxxxYXXXXXXyXYY 35
+xxxxxxyyxYxYYYxxxxxyyXyXYYY 35
+xxxxxxyyyXyXyxYYYYxxxxxYYYY 35
+xxxxxyXXXXXyxYYXyxYXXXXyyXY 35
+xxxxxyXXXXYYXXyXXyXXyXXyyy 35
+xxxxxyXXXXyyxYxxyyxYXyXYY 35
+xxxxxyXXXXyyyyxxYxyXyXXYYYY 35
+xxxxxyXXXXyyyyxxyyXYYYY 35
+xxxxxyXXXYYXXyXyyxYxYxxyy 35
+xxxxxyXXXYYYYxyXyXyXyXXyyyy 35
+xxxxxyXXXyxYYYxYYxYYxYYxyXY 35
+xxxxxyXXyxYYYxYYYxYYYxYYY 35
+xxxxxyXYYXXYYXXYYXXYXyy 36
+xxxxxyXyxYYYYXyxYYYYXyxYYY 35
+xxxxxyXyxxyyyxyyyxyyyxyyy 35
+xxxxxyXyxyyxYXXXXXyyyyxYYYY 35
+xxxxxyxYXXXXXyyXYXyyXYXyyXY 35
+xxxxxyxxxxxyxxxxxyxYYYxyyy 35
+xxxxxyxxyxxyxxyXXXyyXXyxYY 35
+xxxxxyxyXYXXXXXYYYYxyXXyyyy 35
+xxxxxyxyxYYXYXXXXXYYYxxyy 35
+xxxxxyxyxYxxxxyyxYxxxxyyxY 35
+xxxxxyxyxYxyxYYXyXyXYXyXYXy 35
+xxxxxyxyxyxyXXXXyyyyyXXYYYY 35
+xxxxxyxyyXYXyXYYxyyxYxyxYY 35
+xxxxxyxyyyxYxyxYxyXYXyXYYY 35
+xxxxxyyXYYYXyyyxxxxxyyy 35
+xxxxxyyxYXXXXYxyy 40
+xxxxxyyxYYYXYXYxyyyxxxxxyyy 35
+xxxxxyyxxxxxyyxYXYXYYYxyyyy 35
+xxxxyXXXYYXXXyXXyXXyXXyxyy 35
+xxxxyXXXYYYYXyyxxyyyy 35
+xxxxyXXXYxxYYxxYY 36
+xxxxyXXXYxyyxxYxyyXYYXy 35
+xxxxyXXXYxyyyxxYxyXyXXYYYXy 35
+xxxxyXXYYXXXyXyyxYxYxxxyy 35
+xxxxyXXYYXXYYXXYYXy 36
+xxxxyXXyXyxYxxYXXXXyyXYYYY 35
+xxxxyXXyxyyxyXyXyXyXXYYXY 35
+xxxxyXYYXXYYXXYYXXYxyyy 36
+xxxxyXYYxYXXXYXyXyy 35
+xxxxyXyxxxyyyxyyyxyyyxyyy 35
+xxxxyXyxyXyxyXyxyXYYYXYXy 35
+xxxxyxYYxxxxYXXXXyyXyyXYxYY 35
+xxxxyxYxyxYxyxYxyxYYYY 35
+xxxxyxxYYXXXYYXXXYYXXXy 36
+xxxxyxxyxxyxxyXXyyXXXyxxYY 35
+xxxxyxyXYXXXXyxYYYxyXXyyyXY 35
+xxxxyxyxYYXYXXXXyyXYxxxYY 35
+xxxxyxyxYxyxYxyxYxyxYYXyyy 35
+xxxxyxyxyxyXXXYxyyyyXXYYYXy 35
+xxxxyxyyXXYYXXYYXXYYXXY 36
+xxxxyyxYXXYYXXYYXXYYXyy 36
+xxxxyyxyXYYXyyxyXYY 35
+xxxxyyyxyXYYYXyyyxyXYYY 35
+xxxyXXyXyxYxxYXXXYxyXYYYXy 35
+xxxyXXyxYxyyxYXXyxYxyyxYXXy 35
+xxxyXXyyXXyyXXyyXYxYY 38
+xxxyXXyyXXyyXXyyXYxxYYY 36
+xxxyXYYXXYYXXYYXXYxyy 36
+xxxyXyxxxYYxYxyyXXXYxYY 37
+xxxyXyxyyxyXXyXyXyXyxYXYYXY 35
+xxxyxYYXXYYXXYYXXYYXXyxyy 38
+xxxyxyxYxyxYxyxYxyxYxyyyXY 35
+xxxyxyxyxyXXYxYYxYXXyyXyyXy 35
+xxxyyxxxyyxxyyxYYxYXyXYYxyy 35
+xxyXXyyXXyyXXyyXYxxYY 38
+xxyxYYXXYYXXYYXXYxyXXyy 36
+xxyxYYXXYYXXYYXXYxyyXXy 36
+xxyxYxYxyXYXyXYXyXYXyXYXyy 35
+xxyxYxyxYXyXYXyXYXyXYXyXYY 35
+
+## c8b: segment summary (open43/open46 stdout '#' lines after the resume)
+# Round 43 extracap: BFS queue exhausted after 2366492 nodes; listed classes 112, found 112; components re-explored 2915
+# Round 43 extracap: re-explorations 2915, new words <= L added to their components 268, words met in other components 742460
+# nodes 2369669 (by depth: 1:1690 2:156142 3:711251 4:568296 5:460755 6:195801 7:132126 8:60550 9:33437 10:17903 11:11548 12:6689 13:4575 14:2966 15:1863 16:1360 17:915 18:616 19:345 20:206 21:151 22:80 23:69 24:63 25:84 26:41 27:43 28:38 29:31 30:18 31:13 32:1 33:3; by kind: plain:2235231 torus-reentry:131523 extracap:2915), classes 1327998, frozen-family searches 1578156 (hit budget: 120; skipped as explored components: 791513), states 12096016, recorded states 5684044
+# hub classes met 5; hub nodes 11; Lemma-S T(2,.) partner tests 29: R in D 26, R outside D 3 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 0, undecided (HUBOPEN) 3; extra membership searches 0; hub reading checks failed 0
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 0), words 124054, block sequences 124052; re-entries into a known family skipped 131521, spawns into a known family 1185145, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 0; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 1561801, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 120 in the new frame) 0; time 6427.6s
+# signature: components 1575241 (budget-full 120), classes with a component 1327998, (class, double coset D F Stab(W)) pairs 1328974, distinct T(2,.) end states 1318360, nodes not processed (depth/maxnodes) 0
+# re-explorations: 2915, at the ball budget: 120
+# budget hits by class:
+    120 of class xxxxxyyxYXXXXYxyy
+
+## c8b: re-explorations with new words <= 27
+# Round 43 extracap: node 2366492 re-explores component 2 (node 2, depth 1) of class xxxxxxyXXXXYxyy from xyxyxyxyxY at cap 35: ball 49520 words; words <= L already in the component 0, in other components 553, NEW 1: xyyxYxyyxYxyyxYxyyXYYXyXY
+# Round 43 extracap: node 2366496 re-explores component 312 (node 312, depth 1) of class xxxxxxyXXXXXXyyxYYYY from xyxYYYY at cap 35: ball 14701 words; words <= L already in the component 210, in other components 0, NEW 1: xyyxYYxYYxYYxYYYYxyyyyXYY
+# Round 43 extracap: node 2366501 re-explores component 3102 (node 3205, depth 2) of class xxxxxyxYXXXXXyyXYXyyXYXyyXY from xxxxxxYXXXXyxYY at cap 35: ball 24 words; words <= L already in the component 5, in other components 0, NEW 1: xxxxxxyxYxyxYYXyXYXXXXXyxYY
+# Round 43 extracap: node 2366502 re-explores component 4004 (node 4178, depth 2) of class xxxxyyxyXYYXyyxyXYY from xyyxYYYxyyyyXYY at cap 35: ball 522 words; words <= L already in the component 0, in other components 11, NEW 6: xxxxxyyxxyyyyyXYYXyyxYYXYY xxxxxyyxyyyXYYXyyxYYxyyXYY xxxxxyyxyyyyXYYXyyxYYxyXYY xyXYYXyyyyXYYxyyxYYYYXYYXyy xxxxxyyxyyyyXYYXXXXyyxYYYYY xxxxxyyxyyyyyXYYXyyxYYYY
+# Round 43 extracap: node 2366504 re-explores component 6930 (node 7215, depth 2) of class xxxxxxyXYYYxyyyxYXXXXXyyy from xxxxxyXYYYXXXXXy at cap 35: ball 45 words; words <= L already in the component 7, in other components 0, NEW 1: xxxxxxyXyxyyyxyyyxyyyxyyy
+# Round 43 extracap: node 2366506 re-explores component 16707 (node 17422, depth 2) of class xxxxxxyXXXXYYYYxYYxYYxYYxyy from xxxxxyXXXXXYYYYxyy at cap 35: ball 18 words; words <= L already in the component 6, in other components 0, NEW 1: xxxxYXXYXyxyxxyXXXXYYYYxyy
+# Round 43 extracap: node 2366507 re-explores component 21182 (node 22134, depth 2) of class xxxxxyXyxyyxYXXXXXyyyyxYYYY from xxxxxyXyyXXXXXYYYY at cap 35: ball 11 words; words <= L already in the component 6, in other components 0, NEW 1: xxxxxxyXyxyyyxyyyxyyyxyyy
+# Round 43 extracap: node 2366508 re-explores component 23061 (node 24089, depth 2) of class xxxxyXXXYxyyxxYxyyXYYXy from xxxxxxxyxyxyxyXXXYxyy at cap 35: ball 18 words; words <= L already in the component 0, in other components 3, NEW 1: xyyxYxyyxYxyyxYxyyXYYXyXY
+# Round 43 extracap: node 2366509 re-explores component 24642 (node 25759, depth 2) of class xxxxxxxyxYYxYYxYYxYYYXXXXXy from xxxxxxyxYYYXXXXXXy at cap 35: ball 23 words; words <= L already in the component 6, in other components 0, NEW 1: xxxxxyxYYYXXXXXyxxyxyXYXXY
+# Round 43 extracap: node 2366510 re-explores component 25077 (node 26217, depth 2) of class xxxxxyXXXyxYYYxYYxYYxYYxyXY from xxxxyXXXXyxYYYxyXY at cap 35: ball 15 words; words <= L already in the component 5, in other components 0, NEW 1: xxxYXXYXyxyxxyXXXyxYYYxyXY
+# Round 43 extracap: node 2366511 re-explores component 31026 (node 32502, depth 2) of class xxxxxxyXYYXyxYxyyxYXXXXXyyy from xxxxxxyXYYXyXXXXXY at cap 35: ball 18 words; words <= L already in the component 6, in other components 0, NEW 1: xxxxxxyXyxyyyxyyyxyyyxyyy
+# Round 43 extracap: node 2366512 re-explores component 41848 (node 43982, depth 2) of class xxxxxxyxyxYxxxxxYXXXXXXyXYY from xxxxxxxyxYxxxxxYY at cap 35: ball 23 words; words <= L already in the component 3, in other components 0, NEW 1: xxxxxxyxyXXXXXyXYXYXYYxyyxY
+# Round 43 extracap: node 2366513 re-explores component 47933 (node 50423, depth 2) of class xxxxxyyXYYYXyyyxxxxxyyy from xxxxxyyxYxyyXYYYXyyy at cap 35: ball 2068 words; words <= L already in the component 26, in other components 0, NEW 1: xxxxxyxyXYYYXyyyXYYYxyyyxy
+# Round 43 extracap: node 2366519 re-explores component 92061 (node 103549, depth 2) of class xxxxyyyxyXYYYXyyyxyXYYY from xxxxxxxxxyyyyyyyyXYYY at cap 35: ball 53 words; words <= L already in the component 2, in other components 0, NEW 4: xxxxxxyyyxYXyyyyXYYY xxyyyxYXyyyXYYYxyyyxYXYYY xxyyyxYXYYYxyyyxYYXyyyyXYYY xxxxxyyyxyyyyyyyyXYYYxxxYYY
+# Round 43 extracap: node 2366520 re-explores component 92448 (node 104017, depth 2) of class xxxxxxyXXXXyyyyyXyXyXyXYYYY from xxxxxyXXXXXyyyyyXYYYY at cap 35: ball 13 words; words <= L already in the component 3, in other components 0, NEW 1: xxxxxxyxyXYXXXXXXyyyyyXYYYY
+# Round 43 extracap: node 2366521 re-explores component 94603 (node 106684, depth 2) of class xxxxxyxyxyxyXXXXyyyyyXXYYYY from xxxxxyXXXXyyyyxyXYYYY at cap 35: ball 12 words; words <= L already in the component 3, in other components 0, NEW 1: xxxxxyXXXXyyyyxxYxyXyXXYYYY
+# Round 43 extracap: node 2366522 re-explores component 94902 (node 107213, depth 2) of class xxxxxyXyxYYYYXyxYYYYXyxYYY from xxxxxyXyxYYYYXXXyxYYY at cap 35: ball 1111 words; words <= L already in the component 17, in other components 0, NEW 1: xxxxxyXyxYYXYXyXXXXXyyyXYxy
+# Round 43 extracap: node 2366523 re-explores component 95044 (node 107473, depth 2) of class xxxxxyXXXYYYYxyXyXyXyXXyyyy from xxxxyXXXXYYYYxyXXyyyy at cap 35: ball 13 words; words <= L already in the component 3, in other components 0, NEW 1: xxxxxyxyXYXXXXXYYYYxyXXyyyy
+# Round 43 extracap: node 2366524 re-explores component 97223 (node 110499, depth 2) of class xxxxyxyxyxyXXXYxyyyyXXYYYXy from xxxxyXXXYxyyyxyXYYYXy at cap 35: ball 12 words; words <= L already in the component 3, in other components 0, NEW 1: xxxxyXXXYxyyyxxYxyXyXXYYYXy
+# Round 43 extracap: node 2366525 re-explores component 100934 (node 115138, depth 2) of class xxxxxxyXXXXYYXYXyXyXyXyyxyy from xxxxxyXXXXXYYXYXyyxyy at cap 35: ball 13 words; words <= L already in the component 3, in other components 0, NEW 1: xxxxxxyxyXYXXXXXXYYXYXyyxyy
+# Round 43 extracap: node 2366526 re-explores component 126250 (node 143289, depth 2) of class xxxxxyxxyxxyxxyXXXyyXXyxYY from xxxxxyXXXyyXyxxYY at cap 35: ball 21 words; words <= L already in the component 7, in other components 0, NEW 2: xxxxxyXXXyyXXyXyyxYxYxxYY xxxxxyXXXyyXYxYxYxyyXyXyxYY
+# Round 43 extracap: node 2366527 re-explores component 126425 (node 143471, depth 2) of class xxxxxyXXXXYYXXyXXyXXyXXyyy from xxxxxYXXXXYYYxxyy at cap 35: ball 24 words; words <= L already in the component 8, in other components 0, NEW 2: xxxxxyxyxYYXYXXXXXYYYxxyy xxxxYXYXYXyyxyxyXXXXYYXXyyy
+# Round 43 extracap: node 2366528 re-explores component 127153 (node 144242, depth 2) of class xxxxyXXXYYXXXyXXyXXyXXyxyy from xxxxYXXXYYXYxxxyy at cap 35: ball 22 words; words <= L already in the component 7, in other components 0, NEW 2: xxxxyxyxYYXYXXXXYYXYxxxyy xxxyyxxxYXYXYYxyxyxyXXXYYXY
+# Round 43 extracap: node 2366532 re-explores component 139779 (node 157357, depth 2) of class xxxxyxyxYxyxYxyxYxyxYYXyyy from xyxYxyxYxyxYYXyyyXY at cap 35: ball 315 words; words <= L already in the component 8, in other components 0, NEW 1: xxxxyxyxYYXXXXYYYxyyxxxxyyy
+# Round 43 extracap: node 2366533 re-explores component 139942 (node 157550, depth 2) of class xxxxxxxxxxyXXXXXXyXXXXXYYY from xxxxxYxyXXXXyyy at cap 35: ball 111 words; words <= L already in the component 11, in other components 0, NEW 1: xxxxxYxxyyyXyXXXXXYYYxyyy
+# Round 43 extracap: node 2366534 re-explores component 140104 (node 157786, depth 2) of class xxxxxyXXyxYYYxYYYxYYYxYYY from xxxxxyxYXXXXYYY at cap 35: ball 1117 words; words <= L already in the component 14, in other components 0, NEW 11: xxxxxyXXyyyyXyyyXYxYXXXXYYY xxxxxyXXyyyyXYxxYXXXYYYYxYY xxxxxyXXyyyyXYxYXyyyXXXXYYY xxxxxYYYxyXyyyyXYxxYXXXXYYY xxxxxyXXYYxyxyyXYxxYXXXXYYY xxxxxyXXyyyyXYxxYXXXXyyXYXY xxxxxyXXYxyxyXYxxYXXXXYYY xxxxxyXXyyxyxYYXYxxYXXXXYYY xxxxxyXXyyyyXYxxxYYYYXXXYYY xxxxyXXyxYYYYxxxYYYYXXXXyyy xxxxxyXXyyyyXYxxYXXXXYXYXyy
+# Round 43 extracap: node 2366535 re-explores component 141881 (node 164883, depth 3) of class xxxxxxyXyxyyyxyyyxyyyxyyy from xxxxxxyXyxyyxYXXXXXXyxY at cap 35: ball 1142 words; words <= L already in the component 13, in other components 0, NEW 45: xxxxxxyXYYXYYYYYXXXXXXyyy xxxxxxxyyXYxYXXXXXyyy xxxxxxyXYYXXYYYYYXXXXXyyy xxxxxxyyyyyxYYYXYxYXXXXXyyy xxxxxxyXYXYYYYXXYxYXXXXXyyy xxxxxxyXXYYYYXYXYxYXXXXXyyy xxxxxxyXYYXYxYXXXXyyyyxyy xxxxxxyXYYXYxYXXXXXyxyyyyxy xxxxxxxyXYYXYxYXXXXXyyxyyyy xxxxxxyXyyyxYxYXYxYXXXXXyyy xxxxxxyXYYXYxYXXXXXYYXyXy xxxxxxyXYYXYxYXXXXXYYYXyXyy xxxxxxyXYYXYxYXXXXYxyyyyyyy xxxxxyXyxyyxYXXXXXyyyyxYYYY xxxxxxyXYYXYxyyyxYXXXXyyy xxxxxyXyxyyxyyyxYXXXXXYYY xxxxxxyXYYXYxYXyyyyxYXXXyyy xxxxxyXyxyyxYXyyyyxYXXXXYYY xxxxxxyXYYXYxYXXyyyyxYXXyyy xxxxxyXyxyyxYXXyyyyxYXXXYYY xxxxxyXyxyyxYXXXyyyyxYXXYYY xxxxxxyXYYXYxYXXXyyyyxYXyyy xxxxxyXyxyyxYXXXXyyyyxYXYYY xxxxxxyXYYXYxYXXXXXyyXyXYYY xxxxxxyXYYXYxYXXXXXyXyXYY xxxxxxyXYYXyyyxYxxYXXXXXyyy xxxxxxyXYYXyyxYxyxYXXXXXyyy xxxxxxyXYYXYxyyxYxyXXXXXyyy xxxxxxYXyXYYXYYXYxYXXXXXyyy xxxxxxyXYYXyxYxyyxYXXXXXyyy xxxxxxyXYYXYxyxYxyyXXXXXyyy xxxxxxYYXyXYXYYXYxYXXXXXyyy xxxxxxyXYxYxyyyXYxYXXXXXyyy xxxxxxyXYYYxyyyxYXXXXXyyy xxxxxxyXYYXYxxYxyyyXXXXXyyy xxxxxxYYYXyXXYYXYxYXXXXXyyy xxxxxxyXYYXYxYYxyyyyXXXXyyy xxxxxyXyxyyxYYxyyyyXXXXXYYY xxxxxxyXYYXYxYXYxyyyyXXXyyy xxxxxyXyxyyxYXYxyyyyXXXXYYY xxxxxxyXYYXYxYXXYxyyyyXXyyy xxxxxyXyxyyxYXXYxyyyyXXXYYY xxxxxyXyxyyxYXXXYxyyyyXXYYY xxxxxxyXYYXYxYXXXYxyyyyXyyy xxxxxyXyxyyxYXXXXYxyyyyXYYY
+# Round 43 extracap: node 2366536 re-explores component 143378 (node 171808, depth 3) of class xxxxxyXyxxyyyxyyyxyyyxyyy from xxxxxyXyxxyyyXYxYXXXXXyxY at cap 35: ball 1088 words; words <= L already in the component 13, in other components 0, NEW 13: xxxxxyXyxYYYXXYYYYYXXXXXyyy xxxxxxyyyyyxYYYXXYxYXXXXyyy xxxxxyXyxYYYXXXYYYYYXXXXyyy xxxxxyyyyyxxYYYXXYxYXXXXyyy xxxxxyXYYYXYYXXYxYXXXXyyy xxxxxyXyxYYYXXYxYXXXyyyyxyy xxxxxyXyxYYYXXYxYXXXXYYXyXy xxxxxyXyxyyxYxYXXYxYXXXXyyy xxxxxyXyxYYYXXYxyyyxYXXXyyy xxxxyXyxxyyyXYxyyyxYXXXXYYY xxxxxyXyxYYYXXYxYXXXXyXyXYY xxxxxyXyxYxYxyyXXYxYXXXXyyy xxxxxyXyxYYYXYxyyyxYXXXXyyy
+# Round 43 extracap: node 2366537 re-explores component 145145 (node 179187, depth 3) of class xxxxyXYYxYXXXYXyXyy from xxxxxyxxxyXyxYXXXXY at cap 35: ball 84 words; words <= L already in the component 5, in other components 0, NEW 1: xxxxyxxxyXyyyxYXXXXYxYYxYxy
+# Round 43 extracap: node 2366538 re-explores component 146828 (node 186524, depth 3) of class xxxxyXyxxxyyyxyyyxyyyxyyy from xxxxyXyxxxyyyXXYxYXXXXyxY at cap 35: ball 1089 words; words <= L already in the component 13, in other components 0, NEW 14: xxxxyXyxxYYYXXXYYYYYXXXXyyy xxxxxyyyyyxxYYYXXXYxYXXXyyy xxxxyyyyyxxxYYYXXXYxYXXXyyy xxxxyXyxxYYYXXXXYYYYYXXXyyy xxxxyXyxYYYYXYYXXXYxYXXXyyy xxxxyXyxxYYYXXXYxYXXyyyyxyy xxxxyXyxxYYYXXXYxYXXXYYXyXy xxxxyXyxxyyxYxYXXXYxYXXXyyy xxxxyXyxxYYYXXXYxyyyxYXXyyy xxxyXyxxxyyyXXYxyyyxYXXXYYY xxxxyXyxxYYYXXXYxYXXXyXyXYY xxxxyXyxxYxYxyyXXXYxYXXXyyy xxxxyXyxxYYYXXYxyyyxYXXXyyy xxxxyXYYYXyxYYYXXXYxYXXXyyy
+# Round 43 extracap: node 2366539 re-explores component 150716 (node 202137, depth 3) of class xxxxxxyXXXXXyXXXXXyXYXYYY from xxxxxxxxxxxyy at cap 35: ball 63 words; words <= L already in the component 9, in other components 0, NEW 1: xxxxxxyxyyXyyyxyxYxxxxYXYYY
+# Round 43 extracap: node 2366540 re-explores component 150717 (node 202138, depth 3) of class xxxxxxyXXXXXyXXXXXyXYYYXY from xxxxxxxxxxxyy at cap 35: ball 62 words; words <= L already in the component 9, in other components 0, NEW 1: xxxxxxyxyyXyxyyyxYxxxxYYYXY
+# Round 43 extracap: node 2366541 re-explores component 150962 (node 202390, depth 3) of class xxxxxxyXXXXXyXXXXXyXYYYXy from xxxxxxxxxxxYY at cap 35: ball 66 words; words <= L already in the component 13, in other components 0, NEW 1: xxxxxxyxYYXYxyyyxYxxxxYYYXy
+# Round 43 extracap: node 2366542 re-explores component 151538 (node 202982, depth 3) of class xxxxxyxyxYxxxxyyxYxxxxyyxY from xxxxxxxxxxxyy at cap 35: ball 119 words; words <= L already in the component 0, in other components 6, NEW 15: xxxxxxyyyXYYxyxyxYxxxxyXY xxxxxxxyyyXYXYXyyxYxxxxxyxY xxxxxxxyyXyXYYxyxyxYxxxxyXY xxxxxyyxyXYYxyxyxYxxxxyXY xxxxxxyyxyXYXYXyyxYxxxxxyxY xxxxyXYxxxxyyxxyXYYxyxyxY xxxxxyxYxxxxxyyxxyXYXYXyyxY xxxxyXYxxxyyxxxyXYYxyxyxY xxxxxyxYxxxxyyxxxyXYXYXyyxY xxxxyXYxxyyxxxxyXYYxyxyxY xxxxxyxYxxxyyxxxxyXYXYXyyxY xxxxxyXYYxyxyxYxxxxyXYxyy xxxxxyxYxxyyxxxxxyXYXYXyyxY xxxxxxyXYXYXyyxYxxxxxyxYxyy xxxxxxxyXYYxyxyxYxxxxyXYXyy
+# Round 43 extracap: node 2366543 re-explores component 151825 (node 203273, depth 3) of class xxxxxyxxxxxyxxxxxyxYYYxyyy from xxxxxxxxxxxyy at cap 35: ball 82 words; words <= L already in the component 10, in other components 0, NEW 6: xxxxxxxYxyyyxxxxxYYXyyyXY xxxxxyyxYYYXyyyxxxxyxYYYxyy xxxxyxYYYxyyxxxxyyxxYYYXyyy xxxxyxYYYxyyxxxyyxxxYYYXyyy xxxxyxYYYxyyxxyyxxxxYYYXyyy xxxxxYYYXyyyxxxxyxYYYxyyxyy
+# Round 43 extracap: node 2366544 re-explores component 152412 (node 203862, depth 3) of class xxxxxxyxxxxxxyxxxxxYYxyXyXy from xxxxxxxxxxxyy at cap 35: ball 59 words; words <= L already in the component 6, in other components 0, NEW 4: xxxxxYYxyXyxxxyyxYxYxYXyyxy xxxxxYYxyXyxxyyxxYxYxYXyyxy xxxxxYYxyXyxyyxxxYxYxYXyyxy xxxxxYYxyXyyyxxxxYxYxYXyyxy
+# Round 43 extracap: node 2366545 re-explores component 155158 (node 206623, depth 3) of class xxxxxxyXYXyXXXXYYXyXXXXYYXy from xxxxxxxxxxxyy at cap 35: ball 66 words; words <= L already in the component 7, in other components 0, NEW 2: xxxxxxyXyxxxxYxyxYxxyyXYYXy xxxxxxyXyxxxxYxyxYXyyxxYYXy
+# Round 43 extracap: node 2366546 re-explores component 155380 (node 206846, depth 3) of class xxxxxxyXYXYXXXXyyXYXXXXyyXY from xxxxxxxxxxxYY at cap 35: ball 54 words; words <= L already in the component 5, in other components 0, NEW 1: xxxxxxyXYYYxxxxyxyxYYYxyyXY
+# Round 43 extracap: node 2366548 re-explores component 156973 (node 208442, depth 3) of class xxxxxxyXyXyXXXXYYXyXXXXYYXy from xxxxxxxxxxxYY at cap 35: ball 49 words; words <= L already in the component 1, in other components 0, NEW 2: xxxxxxyXyyyxxxxYxYxYxYYYYXy xxxxxxyXyyyxxxxYxYxYYYxYYXy
+# Round 43 extracap: node 2366624 re-explores component 176027 (node 265274, depth 3) of class xxxxyXXXYYYYXyyxxyyyy from xxxYXYXYXYXXYYYYXyyxxyyyy at cap 35: ball 1998 words; words <= L already in the component 0, in other components 28, NEW 1: xxyyyyxxYYYYXyyxyyxyyxyyxyy
+# Round 43 extracap: node 2366625 re-explores component 177546 (node 270329, depth 3) of class xxxyXXyxYxyyxYXXyxYxyyxYXXy from xxxyXXYxYXXyxYxyyxYXXy at cap 35: ball 413 words; words <= L already in the component 9, in other components 0, NEW 1: xxyXXyxYxyyxyyxYXXYxxyXYYXy
+# Round 43 extracap: node 2366706 re-explores component 228096 (node 405722, depth 3) of class xxxxyXXyxyyxyXyXyXyXXYYXY from xxxYxyXXyxyyxyXyXyXXYYXY at cap 35: ball 17 words; words <= L already in the component 5, in other components 0, NEW 1: xxyXXyxyyxxYXYYXYxxYXXYXYxy
+# Round 43 extracap: node 2366744 re-explores component 276396 (node 521823, depth 3) of class xxxxyXXyXyxYxxYXXXXyyXYYYY from xxxxyXXyXYYYxYXXXXyyXYYYY at cap 35: ball 616 words; words <= L already in the component 8, in other components 0, NEW 1: xxxxxxYXXXXyyyyxyyxyyxyyxYY
+# Round 43 extracap: node 2366809 re-explores component 288982 (node 575336, depth 3) of class xxxyXXyXyxYxxYXXXYxyXYYYXy from xxxyXXyXYYYYYxYXXXYxyyyxYXy at cap 35: ball 618 words; words <= L already in the component 8, in other components 0, NEW 1: xxxxxYXXXYxyyyxyyxyyxyyxYXy
+# Round 43 extracap: node 2366813 re-explores component 291076 (node 583535, depth 3) of class xxxyyxxxyyxxyyxYYxYXyXYYxyy from xxxyyxxyyxYYxyxYXyXYYxyy at cap 35: ball 14 words; words <= L already in the component 5, in other components 0, NEW 1: xxyyxYxyXyxyXYYXYxYXyXYYxyy
+# Round 43 extracap: node 2366844 re-explores component 297669 (node 610768, depth 3) of class xxxxxxyxyXYXXXXXXyyyyyXYYYY from xxxxxxyxYYYXXXXXyyyyyXYYYY at cap 35: ball 282 words; words <= L already in the component 9, in other components 0, NEW 1: xxxxxxyXXXXyyyyyXyXyXyXYYYY
+# Round 43 extracap: node 2366859 re-explores component 303438 (node 626984, depth 3) of class xxxxxyXXXXyyyyxxYxyXyXXYYYY from xxxxxyXXXXyyyyxYYYXyXXYYYY at cap 35: ball 280 words; words <= L already in the component 7, in other components 0, NEW 1: xxxxxyxyxyxyXXXXyyyyyXXYYYY
+# Round 43 extracap: node 2366868 re-explores component 304369 (node 630290, depth 3) of class xxxxxyxyXYXXXXXYYYYxyXXyyyy from xxxxxyxYYYXXXXYYYYxyXXyyyy at cap 35: ball 281 words; words <= L already in the component 7, in other components 0, NEW 1: xxxxxyXXXYYYYxyXyXyXyXXyyyy
+# Round 43 extracap: node 2366878 re-explores component 308758 (node 643000, depth 3) of class xxxxyXXXYxyyyxxYxyXyXXYYYXy from xxxxyXXXYxyyyxYYYXyXXYYYXy at cap 35: ball 282 words; words <= L already in the component 9, in other components 0, NEW 1: xxxxyxyxyxyXXXYxyyyyXXYYYXy
+# Round 43 extracap: node 2366887 re-explores component 309626 (node 645061, depth 3) of class xxxxyxyXYXXXXyxYYYxyXXyyyXY from xxxxyxYYYXXXyxYYYxyXXyyyXY at cap 35: ball 282 words; words <= L already in the component 10, in other components 0, NEW 1: xxxxyXXyxYYYxyXyXyXyXXyyyXY
+# Round 43 extracap: node 2366891 re-explores component 319278 (node 666969, depth 3) of class xxxxxxxyxyyXyXyXyXYXYXXXXXy from xxxxxxyxyyXyXyXYXYXXXXXyxY at cap 35: ball 13 words; words <= L already in the component 4, in other components 0, NEW 1: xxxxxxxyxyxYYXYXXXXXXXYXYxy
+# Round 43 extracap: node 2366893 re-explores component 322629 (node 674947, depth 3) of class xxxxxxxyXXXXXXYYxxyyy from xxxxxxyXXXXXXYYxxyyXYXYXYXy at cap 35: ball 2013 words; words <= L already in the component 0, in other components 19, NEW 1: xxyxxyxxyxxyyyXYYYXXyyXYY
+# Round 43 extracap: node 2366905 re-explores component 372609 (node 783310, depth 3) of class xxxxxxyXXXXyyyyyxYYYY from xxxxxxyXXXXyyyyXYXYXYXYYY at cap 35: ball 2013 words; words <= L already in the component 14, in other components 0, NEW 1: xxxxxxyxxyxxyxxyxxyXXXXyy
+# Round 43 extracap: node 2366906 re-explores component 375115 (node 789420, depth 3) of class xxxxxxxyXXXXXYYYYxyyyyy from xxxxxxxyXXXXXYYYXYXYXYXyyyy at cap 35: ball 720 words; words <= L already in the component 2, in other components 0, NEW 1: xxxxxxxyxxyxxyxxyxxyXXXXXyy
+# Round 43 extracap: node 2366910 re-explores component 376736 (node 793331, depth 3) of class xxxxxxyxYxyxYYXyXYXXXXXyxYY from xxxxxxyyXyXYXyXYXXXXXyxYY at cap 35: ball 101 words; words <= L already in the component 4, in other components 0, NEW 1: xxxxxyxYXXXXXyyXYXyyXYXyyXY
+# Round 43 extracap: node 2366911 re-explores component 381163 (node 802185, depth 3) of class xxxxyxxyxxyxxyXXyyXXXyxxYY from xxxxyxxyxxyXXyyXXXyXYxxYY at cap 35: ball 22 words; words <= L already in the component 7, in other components 0, NEW 2: xxxxyXXyyXXXyXyyxYxYxxxYY xxxxyXXyyXXYxYxYxyyXyXyxxYY
+# Round 43 extracap: node 2366914 re-explores component 383129 (node 806305, depth 3) of class xxxxxxxyXXXXyxxxxxxxyXXXXyy from xxxxxYXYxyXXXXyy at cap 35: ball 230 words; words <= L already in the component 2, in other components 0, NEW 24: xxxxxxxyxxxyxYXYxyXXXXyyyyy xxxxxxxyxxYxyXXXXyyxyyy xxxxxYXYxyxxxyxxxyXXXXyyyyy xxxxxYXYxyxxyxxxyXXXXyyyxyy xxxxxYXYxyxyxxxyXXXXyyyxxyy xxxxxYXYxyyxxxyXXXXyyyxxxyy xxxxYXXXYXXYXYxyXXXXY xxxxxxxyxxyxyXXXXXy xxxxYXXXYxYXYxyXXXXyyXXXYYY xxxxYXXXYYXYxyXXXXyyXXYYY xxxxYXXXYXYXYxyXXXXyyXYYY xxxxYXXXYXXXYXYxyXXXXyyxYYY xxxxxxxyxYXYXXXXXXyy xxxxYXXXYXyxyxxyXXXXYY xxxxYXXXYxyxyxxyXXXXyXXYYY xxxxYXXyxxyXXXXyXYYY xxxxYXXXYXXyxyxxyXXXXyxYYY xxxxxxxyxxyXXYXXXXXXXYYYXy xxxxxYXYXXYXyxxxyXXXXyyyxY xxxxxYXYXXYxyxxxyXXXXyyyXY xxxxxxxyxYxxyXXXXyyyxyy xxxxxxxyxYXYxyxxxyXXXXyyyyy xxxxxxyxyXYXyxxxyXXXXyyyxYY xxxxxxyxyXYxyxxxyXXXXyyyXYY
+# Round 43 extracap: node 2366925 re-explores component 414501 (node 862960, depth 3) of class xxxxxxyyyXyXyxYYYYxxxxxYYYY from xxxxxYYYXyyyyXyXyxYYYY at cap 35: ball 75 words; words <= L already in the component 6, in other components 0, NEW 1: xxxxxxyyyxyyyyXYxYxYYYXYYYY
+# Round 43 extracap: node 2366954 re-explores component 419016 (node 870454, depth 4) of class xxxxyxYxyxYxyxYxyxYYYY from xxxxxxYxY at cap 35: ball 3742 words; words <= L already in the component 40, in other components 0, NEW 35: xxxxxxxxxxYxxYXXXyyyyXYXYYY xxxxxxxYxxYYYYxxxyXYXXXXyyy xxxxyxYXXXyyyyXYxxxxYxYxYYY xxxxyxYXXXyyyyXYxxxYxYxxYYY xxxxyxYXXXyyyyXYxxYxYxxxYYY xxxxyxYXXXyyyyXYxYxYxxxxYYY xxxxxYYYxxxxyxYXXXyyyyXYYxY xxxxxxxYXXXyyyyXYXYYYxxxxxY xxxxxxxyxYYYYxxxyXYXXXXyyxY xxxxxxxYYYYxxxyXYXXXXyyyxxY xxxxxxYXXyyyyXYXYYYxxxxyxYY xxxxxxYxxyxYYYYxxxyXYXXXXyy xxxxxxYxyxyxYYYYxxxyXYXXXXy xxxxxxYxyyXYXYYYxxxxyxYXXXy xxxxxxYxyXYXYYYxxxxyxYXXXyy xxxxxYxYYXYYYxxxxyxYXXXyyyy xxxxxYxYYXXXXyyyxyxYYYYxxxy xxxxxYxYXXXyyyxyxYYYYxxxyXY xxxxyxYXXXyyyyxxxxYxYxYXYYY xxxxyXyXyXXXXYXXXyyyyXYXYYY xxxxyxYXXXyyyyxxxYxYxxYXYYY xxxxyXXyXyXXXYXXXyyyyXYXYYY xxxxyxYXXXyyyyxxYxYxxxYXYYY xxxxyXXXyXyXXYXXXyyyyXYXYYY xxxxyxYXXXyyyyxYxYxxxxYXYYY xxxxyXXXXyXyXYXXXyyyyXYXYYY xxxxxyyyxyxYYYYxxxyXYXXXYxY xxxxxyyyyXYXYYYxxxxyxYXXYxY xxxxxxyxyxYYYYxxxyXYXXXXyxY xxxxxxyyXYXYYYxxxxyxYXXXyxY xxxxxxyXYXYYYxxxxyxYXXXyyxY xxxxxxYXXXyyyxyxYYYYxxxyXYY xxxxxxYXXyyyxyxYYYYxxxyXYXY xxxxxxYXyyyxyxYYYYxxxyXYXXY xxxxxxYXyyyyXYXYYYxxxxyxYXY
+# Round 43 extracap: node 2366955 re-explores component 420572 (node 873060, depth 4) of class xxyxYxyxYXyXYXyXYXyXYXyXYY from xxxxxyy at cap 35: ball 1103 words; words <= L already in the component 6, in other components 0, NEW 1: xxxyXyXYXXyyxYxYxxyxYxyxYXy
+# Round 43 extracap: node 2366956 re-explores component 422584 (node 876272, depth 4) of class xxxxyXyxyXyxyXyxyXYYYXYXy from xyxyyyyyy at cap 35: ball 311 words; words <= L already in the component 5, in other components 0, NEW 1: xxxxyXyXXXYxyxyyyxxyyXYXy
+# Round 43 extracap: node 2366958 re-explores component 425057 (node 881411, depth 4) of class xxyxYxYxyXYXyXYXyXYXyXYXyy from xxxxxYY at cap 35: ball 1101 words; words <= L already in the component 0, in other components 3, NEW 1: xxxYXyXYXXYYxyxyxxyxYxYxyXY
+# Round 43 extracap: node 2366960 re-explores component 427369 (node 884318, depth 4) of class xxxyxYYXXYYXXYYXXYYXXyxyy from xyxyxyxyxyyy at cap 38: ball 622 words; words <= L already in the component 0, in other components 1, NEW 1: xxxyxxxyyXYXXXYxyxyxyXyxyy
+# Round 43 extracap: node 2366961 re-explores component 445962 (node 904764, depth 4) of class xxxyxyxYxyxYxyxYxyxYxyyyXY from xxxxxxyxy at cap 35: ball 486 words; words <= L already in the component 5, in other components 0, NEW 8: xxxyxyyxYYxYxyyyXYxxxyyXYXY xxxyxyxYYxxxyxyyxYYYXyXyyXY xxxxxyXXyxYYxYxyyyXYxxxyyXY xxxyyXYXYxxyxyxyxYYxYxyyyXY xxxyxyxYYxxyxyxyxYYYXyXyyXY xxxyyXYXYxyxyxxyxYYxYxyyyXY xxxyxyxYYxyxyxxyxYYYXyXyyXY xxxxxYXXXyxYYxYxyyyXYxxxyyy
+# Round 43 extracap: node 2367358 re-explores component 468498 (node 939189, depth 4) of class xxxxxxyxxxxxxYXXXXXXyXyxYYY from xxxxxxxYYYxxxxxxyxxxxxxY at cap 35: ball 43 words; words <= L already in the component 2, in other components 0, NEW 1: xxxxxxxYYXXXXXXyyyXYxyyXYxY
+# Round 43 extracap: node 2367359 re-explores component 469125 (node 942983, depth 4) of class xxxxxxyyxYxYYYxxxxxyyXyXYYY from xxxxxyyyxYxYYYxxxxxYxxxxxY at cap 35: ball 4 words; words <= L already in the component 2, in other components 0, NEW 1: xxxxxxyXyXYYYxxxxxxYxxxxxxY
+# Round 43 extracap: node 2368131 re-explores component 478743 (node 957524, depth 4) of class xxxxxyXXXXXyxYYXyxYXXXXyyXY from xxxxxyyXXXXXyxYYXyxYY at cap 35: ball 25 words; words <= L already in the component 5, in other components 0, NEW 1: xxxxxYYYXyXYxyyXYxxxxYxyyXY
+# Round 43 extracap: node 2368192 re-explores component 530751 (node 1039599, depth 4) of class xxxxxxxyXXXXXyyyyxYYY from xxxxxxxyXXXXXyyyXYXYXYXYY at cap 35: ball 2022 words; words <= L already in the component 14, in other components 0, NEW 1: xxxxxxxyxxyxxyxxyxxyXXXXXyy
+# Round 43 extracap: node 2368326 re-explores component 577247 (node 1112227, depth 4) of class xxxxxyxyxYxyxYYXyXyXYXyXYXy from xxxxxyyxxxxxyyxYxyyXYXyXYXy at cap 35: ball 13 words; words <= L already in the component 3, in other components 0, NEW 1: xyxyxYxyxYYXyyxYxyyXYXyXYXY
+# Round 43 extracap: node 2368363 re-explores component 653171 (node 1225043, depth 4) of class xxxxxxyXXXXYYXyXyyxYxYxyy from xxxxxxyXXXXYYXyXyXYXYXYYxyy at cap 35: ball 266 words; words <= L already in the component 4, in other components 0, NEW 1: xxxxxxyxxyxxyxxyXXXXYYXyyy
+# Round 43 extracap: node 2368383 re-explores component 660365 (node 1235814, depth 4) of class xxxxxyXXXXyyxYxxyyxYXyXYY from xxxxxxyxyxyXXXXyyxYxyXYY at cap 35: ball 11 words; words <= L already in the component 3, in other components 0, NEW 1: xyXYYXyXYYXyXYYXyXYYxyyxY
+# Round 43 extracap: node 2368553 re-explores component 795848 (node 1435083, depth 4) of class xxxxyxYYxxxxYXXXXyyXyyXYxYY from xxxxyXYxYYxxxxyyxYY at cap 35: ball 14 words; words <= L already in the component 3, in other components 0, NEW 1: xxxxyyxYYxYYxxxxyyXyXYxYY
+# Round 43 extracap: node 2368671 re-explores component 833565 (node 1491236, depth 5) of class xxxxxyyxYYYXYXYxyyyxxxxxyyy from xxxxxyyxYYYXYXYxyyyXYXyy at cap 35: ball 80 words; words <= L already in the component 5, in other components 0, NEW 1: xxxxxyyxYYYxYYYXyxyxyyyXy
+# Round 43 extracap: node 2368675 re-explores component 833797 (node 1491510, depth 5) of class xxxxxyyxxxxxyyxYXYXYYYxyyyy from xxxxxyyxYXYXYYYxyyyyXYXy at cap 35: ball 75 words; words <= L already in the component 5, in other components 0, NEW 1: xxxxxYYXyyyxyxyXYYxYYYxyyyy
+# Round 43 extracap: node 2368880 re-explores component 880647 (node 1551676, depth 5) of class xxxxxxyXXXXXYYYYxyyyyyy from xxxxxYXYXYXYXXXXYYYYxyyyyyy at cap 35: ball 720 words; words <= L already in the component 2, in other components 0, NEW 1: xxYYYYxyyxyyxyyxyyxyyyyyy
+# Round 43 extracap: node 2368913 re-explores component 886593 (node 1558506, depth 5) of class xxxxxyXXXXyyyyxxyyXYYYY from xxxxYXYXYXYXXXyyyyxxyyXYYYY at cap 35: ball 722 words; words <= L already in the component 2, in other components 0, NEW 1: xxyyxyyxyyxyyxyyXYYYYxxyyyy
+# Round 43 extracap: node 2368926 re-explores component 892269 (node 1565724, depth 5) of class xxxxxxxyXXXXyyyxyxYYY from xxxxxxxyxxxyXXXXyyyXYXXYXYY at cap 35: ball 281 words; words <= L already in the component 3, in other components 0, NEW 1: xxxxxxxyxxxyxxxyxxxyXXXXy
+# Round 43 extracap: node 2368998 re-explores component 903510 (node 1579118, depth 5) of class xxxxxyXXXYYXXyXyyxYxYxxyy from xxxxxyXXXYYXXyXyXYXYXYYxxyy at cap 35: ball 266 words; words <= L already in the component 2, in other components 0, NEW 1: xxxxxyxxyxxyxxyXXXYYXXyxyy
+# Round 43 extracap: node 2369000 re-explores component 909002 (node 1585578, depth 5) of class xxxxyxyxYYXYXXXXyyXYxxxYY from xxxxyxyxYxYxYYXXXXyyXXXyxYY at cap 35: ball 267 words; words <= L already in the component 2, in other components 0, NEW 1: xxxxyXXXyyXXXyXXyXXyXXyxYY
+# Round 43 extracap: node 2369003 re-explores component 912957 (node 1590398, depth 5) of class xxxxyXXYYXXXyXyyxYxYxxxyy from xxxxyXXYYXXXyXyXYXYXYYxxxyy at cap 35: ball 266 words; words <= L already in the component 2, in other components 0, NEW 1: xxxxyxxyxxyxxyXXYYXXXyxxyy
+# Round 43 extracap: node 2369010 re-explores component 1043262 (node 1749014, depth 5) of class xxxyxyxyxyXXYxYYxYXXyyXyyXy from xxxyxyxyXXYxYYxYXYXyyXyyXy at cap 35: ball 12 words; words <= L already in the component 3, in other components 0, NEW 1: xxxyXXYxYYxYXXyXyxYxxyXyyXy
+# Round 43 extracap: node 2369011 re-explores component 1050435 (node 1757606, depth 5) of class xxxyXyxyyxyXXyXyXyXyxYXYYXY from xxYxyXyxyyxyXXyXyXyxYXYYXY at cap 35: ball 12 words; words <= L already in the component 3, in other components 0, NEW 1: xxxyxyXYXXXyxyyxyXXyxYXYYXY
+# Round 43 extracap: node 2369014 re-explores component 1080413 (node 1792715, depth 5) of class xxxxxxyXXXyxyyyxyxYYYXY from xxxxxxyXXXyxyyyXYXXYXXYXYYXY at cap 35: ball 108 words; words <= L already in the component 1, in other components 0, NEW 1: xxxxxxyxxxyxxxyxxxyXXXyxyXY
+# Round 43 extracap: node 2369017 re-explores component 1087540 (node 1801640, depth 5) of class xxxxxyxyxYYXYXXXXXYYYxxyy from xxxxxyxyxYxYxYYXXXXXYYXXyyy at cap 35: ball 266 words; words <= L already in the component 2, in other components 0, NEW 1: xxxxxyXXXXYYXXyXXyXXyXXyyy
+# Round 43 extracap: node 2369078 re-explores component 1167559 (node 1899331, depth 6) of class xxxxxxyXYXyXYXyxYxyxYxyxYY from xxxYXXyyXYXyXYXyXXYxyxYxyxY at cap 35: ball 29 words; words <= L already in the component 3, in other components 0, NEW 1: xxxyyXYXyXYXyXXYxyxYxyxYXXY
+# Round 43 extracap: node 2369092 re-explores component 1171650 (node 1904856, depth 6) of class xxxxxxxxyXYYXyXYXyXYxyxYxyy from xxxxYXyXYXyxYxyxYxyyxYxy at cap 35: ball 21 words; words <= L already in the component 4, in other components 0, NEW 1: xxxxYXXyXYYXyXYXyXXYxyxYxyy
+# Round 43 extracap: node 2369404 re-explores component 1545961 (node 2334833, depth 11) of class xxxxxyxyyyxYxyxYxyXYXyXYYY from xxxxyyyxYxyxYXyXYXyXYYYxxxy at cap 35: ball 24 words; words <= L already in the component 2, in other components 0, NEW 1: xxxyXyyyxYxyxYXXyXYXyXYYYXY
+# Round 43 extracap: node 2369405 re-explores component 1556545 (node 2346370, depth 12) of class xxxxxxxxyXYxyxYxyyXYYXyXYXy from xxxxxyxYxyyxYYXyXYXyxYxy at cap 35: ball 21 words; words <= L already in the component 4, in other components 0, NEW 1: xxxxYXXyXYxyxYxyyXXYYXyXYXy
+# Round 43 extracap: node 2369406 re-explores component 1572459 (node 2363786, depth 17) of class xxxxxyxyyXYXyXYYxyyxYxyxYY from xxxxyyXYXyXYYXyyxYxyxYYxxxy at cap 35: ball 24 words; words <= L already in the component 2, in other components 0, NEW 1: xxxyXyyXYXyXYYXXyyxYxyxYYXY
+
+## c8b: phase 2
+# round42 famfromsig: signature /tmp/claude-0/s/481689775154/scratchpad/exact46/c8b/sig_cap.txt, classes /tmp/claude-0/s/481689775154/scratchpad/exact46/c8b/cls_cap.txt, exacttorus=1 symconnect=1 |ref|=12 famtest cap 31 budget 100000 max 20000 show 100000
+# signature read: components 1575241, nodes 2369669, end states 1318360, classes with a component 1327998 (class dump: 1327998 classes); 8.5s
+# family test (cap 31, budget 100000): classes 1327998 (Stab infinite/large: 1), (component pair, tau) triples 7141260, with g outside D 2483: connected (FAMESC) 0, not connected (FAMOPEN) 2483, skipped by --famtestmax 0; 105.9s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 2483, connected 0, fallbacks to the directed search (words > 60) 0
+# Round 42 famfromsig: classes with |Stab(W)| > 1: 612 (elements 1228); total 114.4s
+# FAMOPEN 2483 FAMESC 0
+
+## c8b: FAM lines not in Round 45's list (exact45/q3cap/fam45.sorted)
+FAMOPEN W xxxxxyxxYYXXXXXYxyXXyXXy s1 xxxxxxyXYXXXXXYxxYxxY tau - -> xxxxxxyXYXXXXXYxxYxxY s2 xxxxxxYXXXXXYxxxxxxYXXXXXYxxY g 3,2,-4,-3 (cap 31, budget 100000)
+FAMOPEN W xxxxxyxxYYXXXXXYxyXXyXXy s1 xxxxxxyXyXXYXXXXXYxxYxxYxYxxY tau - -> xxxxxxyXyXXYXXXXXYxxYxxYxYxxY s2 xxxxxxYXXXXXYxxxxxxYXXXXXYxxY g 3,2,-4,-3 (cap 31, budget 100000)
+## c8b: Round 45 FAM lines gone
