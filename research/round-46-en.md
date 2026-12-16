@@ -1,5 +1,7 @@
 # Round 46, track `en`: the torus layer of the E(n) closure — torus balls, BL-T and the seed input
 
+> **Erratum (Round 47).** The "third torus family" reported below (the T(2,5) family with a 52-syllable key, χ = −724, weight 73) is an artifact of a packing overflow in the Round 40 engine: start words of more than 60 letters were stored in 128 bits and unpacked as different words. It is not known to meet E(n) for any n. See [round-47-en.md](round-47-en.md) rows 6–7 and §3.2.
+
 No disproof is claimed. Labels: Lean (theorem name) / proved / computed (reproduction command + independent second check) /
 conjectured / heuristic / external / open. Programs `experiments/round46_en_*`, outputs `results/round46_en_*`, Lean
 `lean/ACResearch/Round46/EnBall.lean`. Work directory of this round: `/tmp/claude-0/s/481689775154/scratchpad/en46` (`$SC`);
