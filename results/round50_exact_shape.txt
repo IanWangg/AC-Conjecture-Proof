@@ -1,0 +1,24 @@
+# Round 50 exact: shape scan of all sigma_max >= 3 lines of R49's split (30,751 lines; seven closures). Reproduction: experiments/round50_exact_runs.sh shape
+# strict shape u = x^a y (x^b y)^3 t, a > b >= 3, |t| <= 6 (up to rotation, inversion, signed letter permutations):
+SHAPE f3_b21_s3_lam2.txt W xxxxxyXXyyxxYxyXY s xxxxxyxxxyxxxyxxxyXXy a b |t| 5 3 3
+SHAPE f3_b21_s3_lam2.txt W xxxxxyXYxyxyyxYxYXy s xxxxxyxxxxyxxxxyxxxxyXYxyy a b |t| 5 4 5
+SHAPE f3_b21_s3_lam5.txt W xxxxxxyxyyxYxYXXy s xxxxxxyXyxxxxyxxxxyxxxxy a b |t| 6 4 2
+# lines scanned 30751 matches 3 strict
+# loose shape (a != b, b >= 2): matches per split file
+#     155 f3_b21_s3_lam2.txt
+#      35 f3_b21_s3_lam5.txt
+#      14 f3_b21_s4.txt
+#      47 v20b_b25_s3_lam2.txt
+#      15 v20b_b25_s3_lam5.txt
+#       5 v20b_b25_s4.txt
+#      48 v20b_b26_s3_lam2.txt
+#      16 v20b_b26_s3_lam5.txt
+#       5 v20b_b26_s4.txt
+#     340 v20b_b27_s3_lam0.txt
+#     101 v20b_b27_s3_lam3.txt
+#      21 v20b_b27_s3_lam6.txt
+#       5 v20b_b27_s4.txt
+#      20 v22_b24_s3_lam1.txt
+#      17 v22_b24_s3_lam4.txt
+#       8 v22_b24_s4.txt
+# lines scanned 30751 matches 852 loose

@@ -1,0 +1,597 @@
+# Round 50 exact: ring check on Round 49's 167 remaining sigma_max = 3 candidates of V22 bwl 24 (L = 28; 46 pairs / 47 lines) and E562 bwl 32 (L = 32; 34 pairs / 89 lines)
+# (the T_3-tileable candidates left UNSEP by R49's S_k search, certificates/round49_exact_sep_k8*.txt).  Reproduction: experiments/round50_exact_runs.sh others.
+# Sections: (1) per-pair verdicts (round50_exact_othtally.py tally); (2) ring check (round50_exact_ring.py test); (3) bead test (round50_exact_singular.py --singonly);
+# (4) second check of the non-singular T_3 tilings (round50_exact_tilecheck.py): 167 / 167 identical.
+## (1) verdicts
+# candidates 167: ring levels {'A': 148, 'B': 2, 'C': 17}; ring-dead but with a bead tiling: 1; singular test run on 167
+# e562_b32 CERT-A pairs 27 lines 80
+# e562_b32 CERT-C pairs 6 lines 8
+# e562_b32 OPEN pairs 1 lines 1
+# v22_b24 CERT-A pairs 38 lines 39
+# v22_b24 CERT-B pairs 1 lines 1
+# v22_b24 CERT-C pairs 7 lines 7
+PAIR CERT-A e562_b32_s3_lam2 W xxxxxyXXXXYYYXYxyyXXyxxxxyXyxyyy u xxxxyXXXy lines 1 candidates 1
+PAIR CERT-A e562_b32_s3_lam2 W xxxxyXXXYXYYXXXyXYYxxxyyxyXY u xxxxyXXXy lines 6 candidates 3
+PAIR CERT-A e562_b32_s3_lam2 W xxxxyXXXYXYYYxxYXXXyyyxyXY u xxxxyXXXy lines 1 candidates 2
+PAIR CERT-A e562_b32_s3_lam2 W xxxxyXXXyXYYxxxyyxYXYYXXXyyxYXY u xxxxyXXXy lines 1 candidates 3
+PAIR CERT-A e562_b32_s3_lam2 W xxxxyXXYXYYXXXyyXXyyxxxYYxxxyyy u xxxxyXXXy lines 1 candidates 2
+PAIR CERT-A e562_b32_s3_lam2 W xxxxyXXYxYXyXXYYYxYYYXXyxyyyXyyy u xxxYXXY lines 1 candidates 1
+PAIR CERT-A e562_b32_s3_lam2 W xxxxyXYYXXXXyyxyxyXXXyxxYYYXYY u xxxxyXXXy lines 1 candidates 1
+PAIR CERT-A e562_b32_s3_lam2 W xxxxyxYXXXYXyxxyyyXyxYYYxYYYXXY u xxxxYXXXY lines 1 candidates 1
+PAIR CERT-A e562_b32_s3_lam2 W xxxxyxxxyxYXXYYYYXyyyyXYXXXYXXy u xxxyxxxyXYXXXYXy lines 1 candidates 1
+PAIR CERT-A e562_b32_s3_lam2 W xxxxyxxxyxxYYYxyyyXyXYXXXYXXy u xxxyxxxyXYXXXYXy lines 1 candidates 1
+PAIR CERT-A e562_b32_s3_lam2 W xxxxyyXXYYXYYYXYxyyyxyyxxYXXyyy u xxxyXXy lines 1 candidates 1
+PAIR CERT-A e562_b32_s3_lam2 W xxxxyyxYXXXYXXyyxxxYYxYXyyXXXYY u xxxxYXXXY lines 1 candidates 1
+PAIR CERT-A e562_b32_s3_lam2 W xxxxyyxyxyXYYXXXXyyxyxxyXXXyxYY u xxxxyXXXy lines 1 candidates 1
+PAIR CERT-A e562_b32_s3_lam2 W xxxyXXYxYYXXXyyXYxYYxxxyyXYXy u xxxxYXXXY lines 1 candidates 1
+PAIR CERT-A e562_b32_s3_lam2 W xxxyxYYYXyyXYYYxyyyXYXXyyXXyxYYY u xyyyyxYYY lines 1 candidates 1
+PAIR CERT-A e562_b32_s3_lam2 W xxxyxxYXyyyXXyxxxYYYxyXXyyyxYY u xyyyyxYYY lines 1 candidates 1
+PAIR CERT-A e562_b32_s3_lam2 W xxxyxxxYXyyyXYYXYXXXyyyxYY u xyyyyxYYY lines 1 candidates 1
+PAIR CERT-A e562_b32_s3_lam2 W xxxyxxxyXYXXXYXYYXyyyXY u xyyyyxYYY lines 36 candidates 1
+PAIR CERT-A e562_b32_s3_lam2 W xxxyxxxyxYXXYYxyyXXXYXXXyXYY u xyyyxYY lines 1 candidates 1
+PAIR CERT-A e562_b32_s3_lam2 W xxxyxxyXyyyXYxxYYYXXYXXXyyXYYY u xyyyyxYYY lines 1 candidates 1
+PAIR CERT-A e562_b32_s3_lam2 W xxxyxxyyXyXYXyxyxYxYYXXYYXyXyXY u xyXyXyxYxY lines 1 candidates 1
+PAIR CERT-A e562_b32_s3_lam5 W xxxxxxxyXXXyxYXXXXXYYYXYYYXyxyyy u xxxxyXXXy lines 1 candidates 3
+PAIR CERT-A e562_b32_s3_lam5 W xxxxyXXXYxxxyxYYYXXXyxxxYYXXYY u xxxxYXXXY lines 1 candidates 1
+PAIR CERT-A e562_b32_s3_lam5 W xxxxyXXyxyyXXXYYXYxyyyxyyxxxYYXy u xxxxyXXXy lines 1 candidates 1
+PAIR CERT-A e562_b32_s3_lam5 W xxxxyXXyyyxyXYYYXYYYXyy u xxxxyXXXy lines 4 candidates 1
+PAIR CERT-A e562_b32_s3_lam5 W xxxxyXXyyyxyyyxyyxYXYYYXY u xyXYYYXYYYXyxyyy lines 3 candidates 1
+PAIR CERT-A e562_b32_s3_lam5 W xxxxyyXXyyyxyxxxYXYXXXYXYY u xxxxyXXXy lines 9 candidates 4
+PAIR CERT-A v22_b24_s3_lam1 W xxxxxxxyXXXXXXYXyXYXYYY u xyxyxyxyxyyy lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam1 W xxxxxxyXXXXXyXYYxxxyy u xyxyxyxyxY lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam1 W xxxxxxyXXXXXyxYYxyyyy u xyxyxyxyxyyy lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam1 W xxxxxxyXXXXXyxyxyyXyxYY u xyxyxyxyxyyy lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam1 W xxxxxxyXXyyXXXYxxYYYY u xyxYxYxYxY lines 2 candidates 1
+PAIR CERT-A v22_b24_s3_lam1 W xxxxxxyxyyXYxxyXXXXXy u xyxyxyxyxyyy lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam1 W xxxxxxyxyyXYxyyxYXXXXXy u xyxyxyxyxyyy lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam1 W xxxxxyXXXXyyXXXYYXy u xyxYxYxYxY lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam1 W xxxxyXXYYXyyXXXyyXXyxYY u xyxYxYxYxY lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam1 W xxxyXXYYXXyyXYxxxyyxxyy u xyxyxyxyxyyy lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam1 W xxxyXXyyXXyyXXXYYXyxxYY u xyxYxYxYxY lines 1 candidates 2
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxxxxxyXXXXXyXXYYxyy u xyxyxyxyxY lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxxxxxyxYxYYXyXXXXXY u xxYxxYxxYxyxY lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxxxxxyxyyXYXyXXXXXy u xyxyxyxyxyyy lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxxxxyXXXXXYYYYXyXY u xYxYYYYYY lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxxxxyXXXXYXyXyyXY u xyyyyxY lines 1 candidates 2
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxxxxyXXXXyyxYYXXy u xyxyxyxyxY lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxxxxyxYXyyxyXXXXXXy u xyxyxyxyxyyy lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxxxxyxYYXXyyXXXXy u xyxyxyxyxY lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY lines 1 candidates 8
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxxxyXXXXXXyyxYxyyy u xyyyyxY lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxxxyXXXXXXyyyxYxyy u xyyyyxY lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxxxyXXXXXYxyxyyXY u xyxyxyxyxY lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxxxyXXXYYXXYxYY u xYxYxYxYxYYY lines 1 candidates 4
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxxxyXXyyXXYYXYxYY u xyxYxYxYxY lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxxxyXyyxYYXXXXXYxyy u xyxyxyxyxY lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxxxyxYYXyyXXXXXYxyy u xyxyxyxyxY lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxxxyyXXXXXXyxYXyXYY u xxxxxxxyXXXXXXy lines 1 candidates 2
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxxyXXXXXXyxyyyXYXYY u xyxYYYY lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxxyXXXXXYxyXYYYY u xYxYYYYYY lines 1 candidates 2
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxxyXXXXXYxyyyyXY u xyxyyyyyy lines 1 candidates 6
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxxyXXXXXyyXYXXYYXY u xxyxxyxxyxYxy lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxxyXXXXYYXyxxYY u xyxYxYxYxY lines 1 candidates 2
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxxyxYXXXXXXyyXYXyXy u xxxxxxxYXXXXXXY lines 1 candidates 2
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxxyxYYXXXXXXyyyXYYXy u xxxxxxxYXXXXXXY lines 1 candidates 3
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxyXXXXyxyyyXYXyxxYXY u xyxyyyyyy lines 1 candidates 2
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxyxYYXYxyXXXXXyxxYY u xyxYxYxYxY lines 1 candidates 1
+PAIR CERT-A v22_b24_s3_lam4 W xxxxxyxYYYYxyXXXXXyxyXXY u xyxYYYY lines 1 candidates 1
+PAIR CERT-B v22_b24_s3_lam4 W xxxxxxxxyxYxyxyyXXXXXXY u xxyxxyxxyxYxy lines 1 candidates 1
+PAIR CERT-C e562_b32_s3_lam2 W xxxxyXXXYYYxYYYxYYxyyXyyyXy u xyXyyyXyxYYYxYYY lines 1 candidates 1
+PAIR CERT-C e562_b32_s3_lam2 W xxxxyxYYXYYYXyxyyyxyyXXXyyy u xxxxyXXXy lines 1 candidates 1
+PAIR CERT-C e562_b32_s3_lam2 W xxxxyxxYYXYYYXyxyyyxyyXXXyyXy u xxxxyXXXy lines 1 candidates 1
+PAIR CERT-C e562_b32_s3_lam2 W xxxxyyXXyyXYxxxYYYXXXXyyxYXYY u xxxxyXXXy lines 1 candidates 1
+PAIR CERT-C e562_b32_s3_lam2 W xxxyxxYXXyyxYYYxyyXXYXXXYXyxYxy u xxxyxxxyXYXXXYXy lines 1 candidates 1
+PAIR CERT-C e562_b32_s3_lam2 W xxxyxxxyxxyXXYXXXYXXyyyXYYYxy u xxxyxxxyXYXXXYXy lines 3 candidates 1
+PAIR CERT-C v22_b24_s3_lam4 W xxxxxxxxyxYXyXyyXXXXXXY u xyyyyxY lines 1 candidates 4
+PAIR CERT-C v22_b24_s3_lam4 W xxxxxxxxyxYXyyyyXXXXXXXY u xyxyyyyyy lines 1 candidates 4
+PAIR CERT-C v22_b24_s3_lam4 W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY lines 1 candidates 12
+PAIR CERT-C v22_b24_s3_lam4 W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY lines 1 candidates 19
+PAIR CERT-C v22_b24_s3_lam4 W xxxxxxxyXXXXXXyxYxyyyy u xyyyyxY lines 1 candidates 7
+PAIR CERT-C v22_b24_s3_lam4 W xxxxxxyXXXXXYYXyyyXY u xyxYYYY lines 1 candidates 8
+PAIR CERT-C v22_b24_s3_lam4 W xxxxxyXXXXXyxYxyxyyyXXY u xyxyyyyyy lines 1 candidates 1
+PAIR OPEN e562_b32_s3_lam5 W xxxyxxyyXXyXXYYxxYYXXYXXyyyxYXYY u xyyyxYY lines 1 candidates 5
+## (2) ring check
+RING-DEAD W xxxxxyXXXXyyXXXYYXy u xyxYxYxYxY v XXXXXYxyxyyxxxYYxYYXyxxxxxYY tilings 2 {('SSCS', '33w3', 'dead'): 1, ('SSCS', '3w33', 'dead'): 1} used {'edge': 6, 'arc': 2}
+RING-DEAD W xxxxxxyXXXXXyXYYxxxyy u xyxyxyxyxY v XXXyyxYYYXXXyyxYYYXXXyyxYxYY tilings 4 {('SSS', '33w', 'dead'): 1, ('SSS', '333', 'dead'): 1, ('SSS', '3w3', 'dead'): 1, ('SSS', 'w33', 'dead'): 1} used {'edge': 61, 'arc': 10}
+RING-DEAD W xxxxyXXYYXyyXXXyyXXyxYY u xyxYxYxYxY v XXYYXyyxxyXXYYXyyxyXXYYXyyxy tilings 3 {('SSS', '33w', 'dead'): 1, ('SSSC', '333w', 'dead'): 2} used {'edge': 38, 'arc': 4}
+RING-DEAD W xxxyXXyyXXyyXXXYYXyxxYY u xyxYxYxYxY v XXXYYXyxyyXXYxyyxyyXXXYYXyyy tilings 2 {('SSS', '33w', 'dead'): 2} used {'edge': 28, 'arc': 2}
+RING-DEAD W xxxyXXyyXXyyXXXYYXyxxYY u xyxYxYxYxY v XXXYYXyyyXXXYYXyyyXXYxyyxyy tilings 2 {('SSS', 'w33', 'dead'): 2} used {'edge': 34, 'arc': 2}
+RING-DEAD W xxxxxxyxyyXYxxyXXXXXy u xyxyxyxyxyyy v XXyxYYXYXYXXyxYYXYYXXyxYYXYY tilings 7 {('SSS', '33w', 'dead'): 1, ('SSS', '333', 'dead'): 2, ('SSS', '3w3', 'dead'): 2, ('SSS', 'w33', 'dead'): 2} used {'edge': 107, 'arc': 20}
+RING-DEAD W xxxxxxxyXXXXXXYXyXYXYYY u xyxyxyxyxyyy v XYXYYYYXyXYXYYYYXyXYXYYYYYXy tilings 2 {('SSCS', '3w33', 'dead'): 1, ('SSCS', '33w3', 'dead'): 1} used {'edge': 10, 'arc': 2}
+RING-DEAD W xxxxxxyxyyXYxyyxYXXXXXy u xyxyxyxyxyyy v XXXYYXyxYYXXYYXyxYYXXYYXyxYY tilings 1 {('SSSC', '333w', 'dead'): 1} used {'edge': 4, 'arc': 2}
+RING-DEAD W xxxxxxyXXyyXXXYxxYYYY u xyxYxYxYxY v XXXYXyyXXyxxxYxxxYYxxYXyXXyy tilings 1 {('SSSC', '333w', 'dead'): 1} used {'edge': 2, 'arc': 2}
+RING-DEAD W xxxyXXYYXXyyXYxxxyyxxyy u xyxyxyxyxyyy v XXXyxYYXYYXXXyxYYYYXXXyxYYYY tilings 2 {('SSS', '33w', 'dead'): 1, ('SSSC', '333w', 'dead'): 1} used {'edge': 30, 'arc': 6}
+RING-DEAD W xxxxxxyXXXXXyxyxyyXyxYY u xyxyxyxyxyyy v XXyXYxYYXYXyXYxYYXYXyXYxYYXY tilings 1 {('SSSC', '33w3', 'dead'): 1} used {'edge': 5, 'arc': 1}
+RING-DEAD W xxxxxxyXXXXXyxYYxyyyy u xyxyxyxyxyyy v XYXYYYYXyyXYYYYYXyyXYYYYYXyy tilings 5 {('SSS', '33w', 'dead'): 1, ('SSS', '333', 'dead'): 1, ('SSS', '3w3', 'dead'): 1, ('SSS', 'w33', 'dead'): 1, ('SSSC', '333w', 'dead'): 1} used {'edge': 74, 'arc': 7}
+RING-DEAD W xxxxxxyXXXXXYYXyyyXY u xyxYYYY v XXYYXyyyXYXyxYYYxyyyxYYYxyy tilings 2 {('SSS', '33w', 'dead'): 1, ('SSSC', '333w', 'dead'): 1} used {'edge': 17, 'arc': 2}
+RING-DEAD W xxxxxxyXXXXXYYXyyyXY u xyxYYYY v XYXyxYYYxyyXyxYYYxyyXYYXyyy tilings 8 {('SSS', '33w', 'dead'): 1, ('SSS', '333', 'dead'): 1, ('SSS', '3w3', 'dead'): 2, ('SSCS', '33w3', 'dead'): 2, ('SSS', 'w33', 'dead'): 1, ('SSSC', '333w', 'dead'): 1} used {'edge': 95, 'arc': 10, 'sector': 1}
+RING-DEAD W xxxxxxyXXXXXYYXyyyXY u xyxYYYY v XYXyxYYYxyyXyxYYYxyyxYYXyyy tilings 4 {('SSS', '3w3', 'dead'): 2, ('SSCS', '3w33', 'dead'): 2} used {'edge': 44, 'arc': 5, 'sector': 1}
+RING-DEAD W xxxxxxyXXXXXYYXyyyXY u xyxYYYY v XYXyxYYYxyyxYYXyyyXYxYYXyyy tilings 6 {('SCSS', 'w333', 'dead'): 1, ('SSS', '33w', 'dead'): 1, ('SSS', '333', 'dead'): 1, ('SSS', '3w3', 'dead'): 1, ('SSS', 'w33', 'dead'): 1, ('SSSC', '333w', 'dead'): 1} used {'edge': 70, 'arc': 10, 'sector': 1}
+RING-DEAD W xxxxxxyXXXXXYYXyyyXY u xyxYYYY v XYXyxYYYxyyyxYYXyyyXYYYXyyy tilings 2 {('SCSS', '3w33', 'dead'): 2} used {'edge': 8, 'arc': 2}
+RING-DEAD W xxxxxxyXXXXXYYXyyyXY u xyxYYYY v XYXyxYYYxyyyxYYYxyyXYYYXyyy tilings 1 {('SSCS', '3w33', 'dead'): 1} used {'edge': 4, 'arc': 1}
+RING-DEAD W xxxxxxyXXXXXYYXyyyXY u xyxYYYY v XYXyxYYYxyyyxYYYxyyxYYYXyyy tilings 2 {('SSCS', '3w33', 'dead'): 1, ('SSCS', '33w3', 'dead'): 1} used {'edge': 7, 'arc': 2}
+RING-DEAD W xxxxxxyXXXXXYYXyyyXY u xyxYYYY v XYXyxYYYxyyyxYYYxyyyXYYXyyy tilings 2 {('SSCS', '3w33', 'dead'): 1, ('SSCS', '33w3', 'dead'): 1} used {'edge': 7, 'arc': 2}
+RING-DEAD W xxxxxxxyXXXXXYxyxyyXY u xyxyxyxyxY v XXyxYYXYXyXyxYYXYXyxyxYYXYXy tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 23, 'arc': 1}
+RING-DEAD W xxxxxxxxyXXXXYXyXyyXY u xyyyyxY v XXyxYYxYxyXYXyXyyXYXyxYYxYxy tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 22, 'arc': 2}
+RING-DEAD W xxxxxxxxyXXXXYXyXyyXY u xyyyyxY v XYXyXyyXYXyxYYxYxyXyxYYxYxy tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 26, 'arc': 2}
+RING-DEAD W xxxxxxyXXXXYYXyxxYY u xyxYxYxYxY v XXXXYYXYXyxxYYxxYxyyxxxxYxy tilings 1 {('SSS', 'w33', 'dead'): 1} used {'edge': 11, 'arc': 1}
+RING-DEAD W xxxxxxyXXXXYYXyxxYY u xyxYxYxYxY v XXYxyyXYYXyxxYYXyyXXYxyyXyy tilings 2 {('SSS', '33w', 'dead'): 1, ('SSS', '3w3', 'dead'): 1} used {'edge': 28, 'arc': 4}
+RING-DEAD W xxxxxyxYYYYxyXXXXXyxyXXY u xyxYYYY v XYYXyyyyXYYXyyyyXYxYXyyyy tilings 4 {('SSS', '3w3', 'dead'): 4} used {'edge': 152, 'arc': 16}
+RING-DEAD W xxxxxxyXXXXXXyxyyyXYXYY u xyxYYYY v XXyxyxYYYXYXyyxyxYYYXyxyxYYY tilings 2 {('SSSC', '33w3', 'dead'): 2} used {'edge': 11, 'arc': 3}
+RING-DEAD W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY v XXYxyyXYXYXYxyyXYXYxYxyyXYXY tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 33, 'arc': 2}
+RING-DEAD W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY v XXYxyyXYXYxYxyyXYXYXYxyyXYXY tilings 1 {('SSS', 'w33', 'dead'): 1} used {'edge': 34, 'arc': 1}
+RING-DEAD W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY v XXYxyyXYXYxyxyxYYXyxYxyyXYXY tilings 4 {('SSS', '33w', 'dead'): 1, ('SSS', '333', 'dead'): 1, ('SSS', '3w3', 'dead'): 1, ('SSS', 'w33', 'dead'): 1} used {'edge': 108, 'arc': 8}
+RING-DEAD W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY v XXYxyyXYXYxyxyxYYXyxyxyxYYXy tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 23, 'arc': 1}
+RING-DEAD W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY v XYXYXYxyyXYXYXYxyyXYXYYxyy tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 41, 'arc': 1}
+RING-DEAD W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY v XYXYXYxyyXYXYXYxyyXYXYxYxyy tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 34, 'arc': 1}
+RING-DEAD W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY v XYXYXYxyyXYXYXyxyxYYXyxYxyy tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 29, 'arc': 1}
+RING-DEAD W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY v XYXYXYxyyXYXYxyxyxYYXyXYxyy tilings 2 {('SSS', '33w', 'dead'): 1, ('SSS', '3w3', 'dead'): 1} used {'edge': 69, 'arc': 3}
+RING-DEAD W xxxxxxxyyXXXXXXyxYXyXYY u xxxxxxxyXXXXXXy v XXXyyxYxyXYXyyxYxyXYXyyxYxy tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 34, 'arc': 1}
+RING-DEAD W xxxxxxxyyXXXXXXyxYXyXYY u xxxxxxxyXXXXXXy v XXYXyyxYxyXYXyyxYxyXYXyyxYxy tilings 1 {('SSSC', '33w3', 'dead'): 1} used {'edge': 6, 'arc': 1}
+RING-DEAD W xxxxxxyxYXXXXXXyyXYXyXy u xxxxxxxYXXXXXXY v XXYxYxyxYYYxYxyxYYYxYxyxYYYY tilings 8 {('SSSC', '33w3', 'dead'): 8} used {'edge': 40, 'cost': 16}
+RING-DEAD W xxxxxxyxYXXXXXXyyXYXyXy u xxxxxxxYXXXXXXY v XYXyXyXYxYxyxYYYxYxyxYYYxyy tilings 4 {('SSCS', '33w3', 'dead'): 4} used {'edge': 20, 'arc': 8}
+RING-DEAD W xxxxxxxyXXXXXXyyxYxyyy u xyyyyxY v XYYXYYYXyXYYYXYYYXyXYYYYYXy tilings 2 {('SCSS', '3w33', 'dead'): 2} used {'edge': 8, 'arc': 2, 'cost': 2}
+RING-DEAD W xxxxxxyXXXXXYxyyyyXY u xyxyyyyyy v XXyxYYYYXyyxYYYYXyyxYYYYXyy tilings 3 {('SSSC', '33w3', 'dead'): 2, ('SSSC', '333w', 'dead'): 1} used {'edge': 10, 'cost': 1, 'arc': 3}
+RING-DEAD W xxxxxxyXXXXXYxyyyyXY u xyxyyyyyy v XXyyxYYYYXyyxYYYYXyyxYYYYXy tilings 1 {('SSSCC', '33333', 'dead'): 1} used {'arc': 1}
+RING-DEAD W xxxxxxyXXXXXYxyyyyXY u xyxyyyyyy v XYXyxYYYYXyxYYxyyyyXYYxyyyy tilings 3 {('SCSS', '3w33', 'dead'): 2, ('SCSS', 'w333', 'dead'): 1} used {'edge': 10, 'arc': 3, 'cost': 1}
+RING-DEAD W xxxxxxyXXXXXYxyyyyXY u xyxyyyyyy v XYXyxYYYYXyyxYYYYXyyxYYYYXy tilings 2 {('SSSC', '33w3', 'dead'): 2} used {'edge': 8, 'cost': 1, 'arc': 1}
+RING-DEAD W xxxxxxyXXXXXYxyyyyXY u xyxyyyyyy v XYYxyyyyXYYxyyyyXYxYxYxyyyy tilings 3 {('SSCS', '33w3', 'dead'): 2, ('SSCS', '3w33', 'dead'): 1} used {'edge': 11, 'arc': 4}
+RING-DEAD W xxxxxxyXXXXXYxyyyyXY u xyxyyyyyy v XYYxyyyyXYxYYxyyyyXYxYxyyyy tilings 4 {('SCSS', '3w33', 'dead'): 2, ('SCSS', 'w333', 'dead'): 2} used {'edge': 12, 'arc': 6, 'cost': 2}
+RING-DEAD W xxxxxxyXXXXXYxyXYYYY u xYxYYYYYY v XYYYYXyyyyxYXyyyyyxYXyyXYxy tilings 4 {('SSCS', '33w3', 'dead'): 2, ('SSCS', '3w33', 'dead'): 2} used {'edge': 10, 'arc': 4, 'cost': 4}
+RING-DEAD W xxxxxxyXXXXXYxyXYYYY u xYxYYYYYY v XYYYYXyyyyyxYXyyyyyxYXyXYxy tilings 2 {('SSSC', '333w', 'dead'): 1, ('SSSC', '33w3', 'dead'): 1} used {'edge': 8, 'arc': 2}
+RING-DEAD W xxxxxxxyxYYXyyXXXXXYxyy u xyxyxyxyxY v XXYYxyyXYXXYYxyyXYXYYxyyXY tilings 4 {('SSS', '3w3', 'dead'): 4} used {'edge': 136, 'arc': 8}
+RING-DEAD W xxxxxxxyXyyxYYXXXXXYxyy u xyxyxyxyxY v XXyyXYYxYXXyyXYYxYXyyXYYxY tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 35, 'arc': 1}
+RING-DEAD W xxxxxxxyXXXXXXyyyxYxyy u xyyyyxY v XYYXyXYYYXYYXyXYYYYYYXyXYYY tilings 5 {('SSCS', '3w33', 'dead'): 2, ('SSCS', '33w3', 'dead'): 3} used {'edge': 24, 'arc': 5, 'cost': 1}
+RING-DEAD W xxxxxxyxYYXXXXXXyyyXYYXy u xxxxxxxYXXXXXXY v XXyyyXYYXyyyyXYYXyyyyXYYXyy tilings 12 {('SSSC', '333w', 'dead'): 8, ('SSSC', '33w3', 'dead'): 4} used {'edge': 44, 'arc': 16, 'cost': 8}
+RING-DEAD W xxxxxxyxYYXXXXXXyyyXYYXy u xxxxxxxYXXXXXXY v XYYXyxYxyyyXYYXyyyyXYYXyyyy tilings 4 {('SSSC', '333w', 'dead'): 4} used {'edge': 20, 'cost': 8}
+RING-DEAD W xxxxxxyxYYXXXXXXyyyXYYXy u xxxxxxxYXXXXXXY v XYYXyyyyXYYXyyyyXYYXyyyyy tilings 16 {('SSCS', '33w3', 'dead'): 8, ('SSCS', '3w33', 'dead'): 8} used {'edge': 80, 'arc': 32}
+RING-DEAD W xxxxxxxxyxYXyXyyXXXXXXY u xyyyyxY v XXYYxYxyXYXYYxYxyXYxyxYXyXyy tilings 2 {('SSS', '33w', 'dead'): 1, ('SSSC', '33w3', 'dead'): 1} used {'edge': 26, 'arc': 3, 'sector': 1}
+RING-DEAD W xxxxxxxxyxYXyXyyXXXXXXY u xyyyyxY v XXYYxYxyXYXyxYXyXyyxYYxYxyXY tilings 2 {('SSS', '3w3', 'dead'): 2} used {'edge': 57, 'arc': 3}
+RING-DEAD W xxxxxxxxyxYXyXyyXXXXXXY u xyyyyxY v XXYYxYxyXYxyxYXyXyyXYYxYxyXY tilings 5 {('SSS', '33w', 'dead'): 1, ('SSS', '333', 'dead'): 1, ('SSS', '3w3', 'dead'): 1, ('SSS', 'w33', 'dead'): 1, ('SCSS', '3w33', 'dead'): 1} used {'edge': 114, 'arc': 8, 'ringI': 1}
+RING-DEAD W xxxxxxxxyxYXyXyyXXXXXXY u xyyyyxY v XYXYYxYxyXYXyxYXyXyyXYYxYxy tilings 2 {('SSS', '33w', 'dead'): 1, ('SSS', '3w3', 'dead'): 1} used {'edge': 69, 'arc': 3}
+RING-DEAD W xxxxxxxxyxYxyxyyXXXXXXY u xxyxxyxxyxYxy v XXYYXYXyXYXyxYxyxyyXYYXYXyXY tilings 5 {('SSS', '33w', 'dead'): 1, ('SSS', '333', 'dead'): 1, ('SSS', '3w3', 'dead'): 2, ('SSS', 'w33', 'dead'): 1} used {'edge': 138, 'arc': 7, 'ringI': 1}
+RING-DEAD W xxxxxxxxyxYYXXyyXXXXy u xyxyxyxyxY v XXyyXYYxxyyXYXYYxxyyXYXyxYY tilings 1 {('SSS', 'w33', 'dead'): 1} used {'edge': 25, 'arc': 3}
+RING-DEAD W xxxxxyxYYXYxyXXXXXyxxYY u xyxYxYxYxY v XYXyXYYXyxyyXYYXyxyyXYYXyxyy tilings 1 {('SSSC', '33w3', 'dead'): 1} used {'edge': 4, 'arc': 1}
+RING-DEAD W xxxxxxxyXXXXXXyxYxyyyy u xyyyyxY v XXYYYYXyXYYYYYXyXYYYYYXyXYY tilings 3 {('SSSC', '33w3', 'dead'): 2, ('SSSC', '333w', 'dead'): 1} used {'edge': 13, 'cost': 1, 'arc': 3}
+RING-DEAD W xxxxxxxyXXXXXXyxYxyyyy u xyyyyxY v XXYYYYYXyXYYYYYXyXYYYYYXyXY tilings 1 {('SSSCC', '33333', 'dead'): 1} used {'arc': 1}
+RING-DEAD W xxxxxxxyXXXXXXyxYxyyyy u xyyyyxY v XYXYXYYYYXyXYYYYYXyXYYYYYXy tilings 3 {('SSSC', '33w3', 'dead'): 2, ('SSSC', '333w', 'dead'): 1} used {'edge': 14, 'arc': 4}
+RING-DEAD W xxxxxxxyXXXXXXyxYxyyyy u xyyyyxY v XYXYYYYXyXYXYYYYXyXYYYYYYXy tilings 5 {('SSCS', '3w33', 'dead'): 2, ('SSCS', '33w3', 'dead'): 3} used {'edge': 24, 'arc': 3, 'sector': 2, 'cost': 1}
+RING-DEAD W xxxxxxxyXXXXXXyxYxyyyy u xyyyyxY v XYXYYYYXyXYYYYYXyXYYXYYYYXy tilings 5 {('SSCS', '3w33', 'dead'): 3, ('SSCS', '33w3', 'dead'): 2} used {'edge': 24, 'arc': 6}
+RING-DEAD W xxxxxxxyXXXXXXyxYxyyyy u xyyyyxY v XYXYYYYXyXYYYYYXyXYYYYYXy tilings 5 {('SSS', '33w', 'dead'): 1, ('SSS', '333', 'dead'): 1, ('SSS', '3w3', 'dead'): 1, ('SSS', 'w33', 'dead'): 1, ('SSSC', '333w', 'dead'): 1} used {'edge': 108, 'arc': 7}
+RING-DEAD W xxxxxxxyXXXXXXyxYxyyyy u xyyyyxY v XYXyyxYxyyyyxYYYYXyXYYYYYXy tilings 5 {('SSSCC', '33333', 'dead'): 4, ('SSSCB', '33333', 'dead'): 1} used {'arc': 4, 'cost': 67}
+RING-DEAD W xxxxxxxxyxYXyyxyXXXXXXy u xyxyxyxyxyyy v XXYXYYxyXYXXYXYYxyXYYXYYxyXY tilings 2 {('SSS', '3w3', 'dead'): 2} used {'edge': 81, 'arc': 3}
+RING-DEAD W xxxxxyXXXXXyxYxyxyyyXXY u xyxyyyyyy v XXYxyxyyyXYxyxyyyXYxyxyyy tilings 10 {('SSS', '33w', 'dead'): 3, ('SSSC', '33w3', 'dead'): 7} used {'edge': 153, 'arc': 15, 'cost': 3, 'sector': 4}
+RING-DEAD W xxxxxxxxxyxyyXYXyXXXXXy u xyxyxyxyxyyy v XYXYxyxYYXYXyxyyXYXyXYxyxYY tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 38, 'arc': 2}
+RING-DEAD W xxxxxxxyXXXYYXXYxYY u xYxYxYxYxYYY v XXYxYYXXyyXyxxyXyyXyxxyxYYYY tilings 1 {('SSCS', 'w333', 'dead'): 1} used {'edge': 17, 'cost': 1}
+RING-DEAD W xxxxxxxyXXXYYXXYxYY u xYxYxYxYxYYY v XXYxYYXyyXyxxyXXyyXyxxyxYYYY tilings 1 {('SSCS', 'w333', 'dead'): 1} used {'edge': 14, 'cost': 1}
+RING-DEAD W xxxxxxxyXXXYYXXYxYY u xYxYxYxYxYYY v XXYxYYXyyXyxxyXyyXyxxyxYYXYY tilings 1 {('SSCS', 'w333', 'dead'): 1} used {'edge': 17, 'cost': 1}
+RING-DEAD W xxxxxxxyXXXYYXXYxYY u xYxYxYxYxYYY v XXYxYYXyyXyxxyxYYXyyXyxxyXYY tilings 2 {('SCSS', '33w3', 'dead'): 1, ('SBSS', '33w3', 'dead'): 1} used {'edge': 10, 'cost': 27, 'arc': 1}
+RING-DEAD W xxxxxxxyXXyyXXYYXYxYY u xyxYxYxYxY v XXYYXYXYYXYxYYxyyXyxyyxyyyy tilings 2 {('SSCS', '3w33', 'dead'): 2} used {'edge': 8, 'arc': 2}
+RING-DEAD W xxxxxxxxxyxYxYYXyXXXXXY u xxYxxYxxYxyxY v XXYxyyXyXYxyxYxYYXyXYxyyXyXY tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 34, 'arc': 1}
+RING-DEAD W xxxxxxxxxyXXXXXyXXYYxyy u xyxyxyxyxY v XXYYxyyXYYXyyxxYXYYXyyxxYXy tilings 1 {('SSS', 'w33', 'dead'): 1} used {'edge': 37, 'arc': 3}
+RING-DEAD W xxxxxxyXXXXXyyXYXXYYXY u xxyxxyxxyxYxy v XXYYXyXYXXYYXyXYXXYYXyXyyXY tilings 4 {('SSCS', '33w3', 'dead'): 4} used {'edge': 14, 'arc': 4}
+RING-DEAD W xxxxxxxxyxYXyyyyXXXXXXXY u xyxyyyyyy v XXYYYYxyXYYYYYxyXYxyxYXyyyy tilings 2 {('SSS', '33w', 'dead'): 1, ('SSSC', '33w3', 'dead'): 1} used {'edge': 37, 'arc': 4}
+RING-DEAD W xxxxxxxxyxYXyyyyXXXXXXXY u xyxyyyyyy v XYXYYYYxyXYXyxYXyyyyxYYYYxy tilings 4 {('SSS', '3w3', 'dead'): 2, ('SSCS', '33w3', 'dead'): 2} used {'edge': 92, 'arc': 6}
+RING-DEAD W xxxxxxxxyxYXyyyyXXXXXXXY u xyxyyyyyy v XYXYYYYxyXYxyxYXyyyyXYYYYxy tilings 6 {('SSS', '33w', 'dead'): 1, ('SSS', '333', 'dead'): 1, ('SSS', '3w3', 'dead'): 1, ('SSS', 'w33', 'dead'): 1, ('SSCS', '3w33', 'dead'): 1, ('SCSS', '3w33', 'dead'): 1} used {'edge': 144, 'arc': 9, 'ringI': 1, 'sector': 1}
+RING-DEAD W xxxxxxxxyxYXyyyyXXXXXXXY u xyxyyyyyy v XYXyxYXyyyyXYYYYYxyXYYYYYxy tilings 3 {('SCSS', 'w333', 'dead'): 2, ('SCSS', '3w33', 'dead'): 1} used {'edge': 17, 'arc': 3}
+RING-DEAD W xxxxxyXXXXyxyyyXYXyxxYXY u xyxyyyyyy v XXYXXYxyxYYXXYxyxYYXXYxyxYY tilings 3 {('SSSC', '333w', 'dead'): 3} used {'edge': 18, 'arc': 3}
+RING-DEAD W xxxxxyXXXXyxyyyXYXyxxYXY u xyxyyyyyy v XXYxyxYYXXYxyxYYXXYxyxYYXXy tilings 3 {('SSCS', '33w3', 'dead'): 3} used {'edge': 15, 'arc': 3}
+RING-DEAD W xxxxxxxxyXXXXXYYYYXyXY u xYxYYYYYY v XYXyxYxyyyyXyxYxyyyyXYYYYXy tilings 1 {('SSS', 'w33', 'dead'): 1} used {'edge': 33, 'arc': 2}
+RING-DEAD W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XXYxyyyyxYYxyyyyxYYxyyyyxYY tilings 3 {('SSSC', '333w', 'dead'): 1, ('SSSC', '33w3', 'dead'): 2} used {'edge': 13, 'arc': 3, 'cost': 1}
+RING-DEAD W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XXyXYYYYXyxyXYYYYXyyXYYYYXy tilings 2 {('SSS', '33w', 'dead'): 1, ('SSSC', '333w', 'dead'): 1} used {'edge': 25, 'arc': 4}
+RING-DEAD W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYXYxyyyyxYYxyyyyxYYxyyyyxY tilings 1 {('SSSC', '333w', 'dead'): 1} used {'edge': 4, 'arc': 2}
+RING-DEAD W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYYXyXYYYYXyy tilings 3 {('SCSS', '3w33', 'dead'): 2, ('SCSS', 'w333', 'dead'): 1} used {'edge': 12, 'arc': 3, 'cost': 1}
+RING-DEAD W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYYxyXYYYYXyy tilings 2 {('SCSS', '3w33', 'dead'): 2} used {'edge': 10, 'arc': 2}
+RING-DEAD W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYYxyyyyxYYXy tilings 2 {('SSCS', '33w3', 'dead'): 1, ('SSCS', '3w33', 'dead'): 1} used {'edge': 9, 'arc': 2}
+RING-DEAD W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYYxyyyyxYYxy tilings 1 {('SSCS', '33w3', 'dead'): 1} used {'edge': 5, 'arc': 1}
+RING-DEAD W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYYxyyyyxYxyy tilings 2 {('SSCS', '3w33', 'dead'): 1, ('SSCS', '33w3', 'dead'): 1} used {'edge': 9, 'arc': 2}
+RING-DEAD W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYxyXYYYYXyxy tilings 6 {('SCSS', 'w333', 'dead'): 1, ('SSS', '33w', 'dead'): 1, ('SSS', '333', 'dead'): 1, ('SSS', '3w3', 'dead'): 1, ('SSS', 'w33', 'dead'): 1, ('SSSC', '333w', 'dead'): 1} used {'edge': 104, 'arc': 10, 'sector': 1}
+RING-DEAD W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYxyyXYYYYXyy tilings 3 {('SCSS', 'w333', 'dead'): 1, ('SCSS', '3w33', 'dead'): 2} used {'edge': 13, 'arc': 3, 'cost': 1}
+RING-DEAD W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXyXYYYYXyxyXYYYYXyxy tilings 4 {('SSS', '33w', 'dead'): 2, ('SSSC', '333w', 'dead'): 2} used {'edge': 66, 'arc': 5, 'sector': 1}
+RING-DEAD W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXyyXYYYYXyxyXYYYYXyy tilings 2 {('SSSC', '33w3', 'dead'): 2} used {'edge': 10, 'arc': 2}
+RING-DEAD W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyxyXYYYYXyyy tilings 5 {('SSCS', '3w33', 'dead'): 3, ('SSCS', '33w3', 'dead'): 2} used {'edge': 24, 'arc': 3, 'sector': 2, 'cost': 1}
+RING-DEAD W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyxyyXYYYYXyy tilings 5 {('SCSS', 'w333', 'dead'): 2, ('SCSS', '3w33', 'dead'): 3} used {'edge': 24, 'arc': 6}
+RING-DEAD W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyyXYYYYXyxyy tilings 4 {('SSCS', '3w33', 'dead'): 2, ('SSCS', '33w3', 'dead'): 2} used {'edge': 16, 'arc': 6, 'cost': 2}
+RING-DEAD W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyyXYYYYXyyXy tilings 4 {('SSCS', '33w3', 'dead'): 2, ('SSCS', '3w33', 'dead'): 2} used {'edge': 17, 'arc': 4, 'cost': 2}
+RING-DEAD W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyyXYYYYXyyxy tilings 3 {('SSCS', '3w33', 'dead'): 2, ('SSCCS', '33333', 'dead'): 1} used {'edge': 10, 'arc': 3}
+RING-DEAD W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXyXYYYYXyyXYYYYXyy tilings 5 {('SSSC', '33w3', 'dead'): 1, ('SSSC', '333w', 'dead'): 4} used {'edge': 22, 'cost': 2, 'arc': 4}
+RING-DEAD W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyyXYYYYXyyXYYYYXyyy tilings 2 {('SSCS', '3w33', 'dead'): 1, ('SSCS', '33w3', 'dead'): 1} used {'edge': 10, 'arc': 2}
+RING-DEAD W xxxxxxxxyXXXXyyxYYXXy u xyxyxyxyxY v XXyXYxxyyXYYXYxxyyXYYXyyxYY tilings 2 {('SSS', 'w33', 'dead'): 2} used {'edge': 53, 'arc': 3}
+RING-DEAD W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XXYYxyyyyXYYxyyyyXYYxyyyyXY tilings 4 {('SSSC', '333w', 'dead'): 2, ('SSSC', '33w3', 'dead'): 2} used {'edge': 21, 'arc': 5, 'cost': 1}
+RING-DEAD W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XXYxyyyyXYYxyyyyXYxyxYYYYXy tilings 2 {('SSS', '33w', 'dead'): 1, ('SSSC', '33w3', 'dead'): 1} used {'edge': 37, 'arc': 4}
+RING-DEAD W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXYXYxyyyyXYYxyyyyXYYxyyyy tilings 2 {('SSSC', '33w3', 'dead'): 2} used {'edge': 11, 'arc': 3}
+RING-DEAD W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXYYxyyyyXYXYxyyyyXYYxyyyy tilings 6 {('SSSC', '333w', 'dead'): 2, ('SSSC', '33w3', 'dead'): 4} used {'edge': 32, 'arc': 8, 'cost': 2}
+RING-DEAD W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXYYxyyyyXYYxyyyyXYXYxyyyy tilings 6 {('SSSC', '333w', 'dead'): 3, ('SSSC', '33w3', 'dead'): 3} used {'edge': 35, 'arc': 7}
+RING-DEAD W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXYxyyyyXYXYxyyyyXYYYxyyyy tilings 5 {('SSCS', '33w3', 'dead'): 2, ('SSCS', '3w33', 'dead'): 3} used {'edge': 29, 'arc': 5, 'cost': 1}
+RING-DEAD W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXYxyyyyXYXyxYYYYXyxYxyyyy tilings 4 {('SSS', '3w3', 'dead'): 2, ('SSCS', '33w3', 'dead'): 2} used {'edge': 92, 'arc': 5, 'sector': 1}
+RING-DEAD W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXYxyyyyXYYXYxyyyyXYYxyyyy tilings 1 {('SCSS', 'w333', 'dead'): 1} used {'edge': 6, 'arc': 1}
+RING-DEAD W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXYxyyyyXYYxyyyyXYYXYxyyyy tilings 3 {('SSCS', '3w33', 'dead'): 2, ('SSCCS', '33333', 'dead'): 1} used {'edge': 12, 'arc': 3}
+RING-DEAD W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXYxyyyyXYxyxYYYYXyXYxyyyy tilings 6 {('SSS', '33w', 'dead'): 1, ('SSS', '333', 'dead'): 1, ('SSS', '3w3', 'dead'): 1, ('SSS', 'w33', 'dead'): 1, ('SSCS', '3w33', 'dead'): 1, ('SCSS', '3w33', 'dead'): 1} used {'edge': 144, 'arc': 11}
+RING-DEAD W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXyxYYYYXyyxYYYYXyyxYxyyyy tilings 4 {('SSCS', '33w3', 'dead'): 2, ('SSCS', '3w33', 'dead'): 2} used {'edge': 21, 'arc': 5, 'cost': 1}
+RING-DEAD W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYYYXYxyyyyXYYxyyyyXYYxyyyy tilings 1 {('SSSCC', '33333', 'dead'): 1} used {'arc': 1}
+RING-DEAD W xxxxyXXXYXYYYxxYXXXyyyxyXY u xxxxyXXXy v XXXXXYxxxxyXXXXYxxxxyXXXXYxxxxy tilings 54 {('SSSC', '333w', 'dead'): 27, ('SSSC', '33w3', 'dead'): 27} used {'edge': 216, 'arc': 162}
+RING-DEAD W xxxxyXXXYXYYYxxYXXXyyyxyXY u xxxxyXXXy v XXXXYxxxxyXXXXYxxxxyXXXYXYxxxxy tilings 9 {('SSS', '3w3', 'dead'): 9} used {'edge': 297, 'arc': 81}
+RING-DEAD W xxxyxxxYXyyyXYYXYXXXyyyxYY u xyyyyxYYY v XXXyyxYYYxyXXyyxYYYxyXXyyxYYYxy tilings 12 {('SSS', '33w', 'dead'): 4, ('SSSC', '33w3', 'dead'): 8} used {'edge': 176, 'arc': 48}
+RING-DEAD W xxxxyXXXYXYYXXXyXYYxxxyyxyXY u xxxxyXXXy v XXXXXYxxxxyXXXXYxxxxyXXXXYxxxxy tilings 5 {('SSSC', '333w', 'dead'): 5} used {'edge': 32, 'arc': 8}
+RING-DEAD W xxxxyXXXYXYYXXXyXYYxxxyyxyXY u xxxxyXXXy v XXXXYxxxxyXXXXYxxxxyXXXYXYxxxxy tilings 3 {('SSS', '3w3', 'dead'): 3} used {'edge': 160, 'arc': 8}
+RING-DEAD W xxxxyXXXYXYYXXXyXYYxxxyyxyXY u xxxxyXXXy v XXXXYxxxxyXXXXYxxxxyXXXyXYxxxxy tilings 3 {('SSS', '3w3', 'dead'): 3} used {'edge': 160, 'arc': 8}
+RING-DEAD W xxxyxxxyXYXXXYXYYXyyyXY u xyyyyxYYY v XYXYYXyyyXYYXYYXyyyXYXyxYYYxyyxy tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 19, 'arc': 1}
+RING-DEAD W xxxxyxYXXXYXyxxyyyXyxYYYxYYYXXY u xxxxYXXXY v XXXYYxxxyxYXXXYxxxyxYXXXYxxxyxY tilings 2 {('SSSC', '33w3', 'dead'): 2} used {'edge': 16, 'arc': 2}
+RING-DEAD W xxxxyXYYXXXXyyxyxyXXXyxxYYYXYY u xxxxyXXXy v XXXyxxYYYxyXXXyxxYYxyXXXyxxYYxy tilings 3 {('SSS', '33w', 'dead'): 1, ('SSSC', '33w3', 'dead'): 2} used {'edge': 86, 'arc': 4}
+RING-DEAD W xxxxxyXXXXYYYXYxyyXXyxxxxyXyxyyy u xxxxyXXXy v XXXXYxxYYXYXXXXYxxYYYXXXXYxxYYY tilings 4 {('SSS', '33w', 'dead'): 4} used {'edge': 328, 'arc': 32}
+RING-DEAD W xxxyxxyXyyyXYxxYYYXXYXXXyyXYYY u xyyyyxYYY v XXyxYYYxxyyXXyxYYYxyyXXyxYYYxyy tilings 3 {('SSSC', '33w3', 'dead'): 3} used {'edge': 24, 'arc': 3}
+RING-DEAD W xxxxyXXXYYYxYYYxYYxyyXyyyXy u xyXyyyXyxYYYxYYY v XXXXXXyyxxxYXXXXyyxxxYXXXXyyxxxY tilings 7 {('SSSC', '33w3', 'dead'): 7} used {'edge': 45, 'cost': 3, 'arc': 6, 'sector': 2}
+RING-DEAD W xxxyxxxyxYXXYYxyyXXXYXXXyXYY u xyyyxYY v XXYYxyyXyxYXXYYxyyyxYXXYYxyyyxY tilings 3 {('SSS', '33w', 'dead'): 3} used {'edge': 157, 'arc': 11}
+RING-DEAD W xxxxyyXXyyXYxxxYYYXXXXyyxYXYY u xxxxyXXXy v XXXyxYYxxyXXXyxYYxxyXXXyxYYxxyXy tilings 5 {('SSCS', '33w3', 'dead'): 5} used {'edge': 34, 'arc': 7, 'sector': 4}
+RING-DEAD W xxxxyyxyxyXYYXXXXyyxyxxyXXXyxYY u xxxxyXXXy v XXXyxYYxyxxyXXXyxxyxxyXXXyxxyxxy tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 62, 'arc': 1}
+RING-DEAD W xxxxyXXXyXYYxxxyyxYXYYXXXyyxYXY u xxxxyXXXy v XXXXXYxxxxyXXXXYxxxxyXXXXYxxxxy tilings 36 {('SSSC', '333w', 'dead'): 36} used {'edge': 252, 'arc': 81, 'cost': 27}
+RING-DEAD W xxxxyXXXyXYYxxxyyxYXYYXXXyyxYXY u xxxxyXXXy v XXXXYXYxxxxyXXXXYxxxxyXXXXYxxxxy tilings 72 {('SSSC', '333w', 'dead'): 72} used {'edge': 468, 'arc': 162, 'cost': 54}
+RING-DEAD W xxxxyXXXyXYYxxxyyxYXYYXXXyyxYXY u xxxxyXXXy v XXXXYxxxxyXXXXYxxxxyXXXyXXYxxxxy tilings 9 {('SSS', '3w3', 'dead'): 9} used {'edge': 612, 'arc': 108}
+RING-DEAD W xxxyXXYxYYXXXyyXYxYYxxxyyXYXy u xxxxYXXXY v XXXYxyyxxYXXXYxyyxxYXXXYxyyxyxxY tilings 28 {('SSCS', '33w3', 'dead'): 28} used {'edge': 176, 'arc': 76}
+RING-DEAD W xxxxyxxxyxxYYYxyyyXyXYXXXYXXy u xxxyxxxyXYXXXYXy v XXYxYYYXyyyXYxYYYXyyyXYxYYYXyyy tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 54, 'arc': 2}
+RING-DEAD W xxxyxxYXyyyXXyxxxYYYxyXXyyyxYY u xyyyyxYYY v XXXyyXYYYYXXXyyXYYYYXXXyyXYYYYY tilings 2 {('SSCS', '33w3', 'dead'): 2} used {'edge': 16, 'arc': 2}
+RING-DEAD W xxxyxYYYXyyXYYYxyyyXYXXyyXXyxYYY u xyyyyxYYY v XXyxYYYxxyyXXyxYYYxyyXXyxYYYxyy tilings 2 {('SSS', '33w', 'dead'): 1, ('SSSC', '33w3', 'dead'): 1} used {'edge': 94, 'arc': 6}
+RING-DEAD W xxxxyxxxyxYXXYYYYXyyyyXYXXXYXXy u xxxyxxxyXYXXXYXy v XXYYYYXyyyXXYYYYXyyyXXYYYYXyyyyy tilings 2 {('SSSC', '33w3', 'dead'): 2} used {'edge': 16, 'arc': 2}
+RING-DEAD W xxxxyxYYXYYYXyxyyyxyyXXXyyy u xxxxyXXXy v XXXXYYYxxYXXXXYYYxxYXXXXYYYxxxY tilings 8 {('SSS', '3w3', 'dead'): 3, ('SSCS', '3w33', 'dead'): 5} used {'edge': 180, 'arc': 22, 'sector': 6}
+RING-DEAD W xxxxyxxYYXYYYXyxyyyxyyXXXyyXy u xxxxyXXXy v XXXXYxYYxYXXXXYxYYxYXXXXYxYYxYxY tilings 8 {('SSCS', '3w33', 'dead'): 8} used {'edge': 48, 'arc': 20, 'sector': 4}
+RING-DEAD W xxxyxxxyxxyXXYXXXYXXyyyXYYYxy u xxxyxxxyXYXXXYXy v XYXyyyxYYYXYXyyyxYYYXYXyyyxYYYYY tilings 7 {('SSSC', '33w3', 'dead'): 7} used {'edge': 52, 'cost': 3, 'arc': 6, 'sector': 2}
+RING-DEAD W xxxyxxYXXyyxYYYxyyXXYXXXYXyxYxy u xxxyxxxyXYXXXYXy v XXyyxYYYxyXXyyxYYYxyXXyyxYYYxyXY tilings 8 {('SSCS', '33w3', 'dead'): 8} used {'edge': 56, 'arc': 14, 'sector': 2}
+RING-DEAD W xxxxyyXXYYXYYYXYxyyyxyyxxYXXyyy u xxxyXXy v XXXXYYYxxYXXXXYYYxxYXXXXYYYxxyXY tilings 3 {('SSS', '3w3', 'dead'): 3} used {'edge': 226, 'arc': 14}
+RING-DEAD W xxxxyyxYXXXYXXyyxxxYYxYXyyXXXYY u xxxxYXXXY v XXXYXYxxyyxYXXXYxxyyxYXXXYxxyyxY tilings 16 {('SSSC', '33w3', 'dead'): 16} used {'edge': 120, 'arc': 32}
+RING-DEAD W xxxxyXXYxYXyXXYYYxYYYXXyxyyyXyyy u xxxYXXY v XXXYxyXyxxYXXYxyXyxxYXXYxyXyxxY tilings 2 {('SSS', '33w', 'dead'): 1, ('SSSC', '33w3', 'dead'): 1} used {'edge': 96, 'arc': 4}
+RING-DEAD W xxxyxxyyXyXYXyxyxYxYYXXYYXyXyXY u xyXyXyxYxY v XXXXyxYxYxyXXXyxYxYxyXXXyxYxYxy tilings 8 {('SSSC', '333w', 'dead'): 8} used {'edge': 60, 'arc': 20}
+RING-DEAD W xxxxyXXYXYYXXXyyXXyyxxxYYxxxyyy u xxxxyXXXy v XXXXYYYxyxxYXXXXYxyxxYXXXXYxyxxY tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 60, 'arc': 3}
+RING-DEAD W xxxxyXXYXYYXXXyyXXyyxxxYYxxxyyy u xxxxyXXXy v XXXXYYxyxxYXXXXYxyxxYXXXXYxyxxY tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 69, 'arc': 3}
+RING-DEAD W xxxxyXXyyyxyyyxyyxYXYYYXY u xyXYYYXYYYXyxyyy v XXXXYYxxYXXXXYYxxYXXXXyXYYYxxY tilings 2 {('SSS', '3w3', 'dead'): 2} used {'edge': 68, 'arc': 4}
+RING-DEAD W xxxxyXXyxyyXXXYYXYxyyyxyyxxxYYXy u xxxxyXXXy v XXXXYYYYXYxxYXXXXYYxxYXXXXYYxxY tilings 1 {('SSSC', '333w', 'dead'): 1} used {'edge': 4, 'arc': 3}
+RING-DEAD W xxxxyXXyyyxyXYYYXYYYXyy u xxxxyXXXy v XXXXYYYYYXyyxxxxyxxxYXXXXYYxxxY tilings 1 {('SCSS', 'w333', 'dead'): 1} used {'edge': 1, 'cost': 1}
+RING-DEAD W xxxxyXXXYxxxyxYYYXXXyxxxYYXXYY u xxxxYXXXY v XXXXyyxxyXXXXyyxxyXXXXyyxxyxY tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 62, 'arc': 1}
+RING-DEAD W xxxxyyXXyyyxyxxxYXYXXXYXYY u xxxxyXXXy v XXXXXXXXYxxYYXXXXYxxYYXXXXYxxYY tilings 2 {('SSSC', '33w3', 'dead'): 1, ('SSSB', '33w3', 'dead'): 1} used {'edge': 18, 'arc': 3, 'cost': 756}
+RING-DEAD W xxxxyyXXyyyxyxxxYXYXXXYXYY u xxxxyXXXy v XXXXXXYxxYYXXXXYxxYYXXXXYxxYY tilings 1 {('SSSC', '33w3', 'dead'): 1} used {'edge': 6, 'arc': 1}
+RING-DEAD W xxxxyyXXyyyxyxxxYXYXXXYXYY u xxxxyXXXy v XXXXYXXXYxxYYXXXXYxxYYXXXXYxxYY tilings 1 {('SSSCC', '33333', 'dead'): 1} used {'arc': 1}
+RING-DEAD W xxxxyyXXyyyxyxxxYXYXXXYXYY u xxxxyXXXy v XXXXYxxYYXXXXYxxYYXXXXyXXXYxxYY tilings 1 {('SSCS', '3w33', 'dead'): 1} used {'edge': 5, 'arc': 1}
+RING-DEAD W xxxxxxxyXXXyxYXXXXXYYYXYYYXyxyyy u xxxxyXXXy v XXXXXXyXYxxxYXXyXYxxxYXXyXYxxxY tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 57, 'arc': 3}
+RING-DEAD W xxxxxxxyXXXyxYXXXXXYYYXYYYXyxyyy u xxxxyXXXy v XXXXyXYxxxYXXyXYxxxYXXyXYxxxY tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 77, 'arc': 3}
+RING-DEAD W xxxxxxxyXXXyxYXXXXXYYYXYYYXyxyyy u xxxxyXXXy v XXXYXXyXYxxxYXXyXYxxxYXXyXYxxxY tilings 3 {('SSSC', '33w3', 'dead'): 3} used {'edge': 24, 'arc': 3}
+RING-DEAD W xxxyxxyyXXyXXYYxxYYXXYXXyyyxYXYY u xyyyxYY v XXyyyxYXYYxyyyxYXYYxyyyxYXYYxyy tilings 1 {('SSSC', '333w', 'dead'): 1} used {'edge': 7, 'arc': 1}
+RING-DEAD W xxxyxxyyXXyXXYYxxYYXXYXXyyyxYXYY u xyyyxYY v XYYYXYYYXyyxyXYYYXyyxyXYYYXyyxy tilings 2 {('SSSC', '33w3', 'dead'): 1, ('SSSB', '33w3', 'dead'): 1} used {'edge': 27, 'arc': 5, 'cost': 2015}
+RING-DEAD W xxxyxxyyXXyXXYYxxYYXXYXXyyyxYXYY u xyyyxYY v XYYYXyyxyXYYYXyyxyXYYYYYXyyxy tilings 1 {('SSCS', '3w33', 'dead'): 1} used {'edge': 9, 'arc': 1}
+RING-DEAD W xxxyxxyyXXyXXYYxxYYXXYXXyyyxYXYY u xyyyxYY v XYYYXyyxyXYYYXyyxyXYYYxYXyyxy tilings 1 {('SSCS', '3w33', 'dead'): 1} used {'edge': 8, 'arc': 1}
+RING-DEAD W xxxyxxyyXXyXXYYxxYYXXYXXyyyxYXYY u xyyyxYY v XYYYXyyxyXYYYXyyxyXYYYxYYYXyyxy tilings 2 {('SSCS', '3w33', 'dead'): 1, ('SSBS', '3w33', 'dead'): 1} used {'edge': 24, 'arc': 3, 'cost': 1576}
+## (3) bead test
+W xxxxxyXXXXyyXXXYYXy u xyxYxYxYxY v XXXXXYxyxyyxxxYYxYYXyxxxxxYY sing False
+W xxxxxxyXXXXXyXYYxxxyy u xyxyxyxyxY v XXXyyxYYYXXXyyxYYYXXXyyxYxYY sing False
+W xxxxyXXYYXyyXXXyyXXyxYY u xyxYxYxYxY v XXYYXyyxxyXXYYXyyxyXXYYXyyxy sing False
+W xxxyXXyyXXyyXXXYYXyxxYY u xyxYxYxYxY v XXXYYXyxyyXXYxyyxyyXXXYYXyyy sing False
+W xxxyXXyyXXyyXXXYYXyxxYY u xyxYxYxYxY v XXXYYXyyyXXXYYXyyyXXYxyyxyy sing False
+W xxxxxxyxyyXYxxyXXXXXy u xyxyxyxyxyyy v XXyxYYXYXYXXyxYYXYYXXyxYYXYY sing False
+W xxxxxxxyXXXXXXYXyXYXYYY u xyxyxyxyxyyy v XYXYYYYXyXYXYYYYXyXYXYYYYYXy sing False
+W xxxxxxyxyyXYxyyxYXXXXXy u xyxyxyxyxyyy v XXXYYXyxYYXXYYXyxYYXXYYXyxYY sing False
+W xxxxxxyXXyyXXXYxxYYYY u xyxYxYxYxY v XXXYXyyXXyxxxYxxxYYxxYXyXXyy sing False
+W xxxyXXYYXXyyXYxxxyyxxyy u xyxyxyxyxyyy v XXXyxYYXYYXXXyxYYYYXXXyxYYYY sing False
+W xxxxxxyXXXXXyxyxyyXyxYY u xyxyxyxyxyyy v XXyXYxYYXYXyXYxYYXYXyXYxYYXY sing False
+W xxxxxxyXXXXXyxYYxyyyy u xyxyxyxyxyyy v XYXYYYYXyyXYYYYYXyyXYYYYYXyy sing False
+W xxxxxxyXXXXXYYXyyyXY u xyxYYYY v XXYYXyyyXYXyxYYYxyyyxYYYxyy sing False
+W xxxxxxyXXXXXYYXyyyXY u xyxYYYY v XYXyxYYYxyyXyxYYYxyyXYYXyyy sing False
+W xxxxxxyXXXXXYYXyyyXY u xyxYYYY v XYXyxYYYxyyXyxYYYxyyxYYXyyy sing False
+W xxxxxxyXXXXXYYXyyyXY u xyxYYYY v XYXyxYYYxyyxYYXyyyXYxYYXyyy sing False
+W xxxxxxyXXXXXYYXyyyXY u xyxYYYY v XYXyxYYYxyyyxYYXyyyXYYYXyyy sing False
+W xxxxxxyXXXXXYYXyyyXY u xyxYYYY v XYXyxYYYxyyyxYYYxyyXYYYXyyy sing False
+W xxxxxxyXXXXXYYXyyyXY u xyxYYYY v XYXyxYYYxyyyxYYYxyyxYYYXyyy sing False
+W xxxxxxyXXXXXYYXyyyXY u xyxYYYY v XYXyxYYYxyyyxYYYxyyyXYYXyyy sing False
+W xxxxxxxyXXXXXYxyxyyXY u xyxyxyxyxY v XXyxYYXYXyXyxYYXYXyxyxYYXYXy sing False
+W xxxxxxxxyXXXXYXyXyyXY u xyyyyxY v XXyxYYxYxyXYXyXyyXYXyxYYxYxy sing False
+W xxxxxxxxyXXXXYXyXyyXY u xyyyyxY v XYXyXyyXYXyxYYxYxyXyxYYxYxy sing False
+W xxxxxxyXXXXYYXyxxYY u xyxYxYxYxY v XXXXYYXYXyxxYYxxYxyyxxxxYxy sing False
+W xxxxxxyXXXXYYXyxxYY u xyxYxYxYxY v XXYxyyXYYXyxxYYXyyXXYxyyXyy sing False
+W xxxxxyxYYYYxyXXXXXyxyXXY u xyxYYYY v XYYXyyyyXYYXyyyyXYxYXyyyy sing False
+W xxxxxxyXXXXXXyxyyyXYXYY u xyxYYYY v XXyxyxYYYXYXyyxyxYYYXyxyxYYY sing False
+W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY v XXYxyyXYXYXYxyyXYXYxYxyyXYXY sing False
+W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY v XXYxyyXYXYxYxyyXYXYXYxyyXYXY sing False
+W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY v XXYxyyXYXYxyxyxYYXyxYxyyXYXY sing False
+W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY v XXYxyyXYXYxyxyxYYXyxyxyxYYXy sing False
+W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY v XYXYXYxyyXYXYXYxyyXYXYYxyy sing False
+W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY v XYXYXYxyyXYXYXYxyyXYXYxYxyy sing False
+W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY v XYXYXYxyyXYXYXyxyxYYXyxYxyy sing False
+W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY v XYXYXYxyyXYXYxyxyxYYXyXYxyy sing False
+W xxxxxxxyyXXXXXXyxYXyXYY u xxxxxxxyXXXXXXy v XXXyyxYxyXYXyyxYxyXYXyyxYxy sing False
+W xxxxxxxyyXXXXXXyxYXyXYY u xxxxxxxyXXXXXXy v XXYXyyxYxyXYXyyxYxyXYXyyxYxy sing False
+W xxxxxxyxYXXXXXXyyXYXyXy u xxxxxxxYXXXXXXY v XXYxYxyxYYYxYxyxYYYxYxyxYYYY sing False
+W xxxxxxyxYXXXXXXyyXYXyXy u xxxxxxxYXXXXXXY v XYXyXyXYxYxyxYYYxYxyxYYYxyy sing False
+W xxxxxxxyXXXXXXyyxYxyyy u xyyyyxY v XYYXYYYXyXYYYXYYYXyXYYYYYXy sing False
+W xxxxxxyXXXXXYxyyyyXY u xyxyyyyyy v XXyxYYYYXyyxYYYYXyyxYYYYXyy sing False
+W xxxxxxyXXXXXYxyyyyXY u xyxyyyyyy v XXyyxYYYYXyyxYYYYXyyxYYYYXy sing False
+W xxxxxxyXXXXXYxyyyyXY u xyxyyyyyy v XYXyxYYYYXyxYYxyyyyXYYxyyyy sing False
+W xxxxxxyXXXXXYxyyyyXY u xyxyyyyyy v XYXyxYYYYXyyxYYYYXyyxYYYYXy sing False
+W xxxxxxyXXXXXYxyyyyXY u xyxyyyyyy v XYYxyyyyXYYxyyyyXYxYxYxyyyy sing False
+W xxxxxxyXXXXXYxyyyyXY u xyxyyyyyy v XYYxyyyyXYxYYxyyyyXYxYxyyyy sing False
+W xxxxxxyXXXXXYxyXYYYY u xYxYYYYYY v XYYYYXyyyyxYXyyyyyxYXyyXYxy sing False
+W xxxxxxyXXXXXYxyXYYYY u xYxYYYYYY v XYYYYXyyyyyxYXyyyyyxYXyXYxy sing False
+W xxxxxxxyxYYXyyXXXXXYxyy u xyxyxyxyxY v XXYYxyyXYXXYYxyyXYXYYxyyXY sing False
+W xxxxxxxyXyyxYYXXXXXYxyy u xyxyxyxyxY v XXyyXYYxYXXyyXYYxYXyyXYYxY sing False
+W xxxxxxxyXXXXXXyyyxYxyy u xyyyyxY v XYYXyXYYYXYYXyXYYYYYYXyXYYY sing False
+W xxxxxxyxYYXXXXXXyyyXYYXy u xxxxxxxYXXXXXXY v XXyyyXYYXyyyyXYYXyyyyXYYXyy sing False
+W xxxxxxyxYYXXXXXXyyyXYYXy u xxxxxxxYXXXXXXY v XYYXyxYxyyyXYYXyyyyXYYXyyyy sing False
+W xxxxxxyxYYXXXXXXyyyXYYXy u xxxxxxxYXXXXXXY v XYYXyyyyXYYXyyyyXYYXyyyyy sing False
+W xxxxxxxxyxYXyXyyXXXXXXY u xyyyyxY v XXYYxYxyXYXYYxYxyXYxyxYXyXyy sing False
+W xxxxxxxxyxYXyXyyXXXXXXY u xyyyyxY v XXYYxYxyXYXyxYXyXyyxYYxYxyXY sing False
+W xxxxxxxxyxYXyXyyXXXXXXY u xyyyyxY v XXYYxYxyXYxyxYXyXyyXYYxYxyXY sing False
+W xxxxxxxxyxYXyXyyXXXXXXY u xyyyyxY v XYXYYxYxyXYXyxYXyXyyXYYxYxy sing False
+W xxxxxxxxyxYxyxyyXXXXXXY u xxyxxyxxyxYxy v XXYYXYXyXYXyxYxyxyyXYYXYXyXY sing False
+W xxxxxxxxyxYYXXyyXXXXy u xyxyxyxyxY v XXyyXYYxxyyXYXYYxxyyXYXyxYY sing False
+W xxxxxyxYYXYxyXXXXXyxxYY u xyxYxYxYxY v XYXyXYYXyxyyXYYXyxyyXYYXyxyy sing False
+W xxxxxxxyXXXXXXyxYxyyyy u xyyyyxY v XXYYYYXyXYYYYYXyXYYYYYXyXYY sing False
+W xxxxxxxyXXXXXXyxYxyyyy u xyyyyxY v XXYYYYYXyXYYYYYXyXYYYYYXyXY sing False
+W xxxxxxxyXXXXXXyxYxyyyy u xyyyyxY v XYXYXYYYYXyXYYYYYXyXYYYYYXy sing False
+W xxxxxxxyXXXXXXyxYxyyyy u xyyyyxY v XYXYYYYXyXYXYYYYXyXYYYYYYXy sing False
+W xxxxxxxyXXXXXXyxYxyyyy u xyyyyxY v XYXYYYYXyXYYYYYXyXYYXYYYYXy sing False
+W xxxxxxxyXXXXXXyxYxyyyy u xyyyyxY v XYXYYYYXyXYYYYYXyXYYYYYXy sing False
+W xxxxxxxyXXXXXXyxYxyyyy u xyyyyxY v XYXyyxYxyyyyxYYYYXyXYYYYYXy sing False
+W xxxxxxxxyxYXyyxyXXXXXXy u xyxyxyxyxyyy v XXYXYYxyXYXXYXYYxyXYYXYYxyXY sing False
+W xxxxxyXXXXXyxYxyxyyyXXY u xyxyyyyyy v XXYxyxyyyXYxyxyyyXYxyxyyy sing False
+W xxxxxxxxxyxyyXYXyXXXXXy u xyxyxyxyxyyy v XYXYxyxYYXYXyxyyXYXyXYxyxYY sing False
+W xxxxxxxyXXXYYXXYxYY u xYxYxYxYxYYY v XXYxYYXXyyXyxxyXyyXyxxyxYYYY sing False
+W xxxxxxxyXXXYYXXYxYY u xYxYxYxYxYYY v XXYxYYXyyXyxxyXXyyXyxxyxYYYY sing False
+W xxxxxxxyXXXYYXXYxYY u xYxYxYxYxYYY v XXYxYYXyyXyxxyXyyXyxxyxYYXYY sing False
+W xxxxxxxyXXXYYXXYxYY u xYxYxYxYxYYY v XXYxYYXyyXyxxyxYYXyyXyxxyXYY sing False
+W xxxxxxxyXXyyXXYYXYxYY u xyxYxYxYxY v XXYYXYXYYXYxYYxyyXyxyyxyyyy sing False
+W xxxxxxxxxyxYxYYXyXXXXXY u xxYxxYxxYxyxY v XXYxyyXyXYxyxYxYYXyXYxyyXyXY sing False
+W xxxxxxxxxyXXXXXyXXYYxyy u xyxyxyxyxY v XXYYxyyXYYXyyxxYXYYXyyxxYXy sing False
+W xxxxxxyXXXXXyyXYXXYYXY u xxyxxyxxyxYxy v XXYYXyXYXXYYXyXYXXYYXyXyyXY sing False
+W xxxxxxxxyxYXyyyyXXXXXXXY u xyxyyyyyy v XXYYYYxyXYYYYYxyXYxyxYXyyyy sing False
+W xxxxxxxxyxYXyyyyXXXXXXXY u xyxyyyyyy v XYXYYYYxyXYXyxYXyyyyxYYYYxy sing False
+W xxxxxxxxyxYXyyyyXXXXXXXY u xyxyyyyyy v XYXYYYYxyXYxyxYXyyyyXYYYYxy sing False
+W xxxxxxxxyxYXyyyyXXXXXXXY u xyxyyyyyy v XYXyxYXyyyyXYYYYYxyXYYYYYxy sing False
+W xxxxxyXXXXyxyyyXYXyxxYXY u xyxyyyyyy v XXYXXYxyxYYXXYxyxYYXXYxyxYY sing False
+W xxxxxyXXXXyxyyyXYXyxxYXY u xyxyyyyyy v XXYxyxYYXXYxyxYYXXYxyxYYXXy sing False
+W xxxxxxxxyXXXXXYYYYXyXY u xYxYYYYYY v XYXyxYxyyyyXyxYxyyyyXYYYYXy sing False
+W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XXYxyyyyxYYxyyyyxYYxyyyyxYY sing False
+W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XXyXYYYYXyxyXYYYYXyyXYYYYXy sing False
+W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYXYxyyyyxYYxyyyyxYYxyyyyxY sing False
+W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYYXyXYYYYXyy sing False
+W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYYxyXYYYYXyy sing False
+W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYYxyyyyxYYXy sing False
+W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYYxyyyyxYYxy sing False
+W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYYxyyyyxYxyy sing False
+W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYxyXYYYYXyxy sing False
+W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYxyyXYYYYXyy sing False
+W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXyXYYYYXyxyXYYYYXyxy sing False
+W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXyyXYYYYXyxyXYYYYXyy sing False
+W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyxyXYYYYXyyy sing False
+W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyxyyXYYYYXyy sing False
+W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyyXYYYYXyxyy sing False
+W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyyXYYYYXyyXy sing False
+W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyyXYYYYXyyxy sing False
+W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXyXYYYYXyyXYYYYXyy sing False
+W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyyXYYYYXyyXYYYYXyyy sing False
+W xxxxxxxxyXXXXyyxYYXXy u xyxyxyxyxY v XXyXYxxyyXYYXYxxyyXYYXyyxYY sing False
+W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XXYYxyyyyXYYxyyyyXYYxyyyyXY sing False
+W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XXYxyyyyXYYxyyyyXYxyxYYYYXy sing False
+W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXYXYxyyyyXYYxyyyyXYYxyyyy sing False
+W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXYYxyyyyXYXYxyyyyXYYxyyyy sing False
+W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXYYxyyyyXYYxyyyyXYXYxyyyy sing False
+W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXYxyyyyXYXYxyyyyXYYYxyyyy sing False
+W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXYxyyyyXYXyxYYYYXyxYxyyyy sing False
+W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXYxyyyyXYYXYxyyyyXYYxyyyy sing False
+W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXYxyyyyXYYxyyyyXYYXYxyyyy sing False
+W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXYxyyyyXYxyxYYYYXyXYxyyyy sing False
+W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXyxYYYYXyyxYYYYXyyxYxyyyy sing False
+W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYYYXYxyyyyXYYxyyyyXYYxyyyy sing False
+W xxxxyXXXYXYYYxxYXXXyyyxyXY u xxxxyXXXy v XXXXXYxxxxyXXXXYxxxxyXXXXYxxxxy sing False
+W xxxxyXXXYXYYYxxYXXXyyyxyXY u xxxxyXXXy v XXXXYxxxxyXXXXYxxxxyXXXYXYxxxxy sing False
+W xxxyxxxYXyyyXYYXYXXXyyyxYY u xyyyyxYYY v XXXyyxYYYxyXXyyxYYYxyXXyyxYYYxy sing False
+W xxxxyXXXYXYYXXXyXYYxxxyyxyXY u xxxxyXXXy v XXXXXYxxxxyXXXXYxxxxyXXXXYxxxxy sing False
+W xxxxyXXXYXYYXXXyXYYxxxyyxyXY u xxxxyXXXy v XXXXYxxxxyXXXXYxxxxyXXXYXYxxxxy sing False
+W xxxxyXXXYXYYXXXyXYYxxxyyxyXY u xxxxyXXXy v XXXXYxxxxyXXXXYxxxxyXXXyXYxxxxy sing False
+W xxxyxxxyXYXXXYXYYXyyyXY u xyyyyxYYY v XYXYYXyyyXYYXYYXyyyXYXyxYYYxyyxy sing False
+W xxxxyxYXXXYXyxxyyyXyxYYYxYYYXXY u xxxxYXXXY v XXXYYxxxyxYXXXYxxxyxYXXXYxxxyxY sing False
+W xxxxyXYYXXXXyyxyxyXXXyxxYYYXYY u xxxxyXXXy v XXXyxxYYYxyXXXyxxYYxyXXXyxxYYxy sing False
+W xxxxxyXXXXYYYXYxyyXXyxxxxyXyxyyy u xxxxyXXXy v XXXXYxxYYXYXXXXYxxYYYXXXXYxxYYY sing False
+W xxxyxxyXyyyXYxxYYYXXYXXXyyXYYY u xyyyyxYYY v XXyxYYYxxyyXXyxYYYxyyXXyxYYYxyy sing False
+W xxxxyXXXYYYxYYYxYYxyyXyyyXy u xyXyyyXyxYYYxYYY v XXXXXXyyxxxYXXXXyyxxxYXXXXyyxxxY sing False
+W xxxyxxxyxYXXYYxyyXXXYXXXyXYY u xyyyxYY v XXYYxyyXyxYXXYYxyyyxYXXYYxyyyxY sing False
+W xxxxyyXXyyXYxxxYYYXXXXyyxYXYY u xxxxyXXXy v XXXyxYYxxyXXXyxYYxxyXXXyxYYxxyXy sing False
+W xxxxyyxyxyXYYXXXXyyxyxxyXXXyxYY u xxxxyXXXy v XXXyxYYxyxxyXXXyxxyxxyXXXyxxyxxy sing False
+W xxxxyXXXyXYYxxxyyxYXYYXXXyyxYXY u xxxxyXXXy v XXXXXYxxxxyXXXXYxxxxyXXXXYxxxxy sing False
+W xxxxyXXXyXYYxxxyyxYXYYXXXyyxYXY u xxxxyXXXy v XXXXYXYxxxxyXXXXYxxxxyXXXXYxxxxy sing False
+W xxxxyXXXyXYYxxxyyxYXYYXXXyyxYXY u xxxxyXXXy v XXXXYxxxxyXXXXYxxxxyXXXyXXYxxxxy sing False
+W xxxyXXYxYYXXXyyXYxYYxxxyyXYXy u xxxxYXXXY v XXXYxyyxxYXXXYxyyxxYXXXYxyyxyxxY sing False
+W xxxxyxxxyxxYYYxyyyXyXYXXXYXXy u xxxyxxxyXYXXXYXy v XXYxYYYXyyyXYxYYYXyyyXYxYYYXyyy sing False
+W xxxyxxYXyyyXXyxxxYYYxyXXyyyxYY u xyyyyxYYY v XXXyyXYYYYXXXyyXYYYYXXXyyXYYYYY sing False
+W xxxyxYYYXyyXYYYxyyyXYXXyyXXyxYYY u xyyyyxYYY v XXyxYYYxxyyXXyxYYYxyyXXyxYYYxyy sing False
+W xxxxyxxxyxYXXYYYYXyyyyXYXXXYXXy u xxxyxxxyXYXXXYXy v XXYYYYXyyyXXYYYYXyyyXXYYYYXyyyyy sing False
+W xxxxyxYYXYYYXyxyyyxyyXXXyyy u xxxxyXXXy v XXXXYYYxxYXXXXYYYxxYXXXXYYYxxxY sing False
+W xxxxyxxYYXYYYXyxyyyxyyXXXyyXy u xxxxyXXXy v XXXXYxYYxYXXXXYxYYxYXXXXYxYYxYxY sing False
+W xxxyxxxyxxyXXYXXXYXXyyyXYYYxy u xxxyxxxyXYXXXYXy v XYXyyyxYYYXYXyyyxYYYXYXyyyxYYYYY sing False
+W xxxyxxYXXyyxYYYxyyXXYXXXYXyxYxy u xxxyxxxyXYXXXYXy v XXyyxYYYxyXXyyxYYYxyXXyyxYYYxyXY sing False
+W xxxxyyXXYYXYYYXYxyyyxyyxxYXXyyy u xxxyXXy v XXXXYYYxxYXXXXYYYxxYXXXXYYYxxyXY sing False
+W xxxxyyxYXXXYXXyyxxxYYxYXyyXXXYY u xxxxYXXXY v XXXYXYxxyyxYXXXYxxyyxYXXXYxxyyxY sing False
+W xxxxyXXYxYXyXXYYYxYYYXXyxyyyXyyy u xxxYXXY v XXXYxyXyxxYXXYxyXyxxYXXYxyXyxxY sing False
+W xxxyxxyyXyXYXyxyxYxYYXXYYXyXyXY u xyXyXyxYxY v XXXXyxYxYxyXXXyxYxYxyXXXyxYxYxy sing False
+W xxxxyXXYXYYXXXyyXXyyxxxYYxxxyyy u xxxxyXXXy v XXXXYYYxyxxYXXXXYxyxxYXXXXYxyxxY sing False
+W xxxxyXXYXYYXXXyyXXyyxxxYYxxxyyy u xxxxyXXXy v XXXXYYxyxxYXXXXYxyxxYXXXXYxyxxY sing False
+W xxxxyXXyyyxyyyxyyxYXYYYXY u xyXYYYXYYYXyxyyy v XXXXYYxxYXXXXYYxxYXXXXyXYYYxxY sing False
+W xxxxyXXyxyyXXXYYXYxyyyxyyxxxYYXy u xxxxyXXXy v XXXXYYYYXYxxYXXXXYYxxYXXXXYYxxY sing False
+W xxxxyXXyyyxyXYYYXYYYXyy u xxxxyXXXy v XXXXYYYYYXyyxxxxyxxxYXXXXYYxxxY sing False
+W xxxxyXXXYxxxyxYYYXXXyxxxYYXXYY u xxxxYXXXY v XXXXyyxxyXXXXyyxxyXXXXyyxxyxY sing False
+W xxxxyyXXyyyxyxxxYXYXXXYXYY u xxxxyXXXy v XXXXXXXXYxxYYXXXXYxxYYXXXXYxxYY sing False
+W xxxxyyXXyyyxyxxxYXYXXXYXYY u xxxxyXXXy v XXXXXXYxxYYXXXXYxxYYXXXXYxxYY sing False
+W xxxxyyXXyyyxyxxxYXYXXXYXYY u xxxxyXXXy v XXXXYXXXYxxYYXXXXYxxYYXXXXYxxYY sing False
+W xxxxyyXXyyyxyxxxYXYXXXYXYY u xxxxyXXXy v XXXXYxxYYXXXXYxxYYXXXXyXXXYxxYY sing False
+W xxxxxxxyXXXyxYXXXXXYYYXYYYXyxyyy u xxxxyXXXy v XXXXXXyXYxxxYXXyXYxxxYXXyXYxxxY sing False
+W xxxxxxxyXXXyxYXXXXXYYYXYYYXyxyyy u xxxxyXXXy v XXXXyXYxxxYXXyXYxxxYXXyXYxxxY sing False
+W xxxxxxxyXXXyxYXXXXXYYYXYYYXyxyyy u xxxxyXXXy v XXXYXXyXYxxxYXXyXYxxxYXXyXYxxxY sing False
+W xxxyxxyyXXyXXYYxxYYXXYXXyyyxYXYY u xyyyxYY v XXyyyxYXYYxyyyxYXYYxyyyxYXYYxyy sing False
+W xxxyxxyyXXyXXYYxxYYXXYXXyyyxYXYY u xyyyxYY v XYYYXYYYXyyxyXYYYXyyxyXYYYXyyxy sing True
+W xxxyxxyyXXyXXYYxxYYXXYXXyyyxYXYY u xyyyxYY v XYYYXyyxyXYYYXyyxyXYYYYYXyyxy sing False
+W xxxyxxyyXXyXXYYxxYYXXYXXyyyxYXYY u xyyyxYY v XYYYXyyxyXYYYXyyxyXYYYxYXyyxy sing False
+W xxxyxxyyXXyXXYYxxYYXXYXXyyyxYXYY u xyyyxYY v XYYYXyyxyXYYYXyyxyXYYYxYYYXyyxy sing False
+# totals {'no-singular': 166, 'singular': 1}
+## (4) tilecheck
+TCHK OK W xxxxxyXXXXyyXXXYYXy u xyxYxYxYxY v XXXXXYxyxyyxxxYYxYYXyxxxxxYY ring 2 check 2
+TCHK OK W xxxxxxyXXXXXyXYYxxxyy u xyxyxyxyxY v XXXyyxYYYXXXyyxYYYXXXyyxYxYY ring 4 check 4
+TCHK OK W xxxxyXXYYXyyXXXyyXXyxYY u xyxYxYxYxY v XXYYXyyxxyXXYYXyyxyXXYYXyyxy ring 3 check 3
+TCHK OK W xxxyXXyyXXyyXXXYYXyxxYY u xyxYxYxYxY v XXXYYXyxyyXXYxyyxyyXXXYYXyyy ring 2 check 2
+TCHK OK W xxxyXXyyXXyyXXXYYXyxxYY u xyxYxYxYxY v XXXYYXyyyXXXYYXyyyXXYxyyxyy ring 2 check 2
+TCHK OK W xxxxxxyxyyXYxxyXXXXXy u xyxyxyxyxyyy v XXyxYYXYXYXXyxYYXYYXXyxYYXYY ring 7 check 7
+TCHK OK W xxxxxxxyXXXXXXYXyXYXYYY u xyxyxyxyxyyy v XYXYYYYXyXYXYYYYXyXYXYYYYYXy ring 2 check 2
+TCHK OK W xxxxxxyxyyXYxyyxYXXXXXy u xyxyxyxyxyyy v XXXYYXyxYYXXYYXyxYYXXYYXyxYY ring 1 check 1
+TCHK OK W xxxxxxyXXyyXXXYxxYYYY u xyxYxYxYxY v XXXYXyyXXyxxxYxxxYYxxYXyXXyy ring 1 check 1
+TCHK OK W xxxyXXYYXXyyXYxxxyyxxyy u xyxyxyxyxyyy v XXXyxYYXYYXXXyxYYYYXXXyxYYYY ring 2 check 2
+TCHK OK W xxxxxxyXXXXXyxyxyyXyxYY u xyxyxyxyxyyy v XXyXYxYYXYXyXYxYYXYXyXYxYYXY ring 1 check 1
+TCHK OK W xxxxxxyXXXXXyxYYxyyyy u xyxyxyxyxyyy v XYXYYYYXyyXYYYYYXyyXYYYYYXyy ring 5 check 5
+TCHK OK W xxxxxxyXXXXXYYXyyyXY u xyxYYYY v XXYYXyyyXYXyxYYYxyyyxYYYxyy ring 2 check 2
+TCHK OK W xxxxxxyXXXXXYYXyyyXY u xyxYYYY v XYXyxYYYxyyXyxYYYxyyXYYXyyy ring 8 check 8
+TCHK OK W xxxxxxyXXXXXYYXyyyXY u xyxYYYY v XYXyxYYYxyyXyxYYYxyyxYYXyyy ring 4 check 4
+TCHK OK W xxxxxxyXXXXXYYXyyyXY u xyxYYYY v XYXyxYYYxyyxYYXyyyXYxYYXyyy ring 6 check 6
+TCHK OK W xxxxxxyXXXXXYYXyyyXY u xyxYYYY v XYXyxYYYxyyyxYYXyyyXYYYXyyy ring 2 check 2
+TCHK OK W xxxxxxyXXXXXYYXyyyXY u xyxYYYY v XYXyxYYYxyyyxYYYxyyXYYYXyyy ring 1 check 1
+TCHK OK W xxxxxxyXXXXXYYXyyyXY u xyxYYYY v XYXyxYYYxyyyxYYYxyyxYYYXyyy ring 2 check 2
+TCHK OK W xxxxxxyXXXXXYYXyyyXY u xyxYYYY v XYXyxYYYxyyyxYYYxyyyXYYXyyy ring 2 check 2
+TCHK OK W xxxxxxxyXXXXXYxyxyyXY u xyxyxyxyxY v XXyxYYXYXyXyxYYXYXyxyxYYXYXy ring 1 check 1
+TCHK OK W xxxxxxxxyXXXXYXyXyyXY u xyyyyxY v XXyxYYxYxyXYXyXyyXYXyxYYxYxy ring 1 check 1
+TCHK OK W xxxxxxxxyXXXXYXyXyyXY u xyyyyxY v XYXyXyyXYXyxYYxYxyXyxYYxYxy ring 1 check 1
+TCHK OK W xxxxxxyXXXXYYXyxxYY u xyxYxYxYxY v XXXXYYXYXyxxYYxxYxyyxxxxYxy ring 1 check 1
+TCHK OK W xxxxxxyXXXXYYXyxxYY u xyxYxYxYxY v XXYxyyXYYXyxxYYXyyXXYxyyXyy ring 2 check 2
+TCHK OK W xxxxxyxYYYYxyXXXXXyxyXXY u xyxYYYY v XYYXyyyyXYYXyyyyXYxYXyyyy ring 4 check 4
+TCHK OK W xxxxxxyXXXXXXyxyyyXYXYY u xyxYYYY v XXyxyxYYYXYXyyxyxYYYXyxyxYYY ring 2 check 2
+TCHK OK W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY v XXYxyyXYXYXYxyyXYXYxYxyyXYXY ring 1 check 1
+TCHK OK W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY v XXYxyyXYXYxYxyyXYXYXYxyyXYXY ring 1 check 1
+TCHK OK W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY v XXYxyyXYXYxyxyxYYXyxYxyyXYXY ring 4 check 4
+TCHK OK W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY v XXYxyyXYXYxyxyxYYXyxyxyxYYXy ring 1 check 1
+TCHK OK W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY v XYXYXYxyyXYXYXYxyyXYXYYxyy ring 1 check 1
+TCHK OK W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY v XYXYXYxyyXYXYXYxyyXYXYxYxyy ring 1 check 1
+TCHK OK W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY v XYXYXYxyyXYXYXyxyxYYXyxYxyy ring 1 check 1
+TCHK OK W xxxxxxxxyxyxYYXyXXXXXXy u xyxyxyxyxY v XYXYXYxyyXYXYxyxyxYYXyXYxyy ring 2 check 2
+TCHK OK W xxxxxxxyyXXXXXXyxYXyXYY u xxxxxxxyXXXXXXy v XXXyyxYxyXYXyyxYxyXYXyyxYxy ring 1 check 1
+TCHK OK W xxxxxxxyyXXXXXXyxYXyXYY u xxxxxxxyXXXXXXy v XXYXyyxYxyXYXyyxYxyXYXyyxYxy ring 1 check 1
+TCHK OK W xxxxxxyxYXXXXXXyyXYXyXy u xxxxxxxYXXXXXXY v XXYxYxyxYYYxYxyxYYYxYxyxYYYY ring 8 check 8
+TCHK OK W xxxxxxyxYXXXXXXyyXYXyXy u xxxxxxxYXXXXXXY v XYXyXyXYxYxyxYYYxYxyxYYYxyy ring 4 check 4
+TCHK OK W xxxxxxxyXXXXXXyyxYxyyy u xyyyyxY v XYYXYYYXyXYYYXYYYXyXYYYYYXy ring 2 check 2
+TCHK OK W xxxxxxyXXXXXYxyyyyXY u xyxyyyyyy v XXyxYYYYXyyxYYYYXyyxYYYYXyy ring 3 check 3
+TCHK OK W xxxxxxyXXXXXYxyyyyXY u xyxyyyyyy v XXyyxYYYYXyyxYYYYXyyxYYYYXy ring 1 check 1
+TCHK OK W xxxxxxyXXXXXYxyyyyXY u xyxyyyyyy v XYXyxYYYYXyxYYxyyyyXYYxyyyy ring 3 check 3
+TCHK OK W xxxxxxyXXXXXYxyyyyXY u xyxyyyyyy v XYXyxYYYYXyyxYYYYXyyxYYYYXy ring 2 check 2
+TCHK OK W xxxxxxyXXXXXYxyyyyXY u xyxyyyyyy v XYYxyyyyXYYxyyyyXYxYxYxyyyy ring 3 check 3
+TCHK OK W xxxxxxyXXXXXYxyyyyXY u xyxyyyyyy v XYYxyyyyXYxYYxyyyyXYxYxyyyy ring 4 check 4
+TCHK OK W xxxxxxyXXXXXYxyXYYYY u xYxYYYYYY v XYYYYXyyyyxYXyyyyyxYXyyXYxy ring 4 check 4
+TCHK OK W xxxxxxyXXXXXYxyXYYYY u xYxYYYYYY v XYYYYXyyyyyxYXyyyyyxYXyXYxy ring 2 check 2
+TCHK OK W xxxxxxxyxYYXyyXXXXXYxyy u xyxyxyxyxY v XXYYxyyXYXXYYxyyXYXYYxyyXY ring 4 check 4
+TCHK OK W xxxxxxxyXyyxYYXXXXXYxyy u xyxyxyxyxY v XXyyXYYxYXXyyXYYxYXyyXYYxY ring 1 check 1
+TCHK OK W xxxxxxxyXXXXXXyyyxYxyy u xyyyyxY v XYYXyXYYYXYYXyXYYYYYYXyXYYY ring 5 check 5
+TCHK OK W xxxxxxyxYYXXXXXXyyyXYYXy u xxxxxxxYXXXXXXY v XXyyyXYYXyyyyXYYXyyyyXYYXyy ring 12 check 12
+TCHK OK W xxxxxxyxYYXXXXXXyyyXYYXy u xxxxxxxYXXXXXXY v XYYXyxYxyyyXYYXyyyyXYYXyyyy ring 4 check 4
+TCHK OK W xxxxxxyxYYXXXXXXyyyXYYXy u xxxxxxxYXXXXXXY v XYYXyyyyXYYXyyyyXYYXyyyyy ring 16 check 16
+TCHK OK W xxxxxxxxyxYXyXyyXXXXXXY u xyyyyxY v XXYYxYxyXYXYYxYxyXYxyxYXyXyy ring 2 check 2
+TCHK OK W xxxxxxxxyxYXyXyyXXXXXXY u xyyyyxY v XXYYxYxyXYXyxYXyXyyxYYxYxyXY ring 2 check 2
+TCHK OK W xxxxxxxxyxYXyXyyXXXXXXY u xyyyyxY v XXYYxYxyXYxyxYXyXyyXYYxYxyXY ring 5 check 5
+TCHK OK W xxxxxxxxyxYXyXyyXXXXXXY u xyyyyxY v XYXYYxYxyXYXyxYXyXyyXYYxYxy ring 2 check 2
+TCHK OK W xxxxxxxxyxYxyxyyXXXXXXY u xxyxxyxxyxYxy v XXYYXYXyXYXyxYxyxyyXYYXYXyXY ring 5 check 5
+TCHK OK W xxxxxxxxyxYYXXyyXXXXy u xyxyxyxyxY v XXyyXYYxxyyXYXYYxxyyXYXyxYY ring 1 check 1
+TCHK OK W xxxxxyxYYXYxyXXXXXyxxYY u xyxYxYxYxY v XYXyXYYXyxyyXYYXyxyyXYYXyxyy ring 1 check 1
+TCHK OK W xxxxxxxyXXXXXXyxYxyyyy u xyyyyxY v XXYYYYXyXYYYYYXyXYYYYYXyXYY ring 3 check 3
+TCHK OK W xxxxxxxyXXXXXXyxYxyyyy u xyyyyxY v XXYYYYYXyXYYYYYXyXYYYYYXyXY ring 1 check 1
+TCHK OK W xxxxxxxyXXXXXXyxYxyyyy u xyyyyxY v XYXYXYYYYXyXYYYYYXyXYYYYYXy ring 3 check 3
+TCHK OK W xxxxxxxyXXXXXXyxYxyyyy u xyyyyxY v XYXYYYYXyXYXYYYYXyXYYYYYYXy ring 5 check 5
+TCHK OK W xxxxxxxyXXXXXXyxYxyyyy u xyyyyxY v XYXYYYYXyXYYYYYXyXYYXYYYYXy ring 5 check 5
+TCHK OK W xxxxxxxyXXXXXXyxYxyyyy u xyyyyxY v XYXYYYYXyXYYYYYXyXYYYYYXy ring 5 check 5
+TCHK OK W xxxxxxxyXXXXXXyxYxyyyy u xyyyyxY v XYXyyxYxyyyyxYYYYXyXYYYYYXy ring 5 check 5
+TCHK OK W xxxxxxxxyxYXyyxyXXXXXXy u xyxyxyxyxyyy v XXYXYYxyXYXXYXYYxyXYYXYYxyXY ring 2 check 2
+TCHK OK W xxxxxyXXXXXyxYxyxyyyXXY u xyxyyyyyy v XXYxyxyyyXYxyxyyyXYxyxyyy ring 10 check 10
+TCHK OK W xxxxxxxxxyxyyXYXyXXXXXy u xyxyxyxyxyyy v XYXYxyxYYXYXyxyyXYXyXYxyxYY ring 1 check 1
+TCHK OK W xxxxxxxyXXXYYXXYxYY u xYxYxYxYxYYY v XXYxYYXXyyXyxxyXyyXyxxyxYYYY ring 1 check 1
+TCHK OK W xxxxxxxyXXXYYXXYxYY u xYxYxYxYxYYY v XXYxYYXyyXyxxyXXyyXyxxyxYYYY ring 1 check 1
+TCHK OK W xxxxxxxyXXXYYXXYxYY u xYxYxYxYxYYY v XXYxYYXyyXyxxyXyyXyxxyxYYXYY ring 1 check 1
+TCHK OK W xxxxxxxyXXXYYXXYxYY u xYxYxYxYxYYY v XXYxYYXyyXyxxyxYYXyyXyxxyXYY ring 2 check 2
+TCHK OK W xxxxxxxyXXyyXXYYXYxYY u xyxYxYxYxY v XXYYXYXYYXYxYYxyyXyxyyxyyyy ring 2 check 2
+TCHK OK W xxxxxxxxxyxYxYYXyXXXXXY u xxYxxYxxYxyxY v XXYxyyXyXYxyxYxYYXyXYxyyXyXY ring 1 check 1
+TCHK OK W xxxxxxxxxyXXXXXyXXYYxyy u xyxyxyxyxY v XXYYxyyXYYXyyxxYXYYXyyxxYXy ring 1 check 1
+TCHK OK W xxxxxxyXXXXXyyXYXXYYXY u xxyxxyxxyxYxy v XXYYXyXYXXYYXyXYXXYYXyXyyXY ring 4 check 4
+TCHK OK W xxxxxxxxyxYXyyyyXXXXXXXY u xyxyyyyyy v XXYYYYxyXYYYYYxyXYxyxYXyyyy ring 2 check 2
+TCHK OK W xxxxxxxxyxYXyyyyXXXXXXXY u xyxyyyyyy v XYXYYYYxyXYXyxYXyyyyxYYYYxy ring 4 check 4
+TCHK OK W xxxxxxxxyxYXyyyyXXXXXXXY u xyxyyyyyy v XYXYYYYxyXYxyxYXyyyyXYYYYxy ring 6 check 6
+TCHK OK W xxxxxxxxyxYXyyyyXXXXXXXY u xyxyyyyyy v XYXyxYXyyyyXYYYYYxyXYYYYYxy ring 3 check 3
+TCHK OK W xxxxxyXXXXyxyyyXYXyxxYXY u xyxyyyyyy v XXYXXYxyxYYXXYxyxYYXXYxyxYY ring 3 check 3
+TCHK OK W xxxxxyXXXXyxyyyXYXyxxYXY u xyxyyyyyy v XXYxyxYYXXYxyxYYXXYxyxYYXXy ring 3 check 3
+TCHK OK W xxxxxxxxyXXXXXYYYYXyXY u xYxYYYYYY v XYXyxYxyyyyXyxYxyyyyXYYYYXy ring 1 check 1
+TCHK OK W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XXYxyyyyxYYxyyyyxYYxyyyyxYY ring 3 check 3
+TCHK OK W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XXyXYYYYXyxyXYYYYXyyXYYYYXy ring 2 check 2
+TCHK OK W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYXYxyyyyxYYxyyyyxYYxyyyyxY ring 1 check 1
+TCHK OK W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYYXyXYYYYXyy ring 3 check 3
+TCHK OK W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYYxyXYYYYXyy ring 2 check 2
+TCHK OK W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYYxyyyyxYYXy ring 2 check 2
+TCHK OK W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYYxyyyyxYYxy ring 1 check 1
+TCHK OK W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYYxyyyyxYxyy ring 2 check 2
+TCHK OK W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYxyXYYYYXyxy ring 6 check 6
+TCHK OK W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYxyyXYYYYXyy ring 3 check 3
+TCHK OK W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXyXYYYYXyxyXYYYYXyxy ring 4 check 4
+TCHK OK W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXyyXYYYYXyxyXYYYYXyy ring 2 check 2
+TCHK OK W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyxyXYYYYXyyy ring 5 check 5
+TCHK OK W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyxyyXYYYYXyy ring 5 check 5
+TCHK OK W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyyXYYYYXyxyy ring 4 check 4
+TCHK OK W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyyXYYYYXyyXy ring 4 check 4
+TCHK OK W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyyXYYYYXyyxy ring 3 check 3
+TCHK OK W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXyXYYYYXyyXYYYYXyy ring 5 check 5
+TCHK OK W xxxxxxxyXXXXXXyXYYYYXy u xyyyyxY v XYYYYXyyXYYYYXyyXYYYYXyyy ring 2 check 2
+TCHK OK W xxxxxxxxyXXXXyyxYYXXy u xyxyxyxyxY v XXyXYxxyyXYYXYxxyyXYYXyyxYY ring 2 check 2
+TCHK OK W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XXYYxyyyyXYYxyyyyXYYxyyyyXY ring 4 check 4
+TCHK OK W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XXYxyyyyXYYxyyyyXYxyxYYYYXy ring 2 check 2
+TCHK OK W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXYXYxyyyyXYYxyyyyXYYxyyyy ring 2 check 2
+TCHK OK W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXYYxyyyyXYXYxyyyyXYYxyyyy ring 6 check 6
+TCHK OK W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXYYxyyyyXYYxyyyyXYXYxyyyy ring 6 check 6
+TCHK OK W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXYxyyyyXYXYxyyyyXYYYxyyyy ring 5 check 5
+TCHK OK W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXYxyyyyXYXyxYYYYXyxYxyyyy ring 4 check 4
+TCHK OK W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXYxyyyyXYYXYxyyyyXYYxyyyy ring 1 check 1
+TCHK OK W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXYxyyyyXYYxyyyyXYYXYxyyyy ring 3 check 3
+TCHK OK W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXYxyyyyXYxyxYYYYXyXYxyyyy ring 6 check 6
+TCHK OK W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYXyxYYYYXyyxYYYYXyyxYxyyyy ring 4 check 4
+TCHK OK W xxxxxxxxyxYYYYXyXXXXXXXY u xYxYYYYYY v XYYYXYxyyyyXYYxyyyyXYYxyyyy ring 1 check 1
+TCHK OK W xxxxyXXXYXYYYxxYXXXyyyxyXY u xxxxyXXXy v XXXXXYxxxxyXXXXYxxxxyXXXXYxxxxy ring 54 check 54
+TCHK OK W xxxxyXXXYXYYYxxYXXXyyyxyXY u xxxxyXXXy v XXXXYxxxxyXXXXYxxxxyXXXYXYxxxxy ring 9 check 9
+TCHK OK W xxxyxxxYXyyyXYYXYXXXyyyxYY u xyyyyxYYY v XXXyyxYYYxyXXyyxYYYxyXXyyxYYYxy ring 12 check 12
+TCHK OK W xxxxyXXXYXYYXXXyXYYxxxyyxyXY u xxxxyXXXy v XXXXXYxxxxyXXXXYxxxxyXXXXYxxxxy ring 5 check 5
+TCHK OK W xxxxyXXXYXYYXXXyXYYxxxyyxyXY u xxxxyXXXy v XXXXYxxxxyXXXXYxxxxyXXXYXYxxxxy ring 3 check 3
+TCHK OK W xxxxyXXXYXYYXXXyXYYxxxyyxyXY u xxxxyXXXy v XXXXYxxxxyXXXXYxxxxyXXXyXYxxxxy ring 3 check 3
+TCHK OK W xxxyxxxyXYXXXYXYYXyyyXY u xyyyyxYYY v XYXYYXyyyXYYXYYXyyyXYXyxYYYxyyxy ring 1 check 1
+TCHK OK W xxxxyxYXXXYXyxxyyyXyxYYYxYYYXXY u xxxxYXXXY v XXXYYxxxyxYXXXYxxxyxYXXXYxxxyxY ring 2 check 2
+TCHK OK W xxxxyXYYXXXXyyxyxyXXXyxxYYYXYY u xxxxyXXXy v XXXyxxYYYxyXXXyxxYYxyXXXyxxYYxy ring 3 check 3
+TCHK OK W xxxxxyXXXXYYYXYxyyXXyxxxxyXyxyyy u xxxxyXXXy v XXXXYxxYYXYXXXXYxxYYYXXXXYxxYYY ring 4 check 4
+TCHK OK W xxxyxxyXyyyXYxxYYYXXYXXXyyXYYY u xyyyyxYYY v XXyxYYYxxyyXXyxYYYxyyXXyxYYYxyy ring 3 check 3
+TCHK OK W xxxxyXXXYYYxYYYxYYxyyXyyyXy u xyXyyyXyxYYYxYYY v XXXXXXyyxxxYXXXXyyxxxYXXXXyyxxxY ring 7 check 7
+TCHK OK W xxxyxxxyxYXXYYxyyXXXYXXXyXYY u xyyyxYY v XXYYxyyXyxYXXYYxyyyxYXXYYxyyyxY ring 3 check 3
+TCHK OK W xxxxyyXXyyXYxxxYYYXXXXyyxYXYY u xxxxyXXXy v XXXyxYYxxyXXXyxYYxxyXXXyxYYxxyXy ring 5 check 5
+TCHK OK W xxxxyyxyxyXYYXXXXyyxyxxyXXXyxYY u xxxxyXXXy v XXXyxYYxyxxyXXXyxxyxxyXXXyxxyxxy ring 1 check 1
+TCHK OK W xxxxyXXXyXYYxxxyyxYXYYXXXyyxYXY u xxxxyXXXy v XXXXXYxxxxyXXXXYxxxxyXXXXYxxxxy ring 36 check 36
+TCHK OK W xxxxyXXXyXYYxxxyyxYXYYXXXyyxYXY u xxxxyXXXy v XXXXYXYxxxxyXXXXYxxxxyXXXXYxxxxy ring 72 check 72
+TCHK OK W xxxxyXXXyXYYxxxyyxYXYYXXXyyxYXY u xxxxyXXXy v XXXXYxxxxyXXXXYxxxxyXXXyXXYxxxxy ring 9 check 9
+TCHK OK W xxxyXXYxYYXXXyyXYxYYxxxyyXYXy u xxxxYXXXY v XXXYxyyxxYXXXYxyyxxYXXXYxyyxyxxY ring 28 check 28
+TCHK OK W xxxxyxxxyxxYYYxyyyXyXYXXXYXXy u xxxyxxxyXYXXXYXy v XXYxYYYXyyyXYxYYYXyyyXYxYYYXyyy ring 1 check 1
+TCHK OK W xxxyxxYXyyyXXyxxxYYYxyXXyyyxYY u xyyyyxYYY v XXXyyXYYYYXXXyyXYYYYXXXyyXYYYYY ring 2 check 2
+TCHK OK W xxxyxYYYXyyXYYYxyyyXYXXyyXXyxYYY u xyyyyxYYY v XXyxYYYxxyyXXyxYYYxyyXXyxYYYxyy ring 2 check 2
+TCHK OK W xxxxyxxxyxYXXYYYYXyyyyXYXXXYXXy u xxxyxxxyXYXXXYXy v XXYYYYXyyyXXYYYYXyyyXXYYYYXyyyyy ring 2 check 2
+TCHK OK W xxxxyxYYXYYYXyxyyyxyyXXXyyy u xxxxyXXXy v XXXXYYYxxYXXXXYYYxxYXXXXYYYxxxY ring 8 check 8
+TCHK OK W xxxxyxxYYXYYYXyxyyyxyyXXXyyXy u xxxxyXXXy v XXXXYxYYxYXXXXYxYYxYXXXXYxYYxYxY ring 8 check 8
+TCHK OK W xxxyxxxyxxyXXYXXXYXXyyyXYYYxy u xxxyxxxyXYXXXYXy v XYXyyyxYYYXYXyyyxYYYXYXyyyxYYYYY ring 7 check 7
+TCHK OK W xxxyxxYXXyyxYYYxyyXXYXXXYXyxYxy u xxxyxxxyXYXXXYXy v XXyyxYYYxyXXyyxYYYxyXXyyxYYYxyXY ring 8 check 8
+TCHK OK W xxxxyyXXYYXYYYXYxyyyxyyxxYXXyyy u xxxyXXy v XXXXYYYxxYXXXXYYYxxYXXXXYYYxxyXY ring 3 check 3
+TCHK OK W xxxxyyxYXXXYXXyyxxxYYxYXyyXXXYY u xxxxYXXXY v XXXYXYxxyyxYXXXYxxyyxYXXXYxxyyxY ring 16 check 16
+TCHK OK W xxxxyXXYxYXyXXYYYxYYYXXyxyyyXyyy u xxxYXXY v XXXYxyXyxxYXXYxyXyxxYXXYxyXyxxY ring 2 check 2
+TCHK OK W xxxyxxyyXyXYXyxyxYxYYXXYYXyXyXY u xyXyXyxYxY v XXXXyxYxYxyXXXyxYxYxyXXXyxYxYxy ring 8 check 8
+TCHK OK W xxxxyXXYXYYXXXyyXXyyxxxYYxxxyyy u xxxxyXXXy v XXXXYYYxyxxYXXXXYxyxxYXXXXYxyxxY ring 1 check 1
+TCHK OK W xxxxyXXYXYYXXXyyXXyyxxxYYxxxyyy u xxxxyXXXy v XXXXYYxyxxYXXXXYxyxxYXXXXYxyxxY ring 1 check 1
+TCHK OK W xxxxyXXyyyxyyyxyyxYXYYYXY u xyXYYYXYYYXyxyyy v XXXXYYxxYXXXXYYxxYXXXXyXYYYxxY ring 2 check 2
+TCHK OK W xxxxyXXyxyyXXXYYXYxyyyxyyxxxYYXy u xxxxyXXXy v XXXXYYYYXYxxYXXXXYYxxYXXXXYYxxY ring 1 check 1
+TCHK OK W xxxxyXXyyyxyXYYYXYYYXyy u xxxxyXXXy v XXXXYYYYYXyyxxxxyxxxYXXXXYYxxxY ring 1 check 1
+TCHK OK W xxxxyXXXYxxxyxYYYXXXyxxxYYXXYY u xxxxYXXXY v XXXXyyxxyXXXXyyxxyXXXXyyxxyxY ring 1 check 1
+TCHK OK W xxxxyyXXyyyxyxxxYXYXXXYXYY u xxxxyXXXy v XXXXXXXXYxxYYXXXXYxxYYXXXXYxxYY ring 2 check 2
+TCHK OK W xxxxyyXXyyyxyxxxYXYXXXYXYY u xxxxyXXXy v XXXXXXYxxYYXXXXYxxYYXXXXYxxYY ring 1 check 1
+TCHK OK W xxxxyyXXyyyxyxxxYXYXXXYXYY u xxxxyXXXy v XXXXYXXXYxxYYXXXXYxxYYXXXXYxxYY ring 1 check 1
+TCHK OK W xxxxyyXXyyyxyxxxYXYXXXYXYY u xxxxyXXXy v XXXXYxxYYXXXXYxxYYXXXXyXXXYxxYY ring 1 check 1
+TCHK OK W xxxxxxxyXXXyxYXXXXXYYYXYYYXyxyyy u xxxxyXXXy v XXXXXXyXYxxxYXXyXYxxxYXXyXYxxxY ring 1 check 1
+TCHK OK W xxxxxxxyXXXyxYXXXXXYYYXYYYXyxyyy u xxxxyXXXy v XXXXyXYxxxYXXyXYxxxYXXyXYxxxY ring 1 check 1
+TCHK OK W xxxxxxxyXXXyxYXXXXXYYYXYYYXyxyyy u xxxxyXXXy v XXXYXXyXYxxxYXXyXYxxxYXXyXYxxxY ring 3 check 3
+TCHK OK W xxxyxxyyXXyXXYYxxYYXXYXXyyyxYXYY u xyyyxYY v XXyyyxYXYYxyyyxYXYYxyyyxYXYYxyy ring 1 check 1
+TCHK OK W xxxyxxyyXXyXXYYxxYYXXYXXyyyxYXYY u xyyyxYY v XYYYXYYYXyyxyXYYYXyyxyXYYYXyyxy ring 2 check 2
+TCHK OK W xxxyxxyyXXyXXYYxxYYXXYXXyyyxYXYY u xyyyxYY v XYYYXyyxyXYYYXyyxyXYYYYYXyyxy ring 1 check 1
+TCHK OK W xxxyxxyyXXyXXYYxxYYXXYXXyyyxYXYY u xyyyxYY v XYYYXyyxyXYYYXyyxyXYYYxYXyyxy ring 1 check 1
+TCHK OK W xxxyxxyyXXyXXYYxxYYXXYXXyyyxYXYY u xyyyxYY v XYYYXyyxyXYYYXyyxyXYYYxYYYXyyxy ring 2 check 2

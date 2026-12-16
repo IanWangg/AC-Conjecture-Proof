@@ -1,0 +1,639 @@
+# Round 50 exact: ring / arc check (experiments/round50_exact_ring.py test) on the 455 T_3 survivors of Round 49
+# (results/round49_exact_s3_lam36_survivors.txt: V20b bwl 27, L = 27, sigma_max = 3, lambda3 in {3, 6}; 175 open pairs, 594 lines).
+# Candidate levels: DEAD-A = every non-singular T_3 tiling (every explicit edge choice) killed by the edge model / the cost with
+# the column-side lemma / the arc lemma; DEAD-B = also Ring Lemma Case I or II; DEAD-C = also the one-layer sector DP (section 1.6);
+# OPEN = some non-singular tiling survives; OPEN-SINGULAR = v also has a singular (bead) T_3 tiling, which the ring check does not treat.
+# Pair verdict = worst candidate: CERT-A / CERT-B / CERT-C (all candidates dead at that level or better), OPEN otherwise.
+# candidates: {'DEAD-A': 349, 'DEAD-B': 4, 'DEAD-C': 41, 'OPEN': 9, 'OPEN-SINGULAR': 52}
+# pairs: {'CERT-A': 111, 'CERT-C': 20, 'OPEN': 44} ; lines: {'CERT-A': 422, 'CERT-C': 26, 'OPEN': 146}
+DEAD-A RING-DEAD W xxxxxyXyXyyyXYYXXXXXYYxyy u xxxxxxYXXXXXY v XXyxYYYxYxyxYYYxYxyxYYYxYxY tilings 5 {('SSS', '33w', 'dead'): 5} used {'edge': 174, 'arc': 26}
+DEAD-A RING-DEAD W xxxxxyXYYYxyXXXXXyy u xxxxxyyxyXXXXXy v XXYXyyyxYYXyyyxYYXyyyxYxy tilings 1 {('SSSCC', '33333', 'dead'): 1} used {'arc': 1}
+DEAD-A RING-DEAD W xxxxyxYYXyyXXXYYXYxxyyxyy u xyxyxyxyxY v XXXYYxyyXYXYYxyyXYXYYxyyXY tilings 2 {('SSS', '33w', 'dead'): 1, ('SSSC', '33w3', 'dead'): 1} used {'edge': 39, 'arc': 2}
+DEAD-A RING-DEAD W xxxxyxYYXyyXXXYYXYxxyyxyy u xyxyxyxyxY v XXYYxyyXYXYYxyyXYXYYxyyXY tilings 2 {('SSS', '33w', 'dead'): 1, ('SSSC', '33w3', 'dead'): 1} used {'edge': 47, 'arc': 2}
+OPEN RING-OPEN W xxxxxyxxYxyXXXyxYYYYXyyyyXY u xxxxxxyxy v XXYXXYXXYXyXXYXXYXyXXYXXYXy tilings 16 {('SSSC', '33w3', 'dead'): 8, ('SSSB', '33w3', 'dead'): 7, ('SSSB', '33w3', 'alive'): 1} used {'edge': 203, 'arc': 69, 'sector': 3, 'cost': 16008}
+DEAD-A RING-DEAD W xxxxyXXYYYYXXYxyxyyXYxxyyyy u xyxyxyxyxY v XXyxYYXYXyyxYYXYXyyxYYXYXy tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 47, 'arc': 1}
+DEAD-A RING-DEAD W xxxxyxYYYXyXYYXyxYxyyyXXXy u xxxxyXy v XXXXYxxYXXXXYxxYXXXXYxxYXXY tilings 16 {('SSCS', '33w3', 'dead'): 16} used {'edge': 88, 'arc': 32}
+DEAD-A RING-DEAD W xxxxyxYYYXyXYYXyxYxyyyXXXy u xxxxyXy v XXXXYxxYXXXXYxxYXXXXYxxYY tilings 8 {('SSCS', '33w3', 'dead'): 8} used {'edge': 48, 'arc': 16}
+DEAD-A RING-DEAD W xxxyXYYXyyXXyyXyyXXyxYY u xYxYxYxYxYYY v XXYYxyyxYXYYxyyxYXYYxyyxY tilings 3 {('SSS', '33w', 'dead'): 1, ('SSSC', '33w3', 'dead'): 2} used {'edge': 26, 'arc': 4}
+DEAD-A RING-DEAD W xxxyXYYXyyXXyyXyyXXyxYY u xYxYxYxYxYYY v XYYXyyXyyxyXYYXyyxyXYYXyyxy tilings 4 {('SSSC', '333w', 'dead'): 2, ('SSSC', '33w3', 'dead'): 2} used {'edge': 13, 'arc': 6}
+DEAD-C RING-DEAD W xxxxxyXyxYXXXXXYYYxYxyyyXyy u xyyyyxY v XXYxYxyyyXYxYxyyyXYxYxyyy tilings 5 {('SSSC', '33w3', 'dead'): 5} used {'edge': 34, 'sector': 6, 'arc': 5}
+OPEN RING-OPEN W xxxxxyXyxYXXXXXYYYxYxyyyXyy u xyyyyxY v XYxYxyyyXYxYxyyyXYxYxyyyXyy tilings 20 {('SSSC', '33w3', 'alive'): 4, ('SSSC', '33w3', 'dead'): 11, ('SSSB', '33w3', 'dead'): 5} used {'edge': 137, 'arc': 51, 'sector': 6, 'cost': 9818}
+OPEN RING-OPEN W xxxxyXXXXyyXXXYYYXYYxYY u xyxyxyxyxyyy v XXXXYYYXYYXXYYYXYYXXYYYXYY tilings 10 {('SSSC', '333w', 'alive'): 2, ('SSSC', '333w', 'dead'): 8} used {'edge': 33, 'arc': 18, 'sector': 2}
+DEAD-A RING-DEAD W xxxxyXyxYxYxYxYXXXYYXXyyy u xyxYxYxYxY v XXYYXXyyyxYYXXyyyxYYXXyyyxY tilings 1 {('SSSC', '333w', 'dead'): 1} used {'edge': 2, 'arc': 2}
+DEAD-A RING-DEAD W xxxxyXyxYxYxYxYXXXYYXXyyy u xyxYxYxYxY v XXyyyxYYXXyyyxYYXXyyyxYYY tilings 1 {('SSCS', '33w3', 'dead'): 1} used {'edge': 4, 'arc': 2}
+DEAD-A RING-DEAD W xxxxyXyxYxYxYxYXXXYYXXyyy u xyxYxYxYxY v XXyyyxYYXXyyyxYYXXyyyxYYYY tilings 1 {('SSCS', '33w3', 'dead'): 1} used {'edge': 4, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxyyxxxYYXYXXXXYYY u xYxYxYxYxYYY v XXXXXyyyXyXXXXXyyyXyyyxxxxy tilings 2 {('SCSS', '333w', 'dead'): 1, ('SBSS', '333w', 'dead'): 1} used {'edge': 28, 'cost': 53, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxxxyxxyyXXXXXyyXYXYY u xyxyxyxyxY v XXXYYXXYXXXYYXXYXXXYYXYYXXY tilings 2 {('SSCS', '33w3', 'dead'): 1, ('SSBS', '33w3', 'dead'): 1} used {'edge': 24, 'arc': 12, 'cost': 1670}
+DEAD-C RING-DEAD W xxxxxyXXXXXyxyyXyyyxyxYYYXY u xyxyyyyyy v XXyyyxyxYXyyyxyxYXyyyxyxY tilings 5 {('SSSC', '333w', 'dead'): 5} used {'edge': 37, 'sector': 4, 'arc': 4}
+DEAD-A RING-DEAD W xxxxxyXXXXXyxyyXyyyxyxYYYXY u xyxyyyyyy v XXyyyxyxYXyyyxyxYXyyyxyxYYY tilings 3 {('SSS', '33w', 'dead'): 3} used {'edge': 154, 'arc': 8}
+DEAD-A RING-DEAD W xxxxyXXXXyxxxyxxYYxyyXXXY u xyxyxyxyxY v XXYYYXyyXXYYYXyyXXYYYxYYXyy tilings 19 {('SSCS', '33w3', 'dead'): 19} used {'edge': 93, 'arc': 40}
+OPEN-SINGULAR RING-DEAD W xxxxxyxYxYYXXXXYxyXXy u xxxxxxxYXXXXY v XYXyXYXyyXyXYXyyXyXYXyyXy tilings 3 {('SSSC', '33w3', 'dead'): 1, ('SSSB', '33w3', 'dead'): 1, ('SSSCC', '333w3', 'dead'): 1} used {'edge': 15, 'arc': 6, 'cost': 191}
+DEAD-C RING-DEAD W xxxxyxyxxYXyyyyXYYYYxyXXy u xxxyxyxyxyxy v XXXXYYXYXXXXYYXYXXXXYxxYYXY tilings 8 {('SSS', '3w3', 'dead'): 3, ('SSCS', '3w33', 'dead'): 5} used {'edge': 134, 'arc': 14, 'sector': 2}
+DEAD-A RING-DEAD W xxxxyXXYYXXYxyyyXYYxyxxyy u xyxyxyxyxY v XXXXyyxYYYXXyyxYYYXXyyxYYY tilings 1 {('SSSCC', '33333', 'dead'): 1} used {'arc': 1}
+DEAD-A RING-DEAD W xxxxyXXYYXXYxyyyXYYxyxxyy u xyxyxyxyxY v XXXyyxYYYXXyyxYYYXXyyxYYY tilings 1 {('SSSC', '333w', 'dead'): 1} used {'edge': 6, 'arc': 1}
+DEAD-A RING-DEAD W xxxxyXXYYXXYxyyyXYYxyxxyy u xyxyxyxyxY v XXyyxYYYXXyyxYYYXyXYXyyxYYY tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 29, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxyxYxYYXyXXXXXyyyxxYYYY u xyxYxYxYxY v XXYxyyXyXYYxyyXyXYYxyyXyXY tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 47, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxyxYxYYXyXXXXXyyyxxYYYY u xyxYxYxYxY v XYXYxyyXyXYYxyyXyXYYxyyXy tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 55, 'arc': 1}
+DEAD-A RING-DEAD W xxxyxyXYYxxYYYXyyXXyyxYXyXy u xyxyxyxyXy v XXXYxYXYxYYXXXYxYYXXXYxYY tilings 2 {('SSSC', '33w3', 'dead'): 1, ('SSSB', '33w3', 'dead'): 1} used {'edge': 21, 'arc': 8, 'cost': 1056}
+DEAD-A RING-DEAD W xxxxyXyxyXXYxYXXYXyyXY u xyxYYYY v XXXyxYYxyXXyxYYxyXXyxYYxy tilings 2 {('SSS', '33w', 'dead'): 1, ('SSSC', '333w', 'dead'): 1} used {'edge': 32, 'arc': 4}
+DEAD-A RING-DEAD W xxxxyXyxyXXYxYXXYXyyXY u xyxYYYY v XXyXXyxYYxyXXyxYYxyXXyxYYxy tilings 1 {('SSSC', '333w', 'dead'): 1} used {'edge': 4, 'arc': 2}
+DEAD-A RING-DEAD W xxxyxxyyyxYYXXYYXXYYY u xyXyXyXyXy v XXXyyXXXyyyxxyXXXyyyxxyyXXY tilings 3 {('SSS', '3w3', 'dead'): 3} used {'edge': 45, 'arc': 3}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XXYxyyyyxYYxyyyyxYYxyyyyxYY tilings 3 {('SSSC', '333w', 'dead'): 1, ('SSSC', '33w3', 'dead'): 2} used {'edge': 10, 'arc': 3, 'cost': 1}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XXyXYYYYXyyXYYYYXyxYxyyyyxY tilings 2 {('SSS', '33w', 'dead'): 1, ('SSSC', '333w', 'dead'): 1} used {'edge': 17, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XXyXYYYYXyyXYYYYXyxyXYYYYXy tilings 2 {('SSS', '33w', 'dead'): 1, ('SSSC', '333w', 'dead'): 1} used {'edge': 17, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYXYxyyyyxYYxyyyyxYYxyyyyxY tilings 1 {('SSSC', '333w', 'dead'): 1} used {'edge': 3, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYXYxyyyyxYxy tilings 4 {('SSS', '3w3', 'dead'): 2, ('SSCS', '3w33', 'dead'): 2} used {'edge': 44, 'arc': 6}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYYxyXYYYYXyy tilings 2 {('SCSS', '3w33', 'dead'): 2} used {'edge': 8, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYYxyyyyxYYXy tilings 2 {('SSCS', '33w3', 'dead'): 1, ('SSCS', '3w33', 'dead'): 1} used {'edge': 7, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYYxyyyyxYYxy tilings 1 {('SSCS', '33w3', 'dead'): 1} used {'edge': 4, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYxyyXYYYYXyy tilings 3 {('SCSS', 'w333', 'dead'): 1, ('SCSS', '3w33', 'dead'): 2} used {'edge': 10, 'arc': 3, 'cost': 1}
+DEAD-C RING-DEAD W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXyXYYYYXyxyXYYYYXyxy tilings 4 {('SSS', '33w', 'dead'): 2, ('SSSC', '333w', 'dead'): 2} used {'edge': 44, 'arc': 5, 'sector': 1}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXyxyXYYYYXyyXYYYYXyy tilings 1 {('SSSC', '33w3', 'dead'): 1} used {'edge': 4, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXyyXYYYYXyyXYYYYXyxy tilings 1 {('SSSC', '33w3', 'dead'): 1} used {'edge': 4, 'arc': 1}
+DEAD-C RING-DEAD W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyxyXYYYYXyyy tilings 5 {('SSCS', '3w33', 'dead'): 3, ('SSCS', '33w3', 'dead'): 2} used {'edge': 19, 'arc': 3, 'sector': 2, 'cost': 1}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyxyyXYYYYXyy tilings 5 {('SCSS', 'w333', 'dead'): 2, ('SCSS', '3w33', 'dead'): 3} used {'edge': 19, 'arc': 6}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyyXYYYYXyyxy tilings 3 {('SSCS', '3w33', 'dead'): 2, ('SSCCS', '33333', 'dead'): 1} used {'edge': 8, 'arc': 3}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyyXyXYYYYXyy tilings 3 {('SCSS', '3w33', 'dead'): 2, ('SCSS', 'w333', 'dead'): 1} used {'edge': 11, 'arc': 2, 'cost': 1}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyyxyXYYYYXyy tilings 1 {('SCSS', 'w333', 'dead'): 1} used {'edge': 4, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyyXYYYYXyyXYYYYXyyy tilings 2 {('SSCS', '3w33', 'dead'): 1, ('SSCS', '33w3', 'dead'): 1} used {'edge': 8, 'arc': 2}
+DEAD-A RING-DEAD W xxxxyxyXyXXYYYYXyXYYYxyyyy u xxxxyXy v XXXXYXYxYXYXXYxYXYXXYxYXY tilings 1 {('SSSC', '33w3', 'dead'): 1} used {'edge': 3, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxyXXXXyxxyxYYxyyXXY u xyxyxyxyxY v XXYxYYYXyyXYYYXyyXYYYXyyXY tilings 2 {('SSSC', '33w3', 'dead'): 2} used {'edge': 4, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxyXXXXyxxyxYYxyyXXY u xyxyxyxyxY v XYYXYYYXyyXYYYXyyXYYYXyy tilings 2 {('SSSCC', '33333', 'dead'): 2} used {'arc': 2}
+DEAD-A RING-DEAD W xxxxxyXXXXyxxyxYYxyyXXY u xyxyxyxyxY v XYYXyyXYYYXyyXYYYXyyXYYY tilings 2 {('SSSC', '333w', 'dead'): 1, ('SSSB', '333w', 'dead'): 1} used {'edge': 20, 'arc': 10, 'cost': 1060}
+DEAD-A RING-DEAD W xxxxyXXXXyxYXXYXYxYYxyXY u xyxyyyyyy v XYXYXYxYYXYXYxYYxyyyXyxyxyy tilings 8 {('SSSCC', '3w333', 'dead'): 8} used {'edge': 312, 'cost': 72}
+DEAD-A RING-DEAD W xxxxyXyyxYxyyXYYYXyXYYXy u xxxxyXy v XXXXYxYxYXXXXYxxYXXXXYxxY tilings 4 {('SSS', '33w', 'dead'): 4} used {'edge': 152, 'arc': 16}
+DEAD-A RING-DEAD W xxxxyXyyxYxyyXYYYXyXYYXy u xxxxyXy v XXXXYxxYXXXXYxxYXXXXYxxxY tilings 16 {('SSCS', '3w33', 'dead'): 8, ('SSCS', '33w3', 'dead'): 8} used {'edge': 80, 'arc': 32}
+DEAD-A RING-DEAD W xxxxyXyyxYxyyXYYYXyXYYXy u xxxxyXy v XXXXYxxYXXXXYxxYXXXXYxyxY tilings 4 {('SSS', '3w3', 'dead'): 4} used {'edge': 152, 'arc': 16}
+DEAD-A RING-DEAD W xxxxyXyyxYxyyXYYYXyXYYXy u xxxxyXy v XXXXYxxYXXXXYxxYXXXXYxyyxxY tilings 12 {('SSS', '3w3', 'dead'): 4, ('SSCS', '3w33', 'dead'): 8} used {'edge': 120, 'arc': 32}
+DEAD-A RING-DEAD W xxxxyXXXyyyyxYXXYxYYXyXYYYY u xyyyyxY v XXXYxYYXXXYxYYXXXYxxYXXYxYY tilings 16 {('SSCS', '33w3', 'dead'): 8, ('SSBS', '33w3', 'dead'): 8} used {'edge': 120, 'arc': 112, 'cost': 15424}
+OPEN-SINGULAR RING-DEAD W xxxyxYxyyyxYXXXyyXXXYxxYY u xyxyxyxyxY v XXYXXyXXYYYXyXXYYYXyXXYYYXy tilings 0 {} used {}
+DEAD-A RING-DEAD W xxxxxyXXXXyxyXYXyXXYYxYXY u xyxyxyxyxY v XXYYXyyxxYxyyyxxYxyyyxYYYXy tilings 4 {('SSCCS', '3333w', 'dead'): 4} used {'edge': 220, 'cost': 4}
+DEAD-A RING-DEAD W xxxxxyXXXXyxyXYXyXXYYxYXY u xyxyxyxyxY v XXYYYXyXXYYYXyXXYYxyXYXy tilings 2 {('SSS', '3w3', 'dead'): 2} used {'edge': 78, 'arc': 4}
+DEAD-A RING-DEAD W xxxxyXXXyyXXYYYXYXyXyxxYY u xyxyxyxyxY v XYXyXYYXYXyXYYXyxYxyxyyyxYY tilings 1 {('SCCSS', '333w3', 'dead'): 1} used {'edge': 47, 'cost': 1}
+DEAD-C RING-DEAD W xxxxxxyXXXXXXyyxYxYYXYYY u xYxYYYYYY v XYXyxyyXyXyxyyXyXYYxyyxYxYY tilings 3 {('SSSC', '33w3', 'dead'): 3} used {'edge': 21, 'arc': 2, 'sector': 1}
+DEAD-A RING-DEAD W xxxxxxyXXXXXXyyxYxYYXYYY u xYxYYYYYY v XYXyyyxyyXyXyxyyXyXyxyyXy tilings 3 {('SSS', '33w', 'dead'): 3} used {'edge': 97, 'arc': 8}
+DEAD-A RING-DEAD W xxxxyxYYYXXYYXXYYxyyy u xyXyXyXyXy v XXXXXYXyxxxxxyxYxxyyyXYXyXY tilings 1 {('SSSCC', '3w333', 'dead'): 1} used {'edge': 15, 'cost': 3}
+DEAD-A RING-DEAD W xxxxyxYYYXXYYXXYYxyyy u xyXyXyXyXy v XXXXXyyxxxxyxYxxyyyXYXXXyXY tilings 1 {('SSSC', '3w33', 'dead'): 1} used {'edge': 9, 'cost': 9}
+DEAD-A RING-DEAD W xxxyXyxyXYYYxxYYXyXXyyyxYXy u xyxyxyxyXy v XXXYYxYXXXYYxYXXXYYxYXYxY tilings 10 {('SSCS', '33w3', 'dead'): 8, ('SSBS', '33w3', 'dead'): 2} used {'edge': 82, 'arc': 22, 'cost': 2032}
+DEAD-A RING-DEAD W xxxyXyxyXYYYxxYYXyXXyyyxYXy u xyxyxyxyXy v XXXYYxYXXXYYxYXXXYYxYYYXYxY tilings 2 {('SSCCS', '333w3', 'dead'): 2} used {'edge': 16, 'cost': 2}
+DEAD-A RING-DEAD W xxxxyxYYxYXXXYxyXXyxYXy u xxxxxxxYXXXXY v XXXXXyXyyXYXyXyyXYXyXyyXY tilings 1 {('SSSC', '33w3', 'dead'): 1} used {'edge': 2, 'arc': 2}
+OPEN-SINGULAR RING-DEAD W xxxxyxYYxYXXXYxyXXyxYXy u xxxxxxxYXXXXY v XXXYXyXyyXYXyXyyXYXyXyyXYXy tilings 0 {} used {}
+DEAD-A RING-DEAD W xxxxyXYxyxYxyyyxYXXXXyyXYYY u xyxyxyxyxY v XYXYYXyXYXYYXyXYXYYXyXYXy tilings 32 {('SSSC', '33w3', 'dead'): 16, ('SSSB', '33w3', 'dead'): 16} used {'edge': 304, 'arc': 816, 'cost': 91392}
+OPEN-SINGULAR RING-DEAD W xxxxyXYxyxYxyyyxYXXXXyyXYYY u xyxyxyxyxY v XYXYYXyXYXYYXyXYXYYXyyXYYXy tilings 0 {} used {}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyyyXYXyXYYYYY u xyxyxyxyxY v XYXyXYYXYXyXYYXYXyXYYXYXyy tilings 4 {('SSCS', '33w3', 'dead'): 2, ('SSBS', '33w3', 'dead'): 2} used {'edge': 38, 'arc': 16, 'cost': 2026}
+OPEN-SINGULAR RING-DEAD W xxxxxxyXXXXXyyyXYXyXYYYYY u xyxyxyxyxY v XYXyXYYXYXyXYYXYXyXYYXyyXYY tilings 0 {} used {}
+OPEN-SINGULAR RING-DEAD W xxxxxyXXXXYYYYYXyXYXyyy u xxxxyXy v XXXyXYXYYXyXYXYYXyXYXYYXyXY tilings 4 {('SSSCC', '33w33', 'dead'): 2, ('SSSCB', '33w33', 'dead'): 2} used {'edge': 24, 'cost': 199}
+DEAD-A RING-DEAD W xxxyXXYYXYYXYxxyyxyyxYY u xyxYxYxYxY v XXXyyXXyyxYXXXyyxYXXXyyxY tilings 4 {('SSSC', '33w3', 'dead'): 2, ('SSSB', '33w3', 'dead'): 2} used {'edge': 31, 'arc': 16, 'cost': 1706}
+DEAD-A RING-DEAD W xxxyXXYYXYYXYxxyyxyyxYY u xyxYxYxYxY v XXXyyXYYxxxyXYYxyyxYXXXyyxY tilings 1 {('SCCSS', '3333w', 'dead'): 1} used {'edge': 38, 'cost': 4}
+DEAD-A RING-DEAD W xxxyXXYYXYYXYxxyyxyyxYY u xyxYxYxYxY v XXXyyxYXXXyyxYXXXyyxYXyxxY tilings 3 {('SSCS', '33w3', 'dead'): 2, ('SSBS', '33w3', 'dead'): 1} used {'edge': 20, 'arc': 8, 'cost': 585}
+DEAD-A RING-DEAD W xxxyXXYYXYYXYxxyyxyyxYY u xyxYxYxYxY v XXXyyxYXXXyyxYXXXyyxxY tilings 3 {('SSS', '3w3', 'dead'): 1, ('SSCS', '33w3', 'dead'): 2} used {'edge': 52, 'arc': 4}
+OPEN-SINGULAR RING-DEAD W xxxxxxyXXXXXyyyXyXYXYYYYY u xyxyxyxyxY v XXXyXYXYYXyXYXYYXyXYXYYXyXY tilings 4 {('SSSCC', '3333w', 'dead'): 2, ('SSSBC', '3333w', 'dead'): 2} used {'edge': 28, 'cost': 408}
+OPEN-SINGULAR RING-DEAD W xxxxxxyXXXXXyyyXyXYXYYYYY u xyxyxyxyxY v XYXYYXyXYXYYXyXYXYYXyXYXy tilings 3 {('SSCS', '33w3', 'dead'): 1, ('SSBS', '33w3', 'dead'): 1, ('SSCCS', '33w33', 'dead'): 1} used {'edge': 21, 'arc': 8, 'cost': 836}
+OPEN-SINGULAR RING-DEAD W xxxxxxyXXXXXyyyXyXYXYYYYY u xyxyxyxyxY v XYXYYXyXYXYYXyXYXYYXyyXYYXy tilings 0 {} used {}
+DEAD-A RING-DEAD W xxxxyxxYxYXXXyXYYYYXyyyyxY u xxxxxxYxY v XXXXyxxyXyXXYXyXyXXYXyXyXXY tilings 3 {('SSS', '33w', 'dead'): 3} used {'edge': 97, 'arc': 8}
+DEAD-C RING-DEAD W xxxxyxxYxYXXXyXYYYYXyyyyxY u xxxxxxYxY v XXYXyXyXXYXyXyXXYXyxyXy tilings 5 {('SSCS', '33w3', 'dead'): 5} used {'edge': 32, 'arc': 4, 'sector': 4}
+DEAD-A RING-DEAD W xxxyxyXyXYXyyXXyyXYYYxxYYxy u xyxyxyxyXy v XXXYxxyxyXyxxyxyXyxxyXYxYXY tilings 4 {('SSCCS', '3333w', 'dead'): 4} used {'edge': 248, 'cost': 4}
+OPEN-SINGULAR RING-DEAD W xxxyxyXyXYXyyXXyyXYYYxxYYxy u xyxyxyxyXy v XXYxYXYXXYxYXYXXYxYXYxYXY tilings 4 {('SSCS', '33w3', 'dead'): 1, ('SSBS', '33w3', 'dead'): 1, ('SSCCS', '33w33', 'dead'): 2} used {'edge': 21, 'arc': 8, 'cost': 1058}
+DEAD-A RING-DEAD W xxxyxxYxYXXYxyyyxYXyXYYYXy u xxxxxxYxY v XXYXyXyXXYXyXyXXYXyXyXYxyXy tilings 14 {('SSCCS', '333w3', 'dead'): 14} used {'edge': 95, 'cost': 31}
+OPEN-SINGULAR RING-DEAD W xxxyxxYxYXXYxyyyxYXyXYYYXy u xxxxxxYxY v XXYXyXyXXYXyXyXXYXyXyxYXyXy tilings 0 {} used {}
+DEAD-A RING-DEAD W xxxyXyxyXYYXyXXyXYYYxxYxyy u xxxxyXy v XXXXYXYxYXXYXYxYXXYXYxY tilings 4 {('SSSC', '33w3', 'dead'): 4} used {'edge': 26, 'arc': 4}
+OPEN-SINGULAR RING-DEAD W xxxyXyxyXYYXyXXyXYYYxxYxyy u xxxxyXy v XXXYXYxYXXYXYxYXXYXYxYXXYXY tilings 0 {} used {}
+DEAD-A RING-DEAD W xxxxxxyxYYYYXXXXXYxyy u xyxYxYxYxY v XXXXXXyyyyXYXyyyyXYXXyxyXY tilings 1 {('SSCS', '333w', 'dead'): 1} used {'edge': 17, 'cost': 1}
+DEAD-A RING-DEAD W xxxxxxyxYYYYXXXXXYxyy u xyxYxYxYxY v XXXXXXyyyyXYXyyyyXYXyxyXY tilings 1 {('SSCS', '333w', 'dead'): 1} used {'edge': 17, 'cost': 1}
+DEAD-A RING-DEAD W xxxxxxyxYYYYXXXXXYxyy u xyxYxYxYxY v XXXYXYXyyyyXYXyyyyXYXyyyyXY tilings 3 {('SSSCC', '33w33', 'dead'): 3} used {'edge': 9, 'cost': 6}
+DEAD-A RING-DEAD W xxxxxxyxYYYYXXXXXYxyy u xyxYxYxYxY v XXXYYXXyyyyXYXyyyyXYXyyyyXY tilings 2 {('SSSCC', '33w33', 'dead'): 2} used {'edge': 7, 'arc': 4}
+DEAD-A RING-DEAD W xxxxxxyxYYYYXXXXXYxyy u xyxYxYxYxY v XYXYYYXYXyyyyXYXyyyyXYXyyyy tilings 1 {('SSSCC', '33w33', 'dead'): 1} used {'edge': 4, 'cost': 2}
+DEAD-A RING-DEAD W xxxxyXXXYxYXXXyxYxyy u xyyyyxY v XXXYYXyXYXYYXyXYXYYXyXYxxxY tilings 2 {('SSSC', '33w3', 'dead'): 2} used {'edge': 3, 'arc': 2}
+DEAD-A RING-DEAD W xxxxyXXXYxYXXXyxYxyy u xyyyyxY v XXXyxYxyyxyxYxyyxyxYxyyxy tilings 2 {('SSSC', '333w', 'dead'): 2} used {'edge': 2, 'arc': 2}
+OPEN-SINGULAR RING-DEAD W xxxxyXXXYxYXXXyxYxyy u xyyyyxY v XYXYYXYYXYYXyXYXYYXyXYXYYXy tilings 0 {} used {}
+OPEN-SINGULAR RING-DEAD W xxxxyXXXYxYXXXyxYxyy u xyyyyxY v XYXYYXyXYXYYXyXYXYYYXYYXy tilings 2 {('SSCCS', '33w33', 'dead'): 2} used {'cost': 2}
+OPEN-SINGULAR RING-DEAD W xxxxyXXXYxYXXXyxYxyy u xyyyyxY v XYXYYXyXYXYYXyXYXYYYYYXYYXy tilings 0 {} used {}
+DEAD-A RING-DEAD W xxxxxyXYYYXXXXXYYxxYxYXyyy u xYxYYYYYY v XXXXYYxxYxYXyxxYxYXyxxYxYXy tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 14, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxyXYYYXXXXXYYxxYxYXyyy u xYxYYYYYY v XXYYxxYxYXyxxYxYXyxyXXYxyXy tilings 1 {('SSCCS', '3333w', 'dead'): 1} used {'edge': 44, 'cost': 4}
+DEAD-A RING-DEAD W xxxyXXXyxyXXYxyxYYxYXY u xyxYYYY v XXYXyyXYXyxyyXYXyxyyXYXyxyy tilings 24 {('SSSCC', '3333w', 'dead'): 24} used {'edge': 108, 'cost': 48}
+DEAD-A RING-DEAD W xxxyXXXyxyXXYxyxYYxYXY u xyxYYYY v XXYxyxYYXYxyxYYXYxyxYYxyyxy tilings 4 {('SSCS', '3w33', 'dead'): 4} used {'edge': 16, 'cost': 8}
+OPEN-SINGULAR RING-DEAD W xxxyXXXyxyXXYxyxYYxYXY u xyxYYYY v XXyyXYXyxyyXYXyxyyXYXyxyyXY tilings 24 {('SSSC', '333w', 'dead'): 12, ('SSSB', '333w', 'dead'): 12} used {'edge': 144, 'arc': 576, 'cost': 9528}
+DEAD-A RING-DEAD W xxxyXXXyxyXXYxyxYYxYXY u xyxYYYY v XYXyxYYYXyxyyXYXyxyyXYXyxyy tilings 16 {('SSSCC', '33w33', 'dead'): 8, ('SSSCB', '33w33', 'dead'): 8} used {'edge': 64, 'arc': 24, 'cost': 3396}
+DEAD-A RING-DEAD W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY v XXXXYxyXyyxyXXXyyxyXXXyyxy tilings 1 {('SSSC', '33w3', 'dead'): 1} used {'edge': 6, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY v XXXXyyxyXXXyyxyXXXyyxy tilings 1 {('SSSC', '33w3', 'dead'): 1} used {'edge': 6, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY v XXXyXyXyyxyXXXyyxyXXXyyxy tilings 3 {('SSSCC', '33333', 'dead'): 2, ('SSSBC', '33333', 'dead'): 1} used {'arc': 2, 'cost': 197}
+OPEN-SINGULAR RING-DEAD W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY v XXXyxyXXXyyxyXXXyyxyXXXyyxy tilings 1 {('SSSCC', '333w3', 'dead'): 1} used {'cost': 1}
+OPEN-SINGULAR RING-DEAD W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY v XXXyyXXyyxyXXXyyxyXXXyyxy tilings 2 {('SSSCC', '33333', 'dead'): 1, ('SSSCC', '333w3', 'dead'): 1} used {'arc': 1, 'cost': 1}
+DEAD-A RING-DEAD W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY v XXXyyXyyxyXXXyyxyXXYXyXyyxy tilings 3 {('SSSC', '333w', 'dead'): 2, ('SSSB', '333w', 'dead'): 1} used {'edge': 29, 'arc': 6, 'cost': 621}
+DEAD-A RING-DEAD W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY v XXXyyXyyxyXXYXyXyyxyXXXyyxy tilings 3 {('SSSC', '333w', 'dead'): 2, ('SSSB', '333w', 'dead'): 1} used {'edge': 19, 'arc': 18, 'cost': 1863}
+DEAD-A RING-DEAD W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY v XXXyyxyXXXyyxyXXXyyxyXXYxy tilings 4 {('SSSC', '33w3', 'dead'): 1, ('SSSB', '33w3', 'dead'): 1, ('SSSCC', '333w3', 'dead'): 1, ('SSSCC', '33w33', 'dead'): 1} used {'edge': 16, 'arc': 2, 'cost': 186}
+DEAD-A RING-DEAD W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY v XXXyyxyXXXyyxyXXYXyXyyXyyxy tilings 5 {('SSCS', '33w3', 'dead'): 4, ('SSBS', '33w3', 'dead'): 1} used {'edge': 40, 'arc': 8, 'cost': 621}
+DEAD-A RING-DEAD W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY v XXXyyxyXXXyyxyXXYXyXyyxy tilings 6 {('SSS', '33w', 'dead'): 1, ('SSS', '333', 'dead'): 1, ('SSS', '3w3', 'dead'): 1, ('SSS', 'w33', 'dead'): 1, ('SSCS', '3w33', 'dead'): 2} used {'edge': 139, 'arc': 9}
+DEAD-A RING-DEAD W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY v XXXyyxyXXYXyxxYXYYxYxyXyyxy tilings 3 {('SSS', '3w3', 'dead'): 1, ('SSCS', '33w3', 'dead'): 2} used {'edge': 40, 'arc': 3}
+DEAD-A RING-DEAD W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY v XXXyyxyXXYxyxxYXYYxYXyXyyxy tilings 3 {('SSS', '3w3', 'dead'): 1, ('SSCS', '3w33', 'dead'): 2} used {'edge': 34, 'arc': 9}
+DEAD-A RING-DEAD W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XXXyxYYxyXyxYYxyXyxYYxyXXyy tilings 12 {('SSSCC', '3333w', 'dead'): 12} used {'edge': 48, 'arc': 16, 'cost': 8}
+DEAD-A RING-DEAD W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XXXyxYYxyXyxYYxyXyxYYxyxYXy tilings 4 {('SSSC', '333w', 'dead'): 4} used {'edge': 16, 'arc': 8}
+OPEN-SINGULAR RING-DEAD W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XXYYxyXyxYYxyXyxYYxyXyxYYxy tilings 0 {} used {}
+DEAD-A RING-DEAD W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XXyxYYxyXyxYYxyXyXXyxyXYXyy tilings 12 {('SSCS', '333w', 'dead'): 12} used {'edge': 222, 'cost': 48}
+OPEN-SINGULAR RING-DEAD W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XXyxYYxyXyxYYxyXyxYYxyXyxYY tilings 24 {('SSSC', '333w', 'dead'): 12, ('SSSB', '333w', 'dead'): 12} used {'edge': 144, 'arc': 528, 'cost': 8968}
+DEAD-A RING-DEAD W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XXyxyXYXyyyXYXyyXYxYXyyXYxy tilings 4 {('SSSC', '33w3', 'dead'): 4} used {'edge': 20, 'cost': 8}
+OPEN-SINGULAR RING-DEAD W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XYXYxyXyxYYxyXyxYYxyXyxYYxy tilings 8 {('SSSCC', '33w33', 'dead'): 8} used {'edge': 32, 'cost': 24}
+DEAD-A RING-DEAD W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XYXyxYYxyXyxYYxyXyxYYxyxY tilings 4 {('SSS', '33w', 'dead'): 4} used {'edge': 60, 'arc': 24}
+DEAD-A RING-DEAD W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XYXyyXYxYXYxyXyxYYxyXyxYYxy tilings 8 {('SCCSS', '3333w', 'dead'): 8} used {'edge': 264, 'cost': 72}
+DEAD-A RING-DEAD W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XYXyyXYxYXyxyXyxYYxyXyxYYxy tilings 8 {('SCCSS', '3333w', 'dead'): 8} used {'edge': 264, 'cost': 72}
+DEAD-A RING-DEAD W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XYXyyXYxYXyyXYxYXyxyXyxYYxy tilings 8 {('SSCCS', '3333w', 'dead'): 8} used {'edge': 264, 'cost': 72}
+DEAD-A RING-DEAD W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XYXyyXYxYXyyXYxYXyyXYxyXyyy tilings 8 {('SSCCS', '3w333', 'dead'): 8} used {'edge': 40, 'cost': 16}
+DEAD-A RING-DEAD W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XYXyyXYxYXyyXYxYXyyXYxyyy tilings 16 {('SSCS', '3w33', 'dead'): 8, ('SSBS', '3w33', 'dead'): 8} used {'edge': 120, 'arc': 112, 'cost': 30872}
+DEAD-A RING-DEAD W xxxxxxxxyyyXYYYXXYXyyyy u xxxyxyxyxyxy v XXYXyXXYXyyyyXYYYYxyxxYXYYY tilings 4 {('SSCS', '33w3', 'dead'): 2, ('SSCS', '3w33', 'dead'): 2} used {'edge': 10, 'arc': 8}
+DEAD-A RING-DEAD W xxxxxxxxyyyXYYYXXYXyyyy u xxxyxyxyxyxy v XXYXyXXYXyyyyxYYYYxyxxyXYYY tilings 4 {('SSS', '3w3', 'dead'): 4} used {'edge': 50, 'arc': 12}
+DEAD-A RING-DEAD W xxxxyXXYYYYXXXXYxYYXYXyyy u xyxyxyxyxyyy v XXYYxyxyyXYYxyxyyXYYxyxyy tilings 1 {('SSSC', '33w3', 'dead'): 1} used {'edge': 5, 'arc': 1}
+DEAD-A RING-DEAD W xxxxyXXYYYYXXXXYxYYXYXyyy u xyxyxyxyxyyy v XYXyyxYYXYXyyxYYXYXyyyxYxYY tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 19, 'arc': 1}
+DEAD-A RING-DEAD W xxxxyXXYYXXXXYYYxyyXYXy u xyxyxyxyxY v XXYYxyyXYXYYxyyXYXYYxyyXY tilings 2 {('SSSC', '33w3', 'dead'): 2} used {'edge': 10, 'arc': 2}
+DEAD-A RING-DEAD W xxxxyXXYYXXXXYYYxyyXYXy u xyxyxyxyxY v XYXYYxyyXYXYYxyyXYXyXYYYxyy tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 18, 'arc': 2}
+DEAD-A RING-DEAD W xxxxyyxxYXyyXYYXXYxyy u xyxyxyxyxY v XXYYXXyyxYYxyXXyyxYYxyXYYxy tilings 2 {('SCSS', 'w333', 'dead'): 1, ('SSS', 'w33', 'dead'): 1} used {'edge': 15, 'arc': 2}
+DEAD-A RING-DEAD W xxxxyyxxYXyyXYYXXYxyy u xyxyxyxyxY v XXYYXXyyxYYxyXyyxYYxyXYYxy tilings 1 {('SSS', 'w33', 'dead'): 1} used {'edge': 14, 'arc': 1}
+DEAD-A RING-DEAD W xxxyXyxxyyyxYxxYxyyXXyXYYY u xxxxyXy v XXXXXYxYXXXXXYxYXXXXYYXXYxY tilings 2 {('SSCS', '33w3', 'dead'): 2} used {'edge': 10, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxyXyXyXyXYxYXXXXYXYYxyy u xyxYxYxYxY v XXXYYXyyxyXYYXyyxyXYYXyyxy tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 33, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxxxxyyXYXXXXYYY u xyxYxYxYxY v XXXXYxxxxyxYYXyxxxyxYYXyyXY tilings 1 {('SCSS', 'w333', 'dead'): 1} used {'edge': 6, 'arc': 1}
+DEAD-A RING-DEAD W xxxyyxyXXYYXXyxYYxyyxyy u xyxyxyxyxyyy v XXyxYYxyyXyxYYxyyXyxYYxyy tilings 2 {('SSS', '33w', 'dead'): 1, ('SSSC', '333w', 'dead'): 1} used {'edge': 23, 'arc': 2}
+DEAD-A RING-DEAD W xxxyyxyXXYYXXyxYYxyyxyy u xyxyxyxyxyyy v XYYXyyXYxYYXyyXYxYYXyyXYxYY tilings 3 {('SSSC', '333w', 'dead'): 2, ('SSS', '3w3', 'dead'): 1} used {'edge': 16, 'arc': 3}
+DEAD-A RING-DEAD W xxxxxxyXXXXXXyyxYxyyyXYYY u xyyyyxY v XYXyyxYxyyyXYxYxyyyXYxYxyyy tilings 3 {('SSS', '33w', 'dead'): 3} used {'edge': 112, 'arc': 8}
+DEAD-A RING-DEAD W xxxxxyXXXXYxYYXYYYYXyyyyXy u xyyyyxY v XXYYYYXyyXYYYYXyyXYYYYXyy tilings 1 {('SSSC', '333w', 'dead'): 1} used {'edge': 7, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxyXXXXYxYYXYYYYXyyyyXy u xyyyyxY v XYYXYYYYXyyXYYYYXyyXYYYYXyy tilings 4 {('SSSC', '333w', 'dead'): 3, ('SSSB', '333w', 'dead'): 1} used {'edge': 39, 'arc': 6, 'cost': 968}
+DEAD-A RING-DEAD W xxxyXXYxxyXXyxxyXYYxYXXy u xxxyXyxxxyXYxYXXy v XXYxyyxYXXYxyyxYXXYxyyyxY tilings 12 {('SSCS', '33w3', 'dead'): 12} used {'edge': 60, 'arc': 16, 'cost': 8}
+DEAD-A RING-DEAD W xxxyXXyxyyxyyXYXyyxxYXYYXY u xyxyyyyyy v XXYXXYYxyxYXXYYxyxYXXYYxyxY tilings 3 {('SSSC', '333w', 'dead'): 3} used {'edge': 21, 'arc': 3}
+DEAD-A RING-DEAD W xxxyXXyxyyxyyXYXyyxxYXYYXY u xyxyyyyyy v XXYYxyxYXXYYxyxYXXYYxyxYXXy tilings 3 {('SSCS', '33w3', 'dead'): 3} used {'edge': 18, 'arc': 2, 'cost': 1}
+DEAD-A RING-DEAD W xxxxyXXYYXXYYYxyxyyXyxxyy u xyxyxyxyxY v XYXYYYxyxyyXYYxyxyyXYYxyxyy tilings 1 {('SSSC', '333w', 'dead'): 1} used {'edge': 4, 'arc': 1}
+DEAD-A RING-DEAD W xxxxyXXYYXXYYYxyxyyXyxxyy u xyxyxyxyxY v XYXyyxYYXYXyyxYYXYXyyyXYxYY tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 29, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxxyxyXyxyyXXXXXXXY u xyxyyyyyy v XXYYXYxYXYYYXYxYXYxYYXYxYXY tilings 2 {('SSS', '33w', 'dead'): 2} used {'edge': 62, 'arc': 8}
+DEAD-A RING-DEAD W xxxxxxxyxyXyxyyXXXXXXXY u xyxyyyyyy v XXYYXYxYXYxYYXYxYXYYYXYxYXY tilings 2 {('SSS', '33w', 'dead'): 2} used {'edge': 62, 'arc': 8}
+DEAD-B RING-DEAD W xxxxxxxyxyXyxyyXXXXXXXY u xyxyyyyyy v XYXYYXYxYXYXYYXYxYXYxYYXYxY tilings 4 {('SSS', '33w', 'dead'): 1, ('SSS', '333', 'dead'): 1, ('SSS', '3w3', 'dead'): 1, ('SSS', 'w33', 'dead'): 1} used {'edge': 114, 'arc': 12, 'ringI': 1}
+DEAD-B RING-DEAD W xxxxxxxyxyXyxyyXXXXXXXY u xyxyyyyyy v XYXYYXYxYXYYYXYxYXYYYXYxY tilings 12 {('SSS', '33w', 'dead'): 4, ('SSS', '333', 'dead'): 4, ('SSS', '3w3', 'dead'): 2, ('SSS', 'w33', 'dead'): 2} used {'edge': 332, 'arc': 35, 'ringI': 1}
+DEAD-A RING-DEAD W xxxxxxxyxyXyxyyXXXXXXXY u xyxyyyyyy v XYXYYXYxYXYYYXYxYXYYYYYXYxY tilings 8 {('SSCS', '33w3', 'dead'): 4, ('SSBS', '33w3', 'dead'): 4} used {'edge': 80, 'arc': 24, 'cost': 4144}
+DEAD-C RING-DEAD W xxxxxxxyxyXyxyyXXXXXXXY u xyxyyyyyy v XYXYYXYxYXYYYYYXYxYXYYYXYxY tilings 8 {('SCSS', '3w33', 'dead'): 4, ('SBSS', '3w33', 'dead'): 4} used {'edge': 80, 'arc': 22, 'sector': 2, 'cost': 4144}
+DEAD-A RING-DEAD W xxxxxxxyxyXyxyyXXXXXXXY u xyxyyyyyy v XYXYYYYXYxYXYYYXYxYXYYYXYxY tilings 12 {('SSSC', '333w', 'dead'): 8, ('SSSB', '333w', 'dead'): 4} used {'edge': 100, 'arc': 32, 'cost': 4696}
+DEAD-A RING-DEAD W xxxxxxxyxyXyxyyXXXXXXXY u xyxyyyyyy v XYXyxyXyxyyxYYXYxYXYYYXYxY tilings 7 {('SSS', '33w', 'dead'): 2, ('SSS', '333', 'dead'): 2, ('SSS', '3w3', 'dead'): 1, ('SSS', 'w33', 'dead'): 2} used {'edge': 197, 'arc': 22}
+DEAD-A RING-DEAD W xxxxxxxyxyXyxyyXXXXXXXY u xyxyyyyyy v XYXyxyXyxyyyxyXyxyyxYYXYxY tilings 7 {('SSS', '33w', 'dead'): 2, ('SSS', '333', 'dead'): 2, ('SSS', '3w3', 'dead'): 2, ('SSS', 'w33', 'dead'): 1} used {'edge': 197, 'arc': 22}
+DEAD-A RING-DEAD W xxxxxxxyxyXyxyyXXXXXXXY u xyxyyyyyy v XYYXYYYXYxYXYYYXYxYXYYYXYxY tilings 8 {('SSSC', '33w3', 'dead'): 8} used {'edge': 40, 'arc': 16}
+DEAD-A RING-DEAD W xxxxxxxyxyXyxyyXXXXXXXY u xyxyyyyyy v XYYXYxYXYYYXYxYXYYYXYxYXYYY tilings 16 {('SSSC', '333w', 'dead'): 8, ('SSSB', '333w', 'dead'): 8} used {'edge': 120, 'arc': 48, 'cost': 6264}
+DEAD-A RING-DEAD W xxxxxyXXXXYxyyyyXY u xyxyyyyyy v XYXyxYYYYXyyxYYYYXyyxYYYYXy tilings 2 {('SSSC', '33w3', 'dead'): 2} used {'edge': 6, 'cost': 1, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxyXXXXYxyyyyXY u xyxyyyyyy v XYXyxYYYYXyyxYYYYXyyxYxyyyy tilings 1 {('SSCS', '33w3', 'dead'): 1} used {'edge': 3, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxyXXXXYxyyyyXY u xyxyyyyyy v XYYxyyyyXYYxyyyyXYxYxYxyyyy tilings 3 {('SSCS', '33w3', 'dead'): 2, ('SSCS', '3w33', 'dead'): 1} used {'edge': 8, 'arc': 4}
+DEAD-A RING-DEAD W xxxxxxxyXXXYXyXyyXY u xyyyyxY v XYXyXyyXYXyxYYxYxyXyxYYxYxy tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 16, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxxxyxYXYYxyXXXXXY u xyxYxYxYxY v XYXYXyyxyXYXYXyyxyXYYXyyxy tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 29, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxxyxYXYYxyXXXXXY u xyxYxYxYxY v XYXYXyyxyXYXYXyyxyXYxYXyyxy tilings 2 {('SSS', '3w3', 'dead'): 1, ('SSCS', '33w3', 'dead'): 1} used {'edge': 27, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxxxyxYXYYxyXXXXXY u xyxYxYxYxY v XYXYXyyxyXYXyxYXYYxyxYXyyxy tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 19, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxxyxYXYYxyXXXXXY u xyxYxYxYxY v XYXYXyyxyXYxyxYXYYxyXYXyyxy tilings 2 {('SSS', '33w', 'dead'): 1, ('SSS', '3w3', 'dead'): 1} used {'edge': 47, 'arc': 3}
+DEAD-A RING-DEAD W xxxyXXyyXyyXYxYYxxYYxyy u xyxyxyxyxY v XXXYYXyXXXYYXyXXXYYXyxxYxxY tilings 2 {('SSCS', '3w33', 'dead'): 2} used {'edge': 12, 'cost': 2}
+DEAD-A RING-DEAD W xxxxyXYYYXXXXYYYxyXXYXYxyyy u xyxyxyxyXy v XXYXYxYYxyXXYXYxxyXXYXYxxy tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 45, 'arc': 3}
+DEAD-A RING-DEAD W xxxxyXYYYXXXXYYYxyXXYXYxyyy u xyxyxyxyXy v XXYXYxYxyXXYXYxxyXXYXYxxy tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 53, 'arc': 3}
+DEAD-C RING-DEAD W xxxxyyyXYxyxYYYXXXyxyXYYY u xxxxYXY v XXXyyyxYXYXyyyxYXYXyyyxYXY tilings 8 {('SSS', '33w', 'dead'): 3, ('SSSC', '333w', 'dead'): 5} used {'edge': 157, 'arc': 16, 'sector': 6}
+OPEN RING-OPEN W xxxxyyyXYxyxYYYXXXyxyXYYY u xxxxYXY v XXYXyyyxYXYXyyyxYXYXyyyxYXY tilings 8 {('SSSCC', '33333', 'alive'): 4, ('SSSCC', '33333', 'dead'): 4} used {'arc': 4}
+DEAD-C RING-DEAD W xxxxyyyXYxyxYYYXXXyxyXYYY u xxxxYXY v XYXyyyxYXYXyyyxYXYYXyyyxY tilings 5 {('SSCS', '3w33', 'dead'): 5} used {'edge': 32, 'arc': 4, 'sector': 4}
+DEAD-A RING-DEAD W xxxxxxxxyXXXXyXXYYxyy u xyxyxyxyxY v XXYYxyyXYYXyyxxYXYYXyyxxYXy tilings 1 {('SSS', 'w33', 'dead'): 1} used {'edge': 25, 'arc': 3}
+DEAD-A RING-DEAD W xxxxxyXXXXyyyXYYXXYXYY u xxyxxyxxyxYxy v XXYXyXYYXXYXyXYYXXYXyXyyXYY tilings 2 {('SSCS', '33w3', 'dead'): 2} used {'edge': 8, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxyXXXXYxxyxYYxyyXXy u xyxyxyxyxY v XXYYXyyXYYYXyyXYYYXyyXYYY tilings 2 {('SSSCC', '3333w', 'dead'): 2} used {'edge': 10, 'cost': 4}
+DEAD-A RING-DEAD W xxxxxyXXXXyxyXYYYXyXYXY u xyxyxyxyxY v XXYYYXyXXYYYXyXXYYYXyXYXy tilings 8 {('SSSC', '33w3', 'dead'): 6, ('SSSB', '33w3', 'dead'): 2} used {'edge': 52, 'arc': 20, 'cost': 1025}
+OPEN RING-OPEN W xxxyxYxxYxyxYXyXXyXYYYXy u xxxxxxYxY v XXXYxyyXXXYxyyXXXYxyyXXXyXY tilings 40 {('SSCS', '33w3', 'dead'): 22, ('SSBS', '33w3', 'dead'): 8, ('SSCS', '33w3', 'alive'): 2, ('SSCS', '3w33', 'dead'): 8} used {'edge': 119, 'arc': 222, 'sector': 4, 'cost': 15324}
+DEAD-A RING-DEAD W xxxxxyxYxxYxYYXYXyXYXXXXXy u xYxYYYYYY v XXyyXyxyyXyXyxyyXyXyxyyXy tilings 7 {('SSSC', '33w3', 'dead'): 7} used {'edge': 38, 'cost': 3, 'arc': 8}
+DEAD-A RING-DEAD W xxxyxyXyXYYYxxYYYXyyXXyyy u xyxyxyxyXy v XXXYYxYxYXYXXYxYXYXXYxYXY tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 34, 'arc': 1}
+DEAD-A RING-DEAD W xxxyxyXyXYYYxxYYYXyyXXyyy u xyxyxyxyXy v XXXYxxyxyXyxxyxyXyxYXXYxYXY tilings 1 {('SSCCS', '3333w', 'dead'): 1} used {'edge': 47, 'cost': 1}
+OPEN-SINGULAR RING-DEAD W xxxxyxyXYXXXXyxxxYXyyyXY u xyxyyyyyy v XXYYYxYXYYYxyXXYYYxyXXYYYxy tilings 0 {} used {}
+DEAD-A RING-DEAD W xxxxxyXYYYYXyXYXyyyy u xxxxyXy v XXyXYXyyyyXYYYYxyxYxYYYXyXY tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 12, 'arc': 3}
+DEAD-A RING-DEAD W xxxxxyXYYYYXyXYXyyyy u xxxxyXy v XXyXYXyyyyxYYYYxyxYxYYYXyXY tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 14, 'arc': 1}
+OPEN-SINGULAR RING-DEAD W xxxxyXXYxYXXXyXYYYxyXy u xyyyyxY v XXyXYYYXXyXYYYXXyXYYYXYYY tilings 32 {('SSSC', '33w3', 'dead'): 8, ('SSSB', '33w3', 'dead'): 8, ('SSSCC', '333w3', 'dead'): 16} used {'edge': 96, 'arc': 272, 'cost': 12048}
+OPEN-SINGULAR RING-DEAD W xxxxyXyXYXYYYXXXXyyXyxxYY u xyxyxyxyxY v XYXYYXyXYXYYXyXYXYYXyXYXy tilings 3 {('SSCS', '33w3', 'dead'): 1, ('SSBS', '33w3', 'dead'): 1, ('SSCCS', '33w33', 'dead'): 1} used {'edge': 21, 'arc': 4, 'cost': 441}
+DEAD-A RING-DEAD W xxxxyXyXYXYYYXXXXyyXyxxYY u xyxyxyxyxY v XYXYYXyXYXYYXyXYXYYXyxyXy tilings 1 {('SSCS', '33w3', 'dead'): 1} used {'edge': 5, 'arc': 1}
+OPEN-SINGULAR RING-DEAD W xxxxyXyXYXYYYXXXXyyXyxxYY u xyxyxyxyxY v XYXYYXyXYXYYXyXYXYYXyyXYYXy tilings 0 {} used {}
+DEAD-A RING-DEAD W xxxxxxyXXXXXYYXXyXyxyyy u xYxYYYYYY v XXyXyxyXXyXyxyXYxxYXYxYxxy tilings 4 {('SSCCS', '3333w', 'dead'): 4} used {'edge': 164, 'cost': 4}
+DEAD-A RING-DEAD W xxxxxxxyxyXyXXXXXyyyyyXYYYY u xyxyyyyyy v XXYxYXYXXYxYXYXXYxYxxYxYXY tilings 2 {('SSCS', '33w3', 'dead'): 1, ('SSBS', '33w3', 'dead'): 1} used {'edge': 18, 'arc': 6, 'cost': 1054}
+DEAD-A RING-DEAD W xxyXyXYXYXYxYxyxyxYxYxYXyy u xxxxxYY v XXXYYxyXXXyxxxYXyyxxyXXYYxy tilings 4 {('SCCSS', '333w3', 'dead'): 4} used {'edge': 220, 'cost': 4}
+DEAD-A RING-DEAD W xxxyXXXyxyXyxYYxyxxYXY u xxyxxyxxyxYxy v XXYXyyXYXYXyyXYXYXyyXYxYXYY tilings 8 {('SSSC', '333w', 'dead'): 8} used {'edge': 36, 'cost': 16}
+DEAD-A RING-DEAD W xxxyXXXyxyXyxYYxyxxYXY u xxyxxyxxyxYxy v XYXYXYXyyXYXYXyyXYXYXyyXYxY tilings 12 {('SSSC', '33w3', 'dead'): 8, ('SSSC', '333w', 'dead'): 4} used {'arc': 24, 'edge': 20, 'cost': 8}
+OPEN-SINGULAR RING-DEAD W xxxyXXXyxyXyxYYxyxxYXY u xxyxxyxxyxYxy v XYXYXYxYXYXyyXYXYXyyXYXYXyy tilings 0 {} used {}
+DEAD-A RING-DEAD W xxxxxxxyxyXyyxYXXXXXY u xyxyxyxyxY v XXYYxYXYxyxyXyyxYxyxyXyyxYY tilings 1 {('SSSC', '33w3', 'dead'): 1} used {'edge': 4, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxxyxyXyyxYXXXXXY u xyxyxyxyxY v XYXyXYYxYXYXyxyXyyxYXyXYYxY tilings 4 {('SSS', '33w', 'dead'): 1, ('SSS', '3w3', 'dead'): 1, ('SSCS', '3w33', 'dead'): 1, ('SSSC', '333w', 'dead'): 1} used {'edge': 56, 'arc': 6}
+OPEN RING-OPEN W xxxxxxyXXXXYxYxyxyy u xxyxxyxxyxYxy v XXYYXYXyXYYYXYXyXyXYYXYXyXy tilings 2 {('SCSS', '3w33', 'alive'): 1, ('SCSS', '3w33', 'dead'): 1} used {'edge': 4, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxyXXXXYxYxyxyy u xxyxxyxxyxYxy v XYXYYXYXyXyXYYXYXyXyXYYXYXy tilings 2 {('SSSC', '333w', 'dead'): 2} used {'edge': 7, 'arc': 3}
+OPEN-SINGULAR RING-DEAD W xxxxxxxyxyXyXXXXXYYYYYXyyyy u xyyyyxY v XXYxYXYXXYxYXYXXYxYXYYYxYXY tilings 8 {('SSCCS', '333w3', 'dead'): 4, ('SSBCS', '333w3', 'dead'): 4} used {'edge': 64, 'cost': 726}
+DEAD-A RING-DEAD W xxxxxxyxYXyXYYYXXXXXXy u xyyyyxY v XXYYxYXyXYYYXyyyxYxyXyyxYxy tilings 4 {('SSSC', '33w3', 'dead'): 2, ('SSSB', '33w3', 'dead'): 2} used {'edge': 30, 'arc': 16, 'cost': 1316}
+OPEN-SINGULAR RING-DEAD W xxxxxxyxYXyXYYYXXXXXXy u xyyyyxY v XXyXYYxYXyXYYxYXyXYYxYXyXYY tilings 20 {('SSSCC', '33w33', 'dead'): 10, ('SSSCB', '33w33', 'dead'): 10} used {'edge': 108, 'cost': 1256, 'arc': 26}
+DEAD-A RING-DEAD W xxxxxxyxYXyXYYYXXXXXXy u xyyyyxY v XXyyxYxyXYxyxYXyXYYxYXyXYYY tilings 4 {('SSS', '33w', 'dead'): 2, ('SSSC', '33w3', 'dead'): 2} used {'edge': 60, 'arc': 6}
+DEAD-A RING-DEAD W xxxxxxyxYXyXYYYXXXXXXy u xyyyyxY v XYXyxYXyXYYYxyyyxYxyXyyxYxy tilings 4 {('SSS', '33w', 'dead'): 2, ('SSS', 'w33', 'dead'): 2} used {'edge': 114, 'arc': 6}
+DEAD-C RING-DEAD W xxxxxxyxYXyXYYYXXXXXXy u xyyyyxY v XYXyxYXyXYYxYXyXYYXyyxYxy tilings 2 {('SSCS', '3w33', 'dead'): 2} used {'edge': 10, 'arc': 2, 'sector': 2}
+DEAD-B RING-DEAD W xxxxxxyxYXyXYYYXXXXXXy u xyyyyxY v XYXyxYXyXYYxYXyXYYYxyyyxYxy tilings 4 {('SSS', '33w', 'dead'): 1, ('SSS', '333', 'dead'): 1, ('SSS', '3w3', 'dead'): 1, ('SSS', 'w33', 'dead'): 1} used {'edge': 100, 'arc': 9, 'ringI': 1}
+DEAD-C RING-DEAD W xxxxxxyxYXyXYYYXXXXXXy u xyyyyxY v XYXyxYXyXYYxYXyXYYxyXyyxYxy tilings 4 {('SSCS', '3w33', 'dead'): 2, ('SSBS', '3w33', 'dead'): 2} used {'edge': 40, 'arc': 20, 'sector': 2, 'cost': 1498}
+DEAD-C RING-DEAD W xxxxxxyxYXyXYYYXXXXXXy u xyyyyxY v XYYYXyyxYXyXYYxYXyXYYxYXy tilings 5 {('SSSC', '333w', 'dead'): 5} used {'edge': 27, 'sector': 2, 'cost': 3, 'arc': 3}
+DEAD-A RING-DEAD W xxxxxxyxYXyXYYYXXXXXXy u xyyyyxY v XYYYXyyyxYxyXyyxYxyXYYYxYXy tilings 2 {('SSCS', '3w33', 'dead'): 2} used {'edge': 8, 'arc': 4}
+DEAD-A RING-DEAD W xxxxyXXXXyxYxyyxYXXY u xyyyyxY v XXYXyxYxyyxYXYxyyxYXXYxyyxY tilings 12 {('SSS', '3w3', 'dead'): 4, ('SSCS', '3w33', 'dead'): 8} used {'edge': 120, 'arc': 48}
+DEAD-C RING-DEAD W xxxxyXXXXyxYxyyxYXXY u xyyyyxY v XXYXyxxyXYYXyxYxyyxYXYxyyxY tilings 12 {('SSS', 'w33', 'dead'): 4, ('SCSS', '3w33', 'dead'): 8} used {'edge': 136, 'arc': 30, 'sector': 2}
+DEAD-C RING-DEAD W xxxxyXXXXyxYxyyxYXXY u xyyyyxY v XYXyxYxyyxYXYxyyxYXYxyXYYXy tilings 6 {('SSCS', '33w3', 'dead'): 6} used {'edge': 18, 'sector': 6, 'cost': 6, 'arc': 6}
+DEAD-A RING-DEAD W xxxxyXXXXyxYxyyxYXXY u xyyyyxY v XYYXyXYxyyxYXYxyyxYXYxYXyxy tilings 18 {('SSCCS', '3333w', 'dead'): 18} used {'edge': 468, 'cost': 72}
+DEAD-A RING-DEAD W xxxxxyxyXyXXXyyyyyXYxxYYYYY u xxxyxyxyxyxy v XXXXXyyXYxYXYXXYxYXYXXYxYXY tilings 1 {('SSSC', '33w3', 'dead'): 1} used {'edge': 2, 'arc': 2}
+OPEN-SINGULAR RING-DEAD W xxxxyXXXXyxxyyXYXYYxYYYXXY u xyxyyyyyy v XYXYXYXYYxYXYXYYxYXYXYYxY tilings 23 {('SSSC', '333w', 'dead'): 7, ('SSSB', '333w', 'dead'): 5, ('SSSCC', '333w3', 'dead'): 11} used {'edge': 126, 'sector': 6, 'cost': 6229, 'arc': 77}
+DEAD-A RING-DEAD W xxxxxyXXXXyyXYXyXYYYXyxYY u xyxyxyxyxY v XXyXYXyXYYYXXyXYYYXXyXYYY tilings 6 {('SSSC', '333w', 'dead'): 4, ('SSSB', '333w', 'dead'): 2} used {'edge': 48, 'arc': 10, 'cost': 1133}
+DEAD-A RING-DEAD W xxxxxyXXXXyyXYXyXYYYXyxYY u xyxyxyxyxY v XXyXYYYXXyXYYYXyXyXYYY tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 55, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxyXXXXyyXYXyXYYYXyxYY u xyxyxyxyxY v XXyXYYYXXyXYYYXyxyXYXyXYYY tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 29, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxxyXXXYYxyyXXy u xyxyxyxyxY v XXXYYxyyXYxyyXXyXYxxYYXyxxY tilings 3 {('SSSC', 'w333', 'dead'): 3} used {'edge': 21, 'cost': 3}
+DEAD-A RING-DEAD W xxxxxxxyXXXYYxyyXXy u xyxyxyxyxY v XXYxyyXXyXYxxYYXyxxYXYYxyy tilings 3 {('SSCS', '33w3', 'dead'): 3} used {'edge': 6, 'arc': 3}
+DEAD-A RING-DEAD W xxxxxxxyXXXYYxyyXXy u xyxyxyxyxY v XXYxyyXXyxYxxYYXyXYXYYxyy tilings 3 {('SSCS', '3w33', 'dead'): 3} used {'edge': 9, 'arc': 3}
+DEAD-A RING-DEAD W xxxxxxxyXXXYYxyyXXy u xyxyxyxyxY v XXyXYxxYYXyyXYxxYYXyyXYYxyy tilings 2 {('SCSS', 'w333', 'dead'): 1, ('SSS', 'w33', 'dead'): 1} used {'edge': 16, 'arc': 6}
+DEAD-A RING-DEAD W xxxxxxxyXXXYYxyyXXy u xyxyxyxyxY v XXyXYxxYYXyyyXYxxYYXyXYYxyy tilings 2 {('SCSS', '33w3', 'dead'): 2} used {'edge': 16, 'cost': 8}
+DEAD-A RING-DEAD W xxxxyXXXXyxxyxYYxyXY u xxyxxyxxyxYxy v XYXYXYxyxyxYYxyxYXyyXYXYXyy tilings 8 {('SSSCC', 'w3333', 'dead'): 8} used {'edge': 190, 'cost': 50}
+OPEN-SINGULAR RING-DEAD W xxxxyXXXXyxxyxYYxyXY u xxyxxyxxyxYxy v XYXYXyyXYXYXyyXYXYXyyXYXYxY tilings 0 {} used {}
+OPEN-SINGULAR RING-DEAD W xxxxyXXXyyXXYXYYYXyXyxxYY u xyxyxyxyxY v XXYXXyXXYYYXyXXYYYXyXXYYYXy tilings 0 {} used {}
+DEAD-A RING-DEAD W xxxxyXXXyyXXYXYYYXyXyxxYY u xyxyxyxyxY v XXYXYYYXyXXYYYXyXXYYYXyXy tilings 2 {('SSS', '33w', 'dead'): 1, ('SSS', '3w3', 'dead'): 1} used {'edge': 65, 'arc': 2}
+DEAD-A RING-DEAD W xxxxyXXXyyXXYXYYYXyXyxxYY u xyxyxyxyxY v XXYYYXyXXYYYXyXyXYYYXy tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 55, 'arc': 1}
+DEAD-A RING-DEAD W xxxyXXYYXXyxyxYYXYxxyyxYY u xyxYxYxYxY v XXXYYxxxyXYYxxxyXYYxxxy tilings 8 {('SSSC', '33w3', 'dead'): 8} used {'edge': 40, 'arc': 16}
+DEAD-A RING-DEAD W xxxyXXYYXXyxyxYYXYxxyyxYY u xyxYxYxYxY v XXXyyXXyyxYXXXyyxYXXXyyxY tilings 32 {('SSSC', '33w3', 'dead'): 16, ('SSSB', '33w3', 'dead'): 16} used {'edge': 304, 'arc': 224, 'cost': 24296}
+DEAD-A RING-DEAD W xxxyXXYYXXyxyxYYXYxxyyxYY u xyxYxYxYxY v XXXyyXYYxxxyXYYxxxyXYYxyyxY tilings 8 {('SSCCS', '3333w', 'dead'): 8} used {'edge': 416, 'cost': 32}
+DEAD-A RING-DEAD W xxxyXXYYXXyxyxYYXYxxyyxYY u xyxYxYxYxY v XXXyyXYYxxxyXYYxyyxYXXXyyxY tilings 8 {('SCCSS', '3333w', 'dead'): 8} used {'edge': 416, 'cost': 32}
+DEAD-A RING-DEAD W xxxyXXYYXXyxyxYYXYxxyyxYY u xyxYxYxYxY v XXXyyXyyxYXXXyyxYXXXyyxY tilings 24 {('SSSC', '33w3', 'dead'): 16, ('SSSB', '33w3', 'dead'): 8} used {'edge': 232, 'arc': 128, 'cost': 14080}
+DEAD-A RING-DEAD W xxxyXXYYXXyxyxYYXYxxyyxYY u xyxYxYxYxY v XXXyyxYXXXyyxYXXXyyxYXyxxY tilings 16 {('SSCS', '33w3', 'dead'): 8, ('SSBS', '33w3', 'dead'): 8} used {'edge': 128, 'arc': 208, 'cost': 24336}
+DEAD-A RING-DEAD W xxxyXXYYXXyxyxYYXYxxyyxYY u xyxYxYxYxY v XXXyyxYXXXyyxYXXXyyxYYxyyxY tilings 8 {('SSCCS', '3w333', 'dead'): 8} used {'edge': 48, 'arc': 16}
+DEAD-A RING-DEAD W xxxyXXYYXXyxyxYYXYxxyyxYY u xyxYxYxYxY v XXXyyxYXXXyyxYXXXyyxxY tilings 12 {('SSS', '3w3', 'dead'): 4, ('SSCS', '33w3', 'dead'): 8} used {'edge': 256, 'arc': 32}
+DEAD-A RING-DEAD W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XXXYxxxYYXyXYXYYXyXYXYYXyXY tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 22, 'arc': 2}
+DEAD-A RING-DEAD W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XXXyxyxYxyyxyxYxyyxyxYxyy tilings 3 {('SSS', '33w', 'dead'): 1, ('SSSC', '33w3', 'dead'): 2} used {'edge': 38, 'arc': 4}
+DEAD-A RING-DEAD W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XXXyyxxyxYxyyxyxYxyyxyxYxyy tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 19, 'arc': 2}
+DEAD-A RING-DEAD W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XXYxyyxyxYxyyxyxYxyyxyxYxyy tilings 3 {('SSSC', '33w3', 'dead'): 2, ('SSSB', '33w3', 'dead'): 1} used {'edge': 20, 'arc': 14, 'cost': 1160}
+DEAD-A RING-DEAD W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XXyyxyxYxyyxyxYxyyxyxYxyy tilings 2 {('SSSC', '33w3', 'dead'): 2} used {'edge': 10, 'arc': 2}
+OPEN-SINGULAR RING-DEAD W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XYXYYXYYXYYXyXYXYYXyXYXYYXy tilings 0 {} used {}
+OPEN-SINGULAR RING-DEAD W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XYXYYXyXYXYYXyXYXYYXyXYXYYY tilings 0 {} used {}
+OPEN-SINGULAR RING-DEAD W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XYXYYXyXYXYYXyXYXYYXyXYXYxY tilings 0 {} used {}
+DEAD-A RING-DEAD W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XYXYYXyXYXYYXyXYXYYXyxYYYXy tilings 2 {('SSCCS', '333w3', 'dead'): 2} used {'edge': 14, 'cost': 2}
+DEAD-A RING-DEAD W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XYXYYXyXYXYYXyXYXYYYYXy tilings 2 {('SSCS', '33w3', 'dead'): 2} used {'edge': 14, 'arc': 2}
+DEAD-A RING-DEAD W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XYXYYXyXYXYYXyXYXYYxYYXYYXy tilings 2 {('SSCCS', '333w3', 'dead'): 2} used {'edge': 14, 'arc': 2}
+DEAD-A RING-DEAD W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XYXYYXyXYXYYXyXYXYxYYXy tilings 2 {('SSCS', '33w3', 'dead'): 2} used {'edge': 12, 'arc': 2}
+DEAD-A RING-DEAD W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XYXYYXyXYXYYXyXYXYxYxYYXy tilings 2 {('SSCCS', '333w3', 'dead'): 2} used {'edge': 14, 'arc': 2}
+DEAD-A RING-DEAD W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XYXYYXyXYXYYXyXYXYxYxyXYYXy tilings 2 {('SSCCCS', '333333', 'dead'): 2} used {'arc': 2}
+DEAD-A RING-DEAD W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XYXYYXyXYXYYXyXYXYxYxyxYYXy tilings 2 {('SSCCS', '333w3', 'dead'): 2} used {'edge': 12, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyyyxYxyy u xyyyyxY v XYYXyXYYYXYYYXyXYYYYYXyXYYY tilings 3 {('SCSS', '3w33', 'dead'): 2, ('SCCSS', '33333', 'dead'): 1} used {'edge': 8, 'arc': 3}
+DEAD-C RING-DEAD W xxxxyyxYYxYXXXyyxYxyxYXyXYY u xxxxxxYxY v XXXyXyyXYYXyXyyXYYXyXyyXYY tilings 12 {('SSS', '33w', 'dead'): 4, ('SSSC', '33w3', 'dead'): 8} used {'edge': 276, 'arc': 39, 'sector': 1}
+DEAD-C RING-DEAD W xxxxxyXXXyyxyxYXXXy u xyxyyyyyy v XXXyyxyXXyyxyxYYXYXYYxxxYxy tilings 6 {('SCSS', '3w33', 'dead'): 6} used {'edge': 21, 'arc': 4, 'sector': 2}
+DEAD-A RING-DEAD W xxxxyXXXXyyXXYxYxyxyxYY u xyxyxyxyxY v XXYxYxyxyXYxYxyxyXYxYxyxyyy tilings 3 {('SSS', '3w3', 'dead'): 3} used {'edge': 73, 'arc': 11}
+DEAD-C RING-DEAD W xxxxyyxxYYYXXXyyXYxYY u xyxYxYxYxY v XXYYXyyxyyyXXYYXyyyXXYYXyyy tilings 5 {('SSSC', '333w', 'dead'): 5} used {'edge': 17, 'arc': 7, 'sector': 1}
+DEAD-A RING-DEAD W xxxyXXyxyyxYXYxxYXyXYXyy u xyxyyyyyy v XXXYYxyxYXXYYxyxYXXYYxyxYXY tilings 5 {('SSCS', '33w3', 'dead'): 5} used {'edge': 17, 'arc': 8}
+DEAD-A RING-DEAD W xxxyXXyxyyxYXYxxYXyXYXyy u xyxyyyyyy v XXYXXYYxyxYXXYYxyxYXXYYxyxY tilings 10 {('SSSC', '333w', 'dead'): 5, ('SSSB', '333w', 'dead'): 5} used {'edge': 108, 'arc': 34, 'cost': 6548}
+DEAD-A RING-DEAD W xxxxxyXXXYYXyXYYxxyyxyy u xyxyxyxyxY v XXyyxYXYYXXyyxYYYXXyyxYYY tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 29, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxyxyyXYxYxyXYXXXXXXy u xyyyyxY v XYxYxyyyXYxYxyyyXYxYxyyyyy tilings 8 {('SSCS', '33w3', 'dead'): 8} used {'edge': 48, 'arc': 16}
+DEAD-A RING-DEAD W xxxxxxyXXXXyxyxYYXy u xyxyxyxyxY v XYXYXYxyyXYXYXYxyyXYXYYxyy tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 19, 'arc': 1}
+OPEN RING-OPEN W xxxyxYXyXYXyyxYYxyxYxyXXYXY u xxxxYXY v XXXyxyxYXXXyxyxYXXXyxyxYXXY tilings 24 {('SSCS', '33w3', 'dead'): 15, ('SSBS', '33w3', 'dead'): 8, ('SSCS', '33w3', 'alive'): 1} used {'edge': 210, 'arc': 61, 'sector': 1, 'cost': 10696}
+DEAD-C RING-DEAD W xxxyxYXyXYXyyxYYxyxYxyXXYXY u xxxxYXY v XXXyxyxYXXXyxyxYXXXyxyxYY tilings 8 {('SSCS', '33w3', 'dead'): 8} used {'edge': 56, 'arc': 15, 'sector': 1}
+DEAD-A RING-DEAD W xxxyxYXyXYXyyxYYxyxYxyXXYXY u xxxxYXY v XXXyxyxYXXXyxyxYXXXyxyxxYXY tilings 8 {('SSS', '3w3', 'dead'): 8} used {'edge': 408, 'arc': 32}
+DEAD-A RING-DEAD W xxxxyxyyXyXYYYXXXXyyXXXyxYY u xyxYxYxYxY v XYYYXyxyyXyXYYxyyXyXYYxyyXy tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 40, 'arc': 2}
+DEAD-C RING-DEAD W xxxxxxxyxyyyyxxYYXXXXXXXY u xyxyxyxyxY v XXYYYYXyXXYYYYXyXXYYYYXyXyy tilings 1 {('SSCS', '33w3', 'dead'): 1} used {'edge': 4, 'sector': 3}
+DEAD-A RING-DEAD W xxxxxxxxyxYxYYXyXXXXY u xxYxxYxxYxyxY v XYXYxyyXyXYxyxYxYYXyXYxyyXy tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 27, 'arc': 1}
+DEAD-C RING-DEAD W xxxxyXXXXyyXYXXYxYXYYYxyxYY u xyxyyyyyy v XXYxYXYYYXYxYXYYYXYxYXYYY tilings 12 {('SSS', '33w', 'dead'): 4, ('SSSC', '333w', 'dead'): 8} used {'edge': 324, 'arc': 35, 'sector': 1}
+DEAD-C RING-DEAD W xxxxyXXXXyyXyyyXyXYXyxYYxYY u xYxYxYxYxYYY v XYXYxyxYxYXYxyxYxYXYxyxYxY tilings 5 {('SSSC', '333w', 'dead'): 5} used {'edge': 37, 'arc': 6, 'sector': 2}
+DEAD-A RING-DEAD W xxxyXXYYXXXYYXyXYYxYXyxyy u xyxyxyxyxY v XXYYXyXYYxYxyXyyxYYxyXyyxY tilings 1 {('SSS', 'w33', 'dead'): 1} used {'edge': 20, 'arc': 1}
+DEAD-A RING-DEAD W xxxyXXYYXXXYYXyXYYxYXyxyy u xyxyxyxyxY v XYYxYXyXyXYYxYXyyXYYxYXyy tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 39, 'arc': 3}
+DEAD-A RING-DEAD W xxxyXXYYXXXYYXyXYYxYXyxyy u xyxyxyxyxY v XYYxYXyxyyyXYYxYXyyXYYxYXyy tilings 4 {('SSS', '33w', 'dead'): 1, ('SSSC', '33w3', 'dead'): 3} used {'edge': 37, 'arc': 6}
+DEAD-A RING-DEAD W xxxxxxxyXXXyyxYYXXy u xyxyxyxyxY v XXyXYxxyyXYYXYxxyyXYYXyyxYY tilings 2 {('SSS', 'w33', 'dead'): 2} used {'edge': 33, 'arc': 3}
+DEAD-A RING-DEAD W xxxyXyyxxyxYYYXXyyyXYXXYYXY u xxyxyyxxyxYYYxyyyXYXXYY v XXXyxxYXXXyxxYXXXyxyyxxYxY tilings 3 {('SSS', '3w3', 'dead'): 3} used {'edge': 112, 'arc': 8}
+DEAD-A RING-DEAD W xxxxyXyyXXXYYXXYYXY u xyxyxyxyxY v XXXXyyXyyXXXYYxYYxYXXXYYYxY tilings 1 {('SSCS', '333w', 'dead'): 1} used {'edge': 13, 'cost': 2}
+DEAD-A RING-DEAD W xxxxyXyyXXXYYXXYYXY u xyxyxyxyxY v XXXXyyxxxyXyyXyyxxxYYxYYYxY tilings 1 {('SSSC', '33w3', 'dead'): 1} used {'edge': 3, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxxyXXXXXYxYYXXyXYXy u xyxyxyxyxY v XXyXYXyXYYYXXyXYYYXXyXYYY tilings 6 {('SSSC', '333w', 'dead'): 1, ('SSSC', '33w3', 'dead'): 3, ('SSSB', '33w3', 'dead'): 2} used {'edge': 40, 'arc': 15, 'cost': 930}
+DEAD-A RING-DEAD W xxxxxyXXXXXyyXYYXYxYxxYY u xYxYYYYYY v XXyXyxyyXyXyxyyXyXyxyyxYXyy tilings 3 {('SSS', '3w3', 'dead'): 3} used {'edge': 61, 'arc': 11}
+OPEN-SINGULAR RING-DEAD W xxxxxxyXyxyXXXXyyyxYYXyXYYY u xyyyyxY v XXYXYxYXXYXYxYXXYXYxYYYXYxY tilings 6 {('SSCCS', '333w3', 'dead'): 3, ('SSBCS', '333w3', 'dead'): 3} used {'edge': 48, 'cost': 653}
+DEAD-A RING-DEAD W xxxyXYYxyxYYXXyyXYXyyXY u xxyxYYxyxYYxyyXYXyy v XXXyxYXYxxxyXXYxyxxYXXXyxxY tilings 6 {('SCCSS', '3333w', 'dead'): 6} used {'edge': 237, 'cost': 15}
+DEAD-A RING-DEAD W xxxxxyXXyXyxYYXXXXXYxyyy u xYxYYYYYY v XXXyXyxYXXyxyXYxYxxyXYxYxxY tilings 1 {('SCCSS', '3333w', 'dead'): 1} used {'edge': 34, 'cost': 1}
+DEAD-A RING-DEAD W xxxxyXyXYYxYXXXXYYxyyXXXyyy u xyxYxYxYxY v XXXXYYxyyXXXyxyyXXXyxyyXXXy tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 24, 'arc': 3}
+DEAD-A RING-DEAD W xxxxxxyXyyyyXXXyxYY u xyxyxyxyxyyy v XXXXXXYYYYxYXXXYYYYxYXyXYxY tilings 1 {('SSCS', '333w', 'dead'): 1} used {'edge': 11, 'cost': 1}
+DEAD-A RING-DEAD W xxxyXXXyyyXYXyXYxxxYXY u xyxYYYY v XXyyyXYXyXyyXYXyXyyXYXyXyyy tilings 8 {('SSSCC', '33333', 'dead'): 8} used {'arc': 8}
+OPEN-SINGULAR RING-DEAD W xxxyXXXyyyXYXyXYxxxYXY u xyxYYYY v XYXyXyyXYXyXyyXYXyXyyXyyXyy tilings 0 {} used {}
+DEAD-A RING-DEAD W xxxxxxxyXXXXYYYYXYXyy u xyxYYYY v XXYYxyxyyXYYXYXyyXYYxyxyyyy tilings 1 {('SCSS', 'w333', 'dead'): 1} used {'edge': 5, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxxxyXXXXYXYxyyXy u xyxyxyxyxY v XXXYXYxyyXXYxyyXyxYxYYXyxxY tilings 2 {('SSSC', '333w', 'dead'): 2} used {'edge': 2, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxxxxyXXXXYXYxyyXy u xyxyxyxyxY v XYXYxyyXyXYxYYXyxyXYxYYXyxy tilings 2 {('SSS', '3w3', 'dead'): 1, ('SSCS', '3w33', 'dead'): 1} used {'edge': 29, 'arc': 4}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyyyXyXY u xYxYYYYYY v XXyxYxYYYXXyxYxYYxYXyxYxYYY tilings 2 {('SSCS', '33w3', 'dead'): 2} used {'edge': 8, 'arc': 2}
+DEAD-C RING-DEAD W xxxxxxyXXXXXyyyXyXY u xYxYYYYYY v XXyxYxYYYXyxYxYYYXXyxYxYYxY tilings 2 {('SSSC', '333w', 'dead'): 2} used {'edge': 6, 'sector': 2}
+DEAD-B RING-DEAD W xxxxxxyXXXXXyyyXyXY u xYxYYYYYY v XXyxYxYYYXyxYxYYYXyxYxYYY tilings 4 {('SSS', '33w', 'dead'): 1, ('SSS', '333', 'dead'): 1, ('SSS', '3w3', 'dead'): 1, ('SSS', 'w33', 'dead'): 1} used {'edge': 64, 'arc': 6, 'ringI': 1}
+DEAD-C RING-DEAD W xxxxxxyXXXXXyyyXyXY u xYxYYYYYY v XYXyxYxYYYXyxYxYYYXyxYxYY tilings 1 {('SSSC', '33w3', 'dead'): 1} used {'edge': 4, 'sector': 2}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyyyXyXY u xYxYYYYYY v XYxYYXyxYxYYYxyyyXyXYxyyyXy tilings 1 {('SSSC', '33w3', 'dead'): 1} used {'edge': 4, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxyxyXYYXXXXyxYYYYxyyyXY u xxxxYXY v XXXXyxyxyXYYxyxyXYYxyxyXYY tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 35, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxyxyXYYXXXXyxYYYYxyyyXY u xxxxYXY v XXYxyxyXYYxyxyXYYxyxyXYY tilings 1 {('SSSC', '33w3', 'dead'): 1} used {'edge': 6, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxyxyXYYXXXXyxYYYYxyyyXY u xxxxYXY v XYXyyxYXYXyyxYXYXyyxYxyyxY tilings 2 {('SSCS', '33w3', 'dead'): 1, ('SSBS', '33w3', 'dead'): 1} used {'edge': 21, 'arc': 9, 'cost': 1100}
+DEAD-A RING-DEAD W xxxxxxxyXXXXYXYYYYXy u xYxYYYYYY v XXYYYYXyXYxyyyyxyXXYxyyyyxy tilings 1 {('SSSC', '33w3', 'dead'): 1} used {'edge': 3, 'arc': 1}
+DEAD-A RING-DEAD W xxxyXyxxyXYYYXyXYXXYxYXy u xyyyyxY v XXYYYXYYYXyXXYYYXyXXYYYXy tilings 3 {('SSSC', '333w', 'dead'): 2, ('SSSB', '333w', 'dead'): 1} used {'edge': 24, 'arc': 10, 'cost': 700}
+DEAD-A RING-DEAD W xxxyXyxxyXYYYXyXYXXYxYXy u xyyyyxY v XXYYYXyXXYYYXyXYxxyXYYYXy tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 22, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxxxyxYYYYXXXXXXYYxyyy u xyxYxYxYxY v XXXXXXXyyyyXYXyyyyXYXyxyXY tilings 1 {('SSCS', '333w', 'dead'): 1} used {'edge': 31, 'cost': 1}
+DEAD-A RING-DEAD W xxxxxxxyxYYYYXXXXXXYYxyyy u xyxYxYxYxY v XXXYXYXyyyyXYXyyyyXYXyyyyXY tilings 3 {('SSSCC', '33w33', 'dead'): 3} used {'edge': 12, 'cost': 9}
+DEAD-A RING-DEAD W xxxxxxxyxYYYYXXXXXXYYxyyy u xyxYxYxYxY v XYXYYYXYXyyyyXYXyyyyXYXyyyy tilings 1 {('SSSCC', '33w33', 'dead'): 1} used {'edge': 5, 'cost': 3}
+DEAD-A RING-DEAD W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XXyXYYYYXyXYYYYXyXYYYY tilings 1 {('SSSC', '33w3', 'dead'): 1} used {'edge': 6, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XXyxyXYYYYXyXYYYYXyXYYYYXY tilings 2 {('SSSC', '333w', 'dead'): 2} used {'edge': 12, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XYXYXyXYYYYXyXYYYYXyXYYYY tilings 1 {('SSSC', '33w3', 'dead'): 1} used {'edge': 4, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XYXyxyyyyxYYYXyXYYYYXyXYYYY tilings 2 {('SCSS', 'w333', 'dead'): 2} used {'edge': 11, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XYXyxyyyyxYYxyyXYYYYXyXYYYY tilings 3 {('SSS', 'w33', 'dead'): 1, ('SCSS', '3w33', 'dead'): 2} used {'edge': 40, 'arc': 1, 'cost': 2}
+DEAD-A RING-DEAD W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XYXyxyyyyxYxyXYYYYXyXYYYY tilings 1 {('SCSS', '3w33', 'dead'): 1} used {'edge': 6, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XYXyxyyyyxYxyyyyxYYxyyXYYYY tilings 3 {('SSS', '3w3', 'dead'): 1, ('SSCS', '33w3', 'dead'): 2} used {'edge': 40, 'arc': 1, 'cost': 2}
+DEAD-A RING-DEAD W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XYXyxyyyyxYxyyyyxYxyXYYYY tilings 1 {('SSCS', '33w3', 'dead'): 1} used {'edge': 6, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XYXyyXYYYYXYYXyXYYYYXyXYYYY tilings 2 {('SCSS', 'w333', 'dead'): 2} used {'edge': 11, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XYXyyXYYYYXyXYYYYXYYXyXYYYY tilings 2 {('SSCS', '3w33', 'dead'): 2} used {'edge': 11, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XYXyyXYYYYXyXYYYYXyXYYYY tilings 6 {('SSS', '33w', 'dead'): 1, ('SSS', '333', 'dead'): 1, ('SSS', '3w3', 'dead'): 1, ('SSSC', '33w3', 'dead'): 2, ('SSS', 'w33', 'dead'): 1} used {'edge': 141, 'arc': 5, 'cost': 2}
+DEAD-A RING-DEAD W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XYXyyXYYYYXyXYYYYXyXYYYYXYY tilings 2 {('SSSC', '33w3', 'dead'): 2} used {'edge': 11, 'arc': 2}
+OPEN-SINGULAR RING-DEAD W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XYYYXyXYYYYXyXYYYYXyXYYYYXy tilings 9 {('SSSCC', '3333w', 'dead'): 1, ('SSSCC', '333w3', 'dead'): 4, ('SSSBC', '333w3', 'dead'): 3, ('SSSCB', '333w3', 'dead'): 1} used {'edge': 6, 'cost': 1745, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XYYYYXyXYYYYXyXYYYYXyxyy tilings 1 {('SSCS', '33w3', 'dead'): 1} used {'edge': 4, 'arc': 1}
+DEAD-A RING-DEAD W xxxxyxYYxyXXXyxyyxyXYYXY u xxyxxyxxyxYxy v XXXyyxxyxYYxyxyxYYxyxyxYYxy tilings 3 {('SSSC', '333w', 'dead'): 3} used {'edge': 15, 'arc': 6}
+OPEN-SINGULAR RING-DEAD W xxxxxxyXXXXXXyyyXYXYYxYYYY u xyxyyyyyy v XYXYXYXYYxYXYXYYxYXYXYYxY tilings 18 {('SSSC', '333w', 'dead'): 5, ('SSSB', '333w', 'dead'): 5, ('SSSCC', '333w3', 'dead'): 8} used {'edge': 111, 'sector': 2, 'cost': 6538, 'arc': 84}
+DEAD-C RING-DEAD W xxxxxxyXXXXXXyyyXYXYYxYYYY u xyxyyyyyy v XYXYYxYXYXYYxYXYXYYxYXy tilings 5 {('SSCS', '33w3', 'dead'): 5} used {'edge': 32, 'arc': 6, 'sector': 2}
+DEAD-A RING-DEAD W xxxxyxyyyxYxYXXXXyyXXYxYY u xyxyxyxyxY v XXXXXyXYYYXXyXYYYXXyXYYYXY tilings 2 {('SSS', '33w', 'dead'): 1, ('SSSC', '33w3', 'dead'): 1} used {'edge': 26, 'arc': 2}
+DEAD-A RING-DEAD W xxxxyxyyyxYxYXXXXyyXXYxYY u xyxyxyxyxY v XXXYXyXYYYXXyXYYYXXyXYYYXXy tilings 1 {('SSSCC', '3333w', 'dead'): 1} used {'edge': 7, 'cost': 1}
+OPEN-SINGULAR RING-DEAD W xxxxyxyyyxYxYXXXXyyXXYxYY u xyxyxyxyxY v XXXyXYYYXXyXYYYXXyXYYYXXyXY tilings 0 {} used {}
+OPEN-SINGULAR RING-DEAD W xxxxyxyyyxYxYXXXXyyXXYxYY u xyxyxyxyxY v XXYXXyXYYYXXyXYYYXXyXYYYXXy tilings 0 {} used {}
+DEAD-A RING-DEAD W xxxxyxyyyxYxYXXXXyyXXYxYY u xyxyxyxyxY v XXyXXyXYYYXXyXYYYXXyXYYY tilings 2 {('SSSC', '333w', 'dead'): 1, ('SSSB', '333w', 'dead'): 1} used {'edge': 21, 'arc': 2, 'cost': 381}
+DEAD-A RING-DEAD W xxxxyxyyyxYxYXXXXyyXXYxYY u xyxyxyxyxY v XXyXYXyXYYYXXyXYYYXXyXYYY tilings 2 {('SSSC', '333w', 'dead'): 1, ('SSSB', '333w', 'dead'): 1} used {'edge': 21, 'arc': 4, 'cost': 440}
+DEAD-A RING-DEAD W xxxxyxyyyxYxYXXXXyyXXYxYY u xyxyxyxyxY v XXyXYYYXXyXYYYXYXXyXyXYYY tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 34, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxyXXXyxYXyyXYXXY u xyxYYYY v XXYXyxxyxYYxyxyxYYxyXYXyyXY tilings 5 {('SSS', '3w3', 'dead'): 2, ('SSCS', '3w33', 'dead'): 3} used {'edge': 49, 'arc': 6}
+DEAD-A RING-DEAD W xxxxxyXXXyxYXyyXYXXY u xyxYYYY v XYXYXYxyxyxYYxyxyxYYxyXYXyy tilings 1 {('SSSCC', '3w333', 'dead'): 1} used {'edge': 19, 'cost': 1}
+DEAD-A RING-DEAD W xxxxyxYYYYXXYYYxyyy u xxxYxYxYxYxY v XXXXYYxYxxxxyxYxxxxyxYYXyXY tilings 2 {('SSCSC', '3w333', 'dead'): 1, ('SSCSC', '33w33', 'dead'): 1} used {'edge': 3, 'cost': 4}
+DEAD-A RING-DEAD W xxxxyxYYYYXXYYYxyyy u xxxYxYxYxYxY v XXXXyXyyyyXYXXyyyyXYXXyxyXY tilings 1 {('SSCSC', '3333w', 'dead'): 1} used {'edge': 4, 'cost': 1}
+DEAD-C RING-DEAD W xxxxyxxxYYYYXyXYxyyyyXXyy u xxxxyXy v XXXXYYXYXXXXYYXYXXXXYYxxYXY tilings 8 {('SSS', '3w3', 'dead'): 3, ('SSCS', '3w33', 'dead'): 5} used {'edge': 134, 'arc': 12, 'sector': 4}
+DEAD-A RING-DEAD W xxxxxyXYYYxyXXXXXyy u xxxxxyXyyXXXXXy v XXyXYYYxyyXYYYxyyXYYYxyxY tilings 1 {('SSSCC', '33333', 'dead'): 1} used {'arc': 1}
+DEAD-A RING-DEAD W xxxxxxxyxYxYYXyXXXXXY u xyxYxYxYxY v XYXYxyyXyXYXYxyyXyXYYxyyXy tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 29, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxxyxYxYYXyXXXXXY u xyxYxYxYxY v XYXYxyyXyXYXyxYxYYXyxYxyyXy tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 19, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxyXXXYYXyyXYYxyxxyy u xyxyxyxyxY v XXXYXyyxYYXYXyyxYYXYXyyxYY tilings 1 {('SSSC', '333w', 'dead'): 1} used {'edge': 4, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxyXXXYYXyyXYYxyxxyy u xyxyxyxyxY v XXYXyyxYYXYXyyxYYXYXyyxYY tilings 2 {('SSS', '33w', 'dead'): 1, ('SSSC', '333w', 'dead'): 1} used {'edge': 34, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxyXXXYYXyyXYYxyxxyy u xyxyxyxyxY v XYXyyxYYXYXyyxYYXYXyyxYYxyy tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 17, 'arc': 1}
+DEAD-C RING-DEAD W xxxxxxyxYYYYXXXXYYXYxyy u xYxYxYxYxYYY v XXyyxyyyyXYXXyyyyXYXXyyyyXY tilings 1 {('SSSC', '333w', 'dead'): 1} used {'edge': 4, 'arc': 1, 'sector': 1}
+DEAD-A RING-DEAD W xxxxyXXXXyyyxxyXYXyXyXYYY u xYxYxYxYxYYY v XXYYxYxyxYXYxYxyxYXYxYxyxY tilings 4 {('SSS', '33w', 'dead'): 4} used {'edge': 168, 'arc': 24}
+DEAD-C RING-DEAD W xxxxyXXXXyyyxxyXYXyXyXYYY u xYxYxYxYxYYY v XYXYxYxyxYXYxYxyxYXYxYxyxY tilings 12 {('SSSC', '33w3', 'dead'): 12} used {'edge': 72, 'cost': 8, 'arc': 15, 'sector': 1}
+DEAD-A RING-DEAD W xxxxxyXXXXyyyyxxyyXYXYYY u xyxyyyyyy v XXYXXYxyxYYXXYxyxYYXXYxyxYY tilings 2 {('SSSC', '33w3', 'dead'): 2} used {'edge': 12, 'arc': 2}
+OPEN RING-OPEN W xxxxyxyXyXyXYYXXXXYYYYxyyyy u xyXyXyXyXy v XXyxYxYxYXyxYxYxYXyxYxYxYXY tilings 8 {('SSS', '33w', 'dead'): 3, ('SSSC', '33w3', 'dead'): 4, ('SSSC', '33w3', 'alive'): 1} used {'edge': 171, 'arc': 19}
+DEAD-A RING-DEAD W xxxxxyxYYXXXXyyXYXyyxxYYxYY u xyxYxYxYxY v XXYYxyXyyXXYYxyyyXXYYxyyy tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 41, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxyXXXXyXYYxxyy u xyxyxyxyxY v XXyyxYXYYXXyyxYYYXXyyxYYY tilings 4 {('SSS', '33w', 'dead'): 1, ('SSS', '333', 'dead'): 1, ('SSS', '3w3', 'dead'): 1, ('SSS', 'w33', 'dead'): 1} used {'edge': 53, 'arc': 8}
+DEAD-C RING-DEAD W xxxxxxyXXXXXXyyxyyyXYXYYY u xyxYYYY v XXyxyxYYYXyxyxYYYXyxyxYYY tilings 5 {('SSSC', '33w3', 'dead'): 5} used {'edge': 32, 'sector': 4, 'arc': 4}
+OPEN RING-OPEN W xxxxxxyXXXXXXyyxyyyXYXYYY u xyxYYYY v XYXYxyyxyyyXYXYxyyyXYXYxyyy tilings 20 {('SSSC', '333w', 'alive'): 4, ('SSSC', '333w', 'dead'): 11, ('SSSB', '333w', 'dead'): 5} used {'edge': 127, 'arc': 38, 'sector': 4, 'cost': 5437}
+DEAD-A RING-DEAD W xxxxxyXXXXXyyxyyXXYYXyXYY u xyxYxYxYxY v XXYYXyyyXXYYXyyyXXYYXyyyxyy tilings 13 {('SSS', '3w3', 'dead'): 3, ('SSCS', '33w3', 'dead'): 10} used {'edge': 152, 'arc': 33}
+DEAD-A RING-DEAD W xxxxyxyXyxyyXXXXYxxxYXXXy u xyxyyyyyy v XYXYYXYxYXYYYXYxYXYYYXYxY tilings 8 {('SSS', '33w', 'dead'): 8} used {'edge': 396, 'arc': 52}
+DEAD-A RING-DEAD W xxxxyxyXyxyyXXXXYxxxYXXXy u xyxyyyyyy v XYYXYYYXYxYXYYYXYxYXYYYXYxY tilings 22 {('SSSC', '33w3', 'dead'): 22} used {'edge': 124, 'arc': 52}
+DEAD-A RING-DEAD W xxxxyxyXyxyyXXXXYxxxYXXXy u xyxyyyyyy v XYYXYxYXYYYXYxYXYYYXYxYXYYY tilings 44 {('SSSC', '333w', 'dead'): 22, ('SSSB', '333w', 'dead'): 22} used {'edge': 372, 'arc': 184, 'cost': 56626}
+DEAD-C RING-DEAD W xxxxyXXXXyxyXyyyxyxYYXY u xyxyyyyyy v XXyyyxyxYXyyyxyxYXyyyxyxY tilings 8 {('SSSC', '333w', 'dead'): 8} used {'edge': 40, 'arc': 15, 'sector': 1}
+DEAD-A RING-DEAD W xxxxyXXXXyxyXyyyxyxYYXY u xyxyyyyyy v XYXYYYxYxyyXYXYYYxyXYXYYYxy tilings 4 {('SSS', '33w', 'dead'): 4} used {'edge': 104, 'arc': 16}
+DEAD-C RING-DEAD W xxxxyXXXXyxyXyyyxyxYYXY u xyxyyyyyy v XYXYYYxyXYXYYYxyXYXYYYxyxyy tilings 12 {('SSS', '3w3', 'dead'): 4, ('SSCS', '33w3', 'dead'): 8} used {'edge': 120, 'arc': 31, 'sector': 1}
+DEAD-A RING-DEAD W xxxxxxyXXXXXXyxyxxYXyyXY u xyxyyyyyy v XXYXYXyxyxxYXyyyxxYXyyxYYxy tilings 4 {('SSS', '3w3', 'dead'): 4} used {'edge': 208, 'arc': 16}
+OPEN-SINGULAR RING-DEAD W xxxxxxyXXXXXXyxyxxYXyyXY u xyxyyyyyy v XXYYYYXYYYYxyXXYYYxyXXYYYxy tilings 0 {} used {}
+DEAD-C RING-DEAD W xxxxxyyxxyXXXYYXyyy u xyxyxyxyxyyy v XXXYYXyXXYxyyxxxYxxxyyxxyXy tilings 6 {('SSSC', '333w', 'dead'): 6} used {'edge': 18, 'arc': 10, 'sector': 2}
+DEAD-A RING-DEAD W xxxxxyyxxyXXXYYXyyy u xyxyxyxyxyyy v XXXYYXyXYxyyxxxYxxyyxxyXy tilings 1 {('SSSC', 'w333', 'dead'): 1} used {'edge': 23, 'cost': 2}
+DEAD-A RING-DEAD W xxxxxxxyXXXXXyyXYXyXYY u xyxYYYY v XXYXyXYYxyyxYxyxYYXyyxYxyxY tilings 2 {('SSSC', '33w3', 'dead'): 2} used {'edge': 10, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxxxyXXXXXyyXYXyXYY u xyxYYYY v XXyyxYxyxyXYXyXYYXyyxYxyxYY tilings 2 {('SSS', 'w33', 'dead'): 2} used {'edge': 81, 'arc': 3}
+DEAD-A RING-DEAD W xxxxxxxyXXXXXyyXYXyXYY u xyxYYYY v XYXyXYYXyyxYxyxYYXyyxYxyxYY tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 34, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxxyXXXXyyxYYXy u xyxyxyxyxY v XXYxyyXYYYYXyyxYYXyXYxyyXYY tilings 1 {('SCSS', 'w333', 'dead'): 1} used {'edge': 3, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxyXyxYXXXXXyyxYxYYXYYY u xYxYYYYYY v XYxYxYXyxYxYYXYxYxYYXYxYxYY tilings 11 {('SSSCC', '3333w', 'dead'): 11} used {'edge': 78, 'cost': 21}
+DEAD-A RING-DEAD W xxxyXyxyXYxyyyXXyXYYxxYYYXy u xyxyxyxyXy v XXYXYxYXXYXYxYXXYxxyXYXYxY tilings 2 {('SSCCS', '333w3', 'dead'): 2} used {'edge': 14, 'arc': 4}
+OPEN-SINGULAR RING-DEAD W xxxxxyXyXyxYYYXXXXXYYYYXyyy u xxxxyXy v XYxYxyyXYxYxyyXYxYxyyXYxyyy tilings 4 {('SSCS', '33w3', 'dead'): 2, ('SSBS', '33w3', 'dead'): 2} used {'edge': 32, 'arc': 87, 'cost': 4254}
+DEAD-A RING-DEAD W xxxxyXXXXyxYYxyxYXXY u xyxYYYY v XXYXyxxyXYXyyxYYxyxYXYYxyxY tilings 12 {('SSS', 'w33', 'dead'): 4, ('SCSS', '3w33', 'dead'): 8} used {'edge': 136, 'arc': 32}
+DEAD-C RING-DEAD W xxxxyXXXXyxYYxyxYXXY u xyxYYYY v XYXyxYYxyxYXyxyXYXyyxyXYXyy tilings 6 {('SCSS', 'w333', 'dead'): 6} used {'edge': 18, 'arc': 11, 'sector': 1, 'cost': 6}
+DEAD-A RING-DEAD W xxxxxxyXXXXXYYYYXXyXyxyyyyy u xYxYYYYYY v XXyXyxyXXyXyxyXYxxYXYxYxxy tilings 4 {('SSCCS', '3333w', 'dead'): 4} used {'edge': 284, 'cost': 4}
+DEAD-A RING-DEAD W xxxxxxyXXXXYYXyXYXyy u xyxYYYY v XXyXYXyyxYYXyXYXyyxYYxyxYxy tilings 1 {('SSSC', '33w3', 'dead'): 1} used {'edge': 4, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyyyXYXyXYYYYY u xxxxyXy v XYXyXYYXYXyXYYXYXyXYYXYXyy tilings 4 {('SSCS', '33w3', 'dead'): 2, ('SSBS', '33w3', 'dead'): 2} used {'edge': 38, 'arc': 16, 'cost': 2026}
+OPEN-SINGULAR RING-DEAD W xxxxxxyXXXXXyyyXYXyXYYYYY u xxxxyXy v XYXyXYYXYXyXYYXYXyXYYXyyXYY tilings 0 {} used {}
+OPEN-SINGULAR RING-DEAD W xxxxyxYYxyXXXyxyXyxYXY u xxyxxyxxyxYxy v XYXYXyyXYXYXyyXYXYXyyXYXYxY tilings 0 {} used {}
+DEAD-A RING-DEAD W xxxxxxxyXXXyyxyyXXY u xyxyxyxyxyyy v XXYXyxxYYXYYXyxxYYXYYXyyxyy tilings 2 {('SCSS', 'w333', 'dead'): 1, ('SSS', 'w33', 'dead'): 1} used {'edge': 16, 'arc': 6}
+DEAD-A RING-DEAD W xxxxxxxyXXXyyxyyXXY u xyxyxyxyxyyy v XXYXyxxYYXYYYXyxxYYXYXyyxyy tilings 2 {('SCSS', '33w3', 'dead'): 2} used {'edge': 16, 'cost': 8}
+DEAD-A RING-DEAD W xxxxxxxyxxYXYYxYXXXXXXy u xyxYxYxYxY v XXXyyxyXXXyyxyXXYYXYYXXyyxy tilings 2 {('SSCCS', '3w333', 'dead'): 2} used {'edge': 8, 'arc': 4}
+DEAD-A RING-DEAD W xxxxxxxyxxYXYYxYXXXXXXy u xyxYxYxYxY v XXXyyxyXXYXyxxYXYYxYXyXyyxy tilings 9 {('SSS', '3w3', 'dead'): 3, ('SSCS', '3w33', 'dead'): 6} used {'edge': 120, 'arc': 9}
+DEAD-A RING-DEAD W xxxxxxxyxxYXyyxYXXXXXXy u xyxyxyxyxY v XXXYYXYYxyXXXYYxyXXXYYxy tilings 3 {('SSSC', '333w', 'dead'): 2, ('SSSB', '333w', 'dead'): 1} used {'edge': 30, 'arc': 10, 'cost': 791}
+DEAD-A RING-DEAD W xxxxxxxyxxYXyyxYXXXXXXy u xyxyxyxyxY v XXXYYXYYxyXXXYYxyXXYXyXYYxy tilings 6 {('SSSC', '333w', 'dead'): 4, ('SSSB', '333w', 'dead'): 2} used {'edge': 60, 'arc': 20, 'cost': 1582}
+DEAD-A RING-DEAD W xxxxxxxyxxYXyyxYXXXXXXy u xyxyxyxyxY v XXXYYxyXXXYYxyXXXYxxxyXYYxy tilings 3 {('SSCS', '33w3', 'dead'): 2, ('SSCS', '3w33', 'dead'): 1} used {'edge': 9, 'arc': 4}
+DEAD-A RING-DEAD W xxxxxxxyxxYXyyxYXXXXXXy u xyxyxyxyxY v XXXYYxyXXXYYxyXXYXyXYYXYYxy tilings 6 {('SSCS', '33w3', 'dead'): 4, ('SSBS', '33w3', 'dead'): 2} used {'edge': 60, 'arc': 20, 'cost': 1582}
+DEAD-A RING-DEAD W xxxxxxxyxxYXyyxYXXXXXXy u xyxyxyxyxY v XXXYYxyXXXYYxyXXYxYxyyXYYxy tilings 1 {('SSCCS', '333w3', 'dead'): 1} used {'edge': 5, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxxyxxYXyyxYXXXXXXy u xyxyxyxyxY v XXXYYxyXXXYYxyXXYxxyXXYYxy tilings 1 {('SSCCS', '33333', 'dead'): 1} used {'arc': 1}
+DEAD-A RING-DEAD W xxxxxxxyxxYXyyxYXXXXXXy u xyxyxyxyxY v XXXYYxyXXXYYxyXXYxxyXYYxy tilings 4 {('SSS', '3w3', 'dead'): 1, ('SSCS', '33w3', 'dead'): 3} used {'edge': 37, 'arc': 5}
+DEAD-A RING-DEAD W xxxxxxxyxxYXyyxYXXXXXXy u xyxyxyxyxY v XXXYYxyXXXYYxyXXYxyXYYxy tilings 6 {('SSS', '33w', 'dead'): 1, ('SSS', '333', 'dead'): 1, ('SSS', '3w3', 'dead'): 1, ('SSCS', '33w3', 'dead'): 2, ('SSS', 'w33', 'dead'): 1} used {'edge': 133, 'arc': 9}
+DEAD-A RING-DEAD W xxxxxxxyxxYXyyxYXXXXXXy u xyxyxyxyxY v XXXYYxyXXYxyxxYXyyxYXyXYYxy tilings 6 {('SSS', '3w3', 'dead'): 2, ('SSCS', '3w33', 'dead'): 4} used {'edge': 77, 'arc': 9}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyyyXyXYXY u xYxYxYxYxYYY v XYXYXyxyxYxYYxyxYxYYXyyXy tilings 1 {('SSCS', '3w33', 'dead'): 1} used {'edge': 5, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyyyXyXYXY u xYxYxYxYxYYY v XYXYXyxyxYxYYxyxYxYYXyyyXy tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 23, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyyyXyXYXY u xYxYxYxYxYYY v XYXYXyxyxYxYYxyxYxYYYXyyyXy tilings 3 {('SSS', '3w3', 'dead'): 1, ('SSCS', '33w3', 'dead'): 2} used {'edge': 28, 'arc': 3}
+DEAD-A RING-DEAD W xxxxxxyXXXXXyyyXyXYXY u xYxYxYxYxYYY v XYXYXyxyxYxYYxyyyyXyXYXyyXy tilings 2 {('SCSS', '3w33', 'dead'): 2} used {'edge': 8, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxyXXXYxYXYYYXy u xYxYYYYYY v XXXXYxyyyXXXXYxyyyyxYxyyyxy tilings 2 {('SSCS', '333w', 'dead'): 2} used {'edge': 22, 'cost': 8}
+DEAD-A RING-DEAD W xxxxxyXyyyyXXyyXYxxYY u xyxyxyxyxyyy v XXXXXYYYYxYXXXYYYYxYXXyXYxY tilings 1 {('SSCS', '333w', 'dead'): 1} used {'edge': 24, 'cost': 1}
+DEAD-A RING-DEAD W xxxxxxxyxyXYYxYXXXXXY u xyxYxYxYxY v XYXyXyyxYXYXyXyyxYXYxyXyyxY tilings 3 {('SSS', '3w3', 'dead'): 1, ('SSCS', '33w3', 'dead'): 2} used {'edge': 32, 'arc': 3}
+DEAD-A RING-DEAD W xxxxxxxyxyXYYxYXXXXXY u xyxYxYxYxY v XYXyXyyxYXYXyxyXYYxYxyXyyxY tilings 2 {('SSS', '3w3', 'dead'): 1, ('SSCS', '33w3', 'dead'): 1} used {'edge': 24, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxxxyxyXYYxYXXXXXY u xyxYxYxYxY v XYXyXyyxYXYxyxyXYYxYXyXyyxY tilings 4 {('SSS', '33w', 'dead'): 1, ('SSS', '3w3', 'dead'): 1, ('SSCS', '3w33', 'dead'): 1, ('SSSC', '333w', 'dead'): 1} used {'edge': 56, 'arc': 6}
+DEAD-A RING-DEAD W xxxxxxxyxYYXyyXXXXy u xyxyxyxyxY v XXYYxyyXYXXYYxyyXYXYYxyyXY tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 22, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxxxyxYYXyyXXXXy u xyxyxyxyxY v XXYYxyyXYXXYYxyyXYYYxyyXY tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 23, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxxyxYYXyyXXXXy u xyxyxyxyxY v XXYYxyyXYXyxYYXyyXYYYYxyyXY tilings 1 {('SSCS', '33w3', 'dead'): 1} used {'edge': 3, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxxyxYYXyyXXXXy u xyxyxyxyxY v XXYYxyyXYXyxYYXyyyxYYYxyyXY tilings 1 {('SSCS', '33w3', 'dead'): 1} used {'edge': 3, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxxyxYYXyyXXXXy u xyxyxyxyxY v XXYYxyyXYxyxYYXyyXYYxyyXY tilings 2 {('SSS', '33w', 'dead'): 1, ('SSS', '3w3', 'dead'): 1} used {'edge': 29, 'arc': 3}
+DEAD-A RING-DEAD W xxxxxxxyxYYXyyXXXXy u xyxyxyxyxY v XXYYxyyXYxyxYYXyyyXYYYxyyXY tilings 1 {('SSCS', '3w33', 'dead'): 1} used {'edge': 2, 'arc': 2}
+DEAD-A RING-DEAD W xxxxxxxyxYYXyyXXXXy u xyxyxyxyxY v XYXYYxyyXYxyxYYXyyXYYxyy tilings 1 {('SSS', '33w', 'dead'): 1} used {'edge': 23, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxxyxYYXyyXXXXy u xyxyxyxyxY v XYXyXYYYxyyXYxyxYYXyyXYYxyy tilings 1 {('SSSC', '33w3', 'dead'): 1} used {'edge': 5, 'arc': 1}
+DEAD-A RING-DEAD W xxxxxxxyxYYXyyXXXXy u xyxyxyxyxY v XYXyxYYXyyXYYxyxYYXyyXYYxyy tilings 3 {('SCSS', '3w33', 'dead'): 2, ('SBSS', '3w33', 'dead'): 1} used {'edge': 24, 'arc': 4, 'cost': 376}
+DEAD-A RING-DEAD W xxxxxxxyxYYXyyXXXXy u xyxyxyxyxY v XYXyxYYXyyXYYxyyXYXyxYYYxyy tilings 2 {('SSCS', '33w3', 'dead'): 1, ('SSBS', '33w3', 'dead'): 1} used {'edge': 6, 'arc': 6, 'cost': 214}
+DEAD-A RING-DEAD W xxxxyxyyXyxxYXXXXyyyxYYYY u xyxyxyxyxY v XXXYxYYXXXYxYYXXyyXyyXXYxYY tilings 2 {('SSCCS', '333w3', 'dead'): 2} used {'edge': 12, 'arc': 2}
+DEAD-A RING-DEAD W xxxyxYYXyxyXXYYXXyxxxyy u xyxyxyxyxY v XYXYXYxyyXYXYXYxyyXYYXYxyy tilings 2 {('SSS', '3w3', 'dead'): 2} used {'edge': 45, 'arc': 3}
+DEAD-A RING-DEAD W xxxyxYYXyxyXXYYXXyxxxyy u xyxyxyxyxY v XYXYXYxyyXYXYXYxyyXYxYXYxyy tilings 2 {('SSS', '3w3', 'dead'): 2} used {'edge': 37, 'arc': 3}
+DEAD-A RING-DEAD W xxxxyXYXyyxYXXXXYYxYxYYxxyy u xyxYxYxYxY v XXXXXyyXXyyXyXXXyyXyXXXyyXy tilings 3 {('SSSCC', '3333w', 'dead'): 3} used {'edge': 24, 'arc': 2, 'cost': 1}
+DEAD-A RING-DEAD W xxxxyXYXyyxYXXXXYYxYxYYxxyy u xyxYxYxYxY v XXXXXyyXyXXXyyXyXXXyyXy tilings 3 {('SSSC', '333w', 'dead'): 3} used {'edge': 24, 'arc': 2, 'cost': 1}
+DEAD-A RING-DEAD W xxxxyXYXyyxYXXXXYYxYxYYxxyy u xyxYxYxYxY v XXXXyyXyXXXyyXyXXXyyXy tilings 4 {('SSSC', '33w3', 'dead'): 1, ('SSSC', '333w', 'dead'): 3} used {'edge': 30, 'arc': 5, 'cost': 1}
+OPEN-SINGULAR RING-DEAD W xxxxyXYXyyxYXXXXYYxYxYYxxyy u xyxYxYxYxY v XXXXyyXyXXXyyXyXXXyyXyXXXyy tilings 4 {('SSSCC', '333w3', 'dead'): 3, ('SSSBC', '333w3', 'dead'): 1} used {'cost': 1535, 'arc': 6}
+OPEN-SINGULAR RING-DEAD W xxxxyXYXyyxYXXXXYYxYxYYxxyy u xyxYxYxYxY v XXXyXyXXXyyXyXXXyyXyXXXyyXy tilings 10 {('SSSCC', '333w3', 'dead'): 6, ('SSSCB', '333w3', 'dead'): 3, ('SSSBC', '333w3', 'dead'): 1} used {'cost': 4704}
+OPEN-SINGULAR RING-DEAD W xxxxyXYXyyxYXXXXYYxYxYYxxyy u xyxYxYxYxY v XXXyxYXXXyyXyXXXyyXyXXXyyXy tilings 26 {('SSSCCC', '333333', 'dead'): 12, ('SSSCCB', '333333', 'dead'): 6, ('SSSCBC', '333333', 'dead'): 6, ('SSSBCC', '333333', 'dead'): 2} used {'arc': 24, 'cost': 7938}
+DEAD-A RING-DEAD W xxxxyXYXyyxYXXXXYYxYxYYxxyy u xyxYxYxYxY v XXXyxYXXyyXyXXXyyXyXXXyyXy tilings 12 {('SSSCC', '3333w', 'dead'): 12} used {'edge': 90, 'cost': 12}
+OPEN-SINGULAR RING-DEAD W xxxxyXYXyyxYXXXXYYxYxYYxxyy u xyxYxYxYxY v XXXyyXyXXXyyXyXXXyyXyXXyXXy tilings 0 {} used {}
+DEAD-A RING-DEAD W xxxxyXYXyyxYXXXXYYxYxYYxxyy u xyxYxYxYxY v XXXyyXyXXXyyXyXyyXXYYXXyyXy tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 32, 'arc': 3}
+DEAD-A RING-DEAD W xxxxyXYXyyxYXXXXYYxYxYYxxyy u xyxYxYxYxY v XXXyyXyXXXyyXyXyyXYYXXyyXy tilings 1 {('SSS', '3w3', 'dead'): 1} used {'edge': 39, 'arc': 3}
+DEAD-C RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XXYYYxyyyxyXyXyyxyXyXyyxyXy tilings 8 {('SSSC', '33w3', 'dead'): 5, ('SSSB', '33w3', 'dead'): 3} used {'edge': 48, 'arc': 11, 'sector': 2, 'cost': 940}
+DEAD-A RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XXYYxYxYXYYYxyyyxyXyXyyxyXy tilings 4 {('SSSC', '33w3', 'dead'): 2, ('SSSB', '33w3', 'dead'): 2} used {'edge': 27, 'arc': 9, 'cost': 528}
+DEAD-C RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XXYxyyyxyXyXyyxyXyXyyxyXyXY tilings 5 {('SSSC', '33w3', 'dead'): 5} used {'edge': 12, 'cost': 3, 'sector': 2, 'arc': 3}
+DEAD-C RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XXyXYxyyyxyXyXyyxyXyXyyxyXy tilings 8 {('SSSC', '33w3', 'dead'): 5, ('SSSB', '33w3', 'dead'): 3} used {'edge': 48, 'arc': 11, 'sector': 2, 'cost': 940}
+DEAD-A RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XXyXyyxyXyXYxyyyxyXyXyyxyXy tilings 4 {('SSSC', '33w3', 'dead'): 2, ('SSSB', '33w3', 'dead'): 2} used {'edge': 27, 'arc': 9, 'cost': 528}
+DEAD-C RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XXyXyyxyXyXyyxyXyXYxyyyxyXy tilings 4 {('SSSC', '33w3', 'dead'): 2, ('SSSB', '33w3', 'dead'): 2} used {'edge': 24, 'arc': 9, 'sector': 1, 'cost': 728}
+DEAD-A RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XXyxyyyxyXyXyyxyXyXyyxyXyXY tilings 5 {('SSSC', '333w', 'dead'): 5} used {'edge': 17, 'cost': 8}
+DEAD-A RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XXyyxyXyXYxyyyxyXyXyyxyXyXY tilings 4 {('SSS', '33w', 'dead'): 2, ('SSSC', '33w3', 'dead'): 2} used {'edge': 38, 'arc': 6}
+DEAD-A RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XXyyyyyxyXyXyyxyXyXyyxyXyXY tilings 10 {('SSSC', '333w', 'dead'): 10} used {'edge': 39, 'cost': 16}
+DEAD-C RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXYYxyyyxyXyXyyxyXyXyyxyXy tilings 5 {('SSSC', '33w3', 'dead'): 5} used {'edge': 12, 'cost': 3, 'sector': 2, 'arc': 3}
+DEAD-A RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXYxYxYXYYYxyyyxyXyXyyxyXy tilings 2 {('SSSC', '33w3', 'dead'): 2} used {'edge': 5, 'arc': 3}
+DEAD-A RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXyxYxYXYYYxyyyxyXyXyyxyXy tilings 4 {('SSS', '33w', 'dead'): 2, ('SSS', 'w33', 'dead'): 2} used {'edge': 74, 'arc': 6}
+DEAD-A RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXyxYxYXYYxYxYXYYxYxyyxyXy tilings 4 {('SSCS', '33w3', 'dead'): 2, ('SSBS', '33w3', 'dead'): 2} used {'edge': 24, 'arc': 10, 'cost': 728}
+DEAD-A RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXyxYxYXYYxYxYXYYxyyxyXy tilings 2 {('SSCS', '33w3', 'dead'): 2} used {'edge': 8, 'arc': 4}
+DEAD-A RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXyxYxYXYYxyyxyXyXyyxyXy tilings 2 {('SCSS', '3w33', 'dead'): 2} used {'edge': 9, 'arc': 3}
+DEAD-A RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXyyXyyyxyXyXyyxyXyXyyxyXy tilings 3 {('SSSCC', '33333', 'dead'): 3} used {'arc': 2, 'cost': 1}
+DEAD-C RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXyyxyXyXyyxyXyXyyxyXy tilings 8 {('SSS', '33w', 'dead'): 3, ('SSSC', '33w3', 'dead'): 5} used {'edge': 81, 'arc': 14, 'sector': 2}
+DEAD-A RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXyyyxyXyXyXyyyxyXyXyyxyXy tilings 1 {('SCCSS', '33333', 'dead'): 1} used {'arc': 1}
+DEAD-A RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXyyyxyXyXyyxyXyXyXyyyxyXy tilings 2 {('SSCCS', '33333', 'dead'): 2} used {'arc': 2}
+DEAD-A RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXyyyxyXyXyyxyXyXyyyxyXy tilings 3 {('SSS', '3w3', 'dead'): 1, ('SSCS', '33w3', 'dead'): 2} used {'edge': 34, 'arc': 8}
+DEAD-A RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXyyyxyXyXyyyxyXyXyyxyXy tilings 4 {('SSS', 'w33', 'dead'): 2, ('SCSS', '3w33', 'dead'): 2} used {'edge': 66, 'arc': 6}
+DEAD-C RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXyyyyxyXyXyyxyXyXyyxyXy tilings 5 {('SSSC', '333w', 'dead'): 5} used {'edge': 22, 'arc': 4, 'sector': 1, 'cost': 3}
+DEAD-A RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYXyyyxyXyXyyxyXyXyyxyXy tilings 2 {('SSSC', '33w3', 'dead'): 2} used {'edge': 9, 'arc': 3}
+DEAD-A RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYYXyyyxyXyXyyxyXyXYxYxYxY tilings 2 {('SSCCS', '33333', 'dead'): 2} used {'arc': 2}
+DEAD-A RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYYXyyyxyXyXyyxyXyXyxYxY tilings 3 {('SSS', '3w3', 'dead'): 1, ('SSCS', '33w3', 'dead'): 2} used {'edge': 34, 'arc': 8}
+DEAD-A RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYYXyyyxyXyXyyxyXyXyyyxYxY tilings 2 {('SSCS', '33w3', 'dead'): 2} used {'edge': 6, 'arc': 4}
+DEAD-A RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYYXyyyxyXyXyyyxYxYXYYxYxY tilings 2 {('SCSS', '3w33', 'dead'): 2} used {'edge': 7, 'arc': 3}
+DEAD-A RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYYxyyXyxYxYXYYxYxYXYYxYxY tilings 1 {('SSSCC', '33333', 'dead'): 1} used {'arc': 1}
+OPEN-SINGULAR RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYxYxYXYYxYxYXYYxYxYXyxYxY tilings 20 {('SSCS', '33w3', 'dead'): 5, ('SSCCS', '333w3', 'dead'): 5, ('SSBS', '33w3', 'dead'): 5, ('SSBCS', '333w3', 'dead'): 5} used {'edge': 95, 'arc': 111, 'sector': 2, 'cost': 1383}
+OPEN-SINGULAR RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYxYxYXYYxYxYXYYxYxYYYxYxY tilings 8 {('SSCCS', '33w33', 'dead'): 8} used {'cost': 8}
+DEAD-C RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYxYxYXYYxYxYXYYxYxYxY tilings 5 {('SSCS', '33w3', 'dead'): 5} used {'edge': 22, 'arc': 6, 'sector': 2}
+OPEN-SINGULAR RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYxYxYXYYxYxYXYYxYxYxYxY tilings 18 {('SSCS', '33w3', 'dead'): 5, ('SSBS', '33w3', 'dead'): 5, ('SSCCS', '33w33', 'dead'): 8} used {'edge': 66, 'arc': 45, 'sector': 2, 'cost': 1277}
+OPEN-SINGULAR RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYxYxYXYYxYxYXYYxYxyXYxYxY tilings 0 {} used {}
+DEAD-A RING-DEAD W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYxYxYXYYxYxYXYYxYxyXyxYxY tilings 3 {('SSCCCS', '333333', 'dead'): 3} used {'cost': 3}
+# per pair: PAIR verdict W u lines candidate-levels
+PAIR CERT-A W xxxxxxxxyXXXXYXYxyyXy u xyxyxyxyxY lines 28 DEAD-A DEAD-A
+PAIR CERT-A W xxxxxxxxyXXXXyXXYYxyy u xyxyxyxyxY lines 4 DEAD-A
+PAIR CERT-A W xxxxxxxxyxYxYYXyXXXXY u xxYxxYxxYxyxY lines 9 DEAD-A
+PAIR CERT-A W xxxxxxxxyxxyyXXXXXyyXYXYY u xyxyxyxyxY lines 1 DEAD-A
+PAIR CERT-A W xxxxxxxxyyXYXXXXYYY u xyxYxYxYxY lines 1 DEAD-A
+PAIR CERT-A W xxxxxxxxyyyXYYYXXYXyyyy u xxxyxyxyxyxy lines 1 DEAD-A DEAD-A
+PAIR CERT-A W xxxxxxxyXXXXXyyXYXyXYY u xyxYYYY lines 1 DEAD-A DEAD-A DEAD-A
+PAIR CERT-A W xxxxxxxyXXXXYXYYYYXy u xYxYYYYYY lines 1 DEAD-A
+PAIR CERT-A W xxxxxxxyXXXXYYYYXYXyy u xyxYYYY lines 2 DEAD-A
+PAIR CERT-A W xxxxxxxyXXXXyyxYYXy u xyxyxyxyxY lines 5 DEAD-A
+PAIR CERT-A W xxxxxxxyXXXYXyXyyXY u xyyyyxY lines 1 DEAD-A
+PAIR CERT-A W xxxxxxxyXXXYYxyyXXy u xyxyxyxyxY lines 5 DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A
+PAIR CERT-A W xxxxxxxyXXXyyxYYXXy u xyxyxyxyxY lines 5 DEAD-A
+PAIR CERT-A W xxxxxxxyXXXyyxyyXXY u xyxyxyxyxyyy lines 5 DEAD-A DEAD-A
+PAIR CERT-A W xxxxxxxyxYXYYxyXXXXXY u xyxYxYxYxY lines 2 DEAD-A DEAD-A DEAD-A DEAD-A
+PAIR CERT-A W xxxxxxxyxYYXyyXXXXy u xyxyxyxyxY lines 5 DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A
+PAIR CERT-A W xxxxxxxyxYYYYXXXXXXYYxyyy u xyxYxYxYxY lines 1 DEAD-A DEAD-A DEAD-A
+PAIR CERT-A W xxxxxxxyxYxYYXyXXXXXY u xyxYxYxYxY lines 34 DEAD-A DEAD-A
+PAIR OPEN W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY lines 1 DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A OPEN-SINGULAR OPEN-SINGULAR
+PAIR CERT-A W xxxxxxxyxxYXYYxYXXXXXXy u xyxYxYxYxY lines 2 DEAD-A DEAD-A
+PAIR CERT-A W xxxxxxxyxxYXyyxYXXXXXXy u xyxyxyxyxY lines 6 DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A
+PAIR CERT-A W xxxxxxxyxyXYYxYXXXXXY u xyxYxYxYxY lines 2 DEAD-A DEAD-A DEAD-A
+PAIR OPEN W xxxxxxxyxyXyXXXXXYYYYYXyyyy u xyyyyxY lines 1 OPEN-SINGULAR
+PAIR CERT-A W xxxxxxxyxyXyXXXXXyyyyyXYYYY u xyxyyyyyy lines 1 DEAD-A
+PAIR CERT-C W xxxxxxxyxyXyxyyXXXXXXXY u xyxyyyyyy lines 1 DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-B DEAD-B DEAD-C
+PAIR CERT-A W xxxxxxxyxyXyyxYXXXXXY u xyxyxyxyxY lines 28 DEAD-A DEAD-A
+PAIR OPEN W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy lines 2 DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A OPEN-SINGULAR
+PAIR CERT-C W xxxxxxxyxyyyyxxYYXXXXXXXY u xyxyxyxyxY lines 1 DEAD-C
+PAIR OPEN W xxxxxxyXXXXXXyxyxxYXyyXY u xyxyyyyyy lines 1 DEAD-A OPEN-SINGULAR
+PAIR CERT-C W xxxxxxyXXXXXXyyxYxYYXYYY u xYxYYYYYY lines 1 DEAD-A DEAD-C
+PAIR CERT-A W xxxxxxyXXXXXXyyxYxyyyXYYY u xyyyyxY lines 1 DEAD-A
+PAIR OPEN W xxxxxxyXXXXXXyyxyyyXYXYYY u xyxYYYY lines 1 DEAD-C OPEN
+PAIR OPEN W xxxxxxyXXXXXXyyyXYXYYxYYYY u xyxyyyyyy lines 1 DEAD-C OPEN-SINGULAR
+PAIR CERT-A W xxxxxxyXXXXXYYXXyXyxyyy u xYxYYYYYY lines 1 DEAD-A
+PAIR CERT-A W xxxxxxyXXXXXYYYYXXyXyxyyyyy u xYxYYYYYY lines 1 DEAD-A
+PAIR CERT-A W xxxxxxyXXXXXYxYYXXyXYXy u xyxyxyxyxY lines 8 DEAD-A
+PAIR CERT-C W xxxxxxyXXXXXyXYYYYXy u xyyyyxY lines 1 DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-C DEAD-C
+PAIR OPEN W xxxxxxyXXXXXyyyXYXyXYYYYY u xxxxyXy lines 1 DEAD-A OPEN-SINGULAR
+PAIR OPEN W xxxxxxyXXXXXyyyXYXyXYYYYY u xyxyxyxyxY lines 1 DEAD-A OPEN-SINGULAR
+PAIR CERT-C W xxxxxxyXXXXXyyyXyXY u xYxYYYYYY lines 1 DEAD-A DEAD-A DEAD-B DEAD-C DEAD-C
+PAIR CERT-A W xxxxxxyXXXXXyyyXyXYXY u xYxYxYxYxYYY lines 8 DEAD-A DEAD-A DEAD-A DEAD-A
+PAIR OPEN W xxxxxxyXXXXXyyyXyXYXYYYYY u xyxyxyxyxY lines 1 OPEN-SINGULAR OPEN-SINGULAR OPEN-SINGULAR
+PAIR CERT-A W xxxxxxyXXXXXyyyxYxyy u xyyyyxY lines 1 DEAD-A
+PAIR CERT-A W xxxxxxyXXXXYYXyXYXyy u xyxYYYY lines 2 DEAD-A
+PAIR OPEN W xxxxxxyXXXXYxYxyxyy u xxyxxyxxyxYxy lines 47 DEAD-A OPEN
+PAIR CERT-A W xxxxxxyXXXXyXYYxxyy u xyxyxyxyxY lines 5 DEAD-A
+PAIR CERT-A W xxxxxxyXXXXyxyxYYXy u xyxyxyxyxY lines 98 DEAD-A
+PAIR OPEN W xxxxxxyXyxyXXXXyyyxYYXyXYYY u xyyyyxY lines 1 OPEN-SINGULAR
+PAIR CERT-A W xxxxxxyXyyyyXXXyxYY u xyxyxyxyxyyy lines 1 DEAD-A
+PAIR OPEN W xxxxxxyxYXyXYYYXXXXXXy u xyyyyxY lines 2 DEAD-A DEAD-A DEAD-A DEAD-A DEAD-B DEAD-C DEAD-C DEAD-C OPEN-SINGULAR
+PAIR CERT-A W xxxxxxyxYYYYXXXXXYxyy u xyxYxYxYxY lines 1 DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A
+PAIR CERT-C W xxxxxxyxYYYYXXXXYYXYxyy u xYxYxYxYxYYY lines 1 DEAD-C
+PAIR CERT-A W xxxxxxyxyyXYxYxyXYXXXXXXy u xyyyyxY lines 1 DEAD-A
+PAIR CERT-C W xxxxxyXXXXXyxyyXyyyxyxYYYXY u xyxyyyyyy lines 1 DEAD-A DEAD-C
+PAIR CERT-A W xxxxxyXXXXXyyXYYXYxYxxYY u xYxYYYYYY lines 1 DEAD-A
+PAIR CERT-A W xxxxxyXXXXXyyxyyXXYYXyXYY u xyxYxYxYxY lines 1 DEAD-A
+PAIR OPEN W xxxxxyXXXXYYYYYXyXYXyyy u xxxxyXy lines 1 OPEN-SINGULAR
+PAIR CERT-A W xxxxxyXXXXYxYYXYYYYXyyyyXy u xyyyyxY lines 1 DEAD-A DEAD-A
+PAIR CERT-A W xxxxxyXXXXYxxyxYYxyyXXy u xyxyxyxyxY lines 2 DEAD-A
+PAIR CERT-A W xxxxxyXXXXYxyyyyXY u xyxyyyyyy lines 1 DEAD-A DEAD-A DEAD-A
+PAIR CERT-A W xxxxxyXXXXyxxyxYYxyyXXY u xyxyxyxyxY lines 2 DEAD-A DEAD-A DEAD-A
+PAIR CERT-A W xxxxxyXXXXyxyXYXyXXYYxYXY u xyxyxyxyxY lines 2 DEAD-A DEAD-A
+PAIR CERT-A W xxxxxyXXXXyxyXYYYXyXYXY u xyxyxyxyxY lines 8 DEAD-A
+PAIR CERT-A W xxxxxyXXXXyyXYXyXYYYXyxYY u xyxyxyxyxY lines 1 DEAD-A DEAD-A DEAD-A
+PAIR CERT-A W xxxxxyXXXXyyyXYYXXYXYY u xxyxxyxxyxYxy lines 1 DEAD-A
+PAIR CERT-A W xxxxxyXXXXyyyyxxyyXYXYYY u xyxyyyyyy lines 1 DEAD-A
+PAIR CERT-A W xxxxxyXXXYYXyXYYxxyyxyy u xyxyxyxyxY lines 2 DEAD-A
+PAIR CERT-A W xxxxxyXXXYYXyyXYYxyxxyy u xyxyxyxyxY lines 1 DEAD-A DEAD-A DEAD-A
+PAIR CERT-A W xxxxxyXXXYxYXYYYXy u xYxYYYYYY lines 1 DEAD-A
+PAIR CERT-A W xxxxxyXXXyxYXyyXYXXY u xyxYYYY lines 1 DEAD-A DEAD-A
+PAIR CERT-C W xxxxxyXXXyyxyxYXXXy u xyxyyyyyy lines 1 DEAD-C
+PAIR CERT-A W xxxxxyXXyXyxYYXXXXXYxyyy u xYxYYYYYY lines 1 DEAD-A
+PAIR CERT-A W xxxxxyXYYYXXXXXYYxxYxYXyyy u xYxYYYYYY lines 1 DEAD-A DEAD-A
+PAIR CERT-A W xxxxxyXYYYYXyXYXyyyy u xxxxyXy lines 1 DEAD-A DEAD-A
+PAIR CERT-A W xxxxxyXYYYxyXXXXXyy u xxxxxyXyyXXXXXy lines 1 DEAD-A
+PAIR CERT-A W xxxxxyXYYYxyXXXXXyy u xxxxxyyxyXXXXXy lines 1 DEAD-A
+PAIR CERT-A W xxxxxyXyXyXyXYxYXXXXYXYYxyy u xyxYxYxYxY lines 1 DEAD-A
+PAIR OPEN W xxxxxyXyXyxYYYXXXXXYYYYXyyy u xxxxyXy lines 1 OPEN-SINGULAR
+PAIR CERT-A W xxxxxyXyXyyyXYYXXXXXYYxyy u xxxxxxYXXXXXY lines 1 DEAD-A
+PAIR OPEN W xxxxxyXyxYXXXXXYYYxYxyyyXyy u xyyyyxY lines 1 DEAD-C OPEN
+PAIR CERT-A W xxxxxyXyxYXXXXXyyxYxYYXYYY u xYxYYYYYY lines 1 DEAD-A
+PAIR CERT-A W xxxxxyXyyyyXXyyXYxxYY u xyxyxyxyxyyy lines 1 DEAD-A
+PAIR CERT-A W xxxxxyxYYXXXXyyXYXyyxxYYxYY u xyxYxYxYxY lines 1 DEAD-A
+PAIR OPEN W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY lines 1 DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-C DEAD-C DEAD-C DEAD-C DEAD-C DEAD-C DEAD-C DEAD-C OPEN-SINGULAR OPEN-SINGULAR OPEN-SINGULAR OPEN-SINGULAR
+PAIR OPEN W xxxxxyxYxYYXXXXYxyXXy u xxxxxxxYXXXXY lines 12 OPEN-SINGULAR
+PAIR CERT-A W xxxxxyxYxYYXyXXXXXyyyxxYYYY u xyxYxYxYxY lines 1 DEAD-A DEAD-A
+PAIR CERT-A W xxxxxyxYxxYxYYXYXyXYXXXXXy u xYxYYYYYY lines 1 DEAD-A
+PAIR OPEN W xxxxxyxxYxyXXXyxYYYYXyyyyXY u xxxxxxyxy lines 1 OPEN
+PAIR CERT-A W xxxxxyxyXYYXXXXyxYYYYxyyyXY u xxxxYXY lines 1 DEAD-A DEAD-A DEAD-A
+PAIR CERT-A W xxxxxyxyXyXXXyyyyyXYxxYYYYY u xxxyxyxyxyxy lines 1 DEAD-A
+PAIR CERT-A W xxxxxyyxxxYYXYXXXXYYY u xYxYxYxYxYYY lines 1 DEAD-A
+PAIR CERT-C W xxxxxyyxxyXXXYYXyyy u xyxyxyxyxyyy lines 3 DEAD-A DEAD-C
+PAIR CERT-A W xxxxyXXXXyxYXXYXYxYYxyXY u xyxyyyyyy lines 1 DEAD-A
+PAIR CERT-C W xxxxyXXXXyxYYxyxYXXY u xyxYYYY lines 3 DEAD-A DEAD-C
+PAIR CERT-C W xxxxyXXXXyxYxyyxYXXY u xyyyyxY lines 2 DEAD-A DEAD-A DEAD-C DEAD-C
+PAIR CERT-A W xxxxyXXXXyxxxyxxYYxyyXXXY u xyxyxyxyxY lines 1 DEAD-A
+PAIR OPEN W xxxxyXXXXyxxyxYYxyXY u xxyxxyxxyxYxy lines 42 DEAD-A OPEN-SINGULAR
+PAIR OPEN W xxxxyXXXXyxxyyXYXYYxYYYXXY u xyxyyyyyy lines 1 OPEN-SINGULAR
+PAIR CERT-C W xxxxyXXXXyxyXyyyxyxYYXY u xyxyyyyyy lines 1 DEAD-A DEAD-C DEAD-C
+PAIR OPEN W xxxxyXXXXyyXXXYYYXYYxYY u xyxyxyxyxyyy lines 1 OPEN
+PAIR CERT-A W xxxxyXXXXyyXXYxYxyxyxYY u xyxyxyxyxY lines 4 DEAD-A
+PAIR CERT-C W xxxxyXXXXyyXYXXYxYXYYYxyxYY u xyxyyyyyy lines 1 DEAD-C
+PAIR CERT-C W xxxxyXXXXyyXyyyXyXYXyxYYxYY u xYxYxYxYxYYY lines 1 DEAD-C
+PAIR CERT-C W xxxxyXXXXyyyxxyXYXyXyXYYY u xYxYxYxYxYYY lines 1 DEAD-A DEAD-C
+PAIR OPEN W xxxxyXXXYxYXXXyxYxyy u xyyyyxY lines 1 DEAD-A DEAD-A OPEN-SINGULAR OPEN-SINGULAR OPEN-SINGULAR
+PAIR OPEN W xxxxyXXXyyXXYXYYYXyXyxxYY u xyxyxyxyxY lines 1 DEAD-A DEAD-A OPEN-SINGULAR
+PAIR CERT-A W xxxxyXXXyyXXYYYXYXyXyxxYY u xyxyxyxyxY lines 1 DEAD-A
+PAIR CERT-A W xxxxyXXXyyyyxYXXYxYYXyXYYYY u xyyyyxY lines 1 DEAD-A
+PAIR CERT-A W xxxxyXXYYXXXXYYYxyyXYXy u xyxyxyxyxY lines 2 DEAD-A DEAD-A
+PAIR CERT-A W xxxxyXXYYXXYYYxyxyyXyxxyy u xyxyxyxyxY lines 1 DEAD-A DEAD-A
+PAIR CERT-A W xxxxyXXYYXXYxyyyXYYxyxxyy u xyxyxyxyxY lines 2 DEAD-A DEAD-A DEAD-A
+PAIR CERT-A W xxxxyXXYYYYXXXXYxYYXYXyyy u xyxyxyxyxyyy lines 1 DEAD-A DEAD-A
+PAIR CERT-A W xxxxyXXYYYYXXYxyxyyXYxxyyyy u xyxyxyxyxY lines 1 DEAD-A
+PAIR OPEN W xxxxyXXYxYXXXyXYYYxyXy u xyyyyxY lines 1 OPEN-SINGULAR
+PAIR OPEN W xxxxyXYXyyxYXXXXYYxYxYYxxyy u xyxYxYxYxY lines 1 DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A OPEN-SINGULAR OPEN-SINGULAR OPEN-SINGULAR OPEN-SINGULAR
+PAIR CERT-A W xxxxyXYYYXXXXYYYxyXXYXYxyyy u xyxyxyxyXy lines 1 DEAD-A DEAD-A
+PAIR OPEN W xxxxyXYxyxYxyyyxYXXXXyyXYYY u xyxyxyxyxY lines 1 DEAD-A OPEN-SINGULAR
+PAIR OPEN W xxxxyXyXYXYYYXXXXyyXyxxYY u xyxyxyxyxY lines 1 DEAD-A OPEN-SINGULAR OPEN-SINGULAR
+PAIR CERT-A W xxxxyXyXYYxYXXXXYYxyyXXXyyy u xyxYxYxYxY lines 1 DEAD-A
+PAIR CERT-A W xxxxyXyxYxYxYxYXXXYYXXyyy u xyxYxYxYxY lines 5 DEAD-A DEAD-A DEAD-A
+PAIR CERT-A W xxxxyXyxyXXYxYXXYXyyXY u xyxYYYY lines 1 DEAD-A DEAD-A
+PAIR CERT-A W xxxxyXyyXXXYYXXYYXY u xyxyxyxyxY lines 5 DEAD-A DEAD-A
+PAIR CERT-A W xxxxyXyyxYxyyXYYYXyXYYXy u xxxxyXy lines 1 DEAD-A DEAD-A DEAD-A DEAD-A
+PAIR CERT-A W xxxxyxYYXyyXXXYYXYxxyyxyy u xyxyxyxyxY lines 1 DEAD-A DEAD-A
+PAIR CERT-A W xxxxyxYYYXXYYXXYYxyyy u xyXyXyXyXy lines 1 DEAD-A DEAD-A
+PAIR CERT-A W xxxxyxYYYXyXYYXyxYxyyyXXXy u xxxxyXy lines 1 DEAD-A DEAD-A
+PAIR CERT-A W xxxxyxYYYYXXYYYxyyy u xxxYxYxYxYxY lines 1 DEAD-A DEAD-A
+PAIR OPEN W xxxxyxYYxYXXXYxyXXyxYXy u xxxxxxxYXXXXY lines 1 DEAD-A OPEN-SINGULAR
+PAIR OPEN W xxxxyxYYxyXXXyxyXyxYXY u xxyxxyxxyxYxy lines 1 OPEN-SINGULAR
+PAIR CERT-A W xxxxyxYYxyXXXyxyyxyXYYXY u xxyxxyxxyxYxy lines 1 DEAD-A
+PAIR OPEN W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY lines 1 DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A OPEN-SINGULAR OPEN-SINGULAR OPEN-SINGULAR
+PAIR CERT-C W xxxxyxxYxYXXXyXYYYYXyyyyxY u xxxxxxYxY lines 1 DEAD-A DEAD-C
+PAIR CERT-C W xxxxyxxxYYYYXyXYxyyyyXXyy u xxxxyXy lines 1 DEAD-C
+PAIR OPEN W xxxxyxyXYXXXXyxxxYXyyyXY u xyxyyyyyy lines 1 OPEN-SINGULAR
+PAIR CERT-A W xxxxyxyXyXXYYYYXyXYYYxyyyy u xxxxyXy lines 1 DEAD-A
+PAIR OPEN W xxxxyxyXyXyXYYXXXXYYYYxyyyy u xyXyXyXyXy lines 1 OPEN
+PAIR CERT-A W xxxxyxyXyxyyXXXXYxxxYXXXy u xyxyyyyyy lines 1 DEAD-A DEAD-A DEAD-A
+PAIR CERT-C W xxxxyxyxxYXyyyyXYYYYxyXXy u xxxyxyxyxyxy lines 1 DEAD-C
+PAIR CERT-A W xxxxyxyyXyXYYYXXXXyyXXXyxYY u xyxYxYxYxY lines 1 DEAD-A
+PAIR CERT-A W xxxxyxyyXyxxYXXXXyyyxYYYY u xyxyxyxyxY lines 1 DEAD-A
+PAIR OPEN W xxxxyxyyyxYxYXXXXyyXXYxYY u xyxyxyxyxY lines 1 DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A OPEN-SINGULAR OPEN-SINGULAR
+PAIR CERT-C W xxxxyyxYYxYXXXyyxYxyxYXyXYY u xxxxxxYxY lines 1 DEAD-C
+PAIR CERT-A W xxxxyyxxYXyyXYYXXYxyy u xyxyxyxyxY lines 12 DEAD-A DEAD-A
+PAIR CERT-C W xxxxyyxxYYYXXXyyXYxYY u xyxYxYxYxY lines 2 DEAD-C
+PAIR OPEN W xxxxyyyXYxyxYYYXXXyxyXYYY u xxxxYXY lines 1 DEAD-C DEAD-C OPEN
+PAIR OPEN W xxxyXXXyxyXXYxyxYYxYXY u xyxYYYY lines 1 DEAD-A DEAD-A DEAD-A OPEN-SINGULAR
+PAIR OPEN W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY lines 1 DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A OPEN-SINGULAR OPEN-SINGULAR OPEN-SINGULAR
+PAIR OPEN W xxxyXXXyxyXyxYYxyxxYXY u xxyxxyxxyxYxy lines 1 DEAD-A DEAD-A OPEN-SINGULAR
+PAIR OPEN W xxxyXXXyyyXYXyXYxxxYXY u xyxYYYY lines 1 DEAD-A OPEN-SINGULAR
+PAIR CERT-A W xxxyXXYYXXXYYXyXYYxYXyxyy u xyxyxyxyxY lines 1 DEAD-A DEAD-A DEAD-A
+PAIR CERT-A W xxxyXXYYXXyxyxYYXYxxyyxYY u xyxYxYxYxY lines 1 DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A DEAD-A
+PAIR CERT-A W xxxyXXYYXYYXYxxyyxyyxYY u xyxYxYxYxY lines 1 DEAD-A DEAD-A DEAD-A DEAD-A
+PAIR CERT-A W xxxyXXYxxyXXyxxyXYYxYXXy u xxxyXyxxxyXYxYXXy lines 1 DEAD-A
+PAIR CERT-A W xxxyXXyxyyxYXYxxYXyXYXyy u xyxyyyyyy lines 1 DEAD-A DEAD-A
+PAIR CERT-A W xxxyXXyxyyxyyXYXyyxxYXYYXY u xyxyyyyyy lines 1 DEAD-A DEAD-A
+PAIR CERT-A W xxxyXXyyXyyXYxYYxxYYxyy u xyxyxyxyxY lines 1 DEAD-A
+PAIR CERT-A W xxxyXYYXyyXXyyXyyXXyxYY u xYxYxYxYxYYY lines 11 DEAD-A DEAD-A
+PAIR CERT-A W xxxyXYYxyxYYXXyyXYXyyXY u xxyxYYxyxYYxyyXYXyy lines 1 DEAD-A
+PAIR CERT-A W xxxyXyxxyXYYYXyXYXXYxYXy u xyyyyxY lines 1 DEAD-A DEAD-A
+PAIR CERT-A W xxxyXyxxyyyxYxxYxyyXXyXYYY u xxxxyXy lines 1 DEAD-A
+PAIR OPEN W xxxyXyxyXYYXyXXyXYYYxxYxyy u xxxxyXy lines 1 DEAD-A OPEN-SINGULAR
+PAIR CERT-A W xxxyXyxyXYYYxxYYXyXXyyyxYXy u xyxyxyxyXy lines 1 DEAD-A DEAD-A
+PAIR CERT-A W xxxyXyxyXYxyyyXXyXYYxxYYYXy u xyxyxyxyXy lines 1 DEAD-A
+PAIR CERT-A W xxxyXyyxxyxYYYXXyyyXYXXYYXY u xxyxyyxxyxYYYxyyyXYXXYY lines 1 DEAD-A
+PAIR OPEN W xxxyxYXyXYXyyxYYxyxYxyXXYXY u xxxxYXY lines 1 DEAD-A DEAD-C OPEN
+PAIR CERT-A W xxxyxYYXyxyXXYYXXyxxxyy u xyxyxyxyxY lines 14 DEAD-A DEAD-A
+PAIR OPEN W xxxyxYxxYxyxYXyXXyXYYYXy u xxxxxxYxY lines 3 OPEN
+PAIR OPEN W xxxyxYxyyyxYXXXyyXXXYxxYY u xyxyxyxyxY lines 1 OPEN-SINGULAR
+PAIR OPEN W xxxyxxYxYXXYxyyyxYXyXYYYXy u xxxxxxYxY lines 1 DEAD-A OPEN-SINGULAR
+PAIR CERT-A W xxxyxxyyyxYYXXYYXXYYY u xyXyXyXyXy lines 1 DEAD-A
+PAIR CERT-A W xxxyxyXYYxxYYYXyyXXyyxYXyXy u xyxyxyxyXy lines 1 DEAD-A
+PAIR OPEN W xxxyxyXyXYXyyXXyyXYYYxxYYxy u xyxyxyxyXy lines 1 DEAD-A OPEN-SINGULAR
+PAIR CERT-A W xxxyxyXyXYYYxxYYYXyyXXyyy u xyxyxyxyXy lines 1 DEAD-A DEAD-A
+PAIR CERT-A W xxxyyxyXXYYXXyxYYxyyxyy u xyxyxyxyxyyy lines 10 DEAD-A DEAD-A
+PAIR CERT-A W xxyXyXYXYXYxYxyxyxYxYxYXyy u xxxxxYY lines 2 DEAD-A

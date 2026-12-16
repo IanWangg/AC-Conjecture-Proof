@@ -1,0 +1,457 @@
+# Round 50 exact: per candidate of the 455 T_3 survivors: number of non-singular T_3 tilings (round50_exact_ring.py enumerator), whether v has a singular (bead) T_3 tiling (R49 filter, bead tilings only), tiling shapes (tile types; junctions 3 = degree 3, w = wild). Reproduction: experiments/round50_exact_runs.sh ring
+W xxxxxyXyXyyyXYYXXXXXYYxyy u xxxxxxYXXXXXY v XXyxYYYxYxyxYYYxYxyxYYYxYxY nonsing 5 sing False shapes {('SSS', '33w'): 5}
+W xxxxxyXYYYxyXXXXXyy u xxxxxyyxyXXXXXy v XXYXyyyxYYXyyyxYYXyyyxYxy nonsing 1 sing False shapes {('SSSCC', '33333'): 1}
+W xxxxyxYYXyyXXXYYXYxxyyxyy u xyxyxyxyxY v XXXYYxyyXYXYYxyyXYXYYxyyXY nonsing 2 sing False shapes {('SSS', '33w'): 1, ('SSSC', '33w3'): 1}
+W xxxxyxYYXyyXXXYYXYxxyyxyy u xyxyxyxyxY v XXYYxyyXYXYYxyyXYXYYxyyXY nonsing 2 sing False shapes {('SSS', '33w'): 1, ('SSSC', '33w3'): 1}
+W xxxxxyxxYxyXXXyxYYYYXyyyyXY u xxxxxxyxy v XXYXXYXXYXyXXYXXYXyXXYXXYXy nonsing 16 sing False shapes {('SSSC', '33w3'): 8, ('SSSB', '33w3'): 8}
+W xxxxyXXYYYYXXYxyxyyXYxxyyyy u xyxyxyxyxY v XXyxYYXYXyyxYYXYXyyxYYXYXy nonsing 1 sing False shapes {('SSS', '33w'): 1}
+W xxxxyxYYYXyXYYXyxYxyyyXXXy u xxxxyXy v XXXXYxxYXXXXYxxYXXXXYxxYXXY nonsing 16 sing False shapes {('SSCS', '33w3'): 16}
+W xxxxyxYYYXyXYYXyxYxyyyXXXy u xxxxyXy v XXXXYxxYXXXXYxxYXXXXYxxYY nonsing 8 sing False shapes {('SSCS', '33w3'): 8}
+W xxxyXYYXyyXXyyXyyXXyxYY u xYxYxYxYxYYY v XXYYxyyxYXYYxyyxYXYYxyyxY nonsing 3 sing False shapes {('SSS', '33w'): 1, ('SSSC', '33w3'): 2}
+W xxxyXYYXyyXXyyXyyXXyxYY u xYxYxYxYxYYY v XYYXyyXyyxyXYYXyyxyXYYXyyxy nonsing 4 sing False shapes {('SSSC', '333w'): 2, ('SSSC', '33w3'): 2}
+W xxxxxyXyxYXXXXXYYYxYxyyyXyy u xyyyyxY v XXYxYxyyyXYxYxyyyXYxYxyyy nonsing 5 sing False shapes {('SSSC', '33w3'): 5}
+W xxxxxyXyxYXXXXXYYYxYxyyyXyy u xyyyyxY v XYxYxyyyXYxYxyyyXYxYxyyyXyy nonsing 20 sing False shapes {('SSSC', '33w3'): 15, ('SSSB', '33w3'): 5}
+W xxxxyXXXXyyXXXYYYXYYxYY u xyxyxyxyxyyy v XXXXYYYXYYXXYYYXYYXXYYYXYY nonsing 10 sing False shapes {('SSSC', '333w'): 10}
+W xxxxyXyxYxYxYxYXXXYYXXyyy u xyxYxYxYxY v XXYYXXyyyxYYXXyyyxYYXXyyyxY nonsing 1 sing False shapes {('SSSC', '333w'): 1}
+W xxxxyXyxYxYxYxYXXXYYXXyyy u xyxYxYxYxY v XXyyyxYYXXyyyxYYXXyyyxYYY nonsing 1 sing False shapes {('SSCS', '33w3'): 1}
+W xxxxyXyxYxYxYxYXXXYYXXyyy u xyxYxYxYxY v XXyyyxYYXXyyyxYYXXyyyxYYYY nonsing 1 sing False shapes {('SSCS', '33w3'): 1}
+W xxxxxyyxxxYYXYXXXXYYY u xYxYxYxYxYYY v XXXXXyyyXyXXXXXyyyXyyyxxxxy nonsing 2 sing False shapes {('SCSS', '333w'): 1, ('SBSS', '333w'): 1}
+W xxxxxxxxyxxyyXXXXXyyXYXYY u xyxyxyxyxY v XXXYYXXYXXXYYXXYXXXYYXYYXXY nonsing 2 sing False shapes {('SSCS', '33w3'): 1, ('SSBS', '33w3'): 1}
+W xxxxxyXXXXXyxyyXyyyxyxYYYXY u xyxyyyyyy v XXyyyxyxYXyyyxyxYXyyyxyxY nonsing 5 sing False shapes {('SSSC', '333w'): 5}
+W xxxxxyXXXXXyxyyXyyyxyxYYYXY u xyxyyyyyy v XXyyyxyxYXyyyxyxYXyyyxyxYYY nonsing 3 sing False shapes {('SSS', '33w'): 3}
+W xxxxyXXXXyxxxyxxYYxyyXXXY u xyxyxyxyxY v XXYYYXyyXXYYYXyyXXYYYxYYXyy nonsing 19 sing False shapes {('SSCS', '33w3'): 19}
+W xxxxxyxYxYYXXXXYxyXXy u xxxxxxxYXXXXY v XYXyXYXyyXyXYXyyXyXYXyyXy nonsing 3 sing True shapes {('SSSC', '33w3'): 1, ('SSSB', '33w3'): 1, ('SSSCC', '333w3'): 1}
+W xxxxyxyxxYXyyyyXYYYYxyXXy u xxxyxyxyxyxy v XXXXYYXYXXXXYYXYXXXXYxxYYXY nonsing 8 sing False shapes {('SSS', '3w3'): 3, ('SSCS', '3w33'): 5}
+W xxxxyXXYYXXYxyyyXYYxyxxyy u xyxyxyxyxY v XXXXyyxYYYXXyyxYYYXXyyxYYY nonsing 1 sing False shapes {('SSSCC', '33333'): 1}
+W xxxxyXXYYXXYxyyyXYYxyxxyy u xyxyxyxyxY v XXXyyxYYYXXyyxYYYXXyyxYYY nonsing 1 sing False shapes {('SSSC', '333w'): 1}
+W xxxxyXXYYXXYxyyyXYYxyxxyy u xyxyxyxyxY v XXyyxYYYXXyyxYYYXyXYXyyxYYY nonsing 1 sing False shapes {('SSS', '3w3'): 1}
+W xxxxxyxYxYYXyXXXXXyyyxxYYYY u xyxYxYxYxY v XXYxyyXyXYYxyyXyXYYxyyXyXY nonsing 1 sing False shapes {('SSS', '33w'): 1}
+W xxxxxyxYxYYXyXXXXXyyyxxYYYY u xyxYxYxYxY v XYXYxyyXyXYYxyyXyXYYxyyXy nonsing 1 sing False shapes {('SSS', '33w'): 1}
+W xxxyxyXYYxxYYYXyyXXyyxYXyXy u xyxyxyxyXy v XXXYxYXYxYYXXXYxYYXXXYxYY nonsing 2 sing False shapes {('SSSC', '33w3'): 1, ('SSSB', '33w3'): 1}
+W xxxxyXyxyXXYxYXXYXyyXY u xyxYYYY v XXXyxYYxyXXyxYYxyXXyxYYxy nonsing 2 sing False shapes {('SSS', '33w'): 1, ('SSSC', '333w'): 1}
+W xxxxyXyxyXXYxYXXYXyyXY u xyxYYYY v XXyXXyxYYxyXXyxYYxyXXyxYYxy nonsing 1 sing False shapes {('SSSC', '333w'): 1}
+W xxxyxxyyyxYYXXYYXXYYY u xyXyXyXyXy v XXXyyXXXyyyxxyXXXyyyxxyyXXY nonsing 3 sing False shapes {('SSS', '3w3'): 3}
+W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XXYxyyyyxYYxyyyyxYYxyyyyxYY nonsing 3 sing False shapes {('SSSC', '333w'): 1, ('SSSC', '33w3'): 2}
+W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XXyXYYYYXyyXYYYYXyxYxyyyyxY nonsing 2 sing False shapes {('SSS', '33w'): 1, ('SSSC', '333w'): 1}
+W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XXyXYYYYXyyXYYYYXyxyXYYYYXy nonsing 2 sing False shapes {('SSS', '33w'): 1, ('SSSC', '333w'): 1}
+W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYXYxyyyyxYYxyyyyxYYxyyyyxY nonsing 1 sing False shapes {('SSSC', '333w'): 1}
+W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYXYxyyyyxYxy nonsing 4 sing False shapes {('SSS', '3w3'): 2, ('SSCS', '3w33'): 2}
+W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYYxyXYYYYXyy nonsing 2 sing False shapes {('SCSS', '3w33'): 2}
+W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYYxyyyyxYYXy nonsing 2 sing False shapes {('SSCS', '33w3'): 1, ('SSCS', '3w33'): 1}
+W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYYxyyyyxYYxy nonsing 1 sing False shapes {('SSCS', '33w3'): 1}
+W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXYxyyyyxYxyyXYYYYXyy nonsing 3 sing False shapes {('SCSS', 'w333'): 1, ('SCSS', '3w33'): 2}
+W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXyXYYYYXyxyXYYYYXyxy nonsing 4 sing False shapes {('SSS', '33w'): 2, ('SSSC', '333w'): 2}
+W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXyxyXYYYYXyyXYYYYXyy nonsing 1 sing False shapes {('SSSC', '33w3'): 1}
+W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyXyyXYYYYXyyXYYYYXyxy nonsing 1 sing False shapes {('SSSC', '33w3'): 1}
+W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyxyXYYYYXyyy nonsing 5 sing False shapes {('SSCS', '3w33'): 3, ('SSCS', '33w3'): 2}
+W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyxyyXYYYYXyy nonsing 5 sing False shapes {('SCSS', 'w333'): 2, ('SCSS', '3w33'): 3}
+W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyyXYYYYXyyxy nonsing 3 sing False shapes {('SSCS', '3w33'): 2, ('SSCCS', '33333'): 1}
+W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyyXyXYYYYXyy nonsing 3 sing False shapes {('SCSS', '3w33'): 2, ('SCSS', 'w333'): 1}
+W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyxyXYYYYXyyxyXYYYYXyy nonsing 1 sing False shapes {('SCSS', 'w333'): 1}
+W xxxxxxyXXXXXyXYYYYXy u xyyyyxY v XYYYYXyyXYYYYXyyXYYYYXyyy nonsing 2 sing False shapes {('SSCS', '3w33'): 1, ('SSCS', '33w3'): 1}
+W xxxxyxyXyXXYYYYXyXYYYxyyyy u xxxxyXy v XXXXYXYxYXYXXYxYXYXXYxYXY nonsing 1 sing False shapes {('SSSC', '33w3'): 1}
+W xxxxxyXXXXyxxyxYYxyyXXY u xyxyxyxyxY v XXYxYYYXyyXYYYXyyXYYYXyyXY nonsing 2 sing False shapes {('SSSC', '33w3'): 2}
+W xxxxxyXXXXyxxyxYYxyyXXY u xyxyxyxyxY v XYYXYYYXyyXYYYXyyXYYYXyy nonsing 2 sing False shapes {('SSSCC', '33333'): 2}
+W xxxxxyXXXXyxxyxYYxyyXXY u xyxyxyxyxY v XYYXyyXYYYXyyXYYYXyyXYYY nonsing 2 sing False shapes {('SSSC', '333w'): 1, ('SSSB', '333w'): 1}
+W xxxxyXXXXyxYXXYXYxYYxyXY u xyxyyyyyy v XYXYXYxYYXYXYxYYxyyyXyxyxyy nonsing 8 sing False shapes {('SSSCC', '3w333'): 8}
+W xxxxyXyyxYxyyXYYYXyXYYXy u xxxxyXy v XXXXYxYxYXXXXYxxYXXXXYxxY nonsing 4 sing False shapes {('SSS', '33w'): 4}
+W xxxxyXyyxYxyyXYYYXyXYYXy u xxxxyXy v XXXXYxxYXXXXYxxYXXXXYxxxY nonsing 16 sing False shapes {('SSCS', '3w33'): 8, ('SSCS', '33w3'): 8}
+W xxxxyXyyxYxyyXYYYXyXYYXy u xxxxyXy v XXXXYxxYXXXXYxxYXXXXYxyxY nonsing 4 sing False shapes {('SSS', '3w3'): 4}
+W xxxxyXyyxYxyyXYYYXyXYYXy u xxxxyXy v XXXXYxxYXXXXYxxYXXXXYxyyxxY nonsing 12 sing False shapes {('SSS', '3w3'): 4, ('SSCS', '3w33'): 8}
+W xxxxyXXXyyyyxYXXYxYYXyXYYYY u xyyyyxY v XXXYxYYXXXYxYYXXXYxxYXXYxYY nonsing 16 sing False shapes {('SSCS', '33w3'): 8, ('SSBS', '33w3'): 8}
+W xxxyxYxyyyxYXXXyyXXXYxxYY u xyxyxyxyxY v XXYXXyXXYYYXyXXYYYXyXXYYYXy nonsing 0 sing True shapes {}
+W xxxxxyXXXXyxyXYXyXXYYxYXY u xyxyxyxyxY v XXYYXyyxxYxyyyxxYxyyyxYYYXy nonsing 4 sing False shapes {('SSCCS', '3333w'): 4}
+W xxxxxyXXXXyxyXYXyXXYYxYXY u xyxyxyxyxY v XXYYYXyXXYYYXyXXYYxyXYXy nonsing 2 sing False shapes {('SSS', '3w3'): 2}
+W xxxxyXXXyyXXYYYXYXyXyxxYY u xyxyxyxyxY v XYXyXYYXYXyXYYXyxYxyxyyyxYY nonsing 1 sing False shapes {('SCCSS', '333w3'): 1}
+W xxxxxxyXXXXXXyyxYxYYXYYY u xYxYYYYYY v XYXyxyyXyXyxyyXyXYYxyyxYxYY nonsing 3 sing False shapes {('SSSC', '33w3'): 3}
+W xxxxxxyXXXXXXyyxYxYYXYYY u xYxYYYYYY v XYXyyyxyyXyXyxyyXyXyxyyXy nonsing 3 sing False shapes {('SSS', '33w'): 3}
+W xxxxyxYYYXXYYXXYYxyyy u xyXyXyXyXy v XXXXXYXyxxxxxyxYxxyyyXYXyXY nonsing 1 sing False shapes {('SSSCC', '3w333'): 1}
+W xxxxyxYYYXXYYXXYYxyyy u xyXyXyXyXy v XXXXXyyxxxxyxYxxyyyXYXXXyXY nonsing 1 sing False shapes {('SSSC', '3w33'): 1}
+W xxxyXyxyXYYYxxYYXyXXyyyxYXy u xyxyxyxyXy v XXXYYxYXXXYYxYXXXYYxYXYxY nonsing 10 sing False shapes {('SSCS', '33w3'): 8, ('SSBS', '33w3'): 2}
+W xxxyXyxyXYYYxxYYXyXXyyyxYXy u xyxyxyxyXy v XXXYYxYXXXYYxYXXXYYxYYYXYxY nonsing 2 sing False shapes {('SSCCS', '333w3'): 2}
+W xxxxyxYYxYXXXYxyXXyxYXy u xxxxxxxYXXXXY v XXXXXyXyyXYXyXyyXYXyXyyXY nonsing 1 sing False shapes {('SSSC', '33w3'): 1}
+W xxxxyxYYxYXXXYxyXXyxYXy u xxxxxxxYXXXXY v XXXYXyXyyXYXyXyyXYXyXyyXYXy nonsing 0 sing True shapes {}
+W xxxxyXYxyxYxyyyxYXXXXyyXYYY u xyxyxyxyxY v XYXYYXyXYXYYXyXYXYYXyXYXy nonsing 32 sing False shapes {('SSSC', '33w3'): 16, ('SSSB', '33w3'): 16}
+W xxxxyXYxyxYxyyyxYXXXXyyXYYY u xyxyxyxyxY v XYXYYXyXYXYYXyXYXYYXyyXYYXy nonsing 0 sing True shapes {}
+W xxxxxxyXXXXXyyyXYXyXYYYYY u xyxyxyxyxY v XYXyXYYXYXyXYYXYXyXYYXYXyy nonsing 4 sing False shapes {('SSCS', '33w3'): 2, ('SSBS', '33w3'): 2}
+W xxxxxxyXXXXXyyyXYXyXYYYYY u xyxyxyxyxY v XYXyXYYXYXyXYYXYXyXYYXyyXYY nonsing 0 sing True shapes {}
+W xxxxxyXXXXYYYYYXyXYXyyy u xxxxyXy v XXXyXYXYYXyXYXYYXyXYXYYXyXY nonsing 4 sing True shapes {('SSSCC', '33w33'): 2, ('SSSCB', '33w33'): 2}
+W xxxyXXYYXYYXYxxyyxyyxYY u xyxYxYxYxY v XXXyyXXyyxYXXXyyxYXXXyyxY nonsing 4 sing False shapes {('SSSC', '33w3'): 2, ('SSSB', '33w3'): 2}
+W xxxyXXYYXYYXYxxyyxyyxYY u xyxYxYxYxY v XXXyyXYYxxxyXYYxyyxYXXXyyxY nonsing 1 sing False shapes {('SCCSS', '3333w'): 1}
+W xxxyXXYYXYYXYxxyyxyyxYY u xyxYxYxYxY v XXXyyxYXXXyyxYXXXyyxYXyxxY nonsing 3 sing False shapes {('SSCS', '33w3'): 2, ('SSBS', '33w3'): 1}
+W xxxyXXYYXYYXYxxyyxyyxYY u xyxYxYxYxY v XXXyyxYXXXyyxYXXXyyxxY nonsing 3 sing False shapes {('SSS', '3w3'): 1, ('SSCS', '33w3'): 2}
+W xxxxxxyXXXXXyyyXyXYXYYYYY u xyxyxyxyxY v XXXyXYXYYXyXYXYYXyXYXYYXyXY nonsing 4 sing True shapes {('SSSCC', '3333w'): 2, ('SSSBC', '3333w'): 2}
+W xxxxxxyXXXXXyyyXyXYXYYYYY u xyxyxyxyxY v XYXYYXyXYXYYXyXYXYYXyXYXy nonsing 3 sing True shapes {('SSCS', '33w3'): 1, ('SSBS', '33w3'): 1, ('SSCCS', '33w33'): 1}
+W xxxxxxyXXXXXyyyXyXYXYYYYY u xyxyxyxyxY v XYXYYXyXYXYYXyXYXYYXyyXYYXy nonsing 0 sing True shapes {}
+W xxxxyxxYxYXXXyXYYYYXyyyyxY u xxxxxxYxY v XXXXyxxyXyXXYXyXyXXYXyXyXXY nonsing 3 sing False shapes {('SSS', '33w'): 3}
+W xxxxyxxYxYXXXyXYYYYXyyyyxY u xxxxxxYxY v XXYXyXyXXYXyXyXXYXyxyXy nonsing 5 sing False shapes {('SSCS', '33w3'): 5}
+W xxxyxyXyXYXyyXXyyXYYYxxYYxy u xyxyxyxyXy v XXXYxxyxyXyxxyxyXyxxyXYxYXY nonsing 4 sing False shapes {('SSCCS', '3333w'): 4}
+W xxxyxyXyXYXyyXXyyXYYYxxYYxy u xyxyxyxyXy v XXYxYXYXXYxYXYXXYxYXYxYXY nonsing 4 sing True shapes {('SSCS', '33w3'): 1, ('SSBS', '33w3'): 1, ('SSCCS', '33w33'): 2}
+W xxxyxxYxYXXYxyyyxYXyXYYYXy u xxxxxxYxY v XXYXyXyXXYXyXyXXYXyXyXYxyXy nonsing 14 sing False shapes {('SSCCS', '333w3'): 14}
+W xxxyxxYxYXXYxyyyxYXyXYYYXy u xxxxxxYxY v XXYXyXyXXYXyXyXXYXyXyxYXyXy nonsing 0 sing True shapes {}
+W xxxyXyxyXYYXyXXyXYYYxxYxyy u xxxxyXy v XXXXYXYxYXXYXYxYXXYXYxY nonsing 4 sing False shapes {('SSSC', '33w3'): 4}
+W xxxyXyxyXYYXyXXyXYYYxxYxyy u xxxxyXy v XXXYXYxYXXYXYxYXXYXYxYXXYXY nonsing 0 sing True shapes {}
+W xxxxxxyxYYYYXXXXXYxyy u xyxYxYxYxY v XXXXXXyyyyXYXyyyyXYXXyxyXY nonsing 1 sing False shapes {('SSCS', '333w'): 1}
+W xxxxxxyxYYYYXXXXXYxyy u xyxYxYxYxY v XXXXXXyyyyXYXyyyyXYXyxyXY nonsing 1 sing False shapes {('SSCS', '333w'): 1}
+W xxxxxxyxYYYYXXXXXYxyy u xyxYxYxYxY v XXXYXYXyyyyXYXyyyyXYXyyyyXY nonsing 3 sing False shapes {('SSSCC', '33w33'): 3}
+W xxxxxxyxYYYYXXXXXYxyy u xyxYxYxYxY v XXXYYXXyyyyXYXyyyyXYXyyyyXY nonsing 2 sing False shapes {('SSSCC', '33w33'): 2}
+W xxxxxxyxYYYYXXXXXYxyy u xyxYxYxYxY v XYXYYYXYXyyyyXYXyyyyXYXyyyy nonsing 1 sing False shapes {('SSSCC', '33w33'): 1}
+W xxxxyXXXYxYXXXyxYxyy u xyyyyxY v XXXYYXyXYXYYXyXYXYYXyXYxxxY nonsing 2 sing False shapes {('SSSC', '33w3'): 2}
+W xxxxyXXXYxYXXXyxYxyy u xyyyyxY v XXXyxYxyyxyxYxyyxyxYxyyxy nonsing 2 sing False shapes {('SSSC', '333w'): 2}
+W xxxxyXXXYxYXXXyxYxyy u xyyyyxY v XYXYYXYYXYYXyXYXYYXyXYXYYXy nonsing 0 sing True shapes {}
+W xxxxyXXXYxYXXXyxYxyy u xyyyyxY v XYXYYXyXYXYYXyXYXYYYXYYXy nonsing 2 sing True shapes {('SSCCS', '33w33'): 2}
+W xxxxyXXXYxYXXXyxYxyy u xyyyyxY v XYXYYXyXYXYYXyXYXYYYYYXYYXy nonsing 0 sing True shapes {}
+W xxxxxyXYYYXXXXXYYxxYxYXyyy u xYxYYYYYY v XXXXYYxxYxYXyxxYxYXyxxYxYXy nonsing 1 sing False shapes {('SSS', '33w'): 1}
+W xxxxxyXYYYXXXXXYYxxYxYXyyy u xYxYYYYYY v XXYYxxYxYXyxxYxYXyxyXXYxyXy nonsing 1 sing False shapes {('SSCCS', '3333w'): 1}
+W xxxyXXXyxyXXYxyxYYxYXY u xyxYYYY v XXYXyyXYXyxyyXYXyxyyXYXyxyy nonsing 24 sing False shapes {('SSSCC', '3333w'): 24}
+W xxxyXXXyxyXXYxyxYYxYXY u xyxYYYY v XXYxyxYYXYxyxYYXYxyxYYxyyxy nonsing 4 sing False shapes {('SSCS', '3w33'): 4}
+W xxxyXXXyxyXXYxyxYYxYXY u xyxYYYY v XXyyXYXyxyyXYXyxyyXYXyxyyXY nonsing 24 sing True shapes {('SSSC', '333w'): 12, ('SSSB', '333w'): 12}
+W xxxyXXXyxyXXYxyxYYxYXY u xyxYYYY v XYXyxYYYXyxyyXYXyxyyXYXyxyy nonsing 16 sing False shapes {('SSSCC', '33w33'): 8, ('SSSCB', '33w33'): 8}
+W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY v XXXXYxyXyyxyXXXyyxyXXXyyxy nonsing 1 sing False shapes {('SSSC', '33w3'): 1}
+W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY v XXXXyyxyXXXyyxyXXXyyxy nonsing 1 sing False shapes {('SSSC', '33w3'): 1}
+W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY v XXXyXyXyyxyXXXyyxyXXXyyxy nonsing 3 sing False shapes {('SSSCC', '33333'): 2, ('SSSBC', '33333'): 1}
+W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY v XXXyxyXXXyyxyXXXyyxyXXXyyxy nonsing 1 sing True shapes {('SSSCC', '333w3'): 1}
+W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY v XXXyyXXyyxyXXXyyxyXXXyyxy nonsing 2 sing True shapes {('SSSCC', '33333'): 1, ('SSSCC', '333w3'): 1}
+W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY v XXXyyXyyxyXXXyyxyXXYXyXyyxy nonsing 3 sing False shapes {('SSSC', '333w'): 2, ('SSSB', '333w'): 1}
+W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY v XXXyyXyyxyXXYXyXyyxyXXXyyxy nonsing 3 sing False shapes {('SSSC', '333w'): 2, ('SSSB', '333w'): 1}
+W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY v XXXyyxyXXXyyxyXXXyyxyXXYxy nonsing 4 sing False shapes {('SSSC', '33w3'): 1, ('SSSB', '33w3'): 1, ('SSSCC', '333w3'): 1, ('SSSCC', '33w33'): 1}
+W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY v XXXyyxyXXXyyxyXXYXyXyyXyyxy nonsing 5 sing False shapes {('SSCS', '33w3'): 4, ('SSBS', '33w3'): 1}
+W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY v XXXyyxyXXXyyxyXXYXyXyyxy nonsing 6 sing False shapes {('SSS', '33w'): 1, ('SSS', '333'): 1, ('SSS', '3w3'): 1, ('SSS', 'w33'): 1, ('SSCS', '3w33'): 2}
+W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY v XXXyyxyXXYXyxxYXYYxYxyXyyxy nonsing 3 sing False shapes {('SSS', '3w3'): 1, ('SSCS', '33w3'): 2}
+W xxxxxxxyxxYXYYxYXXXXXXY u xYxYxYxYxYYY v XXXyyxyXXYxyxxYXYYxYXyXyyxy nonsing 3 sing False shapes {('SSS', '3w3'): 1, ('SSCS', '3w33'): 2}
+W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XXXyxYYxyXyxYYxyXyxYYxyXXyy nonsing 12 sing False shapes {('SSSCC', '3333w'): 12}
+W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XXXyxYYxyXyxYYxyXyxYYxyxYXy nonsing 4 sing False shapes {('SSSC', '333w'): 4}
+W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XXYYxyXyxYYxyXyxYYxyXyxYYxy nonsing 0 sing True shapes {}
+W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XXyxYYxyXyxYYxyXyXXyxyXYXyy nonsing 12 sing False shapes {('SSCS', '333w'): 12}
+W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XXyxYYxyXyxYYxyXyxYYxyXyxYY nonsing 24 sing True shapes {('SSSC', '333w'): 12, ('SSSB', '333w'): 12}
+W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XXyxyXYXyyyXYXyyXYxYXyyXYxy nonsing 4 sing False shapes {('SSSC', '33w3'): 4}
+W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XYXYxyXyxYYxyXyxYYxyXyxYYxy nonsing 8 sing True shapes {('SSSCC', '33w33'): 8}
+W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XYXyxYYxyXyxYYxyXyxYYxyxY nonsing 4 sing False shapes {('SSS', '33w'): 4}
+W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XYXyyXYxYXYxyXyxYYxyXyxYYxy nonsing 8 sing False shapes {('SCCSS', '3333w'): 8}
+W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XYXyyXYxYXyxyXyxYYxyXyxYYxy nonsing 8 sing False shapes {('SCCSS', '3333w'): 8}
+W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XYXyyXYxYXyyXYxYXyxyXyxYYxy nonsing 8 sing False shapes {('SSCCS', '3333w'): 8}
+W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XYXyyXYxYXyyXYxYXyyXYxyXyyy nonsing 8 sing False shapes {('SSCCS', '3w333'): 8}
+W xxxyXXXyxyXYXyyXYxxYXY u xyxYYYY v XYXyyXYxYXyyXYxYXyyXYxyyy nonsing 16 sing False shapes {('SSCS', '3w33'): 8, ('SSBS', '3w33'): 8}
+W xxxxxxxxyyyXYYYXXYXyyyy u xxxyxyxyxyxy v XXYXyXXYXyyyyXYYYYxyxxYXYYY nonsing 4 sing False shapes {('SSCS', '33w3'): 2, ('SSCS', '3w33'): 2}
+W xxxxxxxxyyyXYYYXXYXyyyy u xxxyxyxyxyxy v XXYXyXXYXyyyyxYYYYxyxxyXYYY nonsing 4 sing False shapes {('SSS', '3w3'): 4}
+W xxxxyXXYYYYXXXXYxYYXYXyyy u xyxyxyxyxyyy v XXYYxyxyyXYYxyxyyXYYxyxyy nonsing 1 sing False shapes {('SSSC', '33w3'): 1}
+W xxxxyXXYYYYXXXXYxYYXYXyyy u xyxyxyxyxyyy v XYXyyxYYXYXyyxYYXYXyyyxYxYY nonsing 1 sing False shapes {('SSS', '3w3'): 1}
+W xxxxyXXYYXXXXYYYxyyXYXy u xyxyxyxyxY v XXYYxyyXYXYYxyyXYXYYxyyXY nonsing 2 sing False shapes {('SSSC', '33w3'): 2}
+W xxxxyXXYYXXXXYYYxyyXYXy u xyxyxyxyxY v XYXYYxyyXYXYYxyyXYXyXYYYxyy nonsing 1 sing False shapes {('SSS', '3w3'): 1}
+W xxxxyyxxYXyyXYYXXYxyy u xyxyxyxyxY v XXYYXXyyxYYxyXXyyxYYxyXYYxy nonsing 2 sing False shapes {('SCSS', 'w333'): 1, ('SSS', 'w33'): 1}
+W xxxxyyxxYXyyXYYXXYxyy u xyxyxyxyxY v XXYYXXyyxYYxyXyyxYYxyXYYxy nonsing 1 sing False shapes {('SSS', 'w33'): 1}
+W xxxyXyxxyyyxYxxYxyyXXyXYYY u xxxxyXy v XXXXXYxYXXXXXYxYXXXXYYXXYxY nonsing 2 sing False shapes {('SSCS', '33w3'): 2}
+W xxxxxyXyXyXyXYxYXXXXYXYYxyy u xyxYxYxYxY v XXXYYXyyxyXYYXyyxyXYYXyyxy nonsing 1 sing False shapes {('SSS', '33w'): 1}
+W xxxxxxxxyyXYXXXXYYY u xyxYxYxYxY v XXXXYxxxxyxYYXyxxxyxYYXyyXY nonsing 1 sing False shapes {('SCSS', 'w333'): 1}
+W xxxyyxyXXYYXXyxYYxyyxyy u xyxyxyxyxyyy v XXyxYYxyyXyxYYxyyXyxYYxyy nonsing 2 sing False shapes {('SSS', '33w'): 1, ('SSSC', '333w'): 1}
+W xxxyyxyXXYYXXyxYYxyyxyy u xyxyxyxyxyyy v XYYXyyXYxYYXyyXYxYYXyyXYxYY nonsing 3 sing False shapes {('SSSC', '333w'): 2, ('SSS', '3w3'): 1}
+W xxxxxxyXXXXXXyyxYxyyyXYYY u xyyyyxY v XYXyyxYxyyyXYxYxyyyXYxYxyyy nonsing 3 sing False shapes {('SSS', '33w'): 3}
+W xxxxxyXXXXYxYYXYYYYXyyyyXy u xyyyyxY v XXYYYYXyyXYYYYXyyXYYYYXyy nonsing 1 sing False shapes {('SSSC', '333w'): 1}
+W xxxxxyXXXXYxYYXYYYYXyyyyXy u xyyyyxY v XYYXYYYYXyyXYYYYXyyXYYYYXyy nonsing 4 sing False shapes {('SSSC', '333w'): 3, ('SSSB', '333w'): 1}
+W xxxyXXYxxyXXyxxyXYYxYXXy u xxxyXyxxxyXYxYXXy v XXYxyyxYXXYxyyxYXXYxyyyxY nonsing 12 sing False shapes {('SSCS', '33w3'): 12}
+W xxxyXXyxyyxyyXYXyyxxYXYYXY u xyxyyyyyy v XXYXXYYxyxYXXYYxyxYXXYYxyxY nonsing 3 sing False shapes {('SSSC', '333w'): 3}
+W xxxyXXyxyyxyyXYXyyxxYXYYXY u xyxyyyyyy v XXYYxyxYXXYYxyxYXXYYxyxYXXy nonsing 3 sing False shapes {('SSCS', '33w3'): 3}
+W xxxxyXXYYXXYYYxyxyyXyxxyy u xyxyxyxyxY v XYXYYYxyxyyXYYxyxyyXYYxyxyy nonsing 1 sing False shapes {('SSSC', '333w'): 1}
+W xxxxyXXYYXXYYYxyxyyXyxxyy u xyxyxyxyxY v XYXyyxYYXYXyyxYYXYXyyyXYxYY nonsing 1 sing False shapes {('SSS', '3w3'): 1}
+W xxxxxxxyxyXyxyyXXXXXXXY u xyxyyyyyy v XXYYXYxYXYYYXYxYXYxYYXYxYXY nonsing 2 sing False shapes {('SSS', '33w'): 2}
+W xxxxxxxyxyXyxyyXXXXXXXY u xyxyyyyyy v XXYYXYxYXYxYYXYxYXYYYXYxYXY nonsing 2 sing False shapes {('SSS', '33w'): 2}
+W xxxxxxxyxyXyxyyXXXXXXXY u xyxyyyyyy v XYXYYXYxYXYXYYXYxYXYxYYXYxY nonsing 4 sing False shapes {('SSS', '33w'): 1, ('SSS', '333'): 1, ('SSS', '3w3'): 1, ('SSS', 'w33'): 1}
+W xxxxxxxyxyXyxyyXXXXXXXY u xyxyyyyyy v XYXYYXYxYXYYYXYxYXYYYXYxY nonsing 12 sing False shapes {('SSS', '33w'): 4, ('SSS', '333'): 4, ('SSS', '3w3'): 2, ('SSS', 'w33'): 2}
+W xxxxxxxyxyXyxyyXXXXXXXY u xyxyyyyyy v XYXYYXYxYXYYYXYxYXYYYYYXYxY nonsing 8 sing False shapes {('SSCS', '33w3'): 4, ('SSBS', '33w3'): 4}
+W xxxxxxxyxyXyxyyXXXXXXXY u xyxyyyyyy v XYXYYXYxYXYYYYYXYxYXYYYXYxY nonsing 8 sing False shapes {('SCSS', '3w33'): 4, ('SBSS', '3w33'): 4}
+W xxxxxxxyxyXyxyyXXXXXXXY u xyxyyyyyy v XYXYYYYXYxYXYYYXYxYXYYYXYxY nonsing 12 sing False shapes {('SSSC', '333w'): 8, ('SSSB', '333w'): 4}
+W xxxxxxxyxyXyxyyXXXXXXXY u xyxyyyyyy v XYXyxyXyxyyxYYXYxYXYYYXYxY nonsing 7 sing False shapes {('SSS', '33w'): 2, ('SSS', '333'): 2, ('SSS', '3w3'): 1, ('SSS', 'w33'): 2}
+W xxxxxxxyxyXyxyyXXXXXXXY u xyxyyyyyy v XYXyxyXyxyyyxyXyxyyxYYXYxY nonsing 7 sing False shapes {('SSS', '33w'): 2, ('SSS', '333'): 2, ('SSS', '3w3'): 2, ('SSS', 'w33'): 1}
+W xxxxxxxyxyXyxyyXXXXXXXY u xyxyyyyyy v XYYXYYYXYxYXYYYXYxYXYYYXYxY nonsing 8 sing False shapes {('SSSC', '33w3'): 8}
+W xxxxxxxyxyXyxyyXXXXXXXY u xyxyyyyyy v XYYXYxYXYYYXYxYXYYYXYxYXYYY nonsing 16 sing False shapes {('SSSC', '333w'): 8, ('SSSB', '333w'): 8}
+W xxxxxyXXXXYxyyyyXY u xyxyyyyyy v XYXyxYYYYXyyxYYYYXyyxYYYYXy nonsing 2 sing False shapes {('SSSC', '33w3'): 2}
+W xxxxxyXXXXYxyyyyXY u xyxyyyyyy v XYXyxYYYYXyyxYYYYXyyxYxyyyy nonsing 1 sing False shapes {('SSCS', '33w3'): 1}
+W xxxxxyXXXXYxyyyyXY u xyxyyyyyy v XYYxyyyyXYYxyyyyXYxYxYxyyyy nonsing 3 sing False shapes {('SSCS', '33w3'): 2, ('SSCS', '3w33'): 1}
+W xxxxxxxyXXXYXyXyyXY u xyyyyxY v XYXyXyyXYXyxYYxYxyXyxYYxYxy nonsing 1 sing False shapes {('SSS', '3w3'): 1}
+W xxxxxxxyxYXYYxyXXXXXY u xyxYxYxYxY v XYXYXyyxyXYXYXyyxyXYYXyyxy nonsing 1 sing False shapes {('SSS', '3w3'): 1}
+W xxxxxxxyxYXYYxyXXXXXY u xyxYxYxYxY v XYXYXyyxyXYXYXyyxyXYxYXyyxy nonsing 2 sing False shapes {('SSS', '3w3'): 1, ('SSCS', '33w3'): 1}
+W xxxxxxxyxYXYYxyXXXXXY u xyxYxYxYxY v XYXYXyyxyXYXyxYXYYxyxYXyyxy nonsing 1 sing False shapes {('SSS', '3w3'): 1}
+W xxxxxxxyxYXYYxyXXXXXY u xyxYxYxYxY v XYXYXyyxyXYxyxYXYYxyXYXyyxy nonsing 2 sing False shapes {('SSS', '33w'): 1, ('SSS', '3w3'): 1}
+W xxxyXXyyXyyXYxYYxxYYxyy u xyxyxyxyxY v XXXYYXyXXXYYXyXXXYYXyxxYxxY nonsing 2 sing False shapes {('SSCS', '3w33'): 2}
+W xxxxyXYYYXXXXYYYxyXXYXYxyyy u xyxyxyxyXy v XXYXYxYYxyXXYXYxxyXXYXYxxy nonsing 1 sing False shapes {('SSS', '33w'): 1}
+W xxxxyXYYYXXXXYYYxyXXYXYxyyy u xyxyxyxyXy v XXYXYxYxyXXYXYxxyXXYXYxxy nonsing 1 sing False shapes {('SSS', '33w'): 1}
+W xxxxyyyXYxyxYYYXXXyxyXYYY u xxxxYXY v XXXyyyxYXYXyyyxYXYXyyyxYXY nonsing 8 sing False shapes {('SSS', '33w'): 3, ('SSSC', '333w'): 5}
+W xxxxyyyXYxyxYYYXXXyxyXYYY u xxxxYXY v XXYXyyyxYXYXyyyxYXYXyyyxYXY nonsing 8 sing False shapes {('SSSCC', '33333'): 8}
+W xxxxyyyXYxyxYYYXXXyxyXYYY u xxxxYXY v XYXyyyxYXYXyyyxYXYYXyyyxY nonsing 5 sing False shapes {('SSCS', '3w33'): 5}
+W xxxxxxxxyXXXXyXXYYxyy u xyxyxyxyxY v XXYYxyyXYYXyyxxYXYYXyyxxYXy nonsing 1 sing False shapes {('SSS', 'w33'): 1}
+W xxxxxyXXXXyyyXYYXXYXYY u xxyxxyxxyxYxy v XXYXyXYYXXYXyXYYXXYXyXyyXYY nonsing 2 sing False shapes {('SSCS', '33w3'): 2}
+W xxxxxyXXXXYxxyxYYxyyXXy u xyxyxyxyxY v XXYYXyyXYYYXyyXYYYXyyXYYY nonsing 2 sing False shapes {('SSSCC', '3333w'): 2}
+W xxxxxyXXXXyxyXYYYXyXYXY u xyxyxyxyxY v XXYYYXyXXYYYXyXXYYYXyXYXy nonsing 8 sing False shapes {('SSSC', '33w3'): 6, ('SSSB', '33w3'): 2}
+W xxxyxYxxYxyxYXyXXyXYYYXy u xxxxxxYxY v XXXYxyyXXXYxyyXXXYxyyXXXyXY nonsing 40 sing False shapes {('SSCS', '33w3'): 24, ('SSBS', '33w3'): 8, ('SSCS', '3w33'): 8}
+W xxxxxyxYxxYxYYXYXyXYXXXXXy u xYxYYYYYY v XXyyXyxyyXyXyxyyXyXyxyyXy nonsing 7 sing False shapes {('SSSC', '33w3'): 7}
+W xxxyxyXyXYYYxxYYYXyyXXyyy u xyxyxyxyXy v XXXYYxYxYXYXXYxYXYXXYxYXY nonsing 1 sing False shapes {('SSS', '33w'): 1}
+W xxxyxyXyXYYYxxYYYXyyXXyyy u xyxyxyxyXy v XXXYxxyxyXyxxyxyXyxYXXYxYXY nonsing 1 sing False shapes {('SSCCS', '3333w'): 1}
+W xxxxyxyXYXXXXyxxxYXyyyXY u xyxyyyyyy v XXYYYxYXYYYxyXXYYYxyXXYYYxy nonsing 0 sing True shapes {}
+W xxxxxyXYYYYXyXYXyyyy u xxxxyXy v XXyXYXyyyyXYYYYxyxYxYYYXyXY nonsing 1 sing False shapes {('SSS', '3w3'): 1}
+W xxxxxyXYYYYXyXYXyyyy u xxxxyXy v XXyXYXyyyyxYYYYxyxYxYYYXyXY nonsing 1 sing False shapes {('SSS', '3w3'): 1}
+W xxxxyXXYxYXXXyXYYYxyXy u xyyyyxY v XXyXYYYXXyXYYYXXyXYYYXYYY nonsing 32 sing True shapes {('SSSC', '33w3'): 8, ('SSSB', '33w3'): 8, ('SSSCC', '333w3'): 16}
+W xxxxyXyXYXYYYXXXXyyXyxxYY u xyxyxyxyxY v XYXYYXyXYXYYXyXYXYYXyXYXy nonsing 3 sing True shapes {('SSCS', '33w3'): 1, ('SSBS', '33w3'): 1, ('SSCCS', '33w33'): 1}
+W xxxxyXyXYXYYYXXXXyyXyxxYY u xyxyxyxyxY v XYXYYXyXYXYYXyXYXYYXyxyXy nonsing 1 sing False shapes {('SSCS', '33w3'): 1}
+W xxxxyXyXYXYYYXXXXyyXyxxYY u xyxyxyxyxY v XYXYYXyXYXYYXyXYXYYXyyXYYXy nonsing 0 sing True shapes {}
+W xxxxxxyXXXXXYYXXyXyxyyy u xYxYYYYYY v XXyXyxyXXyXyxyXYxxYXYxYxxy nonsing 4 sing False shapes {('SSCCS', '3333w'): 4}
+W xxxxxxxyxyXyXXXXXyyyyyXYYYY u xyxyyyyyy v XXYxYXYXXYxYXYXXYxYxxYxYXY nonsing 2 sing False shapes {('SSCS', '33w3'): 1, ('SSBS', '33w3'): 1}
+W xxyXyXYXYXYxYxyxyxYxYxYXyy u xxxxxYY v XXXYYxyXXXyxxxYXyyxxyXXYYxy nonsing 4 sing False shapes {('SCCSS', '333w3'): 4}
+W xxxyXXXyxyXyxYYxyxxYXY u xxyxxyxxyxYxy v XXYXyyXYXYXyyXYXYXyyXYxYXYY nonsing 8 sing False shapes {('SSSC', '333w'): 8}
+W xxxyXXXyxyXyxYYxyxxYXY u xxyxxyxxyxYxy v XYXYXYXyyXYXYXyyXYXYXyyXYxY nonsing 12 sing False shapes {('SSSC', '33w3'): 8, ('SSSC', '333w'): 4}
+W xxxyXXXyxyXyxYYxyxxYXY u xxyxxyxxyxYxy v XYXYXYxYXYXyyXYXYXyyXYXYXyy nonsing 0 sing True shapes {}
+W xxxxxxxyxyXyyxYXXXXXY u xyxyxyxyxY v XXYYxYXYxyxyXyyxYxyxyXyyxYY nonsing 1 sing False shapes {('SSSC', '33w3'): 1}
+W xxxxxxxyxyXyyxYXXXXXY u xyxyxyxyxY v XYXyXYYxYXYXyxyXyyxYXyXYYxY nonsing 4 sing False shapes {('SSS', '33w'): 1, ('SSS', '3w3'): 1, ('SSCS', '3w33'): 1, ('SSSC', '333w'): 1}
+W xxxxxxyXXXXYxYxyxyy u xxyxxyxxyxYxy v XXYYXYXyXYYYXYXyXyXYYXYXyXy nonsing 2 sing False shapes {('SCSS', '3w33'): 2}
+W xxxxxxyXXXXYxYxyxyy u xxyxxyxxyxYxy v XYXYYXYXyXyXYYXYXyXyXYYXYXy nonsing 2 sing False shapes {('SSSC', '333w'): 2}
+W xxxxxxxyxyXyXXXXXYYYYYXyyyy u xyyyyxY v XXYxYXYXXYxYXYXXYxYXYYYxYXY nonsing 8 sing True shapes {('SSCCS', '333w3'): 4, ('SSBCS', '333w3'): 4}
+W xxxxxxyxYXyXYYYXXXXXXy u xyyyyxY v XXYYxYXyXYYYXyyyxYxyXyyxYxy nonsing 4 sing False shapes {('SSSC', '33w3'): 2, ('SSSB', '33w3'): 2}
+W xxxxxxyxYXyXYYYXXXXXXy u xyyyyxY v XXyXYYxYXyXYYxYXyXYYxYXyXYY nonsing 20 sing True shapes {('SSSCC', '33w33'): 10, ('SSSCB', '33w33'): 10}
+W xxxxxxyxYXyXYYYXXXXXXy u xyyyyxY v XXyyxYxyXYxyxYXyXYYxYXyXYYY nonsing 4 sing False shapes {('SSS', '33w'): 2, ('SSSC', '33w3'): 2}
+W xxxxxxyxYXyXYYYXXXXXXy u xyyyyxY v XYXyxYXyXYYYxyyyxYxyXyyxYxy nonsing 4 sing False shapes {('SSS', '33w'): 2, ('SSS', 'w33'): 2}
+W xxxxxxyxYXyXYYYXXXXXXy u xyyyyxY v XYXyxYXyXYYxYXyXYYXyyxYxy nonsing 2 sing False shapes {('SSCS', '3w33'): 2}
+W xxxxxxyxYXyXYYYXXXXXXy u xyyyyxY v XYXyxYXyXYYxYXyXYYYxyyyxYxy nonsing 4 sing False shapes {('SSS', '33w'): 1, ('SSS', '333'): 1, ('SSS', '3w3'): 1, ('SSS', 'w33'): 1}
+W xxxxxxyxYXyXYYYXXXXXXy u xyyyyxY v XYXyxYXyXYYxYXyXYYxyXyyxYxy nonsing 4 sing False shapes {('SSCS', '3w33'): 2, ('SSBS', '3w33'): 2}
+W xxxxxxyxYXyXYYYXXXXXXy u xyyyyxY v XYYYXyyxYXyXYYxYXyXYYxYXy nonsing 5 sing False shapes {('SSSC', '333w'): 5}
+W xxxxxxyxYXyXYYYXXXXXXy u xyyyyxY v XYYYXyyyxYxyXyyxYxyXYYYxYXy nonsing 2 sing False shapes {('SSCS', '3w33'): 2}
+W xxxxyXXXXyxYxyyxYXXY u xyyyyxY v XXYXyxYxyyxYXYxyyxYXXYxyyxY nonsing 12 sing False shapes {('SSS', '3w3'): 4, ('SSCS', '3w33'): 8}
+W xxxxyXXXXyxYxyyxYXXY u xyyyyxY v XXYXyxxyXYYXyxYxyyxYXYxyyxY nonsing 12 sing False shapes {('SSS', 'w33'): 4, ('SCSS', '3w33'): 8}
+W xxxxyXXXXyxYxyyxYXXY u xyyyyxY v XYXyxYxyyxYXYxyyxYXYxyXYYXy nonsing 6 sing False shapes {('SSCS', '33w3'): 6}
+W xxxxyXXXXyxYxyyxYXXY u xyyyyxY v XYYXyXYxyyxYXYxyyxYXYxYXyxy nonsing 18 sing False shapes {('SSCCS', '3333w'): 18}
+W xxxxxyxyXyXXXyyyyyXYxxYYYYY u xxxyxyxyxyxy v XXXXXyyXYxYXYXXYxYXYXXYxYXY nonsing 1 sing False shapes {('SSSC', '33w3'): 1}
+W xxxxyXXXXyxxyyXYXYYxYYYXXY u xyxyyyyyy v XYXYXYXYYxYXYXYYxYXYXYYxY nonsing 23 sing True shapes {('SSSC', '333w'): 7, ('SSSB', '333w'): 5, ('SSSCC', '333w3'): 11}
+W xxxxxyXXXXyyXYXyXYYYXyxYY u xyxyxyxyxY v XXyXYXyXYYYXXyXYYYXXyXYYY nonsing 6 sing False shapes {('SSSC', '333w'): 4, ('SSSB', '333w'): 2}
+W xxxxxyXXXXyyXYXyXYYYXyxYY u xyxyxyxyxY v XXyXYYYXXyXYYYXyXyXYYY nonsing 1 sing False shapes {('SSS', '3w3'): 1}
+W xxxxxyXXXXyyXYXyXYYYXyxYY u xyxyxyxyxY v XXyXYYYXXyXYYYXyxyXYXyXYYY nonsing 1 sing False shapes {('SSS', '3w3'): 1}
+W xxxxxxxyXXXYYxyyXXy u xyxyxyxyxY v XXXYYxyyXYxyyXXyXYxxYYXyxxY nonsing 3 sing False shapes {('SSSC', 'w333'): 3}
+W xxxxxxxyXXXYYxyyXXy u xyxyxyxyxY v XXYxyyXXyXYxxYYXyxxYXYYxyy nonsing 3 sing False shapes {('SSCS', '33w3'): 3}
+W xxxxxxxyXXXYYxyyXXy u xyxyxyxyxY v XXYxyyXXyxYxxYYXyXYXYYxyy nonsing 3 sing False shapes {('SSCS', '3w33'): 3}
+W xxxxxxxyXXXYYxyyXXy u xyxyxyxyxY v XXyXYxxYYXyyXYxxYYXyyXYYxyy nonsing 2 sing False shapes {('SCSS', 'w333'): 1, ('SSS', 'w33'): 1}
+W xxxxxxxyXXXYYxyyXXy u xyxyxyxyxY v XXyXYxxYYXyyyXYxxYYXyXYYxyy nonsing 2 sing False shapes {('SCSS', '33w3'): 2}
+W xxxxyXXXXyxxyxYYxyXY u xxyxxyxxyxYxy v XYXYXYxyxyxYYxyxYXyyXYXYXyy nonsing 8 sing False shapes {('SSSCC', 'w3333'): 8}
+W xxxxyXXXXyxxyxYYxyXY u xxyxxyxxyxYxy v XYXYXyyXYXYXyyXYXYXyyXYXYxY nonsing 0 sing True shapes {}
+W xxxxyXXXyyXXYXYYYXyXyxxYY u xyxyxyxyxY v XXYXXyXXYYYXyXXYYYXyXXYYYXy nonsing 0 sing True shapes {}
+W xxxxyXXXyyXXYXYYYXyXyxxYY u xyxyxyxyxY v XXYXYYYXyXXYYYXyXXYYYXyXy nonsing 2 sing False shapes {('SSS', '33w'): 1, ('SSS', '3w3'): 1}
+W xxxxyXXXyyXXYXYYYXyXyxxYY u xyxyxyxyxY v XXYYYXyXXYYYXyXyXYYYXy nonsing 1 sing False shapes {('SSS', '3w3'): 1}
+W xxxyXXYYXXyxyxYYXYxxyyxYY u xyxYxYxYxY v XXXYYxxxyXYYxxxyXYYxxxy nonsing 8 sing False shapes {('SSSC', '33w3'): 8}
+W xxxyXXYYXXyxyxYYXYxxyyxYY u xyxYxYxYxY v XXXyyXXyyxYXXXyyxYXXXyyxY nonsing 32 sing False shapes {('SSSC', '33w3'): 16, ('SSSB', '33w3'): 16}
+W xxxyXXYYXXyxyxYYXYxxyyxYY u xyxYxYxYxY v XXXyyXYYxxxyXYYxxxyXYYxyyxY nonsing 8 sing False shapes {('SSCCS', '3333w'): 8}
+W xxxyXXYYXXyxyxYYXYxxyyxYY u xyxYxYxYxY v XXXyyXYYxxxyXYYxyyxYXXXyyxY nonsing 8 sing False shapes {('SCCSS', '3333w'): 8}
+W xxxyXXYYXXyxyxYYXYxxyyxYY u xyxYxYxYxY v XXXyyXyyxYXXXyyxYXXXyyxY nonsing 24 sing False shapes {('SSSC', '33w3'): 16, ('SSSB', '33w3'): 8}
+W xxxyXXYYXXyxyxYYXYxxyyxYY u xyxYxYxYxY v XXXyyxYXXXyyxYXXXyyxYXyxxY nonsing 16 sing False shapes {('SSCS', '33w3'): 8, ('SSBS', '33w3'): 8}
+W xxxyXXYYXXyxyxYYXYxxyyxYY u xyxYxYxYxY v XXXyyxYXXXyyxYXXXyyxYYxyyxY nonsing 8 sing False shapes {('SSCCS', '3w333'): 8}
+W xxxyXXYYXXyxyxYYXYxxyyxYY u xyxYxYxYxY v XXXyyxYXXXyyxYXXXyyxxY nonsing 12 sing False shapes {('SSS', '3w3'): 4, ('SSCS', '33w3'): 8}
+W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XXXYxxxYYXyXYXYYXyXYXYYXyXY nonsing 1 sing False shapes {('SSS', '33w'): 1}
+W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XXXyxyxYxyyxyxYxyyxyxYxyy nonsing 3 sing False shapes {('SSS', '33w'): 1, ('SSSC', '33w3'): 2}
+W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XXXyyxxyxYxyyxyxYxyyxyxYxyy nonsing 1 sing False shapes {('SSS', '33w'): 1}
+W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XXYxyyxyxYxyyxyxYxyyxyxYxyy nonsing 3 sing False shapes {('SSSC', '33w3'): 2, ('SSSB', '33w3'): 1}
+W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XXyyxyxYxyyxyxYxyyxyxYxyy nonsing 2 sing False shapes {('SSSC', '33w3'): 2}
+W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XYXYYXYYXYYXyXYXYYXyXYXYYXy nonsing 0 sing True shapes {}
+W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XYXYYXyXYXYYXyXYXYYXyXYXYYY nonsing 0 sing True shapes {}
+W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XYXYYXyXYXYYXyXYXYYXyXYXYxY nonsing 0 sing True shapes {}
+W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XYXYYXyXYXYYXyXYXYYXyxYYYXy nonsing 2 sing False shapes {('SSCCS', '333w3'): 2}
+W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XYXYYXyXYXYYXyXYXYYYYXy nonsing 2 sing False shapes {('SSCS', '33w3'): 2}
+W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XYXYYXyXYXYYXyXYXYYxYYXYYXy nonsing 2 sing False shapes {('SSCCS', '333w3'): 2}
+W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XYXYYXyXYXYYXyXYXYxYYXy nonsing 2 sing False shapes {('SSCS', '33w3'): 2}
+W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XYXYYXyXYXYYXyXYXYxYxYYXy nonsing 2 sing False shapes {('SSCCS', '333w3'): 2}
+W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XYXYYXyXYXYYXyXYXYxYxyXYYXy nonsing 2 sing False shapes {('SSCCCS', '333333'): 2}
+W xxxxyxYxyyXXXyyyyxYXXXYYYY u xyyyyxY v XYXYYXyXYXYYXyXYXYxYxyxYYXy nonsing 2 sing False shapes {('SSCCS', '333w3'): 2}
+W xxxxxxyXXXXXyyyxYxyy u xyyyyxY v XYYXyXYYYXYYYXyXYYYYYXyXYYY nonsing 3 sing False shapes {('SCSS', '3w33'): 2, ('SCCSS', '33333'): 1}
+W xxxxyyxYYxYXXXyyxYxyxYXyXYY u xxxxxxYxY v XXXyXyyXYYXyXyyXYYXyXyyXYY nonsing 12 sing False shapes {('SSS', '33w'): 4, ('SSSC', '33w3'): 8}
+W xxxxxyXXXyyxyxYXXXy u xyxyyyyyy v XXXyyxyXXyyxyxYYXYXYYxxxYxy nonsing 6 sing False shapes {('SCSS', '3w33'): 6}
+W xxxxyXXXXyyXXYxYxyxyxYY u xyxyxyxyxY v XXYxYxyxyXYxYxyxyXYxYxyxyyy nonsing 3 sing False shapes {('SSS', '3w3'): 3}
+W xxxxyyxxYYYXXXyyXYxYY u xyxYxYxYxY v XXYYXyyxyyyXXYYXyyyXXYYXyyy nonsing 5 sing False shapes {('SSSC', '333w'): 5}
+W xxxyXXyxyyxYXYxxYXyXYXyy u xyxyyyyyy v XXXYYxyxYXXYYxyxYXXYYxyxYXY nonsing 5 sing False shapes {('SSCS', '33w3'): 5}
+W xxxyXXyxyyxYXYxxYXyXYXyy u xyxyyyyyy v XXYXXYYxyxYXXYYxyxYXXYYxyxY nonsing 10 sing False shapes {('SSSC', '333w'): 5, ('SSSB', '333w'): 5}
+W xxxxxyXXXYYXyXYYxxyyxyy u xyxyxyxyxY v XXyyxYXYYXXyyxYYYXXyyxYYY nonsing 1 sing False shapes {('SSS', '33w'): 1}
+W xxxxxxyxyyXYxYxyXYXXXXXXy u xyyyyxY v XYxYxyyyXYxYxyyyXYxYxyyyyy nonsing 8 sing False shapes {('SSCS', '33w3'): 8}
+W xxxxxxyXXXXyxyxYYXy u xyxyxyxyxY v XYXYXYxyyXYXYXYxyyXYXYYxyy nonsing 1 sing False shapes {('SSS', '3w3'): 1}
+W xxxyxYXyXYXyyxYYxyxYxyXXYXY u xxxxYXY v XXXyxyxYXXXyxyxYXXXyxyxYXXY nonsing 24 sing False shapes {('SSCS', '33w3'): 16, ('SSBS', '33w3'): 8}
+W xxxyxYXyXYXyyxYYxyxYxyXXYXY u xxxxYXY v XXXyxyxYXXXyxyxYXXXyxyxYY nonsing 8 sing False shapes {('SSCS', '33w3'): 8}
+W xxxyxYXyXYXyyxYYxyxYxyXXYXY u xxxxYXY v XXXyxyxYXXXyxyxYXXXyxyxxYXY nonsing 8 sing False shapes {('SSS', '3w3'): 8}
+W xxxxyxyyXyXYYYXXXXyyXXXyxYY u xyxYxYxYxY v XYYYXyxyyXyXYYxyyXyXYYxyyXy nonsing 1 sing False shapes {('SSS', '33w'): 1}
+W xxxxxxxyxyyyyxxYYXXXXXXXY u xyxyxyxyxY v XXYYYYXyXXYYYYXyXXYYYYXyXyy nonsing 1 sing False shapes {('SSCS', '33w3'): 1}
+W xxxxxxxxyxYxYYXyXXXXY u xxYxxYxxYxyxY v XYXYxyyXyXYxyxYxYYXyXYxyyXy nonsing 1 sing False shapes {('SSS', '33w'): 1}
+W xxxxyXXXXyyXYXXYxYXYYYxyxYY u xyxyyyyyy v XXYxYXYYYXYxYXYYYXYxYXYYY nonsing 12 sing False shapes {('SSS', '33w'): 4, ('SSSC', '333w'): 8}
+W xxxxyXXXXyyXyyyXyXYXyxYYxYY u xYxYxYxYxYYY v XYXYxyxYxYXYxyxYxYXYxyxYxY nonsing 5 sing False shapes {('SSSC', '333w'): 5}
+W xxxyXXYYXXXYYXyXYYxYXyxyy u xyxyxyxyxY v XXYYXyXYYxYxyXyyxYYxyXyyxY nonsing 1 sing False shapes {('SSS', 'w33'): 1}
+W xxxyXXYYXXXYYXyXYYxYXyxyy u xyxyxyxyxY v XYYxYXyXyXYYxYXyyXYYxYXyy nonsing 1 sing False shapes {('SSS', '33w'): 1}
+W xxxyXXYYXXXYYXyXYYxYXyxyy u xyxyxyxyxY v XYYxYXyxyyyXYYxYXyyXYYxYXyy nonsing 4 sing False shapes {('SSS', '33w'): 1, ('SSSC', '33w3'): 3}
+W xxxxxxxyXXXyyxYYXXy u xyxyxyxyxY v XXyXYxxyyXYYXYxxyyXYYXyyxYY nonsing 2 sing False shapes {('SSS', 'w33'): 2}
+W xxxyXyyxxyxYYYXXyyyXYXXYYXY u xxyxyyxxyxYYYxyyyXYXXYY v XXXyxxYXXXyxxYXXXyxyyxxYxY nonsing 3 sing False shapes {('SSS', '3w3'): 3}
+W xxxxyXyyXXXYYXXYYXY u xyxyxyxyxY v XXXXyyXyyXXXYYxYYxYXXXYYYxY nonsing 1 sing False shapes {('SSCS', '333w'): 1}
+W xxxxyXyyXXXYYXXYYXY u xyxyxyxyxY v XXXXyyxxxyXyyXyyxxxYYxYYYxY nonsing 1 sing False shapes {('SSSC', '33w3'): 1}
+W xxxxxxyXXXXXYxYYXXyXYXy u xyxyxyxyxY v XXyXYXyXYYYXXyXYYYXXyXYYY nonsing 6 sing False shapes {('SSSC', '333w'): 1, ('SSSC', '33w3'): 3, ('SSSB', '33w3'): 2}
+W xxxxxyXXXXXyyXYYXYxYxxYY u xYxYYYYYY v XXyXyxyyXyXyxyyXyXyxyyxYXyy nonsing 3 sing False shapes {('SSS', '3w3'): 3}
+W xxxxxxyXyxyXXXXyyyxYYXyXYYY u xyyyyxY v XXYXYxYXXYXYxYXXYXYxYYYXYxY nonsing 6 sing True shapes {('SSCCS', '333w3'): 3, ('SSBCS', '333w3'): 3}
+W xxxyXYYxyxYYXXyyXYXyyXY u xxyxYYxyxYYxyyXYXyy v XXXyxYXYxxxyXXYxyxxYXXXyxxY nonsing 6 sing False shapes {('SCCSS', '3333w'): 6}
+W xxxxxyXXyXyxYYXXXXXYxyyy u xYxYYYYYY v XXXyXyxYXXyxyXYxYxxyXYxYxxY nonsing 1 sing False shapes {('SCCSS', '3333w'): 1}
+W xxxxyXyXYYxYXXXXYYxyyXXXyyy u xyxYxYxYxY v XXXXYYxyyXXXyxyyXXXyxyyXXXy nonsing 1 sing False shapes {('SSS', '33w'): 1}
+W xxxxxxyXyyyyXXXyxYY u xyxyxyxyxyyy v XXXXXXYYYYxYXXXYYYYxYXyXYxY nonsing 1 sing False shapes {('SSCS', '333w'): 1}
+W xxxyXXXyyyXYXyXYxxxYXY u xyxYYYY v XXyyyXYXyXyyXYXyXyyXYXyXyyy nonsing 8 sing False shapes {('SSSCC', '33333'): 8}
+W xxxyXXXyyyXYXyXYxxxYXY u xyxYYYY v XYXyXyyXYXyXyyXYXyXyyXyyXyy nonsing 0 sing True shapes {}
+W xxxxxxxyXXXXYYYYXYXyy u xyxYYYY v XXYYxyxyyXYYXYXyyXYYxyxyyyy nonsing 1 sing False shapes {('SCSS', 'w333'): 1}
+W xxxxxxxxyXXXXYXYxyyXy u xyxyxyxyxY v XXXYXYxyyXXYxyyXyxYxYYXyxxY nonsing 2 sing False shapes {('SSSC', '333w'): 2}
+W xxxxxxxxyXXXXYXYxyyXy u xyxyxyxyxY v XYXYxyyXyXYxYYXyxyXYxYYXyxy nonsing 2 sing False shapes {('SSS', '3w3'): 1, ('SSCS', '3w33'): 1}
+W xxxxxxyXXXXXyyyXyXY u xYxYYYYYY v XXyxYxYYYXXyxYxYYxYXyxYxYYY nonsing 2 sing False shapes {('SSCS', '33w3'): 2}
+W xxxxxxyXXXXXyyyXyXY u xYxYYYYYY v XXyxYxYYYXyxYxYYYXXyxYxYYxY nonsing 2 sing False shapes {('SSSC', '333w'): 2}
+W xxxxxxyXXXXXyyyXyXY u xYxYYYYYY v XXyxYxYYYXyxYxYYYXyxYxYYY nonsing 4 sing False shapes {('SSS', '33w'): 1, ('SSS', '333'): 1, ('SSS', '3w3'): 1, ('SSS', 'w33'): 1}
+W xxxxxxyXXXXXyyyXyXY u xYxYYYYYY v XYXyxYxYYYXyxYxYYYXyxYxYY nonsing 1 sing False shapes {('SSSC', '33w3'): 1}
+W xxxxxxyXXXXXyyyXyXY u xYxYYYYYY v XYxYYXyxYxYYYxyyyXyXYxyyyXy nonsing 1 sing False shapes {('SSSC', '33w3'): 1}
+W xxxxxyxyXYYXXXXyxYYYYxyyyXY u xxxxYXY v XXXXyxyxyXYYxyxyXYYxyxyXYY nonsing 1 sing False shapes {('SSS', '33w'): 1}
+W xxxxxyxyXYYXXXXyxYYYYxyyyXY u xxxxYXY v XXYxyxyXYYxyxyXYYxyxyXYY nonsing 1 sing False shapes {('SSSC', '33w3'): 1}
+W xxxxxyxyXYYXXXXyxYYYYxyyyXY u xxxxYXY v XYXyyxYXYXyyxYXYXyyxYxyyxY nonsing 2 sing False shapes {('SSCS', '33w3'): 1, ('SSBS', '33w3'): 1}
+W xxxxxxxyXXXXYXYYYYXy u xYxYYYYYY v XXYYYYXyXYxyyyyxyXXYxyyyyxy nonsing 1 sing False shapes {('SSSC', '33w3'): 1}
+W xxxyXyxxyXYYYXyXYXXYxYXy u xyyyyxY v XXYYYXYYYXyXXYYYXyXXYYYXy nonsing 3 sing False shapes {('SSSC', '333w'): 2, ('SSSB', '333w'): 1}
+W xxxyXyxxyXYYYXyXYXXYxYXy u xyyyyxY v XXYYYXyXXYYYXyXYxxyXYYYXy nonsing 1 sing False shapes {('SSS', '3w3'): 1}
+W xxxxxxxyxYYYYXXXXXXYYxyyy u xyxYxYxYxY v XXXXXXXyyyyXYXyyyyXYXyxyXY nonsing 1 sing False shapes {('SSCS', '333w'): 1}
+W xxxxxxxyxYYYYXXXXXXYYxyyy u xyxYxYxYxY v XXXYXYXyyyyXYXyyyyXYXyyyyXY nonsing 3 sing False shapes {('SSSCC', '33w33'): 3}
+W xxxxxxxyxYYYYXXXXXXYYxyyy u xyxYxYxYxY v XYXYYYXYXyyyyXYXyyyyXYXyyyy nonsing 1 sing False shapes {('SSSCC', '33w33'): 1}
+W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XXyXYYYYXyXYYYYXyXYYYY nonsing 1 sing False shapes {('SSSC', '33w3'): 1}
+W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XXyxyXYYYYXyXYYYYXyXYYYYXY nonsing 2 sing False shapes {('SSSC', '333w'): 2}
+W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XYXYXyXYYYYXyXYYYYXyXYYYY nonsing 1 sing False shapes {('SSSC', '33w3'): 1}
+W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XYXyxyyyyxYYYXyXYYYYXyXYYYY nonsing 2 sing False shapes {('SCSS', 'w333'): 2}
+W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XYXyxyyyyxYYxyyXYYYYXyXYYYY nonsing 3 sing False shapes {('SSS', 'w33'): 1, ('SCSS', '3w33'): 2}
+W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XYXyxyyyyxYxyXYYYYXyXYYYY nonsing 1 sing False shapes {('SCSS', '3w33'): 1}
+W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XYXyxyyyyxYxyyyyxYYxyyXYYYY nonsing 3 sing False shapes {('SSS', '3w3'): 1, ('SSCS', '33w3'): 2}
+W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XYXyxyyyyxYxyyyyxYxyXYYYY nonsing 1 sing False shapes {('SSCS', '33w3'): 1}
+W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XYXyyXYYYYXYYXyXYYYYXyXYYYY nonsing 2 sing False shapes {('SCSS', 'w333'): 2}
+W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XYXyyXYYYYXyXYYYYXYYXyXYYYY nonsing 2 sing False shapes {('SSCS', '3w33'): 2}
+W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XYXyyXYYYYXyXYYYYXyXYYYY nonsing 6 sing False shapes {('SSS', '33w'): 1, ('SSS', '333'): 1, ('SSS', '3w3'): 1, ('SSSC', '33w3'): 2, ('SSS', 'w33'): 1}
+W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XYXyyXYYYYXyXYYYYXyXYYYYXYY nonsing 2 sing False shapes {('SSSC', '33w3'): 2}
+W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XYYYXyXYYYYXyXYYYYXyXYYYYXy nonsing 9 sing True shapes {('SSSCC', '3333w'): 1, ('SSSCC', '333w3'): 4, ('SSSBC', '333w3'): 3, ('SSSCB', '333w3'): 1}
+W xxxxxxxyxyyyyxYYXXXXXXy u xyxyxyxyxyyy v XYYYYXyXYYYYXyXYYYYXyxyy nonsing 1 sing False shapes {('SSCS', '33w3'): 1}
+W xxxxyxYYxyXXXyxyyxyXYYXY u xxyxxyxxyxYxy v XXXyyxxyxYYxyxyxYYxyxyxYYxy nonsing 3 sing False shapes {('SSSC', '333w'): 3}
+W xxxxxxyXXXXXXyyyXYXYYxYYYY u xyxyyyyyy v XYXYXYXYYxYXYXYYxYXYXYYxY nonsing 18 sing True shapes {('SSSC', '333w'): 5, ('SSSB', '333w'): 5, ('SSSCC', '333w3'): 8}
+W xxxxxxyXXXXXXyyyXYXYYxYYYY u xyxyyyyyy v XYXYYxYXYXYYxYXYXYYxYXy nonsing 5 sing False shapes {('SSCS', '33w3'): 5}
+W xxxxyxyyyxYxYXXXXyyXXYxYY u xyxyxyxyxY v XXXXXyXYYYXXyXYYYXXyXYYYXY nonsing 2 sing False shapes {('SSS', '33w'): 1, ('SSSC', '33w3'): 1}
+W xxxxyxyyyxYxYXXXXyyXXYxYY u xyxyxyxyxY v XXXYXyXYYYXXyXYYYXXyXYYYXXy nonsing 1 sing False shapes {('SSSCC', '3333w'): 1}
+W xxxxyxyyyxYxYXXXXyyXXYxYY u xyxyxyxyxY v XXXyXYYYXXyXYYYXXyXYYYXXyXY nonsing 0 sing True shapes {}
+W xxxxyxyyyxYxYXXXXyyXXYxYY u xyxyxyxyxY v XXYXXyXYYYXXyXYYYXXyXYYYXXy nonsing 0 sing True shapes {}
+W xxxxyxyyyxYxYXXXXyyXXYxYY u xyxyxyxyxY v XXyXXyXYYYXXyXYYYXXyXYYY nonsing 2 sing False shapes {('SSSC', '333w'): 1, ('SSSB', '333w'): 1}
+W xxxxyxyyyxYxYXXXXyyXXYxYY u xyxyxyxyxY v XXyXYXyXYYYXXyXYYYXXyXYYY nonsing 2 sing False shapes {('SSSC', '333w'): 1, ('SSSB', '333w'): 1}
+W xxxxyxyyyxYxYXXXXyyXXYxYY u xyxyxyxyxY v XXyXYYYXXyXYYYXYXXyXyXYYY nonsing 1 sing False shapes {('SSS', '3w3'): 1}
+W xxxxxyXXXyxYXyyXYXXY u xyxYYYY v XXYXyxxyxYYxyxyxYYxyXYXyyXY nonsing 5 sing False shapes {('SSS', '3w3'): 2, ('SSCS', '3w33'): 3}
+W xxxxxyXXXyxYXyyXYXXY u xyxYYYY v XYXYXYxyxyxYYxyxyxYYxyXYXyy nonsing 1 sing False shapes {('SSSCC', '3w333'): 1}
+W xxxxyxYYYYXXYYYxyyy u xxxYxYxYxYxY v XXXXYYxYxxxxyxYxxxxyxYYXyXY nonsing 2 sing False shapes {('SSCSC', '3w333'): 1, ('SSCSC', '33w33'): 1}
+W xxxxyxYYYYXXYYYxyyy u xxxYxYxYxYxY v XXXXyXyyyyXYXXyyyyXYXXyxyXY nonsing 1 sing False shapes {('SSCSC', '3333w'): 1}
+W xxxxyxxxYYYYXyXYxyyyyXXyy u xxxxyXy v XXXXYYXYXXXXYYXYXXXXYYxxYXY nonsing 8 sing False shapes {('SSS', '3w3'): 3, ('SSCS', '3w33'): 5}
+W xxxxxyXYYYxyXXXXXyy u xxxxxyXyyXXXXXy v XXyXYYYxyyXYYYxyyXYYYxyxY nonsing 1 sing False shapes {('SSSCC', '33333'): 1}
+W xxxxxxxyxYxYYXyXXXXXY u xyxYxYxYxY v XYXYxyyXyXYXYxyyXyXYYxyyXy nonsing 1 sing False shapes {('SSS', '3w3'): 1}
+W xxxxxxxyxYxYYXyXXXXXY u xyxYxYxYxY v XYXYxyyXyXYXyxYxYYXyxYxyyXy nonsing 1 sing False shapes {('SSS', '3w3'): 1}
+W xxxxxyXXXYYXyyXYYxyxxyy u xyxyxyxyxY v XXXYXyyxYYXYXyyxYYXYXyyxYY nonsing 1 sing False shapes {('SSSC', '333w'): 1}
+W xxxxxyXXXYYXyyXYYxyxxyy u xyxyxyxyxY v XXYXyyxYYXYXyyxYYXYXyyxYY nonsing 2 sing False shapes {('SSS', '33w'): 1, ('SSSC', '333w'): 1}
+W xxxxxyXXXYYXyyXYYxyxxyy u xyxyxyxyxY v XYXyyxYYXYXyyxYYXYXyyxYYxyy nonsing 1 sing False shapes {('SSS', '33w'): 1}
+W xxxxxxyxYYYYXXXXYYXYxyy u xYxYxYxYxYYY v XXyyxyyyyXYXXyyyyXYXXyyyyXY nonsing 1 sing False shapes {('SSSC', '333w'): 1}
+W xxxxyXXXXyyyxxyXYXyXyXYYY u xYxYxYxYxYYY v XXYYxYxyxYXYxYxyxYXYxYxyxY nonsing 4 sing False shapes {('SSS', '33w'): 4}
+W xxxxyXXXXyyyxxyXYXyXyXYYY u xYxYxYxYxYYY v XYXYxYxyxYXYxYxyxYXYxYxyxY nonsing 12 sing False shapes {('SSSC', '33w3'): 12}
+W xxxxxyXXXXyyyyxxyyXYXYYY u xyxyyyyyy v XXYXXYxyxYYXXYxyxYYXXYxyxYY nonsing 2 sing False shapes {('SSSC', '33w3'): 2}
+W xxxxyxyXyXyXYYXXXXYYYYxyyyy u xyXyXyXyXy v XXyxYxYxYXyxYxYxYXyxYxYxYXY nonsing 8 sing False shapes {('SSS', '33w'): 3, ('SSSC', '33w3'): 5}
+W xxxxxyxYYXXXXyyXYXyyxxYYxYY u xyxYxYxYxY v XXYYxyXyyXXYYxyyyXXYYxyyy nonsing 1 sing False shapes {('SSS', '33w'): 1}
+W xxxxxxyXXXXyXYYxxyy u xyxyxyxyxY v XXyyxYXYYXXyyxYYYXXyyxYYY nonsing 4 sing False shapes {('SSS', '33w'): 1, ('SSS', '333'): 1, ('SSS', '3w3'): 1, ('SSS', 'w33'): 1}
+W xxxxxxyXXXXXXyyxyyyXYXYYY u xyxYYYY v XXyxyxYYYXyxyxYYYXyxyxYYY nonsing 5 sing False shapes {('SSSC', '33w3'): 5}
+W xxxxxxyXXXXXXyyxyyyXYXYYY u xyxYYYY v XYXYxyyxyyyXYXYxyyyXYXYxyyy nonsing 20 sing False shapes {('SSSC', '333w'): 15, ('SSSB', '333w'): 5}
+W xxxxxyXXXXXyyxyyXXYYXyXYY u xyxYxYxYxY v XXYYXyyyXXYYXyyyXXYYXyyyxyy nonsing 13 sing False shapes {('SSS', '3w3'): 3, ('SSCS', '33w3'): 10}
+W xxxxyxyXyxyyXXXXYxxxYXXXy u xyxyyyyyy v XYXYYXYxYXYYYXYxYXYYYXYxY nonsing 8 sing False shapes {('SSS', '33w'): 8}
+W xxxxyxyXyxyyXXXXYxxxYXXXy u xyxyyyyyy v XYYXYYYXYxYXYYYXYxYXYYYXYxY nonsing 22 sing False shapes {('SSSC', '33w3'): 22}
+W xxxxyxyXyxyyXXXXYxxxYXXXy u xyxyyyyyy v XYYXYxYXYYYXYxYXYYYXYxYXYYY nonsing 44 sing False shapes {('SSSC', '333w'): 22, ('SSSB', '333w'): 22}
+W xxxxyXXXXyxyXyyyxyxYYXY u xyxyyyyyy v XXyyyxyxYXyyyxyxYXyyyxyxY nonsing 8 sing False shapes {('SSSC', '333w'): 8}
+W xxxxyXXXXyxyXyyyxyxYYXY u xyxyyyyyy v XYXYYYxYxyyXYXYYYxyXYXYYYxy nonsing 4 sing False shapes {('SSS', '33w'): 4}
+W xxxxyXXXXyxyXyyyxyxYYXY u xyxyyyyyy v XYXYYYxyXYXYYYxyXYXYYYxyxyy nonsing 12 sing False shapes {('SSS', '3w3'): 4, ('SSCS', '33w3'): 8}
+W xxxxxxyXXXXXXyxyxxYXyyXY u xyxyyyyyy v XXYXYXyxyxxYXyyyxxYXyyxYYxy nonsing 4 sing False shapes {('SSS', '3w3'): 4}
+W xxxxxxyXXXXXXyxyxxYXyyXY u xyxyyyyyy v XXYYYYXYYYYxyXXYYYxyXXYYYxy nonsing 0 sing True shapes {}
+W xxxxxyyxxyXXXYYXyyy u xyxyxyxyxyyy v XXXYYXyXXYxyyxxxYxxxyyxxyXy nonsing 6 sing False shapes {('SSSC', '333w'): 6}
+W xxxxxyyxxyXXXYYXyyy u xyxyxyxyxyyy v XXXYYXyXYxyyxxxYxxyyxxyXy nonsing 1 sing False shapes {('SSSC', 'w333'): 1}
+W xxxxxxxyXXXXXyyXYXyXYY u xyxYYYY v XXYXyXYYxyyxYxyxYYXyyxYxyxY nonsing 2 sing False shapes {('SSSC', '33w3'): 2}
+W xxxxxxxyXXXXXyyXYXyXYY u xyxYYYY v XXyyxYxyxyXYXyXYYXyyxYxyxYY nonsing 2 sing False shapes {('SSS', 'w33'): 2}
+W xxxxxxxyXXXXXyyXYXyXYY u xyxYYYY v XYXyXYYXyyxYxyxYYXyyxYxyxYY nonsing 1 sing False shapes {('SSS', '33w'): 1}
+W xxxxxxxyXXXXyyxYYXy u xyxyxyxyxY v XXYxyyXYYYYXyyxYYXyXYxyyXYY nonsing 1 sing False shapes {('SCSS', 'w333'): 1}
+W xxxxxyXyxYXXXXXyyxYxYYXYYY u xYxYYYYYY v XYxYxYXyxYxYYXYxYxYYXYxYxYY nonsing 11 sing False shapes {('SSSCC', '3333w'): 11}
+W xxxyXyxyXYxyyyXXyXYYxxYYYXy u xyxyxyxyXy v XXYXYxYXXYXYxYXXYxxyXYXYxY nonsing 2 sing False shapes {('SSCCS', '333w3'): 2}
+W xxxxxyXyXyxYYYXXXXXYYYYXyyy u xxxxyXy v XYxYxyyXYxYxyyXYxYxyyXYxyyy nonsing 4 sing True shapes {('SSCS', '33w3'): 2, ('SSBS', '33w3'): 2}
+W xxxxyXXXXyxYYxyxYXXY u xyxYYYY v XXYXyxxyXYXyyxYYxyxYXYYxyxY nonsing 12 sing False shapes {('SSS', 'w33'): 4, ('SCSS', '3w33'): 8}
+W xxxxyXXXXyxYYxyxYXXY u xyxYYYY v XYXyxYYxyxYXyxyXYXyyxyXYXyy nonsing 6 sing False shapes {('SCSS', 'w333'): 6}
+W xxxxxxyXXXXXYYYYXXyXyxyyyyy u xYxYYYYYY v XXyXyxyXXyXyxyXYxxYXYxYxxy nonsing 4 sing False shapes {('SSCCS', '3333w'): 4}
+W xxxxxxyXXXXYYXyXYXyy u xyxYYYY v XXyXYXyyxYYXyXYXyyxYYxyxYxy nonsing 1 sing False shapes {('SSSC', '33w3'): 1}
+W xxxxxxyXXXXXyyyXYXyXYYYYY u xxxxyXy v XYXyXYYXYXyXYYXYXyXYYXYXyy nonsing 4 sing False shapes {('SSCS', '33w3'): 2, ('SSBS', '33w3'): 2}
+W xxxxxxyXXXXXyyyXYXyXYYYYY u xxxxyXy v XYXyXYYXYXyXYYXYXyXYYXyyXYY nonsing 0 sing True shapes {}
+W xxxxyxYYxyXXXyxyXyxYXY u xxyxxyxxyxYxy v XYXYXyyXYXYXyyXYXYXyyXYXYxY nonsing 0 sing True shapes {}
+W xxxxxxxyXXXyyxyyXXY u xyxyxyxyxyyy v XXYXyxxYYXYYXyxxYYXYYXyyxyy nonsing 2 sing False shapes {('SCSS', 'w333'): 1, ('SSS', 'w33'): 1}
+W xxxxxxxyXXXyyxyyXXY u xyxyxyxyxyyy v XXYXyxxYYXYYYXyxxYYXYXyyxyy nonsing 2 sing False shapes {('SCSS', '33w3'): 2}
+W xxxxxxxyxxYXYYxYXXXXXXy u xyxYxYxYxY v XXXyyxyXXXyyxyXXYYXYYXXyyxy nonsing 2 sing False shapes {('SSCCS', '3w333'): 2}
+W xxxxxxxyxxYXYYxYXXXXXXy u xyxYxYxYxY v XXXyyxyXXYXyxxYXYYxYXyXyyxy nonsing 9 sing False shapes {('SSS', '3w3'): 3, ('SSCS', '3w33'): 6}
+W xxxxxxxyxxYXyyxYXXXXXXy u xyxyxyxyxY v XXXYYXYYxyXXXYYxyXXXYYxy nonsing 3 sing False shapes {('SSSC', '333w'): 2, ('SSSB', '333w'): 1}
+W xxxxxxxyxxYXyyxYXXXXXXy u xyxyxyxyxY v XXXYYXYYxyXXXYYxyXXYXyXYYxy nonsing 6 sing False shapes {('SSSC', '333w'): 4, ('SSSB', '333w'): 2}
+W xxxxxxxyxxYXyyxYXXXXXXy u xyxyxyxyxY v XXXYYxyXXXYYxyXXXYxxxyXYYxy nonsing 3 sing False shapes {('SSCS', '33w3'): 2, ('SSCS', '3w33'): 1}
+W xxxxxxxyxxYXyyxYXXXXXXy u xyxyxyxyxY v XXXYYxyXXXYYxyXXYXyXYYXYYxy nonsing 6 sing False shapes {('SSCS', '33w3'): 4, ('SSBS', '33w3'): 2}
+W xxxxxxxyxxYXyyxYXXXXXXy u xyxyxyxyxY v XXXYYxyXXXYYxyXXYxYxyyXYYxy nonsing 1 sing False shapes {('SSCCS', '333w3'): 1}
+W xxxxxxxyxxYXyyxYXXXXXXy u xyxyxyxyxY v XXXYYxyXXXYYxyXXYxxyXXYYxy nonsing 1 sing False shapes {('SSCCS', '33333'): 1}
+W xxxxxxxyxxYXyyxYXXXXXXy u xyxyxyxyxY v XXXYYxyXXXYYxyXXYxxyXYYxy nonsing 4 sing False shapes {('SSS', '3w3'): 1, ('SSCS', '33w3'): 3}
+W xxxxxxxyxxYXyyxYXXXXXXy u xyxyxyxyxY v XXXYYxyXXXYYxyXXYxyXYYxy nonsing 6 sing False shapes {('SSS', '33w'): 1, ('SSS', '333'): 1, ('SSS', '3w3'): 1, ('SSCS', '33w3'): 2, ('SSS', 'w33'): 1}
+W xxxxxxxyxxYXyyxYXXXXXXy u xyxyxyxyxY v XXXYYxyXXYxyxxYXyyxYXyXYYxy nonsing 6 sing False shapes {('SSS', '3w3'): 2, ('SSCS', '3w33'): 4}
+W xxxxxxyXXXXXyyyXyXYXY u xYxYxYxYxYYY v XYXYXyxyxYxYYxyxYxYYXyyXy nonsing 1 sing False shapes {('SSCS', '3w33'): 1}
+W xxxxxxyXXXXXyyyXyXYXY u xYxYxYxYxYYY v XYXYXyxyxYxYYxyxYxYYXyyyXy nonsing 1 sing False shapes {('SSS', '3w3'): 1}
+W xxxxxxyXXXXXyyyXyXYXY u xYxYxYxYxYYY v XYXYXyxyxYxYYxyxYxYYYXyyyXy nonsing 3 sing False shapes {('SSS', '3w3'): 1, ('SSCS', '33w3'): 2}
+W xxxxxxyXXXXXyyyXyXYXY u xYxYxYxYxYYY v XYXYXyxyxYxYYxyyyyXyXYXyyXy nonsing 2 sing False shapes {('SCSS', '3w33'): 2}
+W xxxxxyXXXYxYXYYYXy u xYxYYYYYY v XXXXYxyyyXXXXYxyyyyxYxyyyxy nonsing 2 sing False shapes {('SSCS', '333w'): 2}
+W xxxxxyXyyyyXXyyXYxxYY u xyxyxyxyxyyy v XXXXXYYYYxYXXXYYYYxYXXyXYxY nonsing 1 sing False shapes {('SSCS', '333w'): 1}
+W xxxxxxxyxyXYYxYXXXXXY u xyxYxYxYxY v XYXyXyyxYXYXyXyyxYXYxyXyyxY nonsing 3 sing False shapes {('SSS', '3w3'): 1, ('SSCS', '33w3'): 2}
+W xxxxxxxyxyXYYxYXXXXXY u xyxYxYxYxY v XYXyXyyxYXYXyxyXYYxYxyXyyxY nonsing 2 sing False shapes {('SSS', '3w3'): 1, ('SSCS', '33w3'): 1}
+W xxxxxxxyxyXYYxYXXXXXY u xyxYxYxYxY v XYXyXyyxYXYxyxyXYYxYXyXyyxY nonsing 4 sing False shapes {('SSS', '33w'): 1, ('SSS', '3w3'): 1, ('SSCS', '3w33'): 1, ('SSSC', '333w'): 1}
+W xxxxxxxyxYYXyyXXXXy u xyxyxyxyxY v XXYYxyyXYXXYYxyyXYXYYxyyXY nonsing 1 sing False shapes {('SSS', '3w3'): 1}
+W xxxxxxxyxYYXyyXXXXy u xyxyxyxyxY v XXYYxyyXYXXYYxyyXYYYxyyXY nonsing 1 sing False shapes {('SSS', '3w3'): 1}
+W xxxxxxxyxYYXyyXXXXy u xyxyxyxyxY v XXYYxyyXYXyxYYXyyXYYYYxyyXY nonsing 1 sing False shapes {('SSCS', '33w3'): 1}
+W xxxxxxxyxYYXyyXXXXy u xyxyxyxyxY v XXYYxyyXYXyxYYXyyyxYYYxyyXY nonsing 1 sing False shapes {('SSCS', '33w3'): 1}
+W xxxxxxxyxYYXyyXXXXy u xyxyxyxyxY v XXYYxyyXYxyxYYXyyXYYxyyXY nonsing 2 sing False shapes {('SSS', '33w'): 1, ('SSS', '3w3'): 1}
+W xxxxxxxyxYYXyyXXXXy u xyxyxyxyxY v XXYYxyyXYxyxYYXyyyXYYYxyyXY nonsing 1 sing False shapes {('SSCS', '3w33'): 1}
+W xxxxxxxyxYYXyyXXXXy u xyxyxyxyxY v XYXYYxyyXYxyxYYXyyXYYxyy nonsing 1 sing False shapes {('SSS', '33w'): 1}
+W xxxxxxxyxYYXyyXXXXy u xyxyxyxyxY v XYXyXYYYxyyXYxyxYYXyyXYYxyy nonsing 1 sing False shapes {('SSSC', '33w3'): 1}
+W xxxxxxxyxYYXyyXXXXy u xyxyxyxyxY v XYXyxYYXyyXYYxyxYYXyyXYYxyy nonsing 3 sing False shapes {('SCSS', '3w33'): 2, ('SBSS', '3w33'): 1}
+W xxxxxxxyxYYXyyXXXXy u xyxyxyxyxY v XYXyxYYXyyXYYxyyXYXyxYYYxyy nonsing 2 sing False shapes {('SSCS', '33w3'): 1, ('SSBS', '33w3'): 1}
+W xxxxyxyyXyxxYXXXXyyyxYYYY u xyxyxyxyxY v XXXYxYYXXXYxYYXXyyXyyXXYxYY nonsing 2 sing False shapes {('SSCCS', '333w3'): 2}
+W xxxyxYYXyxyXXYYXXyxxxyy u xyxyxyxyxY v XYXYXYxyyXYXYXYxyyXYYXYxyy nonsing 2 sing False shapes {('SSS', '3w3'): 2}
+W xxxyxYYXyxyXXYYXXyxxxyy u xyxyxyxyxY v XYXYXYxyyXYXYXYxyyXYxYXYxyy nonsing 2 sing False shapes {('SSS', '3w3'): 2}
+W xxxxyXYXyyxYXXXXYYxYxYYxxyy u xyxYxYxYxY v XXXXXyyXXyyXyXXXyyXyXXXyyXy nonsing 3 sing False shapes {('SSSCC', '3333w'): 3}
+W xxxxyXYXyyxYXXXXYYxYxYYxxyy u xyxYxYxYxY v XXXXXyyXyXXXyyXyXXXyyXy nonsing 3 sing False shapes {('SSSC', '333w'): 3}
+W xxxxyXYXyyxYXXXXYYxYxYYxxyy u xyxYxYxYxY v XXXXyyXyXXXyyXyXXXyyXy nonsing 4 sing False shapes {('SSSC', '33w3'): 1, ('SSSC', '333w'): 3}
+W xxxxyXYXyyxYXXXXYYxYxYYxxyy u xyxYxYxYxY v XXXXyyXyXXXyyXyXXXyyXyXXXyy nonsing 4 sing True shapes {('SSSCC', '333w3'): 3, ('SSSBC', '333w3'): 1}
+W xxxxyXYXyyxYXXXXYYxYxYYxxyy u xyxYxYxYxY v XXXyXyXXXyyXyXXXyyXyXXXyyXy nonsing 10 sing True shapes {('SSSCC', '333w3'): 6, ('SSSCB', '333w3'): 3, ('SSSBC', '333w3'): 1}
+W xxxxyXYXyyxYXXXXYYxYxYYxxyy u xyxYxYxYxY v XXXyxYXXXyyXyXXXyyXyXXXyyXy nonsing 26 sing True shapes {('SSSCCC', '333333'): 12, ('SSSCCB', '333333'): 6, ('SSSCBC', '333333'): 6, ('SSSBCC', '333333'): 2}
+W xxxxyXYXyyxYXXXXYYxYxYYxxyy u xyxYxYxYxY v XXXyxYXXyyXyXXXyyXyXXXyyXy nonsing 12 sing False shapes {('SSSCC', '3333w'): 12}
+W xxxxyXYXyyxYXXXXYYxYxYYxxyy u xyxYxYxYxY v XXXyyXyXXXyyXyXXXyyXyXXyXXy nonsing 0 sing True shapes {}
+W xxxxyXYXyyxYXXXXYYxYxYYxxyy u xyxYxYxYxY v XXXyyXyXXXyyXyXyyXXYYXXyyXy nonsing 1 sing False shapes {('SSS', '3w3'): 1}
+W xxxxyXYXyyxYXXXXYYxYxYYxxyy u xyxYxYxYxY v XXXyyXyXXXyyXyXyyXYYXXyyXy nonsing 1 sing False shapes {('SSS', '3w3'): 1}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XXYYYxyyyxyXyXyyxyXyXyyxyXy nonsing 8 sing False shapes {('SSSC', '33w3'): 5, ('SSSB', '33w3'): 3}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XXYYxYxYXYYYxyyyxyXyXyyxyXy nonsing 4 sing False shapes {('SSSC', '33w3'): 2, ('SSSB', '33w3'): 2}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XXYxyyyxyXyXyyxyXyXyyxyXyXY nonsing 5 sing False shapes {('SSSC', '33w3'): 5}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XXyXYxyyyxyXyXyyxyXyXyyxyXy nonsing 8 sing False shapes {('SSSC', '33w3'): 5, ('SSSB', '33w3'): 3}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XXyXyyxyXyXYxyyyxyXyXyyxyXy nonsing 4 sing False shapes {('SSSC', '33w3'): 2, ('SSSB', '33w3'): 2}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XXyXyyxyXyXyyxyXyXYxyyyxyXy nonsing 4 sing False shapes {('SSSC', '33w3'): 2, ('SSSB', '33w3'): 2}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XXyxyyyxyXyXyyxyXyXyyxyXyXY nonsing 5 sing False shapes {('SSSC', '333w'): 5}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XXyyxyXyXYxyyyxyXyXyyxyXyXY nonsing 4 sing False shapes {('SSS', '33w'): 2, ('SSSC', '33w3'): 2}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XXyyyyyxyXyXyyxyXyXyyxyXyXY nonsing 10 sing False shapes {('SSSC', '333w'): 10}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXYYxyyyxyXyXyyxyXyXyyxyXy nonsing 5 sing False shapes {('SSSC', '33w3'): 5}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXYxYxYXYYYxyyyxyXyXyyxyXy nonsing 2 sing False shapes {('SSSC', '33w3'): 2}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXyxYxYXYYYxyyyxyXyXyyxyXy nonsing 4 sing False shapes {('SSS', '33w'): 2, ('SSS', 'w33'): 2}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXyxYxYXYYxYxYXYYxYxyyxyXy nonsing 4 sing False shapes {('SSCS', '33w3'): 2, ('SSBS', '33w3'): 2}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXyxYxYXYYxYxYXYYxyyxyXy nonsing 2 sing False shapes {('SSCS', '33w3'): 2}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXyxYxYXYYxyyxyXyXyyxyXy nonsing 2 sing False shapes {('SCSS', '3w33'): 2}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXyyXyyyxyXyXyyxyXyXyyxyXy nonsing 3 sing False shapes {('SSSCC', '33333'): 3}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXyyxyXyXyyxyXyXyyxyXy nonsing 8 sing False shapes {('SSS', '33w'): 3, ('SSSC', '33w3'): 5}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXyyyxyXyXyXyyyxyXyXyyxyXy nonsing 1 sing False shapes {('SCCSS', '33333'): 1}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXyyyxyXyXyyxyXyXyXyyyxyXy nonsing 2 sing False shapes {('SSCCS', '33333'): 2}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXyyyxyXyXyyxyXyXyyyxyXy nonsing 3 sing False shapes {('SSS', '3w3'): 1, ('SSCS', '33w3'): 2}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXyyyxyXyXyyyxyXyXyyxyXy nonsing 4 sing False shapes {('SSS', 'w33'): 2, ('SCSS', '3w33'): 2}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYXyyyyxyXyXyyxyXyXyyxyXy nonsing 5 sing False shapes {('SSSC', '333w'): 5}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYXyyyxyXyXyyxyXyXyyxyXy nonsing 2 sing False shapes {('SSSC', '33w3'): 2}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYYXyyyxyXyXyyxyXyXYxYxYxY nonsing 2 sing False shapes {('SSCCS', '33333'): 2}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYYXyyyxyXyXyyxyXyXyxYxY nonsing 3 sing False shapes {('SSS', '3w3'): 1, ('SSCS', '33w3'): 2}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYYXyyyxyXyXyyxyXyXyyyxYxY nonsing 2 sing False shapes {('SSCS', '33w3'): 2}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYYXyyyxyXyXyyyxYxYXYYxYxY nonsing 2 sing False shapes {('SCSS', '3w33'): 2}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYYxyyXyxYxYXYYxYxYXYYxYxY nonsing 1 sing False shapes {('SSSCC', '33333'): 1}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYxYxYXYYxYxYXYYxYxYXyxYxY nonsing 20 sing True shapes {('SSCS', '33w3'): 5, ('SSCCS', '333w3'): 5, ('SSBS', '33w3'): 5, ('SSBCS', '333w3'): 5}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYxYxYXYYxYxYXYYxYxYYYxYxY nonsing 8 sing True shapes {('SSCCS', '33w33'): 8}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYxYxYXYYxYxYXYYxYxYxY nonsing 5 sing False shapes {('SSCS', '33w3'): 5}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYxYxYXYYxYxYXYYxYxYxYxY nonsing 18 sing True shapes {('SSCS', '33w3'): 5, ('SSBS', '33w3'): 5, ('SSCCS', '33w33'): 8}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYxYxYXYYxYxYXYYxYxyXYxYxY nonsing 0 sing True shapes {}
+W xxxxxyxYxYXYYYXXXXXy u xYxYYYYYY v XYYxYxYXYYxYxYXYYxYxyXyxYxY nonsing 3 sing False shapes {('SSCCCS', '333333'): 3}
+# totals {('no-singular', 'nonsing>0'): 403, ('singular', 'nonsing>0'): 26, ('singular', 'nonsing=0'): 26}
