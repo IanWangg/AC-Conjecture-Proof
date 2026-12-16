@@ -1,0 +1,41 @@
+# Round 45 track thick: Lackenby thickenability (Aut-orbit level: Whitehead-minimal representatives + Zieschang)
+# of every distinct Aut-orbit key of the public lists (results/round44_public_keys_distinct.tsv.gz).
+# Label: computed (exact test, experiments/round45_thick_test.cpp --orbit-stdin; witnesses of all positives checked by
+# experiments/round45_thick_witness_check.py = lineage W analyse_orders + own check: 24 checked, 24 valid).
+# Regenerate (ids = data-line numbers of the .tsv.gz):
+#   zcat results/round44_public_keys_distinct.tsv.gz | grep -v '^#' | awk -F'\t' '{print NR, $1}' | ./r45thick --orbit-stdin
+#
+orbits tested: 83797; level overflow: 0; Zieschang disagreements (minimal reps disagreeing): 0
+best stage: NO_TX 69805, NO_TY 10800, THICKENABLE 24, TRACE 3168
+status tag: orbits / thickenable orbits
+  AC-trivial: 77451 / 24
+  MS-benchmark: 272 / 0
+  SAIR-solved: 6569 / 1
+  SAIR-unsolved: 1155 / 0
+  unsolved(2024): 182 / 0
+
+# the thickenable orbits: id key minlen tags | witness (rep skeleton split twists dart orders)
+1 x,y 2 AC-trivial=178 | x,y skel=-1:A|B|C|D| split=0 tx=0 ty=0 [[1],[0],[3],[2]]
+3 x,xyxYY 6 AC-trivial=209;SAIR-solved=1 | x,xyxYY skel=-1:ACE|BIG|DHK|FLJ| split=0 tx=0 ty=1 [[1,11,5],[0,6,2],[10,3,8],[4,9,7]]
+11 x,xyyxYYY 8 AC-trivial=77 | x,xyyxYYY skel=-1:ACE|BIG|DHK|FLJ| split=0 tx=0 ty=3 [[1,15,7],[0,8,2],[14,3,12,5,10],[6,11,4,13,9]]
+22 x,xyxyxYYY 9 AC-trivial=16 | x,xyxyxYYY skel=-1:ACE|BIG|DHK|FLJ| split=0 tx=0 ty=2 [[1,17,5,9],[0,10,6,2],[16,3,7,12,14],[8,4,15,13,11]]
+59 x,xyxYXyyXY 10 AC-trivial=27 | x,xyxYXyyXY skel=-1:ACE|BIG|DHK|FLJ| split=0 tx=0 ty=2 [[1,19,10,16,5],[0,6,15,9,2],[11,18,3,8,13],[4,17,12,14,7]]
+61 x,xyxYxyxYY 10 AC-trivial=14 | x,xyxYxyxYY skel=-1:ACE|BIG|DHK|FLJ| split=0 tx=0 ty=3 [[1,19,9,5,13],[0,14,6,10,2],[8,18,3,11,16],[12,4,17,7,15]]
+68 x,xyyyxYYYY 10 AC-trivial=48 | x,xyyyxYYYY skel=-1:ACE|BIG|DHK|FLJ| split=0 tx=0 ty=5 [[1,19,9],[0,10,2],[18,3,16,5,14,7,12],[8,13,6,15,4,17,11]]
+86 x,xyyxyyxYYY 11 AC-trivial=17 | x,xyyxyyxYYY skel=-1:ACE|BIG|DHK|FLJ| split=0 tx=0 ty=5 [[1,21,7,13],[0,14,8,2],[20,3,9,18,5,11,16],[12,6,17,10,4,19,15]]
+105 xy,xxxxxyyyy 11 AC-trivial=2 | xy,xxxxxyyyy skel=-1:AC|BE|FG|DH| split=0 tx=2 ty=2 [[5,7,9,11,3,21],[10,8,6,4,0,12],[13,1,19,17,15],[20,2,14,16,18]]
+151 xxxyy,xxxxyyy 12 AC-trivial=111 | xxxyy,xxxxyyy skel=-1:AC|BE|FG|DH| split=0 tx=2 ty=3 [[11,1,13,3,15,23,9],[14,2,12,0,10,16,4],[5,17,21,7,19],[8,22,18,6,20]]
+223 x,xyxyxYYxyxYY 13 AC-trivial=2 | x,xyxyxYYxyxYY skel=-1:ACE|BIG|DHK|FLJ| split=0 tx=0 ty=4 [[1,25,15,5,19,9],[0,10,20,6,16,2],[14,24,3,17,7,12,22],[8,18,4,23,13,21,11]]
+228 x,xyyxyyxYYYYY 13 AC-trivial=2 | x,xyyxyyxYYYYY skel=-1:ACE|BIG|DHK|FLJ| split=0 tx=0 ty=6 [[1,25,7,13],[0,14,8,2],[24,3,9,18,22,5,11,16,20],[12,6,21,17,10,4,23,19,15]]
+260 xxxyy,xxxxxyyy 13 AC-trivial=66 | xxxyy,xxxxxyyy skel=-1:AC|BE|FG|DH| split=0 tx=0 ty=3 [[13,3,17,11,1,15,25,9],[14,0,10,16,2,12,18,4],[5,19,23,7,21],[8,24,20,6,22]]
+414 xy,xxyXyyXyxxY 13 AC-trivial=12 | xy,xxyXyyXyxxY skel=-1:ACE|BIG|DHK|FLJ| split=0 tx=5 ty=3 [[5,21,16,10,25,19,3],[20,4,9,15,22,6,0],[24,11,17,1,7,13],[2,18,12,23,14,8]]
+518 xxxyy,xxyyxYxyy 14 AC-trivial=130 | xxxyy,xxyyxYxyy skel=-1:ACE|BIG|DHK|FLJ| split=0 tx=0 ty=6 [[1,11,3,21,17,9,27],[2,10,0,18,22,4,12],[20,13,5,23,15,7,25],[26,8,16,24,6,14,19]]
+1323 xxxyy,xxyyxyyxxY 15 AC-trivial=47 | xxxyy,xxyyxyyxxY skel=-1:ACE|BIG|DHK|FLJ| split=0 tx=6 ty=6 [[3,11,25,1,29,23,9,17],[0,24,10,2,26,12,4,18],[28,19,5,13,21,7,15],[16,8,22,14,6,20,27]]
+2318 xy,xxxYxyyXXyyxY 15 AC-trivial=12 | xy,xxxYxyyXXyyxY skel=-1:ACE|BIG|DHK|FLJ| split=0 tx=4 ty=5 [[7,18,5,20,29,11,3,25],[4,19,6,17,8,26,0,12],[10,28,21,13,1,23,15],[24,2,14,22,27,9,16]]
+2607 xxxxyyy,xxxxxyyyy 16 AC-trivial=13 | xxxxyyy,xxxxxyyyy skel=-1:AC|BE|FG|DH| split=0 tx=4 ty=3 [[15,1,17,3,19,5,21,31,13],[20,4,18,2,16,0,14,22,6],[7,23,29,11,27,9,25],[12,30,24,8,26,10,28]]
+4860 xxxxxyy,xxxxxxxyyy 17 AC-trivial=18 | xxxxxyy,xxxxxxxyyy skel=-1:AC|BE|FG|DH| split=0 tx=2 ty=3 [[17,3,21,7,25,15,1,19,5,23,33,13],[22,4,18,0,14,24,6,20,2,16,26,8],[9,27,31,11,29],[12,32,28,10,30]]
+12723 xxxxxyy,xxxxxxxxyyy 18 AC-trivial=11 | xxxxxyy,xxxxxxxxyyy skel=-1:AC|BE|FG|DH| split=0 tx=2 ty=4 [[23,3,17,27,7,21,1,15,25,5,19,13,35],[18,4,24,14,0,20,6,26,16,2,22,8,28],[29,9,31,11,33],[34,12,32,10,30]]
+15090 xxxyy,xxxxyyXYYYXyy 18 AC-trivial=9 | xxxyy,xxxxyyXYYYXyy skel=-1:ACE|BIG|DHK|FLJ| split=0 tx=2 ty=6 [[11,1,13,3,15,30,22,35,9],[14,2,12,0,10,21,29,16,4],[31,5,17,28,24,33,7,19,26],[8,34,23,27,18,6,32,25,20]]
+23222 xxyXy,xxyXYYXyxxyyy 18 AC-trivial=33 | xxyXy,xxyXYYXyxxyyy skel=-1:ACE|BIG|DHK|FLJ| split=0 tx=8 ty=1 [[11,1,27,22,6,16,35,9,25],[26,0,10,15,5,21,28,2,12],[7,23,13,3,29,20,31,18,33],[24,8,34,17,32,19,30,4,14]]
+23463 xxyXy,xxyXyyyXyxxYY 18 AC-trivial=35 | xxyXy,xxyXyyyXyxxYY skel=-1:ACE|BIG|DHK|FLJ| split=0 tx=8 ty=3 [[11,1,29,24,6,16,35,9,27],[28,0,10,15,5,23,30,2,12],[34,17,7,25,13,3,21,32,19],[26,8,18,33,20,31,22,4,14]]
+26858 xxxxxyy,xxxyyxxYxxyy 19 AC-trivial=10 | xxxxxyy,xxxyyxxYxxyy skel=-1:ACE|BIG|DHK|FLJ| split=0 tx=0 ty=6 [[3,17,7,31,25,1,15,5,29,23,13,37],[4,14,0,24,30,6,16,2,26,32,8,18],[28,19,9,33,21,11,35],[36,12,22,34,10,20,27]]

@@ -1,0 +1,316 @@
+{
+ "description": "Round 45 track thick: unbiased census of balanced two-generator Aut-orbits with exponent-sum determinant +-1 and minimal length <= L (experiments/round45_thick_conjT.py). For each thickenable orbit of minimal length m: does the closed Aut-quotient AC component at cap m (Round 25 engine, store m+2, prodcap m+12) contain the trivial orbit (x, y)? Orbits that do not were checked with GAP (subgroups of index <= 8; coset enumeration).",
+ "regenerate": "python3 -I -B experiments/round45_thick_conjT.py R25BIN THICKBIN WORKDIR L OUT.json --gap",
+ "runs": {
+  "8": {
+   "L": 8,
+   "pairs_enumerated_det_pm1": 189,
+   "orbits": 11,
+   "canon_overflow": 0,
+   "orbits_by_minlen": {
+    "2": 1,
+    "6": 2,
+    "7": 2,
+    "8": 6
+   },
+   "stages": {
+    "THICKENABLE": 3,
+    "NO_TY": 2,
+    "NO_TX": 4,
+    "TRACE": 2
+   },
+   "thickenable_orbits": 3,
+   "thickenable_reach_xy_at_own_length": 3,
+   "thickenable_not_reaching_xy": [],
+   "gap_group_order_of_non_reaching": {},
+   "thickenable_list": [
+    [
+     "x,y",
+     2
+    ],
+    [
+     "x,xyxYY",
+     6
+    ],
+    [
+     "x,xyyxYYY",
+     8
+    ]
+   ],
+   "seconds": 0.7
+  },
+  "12": {
+   "L": 12,
+   "pairs_enumerated_det_pm1": 8093,
+   "orbits": 504,
+   "canon_overflow": 0,
+   "orbits_by_minlen": {
+    "2": 1,
+    "6": 2,
+    "7": 2,
+    "8": 6,
+    "9": 13,
+    "10": 51,
+    "11": 136,
+    "12": 293
+   },
+   "stages": {
+    "THICKENABLE": 13,
+    "NO_TY": 89,
+    "NO_TX": 312,
+    "TRACE": 90
+   },
+   "thickenable_orbits": 13,
+   "thickenable_reach_xy_at_own_length": 12,
+   "thickenable_not_reaching_xy": [
+    [
+     "xxyXy,xyyyyxY",
+     12,
+     "orbits stored: 3  expanded: 1  pending(<=cap): 0  budget_hit=0 timeout=0"
+    ]
+   ],
+   "gap_group_order_of_non_reaching": {
+    "xxyXy,xyyyyxY": {
+     "low_index_subgroup_indices": "[ 1, 5, 6 ]",
+     "size": "120"
+    }
+   },
+   "thickenable_list": [
+    [
+     "x,y",
+     2
+    ],
+    [
+     "x,xyxYY",
+     6
+    ],
+    [
+     "x,xyyxYYY",
+     8
+    ],
+    [
+     "x,xyxyxYYY",
+     9
+    ],
+    [
+     "x,xyxYXyyXY",
+     10
+    ],
+    [
+     "x,xyxYxyxYY",
+     10
+    ],
+    [
+     "x,xyyyxYYYY",
+     10
+    ],
+    [
+     "x,xyyxyyxYYY",
+     11
+    ],
+    [
+     "xy,xxxxxyyyy",
+     11
+    ],
+    [
+     "x,xyxYYXyyXYY",
+     12
+    ],
+    [
+     "x,xyyyyxYYYYY",
+     12
+    ],
+    [
+     "xxxyy,xxxxyyy",
+     12
+    ],
+    [
+     "xxyXy,xyyyyxY",
+     12
+    ]
+   ],
+   "seconds": 4.4
+  },
+  "14": {
+   "L": 14,
+   "pairs_enumerated_det_pm1": 57765,
+   "orbits": 4004,
+   "canon_overflow": 0,
+   "orbits_by_minlen": {
+    "2": 1,
+    "6": 2,
+    "7": 2,
+    "8": 6,
+    "9": 13,
+    "10": 51,
+    "11": 136,
+    "12": 293,
+    "13": 982,
+    "14": 2518
+   },
+   "stages": {
+    "THICKENABLE": 28,
+    "NO_TY": 724,
+    "NO_TX": 2758,
+    "TRACE": 494
+   },
+   "thickenable_orbits": 28,
+   "thickenable_reach_xy_at_own_length": 24,
+   "thickenable_not_reaching_xy": [
+    [
+     "xxyXy,xyyyyxY",
+     12,
+     "orbits stored: 3  expanded: 1  pending(<=cap): 0  budget_hit=0 timeout=0"
+    ],
+    [
+     "xxyXy,xxxyyyyy",
+     13,
+     "orbits stored: 9  expanded: 3  pending(<=cap): 0  budget_hit=0 timeout=0"
+    ],
+    [
+     "xxyXy,xyXYYYXy",
+     13,
+     "orbits stored: 9  expanded: 3  pending(<=cap): 0  budget_hit=0 timeout=0"
+    ],
+    [
+     "xxyXy,xyyyyyyxY",
+     14,
+     "orbits stored: 3  expanded: 1  pending(<=cap): 0  budget_hit=0 timeout=0"
+    ]
+   ],
+   "gap_group_order_of_non_reaching": {
+    "xxyXy,xyyyyxY": {
+     "low_index_subgroup_indices": "[ 1, 5, 6 ]",
+     "size": "120"
+    },
+    "xxyXy,xxxyyyyy": {
+     "low_index_subgroup_indices": "[ 1, 5, 6 ]",
+     "size": "120"
+    },
+    "xxyXy,xyXYYYXy": {
+     "low_index_subgroup_indices": "[ 1, 5, 6 ]",
+     "size": "120"
+    },
+    "xxyXy,xyyyyyyxY": {
+     "low_index_subgroup_indices": "[ 1, 7, 7, 8 ]",
+     "size": "timeout"
+    }
+   },
+   "thickenable_list": [
+    [
+     "x,y",
+     2
+    ],
+    [
+     "x,xyxYY",
+     6
+    ],
+    [
+     "x,xyyxYYY",
+     8
+    ],
+    [
+     "x,xyxyxYYY",
+     9
+    ],
+    [
+     "x,xyxYXyyXY",
+     10
+    ],
+    [
+     "x,xyxYxyxYY",
+     10
+    ],
+    [
+     "x,xyyyxYYYY",
+     10
+    ],
+    [
+     "x,xyyxyyxYYY",
+     11
+    ],
+    [
+     "xy,xxxxxyyyy",
+     11
+    ],
+    [
+     "x,xyxYYXyyXYY",
+     12
+    ],
+    [
+     "x,xyyyyxYYYYY",
+     12
+    ],
+    [
+     "xxxyy,xxxxyyy",
+     12
+    ],
+    [
+     "xxyXy,xyyyyxY",
+     12
+    ],
+    [
+     "x,xyxyxYYxyxYY",
+     13
+    ],
+    [
+     "x,xyyxyyxYYYYY",
+     13
+    ],
+    [
+     "xxxyy,xxxxxyyy",
+     13
+    ],
+    [
+     "xxyXy,xxxyyyyy",
+     13
+    ],
+    [
+     "xxyXy,xyXYYYXy",
+     13
+    ],
+    [
+     "xy,xxxxxxyyyyy",
+     13
+    ],
+    [
+     "xy,xxyXyyXyxxY",
+     13
+    ],
+    [
+     "x,xyxYXyXYxyxYY",
+     14
+    ],
+    [
+     "x,xyxYXyxYYxyXY",
+     14
+    ],
+    [
+     "x,xyxYxyxYxyxYY",
+     14
+    ],
+    [
+     "x,xyyxYYXyyyXYY",
+     14
+    ],
+    [
+     "x,xyyyyyxYYYYYY",
+     14
+    ],
+    [
+     "xxxyy,xxyyxYxyy",
+     14
+    ],
+    [
+     "xxy,xxxxxxxyyyy",
+     14
+    ],
+    [
+     "xxyXy,xyyyyyyxY",
+     14
+    ]
+   ],
+   "seconds": 71.5
+  }
+ }
+}

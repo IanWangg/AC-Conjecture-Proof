@@ -1,0 +1,82 @@
+{
+ "description": "Round 45 track thick: lineage W parity obstruction (experiments/planar_link_parity.py) on the Whitehead-minimal key of every orbit of the four primary components, each PARITY_OBSTRUCTION certificate re-verified by experiments/verify_link_parity.py; driver experiments/round45_thick_parity_audit.py. A verified obstruction proves that the key has no admissible planar Whitehead graph (not thickenable in that basis), independently of round45_thick_test.cpp. V22 was audited on its first 200,000 keys only (time budget).",
+ "regenerate": "python3 -B experiments/round45_thick_parity_audit.py ORBITS.tsv OUT.json [--limit N] (ORBITS.tsv from round45_thick_test --ckpt)",
+ "components": {
+  "C4_c26": {
+   "orbits_file": "C4_c26.orbits.tsv",
+   "keys": 197112,
+   "w_status": {
+    "PARITY_OBSTRUCTION_VERIFIED": 197112
+   },
+   "chart_kinds": {
+    "K4": 197112
+   },
+   "ours_vs_w": {
+    "NEG/PARITY_OBSTRUCTION_VERIFIED": 197112
+   },
+   "verified_xor_equations": 994751,
+   "result_stream_sha256": "856f9bc69279560b6f610e5b8c277a691f8dd509329f9ad52b920ac68d8bf7be",
+   "inconclusive_sample": [],
+   "seconds": 602.9,
+   "orbits_in_component": 197112,
+   "complete": true
+  },
+  "F3_R107_c28": {
+   "orbits_file": "F3_R107_c28.orbits.tsv",
+   "keys": 188974,
+   "w_status": {
+    "PARITY_OBSTRUCTION_VERIFIED": 188974
+   },
+   "chart_kinds": {
+    "K4": 188974
+   },
+   "ours_vs_w": {
+    "NEG/PARITY_OBSTRUCTION_VERIFIED": 188974
+   },
+   "verified_xor_equations": 965936,
+   "result_stream_sha256": "d4c0b0851fb4aaf456f2913557e0f24f99bc4bfc42896bc694ef6f18cfacd9d3",
+   "inconclusive_sample": [],
+   "seconds": 703.9,
+   "orbits_in_component": 188974,
+   "complete": true
+  },
+  "V20b_F5_c32": {
+   "orbits_file": "V20b_F5_c32.orbits.tsv",
+   "keys": 375869,
+   "w_status": {
+    "PARITY_OBSTRUCTION_VERIFIED": 375869
+   },
+   "chart_kinds": {
+    "K4": 375869
+   },
+   "ours_vs_w": {
+    "NEG/PARITY_OBSTRUCTION_VERIFIED": 375869
+   },
+   "verified_xor_equations": 1655850,
+   "result_stream_sha256": "90e31f005175e908786896b17252738721b7036ecc259dd273772177e387cdc8",
+   "inconclusive_sample": [],
+   "seconds": 2150.1,
+   "orbits_in_component": 375869,
+   "complete": true
+  },
+  "V22_F6_c34": {
+   "orbits_file": "V22_F6_c34.orbits.tsv",
+   "keys": 200000,
+   "w_status": {
+    "PARITY_OBSTRUCTION_VERIFIED": 200000
+   },
+   "chart_kinds": {
+    "K4": 200000
+   },
+   "ours_vs_w": {
+    "NEG/PARITY_OBSTRUCTION_VERIFIED": 200000
+   },
+   "verified_xor_equations": 841074,
+   "result_stream_sha256": "43ed8947c7c9b925f33473ca993276ecc90464d895ddb144c0c8b9ceb7b0ff52",
+   "inconclusive_sample": [],
+   "seconds": 1104.3,
+   "orbits_in_component": 554515,
+   "complete": false
+  }
+ }
+}

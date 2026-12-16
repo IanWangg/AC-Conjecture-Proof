@@ -1,0 +1,67 @@
+{
+ "description": "Round 45 track thick: validation of experiments/round45_thick_test.cpp (--tsv, fixed basis) against lineage W experiments/thickening_rotations.cpp (exhaustive rotation enumeration, --batch, budget per pair). exh = every pair of cyclically reduced words of total length <= nmax up to rotation/inversion/swap/signed permutations; rnd = seeded random pairs of total length nmax+1..rmax. Pairs on which W did not finish within budget (INCOMPLETE) are not compared. All PLANAR_COMPATIBLE witnesses of the new tester were checked by experiments/round45_thick_witness_check.py (lineage W analyse_orders + independent own check).",
+ "regenerate": "python3 -B experiments/round45_thick_validate.py NEWBIN WBIN WORKDIR NMAX RMAX NRANDOM SEED BUDGET OUT.json (run 1: 8 12 600 45 2000000; run 2: 10 14 2000 4545 500000)",
+ "run1": {
+  "nmax": 8,
+  "rmax": 12,
+  "nrandom": 600,
+  "seed": 45,
+  "w_budget": 2000000,
+  "stats": {
+   "exh": {
+    "pairs": 343,
+    "agree_pos": 145,
+    "agree_neg": 198,
+    "disagree": 0,
+    "w_incomplete": 0
+   },
+   "rnd": {
+    "pairs": 600,
+    "agree_pos": 65,
+    "agree_neg": 535,
+    "disagree": 0,
+    "w_incomplete": 0
+   }
+  },
+  "disagreements": []
+ },
+ "run2": {
+  "nmax": 10,
+  "rmax": 14,
+  "nrandom": 2000,
+  "seed": 4545,
+  "w_budget": 500000,
+  "stats": {
+   "exh": {
+    "pairs": 1849,
+    "agree_pos": 389,
+    "agree_neg": 1460,
+    "disagree": 0,
+    "w_incomplete": 0
+   },
+   "rnd": {
+    "pairs": 2000,
+    "agree_pos": 68,
+    "agree_neg": 1378,
+    "disagree": 0,
+    "w_incomplete": 554
+   }
+  },
+  "disagreements": []
+ },
+ "witness_checks": {
+  "run1_positive_witnesses": {
+   "checked": 210,
+   "valid": 210
+  },
+  "run2_positive_witnesses": {
+   "checked": 462,
+   "valid": 462,
+   "note": "462 = 389 exh + 68 rnd agreeing positives + 5 positives on pairs where W was INCOMPLETE"
+  }
+ },
+ "total_compared": {
+  "pairs": 4238,
+  "disagreements": 0
+ }
+}

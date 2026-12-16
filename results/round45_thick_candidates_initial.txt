@@ -1,0 +1,127 @@
+# Round 45 track thick: the 56 presentations of experiments/round44_public_candidates.py, Lackenby thickenability test
+# (experiments/round45_thick_test.cpp). Labels: computed (exact test; validated against lineage W's exhaustive tester).
+#
+# Part 1 -- fixed basis, words exactly as given (cyclic words): verdict, stage number, stage.
+#   NO_PLANAR_COMPATIBLE = no admissible planar embedding of the Whitehead graph = presentation complex not thickenable.
+# Part 2 -- whole Aut(F2)-orbit (Whitehead-minimal representatives + Zieschang; disk-busting holds for every
+#   trivial-group entry by the disk-busting lemma of research/round-45-thick.md section 2.2):
+#   minlen = minimal length in the orbit, reps = minimal representatives mod signed permutations, positive = thickenable reps.
+# Regenerate:  python3 -I -B experiments/round44_public_candidates.py > cands.txt;  then
+#   awk '{print $2}' cands.txt | tr ',' '\t' | ./r45thick --tsv           (part 1)
+#   awk '{print $1, $2}' cands.txt | ./r45thick --orbit-stdin              (part 2)
+#
+## Part 1 (fixed basis)
+C4 NO_PLANAR_COMPATIBLE 2 NO_TY
+F3=R107 NO_PLANAR_COMPATIBLE 2 NO_TY
+U18a NO_PLANAR_COMPATIBLE 1 NO_TX
+V20a NO_PLANAR_COMPATIBLE 1 NO_TX
+V20b=F5 NO_PLANAR_COMPATIBLE 2 NO_TY
+V20c NO_PLANAR_COMPATIBLE 1 NO_TX
+V22=F6 NO_PLANAR_COMPATIBLE 2 NO_TY
+R137 NO_PLANAR_COMPATIBLE 1 NO_TX
+R48 NO_PLANAR_COMPATIBLE 1 NO_TX
+R325 NO_PLANAR_COMPATIBLE 2 NO_TY
+C3 NO_PLANAR_COMPATIBLE 3 TRACE
+U18c NO_PLANAR_COMPATIBLE 2 NO_TY
+U17(elim) NO_PLANAR_COMPATIBLE 2 NO_TY
+U18b(triv) NO_PLANAR_COMPATIBLE 3 TRACE
+V20a-decisive NO_PLANAR_COMPATIBLE 3 TRACE
+C1 NO_PLANAR_COMPATIBLE 1 NO_TX
+C2(nontriv) NO_PLANAR_COMPATIBLE 1 NO_TX
+AK3 NO_PLANAR_COMPATIBLE 3 TRACE
+AK4 NO_PLANAR_COMPATIBLE 3 TRACE
+AK5 NO_PLANAR_COMPATIBLE 3 TRACE
+P1 NO_PLANAR_COMPATIBLE 1 NO_TX
+P2 NO_PLANAR_COMPATIBLE 1 NO_TX
+MS3(Yx2Y) NO_PLANAR_COMPATIBLE 2 NO_TY
+MS3(yx2y) NO_PLANAR_COMPATIBLE 2 NO_TY
+P25(Shehper) NO_PLANAR_COMPATIBLE 3 TRACE
+F2 NO_PLANAR_COMPATIBLE 2 NO_TY
+F3 NO_PLANAR_COMPATIBLE 2 NO_TY
+F4 NO_PLANAR_COMPATIBLE 2 NO_TY
+F5 NO_PLANAR_COMPATIBLE 2 NO_TY
+F6 NO_PLANAR_COMPATIBLE 2 NO_TY
+F7 NO_PLANAR_COMPATIBLE 2 NO_TY
+F8 NO_PLANAR_COMPATIBLE 2 NO_TY
+F9 NO_PLANAR_COMPATIBLE 2 NO_TY
+F10 NO_PLANAR_COMPATIBLE 2 NO_TY
+F11 NO_PLANAR_COMPATIBLE 2 NO_TY
+F12 NO_PLANAR_COMPATIBLE 2 NO_TY
+E(4) NO_PLANAR_COMPATIBLE 1 NO_TX
+E(5) NO_PLANAR_COMPATIBLE 1 NO_TX
+E(6) NO_PLANAR_COMPATIBLE 1 NO_TX
+E(7) NO_PLANAR_COMPATIBLE 1 NO_TX
+E(8)(nontriv) NO_PLANAR_COMPATIBLE 1 NO_TX
+E(9) NO_PLANAR_COMPATIBLE 1 NO_TX
+E(10) NO_PLANAR_COMPATIBLE 1 NO_TX
+E(11) NO_PLANAR_COMPATIBLE 1 NO_TX
+E(12) NO_PLANAR_COMPATIBLE 1 NO_TX
+E(13)(nontriv) NO_PLANAR_COMPATIBLE 1 NO_TX
+E(14) NO_PLANAR_COMPATIBLE 1 NO_TX
+B_4 NO_PLANAR_COMPATIBLE 1 NO_TX
+B_5 NO_PLANAR_COMPATIBLE 1 NO_TX
+B_6 NO_PLANAR_COMPATIBLE 1 NO_TX
+B_7 NO_PLANAR_COMPATIBLE 1 NO_TX
+B_8 NO_PLANAR_COMPATIBLE 1 NO_TX
+B_9 NO_PLANAR_COMPATIBLE 1 NO_TX
+B_10 NO_PLANAR_COMPATIBLE 1 NO_TX
+B_11 NO_PLANAR_COMPATIBLE 1 NO_TX
+B_12 NO_PLANAR_COMPATIBLE 1 NO_TX
+
+## Part 2 (Aut-orbit)
+C4 xxxxyXy,xyyyxYY minlen 14 reps 1 positive 0 beststage NO_TY support E6[3333]K4 cut 0 disagree 0 
+F3=R107 xxxxyXy,xyyyyxYYY minlen 16 reps 1 positive 0 beststage NO_TY support E6[3333]K4 cut 0 disagree 0 
+U18a xxxyXXy,xyyyyyyxYYY minlen 18 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+V20a xxxxYXXXY,xyyyxYYYYYY minlen 20 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+V20b=F5 xxxxYXY,xyyyyyxYYYYYY minlen 20 reps 1 positive 0 beststage NO_TY support E6[3333]K4 cut 0 disagree 0 
+V20c xxxYXXY,xyyyyxYYYYYYY minlen 20 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+V22=F6 xxxxYXY,xyyyyyyxYYYYYYY minlen 22 reps 1 positive 0 beststage NO_TY support E6[3333]K4 cut 0 disagree 0 
+R137 xxxyXXy,xyyyyyxYY minlen 16 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+R48 xxxyXXy,xyXYYYXy minlen 15 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+R325 xxyXYXy,xyXyyXYYY minlen 16 reps 1 positive 0 beststage NO_TY support E6[3333]K4 cut 0 disagree 0 
+C3 xxxxyyyyyyy,xxyXy minlen 16 reps 1 positive 0 beststage TRACE support E6[3333]K4 cut 0 disagree 0 
+U18c xxyXy,xyyyyyyyxYYYY minlen 18 reps 1 positive 0 beststage NO_TY support E6[3333]K4 cut 0 disagree 0 
+U17(elim) xxxyXYXy,xyyyyxYYY minlen 17 reps 1 positive 0 beststage NO_TY support E6[3333]K4 cut 0 disagree 0 
+U18b(triv) xxxyy,xyyyyyyxYYYYY minlen 18 reps 1 positive 0 beststage TRACE support E6[3333]K4 cut 0 disagree 0 
+V20a-decisive XYXYXYXyxyxyxy,XYYYYXyyyyy minlen 20 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+C1 xxxxyXXXy,xyyyyyyyxYYYY minlen 22 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+C2(nontriv) xxxxxyXXy,xyyyyyyyxYYYYYY minlen 24 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+AK3 xxxYYYY,xyxYXY minlen 13 reps 1 positive 0 beststage TRACE support E6[3333]K4 cut 0 disagree 0 
+AK4 xxxxYYYYY,xyxYXY minlen 15 reps 1 positive 0 beststage TRACE support E6[3333]K4 cut 0 disagree 0 
+AK5 xxxxxYYYYYY,xyxYXY minlen 17 reps 1 positive 0 beststage TRACE support E6[3333]K4 cut 0 disagree 0 
+P1 XyyxYYY,xYXXyxx minlen 14 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+P2 XyyxYYY,xyXXyxx minlen 14 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+MS3(Yx2Y) XyyyxYYYY,xYXXY minlen 14 reps 1 positive 0 beststage NO_TY support E6[3333]K4 cut 0 disagree 0 
+MS3(yx2y) XyyyxYYYY,Xyxxy minlen 14 reps 1 positive 0 beststage NO_TY support E6[3333]K4 cut 0 disagree 0 
+P25(Shehper) XYxYXyxYYxyXy,YXyyXYxyxYYx minlen 21 reps 2 positive 0 beststage NO_TY support E6[3333]K4 cut 0 disagree 0 
+F2 xxxxyXy,yyyxYYx minlen 14 reps 1 positive 0 beststage NO_TY support E6[3333]K4 cut 0 disagree 0 
+F3 xxxxyXy,yyyyxYYYx minlen 16 reps 1 positive 0 beststage NO_TY support E6[3333]K4 cut 0 disagree 0 
+F4 xxxxyXy,yyyyyxYYYYx minlen 18 reps 1 positive 0 beststage NO_TY support E6[3333]K4 cut 0 disagree 0 
+F5 xxxxyXy,yyyyyyxYYYYYx minlen 20 reps 1 positive 0 beststage NO_TY support E6[3333]K4 cut 0 disagree 0 
+F6 xxxxyXy,yyyyyyyxYYYYYYx minlen 22 reps 1 positive 0 beststage NO_TY support E6[3333]K4 cut 0 disagree 0 
+F7 xxxxyXy,yyyyyyyyxYYYYYYYx minlen 24 reps 1 positive 0 beststage NO_TY support E6[3333]K4 cut 0 disagree 0 
+F8 xxxxyXy,yyyyyyyyyxYYYYYYYYx minlen 26 reps 1 positive 0 beststage NO_TY support E6[3333]K4 cut 0 disagree 0 
+F9 xxxxyXy,yyyyyyyyyyxYYYYYYYYYx minlen 28 reps 1 positive 0 beststage NO_TY support E6[3333]K4 cut 0 disagree 0 
+F10 xxxxyXy,yyyyyyyyyyyxYYYYYYYYYYx minlen 30 reps 1 positive 0 beststage NO_TY support E6[3333]K4 cut 0 disagree 0 
+F11 xxxxyXy,yyyyyyyyyyyyxYYYYYYYYYYYx minlen 32 reps 1 positive 0 beststage NO_TY support E6[3333]K4 cut 0 disagree 0 
+F12 xxxxyXy,yyyyyyyyyyyyyxYYYYYYYYYYYYx minlen 34 reps 1 positive 0 beststage NO_TY support E6[3333]K4 cut 0 disagree 0 
+E(4) xxxxyXXXy,xyXYYYXYYYXyxyyy minlen 25 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+E(5) xxxxxyXXXXy,xyXYYYXYYYXyxyyy minlen 27 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+E(6) xxxxxxyXXXXXy,xyXYYYXYYYXyxyyy minlen 29 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+E(7) xxxxxxxyXXXXXXy,xyXYYYXYYYXyxyyy minlen 31 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+E(8)(nontriv) xxxxxxxxyXXXXXXXy,xyXYYYXYYYXyxyyy minlen 33 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+E(9) xxxxxxxxxyXXXXXXXXy,xyXYYYXYYYXyxyyy minlen 35 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+E(10) xxxxxxxxxxyXXXXXXXXXy,xyXYYYXYYYXyxyyy minlen 37 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+E(11) xxxxxxxxxxxyXXXXXXXXXXy,xyXYYYXYYYXyxyyy minlen 39 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+E(12) xxxxxxxxxxxxyXXXXXXXXXXXy,xyXYYYXYYYXyxyyy minlen 41 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+E(13)(nontriv) xxxxxxxxxxxxxyXXXXXXXXXXXXy,xyXYYYXYYYXyxyyy minlen 43 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+E(14) xxxxxxxxxxxxxxyXXXXXXXXXXXXXy,xyXYYYXYYYXyxyyy minlen 45 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+B_4 xxxyXXyyyxyyyxYXYYY,xxxxyyXXyyyxyyyxYXYY minlen 39 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+B_5 xxxxyXXXyyyxyyyxYXYYY,xxxxxyyXXXyyyxyyyxYXYY minlen 43 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+B_6 xxxxxyXXXXyyyxyyyxYXYYY,xxxxxxyyXXXXyyyxyyyxYXYY minlen 47 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+B_7 xxxxxxyXXXXXyyyxyyyxYXYYY,xxxxxxxyyXXXXXyyyxyyyxYXYY minlen 51 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+B_8 xxxxxxxyXXXXXXyyyxyyyxYXYYY,xxxxxxxxyyXXXXXXyyyxyyyxYXYY minlen 55 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+B_9 xxxxxxxxyXXXXXXXyyyxyyyxYXYYY,xxxxxxxxxyyXXXXXXXyyyxyyyxYXYY minlen 59 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+B_10 xxxxxxxxxyXXXXXXXXyyyxyyyxYXYYY,xxxxxxxxxxyyXXXXXXXXyyyxyyyxYXYY minlen 63 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+B_11 xxxxxxxxxxyXXXXXXXXXyyyxyyyxYXYYY,xxxxxxxxxxxyyXXXXXXXXXyyyxyyyxYXYY minlen 67 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
+B_12 xxxxxxxxxxxyXXXXXXXXXXyyyxyyyxYXYYY,xxxxxxxxxxxxyyXXXXXXXXXXyyyxyyyxYXYY minlen 71 reps 1 positive 0 beststage NO_TX support E6[3333]K4 cut 0 disagree 0 
