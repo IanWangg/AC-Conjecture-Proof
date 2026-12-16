@@ -1,0 +1,826 @@
+# Round 48, track en (research/round-48-en.md §1): packing audit of the closure engines of Rounds 36-43 and of the stored closure logs.
+# Part A: every line with pack_w( in the eleven engines (grep -n 'pack_w(' experiments/<engine>.cpp).
+# Part B: exact torus family start words in all 274 stored engine logs of the shared scratch directory and in the 19 repository
+#         results files (experiments/round48_en_scanlogs.py, = scratch en48/audit/scanlogs.py; the per-family line '# exact torus family k: ... start (W, s)'
+#         is printed for every enumerated family, no --show limit).
+# Part C: signature-file analysis (experiments/round48_en_sigartifacts.py = scratch en48/audit/sigartifacts.py, the logic of the artifact check in research/round-48-en.md §1.3):
+#         for every node whose frozen word is a torus class and whose start word has > 60 letters, the word actually processed
+#         and all nodes spawned from it (descendants) and end states recorded with it.
+# Part D: the --descend site (U2): lengths of start words that reach the descend branch.
+
+## Part A
+== round36_torus_open.cpp: 18 lines with pack_w(
+596:static K128 pack_w(const W& w) { K128 k = 0; for (size_t i = 0; i < w.size(); i++) k |= (K128)w[i] << (2 * i); k |= (K128)w.size() << 120; return k; }
+597:static W unpack_w(K128 k) { int n = (int)(k >> 120); W w(n); for (int i = 0; i < n; i++) w[i] = (u8)((k >> (2 * i)) & 3); return w; }
+611:  out.push_back(pack_w(canon_cyc(s)));
+641:    if (i == n2) { if (chi == chit) { NTEXACTSEQ++; out.push_back(pack_w(canon_cyc(buf))); if (out.size() >= ((size_t)1 << 24) && (out.size() & (out.size() - 1)) == 0) { sort(out.begin(), out.end()); out.erase(unique(out.begin
+654:  K128 k0 = pack_w(canon_cyc(s)); auto it0 = find(out.begin(), out.end(), k0); if (it0 != out.end()) iter_swap(out.begin(), it0);
+733:      for (auto& k : ex) { W w = unpack_w(k); bylen[(int)w.size()]++; }
+738:      for (auto& k : ex) { W w = unpack_w(k); if (torus_famkey(w, P, Q) != k0 || (int)w.size() > max(Lx, (int)s.size())) bad++; }
+745:        set<K128> exs(ex.begin(), ex.end()); size_t inex = 0; for (auto& w : fam) if (exs.count(pack_w(w))) inex++;
+749:        for (auto& k : ex) { W w = unpack_w(k); TorusInfo T = torus_info(w); if (T.torus) { if (T.Q == 2) nT2++; else nTo++; } else wlh[wminlen(w)]++; }
+756:            W w = unpack_w(ex[i]); fprintf(fo, "%d %d %s %s 1\n", P, Q, w2s(s).c_str(), w2s(w).c_str());
+759:            fprintf(fo, "%d %d %s %s %d\n", P, Q, w2s(s).c_str(), w2s(m).c_str(), exs.count(pack_w(canon_cyc(m))) ? 1 : 0);
+765:          set<K128> fs; for (auto& w : fam) fs.insert(pack_w(w));
+766:          for (auto& k : ex) { if (done >= nc) break; if (fs.count(k)) continue; W w = unpack_w(k); done++;
+774:          if (!w.empty() && w.front() != INV(w.back())) { W c = canon_cyc(w); if (c == w && torus_famkey(w, P, Q) == k0) bf.insert(pack_w(w)); }
+780:        for (auto& k : bf) if (!exs.count(k)) { miss++; if (miss <= 5) printf("  MISSING %s\n", w2s(unpack_w(k)).c_str()); }
+781:        for (auto& k : exs) if (!bf.count(k) && (int)unpack_w(k).size() <= Lx) { extra++; if (extra <= 5) printf("  EXTRA %s\n", w2s(unpack_w(k)).c_str()); }
+988:      string mw; for (auto& k : exf) { string ws = w2s(unpack_w(k)); if (mw.empty() || ws.size() < mw.size() || (ws.size() == mw.size() && ws < mw)) mw = ws; }
+1001:      const W s1 = exactnode ? unpack_w(exf[q]) : fam[q];
+== round37_bridge_open.cpp: 18 lines with pack_w(
+599:static K128 pack_w(const W& w) { K128 k = 0; for (size_t i = 0; i < w.size(); i++) k |= (K128)w[i] << (2 * i); k |= (K128)w.size() << 120; return k; }
+600:static W unpack_w(K128 k) { int n = (int)(k >> 120); W w(n); for (int i = 0; i < n; i++) w[i] = (u8)((k >> (2 * i)) & 3); return w; }
+614:  out.push_back(pack_w(canon_cyc(s)));
+644:    if (i == n2) { if (chi == chit) { NTEXACTSEQ++; out.push_back(pack_w(canon_cyc(buf))); if (out.size() >= ((size_t)1 << 24) && (out.size() & (out.size() - 1)) == 0) { sort(out.begin(), out.end()); out.erase(unique(out.begin
+657:  K128 k0 = pack_w(canon_cyc(s)); auto it0 = find(out.begin(), out.end(), k0); if (it0 != out.end()) iter_swap(out.begin(), it0);
+736:      for (auto& k : ex) { W w = unpack_w(k); bylen[(int)w.size()]++; }
+741:      for (auto& k : ex) { W w = unpack_w(k); if (torus_famkey(w, P, Q) != k0 || (int)w.size() > max(Lx, (int)s.size())) bad++; }
+748:        set<K128> exs(ex.begin(), ex.end()); size_t inex = 0; for (auto& w : fam) if (exs.count(pack_w(w))) inex++;
+754:        for (auto& k : ex) { W w = unpack_w(k); TorusInfo T = torus_info(w); if (T.torus) { if (T.Q == 2) nT2++; else nTo++; if (fdump) fprintf(fdump, "%s T\n", w2s(w).c_str()); } else { int wl = wminlen(w); wlh[wl]++; if (fdu
+762:            W w = unpack_w(ex[i]); fprintf(fo, "%d %d %s %s 1\n", P, Q, w2s(s).c_str(), w2s(w).c_str());
+765:            fprintf(fo, "%d %d %s %s %d\n", P, Q, w2s(s).c_str(), w2s(m).c_str(), exs.count(pack_w(canon_cyc(m))) ? 1 : 0);
+771:          set<K128> fs; for (auto& w : fam) fs.insert(pack_w(w));
+772:          for (auto& k : ex) { if (done >= nc) break; if (fs.count(k)) continue; W w = unpack_w(k); done++;
+780:          if (!w.empty() && w.front() != INV(w.back())) { W c = canon_cyc(w); if (c == w && torus_famkey(w, P, Q) == k0) bf.insert(pack_w(w)); }
+786:        for (auto& k : bf) if (!exs.count(k)) { miss++; if (miss <= 5) printf("  MISSING %s\n", w2s(unpack_w(k)).c_str()); }
+787:        for (auto& k : exs) if (!bf.count(k) && (int)unpack_w(k).size() <= Lx) { extra++; if (extra <= 5) printf("  EXTRA %s\n", w2s(unpack_w(k)).c_str()); }
+994:      string mw; for (auto& k : exf) { string ws = w2s(unpack_w(k)); if (mw.empty() || ws.size() < mw.size() || (ws.size() == mw.size() && ws < mw)) mw = ws; }
+1007:      const W s1 = exactnode ? unpack_w(exf[q]) : fam[q];
+== round37_census_open.cpp: 18 lines with pack_w(
+601:static K128 pack_w(const W& w) { K128 k = 0; for (size_t i = 0; i < w.size(); i++) k |= (K128)w[i] << (2 * i); k |= (K128)w.size() << 120; return k; }
+602:static W unpack_w(K128 k) { int n = (int)(k >> 120); W w(n); for (int i = 0; i < n; i++) w[i] = (u8)((k >> (2 * i)) & 3); return w; }
+616:  out.push_back(pack_w(canon_cyc(s)));
+646:    if (i == n2) { if (chi == chit) { NTEXACTSEQ++; out.push_back(pack_w(canon_cyc(buf))); if (out.size() >= ((size_t)1 << 24) && (out.size() & (out.size() - 1)) == 0) { sort(out.begin(), out.end()); out.erase(unique(out.begin
+659:  K128 k0 = pack_w(canon_cyc(s)); auto it0 = find(out.begin(), out.end(), k0); if (it0 != out.end()) iter_swap(out.begin(), it0);
+738:      for (auto& k : ex) { W w = unpack_w(k); bylen[(int)w.size()]++; }
+743:      for (auto& k : ex) { W w = unpack_w(k); if (torus_famkey(w, P, Q) != k0 || (int)w.size() > max(Lx, (int)s.size())) bad++; }
+750:        set<K128> exs(ex.begin(), ex.end()); size_t inex = 0; for (auto& w : fam) if (exs.count(pack_w(w))) inex++;
+754:        for (auto& k : ex) { W w = unpack_w(k); TorusInfo T = torus_info(w); if (T.torus) { if (T.Q == 2) nT2++; else nTo++; } else wlh[wminlen(w)]++; }
+761:            W w = unpack_w(ex[i]); fprintf(fo, "%d %d %s %s 1\n", P, Q, w2s(s).c_str(), w2s(w).c_str());
+764:            fprintf(fo, "%d %d %s %s %d\n", P, Q, w2s(s).c_str(), w2s(m).c_str(), exs.count(pack_w(canon_cyc(m))) ? 1 : 0);
+770:          set<K128> fs; for (auto& w : fam) fs.insert(pack_w(w));
+771:          for (auto& k : ex) { if (done >= nc) break; if (fs.count(k)) continue; W w = unpack_w(k); done++;
+779:          if (!w.empty() && w.front() != INV(w.back())) { W c = canon_cyc(w); if (c == w && torus_famkey(w, P, Q) == k0) bf.insert(pack_w(w)); }
+785:        for (auto& k : bf) if (!exs.count(k)) { miss++; if (miss <= 5) printf("  MISSING %s\n", w2s(unpack_w(k)).c_str()); }
+786:        for (auto& k : exs) if (!bf.count(k) && (int)unpack_w(k).size() <= Lx) { extra++; if (extra <= 5) printf("  EXTRA %s\n", w2s(unpack_w(k)).c_str()); }
+993:      string mw; for (auto& k : exf) { string ws = w2s(unpack_w(k)); if (mw.empty() || ws.size() < mw.size() || (ws.size() == mw.size() && ws < mw)) mw = ws; }
+1006:      const W s1 = exactnode ? unpack_w(exf[q]) : fam[q];
+== round37_exact_open.cpp: 18 lines with pack_w(
+612:static K128 pack_w(const W& w) { K128 k = 0; for (size_t i = 0; i < w.size(); i++) k |= (K128)w[i] << (2 * i); k |= (K128)w.size() << 120; return k; }
+613:static W unpack_w(K128 k) { int n = (int)(k >> 120); W w(n); for (int i = 0; i < n; i++) w[i] = (u8)((k >> (2 * i)) & 3); return w; }
+627:  out.push_back(pack_w(canon_cyc(s)));
+657:    if (i == n2) { if (chi == chit) { NTEXACTSEQ++; out.push_back(pack_w(canon_cyc(buf))); if (out.size() >= ((size_t)1 << 24) && (out.size() & (out.size() - 1)) == 0) { sort(out.begin(), out.end()); out.erase(unique(out.begin
+670:  K128 k0 = pack_w(canon_cyc(s)); auto it0 = find(out.begin(), out.end(), k0); if (it0 != out.end()) iter_swap(out.begin(), it0);
+795:      for (auto& k : ex) { W w = unpack_w(k); bylen[(int)w.size()]++; }
+800:      for (auto& k : ex) { W w = unpack_w(k); if (torus_famkey(w, P, Q) != k0 || (int)w.size() > max(Lx, (int)s.size())) bad++; }
+807:        set<K128> exs(ex.begin(), ex.end()); size_t inex = 0; for (auto& w : fam) if (exs.count(pack_w(w))) inex++;
+811:        for (auto& k : ex) { W w = unpack_w(k); TorusInfo T = torus_info(w); if (T.torus) { if (T.Q == 2) nT2++; else nTo++; } else wlh[wminlen(w)]++; }
+818:            W w = unpack_w(ex[i]); fprintf(fo, "%d %d %s %s 1\n", P, Q, w2s(s).c_str(), w2s(w).c_str());
+821:            fprintf(fo, "%d %d %s %s %d\n", P, Q, w2s(s).c_str(), w2s(m).c_str(), exs.count(pack_w(canon_cyc(m))) ? 1 : 0);
+827:          set<K128> fs; for (auto& w : fam) fs.insert(pack_w(w));
+828:          for (auto& k : ex) { if (done >= nc) break; if (fs.count(k)) continue; W w = unpack_w(k); done++;
+836:          if (!w.empty() && w.front() != INV(w.back())) { W c = canon_cyc(w); if (c == w && torus_famkey(w, P, Q) == k0) bf.insert(pack_w(w)); }
+842:        for (auto& k : bf) if (!exs.count(k)) { miss++; if (miss <= 5) printf("  MISSING %s\n", w2s(unpack_w(k)).c_str()); }
+843:        for (auto& k : exs) if (!bf.count(k) && (int)unpack_w(k).size() <= Lx) { extra++; if (extra <= 5) printf("  EXTRA %s\n", w2s(unpack_w(k)).c_str()); }
+1050:      string mw; for (auto& k : exf) { string ws = w2s(unpack_w(k)); if (mw.empty() || ws.size() < mw.size() || (ws.size() == mw.size() && ws < mw)) mw = ws; }
+1064:      const W s1 = exactnode ? unpack_w(exf[q]) : fam[q];
+== round38_coverage_open.cpp: 27 lines with pack_w(
+626:static K128 pack_w(const W& w) { K128 k = 0; for (size_t i = 0; i < w.size(); i++) k |= (K128)w[i] << (2 * i); k |= (K128)w.size() << 120; return k; }
+627:static W unpack_w(K128 k) { int n = (int)(k >> 120); W w(n); for (int i = 0; i < n; i++) w[i] = (u8)((k >> (2 * i)) & 3); return w; }
+655:  unordered_set<K128, KH128> seen; seen.reserve(4096); vector<W> out = {ca}; seen.insert(pack_w(ca));
+712:        T->m[pack_w(canon_cyc(Y))].push_back(canon_cyc(X)); } } }
+722:  unordered_set<K128, KH128> seen; seen.reserve(4096); vector<W> out = {ca}; seen.insert(pack_w(ca));
+773:    { auto it = RT->m.find(pack_w(s)); if (it != RT->m.end()) for (auto& X : it->second) if ((int)X.size() <= L) { if (add(X, 2)) return out; } }
+823:  out.push_back(pack_w(canon_cyc(s)));
+853:    if (i == n2) { if (chi == chit) { NTEXACTSEQ++; out.push_back(pack_w(canon_cyc(buf))); if (out.size() >= ((size_t)1 << 24) && (out.size() & (out.size() - 1)) == 0) { sort(out.begin(), out.end()); out.erase(unique(out.begin
+866:  K128 k0 = pack_w(canon_cyc(s)); auto it0 = find(out.begin(), out.end(), k0); if (it0 != out.end()) iter_swap(out.begin(), it0);
+930:        unordered_set<K128, KH128> A0, A1, AS; for (auto& q : d0) if ((int)q.size() <= L0) A0.insert(pack_w(q)); for (auto& q : d1) if ((int)q.size() <= L0) A1.insert(pack_w(q)); for (auto& q : sy) if ((int)q.size() <= L0) AS.
+942:      unordered_set<K128, KH128> SS; for (auto& q : S) SS.insert(pack_w(q));
+947:          cyc_reduce(t); if (t.empty() || (int)t.size() > C) continue; if (!SS.count(pack_w(canon_cyc(t)))) bad1++; } } }
+955:            cyc_reduce(t); if (t.empty() || (int)t.size() > C) continue; if (SS.count(pack_w(canon_cyc(t)))) into = true; } }
+956:          if (into) { nhit++; if (!SS.count(pack_w(cur))) { bad2++; if (bad2 <= 5) printf("SYMCHECK missing %s\n", w2s(cur).c_str()); } }
+1073:      for (auto& k : ex) { W w = unpack_w(k); bylen[(int)w.size()]++; }
+1078:      for (auto& k : ex) { W w = unpack_w(k); if (torus_famkey(w, P, Q) != k0 || (int)w.size() > max(Lx, (int)s.size())) bad++; }
+1085:        set<K128> exs(ex.begin(), ex.end()); size_t inex = 0; for (auto& w : fam) if (exs.count(pack_w(w))) inex++;
+1089:        for (auto& k : ex) { W w = unpack_w(k); TorusInfo T = torus_info(w); if (T.torus) { if (T.Q == 2) nT2++; else nTo++; } else wlh[wminlen(w)]++; }
+1096:            W w = unpack_w(ex[i]); fprintf(fo, "%d %d %s %s 1\n", P, Q, w2s(s).c_str(), w2s(w).c_str());
+1099:            fprintf(fo, "%d %d %s %s %d\n", P, Q, w2s(s).c_str(), w2s(m).c_str(), exs.count(pack_w(canon_cyc(m))) ? 1 : 0);
+1105:          set<K128> fs; for (auto& w : fam) fs.insert(pack_w(w));
+1106:          for (auto& k : ex) { if (done >= nc) break; if (fs.count(k)) continue; W w = unpack_w(k); done++;
+1114:          if (!w.empty() && w.front() != INV(w.back())) { W c = canon_cyc(w); if (c == w && torus_famkey(w, P, Q) == k0) bf.insert(pack_w(w)); }
+1120:        for (auto& k : bf) if (!exs.count(k)) { miss++; if (miss <= 5) printf("  MISSING %s\n", w2s(unpack_w(k)).c_str()); }
+1121:        for (auto& k : exs) if (!bf.count(k) && (int)unpack_w(k).size() <= Lx) { extra++; if (extra <= 5) printf("  EXTRA %s\n", w2s(unpack_w(k)).c_str()); }
+1334:      string mw; for (auto& k : exf) { string ws = w2s(unpack_w(k)); if (mw.empty() || ws.size() < mw.size() || (ws.size() == mw.size() && ws < mw)) mw = ws; }
+1356:      const W s1 = exactnode ? unpack_w(exf[q]) : fam[q];
+== round39_undirected_open.cpp: 38 lines with pack_w(
+640:static K128 pack_w(const W& w) { K128 k = 0; for (size_t i = 0; i < w.size(); i++) k |= (K128)w[i] << (2 * i); k |= (K128)w.size() << 120; return k; }
+641:static W unpack_w(K128 k) { int n = (int)(k >> 120); W w(n); for (int i = 0; i < n; i++) w[i] = (u8)((k >> (2 * i)) & 3); return w; }
+669:  unordered_set<K128, KH128> seen; seen.reserve(4096); vector<W> out = {ca}; seen.insert(pack_w(ca));
+726:        T->m[pack_w(canon_cyc(Y))].push_back(canon_cyc(X)); } } }
+741:  unordered_set<K128, KH128> seen; seen.reserve(4096); vector<W> out = {ca}; seen.insert(pack_w(ca));
+792:    { auto it = RT->m.find(pack_w(s)); if (it != RT->m.end()) for (auto& X : it->second) if ((int)X.size() <= L) { if (add(X, 2)) return out; } }
+836:  { auto it = RT->m.find(pack_w(s)); if (it != RT->m.end()) for (auto& X : it->second) if ((int)X.size() <= L) add(X); }   // (D') moves
+849:  K128 ka = pack_w(ca), kb = pack_w(cb);
+856:      K128 ks = pack_w(s);
+865:            while (cur != 0) { p0.push_back(unpack_w(cur)); cur = par[sd][cur]; }
+867:            while (cur != 0) { p1.push_back(unpack_w(cur)); cur = par[1 - sd][cur]; }
+913:    unordered_set<K128, KH128> seen; vector<W> q = {s}; seen.insert(pack_w(s)); W found;
+970:  out.push_back(pack_w(canon_cyc(s)));
+1000:    if (i == n2) { if (chi == chit) { NTEXACTSEQ++; out.push_back(pack_w(canon_cyc(buf))); if (out.size() >= ((size_t)1 << 24) && (out.size() & (out.size() - 1)) == 0) { sort(out.begin(), out.end()); out.erase(unique(out.begi
+1013:  K128 k0 = pack_w(canon_cyc(s)); auto it0 = find(out.begin(), out.end(), k0); if (it0 != out.end()) iter_swap(out.begin(), it0);
+1081:        unordered_set<K128, KH128> A0, A1, AS; for (auto& q : d0) if ((int)q.size() <= L0) A0.insert(pack_w(q)); for (auto& q : d1) if ((int)q.size() <= L0) A1.insert(pack_w(q)); for (auto& q : sy) if ((int)q.size() <= L0) AS
+1093:      unordered_set<K128, KH128> SS; for (auto& q : S) SS.insert(pack_w(q));
+1098:          cyc_reduce(t); if (t.empty() || (int)t.size() > C) continue; if (!SS.count(pack_w(canon_cyc(t)))) bad1++; } } }
+1106:            cyc_reduce(t); if (t.empty() || (int)t.size() > C) continue; if (SS.count(pack_w(canon_cyc(t)))) into = true; } }
+1107:          if (into) { nhit++; if (!SS.count(pack_w(cur))) { bad2++; if (bad2 <= 5) printf("SYMCHECK missing %s\n", w2s(cur).c_str()); } }
+1125:        vector<W> S = frozen_family_sym(w, x1, C, 100000000); unordered_set<K128, KH128> SS; for (auto& q : S) SS.insert(pack_w(q));
+1133:          cyc_reduce(t); if (t.empty() || SS.count(pack_w(canon_cyc(t)))) continue; nneg++;
+1247:      for (auto& k : ex) { W w = unpack_w(k); bylen[(int)w.size()]++; }
+1252:      for (auto& k : ex) { W w = unpack_w(k); if (torus_famkey(w, P, Q) != k0 || (int)w.size() > max(Lx, (int)s.size())) bad++; }
+1259:        set<K128> exs(ex.begin(), ex.end()); size_t inex = 0; for (auto& w : fam) if (exs.count(pack_w(w))) inex++;
+1263:        for (auto& k : ex) { W w = unpack_w(k); TorusInfo T = torus_info(w); if (T.torus) { if (T.Q == 2) nT2++; else nTo++; } else wlh[wminlen(w)]++; }
+1270:            W w = unpack_w(ex[i]); fprintf(fo, "%d %d %s %s 1\n", P, Q, w2s(s).c_str(), w2s(w).c_str());
+1273:            fprintf(fo, "%d %d %s %s %d\n", P, Q, w2s(s).c_str(), w2s(m).c_str(), exs.count(pack_w(canon_cyc(m))) ? 1 : 0);
+1279:          set<K128> fs; for (auto& w : fam) fs.insert(pack_w(w));
+1280:          for (auto& k : ex) { if (done >= nc) break; if (fs.count(k)) continue; W w = unpack_w(k); done++;
+1288:          if (!w.empty() && w.front() != INV(w.back())) { W c = canon_cyc(w); if (c == w && torus_famkey(w, P, Q) == k0) bf.insert(pack_w(w)); }
+1294:        for (auto& k : bf) if (!exs.count(k)) { miss++; if (miss <= 5) printf("  MISSING %s\n", w2s(unpack_w(k)).c_str()); }
+1295:        for (auto& k : exs) if (!bf.count(k) && (int)unpack_w(k).size() <= Lx) { extra++; if (extra <= 5) printf("  EXTRA %s\n", w2s(unpack_w(k)).c_str()); }
+1527:      string mw; for (auto& k : exf) { string ws = w2s(unpack_w(k)); if (mw.empty() || ws.size() < mw.size() || (ws.size() == mw.size() && ws < mw)) mw = ws; }
+1544:      unordered_set<K128, KH128> in; W c0 = canon_cyc(nd.s); fam.push_back(c0); in.insert(pack_w(c0));
+1545:      for (size_t q = 0; q < f1.size(); q++) if ((int)f1[q].size() <= L && in.insert(pack_w(f1[q])).second) fam.push_back(f1[q]);
+1547:        for (size_t q = 0; q < f2.size(); q++) if ((int)f2[q].size() <= L && in.insert(pack_w(f2[q])).second) fam.push_back(f2[q]); }
+1560:      const W s1 = exactnode ? unpack_w(exf[q]) : fam[q];
+== round40_en_open.cpp: 38 lines with pack_w(
+646:static K128 pack_w(const W& w) { K128 k = 0; for (size_t i = 0; i < w.size(); i++) k |= (K128)w[i] << (2 * i); k |= (K128)w.size() << 120; return k; }
+647:static W unpack_w(K128 k) { int n = (int)(k >> 120); W w(n); for (int i = 0; i < n; i++) w[i] = (u8)((k >> (2 * i)) & 3); return w; }
+675:  unordered_set<K128, KH128> seen; seen.reserve(4096); vector<W> out = {ca}; seen.insert(pack_w(ca));
+732:        T->m[pack_w(canon_cyc(Y))].push_back(canon_cyc(X)); } } }
+747:  unordered_set<K128, KH128> seen; seen.reserve(4096); vector<W> out = {ca}; seen.insert(pack_w(ca));
+798:    { auto it = RT->m.find(pack_w(s)); if (it != RT->m.end()) for (auto& X : it->second) if ((int)X.size() <= L) { if (add(X, 2)) return out; } }
+842:  { auto it = RT->m.find(pack_w(s)); if (it != RT->m.end()) for (auto& X : it->second) if ((int)X.size() <= L) add(X); }   // (D') moves
+855:  K128 ka = pack_w(ca), kb = pack_w(cb);
+862:      K128 ks = pack_w(s);
+871:            while (cur != 0) { p0.push_back(unpack_w(cur)); cur = par[sd][cur]; }
+873:            while (cur != 0) { p1.push_back(unpack_w(cur)); cur = par[1 - sd][cur]; }
+919:    unordered_set<K128, KH128> seen; vector<W> q = {s}; seen.insert(pack_w(s)); W found;
+976:  out.push_back(pack_w(canon_cyc(s)));
+1006:    if (i == n2) { if (chi == chit) { NTEXACTSEQ++; out.push_back(pack_w(canon_cyc(buf))); if (out.size() >= ((size_t)1 << 24) && (out.size() & (out.size() - 1)) == 0) { sort(out.begin(), out.end()); out.erase(unique(out.begi
+1019:  K128 k0 = pack_w(canon_cyc(s)); auto it0 = find(out.begin(), out.end(), k0); if (it0 != out.end()) iter_swap(out.begin(), it0);
+1087:        unordered_set<K128, KH128> A0, A1, AS; for (auto& q : d0) if ((int)q.size() <= L0) A0.insert(pack_w(q)); for (auto& q : d1) if ((int)q.size() <= L0) A1.insert(pack_w(q)); for (auto& q : sy) if ((int)q.size() <= L0) AS
+1099:      unordered_set<K128, KH128> SS; for (auto& q : S) SS.insert(pack_w(q));
+1104:          cyc_reduce(t); if (t.empty() || (int)t.size() > C) continue; if (!SS.count(pack_w(canon_cyc(t)))) bad1++; } } }
+1112:            cyc_reduce(t); if (t.empty() || (int)t.size() > C) continue; if (SS.count(pack_w(canon_cyc(t)))) into = true; } }
+1113:          if (into) { nhit++; if (!SS.count(pack_w(cur))) { bad2++; if (bad2 <= 5) printf("SYMCHECK missing %s\n", w2s(cur).c_str()); } }
+1131:        vector<W> S = frozen_family_sym(w, x1, C, 100000000); unordered_set<K128, KH128> SS; for (auto& q : S) SS.insert(pack_w(q));
+1139:          cyc_reduce(t); if (t.empty() || SS.count(pack_w(canon_cyc(t)))) continue; nneg++;
+1253:      for (auto& k : ex) { W w = unpack_w(k); bylen[(int)w.size()]++; }
+1258:      for (auto& k : ex) { W w = unpack_w(k); if (torus_famkey(w, P, Q) != k0 || (int)w.size() > max(Lx, (int)s.size())) bad++; }
+1265:        set<K128> exs(ex.begin(), ex.end()); size_t inex = 0; for (auto& w : fam) if (exs.count(pack_w(w))) inex++;
+1269:        for (auto& k : ex) { W w = unpack_w(k); TorusInfo T = torus_info(w); if (T.torus) { if (T.Q == 2) nT2++; else nTo++; } else wlh[wminlen(w)]++; }
+1276:            W w = unpack_w(ex[i]); fprintf(fo, "%d %d %s %s 1\n", P, Q, w2s(s).c_str(), w2s(w).c_str());
+1279:            fprintf(fo, "%d %d %s %s %d\n", P, Q, w2s(s).c_str(), w2s(m).c_str(), exs.count(pack_w(canon_cyc(m))) ? 1 : 0);
+1285:          set<K128> fs; for (auto& w : fam) fs.insert(pack_w(w));
+1286:          for (auto& k : ex) { if (done >= nc) break; if (fs.count(k)) continue; W w = unpack_w(k); done++;
+1294:          if (!w.empty() && w.front() != INV(w.back())) { W c = canon_cyc(w); if (c == w && torus_famkey(w, P, Q) == k0) bf.insert(pack_w(w)); }
+1300:        for (auto& k : bf) if (!exs.count(k)) { miss++; if (miss <= 5) printf("  MISSING %s\n", w2s(unpack_w(k)).c_str()); }
+1301:        for (auto& k : exs) if (!bf.count(k) && (int)unpack_w(k).size() <= Lx) { extra++; if (extra <= 5) printf("  EXTRA %s\n", w2s(unpack_w(k)).c_str()); }
+1533:      string mw; for (auto& k : exf) { string ws = w2s(unpack_w(k)); if (mw.empty() || ws.size() < mw.size() || (ws.size() == mw.size() && ws < mw)) mw = ws; }
+1550:      unordered_set<K128, KH128> in; W c0 = canon_cyc(nd.s); fam.push_back(c0); in.insert(pack_w(c0));
+1551:      for (size_t q = 0; q < f1.size(); q++) if ((int)f1[q].size() <= L && in.insert(pack_w(f1[q])).second) fam.push_back(f1[q]);
+1553:        for (size_t q = 0; q < f2.size(); q++) if ((int)f2[q].size() <= L && in.insert(pack_w(f2[q])).second) fam.push_back(f2[q]); }
+1566:      const W s1 = exactnode ? unpack_w(exf[q]) : fam[q];
+== round40_exact_open.cpp: 43 lines with pack_w(
+663:static K128 pack_w(const W& w) { K128 k = 0; for (size_t i = 0; i < w.size(); i++) k |= (K128)w[i] << (2 * i); k |= (K128)w.size() << 120; return k; }
+664:static W unpack_w(K128 k) { int n = (int)(k >> 120); W w(n); for (int i = 0; i < n; i++) w[i] = (u8)((k >> (2 * i)) & 3); return w; }
+692:  unordered_set<K128, KH128> seen; seen.reserve(4096); vector<W> out = {ca}; seen.insert(pack_w(ca));
+749:        T->m[pack_w(canon_cyc(Y))].push_back(canon_cyc(X)); } } }
+764:  unordered_set<K128, KH128> seen; seen.reserve(4096); vector<W> out = {ca}; seen.insert(pack_w(ca));
+815:    { auto it = RT->m.find(pack_w(s)); if (it != RT->m.end()) for (auto& X : it->second) if ((int)X.size() <= L) { if (add(X, 2)) return out; } }
+859:  { auto it = RT->m.find(pack_w(s)); if (it != RT->m.end()) for (auto& X : it->second) if ((int)X.size() <= L) add(X); }   // (D') moves
+872:  K128 ka = pack_w(ca), kb = pack_w(cb);
+879:      K128 ks = pack_w(s);
+888:            while (cur != 0) { p0.push_back(unpack_w(cur)); cur = par[sd][cur]; }
+890:            while (cur != 0) { p1.push_back(unpack_w(cur)); cur = par[1 - sd][cur]; }
+956:    unordered_set<K128, KH128> seen; vector<W> q = {s}; seen.insert(pack_w(s)); W found;
+1052:  { K128 k0 = pack_w(ca); S.insert(k0); Q.push_back(k0); if (low && n0 <= L0) low->push_back(k0); }
+1176:  out.push_back(pack_w(canon_cyc(s)));
+1206:    if (i == n2) { if (chi == chit) { NTEXACTSEQ++; out.push_back(pack_w(canon_cyc(buf))); if (out.size() >= ((size_t)1 << 24) && (out.size() & (out.size() - 1)) == 0) { sort(out.begin(), out.end()); out.erase(unique(out.begi
+1219:  K128 k0 = pack_w(canon_cyc(s)); auto it0 = find(out.begin(), out.end(), k0); if (it0 != out.end()) iter_swap(out.begin(), it0);
+1297:        set<K128> A, B; for (auto& q : f) A.insert(pack_w(canon_cyc(q))); for (K128 k : low) B.insert(k);
+1321:          if (cm > need) { lv++; if (lv <= 3) printf("THM3VIOLATION W %s s %s t %s cap %d (least cap %d)\n", W0.c_str(), S0.c_str(), w2s(unpack_w(k)).c_str(), need, cm); }
+1354:        unordered_set<K128, KH128> A0, A1, AS; for (auto& q : d0) if ((int)q.size() <= L0) A0.insert(pack_w(q)); for (auto& q : d1) if ((int)q.size() <= L0) A1.insert(pack_w(q)); for (auto& q : sy) if ((int)q.size() <= L0) AS
+1366:      unordered_set<K128, KH128> SS; for (auto& q : S) SS.insert(pack_w(q));
+1371:          cyc_reduce(t); if (t.empty() || (int)t.size() > C) continue; if (!SS.count(pack_w(canon_cyc(t)))) bad1++; } } }
+1379:            cyc_reduce(t); if (t.empty() || (int)t.size() > C) continue; if (SS.count(pack_w(canon_cyc(t)))) into = true; } }
+1380:          if (into) { nhit++; if (!SS.count(pack_w(cur))) { bad2++; if (bad2 <= 5) printf("SYMCHECK missing %s\n", w2s(cur).c_str()); } }
+1398:        vector<W> S = frozen_family_sym(w, x1, C, 100000000); unordered_set<K128, KH128> SS; for (auto& q : S) SS.insert(pack_w(q));
+1406:          cyc_reduce(t); if (t.empty() || SS.count(pack_w(canon_cyc(t)))) continue; nneg++;
+1520:      for (auto& k : ex) { W w = unpack_w(k); bylen[(int)w.size()]++; }
+1525:      for (auto& k : ex) { W w = unpack_w(k); if (torus_famkey(w, P, Q) != k0 || (int)w.size() > max(Lx, (int)s.size())) bad++; }
+1532:        set<K128> exs(ex.begin(), ex.end()); size_t inex = 0; for (auto& w : fam) if (exs.count(pack_w(w))) inex++;
+1536:        for (auto& k : ex) { W w = unpack_w(k); TorusInfo T = torus_info(w); if (T.torus) { if (T.Q == 2) nT2++; else nTo++; } else wlh[wminlen(w)]++; }
+1543:            W w = unpack_w(ex[i]); fprintf(fo, "%d %d %s %s 1\n", P, Q, w2s(s).c_str(), w2s(w).c_str());
+1546:            fprintf(fo, "%d %d %s %s %d\n", P, Q, w2s(s).c_str(), w2s(m).c_str(), exs.count(pack_w(canon_cyc(m))) ? 1 : 0);
+1552:          set<K128> fs; for (auto& w : fam) fs.insert(pack_w(w));
+1553:          for (auto& k : ex) { if (done >= nc) break; if (fs.count(k)) continue; W w = unpack_w(k); done++;
+1561:          if (!w.empty() && w.front() != INV(w.back())) { W c = canon_cyc(w); if (c == w && torus_famkey(w, P, Q) == k0) bf.insert(pack_w(w)); }
+1567:        for (auto& k : bf) if (!exs.count(k)) { miss++; if (miss <= 5) printf("  MISSING %s\n", w2s(unpack_w(k)).c_str()); }
+1568:        for (auto& k : exs) if (!bf.count(k) && (int)unpack_w(k).size() <= Lx) { extra++; if (extra <= 5) printf("  EXTRA %s\n", w2s(unpack_w(k)).c_str()); }
+1801:      string mw; for (auto& k : exf) { string ws = w2s(unpack_w(k)); if (mw.empty() || ws.size() < mw.size() || (ws.size() == mw.size() && ws < mw)) mw = ws; }
+1826:      unordered_set<K128, KH128> in; W c0 = canon_cyc(nd.s); fam.push_back(c0); if (c0.size() <= 60) in.insert(pack_w(c0));
+1827:      for (K128 k : low) if (in.insert(k).second) fam.push_back(unpack_w(k));
+1832:      unordered_set<K128, KH128> in; W c0 = canon_cyc(nd.s); fam.push_back(c0); if (c0.size() <= 60) in.insert(pack_w(c0));   // Round 40: no packed key for words > 60
+1833:      for (size_t q = 0; q < f1.size(); q++) if ((int)f1[q].size() <= L && in.insert(pack_w(f1[q])).second) fam.push_back(f1[q]);
+1835:        for (size_t q = 0; q < f2.size(); q++) if ((int)f2[q].size() <= L && in.insert(pack_w(f2[q])).second) fam.push_back(f2[q]); }
+1848:      const W s1 = exactnode ? unpack_w(exf[q]) : fam[q];
+== round41_exact_open.cpp: 45 lines with pack_w(
+672:static K128 pack_w(const W& w) { K128 k = 0; for (size_t i = 0; i < w.size(); i++) k |= (K128)w[i] << (2 * i); k |= (K128)w.size() << 120; return k; }
+673:static W unpack_w(K128 k) { int n = (int)(k >> 120); W w(n); for (int i = 0; i < n; i++) w[i] = (u8)((k >> (2 * i)) & 3); return w; }
+701:  unordered_set<K128, KH128> seen; seen.reserve(4096); vector<W> out = {ca}; seen.insert(pack_w(ca));
+758:        T->m[pack_w(canon_cyc(Y))].push_back(canon_cyc(X)); } } }
+773:  unordered_set<K128, KH128> seen; seen.reserve(4096); vector<W> out = {ca}; seen.insert(pack_w(ca));
+824:    { auto it = RT->m.find(pack_w(s)); if (it != RT->m.end()) for (auto& X : it->second) if ((int)X.size() <= L) { if (add(X, 2)) return out; } }
+868:  { auto it = RT->m.find(pack_w(s)); if (it != RT->m.end()) for (auto& X : it->second) if ((int)X.size() <= L) add(X); }   // (D') moves
+881:  K128 ka = pack_w(ca), kb = pack_w(cb);
+888:      K128 ks = pack_w(s);
+897:            while (cur != 0) { p0.push_back(unpack_w(cur)); cur = par[sd][cur]; }
+899:            while (cur != 0) { p1.push_back(unpack_w(cur)); cur = par[1 - sd][cur]; }
+965:    unordered_set<K128, KH128> seen; vector<W> q = {s}; seen.insert(pack_w(s)); W found;
+1061:  { K128 k0 = pack_w(ca); S.insert(k0); Q.push_back(k0); if (low && n0 <= L0) low->push_back(k0); }
+1185:  out.push_back(pack_w(canon_cyc(s)));
+1215:    if (i == n2) { if (chi == chit) { NTEXACTSEQ++; out.push_back(pack_w(canon_cyc(buf))); if (out.size() >= ((size_t)1 << 24) && (out.size() & (out.size() - 1)) == 0) { sort(out.begin(), out.end()); out.erase(unique(out.begi
+1228:  K128 k0 = pack_w(canon_cyc(s)); auto it0 = find(out.begin(), out.end(), k0); if (it0 != out.end()) iter_swap(out.begin(), it0);
+1306:        set<K128> A, B; for (auto& q : f) A.insert(pack_w(canon_cyc(q))); for (K128 k : low) B.insert(k);
+1330:          if (cm > need) { lv++; if (lv <= 3) printf("THM3VIOLATION W %s s %s t %s cap %d (least cap %d)\n", W0.c_str(), S0.c_str(), w2s(unpack_w(k)).c_str(), need, cm); }
+1340:        W w = s2w(W0), u = s2w(U0), v = s2w(V0); cyc_reduce(w); cyc_reduce(u); cyc_reduce(v); K128 kv = pack_w(canon_cyc(v));
+1357:        for (K128 k : low) printf(" %s", w2s(unpack_w(k)).c_str());
+1387:        unordered_set<K128, KH128> A0, A1, AS; for (auto& q : d0) if ((int)q.size() <= L0) A0.insert(pack_w(q)); for (auto& q : d1) if ((int)q.size() <= L0) A1.insert(pack_w(q)); for (auto& q : sy) if ((int)q.size() <= L0) AS
+1399:      unordered_set<K128, KH128> SS; for (auto& q : S) SS.insert(pack_w(q));
+1404:          cyc_reduce(t); if (t.empty() || (int)t.size() > C) continue; if (!SS.count(pack_w(canon_cyc(t)))) bad1++; } } }
+1412:            cyc_reduce(t); if (t.empty() || (int)t.size() > C) continue; if (SS.count(pack_w(canon_cyc(t)))) into = true; } }
+1413:          if (into) { nhit++; if (!SS.count(pack_w(cur))) { bad2++; if (bad2 <= 5) printf("SYMCHECK missing %s\n", w2s(cur).c_str()); } }
+1431:        vector<W> S = frozen_family_sym(w, x1, C, 100000000); unordered_set<K128, KH128> SS; for (auto& q : S) SS.insert(pack_w(q));
+1439:          cyc_reduce(t); if (t.empty() || SS.count(pack_w(canon_cyc(t)))) continue; nneg++;
+1553:      for (auto& k : ex) { W w = unpack_w(k); bylen[(int)w.size()]++; }
+1558:      for (auto& k : ex) { W w = unpack_w(k); if (torus_famkey(w, P, Q) != k0 || (int)w.size() > max(Lx, (int)s.size())) bad++; }
+1565:        set<K128> exs(ex.begin(), ex.end()); size_t inex = 0; for (auto& w : fam) if (exs.count(pack_w(w))) inex++;
+1569:        for (auto& k : ex) { W w = unpack_w(k); TorusInfo T = torus_info(w); if (T.torus) { if (T.Q == 2) nT2++; else nTo++; } else wlh[wminlen(w)]++; }
+1576:            W w = unpack_w(ex[i]); fprintf(fo, "%d %d %s %s 1\n", P, Q, w2s(s).c_str(), w2s(w).c_str());
+1579:            fprintf(fo, "%d %d %s %s %d\n", P, Q, w2s(s).c_str(), w2s(m).c_str(), exs.count(pack_w(canon_cyc(m))) ? 1 : 0);
+1585:          set<K128> fs; for (auto& w : fam) fs.insert(pack_w(w));
+1586:          for (auto& k : ex) { if (done >= nc) break; if (fs.count(k)) continue; W w = unpack_w(k); done++;
+1594:          if (!w.empty() && w.front() != INV(w.back())) { W c = canon_cyc(w); if (c == w && torus_famkey(w, P, Q) == k0) bf.insert(pack_w(w)); }
+1600:        for (auto& k : bf) if (!exs.count(k)) { miss++; if (miss <= 5) printf("  MISSING %s\n", w2s(unpack_w(k)).c_str()); }
+1601:        for (auto& k : exs) if (!bf.count(k) && (int)unpack_w(k).size() <= Lx) { extra++; if (extra <= 5) printf("  EXTRA %s\n", w2s(unpack_w(k)).c_str()); }
+1834:      string mw; for (auto& k : exf) { string ws = w2s(unpack_w(k)); if (mw.empty() || ws.size() < mw.size() || (ws.size() == mw.size() && ws < mw)) mw = ws; }
+1859:      unordered_set<K128, KH128> in; W c0 = canon_cyc(nd.s); fam.push_back(c0); if (c0.size() <= 60) in.insert(pack_w(c0));
+1860:      for (K128 k : low) if (in.insert(k).second) fam.push_back(unpack_w(k));
+1865:      unordered_set<K128, KH128> in; W c0 = canon_cyc(nd.s); fam.push_back(c0); if (c0.size() <= 60) in.insert(pack_w(c0));   // Round 40: no packed key for words > 60
+1866:      for (size_t q = 0; q < f1.size(); q++) if ((int)f1[q].size() <= L && in.insert(pack_w(f1[q])).second) fam.push_back(f1[q]);
+1868:        for (size_t q = 0; q < f2.size(); q++) if ((int)f2[q].size() <= L && in.insert(pack_w(f2[q])).second) fam.push_back(f2[q]); }
+1881:      const W s1 = exactnode ? unpack_w(exf[q]) : fam[q];
+== round42_exact_open.cpp: 45 lines with pack_w(
+687:static K128 pack_w(const W& w) { K128 k = 0; for (size_t i = 0; i < w.size(); i++) k |= (K128)w[i] << (2 * i); k |= (K128)w.size() << 120; return k; }
+688:static W unpack_w(K128 k) { int n = (int)(k >> 120); W w(n); for (int i = 0; i < n; i++) w[i] = (u8)((k >> (2 * i)) & 3); return w; }
+716:  unordered_set<K128, KH128> seen; seen.reserve(4096); vector<W> out = {ca}; seen.insert(pack_w(ca));
+773:        T->m[pack_w(canon_cyc(Y))].push_back(canon_cyc(X)); } } }
+788:  unordered_set<K128, KH128> seen; seen.reserve(4096); vector<W> out = {ca}; seen.insert(pack_w(ca));
+839:    { auto it = RT->m.find(pack_w(s)); if (it != RT->m.end()) for (auto& X : it->second) if ((int)X.size() <= L) { if (add(X, 2)) return out; } }
+883:  { auto it = RT->m.find(pack_w(s)); if (it != RT->m.end()) for (auto& X : it->second) if ((int)X.size() <= L) add(X); }   // (D') moves
+896:  K128 ka = pack_w(ca), kb = pack_w(cb);
+903:      K128 ks = pack_w(s);
+912:            while (cur != 0) { p0.push_back(unpack_w(cur)); cur = par[sd][cur]; }
+914:            while (cur != 0) { p1.push_back(unpack_w(cur)); cur = par[1 - sd][cur]; }
+980:    unordered_set<K128, KH128> seen; vector<W> q = {s}; seen.insert(pack_w(s)); W found;
+1076:  { K128 k0 = pack_w(ca); S.insert(k0); Q.push_back(k0); if (low && n0 <= L0) low->push_back(k0); }
+1200:  out.push_back(pack_w(canon_cyc(s)));
+1230:    if (i == n2) { if (chi == chit) { NTEXACTSEQ++; out.push_back(pack_w(canon_cyc(buf))); if (out.size() >= ((size_t)1 << 24) && (out.size() & (out.size() - 1)) == 0) { sort(out.begin(), out.end()); out.erase(unique(out.begi
+1243:  K128 k0 = pack_w(canon_cyc(s)); auto it0 = find(out.begin(), out.end(), k0); if (it0 != out.end()) iter_swap(out.begin(), it0);
+1325:        set<K128> A, B; for (auto& q : f) A.insert(pack_w(canon_cyc(q))); for (K128 k : low) B.insert(k);
+1349:          if (cm > need) { lv++; if (lv <= 3) printf("THM3VIOLATION W %s s %s t %s cap %d (least cap %d)\n", W0.c_str(), S0.c_str(), w2s(unpack_w(k)).c_str(), need, cm); }
+1359:        W w = s2w(W0), u = s2w(U0), v = s2w(V0); cyc_reduce(w); cyc_reduce(u); cyc_reduce(v); K128 kv = pack_w(canon_cyc(v));
+1376:        for (K128 k : low) printf(" %s", w2s(unpack_w(k)).c_str());
+1406:        unordered_set<K128, KH128> A0, A1, AS; for (auto& q : d0) if ((int)q.size() <= L0) A0.insert(pack_w(q)); for (auto& q : d1) if ((int)q.size() <= L0) A1.insert(pack_w(q)); for (auto& q : sy) if ((int)q.size() <= L0) AS
+1418:      unordered_set<K128, KH128> SS; for (auto& q : S) SS.insert(pack_w(q));
+1423:          cyc_reduce(t); if (t.empty() || (int)t.size() > C) continue; if (!SS.count(pack_w(canon_cyc(t)))) bad1++; } } }
+1431:            cyc_reduce(t); if (t.empty() || (int)t.size() > C) continue; if (SS.count(pack_w(canon_cyc(t)))) into = true; } }
+1432:          if (into) { nhit++; if (!SS.count(pack_w(cur))) { bad2++; if (bad2 <= 5) printf("SYMCHECK missing %s\n", w2s(cur).c_str()); } }
+1450:        vector<W> S = frozen_family_sym(w, x1, C, 100000000); unordered_set<K128, KH128> SS; for (auto& q : S) SS.insert(pack_w(q));
+1458:          cyc_reduce(t); if (t.empty() || SS.count(pack_w(canon_cyc(t)))) continue; nneg++;
+1572:      for (auto& k : ex) { W w = unpack_w(k); bylen[(int)w.size()]++; }
+1577:      for (auto& k : ex) { W w = unpack_w(k); if (torus_famkey(w, P, Q) != k0 || (int)w.size() > max(Lx, (int)s.size())) bad++; }
+1584:        set<K128> exs(ex.begin(), ex.end()); size_t inex = 0; for (auto& w : fam) if (exs.count(pack_w(w))) inex++;
+1588:        for (auto& k : ex) { W w = unpack_w(k); TorusInfo T = torus_info(w); if (T.torus) { if (T.Q == 2) nT2++; else nTo++; } else wlh[wminlen(w)]++; }
+1595:            W w = unpack_w(ex[i]); fprintf(fo, "%d %d %s %s 1\n", P, Q, w2s(s).c_str(), w2s(w).c_str());
+1598:            fprintf(fo, "%d %d %s %s %d\n", P, Q, w2s(s).c_str(), w2s(m).c_str(), exs.count(pack_w(canon_cyc(m))) ? 1 : 0);
+1604:          set<K128> fs; for (auto& w : fam) fs.insert(pack_w(w));
+1605:          for (auto& k : ex) { if (done >= nc) break; if (fs.count(k)) continue; W w = unpack_w(k); done++;
+1613:          if (!w.empty() && w.front() != INV(w.back())) { W c = canon_cyc(w); if (c == w && torus_famkey(w, P, Q) == k0) bf.insert(pack_w(w)); }
+1619:        for (auto& k : bf) if (!exs.count(k)) { miss++; if (miss <= 5) printf("  MISSING %s\n", w2s(unpack_w(k)).c_str()); }
+1620:        for (auto& k : exs) if (!bf.count(k) && (int)unpack_w(k).size() <= Lx) { extra++; if (extra <= 5) printf("  EXTRA %s\n", w2s(unpack_w(k)).c_str()); }
+1966:      string mw; for (auto& k : exf) { string ws = w2s(unpack_w(k)); if (mw.empty() || ws.size() < mw.size() || (ws.size() == mw.size() && ws < mw)) mw = ws; }
+1991:      unordered_set<K128, KH128> in; W c0 = canon_cyc(nd.s); fam.push_back(c0); if (c0.size() <= 60) in.insert(pack_w(c0));
+1992:      for (K128 k : low) if (in.insert(k).second) fam.push_back(unpack_w(k));
+1997:      unordered_set<K128, KH128> in; W c0 = canon_cyc(nd.s); fam.push_back(c0); if (c0.size() <= 60) in.insert(pack_w(c0));   // Round 40: no packed key for words > 60
+1998:      for (size_t q = 0; q < f1.size(); q++) if ((int)f1[q].size() <= L && in.insert(pack_w(f1[q])).second) fam.push_back(f1[q]);
+2000:        for (size_t q = 0; q < f2.size(); q++) if ((int)f2[q].size() <= L && in.insert(pack_w(f2[q])).second) fam.push_back(f2[q]); }
+2013:      const W s1 = exactnode ? unpack_w(exf[q]) : fam[q];
+== round43_exact_open.cpp: 43 lines with pack_w(
+687:static K128 pack_w(const W& w) { K128 k = 0; for (size_t i = 0; i < w.size(); i++) k |= (K128)w[i] << (2 * i); k |= (K128)w.size() << 120; return k; }
+688:static W unpack_w(K128 k) { int n = (int)(k >> 120); W w(n); for (int i = 0; i < n; i++) w[i] = (u8)((k >> (2 * i)) & 3); return w; }
+716:  unordered_set<K128, KH128> seen; seen.reserve(4096); vector<W> out = {ca}; seen.insert(pack_w(ca));
+773:        T->m[pack_w(canon_cyc(Y))].push_back(canon_cyc(X)); } } }
+788:  unordered_set<K128, KH128> seen; seen.reserve(4096); vector<W> out = {ca}; seen.insert(pack_w(ca));
+839:    { auto it = RT->m.find(pack_w(s)); if (it != RT->m.end()) for (auto& X : it->second) if ((int)X.size() <= L) { if (add(X, 2)) return out; } }
+883:  { auto it = RT->m.find(pack_w(s)); if (it != RT->m.end()) for (auto& X : it->second) if ((int)X.size() <= L) add(X); }   // (D') moves
+896:  K128 ka = pack_w(ca), kb = pack_w(cb);
+903:      K128 ks = pack_w(s);
+912:            while (cur != 0) { p0.push_back(unpack_w(cur)); cur = par[sd][cur]; }
+914:            while (cur != 0) { p1.push_back(unpack_w(cur)); cur = par[1 - sd][cur]; }
+980:    unordered_set<K128, KH128> seen; vector<W> q = {s}; seen.insert(pack_w(s)); W found;
+1076:  { K128 k0 = pack_w(ca); S.insert(k0); Q.push_back(k0); if (low && n0 <= L0) low->push_back(k0); }
+1200:  out.push_back(pack_w(canon_cyc(s)));
+1230:    if (i == n2) { if (chi == chit) { NTEXACTSEQ++; out.push_back(pack_w(canon_cyc(buf))); if (out.size() >= ((size_t)1 << 24) && (out.size() & (out.size() - 1)) == 0) { sort(out.begin(), out.end()); out.erase(unique(out.begi
+1243:  K128 k0 = pack_w(canon_cyc(s)); auto it0 = find(out.begin(), out.end(), k0); if (it0 != out.end()) iter_swap(out.begin(), it0);
+1370:        set<K128> A, B; for (auto& q : f) A.insert(pack_w(canon_cyc(q))); for (K128 k : low) B.insert(k);
+1394:          if (cm > need) { lv++; if (lv <= 3) printf("THM3VIOLATION W %s s %s t %s cap %d (least cap %d)\n", W0.c_str(), S0.c_str(), w2s(unpack_w(k)).c_str(), need, cm); }
+1427:        unordered_set<K128, KH128> A0, A1, AS; for (auto& q : d0) if ((int)q.size() <= L0) A0.insert(pack_w(q)); for (auto& q : d1) if ((int)q.size() <= L0) A1.insert(pack_w(q)); for (auto& q : sy) if ((int)q.size() <= L0) AS
+1439:      unordered_set<K128, KH128> SS; for (auto& q : S) SS.insert(pack_w(q));
+1444:          cyc_reduce(t); if (t.empty() || (int)t.size() > C) continue; if (!SS.count(pack_w(canon_cyc(t)))) bad1++; } } }
+1452:            cyc_reduce(t); if (t.empty() || (int)t.size() > C) continue; if (SS.count(pack_w(canon_cyc(t)))) into = true; } }
+1453:          if (into) { nhit++; if (!SS.count(pack_w(cur))) { bad2++; if (bad2 <= 5) printf("SYMCHECK missing %s\n", w2s(cur).c_str()); } }
+1471:        vector<W> S = frozen_family_sym(w, x1, C, 100000000); unordered_set<K128, KH128> SS; for (auto& q : S) SS.insert(pack_w(q));
+1479:          cyc_reduce(t); if (t.empty() || SS.count(pack_w(canon_cyc(t)))) continue; nneg++;
+1593:      for (auto& k : ex) { W w = unpack_w(k); bylen[(int)w.size()]++; }
+1598:      for (auto& k : ex) { W w = unpack_w(k); if (torus_famkey(w, P, Q) != k0 || (int)w.size() > max(Lx, (int)s.size())) bad++; }
+1605:        set<K128> exs(ex.begin(), ex.end()); size_t inex = 0; for (auto& w : fam) if (exs.count(pack_w(w))) inex++;
+1609:        for (auto& k : ex) { W w = unpack_w(k); TorusInfo T = torus_info(w); if (T.torus) { if (T.Q == 2) nT2++; else nTo++; } else wlh[wminlen(w)]++; }
+1616:            W w = unpack_w(ex[i]); fprintf(fo, "%d %d %s %s 1\n", P, Q, w2s(s).c_str(), w2s(w).c_str());
+1619:            fprintf(fo, "%d %d %s %s %d\n", P, Q, w2s(s).c_str(), w2s(m).c_str(), exs.count(pack_w(canon_cyc(m))) ? 1 : 0);
+1625:          set<K128> fs; for (auto& w : fam) fs.insert(pack_w(w));
+1626:          for (auto& k : ex) { if (done >= nc) break; if (fs.count(k)) continue; W w = unpack_w(k); done++;
+1634:          if (!w.empty() && w.front() != INV(w.back())) { W c = canon_cyc(w); if (c == w && torus_famkey(w, P, Q) == k0) bf.insert(pack_w(w)); }
+1640:        for (auto& k : bf) if (!exs.count(k)) { miss++; if (miss <= 5) printf("  MISSING %s\n", w2s(unpack_w(k)).c_str()); }
+1641:        for (auto& k : exs) if (!bf.count(k) && (int)unpack_w(k).size() <= Lx) { extra++; if (extra <= 5) printf("  EXTRA %s\n", w2s(unpack_w(k)).c_str()); }
+1978:      string mw; for (auto& k : exf) { string ws = w2s(unpack_w(k)); if (mw.empty() || ws.size() < mw.size() || (ws.size() == mw.size() && ws < mw)) mw = ws; }
+2016:      unordered_set<K128, KH128> in; W c0 = canon_cyc(nd.s); fam.push_back(c0); if (c0.size() <= 60) in.insert(pack_w(c0));
+2017:      for (K128 k : low) if (in.insert(k).second) fam.push_back(unpack_w(k));
+2022:      unordered_set<K128, KH128> in; W c0 = canon_cyc(nd.s); fam.push_back(c0); if (c0.size() <= 60) in.insert(pack_w(c0));   // Round 40: no packed key for words > 60
+2023:      for (size_t q = 0; q < f1.size(); q++) if ((int)f1[q].size() <= L && in.insert(pack_w(f1[q])).second) fam.push_back(f1[q]);
+2025:        for (size_t q = 0; q < f2.size(); q++) if ((int)f2[q].size() <= L && in.insert(pack_w(f2[q])).second) fam.push_back(f2[q]); }
+2038:      const W s1 = exactnode ? unpack_w(exf[q]) : fam[q];
+
+## Part B.1: scratch logs (path relative to the scratch directory; columns: families, max start length, number > 60, examples)
+census37/en5_open.out	families 2	max start 88	start>60: 1	#1 xxxxxyy |s|=88 words 1
+census37/en8_open.out	families 1	max start 81	start>60: 1	#1 xxxxxxxxxxxxxxxyy |s|=81 words 1
+census37/en7_open.out	families 2	max start 120	start>60: 2	#1 xxxxxyy |s|=120 words 1; #2 xxxxxxxxxxxxxyy |s|=93 words 1
+census37/en12_open.out	families 1	max start 117	start>60: 1	#1 xxxxxxxxxxxxxxxxxxxxxxxyy |s|=117 words 1
+census37/en11_open.out	families 1	max start 108	start>60: 1	#1 xxxxxxxxxxxxxxxxxxxxxyy |s|=108 words 1
+census37/en9_open.out	families 1	max start 90	start>60: 1	#1 xxxxxxxxxxxxxxxxxyy |s|=90 words 1
+census37/en10_open.out	families 1	max start 99	start>60: 1	#1 xxxxxxxxxxxxxxxxxxxyy |s|=99 words 1
+census37/en6_open.out	families 2	max start 110	start>60: 2	#1 xxxxxyy |s|=110 words 1; #2 xxxxxxxxxxxyy |s|=82 words 1
+exact37/runs/coverage_new.out	families 0	max start 0	start>60: 0
+exact37/runs/run_f3b22_L26_hub.txt	families 2	max start 34	start>60: 0
+exact37/runs/gap2_fam.out	families 0	max start 0	start>60: 0
+exact37/runs/run_v20b_b25_L26.txt	families 2	max start 33	start>60: 0
+exact37/runs/f3b21.out	families 0	max start 0	start>60: 0
+exact37/runs/inf_f3b22_L26_hub.txt	families 0	max start 0	start>60: 0
+exact37/runs/run_f3b22_L26.txt	families 2	max start 34	start>60: 0
+exact37/runs/gap_L26.out	families 0	max start 0	start>60: 0
+exact37/runs/det_open37.txt	families 2	max start 33	start>60: 0
+exact37/runs/gap_L30.out	families 0	max start 0	start>60: 0
+exact37/runs/gap2_L26.out	families 0	max start 0	start>60: 0
+exact37/runs/f3b21.infstab	families 0	max start 0	start>60: 0
+exact37/runs/det_open37g.txt	families 2	max start 33	start>60: 0
+exact37/runs/gap2_new.out	families 0	max start 0	start>60: 0
+exact37/runs/gap2_L30.out	families 0	max start 0	start>60: 0
+exact37/runs/inf_f3b22_L26.txt	families 0	max start 0	start>60: 0
+coord/r45c/en/cl/runs/run_en10_undd2.txt	families 2	max start 190	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxyy |s|=99 words 1; #2 xxxxxyy |s|=190 words 1
+coord/r45c/en/runs/runs/run_en17_und.txt	families 2	max start 330	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=162 words 1; #2 xxxxxyy |s|=330 words 1
+coord/r45c/en/runs/runs/run_en15_und.txt	families 2	max start 290	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=144 words 1; #2 xxxxxyy |s|=290 words 1
+coord/r45c/en/runs/runs/run_en16_und.txt	families 2	max start 310	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=153 words 1; #2 xxxxxyy |s|=310 words 1
+coord/r47c/en/tb/runs/run_en14_und.txt	families 2	max start 293	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=212 words 0; #2 xxxxxyy |s|=293 words 0
+coord/r47c/en/sl14/runs/run_en14_und.txt	families 1	max start 293	start>60: 1	#1 xxxxxyy |s|=293 words 0
+coord/r46c/en/wd/tb/runs/run_en9_und.txt	families 2	max start 193	start>60: 2	#1 xxxxxxxxxxxxxxxxxyy |s|=137 words 1; #2 xxxxxyy |s|=193 words 1
+coord/r46c/en/wd/sl9/runs/run_en9_und.txt	families 1	max start 193	start>60: 1	#1 xxxxxyy |s|=193 words 1
+coord/r36c/tor/run_u18a.txt	families 2	max start 34	start>60: 0
+coord/r42c/ex/inf_p2.txt	families 0	max start 0	start>60: 0
+coord/r44c/en/tar/runs/run_en17_und.txt	families 2	max start 330	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=162 words 1; #2 xxxxxyy |s|=330 words 1
+coord/r44c/en/tar/runs/run_en15_und.txt	families 2	max start 290	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=144 words 1; #2 xxxxxyy |s|=290 words 1
+coord/r44c/en/tar/runs/run_en16_und.txt	families 2	max start 310	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=153 words 1; #2 xxxxxyy |s|=310 words 1
+coord/r44c/en/runs/run_en17_und.txt	families 2	max start 330	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=162 words 1; #2 xxxxxyy |s|=330 words 1
+coord/r44c/en/runs/run_en15_und.txt	families 2	max start 290	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=144 words 1; #2 xxxxxyy |s|=290 words 1
+coord/r44c/en/runs/run_en16_und.txt	families 2	max start 310	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=153 words 1; #2 xxxxxyy |s|=310 words 1
+coord/r39c/urepro/runs/run_v20b_b26_L26_u.txt	families 2	max start 33	start>60: 0
+coord/r40c/ex/q2/runs/run_u18a_b20_L30_u.txt	families 2	max start 34	start>60: 0
+coord/r40c/ex/q2/runs/run_v20c_b22_L28_u.txt	families 2	max start 31	start>60: 0
+coord/r40c/enrepro/runs/run_en13_und.txt	families 2	max start 250	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=126 words 1; #2 xxxxxyy |s|=250 words 1
+coord/r40c/enrepro/runs/run_en11_dirm.txt	families 2	max start 210	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxyy |s|=108 words 1; #2 xxxxxyy |s|=210 words 1
+coord/r40c/enrepro/runs/run_en9_dir.txt	families 1	max start 90	start>60: 1	#1 xxxxxxxxxxxxxxxxxyy |s|=90 words 1
+coord/r37c/exrepro/u26.out	families 0	max start 0	start>60: 0
+coord/r37c/exrepro/f3b21.out	families 0	max start 0	start>60: 0
+coord/r37c/exrepro/f3b21.infstab	families 0	max start 0	start>60: 0
+coord/r37c/exrepro/u26.infstab	families 0	max start 0	start>60: 0
+coord/r37c/exrepro/neg.txt	families 0	max start 0	start>60: 0
+exact44/results_q3.txt	families 2	max start 53	start>60: 0
+exact44/runs/seg2.txt	families 0	max start 0	start>60: 0
+exact44/runs/seg1.txt	families 2	max start 53	start>60: 0
+undirected39/runs/f3x.infstab	families 0	max start 0	start>60: 0
+undirected39/runs/run_v20b_b25_L26_u.txt	families 2	max start 33	start>60: 0
+undirected39/runs/run_v22_b24_L28_d.txt	families 2	max start 38	start>60: 0
+undirected39/runs/aborted_c16_v20b25.txt	families 0	max start 0	start>60: 0
+undirected39/runs/run_e562_b32_L32_u.txt	families 2	max start 53	start>60: 0
+undirected39/runs/run_e562_b30_L32_d.txt	families 2	max start 53	start>60: 0
+undirected39/runs/run_e562_b30_L32_u.txt	families 2	max start 53	start>60: 0
+undirected39/runs/run_v20b_b26_L26_u.txt	families 2	max start 33	start>60: 0
+undirected39/runs/old/run_v20b_b25_L26_u.txt	families 2	max start 33	start>60: 0
+undirected39/runs/old/run_e562_b30_L32_u.txt	families 0	max start 0	start>60: 0
+undirected39/runs/old/run_v22_b24_L28_u.txt	families 2	max start 38	start>60: 0
+undirected39/runs/run_v22_b24_L28_u.txt	families 2	max start 38	start>60: 0
+undirected39/runs/f3x.out	families 0	max start 0	start>60: 0
+undirected39/runs/run_v20b_b25_L26_d.txt	families 2	max start 33	start>60: 0
+exact42/runs/run_v20b_b27_L27_p1.txt	families 2	max start 33	start>60: 0
+exact42/runs/inf_v20b_b27_L27_p2.txt	families 0	max start 0	start>60: 0
+exact42/runs/part5.txt	families 2	max start 33	start>60: 0
+en44/runs/run_en17_und.txt	families 2	max start 330	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=162 words 1; #2 xxxxxyy |s|=330 words 1
+en44/runs/run_en15_und.txt	families 2	max start 290	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=144 words 1; #2 xxxxxyy |s|=290 words 1
+en44/runs/run_en16_und.txt	families 2	max start 310	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=153 words 1; #2 xxxxxyy |s|=310 words 1
+exact43/res/part3.txt	families 0	max start 0	start>60: 0
+exact43/res/part2.txt	families 2	max start 33	start>60: 0
+exact43/test/out_seg2.txt	families 0	max start 0	start>60: 0
+exact43/test/out_full.txt	families 2	max start 38	start>60: 0
+exact43/test/out_capx.txt	families 2	max start 38	start>60: 0
+exact43/test/out_cfull.txt	families 2	max start 38	start>60: 0
+exact43/test/out_sA.txt	families 1	max start 38	start>60: 0
+exact43/test/out_sC.txt	families 0	max start 0	start>60: 0
+exact43/test/comb.txt	families 2	max start 38	start>60: 0
+exact43/test/out_seg1.txt	families 2	max start 38	start>60: 0
+exact43/test/out_sB.txt	families 1	max start 33	start>60: 0
+exact43/test/out_capi.txt	families 2	max start 38	start>60: 0
+exact43/runs/after2.txt	families 0	max start 0	start>60: 0
+exact43/runs/seg2.txt	families 0	max start 0	start>60: 0
+exact43/runs/after3.txt	families 0	max start 0	start>60: 0
+exact43/runs/seg1.txt	families 2	max start 33	start>60: 0
+exact43/runs/seg3c.txt	families 0	max start 0	start>60: 0
+exact43/runs/inf_v20b_b27_L27_s3p2.txt	families 0	max start 0	start>60: 0
+exact43/runs/seg3.txt	families 0	max start 0	start>60: 0
+bridge37/run_v9671_L40.txt	families 0	max start 0	start>60: 0
+bridge37/run_W2r0_L32.txt	families 0	max start 0	start>60: 0
+bridge37/run_v23859_L40.txt	families 0	max start 0	start>60: 0
+bridge37/run_W1a_L40.txt	families 0	max start 0	start>60: 0
+bridge37/run_W1a_L32.txt	families 0	max start 0	start>60: 0
+bridge37/run_W2t2_L32.txt	families 0	max start 0	start>60: 0
+bridge37/run_v31140_L40.txt	families 0	max start 0	start>60: 0
+bridge37/run_W2r0_L44.txt	families 0	max start 0	start>60: 0
+bridge37/run_W2r0_L40.txt	families 0	max start 0	start>60: 0
+bridge37/run_W2r0_L48.txt	families 0	max start 0	start>60: 0
+bridge37/run_W1b_L32.txt	families 0	max start 0	start>60: 0
+bridge37/run_v23859_L44.txt	families 0	max start 0	start>60: 0
+bridge37/grow856.log	families 0	max start 0	start>60: 0
+bridge37/run_W2t2_L40.txt	families 0	max start 0	start>60: 0
+bridge37/run_v9671_L44.txt	families 0	max start 0	start>60: 0
+bridge37/run_W1b_L40.txt	families 0	max start 0	start>60: 0
+en45/capr/runs/run_en13_und.txt	families 2	max start 250	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=126 words 1; #2 xxxxxyy |s|=250 words 1
+en45/capr/runs/run_en14_undd2.txt	families 2	max start 270	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=135 words 1; #2 xxxxxyy |s|=270 words 1
+en45/capr/runs/run_en14_undd4.txt	families 2	max start 268	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=135 words 1; #2 xxxxxyy |s|=268 words 1
+en45/capr/runs/run_en10_undd4.txt	families 2	max start 188	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxyy |s|=99 words 1; #2 xxxxxyy |s|=188 words 1
+en45/capr/runs/run_en11_undd2.txt	families 2	max start 210	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxyy |s|=108 words 1; #2 xxxxxyy |s|=210 words 1
+en45/capr/runs/run_en9_und.txt	families 2	max start 170	start>60: 2	#1 xxxxxxxxxxxxxxxxxyy |s|=90 words 1; #2 xxxxxyy |s|=170 words 1
+en45/capr/runs/run_en9_undd2.txt	families 2	max start 170	start>60: 2	#1 xxxxxxxxxxxxxxxxxyy |s|=90 words 1; #2 xxxxxyy |s|=170 words 1
+en45/capr/runs/run_en10_undd2.txt	families 2	max start 190	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxyy |s|=99 words 1; #2 xxxxxyy |s|=190 words 1
+en45/capr/runs/run_en12_undd4.txt	families 0	max start 0	start>60: 0
+en45/capr/runs/run_en11_undd4.txt	families 3	max start 247	start>60: 3	#1 xxxxxxxxxxxxxxxxxxxxxyy |s|=108 words 1; #2 xxxxxyy |s|=208 words 1; #3 xxxxxyy |s|=247 words 1
+en45/capr/runs/run_en10_und.txt	families 2	max start 190	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxyy |s|=99 words 1; #2 xxxxxyy |s|=190 words 1
+en45/capr/runs/run_en9_undd4.txt	families 2	max start 168	start>60: 2	#1 xxxxxxxxxxxxxxxxxyy |s|=90 words 1; #2 xxxxxyy |s|=168 words 1
+en45/capr/runs/run_en11_und.txt	families 2	max start 210	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxyy |s|=108 words 1; #2 xxxxxyy |s|=210 words 1
+en45/capr/runs/run_en12_und.txt	families 2	max start 230	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxyy |s|=117 words 1; #2 xxxxxyy |s|=230 words 1
+en45/capr/runs/run_en13_undd4.txt	families 2	max start 248	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=126 words 1; #2 xxxxxyy |s|=248 words 1
+en45/capr/runs/run_en14_und.txt	families 2	max start 270	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=135 words 1; #2 xxxxxyy |s|=270 words 1
+en45/capr/runs/run_en13_undd2.txt	families 2	max start 250	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=126 words 1; #2 xxxxxyy |s|=250 words 1
+en45/capr/runs/run_en12_undd2.txt	families 2	max start 230	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxyy |s|=117 words 1; #2 xxxxxyy |s|=230 words 1
+en45/c2sym/runs/run_en16_undd2.txt	families 2	max start 310	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=153 words 1; #2 xxxxxyy |s|=310 words 1
+en45/c2sym/runs/run_en15_undd2.txt	families 2	max start 290	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=144 words 1; #2 xxxxxyy |s|=290 words 1
+en45/runs/run_en17_und.txt	families 2	max start 330	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=162 words 1; #2 xxxxxyy |s|=330 words 1
+en45/runs/run_en15_und.txt	families 2	max start 290	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=144 words 1; #2 xxxxxyy |s|=290 words 1
+en45/runs/run_en16_und.txt	families 2	max start 310	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=153 words 1; #2 xxxxxyy |s|=310 words 1
+exact46/c8b/seg.txt	families 0	max start 0	start>60: 0
+exact46/c8b/inf_cap.txt	families 0	max start 0	start>60: 0
+exact46/c8/seg.txt	families 0	max start 0	start>60: 0
+exact46/c8/inf_cap.txt	families 0	max start 0	start>60: 0
+exact45/q3cap/seg.txt	families 0	max start 0	start>60: 0
+exact45/q3cap/inf_cap.txt	families 0	max start 0	start>60: 0
+en40/runs/run_en6_dirm.txt	families 2	max start 110	start>60: 2	#1 xxxxxyy |s|=110 words 1; #2 xxxxxxxxxxxyy |s|=82 words 1
+en40/runs/run_en13_und.txt	families 2	max start 250	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=126 words 1; #2 xxxxxyy |s|=250 words 1
+en40/runs/run_en7_dirm.txt	families 2	max start 131	start>60: 2	#1 xxxxxyy |s|=131 words 1; #2 xxxxxxxxxxxxxyy |s|=93 words 1
+en40/runs/run_en9_undb.txt	families 0	max start 0	start>60: 0
+en40/runs/run_en17_und.txt	families 2	max start 330	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=162 words 1; #2 xxxxxyy |s|=330 words 1
+en40/runs/run_en7_dir.txt	families 2	max start 120	start>60: 2	#1 xxxxxyy |s|=120 words 1; #2 xxxxxxxxxxxxxyy |s|=93 words 1
+en40/runs/run_en15_und.txt	families 2	max start 290	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=144 words 1; #2 xxxxxyy |s|=290 words 1
+en40/runs/run_en13_undf2.txt	families 2	max start 250	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=126 words 1; #2 xxxxxyy |s|=250 words 1
+en40/runs/run_en8_dirm.txt	families 2	max start 138	start>60: 2	#1 xxxxxxxxxxxxxxxyy |s|=81 words 1; #2 xxxxxyy |s|=138 words 1
+en40/runs/run_en10_dir.txt	families 1	max start 99	start>60: 1	#1 xxxxxxxxxxxxxxxxxxxyy |s|=99 words 1
+en40/runs/run_en11_dirm.txt	families 2	max start 210	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxyy |s|=108 words 1; #2 xxxxxyy |s|=210 words 1
+en40/runs/run_en12_undb.txt	families 0	max start 0	start>60: 0
+en40/runs/run_en9_dirm.txt	families 2	max start 170	start>60: 2	#1 xxxxxxxxxxxxxxxxxyy |s|=90 words 1; #2 xxxxxyy |s|=170 words 1
+en40/runs/run_en8_dir.txt	families 1	max start 81	start>60: 1	#1 xxxxxxxxxxxxxxxyy |s|=81 words 1
+en40/runs/run_en5_und.txt	families 2	max start 88	start>60: 1	#1 xxxxxyy |s|=88 words 1
+en40/runs/run_en9_dirm2000.txt	families 2	max start 170	start>60: 2	#1 xxxxxxxxxxxxxxxxxyy |s|=90 words 1; #2 xxxxxyy |s|=170 words 1
+en40/runs/run_en9_und.txt	families 2	max start 170	start>60: 2	#1 xxxxxxxxxxxxxxxxxyy |s|=90 words 1; #2 xxxxxyy |s|=170 words 1
+en40/runs/run_en5_dir.txt	families 2	max start 88	start>60: 1	#1 xxxxxyy |s|=88 words 1
+en40/runs/run_en9_undf2.txt	families 2	max start 170	start>60: 2	#1 xxxxxxxxxxxxxxxxxyy |s|=90 words 1; #2 xxxxxyy |s|=170 words 1
+en40/runs/run_en20_und.txt	families 0	max start 0	start>60: 0
+en40/runs/run_en6_und.txt	families 2	max start 110	start>60: 2	#1 xxxxxyy |s|=110 words 1; #2 xxxxxxxxxxxyy |s|=82 words 1
+en40/runs/run_en10_und.txt	families 2	max start 190	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxyy |s|=99 words 1; #2 xxxxxyy |s|=190 words 1
+en40/runs/run_en11_und.txt	families 2	max start 210	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxyy |s|=108 words 1; #2 xxxxxyy |s|=210 words 1
+en40/runs/run_en12_dir.txt	families 1	max start 117	start>60: 1	#1 xxxxxxxxxxxxxxxxxxxxxxxyy |s|=117 words 1
+en40/runs/run_en18_und.txt	families 0	max start 0	start>60: 0
+en40/runs/run_en9_dir.txt	families 1	max start 90	start>60: 1	#1 xxxxxxxxxxxxxxxxxyy |s|=90 words 1
+en40/runs/run_en7_und.txt	families 2	max start 131	start>60: 2	#1 xxxxxyy |s|=131 words 1; #2 xxxxxxxxxxxxxyy |s|=93 words 1
+en40/runs/run_en8_und.txt	families 2	max start 138	start>60: 2	#1 xxxxxxxxxxxxxxxyy |s|=81 words 1; #2 xxxxxyy |s|=138 words 1
+en40/runs/run_en19_und.txt	families 0	max start 0	start>60: 0
+en40/runs/run_en16_und.txt	families 2	max start 310	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=153 words 1; #2 xxxxxyy |s|=310 words 1
+en40/runs/run_en12_und.txt	families 2	max start 230	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxyy |s|=117 words 1; #2 xxxxxyy |s|=230 words 1
+en40/runs/run_en14_und.txt	families 2	max start 270	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=135 words 1; #2 xxxxxyy |s|=270 words 1
+en40/runs/run_en17_undf2.txt	families 2	max start 330	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=162 words 1; #2 xxxxxyy |s|=330 words 1
+en40/runs/run_en5_dirm.txt	families 2	max start 88	start>60: 1	#1 xxxxxyy |s|=88 words 1
+en40/runs/run_en10_dirm.txt	families 2	max start 190	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxyy |s|=99 words 1; #2 xxxxxyy |s|=190 words 1
+en40/runs/run_en12_dirm.txt	families 2	max start 230	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxyy |s|=117 words 1; #2 xxxxxyy |s|=230 words 1
+en40/runs/run_en6_dir.txt	families 2	max start 110	start>60: 2	#1 xxxxxyy |s|=110 words 1; #2 xxxxxxxxxxxyy |s|=82 words 1
+en40/runs/run_en11_dir.txt	families 1	max start 108	start>60: 1	#1 xxxxxxxxxxxxxxxxxxxxxyy |s|=108 words 1
+en47/sl16/runs/run_en16_und.txt	families 1	max start 333	start>60: 1	#1 xxxxxyy |s|=333 words 1
+en47/sl19/runs/run_en19_und.txt	families 0	max start 0	start>60: 0
+en47/sl13/runs/run_en13_und.txt	families 0	max start 0	start>60: 0
+en47/fix17/runs/run_en17_und.txt	families 2	max start 353	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=257 words 0; #2 xxxxxyy |s|=353 words 0
+en47/tb/runs/run_en17_und.txt	families 3	max start 353	start>60: 3	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=257 words 1; #2 xxxxxyy |s|=353 words 1; #3 xxxxxyy |s|=247 words 1
+en47/tb/runs/run_en18_und.txt	families 0	max start 0	start>60: 0
+en47/tb/runs/run_en19_und.txt	families 0	max start 0	start>60: 0
+en47/sl18/runs/run_en18_und.txt	families 0	max start 0	start>60: 0
+en47/sl15/runs/run_en15_und.txt	families 1	max start 313	start>60: 1	#1 xxxxxyy |s|=313 words 1
+en47/fix14/runs/run_en14_und.txt	families 2	max start 293	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=212 words 0; #2 xxxxxyy |s|=293 words 0
+en47/sl17/runs/run_en17_und.txt	families 2	max start 353	start>60: 2	#1 xxxxxyy |s|=353 words 1; #2 xxxxxyy |s|=247 words 1
+en47/sl14/runs/run_en14_und.txt	families 2	max start 293	start>60: 2	#1 xxxxxyy |s|=293 words 1; #2 xxxxxyy |s|=247 words 1
+en47/fixK/fix17/runs/run_en17_und.txt	families 1	max start 353	start>60: 1	#1 xxxxxyy |s|=353 words 0
+en47/fixK/fix14/runs/run_en14_und.txt	families 1	max start 293	start>60: 1	#1 xxxxxyy |s|=293 words 0
+torus36/regression.txt	families 2	max start 38	start>60: 0
+torus36/regr/ctl_e334fam_L20_36.txt	families 0	max start 0	start>60: 0
+torus36/regr/ctl_e334fam_L22_36x.txt	families 0	max start 0	start>60: 0
+torus36/regr/regrZ_v22_36.txt	families 0	max start 0	start>60: 0
+torus36/regr/ctl_e334fam_L22_36.txt	families 0	max start 0	start>60: 0
+torus36/regr/regrZ_e562_36.txt	families 0	max start 0	start>60: 0
+torus36/regr/ctl_e334esc1_36.txt	families 0	max start 0	start>60: 0
+torus36/regr/ctl_e977_c34_36x.txt	families 0	max start 0	start>60: 0
+torus36/regr/regr33_v22_36x.txt	families 0	max start 0	start>60: 0
+torus36/regr/ctl_e977_c34_36.txt	families 0	max start 0	start>60: 0
+torus36/regr/v22Z_36x_sig.txt	families 2	max start 38	start>60: 0
+torus36/regr/ctl_e334fam_L19_36x.txt	families 0	max start 0	start>60: 0
+torus36/regr/regrZ_e562_36x.txt	families 0	max start 0	start>60: 0
+torus36/regr/regrZ_v22_36x.txt	families 0	max start 0	start>60: 0
+torus36/regr/ctl_e334fam_L19_36.txt	families 0	max start 0	start>60: 0
+torus36/regr/ctl_e334esc1_36x.txt	families 0	max start 0	start>60: 0
+torus36/regr/ctl_e334fam_L20_36x.txt	families 0	max start 0	start>60: 0
+torus36/regr/regr33_v22_36.txt	families 0	max start 0	start>60: 0
+torus36/runs/run_v20b_b24_L26.txt	families 2	max start 33	start>60: 0
+torus36/runs/run_f3_b18_L26.txt	families 0	max start 0	start>60: 0
+torus36/runs/run_u18a_b20_L30.txt	families 2	max start 34	start>60: 0
+torus36/runs/run_v20c_b22_L30.txt	families 2	max start 31	start>60: 0
+torus36/runs/run_v22_b22_L30.txt	families 2	max start 38	start>60: 0
+torus36/runs/run_f3_b20_L26.txt	families 2	max start 34	start>60: 0
+torus36/runs/run_u18a_b22_L26.txt	families 2	max start 42	start>60: 0
+torus36/runs/run_v20a_b22_L32.txt	families 2	max start 43	start>60: 0
+torus36/runs/run_v20b_b22_L28.txt	families 2	max start 33	start>60: 0
+torus36/runs/run_v20b_b22_L26.txt	families 0	max start 0	start>60: 0
+torus36/runs/run_v22_b24_L28.txt	families 2	max start 38	start>60: 0
+torus36/runs/run_f3_b18_L28.txt	families 2	max start 38	start>60: 0
+torus36/runs/run_v20c_b22_L28.txt	families 2	max start 31	start>60: 0
+torus36/runs/run_u18a_b20_L26.txt	families 0	max start 0	start>60: 0
+torus36/runs/run_u18a_b20_L28.txt	families 2	max start 34	start>60: 0
+torus36/runs/run_u18a_b22_L28.txt	families 2	max start 42	start>60: 0
+en46/sl11/runs/run_en11_und.txt	families 1	max start 233	start>60: 1	#1 xxxxxyy |s|=233 words 1
+en46/slc2/runs/run_en9_undd2.txt	families 1	max start 213	start>60: 1	#1 xxxxxyy |s|=213 words 1
+en46/sat9/runs/run_en9_und.txt	families 0	max start 0	start>60: 0
+en46/sl10/runs/run_en10_und.txt	families 1	max start 213	start>60: 1	#1 xxxxxyy |s|=213 words 1
+en46/sl12/runs/run_en12_und.txt	families 1	max start 253	start>60: 1	#1 xxxxxyy |s|=253 words 1
+en46/tb/runs/run_en13_und.txt	families 0	max start 0	start>60: 0
+en46/tb/runs/run_en15_und.txt	families 2	max start 313	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=227 words 1; #2 xxxxxyy |s|=313 words 1
+en46/tb/runs/run_en9_und.txt	families 2	max start 193	start>60: 2	#1 xxxxxxxxxxxxxxxxxyy |s|=137 words 1; #2 xxxxxyy |s|=193 words 1
+en46/tb/runs/run_en10_und.txt	families 2	max start 213	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxyy |s|=152 words 1; #2 xxxxxyy |s|=213 words 1
+en46/tb/runs/run_en11_und.txt	families 2	max start 233	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxyy |s|=167 words 1; #2 xxxxxyy |s|=233 words 1
+en46/tb/runs/run_en16_und.txt	families 2	max start 333	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=242 words 1; #2 xxxxxyy |s|=333 words 1
+en46/tb/runs/run_en12_und.txt	families 2	max start 253	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxyy |s|=182 words 1; #2 xxxxxyy |s|=253 words 1
+en46/tb/runs/run_en14_und.txt	families 3	max start 293	start>60: 3	#1 xxxxxxxxxxxxxxxxxxxxxxxxxxxyy |s|=212 words 1; #2 xxxxxyy |s|=293 words 1; #3 xxxxxyy |s|=247 words 1
+en46/nob/runs/run_en12_und.txt	families 2	max start 253	start>60: 2	#1 xxxxxxxxxxxxxxxxxxxxxxxyy |s|=182 words 1; #2 xxxxxyy |s|=253 words 1
+en46/sl9/runs/run_en9_und.txt	families 1	max start 193	start>60: 1	#1 xxxxxyy |s|=193 words 1
+en46/sat10/runs/run_en10_und.txt	families 0	max start 0	start>60: 0
+exact40/runs/run_e562_b32_L32_m.txt	families 2	max start 53	start>60: 0
+exact40/runs/run_e562_b30_L32_m.txt	families 2	max start 53	start>60: 0
+exact40/runs/run_e562_b30_L32_h.txt	families 2	max start 53	start>60: 0
+exact40/runs/run_u18a_b20_L30_u.txt	families 2	max start 34	start>60: 0
+exact40/runs/run_e562_b34_L34_m_aborted.txt	families 0	max start 0	start>60: 0
+exact40/runs/run_e562_b30_L32_r.txt	families 2	max start 53	start>60: 0
+exact40/runs/run_e562_b30_L32_f.txt	families 2	max start 53	start>60: 0
+exact40/runs/run_v20a_b22_L32_u.txt	families 2	max start 43	start>60: 0
+exact40/runs/run_e562_b34_L34_n350k.txt	families 2	max start 53	start>60: 0
+exact40/runs/run_u18a_b22_L28_u.txt	families 2	max start 42	start>60: 0
+exact40/runs/run_v20c_b22_L30_u.txt	families 2	max start 31	start>60: 0
+exact40/runs/run_v20c_b22_L28_u.txt	families 2	max start 31	start>60: 0
+exact40/runs/run_e562_b34_L32_m.txt	families 2	max start 53	start>60: 0
+coverage38/runs/par_L26_c30.out	families 0	max start 0	start>60: 0
+coverage38/runs/u26.out	families 0	max start 0	start>60: 0
+coverage38/runs/sampleBf_r1.out	families 0	max start 0	start>60: 0
+coverage38/runs/u26_crash.out	families 0	max start 0	start>60: 0
+coverage38/runs/inf_u26.txt	families 0	max start 0	start>60: 0
+coverage38/runs/reg2_f3b21.out	families 0	max start 0	start>60: 0
+coverage38/runs/all30_r1.out	families 0	max start 0	start>60: 0
+coverage38/runs/par_L26_c34.out	families 0	max start 0	start>60: 0
+coverage38/runs/long230_r1.out	families 0	max start 0	start>60: 0
+coverage38/runs/m64.out	families 0	max start 0	start>60: 0
+coverage38/runs/reg3_f3b21.out	families 0	max start 0	start>60: 0
+coverage38/runs/reg4_f3b21.out	families 0	max start 0	start>60: 0
+coverage38/runs/par_L30_c0.out	families 0	max start 0	start>60: 0
+coverage38/runs/sym_f3b21.out	families 0	max start 0	start>60: 0
+coverage38/runs/sampleB_r1.out	families 0	max start 0	start>60: 0
+coverage38/runs/reg4_f3b21.infstab	families 0	max start 0	start>60: 0
+coverage38/runs/u26.infstab	families 0	max start 0	start>60: 0
+coverage38/runs/reg_f3b21.infstab	families 0	max start 0	start>60: 0
+coverage38/runs/reg_f3b21.out	families 0	max start 0	start>60: 0
+coverage38/runs/reg3_f3b21.infstab	families 0	max start 0	start>60: 0
+exact41/runs/run_v20b_b27_L27_u.txt	families 0	max start 0	start>60: 0
+TOTAL families 309, start words > 60: 187
+
+## Part B.2: repository results files
+results/round36_torus_closures.txt	families 26	max start 43	start>60: 0
+results/round36_torus_regression.txt	families 2	max start 38	start>60: 0
+results/round36_torus_validation.txt	families 15	max start 16	start>60: 0
+results/round37_bridge_slices.txt	families 6	max start 59	start>60: 0
+results/round37_exact_runs.txt	families 4	max start 34	start>60: 0
+results/round39_undirected_runs.txt	families 0	max start 0	start>60: 0
+results/round40_en_closures.txt	families 0	max start 0	start>60: 0
+results/round40_exact_runs.txt	families 24	max start 53	start>60: 0
+results/round42_exact_runs.txt	families 2	max start 33	start>60: 0
+results/round43_exact_runs.txt	families 2	max start 33	start>60: 0
+results/round44_en_spawn_L.txt	families 0	max start 0	start>60: 0
+results/round44_exact_e562b34.txt	families 2	max start 53	start>60: 0
+results/round45_en_c2sym.txt	families 0	max start 0	start>60: 0
+results/round45_exact_capcls.txt	families 0	max start 0	start>60: 0
+results/round46_en_sat.txt	families 0	max start 0	start>60: 0
+results/round46_en_slice.txt	families 0	max start 0	start>60: 0
+results/round46_en_tb.txt	families 0	max start 0	start>60: 0
+results/round46_exact_capcls.txt	families 0	max start 0	start>60: 0
+results/round47_en_f0slice.txt	families 0	max start 0	start>60: 0
+TOTAL families 83, start words > 60: 0
+
+## Part B.3: summary by directory (logs, logs with a start word > 60 letters, longest start word)
+bridge37       logs  16  affected   0  longest start 0
+census37       logs   8  affected   8  longest start 120
+coord/r36c     logs   1  affected   0  longest start 34
+coord/r37c     logs   5  affected   0  longest start 0
+coord/r39c     logs   1  affected   0  longest start 33
+coord/r40c     logs   5  affected   3  longest start 250
+coord/r42c     logs   1  affected   0  longest start 0
+coord/r44c     logs   6  affected   6  longest start 330
+coord/r45c     logs   4  affected   4  longest start 330
+coord/r46c     logs   2  affected   2  longest start 193
+coord/r47c     logs   2  affected   2  longest start 293
+coverage38     logs  20  affected   0  longest start 0
+en40           logs  38  affected  33  longest start 330
+en44           logs   3  affected   3  longest start 330
+en45           logs  23  affected  22  longest start 330
+en46           logs  16  affected  13  longest start 333
+en47           logs  14  affected   9  longest start 353
+exact37        logs  16  affected   0  longest start 34
+exact40        logs  13  affected   0  longest start 53
+exact41        logs   1  affected   0  longest start 0
+exact42        logs   3  affected   0  longest start 33
+exact43        logs  19  affected   0  longest start 38
+exact44        logs   3  affected   0  longest start 53
+exact45        logs   2  affected   0  longest start 0
+exact46        logs   4  affected   0  longest start 0
+torus36        logs  34  affected   0  longest start 43
+undirected39   logs  14  affected   0  longest start 53
+
+## Part C: signature files (96 E(n) closure signatures + the 8 Round 37 census signatures)
+coord/r45c/en/cl/runs/sig_en10_undd2.txt: nodes 11789, long-start exact nodes 26, artifact descendants 0, artifact end states 0
+coord/r45c/en/runs/runs/sig_en17_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+coord/r45c/en/runs/runs/sig_en15_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+coord/r45c/en/runs/runs/sig_en16_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+coord/r47c/en/tb/runs/sig_en14_und.txt: nodes 7194, long-start exact nodes 174, artifact descendants 0, artifact end states 0
+coord/r47c/en/sl14/runs/sig_en14_und.txt: nodes 7376, long-start exact nodes 176, artifact descendants 0, artifact end states 0
+coord/r46c/en/wd/tb/runs/sig_en9_und.txt: nodes 5864, long-start exact nodes 124, artifact descendants 0, artifact end states 0
+coord/r46c/en/wd/sl9/runs/sig_en9_und.txt: nodes 5946, long-start exact nodes 126, artifact descendants 0, artifact end states 0
+coord/r44c/en/tar/runs/sig_en17_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+coord/r44c/en/tar/runs/sig_en15_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+coord/r44c/en/tar/runs/sig_en16_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+coord/r44c/en/runs/sig_en17_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+coord/r44c/en/runs/sig_en15_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+coord/r44c/en/runs/sig_en16_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+coord/r40c/enrepro/runs/sig_en13_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+coord/r40c/enrepro/runs/sig_en11_dirm.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+coord/r40c/enrepro/runs/sig_en9_dir.txt: nodes 2775, long-start exact nodes 4, artifact descendants 0, artifact end states 0
+en44/runs/sig_en17_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en44/runs/sig_en15_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en44/runs/sig_en16_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en45/capr/runs/sig_en13_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en45/capr/runs/sig_en14_undd2.txt: nodes 11789, long-start exact nodes 26, artifact descendants 0, artifact end states 0
+en45/capr/runs/sig_en14_undd4.txt: nodes 50564, long-start exact nodes 69, artifact descendants 0, artifact end states 0
+en45/capr/runs/sig_en10_undd4.txt: nodes 45524, long-start exact nodes 69, artifact descendants 0, artifact end states 0
+en45/capr/runs/sig_en11_undd2.txt: nodes 11789, long-start exact nodes 26, artifact descendants 0, artifact end states 0
+en45/capr/runs/sig_en9_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en45/capr/runs/sig_en9_undd2.txt: nodes 11789, long-start exact nodes 26, artifact descendants 0, artifact end states 0
+en45/capr/runs/sig_en10_undd2.txt: nodes 11789, long-start exact nodes 26, artifact descendants 0, artifact end states 0
+en45/capr/runs/sig_en11_undd4.txt: nodes 46786, long-start exact nodes 70, artifact descendants 2, artifact end states 0
+en45/capr/runs/sig_en10_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en45/capr/runs/sig_en9_undd4.txt: nodes 44237, long-start exact nodes 69, artifact descendants 0, artifact end states 0
+en45/capr/runs/sig_en11_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en45/capr/runs/sig_en12_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en45/capr/runs/sig_en13_undd4.txt: nodes 49304, long-start exact nodes 69, artifact descendants 0, artifact end states 0
+en45/capr/runs/sig_en14_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en45/capr/runs/sig_en13_undd2.txt: nodes 11789, long-start exact nodes 26, artifact descendants 0, artifact end states 0
+en45/capr/runs/sig_en12_undd2.txt: nodes 11789, long-start exact nodes 26, artifact descendants 0, artifact end states 0
+en45/c2sym/runs/sig_en16_undd2.txt: nodes 11789, long-start exact nodes 26, artifact descendants 0, artifact end states 0
+en45/c2sym/runs/sig_en15_undd2.txt: nodes 11789, long-start exact nodes 26, artifact descendants 0, artifact end states 0
+en45/runs/sig_en17_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en45/runs/sig_en15_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en45/runs/sig_en16_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en40/runs/sig_en6_dirm.txt: nodes 3979, long-start exact nodes 1073, artifact descendants 0, artifact end states 0
+en40/runs/sig_en13_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en40/runs/sig_en7_dirm.txt: nodes 3212, long-start exact nodes 416, artifact descendants 0, artifact end states 0
+en40/runs/sig_en17_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en40/runs/sig_en7_dir.txt: nodes 3191, long-start exact nodes 395, artifact descendants 0, artifact end states 0
+en40/runs/sig_en15_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en40/runs/sig_en13_undf2.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en40/runs/sig_en8_dirm.txt: nodes 2839, long-start exact nodes 64, artifact descendants 0, artifact end states 0
+en40/runs/sig_en10_dir.txt: nodes 2775, long-start exact nodes 4, artifact descendants 0, artifact end states 0
+en40/runs/sig_en11_dirm.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en40/runs/sig_en9_dirm.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en40/runs/sig_en8_dir.txt: nodes 2803, long-start exact nodes 28, artifact descendants 0, artifact end states 0
+en40/runs/sig_en5_und.txt: nodes 5147, long-start exact nodes 1238, artifact descendants 0, artifact end states 0
+en40/runs/sig_en9_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en40/runs/sig_en5_dir.txt: nodes 5147, long-start exact nodes 1238, artifact descendants 0, artifact end states 0
+en40/runs/sig_en9_undf2.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en40/runs/sig_en6_und.txt: nodes 3979, long-start exact nodes 1073, artifact descendants 0, artifact end states 0
+en40/runs/sig_en10_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en40/runs/sig_en11_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en40/runs/sig_en12_dir.txt: nodes 2774, long-start exact nodes 3, artifact descendants 0, artifact end states 0
+en40/runs/sig_en9_dir.txt: nodes 2775, long-start exact nodes 4, artifact descendants 0, artifact end states 0
+en40/runs/sig_en7_und.txt: nodes 3212, long-start exact nodes 416, artifact descendants 0, artifact end states 0
+en40/runs/sig_en8_und.txt: nodes 2839, long-start exact nodes 64, artifact descendants 0, artifact end states 0
+en40/runs/sig_en16_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en40/runs/sig_en12_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en40/runs/sig_en14_und.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en40/runs/sig_en17_undf2.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en40/runs/sig_en5_dirm.txt: nodes 5147, long-start exact nodes 1238, artifact descendants 0, artifact end states 0
+en40/runs/sig_en10_dirm.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en40/runs/sig_en12_dirm.txt: nodes 2791, long-start exact nodes 20, artifact descendants 0, artifact end states 0
+en40/runs/sig_en6_dir.txt: nodes 3976, long-start exact nodes 1070, artifact descendants 0, artifact end states 0
+en40/runs/sig_en11_dir.txt: nodes 2774, long-start exact nodes 3, artifact descendants 0, artifact end states 0
+en47/sl16/runs/sig_en16_und.txt: nodes 7948, long-start exact nodes 196, artifact descendants 0, artifact end states 0
+en47/fix17/runs/sig_en17_und.txt: nodes 7992, long-start exact nodes 204, artifact descendants 0, artifact end states 0
+en47/tb/runs/sig_en17_und.txt: nodes 7994, long-start exact nodes 205, artifact descendants 2, artifact end states 0
+en47/sl15/runs/sig_en15_und.txt: nodes 7662, long-start exact nodes 186, artifact descendants 0, artifact end states 0
+en47/fix14/runs/sig_en14_und.txt: nodes 7194, long-start exact nodes 174, artifact descendants 0, artifact end states 0
+en47/sl17/runs/sig_en17_und.txt: nodes 8236, long-start exact nodes 207, artifact descendants 2, artifact end states 0
+en47/sl14/runs/sig_en14_und.txt: nodes 7378, long-start exact nodes 177, artifact descendants 2, artifact end states 0
+en47/fixK/fix17/runs/sig_en17_und.txt: nodes 8234, long-start exact nodes 206, artifact descendants 0, artifact end states 0
+en47/fixK/fix14/runs/sig_en14_und.txt: nodes 7376, long-start exact nodes 176, artifact descendants 0, artifact end states 0
+en46/sl11/runs/sig_en11_und.txt: nodes 6518, long-start exact nodes 146, artifact descendants 0, artifact end states 0
+en46/slc2/runs/sig_en9_undd2.txt: nodes 22629, long-start exact nodes 934, artifact descendants 0, artifact end states 0
+en46/sl10/runs/sig_en10_und.txt: nodes 6232, long-start exact nodes 136, artifact descendants 0, artifact end states 0
+en46/sl12/runs/sig_en12_und.txt: nodes 6804, long-start exact nodes 156, artifact descendants 0, artifact end states 0
+en46/tb/runs/sig_en15_und.txt: nodes 7460, long-start exact nodes 184, artifact descendants 0, artifact end states 0
+en46/tb/runs/sig_en9_und.txt: nodes 5864, long-start exact nodes 124, artifact descendants 0, artifact end states 0
+en46/tb/runs/sig_en10_und.txt: nodes 6130, long-start exact nodes 134, artifact descendants 0, artifact end states 0
+en46/tb/runs/sig_en11_und.txt: nodes 6396, long-start exact nodes 144, artifact descendants 0, artifact end states 0
+en46/tb/runs/sig_en16_und.txt: nodes 7726, long-start exact nodes 194, artifact descendants 0, artifact end states 0
+en46/tb/runs/sig_en12_und.txt: nodes 6662, long-start exact nodes 154, artifact descendants 0, artifact end states 0
+en46/tb/runs/sig_en14_und.txt: nodes 7196, long-start exact nodes 175, artifact descendants 2, artifact end states 0
+en46/nob/runs/sig_en12_und.txt: nodes 6662, long-start exact nodes 154, artifact descendants 0, artifact end states 0
+en46/sl9/runs/sig_en9_und.txt: nodes 5946, long-start exact nodes 126, artifact descendants 0, artifact end states 0
+census37/en10_open.sig: nodes 2775, long-start exact nodes 4, artifact descendants 0, artifact end states 0
+census37/en11_open.sig: nodes 2774, long-start exact nodes 3, artifact descendants 0, artifact end states 0
+census37/en12_open.sig: nodes 2774, long-start exact nodes 3, artifact descendants 0, artifact end states 0
+census37/en5_open.sig: nodes 5147, long-start exact nodes 1238, artifact descendants 0, artifact end states 0
+census37/en6_open.sig: nodes 3976, long-start exact nodes 1070, artifact descendants 0, artifact end states 0
+census37/en7_open.sig: nodes 3191, long-start exact nodes 395, artifact descendants 0, artifact end states 0
+census37/en8_open.sig: nodes 2803, long-start exact nodes 28, artifact descendants 0, artifact end states 0
+census37/en9_open.sig: nodes 2775, long-start exact nodes 4, artifact descendants 0, artifact end states 0
+
+## Part C.2: the five signatures with artifact descendants (details)
+en45/capr/runs/sig_en11_undd4.txt: nodes 46786, long-start exact nodes 70, artifact descendants 2, artifact end states 0
+    node 262 (xxxxxyy, |s|=208) depth 3 comp 256 size 1 processed word |u|=247 children 1 [('xxxxxxxyyxxxxxxxyyxxxxxxxyyxxxxxyyyxxyy', 37)]
+en46/tb/runs/sig_en14_und.txt: nodes 7196, long-start exact nodes 175, artifact descendants 2, artifact end states 0
+    node 5392 (xxxxxyy, |s|=293) depth 2 comp 3041 size 1 processed word |u|=247 children 1 [('xxxxxxxyyxxxxxxxyyxxxxxxxyyxxxxxyyyxxyy', 37)]
+en47/tb/runs/sig_en17_und.txt: nodes 7994, long-start exact nodes 205, artifact descendants 2, artifact end states 0
+    node 6190 (xxxxxyy, |s|=353) depth 2 comp 3431 size 1 processed word |u|=247 children 1 [('xxxxxxxyyxxxxxxxyyxxxxxxxyyxxxxxyyyxxyy', 37)]
+en47/sl14/runs/sig_en14_und.txt: nodes 7378, long-start exact nodes 177, artifact descendants 2, artifact end states 0
+    node 5483 (xxxxxyy, |s|=293) depth 2 comp 3131 size 1 processed word |u|=247 children 1 [('xxxxxxxyyxxxxxxxyyxxxxxxxyyxxxxxyyyxxyy', 37)]
+en47/sl17/runs/sig_en17_und.txt: nodes 8236, long-start exact nodes 207, artifact descendants 2, artifact end states 0
+    node 6311 (xxxxxyy, |s|=353) depth 2 comp 3551 size 1 processed word |u|=247 children 1 [('xxxxxxxyyxxxxxxxyyxxxxxxxyyxxxxxyyyxxyy', 37)]
+
+## Part D: the --descend branch
+# Round 39 undirected runs (MCAP default 120, results/round39_undirected_runs.txt): descend start words have at most 120 letters.
+# E(n) runs with --mcap 2000: 'descent of start words' nodes per log:
+     61 nodes 0
+      1 nodes 1
+# the only descent node (en40/runs/run_en5_und.txt): nodes with |s| > L in its signature have at most 114 letters (< 256).

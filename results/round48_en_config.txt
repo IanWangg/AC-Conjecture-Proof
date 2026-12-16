@@ -1,0 +1,126 @@
+# Round 48, track en (research/round-48-en.md §3): configurations of Cl^K(n, 0), n = 9..20 (class dumps and signatures:
+# Round 46 sl9..sl12, Round 48 n = 13 (wide engine), Round 47 fixK/fix14, sl15, sl16 (no artifact, see round48_en_audit.txt),
+# Round 48 wide engine n = 17..20).
+
+## (1) python3 experiments/round48_en_skeleton.py 3 <n:cls n = 9..20>
+T = 3; n = 9..20; skeletons: 2188
+skeletons by first n: [(9, 2188)]
+class count affine in n after the first occurrence (from the second step on): 2080 of 2188; growth per unit n: [(0, 1994), (1, 86)]
+  not affine: X*YX*YXYYYXYYYXyxyyyxyyX*Y [1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7]
+  not affine: X*YX*YXYYYXYxyyyxyyyX*Y [2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7]
+  not affine: X*YX*YXYYYXyxyyyxyXYYX*Y [1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7]
+  not affine: X*YX*YXYxyyyxyyyxYXYYX*Y [1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7]
+  not affine: X*YX*YXyxyyyxyXYYYXYYX*Y [1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7]
+  not affine: X*YXYYYXYYxyyyxyyyxyyX*yX*y [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6]
+  not affine: X*YXYYYXYYYXyxyyyxyyX*yX*y [1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7]
+  not affine: X*YX*YYXYYYXyxyyyxyXYX*Y [2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7]
+  not affine: X*YX*YYXYxyyyxyyyxYXYX*Y [2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7]
+  not affine: X*YX*YYXyxyyyxyXYYYXYX*Y [2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7]
+two-sided ascent P(n+1) = (P(n)+e) U (P(n)+e') for every consecutive pair after the first occurrence: 2188 of 2188
+skeletons with one pair (e, e') valid at every step: 2080; kinds (e = e' or not, number of long runs): [(('same', 1), 1), (('same', 2), 1915), (('same', 3), 68), (('same', 4), 10), (('two', 3), 86)]; with no common pair: 108
+number of entries 1 in (e, e'): [((0, 0), 1), ((2, 2), 2079)]
+  no common pair: (('X', 0), ('Y', 1), ('x', 0), ('Y', 1), ('X', 1), ('Y', 3), ('X', 1), ('Y', 3), ('X', 1), ('y', 1), ('x', 1), ('y', 3)) [1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7]
+  no common pair: (('X', 0), ('Y', 1), ('x', 0), ('Y', 1), ('X', 1), ('Y', 3), ('X', 1), ('Y', 1), ('x', 1), ('y', 3), ('x', 1), ('y', 3)) [2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7]
+  no common pair: (('X', 0), ('Y', 1), ('x', 0), ('Y', 1), ('X', 1), ('Y', 3), ('X', 1), ('y', 1), ('x', 1), ('y', 3), ('x', 1), ('y', 1)) [1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7]
+  no common pair: (('X', 0), ('Y', 1), ('x', 0), ('Y', 1), ('X', 1), ('Y', 1), ('x', 1), ('y', 3), ('x', 1), ('y', 3), ('x', 1), ('Y', 1)) [1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7]
+  no common pair: (('X', 0), ('Y', 1), ('x', 0), ('Y', 1), ('X', 1), ('y', 1), ('x', 1), ('y', 3), ('x', 1), ('y', 1), ('X', 1), ('Y', 3)) [1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7]
+classes per n: [2442, 2582, 2722, 2862, 3002, 3142, 3282, 3422, 3562, 3702, 3842, 3982]
+
+## (1') threshold T = 4
+T = 4; n = 9..20; skeletons: 2468
+skeletons by first n: [(9, 2407), (10, 53), (11, 8)]
+class count affine in n after the first occurrence (from the second step on): 2360 of 2468; growth per unit n: [(0, 2274), (1, 86)]
+two-sided ascent P(n+1) = (P(n)+e) U (P(n)+e') for every consecutive pair after the first occurrence: 2468 of 2468
+number of entries 1 in (e, e'): [((0, 0), 1), ((2, 2), 2359)]
+classes per n: [2442, 2582, 2722, 2862, 3002, 3142, 3282, 3422, 3562, 3702, 3842, 3982]
+
+## (1') threshold T = 5
+T = 5; n = 9..20; skeletons: 2898
+skeletons by first n: [(9, 2442), (10, 256), (11, 139), (12, 53), (13, 8)]
+class count affine in n after the first occurrence (from the second step on): 2790 of 2898; growth per unit n: [(0, 2704), (1, 86)]
+two-sided ascent P(n+1) = (P(n)+e) U (P(n)+e') for every consecutive pair after the first occurrence: 2748 of 2898
+number of entries 1 in (e, e'): [((0, 0), 1), ((2, 2), 2639)]
+classes per n: [2442, 2582, 2722, 2862, 3002, 3142, 3282, 3422, 3562, 3702, 3842, 3982]
+
+## (2) prediction of the class sets from n = 9..12 alone (PREDICT=N:cls python3 experiments/round48_en_skeleton.py 3 <n = 9..12>)
+prediction n = 12 -> 13: predicted 3002 classes, actual 3002, predicted and actual 3002, predicted only 0 [], actual only 0 []; skeletons without pairs 0
+prediction n = 12 -> 17: predicted 3562 classes, actual 3562, predicted and actual 3562, predicted only 0 [], actual only 0 []; skeletons without pairs 0
+prediction n = 12 -> 18: predicted 3702 classes, actual 3702, predicted and actual 3702, predicted only 0 [], actual only 0 []; skeletons without pairs 0
+prediction n = 12 -> 19: predicted 3842 classes, actual 3842, predicted and actual 3842, predicted only 0 [], actual only 0 []; skeletons without pairs 0
+prediction n = 12 -> 20: predicted 3982 classes, actual 3982, predicted and actual 3982, predicted only 0 [], actual only 0 []; skeletons without pairs 0
+
+## (2') prediction of Cl^K(30, 0) from n = 9..20
+prediction n = 20 -> 30: predicted 5382 classes, actual 5382, predicted and actual 5382, predicted only 0 [], actual only 0 []; skeletons without pairs 0
+## (2'') prediction of Cl^K(30, 0) from n = 9..12 alone
+prediction n = 12 -> 30: predicted 5382 classes, actual 5382, predicted and actual 5382, predicted only 0 [], actual only 0 []; skeletons without pairs 0
+
+## (3) python3 experiments/round48_en_edges.py 3 <n:sig n = 9..20>
+T = 3; n = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]; nodes / edges per n (raw): [(5946, 3244), (6232, 3358), (6518, 3472), (6804, 3586), (7090, 3700), (7376, 3814), (7662, 3928), (7948, 4042), (8234, 4156), (8520, 4270), (8806, 4384), (9092, 4498)]
+node types (skeleton of W, coset, kind): types 2188; two-sided ascent at every step: 2188; failing: 0; items per n: [2442, 2582, 2722, 2862, 3002, 3142, 3282, 3422, 3562, 3702, 3842, 3982]
+spawn edges (parent type, child type): types 3133; two-sided ascent at every step: 3103; failing: 30; items per n: [3244, 3358, 3472, 3586, 3700, 3814, 3928, 4042, 4156, 4270, 4384, 4498]
+   failing type, counts per n: [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0]
+   failing type, counts per n: [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0]
+   failing type, counts per n: [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0]
+   failing type, counts per n: [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0]
+   failing type, counts per n: [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0]
+   failing type, counts per n: [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0]
+
+## (4) python3 experiments/round48_en_config.py <n:cls n = 9..20> (literal ascent and descent)
+n=9: 2442 classes
+n=10: 2582 classes
+n=11: 2722 classes
+n=12: 2862 classes
+n=13: 3002 classes
+n=14: 3142 classes
+n=15: 3282 classes
+n=16: 3422 classes
+n=17: 3562 classes
+n=18: 3702 classes
+n=19: 3842 classes
+n=20: 3982 classes
+A_9: 2442 classes -> 2442 words (0 collisions); in Cl^K(10): 2284; not in it: 158 e.g. ['xxxxxyy', 'xxxxxxxxxyXXXXyyyxyXYYYXYYYXyXXXy', 'xxxxxxxxxyXXXXyyyxyyyxYXYYYXYXXXy']; classes of Cl^K(10) not in the image: 298
+   new classes by WL-2n: [(-13, 1), (15, 13), (17, 27), (18, 43), (19, 69), (20, 145)]; examples ['xxxxxyy', 'xxxxxxxxxxyXXXXyyyxyyyxYXYYYXYXXXXy']
+A_10: 2582 classes -> 2582 words (0 collisions); in Cl^K(11): 2468; not in it: 114 e.g. ['xxxxxyy', 'xxxxxxxxxxyXXXXyyyxYXYYYXYxyyyXXXXy', 'xxxxxxxxxxyXXXXyyyxyyyxYXYYYXYXXXXy']; classes of Cl^K(11) not in the image: 254
+   new classes by WL-2n: [(-15, 1), (15, 8), (17, 32), (18, 28), (19, 57), (20, 128)]; examples ['xxxxxyy', 'xxxxxxxxxxyXXXXXYXyyyXyyyXYxYYYXXXXXy']
+A_11: 2722 classes -> 2722 words (0 collisions); in Cl^K(12): 2592; not in it: 130 e.g. ['xxxxxxxxxxxyXXXXXyyyxyXYYYXYYYXyXXXXy', 'xxxxxxxxxxyXXXXXYYYxyXyyyXyxYYYXXXXXy', 'xxxxxxxxxxxyXXXXXYXYYYXYxyyyxyyyXXXXy']; classes of Cl^K(12) not in the image: 270
+   new classes by WL-2n: [(15, 13), (17, 26), (18, 40), (19, 60), (20, 131)]; examples ['xxxxxxxxxxxyXXXXXXYYYxYXyyyXyyyXYXXXXXy', 'xxxxxxxxxxxxyXXXXXXyyyxyyyxYXYYYXYXXXXy']
+A_12: 2862 classes -> 2862 words (0 collisions); in Cl^K(13): 2776; not in it: 86 e.g. ['xxxxxxxxxxxxyXXXXXyyyxYXYYYXYxyyyXXXXXy', 'xxxxxxxxxxxxyXXXXXyXYYYXYYYXyxyyyXXXXXy', 'xxxxxxxxxxxxyXXXXXyyyxyyyxYXYYYXYXXXXXy']; classes of Cl^K(13) not in the image: 226
+   new classes by WL-2n: [(15, 8), (17, 31), (18, 25), (19, 48), (20, 114)]; examples ['xxxxxxxxxxxxxyXXXXXXyyyxYXYYYXYxyyyXXXXXy', 'xxxxxxxxxxxxxyXXXXXXYXYYYXYxyyyxyyyXXXXXy']
+A_13: 3002 classes -> 3002 words (0 collisions); in Cl^K(14): 2873; not in it: 129 e.g. ['xxxxxxxxxxxxxyXXXXXXyXYYYXYYYXyxyyyXXXXXy', 'xxxxxxxxxxxxxyXXXXXXyyyxyXYYYXYYYXyXXXXXy', 'xxxxxxxxxxxxyXXXXXXyXyyyXyxYYYxYYYXXXXXXy']; classes of Cl^K(14) not in the image: 269
+   new classes by WL-2n: [(15, 13), (17, 26), (18, 40), (19, 60), (20, 130)]; examples ['xxxxxxxxxxxxxyXXXXXXXYXyyyXyyyXYxYYYXXXXXXy', 'xxxxxxxxxxxxxxyXXXXXXXyXYYYXYYYXyxyyyXXXXXy']
+A_14: 3142 classes -> 3142 words (0 collisions); in Cl^K(15): 3057; not in it: 85 e.g. ['xxxxxxxxxxxxxxyXXXXXXyyyxyyyxYXYYYXYXXXXXXy', 'xxxxxxxxxxxxxxyXXXXXXyyyxYXYYYXYxyyyXXXXXXy', 'xxxxxxxxxxxxxxyXXXXXXyXYYYXYYYXyxyyyXXXXXXy']; classes of Cl^K(15) not in the image: 225
+   new classes by WL-2n: [(15, 8), (17, 31), (18, 25), (19, 48), (20, 113)]; examples ['xxxxxxxxxxxxxxxyXXXXXXXyyyxyyyxYXYYYXYXXXXXXy', 'xxxxxxxxxxxxxxxyXXXXXXXyyyxYXYYYXYxyyyXXXXXXy']
+A_15: 3282 classes -> 3282 words (0 collisions); in Cl^K(16): 3153; not in it: 129 e.g. ['xxxxxxxxxxxxxxxyXXXXXXXyyyxYXYYYXYxyyyXXXXXXy', 'xxxxxxxxxxxxxxyXXXXXXXYXyyyXyyyXYxYYYXXXXXXXy', 'xxxxxxxxxxxxxxxyXXXXXXXyXYYYXYYYXyxyyyXXXXXXy']; classes of Cl^K(16) not in the image: 269
+   new classes by WL-2n: [(15, 13), (17, 26), (18, 40), (19, 60), (20, 130)]; examples ['xxxxxxxxxxxxxxxyXXXXXXXXYXyyyXyyyXYxYYYXXXXXXXy', 'xxxxxxxxxxxxxxxyXXXXXXXXYYYxYXyyyXyyyXYXXXXXXXy']
+A_16: 3422 classes -> 3422 words (0 collisions); in Cl^K(17): 3337; not in it: 85 e.g. ['xxxxxxxxxxxxxxxxyXXXXXXXyXYYYXYYYXyxyyyXXXXXXXy', 'xxxxxxxxxxxxxxxxyXXXXXXXyyyxYXYYYXYxyyyXXXXXXXy', 'xxxxxxxxxxxxxxxxyXXXXXXXyyyxyyyxYXYYYXYXXXXXXXy']; classes of Cl^K(17) not in the image: 225
+   new classes by WL-2n: [(15, 8), (17, 31), (18, 25), (19, 48), (20, 113)]; examples ['xxxxxxxxxxxxxxxxxyXXXXXXXXyyyxyyyxYXYYYXYXXXXXXXy', 'xxxxxxxxxxxxxxxxxyXXXXXXXXYXYYYXYxyyyxyyyXXXXXXXy']
+A_17: 3562 classes -> 3562 words (0 collisions); in Cl^K(18): 3433; not in it: 129 e.g. ['xxxxxxxxxxxxxxxxyXXXXXXXXyXyyyXyxYYYxYYYXXXXXXXXy', 'xxxxxxxxxxxxxxxxxyXXXXXXXXYXYYYXYxyyyxyyyXXXXXXXy', 'xxxxxxxxxxxxxxxxxyXXXXXXXXyyyxyyyxYXYYYXYXXXXXXXy']; classes of Cl^K(18) not in the image: 269
+   new classes by WL-2n: [(15, 13), (17, 26), (18, 40), (19, 60), (20, 130)]; examples ['xxxxxxxxxxxxxxxxxxyXXXXXXXXXyyyxyyyxYXYYYXYXXXXXXXy', 'xxxxxxxxxxxxxxxxxyXXXXXXXXXYYYxyXyyyXyxYYYXXXXXXXXy']
+A_18: 3702 classes -> 3702 words (0 collisions); in Cl^K(19): 3617; not in it: 85 e.g. ['xxxxxxxxxxxxxxxxxxyXXXXXXXXyyyxYXYYYXYxyyyXXXXXXXXy', 'xxxxxxxxxxxxxxxxxxyXXXXXXXXyXYYYXYYYXyxyyyXXXXXXXXy', 'xxxxxxxxxxxxxxxxxxyXXXXXXXXyyyxyyyxYXYYYXYXXXXXXXXy']; classes of Cl^K(19) not in the image: 225
+   new classes by WL-2n: [(15, 8), (17, 31), (18, 25), (19, 48), (20, 113)]; examples ['xxxxxxxxxxxxxxxxxxxyXXXXXXXXXyyyxyyyxYXYYYXYXXXXXXXXy', 'xxxxxxxxxxxxxxxxxxxyXXXXXXXXXyyyxYXYYYXYxyyyXXXXXXXXy']
+A_19: 3842 classes -> 3842 words (0 collisions); in Cl^K(20): 3713; not in it: 129 e.g. ['xxxxxxxxxxxxxxxxxxyXXXXXXXXXyXyyyXyxYYYxYYYXXXXXXXXXy', 'xxxxxxxxxxxxxxxxxxxyXXXXXXXXXyyyxyXYYYXYYYXyXXXXXXXXy', 'xxxxxxxxxxxxxxxxxxxyXXXXXXXXXYXYYYXYxyyyxyyyXXXXXXXXy']; classes of Cl^K(20) not in the image: 269
+   new classes by WL-2n: [(15, 13), (17, 26), (18, 40), (19, 60), (20, 130)]; examples ['xxxxxxxxxxxxxxxxxxxxyXXXXXXXXXXyyyxyXYYYXYYYXyXXXXXXXXy', 'xxxxxxxxxxxxxxxxxxxyXXXXXXXXXXYYYxYXyyyXyyyXYXXXXXXXXXy']
+configurations: 5241; by growth (last n - first n count): [(-1, 158), (0, 3385), (1, 1698)]
+configurations whose class count is not affine in n over [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]: 2957
+ascent 9->10: one-run 0, two-run only 2441, none 1 ['xxxxxyy']; classes of Cl^K(10) reached 2581, not reached 1 ['xxxxxyy']
+ascent 10->11: one-run 0, two-run only 2581, none 1 ['xxxxxyy']; classes of Cl^K(11) reached 2721, not reached 1 ['xxxxxyy']
+ascent 11->12: one-run 0, two-run only 2721, none 1 ['xxxxxyy']; classes of Cl^K(12) reached 2861, not reached 1 ['xxxxxyy']
+ascent 12->13: one-run 0, two-run only 2861, none 1 ['xxxxxyy']; classes of Cl^K(13) reached 3001, not reached 1 ['xxxxxyy']
+ascent 13->14: one-run 0, two-run only 3001, none 1 ['xxxxxyy']; classes of Cl^K(14) reached 3141, not reached 1 ['xxxxxyy']
+ascent 14->15: one-run 0, two-run only 3141, none 1 ['xxxxxyy']; classes of Cl^K(15) reached 3281, not reached 1 ['xxxxxyy']
+ascent 15->16: one-run 0, two-run only 3281, none 1 ['xxxxxyy']; classes of Cl^K(16) reached 3421, not reached 1 ['xxxxxyy']
+ascent 16->17: one-run 0, two-run only 3421, none 1 ['xxxxxyy']; classes of Cl^K(17) reached 3561, not reached 1 ['xxxxxyy']
+ascent 17->18: one-run 0, two-run only 3561, none 1 ['xxxxxyy']; classes of Cl^K(18) reached 3701, not reached 1 ['xxxxxyy']
+ascent 18->19: one-run 0, two-run only 3701, none 1 ['xxxxxyy']; classes of Cl^K(19) reached 3841, not reached 1 ['xxxxxyy']
+ascent 19->20: one-run 0, two-run only 3841, none 1 ['xxxxxyy']; classes of Cl^K(20) reached 3981, not reached 1 ['xxxxxyy']
+descent 10->9 (two longest x-runs): images in Cl^K(9) 2527, not 55 ['xxxxxyy', 'xxxxxxxxxyXXXXXYYYxYYYxyXyyyXyXXXXy', 'xxxxxxxxxxyXXXXyyyxYXYYYXYxyyyXXXXy']; fibre sizes [(1, 2355), (2, 86)]; classes of Cl^K(9) not hit 1
+descent 11->10 (two longest x-runs): images in Cl^K(10) 2667, not 55 ['xxxxxyy', 'xxxxxxxxxxxyXXXXXyyyxyXYYYXYYYXyXXXXy', 'xxxxxxxxxxyXXXXXYYYxyXyyyXyxYYYXXXXXy']; fibre sizes [(1, 2495), (2, 86)]; classes of Cl^K(10) not hit 1
+descent 12->11 (two longest x-runs): images in Cl^K(11) 2807, not 55 ['xxxxxyy', 'xxxxxxxxxxxxyXXXXXyyyxYXYYYXYxyyyXXXXXy', 'xxxxxxxxxxxxyXXXXXyXYYYXYYYXyxyyyXXXXXy']; fibre sizes [(1, 2635), (2, 86)]; classes of Cl^K(11) not hit 1
+descent 13->12 (two longest x-runs): images in Cl^K(12) 2947, not 55 ['xxxxxyy', 'xxxxxxxxxxxxxyXXXXXXyyyxyXYYYXYYYXyXXXXXy', 'xxxxxxxxxxxxyXXXXXXyXyyyXyxYYYxYYYXXXXXXy']; fibre sizes [(1, 2775), (2, 86)]; classes of Cl^K(12) not hit 1
+descent 14->13 (two longest x-runs): images in Cl^K(13) 3087, not 55 ['xxxxxyy', 'xxxxxxxxxxxxxxyXXXXXXyyyxyyyxYXYYYXYXXXXXXy', 'xxxxxxxxxxxxxxyXXXXXXyyyxYXYYYXYxyyyXXXXXXy']; fibre sizes [(1, 2915), (2, 86)]; classes of Cl^K(13) not hit 1
+descent 15->14 (two longest x-runs): images in Cl^K(14) 3227, not 55 ['xxxxxyy', 'xxxxxxxxxxxxxxyXXXXXXXYXyyyXyyyXYxYYYXXXXXXXy', 'xxxxxxxxxxxxxxyXXXXXXXyXyyyXyxYYYxYYYXXXXXXXy']; fibre sizes [(1, 3055), (2, 86)]; classes of Cl^K(14) not hit 1
+descent 16->15 (two longest x-runs): images in Cl^K(15) 3367, not 55 ['xxxxxyy', 'xxxxxxxxxxxxxxxxyXXXXXXXyXYYYXYYYXyxyyyXXXXXXXy', 'xxxxxxxxxxxxxxxxyXXXXXXXyyyxYXYYYXYxyyyXXXXXXXy']; fibre sizes [(1, 3195), (2, 86)]; classes of Cl^K(15) not hit 1
+descent 17->16 (two longest x-runs): images in Cl^K(16) 3507, not 55 ['xxxxxyy', 'xxxxxxxxxxxxxxxxyXXXXXXXXyXyyyXyxYYYxYYYXXXXXXXXy', 'xxxxxxxxxxxxxxxxxyXXXXXXXXYXYYYXYxyyyxyyyXXXXXXXy']; fibre sizes [(1, 3335), (2, 86)]; classes of Cl^K(16) not hit 1
+descent 18->17 (two longest x-runs): images in Cl^K(17) 3647, not 55 ['xxxxxyy', 'xxxxxxxxxxxxxxxxxyXXXXXXXXXYYYxYYYxyXyyyXyXXXXXXXXy', 'xxxxxxxxxxxxxxxxxxyXXXXXXXXyyyxYXYYYXYxyyyXXXXXXXXy']; fibre sizes [(1, 3475), (2, 86)]; classes of Cl^K(17) not hit 1
+descent 19->18 (two longest x-runs): images in Cl^K(18) 3787, not 55 ['xxxxxyy', 'xxxxxxxxxxxxxxxxxxyXXXXXXXXXyXyyyXyxYYYxYYYXXXXXXXXXy', 'xxxxxxxxxxxxxxxxxxxyXXXXXXXXXyyyxyXYYYXYYYXyXXXXXXXXy']; fibre sizes [(1, 3615), (2, 86)]; classes of Cl^K(18) not hit 1
+descent 20->19 (two longest x-runs): images in Cl^K(19) 3927, not 55 ['xxxxxyy', 'xxxxxxxxxxxxxxxxxxxxyXXXXXXXXXyXYYYXYYYXyxyyyXXXXXXXXXy', 'xxxxxxxxxxxxxxxxxxxxyXXXXXXXXXyyyxYXYYYXYxyyyXXXXXXXXXy']; fibre sizes [(1, 3755), (2, 86)]; classes of Cl^K(19) not hit 1

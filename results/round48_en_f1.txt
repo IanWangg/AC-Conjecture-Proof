@@ -1,0 +1,108 @@
+# Round 48, track en (research/round-48-en.md §4): python3 experiments/round48_en_f1weights.py
+images: phi(x) = [('a', 3), ('b', 1), ('a', 1), ('b', 1), ('a', 2), ('b', 1), ('a', 3), ('b', 1), ('a', 2), ('b', 1), ('a', 2)]  cyclic weight 9 ; phi(y) = [('a', 3), ('b', 1), ('a', 3), ('b', 1), ('a', 4), ('b', 1), ('a', 2)]  cyclic weight 3
+phi(W_E) reduced: [] (trivial)
+nu(W_E) freely and cyclically reduced: XYYXXXX
+n=9: K(R_n) = 139 = 18n-23; R_n has e=17, f=2, loss C=20; 6f+C = 32 <= 221; |R_n| = 19 <= L = 40
+n=20: K(R_n) = 337 = 18n-23; R_n has e=39, f=2, loss C=20; 6f+C = 32 <= 221; |R_n| = 41 <= L = 62
+K(n) = 18n - 23 for n = 2..200: yes
+conjugated frame h = a^2 b a^2: phi'(x) = [('a', 3), ('b', 1), ('a', 2), ('b', 1), ('a', 3), ('b', 1)] weight 9 ; phi'(y) = [('b', 1), ('a', 2)] weight 3
+in the conjugated frame: phi'(W_E) = 1 and K(R_n) = 18n - 23 for n = 2..200: True
+hence (weights subadditive, cyclic weight <= linear weight) K(w) <= 9e + 3f for every cyclic word w, i.e. C >= 0
+check on all cyclically reduced words of length <= 8: max of K(w) - (9e + 3f) = 0
+two-letter losses (freely reduced pairs):
+  xx: 0  xy: 6  xY: 0  XX: 0  Xy: 0  XY: 6  yx: 6  yX: 0  yy: 0  Yx: 0  YX: 6  YY: 0
+three-letter words with loss different from the sum of their two junction losses:
+  xyx: loss 6, sum of junction losses 12
+  xyX: loss 11, sum of junction losses 6
+  xyy: loss 11, sum of junction losses 6
+  xYX: loss 11, sum of junction losses 6
+  Xyx: loss 9, sum of junction losses 6
+  XYx: loss 9, sum of junction losses 6
+  XYX: loss 6, sum of junction losses 12
+  XYY: loss 9, sum of junction losses 6
+  yyx: loss 9, sum of junction losses 6
+  YYX: loss 11, sum of junction losses 6
+Lemma 4.3 check: 2000 of 2000 random partners V of R_n^eps (n = 9..12, 20) have phi(V) ~ phi(R_n)^eps in Q and p - q = -eps
+Nielsen reduction of (nu(x), nu(y)): 6 steps to (x, y): a basis, so nu is an automorphism
+
+## Lemma 4.3 against Round 46's f1 words: python3 experiments/round48_en_f1test.py 9 <en46 scratch>/f0/f1extra_n9.txt
+## (the 2,106 partners of R_9 of length <= 40 in the W_E-frozen balls at caps 42-48 but not in the cap-40 ball, research/round-46-en.md §4.4)
+n = 9: 2106 of 2106 words pass the f1 membership test (Lemma 4.3)
+control: 0 of 122270 single-letter mutants pass (a mutant changes p - q or the image)
+
+## part 8: Cl^K(n, 0) seeded additionally with the f1 words of length <= L outside the cap-L ball B1(n) found at caps L+2..L+8
+## (n = 9: Round 46's f1extra_n9.txt; n = 10: python3 -B experiments/round46_en_f1grow.py 10 4 bball OUT, caps 42..50:
+##   n=10 cap 42: ball 3078 words, of length <= L: 3078 (new vs cap L: 0) 1.3s
+##   n=10 cap 44: ball 9590 words, of length <= L: 3368 (new vs cap L: 290) 4.3s
+##   n=10 cap 46: ball 29185 words, of length <= L: 3886 (new vs cap L: 808) 13.7s
+##   n=10 cap 48: ball 105375 words, of length <= L: 5200 (new vs cap L: 2122) 53.3s
+##   n=10 cap 50: ball 357897 words, of length <= L: 5404 (new vs cap L: 2326) 192.9s
+## seeds: Round 46 sl<n> seed lines + 'W_E,R' 1,0,0,1' per extra word; guarded Round 40 engine (round48_en_rerun.sh), same flags as Cl^K(n, 0))
+### n = 9: python3 experiments/round48_en_f1test.py 9 <extra f1 words>
+n = 9: 2106 of 2106 words pass the f1 membership test (Lemma 4.3)
+control: 0 of 122270 single-letter mutants pass (a mutant changes p - q or the image)
+n=9: Round 46 sl9 seed lines 22082 (W_E-frozen ball words 2798), extra f1 words 2106, not already seeds 2106, by length [(37, 252), (39, 1854)]
+f1x9_sl 14s EXIT 0
+# Cl^K(9,0) (Round 46 sl9) vs the f1-seeded closure:
+stored: nodes=5946 classes=2442 endD=2828 endOut=0 coinc=0 tri=2447 triOut=0 famesc=0 famopen=0 tkc=0 seedc=0 esc=0
+rerun:  nodes=5946 classes=2441 endD=2828 endOut=0 coinc=0 tri=2443 triOut=0 famesc=0 famopen=0 tkc=0 seedc=0 esc=0 long starts 0
+class set: +0 -1 new [] missing ['xxxxxyy']
+# seeds 22082: torus partners skipped 9, partner WL > 38 skipped 14547; seed T(2,P) reflections checked 22078 (outside D: 0); seed frame coincidences outside D 0; start nodes 2702 (classes 2416)
+# torus re-entry nodes created 126 (hub partners 0): T(2,5):126
+# seeds 24188: torus partners skipped 9, partner WL > 38 skipped 16401; seed T(2,P) reflections checked 24184 (outside D: 0); seed frame coincidences outside D 0; start nodes 2828 (classes 2416)
+# torus re-entry nodes created 0 (hub partners 0):
+node sets (W, s): Cl^K 5946, f1-seeded 5946, common 5820; only in Cl^K 126 with W [('xxxxxyy', 126)]; only in the seeded run 126, W lengths [(37, 126)]
+### n = 10: python3 experiments/round48_en_f1test.py 10 <extra f1 words>
+n = 10: 2326 of 2326 words pass the f1 membership test (Lemma 4.3)
+control: 0 of 144162 single-letter mutants pass (a mutant changes p - q or the image)
+n=10: Round 46 sl10 seed lines 23366 (W_E-frozen ball words 3078), extra f1 words 2326, not already seeds 2326, by length [(39, 272), (41, 2054)]
+f1x10_sl 18s EXIT 0
+# Cl^K(10,0) (Round 46 sl10) vs the f1-seeded closure:
+stored: nodes=6232 classes=2582 endD=3010 endOut=0 coinc=0 tri=2587 triOut=0 famesc=0 famopen=0 tkc=0 seedc=0 esc=0
+rerun:  nodes=6232 classes=2581 endD=3010 endOut=0 coinc=0 tri=2583 triOut=0 famesc=0 famopen=0 tkc=0 seedc=0 esc=0 long starts 0
+class set: +0 -1 new [] missing ['xxxxxyy']
+# seeds 23366: torus partners skipped 9, partner WL > 40 skipped 15399; seed T(2,P) reflections checked 23362 (outside D: 0); seed frame coincidences outside D 0; start nodes 2874 (classes 2556)
+# torus re-entry nodes created 136 (hub partners 0): T(2,5):136
+# seeds 25692: torus partners skipped 9, partner WL > 40 skipped 17453; seed T(2,P) reflections checked 25688 (outside D: 0); seed frame coincidences outside D 0; start nodes 3010 (classes 2556)
+# torus re-entry nodes created 0 (hub partners 0):
+node sets (W, s): Cl^K 6232, f1-seeded 6232, common 6096; only in Cl^K 136 with W [('xxxxxyy', 136)]; only in the seeded run 136, W lengths [(39, 136)]
+## n = 11: python3 -B experiments/round46_en_f1grow.py 11 4 bball OUT:
+##   n=11 cap 44: ball 3358 words, of length <= L: 3358 (new vs cap L: 0) 1.5s
+##   n=11 cap 46: ball 10470 words, of length <= L: 3676 (new vs cap L: 318) 5.2s
+##   n=11 cap 48: ball 31793 words, of length <= L: 4234 (new vs cap L: 876) 16.3s
+##   n=11 cap 50: ball 114991 words, of length <= L: 5680 (new vs cap L: 2322) 62.9s
+##   n=11 cap 52: ball 391240 words, of length <= L: 5904 (new vs cap L: 2546) 222.7s
+### n = 11: python3 experiments/round48_en_f1test.py 11 <extra f1 words>
+n = 11: 2546 of 2546 words pass the f1 membership test (Lemma 4.3)
+control: 0 of 167814 single-letter mutants pass (a mutant changes p - q or the image)
+n=11: Round 46 sl11 seed lines 24650 (W_E-frozen ball words 3358), extra f1 words 2546, not already seeds 2546, by length [(41, 292), (43, 2254)]
+f1x11_sl 20s EXIT 0
+# Cl^K(11,0) (Round 46 sl11) vs the f1-seeded closure:
+stored: nodes=6518 classes=2722 endD=3192 endOut=0 coinc=0 tri=2727 triOut=0 famesc=0 famopen=0 tkc=0 seedc=0 esc=0
+rerun:  nodes=6518 classes=2721 endD=3192 endOut=0 coinc=0 tri=2723 triOut=0 famesc=0 famopen=0 tkc=0 seedc=0 esc=0 long starts 0
+class set: +0 -1 new [] missing ['xxxxxyy']
+# seeds 24650: torus partners skipped 9, partner WL > 42 skipped 16251; seed T(2,P) reflections checked 24646 (outside D: 0); seed frame coincidences outside D 0; start nodes 3046 (classes 2696)
+# torus re-entry nodes created 146 (hub partners 0): T(2,5):146
+# seeds 27196: torus partners skipped 9, partner WL > 42 skipped 18505; seed T(2,P) reflections checked 27192 (outside D: 0); seed frame coincidences outside D 0; start nodes 3192 (classes 2696)
+# torus re-entry nodes created 0 (hub partners 0):
+node sets (W, s): Cl^K 6518, f1-seeded 6518, common 6372; only in Cl^K 146 with W [('xxxxxyy', 146)]; only in the seeded run 146, W lengths [(41, 146)]
+## n = 12: python3 -B experiments/round46_en_f1grow.py 12 4 bball OUT:
+##   n=12 cap 46: ball 3638 words, of length <= L: 3638 (new vs cap L: 0) 1.8s
+##   n=12 cap 48: ball 11350 words, of length <= L: 3984 (new vs cap L: 346) 5.7s
+##   n=12 cap 50: ball 34401 words, of length <= L: 4582 (new vs cap L: 944) 18.3s
+##   n=12 cap 52: ball 124607 words, of length <= L: 6160 (new vs cap L: 2522) 70.4s
+##   n=12 cap 54: ball 424683 words, of length <= L: 6404 (new vs cap L: 2766) 257.1s
+### n = 12: python3 experiments/round48_en_f1test.py 12 <extra f1 words>
+n = 12: 2766 of 2766 words pass the f1 membership test (Lemma 4.3)
+control: 0 of 193226 single-letter mutants pass (a mutant changes p - q or the image)
+n=12: Round 46 sl12 seed lines 25934 (W_E-frozen ball words 3638), extra f1 words 2766, not already seeds 2766, by length [(43, 312), (45, 2454)]
+f1x12_sl 24s EXIT 0
+# Cl^K(12,0) (Round 46 sl12) vs the f1-seeded closure:
+stored: nodes=6804 classes=2862 endD=3374 endOut=0 coinc=0 tri=2867 triOut=0 famesc=0 famopen=0 tkc=0 seedc=0 esc=0
+rerun:  nodes=6804 classes=2861 endD=3374 endOut=0 coinc=0 tri=2863 triOut=0 famesc=0 famopen=0 tkc=0 seedc=0 esc=0 long starts 0
+class set: +0 -1 new [] missing ['xxxxxyy']
+# seeds 25934: torus partners skipped 9, partner WL > 44 skipped 17103; seed T(2,P) reflections checked 25930 (outside D: 0); seed frame coincidences outside D 0; start nodes 3218 (classes 2836)
+# torus re-entry nodes created 156 (hub partners 0): T(2,5):156
+# seeds 28700: torus partners skipped 9, partner WL > 44 skipped 19557; seed T(2,P) reflections checked 28696 (outside D: 0); seed frame coincidences outside D 0; start nodes 3374 (classes 2836)
+# torus re-entry nodes created 0 (hub partners 0):
+node sets (W, s): Cl^K 6804, f1-seeded 6804, common 6648; only in Cl^K 156 with W [('xxxxxyy', 156)]; only in the seeded run 156, W lengths [(43, 156)]
