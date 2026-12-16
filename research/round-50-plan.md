@@ -1,0 +1,39 @@
+# Research round 50 plan
+
+2026-12-16. This is the twenty-seventh disproof-directed round. The standard, conventions and compute rules of the [Round 24 plan](round-24-plan.md) carry over unchanged:
+- every heavy job uses `nice -n 10`, `ulimit -v 3000000` and at most 90 minutes, with one heavy job per researcher at a time;
+- a computation that needs more than 90 minutes must be split into resumable segments (checkpoint to disk, restart from the checkpoint), each under 90 minutes;
+- each researcher keeps its scratch directory under 2 GB of disk (about 12 GB free in all);
+- Lean compiles use `nice` but no `ulimit`.
+
+The starting point is the [Round 49 synthesis](round-49.md).
+
+## What Round 49 settled
+
+- **(TW∞_fam)** ([twfam](round-49-twfam.md)): the two known W_t members have no (i)-coset for P = 7 (Theorem 1, every coset certified), so their torus partners are exactly T and t and they give no element of Ŝ(E562) ∖ D. Lemma B: type I cosets are hit only at base points; type II cosets form a one-parameter family (Proposition B′). Round 40's witness w658 has exactly the four member classes as type I (i)-cosets for P = 5 and none for P = 7; type II cosets in the rest of its slice-0 boxes are not certified.
+- **Exact caps** ([exact](round-49-exact.md)): the tiling filter T₃ (Theorem G, Lemma NP) certifies 407 more V20b bwl 27 pairs (3,572 of 3,818 λ₃ ∈ {3, 6} pairs in all), 1,123 σ_max = 3 pairs of V22 bwl 24 and 523 of E562 bwl 32. Three F₃ bwl 21 pairs are not exact at L = 26 with partners shorter than L, so every DR₂ word must be joined. 175 V20b pairs and σ = 4 stay open.
+- **E(n)** ([en](round-49-en.md)): the exact f₁ slice is computed for n = 9–14 with a completeness proof (4,904 + 500(n − 9) words), equals the known words and leaves Cl^K(n, 0) unchanged. The f₁ part of Theorem U⁺ is reduced to an alignment property A_n, computed for n ≤ 14.
+- **Stable route** ([stable](round-49-stable.md)): the tw = V layer is decided for V ≤ 6. In 2,439,316 classes of seven candidates' 3-deformation classes there is no tw = 0 class and no free Γ; all are proved non-free except 10,042 R107 classes. Every finite Theorem D certificate is affine; inside R107's, AK3's and C4's classes many classes need degree-5 certificates with image A₅ or S₅.
+- **Thickenability** ([thick](round-49-thick.md)): genus 3 is enumerated and classified to m = 24. U₂₄ is a second W3 counterexample, M3 holds for m ≤ 24, and Lemma D (dual bond cuts) replaces waves. O* and U₂₄ are two meridian curves of one knot (Alexander polynomial L(−t)).
+
+## Round 50 tracks
+
+| Slug | Track | Decisive question |
+|---|---|---|
+| `twfam` | Type II cosets and new members of W_t | (1) Finish w658's slice-0 boxes (P = 5, 531 ≤ n ≤ 1590; P = 7, n ≤ 1572; `round49_twfam_run.sh WD boxes658` resumes) and state w658's status exactly. (2) Exclude type II (i)-cosets by an argument: prove that along Proposition B′'s family (r ∈ [2, 5/2] ∩ ℚ, Stern–Brocot subtree) the length of ρ̄ψ(w) is minimised at the end points (a Lemma N-type growth bound), for the members and w658, so that a box needs only the two base-point evaluations. (3) Build new short members of W_t (Round 41's description) and run the base-point pipeline on them for P = 5, 7; a member with an (i)-coset beyond the four core classes gives new partners, and a partner pair that cannot be separated is the only way this route can eliminate E562. |
+| `exact` | The ring lemma, joins first, σ = 4 | (1) Prove the ring lemma sketched in Round 49 §6 (a gapless three-shell witness forces u to be conjugate, through a flat annulus, to a product of two pieces, and W to have the shape p₁p₂p₃ f k₁k₂ f⁻¹; the column case likewise), turn it into a finite check per W, and apply it to the 175 open V20b bwl 27 pairs. (2) Joins first on every remaining closure (E562 bwl 34, V20b bwl 25 / 26, E562 bwl 32 σ_max = 4, F₃ σ_max = 4): DR₂^full plus mincap of every DR₂ word, then weak C3 + T₃ + S_k (including T₃ on F₃ λ₃ = 5); list every non-exact line, and test whether the shape of Round 49's non-exact F₃ words (three equal blocks x^b y) predicts the others. (3) σ = 4: model the missing case of T₄ (a pocket region holding a bead corner) and prove T₄; a T₃-driven generator for λ₃ = 9; u-shell flips for the U3SITE pairs. |
+| `en` | A_n for all n; torus end-state slices | (1) Prove the alignment property A_n for n ≥ 15 (Round 49 §2.4: a min-mean-cycle bound on the loss per period of a stretch covered without a literal x lowers the threshold n ≥ 411; close the gap with the enumerator, 1.5–3 minutes per n at n = 12–14), which gives the exact f₁ slice for every n as Ins^{n−9}(S(9)). (2) Exact slices of the torus end-state families (85 T(2,5)-type and 40 T(2,2n−1)-type balls at n = 9) by the clean-cut method. (3) U⁺ commutation on the 2,188 closure skeletons, symbolically, starting with the 500 split skeletons; state exactly what remains for Theorem U⁺. |
+| `stable` | A₅ / S₅ obstructions and minimal spines | (1) Decide the 10,042 undecided R107 classes (`walk49 dtest --degn 6`). Then test whether one A₅ or S₅ representation of Γ(P′) with H_Σ intransitive persists along T, N and L moves through R107's class (and AK3's, C4's): a quotient that survives every move would be a 3-deformation invariant, the shape a stable obstruction must have; describe exactly how N and L change Γ and the representation. (2) Downward searches: from each candidate's spine, all moves with V ≤ V₀ + 1 and tw unrestricted, to decide whether the spines are locally minimal; a member with V ≤ 6 puts the class into Fagan–Qiu–Wang's complete tables, where all tw layers can be decided. (3) Completeness of finite certificates: subgroup separability of H_Σ in Γ(P), or a non-free example with H_Σ profinitely dense; the needed certificate degree as a function of V. |
+| `thick` | D3 at m = 25–26; meridian families | (1) Enumerate genus 3 at m = 25–26 with the certification pipeline (pslq, lowidx, step transport, GAP), classify, and test D3 at every new wave-free-only S³ orbit; report the first S³ orbit with no Lemma-D curve in any minimal diagram (a genuine M3 obstruction), or none. (2) Meridian-curve families: slide β₃ over β₁, β₂ in O*'s handle structure, and draw meridians of other tunnel-number-one knots ((−2, 3, 2n + 1) pretzel knots, twisted torus knots) on genus-3 surfaces; test wave-freeness and Lemma D on their minimal diagrams, looking for an infinite family of wave-free-only S³ orbits. (3) Walks: resume the C4 and AK3 slack-5 checkpoints, exact-test the separable and one-letter states (not covered by the table lookup), and run F₃_R107 at slack 5–6. |
+
+## Tools now available
+
+Everything listed in the [Round 49 plan](round-49-plan.md), plus the following.
+- Lean: `lean/ACResearch/Round49/{TwFamBase, ExactTile, EnF1Slice, StableD, ThickAC24}.lean`.
+- Engines:
+  - `experiments/round49_twfam_{pcert.c, pycheck7.py, p7theory.py, basept.py, basecheck.py, w658.py, type2.py, run.sh}` (P = 5 and P = 7 certification, base-point mode, the type II family, the witness pipeline);
+  - `experiments/round49_exact_{tile.cpp, gapfilter.py, split.py, tally.py, septally.py, noc3.py, runs.sh}` (the T_σ filter, weak C_σ candidates, DR₂^full-only runs);
+  - `experiments/round49_en_{f1slice.cpp, f1checks.py, f1seed.sh}` (the exact f₁ enumerator, alignment / ascent / descent checks, seeding);
+  - `experiments/round49_stable_{walk.cpp, spines.py, recheck.py, certstat.py, q1table.py, q3cmp.py, runs.sh}` (the exact non-freeness engine `walk49`, AK(3) / AK(2) spines, certificate statistics);
+  - `experiments/round49_thick_{m3s.cpp, transport.py, g3f.cpp, dualcheck.py, alexander.py, knotscan.py, walkhits.py, runs.sh}` (M3 steps, certificate transport, family search, Lemma D bond cuts, knots of a diagram, walk lookup).
+- Data: `results/round49_*`, `certificates/round49_*`.
