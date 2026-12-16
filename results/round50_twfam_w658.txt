@@ -1,0 +1,29 @@
+# Round 50 twfam: w658 (R40's witness), the slice-0 boxes not finished in Round 49 (research/round-50-twfam.md section 1)
+# program: experiments/round49_twfam_pcert.c (unchanged), frame words yyyX YxYYYxYYY, s* = 164: K5 = 510 (slice 0 n <= 1590), K7 = 504 (n <= 1572)
+# reproduction: bash experiments/round50_twfam_run.sh WD boxes658 ; full outputs: results/round50_twfam_cert_w658_p{5,7}_boxchi_*.txt.gz
+# ---------------------------------------------------------------- segment summaries (time in s on the shared machine)
+p5_w658_boxchi_531_1060.txt 624 s: # summary: orbits 328672 (elliptic 0, certified loxodromic 328672, NOCERT 0); window k-values 2958048, separated by a quotient 2958048 (Q0 2868418, Q1 89304, Q2 309, Q3 17, Q4 0), evaluated directly 0; max k0 5; hits (length 34, ~ rho(c5)^{+-1}) 0; self-checks 164 orbits, 0 failures
+p5_w658_boxchi_1061_1590.txt 1416 s: # summary: orbits 328820 (elliptic 0, certified loxodromic 328820, NOCERT 0); window k-values 2959380, separated by a quotient 2959380 (Q0 2867644, Q1 91417, Q2 297, Q3 10, Q4 12), evaluated directly 0; max k0 5; hits (length 34, ~ rho(c5)^{+-1}) 0; self-checks 164 orbits, 0 failures
+p7_w658_boxchi_0_524.txt 553 s: # summary: orbits 321816 (elliptic 1114, certified loxodromic 320702, NOCERT 0); window k-values 2903630, separated by a quotient 2903630 (Q0 2729115, Q1 174090, Q2 355, Q3 69, Q4 1), evaluated directly 0; max k0 7; hits (length 22, ~ rho(c7)^{+-1}) 0; self-checks 159 orbits, 0 failures
+p7_w658_boxchi_525_1048.txt 934 s: # summary: orbits 321076 (elliptic 0, certified loxodromic 321076, NOCERT 0); window k-values 2889684, separated by a quotient 2889684 (Q0 2712367, Q1 176812, Q2 430, Q3 75, Q4 0), evaluated directly 0; max k0 5; hits (length 22, ~ rho(c7)^{+-1}) 0; self-checks 160 orbits, 0 failures
+p7_w658_boxchi_1049_1572.txt 1255 s: # summary: orbits 321480 (elliptic 0, certified loxodromic 321480, NOCERT 0); window k-values 2893320, separated by a quotient 2893320 (Q0 2716629, Q1 176216, Q2 411, Q3 64, Q4 0), evaluated directly 0; max k0 5; hits (length 22, ~ rho(c7)^{+-1}) 0; self-checks 160 orbits, 0 failures
+chain done Wed Dec 16 11:32:17 UTC 2026
+# ---------------------------------------------------------------- Round 49 segments (for completeness; results/round49_twfam_cert_w658_*.txt.gz)
+p5_w658_box12_0_510: # summary: orbits 316656 (elliptic 2990, certified loxodromic 313666, NOCERT 0); window k-values 2860370, separated by a quotient 2859908 (Q0 2774041, Q1 85533, Q2 329, Q3 5, Q4 0), evaluated directly 462; max k0 9; hits (length 34, ~ rho(c5)^{+-1}) 462; self-checks 157 orbits, 0 failures
+p5_w658_boxchi_0_530: # summary: orbits 329172 (elliptic 2366, certified loxodromic 326806, NOCERT 0); window k-values 2970446, separated by a quotient 2970074 (Q0 2880153, Q1 89461, Q2 443, Q3 17, Q4 0), evaluated directly 372; max k0 9; hits (length 34, ~ rho(c5)^{+-1}) 372; self-checks 162 orbits, 0 failures
+p7_w658_box12_0_504: # summary: orbits 309376 (elliptic 1700, certified loxodromic 307676, NOCERT 0); window k-values 2796174, separated by a quotient 2796174 (Q0 2629321, Q1 166472, Q2 329, Q3 51, Q4 1), evaluated directly 0; max k0 9; hits (length 22, ~ rho(c7)^{+-1}) 0; self-checks 154 orbits, 0 failures
+p7_w658_box23_0_504: # summary: orbits 309376 (elliptic 1210, certified loxodromic 308166, NOCERT 0); window k-values 2792382, separated by a quotient 2792382 (Q0 2625071, Q1 166902, Q2 347, Q3 59, Q4 3), evaluated directly 0; max k0 7; hits (length 22, ~ rho(c7)^{+-1}) 0; self-checks 154 orbits, 0 failures
+# ---------------------------------------------------------------- Python re-checks (bash experiments/round50_twfam_run.sh WD py658; ||g|| is about 2n, so the large-n segments use MAXELL 3300 (P = 5) resp. 1080 / 2120 (P = 7))
+# pycheck7 w658.txt p7_w658_boxchi_0_524.txt: 321816 G lines (C hits 0); header: 5 actions of Z/7*Z/2 re-verified; re-checked in Python (||g|| <= 300): 0 orbits with hits + 30 random orbits (30 loxodromic, 0 elliptic), Python Lemma G* windows max k0 6, 360 window k-values all evaluated exactly; mismatches 0
+# pycheck w658(rotated by 1) p5_w658_boxchi_531_1060 p5_w658_boxchi_531_1060.txt: 328672 G lines; re-checked in Python (||g|| <= 3300): 0 orbits with hits + 4 random others (4 loxodromic, 0 elliptic); window k-values separated by a quotient 48, evaluated directly 0; mismatches 0
+# pycheck w658(rotated by 1) p5_w658_boxchi_1061_1590 p5_w658_boxchi_1061_1590.txt: 328820 G lines; re-checked in Python (||g|| <= 3300): 0 orbits with hits + 4 random others (4 loxodromic, 0 elliptic); window k-values separated by a quotient 48, evaluated directly 0; mismatches 0
+# pycheck7 w658.txt p7_w658_boxchi_525_1048.txt: 321076 G lines (C hits 0); header: 5 actions of Z/7*Z/2 re-verified; re-checked in Python (||g|| <= 1080): 0 orbits with hits + 2 random orbits (2 loxodromic, 0 elliptic), Python Lemma G* windows max k0 6, 24 window k-values all evaluated exactly; mismatches 0
+# (p7_w658_boxchi_1049_1572: a 1-orbit sample with ||g|| <= 2120 did not finish within 540 s; second attempt with a 1800 s timeout:)
+# pycheck7 w658.txt p7_w658_boxchi_1049_1572.txt: 321480 G lines (C hits 0); header: 5 actions of Z/7*Z/2 re-verified; re-checked in Python (||g|| <= 2120): 0 orbits with hits + 1 random orbits (1 loxodromic, 0 elliptic), Python Lemma G* windows max k0 6, 12 window k-values all evaluated exactly; mismatches 0
+# ---------------------------------------------------------------- separation certificate re-checks
+$ python3 experiments/round36_coord_sepcheck.py certificates/round40_twcase_witness_famsep.txt
+1 PERM OK
+ALL OK
+$ python3 experiments/round39_kadj_permcheck.py certificates/round40_twcase_witness_famsep.txt --order
+OK n 10 u XYYYXyy v xxxxxyy ctype(u) {2: 1, 4: 2} ctype(v) {8: 1, 1: 2}  |<x,y>| = 320
+# lines OK 1, FAIL 0

@@ -1,0 +1,160 @@
+# Round 50 twfam: Proposition PQ, the chain automaton (whole funnel and slice 0), the type II family in the frame basis,
+# homology types (research/round-50-twfam.md sections 2-4)
+# reproduction: bash experiments/round50_twfam_run.sh WD pq   (summary lines below, ~1 min), plus the detailed runs that follow
+# ---------------------------------------------------------------- summary (run.sh pq stage)
+# homology: ab T = (5, 2), ab t = (-2, -1), det = -1; ab c = (-2, -1), ab d = (-1, 0)
+  w = c^+1 mod N1, d^+1 mod N2: ab w = (-7, -3) (i = -1, j = 3); frame d0 = (-2, -1), arc B0 = [(-2, -1), (-7, -3), (-5, -2)]; type A
+  w = c^+1 mod N1, d^-1 mod N2: ab w = (3, 1) (i = 1, j = -1); frame d0 = (2, 1), arc B0 = [(2, 1), (3, 1), (1, 0)]; type B
+  w = c^-1 mod N1, d^+1 mod N2: ab w = (-3, -1) (i = -1, j = 1); frame d0 = (-2, -1), arc B0 = [(-2, -1), (-3, -1), (-1, 0)]; type B
+  w = c^-1 mod N1, d^-1 mod N2: ab w = (7, 3) (i = 1, j = -3); frame d0 = (2, 1), arc B0 = [(2, 1), (7, 3), (5, 2)]; type A
+# chainfsm m344: 1004 states in all; chain lengths: sign-preserving orderings [3, 4], mixed orderings [3, 4, 5, 6]; zero chains possible: P=5 True, P=7 False
+# chainfsm m504: 1396 states in all; chain lengths: sign-preserving orderings [3, 4], mixed orderings [3, 6, 7]; zero chains possible: P=5 False, P=7 True
+# chainfsm w658: 1188 states in all; chain lengths: sign-preserving orderings [3], mixed orderings [3, 6, 7]; zero chains possible: P=5 False, P=7 True
+# chainfsm0 m344: slice 0 chain lengths [3, 4, 5] (zero chains: P=5 True, P=7 False); slice 1 [3]; slice 2 []
+# chainfsm0 m504: slice 0 chain lengths [3] (zero chains: P=5 False, P=7 False); slice 1 []; slice 2 [3]
+# chainfsm0 w658: slice 0 chain lengths [3] (zero chains: P=5 False, P=7 False); slice 1 []; slice 2 [3]
+# zero chain in slice 0: ('Y,x', '-', 11, "('M', False, 'Y', 'Y')", "('M', False, 'Y', 'Y')", 'stop (deficit 4)')
+# zero chain in slice 0: ('y,X', '+', 12, "('M', False, 'Y', 'Y')", "('M', False, 'Y', 'Y')", 'stop (deficit 4)')
+# slice0zero m344 P=5: zero-chain states 2, undetermined cascades 0; windows carrying one, per ordering: {'Y,x': 1, 'y,X': 1}; max zero chains in one state: 1
+# slice0zero m344 P=7: zero-chain states 0, undetermined cascades 0; windows carrying one, per ordering: {}; max zero chains in one state: 0
+# slice0zero m504 P=5: zero-chain states 0, undetermined cascades 0; windows carrying one, per ordering: {}; max zero chains in one state: 0
+# slice0zero m504 P=7: zero-chain states 0, undetermined cascades 0; windows carrying one, per ordering: {}; max zero chains in one state: 0
+# slice0zero w658 P=5: zero-chain states 0, undetermined cascades 0; windows carrying one, per ordering: {}; max zero chains in one state: 0
+# slice0zero w658 P=7: zero-chain states 0, undetermined cascades 0; windows carrying one, per ordering: {}; max zero chains in one state: 0
+# slice0words m344 P=5 orderings y,X;Y,x: 710 slice-0 words (all |S'| <= 7, 100 longer per ordering): chain lengths [3, 5]; without zero chain: formula exact 708, mismatches 0; (number of zero chains, deficit): {(1, 4): 2} at [('Y,x', 'L'), ('y,X', 'L')]; min length 760
+# slice0words m504 P=7 orderings x,y;X,y;x,Y;X,Y;y,x;Y,x;y,X;Y,X: 328 slice-0 words (all |S'| <= 4, 10 longer per ordering): chain lengths [3]; without zero chain: formula exact 328, mismatches 0; (number of zero chains, deficit): {} at []; min length 1064
+# slice0words w658 P=7 orderings x,y;X,y;x,Y;X,Y;y,x;Y,x;y,X;Y,X: 328 slice-0 words (all |S'| <= 4, 10 longer per ordering): chain lengths [3]; without zero chain: formula exact 328, mismatches 0; (number of zero chains, deficit): {} at []; min length 1576
+# slice0words w658 P=5 orderings x,y;X,y;x,Y;X,Y;y,x;Y,x;y,X;Y,X: 328 slice-0 words (all |S'| <= 4, 10 longer per ordering): chain lengths [3]; without zero chain: formula exact 328, mismatches 0; (number of zero chains, deficit): {} at []; min length 1576
+# chaincheck m344 seed=7: 300 random (eps, S), |S| <= 8: chain lengths seen [3, 4, 5, 6], not predicted by the automaton 0
+# chaincheck m504 seed=7: 300 random (eps, S), |S| <= 8: chain lengths seen [3, 4, 6, 7], not predicted by the automaton 0
+# chaincheck w658 seed=7: 300 random (eps, S), |S| <= 8: chain lengths seen [3, 6, 7], not predicted by the automaton 0
+# pq m344 P=5 seed=2: cases 400, no zero chain and formula exact 380, mismatches 0, cases with a zero chain 20 (all strictly below the formula), max chain 6, min length 582
+# pq m344 P=7 seed=3: cases 300, no zero chain and formula exact 300, mismatches 0, cases with a zero chain 0 (all strictly below the formula), max chain 6, min length 582
+# pq m504 P=5 seed=11: cases 150, no zero chain and formula exact 150, mismatches 0, cases with a zero chain 0 (all strictly below the formula), max chain 7, min length 814
+# pq m504 P=7 seed=11: cases 150, no zero chain and formula exact 148, mismatches 0, cases with a zero chain 2 (all strictly below the formula), max chain 7, min length 814
+# pq w658 P=5 seed=11: cases 150, no zero chain and formula exact 150, mismatches 0, cases with a zero chain 0 (all strictly below the formula), max chain 7, min length 1282
+# pq w658 P=7 seed=11: cases 150, no zero chain and formula exact 148, mismatches 0, cases with a zero chain 2 (all strictly below the formula), max chain 7, min length 1282
+# typeII m344 P=5 depth 4: 15 nodes + 2 end points, three parametrisations agree on all but 0; minimum over internal nodes 182
+# typeII m344 P=7 depth 3: 7 nodes + 2 end points, three parametrisations agree on all but 0; minimum over internal nodes 370
+# typeII m504 P=5 depth 3: 7 nodes + 2 end points, three parametrisations agree on all but 0; minimum over internal nodes 302
+# typeII w658 P=5 depth 3: 7 nodes + 2 end points, three parametrisations agree on all but 0; minimum over internal nodes 474
+# typeII w658 P=7 depth 3: 7 nodes + 2 end points, three parametrisations agree on all but 0; minimum over internal nodes 714
+# tail m344 P=5: 16 (f, e): (e,0) on R-tails 2-periodic 16, (e,-e) on L-tails 2-periodic 16, (e,1) on R-tails strictly increasing from j = 2 16
+# tail w658 P=7: 16 (f, e): (e,0) on R-tails 2-periodic 16, (e,-e) on L-tails 2-periodic 16, (e,1) on R-tails strictly increasing from j = 2 16
+# ---------------------------------------------------------------- python3 experiments/round50_twfam_pq.py chainfsm TAG (every ordering)
+# chainfsm m344 eps=x,y: 129 reachable abstract states (both sides); chain lengths l = c + 2 (c >= 1): [3]
+# chainfsm m344 eps=X,y: 122 reachable abstract states (both sides); chain lengths l = c + 2 (c >= 1): [3, 4]
+# chainfsm m344 eps=x,Y: 122 reachable abstract states (both sides); chain lengths l = c + 2 (c >= 1): [3, 4]
+# chainfsm m344 eps=X,Y: 129 reachable abstract states (both sides); chain lengths l = c + 2 (c >= 1): [3]
+# chainfsm m344 eps=y,x: 129 reachable abstract states (both sides); chain lengths l = c + 2 (c >= 1): [3, 4]
+# chainfsm m344 eps=Y,x: 122 reachable abstract states (both sides); chain lengths l = c + 2 (c >= 1): [3, 4, 5, 6]
+# chainfsm m344 eps=y,X: 122 reachable abstract states (both sides); chain lengths l = c + 2 (c >= 1): [3, 4, 5, 6]
+# chainfsm m344 eps=Y,X: 129 reachable abstract states (both sides); chain lengths l = c + 2 (c >= 1): [3, 4]
+# chainfsm m344: 1004 states in all; chain lengths: sign-preserving orderings [3, 4], mixed orderings [3, 4, 5, 6]; zero chains possible: P=5 True, P=7 False
+# chainfsm m504 eps=x,y: 195 reachable abstract states (both sides); chain lengths l = c + 2 (c >= 1): [3]
+# chainfsm m504 eps=X,y: 154 reachable abstract states (both sides); chain lengths l = c + 2 (c >= 1): [3]
+# chainfsm m504 eps=x,Y: 154 reachable abstract states (both sides); chain lengths l = c + 2 (c >= 1): [3]
+# chainfsm m504 eps=X,Y: 195 reachable abstract states (both sides); chain lengths l = c + 2 (c >= 1): [3]
+# chainfsm m504 eps=y,x: 195 reachable abstract states (both sides); chain lengths l = c + 2 (c >= 1): [3, 4]
+# chainfsm m504 eps=Y,x: 154 reachable abstract states (both sides); chain lengths l = c + 2 (c >= 1): [3, 6, 7]
+# chainfsm m504 eps=y,X: 154 reachable abstract states (both sides); chain lengths l = c + 2 (c >= 1): [3, 6, 7]
+# chainfsm m504 eps=Y,X: 195 reachable abstract states (both sides); chain lengths l = c + 2 (c >= 1): [3, 4]
+# chainfsm m504: 1396 states in all; chain lengths: sign-preserving orderings [3, 4], mixed orderings [3, 6, 7]; zero chains possible: P=5 False, P=7 True
+# chainfsm w658 eps=x,y: 122 reachable abstract states (both sides); chain lengths l = c + 2 (c >= 1): [3]
+# chainfsm w658 eps=X,y: 175 reachable abstract states (both sides); chain lengths l = c + 2 (c >= 1): [3]
+# chainfsm w658 eps=x,Y: 175 reachable abstract states (both sides); chain lengths l = c + 2 (c >= 1): [3]
+# chainfsm w658 eps=X,Y: 122 reachable abstract states (both sides); chain lengths l = c + 2 (c >= 1): [3]
+# chainfsm w658 eps=y,x: 122 reachable abstract states (both sides); chain lengths l = c + 2 (c >= 1): [3]
+# chainfsm w658 eps=Y,x: 175 reachable abstract states (both sides); chain lengths l = c + 2 (c >= 1): [3, 6, 7]
+# chainfsm w658 eps=y,X: 175 reachable abstract states (both sides); chain lengths l = c + 2 (c >= 1): [3, 6, 7]
+# chainfsm w658 eps=Y,X: 122 reachable abstract states (both sides); chain lengths l = c + 2 (c >= 1): [3]
+# chainfsm w658: 1188 states in all; chain lengths: sign-preserving orderings [3], mixed orderings [3, 6, 7]; zero chains possible: P=5 False, P=7 True
+# ---------------------------------------------------------------- python3 experiments/round50_twfam_pq.py chainfsm0 TAG (slice 0 and slices 1, 2; every ordering)
+# chainfsm0 m344 eps=x,y: chain lengths (c >= 1) slice 0 [3], slice 1 [], slice 2 []
+# chainfsm0 m344 eps=X,y: chain lengths (c >= 1) slice 0 [3, 4], slice 1 [3], slice 2 []
+# chainfsm0 m344 eps=x,Y: chain lengths (c >= 1) slice 0 [3, 4], slice 1 [3], slice 2 []
+# chainfsm0 m344 eps=X,Y: chain lengths (c >= 1) slice 0 [3], slice 1 [], slice 2 []
+# chainfsm0 m344 eps=y,x: chain lengths (c >= 1) slice 0 [3], slice 1 [], slice 2 []
+# chainfsm0 m344 eps=Y,x: chain lengths (c >= 1) slice 0 [3, 5], slice 1 [3], slice 2 []
+# chainfsm0 m344 eps=y,X: chain lengths (c >= 1) slice 0 [3, 5], slice 1 [3], slice 2 []
+# chainfsm0 m344 eps=Y,X: chain lengths (c >= 1) slice 0 [3], slice 1 [], slice 2 []
+# chainfsm0 m344: slice 0 chain lengths [3, 4, 5] (zero chains: P=5 True, P=7 False); slice 1 [3]; slice 2 []
+# chainfsm0 m504 eps=x,y: chain lengths (c >= 1) slice 0 [3], slice 1 [], slice 2 []
+# chainfsm0 m504 eps=X,y: chain lengths (c >= 1) slice 0 [3], slice 1 [], slice 2 [3]
+# chainfsm0 m504 eps=x,Y: chain lengths (c >= 1) slice 0 [3], slice 1 [], slice 2 [3]
+# chainfsm0 m504 eps=X,Y: chain lengths (c >= 1) slice 0 [3], slice 1 [], slice 2 []
+# chainfsm0 m504 eps=y,x: chain lengths (c >= 1) slice 0 [3], slice 1 [], slice 2 []
+# chainfsm0 m504 eps=Y,x: chain lengths (c >= 1) slice 0 [3], slice 1 [], slice 2 []
+# chainfsm0 m504 eps=y,X: chain lengths (c >= 1) slice 0 [3], slice 1 [], slice 2 []
+# chainfsm0 m504 eps=Y,X: chain lengths (c >= 1) slice 0 [3], slice 1 [], slice 2 []
+# chainfsm0 m504: slice 0 chain lengths [3] (zero chains: P=5 False, P=7 False); slice 1 []; slice 2 [3]
+# chainfsm0 w658 eps=x,y: chain lengths (c >= 1) slice 0 [3], slice 1 [], slice 2 []
+# chainfsm0 w658 eps=X,y: chain lengths (c >= 1) slice 0 [3], slice 1 [], slice 2 [3]
+# chainfsm0 w658 eps=x,Y: chain lengths (c >= 1) slice 0 [3], slice 1 [], slice 2 [3]
+# chainfsm0 w658 eps=X,Y: chain lengths (c >= 1) slice 0 [3], slice 1 [], slice 2 []
+# chainfsm0 w658 eps=y,x: chain lengths (c >= 1) slice 0 [], slice 1 [], slice 2 []
+# chainfsm0 w658 eps=Y,x: chain lengths (c >= 1) slice 0 [3], slice 1 [], slice 2 []
+# chainfsm0 w658 eps=y,X: chain lengths (c >= 1) slice 0 [3], slice 1 [], slice 2 []
+# chainfsm0 w658 eps=Y,X: chain lengths (c >= 1) slice 0 [], slice 1 [], slice 2 []
+# chainfsm0 w658: slice 0 chain lengths [3] (zero chains: P=5 False, P=7 False); slice 1 []; slice 2 [3]
+# ---------------------------------------------------------------- python3 experiments/round50_twfam_pq.py pq m344 5 400 2 (zero-chain cases in detail)
+ZEROCHAIN y,X  chains = 0 mod P: [5, 5] deficit 8 exact 590
+ZEROCHAIN y,X L chains = 0 mod P: [5] deficit 4 exact 760
+ZEROCHAIN y,X L chains = 0 mod P: [5] deficit 4 exact 760
+ZEROCHAIN y,X  chains = 0 mod P: [5, 5] deficit 8 exact 590
+ZEROCHAIN y,X  chains = 0 mod P: [5, 5] deficit 8 exact 590
+ZEROCHAIN Y,x R chains = 0 mod P: [5] deficit 12 exact 1022
+ZEROCHAIN Y,x  chains = 0 mod P: [5, 5] deficit 8 exact 590
+ZEROCHAIN y,X R chains = 0 mod P: [5] deficit 12 exact 1022
+ZEROCHAIN Y,x  chains = 0 mod P: [5, 5] deficit 8 exact 590
+ZEROCHAIN y,X  chains = 0 mod P: [5, 5] deficit 8 exact 590
+ZEROCHAIN y,X R chains = 0 mod P: [5] deficit 12 exact 1022
+ZEROCHAIN y,X L chains = 0 mod P: [5] deficit 4 exact 760
+ZEROCHAIN y,X  chains = 0 mod P: [5, 5] deficit 8 exact 590
+ZEROCHAIN y,X L chains = 0 mod P: [5] deficit 4 exact 760
+ZEROCHAIN Y,x R chains = 0 mod P: [5] deficit 12 exact 1022
+ZEROCHAIN y,X R chains = 0 mod P: [5] deficit 12 exact 1022
+ZEROCHAIN Y,x R chains = 0 mod P: [5] deficit 12 exact 1022
+ZEROCHAIN Y,x  chains = 0 mod P: [5, 5] deficit 8 exact 590
+ZEROCHAIN y,X  chains = 0 mod P: [5, 5] deficit 8 exact 590
+ZEROCHAIN Y,x  chains = 0 mod P: [5, 5] deficit 8 exact 590
+# pq m344 P=5 seed=2: cases 400, no zero chain and formula exact 380, mismatches 0, cases with a zero chain 20 (all strictly below the formula), max chain 6, min length 582
+# ---------------------------------------------------------------- python3 experiments/round50_twfam_pq.py pq m504 7 150 11 / w658 7 150 11 (zero-chain cases in detail)
+ZEROCHAIN y,X R chains = 0 mod P: [7] deficit 8 exact 1598
+ZEROCHAIN Y,x R chains = 0 mod P: [7] deficit 8 exact 1598
+ZEROCHAIN y,X R chains = 0 mod P: [7] deficit 44 exact 2050
+ZEROCHAIN Y,x R chains = 0 mod P: [7] deficit 44 exact 2050
+# ---------------------------------------------------------------- python3 experiments/round50_twfam_pq.py typeII m344 5 4 (node values)
+# typeII m344 P=5: |w|=344 v=(-7, -3) d0=(-2, -1); frame basis p=xxy, q=xxxyxxy; W = beta^-1(w): |W|=1128, ab(W)=(-1, -1), s(W)=642, s(iota_x W)=68
+end point (-2, -1): min 182, values [182, 234, 702, 710] ok
+end point (-5, -2): min 366, values [366, 394, 1542, 1546] ok
+node -      r=(-7, -3): min 444, values [444, 968, 2116, 2120] ok
+node L      r=(-9, -4): min 366, values [366, 1542, 2690, 2694] ok
+node R      r=(-12, -5): min 702, values [702, 710, 3534] ok
+node LL     r=(-11, -5): min 444, values [444, 2116, 3264, 3268] ok
+node LR     r=(-16, -7): min 234, values [234, 702, 4682] ok
+node RL     r=(-19, -8): min 1542, values [1542, 1546, 5522] ok
+node RR     r=(-17, -7): min 968, values [968, 2120, 4948] ok
+# typeII m344 P=5 depth 4: 15 nodes + 2 end points, three parametrisations agree on all but 0; minimum over internal nodes 182
+# ---------------------------------------------------------------- python3 experiments/round50_twfam_pq.py tail m344 5
+f=-    e= 1: (e,0) on fR^j [968, 710, 968, 710, 968, 710]; (e,-e) on fL^j [444, 366, 444, 366, 444, 366]; (e,1) on fR^j [2120, 3534, 4948, 6362, 7776, 9190]
+f=-    e=-1: (e,0) on fR^j [968, 710, 968, 710, 968, 710]; (e,-e) on fL^j [444, 366, 444, 366, 444, 366]; (e,1) on fR^j [444, 702, 2120, 3534, 4948, 6362]
+f=L    e= 1: (e,0) on fR^j [1542, 702, 1542, 702, 1542, 702]; (e,-e) on fL^j [366, 444, 366, 444, 366, 444]; (e,1) on fR^j [2694, 4682, 6670, 8658, 10646, 12634]
+f=L    e=-1: (e,0) on fR^j [1542, 702, 1542, 702, 1542, 702]; (e,-e) on fL^j [366, 444, 366, 444, 366, 444]; (e,1) on fR^j [366, 234, 2694, 4682, 6670, 8658]
+f=R    e= 1: (e,0) on fR^j [710, 968, 710, 968, 710, 968]; (e,-e) on fL^j [702, 1542, 702, 1542, 702, 1542]; (e,1) on fR^j [3534, 4948, 6362, 7776, 9190, 10604]
+f=R    e=-1: (e,0) on fR^j [710, 968, 710, 968, 710, 968]; (e,-e) on fL^j [702, 1542, 702, 1542, 702, 1542]; (e,1) on fR^j [702, 2120, 3534, 4948, 6362, 7776]
+f=LR   e= 1: (e,0) on fR^j [702, 1542, 702, 1542, 702, 1542]; (e,-e) on fL^j [234, 2116, 234, 2116, 234, 2116]; (e,1) on fR^j [4682, 6670, 8658, 10646, 12634, 14622]
+f=LR   e=-1: (e,0) on fR^j [702, 1542, 702, 1542, 702, 1542]; (e,-e) on fL^j [234, 2116, 234, 2116, 234, 2116]; (e,1) on fR^j [234, 2694, 4682, 6670, 8658, 10646]
+f=RL   e= 1: (e,0) on fR^j [1546, 2120, 1546, 2120, 1546, 2120]; (e,-e) on fL^j [1542, 702, 1542, 702, 1542, 702]; (e,1) on fR^j [5522, 8924, 12326, 15728, 19130, 22532]
+f=RL   e=-1: (e,0) on fR^j [1546, 2120, 1546, 2120, 1546, 2120]; (e,-e) on fL^j [1542, 702, 1542, 702, 1542, 702]; (e,1) on fR^j [1542, 2120, 5522, 8924, 12326, 15728]
+f=LRL  e= 1: (e,0) on fR^j [2120, 2694, 2120, 2694, 2120, 2694]; (e,-e) on fL^j [2116, 234, 2116, 234, 2116, 234]; (e,1) on fR^j [7244, 11794, 16344, 20894, 25444, 29994]
+f=LRL  e=-1: (e,0) on fR^j [2120, 2694, 2120, 2694, 2120, 2694]; (e,-e) on fL^j [2116, 234, 2116, 234, 2116, 234]; (e,1) on fR^j [2116, 2694, 7244, 11794, 16344, 20894]
+f=RRL  e= 1: (e,0) on fR^j [1546, 3534, 1546, 3534, 1546, 3534]; (e,-e) on fL^j [1546, 2120, 1546, 2120, 1546, 2120]; (e,1) on fR^j [8350, 13166, 17982, 22798, 27614, 32430]
+f=RRL  e=-1: (e,0) on fR^j [1546, 3534, 1546, 3534, 1546, 3534]; (e,-e) on fL^j [1546, 2120, 1546, 2120, 1546, 2120]; (e,1) on fR^j [1546, 3534, 8350, 13166, 17982, 22798]
+f=LLR  e= 1: (e,0) on fR^j [234, 2116, 234, 2116, 234, 2116]; (e,-e) on fL^j [182, 2690, 182, 2690, 182, 2690]; (e,1) on fR^j [5830, 8392, 10954, 13516, 16078, 18640]
+f=LLR  e=-1: (e,0) on fR^j [234, 2116, 234, 2116, 234, 2116]; (e,-e) on fL^j [182, 2690, 182, 2690, 182, 2690]; (e,1) on fR^j [182, 3268, 5830, 8392, 10954, 13516]
+# tail m344 P=5: 16 (f, e): (e,0) on R-tails 2-periodic 16, (e,-e) on L-tails 2-periodic 16, (e,1) on R-tails strictly increasing from j = 2 16
+# ---------------------------------------------------------------- longest x/Y- and X/y-stretch of eps w (R47 windows), all orderings
+m344 longest (x/Y, X/y)-stretch per ordering: {'x,y': (2, 2), 'X,y': (9, 9), 'x,Y': (9, 9), 'X,Y': (2, 2), 'y,x': (2, 2), 'Y,x': (9, 9), 'y,X': (9, 9), 'Y,X': (2, 2)} | sign-preserving max 2
+m504 longest (x/Y, X/y)-stretch per ordering: {'x,y': (2, 2), 'X,y': (11, 9), 'x,Y': (9, 11), 'X,Y': (2, 2), 'y,x': (2, 2), 'Y,x': (9, 11), 'y,X': (11, 9), 'Y,X': (2, 2)} | sign-preserving max 2
+w658 longest (x/Y, X/y)-stretch per ordering: {'x,y': (1, 1), 'X,y': (11, 9), 'x,Y': (9, 11), 'X,Y': (1, 1), 'y,x': (1, 1), 'Y,x': (9, 11), 'y,X': (11, 9), 'Y,X': (1, 1)} | sign-preserving max 1
