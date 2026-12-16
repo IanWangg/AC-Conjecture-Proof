@@ -1,0 +1,333 @@
+# Round 54 thick, research/round-54-thick.md section 3: level Whitehead moves of DM diagrams as alpha-handle slides
+# produced by: python3 -I -B experiments/round54_thick_slide.py LIST  (LIST = dm52 --dtest --list output of experiments/round53_thick_runs.sh)
+#             python3 -I -B experiments/round54_thick_pendant.py OUTPUT
+# sets: esc = S17, S29a, S29b (rows 15, 16 of Round 53 section 3.3); esc31 = the five m = 31 escapers; s3all = rows 1-8 of
+#       Round 53 section 3.3 (m = 29); cand31 = first 400 DUALMIN lines of Round 53's L31.cand.list (D_FAIL control)
+
+## set esc: summary
+# summary over level moves of DM diagrams: bond/dc/allwave 48, calibration/ok 6, slid/CUTVERTEX/match 48
+## set esc: cut-off vertices of the slid dual Whitehead graphs (count, (vertex, degree) ...), then per DM diagram
+24 (('X', 2), ('comp4', 0))
+24 (('comp4', 0), ('x', 2))
+# per DM diagram: (shortest relator length, wave type, all slides non-DM?, has level moves)
+6 (2, 'beta1-side-wave', 'all-nonDM', True)
+
+## set esc31: summary
+# summary over level moves of DM diagrams: bond/dc/allwave 88, calibration/ok 11, slid/CUTVERTEX/match 88
+## set esc31: cut-off vertices of the slid dual Whitehead graphs (count, (vertex, degree) ...), then per DM diagram
+44 (('X', 2), ('comp4', 0))
+44 (('comp4', 0), ('x', 2))
+# per DM diagram: (shortest relator length, wave type, all slides non-DM?, has level moves)
+11 (2, 'beta1-side-wave', 'all-nonDM', True)
+
+## set s3all: summary
+# summary over level moves of DM diagrams: bond/dc/allwave 178, bond/dc/other 1464, calibration/ok 72, slid/CUTVERTEX/match 178, slid/REDUCING_CUT/match 1464
+## set s3all: cut-off vertices of the slid dual Whitehead graphs (count, (vertex, degree) ...), then per DM diagram
+68 (('comp4', 0), ('x', 2))
+68 (('X', 2), ('comp4', 0))
+34 (('X', 1), ('comp4', 0), ('x', 1))
+4 (('comp4', 0), ('y', 2))
+4 (('Y', 2), ('comp4', 0))
+# per DM diagram: (shortest relator length, wave type, all slides non-DM?, has level moves)
+17 (2, 'beta1-side-wave', 'all-nonDM', True)
+1 (2, 'wave', 'all-nonDM', True)
+30 (4, 'no-wave', 'all-nonDM', True)
+24 (6, 'no-wave', 'all-nonDM', True)
+
+## set cand31: summary
+# summary over level moves of DM diagrams: bond/dc/other 1318, calibration/ok 400, slid/DM/match 1318
+
+## full output, set esc
+DM diagram, reading Yx,YYYYYYZ,xxxxyzxxxxxzyxxxxxzx (length 29)
+  x:Z    alpha_x over z         S=Xz     cut 16 deg 16  bond yes dualcycle yes  -> XXXXXXYZ,XY,XYZyyyyZXyyyyZyyyyy  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzxZyzz,XzYYYYYYz,zzYz verdict CUTVERTEX
+  x:YZy  alpha_x over y+z       S=XyYz   cut 16 deg 16  bond yes dualcycle yes  -> XXXXXXYZ,XY,XYZyyyyZXyyyyZyyyyy  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzzyZxz,XzYYYYYYz,zzYz verdict CUTVERTEX
+  X:z    alpha_x over z         S=xZ     cut 16 deg 16  bond yes dualcycle yes  -> XXXXXXYZ,XY,XYZyyyyZXyyyyZyyyyy  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual XzYZZZZZZZZZZZZZ,XzYYYYYYz,zzYz verdict CUTVERTEX
+  X:Yyz  alpha_x over y+z       S=xyYZ   cut 16 deg 16  bond yes dualcycle yes  -> XXXXXXYZ,XY,XYZyyyyZXyyyyZyyyyy  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual ZYzXZZZZZZZZZZZZ,XzYYYYYYz,zzYz verdict CUTVERTEX
+  y:Z    alpha_y over z         S=Yz     cut 9 deg 9  bond yes dualcycle yes  -> XXXXXY,XYxZZZZZYZZZZZYxZZZZZ,Xz  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzzzzzx,YYYYYZZXz,zzYz verdict CUTVERTEX
+  y:XZx  alpha_y over x+z       S=xXYz   cut 9 deg 9  bond yes dualcycle yes  -> XXXXXY,XYxZZZZZYZZZZZYxZZZZZ,Xz  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzzzzzx,ZZYYYYYzX,zzYz verdict CUTVERTEX
+  Y:z    alpha_y over z         S=yZ     cut 9 deg 9  bond yes dualcycle yes  -> XXXXXY,XYxZZZZZYZZZZZYxZZZZZ,Xz  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzzzzzx,Zyyyyyzzx,zzYz verdict CUTVERTEX
+  Y:Xxz  alpha_y over x+z       S=xXyZ   cut 9 deg 9  bond yes dualcycle yes  -> XXXXXY,XYxZZZZZYZZZZZYxZZZZZ,Xz  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzzzzzx,xzzyyyyyZ,zzYz verdict CUTVERTEX
+DM diagram, reading Yx,xxYYYxxyZy,xxxZyyyXXyyyZxxxZ (length 29)
+  x:z    alpha_x over z         S=XZ     cut 13 deg 13  bond yes dualcycle yes  -> XXXYYXXXYZyyZyyZ,XXXYYxzyxYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zyZyzzxYZyZyz,YzzYzzYzyXyz,ZZZY verdict CUTVERTEX
+  x:Yyz  alpha_x over y+z       S=XyYZ   cut 13 deg 13  bond yes dualcycle yes  -> XXXYYXXXYZyyZyyZ,XXXYYxzyxYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zyZyzzyZyZYxz,YzzYzzYzyXyz,ZZZY verdict CUTVERTEX
+  X:Z    alpha_x over z         S=xz     cut 13 deg 13  bond yes dualcycle yes  -> XXXYYXXXYZyyZyyZ,XXXYYxzyxYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual XyzYzYZZYzYZZ,YzzYzzYzyXyz,ZZZY verdict CUTVERTEX
+  X:YZy  alpha_x over y+z       S=xyYz   cut 13 deg 13  bond yes dualcycle yes  -> XXXYYXXXYZyyZyyZ,XXXYYxzyxYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YzYzyXZZYzYZZ,YzzYzzYzyXyz,ZZZY verdict CUTVERTEX
+  y:z    alpha_y over z         S=YZ     cut 12 deg 12  bond yes dualcycle yes  -> XXXYYXXZyyyxZyyyxZ,XXXYYxzYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zzyZyzzyZyzzx,zYzzYzzYZZXy,ZZZY verdict CUTVERTEX
+  y:Xxz  alpha_y over x+z       S=xXYZ   cut 12 deg 12  bond yes dualcycle yes  -> XXXYYXXZyyyxZyyyxZ,XXXYYxzYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zzyZyzzyZyzzx,zYzzYzyXZZYz,ZZZY verdict CUTVERTEX
+  Y:Z    alpha_y over z         S=yz     cut 12 deg 12  bond yes dualcycle yes  -> XXXYYXXZyyyxZyyyxZ,XXXYYxzYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zzyZyzzyZyzzx,yzzxYZyZZyZZ,ZZZY verdict CUTVERTEX
+  Y:XZx  alpha_y over x+z       S=xXyz   cut 12 deg 12  bond yes dualcycle yes  -> XXXYYXXZyyyxZyyyxZ,XXXYYxzYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zzyZyzzyZyzzx,xzzyZZyZZyZY,ZZZY verdict CUTVERTEX
+DM diagram, reading Yx,xxYYYxxyZy,xxxZyyyXXyyyZxxxZ (length 29)
+  x:z    alpha_x over z         S=XZ     cut 13 deg 13  bond yes dualcycle yes  -> XXXYYXXXYZyyZyyZ,XXXYYxzyxYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zyZyzzxYZyZyz,XyzYzzYzzYzy,ZZZY verdict CUTVERTEX
+  x:Yyz  alpha_x over y+z       S=XyYZ   cut 13 deg 13  bond yes dualcycle yes  -> XXXYYXXXYZyyZyyZ,XXXYYxzyxYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zyZyzzyZyZYxz,XyzYzzYzzYzy,ZZZY verdict CUTVERTEX
+  X:Z    alpha_x over z         S=xz     cut 13 deg 13  bond yes dualcycle yes  -> XXXYYXXXYZyyZyyZ,XXXYYxzyxYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual XyzYzYZZYzYZZ,XyzYzzYzzYzy,ZZZY verdict CUTVERTEX
+  X:YZy  alpha_x over y+z       S=xyYz   cut 13 deg 13  bond yes dualcycle yes  -> XXXYYXXXYZyyZyyZ,XXXYYxzyxYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YzYzyXZZYzYZZ,XyzYzzYzzYzy,ZZZY verdict CUTVERTEX
+  y:z    alpha_y over z         S=YZ     cut 12 deg 12  bond yes dualcycle yes  -> XXXYYXXZyyyxZyyyxZ,XXXYYxzYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zzyZyzzyZyzzx,zYzzYzzYZZXy,ZZZY verdict CUTVERTEX
+  y:Xxz  alpha_y over x+z       S=xXYZ   cut 12 deg 12  bond yes dualcycle yes  -> XXXYYXXZyyyxZyyyxZ,XXXYYxzYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zzyZyzzyZyzzx,ZZYzzYzzYzyX,ZZZY verdict CUTVERTEX
+  Y:Z    alpha_y over z         S=yz     cut 12 deg 12  bond yes dualcycle yes  -> XXXYYXXZyyyxZyyyxZ,XXXYYxzYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zzyZyzzyZyzzx,YZyZZyZZyzzx,ZZZY verdict CUTVERTEX
+  Y:XZx  alpha_y over x+z       S=xXyz   cut 12 deg 12  bond yes dualcycle yes  -> XXXYYXXZyyyxZyyyxZ,XXXYYxzYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zzyZyzzyZyzzx,xzzyZZyZZyZY,ZZZY verdict CUTVERTEX
+DM diagram, reading Yx,xxYYYxxyZy,xxxZyyyXXyyyZxxxZ (length 29)
+  x:z    alpha_x over z         S=XZ     cut 13 deg 13  bond yes dualcycle yes  -> XXXYYXXXYZyyZyyZ,XXXYYxzyxYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zyZyzzxYZyZyz,YzzYzzYzyXyz,ZZZY verdict CUTVERTEX
+  x:Yyz  alpha_x over y+z       S=XyYZ   cut 13 deg 13  bond yes dualcycle yes  -> XXXYYXXXYZyyZyyZ,XXXYYxzyxYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zyZyzzyZyZYxz,YzzYzzYzyXyz,ZZZY verdict CUTVERTEX
+  X:Z    alpha_x over z         S=xz     cut 13 deg 13  bond yes dualcycle yes  -> XXXYYXXXYZyyZyyZ,XXXYYxzyxYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual XyzYzYZZYzYZZ,YzzYzzYzyXyz,ZZZY verdict CUTVERTEX
+  X:YZy  alpha_x over y+z       S=xyYz   cut 13 deg 13  bond yes dualcycle yes  -> XXXYYXXXYZyyZyyZ,XXXYYxzyxYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YzYzyXZZYzYZZ,YzzYzzYzyXyz,ZZZY verdict CUTVERTEX
+  y:z    alpha_y over z         S=YZ     cut 12 deg 12  bond yes dualcycle yes  -> XXXYYXXZyyyxZyyyxZ,XXXYYxzYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zzyZyzzyZyzzx,zYzzYzzYZZXy,ZZZY verdict CUTVERTEX
+  y:Xxz  alpha_y over x+z       S=xXYZ   cut 12 deg 12  bond yes dualcycle yes  -> XXXYYXXZyyyxZyyyxZ,XXXYYxzYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zzyZyzzyZyzzx,zYzzYzyXZZYz,ZZZY verdict CUTVERTEX
+  Y:Z    alpha_y over z         S=yz     cut 12 deg 12  bond yes dualcycle yes  -> XXXYYXXZyyyxZyyyxZ,XXXYYxzYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zzyZyzzyZyzzx,yzzxYZyZZyZZ,ZZZY verdict CUTVERTEX
+  Y:XZx  alpha_y over x+z       S=xXyz   cut 12 deg 12  bond yes dualcycle yes  -> XXXYYXXZyyyxZyyyxZ,XXXYYxzYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zzyZyzzyZyzzx,xzzyZZyZZyZY,ZZZY verdict CUTVERTEX
+DM diagram, reading Yx,xxYYYxxyZy,xxxZyyyXXyyyZxxxZ (length 29)
+  x:z    alpha_x over z         S=XZ     cut 13 deg 13  bond yes dualcycle yes  -> XXXYYXXXYZyyZyyZ,XXXYYxzyxYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zyZyzzxYZyZyz,XyzYzzYzzYzy,ZZZY verdict CUTVERTEX
+  x:Yyz  alpha_x over y+z       S=XyYZ   cut 13 deg 13  bond yes dualcycle yes  -> XXXYYXXXYZyyZyyZ,XXXYYxzyxYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zyZyzzyZyZYxz,XyzYzzYzzYzy,ZZZY verdict CUTVERTEX
+  X:Z    alpha_x over z         S=xz     cut 13 deg 13  bond yes dualcycle yes  -> XXXYYXXXYZyyZyyZ,XXXYYxzyxYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual XyzYzYZZYzYZZ,XyzYzzYzzYzy,ZZZY verdict CUTVERTEX
+  X:YZy  alpha_x over y+z       S=xyYz   cut 13 deg 13  bond yes dualcycle yes  -> XXXYYXXXYZyyZyyZ,XXXYYxzyxYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YzYzyXZZYzYZZ,XyzYzzYzzYzy,ZZZY verdict CUTVERTEX
+  y:z    alpha_y over z         S=YZ     cut 12 deg 12  bond yes dualcycle yes  -> XXXYYXXZyyyxZyyyxZ,XXXYYxzYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zzyZyzzyZyzzx,zYzzYzzYZZXy,ZZZY verdict CUTVERTEX
+  y:Xxz  alpha_y over x+z       S=xXYZ   cut 12 deg 12  bond yes dualcycle yes  -> XXXYYXXZyyyxZyyyxZ,XXXYYxzYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zzyZyzzyZyzzx,ZZYzzYzzYzyX,ZZZY verdict CUTVERTEX
+  Y:Z    alpha_y over z         S=yz     cut 12 deg 12  bond yes dualcycle yes  -> XXXYYXXZyyyxZyyyxZ,XXXYYxzYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zzyZyzzyZyzzx,YZyZZyZZyzzx,ZZZY verdict CUTVERTEX
+  Y:XZx  alpha_y over x+z       S=xXyz   cut 12 deg 12  bond yes dualcycle yes  -> XXXYYXXZyyyxZyyyxZ,XXXYYxzYY,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zzyZyzzyZyzzx,xzzyZZyZZyZY,ZZZY verdict CUTVERTEX
+DM diagram, reading Yx,YYYYYZ,xxxyzxxxxxzxxxxxzyx (length 27)
+  x:Z    alpha_x over z         S=Xz     cut 15 deg 15  bond yes dualcycle yes  -> XXXXXYZ,XY,XYZyyyyZyyyyZXyyyy  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzxZyzz,XzYYYYYz,zzYz verdict CUTVERTEX
+  x:YZy  alpha_x over y+z       S=XyYz   cut 15 deg 15  bond yes dualcycle yes  -> XXXXXYZ,XY,XYZyyyyZyyyyZXyyyy  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzyZxz,XzYYYYYz,zzYz verdict CUTVERTEX
+  X:z    alpha_x over z         S=xZ     cut 15 deg 15  bond yes dualcycle yes  -> XXXXXYZ,XY,XYZyyyyZyyyyZXyyyy  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual XzYZZZZZZZZZZZZ,XzYYYYYz,zzYz verdict CUTVERTEX
+  X:Yyz  alpha_x over y+z       S=xyYZ   cut 15 deg 15  bond yes dualcycle yes  -> XXXXXYZ,XY,XYZyyyyZyyyyZXyyyy  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual ZYzXZZZZZZZZZZZ,XzYYYYYz,zzYz verdict CUTVERTEX
+  y:Z    alpha_y over z         S=Yz     cut 8 deg 8  bond yes dualcycle yes  -> XXXXXYXXXXZYzXXXXXYz,Xz,YZZZZ  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzzzzx,YYYYZZXz,zzYz verdict CUTVERTEX
+  y:XZx  alpha_y over x+z       S=xXYz   cut 8 deg 8  bond yes dualcycle yes  -> XXXXXYXXXXZYzXXXXXYz,Xz,YZZZZ  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzzzzx,ZZYYYYzX,zzYz verdict CUTVERTEX
+  Y:z    alpha_y over z         S=yZ     cut 8 deg 8  bond yes dualcycle yes  -> XXXXXYXXXXZYzXXXXXYz,Xz,YZZZZ  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzzzzx,Zyyyyzzx,zzYz verdict CUTVERTEX
+  Y:Xxz  alpha_y over x+z       S=xXyZ   cut 8 deg 8  bond yes dualcycle yes  -> XXXXXYXXXXZYzXXXXXYz,Xz,YZZZZ  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzzzzx,xzzyyyyZ,zzYz verdict CUTVERTEX
+# summary over level moves of DM diagrams: bond/dc/allwave 48, calibration/ok 6, slid/CUTVERTEX/match 48
+
+## full output, set esc31
+DM diagram, reading Yx,YYYYYYZ,xxxxyzxxxxxxzxxxxxxzyx (length 31)
+  x:Z    alpha_x over z         S=Xz     cut 18 deg 18  bond yes dualcycle yes  -> XXXXXXYZ,XY,XYZyyyyyZyyyyyZXyyyyy  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzzzxZyzz,XzYYYYYYz,zzYz verdict CUTVERTEX
+  x:YZy  alpha_x over y+z       S=XyYz   cut 18 deg 18  bond yes dualcycle yes  -> XXXXXXYZ,XY,XYZyyyyyZyyyyyZXyyyyy  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzzzzyZxz,XzYYYYYYz,zzYz verdict CUTVERTEX
+  X:z    alpha_x over z         S=xZ     cut 18 deg 18  bond yes dualcycle yes  -> XXXXXXYZ,XY,XYZyyyyyZyyyyyZXyyyyy  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual XzYZZZZZZZZZZZZZZZ,XzYYYYYYz,zzYz verdict CUTVERTEX
+  X:Yyz  alpha_x over y+z       S=xyYZ   cut 18 deg 18  bond yes dualcycle yes  -> XXXXXXYZ,XY,XYZyyyyyZyyyyyZXyyyyy  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual ZYzXZZZZZZZZZZZZZZ,XzYYYYYYz,zzYz verdict CUTVERTEX
+  y:Z    alpha_y over z         S=Yz     cut 9 deg 9  bond yes dualcycle yes  -> XXXXXXYXXXXXZYzXXXXXXYz,Xz,YZZZZZ  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzzzzzzzx,YYYYYZZXz,zzYz verdict CUTVERTEX
+  y:XZx  alpha_y over x+z       S=xXYz   cut 9 deg 9  bond yes dualcycle yes  -> XXXXXXYXXXXXZYzXXXXXXYz,Xz,YZZZZZ  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzzzzzzzx,ZZYYYYYzX,zzYz verdict CUTVERTEX
+  Y:z    alpha_y over z         S=yZ     cut 9 deg 9  bond yes dualcycle yes  -> XXXXXXYXXXXXZYzXXXXXXYz,Xz,YZZZZZ  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzzzzzzzx,Zyyyyyzzx,zzYz verdict CUTVERTEX
+  Y:Xxz  alpha_y over x+z       S=xXyZ   cut 9 deg 9  bond yes dualcycle yes  -> XXXXXXYXXXXXZYzXXXXXXYz,Xz,YZZZZZ  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzzzzzzzx,xzzyyyyyZ,zzYz verdict CUTVERTEX
+DM diagram, reading Yx,YYYYZ,xxyzxxxyzxxxzyxxxzyxxxzx (length 31)
+  x:Z    alpha_x over z         S=Xz     cut 16 deg 16  bond yes dualcycle yes  -> XXXXYZ,XY,XYZyyZXyyZXyyZyyyXYZyyy  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzxZZyzzz,XzzYYYYzz,zzzYzz verdict CUTVERTEX
+  x:YZy  alpha_x over y+z       S=XyYz   cut 16 deg 16  bond yes dualcycle yes  -> XXXXYZ,XY,XYZyyZXyyZXyyZyyyXYZyyy  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzyZZxz,XzzYYYYzz,zzzYzz verdict CUTVERTEX
+  X:z    alpha_x over z         S=xZ     cut 16 deg 16  bond yes dualcycle yes  -> XXXXYZ,XY,XYZyyZXyyZXyyZyyyXYZyyy  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual XzzYZZZZZZZZZZZZ,XzzYYYYzz,zzzYzz verdict CUTVERTEX
+  X:Yyz  alpha_x over y+z       S=xyYZ   cut 16 deg 16  bond yes dualcycle yes  -> XXXXYZ,XY,XYZyyZXyyZXyyZyyyXYZyyy  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual ZZYzzXZZZZZZZZZZ,XzzYYYYzz,zzzYzz verdict CUTVERTEX
+  y:Z    alpha_y over z         S=Yz     cut 9 deg 9  bond yes dualcycle yes  -> XXXY,XYxZZZXYxZZZYZZZYZZZYxZZZ,Xz  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzzzzzx,zYYYZZZXz,zzzYzz verdict CUTVERTEX
+  y:XZx  alpha_y over x+z       S=xXYz   cut 9 deg 9  bond yes dualcycle yes  -> XXXY,XYxZZZXYxZZZYZZZYZZZYxZZZ,Xz  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzzzzzx,ZZZYYYzzX,zzzYzz verdict CUTVERTEX
+  Y:z    alpha_y over z         S=yZ     cut 9 deg 9  bond yes dualcycle yes  -> XXXY,XYxZZZXYxZZZYZZZYZZZYxZZZ,Xz  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzzzzzx,ZZyyyzzzx,zzzYzz verdict CUTVERTEX
+  Y:Xxz  alpha_y over x+z       S=xXyZ   cut 9 deg 9  bond yes dualcycle yes  -> XXXY,XYxZZZXYxZZZYZZZYZZZYxZZZ,Xz  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzzzzzx,xzzzyyyZZ,zzzYzz verdict CUTVERTEX
+DM diagram, reading Yx,YYYxxxxZxxxx,YXXXXzYYYYzXXXXYz (length 31)
+  x:z    alpha_x over z         S=XZ     cut 17 deg 17  bond yes dualcycle yes  -> XXXXYXXXZZZ,XXXXYxzzzzYXXXzYxz,XZ  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual yyZZyyZZyyZxzzyZZ,YZYZYZZXZZ,zYzz verdict CUTVERTEX
+  x:Yyz  alpha_x over y+z       S=XyYZ   cut 17 deg 17  bond yes dualcycle yes  -> XXXXYXXXZZZ,XXXXYxzzzzYXXXzYxz,XZ  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual yyZZyyZZyyZZyzzxZ,YZYZYZZXZZ,zYzz verdict CUTVERTEX
+  X:Z    alpha_x over z         S=xz     cut 17 deg 17  bond yes dualcycle yes  -> XXXXYXXXZZZ,XXXXYxzzzzYXXXzYxz,XZ  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual XZZYzzYYzzYYzzYYz,YZYZYZZXZZ,zYzz verdict CUTVERTEX
+  X:YZy  alpha_x over y+z       S=xyYz   cut 17 deg 17  bond yes dualcycle yes  -> XXXXYXXXZZZ,XXXXYxzzzzYXXXzYxz,XZ  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zYZZXzYYzzYYzzYYz,YZYZYZZXZZ,zYzz verdict CUTVERTEX
+  y:z    alpha_y over z         S=YZ     cut 10 deg 10  bond yes dualcycle yes  -> XXXXYYYXXXXYZ,XXXXYZyyyZXXXXZy,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual ZyyZZyyZZyyZZyyZx,ZYZYZYYzXZ,zYzz verdict CUTVERTEX
+  y:Xxz  alpha_y over x+z       S=xXYZ   cut 10 deg 10  bond yes dualcycle yes  -> XXXXYYYXXXXYZ,XXXXYZyyyZXXXXZy,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual ZyyZZyyZZyyZZyyZx,ZYZYZZXzYY,zYzz verdict CUTVERTEX
+  Y:Z    alpha_y over z         S=yz     cut 10 deg 10  bond yes dualcycle yes  -> XXXXYYYXXXXYZ,XXXXYZyyyZXXXXZy,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual ZyyZZyyZZyyZZyyZx,yZxzzyzyzy,zYzz verdict CUTVERTEX
+  Y:XZx  alpha_y over x+z       S=xXyz   cut 10 deg 10  bond yes dualcycle yes  -> XXXXYYYXXXXYZ,XXXXYZyyyZXXXXZy,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual ZyyZZyyZZyyZZyyZx,xZyyzyzyzz,zYzz verdict CUTVERTEX
+DM diagram, reading Yx,YYYxxxxZxxxx,YXXXXzYYYYzXXXXYz (length 31)
+  x:z    alpha_x over z         S=XZ     cut 17 deg 17  bond yes dualcycle yes  -> XXXXYXXXZZZ,XXXXYxzzzzYXXXzYxz,XZ  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual yyZZyyZZyyZxzzyZZ,XZZYZYZYZZ,zYzz verdict CUTVERTEX
+  x:Yyz  alpha_x over y+z       S=XyYZ   cut 17 deg 17  bond yes dualcycle yes  -> XXXXYXXXZZZ,XXXXYxzzzzYXXXzYxz,XZ  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual yyZZyyZZyyZZyzzxZ,XZZYZYZYZZ,zYzz verdict CUTVERTEX
+  X:Z    alpha_x over z         S=xz     cut 17 deg 17  bond yes dualcycle yes  -> XXXXYXXXZZZ,XXXXYxzzzzYXXXzYxz,XZ  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual XZZYzzYYzzYYzzYYz,XZZYZYZYZZ,zYzz verdict CUTVERTEX
+  X:YZy  alpha_x over y+z       S=xyYz   cut 17 deg 17  bond yes dualcycle yes  -> XXXXYXXXZZZ,XXXXYxzzzzYXXXzYxz,XZ  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zYZZXzYYzzYYzzYYz,XZZYZYZYZZ,zYzz verdict CUTVERTEX
+  y:z    alpha_y over z         S=YZ     cut 10 deg 10  bond yes dualcycle yes  -> XXXXYYYXXXXYZ,XXXXYZyyyZXXXXZy,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual ZyyZZyyZZyyZZyyZx,ZYZYZYYzXZ,zYzz verdict CUTVERTEX
+  y:Xxz  alpha_y over x+z       S=xXYZ   cut 10 deg 10  bond yes dualcycle yes  -> XXXXYYYXXXXYZ,XXXXYZyyyZXXXXZy,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual ZyyZZyyZZyyZZyyZx,zYYZYZYZZX,zYzz verdict CUTVERTEX
+  Y:Z    alpha_y over z         S=yz     cut 10 deg 10  bond yes dualcycle yes  -> XXXXYYYXXXXYZ,XXXXYZyyyZXXXXZy,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual ZyyZZyyZZyyZZyyZx,zzyzyzyyZx,zYzz verdict CUTVERTEX
+  Y:XZx  alpha_y over x+z       S=xXyz   cut 10 deg 10  bond yes dualcycle yes  -> XXXXYYYXXXXYZ,XXXXYZyyyZXXXXZy,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual ZyyZZyyZZyyZZyyZx,xZyyzyzyzz,zYzz verdict CUTVERTEX
+DM diagram, reading Yx,YYYxxxxZxxxx,YXXXXzYYYYzXXXXYz (length 31)
+  x:z    alpha_x over z         S=XZ     cut 17 deg 17  bond yes dualcycle yes  -> XXXXYXXXZZZ,XXXXYxzzzzYXXXzYxz,XZ  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual yyZZyyZZyyZxzzyZZ,YZYZYZZXZZ,zYzz verdict CUTVERTEX
+  x:Yyz  alpha_x over y+z       S=XyYZ   cut 17 deg 17  bond yes dualcycle yes  -> XXXXYXXXZZZ,XXXXYxzzzzYXXXzYxz,XZ  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual yyZZyyZZyyZZyzzxZ,YZYZYZZXZZ,zYzz verdict CUTVERTEX
+  X:Z    alpha_x over z         S=xz     cut 17 deg 17  bond yes dualcycle yes  -> XXXXYXXXZZZ,XXXXYxzzzzYXXXzYxz,XZ  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual XZZYzzYYzzYYzzYYz,YZYZYZZXZZ,zYzz verdict CUTVERTEX
+  X:YZy  alpha_x over y+z       S=xyYz   cut 17 deg 17  bond yes dualcycle yes  -> XXXXYXXXZZZ,XXXXYxzzzzYXXXzYxz,XZ  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zYZZXzYYzzYYzzYYz,YZYZYZZXZZ,zYzz verdict CUTVERTEX
+  y:z    alpha_y over z         S=YZ     cut 10 deg 10  bond yes dualcycle yes  -> XXXXYYYXXXXYZ,XXXXYZyyyZXXXXZy,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual ZyyZZyyZZyyZZyyZx,ZYZYZYYzXZ,zYzz verdict CUTVERTEX
+  y:Xxz  alpha_y over x+z       S=xXYZ   cut 10 deg 10  bond yes dualcycle yes  -> XXXXYYYXXXXYZ,XXXXYZyyyZXXXXZy,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual ZyyZZyyZZyyZZyyZx,ZYZYZZXzYY,zYzz verdict CUTVERTEX
+  Y:Z    alpha_y over z         S=yz     cut 10 deg 10  bond yes dualcycle yes  -> XXXXYYYXXXXYZ,XXXXYZyyyZXXXXZy,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual ZyyZZyyZZyyZZyyZx,yZxzzyzyzy,zYzz verdict CUTVERTEX
+  Y:XZx  alpha_y over x+z       S=xXyz   cut 10 deg 10  bond yes dualcycle yes  -> XXXXYYYXXXXYZ,XXXXYZyyyZXXXXZy,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual ZyyZZyyZZyyZZyyZx,xZyyzyzyzz,zYzz verdict CUTVERTEX
+DM diagram, reading Yx,YYYxxxxZxxxx,YXXXXzYYYYzXXXXYz (length 31)
+  x:z    alpha_x over z         S=XZ     cut 17 deg 17  bond yes dualcycle yes  -> XXXXYXXXZZZ,XXXXYxzzzzYXXXzYxz,XZ  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual yyZZyyZZyyZxzzyZZ,XZZYZYZYZZ,zYzz verdict CUTVERTEX
+  x:Yyz  alpha_x over y+z       S=XyYZ   cut 17 deg 17  bond yes dualcycle yes  -> XXXXYXXXZZZ,XXXXYxzzzzYXXXzYxz,XZ  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual yyZZyyZZyyZZyzzxZ,XZZYZYZYZZ,zYzz verdict CUTVERTEX
+  X:Z    alpha_x over z         S=xz     cut 17 deg 17  bond yes dualcycle yes  -> XXXXYXXXZZZ,XXXXYxzzzzYXXXzYxz,XZ  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual XZZYzzYYzzYYzzYYz,XZZYZYZYZZ,zYzz verdict CUTVERTEX
+  X:YZy  alpha_x over y+z       S=xyYz   cut 17 deg 17  bond yes dualcycle yes  -> XXXXYXXXZZZ,XXXXYxzzzzYXXXzYxz,XZ  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual zYZZXzYYzzYYzzYYz,XZZYZYZYZZ,zYzz verdict CUTVERTEX
+  y:z    alpha_y over z         S=YZ     cut 10 deg 10  bond yes dualcycle yes  -> XXXXYYYXXXXYZ,XXXXYZyyyZXXXXZy,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual ZyyZZyyZZyyZZyyZx,ZYZYZYYzXZ,zYzz verdict CUTVERTEX
+  y:Xxz  alpha_y over x+z       S=xXYZ   cut 10 deg 10  bond yes dualcycle yes  -> XXXXYYYXXXXYZ,XXXXYZyyyZXXXXZy,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual ZyyZZyyZZyyZZyyZx,zYYZYZYZZX,zYzz verdict CUTVERTEX
+  Y:Z    alpha_y over z         S=yz     cut 10 deg 10  bond yes dualcycle yes  -> XXXXYYYXXXXYZ,XXXXYZyyyZXXXXZy,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual ZyyZZyyZZyyZZyyZx,zzyzyzyyZx,zYzz verdict CUTVERTEX
+  Y:XZx  alpha_y over x+z       S=xXyz   cut 10 deg 10  bond yes dualcycle yes  -> XXXXYYYXXXXYZ,XXXXYZyyyZXXXXZy,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual ZyyZZyyZZyyZZyyZx,xZyyzyzyzz,zYzz verdict CUTVERTEX
+DM diagram, reading Yx,YYYZYYYZYYZ,xyzxxzxxxzxxzyxxzx (length 31)
+  x:Z    alpha_x over z         S=Xz     cut 12 deg 12  bond yes dualcycle yes  -> XXXYZXXXYZXXYZ,XY,XYZyZyyZyZXyZyy  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzxZyyyzz,XzYYYYYYYYz,zzzzYYYz verdict CUTVERTEX
+  x:YZy  alpha_x over y+z       S=XyYz   cut 12 deg 12  bond yes dualcycle yes  -> XXXYZXXXYZXXYZ,XY,XYZyZyyZyZXyZyy  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzyyyZxz,XzYYYYYYYYz,zzzzYYYz verdict CUTVERTEX
+  X:z    alpha_x over z         S=xZ     cut 12 deg 12  bond yes dualcycle yes  -> XXXYZXXXYZXXYZ,XY,XYZyZyyZyZXyZyy  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual XzYYYZZZZZZZ,XzYYYYYYYYz,zzzzYYYz verdict CUTVERTEX
+  X:Yyz  alpha_x over y+z       S=xyYZ   cut 12 deg 12  bond yes dualcycle yes  -> XXXYZXXXYZXXYZ,XY,XYZyZyyZyZXyZyy  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual ZYYYzXZZZZZZ,XzYYYYYYYYz,zzzzYYYz verdict CUTVERTEX
+  y:Z    alpha_y over z         S=Yz     cut 11 deg 11  bond yes dualcycle yes  -> XXXYZXXYXXYZXXzYZXXYZ,XZ,YzYzzYzz  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzx,YYYYYZZZZXz,zzzzYYYz verdict CUTVERTEX
+  y:XZx  alpha_y over x+z       S=xXYz   cut 11 deg 11  bond yes dualcycle yes  -> XXXYZXXYXXYZXXzYZXXYZ,XZ,YzYzzYzz  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzx,ZZZZYYYYYzX,zzzzYYYz verdict CUTVERTEX
+  Y:z    alpha_y over z         S=yZ     cut 11 deg 11  bond yes dualcycle yes  -> XXXYZXXYXXYZXXzYZXXYZ,XZ,YzYzzYzz  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzx,Zyyyyyzzzzx,zzzzYYYz verdict CUTVERTEX
+  Y:Xxz  alpha_y over x+z       S=xXyZ   cut 11 deg 11  bond yes dualcycle yes  -> XXXYZXXYXXYZXXzYZXXYZ,XZ,YzYzzYzz  diagrams WAVE:1  ALL-WAVE
+         slid: reading =phi(R0) dual zzzzzzzzzzzx,xzzzzyyyyyZ,zzzzYYYz verdict CUTVERTEX
+DM diagram, reading Yx,YYYYYZXXXXZXXXXZ,xyzyxxxYYYYxx (length 31)
+  x:Z    alpha_x over z         S=Xz     cut 15 deg 15  bond yes dualcycle yes  -> XXXXXYZZZYZZZYz,XXXXzzzxZyxzzz,Xz  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YzzYYzzYYxZyzzY,ZYZYZYZYzXzY,YYYz verdict CUTVERTEX
+  x:YZy  alpha_x over y+z       S=XyYz   cut 15 deg 15  bond yes dualcycle yes  -> XXXXXYZZZYZZZYz,XXXXzzzxZyxzzz,Xz  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YzzYYzzYYzzyZxY,ZYZYZYZYzXzY,YYYz verdict CUTVERTEX
+  X:z    alpha_x over z         S=xZ     cut 15 deg 15  bond yes dualcycle yes  -> XXXXXYZZZYZZZYz,XXXXzzzxZyxzzz,Xz  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual XzYZZyyZZyyZZyy,ZYZYZYZYzXzY,YYYz verdict CUTVERTEX
+  X:Yyz  alpha_x over y+z       S=xyYZ   cut 15 deg 15  bond yes dualcycle yes  -> XXXXXYZZZYZZZYz,XXXXzzzxZyxzzz,Xz  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual ZZYzXyyZZyyZZyy,ZYZYZYZYzXzY,YYYz verdict CUTVERTEX
+  y:Z    alpha_y over z         S=Yz     cut 12 deg 12  bond yes dualcycle yes  -> XXXXYYYZxYYY,XXXXzxyyyyzxyyyyz,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YYzzYYzzYYzzYYx,YZYZYZYZyyXz,YYYz verdict CUTVERTEX
+  y:XZx  alpha_y over x+z       S=xXYz   cut 12 deg 12  bond yes dualcycle yes  -> XXXXYYYZxYYY,XXXXzxyyyyzxyyyyz,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YYzzYYzzYYzzYYx,YZYZYZYzXyyZ,YYYz verdict CUTVERTEX
+  Y:z    alpha_y over z         S=yZ     cut 12 deg 12  bond yes dualcycle yes  -> XXXXYYYZxYYY,XXXXzxyyyyzxyyyyz,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YYzzYYzzYYzzYYx,YYxZyzyzyzyz,YYYz verdict CUTVERTEX
+  Y:Xxz  alpha_y over x+z       S=xXyZ   cut 12 deg 12  bond yes dualcycle yes  -> XXXXYYYZxYYY,XXXXzxyyyyzxyyyyz,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YYzzYYzzYYzzYYx,xYYzyzyzyzyZ,YYYz verdict CUTVERTEX
+DM diagram, reading Yx,YYYYYZXXXXZXXXXZ,xyzyxxxYYYYxx (length 31)
+  x:Z    alpha_x over z         S=Xz     cut 15 deg 15  bond yes dualcycle yes  -> XXXXXYZZZYZZZYz,XXXXzzzxZyxzzz,Xz  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YzzYYzzYYxZyzzY,XzYZYZYZYZYz,YYYz verdict CUTVERTEX
+  x:YZy  alpha_x over y+z       S=XyYz   cut 15 deg 15  bond yes dualcycle yes  -> XXXXXYZZZYZZZYz,XXXXzzzxZyxzzz,Xz  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YzzYYzzYYzzyZxY,XzYZYZYZYZYz,YYYz verdict CUTVERTEX
+  X:z    alpha_x over z         S=xZ     cut 15 deg 15  bond yes dualcycle yes  -> XXXXXYZZZYZZZYz,XXXXzzzxZyxzzz,Xz  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual XzYZZyyZZyyZZyy,XzYZYZYZYZYz,YYYz verdict CUTVERTEX
+  X:Yyz  alpha_x over y+z       S=xyYZ   cut 15 deg 15  bond yes dualcycle yes  -> XXXXXYZZZYZZZYz,XXXXzzzxZyxzzz,Xz  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual ZZYzXyyZZyyZZyy,XzYZYZYZYZYz,YYYz verdict CUTVERTEX
+  y:Z    alpha_y over z         S=Yz     cut 12 deg 12  bond yes dualcycle yes  -> XXXXYYYZxYYY,XXXXzxyyyyzxyyyyz,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YYzzYYzzYYzzYYx,YZYZYZYZyyXz,YYYz verdict CUTVERTEX
+  y:XZx  alpha_y over x+z       S=xXYz   cut 12 deg 12  bond yes dualcycle yes  -> XXXXYYYZxYYY,XXXXzxyyyyzxyyyyz,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YYzzYYzzYYzzYYx,yyZYZYZYZYzX,YYYz verdict CUTVERTEX
+  Y:z    alpha_y over z         S=yZ     cut 12 deg 12  bond yes dualcycle yes  -> XXXXYYYZxYYY,XXXXzxyyyyzxyyyyz,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YYzzYYzzYYzzYYx,ZyzyzyzyzYYx,YYYz verdict CUTVERTEX
+  Y:Xxz  alpha_y over x+z       S=xXyZ   cut 12 deg 12  bond yes dualcycle yes  -> XXXXYYYZxYYY,XXXXzxyyyyzxyyyyz,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YYzzYYzzYYzzYYx,xYYzyzyzyzyZ,YYYz verdict CUTVERTEX
+DM diagram, reading Yx,YYYYYZXXXXZXXXXZ,xyzyxxxYYYYxx (length 31)
+  x:Z    alpha_x over z         S=Xz     cut 15 deg 15  bond yes dualcycle yes  -> XXXXXYZZZYZZZYz,XXXXzzzxZyxzzz,Xz  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YzzYYzzYYxZyzzY,ZYZYZYZYzXzY,YYYz verdict CUTVERTEX
+  x:YZy  alpha_x over y+z       S=XyYz   cut 15 deg 15  bond yes dualcycle yes  -> XXXXXYZZZYZZZYz,XXXXzzzxZyxzzz,Xz  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YzzYYzzYYzzyZxY,ZYZYZYZYzXzY,YYYz verdict CUTVERTEX
+  X:z    alpha_x over z         S=xZ     cut 15 deg 15  bond yes dualcycle yes  -> XXXXXYZZZYZZZYz,XXXXzzzxZyxzzz,Xz  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual XzYZZyyZZyyZZyy,ZYZYZYZYzXzY,YYYz verdict CUTVERTEX
+  X:Yyz  alpha_x over y+z       S=xyYZ   cut 15 deg 15  bond yes dualcycle yes  -> XXXXXYZZZYZZZYz,XXXXzzzxZyxzzz,Xz  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual ZZYzXyyZZyyZZyy,ZYZYZYZYzXzY,YYYz verdict CUTVERTEX
+  y:Z    alpha_y over z         S=Yz     cut 12 deg 12  bond yes dualcycle yes  -> XXXXYYYZxYYY,XXXXzxyyyyzxyyyyz,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YYzzYYzzYYzzYYx,YZYZYZYZyyXz,YYYz verdict CUTVERTEX
+  y:XZx  alpha_y over x+z       S=xXYz   cut 12 deg 12  bond yes dualcycle yes  -> XXXXYYYZxYYY,XXXXzxyyyyzxyyyyz,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YYzzYYzzYYzzYYx,YZYZYZYzXyyZ,YYYz verdict CUTVERTEX
+  Y:z    alpha_y over z         S=yZ     cut 12 deg 12  bond yes dualcycle yes  -> XXXXYYYZxYYY,XXXXzxyyyyzxyyyyz,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YYzzYYzzYYzzYYx,YYxZyzyzyzyz,YYYz verdict CUTVERTEX
+  Y:Xxz  alpha_y over x+z       S=xXyZ   cut 12 deg 12  bond yes dualcycle yes  -> XXXXYYYZxYYY,XXXXzxyyyyzxyyyyz,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YYzzYYzzYYzzYYx,xYYzyzyzyzyZ,YYYz verdict CUTVERTEX
+DM diagram, reading Yx,YYYYYZXXXXZXXXXZ,xyzyxxxYYYYxx (length 31)
+  x:Z    alpha_x over z         S=Xz     cut 15 deg 15  bond yes dualcycle yes  -> XXXXXYZZZYZZZYz,XXXXzzzxZyxzzz,Xz  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YzzYYzzYYxZyzzY,XzYZYZYZYZYz,YYYz verdict CUTVERTEX
+  x:YZy  alpha_x over y+z       S=XyYz   cut 15 deg 15  bond yes dualcycle yes  -> XXXXXYZZZYZZZYz,XXXXzzzxZyxzzz,Xz  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YzzYYzzYYzzyZxY,XzYZYZYZYZYz,YYYz verdict CUTVERTEX
+  X:z    alpha_x over z         S=xZ     cut 15 deg 15  bond yes dualcycle yes  -> XXXXXYZZZYZZZYz,XXXXzzzxZyxzzz,Xz  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual XzYZZyyZZyyZZyy,XzYZYZYZYZYz,YYYz verdict CUTVERTEX
+  X:Yyz  alpha_x over y+z       S=xyYZ   cut 15 deg 15  bond yes dualcycle yes  -> XXXXXYZZZYZZZYz,XXXXzzzxZyxzzz,Xz  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual ZZYzXyyZZyyZZyy,XzYZYZYZYZYz,YYYz verdict CUTVERTEX
+  y:Z    alpha_y over z         S=Yz     cut 12 deg 12  bond yes dualcycle yes  -> XXXXYYYZxYYY,XXXXzxyyyyzxyyyyz,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YYzzYYzzYYzzYYx,YZYZYZYZyyXz,YYYz verdict CUTVERTEX
+  y:XZx  alpha_y over x+z       S=xXYz   cut 12 deg 12  bond yes dualcycle yes  -> XXXXYYYZxYYY,XXXXzxyyyyzxyyyyz,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YYzzYYzzYYzzYYx,yyZYZYZYZYzX,YYYz verdict CUTVERTEX
+  Y:z    alpha_y over z         S=yZ     cut 12 deg 12  bond yes dualcycle yes  -> XXXXYYYZxYYY,XXXXzxyyyyzxyyyyz,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YYzzYYzzYYzzYYx,ZyzyzyzyzYYx,YYYz verdict CUTVERTEX
+  Y:Xxz  alpha_y over x+z       S=xXyZ   cut 12 deg 12  bond yes dualcycle yes  -> XXXXYYYZxYYY,XXXXzxyyyyzxyyyyz,XY  diagrams WAVE:2  ALL-WAVE
+         slid: reading =phi(R0) dual YYzzYYzzYYzzYYx,xYYzyzyzyzyZ,YYYz verdict CUTVERTEX
+# summary over level moves of DM diagrams: bond/dc/allwave 88, calibration/ok 11, slid/CUTVERTEX/match 88
