@@ -1,0 +1,15 @@
+Round 55 stable, section 3.1: regeneration of V22small's slack-3 top level from Round 54's checkpoint (read only)
+Command (experiments/round55_stable_runs.sh, step regen):
+  down55 regen ../small.txt V22small 16 T,Tinv,N,Ninv,L,Linv --target 12 --tw0 1 --order Vtw --transient 1 --fpbits 26 \
+    --resume /tmp/claude-0/s/481689775154/scratchpad/stable54/down/V22_c16.ck --dumptw 2 --dump V22_c16_tw2_regen.lt
+Output:
+V22small: V=13 cap=16 moves=T,Tinv,N,Ninv,L,Linv target=12 order=Vtw transient=1 fpbits=26 recbytes=89
+regen: expanded-stored=204352 generated=15219919 distinct=11457273 checkpoint-top=11457273 absent=0 low(tw<=2)=195 tw2:195
+   resumed: stored 609605 top 11457273 expanded 204352 (2701s before)
+
+real	3m29.547s
+user	3m14.813s
+sys	0m0.673s
+
+Distinct results = the checkpoint's top-level count and 'absent' = 0: every regenerated top-level class is in the checkpoint's table.
+The 195 tw <= 2 classes (all tw 2, V 16) are results/round55_stable_v22_tw2.lt.gz; Round 54's segment reported (16, 2): 195.

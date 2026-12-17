@@ -1,0 +1,26 @@
+Round 55 stable, sections 1.4 and 3.2: membership in Q_A5 / Q_S5 (qfix52 = experiments/round52_stable_qfix.cpp, coset actions
+on 5, 6, 10 points; maxnodes 5e7 unless stated, restarts 1e5) and independent line checks (experiments/round48_stable_bcheck.py).
+
+1. AK3's class, all 30,072 known tw-2 members (results/round55_stable_ak3_tw2.lt.gz):
+   qfix52 all_tw2_AK3.lt --groups A5,S5 --maxnodes 50000000 --restart 100000 --seed 55 --cert ...  (verdicts: results/round55_stable_ak3_tw2_qfix.txt.gz)
+   QA5:  30072 QA5=1;  QS5:  30072 QS5=1;
+   bcheck: q_allAK3.cert: 60144 certificate lines, 60144 accepted; accepted by kind {'qfix_A5on5': 30072, 'qfix_S5on5': 30072}; rejections {}
+   certcover: all_tw2_AK3.lt: 30072 classes, 30072 with A5 and S5 certificate lines, 0 missing
+   certificates: certificates/round55_stable_ak3_tw2_bcert.txt.gz
+
+2. B^3's class, 1,000 random tw-2 members met from P_7 (seed 55; results/round55_stable_p7_tw2_sample.lt.gz):
+   qfix52 p7_tw2_sample.lt --groups A5 --maxnodes 50000000 --restart 100000 --seed 55 (verdicts: results/round55_stable_p7_tw2_sample_qfix.txt)
+   QA5:  994 QA5=0; 6 QA5=1;  (QA5=0 lines: all three actions exhaustive)
+   bcheck: p7s_A5.cert: 6 certificate lines, 6 accepted; accepted by kind {'qfix_A5on5': 6}; rejections {}
+   GAP second check (GQuotients onto AlternatingGroup(5), all epimorphisms) on the first 5 QA5=0 classes: see results/round55_stable_gap.txt (0 epimorphisms each)
+
+3. V22small's class, the 195 tw-2 members at V = 16 (results/round55_stable_v22_tw2.lt.gz; per-class lines: results/round55_stable_v22_tw2_qfix.txt):
+   A5: QA5:  195 QA5=1;
+   bcheck: v22_tw2_A5.cert: 195 certificate lines, 195 accepted; accepted by kind {'qfix_A5on5': 195}; rejections {}  (one line per class code: 195 codes, 0 missing)
+   S5 (lines 1-16 reached in 900 s at maxnodes 2e7; lines 1-7 also at 5e7): QS5=0 (exhaustive) for lines 1-5, 7, 11, 12, 14, 16 (10 classes); QS5=? for 6, 8, 9, 10, 13, 15; no S5 witness found
+   degree 2: cdeg51 --dmax 2: r2 = 0 for all 195 (no index-2 subgroup of Gamma contains H_Sigma), so QS5=0 means not in Q_S5
+   GAP second check (GQuotients onto SymmetricGroup(5)) on lines 1-3: 0 epimorphisms each (results/round55_stable_gap.txt)
+
+4. V22small's 9 further tw-2 members (segment 2, section 3.3): QA5=1 for all 9, 9 accepted; see results/round55_stable_v22seg2.txt.
+5. AK3's slack-2 and slack-3 components, whole tw-2 strata (section 3.4): QA5=1 for 3,854 / 3,854 and 81,830 / 81,830, all accepted,
+   one line per class; see results/round55_stable_ak3slack.txt.

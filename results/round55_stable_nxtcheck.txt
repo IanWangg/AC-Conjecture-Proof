@@ -1,0 +1,6 @@
+Round 55 stable, section 2.2: the corner successor nxt of lean/ACResearch/Round55/StableChainFaces.lean, transcribed independently
+in Python, against the slot files of the chain spines written by Round 54's builder:
+  python3 -B experiments/round54_stable_chain.py slots 4 60 > chainslots.txt
+  python3 -I -B experiments/round55_stable_nxtcheck.py chainslots.txt 60
+corners checked 21888, mismatches 0 (V = 4 .. 60)
+(21,888 = 12 * (4 + 5 + ... + 60) directed corners; the face check of Round 54's Lemma 1.1 prints only failures: none.)

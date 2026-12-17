@@ -1,0 +1,47 @@
+Round 55 stable, section 3.4: the whole tw-2 strata of AK3's slack-2 (cap 9) and slack-3 (cap 10) components
+(Round 50 / Round 52 exhaustive searches, rerun with down55's tw-2 dump; experiments/round55_stable_runs.sh, step ak3slack).
+
+1. Searches (the start class, AK3's 7-vertex spine, tw 2, is not dumped; it is added from an/ak3spine.lt):
+  down55 search ../ak3.txt AK3 9 T,Tinv,N,Ninv,L,Linv --target 6 --tw0 1 --order Vtw --transient 1 --fpbits 22 --dumptw 2 --dump AK3_c9_tw2.lt
+    AK3: V=7 cap=9 moves=T,Tinv,N,Ninv,L,Linv target=6 order=Vtw transient=1 fpbits=22 recbytes=51
+    dumped 3853 classes with tw <= 2
+    status=exhausted stored=1829 top=30988 topexpanded=30988 topstored=846 expanded=983 queued=0 minV=7 secs=2.7 byV={7: 11, 8: 972, 9: 30988} minTw=2
+      (V,tw)={(7,2): 11, (8,2): 283, (8,3): 14, (8,4): 347, (8,5): 163, (8,6): 31, (8,7): 118, (8,8): 7, (8,9): 9, (9,2): 3560, (9,3): 1631, (9,4): 6137, (9,5): 6389, (9,6): 2473, (9,7): 8601, (9,8): 613, (9,9): 1566, (9,10): 18}
+      queue by V={}
+  down55 search ../ak3.txt AK3 10 T,Tinv,N,Ninv,L,Linv --target 6 --tw0 1 --order Vtw --transient 1 --fpbits 25 --timelimit 1500 \
+    --maxstates 14000000 --dumptw 2 --dump AK3_c10_tw2.lt
+    AK3: V=7 cap=10 moves=T,Tinv,N,Ninv,L,Linv target=6 order=Vtw transient=1 fpbits=25 recbytes=56
+    dumped 81829 classes with tw <= 2
+    status=exhausted stored=117772 top=2065684 topexpanded=2065684 topstored=52915 expanded=64857 queued=0 minV=7 secs=185.6 byV={7: 11, 8: 1005, 9: 63841, 10: 2065684} minTw=2
+      (V,tw)={(7,2): 11, (8,2): 284, (8,3): 15, (8,4): 362, (8,5): 169, (8,6): 36, (8,7): 121, (8,8): 9, (8,9): 9, (9,2): 5884, (9,3): 2024, (9,4): 16983, (9,5): 10796, (9,6): 11322, (9,7): 12518, (9,8): 2248, (9,9): 1972, (9,10): 94, (10,2): 75651, (10,3): 62926, (10,4): 302807, (10,5): 356068, (10,6): 377088, (10,7): 531438, (10,8): 167873, (10,9): 171273, (10,10): 15073, (10,11): 5487}
+      queue by V={}
+  Both exhausted; class counts by V equal Round 50's (cap 9: 31,971, fully stored there) and Round 52's (cap 10: 11 + 1,005 +
+  63,841 + 2,065,684 = 2,130,541; tw-2: 11 + 284 + 5,884 + 75,651 = 81,830).
+  tw-2 strata: cap 9: 3,853 dumped + spine = 3,854 = 11 + 283 + 3,560;  cap 10: 81,829 dumped + spine = 81,830.
+
+2. Q_A5 on every member of the strata (qfix52 --groups A5 --maxnodes 50000000 --restart 100000 --seed 57):
+  c9: 3854 lines; verdicts:  3854 QA5=1;
+    bcheck: ak3_c9_A5.cert: 3854 certificate lines, 3854 accepted; accepted by kind {'qfix_A5on5': 3854}; rejections {}
+    cover:  ak3_c9_tw2_all.lt: 3854 classes (3854 distinct), 3854 with an A5 certificate line, 0 missing
+  c10: 81830 lines; verdicts:  81830 QA5=1;
+    bcheck: ak3_c10_A5.cert: 81830 certificate lines, 81830 accepted; accepted by kind {'qfix_A5on5': 81824, 'qfix_A5on6': 6}; rejections {}
+    cover:  ak3_c10_tw2_all.lt: 81830 classes (81830 distinct), 81830 with an A5 certificate line, 0 missing
+
+3. Overlaps.  Codes of classes stored below the cap are written with the 12 header bytes of the canonical code set to 0
+  (down53's record keeps only V and the 4V entries; the header is recomputable), codes of top-level classes and of the
+  walk lists with the full header, so lists are compared after setting fields 4-15 of each line to 0:
+  cap-9 stratum in cap-10 stratum: 3854 of 3854
+  cap-9 stratum among the 30,072 of section 1.2: 367;  cap-10 stratum among them: 968
+  (the 30,072 contain 1076 classes with V <= 10)
+  distinct tw-2 members of AK3's class now known (30,072 and the cap-10 stratum): 110934, all with an accepted A5 witness
+  (the lists of the other sections have full headers throughout and no duplicates after this normalisation)
+
+4. One-move neighbourhoods of the 81,830 (local55 ak3_c10_tw2_all.lt; all six moves, no cap; round55_stable_localtab.py).
+   local55 notes 'code is not canonical (used as given)' for the 6178 codes with the zeroed header (the classes stored below the cap);
+   it decodes the 4V entries, and its tw agrees with the list's for every class (a mismatch would be fatal).
+   AK3slack3: 81830 tw-2 classes, V 7..10
+     twisted bigons per class: {0: 67190, 1: 14544, 2: 96}
+     classes with a drop vertex (N to tw 1): 0
+     min1 (least tw after one move, all six kinds, no cap): {2: 81830}
+     classes with a one-move drop to tw <= 1, by kind: {}
+     checks against the Lean lemmas (Prop. 2.1 bookkeeping): all passed

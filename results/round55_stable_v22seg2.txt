@@ -1,0 +1,48 @@
+Round 55 stable, section 3.3: V22small at cap 16 (slack 3), segment 2, resumed from Round 54's checkpoint (read only)
+Command (experiments/round55_stable_runs.sh, step segment2; run after the machine restart at 00:42 UTC):
+  down55 search ../small.txt V22small 16 T,Tinv,N,Ninv,L,Linv --target 12 --tw0 1 --order Vtw --transient 1 --fpbits 26 \
+    --timelimit 2363 --maxstates 8000000 --resume /tmp/claude-0/s/481689775154/scratchpad/stable54/down/V22_c16.ck \
+    --ckpt $S/down/V22_c16_seg2.ck --path $S/down/V22small_c16_seg2.path --dumptw 2 --dump $S/down/V22_c16_tw2_seg2.lt
+stdout:
+V22small: V=13 cap=16 moves=T,Tinv,N,Ninv,L,Linv target=12 order=Vtw transient=1 fpbits=26 recbytes=89
+dumped 9 classes with tw <= 2
+status=exhausted stored=639286 top=18174112 topexpanded=18174112 topstored=298571 expanded=340715 queued=0 minV=13 secs=3549.5 byV={13: 13, 14: 2880, 15: 337822, 16: 18174112} minTw=3
+  (V,tw)={(13,7): 13, (14,4): 51, (14,5): 21, (14,6): 132, (14,7): 1190, (14,8): 550, (14,9): 722, (14,10): 156, (14,11): 29, (14,12): 26, (14,13): 3, (15,3): 326, (15,4): 4461, (15,5): 4071, (15,6): 16864, (15,7): 68202, (15,8): 65288, (15,9): 89471, (15,10): 47772, (15,11): 27343, (15,12): 10442, (15,13): 2667, (15,14): 823, (15,15): 89, (15,16): 3, (16,2): 204, (16,3): 14992, (16,4): 146268, (16,5): 223714, (16,6): 759273, (16,7): 2153303, (16,8): 3366704, (16,9): 3631694, (16,10): 3814271, (16,11): 1891664, (16,12): 1447981, (16,13): 466469, (16,14): 208219, (16,15): 41460, (16,16): 7512, (16,17): 384}
+  queue by V={}
+path: 0 moves written
+stderr:
+   resumed: stored 609605 top 11457273 expanded 204352 (2701s before)
+   expanded 240170 stored 614539 top 13798533 (expanded 13798533, stored 286198) minV 13 minTw 3 (300s)
+   expanded 295362 stored 636602 top 16063615 (expanded 16063615, stored 297229) minV 13 minTw 3 (600s)
+
+Reading: status=exhausted (queue empty, no class with V <= 12 = target, none with tw 0); secs counts Round 54's
+segment 1 (2700.6 s) as well, so segment 2 took about 849 s.  No checkpoint is written at exhaustion.
+Classes with V <= 15 (stored exactly, all expanded): 13 + 2,880 + 337,822 = 340,715; classes with V = 16 (transient,
+64-bit fingerprints in a table of 2^26 slots): 18,174,112, all expanded by down-moves.  stored = 340,715 + 298,571
+top-level classes kept as parents (topstored).  Least V 13 (13 classes, all tw 7); least tw 3 at V <= 15 (326 classes,
+V = 15); least tw overall 2, only at V = 16: 204 classes.
+
+The 9 tw-2 classes first met in segment 2 (results/round55_stable_v22seg2_tw2.lt) against the 195 of section 3.1
+(regeneration of segment 1, results/round55_stable_v22_tw2.lt.gz):
+  common: 0   union: 204   (= (16, 2): 204)
+
+Q_A5 on the 9 (qfix52 --groups A5 --maxnodes 50000000 --restart 100000 --seed 56; one line per class):
+2 16 A5on5:1:6720:1 A5on6:. A5on10:.  QA5=1  (0.0s)
+2 16 A5on5:1:45357:1 A5on6:. A5on10:.  QA5=1  (0.0s)
+2 16 A5on5:1:110639:2 A5on6:. A5on10:.  QA5=1  (0.0s)
+2 16 A5on5:1:5961:1 A5on6:. A5on10:.  QA5=1  (0.0s)
+2 16 A5on5:1:3908:1 A5on6:. A5on10:.  QA5=1  (0.0s)
+2 16 A5on5:1:8140:1 A5on6:. A5on10:.  QA5=1  (0.0s)
+2 16 A5on5:1:1363:1 A5on6:. A5on10:.  QA5=1  (0.0s)
+2 16 A5on5:1:94864:1 A5on6:. A5on10:.  QA5=1  (0.0s)
+2 16 A5on5:1:4833:1 A5on6:. A5on10:.  QA5=1  (0.0s)
+Round 48's independent checker (round48_stable_bcheck.py v22_seg2_A5.cert):
+v22_seg2_A5.cert: 9 certificate lines, 9 accepted; accepted by kind {'qfix_A5on5': 9}; rejections {}
+
+One-move neighbourhoods of the 9 (local55; round55_stable_localtab.py):
+V22seg2: 9 tw-2 classes, V 16..16
+  twisted bigons per class: {1: 9}
+  classes with a drop vertex (N to tw 1): 0
+  min1 (least tw after one move, all six kinds, no cap): {2: 9}
+  classes with a one-move drop to tw <= 1, by kind: {}
+  checks against the Lean lemmas (Prop. 2.1 bookkeeping): all passed
