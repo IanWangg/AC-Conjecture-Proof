@@ -1,0 +1,1073 @@
+# Round 57 twfam: irreducible SL(2, F_p)-census of SL(2)-poor members, Hensel ranks, p-adic lifts, brute force, SL(2,3) frequency.
+# Program: experiments/round57_twfam_census.c (gcc -O3); lines
+#   CEN i p nred ndih nnd nsmooth sepmask   (points with w(A,B) = +-I: reducible / dihedral type / non-dihedral irreducible /
+#                                            non-dihedral of rank 3 / OR of the separated pairs)
+#   PT i p sign x y z kappa dih|nondih rank r A a00,a01,a10,a11 B b00,.. tr <traces of the pair words> sep <bits>
+# Members: i = insertion index of the run named in each section (Round 56 .ins files for Round 56 members; Round 57 runs).
+# Label: computed.  Second checks: Newton lifts (experiments/round57_twfam_padic.py) below; brute force (round57_twfam_brute.py).
+
+## m120_59.cen   (insertion: INS 120 xYXXYXYXXYxyxyxxyxyxyxxxxxyXYYYYXyyXyxYXXXXXYXYxYYxyyyXYXXYXYXyxxyxyxxyXYYYYXyyXyxyxxxxxyXYxYYxyyyyxYXXXXXYX)
+PT 120 59 - 20 24 13 34 nondih rank 3 A 0,58,1,20 B 23,33,40,1 tr 58/1 58/27 27/1 sep 011
+PT 120 59 + 20 35 46 34 nondih rank 3 A 0,58,1,20 B 34,18,51,1 tr 58/1 58/32 32/1 sep 111
+PT 120 59 + 25 12 54 48 nondih rank 3 A 0,58,1,25 B 12,11,16,0 tr 31/24 31/36 36/24 sep 111
+PT 120 59 - 25 47 5 48 nondih rank 3 A 0,58,1,25 B 47,16,11,0 tr 31/24 31/23 23/24 sep 111
+PT 120 59 - 34 12 5 48 nondih rank 3 A 0,58,1,34 B 12,16,11,0 tr 28/35 28/36 36/35 sep 111
+PT 120 59 + 34 47 54 48 nondih rank 3 A 0,58,1,34 B 47,11,16,0 tr 28/35 28/23 23/35 sep 111
+PT 120 59 + 39 24 46 34 nondih rank 3 A 0,58,1,39 B 23,40,33,1 tr 1/58 1/27 27/58 sep 111
+PT 120 59 - 39 35 13 34 nondih rank 3 A 0,58,1,39 B 34,51,18,1 tr 1/58 1/32 32/58 sep 011
+CEN 120 59 58 0 8 8 111
+PT 120 61 - 8 18 53 14 nondih rank 3 A 0,60,1,8 B 18,32,40,0 tr 17/17 17/18 18/17 sep 011
+PT 120 61 + 8 43 8 14 nondih rank 3 A 0,60,1,8 B 43,40,32,0 tr 17/17 17/43 43/17 sep 011
+PT 120 61 + 10 19 5 20 nondih rank 3 A 0,60,1,10 B 17,37,52,2 tr 32/15 32/54 54/15 sep 111
+PT 120 61 - 10 42 56 20 nondih rank 3 A 0,60,1,10 B 41,32,47,1 tr 32/15 32/7 7/15 sep 111
+PT 120 61 - 51 19 56 20 nondih rank 3 A 0,60,1,51 B 17,52,37,2 tr 29/46 29/54 54/46 sep 111
+PT 120 61 + 51 42 5 20 nondih rank 3 A 0,60,1,51 B 41,47,32,1 tr 29/46 29/7 7/46 sep 111
+PT 120 61 + 53 18 8 14 nondih rank 3 A 0,60,1,53 B 18,40,32,0 tr 44/44 44/18 18/44 sep 011
+PT 120 61 - 53 43 53 14 nondih rank 3 A 0,60,1,53 B 43,32,40,0 tr 44/44 44/43 43/44 sep 011
+CEN 120 61 62 0 8 8 111
+
+## s3s1_m101_53.cen   (insertion: INS 101 xYXYXYXXYxyxyxxyxyxYxxxxyyxxyXYYYXyXXYYXXXYxyyyxYXyXYXYXXYXYXyxxyxyxxxyXYYYXyxxxyyxxYxyyyxYXXYYXXXXXyX)
+PT 101 53 - 7 10 24 48 nondih rank 3 A 0,52,1,7 B 10,51,27,0 tr 31/8 31/20 20/8 sep 111
+PT 101 53 + 7 43 29 48 nondih rank 3 A 0,52,1,7 B 43,27,51,0 tr 31/8 31/33 33/8 sep 111
+PT 101 53 + 46 10 29 48 nondih rank 3 A 0,52,1,46 B 10,27,51,0 tr 22/45 22/20 20/45 sep 111
+PT 101 53 - 46 43 24 48 nondih rank 3 A 0,52,1,46 B 43,51,27,0 tr 22/45 22/33 33/45 sep 111
+CEN 101 53 54 0 4 4 111
+
+## s3s1_m143_47.cen   (insertion: INS 143 yxxxxxyyXXYYYXyyxYYXXXXXXYYxyyyxxYXyXXYXYXXYxyxyxxyxyxYYxyXXYYYXyyxxxxxxyyXYYxyyyxxYYXXXXXYXyyXYXYXXYXYXyxxyxyxxYx)
+PT 143 47 + 3 21 34 24 nondih rank 3 A 0,46,1,3 B 21,27,40,0 tr 5/41 5/20 20/41 sep 111
+PT 143 47 - 3 26 13 24 nondih rank 3 A 0,46,1,3 B 26,40,27,0 tr 5/41 5/27 27/41 sep 111
+PT 143 47 + 21 1 19 24 nondih rank 3 A 0,46,1,21 B 1,16,44,0 tr 7/29 7/22 22/29 sep 111
+PT 143 47 - 21 46 28 24 nondih rank 3 A 0,46,1,21 B 46,44,16,0 tr 7/29 7/25 25/29 sep 111
+PT 143 47 - 26 1 28 24 nondih rank 3 A 0,46,1,26 B 1,44,16,0 tr 40/18 40/22 22/18 sep 111
+PT 143 47 + 26 46 19 24 nondih rank 3 A 0,46,1,26 B 46,16,44,0 tr 40/18 40/25 25/18 sep 111
+PT 143 47 - 44 21 13 24 nondih rank 3 A 0,46,1,44 B 21,40,27,0 tr 42/6 42/20 20/6 sep 111
+PT 143 47 + 44 26 34 24 nondih rank 3 A 0,46,1,44 B 26,27,40,0 tr 42/6 42/27 27/6 sep 111
+CEN 143 47 48 0 8 8 111
+
+## s3s2_m26_47.cen   (insertion: INS 26 YXXYXYXXYxyxyxxyxyxYXYxxxxxxyyXXYYYXyyxYYXXXXXXYYxyyyxyxyXYXYXXYXYXyxxyxyxYXYYYXyyxxxxxxyyXYYxyyyxxYYXXXXXXyxy)
+PT 26 47 + 17 10 27 2 nondih rank 3 A 0,46,1,17 B 6,31,25,4 tr 44/41 44/20 20/41 sep 111
+PT 26 47 - 17 37 20 2 nondih rank 3 A 0,46,1,17 B 36,32,29,1 tr 44/41 44/27 27/41 sep 111
+PT 26 47 - 30 10 20 2 nondih rank 3 A 0,46,1,30 B 6,25,31,4 tr 3/6 3/20 20/6 sep 111
+PT 26 47 + 30 37 27 2 nondih rank 3 A 0,46,1,30 B 36,29,32,1 tr 3/6 3/27 27/6 sep 111
+CEN 26 47 48 0 4 4 111
+
+## s3s2_m156_59.cen   (insertion: INS 156 YxYXXyXXYXYXXYxyxyxxyxyxYYxxxxxxxyXYYYXyXXXXXYYYxyyyxyXXyyXYXYXXYXYXyxxyxyxxYxxYXYYYXyyyxxxxxYxyyyxYXXXXXyXy)
+PT 156 59 + 7 15 35 3 nondih rank 3 A 0,58,1,7 B 15,52,17,0 tr 19/37 19/3 3/37 sep 111
+PT 156 59 - 7 44 24 3 nondih rank 3 A 0,58,1,7 B 44,17,52,0 tr 19/37 19/56 56/37 sep 111
+PT 156 59 + 10 21 40 50 nondih rank 3 A 0,58,1,10 B 21,55,15,0 tr 1/49 1/54 54/49 sep 111
+PT 156 59 - 10 38 19 50 nondih rank 3 A 0,58,1,10 B 38,15,55,0 tr 1/49 1/5 5/49 sep 111
+PT 156 59 - 49 21 19 50 nondih rank 3 A 0,58,1,49 B 21,15,55,0 tr 58/10 58/54 54/10 sep 111
+PT 156 59 + 49 38 40 50 nondih rank 3 A 0,58,1,49 B 38,55,15,0 tr 58/10 58/5 5/10 sep 111
+PT 156 59 - 52 15 24 3 nondih rank 3 A 0,58,1,52 B 15,17,52,0 tr 40/22 40/3 3/22 sep 111
+PT 156 59 + 52 44 35 3 nondih rank 3 A 0,58,1,52 B 44,52,17,0 tr 40/22 40/56 56/22 sep 111
+CEN 156 59 60 0 8 8 111
+
+## s3s2_m215_47.cen   (insertion: INS 215 yyyxxxxxyXYYYXyXXXXXYYYxyyyxyXYYXXYXYXXYxyxyxxyxyxyxYXYYYXyyyxxxxxYxyyyxYXXXXXXYXYXYXXYXYXyxxyxyxxyyxYYY)
+PT 215 47 + 23 5 19 42 nondih rank 3 A 0,46,1,23 B 5,16,44,0 tr 11/20 11/45 45/20 sep 111
+PT 215 47 - 23 42 28 42 nondih rank 3 A 0,46,1,23 B 42,44,16,0 tr 11/20 11/2 2/20 sep 111
+PT 215 47 - 24 5 28 42 nondih rank 3 A 0,46,1,24 B 5,44,16,0 tr 36/27 36/45 45/27 sep 111
+PT 215 47 + 24 42 19 42 nondih rank 3 A 0,46,1,24 B 42,16,44,0 tr 36/27 36/2 2/27 sep 111
+CEN 215 47 48 0 4 4 111
+
+## s3s2_m235_53.cen   (insertion: INS 235 YXXXYXYXXYxyxyxxyxyxYxYxxxxxxyyXyyxYXYYYXyyyXYYxYYXXXXXXyyxYYYxyyyxyXYXyXYXYXXYXYXyxxyxyxxxyxYXYYYXyyyXYYxxxxxxyyXyyxYYYxyyyxyXYYxYYXXXXXXyy)
+PT 235 53 - 8 20 18 24 nondih rank 3 A 0,52,1,8 B 19,39,29,1 tr 46/22 46/40 40/22 sep 111
+PT 235 53 + 8 33 35 24 nondih rank 3 A 0,52,1,8 B 30,32,21,3 tr 46/22 46/13 13/22 sep 111
+PT 235 53 + 45 20 35 24 nondih rank 3 A 0,52,1,45 B 19,29,39,1 tr 7/31 7/40 40/31 sep 111
+PT 235 53 - 45 33 18 24 nondih rank 3 A 0,52,1,45 B 30,21,32,3 tr 7/31 7/13 13/31 sep 111
+CEN 235 53 54 0 4 4 111
+
+## tri_m26_37.cen   (insertion: INS 26 YXYYYYXyyyXYxxxxxxyyXXYYYXyyxYYXXXXXXYYxyyyxyxYYYxyyyXYYYXyyxxxxxxyyXYYxyyyxxYYXXXXXXyxy)
+PT 26 37 - 1 1 20 8 nondih rank 3 A 0,36,1,1 B 1,15,32,0 tr 19/17 19/19 19/17 sep 101
+PT 26 37 + 1 36 17 8 nondih rank 3 A 0,36,1,1 B 36,32,15,0 tr 18/17 18/18 18/17 sep 101
+PT 26 37 + 36 1 17 8 nondih rank 3 A 0,36,1,36 B 1,32,15,0 tr 19/20 19/19 19/20 sep 101
+PT 26 37 - 36 36 20 8 nondih rank 3 A 0,36,1,36 B 36,15,32,0 tr 18/20 18/18 18/20 sep 101
+CEN 26 37 38 0 4 4 101
+
+## tri_m26_53.cen   (insertion: INS 26 YXYYYYXyyyXYxxxxxxyyXXYYYXyyxYYXXXXXXYYxyyyxyxYYYxyyyXYYYXyyxxxxxxyyXYYxyyyxxYYXXXXXXyxy)
+PT 26 53 + 19 26 28 16 nondih rank 3 A 0,52,1,19 B 26,20,45,0 tr 13/48 13/23 23/48 sep 111
+PT 26 53 - 19 27 25 16 nondih rank 3 A 0,52,1,19 B 27,45,20,0 tr 40/48 40/30 30/48 sep 111
+PT 26 53 - 34 26 25 16 nondih rank 3 A 0,52,1,34 B 26,45,20,0 tr 13/5 13/23 23/5 sep 111
+PT 26 53 + 34 27 28 16 nondih rank 3 A 0,52,1,34 B 27,20,45,0 tr 40/5 40/30 30/5 sep 111
+CEN 26 53 50 0 4 4 111
+
+## trib_m228_47.cen   (insertion: INS 228 XXYXXYXXYXXYXyxxyXYxxYxxxxxyyyXXXYYYXyyxxYYYXXXXXyXXYYxyyyxyxYXXYxyxxyxxyxxyxYYYXyyxxYxxxxxyyyXXYYxyyyxxxYYYXXXXXyXX)
+PT 228 47 + 1 0 1 45 nondih rank 3 A 0,46,1,1 B 45,6,7,2 tr 46/46 46/1 1/46 sep 011
+PT 228 47 - 1 0 46 45 nondih rank 3 A 0,46,1,1 B 45,25,28,2 tr 1/46 1/46 46/46 sep 000
+PT 228 47 + 17 12 38 43 nondih rank 3 A 0,46,1,17 B 8,16,46,4 tr 1/3 1/25 25/3 sep 111
+PT 228 47 - 17 35 9 43 nondih rank 3 A 0,46,1,17 B 34,3,11,1 tr 46/3 46/22 22/3 sep 111
+PT 228 47 - 30 12 9 43 nondih rank 3 A 0,46,1,30 B 8,46,16,4 tr 1/44 1/25 25/44 sep 111
+PT 228 47 + 30 35 38 43 nondih rank 3 A 0,46,1,30 B 34,11,3,1 tr 46/44 46/22 22/44 sep 111
+PT 228 47 + 46 0 1 45 nondih rank 3 A 0,46,1,46 B 45,28,25,2 tr 1/1 1/46 46/1 sep 011
+PT 228 47 - 46 0 46 45 nondih rank 3 A 0,46,1,46 B 45,7,6,2 tr 46/1 46/1 1/1 sep 000
+CEN 228 47 48 0 8 8 111
+
+## xyyx_m98_53.cen   (insertion: INS 98 xxyyXYYYXXXXXyxYYxyyyyyXYYXYYXyxyyxYYYYXyyXYxxxxxyyyxYYXXXXyyXYYXYxyyxyyxYYYxx)
+PT 98 53 + 0 0 1 50 dih rank 3 A 0,52,1,0 B 52,39,38,1 tr 0/0 0/0 0/0 sep 000
+PT 98 53 - 0 0 8 7 dih rank 3 A 0,52,1,0 B 0,15,7,0 tr 0/0 0/0 0/0 sep 000
+PT 98 53 - 0 0 9 24 dih rank 3 A 0,52,1,0 B 0,13,4,0 tr 0/0 0/0 0/0 sep 000
+PT 98 53 - 0 0 11 11 dih rank 3 A 0,52,1,0 B 0,36,25,0 tr 0/0 0/0 0/0 sep 000
+PT 98 53 - 0 0 13 6 dih rank 3 A 0,52,1,0 B 0,42,29,0 tr 0/0 0/0 0/0 sep 000
+PT 98 53 + 0 0 15 9 dih rank 3 A 0,52,1,0 B 0,9,47,0 tr 0/0 0/0 0/0 sep 000
+PT 98 53 - 0 0 26 36 dih rank 3 A 0,52,1,0 B 0,16,43,0 tr 0/0 0/0 0/0 sep 000
+PT 98 53 + 0 0 27 36 dih rank 3 A 0,52,1,0 B 0,43,16,0 tr 0/0 0/0 0/0 sep 000
+PT 98 53 - 0 0 38 9 dih rank 3 A 0,52,1,0 B 0,47,9,0 tr 0/0 0/0 0/0 sep 000
+PT 98 53 + 0 0 40 6 dih rank 3 A 0,52,1,0 B 0,29,42,0 tr 0/0 0/0 0/0 sep 000
+PT 98 53 + 0 0 42 11 dih rank 3 A 0,52,1,0 B 0,25,36,0 tr 0/0 0/0 0/0 sep 000
+PT 98 53 + 0 0 44 24 dih rank 3 A 0,52,1,0 B 0,4,13,0 tr 0/0 0/0 0/0 sep 000
+PT 98 53 + 0 0 45 7 dih rank 3 A 0,52,1,0 B 0,7,15,0 tr 0/0 0/0 0/0 sep 000
+PT 98 53 - 0 0 52 50 dih rank 3 A 0,52,1,0 B 52,38,39,1 tr 0/0 0/0 0/0 sep 000
+PT 98 53 + 1 0 1 51 nondih rank 3 A 0,52,1,1 B 50,36,38,3 tr 1/52 1/1 1/52 sep 101
+PT 98 53 - 1 0 52 51 nondih rank 3 A 0,52,1,1 B 52,29,31,1 tr 1/52 1/52 52/52 sep 000
+PT 98 53 + 14 15 46 28 nondih rank 3 A 0,52,1,14 B 14,18,39,1 tr 4/26 4/41 41/26 sep 111
+PT 98 53 - 14 38 7 28 nondih rank 3 A 0,52,1,14 B 36,19,40,2 tr 4/26 4/12 12/26 sep 111
+PT 98 53 - 24 18 20 23 nondih rank 3 A 0,52,1,24 B 18,39,19,0 tr 21/22 21/35 35/22 sep 111
+PT 98 53 + 24 35 33 23 nondih rank 3 A 0,52,1,24 B 35,19,39,0 tr 21/22 21/18 18/22 sep 111
+PT 98 53 + 29 18 33 23 nondih rank 3 A 0,52,1,29 B 18,19,39,0 tr 32/31 32/35 35/31 sep 111
+PT 98 53 - 29 35 20 23 nondih rank 3 A 0,52,1,29 B 35,39,19,0 tr 32/31 32/18 18/31 sep 111
+PT 98 53 - 39 15 7 28 nondih rank 3 A 0,52,1,39 B 14,39,18,1 tr 49/27 49/41 41/27 sep 111
+PT 98 53 + 39 38 46 28 nondih rank 3 A 0,52,1,39 B 36,40,19,2 tr 49/27 49/12 12/27 sep 111
+PT 98 53 + 52 0 1 51 nondih rank 3 A 0,52,1,52 B 52,31,29,1 tr 52/1 52/52 52/1 sep 101
+PT 98 53 - 52 0 52 51 nondih rank 3 A 0,52,1,52 B 50,38,36,3 tr 52/1 52/1 1/1 sep 000
+CEN 98 53 54 14 12 12 111
+
+## a5f2_m62_61.cen   (insertion: INS 62 xyXXYXXYXyxxyXYYYYxxxxxyyXYXYYYXyyyxYYXXXXXXYYYxyyyxyxyyyyxYXXYxyxxyxxYYYXYXYYYXyyyxxxxxxyyXYYYxyyyxyxYYXXXXXyyX)
+PT 62 61 + 11 12 15 31 nondih rank 3 A 0,60,1,11 B 11,42,38,1 tr 21/41 21/27 27/41 sep 111
+PT 62 61 - 11 49 46 31 nondih rank 3 A 0,60,1,11 B 46,52,39,3 tr 40/41 40/34 34/41 sep 111
+PT 62 61 - 50 12 46 31 nondih rank 3 A 0,60,1,50 B 11,38,42,1 tr 21/20 21/27 27/20 sep 111
+PT 62 61 + 50 49 15 31 nondih rank 3 A 0,60,1,50 B 46,39,52,3 tr 40/20 40/34 34/20 sep 111
+CEN 62 61 62 0 4 4 111
+
+## a5f0_m118_61.cen   (insertion: INS 118 yXXYXXYXyxxyXYYxxxxyyxyXYYYXyXYYXXXXYxyyyxyxYXXYxyxxyxYYYXyxxxxyyxYxyyyxYXYYXXXX)
+PT 118 61 + 6 9 29 59 nondih rank 3 A 0,60,1,6 B 7,42,25,2 tr 12/13 12/19 19/13 sep 111
+PT 118 61 - 6 52 32 59 nondih rank 3 A 0,60,1,6 B 51,19,54,1 tr 49/13 49/42 42/13 sep 111
+PT 118 61 - 55 9 32 59 nondih rank 3 A 0,60,1,55 B 7,25,42,2 tr 12/48 12/19 19/48 sep 111
+PT 118 61 + 55 52 29 59 nondih rank 3 A 0,60,1,55 B 51,54,19,1 tr 49/48 49/42 42/48 sep 111
+CEN 118 61 62 0 4 4 111
+
+## a286.cen   (insertion: INS 145 yxxxxxyyXXYYYXyyxYYXXXXXXYYxyyyxxY)
+PT 145 3 - 0 1 1 1 nondih rank 3 A 0,2,1,0 B 1,2,1,0 tr 2/1 sep 0
+PT 145 3 + 0 1 2 1 nondih rank 3 A 0,2,1,0 B 1,1,2,0 tr 2/2 sep 0
+PT 145 3 - 0 2 1 1 nondih rank 3 A 0,2,1,0 B 2,2,1,0 tr 1/2 sep 0
+PT 145 3 + 0 2 2 1 nondih rank 3 A 0,2,1,0 B 2,1,2,0 tr 1/1 sep 0
+CEN 145 3 2 0 4 4 0
+PT 145 5 - 0 0 1 2 dih rank 3 A 0,4,1,0 B 3,1,0,2 tr 0/0 sep 0
+PT 145 5 + 0 0 4 2 dih rank 3 A 0,4,1,0 B 3,0,1,2 tr 0/0 sep 0
+PT 145 5 - 0 1 1 3 nondih rank 3 A 0,4,1,0 B 4,4,3,2 tr 4/1 sep 0
+PT 145 5 + 0 1 4 3 nondih rank 3 A 0,4,1,0 B 4,3,4,2 tr 4/4 sep 0
+PT 145 5 - 0 4 1 3 nondih rank 3 A 0,4,1,0 B 3,4,3,1 tr 1/4 sep 0
+PT 145 5 + 0 4 4 3 nondih rank 3 A 0,4,1,0 B 3,3,4,1 tr 1/1 sep 0
+CEN 145 5 2 2 4 4 0
+PT 145 7 - 0 0 1 4 dih rank 2 A 0,6,1,0 B 0,5,4,0 tr 0/0 sep 0
+PT 145 7 + 0 0 6 4 dih rank 2 A 0,6,1,0 B 0,4,5,0 tr 0/0 sep 0
+PT 145 7 - 0 1 1 5 nondih rank 2 A 0,6,1,0 B 1,5,4,0 tr 6/1 sep 0
+PT 145 7 + 0 1 6 5 nondih rank 2 A 0,6,1,0 B 1,4,5,0 tr 6/6 sep 0
+PT 145 7 - 0 6 1 5 nondih rank 2 A 0,6,1,0 B 6,5,4,0 tr 1/6 sep 0
+PT 145 7 + 0 6 6 5 nondih rank 2 A 0,6,1,0 B 6,4,5,0 tr 1/1 sep 0
+CEN 145 7 6 2 4 0 0
+PT 145 11 - 0 0 1 8 dih rank 3 A 0,10,1,0 B 10,7,6,1 tr 0/0 sep 0
+PT 145 11 + 0 0 10 8 dih rank 3 A 0,10,1,0 B 10,6,7,1 tr 0/0 sep 0
+PT 145 11 - 0 1 1 9 nondih rank 3 A 0,10,1,0 B 10,6,5,2 tr 10/1 sep 0
+PT 145 11 + 0 1 10 9 nondih rank 3 A 0,10,1,0 B 10,5,6,2 tr 10/10 sep 0
+PT 145 11 - 0 10 1 9 nondih rank 3 A 0,10,1,0 B 9,6,5,1 tr 1/10 sep 0
+PT 145 11 + 0 10 10 9 nondih rank 3 A 0,10,1,0 B 9,5,6,1 tr 1/1 sep 0
+CEN 145 11 8 2 4 4 0
+PT 145 13 - 0 0 1 10 dih rank 3 A 0,12,1,0 B 0,10,9,0 tr 0/0 sep 0
+PT 145 13 + 0 0 12 10 dih rank 3 A 0,12,1,0 B 0,9,10,0 tr 0/0 sep 0
+PT 145 13 - 0 1 1 11 nondih rank 3 A 0,12,1,0 B 1,10,9,0 tr 12/1 sep 0
+PT 145 13 + 0 1 12 11 nondih rank 3 A 0,12,1,0 B 1,9,10,0 tr 12/12 sep 0
+PT 145 13 - 0 12 1 11 nondih rank 3 A 0,12,1,0 B 12,10,9,0 tr 1/12 sep 0
+PT 145 13 + 0 12 12 11 nondih rank 3 A 0,12,1,0 B 12,9,10,0 tr 1/1 sep 0
+CEN 145 13 14 2 4 4 0
+PT 145 17 - 0 0 1 14 dih rank 3 A 0,16,1,0 B 15,4,3,2 tr 0/0 sep 0
+PT 145 17 - 0 0 3 5 dih rank 3 A 0,16,1,0 B 16,2,16,1 tr 0/0 sep 0
+PT 145 17 - 0 0 4 12 dih rank 3 A 0,16,1,0 B 16,13,9,1 tr 0/0 sep 0
+PT 145 17 + 0 0 7 11 dih rank 3 A 0,16,1,0 B 14,5,15,3 tr 0/0 sep 0
+PT 145 17 - 0 0 10 11 dih rank 3 A 0,16,1,0 B 14,15,5,3 tr 0/0 sep 0
+PT 145 17 + 0 0 13 12 dih rank 3 A 0,16,1,0 B 16,9,13,1 tr 0/0 sep 0
+PT 145 17 + 0 0 14 5 dih rank 3 A 0,16,1,0 B 16,16,2,1 tr 0/0 sep 0
+PT 145 17 + 0 0 16 14 dih rank 3 A 0,16,1,0 B 15,3,4,2 tr 0/0 sep 0
+PT 145 17 - 0 1 1 15 nondih rank 3 A 0,16,1,0 B 14,9,8,4 tr 16/1 sep 0
+PT 145 17 + 0 1 16 15 nondih rank 3 A 0,16,1,0 B 14,8,9,4 tr 16/16 sep 0
+PT 145 17 - 0 16 1 15 nondih rank 3 A 0,16,1,0 B 13,9,8,3 tr 1/16 sep 0
+PT 145 17 + 0 16 16 15 nondih rank 3 A 0,16,1,0 B 13,8,9,3 tr 1/1 sep 0
+CEN 145 17 20 8 4 4 0
+PT 145 19 - 0 0 1 16 dih rank 3 A 0,18,1,0 B 0,12,11,0 tr 0/0 sep 0
+PT 145 19 + 0 0 3 5 dih rank 3 A 0,18,1,0 B 0,6,3,0 tr 0/0 sep 0
+PT 145 19 + 0 0 7 7 dih rank 3 A 0,18,1,0 B 0,17,10,0 tr 0/0 sep 0
+PT 145 19 + 0 0 9 1 dih rank 3 A 0,18,1,0 B 0,5,15,0 tr 0/0 sep 0
+PT 145 19 - 0 0 10 1 dih rank 3 A 0,18,1,0 B 0,15,5,0 tr 0/0 sep 0
+PT 145 19 - 0 0 12 7 dih rank 3 A 0,18,1,0 B 0,10,17,0 tr 0/0 sep 0
+PT 145 19 - 0 0 16 5 dih rank 3 A 0,18,1,0 B 0,3,6,0 tr 0/0 sep 0
+PT 145 19 + 0 0 18 16 dih rank 3 A 0,18,1,0 B 0,11,12,0 tr 0/0 sep 0
+PT 145 19 - 0 1 1 17 nondih rank 3 A 0,18,1,0 B 1,12,11,0 tr 18/1 sep 0
+PT 145 19 + 0 1 18 17 nondih rank 3 A 0,18,1,0 B 1,11,12,0 tr 18/18 sep 0
+PT 145 19 - 0 18 1 17 nondih rank 3 A 0,18,1,0 B 18,12,11,0 tr 1/18 sep 0
+PT 145 19 + 0 18 18 17 nondih rank 3 A 0,18,1,0 B 18,11,12,0 tr 1/1 sep 0
+CEN 145 19 18 8 4 4 0
+PT 145 23 - 0 0 1 20 dih rank 3 A 0,22,1,0 B 22,14,13,1 tr 0/0 sep 0
+PT 145 23 + 0 0 22 20 dih rank 3 A 0,22,1,0 B 22,13,14,1 tr 0/0 sep 0
+PT 145 23 - 0 1 1 21 nondih rank 3 A 0,22,1,0 B 22,5,4,2 tr 22/1 sep 0
+PT 145 23 + 0 1 22 21 nondih rank 3 A 0,22,1,0 B 22,4,5,2 tr 22/22 sep 0
+PT 145 23 - 0 22 1 21 nondih rank 3 A 0,22,1,0 B 21,5,4,1 tr 1/22 sep 0
+PT 145 23 + 0 22 22 21 nondih rank 3 A 0,22,1,0 B 21,4,5,1 tr 1/1 sep 0
+CEN 145 23 18 2 4 4 0
+PT 145 29 - 0 0 1 26 dih rank 3 A 0,28,1,0 B 28,22,21,1 tr 0/0 sep 0
+PT 145 29 + 0 0 28 26 dih rank 3 A 0,28,1,0 B 28,21,22,1 tr 0/0 sep 0
+PT 145 29 - 0 1 1 27 nondih rank 3 A 0,28,1,0 B 26,18,17,4 tr 28/1 sep 0
+PT 145 29 + 0 1 28 27 nondih rank 3 A 0,28,1,0 B 26,17,18,4 tr 28/28 sep 0
+PT 145 29 - 0 28 1 27 nondih rank 3 A 0,28,1,0 B 25,18,17,3 tr 1/28 sep 0
+PT 145 29 + 0 28 28 27 nondih rank 3 A 0,28,1,0 B 25,17,18,3 tr 1/1 sep 0
+CEN 145 29 26 2 4 4 0
+PT 145 31 - 0 0 1 28 dih rank 3 A 0,30,1,0 B 0,6,5,0 tr 0/0 sep 0
+PT 145 31 + 0 0 30 28 dih rank 3 A 0,30,1,0 B 0,5,6,0 tr 0/0 sep 0
+PT 145 31 - 0 1 1 29 nondih rank 3 A 0,30,1,0 B 1,6,5,0 tr 30/1 sep 0
+PT 145 31 + 0 1 30 29 nondih rank 3 A 0,30,1,0 B 1,5,6,0 tr 30/30 sep 0
+PT 145 31 - 0 30 1 29 nondih rank 3 A 0,30,1,0 B 30,6,5,0 tr 1/30 sep 0
+PT 145 31 + 0 30 30 29 nondih rank 3 A 0,30,1,0 B 30,5,6,0 tr 1/1 sep 0
+CEN 145 31 32 2 4 4 0
+PT 145 37 - 0 0 1 34 dih rank 3 A 0,36,1,0 B 0,27,26,0 tr 0/0 sep 0
+PT 145 37 + 0 0 5 21 dih rank 3 A 0,36,1,0 B 0,9,4,0 tr 0/0 sep 0
+PT 145 37 + 0 0 9 3 dih rank 3 A 0,36,1,0 B 0,12,3,0 tr 0/0 sep 0
+PT 145 37 - 0 0 14 7 dih rank 3 A 0,36,1,0 B 0,30,16,0 tr 0/0 sep 0
+PT 145 37 + 0 0 23 7 dih rank 3 A 0,36,1,0 B 0,16,30,0 tr 0/0 sep 0
+PT 145 37 - 0 0 28 3 dih rank 3 A 0,36,1,0 B 0,3,12,0 tr 0/0 sep 0
+PT 145 37 - 0 0 32 21 dih rank 3 A 0,36,1,0 B 0,4,9,0 tr 0/0 sep 0
+PT 145 37 + 0 0 36 34 dih rank 3 A 0,36,1,0 B 0,26,27,0 tr 0/0 sep 0
+PT 145 37 - 0 1 1 35 nondih rank 3 A 0,36,1,0 B 1,27,26,0 tr 36/1 sep 0
+PT 145 37 + 0 1 36 35 nondih rank 3 A 0,36,1,0 B 1,26,27,0 tr 36/36 sep 0
+PT 145 37 - 0 36 1 35 nondih rank 3 A 0,36,1,0 B 36,27,26,0 tr 1/36 sep 0
+PT 145 37 + 0 36 36 35 nondih rank 3 A 0,36,1,0 B 36,26,27,0 tr 1/1 sep 0
+CEN 145 37 38 8 4 4 0
+PT 145 41 - 0 0 1 38 dih rank 3 A 0,40,1,0 B 38,9,8,3 tr 0/0 sep 0
+PT 145 41 + 0 0 40 38 dih rank 3 A 0,40,1,0 B 38,8,9,3 tr 0/0 sep 0
+PT 145 41 - 0 1 1 39 nondih rank 3 A 0,40,1,0 B 38,31,30,4 tr 40/1 sep 0
+PT 145 41 + 0 1 40 39 nondih rank 3 A 0,40,1,0 B 38,30,31,4 tr 40/40 sep 0
+PT 145 41 - 0 40 1 39 nondih rank 3 A 0,40,1,0 B 37,31,30,3 tr 1/40 sep 0
+PT 145 41 + 0 40 40 39 nondih rank 3 A 0,40,1,0 B 37,30,31,3 tr 1/1 sep 0
+CEN 145 41 42 2 4 4 0
+PT 145 43 - 0 0 1 40 dih rank 3 A 0,42,1,0 B 0,7,6,0 tr 0/0 sep 0
+PT 145 43 + 0 0 42 40 dih rank 3 A 0,42,1,0 B 0,6,7,0 tr 0/0 sep 0
+PT 145 43 - 0 1 1 41 nondih rank 3 A 0,42,1,0 B 1,7,6,0 tr 42/1 sep 0
+PT 145 43 + 0 1 42 41 nondih rank 3 A 0,42,1,0 B 1,6,7,0 tr 42/42 sep 0
+PT 145 43 - 0 42 1 41 nondih rank 3 A 0,42,1,0 B 42,7,6,0 tr 1/42 sep 0
+PT 145 43 + 0 42 42 41 nondih rank 3 A 0,42,1,0 B 42,6,7,0 tr 1/1 sep 0
+CEN 145 43 46 2 4 4 0
+PT 145 47 - 0 0 1 44 dih rank 3 A 0,46,1,0 B 45,7,6,2 tr 0/0 sep 0
+PT 145 47 + 0 0 46 44 dih rank 3 A 0,46,1,0 B 45,6,7,2 tr 0/0 sep 0
+PT 145 47 - 0 1 1 45 nondih rank 3 A 0,46,1,0 B 46,27,26,2 tr 46/1 sep 0
+PT 145 47 + 0 1 46 45 nondih rank 3 A 0,46,1,0 B 46,26,27,2 tr 46/46 sep 0
+PT 145 47 - 0 46 1 45 nondih rank 3 A 0,46,1,0 B 45,27,26,1 tr 1/46 sep 0
+PT 145 47 + 0 46 46 45 nondih rank 3 A 0,46,1,0 B 45,26,27,1 tr 1/1 sep 0
+PT 145 47 + 10 20 5 38 nondih rank 3 A 0,46,1,10 B 20,34,29,0 tr 34/31 sep 1
+PT 145 47 - 10 27 42 38 nondih rank 3 A 0,46,1,10 B 27,29,34,0 tr 13/31 sep 1
+PT 145 47 - 15 14 9 18 nondih rank 3 A 0,46,1,15 B 13,28,34,1 tr 2/17 sep 1
+PT 145 47 + 15 33 38 18 nondih rank 3 A 0,46,1,15 B 32,44,21,1 tr 45/17 sep 1
+PT 145 47 + 32 14 38 18 nondih rank 3 A 0,46,1,32 B 13,34,28,1 tr 2/30 sep 1
+PT 145 47 - 32 33 9 18 nondih rank 3 A 0,46,1,32 B 32,21,44,1 tr 45/30 sep 1
+PT 145 47 - 37 20 42 38 nondih rank 3 A 0,46,1,37 B 20,29,34,0 tr 34/16 sep 1
+PT 145 47 + 37 27 5 38 nondih rank 3 A 0,46,1,37 B 27,34,29,0 tr 13/16 sep 1
+CEN 145 47 44 2 12 12 1
+PT 145 53 - 0 0 1 50 dih rank 3 A 0,52,1,0 B 52,39,38,1 tr 0/0 sep 0
+PT 145 53 + 0 0 4 12 dih rank 3 A 0,52,1,0 B 51,32,28,2 tr 0/0 sep 0
+PT 145 53 + 0 0 14 33 dih rank 3 A 0,52,1,0 B 52,17,3,1 tr 0/0 sep 0
+PT 145 53 - 0 0 18 2 dih rank 3 A 0,52,1,0 B 49,17,52,4 tr 0/0 sep 0
+PT 145 53 + 0 0 35 2 dih rank 3 A 0,52,1,0 B 49,52,17,4 tr 0/0 sep 0
+PT 145 53 - 0 0 39 33 dih rank 3 A 0,52,1,0 B 52,3,17,1 tr 0/0 sep 0
+PT 145 53 - 0 0 49 12 dih rank 3 A 0,52,1,0 B 51,28,32,2 tr 0/0 sep 0
+PT 145 53 + 0 0 52 50 dih rank 3 A 0,52,1,0 B 52,38,39,1 tr 0/0 sep 0
+PT 145 53 - 0 1 1 51 nondih rank 3 A 0,52,1,0 B 52,13,12,2 tr 52/1 sep 0
+PT 145 53 + 0 1 52 51 nondih rank 3 A 0,52,1,0 B 52,12,13,2 tr 52/52 sep 0
+PT 145 53 - 0 52 1 51 nondih rank 3 A 0,52,1,0 B 51,13,12,1 tr 1/52 sep 0
+PT 145 53 + 0 52 52 51 nondih rank 3 A 0,52,1,0 B 51,12,13,1 tr 1/1 sep 0
+CEN 145 53 50 8 4 4 0
+PT 145 59 - 0 0 1 56 dih rank 3 A 0,58,1,0 B 56,38,37,3 tr 0/0 sep 0
+PT 145 59 + 0 0 58 56 dih rank 3 A 0,58,1,0 B 56,37,38,3 tr 0/0 sep 0
+PT 145 59 - 0 1 1 57 nondih rank 3 A 0,58,1,0 B 58,8,7,2 tr 58/1 sep 0
+PT 145 59 + 0 1 58 57 nondih rank 3 A 0,58,1,0 B 58,7,8,2 tr 58/58 sep 0
+PT 145 59 - 0 58 1 57 nondih rank 3 A 0,58,1,0 B 57,8,7,1 tr 1/58 sep 0
+PT 145 59 + 0 58 58 57 nondih rank 3 A 0,58,1,0 B 57,7,8,1 tr 1/1 sep 0
+CEN 145 59 54 2 4 4 0
+PT 145 61 - 0 0 1 58 dih rank 3 A 0,60,1,0 B 0,14,13,0 tr 0/0 sep 0
+PT 145 61 + 0 0 60 58 dih rank 3 A 0,60,1,0 B 0,13,14,0 tr 0/0 sep 0
+PT 145 61 - 0 1 1 59 nondih rank 3 A 0,60,1,0 B 1,14,13,0 tr 60/1 sep 0
+PT 145 61 + 0 1 60 59 nondih rank 3 A 0,60,1,0 B 1,13,14,0 tr 60/60 sep 0
+PT 145 61 - 0 60 1 59 nondih rank 3 A 0,60,1,0 B 60,14,13,0 tr 1/60 sep 0
+PT 145 61 + 0 60 60 59 nondih rank 3 A 0,60,1,0 B 60,13,14,0 tr 1/1 sep 0
+CEN 145 61 64 2 4 4 0
+
+## a286_47.cen   (insertion: INS 145 yxxxxxyyXXYYYXyyxYYXXXXXXYYxyyyxxY)
+PT 145 47 - 0 0 1 44 dih rank 3 A 0,46,1,0 B 45,7,6,2 tr 0/0 sep 0
+PT 145 47 + 0 0 46 44 dih rank 3 A 0,46,1,0 B 45,6,7,2 tr 0/0 sep 0
+PT 145 47 - 0 1 1 45 nondih rank 3 A 0,46,1,0 B 46,27,26,2 tr 46/1 sep 0
+PT 145 47 + 0 1 46 45 nondih rank 3 A 0,46,1,0 B 46,26,27,2 tr 46/46 sep 0
+PT 145 47 - 0 46 1 45 nondih rank 3 A 0,46,1,0 B 45,27,26,1 tr 1/46 sep 0
+PT 145 47 + 0 46 46 45 nondih rank 3 A 0,46,1,0 B 45,26,27,1 tr 1/1 sep 0
+PT 145 47 + 10 20 5 38 nondih rank 3 A 0,46,1,10 B 20,34,29,0 tr 34/31 sep 1
+PT 145 47 - 10 27 42 38 nondih rank 3 A 0,46,1,10 B 27,29,34,0 tr 13/31 sep 1
+PT 145 47 - 15 14 9 18 nondih rank 3 A 0,46,1,15 B 13,28,34,1 tr 2/17 sep 1
+PT 145 47 + 15 33 38 18 nondih rank 3 A 0,46,1,15 B 32,44,21,1 tr 45/17 sep 1
+PT 145 47 + 32 14 38 18 nondih rank 3 A 0,46,1,32 B 13,34,28,1 tr 2/30 sep 1
+PT 145 47 - 32 33 9 18 nondih rank 3 A 0,46,1,32 B 32,21,44,1 tr 45/30 sep 1
+PT 145 47 - 37 20 42 38 nondih rank 3 A 0,46,1,37 B 20,29,34,0 tr 34/16 sep 1
+PT 145 47 + 37 27 5 38 nondih rank 3 A 0,46,1,37 B 27,34,29,0 tr 13/16 sep 1
+
+## A262 seed 11 (Round 57 run A262_s11_l4_k1): the 20 members whose first SL(2) separation of t/T is at p >= 47, scan mode p = 3..61
+CEN 412 3 2 0 0 0 0
+CEN 603 3 2 0 0 0 0
+CEN 646 3 2 0 0 0 0
+CEN 834 3 2 0 0 0 0
+CEN 895 3 2 0 0 0 0
+CEN 1233 3 2 0 0 0 0
+CEN 1982 3 2 0 0 0 0
+CEN 2231 3 2 0 0 0 0
+CEN 2240 3 2 0 0 0 0
+CEN 2325 3 2 0 0 0 0
+CEN 2331 3 2 0 4 4 0
+CEN 2374 3 2 0 0 0 0
+CEN 2479 3 2 0 0 0 0
+CEN 2729 3 2 0 4 0 0
+CEN 3661 3 2 0 0 0 0
+CEN 3765 3 2 0 0 0 0
+CEN 4200 3 2 0 4 0 0
+CEN 4263 3 2 0 0 0 0
+CEN 4274 3 2 0 0 0 0
+CEN 4974 3 2 0 0 0 0
+CEN 412 5 2 0 0 0 0
+CEN 603 5 2 0 0 0 0
+CEN 646 5 2 2 0 0 0
+CEN 834 5 2 0 0 0 0
+CEN 895 5 2 0 0 0 0
+CEN 1233 5 2 2 0 0 0
+CEN 1982 5 2 2 0 0 0
+CEN 2231 5 2 0 0 0 0
+CEN 2240 5 2 0 0 0 0
+CEN 2325 5 2 2 0 0 0
+CEN 2331 5 2 2 4 4 0
+CEN 2374 5 2 0 0 0 0
+CEN 2479 5 2 0 0 0 0
+CEN 2729 5 2 0 4 0 0
+CEN 3661 5 2 2 0 0 0
+CEN 3765 5 2 0 0 0 0
+CEN 4200 5 2 0 4 4 0
+CEN 4263 5 2 2 0 0 0
+CEN 4274 5 2 0 0 0 0
+CEN 4974 5 2 0 0 0 0
+CEN 412 7 6 0 0 0 0
+CEN 603 7 6 0 0 0 0
+CEN 646 7 6 2 8 8 0
+CEN 834 7 6 0 4 4 0
+CEN 895 7 6 0 4 4 0
+CEN 1233 7 6 2 0 0 0
+CEN 1982 7 6 2 4 4 0
+CEN 2231 7 6 0 0 0 0
+CEN 2240 7 6 0 0 0 0
+CEN 2325 7 6 2 0 0 0
+CEN 2331 7 6 2 4 0 0
+CEN 2374 7 6 0 0 0 0
+CEN 2479 7 6 0 4 4 0
+CEN 2729 7 8 0 8 8 0
+CEN 3661 7 8 2 4 4 0
+CEN 3765 7 6 0 4 4 0
+CEN 4200 7 6 0 8 8 0
+CEN 4263 7 6 2 0 0 0
+CEN 4274 7 6 0 4 4 0
+CEN 4974 7 6 0 0 0 0
+CEN 412 11 12 0 0 0 0
+CEN 603 11 6 0 0 0 0
+CEN 646 11 8 6 0 0 0
+CEN 834 11 8 0 0 0 0
+CEN 895 11 6 0 0 0 0
+CEN 1233 11 8 6 0 0 0
+CEN 1982 11 6 6 0 0 0
+CEN 2231 11 8 0 0 0 0
+CEN 2240 11 6 0 0 0 0
+CEN 2325 11 6 2 0 0 0
+CEN 2331 11 8 2 4 4 0
+CEN 2374 11 6 0 0 0 0
+CEN 2479 11 6 0 0 0 0
+CEN 2729 11 6 0 4 4 0
+CEN 3661 11 8 2 0 0 0
+CEN 3765 11 8 0 0 0 0
+CEN 4200 11 6 0 4 4 0
+CEN 4263 11 8 6 0 0 0
+CEN 4274 11 12 0 0 0 0
+CEN 4974 11 6 4 0 0 0
+CEN 412 13 14 0 0 0 0
+CEN 603 13 14 0 0 0 0
+CEN 646 13 14 2 0 0 0
+CEN 834 13 16 0 0 0 0
+CEN 895 13 14 6 0 0 0
+CEN 1233 13 16 2 0 0 0
+CEN 1982 13 14 2 0 0 0
+CEN 2231 13 14 0 0 0 0
+CEN 2240 13 14 6 0 0 0
+CEN 2325 13 16 2 0 0 0
+CEN 2331 13 14 2 4 4 0
+CEN 2374 13 14 0 0 0 0
+CEN 2479 13 16 0 0 0 0
+CEN 2729 13 14 0 4 4 0
+CEN 3661 13 14 2 0 0 0
+CEN 3765 13 14 6 0 0 0
+CEN 4200 13 14 0 4 4 0
+CEN 4263 13 18 2 0 0 0
+CEN 4274 13 14 0 0 0 0
+CEN 4974 13 16 0 0 0 0
+CEN 412 17 18 0 0 0 0
+CEN 603 17 18 0 0 0 0
+CEN 646 17 18 2 0 0 0
+CEN 834 17 18 0 0 0 0
+CEN 895 17 22 0 0 0 0
+CEN 1233 17 18 2 0 0 0
+CEN 1982 17 18 2 8 8 0
+CEN 2231 17 18 0 0 0 0
+CEN 2240 17 18 0 0 0 0
+CEN 2325 17 18 8 0 0 0
+CEN 2331 17 20 8 4 4 0
+CEN 2374 17 18 0 0 0 0
+CEN 2479 17 18 0 0 0 0
+CEN 2729 17 18 0 4 4 0
+CEN 3661 17 18 8 0 0 0
+CEN 3765 17 18 0 0 0 0
+CEN 4200 17 18 0 4 4 0
+CEN 4263 17 18 2 0 0 0
+CEN 4274 17 18 0 0 0 0
+CEN 4974 17 18 0 0 0 0
+CEN 412 19 18 0 0 0 0
+CEN 603 19 18 0 0 0 0
+CEN 646 19 18 6 0 0 0
+CEN 834 19 22 0 0 0 0
+CEN 895 19 20 0 0 0 0
+CEN 1233 19 20 6 0 0 0
+CEN 1982 19 18 6 0 0 0
+CEN 2231 19 20 0 0 0 0
+CEN 2240 19 18 0 0 0 0
+CEN 2325 19 18 8 0 0 0
+CEN 2331 19 18 8 4 4 0
+CEN 2374 19 20 0 0 0 0
+CEN 2479 19 18 0 0 0 0
+CEN 2729 19 22 0 4 4 0
+CEN 3661 19 20 8 0 0 0
+CEN 3765 19 20 0 0 0 0
+CEN 4200 19 18 0 4 4 0
+CEN 4263 19 18 6 0 0 0
+CEN 4274 19 18 0 0 0 0
+CEN 4974 19 20 4 0 0 0
+CEN 412 23 20 0 0 0 0
+CEN 603 23 18 0 0 0 0
+CEN 646 23 18 2 0 0 0
+CEN 834 23 18 0 0 0 0
+CEN 895 23 18 0 0 0 0
+CEN 1233 23 22 2 0 0 0
+CEN 1982 23 18 2 4 4 0
+CEN 2231 23 22 0 0 0 0
+CEN 2240 23 24 0 0 0 0
+CEN 2325 23 18 2 0 0 0
+CEN 2331 23 18 2 4 4 0
+CEN 2374 23 20 0 0 0 0
+CEN 2479 23 20 0 0 0 0
+CEN 2729 23 18 0 4 4 0
+CEN 3661 23 18 2 0 0 0
+CEN 3765 23 20 0 4 4 0
+CEN 4200 23 18 0 4 4 0
+CEN 4263 23 18 2 0 0 0
+CEN 4274 23 18 0 0 0 0
+CEN 4974 23 18 0 4 4 0
+CEN 412 29 26 0 0 0 0
+CEN 603 29 28 0 0 0 0
+CEN 646 29 28 14 0 0 0
+CEN 834 29 28 0 0 0 0
+CEN 895 29 26 6 0 0 0
+CEN 1233 29 26 14 0 0 0
+CEN 1982 29 26 14 0 0 0
+CEN 2231 29 26 0 0 0 0
+CEN 2240 29 26 6 0 0 0
+CEN 2325 29 28 2 0 0 0
+CEN 2331 29 26 2 4 4 0
+CEN 2374 29 28 0 0 0 0
+CEN 2479 29 26 0 0 0 0
+CEN 2729 29 28 0 4 4 0
+CEN 3661 29 26 2 0 0 0
+CEN 3765 29 28 6 0 0 0
+CEN 4200 29 26 0 4 4 0
+CEN 4263 29 28 14 0 0 0
+CEN 4274 29 28 0 0 0 0
+CEN 4974 29 26 4 0 0 0
+CEN 412 31 30 0 0 0 0
+CEN 603 31 30 0 0 0 0
+CEN 646 31 30 14 0 0 0
+CEN 834 31 30 0 0 0 0
+CEN 895 31 30 0 4 4 0
+CEN 1233 31 30 14 0 0 0
+CEN 1982 31 30 14 4 4 0
+CEN 2231 31 30 0 0 0 0
+CEN 2240 31 32 0 0 0 0
+CEN 2325 31 30 2 0 0 0
+CEN 2331 31 32 2 4 4 0
+CEN 2374 31 30 0 0 0 0
+CEN 2479 31 30 0 0 0 0
+CEN 2729 31 30 0 4 4 0
+CEN 3661 31 30 2 0 0 0
+CEN 3765 31 30 0 0 0 0
+CEN 4200 31 30 0 4 4 0
+CEN 4263 31 32 14 0 0 0
+CEN 4274 31 30 0 0 0 0
+CEN 4974 31 30 4 0 0 0
+CEN 412 37 38 18 0 0 0
+CEN 603 37 38 0 0 0 0
+CEN 646 37 38 2 0 0 0
+CEN 834 37 40 0 0 0 0
+CEN 895 37 40 0 0 0 0
+CEN 1233 37 38 2 0 0 0
+CEN 1982 37 38 2 0 0 0
+CEN 2231 37 38 0 0 0 0
+CEN 2240 37 38 0 0 0 0
+CEN 2325 37 38 8 0 0 0
+CEN 2331 37 38 8 4 4 0
+CEN 2374 37 38 0 0 0 0
+CEN 2479 37 38 0 0 0 0
+CEN 2729 37 40 0 4 4 0
+CEN 3661 37 38 8 0 0 0
+CEN 3765 37 38 0 0 0 0
+CEN 4200 37 42 0 4 4 0
+CEN 4263 37 40 2 0 0 0
+CEN 4274 37 40 0 0 0 0
+CEN 4974 37 38 0 0 0 0
+CEN 412 41 42 0 0 0 0
+CEN 603 41 42 0 0 0 0
+CEN 646 41 44 6 0 0 0
+CEN 834 41 42 0 0 0 0
+CEN 895 41 44 6 0 0 0
+CEN 1233 41 42 6 0 0 0
+CEN 1982 41 42 6 4 4 0
+CEN 2231 41 42 0 0 0 0
+CEN 2240 41 48 6 0 0 0
+CEN 2325 41 42 2 0 0 0
+CEN 2331 41 42 2 4 4 0
+CEN 2374 41 46 0 0 0 0
+CEN 2479 41 42 0 0 0 0
+CEN 2729 41 44 0 4 4 0
+CEN 3661 41 42 2 0 0 0
+CEN 3765 41 42 6 0 0 0
+CEN 4200 41 42 0 4 4 0
+CEN 4263 41 46 6 0 0 0
+CEN 4274 41 44 0 0 0 0
+CEN 4974 41 42 4 0 0 0
+CEN 412 43 42 0 0 0 0
+CEN 603 43 44 0 0 0 0
+CEN 646 43 46 2 0 0 0
+CEN 834 43 42 0 0 0 0
+CEN 895 43 42 6 0 0 0
+CEN 1233 43 42 2 0 0 0
+CEN 1982 43 42 2 0 0 0
+CEN 2231 43 42 0 0 0 0
+CEN 2240 43 42 6 0 0 0
+CEN 2325 43 42 2 0 0 0
+CEN 2331 43 46 2 4 4 0
+CEN 2374 43 48 0 0 0 0
+CEN 2479 43 44 0 0 0 0
+CEN 2729 43 42 0 4 4 0
+CEN 3661 43 42 2 0 0 0
+CEN 3765 43 44 6 0 0 0
+CEN 4200 43 42 0 4 4 0
+CEN 4263 43 42 2 0 0 0
+CEN 4274 43 42 0 0 0 0
+CEN 4974 43 46 0 0 0 0
+CEN 412 47 44 0 4 4 1
+CEN 603 47 42 0 4 4 1
+CEN 646 47 42 2 8 8 1
+CEN 834 47 44 0 0 0 0
+CEN 895 47 42 0 0 0 0
+CEN 1233 47 44 2 0 0 0
+CEN 1982 47 44 2 4 4 0
+CEN 2231 47 44 0 0 0 0
+CEN 2240 47 46 0 4 4 1
+CEN 2325 47 42 2 8 8 1
+CEN 2331 47 44 2 12 12 1
+CEN 2374 47 42 0 8 8 1
+CEN 2479 47 44 0 0 0 0
+CEN 2729 47 42 0 8 8 1
+CEN 3661 47 42 2 4 4 1
+CEN 3765 47 44 0 4 4 1
+CEN 4200 47 44 0 4 4 0
+CEN 4263 47 42 2 0 0 0
+CEN 4274 47 42 0 4 4 1
+CEN 4974 47 42 0 0 0 0
+CEN 412 53 50 0 0 0 0
+CEN 603 53 50 12 0 0 0
+CEN 646 53 50 2 4 4 1
+CEN 834 53 50 0 4 4 1
+CEN 895 53 52 0 4 4 1
+CEN 1233 53 50 2 0 0 0
+CEN 1982 53 50 2 0 0 0
+CEN 2231 53 50 0 4 4 1
+CEN 2240 53 50 0 0 0 0
+CEN 2325 53 50 8 4 4 1
+CEN 2331 53 50 8 4 4 0
+CEN 2374 53 50 12 0 0 0
+CEN 2479 53 52 0 0 0 0
+CEN 2729 53 52 0 4 4 0
+CEN 3661 53 52 8 0 0 0
+CEN 3765 53 54 0 4 4 1
+CEN 4200 53 50 0 8 8 1
+CEN 4263 53 50 2 8 8 1
+CEN 4274 53 52 0 0 0 0
+CEN 4974 53 52 0 4 4 1
+CEN 412 59 54 0 0 0 0
+CEN 603 59 56 0 4 4 1
+CEN 646 59 54 14 8 8 1
+CEN 834 59 54 0 0 0 0
+CEN 895 59 56 0 0 0 0
+CEN 1233 59 56 14 4 4 1
+CEN 1982 59 54 14 4 4 1
+CEN 2231 59 56 0 0 0 0
+CEN 2240 59 54 0 4 4 1
+CEN 2325 59 54 2 0 0 0
+CEN 2331 59 54 2 4 4 0
+CEN 2374 59 56 0 4 4 1
+CEN 2479 59 56 0 0 0 0
+CEN 2729 59 56 0 8 8 1
+CEN 3661 59 54 2 0 0 0
+CEN 3765 59 58 0 0 0 0
+CEN 4200 59 56 0 4 4 0
+CEN 4263 59 54 14 0 0 0
+CEN 4274 59 54 0 8 8 1
+CEN 4974 59 54 4 4 4 1
+CEN 412 61 64 0 0 0 0
+CEN 603 61 64 0 4 4 1
+CEN 646 61 62 14 0 0 0
+CEN 834 61 64 0 4 4 1
+CEN 895 61 64 0 0 0 0
+CEN 1233 61 62 14 8 8 1
+CEN 1982 61 62 14 8 8 1
+CEN 2231 61 64 0 4 4 1
+CEN 2240 61 64 0 0 0 0
+CEN 2325 61 66 2 12 12 1
+CEN 2331 61 64 2 4 4 0
+CEN 2374 61 62 0 4 4 1
+CEN 2479 61 62 0 8 8 1
+CEN 2729 61 62 0 4 4 0
+CEN 3661 61 62 2 0 0 0
+CEN 3765 61 62 0 0 0 0
+CEN 4200 61 62 0 8 8 1
+CEN 4263 61 62 14 0 0 0
+CEN 4274 61 62 0 0 0 0
+CEN 4974 61 66 4 0 0 0
+
+## A262 seed 11 #412 detail at p = 47
+PT 412 47 + 20 12 31 30 nondih rank 3 A 0,46,1,20 B 12,43,12,0 tr 29/36 sep 1
+PT 412 47 - 20 35 16 30 nondih rank 3 A 0,46,1,20 B 35,12,43,0 tr 18/36 sep 1
+PT 412 47 - 27 12 16 30 nondih rank 3 A 0,46,1,27 B 12,12,43,0 tr 29/11 sep 1
+PT 412 47 + 27 35 31 30 nondih rank 3 A 0,46,1,27 B 35,43,12,0 tr 18/11 sep 1
+CEN 412 47 44 0 4 4 1
+
+## A262 seed 11 #603 detail at p = 47
+PT 603 47 + 2 8 17 34 nondih rank 3 A 0,46,1,2 B 8,38,21,0 tr 45/46 sep 1
+PT 603 47 - 2 39 30 34 nondih rank 3 A 0,46,1,2 B 39,21,38,0 tr 2/46 sep 1
+PT 603 47 - 45 8 30 34 nondih rank 3 A 0,46,1,45 B 8,21,38,0 tr 45/1 sep 1
+PT 603 47 + 45 39 17 34 nondih rank 3 A 0,46,1,45 B 39,38,21,0 tr 2/1 sep 1
+CEN 603 47 42 0 4 4 1
+
+## A262 seed 11 #2240 detail at p = 47
+PT 2240 47 - 8 20 17 3 nondih rank 3 A 0,46,1,8 B 20,38,21,0 tr 5/4 sep 1
+PT 2240 47 + 8 27 30 3 nondih rank 3 A 0,46,1,8 B 27,21,38,0 tr 42/4 sep 1
+PT 2240 47 + 39 20 30 3 nondih rank 3 A 0,46,1,39 B 20,21,38,0 tr 5/43 sep 1
+PT 2240 47 - 39 27 17 3 nondih rank 3 A 0,46,1,39 B 27,38,21,0 tr 42/43 sep 1
+CEN 2240 47 46 0 4 4 1
+
+## A262 seed 11 #2325 detail at p = 47
+PT 2325 47 - 0 0 1 44 dih rank 3 A 0,46,1,0 B 45,7,6,2 tr 0/0 sep 0
+PT 2325 47 + 0 0 46 44 dih rank 3 A 0,46,1,0 B 45,6,7,2 tr 0/0 sep 0
+PT 2325 47 - 14 8 41 24 nondih rank 3 A 0,46,1,14 B 8,30,36,0 tr 32/5 sep 1
+PT 2325 47 + 14 39 6 24 nondih rank 3 A 0,46,1,14 B 39,36,30,0 tr 15/5 sep 1
+PT 2325 47 + 18 22 44 27 nondih rank 3 A 0,46,1,18 B 21,14,35,1 tr 4/42 sep 1
+PT 2325 47 - 18 25 3 27 nondih rank 3 A 0,46,1,18 B 23,7,40,2 tr 43/42 sep 1
+PT 2325 47 - 29 22 3 27 nondih rank 3 A 0,46,1,29 B 21,35,14,1 tr 4/5 sep 1
+PT 2325 47 + 29 25 44 27 nondih rank 3 A 0,46,1,29 B 23,40,7,2 tr 43/5 sep 1
+PT 2325 47 + 33 8 6 24 nondih rank 3 A 0,46,1,33 B 8,36,30,0 tr 32/42 sep 1
+PT 2325 47 - 33 39 41 24 nondih rank 3 A 0,46,1,33 B 39,30,36,0 tr 15/42 sep 1
+CEN 2325 47 42 2 8 8 1
+
+## A262 seed 11 #2374 detail at p = 47
+PT 2374 47 - 4 20 45 12 nondih rank 3 A 0,46,1,4 B 20,46,1,0 tr 45/6 sep 1
+PT 2374 47 + 4 27 2 12 nondih rank 3 A 0,46,1,4 B 27,1,46,0 tr 2/6 sep 1
+PT 2374 47 + 19 8 6 15 nondih rank 3 A 0,46,1,19 B 8,36,30,0 tr 19/14 sep 1
+PT 2374 47 - 19 39 41 15 nondih rank 3 A 0,46,1,19 B 39,30,36,0 tr 28/14 sep 1
+PT 2374 47 - 28 8 41 15 nondih rank 3 A 0,46,1,28 B 8,30,36,0 tr 19/33 sep 1
+PT 2374 47 + 28 39 6 15 nondih rank 3 A 0,46,1,28 B 39,36,30,0 tr 28/33 sep 1
+PT 2374 47 + 43 20 2 12 nondih rank 3 A 0,46,1,43 B 20,1,46,0 tr 45/41 sep 1
+PT 2374 47 - 43 27 45 12 nondih rank 3 A 0,46,1,43 B 27,46,1,0 tr 2/41 sep 1
+CEN 2374 47 42 0 8 8 1
+
+## A262 seed 11 #2231 detail at p = 53
+PT 2231 53 - 24 26 22 35 nondih rank 3 A 0,52,1,24 B 25,4,6,1 tr 45/52 sep 1
+PT 2231 53 + 24 27 31 35 nondih rank 3 A 0,52,1,24 B 26,13,6,1 tr 8/52 sep 1
+PT 2231 53 + 29 26 31 35 nondih rank 3 A 0,52,1,29 B 25,6,4,1 tr 45/1 sep 1
+PT 2231 53 - 29 27 22 35 nondih rank 3 A 0,52,1,29 B 26,6,13,1 tr 8/1 sep 1
+CEN 2231 53 50 0 4 4 1
+
+## A262 seed 11 #4263 detail at p = 53
+PT 4263 53 - 0 0 1 50 dih rank 3 A 0,52,1,0 B 52,39,38,1 tr 0/0 sep 0
+PT 4263 53 + 0 0 52 50 dih rank 3 A 0,52,1,0 B 52,38,39,1 tr 0/0 sep 0
+PT 4263 53 + 14 18 14 46 nondih rank 3 A 0,52,1,14 B 17,4,4,1 tr 13/34 sep 1
+PT 4263 53 - 14 35 39 46 nondih rank 3 A 0,52,1,14 B 34,18,46,1 tr 40/34 sep 1
+PT 4263 53 + 25 16 7 34 nondih rank 3 A 0,52,1,25 B 15,19,37,1 tr 34/52 sep 1
+PT 4263 53 - 25 37 46 34 nondih rank 3 A 0,52,1,25 B 32,0,26,5 tr 19/52 sep 1
+PT 4263 53 - 28 16 46 34 nondih rank 3 A 0,52,1,28 B 15,37,19,1 tr 34/1 sep 1
+PT 4263 53 + 28 37 7 34 nondih rank 3 A 0,52,1,28 B 32,26,0,5 tr 19/1 sep 1
+PT 4263 53 - 39 18 39 46 nondih rank 3 A 0,52,1,39 B 17,4,4,1 tr 13/19 sep 1
+PT 4263 53 + 39 35 14 46 nondih rank 3 A 0,52,1,39 B 34,46,18,1 tr 40/19 sep 1
+CEN 4263 53 50 2 8 8 1
+
+## A262 seed 11 #1233 detail at p = 59
+PT 1233 59 - 0 0 1 56 dih rank 3 A 0,58,1,0 B 56,38,37,3 tr 0/0 sep 0
+PT 1233 59 - 0 0 10 37 dih rank 3 A 0,58,1,0 B 57,48,38,2 tr 0/0 sep 0
+PT 1233 59 - 0 0 13 47 dih rank 3 A 0,58,1,0 B 53,20,7,6 tr 0/0 sep 0
+PT 1233 59 - 0 0 15 44 dih rank 3 A 0,58,1,0 B 57,18,3,2 tr 0/0 sep 0
+PT 1233 59 - 0 0 20 42 dih rank 3 A 0,58,1,0 B 57,16,55,2 tr 0/0 sep 0
+PT 1233 59 + 0 0 25 31 dih rank 3 A 0,58,1,0 B 58,55,30,1 tr 0/0 sep 0
+PT 1233 59 - 0 0 26 23 dih rank 3 A 0,58,1,0 B 58,20,53,1 tr 0/0 sep 0
+PT 1233 59 + 0 0 33 23 dih rank 3 A 0,58,1,0 B 58,53,20,1 tr 0/0 sep 0
+PT 1233 59 - 0 0 34 31 dih rank 3 A 0,58,1,0 B 58,30,55,1 tr 0/0 sep 0
+PT 1233 59 + 0 0 39 42 dih rank 3 A 0,58,1,0 B 57,55,16,2 tr 0/0 sep 0
+PT 1233 59 + 0 0 44 44 dih rank 3 A 0,58,1,0 B 57,3,18,2 tr 0/0 sep 0
+PT 1233 59 + 0 0 46 47 dih rank 3 A 0,58,1,0 B 53,7,20,6 tr 0/0 sep 0
+PT 1233 59 + 0 0 49 37 dih rank 3 A 0,58,1,0 B 57,38,48,2 tr 0/0 sep 0
+PT 1233 59 + 0 0 58 56 dih rank 3 A 0,58,1,0 B 56,37,38,3 tr 0/0 sep 0
+PT 1233 59 - 18 5 3 25 nondih rank 3 A 0,58,1,18 B 5,35,32,0 tr 58/9 sep 1
+PT 1233 59 + 18 54 56 25 nondih rank 3 A 0,58,1,18 B 54,32,35,0 tr 1/9 sep 1
+PT 1233 59 + 41 5 56 25 nondih rank 3 A 0,58,1,41 B 5,32,35,0 tr 58/50 sep 1
+PT 1233 59 - 41 54 3 25 nondih rank 3 A 0,58,1,41 B 54,35,32,0 tr 1/50 sep 1
+CEN 1233 59 56 14 4 4 1
+
+## A262 seed 12 (Round 57 run A262_s12_l3_k2): the 4 SL(2)-late members, scan mode p = 3..127
+CEN 1576 3 2 0 0 0 0
+CEN 2210 3 2 0 4 0 0
+CEN 3171 3 2 0 0 0 0
+CEN 4297 3 2 0 0 0 0
+CEN 1576 5 2 0 0 0 0
+CEN 2210 5 2 0 4 4 0
+CEN 3171 5 2 0 0 0 0
+CEN 4297 5 2 0 0 0 0
+CEN 1576 7 6 0 0 0 0
+CEN 2210 7 6 0 4 4 0
+CEN 3171 7 6 0 0 0 0
+CEN 4297 7 8 0 0 0 0
+CEN 1576 11 6 0 0 0 0
+CEN 2210 11 6 4 4 0 0
+CEN 3171 11 8 0 0 0 0
+CEN 4297 11 6 0 0 0 0
+CEN 1576 13 14 0 0 0 0
+CEN 2210 13 14 0 4 4 0
+CEN 3171 13 14 0 0 0 0
+CEN 4297 13 14 0 0 0 0
+CEN 1576 17 18 0 0 0 0
+CEN 2210 17 18 0 4 4 0
+CEN 3171 17 18 0 0 0 0
+CEN 4297 17 18 0 0 0 0
+CEN 1576 19 18 0 0 0 0
+CEN 2210 19 22 4 4 4 0
+CEN 3171 19 24 0 0 0 0
+CEN 4297 19 20 0 0 0 0
+CEN 1576 23 18 0 0 0 0
+CEN 2210 23 18 0 4 4 0
+CEN 3171 23 20 0 0 0 0
+CEN 4297 23 20 0 0 0 0
+CEN 1576 29 26 0 0 0 0
+CEN 2210 29 30 4 4 4 0
+CEN 3171 29 28 0 0 0 0
+CEN 4297 29 26 0 0 0 0
+CEN 1576 31 30 0 0 0 0
+CEN 2210 31 30 4 4 4 0
+CEN 3171 31 32 0 0 0 0
+CEN 4297 31 30 0 0 0 0
+CEN 1576 37 38 0 0 0 0
+CEN 2210 37 38 0 4 4 0
+CEN 3171 37 40 0 0 0 0
+CEN 4297 37 40 0 0 0 0
+CEN 1576 41 42 0 0 0 0
+CEN 2210 41 42 4 4 4 0
+CEN 3171 41 44 0 0 0 0
+CEN 4297 41 42 0 0 0 0
+CEN 1576 43 44 0 0 0 0
+CEN 2210 43 44 0 4 4 0
+CEN 3171 43 42 0 0 0 0
+CEN 4297 43 42 0 0 0 0
+CEN 1576 47 44 0 0 0 0
+CEN 2210 47 44 0 4 4 0
+CEN 3171 47 42 0 0 0 0
+CEN 4297 47 48 0 0 0 0
+CEN 1576 53 50 0 0 0 0
+CEN 2210 53 50 0 4 4 0
+CEN 3171 53 52 12 0 0 0
+CEN 4297 53 52 0 0 0 0
+CEN 1576 59 54 0 0 0 0
+CEN 2210 59 56 4 4 4 0
+CEN 3171 59 54 0 0 0 0
+CEN 4297 59 56 0 0 0 0
+CEN 1576 61 62 0 0 0 0
+CEN 2210 61 62 4 4 4 0
+CEN 3171 61 64 0 0 0 0
+CEN 4297 61 62 0 0 0 0
+CEN 1576 67 66 0 0 0 0
+CEN 2210 67 66 0 8 8 1
+CEN 3171 67 66 0 4 4 1
+CEN 4297 67 66 0 4 4 1
+CEN 1576 71 66 0 0 0 0
+CEN 2210 71 66 4 12 12 1
+CEN 3171 71 68 0 0 0 0
+CEN 4297 71 66 0 4 4 1
+CEN 1576 73 78 0 0 0 0
+CEN 2210 73 78 0 4 4 0
+CEN 3171 73 78 0 8 8 1
+CEN 4297 73 78 0 4 4 1
+CEN 1576 79 80 0 0 0 0
+CEN 2210 79 78 4 4 4 0
+CEN 3171 79 78 12 0 0 0
+CEN 4297 79 80 0 0 0 0
+CEN 1576 83 78 0 0 0 0
+CEN 2210 83 82 0 8 8 1
+CEN 3171 83 80 0 4 4 1
+CEN 4297 83 78 0 4 4 1
+CEN 1576 89 90 0 8 8 1
+CEN 2210 89 92 4 12 12 1
+CEN 3171 89 90 0 0 0 0
+CEN 4297 89 90 0 4 4 1
+CEN 1576 97 102 0 0 0 0
+CEN 2210 97 102 0 12 12 1
+CEN 3171 97 102 0 0 0 0
+CEN 4297 97 102 0 0 0 0
+CEN 1576 101 98 0 4 4 1
+CEN 2210 101 102 4 4 4 0
+CEN 3171 101 98 0 0 0 0
+CEN 4297 101 100 0 0 0 0
+CEN 1576 103 104 0 0 0 0
+CEN 2210 103 104 0 4 4 0
+CEN 3171 103 102 12 4 4 1
+CEN 4297 103 102 0 0 0 0
+CEN 1576 107 102 0 4 4 1
+CEN 2210 107 104 0 16 16 1
+CEN 3171 107 102 0 8 8 1
+CEN 4297 107 102 0 4 4 1
+CEN 1576 109 112 0 4 4 1
+CEN 2210 109 110 4 4 4 0
+CEN 3171 109 110 0 4 4 1
+CEN 4297 109 110 0 0 0 0
+CEN 1576 113 114 0 0 0 0
+CEN 2210 113 114 0 4 4 0
+CEN 3171 113 114 0 0 0 0
+CEN 4297 113 114 0 0 0 0
+CEN 1576 127 126 0 0 0 0
+CEN 2210 127 126 0 4 4 0
+CEN 3171 127 126 0 4 4 1
+CEN 4297 127 126 0 0 0 0
+
+## A262 seed 12 #1576 detail at p = 89
+PT 1576 89 + 34 11 4 60 nondih rank 3 A 0,88,1,34 B 8,7,16,3 tr 46/84 sep 1
+PT 1576 89 - 34 78 85 60 nondih rank 3 A 0,88,1,34 B 77,79,28,1 tr 43/84 sep 1
+PT 1576 89 + 35 5 1 4 nondih rank 3 A 0,88,1,35 B 4,77,22,1 tr 84/72 sep 1
+PT 1576 89 - 35 84 88 4 nondih rank 3 A 0,88,1,35 B 83,35,71,1 tr 5/72 sep 1
+PT 1576 89 - 54 5 88 4 nondih rank 3 A 0,88,1,54 B 4,22,77,1 tr 84/17 sep 1
+PT 1576 89 + 54 84 1 4 nondih rank 3 A 0,88,1,54 B 83,71,35,1 tr 5/17 sep 1
+PT 1576 89 - 55 11 85 60 nondih rank 3 A 0,88,1,55 B 8,16,7,3 tr 46/5 sep 1
+PT 1576 89 + 55 78 4 60 nondih rank 3 A 0,88,1,55 B 77,28,79,1 tr 43/5 sep 1
+CEN 1576 89 90 0 8 8 1
+
+## A262 seed 12 #2210 detail at p = 67
+PT 2210 67 - 0 1 1 65 nondih rank 3 A 0,66,1,0 B 1,38,37,0 tr 66/1 sep 0
+PT 2210 67 + 0 1 66 65 nondih rank 3 A 0,66,1,0 B 1,37,38,0 tr 66/66 sep 0
+PT 2210 67 - 0 66 1 65 nondih rank 3 A 0,66,1,0 B 66,38,37,0 tr 1/66 sep 0
+PT 2210 67 + 0 66 66 65 nondih rank 3 A 0,66,1,0 B 66,37,38,0 tr 1/1 sep 0
+PT 2210 67 - 7 25 39 56 nondih rank 3 A 0,66,1,7 B 23,13,55,2 tr 60/33 sep 1
+PT 2210 67 + 7 42 28 56 nondih rank 3 A 0,66,1,7 B 41,54,33,1 tr 7/33 sep 1
+PT 2210 67 + 60 25 28 56 nondih rank 3 A 0,66,1,60 B 23,55,13,2 tr 60/34 sep 1
+PT 2210 67 - 60 42 39 56 nondih rank 3 A 0,66,1,60 B 41,33,54,1 tr 7/34 sep 1
+CEN 2210 67 66 0 8 8 1
+
+## A262 seed 12 #3171 detail at p = 67
+PT 3171 67 - 1 27 4 31 nondih rank 3 A 0,66,1,1 B 24,17,16,3 tr 6/17 sep 1
+PT 3171 67 + 1 40 63 31 nondih rank 3 A 0,66,1,1 B 38,31,37,2 tr 61/17 sep 1
+PT 3171 67 + 66 27 63 31 nondih rank 3 A 0,66,1,66 B 24,16,17,3 tr 6/50 sep 1
+PT 3171 67 - 66 40 4 31 nondih rank 3 A 0,66,1,66 B 38,37,31,2 tr 61/50 sep 1
+CEN 3171 67 66 0 4 4 1
+
+## A262 seed 12 #4297 detail at p = 67
+PT 4297 67 - 30 21 1 38 nondih rank 3 A 0,66,1,30 B 21,38,37,0 tr 36/18 sep 1
+PT 4297 67 + 30 46 66 38 nondih rank 3 A 0,66,1,30 B 46,37,38,0 tr 31/18 sep 1
+PT 4297 67 + 37 21 66 38 nondih rank 3 A 0,66,1,37 B 21,37,38,0 tr 36/49 sep 1
+PT 4297 67 - 37 46 1 38 nondih rank 3 A 0,66,1,37 B 46,38,37,0 tr 31/49 sep 1
+CEN 4297 67 66 0 4 4 1
+
+## Newton lifts to p^30 (experiments/round57_twfam_padic.py WORD INS CENFILE INDEX 30): every non-dihedral point of the detail files above
+m120_59.cen point 0: p=59 sign - x,y,z=20,24,13 rank 3 lifted: 1
+m120_59.cen point 1: p=59 sign + x,y,z=20,35,46 rank 3 lifted: 1
+m120_59.cen point 2: p=59 sign + x,y,z=25,12,54 rank 3 lifted: 1
+m120_59.cen point 3: p=59 sign - x,y,z=25,47,5 rank 3 lifted: 1
+m120_59.cen point 4: p=59 sign - x,y,z=34,12,5 rank 3 lifted: 1
+m120_59.cen point 5: p=59 sign + x,y,z=34,47,54 rank 3 lifted: 1
+m120_59.cen point 6: p=59 sign + x,y,z=39,24,46 rank 3 lifted: 1
+m120_59.cen point 7: p=59 sign - x,y,z=39,35,13 rank 3 lifted: 1
+m120_59.cen point 8: p=61 sign - x,y,z=8,18,53 rank 3 lifted: 1
+m120_59.cen point 9: p=61 sign + x,y,z=8,43,8 rank 3 lifted: 1
+m120_59.cen point 10: p=61 sign + x,y,z=10,19,5 rank 3 lifted: 1
+m120_59.cen point 11: p=61 sign - x,y,z=10,42,56 rank 3 lifted: 1
+m120_59.cen point 12: p=61 sign - x,y,z=51,19,56 rank 3 lifted: 1
+m120_59.cen point 13: p=61 sign + x,y,z=51,42,5 rank 3 lifted: 1
+m120_59.cen point 14: p=61 sign + x,y,z=53,18,8 rank 3 lifted: 1
+m120_59.cen point 15: p=61 sign - x,y,z=53,43,53 rank 3 lifted: 1
+a5f0_m118_61.cen point 0: p=61 sign + x,y,z=6,9,29 rank 3 lifted: 1
+a5f0_m118_61.cen point 1: p=61 sign - x,y,z=6,52,32 rank 3 lifted: 1
+a5f0_m118_61.cen point 2: p=61 sign - x,y,z=55,9,32 rank 3 lifted: 1
+a5f0_m118_61.cen point 3: p=61 sign + x,y,z=55,52,29 rank 3 lifted: 1
+a5f2_m62_61.cen point 0: p=61 sign + x,y,z=11,12,15 rank 3 lifted: 1
+a5f2_m62_61.cen point 1: p=61 sign - x,y,z=11,49,46 rank 3 lifted: 1
+a5f2_m62_61.cen point 2: p=61 sign - x,y,z=50,12,46 rank 3 lifted: 1
+a5f2_m62_61.cen point 3: p=61 sign + x,y,z=50,49,15 rank 3 lifted: 1
+s3s1_m101_53.cen point 0: p=53 sign - x,y,z=7,10,24 rank 3 lifted: 1
+s3s1_m101_53.cen point 1: p=53 sign + x,y,z=7,43,29 rank 3 lifted: 1
+s3s1_m101_53.cen point 2: p=53 sign + x,y,z=46,10,29 rank 3 lifted: 1
+s3s1_m101_53.cen point 3: p=53 sign - x,y,z=46,43,24 rank 3 lifted: 1
+s3s1_m143_47.cen point 0: p=47 sign + x,y,z=3,21,34 rank 3 lifted: 1
+s3s1_m143_47.cen point 1: p=47 sign - x,y,z=3,26,13 rank 3 lifted: 1
+s3s1_m143_47.cen point 2: p=47 sign + x,y,z=21,1,19 rank 3 lifted: 1
+s3s1_m143_47.cen point 3: p=47 sign - x,y,z=21,46,28 rank 3 lifted: 1
+s3s1_m143_47.cen point 4: p=47 sign - x,y,z=26,1,28 rank 3 lifted: 1
+s3s1_m143_47.cen point 5: p=47 sign + x,y,z=26,46,19 rank 3 lifted: 1
+s3s1_m143_47.cen point 6: p=47 sign - x,y,z=44,21,13 rank 3 lifted: 1
+s3s1_m143_47.cen point 7: p=47 sign + x,y,z=44,26,34 rank 3 lifted: 1
+s3s2_m26_47.cen point 0: p=47 sign + x,y,z=17,10,27 rank 3 lifted: 1
+s3s2_m26_47.cen point 1: p=47 sign - x,y,z=17,37,20 rank 3 lifted: 1
+s3s2_m26_47.cen point 2: p=47 sign - x,y,z=30,10,20 rank 3 lifted: 1
+s3s2_m26_47.cen point 3: p=47 sign + x,y,z=30,37,27 rank 3 lifted: 1
+s3s2_m156_59.cen point 0: p=59 sign + x,y,z=7,15,35 rank 3 lifted: 1
+s3s2_m156_59.cen point 1: p=59 sign - x,y,z=7,44,24 rank 3 lifted: 1
+s3s2_m156_59.cen point 2: p=59 sign + x,y,z=10,21,40 rank 3 lifted: 1
+s3s2_m156_59.cen point 3: p=59 sign - x,y,z=10,38,19 rank 3 lifted: 1
+s3s2_m156_59.cen point 4: p=59 sign - x,y,z=49,21,19 rank 3 lifted: 1
+s3s2_m156_59.cen point 5: p=59 sign + x,y,z=49,38,40 rank 3 lifted: 1
+s3s2_m156_59.cen point 6: p=59 sign - x,y,z=52,15,24 rank 3 lifted: 1
+s3s2_m156_59.cen point 7: p=59 sign + x,y,z=52,44,35 rank 3 lifted: 1
+s3s2_m215_47.cen point 0: p=47 sign + x,y,z=23,5,19 rank 3 lifted: 1
+s3s2_m215_47.cen point 1: p=47 sign - x,y,z=23,42,28 rank 3 lifted: 1
+s3s2_m215_47.cen point 2: p=47 sign - x,y,z=24,5,28 rank 3 lifted: 1
+s3s2_m215_47.cen point 3: p=47 sign + x,y,z=24,42,19 rank 3 lifted: 1
+s3s2_m235_53.cen point 0: p=53 sign - x,y,z=8,20,18 rank 3 lifted: 1
+s3s2_m235_53.cen point 1: p=53 sign + x,y,z=8,33,35 rank 3 lifted: 1
+s3s2_m235_53.cen point 2: p=53 sign + x,y,z=45,20,35 rank 3 lifted: 1
+s3s2_m235_53.cen point 3: p=53 sign - x,y,z=45,33,18 rank 3 lifted: 1
+tri_m26_53.cen point 0: p=53 sign + x,y,z=19,26,28 rank 3 lifted: 1
+tri_m26_53.cen point 1: p=53 sign - x,y,z=19,27,25 rank 3 lifted: 1
+tri_m26_53.cen point 2: p=53 sign - x,y,z=34,26,25 rank 3 lifted: 1
+tri_m26_53.cen point 3: p=53 sign + x,y,z=34,27,28 rank 3 lifted: 1
+trib_m228_47.cen point 0: p=47 sign + x,y,z=1,0,1 rank 3 lifted: 1
+trib_m228_47.cen point 1: p=47 sign - x,y,z=1,0,46 rank 3 lifted: 1
+trib_m228_47.cen point 2: p=47 sign + x,y,z=17,12,38 rank 3 lifted: 1
+trib_m228_47.cen point 3: p=47 sign - x,y,z=17,35,9 rank 3 lifted: 1
+trib_m228_47.cen point 4: p=47 sign - x,y,z=30,12,9 rank 3 lifted: 1
+trib_m228_47.cen point 5: p=47 sign + x,y,z=30,35,38 rank 3 lifted: 1
+trib_m228_47.cen point 6: p=47 sign + x,y,z=46,0,1 rank 3 lifted: 1
+trib_m228_47.cen point 7: p=47 sign - x,y,z=46,0,46 rank 3 lifted: 1
+xyyx_m98_53.cen point 14: p=53 sign + x,y,z=1,0,1 rank 3 lifted: 1
+xyyx_m98_53.cen point 15: p=53 sign - x,y,z=1,0,52 rank 3 lifted: 1
+xyyx_m98_53.cen point 16: p=53 sign + x,y,z=14,15,46 rank 3 lifted: 1
+xyyx_m98_53.cen point 17: p=53 sign - x,y,z=14,38,7 rank 3 lifted: 1
+xyyx_m98_53.cen point 18: p=53 sign - x,y,z=24,18,20 rank 3 lifted: 1
+xyyx_m98_53.cen point 19: p=53 sign + x,y,z=24,35,33 rank 3 lifted: 1
+xyyx_m98_53.cen point 20: p=53 sign + x,y,z=29,18,33 rank 3 lifted: 1
+xyyx_m98_53.cen point 21: p=53 sign - x,y,z=29,35,20 rank 3 lifted: 1
+xyyx_m98_53.cen point 22: p=53 sign - x,y,z=39,15,7 rank 3 lifted: 1
+xyyx_m98_53.cen point 23: p=53 sign + x,y,z=39,38,46 rank 3 lifted: 1
+xyyx_m98_53.cen point 24: p=53 sign + x,y,z=52,0,1 rank 3 lifted: 1
+xyyx_m98_53.cen point 25: p=53 sign - x,y,z=52,0,52 rank 3 lifted: 1
+a286_47.cen point 2: p=47 sign - x,y,z=0,1,1 rank 3 lifted: 1
+a286_47.cen point 3: p=47 sign + x,y,z=0,1,46 rank 3 lifted: 1
+a286_47.cen point 4: p=47 sign - x,y,z=0,46,1 rank 3 lifted: 1
+a286_47.cen point 5: p=47 sign + x,y,z=0,46,46 rank 3 lifted: 1
+a286_47.cen point 6: p=47 sign + x,y,z=10,20,5 rank 3 lifted: 1
+a286_47.cen point 7: p=47 sign - x,y,z=10,27,42 rank 3 lifted: 1
+a286_47.cen point 8: p=47 sign - x,y,z=15,14,9 rank 3 lifted: 1
+a286_47.cen point 9: p=47 sign + x,y,z=15,33,38 rank 3 lifted: 1
+a286_47.cen point 10: p=47 sign + x,y,z=32,14,38 rank 3 lifted: 1
+a286_47.cen point 11: p=47 sign - x,y,z=32,33,9 rank 3 lifted: 1
+a286_47.cen point 12: p=47 sign - x,y,z=37,20,42 rank 3 lifted: 1
+a286_47.cen point 13: p=47 sign + x,y,z=37,27,5 rank 3 lifted: 1
+a262_m412_47.cen point 0: p=47 sign + x,y,z=20,12,31 rank 3 lifted: 1
+a262_m412_47.cen point 1: p=47 sign - x,y,z=20,35,16 rank 3 lifted: 1
+a262_m412_47.cen point 2: p=47 sign - x,y,z=27,12,16 rank 3 lifted: 1
+a262_m412_47.cen point 3: p=47 sign + x,y,z=27,35,31 rank 3 lifted: 1
+a262_m603_47.cen point 0: p=47 sign + x,y,z=2,8,17 rank 3 lifted: 1
+a262_m603_47.cen point 1: p=47 sign - x,y,z=2,39,30 rank 3 lifted: 1
+a262_m603_47.cen point 2: p=47 sign - x,y,z=45,8,30 rank 3 lifted: 1
+a262_m603_47.cen point 3: p=47 sign + x,y,z=45,39,17 rank 3 lifted: 1
+a262_m2240_47.cen point 0: p=47 sign - x,y,z=8,20,17 rank 3 lifted: 1
+a262_m2240_47.cen point 1: p=47 sign + x,y,z=8,27,30 rank 3 lifted: 1
+a262_m2240_47.cen point 2: p=47 sign + x,y,z=39,20,30 rank 3 lifted: 1
+a262_m2240_47.cen point 3: p=47 sign - x,y,z=39,27,17 rank 3 lifted: 1
+a262_m2325_47.cen point 2: p=47 sign - x,y,z=14,8,41 rank 3 lifted: 1
+a262_m2325_47.cen point 3: p=47 sign + x,y,z=14,39,6 rank 3 lifted: 1
+a262_m2325_47.cen point 4: p=47 sign + x,y,z=18,22,44 rank 3 lifted: 1
+a262_m2325_47.cen point 5: p=47 sign - x,y,z=18,25,3 rank 3 lifted: 1
+a262_m2325_47.cen point 6: p=47 sign - x,y,z=29,22,3 rank 3 lifted: 1
+a262_m2325_47.cen point 7: p=47 sign + x,y,z=29,25,44 rank 3 lifted: 1
+a262_m2325_47.cen point 8: p=47 sign + x,y,z=33,8,6 rank 3 lifted: 1
+a262_m2325_47.cen point 9: p=47 sign - x,y,z=33,39,41 rank 3 lifted: 1
+a262_m2374_47.cen point 0: p=47 sign - x,y,z=4,20,45 rank 3 lifted: 1
+a262_m2374_47.cen point 1: p=47 sign + x,y,z=4,27,2 rank 3 lifted: 1
+a262_m2374_47.cen point 2: p=47 sign + x,y,z=19,8,6 rank 3 lifted: 1
+a262_m2374_47.cen point 3: p=47 sign - x,y,z=19,39,41 rank 3 lifted: 1
+a262_m2374_47.cen point 4: p=47 sign - x,y,z=28,8,41 rank 3 lifted: 1
+a262_m2374_47.cen point 5: p=47 sign + x,y,z=28,39,6 rank 3 lifted: 1
+a262_m2374_47.cen point 6: p=47 sign + x,y,z=43,20,2 rank 3 lifted: 1
+a262_m2374_47.cen point 7: p=47 sign - x,y,z=43,27,45 rank 3 lifted: 1
+a262_m2231_53.cen point 0: p=53 sign - x,y,z=24,26,22 rank 3 lifted: 1
+a262_m2231_53.cen point 1: p=53 sign + x,y,z=24,27,31 rank 3 lifted: 1
+a262_m2231_53.cen point 2: p=53 sign + x,y,z=29,26,31 rank 3 lifted: 1
+a262_m2231_53.cen point 3: p=53 sign - x,y,z=29,27,22 rank 3 lifted: 1
+a262_m4263_53.cen point 2: p=53 sign + x,y,z=14,18,14 rank 3 lifted: 1
+a262_m4263_53.cen point 3: p=53 sign - x,y,z=14,35,39 rank 3 lifted: 1
+a262_m4263_53.cen point 4: p=53 sign + x,y,z=25,16,7 rank 3 lifted: 1
+a262_m4263_53.cen point 5: p=53 sign - x,y,z=25,37,46 rank 3 lifted: 1
+a262_m4263_53.cen point 6: p=53 sign - x,y,z=28,16,46 rank 3 lifted: 1
+a262_m4263_53.cen point 7: p=53 sign + x,y,z=28,37,7 rank 3 lifted: 1
+a262_m4263_53.cen point 8: p=53 sign - x,y,z=39,18,39 rank 3 lifted: 1
+a262_m4263_53.cen point 9: p=53 sign + x,y,z=39,35,14 rank 3 lifted: 1
+a262_m1233_59.cen point 14: p=59 sign - x,y,z=18,5,3 rank 3 lifted: 1
+a262_m1233_59.cen point 15: p=59 sign + x,y,z=18,54,56 rank 3 lifted: 1
+a262_m1233_59.cen point 16: p=59 sign + x,y,z=41,5,56 rank 3 lifted: 1
+a262_m1233_59.cen point 17: p=59 sign - x,y,z=41,54,3 rank 3 lifted: 1
+DONE
+
+## Newton lifts to p^40, seed-12 members
+A262 seed 12 #1576 p=89: non-dihedral points 8, lifted to p^40: 8
+A262 seed 12 #2210 p=67: non-dihedral points 8, lifted to p^40: 8
+A262 seed 12 #3171 p=67: non-dihedral points 4, lifted to p^40: 4
+A262 seed 12 #4297 p=67: non-dihedral points 4, lifted to p^40: 4
+
+## #1576: p-adic lift to 89^1000 / 89^3000 and PARI algdep (python3 experiments/round57_twfam_padic.py bases/A262 m1576.ins m1576_89.cen 0 N [--gp D])
+# member 1576, |w| = 348, p = 89, start: x y z = 34 11 4, sign +, A = [0, 88, 1, 34], B = [8, 7, 16, 3]
+# lifted to p^1000: W(A, B) = I, det B = 1 (checked), gauge entry 3
+POLY x <polynomial omitted>  height 39958973022760340314322176537594745647332532945403351  deg 36  irreducible 1  check 1000
+POLY y <polynomial omitted>  height 37856613735797088785968796669876419181819392239528654  deg 36  irreducible 1  check 1000
+POLY z <polynomial omitted>  height 57266283050994035588136270321281240866318534073946401  deg 36  irreducible 1  check 1000
+ 
+DEG 56 -> 56 log10 height 103 bound 103
+Thu Dec 17 05:29:19 UTC 2026
+DEG 72 -> 72 log10 height 80 bound 80
+Thu Dec 17 05:30:47 UTC 2026
+
+## brute force over SL(2,p)^2 (python3 experiments/round57_twfam_brute.py base_A262.txt INS ID p)
+# #1576 (A262 seed 12, insertion of q2/a262s12_m1576.ins), p = 5
+|w| = 348 p = 5 |SL(2,p)| = 120
+irreducible solutions (A, B): 0  distinct trace triples: []
+# #1576 (A262 seed 12, insertion of q2/a262s12_m1576.ins), p = 7
+|w| = 348 p = 7 |SL(2,p)| = 336
+irreducible solutions (A, B): 0  distinct trace triples: []
+# #1576 (A262 seed 12, insertion of q2/a262s12_m1576.ins), p = 11
+|w| = 348 p = 11 |SL(2,p)| = 1320
+irreducible solutions (A, B): 0  distinct trace triples: []
+# A286 (A262 #145 of Round 56's A262 seed-2 run), p = 7 (test of the brute force: the census has the 6 triples (0,0,1) (0,0,6) (0,1,1) (0,1,6) (0,6,1) (0,6,6))
+|w| = 296 p = 7 |SL(2,p)| = 336
+irreducible solutions (A, B): 2016  distinct trace triples: [(0, 0, 1), (0, 0, 6), (0, 1, 1), (0, 1, 6), (0, 6, 1), (0, 6, 6)]
+
+## SL(2,3) = 2T frequency (python3 experiments/round57_twfam_sl23freq.py BASE INS)
+base_A262.txt: generating pairs of SL(2,3): 384; base: 0 with w = +-I; members: 5000, with an epimorphism onto SL(2,3): 901 (18.0 %); histogram (number of pairs: members) {0: 4099, 96: 901}
+base_TRIB9334.txt: generating pairs of SL(2,3): 384; base: 0 with w = +-I; members: 2000, with an epimorphism onto SL(2,3): 486 (24.3 %); histogram (number of pairs: members) {0: 1514, 96: 486}
