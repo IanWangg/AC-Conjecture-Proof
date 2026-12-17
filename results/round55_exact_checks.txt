@@ -1,0 +1,38 @@
+# Round 55 exact: generator checks (section 2.2) and the sigma = 2 controls at the extended applicability (section 1)
+## b27/tgen_v22a.out
+# round55_exact_tgen b27/v22a.txt L 28 sigma 3 chunk 0/1 GEQ 0
+TILE W xxxxxxyxYxYXYYYXXXXXXy s xYxYYYYYY L 28 sigma 3 u xYxYYYYYY lines 1 gmax 7 nodes 52152 lnodes 2731223 secs 35.8 words 35 XXYYYxyyyxyXyXyyxyXyXyyxyXy XXYYxYxYXYYYxyyyxyXyXyyxyXy XXYxyyyxyXyXyyxyXyXyyxyXyXY XXyXYxyyyxyXyXyyxyXyXyyxyXy XXyXyyxyXyXYxyyyxyXyXyyxyXy XXyXyyxyXyXyyxyXyXYxyyyxyXy XXyxyyyxyXyXyyxyXyXyyxyXyXY XXyyxyXyXYxyyyxyXyXyyxyXyXY XXyyyyyxyXyXyyxyXyXyyxyXyXY XYXYYxyyyxyXyXyyxyXy
+## b27/tgen_v22b.out
+# round55_exact_tgen b27/v22b.txt L 28 sigma 3 chunk 0/1 GEQ 0
+TILE W xxxxxxxxyXXXXyXyyxYXY s xyxyxyxyxY L 28 sigma 3 u xyxyxyxyxY lines 1 gmax 7 nodes 9994 lnodes 3140444 secs 25.1 words 6 XXyxyXYYxYXyXyyxYXYxyxyXYYxY XXyyxYXYXyxyXYYxYxyXyyxYXYY XXyyxYXYXyxyXYYxYxyXyyxYXYxY XXyyxYXYxyxyXYYxYXyXyyxYXYY XXyyxYXYxyxyXYYxYXyXyyxYXYxY XYXyxyXYYxYXyxyXYYxYXyXyyxY
+## b27/gen_v22b.out
+# round49_exact_tile gen b27/v22b.txt L 28 sigma 3 chunk 0/1
+TILE W xxxxxxxxyXXXXyXyyxYXY s xyxyxyxyxY L 28 sigma 3 u xyxyxyxyxY lines 1 gmax 7 nodes 14321415 words 6 XXyxyXYYxYXyXyyxYXYxyxyXYYxY XXyyxYXYXyxyXYYxYxyXyyxYXYY XXyyxYXYXyxyXYYxYxyXyyxYXYxY XXyyxYXYxyxyXYYxYXyXyyxYXYY XXyyxYXYxyxyXYYxYXyXyyxYXYxY XYXyxyXYYxYXyxyXYYxYXyXyyxY
+## q/regress_v22a.out
+# round55_exact_tgen b27/v22a.txt L 28 sigma 3 chunk 0/1 GEQ 1 OTILE 0 U3TILE 0
+TILE W xxxxxxyxYxYXYYYXXXXXXy s xYxYYYYYY L 28 sigma 3 u xYxYYYYYY lines 1 gmax 7 nodes 52152 lnodes 2731223 secs 33.5 words 35 XXYYYxyyyxyXyXyyxyXyXyyxyXy XXYYxYxYXYYYxyyyxyXyXyyxyXy XXYxyyyxyXyXyyxyXyXyyxyXyXY XXyXYxyyyxyXyXyyxyXyXyyxyXy XXyXyyxyXyXYxyyyxyXyXyyxyXy XXyXyyxyXyXyyxyXyXYxyyyxyXy XXyxyyyxyXyXyyxyXyXyyxyXyXY XXyyxyXyXYxyyyxyXyXyyxyXyXY XXyyyyyxyXyXyyxyXyXyyxyXyXY XYXYYxyyyxyXyXyyxyXy
+## tgencheck compare (140-line pair, 3,000 near-misses)
+generated words: KEEP 1697, not KEEP 0;  mutants not generated: KEEP/HANG/LIMIT 0 (must be 0)
+## R49 cand at L = 25 on the 140-line pair
+# round49_exact_tile cand b27/p140.txt L 25 sigma 3 chunk 0/1
+CAND W xxxxxxyxYYxyXXXXXy s xxyxxyxxyxYxy L 25 sigma 3 u xxyxxyxxyxYxy lines 140 gmax 7 arcs 28 nodes 2461820 raw 296646 cands 9411 hang 0 limit 0 kept 330 XXXXXXyxYYxyxyxYYxyXXYYxy XXXXXXyxYYxyyxYYxyXXXYYxy XXXXXXyxYYxyyxYYxyXYYxy XXXXXYYxyyxYYxyyxYYxyyyXY XXXXXyxYYxyxyxYYxyyxYYxyy XXXXXyxYYxyyxYYx
+## geqcontrols
+GEQCTRL OPEN 2gmax-n -3 xxxxxxxxxxyyXXXYXXXYYXyyy xxxYYXXXXXXXY YXXXYYXyyyXYYYxyyxxxYXyyyxxxx {'tilings': 6, 'alive': 2, 'stats': {'cost': 8, 'u-annulus': 15, 'sector-ok': 1, 'arc': 2, 'edges': 8, 'r2-t>0': 1}}
+GEQCTRL OPEN 2gmax-n -9 xxxxxxyxxyXyxyXyyXYYXYxYXXY xyXyxyXyyXYXyyXYY yxxyXyxyXyyXYXyyXYYXYxYXXYXyxxy {'tilings': 5, 'alive': 1, 'stats': {'u-annulus': 13, 'sector-ok': 1}}
+GEQCTRL OPEN 2gmax-n -9 xxxxxxyxxyXyxyXyyXYYXYxYXXY yxxyXyxyyxYYYxYXXYx yxYYxYXYxYXXYxyxxyXyxyXyyXyxYYx {'tilings': 15, 'alive': 1, 'stats': {'cost': 40, 'arc': 151, 'u-annulus': 4, 'identity': 24, 'sector-ok': 1, 'edges': 7}}
+GEQCTRL OPEN 2gmax-n -1 xxxxxxyxxyXyxyXyyXYYXYxYXXY yxxyXyxyyxYYXYx yxYYxYXYxYXXYxyxxyXyxyXyyXXyxyyxYYx {'tilings': 15, 'alive': 2, 'stats': {'cost': 24, 'arc': 91, 'u-annulus': 4, 'identity': 8, 'sector-ok': 1, 'edges': 10, 'r2-t>0': 1}}
+GEQCTRL OPEN 2gmax-n -3 xxxxxxxxxyxYYYYYXYXYYxyyyXY yxYYYYYXYXYYYX YYXYXYYxyyyXYXyxYYYXyyxyxYYYXYXYYx {'tilings': 38, 'alive': 2, 'stats': {'cost': 65, 'arc': 175, 'u-annulus': 7, 'identity': 22, 'sector-ok': 1, 'edges': 15, 'r2-t>0': 1}}
+GEQCTRL OPEN 2gmax-n -1 xxxxxxxxxyxYYYYYXYXYYxyyyXY yxYYYYYXYXYYYXX YYXYXYYxyyyXYXXyxYYYXyyxyxYYYXYXYYx {'tilings': 19, 'alive': 1, 'stats': {'cost': 29, 'u-annulus': 6, 'identity': 20, 'sector-ok': 1, 'arc': 106, 'edges': 14}}
+GEQCTRL OPEN 2gmax-n -11 xxxxxxxxxxyxxyxyyXXyXXXXY yxyyXXyXXXyyXXyXX yxxyxyyXXyXXyxyyXXyXXXXYYXX {'tilings': 16, 'alive': 1, 'stats': {'arc': 16, 'u-annulus': 5, 'sector-ok': 1}}
+GEQCTRL OPEN 2gmax-n -11 xxxxxxxxxxyxxyxyyXXyXXXXY yxyyXXyXXXyyXXyXX yxxyxyyXXyXXyxyyXXyXXXXYXYX {'tilings': 9, 'alive': 1, 'stats': {'arc': 4, 'u-annulus': 5, 'sector-ok': 1}}
+GEQCTRL OPEN 2gmax-n -13 xxxxxxxxxxyxxyxyyXXyXXXXY yxxyxyyXXYXYXXYX yxyyXXyXXXXYXyxxxxYxxYYXXX {'tilings': 3, 'alive': 1, 'stats': {'arc': 2, 'u-annulus': 22, 'sector-ok': 1}}
+GEQCTRL OPEN 2gmax-n -18 xxxxxyxxyxxyXXXYxyyyyXyyXy XXYxyyyyXyyyyyyXyyXy yXXXYxyyyyXyyyyyyXyyXyxxxYXX {'tilings': 4, 'alive': 1, 'stats': {'u-annulus': 4, 'sector-ok': 1, 'arc': 3}}
+GEQCTRL OPEN 2gmax-n -20 xxxxxyxxyxxyXXXYxyyyyXyyXy XYxyyyyXyyyyyyXyyXy yXXXYxyyyyXyyyyyyXyyXyxxxYX {'tilings': 4, 'alive': 1, 'stats': {'u-annulus': 9, 'sector-ok': 1, 'arc': 4}}
+GEQCTRL OPEN 2gmax-n -20 xxxxxyxxyxxyXXXYxyyyyXyyXy XXXYxyyyyXyXyxxxYXX yyyyXyyXyxxxYXXXXXYxYYxYXyy {'tilings': 5, 'alive': 1, 'stats': {'cost': 6, 'u-annulus': 5, 'identity': 5, 'sector-ok': 1, 'arc': 4, 'edges': 4}}
+GEQCTRL OPEN 2gmax-n -18 xxxxxyxxyxxyXXXYxyyyyXyyXy XXXYxyyyyXXyxxxYXX yyyyXyyXyxxxYXXXXXYxYYxYYXyy {'tilings': 3, 'alive': 1, 'stats': {'u-annulus': 11, 'sector-ok': 1, 'edges': 4, 'cost': 1}}
+GEQCTRL OPEN 2gmax-n -24 xxxxxyxxyxxyXXXYxyyyyXyyXy XXXYxYYxYYXyyXyxxxxxy YYxYYYYXyxxxxxyXXXYxyyyyX {'tilings': 2, 'alive': 1, 'stats': {'closed-ok': 1, 'arc': 1}}
+GEQCTRL OPEN 2gmax-n -22 xxxxxyxxyxxyXXXYxyyyyXyyXy XXXYxYYxYYYXyyXyxxxxxy YYxYYYYXyxxxxxyXXXYxyyyyXY {'tilings': 1, 'alive': 1, 'stats': {'u-annulus': 5, 'identity': 10, 'sector-ok': 1}}
+GEQCTRL OPEN 2gmax-n -1 xxxxxxxxxyXYYXXYYYxyxYxyXYY XYYYxyxYxyXYxYxyXYY xyXYYXXYYYxYXXYYYxyxYxyXyxxyyxY {'tilings': 6, 'alive': 1, 'stats': {'cost': 5, 'sector-ok': 1, 'arc': 23, 'edges': 1}}
+GEQCTRL NA 2gmax-n 1 xxxxxxxxxyXYYXXYYYxyxYxyXYY YYYxyxYxyXYxYxyXYY xxyXYYXXYYYxYXXYYYxyxYxyXyxxyyxY {}
+GEQCTRL NA 2gmax-n 3 xxxxxxxxxyXYYXXYYYxyxYxyXYY YYYxyxYxyXYxYxyXYYx xxxyXYYXXYYYxYXXYYYxyxYxyXyxxyyxY {}
+# geqcontrols (verdict, sign(2 gmax - n)): {('OPEN', -1): 16, ('NA', 1): 2}
