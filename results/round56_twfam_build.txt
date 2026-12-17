@@ -1,0 +1,54 @@
+# Round 56 twfam: survivor 2 (t2 = XXXYXXXYXXYXXYXXYXXYXXY, P' = 5) made explicit.  Logs of the reproduction run (this round).
+# 1. N3 elements with exact rho5phi images (experiments/round56_twfam_h2fold.py; EXTRA = the 'S' lines of
+#    certificates/round56_twfam_s2_n3.txt turned into 'M' lines):
+#    EXTRA=EXTRA.txt RX=1 python3 experiments/round56_twfam_h2fold.py OUT 1 1.1.0 2.2.0 3.3.0 4.4.0
+     after relator 0 (radius 1): 30 generators, 42 vertices (0.0s)
+     after relator 1 (radius 1): 60 generators, 56 vertices (0.0s)
+     after relator 2 (radius 1): 75 generators, 78 vertices (0.0s)
+     after relator 3 (radius 1): 90 generators, 93 vertices (0.0s)
+     after relator 4 (radius 1): 105 generators, 94 vertices (0.0s)
+     after relator 5 (radius 1): 120 generators, 94 vertices (0.0s)
+     after relator 6 (radius 1): 150 generators, 1 vertices (8.5s)
+     radius 1: 150 independent conjugates folded, 1 vertices, subgroup = H2: True (8.5s)
+     Nielsen: all four basis letters after 5 passes, expression lengths [12, 13, 13, 12] (4s)
+     target 1.1.0: 12 conjugates (exponent sum -2), |m| = 644 letters
+     target 2.2.0: 25 conjugates (exponent sum -4), |m| = 1314 letters
+     target 3.3.0: 38 conjugates (exponent sum -4), |m| = 2000 letters
+     target 4.4.0: 50 conjugates (exponent sum -4), |m| = 2630 letters
+   wrote OUT
+   => the 4 M lines are identical to certificates/round56_twfam_s2_n3.txt
+
+# 2. The member (Round 55 exact builder):
+#    EXACT3=1 python3 experiments/round55_twfam_build.py OUT XXXYXXXYXXYXXYXXYXXYXXY:Xy:YxYxx:xxy:xxyx:5 1 0 --m1 0.0 --mw2 certificates/round56_twfam_s2_n3.txt --R 1 --Rg 2
+   spec XXXYXXXYXXYXXYXXYXXYXXY:Xy:YxYxx:xxy:xxyx:5 row (1,0): |w0| = 184, e1 = 1, e2 = 1
+     [side 1] N3 element with rho5-image [0, 0]: 205 letters (31s)
+     [side 2] 490 atoms, radius 1, folded graph: 5 vertices (4.2s)
+     [side 2] h has 144 b, atom word length 101 (130 conjugators tried)
+     [side 1] 250 atoms, radius 1, folded graph: 1 vertices (0.5s)
+     [side 1] h has 72 b, atom word length 57 (130 conjugators tried)
+     member: |w| = 203116, ab = (-7, -3) (36s)
+   MEMBER XXXYXXXYXXYXXYXXYXXYXXY:Xy:YxYxx:xxy:xxyx:5 row (1,0) |w| = 203116 ab = (-7, -3) keys (w in C5, phi(w) in C5, beta(w) in C5) = (True, True, True)
+   => rebuilt word identical to certificates/round56_twfam_members.txt.gz (203116 letters)
+
+# 3. Membership: python3 experiments/round53_twfam_verify.py FILE XXXYXXXYXXYXXYXXYXXYXXY:Xy:YxYxx:xxy:xxyx XXXYXXXYXXYXXYXXYXXYXXY:Yx:XXyXy:XXY:XXYX
+   |w| = 203116, ab = (-7, -3), type = A
+   W_t membership (w in C5, phi(w) in C5): lib (True, True) | R38 fullkey (True, True) | R52 check_keys (True, True)
+   third partner XXXYXXXYXXYXXYXXYXXYXXY with frame (Xy, YxYxx): beta(t2) ~ T5^+-1: True; beta(w) in C5: lib True, R38 True, R52 True
+   third partner XXXYXXXYXXYXXYXXYXXYXXY with frame (Yx, XXyXy): beta(t2) ~ T5^+-1: True; beta(w) in C5: lib True, R38 True, R52 True
+
+# 4. Separation (experiments/round55_twfam_sepfast.py, p <= 13; MAT lines in certificates/round56_twfam_sep.txt.gz):
+   # p = 3: 25 pairs, 2 representations (W = +-I); separating: XXXYXXXYXXYXXYXXYXXYXXY/xxxxxyy 0, XXXYXXXYXXYXXYXXYXXYXXY/XYYYXyy 0, XYYYXyy/xxxxxyy 0 (0s)
+   # p = 5: 121 pairs, 2 representations (W = +-I); separating: XXXYXXXYXXYXXYXXYXXYXXY/xxxxxyy 0, XXXYXXXYXXYXXYXXYXXYXXY/XYYYXyy 0, XYYYXyy/xxxxxyy 0 (0s)
+   # p = 7: 337 pairs, 6 representations (W = +-I); separating: XXXYXXXYXXYXXYXXYXXYXXY/xxxxxyy 0, XXXYXXXYXXYXXYXXYXXYXXY/XYYYXyy 0, XYYYXyy/xxxxxyy 0 (1s)
+   # p = 11: 1321 pairs, 6 representations (W = +-I); separating: XXXYXXXYXXYXXYXXYXXYXXY/xxxxxyy 0, XXXYXXXYXXYXXYXXYXXYXXY/XYYYXyy 0, XYYYXyy/xxxxxyy 0 (7s)
+   # p = 13: 2185 pairs, 24 representations (W = +-I); separating: XXXYXXXYXXYXXYXXYXXYXXY/xxxxxyy 4, XXXYXXXYXXYXXYXXYXXYXXY/XYYYXyy 4, XYYYXyy/xxxxxyy 4 (10s)
+
+# 5. Alexander polynomial: python3 experiments/round56_twfam_alex.py FILE
+   s2_rebuild.txt: |w| = 203116, phi(x), phi(y) = -3, 7; deg Delta = 162, Delta(1) = -1, Delta(-1) = 7, leading 1, const -1
+
+# 6. The proof-recording Todd-Coxeter (negative result): python3 experiments/round56_twfam_mtc.py --selftest
+   rels [[1, 1, 0]] cosets live 10 expected 10 bad entries 0 identities 115
+   rels [[1, 0]] cosets live 1 expected 1 bad entries 0 identities 33
+   rels [[1, 1, 1, 0]] cosets live 60 expected 60 bad entries 0 identities 923
+   rels [[1, 2, 2, 0]] cosets live 5 expected None bad entries 0 identities 211
+   survivor 2 side 2 (<a, b | a^5, b^2, r>, order 10): coset limit at 50000 cosets -- the enumeration does not finish

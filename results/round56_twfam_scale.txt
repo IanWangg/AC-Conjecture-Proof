@@ -1,0 +1,334 @@
+# Round 56 twfam: members at scale.  One block per run of experiments/round56_twfam_scale.py (via round56_twfam_late.sh):
+# the base line, then per prime p the number of members still not fully separated; then the members with a pair not separated
+# up to PMAX (RANK lines: first separating prime for t2/T, t2/t, t/T; reps = number of (A,B) with W -> +-I per prime), and the
+# degree 5-7 permutation test of those members (experiments/round52_en_permsep.cpp; "sep n" = separated in S_n, OPEN = not).
+# Base words: survivor 3 and the XXYXXYXyxxyXY / XXYXXYXXYXyxxyxxyXY members from certificates/round55_twfam_members.txt.gz,
+# the other census members from certificates/round54_twfam_members.txt.gz, TRI3582 from certificates/round52_twfam_tri3582.txt,
+# TRIB9334 from certificates/round53_twfam_trib9334.txt, A262 from results/round52_twfam_A262.txt (all re-found verbatim).
+# Full logs (all RANK lines): results/round56_twfam_scale_logs.txt.gz.  Certificates: certificates/round56_twfam_sep.txt.gz.
+
+== survivor 3 (XXYXYXXYxyxyxxyxyxY_f0_r0), N = 200, seed 1, p <= 53
+# base base_XXYXYXXYxyxyxxyxyxY_f0_r0.txt: |w| = 9800, ab = (-3, -1), t2 = XXYXYXXYxyxyxxyxyxY, frames 4; keys of base True; every insertion lies in N_T cap N_t cap N3 (checked); sample members keys True (0.9s)
+# p = 3: 25 pairs; 200 members tested, 0 fully separated now, 200 remain (0.3s)
+# p = 5: 121 pairs; 200 members tested, 13 fully separated now, 187 remain (0.4s)
+# p = 7: 337 pairs; 187 members tested, 59 fully separated now, 128 remain (0.8s)
+# p = 11: 1321 pairs; 128 members tested, 36 fully separated now, 92 remain (2.1s)
+# p = 13: 2185 pairs; 92 members tested, 24 fully separated now, 68 remain (3.0s)
+# p = 17: 4897 pairs; 68 members tested, 19 fully separated now, 49 remain (4.5s)
+# p = 19: 6841 pairs; 49 members tested, 15 fully separated now, 34 remain (5.5s)
+# p = 23: 12145 pairs; 34 members tested, 8 fully separated now, 26 remain (8.3s)
+# p = 29: 24361 pairs; 26 members tested, 10 fully separated now, 16 remain (13.1s)
+# p = 31: 29761 pairs; 16 members tested, 8 fully separated now, 8 remain (13.9s)
+# p = 37: 50617 pairs; 8 members tested, 3 fully separated now, 5 remain (19.9s)
+# p = 41: 68881 pairs; 5 members tested, 0 fully separated now, 5 remain (22.2s)
+# p = 43: 79465 pairs; 5 members tested, 2 fully separated now, 3 remain (25.0s)
+# p = 47: 103777 pairs; 3 members tested, 1 fully separated now, 2 remain (33.1s)
+# p = 53: 148825 pairs; 2 members tested, 1 fully separated now, 1 remain (50.5s)
+# late members: 1
+RANK 120 |w| = 9902 first (XXYXYXXYxyxyxxyxyxY|xxxxxyy/XXYXYXXYxyxyxxyxyxY|XYYYXyy/XYYYXyy|xxxxxyy) = none none none reps 3:2,5:6,7:8,11:10,13:20,17:18,19:18,23:24,29:38,31:30,37:40,41:48,43:48,47:46,53:54
+  permsep word |W| = 9902 xxxxxyy homs S5:11 S6:19 S7:121
+  permsep: XYYYXyy sep 7 0,2,3,4,5,6,1 1,3,0,4,6,5,2
+  permsep: XXYXYXXYxyxyxxyxyxY sep 7 0,2,3,1,5,6,4 1,2,4,0,3,5,6
+  permsep word |W| = 9902 XYYYXyy homs S5:11 S6:19 S7:121
+  permsep: XXYXYXXYxyxyxxyxyxY sep 7 0,2,3,1,5,6,4 1,2,4,0,3,5,6
+
+== A262, seed 2, p <= 43
+# base base_A262.txt: |w| = 262, ab = (-7, -3), t2 = -, frames 0; keys of base True; every insertion lies in N_T cap N_t (checked); sample members keys True (0.0s)
+# p = 3: 25 pairs; 250 members tested, 44 fully separated now, 206 remain (0.1s)
+# p = 5: 121 pairs; 206 members tested, 27 fully separated now, 179 remain (0.2s)
+# p = 7: 337 pairs; 179 members tested, 71 fully separated now, 108 remain (0.2s)
+# p = 11: 1321 pairs; 108 members tested, 51 fully separated now, 57 remain (0.6s)
+# p = 13: 2185 pairs; 57 members tested, 22 fully separated now, 35 remain (0.6s)
+# p = 17: 4897 pairs; 35 members tested, 10 fully separated now, 25 remain (1.0s)
+# p = 19: 6841 pairs; 25 members tested, 8 fully separated now, 17 remain (1.5s)
+# p = 23: 12145 pairs; 17 members tested, 4 fully separated now, 13 remain (2.0s)
+# p = 29: 24361 pairs; 13 members tested, 4 fully separated now, 9 remain (2.2s)
+# p = 31: 29761 pairs; 9 members tested, 1 fully separated now, 8 remain (2.3s)
+# p = 37: 50617 pairs; 8 members tested, 1 fully separated now, 7 remain (4.2s)
+# p = 41: 68881 pairs; 7 members tested, 5 fully separated now, 2 remain (5.2s)
+# p = 43: 79465 pairs; 2 members tested, 0 fully separated now, 2 remain (4.7s)
+# late members: 2
+RANK 145 |w| = 286 first (XYYYXyy|xxxxxyy) = none reps 3:6,5:8,7:12,11:14,13:20,17:32,19:30,23:24,29:32,31:38,37:50,41:48,43:52
+RANK 189 |w| = 286 first (XYYYXyy|xxxxxyy) = none reps 3:6,5:8,7:12,11:14,13:20,17:32,19:30,23:24,29:32,31:38,37:50,41:48,43:52
+  permsep word |W| = 286 xxxxxyy homs S5:49 S6:239 S7:805
+  permsep: XYYYXyy OPEN
+  permsep word |W| = 286 xxxxxyy homs S5:49 S6:239 S7:805
+  permsep: XYYYXyy OPEN
+
+== TRI3582, seed 2, p <= 43
+# base base_TRI3582.txt: |w| = 3582, ab = (-7, -3), t2 = XYYYYXyyy, frames 1; keys of base True; every insertion lies in N_T cap N_t cap N3 (checked); sample members keys True (0.1s)
+# p = 3: 25 pairs; 250 members tested, 0 fully separated now, 250 remain (0.2s)
+# p = 5: 121 pairs; 250 members tested, 18 fully separated now, 232 remain (0.3s)
+# p = 7: 337 pairs; 232 members tested, 50 fully separated now, 182 remain (0.7s)
+# p = 11: 1321 pairs; 182 members tested, 53 fully separated now, 129 remain (1.7s)
+# p = 13: 2185 pairs; 129 members tested, 26 fully separated now, 103 remain (2.4s)
+# p = 17: 4897 pairs; 103 members tested, 43 fully separated now, 60 remain (4.2s)
+# p = 19: 6841 pairs; 60 members tested, 16 fully separated now, 44 remain (4.0s)
+# p = 23: 12145 pairs; 44 members tested, 19 fully separated now, 25 remain (5.7s)
+# p = 29: 24361 pairs; 25 members tested, 14 fully separated now, 11 remain (8.1s)
+# p = 31: 29761 pairs; 11 members tested, 6 fully separated now, 5 remain (6.5s)
+# p = 37: 50617 pairs; 5 members tested, 3 fully separated now, 2 remain (9.0s)
+# p = 41: 68881 pairs; 2 members tested, 0 fully separated now, 2 remain (8.8s)
+# p = 43: 79465 pairs; 2 members tested, 1 fully separated now, 1 remain (10.6s)
+# late members: 1
+RANK 26 |w| = 3668 first (XYYYYXyyy|xxxxxyy/XYYYYXyyy|XYYYXyy/XYYYXyy|xxxxxyy) = 37P none 37P reps 3:2,5:2,7:6,11:8,13:20,17:18,19:18,23:32,29:32,31:32,37:42,41:48,43:58
+  permsep word |W| = 3668 xxxxxyy homs S5:31 S6:111 S7:463
+  permsep: XYYYXyy OPEN
+  permsep: XYYYYXyyy sep 7 0,2,1,4,5,6,3 1,3,4,2,5,6,0
+  permsep word |W| = 3668 XYYYXyy homs S5:31 S6:111 S7:463
+  permsep: XYYYYXyyy sep 7 0,2,1,4,5,6,3 1,3,4,2,5,6,0
+
+== TRIB9334, seed 2, p <= 43
+# base base_TRIB9334.txt: |w| = 9334, ab = (3, 1), t2 = XXYXXYXXYXXYXyxxyXY, frames 1; keys of base True; every insertion lies in N_T cap N_t cap N3 (checked); sample members keys True (0.1s)
+# p = 3: 25 pairs; 250 members tested, 0 fully separated now, 250 remain (0.2s)
+# p = 5: 121 pairs; 250 members tested, 17 fully separated now, 233 remain (0.4s)
+# p = 7: 337 pairs; 233 members tested, 58 fully separated now, 175 remain (0.8s)
+# p = 11: 1321 pairs; 175 members tested, 63 fully separated now, 112 remain (2.3s)
+# p = 13: 2185 pairs; 112 members tested, 35 fully separated now, 77 remain (3.1s)
+# p = 17: 4897 pairs; 77 members tested, 22 fully separated now, 55 remain (5.2s)
+# p = 19: 6841 pairs; 55 members tested, 17 fully separated now, 38 remain (5.7s)
+# p = 23: 12145 pairs; 38 members tested, 14 fully separated now, 24 remain (8.7s)
+# p = 29: 24361 pairs; 24 members tested, 10 fully separated now, 14 remain (12.6s)
+# p = 31: 29761 pairs; 14 members tested, 7 fully separated now, 7 remain (12.8s)
+# p = 37: 50617 pairs; 7 members tested, 1 fully separated now, 6 remain (19.1s)
+# p = 41: 68881 pairs; 6 members tested, 2 fully separated now, 4 remain (24.6s)
+# p = 43: 79465 pairs; 4 members tested, 3 fully separated now, 1 remain (26.2s)
+# late members: 1
+RANK 228 |w| = 9450 first (XXYXXYXXYXXYXyxxyXY|xxxxxyy/XXYXXYXXYXXYXyxxyXY|XYYYXyy/XYYYXyy|xxxxxyy) = none 3S 3S reps 3:6,5:10,7:12,11:16,13:18,17:22,19:22,23:28,29:34,31:34,37:42,41:48,43:46
+  permsep word |W| = 9450 xxxxxyy homs S5:17 S6:43 S7:85
+  permsep: XYYYXyy OPEN
+  permsep: XXYXXYXXYXXYXyxxyXY OPEN
+  permsep word |W| = 9450 XYYYXyy homs S5:17 S6:43 S7:85
+  permsep: XXYXXYXXYXXYXyxxyXY OPEN
+
+== XXYXYXXYxyxyxxyxyxY_f0_r0, seed 2, p <= 43
+# base base_XXYXYXXYxyxyxxyxyxY_f0_r0.txt: |w| = 9800, ab = (-3, -1), t2 = XXYXYXXYxyxyxxyxyxY, frames 4; keys of base True; every insertion lies in N_T cap N_t cap N3 (checked); sample members keys True (0.7s)
+# p = 3: 25 pairs; 250 members tested, 0 fully separated now, 250 remain (0.2s)
+# p = 5: 121 pairs; 250 members tested, 25 fully separated now, 225 remain (0.5s)
+# p = 7: 337 pairs; 225 members tested, 59 fully separated now, 166 remain (0.6s)
+# p = 11: 1321 pairs; 166 members tested, 46 fully separated now, 120 remain (2.6s)
+# p = 13: 2185 pairs; 120 members tested, 26 fully separated now, 94 remain (3.7s)
+# p = 17: 4897 pairs; 94 members tested, 37 fully separated now, 57 remain (5.7s)
+# p = 19: 6841 pairs; 57 members tested, 16 fully separated now, 41 remain (6.6s)
+# p = 23: 12145 pairs; 41 members tested, 9 fully separated now, 32 remain (10.0s)
+# p = 29: 24361 pairs; 32 members tested, 9 fully separated now, 23 remain (18.5s)
+# p = 31: 29761 pairs; 23 members tested, 8 fully separated now, 15 remain (18.4s)
+# p = 37: 50617 pairs; 15 members tested, 2 fully separated now, 13 remain (22.5s)
+# p = 41: 68881 pairs; 13 members tested, 4 fully separated now, 9 remain (27.7s)
+# p = 43: 79465 pairs; 9 members tested, 5 fully separated now, 4 remain (30.4s)
+# late members: 4
+RANK 26 |w| = 9910 first (XXYXYXXYxyxyxxyxyxY|xxxxxyy/XXYXYXXYxyxyxxyxyxY|XYYYXyy/XYYYXyy|xxxxxyy) = none none none reps 3:2,5:6,7:6,11:12,13:16,17:18,19:20,23:22,29:30,31:30,37:38,41:44,43:42
+RANK 235 |w| = 9940 first (XXYXYXXYxyxyxxyxyxY|xxxxxyy/XXYXYXXYxyxyxxyxyxY|XYYYXyy/XYYYXyy|xxxxxyy) = none 19S 19S reps 3:2,5:6,7:6,11:12,13:14,17:18,19:24,23:24,29:30,31:30,37:38,41:42,43:42
+RANK 156 |w| = 9908 first (XXYXYXXYxyxyxxyxyxY|xxxxxyy/XXYXYXXYxyxyxxyxyxY|XYYYXyy/XYYYXyy|xxxxxyy) = none 7S 7S reps 3:2,5:6,7:10,11:12,13:14,17:20,19:20,23:22,29:34,31:34,37:38,41:42,43:42
+RANK 215 |w| = 9904 first (XXYXYXXYxyxyxxyxyxY|xxxxxyy/XXYXYXXYxyxyxxyxyxY|XYYYXyy/XYYYXyy|xxxxxyy) = 13S none 13S reps 3:2,5:6,7:10,11:10,13:24,17:18,19:18,23:26,29:38,31:32,37:40,41:48,43:50
+  permsep word |W| = 9910 xxxxxyy homs S5:7 S6:11 S7:39
+  permsep: XYYYXyy sep 7 1,0,3,2,5,6,4 1,2,0,4,6,5,3
+  permsep: XXYXYXXYxyxyxxyxyxY sep 7 1,0,3,2,5,6,4 1,2,0,4,6,5,3
+  permsep word |W| = 9910 XYYYXyy homs S5:7 S6:11 S7:39
+  permsep: XXYXYXXYxyxyxxyxyxY OPEN
+  permsep word |W| = 9940 xxxxxyy homs S5:7 S6:21 S7:41
+  permsep: XYYYXyy sep 6 0,2,3,4,5,1 1,4,5,2,0,3
+  permsep: XXYXYXXYxyxyxxyxyxY sep 7 0,2,3,4,5,6,1 1,3,0,6,4,2,5
+  permsep word |W| = 9940 XYYYXyy homs S5:7 S6:21 S7:0
+  permsep: XXYXYXXYxyxyxxyxyxY sep 6 0,2,3,4,5,1 1,4,5,2,0,3
+  permsep word |W| = 9908 xxxxxyy homs S5:7 S6:11 S7:73
+  permsep: XYYYXyy sep 7 0,2,3,1,5,6,4 1,4,2,6,0,3,5
+  permsep: XXYXYXXYxyxyxxyxyxY sep 7 0,1,3,4,5,6,2 2,3,1,4,5,6,0
+  permsep word |W| = 9908 XYYYXyy homs S5:7 S6:11 S7:73
+  permsep: XXYXYXXYxyxyxxyxyxY sep 7 0,1,3,4,5,6,2 2,3,1,4,5,6,0
+  permsep word |W| = 9904 xxxxxyy homs S5:7 S6:11 S7:89
+  permsep: XYYYXyy sep 7 1,2,0,4,5,6,3 2,3,6,4,0,5,1
+  permsep: XXYXYXXYxyxyxxyxyxY sep 7 1,2,0,4,5,6,3 2,3,6,4,0,5,1
+  permsep word |W| = 9904 XYYYXyy homs S5:7 S6:11 S7:89
+  permsep: XXYXYXXYxyxyxxyxyxY sep 7 1,2,0,4,5,6,3 2,3,6,4,0,5,1
+
+== XYYXYYXyxyyxy_f0_r0, seed 2, p <= 43
+# base base_XYYXYYXyxyyxy_f0_r0.txt: |w| = 11018, ab = (-3, -1), t2 = XYYXYYXyxyyxy, frames 4; keys of base True; every insertion lies in N_T cap N_t cap N3 (checked); sample members keys True (0.4s)
+# p = 3: 25 pairs; 150 members tested, 0 fully separated now, 150 remain (0.2s)
+# p = 5: 121 pairs; 150 members tested, 16 fully separated now, 134 remain (0.2s)
+# p = 7: 337 pairs; 134 members tested, 40 fully separated now, 94 remain (0.4s)
+# p = 11: 1321 pairs; 94 members tested, 27 fully separated now, 67 remain (1.3s)
+# p = 13: 2185 pairs; 67 members tested, 27 fully separated now, 40 remain (1.5s)
+# p = 17: 4897 pairs; 40 members tested, 13 fully separated now, 27 remain (2.7s)
+# p = 19: 6841 pairs; 27 members tested, 5 fully separated now, 22 remain (3.6s)
+# p = 23: 12145 pairs; 22 members tested, 8 fully separated now, 14 remain (5.2s)
+# p = 29: 24361 pairs; 14 members tested, 4 fully separated now, 10 remain (9.0s)
+# p = 31: 29761 pairs; 10 members tested, 2 fully separated now, 8 remain (9.5s)
+# p = 37: 50617 pairs; 8 members tested, 4 fully separated now, 4 remain (15.7s)
+# p = 41: 68881 pairs; 4 members tested, 2 fully separated now, 2 remain (19.2s)
+# p = 43: 79465 pairs; 2 members tested, 1 fully separated now, 1 remain (24.4s)
+# late members: 1
+RANK 98 |w| = 11096 first (XYYXYYXyxyyxy|xxxxxyy/XYYXYYXyxyyxy|XYYYXyy/XYYYXyy|xxxxxyy) = 3S none 3S reps 3:6,5:12,7:12,11:18,13:20,17:26,19:24,23:28,29:36,31:38,37:44,41:52,43:50
+  permsep word |W| = 11096 xxxxxyy homs S5:49 S6:0 S7:0
+  permsep: XYYYXyy sep 5 0,2,3,4,1 1,2,3,0,4
+  permsep: XYYXYYXyxyyxy sep 5 0,1,2,4,3 1,3,4,0,2
+  permsep word |W| = 11096 XYYYXyy homs S5:49 S6:0 S7:0
+  permsep: XYYXYYXyxyyxy sep 5 0,1,2,4,3 1,3,4,0,2
+
+== XXYXXYXyxxyXY_f3_r0, seed 2, p <= 43
+# base base_XXYXXYXyxxyXY_f3_r0.txt: |w| = 15284, ab = (3, 1), t2 = XXYXXYXyxxyXY, frames 4; keys of base True; every insertion lies in N_T cap N_t cap N3 (checked); sample members keys True (0.5s)
+# p = 3: 25 pairs; 150 members tested, 0 fully separated now, 150 remain (0.1s)
+# p = 5: 121 pairs; 150 members tested, 14 fully separated now, 136 remain (0.2s)
+# p = 7: 337 pairs; 136 members tested, 45 fully separated now, 91 remain (0.4s)
+# p = 11: 1321 pairs; 91 members tested, 28 fully separated now, 63 remain (1.5s)
+# p = 13: 2185 pairs; 63 members tested, 15 fully separated now, 48 remain (2.0s)
+# p = 17: 4897 pairs; 48 members tested, 17 fully separated now, 31 remain (3.2s)
+# p = 19: 6841 pairs; 31 members tested, 12 fully separated now, 19 remain (4.5s)
+# p = 23: 12145 pairs; 19 members tested, 8 fully separated now, 11 remain (7.6s)
+# p = 29: 24361 pairs; 11 members tested, 5 fully separated now, 6 remain (11.0s)
+# p = 31: 29761 pairs; 6 members tested, 2 fully separated now, 4 remain (10.6s)
+# p = 37: 50617 pairs; 4 members tested, 2 fully separated now, 2 remain (21.4s)
+# p = 41: 68881 pairs; 2 members tested, 1 fully separated now, 1 remain (25.9s)
+# p = 43: 79465 pairs; 1 members tested, 1 fully separated now, 0 remain (33.4s)
+# late members: 0
+
+== XXYXXYXyxxyXY_f2_r0, seed 2, p <= 43
+# base base_XXYXXYXyxxyXY_f2_r0.txt: |w| = 16306, ab = (-3, -1), t2 = XXYXXYXyxxyXY, frames 4; keys of base True; every insertion lies in N_T cap N_t cap N3 (checked); sample members keys True (0.6s)
+# p = 3: 25 pairs; 150 members tested, 0 fully separated now, 150 remain (0.1s)
+# p = 5: 121 pairs; 150 members tested, 20 fully separated now, 130 remain (0.3s)
+# p = 7: 337 pairs; 130 members tested, 57 fully separated now, 73 remain (0.6s)
+# p = 11: 1321 pairs; 73 members tested, 22 fully separated now, 51 remain (1.4s)
+# p = 13: 2185 pairs; 51 members tested, 14 fully separated now, 37 remain (1.9s)
+# p = 17: 4897 pairs; 37 members tested, 14 fully separated now, 23 remain (3.2s)
+# p = 19: 6841 pairs; 23 members tested, 5 fully separated now, 18 remain (4.1s)
+# p = 23: 12145 pairs; 18 members tested, 7 fully separated now, 11 remain (6.9s)
+# p = 29: 24361 pairs; 11 members tested, 2 fully separated now, 9 remain (11.2s)
+# p = 31: 29761 pairs; 9 members tested, 4 fully separated now, 5 remain (12.5s)
+# p = 37: 50617 pairs; 5 members tested, 2 fully separated now, 3 remain (21.2s)
+# p = 41: 68881 pairs; 3 members tested, 0 fully separated now, 3 remain (27.1s)
+# p = 43: 79465 pairs; 3 members tested, 2 fully separated now, 1 remain (28.2s)
+# late members: 1
+RANK 62 |w| = 16416 first (XXYXXYXyxxyXY|xxxxxyy/XXYXXYXyxxyXY|XYYYXyy/XYYYXyy|xxxxxyy) = none none none reps 3:2,5:6,7:6,11:10,13:14,17:20,19:22,23:32,29:30,31:30,37:38,41:42,43:54
+  permsep word |W| = 16416 xxxxxyy homs S5:7 S6:27 S7:38
+  permsep: XYYYXyy sep 7 1,2,3,4,5,6,0 1,6,5,2,3,0,4
+  permsep: XXYXXYXyxxyXY sep 7 1,2,3,4,5,6,0 1,6,5,2,3,0,4
+  permsep word |W| = 16416 XYYYXyy homs S5:7 S6:27 S7:38
+  permsep: XXYXXYXyxxyXY sep 7 1,2,3,4,5,6,0 1,6,5,2,3,0,4
+
+== XXYXXYXyxxyXY_f0_r0, seed 2, p <= 43
+# base base_XXYXXYXyxxyXY_f0_r0.txt: |w| = 19134, ab = (3, 1), t2 = XXYXXYXyxxyXY, frames 4; keys of base True; every insertion lies in N_T cap N_t cap N3 (checked); sample members keys True (0.3s)
+# p = 3: 25 pairs; 150 members tested, 0 fully separated now, 150 remain (0.1s)
+# p = 5: 121 pairs; 150 members tested, 9 fully separated now, 141 remain (0.2s)
+# p = 7: 337 pairs; 141 members tested, 45 fully separated now, 96 remain (0.3s)
+# p = 11: 1321 pairs; 96 members tested, 32 fully separated now, 64 remain (1.0s)
+# p = 13: 2185 pairs; 64 members tested, 22 fully separated now, 42 remain (1.4s)
+# p = 17: 4897 pairs; 42 members tested, 12 fully separated now, 30 remain (2.4s)
+# p = 19: 6841 pairs; 30 members tested, 7 fully separated now, 23 remain (2.9s)
+# p = 23: 12145 pairs; 23 members tested, 9 fully separated now, 14 remain (5.4s)
+# p = 29: 24361 pairs; 14 members tested, 8 fully separated now, 6 remain (11.7s)
+# p = 31: 29761 pairs; 6 members tested, 0 fully separated now, 6 remain (12.1s)
+# p = 37: 50617 pairs; 6 members tested, 2 fully separated now, 4 remain (22.8s)
+# p = 41: 68881 pairs; 4 members tested, 2 fully separated now, 2 remain (22.8s)
+# p = 43: 79465 pairs; 2 members tested, 1 fully separated now, 1 remain (29.4s)
+# late members: 1
+RANK 118 |w| = 19214 first (XXYXXYXyxxyXY|xxxxxyy/XXYXXYXyxxyXY|XYYYXyy/XYYYXyy|xxxxxyy) = none none none reps 3:2,5:6,7:6,11:12,13:20,17:18,19:20,23:32,29:38,31:34,37:38,41:50,43:60
+  permsep word |W| = 19214 xxxxxyy homs S5:15 S6:27 S7:107
+  permsep: XYYYXyy sep 7 1,2,0,4,5,6,3 0,3,6,4,2,1,5
+  permsep: XXYXXYXyxxyXY sep 7 1,2,0,4,5,6,3 0,3,6,4,2,1,5
+  permsep word |W| = 19214 XYYYXyy homs S5:15 S6:27 S7:107
+  permsep: XXYXXYXyxxyXY OPEN
+
+== Follow-ups of the late members (experiments/round56_twfam_escalate.py; census per prime: representations with W -> +-I,
+   irreducible ones (tr[x,y] != 2), of dihedral type (tr x = tr y = 0, binary dihedral image, never separating) and other; MAT lines
+   are in certificates/round56_twfam_sep.txt.gz)
+-- TRI3582 seed 2 #26 (pair t/T)
+   # p = 3: reps 2, irreducible 0 (dihedral type 0, other 0); separating XYYYXyy/xxxxxyy 0 (0s)
+   # p = 5: reps 2, irreducible 0 (dihedral type 0, other 0); separating XYYYXyy/xxxxxyy 0 (0s)
+   # p = 7: reps 6, irreducible 0 (dihedral type 0, other 0); separating XYYYXyy/xxxxxyy 0 (0s)
+   # p = 11: reps 8, irreducible 0 (dihedral type 0, other 0); separating XYYYXyy/xxxxxyy 0 (1s)
+   # p = 13: reps 20, irreducible 6 (dihedral type 6, other 0); separating XYYYXyy/xxxxxyy 0 (1s)
+   # p = 17: reps 18, irreducible 0 (dihedral type 0, other 0); separating XYYYXyy/xxxxxyy 0 (2s)
+   # p = 19: reps 18, irreducible 0 (dihedral type 0, other 0); separating XYYYXyy/xxxxxyy 0 (3s)
+   # p = 23: reps 32, irreducible 10 (dihedral type 10, other 0); separating XYYYXyy/xxxxxyy 0 (5s)
+   # p = 29: reps 32, irreducible 6 (dihedral type 6, other 0); separating XYYYXyy/xxxxxyy 0 (10s)
+   # p = 31: reps 32, irreducible 0 (dihedral type 0, other 0); separating XYYYXyy/xxxxxyy 0 (13s)
+   MAT line written (p = 37, kind P, pair XYYYXyy/xxxxxyy)
+   # p = 37: reps 42, irreducible 4 (dihedral type 0, other 4); separating XYYYXyy/xxxxxyy 4 (26s)
+-- TRIB9334 seed 2 #228 (pair t2/T)
+   MAT line written (p = 47, kind S, pair XXYXXYXXYXXYXyxxyXY/xxxxxyy)
+   # p = 47: reps 56, irreducible 8 (dihedral type 0, other 8); separating XXYXXYXXYXXYXyxxyXY/xxxxxyy 4 (101s)
+-- A262 seed 2 #145 = A286 (pair t/T)
+   # p = 47: 103777 pairs, 58 representations (W = +-I); separating: XYYYXyy/xxxxxyy 8 (8s)
+-- survivor 3 seed 2 #26 (pair t/t2)
+   MAT line written (p = 47, kind S, pair XYYYXyy/XXYXYXXYxyxyxxyxyxY)
+   # p = 47: reps 52, irreducible 4 (dihedral type 0, other 4); separating XYYYXyy/XXYXYXXYxyxyxxyxyxY 4 (104s)
+-- survivor 3 seed 1 #101
+   MAT line written (p = 53, kind P, pair XXYXYXXYxyxyxxyxyxY/xxxxxyy)
+   MAT line written (p = 53, kind P, pair XXYXYXXYxyxyxxyxyxY/XYYYXyy)
+   MAT line written (p = 53, kind P, pair XYYYXyy/xxxxxyy)
+   # p = 53: reps 58, irreducible 4 (dihedral type 0, other 4); separating XXYXYXXYxyxyxxyxyxY/xxxxxyy 4, XXYXYXXYxyxyxxyxyxY/XYYYXyy 4, XYYYXyy/xxxxxyy 4 (128s)
+-- survivor 3 seed 1 #143
+   MAT line written (p = 47, kind S, pair XXYXYXXYxyxyxxyxyxY/xxxxxyy)
+   MAT line written (p = 47, kind S, pair XXYXYXXYxyxyxxyxyxY/XYYYXyy)
+   MAT line written (p = 47, kind S, pair XYYYXyy/xxxxxyy)
+   # p = 47: reps 56, irreducible 8 (dihedral type 0, other 8); separating XXYXYXXYxyxyxxyxyxY/xxxxxyy 8, XXYXYXXYxyxyxxyxyxY/XYYYXyy 8, XYYYXyy/xxxxxyy 8 (97s)
+-- survivor 3 seed 2 #235
+   MAT line written (p = 19, kind S, pair XXYXYXXYxyxyxxyxyxY/XYYYXyy)
+   MAT line written (p = 19, kind S, pair XYYYXyy/xxxxxyy)
+   # p = 19: reps 24, irreducible 4 (dihedral type 0, other 4); separating XXYXYXXYxyxyxxyxyxY/XYYYXyy 4, XYYYXyy/xxxxxyy 4 (6s)
+-- survivor 3 seed 2 #156
+   MAT line written (p = 7, kind S, pair XXYXYXXYxyxyxxyxyxY/XYYYXyy)
+   MAT line written (p = 7, kind S, pair XYYYXyy/xxxxxyy)
+   # p = 7: reps 10, irreducible 4 (dihedral type 0, other 4); separating XXYXYXXYxyxyxxyxyxY/XYYYXyy 4, XYYYXyy/xxxxxyy 4 (1s)
+-- survivor 3 seed 2 #215
+   MAT line written (p = 13, kind S, pair XXYXYXXYxyxyxxyxyxY/xxxxxyy)
+   MAT line written (p = 13, kind S, pair XYYYXyy/xxxxxyy)
+   # p = 13: reps 24, irreducible 10 (dihedral type 6, other 4); separating XXYXYXXYxyxyxxyxyxY/xxxxxyy 2, XYYYXyy/xxxxxyy 2 (2s)
+-- TRIB9334 seed 2 #228 (pairs t2/t, t/T)
+   MAT line written (p = 3, kind S, pair XXYXXYXXYXXYXyxxyXY/XYYYXyy)
+   MAT line written (p = 3, kind S, pair XYYYXyy/xxxxxyy)
+   # p = 3: reps 6, irreducible 4 (dihedral type 0, other 4); separating XXYXXYXXYXXYXyxxyXY/XYYYXyy 2, XYYYXyy/xxxxxyy 2 (0s)
+-- XXYXXYXyxxyXY f0 seed 2 #118 (pair t/t2)
+   # p = 47: reps 46, irreducible 0 (dihedral type 0, other 0); separating XYYYXyy/XXYXXYXyxxyXY 0 (151s)
+   # p = 53: reps 54, irreducible 0 (dihedral type 0, other 0); separating XYYYXyy/XXYXXYXyxxyXY 0 (169s)
+-- survivor 3 seed 1 #120 (census)
+   # p = 37: reps 40, irreducible 0 (dihedral type 0, other 0); separating XXYXYXXYxyxyxxyxyxY/xxxxxyy 0, XXYXYXXYxyxyxxyxyxY/XYYYXyy 0, XYYYXyy/xxxxxyy 0 (28s)
+   # p = 41: reps 48, irreducible 6 (dihedral type 6, other 0); separating XXYXYXXYxyxyxxyxyxY/xxxxxyy 0, XXYXYXXYxyxyxxyxyxY/XYYYXyy 0, XYYYXyy/xxxxxyy 0 (34s)
+   # p = 43: reps 48, irreducible 6 (dihedral type 6, other 0); separating XXYXYXXYxyxyxxyxyxY/xxxxxyy 0, XXYXYXXYxyxyxxyxyxY/XYYYXyy 0, XYYYXyy/xxxxxyy 0 (27s)
+   # p = 47: reps 46, irreducible 0 (dihedral type 0, other 0); separating XXYXYXXYxyxyxxyxyxY/xxxxxyy 0, XXYXYXXYxyxyxxyxyxY/XYYYXyy 0, XYYYXyy/xxxxxyy 0 (32s)
+   # p = 53: reps 54, irreducible 0 (dihedral type 0, other 0); separating XXYXYXXYxyxyxxyxyxY/xxxxxyy 0, XXYXYXXYxyxyxxyxyxY/XYYYXyy 0, XYYYXyy/xxxxxyy 0 (59s)
+
+== Alexander polynomials (experiments/round56_twfam_alex.py): |Delta(-1)| = 1 means no binary dihedral characters;
+   (|Delta(-1)| - 1)/2 binary dihedral characters otherwise
+   survivor 3 base: |w| = 9800, phi(x), phi(y) = -1, 3; deg Delta = 35, Delta(1) = -1, Delta(-1) = -5, leading 2, const 2
+   S3 s1 #120: |w| = 9902, phi(x), phi(y) = -1, 3; deg Delta = 35, Delta(1) = -1, Delta(-1) = 7, leading 2, const 2
+   S3 s1 #101: |w| = 9900, phi(x), phi(y) = -1, 3; deg Delta = 35, Delta(1) = -1, Delta(-1) = 7, leading 2, const 2
+   S3 s1 #143: |w| = 9914, phi(x), phi(y) = -1, 3; deg Delta = 35, Delta(1) = -1, Delta(-1) = -1, leading 2, const 2
+   S3 s2 #26: |w| = 9910, phi(x), phi(y) = -1, 3; deg Delta = 35, Delta(1) = -1, Delta(-1) = -1, leading 2, const 2
+   S3 s2 #235: |w| = 9940, phi(x), phi(y) = -1, 3; deg Delta = 35, Delta(1) = -1, Delta(-1) = -17, leading 2, const 2
+   S3 s2 #156: |w| = 9908, phi(x), phi(y) = -1, 3; deg Delta = 38, Delta(1) = -1, Delta(-1) = 17, leading 2, const 1
+   S3 s2 #215: |w| = 9904, phi(x), phi(y) = -1, 3; deg Delta = 35, Delta(1) = -1, Delta(-1) = 7, leading 2, const 2
+   TRI3582 base: |w| = 3582, phi(x), phi(y) = -3, 7; deg Delta = 199, Delta(1) = -1, Delta(-1) = 73, leading -1, const -1
+   TRI3582 s2 #26: |w| = 3668, phi(x), phi(y) = -3, 7; deg Delta = 199, Delta(1) = -1, Delta(-1) = 77, leading -1, const -1
+   TRIB9334 base: |w| = 9334, phi(x), phi(y) = -1, 3; deg Delta = 57, Delta(1) = 1, Delta(-1) = 13, leading 1, const 1
+   TRIB9334 s2 #228: |w| = 9450, phi(x), phi(y) = -1, 3; deg Delta = 57, Delta(1) = 1, Delta(-1) = 1, leading 1, const 1
+   A262 base: |w| = 262, phi(x), phi(y) = -3, 7; deg Delta = 31, Delta(1) = -1, Delta(-1) = 11, leading -2, const -1
+   A286 (A262 s2 #145): |w| = 286, phi(x), phi(y) = -3, 7; deg Delta = 31, Delta(1) = -1, Delta(-1) = 9, leading -2, const -1
+   XXYXXYXyxxyXY f0 base: |w| = 19134, phi(x), phi(y) = -1, 3; deg Delta = 54, Delta(1) = 1, Delta(-1) = -65, leading -2, const -2
+   XXYXXYXyxxyXY f0 s2 #118: |w| = 19214, phi(x), phi(y) = -1, 3; deg Delta = 54, Delta(1) = 1, Delta(-1) = -77, leading -2, const -2
+
+== Epimorphisms onto small simple groups (GAP GQuotients + IsConjugate, experiments/round56_twfam_gquot.g); hardest pair of each member
+-- XXYXXYXyxxyXY f0 seed 2 #118, U = t, V = t2
+   # PSL(2,8): 0 epimorphisms, 0 separating XYYYXyy / XXYXXYXyxxyXY (48273 ms)
+   # PSL(2,16): 0 epimorphisms, 0 separating XYYYXyy / XXYXXYXyxxyXY (37841 ms)
+   # PSL(2,9): 0 epimorphisms, 0 separating XYYYXyy / XXYXXYXyxxyXY (11269 ms)
+   # PSL(2,25): 0 epimorphisms, 0 separating XYYYXyy / XXYXXYXyxxyXY (39940 ms)
+   # PSL(2,27): 0 epimorphisms, 0 separating XYYYXyy / XXYXXYXyxxyXY (21532 ms)
+   # PSL(2,32): 0 epimorphisms, 0 separating XYYYXyy / XXYXXYXyxxyXY (70715 ms)
+   # PSL(3,3): 1 epimorphisms, 1 separating XYYYXyy / XXYXXYXyxxyXY (17640 ms)
+   # PSU(3,3): 1 epimorphisms, 1 separating XYYYXyy / XXYXXYXyxxyXY (7618 ms)
+-- S3 s1 #120, t/T
+   # PSL(3,3): 1 epimorphisms, 1 separating XYYYXyy / xxxxxyy (27174 ms)
+   # PSU(3,3): 0 epimorphisms, 0 separating XYYYXyy / xxxxxyy (11415 ms)
+-- A286, t/T
+   # PSL(3,3): 0 epimorphisms, 0 separating XYYYXyy / xxxxxyy (923 ms)
+   # PSU(3,3): 2 epimorphisms, 2 separating XYYYXyy / xxxxxyy (773 ms)
+-- TRIB9334 s2 #228, t2/T
+   # PSL(3,3): 2 epimorphisms, 1 separating XXYXXYXXYXXYXyxxyXY / xxxxxyy ( 26085 ms)
+   # PSU(3,3): 0 epimorphisms, 0 separating XXYXXYXXYXXYXyxxyXY / xxxxxyy ( 11090 ms)
+-- S3 s2 #26, t/t2
+   # PSL(3,3): 0 epimorphisms, 0 separating XYYYXyy / XXYXYXXYxyxyxxyxyxY ( 25965 ms)
+   # PSU(3,3): 2 epimorphisms, 2 separating XYYYXyy / XXYXYXXYxyxyxxyxyxY ( 12356 ms)
+-- TRI3582 s2 #26, t/T
+   # PSL(3,3): 1 epimorphisms, 1 separating XYYYXyy / xxxxxyy (7803 ms)
+   # PSU(3,3): 1 epimorphisms, 1 separating XYYYXyy / xxxxxyy (3338 ms)

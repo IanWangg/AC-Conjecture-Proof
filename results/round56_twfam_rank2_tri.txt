@@ -1,0 +1,76 @@
+# Round 56 twfam: rank-2 quotients, three pairs at once, along the TRI3582 seed-2 insertion run (first 61 of 250 members;
+# the GAP job was stopped by its time limit).  Members: w_i = cred(w0 . n_i), w0 = TRI3582 (certificates/round53_twfam_*; see
+# results/round56_twfam_scale.txt), n_i = the insertion (last field).  t2 = XYYYYXyyy; pairs in order t2/T, t2/t, t/T.
+# For each member and H in (PSL(3,3), PSU(3,3)): the list of epimorphisms G_w ->> H (up to Aut(H)), each as a 0/1 string
+# (k-th digit 1 iff it separates pair k).  SL2first = first separating prime p <= 43 per pair (RANK lines of the run).
+# Run: gap -q -o 2g DRIVER.g < /dev/null; DRIVER: WFILE := "words.txt";;
+#   PAIRS := [["XYYYYXyyy", "xxxxxyy"], ["XYYYYXyyy", "XYYYXyy"], ["XYYYXyy", "xxxxxyy"]];;
+#   GROUPS := [["PSL33", PSL(3,3)], ["PSU33", PSU(3,3)]];; Read("experiments/round56_twfam_gquot_pairs.g");
+# Label: computed (GAP only, one implementation).
+#
+# Summary: members 61; with an epimorphism: 39; pairs (t2/T, t2/t, t/T) separated: [34, 26, 35]; all three: 19 (one epimorphism separating all three: 17); all three by PSL(3,3) alone: 7, by PSU(3,3) alone: 13
+# members whose last SL(2) prime is >= 29 (or none): [(11, ['29S', '29S', '31P'], True), (15, ['17P', '29S', '17P'], False), (26, ['37P', 'none', '37P'], True), (35, ['17S', '29P', '17S'], False), (44, ['7P', '29P', '7P'], True), (48, ['31S', '7P', '7P'], False), (50, ['17P', '29S', '17P'], True)]
+# separation patterns over all epimorphisms: {'000': 2, '011': 9, '101': 19, '110': 5, '111': 22}
+#
+# i |w| PSL33:[...] PSU33:[...] SL2first time n_i
+0 3644 PSL33:[101,111,011,111] PSU33:[111] SL2first=7P/17P/7P 10367ms XyxxxxxyyXYYYXXXXXXYYxYXyyyXYYYXyyxxxxxxyyyxYYXXXXXYYYxyyyyxYx
+1 3678 PSL33:[] PSU33:[111,111] SL2first=5S/5S/11P 9996ms YxYYYYXyyyXXYxxxxxxyyXYXYYYXyyyxYYXXXXXXYYYxyyyxyyxxYYYxyyyyXYYXYYYXyyyxxxxxxyyXYYYxyyyxyxYYXXXXXXyy
+2 3648 PSL33:[] PSU33:[110] SL2first=23P/23P/23S 10251ms yxxxxyyXYYYXXXXXXYYxyyyxYYYYXyyyXXYYYXyyxxxxxxyyyxYYXXXXYYYxyyyyxY
+3 3688 PSL33:[111] PSU33:[] SL2first=3S/5S/3S 10696ms YXYxxxxxyyyxyyyXYYYXYXYYYXXXXXyxyxyyyxYYYXYYXYYYYXyyyyyxyyyXYYYXYXYxxxxxyyyxyxyyyxYYYXYYYXXXXXYYYYxyyyyxyyxy
+4 3696 PSL33:[] PSU33:[] SL2first=5S/5S/11P 10762ms yxyyyXXYYYYXyyyxYYYYxxxxyyxyyXyXYYYXyxYYXYYXXXXyyXYxyyyxYxyyXYYYxyyyyxxYYXyXYYYXyxYYxxxxyyxyyXYxyyyxYxYYXYYXXXXyXY
+5 3660 PSL33:[111] PSU33:[111,101] SL2first=7S/11P/7S 10389ms XyxxxxxxyyXXYYYXyyxYYXXXXXXYYxYXyyyXYYYXyyxxxxxxyyXYYxyyyxxYYXXXXXXYYYxyyyyxYx
+6 3670 PSL33:[011] PSU33:[101] SL2first=11S/11S/11S 10299ms xxxxxxyyxyXYYYXyXYYXXXXYxyyyxYXXXXXYYYYXyyyxxxxyXYYYXyxxxxyyxYxyyyxYXYYXXXXXXXXYYYxyyyyxxx
+7 3638 PSL33:[] PSU33:[] SL2first=7P/7S/7P 9902ms xxxxxyyXYYYXXXXXXYYxYXyyyXYYYXyyxxxxxxyyyxYYXXXXXYYYxyyyyx
+8 3656 PSL33:[111,111,011] PSU33:[] SL2first=11S/11S/23P 10501ms xyxxxxyyxYYYXyyXXYYXXXYYxyyyxYYYXyyyXYXYYYXyyxxxyyxxYYxyyyXYYXXXyxYYYxyyyXYX
+9 3676 PSL33:[] PSU33:[111] SL2first=5P/5P/5P 11113ms XYxYYYYXyyyXXYxxxxxyXXYYYXyyxYXXXXXYXYYxyyyxxyyxxYYYxyyyyXYYXXYYYXyyxyxxxxxyXYYxyyyxxYXXXXXyyx
+10 3666 PSL33:[] PSU33:[101] SL2first=11S/13P/11S 10614ms XyxxxxxyxyXYYYXyXYXXXXXYxYxyyyxYXXYYYYXyyyxyXYYYXyXyxxxxxyxYxyyyxYXYXXXXXYYYYxyyyyxx
+11 3680 PSL33:[] PSU33:[111] SL2first=29S/29S/31P 10301ms yxYXXYxxxxxyyyxYYYXyyXXYYYXXXXXyxxYYxyyyxyyXYYYYXyXYYYXyyXXYxxxxxyyyxxYYxyyyXYYYXXXXXyxxYxyyyyxYXY
+12 3638 PSL33:[] PSU33:[] SL2first=11S/11S/11S 9702ms xxxxxyyXYYYXXXXXXYYxyyyxYYYYXyyyXXYYYXyyxxxxxxyyyxYYXXXXYYYxyyyy
+13 3660 PSL33:[] PSU33:[011,110,111] SL2first=23P/23P/23S 10477ms YxxYXXXYYYYXyyyxxyxxxxxxyyXYYYXXXXXXYYxyyXXYYYxyyyyxxxYYXyyxxxxxxyyyxYYXXXXXXXXy
+14 3676 PSL33:[] PSU33:[] SL2first=5S/5S/11P 10106ms xYxxxxxxyyXyxYYYXyyXXYxYYXXXXXXyxxYYxyyyXyXYYYYXyyxYYYXyyXXYxxxxxxyyXyxxYYxyyyXYxYYXXXXXXYxyyyyxYX
+15 3678 PSL33:[] PSU33:[110] SL2first=17P/29S/17P 10571ms YxxxxxxyyXYXXYYYXyyxyxYYXXXXXXYXYYxyyyxxyyXYYYYXyXXYYYXyyxyxxxxxxyyXYXYYxyyyxxyxYYXXXXXXYYxyyyyx
+16 3674 PSL33:[111] PSU33:[] SL2first=7P/7P/23S 10407ms YxxxxxxyyXYYXYYYXyyyyxYYXXXXXXYYYYxyyyxYYYXyyyXYXYYYXyyyyxxxxxxyyXYYYYxyyyxyyxYYXXXXXXYxYYYxyyyyyy
+17 3680 PSL33:[] PSU33:[011] SL2first=5S/5S/11P 10514ms YXXYYYYXyyxxxxxxyyXyxYYYXyyXXYxYYXXXXXXyxxYYxyyyXYYYxyyyyxxYYYXyyXXYxxxxxxyyXyxxYYxyyyXYxYYXXXXXXyxy
+18 3652 PSL33:[000] PSU33:[] SL2first=7S/23S/7S 9797ms YxYXYYYYXyyyyxxxYYYXyyXXXXYYXYYxyyyxxYYxyyyyxYXXYYYXyyxyyxxxxYYxyyyXXXXy
+19 3644 PSL33:[] PSU33:[] SL2first=17S/17S/17S 9620ms xxxxxxxxyyXYYYXXXXXXYYxyyyXXYYYYXyyyxYYYXyyxxxxxxyyyxYYXXXXXXXYYYxyyyy
+20 3644 PSL33:[] PSU33:[] SL2first=7S/7S/7S 10387ms xxxyyXYYYXXXXXXYYxyyyxxYYYYXyyyXXXYYYXyyxxxxxxyyyxYYXXXYYYxyyyyx
+21 3662 PSL33:[111] PSU33:[] SL2first=19P/19P/19P 10429ms xYXYxxxxxyyXYYYXXXXXXYYxyyyxyXYXYYYYXyyyyxYXYYYXyyxxxxxxyyyxYYXXXXXyXYYYYxyyyyxyxxyX
+22 3688 PSL33:[] PSU33:[] SL2first=5S/5S/11P 10111ms xxxxxyyyXYXYYYXyyyxYYYXXXXXyXYYYxyyyxyxYxYXXYYYYXyyyxyXyXYXYYYXyyyxYxxxxxyyyXYYYxyyyxyxYYYXXXXYXYYYxyyyyxxyX
+23 3664 PSL33:[] PSU33:[111] SL2first=7S/7S/7S 10572ms YXYXyXXYYYYXyyyxYxYxxxxyyXYYYXXXXXyxYYxyyyXyXYYYxyyyyxxYxYYYXyyXYxxxxxyyyxYYXXXXyyxy
+24 3672 PSL33:[101] PSU33:[] SL2first=13P/13S/13S 9481ms xxyxxxxxyyxYXYYYXyyyXYYXXXXYYYxyyyxyXXYYYYXyyyxYXYYYXyyyxxxxyyxYYYxyyyxyXYYXXXXXYYYxyyyyxYXX
+25 3700 PSL33:[] PSU33:[] SL2first=3S/11P/3S 10009ms yyyyXYxxxxxyyyxYxYYXyyXYXyXYYYXXXXXyxYxyxYYxyyXYXyXYYYYXyyxyxYYXyyXYXyXYxxxxxyyyxYxyxYYxyyXyXYYYXXXXXyxYYXYYxyyyyxYxYY
+26 3668 PSL33:[101] PSU33:[111] SL2first=37P/none/37P 10156ms YXYYYYXyyyXYxxxxxxyyXXYYYXyyxYYXXXXXXYYxyyyxyxYYYxyyyXYYYXyyxxxxxxyyXYYxyyyxxYYXXXXXXyxy
+27 3646 PSL33:[] PSU33:[011] SL2first=5S/11S/5S 10735ms yXyxxxxxyyXYYYXXXXXXYYxYXyyyXYYYXyyxxxxxxyyyxYYXXXXXYYYxyyyyxYxY
+28 3680 PSL33:[101] PSU33:[] SL2first=17S/17S/17S 10216ms yXXYYYYXyyyxYXYxxxxxyyXXYYYXyyxYYXXXXXXYYxyyyxxyxyXYYYxyyyyxxYXYXXYYYXyyxxxxxxyyXYYxyyyxxYYXXXXXyx
+29 3680 PSL33:[101] PSU33:[] SL2first=5S/5S/11P 9959ms yyyxxxxyyxYXXYYYXyyxyXYYXXXXYXYYxyyyxxxyXYYYYXyyXXXYYYXyyxyxxxxyyxYXYYxyyyxxyXYYXXXXYxYYxyyyyxYXYY
+30 3670 PSL33:[101] PSU33:[] SL2first=11S/17S/11S 9835ms yXYYYYXyyXyxxxxxyxYXYYYXyyyXYXXXXXYxYYYxyyyxYxyyyyxYYXYYYXyyyXyxxxxxyxYYYxyyyxyXYXXXXXYx
+31 3660 PSL33:[000] PSU33:[111,110] SL2first=3S/7P/3S 10411ms XyXYYYYXyyxxxxxxxyyXXYYYXyyxYYXXXXXXYYxyxyyyyxYYYYXyyxxxxxxyyXYYxyyyxxYYXXXXXX
+32 3676 PSL33:[101] PSU33:[] SL2first=5S/5S/11P 10617ms YXYYYYXyyyyxyxxxxyyxYXXyyXYYYxyXYYXXXXYXyyyxYYxYYYYxyyyyxyXyyXYYYxyxxxxyyxYXyyyxYYxxyXYYXXXXYX
+33 3672 PSL33:[] PSU33:[] SL2first=5S/5S/7P 10174ms XXYYYXyyyxxxxyXYXYYYXyyyxYXXXXXYXYYYxyyyxyxyxYYYxyyyXYXYYYXyyyxyxxxxxyXYYYxyyyxyxYXXXXXYxx
+34 3646 PSL33:[] PSU33:[] SL2first=5P/7S/5P 10442ms xxxxyyXYYYXXXXXyxYYxyyXXYYYYXyyyxYYXyyXYxxxxxyyyxYYXXXXXYYYxyyyyxx
+35 3662 PSL33:[] PSU33:[] SL2first=17S/29P/17S 10477ms XyxxxxxYYXyyXYXXXXXYxYYxyyyxYXXYYYYXyyyxyXYYYXyyXyxxxxxyxYYxyyXXXXXYxYXYYYxyyyyxxy
+36 3714 PSL33:[] PSU33:[] SL2first=11P/11P/11P 10303ms xxxYXYYYYXyyyyXYYxxxxxyyyyXXYYXYYYXyyyyxxYYYYXXXXXyyXXYYYYxyyyxyyxxxYYYYxyyyyxyXXXYYXYYYXyyyyxxYYxxxxxyyyyXXYYYYxyyyxyyxxYYYYXXXXXyyXX
+37 3654 PSL33:[] PSU33:[101] SL2first=23P/23P/23P 10484ms xxxxxyyXYYYXXXXXyxYYxyyXXXXYYYYXyyyxxxYYXyyXYxxxxxyyyxYYXXXXXXXYYYxyyyyxxx
+38 3654 PSL33:[] PSU33:[101] SL2first=17S/17S/17S 10664ms xxxxYYXyyXYXXXXXYxYYxyyyxyXYYYYXyyXYYYXyyXyxxxxxyxYYxyyXXXXXYxYYxyyyyxYXyx
+39 3640 PSL33:[] PSU33:[] SL2first=7S/7P/7P 10694ms XYXYYYYXyyyxxxxYXyyXYYXXXXYYxyyyxYYYxyXyyxxxxyyxYYxyXXXXyx
+40 3662 PSL33:[] PSU33:[] SL2first=19S/19S/19S 10294ms YxxxyyxYXYYYXyyyXYYXXXXYYYxyyyxyyXYYYYXyXYYYXyyyxxxxyyxYYYxyyyxyXYYXXXXYYxyyyyxYxy
+41 3690 PSL33:[] PSU33:[101] SL2first=23S/23S/23S 10333ms XXyXXYYYYXyyyxxxxxxxyyXYYXYYYXyyyyxYYXXXXXXYYYYxyyyxyyXYYYxyyyyxxYYXYYYXyyyyxxxxxxyyXYYYYxyyyxyyxYYXXXXXXYxx
+42 3676 PSL33:[] PSU33:[101] SL2first=17P/17P/17P 10317ms XXXXYYYYXyyyxxxxxxxyyXYYYYXyyXyxYYXXXXXXYxYYxyyyyXYYYxyyyyxxYYYYXyyXyxxxxxxyyXYxYYxyyyyxYYXXXX
+43 3676 PSL33:[] PSU33:[] SL2first=13S/7P/7P 10893ms YxYxxxxxyyyxyXYYYXyXYYYXXXXXyxYxyyyxYXXXYYYYXyyyxxyXYYYXyXYxxxxxyyyxYxyyyxYXYYYXXXXXyXYYYxyyyyxy
+44 3688 PSL33:[] PSU33:[111] SL2first=7P/29P/7P 10237ms YXYYXYYYYXyyyyxxxxyyxyxYXYYYXyyyXYXYYXXXXyxYYYxyyyxyXYYYYYxyyyyxyyxYXYYYXyyyXYxxxxyyxyxYYYxyyyxyXYXYYXXXXyxy
+45 3678 PSL33:[110] PSU33:[] SL2first=17P/17P/17S 9905ms yyxxxxxxyyXXYYYXyyxYYXXXXXXYYxyyyxYXXyXYYYYXyyxxyXYYYXyyxxxxxxyyXYYxyyyxxYYXXXXXXYXXYYxyyyyxYxxY
+46 3656 PSL33:[] PSU33:[011] SL2first=3S/23P/3S 10466ms yyXYYYYXyyyxxxxxyyyXYYYXYXXXXXYxyyyxYYYYxyyyyxyXYYYXyxxxxxyxyyyxYYYXXXXXYY
+47 3668 PSL33:[] PSU33:[] SL2first=13S/13S/13S 9960ms XXXYYYYXyyyxxxxxxyxyXYYYXyXYXXXXXYxYxyyyxYXyXYYYxyyyyxxYxyXYYYXyXyxxxxxyxYxyyyxYXYXXXX
+48 3694 PSL33:[] PSU33:[] SL2first=31S/7P/7P 10056ms YYxxYxxxxxyyyXXXXyXYYYXyxxxxYYYXXXXXyXXXXYxyyyxYYYYYXyyyXyXYYYXyxxxxYxxxxxyyyXXXXYxyyyxYxxxxYYYXXXXXyXXXYYYxyyyyxxyy
+49 3692 PSL33:[] PSU33:[111] SL2first=13S/7P/7P 10752ms YYYxxxxxxyyXXXXYYYXyyxxxYYXXXXXXXXYYxyyyxxxYxYXYYYYXyyyyXyXXXYYYXyyxxxxxxxxyyXXXYYxyyyxxxxYYXXXXXXYxYYYYxyyyyxyXyyyy
+50 3634 PSL33:[101,011] PSU33:[] SL2first=17P/29S/17P 10386ms xxxxYXyyXYYXXXXYYxYXyyyXYYYXyyxxxxyyxYYxyXXXXYYYxyyyyx
+51 3672 PSL33:[] PSU33:[] SL2first=7P/7S/7P 10491ms XyxxxxxyxyXYYYXyXYXXXXXYxYxyyyxxYXYYYYXyyyyXXYYYXyXyxxxxxyxYxyyyxYXYXXXXXYxyxYYYYxyyyyxyXY
+52 3668 PSL33:[] PSU33:[101] SL2first=5S/5S/11P 11942ms yXYYYYXyyXXyxxxxxyxxYYYXyyXXXYXXXXXYxxxYYxyxyyyyxYYYYXyyXXXyxxxxxyxxxYYxyyyXXYXXXXXYxx
+53 3644 PSL33:[] PSU33:[] SL2first=7S/11P/7S 10903ms xYYYXyyyxxxxyXYYYXyXXXXXYYYxyyyxyxYYYxyyyXYYYXyyyxxxxxYxyyyxYXXXXXYX
+54 3666 PSL33:[101] PSU33:[111] SL2first=3S/17S/3S 10252ms xxxxxyyxyXYYYXyXYYXXXXYxyyyxYXyXXYYYYXyyyxYxyXYYYXyxxxxyyxYxyyyxYXYYXXXXXyXYYYxyyyyxxY
+55 3692 PSL33:[] PSU33:[] SL2first=3S/13P/3S 10428ms XYYXXYYYYXyyyxyyxyxxxxxxyyXYXXYYYXyyxyxYYXXXXXXYXYYxyyyxYYXYYYxyyyyxxyyXYYYXyyxyxxxxxxyyXYXYYxyyyxxyxYYXXXXXXY
+56 3662 PSL33:[] PSU33:[] SL2first=3S/23P/3S 9284ms XYYYYXyyyxxxxxyyXyXYYYXyxYYXXXXXXYxyyyxYxYYYxyyyyyXYYYXyxxxxxxyyXYxyyyxYxYYXXXXX
+57 3656 PSL33:[] PSU33:[111] SL2first=7S/13S/7S 10805ms YYYYXyyyXXYxxxxxyyyXYYYXYXXXXXYxyyyxxxYYYxyyyyXXYYYXyxxxxxyxyyyxYYYXXXXXyx
+58 3656 PSL33:[] PSU33:[] SL2first=5S/13P/5S 10292ms xyXXYYYYXyyyxYxxxxyyXYYYXXXXXXYYxyyyxxyXYYYxyyyyxxYXXYYYXyyxxxxxxyyyxYYXXXXX
+59 3696 PSL33:[] PSU33:[011] SL2first=11S/17P/11S 9730ms yXXYXXYYYYXyyyxyxYxxxyyxxyXYYXYYYXyyyyxYXXYYXXXyXYYYYxyyyxyXYYYxyyyyxxYXYYYXyyyyxYxxxyyxxyXYYYYxyyyxyyxYXXYYXXXyxY
+60 3694 PSL33:[101] PSU33:[101] SL2first=13S/13S/13S 10692ms yXYYxxxxyyxyyXYYXyyXYxYYXYYXXXXyyXyxYYxyyxxxYXYYYYXyyyyXXXYYXyyXYxYYxxxxyyxyyXyxYYxyyxYYXYYXXXXyyxxYYYYxyyyyxyXY
