@@ -1,0 +1,666 @@
+# Round 57 en: raw outputs for research/round-57-en.md (scratch: /tmp/claude-0/s/481689775154/scratchpad/en57)
+
+################ A. Cl(10,6) segment 3: pipeline log (experiments/round57_en_pipe.sh n10c6seg03 ...)
+start n10c6seg03 Thu Dec 17 04:35:47 UTC 2026
+PSL 3-37 done Thu Dec 17 04:45:16 UTC 2026
+fam/n10c6seg03.s1.in classes 3103 pairs 20107
+refl s0 done Thu Dec 17 04:45:19 UTC 2026
+S5-S7 done Thu Dec 17 04:51:17 UTC 2026
+fam/n10c6seg03.s2.in classes 2167 pairs 9273
+PSL 41-73 done Thu Dec 17 05:03:45 UTC 2026
+fam/n10c6seg03.s3.in classes 65 pairs 347
+S8 done Thu Dec 17 05:05:18 UTC 2026
+fam/n10c6seg03.s4.in classes 40 pairs 96
+PSL 79-139 done Thu Dec 17 05:08:51 UTC 2026
+fam/n10c6seg03.final.in classes 4 pairs 4
+DONE n10c6seg03 Thu Dec 17 05:08:51 UTC 2026
+
+################ A1. tally (python3 experiments/round54_en_tally.py fam n10c6seg03)
+n10c6seg03: candidates 640014
+  PSL p<=37: separated 619907, open 20107 (decisive 18000, R in D 2107)
+  S5-S7: separated 10834, open 9273 (decisive 7808, R in D 1465)
+  PSL 41-73: separated 8926, open 347 (decisive 292, R in D 55)
+  S8: separated 251, open 96 (decisive 66, R in D 30)
+  PSL 79-139: separated 92, open 4 (decisive 0, R in D 4)
+  decisive pairs open after stage 0: 18000 by P [('19', 984), ('5', 17016)]
+  separating stage of the decisive pairs (after stage 0): [('S5', 2769), ('S6', 2367), ('S7', 5056), ('S8', 226), ('p41', 3074), ('p43', 1335), ('p47', 1202), ('p53', 691), ('p59', 608), ('p61', 261), ('p67', 244), ('p71', 60), ('p73', 41), ('p79', 3), ('p83', 5), ('p89', 12), ('p97', 1), ('p101', 1), ('p107', 38), ('p113', 1), ('p137', 5)]
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXYYYYYXYYYXYxyyyxyyyxyyyyy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXyyyyyxyyyxyyyxYXYYYXYYYYY XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXyyXyxyyyxyyyyxYYXYYYXYxYY XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXYYxYXYYYXYYxyyyyxyyyxyXyy XXXYxxY ('inD', '5')
+
+################ A2. certificate checks (round53_en_pslcheck.py, round52_en_permcheck.py on certificates/round57_en_*_n10c6seg03.txt.gz)
+# chk_psl_n10c6seg03.log
+certificates verified 628925, failed 0, open lines 20458
+# chk_perm_n10c6seg03.log
+certificates verified 11085, failed 0, open lines 9369
+
+################ A3. final survivors and their hidden reflections (fam/n10c6seg03.final.in, .final.refl.out)
+xxxxxxxxxxyXXXXXXXXXYYYYYXYYYXYxyyyxyyyxyyyyy xyXYYYXYYYXyxyyy XXXYxxY
+xxxxxxxxxxyXXXXXXXXXyyyyyxyyyxyyyxYXYYYXYYYYY xyXYYYXYYYXyxyyy XXXYxxY
+xxxxxxxxxxyXXXXXXXXXyyXyxyyyxyyyyxYYXYYYXYxYY xyXYYYXYYYXyxyyy XXXYxxY
+xxxxxxxxxxyXXXXXXXXXYYxYXYYYXYYxyyyyxyyyxyXyy xyXYYYXYYYXyxyyy XXXYxxY
+xxxxxxxxxxyXXXXXXXXXYYYYYXYYYXYxyyyxyyyxyyyyy XXXYxxY P 5 inD 1 outD 0 R 1,-1,0,-1
+xxxxxxxxxxyXXXXXXXXXyyyyyxyyyxyyyxYXYYYXYYYYY XXXYxxY P 5 inD 1 outD 0 R 1,-1,0,-1
+xxxxxxxxxxyXXXXXXXXXyyXyxyyyxyyyyxYYXYYYXYxYY XXXYxxY P 5 inD 1 outD 0 R 1,-1,0,-1
+xxxxxxxxxxyXXXXXXXXXYYxYXYYYXYYxyyyyxyyyxyXyy XXXYxxY P 5 inD 1 outD 0 R 1,-1,0,-1
+
+################ B. level 1/3 on the survivors (EN56=$E experiments/round56_en_l3drive.sh fam/n10c6seg03.final.in s03)
+s03_001 xxxxxxxxxxyXXXXXXXXXYYYYYXYYYXYxyyyxyyyxyyyyy xyXYYYXYYYXyxyyy XXXYxxY
+s03_002 xxxxxxxxxxyXXXXXXXXXyyyyyxyyyxyyyxYXYYYXYYYYY xyXYYYXYYYXyxyyy XXXYxxY
+s03_003 xxxxxxxxxxyXXXXXXXXXyyXyxyyyxyyyyxYYXYYYXYxYY xyXYYYXYYYXyxyyy XXXYxxY
+s03_004 xxxxxxxxxxyXXXXXXXXXYYxYXYYYXYYxyyyyxyyyxyXyy xyXYYYXYYYXyxyyy XXXYxxY
+# s03_001.epi: GQuotients images with a level-1 separation
+EPI 97 M11 deg 11 order 7920 sep 1 C x [ 0, 7, 8, 1, 10, 2, 5, 4, 9, 6, 3 ] y 
+EPI 99 M11 deg 11 order 7920 sep 1 C x [ 2, 9, 5, 6, 0, 1, 4, 10, 7, 8, 3 ] y 
+# s03_002.epi: GQuotients images with a level-1 separation
+# s03_003.epi: GQuotients images with a level-1 separation
+EPI 12 PSU(3,3) deg 91 order 6048 sep 1 C x [ 0, 8, 7, 6, 3, 1, 4, 9, 5, 2, 
+# s03_004.epi: GQuotients images with a level-1 separation
+# s03_001.log: bases with a level-3 certificate (SEP); control t = s never SEP
+TWFOX epi7_S7 |base| 5040 modules 31 with H1 > 0: m0:l2,d1,h
+TWFOX epi8_A8 |base| 20160 modules 21 with H1 > 0: m0:l2,d1,
+TWFOX epi9_A8 |base| 20160 modules 21 with H1 > 0: m0:l2,d1,
+TWFOX epi10_A8 |base| 20160 modules 21 with H1 > 0: m0:l2,d1
+TWFOX epi13_S8 |base| 40320 modules 18 with H1 > 0: m0:l2,d1
+TWFOX epi19_PSL(2,13) |base| 1092 modules 12 with H1 > 0: m0
+TWFOX epi97_M11 |base| 7920 modules 16 with H1 > 0: m0:l2,d1
+TWFOX epi98_M11 |base| 7920 modules 16 with H1 > 0: m0:l2,d1
+TWFOX epi99_M11 |base| 7920 modules 16 with H1 > 0: m0:l2,d1
+  control SEP lines: 0
+# s03_002.log: bases with a level-3 certificate (SEP); control t = s never SEP
+TWFOX epi1_A7 |base| 2520 modules 23 with H1 > 0: m0:l2,d1,h
+TWFOX epi2_A7 |base| 2520 modules 23 with H1 > 0: m0:l2,d1,h
+TWFOX epi4_A7 |base| 2520 modules 23 with H1 > 0: m0:l2,d1,h
+TWFOX epi5_A7 |base| 2520 modules 23 with H1 > 0: m0:l2,d1,h
+TWFOX epi7_S7 |base| 5040 modules 31 with H1 > 0: m0:l2,d1,h
+TWFOX epi13_S7 |base| 5040 modules 31 with H1 > 0: m0:l2,d1,
+TWFOX epi27_S8 |base| 40320 modules 18 with H1 > 0: m0:l2,d1
+TWFOX epi40_S8 |base| 40320 modules 18 with H1 > 0: m0:l2,d1
+TWFOX epi41_S8 |base| 40320 modules 18 with H1 > 0: m0:l2,d1
+TWFOX epi62_PSU(3,3) |base| 6048 modules 13 with H1 > 0: m0:
+TWFOX epi63_PSU(3,3) |base| 6048 modules 13 with H1 > 0: m0:
+TWFOX epi64_M11 |base| 7920 modules 16 with H1 > 0: m0:l2,d1
+  control SEP lines: 0
+# s03_003.log: bases with a level-3 certificate (SEP); control t = s never SEP
+TWFOX epi1_S7 |base| 5040 modules 31 with H1 > 0: m0:l2,d1,h
+TWFOX epi4_PSL(2,13) |base| 1092 modules 12 with H1 > 0: m0:
+TWFOX epi5_PSL(2,17) |base| 2448 modules 10 with H1 > 0: m0:
+TWFOX epi11_PSL(3,3) |base| 5616 modules 14 with H1 > 0: m0:
+TWFOX epi12_PSU(3,3) |base| 6048 modules 13 with H1 > 0: m0:
+TWFOX epi13_M11 |base| 7920 modules 16 with H1 > 0: m0:l2,d1
+  control SEP lines: 0
+# s03_004.log: bases with a level-3 certificate (SEP); control t = s never SEP
+TWFOX epi1_S7 |base| 5040 modules 31 with H1 > 0: m0:l2,d1,h
+TWFOX epi3_S7 |base| 5040 modules 31 with H1 > 0: m0:l2,d1,h
+TWFOX epi4_S8 |base| 40320 modules 18 with H1 > 0: m0:l2,d1,
+TWFOX epi13_PSL(2,17) |base| 2448 modules 10 with H1 > 0: m0
+TWFOX epi16_PSL(2,19) |base| 3420 modules 8 with H1 > 0: m0:
+TWFOX epi19_PSL(2,19) |base| 3420 modules 8 with H1 > 0: m0:
+TWFOX epi30_PSL(2,23) |base| 6072 modules 10 with H1 > 0: m0
+TWFOX epi54_PSL(2,31) |base| 14880 modules 6 with H1 > 0: m0
+TWFOX epi59_PSL(2,31) |base| 14880 modules 6 with H1 > 0: m0
+TWFOX epi64_PSL(3,3) |base| 5616 modules 14 with H1 > 0: m0:
+TWFOX epi65_PSU(3,3) |base| 6048 modules 13 with H1 > 0: m0:
+  control SEP lines: 0
+
+################ B1. checker: python3 experiments/round56_en_twcheck.py certificates/round57_en_twfox_n10c6seg03.txt
+TWFOXCERT epi7_S7 ['xxxxxxxxxxyXXXXXXXXXYYYYYXYYYXYxyyyxyyyxyyyyy'] xyXYYYXYYYXyxyyy |M| 5040 modules 3 candidates 1 conjugator blocks (or empty signs) verified 48 failed 0
+TWFOXCERT epi8_A8 ['xxxxxxxxxxyXXXXXXXXXYYYYYXYYYXYxyyyxyyyxyyyyy'] xyXYYYXYYYXyxyyy |M| 20160 modules 2 candidates 1 conjugator blocks (or empty signs) verified 30 failed 0
+TWFOXCERT epi9_A8 ['xxxxxxxxxxyXXXXXXXXXYYYYYXYYYXYxyyyxyyyxyyyyy'] xyXYYYXYYYXyxyyy |M| 20160 modules 3 candidates 1 conjugator blocks (or empty signs) verified 24 failed 0
+TWFOXCERT epi10_A8 ['xxxxxxxxxxyXXXXXXXXXYYYYYXYYYXYxyyyxyyyxyyyyy'] xyXYYYXYYYXyxyyy |M| 20160 modules 2 candidates 1 conjugator blocks (or empty signs) verified 30 failed 0
+TWFOXCERT epi13_S8 ['xxxxxxxxxxyXXXXXXXXXYYYYYXYYYXYxyyyxyyyxyyyyy'] xyXYYYXYYYXyxyyy |M| 40320 modules 2 candidates 1 conjugator blocks (or empty signs) verified 20 failed 0
+TWFOXCERT epi19_PSL(2,13) ['xxxxxxxxxxyXXXXXXXXXYYYYYXYYYXYxyyyxyyyxyyyyy'] xyXYYYXYYYXyxyyy |M| 1092 modules 2 candidates 1 conjugator blocks (or empty signs) verified 26 failed 0
+TWFOXCERT epi97_M11 ['xxxxxxxxxxyXXXXXXXXXYYYYYXYYYXYxyyyxyyyxyyyyy'] xyXYYYXYYYXyxyyy |M| 7920 modules 0 candidates 1 conjugator blocks (or empty signs) verified 2 failed 0
+TWFOXCERT epi98_M11 ['xxxxxxxxxxyXXXXXXXXXYYYYYXYYYXYxyyyxyyyxyyyyy'] xyXYYYXYYYXyxyyy |M| 7920 modules 3 candidates 1 conjugator blocks (or empty signs) verified 16 failed 0
+TWFOXCERT epi99_M11 ['xxxxxxxxxxyXXXXXXXXXYYYYYXYYYXYxyyyxyyyxyyyyy'] xyXYYYXYYYXyxyyy |M| 7920 modules 0 candidates 1 conjugator blocks (or empty signs) verified 2 failed 0
+TWFOXCERT epi1_A7 ['xxxxxxxxxxyXXXXXXXXXyyyyyxyyyxyyyxYXYYYXYYYYY'] xyXYYYXYYYXyxyyy |M| 2520 modules 2 candidates 1 conjugator blocks (or empty signs) verified 8 failed 0
+TWFOXCERT epi2_A7 ['xxxxxxxxxxyXXXXXXXXXyyyyyxyyyxyyyxYXYYYXYYYYY'] xyXYYYXYYYXyxyyy |M| 2520 modules 2 candidates 1 conjugator blocks (or empty signs) verified 10 failed 0
+TWFOXCERT epi4_A7 ['xxxxxxxxxxyXXXXXXXXXyyyyyxyyyxyyyxYXYYYXYYYYY'] xyXYYYXYYYXyxyyy |M| 2520 modules 1 candidates 1 conjugator blocks (or empty signs) verified 8 failed 0
+TWFOXCERT epi5_A7 ['xxxxxxxxxxyXXXXXXXXXyyyyyxyyyxyyyxYXYYYXYYYYY'] xyXYYYXYYYXyxyyy |M| 2520 modules 3 candidates 1 conjugator blocks (or empty signs) verified 24 failed 0
+TWFOXCERT epi7_S7 ['xxxxxxxxxxyXXXXXXXXXyyyyyxyyyxyyyxYXYYYXYYYYY'] xyXYYYXYYYXyxyyy |M| 5040 modules 2 candidates 1 conjugator blocks (or empty signs) verified 12 failed 0
+TWFOXCERT epi13_S7 ['xxxxxxxxxxyXXXXXXXXXyyyyyxyyyxyyyxYXYYYXYYYYY'] xyXYYYXYYYXyxyyy |M| 5040 modules 2 candidates 1 conjugator blocks (or empty signs) verified 20 failed 0
+TWFOXCERT epi27_S8 ['xxxxxxxxxxyXXXXXXXXXyyyyyxyyyxyyyxYXYYYXYYYYY'] xyXYYYXYYYXyxyyy |M| 40320 modules 2 candidates 1 conjugator blocks (or empty signs) verified 192 failed 0
+TWFOXCERT epi40_S8 ['xxxxxxxxxxyXXXXXXXXXyyyyyxyyyxyyyxYXYYYXYYYYY'] xyXYYYXYYYXyxyyy |M| 40320 modules 2 candidates 1 conjugator blocks (or empty signs) verified 20 failed 0
+TWFOXCERT epi41_S8 ['xxxxxxxxxxyXXXXXXXXXyyyyyxyyyxyyyxYXYYYXYYYYY'] xyXYYYXYYYXyxyyy |M| 40320 modules 2 candidates 1 conjugator blocks (or empty signs) verified 16 failed 0
+TWFOXCERT epi62_PSU(3,3) ['xxxxxxxxxxyXXXXXXXXXyyyyyxyyyxyyyxYXYYYXYYYYY'] xyXYYYXYYYXyxyyy |M| 6048 modules 1 candidates 1 conjugator blocks (or empty signs) verified 8 failed 0
+TWFOXCERT epi63_PSU(3,3) ['xxxxxxxxxxyXXXXXXXXXyyyyyxyyyxyyyxYXYYYXYYYYY'] xyXYYYXYYYXyxyyy |M| 6048 modules 1 candidates 1 conjugator blocks (or empty signs) verified 12 failed 0
+TWFOXCERT epi64_M11 ['xxxxxxxxxxyXXXXXXXXXyyyyyxyyyxyyyxYXYYYXYYYYY'] xyXYYYXYYYXyxyyy |M| 7920 modules 2 candidates 1 conjugator blocks (or empty signs) verified 10 failed 0
+TWFOXCERT epi1_S7 ['xxxxxxxxxxyXXXXXXXXXyyXyxyyyxyyyyxYYXYYYXYxYY'] xyXYYYXYYYXyxyyy |M| 5040 modules 1 candidates 1 conjugator blocks (or empty signs) verified 12 failed 0
+TWFOXCERT epi4_PSL(2,13) ['xxxxxxxxxxyXXXXXXXXXyyXyxyyyxyyyyxYYXYYYXYxYY'] xyXYYYXYYYXyxyyy |M| 1092 modules 2 candidates 1 conjugator blocks (or empty signs) verified 14 failed 0
+TWFOXCERT epi5_PSL(2,17) ['xxxxxxxxxxyXXXXXXXXXyyXyxyyyxyyyyxYYXYYYXYxYY'] xyXYYYXYYYXyxyyy |M| 2448 modules 2 candidates 1 conjugator blocks (or empty signs) verified 18 failed 0
+TWFOXCERT epi11_PSL(3,3) ['xxxxxxxxxxyXXXXXXXXXyyXyxyyyxyyyyxYYXYYYXYxYY'] xyXYYYXYYYXyxyyy |M| 5616 modules 2 candidates 1 conjugator blocks (or empty signs) verified 18 failed 0
+TWFOXCERT epi12_PSU(3,3) ['xxxxxxxxxxyXXXXXXXXXyyXyxyyyxyyyyxYYXYYYXYxYY'] xyXYYYXYYYXyxyyy |M| 6048 modules 0 candidates 1 conjugator blocks (or empty signs) verified 2 failed 0
+TWFOXCERT epi13_M11 ['xxxxxxxxxxyXXXXXXXXXyyXyxyyyxyyyyxYYXYYYXYxYY'] xyXYYYXYYYXyxyyy |M| 7920 modules 1 candidates 1 conjugator blocks (or empty signs) verified 8 failed 0
+TWFOXCERT epi1_S7 ['xxxxxxxxxxyXXXXXXXXXYYxYXYYYXYYxyyyyxyyyxyXyy'] xyXYYYXYYYXyxyyy |M| 5040 modules 1 candidates 1 conjugator blocks (or empty signs) verified 24 failed 0
+TWFOXCERT epi3_S7 ['xxxxxxxxxxyXXXXXXXXXYYxYXYYYXYYxyyyyxyyyxyXyy'] xyXYYYXYYYXyxyyy |M| 5040 modules 1 candidates 1 conjugator blocks (or empty signs) verified 24 failed 0
+TWFOXCERT epi4_S8 ['xxxxxxxxxxyXXXXXXXXXYYxYXYYYXYYxyyyyxyyyxyXyy'] xyXYYYXYYYXyxyyy |M| 40320 modules 2 candidates 1 conjugator blocks (or empty signs) verified 24 failed 0
+TWFOXCERT epi13_PSL(2,17) ['xxxxxxxxxxyXXXXXXXXXYYxYXYYYXYYxyyyyxyyyxyXyy'] xyXYYYXYYYXyxyyy |M| 2448 modules 1 candidates 1 conjugator blocks (or empty signs) verified 16 failed 0
+TWFOXCERT epi16_PSL(2,19) ['xxxxxxxxxxyXXXXXXXXXYYxYXYYYXYYxyyyyxyyyxyXyy'] xyXYYYXYYYXyxyyy |M| 3420 modules 2 candidates 1 conjugator blocks (or empty signs) verified 18 failed 0
+TWFOXCERT epi19_PSL(2,19) ['xxxxxxxxxxyXXXXXXXXXYYxYXYYYXYYxyyyyxyyyxyXyy'] xyXYYYXYYYXyxyyy |M| 3420 modules 2 candidates 1 conjugator blocks (or empty signs) verified 18 failed 0
+TWFOXCERT epi30_PSL(2,23) ['xxxxxxxxxxyXXXXXXXXXYYxYXYYYXYYxyyyyxyyyxyXyy'] xyXYYYXYYYXyxyyy |M| 6072 modules 1 candidates 1 conjugator blocks (or empty signs) verified 24 failed 0
+TWFOXCERT epi54_PSL(2,31) ['xxxxxxxxxxyXXXXXXXXXYYxYXYYYXYYxyyyyxyyyxyXyy'] xyXYYYXYYYXyxyyy |M| 14880 modules 1 candidates 1 conjugator blocks (or empty signs) verified 32 failed 0
+TWFOXCERT epi59_PSL(2,31) ['xxxxxxxxxxyXXXXXXXXXYYxYXYYYXYYxyyyyxyyyxyXyy'] xyXYYYXYYYXyxyyy |M| 14880 modules 1 candidates 1 conjugator blocks (or empty signs) verified 30 failed 0
+TWFOXCERT epi64_PSL(3,3) ['xxxxxxxxxxyXXXXXXXXXYYxYXYYYXYYxyyyyxyyyxyXyy'] xyXYYYXYYYXyxyyy |M| 5616 modules 1 candidates 1 conjugator blocks (or empty signs) verified 13 failed 0
+TWFOXCERT epi65_PSU(3,3) ['xxxxxxxxxxyXXXXXXXXXYYxYXYYYXYYxyyyyxyyyxyXyy'] xyXYYYXYYYXyxyyy |M| 6048 modules 2 candidates 1 conjugator blocks (or empty signs) verified 32 failed 0
+certificates in file 38 all valid
+
+################ B2. level-1 Lean generator (round56_en_lev1lean.py s03_cases.txt '{tag}.epi')
+# s03_001 M11 epi 97 degree 11 k 1 nfix t^k 2 nfix s^k 1
+# s03_002 no level-1 fixed-point separation
+# s03_003 PSU(3,3) epi 12 degree 91 k 1 nfix t^k 3 nfix s^k 0
+# s03_004 no level-1 fixed-point separation
+
+################ C. affine actions: fixed points of t^k, s^k (py/affperm.py on the certificates)
+== l3/s03_002.cert (py/affperm.py, max 70000 points)
+epi1_A7 t=XXXYxxY mod=m2 l=2 d=14 pts=16384: nfix t^k / s^k k=1..6: [0, 0, 0, 0, 0, 0] / [0, 0, 0, 0, 0, 0]  separating k: []
+epi1_A7 t=XXXYxxY mod=m12 l=5 d=6 pts=15625: nfix t^k / s^k k=1..6: [0, 0, 0, 0, 25, 0] / [0, 0, 0, 0, 25, 0]  separating k: []
+epi2_A7 t=XXXYxxY mod=m5 l=2 d=20: 1048576 points, skipped
+epi2_A7 t=XXXYxxY mod=m12 l=5 d=6 pts=15625: nfix t^k / s^k k=1..6: [0, 0, 0, 0, 0, 0] / [0, 0, 0, 0, 0, 0]  separating k: []
+epi4_A7 t=XXXYxxY mod=m3 l=2 d=4 pts=16: nfix t^k / s^k k=1..6: [2, 4, 2, 16, 2, 4] / [0, 0, 0, 0, 0, 0]  separating k: [1, 2, 3, 4, 5]
+epi5_A7 t=XXXYxxY mod=m1 l=2 d=6 pts=64: nfix t^k / s^k k=1..6: [0, 0, 0, 16, 0, 0] / [0, 0, 0, 16, 0, 0]  separating k: []
+epi5_A7 t=XXXYxxY mod=m5 l=2 d=20: 1048576 points, skipped
+epi5_A7 t=XXXYxxY mod=m14 l=5 d=15: 30517578125 points, skipped
+epi7_S7 t=XXXYxxY mod=m3 l=2 d=8 pts=256: nfix t^k / s^k k=1..6: [0, 0, 0, 16, 0, 0] / [0, 0, 0, 16, 0, 0]  separating k: []
+epi7_S7 t=XXXYxxY mod=m7 l=3 d=13: 1594323 points, skipped
+epi13_S7 t=XXXYxxY mod=m5 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi13_S7 t=XXXYxxY mod=m13 l=5 d=8: 390625 points, skipped
+epi27_S8 t=XXXYxxY mod=m1 l=2 d=6 pts=64: nfix t^k / s^k k=1..6: [0, 16, 0, 64, 0, 16] / [0, 16, 0, 64, 0, 16]  separating k: []
+epi27_S8 t=XXXYxxY mod=m3 l=2 d=8 pts=256: nfix t^k / s^k k=1..6: [4, 16, 4, 256, 4, 16] / [0, 0, 0, 0, 0, 0]  separating k: [1, 2, 3, 4, 5]
+epi40_S8 t=XXXYxxY mod=m4 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi40_S8 t=XXXYxxY mod=m9 l=5 d=7: 78125 points, skipped
+epi41_S8 t=XXXYxxY mod=m4 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi41_S8 t=XXXYxxY mod=m6 l=3 d=13: 1594323 points, skipped
+epi62_PSU(3,3) t=XXXYxxY mod=m9 l=5 d=21: 476837158203125 points, skipped
+epi63_PSU(3,3) t=XXXYxxY mod=m2 l=2 d=14 pts=16384: nfix t^k / s^k k=1..6: [4, 16, 16, 256, 4, 256] / [0, 0, 0, 0, 0, 0]  separating k: [1, 2, 3, 4, 5]
+epi64_M11 t=XXXYxxY mod=m2 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi64_M11 t=XXXYxxY mod=m6 l=3 d=24: 282429536481 points, skipped
+== l3/s03_004.cert (py/affperm.py, max 70000 points)
+epi1_S7 t=XXXYxxY mod=m1 l=2 d=6 pts=64: nfix t^k / s^k k=1..6: [2, 4, 8, 16, 2, 16] / [0, 0, 0, 0, 0, 0]  separating k: [1, 2, 3, 4, 5]
+epi3_S7 t=XXXYxxY mod=m4 l=2 d=20: 1048576 points, skipped
+epi4_S8 t=XXXYxxY mod=m4 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi4_S8 t=XXXYxxY mod=m5 l=3 d=7 pts=2187: nfix t^k / s^k k=1..6: [0, 0, 0, 0, 0, 0] / [9, 27, 81, 27, 9, 2187]  separating k: [1, 2, 3, 4, 5]
+epi13_PSL(2,17) t=XXXYxxY mod=m1 l=2 d=8 pts=256: nfix t^k / s^k k=1..6: [2, 4, 2, 16, 2, 4] / [0, 0, 0, 0, 0, 0]  separating k: [1, 2, 3, 4, 5]
+epi16_PSL(2,19) t=XXXYxxY mod=m2 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi16_PSL(2,19) t=XXXYxxY mod=m3 l=3 d=19: 1162261467 points, skipped
+epi19_PSL(2,19) t=XXXYxxY mod=m2 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi19_PSL(2,19) t=XXXYxxY mod=m3 l=3 d=19: 1162261467 points, skipped
+epi30_PSL(2,23) t=XXXYxxY mod=m1 l=2 d=11 pts=2048: nfix t^k / s^k k=1..6: [0, 0, 0, 8, 0, 0] / [2, 4, 8, 8, 2, 64]  separating k: [1, 2, 3, 5, 6]
+epi54_PSL(2,31) t=XXXYxxY mod=m1 l=2 d=15 pts=32768: nfix t^k / s^k k=1..6: [0, 0, 0, 0, 0, 0] / [0, 0, 0, 0, 0, 0]  separating k: [8, 24]
+epi54_PSL(2,31) t=XXXYxxY mod=m1 l=2 d=15 pts=32768: nfix t^k / s^k k=1..6: [0, 0, 0, 0, 0, 0] / [0, 0, 0, 0, 0, 0]  separating k: []
+epi59_PSL(2,31) t=XXXYxxY mod=m1 l=2 d=15 pts=32768: nfix t^k / s^k k=1..6: [2, 2, 8, 2, 32, 8] / [0, 2, 0, 2, 0, 8]  separating k: [1, 3, 5, 7, 9]
+epi64_PSL(3,3) t=XXXYxxY mod=m7 l=3 d=7 pts=2187: nfix t^k / s^k k=1..6: [3, 3, 3, 3, 3, 3] / [0, 0, 3, 0, 0, 3]  separating k: [1, 2, 4, 5, 7]
+epi65_PSU(3,3) t=XXXYxxY mod=m2 l=2 d=14 pts=16384: nfix t^k / s^k k=1..6: [0, 0, 0, 0, 0, 0] / [0, 0, 0, 0, 0, 0]  separating k: []
+epi65_PSU(3,3) t=XXXYxxY mod=m9 l=5 d=21: 476837158203125 points, skipped
+== ../en56/l3/s00_002.cert (py/affperm.py, max 70000 points)
+epi1_S7 t=XXXYxxY mod=m5 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi1_S7 t=XXXYxxY mod=m10 l=3 d=20: 3486784401 points, skipped
+epi2_S7 t=XXXYxxY mod=m5 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi2_S7 t=XXXYxxY mod=m8 l=3 d=15: 14348907 points, skipped
+epi9_PSL(2,17) t=XXXYxxY mod=m3 l=2 d=16 pts=65536: nfix t^k / s^k k=1..6: [0, 0, 0, 0, 0, 0] / [0, 0, 0, 0, 0, 0]  separating k: []
+epi9_PSL(2,17) t=XXXYxxY mod=m5 l=3 d=16: 43046721 points, skipped
+epi14_PSL(2,19) t=XXXYxxY mod=m2 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi14_PSL(2,19) t=XXXYxxY mod=m3 l=3 d=19: 1162261467 points, skipped
+epi19_PSL(2,19) t=XXXYxxY mod=m3 l=3 d=19: 1162261467 points, skipped
+epi21_PSL(2,23) t=XXXYxxY mod=m4 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi21_PSL(2,23) t=XXXYxxY mod=m5 l=3 d=22: 31381059609 points, skipped
+epi22_PSL(2,23) t=XXXYxxY mod=m4 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi22_PSL(2,23) t=XXXYxxY mod=m5 l=3 d=22: 31381059609 points, skipped
+epi27_PSL(2,23) t=XXXYxxY mod=m4 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi27_PSL(2,23) t=XXXYxxY mod=m5 l=3 d=22: 31381059609 points, skipped
+epi28_PSL(2,25) t=XXXYxxY mod=m3 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi28_PSL(2,25) t=XXXYxxY mod=m4 l=3 d=25: 847288609443 points, skipped
+epi29_PSL(2,25) t=XXXYxxY mod=m3 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi29_PSL(2,25) t=XXXYxxY mod=m4 l=3 d=25: 847288609443 points, skipped
+epi31_PSL(2,25) t=XXXYxxY mod=m3 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi31_PSL(2,25) t=XXXYxxY mod=m4 l=3 d=25: 847288609443 points, skipped
+epi53_PSL(2,31) t=XXXYxxY mod=m2 l=2 d=15 pts=32768: nfix t^k / s^k k=1..6: [0, 0, 0, 0, 0, 0] / [0, 0, 0, 0, 0, 0]  separating k: []
+epi53_PSL(2,31) t=XXXYxxY mod=m1 l=2 d=15 pts=32768: nfix t^k / s^k k=1..6: [0, 0, 0, 0, 0, 0] / [0, 0, 0, 0, 0, 0]  separating k: []
+epi53_PSL(2,31) t=XXXYxxY mod=m2 l=2 d=15 pts=32768: nfix t^k / s^k k=1..6: [0, 0, 0, 0, 0, 0] / [0, 0, 0, 0, 0, 0]  separating k: []
+epi54_PSL(2,31) t=XXXYxxY mod=m1 l=2 d=15 pts=32768: nfix t^k / s^k k=1..6: [0, 0, 0, 0, 0, 0] / [2, 4, 2, 16, 2, 4]  separating k: [1, 2, 3, 4, 5]
+epi57_PSL(2,31) t=XXXYxxY mod=m1 l=2 d=15 pts=32768: nfix t^k / s^k k=1..6: [0, 2, 0, 2, 0, 8] / [2, 2, 8, 2, 32, 8]  separating k: [1, 3, 5, 7, 9]
+epi59_PSL(3,3) t=XXXYxxY mod=m7 l=3 d=7 pts=2187: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi60_PSL(3,3) t=XXXYxxY mod=m1 l=2 d=12 pts=4096: nfix t^k / s^k k=1..6: [0, 0, 0, 64, 0, 0] / [0, 0, 0, 64, 0, 0]  separating k: []
+epi61_M11 t=XXXYxxY mod=m2 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi61_M11 t=XXXYxxY mod=m5 l=3 d=5 pts=243: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 27] / [3, 27, 3, 243, 3, 27]  separating k: [1, 2, 4, 5, 7]
+== ../en56/l3/s04_005.cert (py/affperm.py, max 70000 points)
+epi1_S7 t=XXXyxxy mod=m1 l=2 d=6 pts=64: nfix t^k / s^k k=1..6: [0, 0, 0, 0, 0, 0] / [0, 0, 0, 0, 0, 0]  separating k: []
+epi1_S7 t=XXXyxxy mod=m10 l=3 d=20: 3486784401 points, skipped
+epi1_S7 t=XXXyxxy mod=m5 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi2_S7 t=XXXyxxy mod=m1 l=2 d=6 pts=64: nfix t^k / s^k k=1..6: [0, 16, 0, 64, 0, 16] / [8, 16, 8, 64, 8, 16]  separating k: [1, 3, 5, 7, 9]
+epi3_PSL(2,17) t=XXXyxxy mod=m1 l=2 d=8 pts=256: nfix t^k / s^k k=1..6: [2, 4, 2, 16, 2, 4] / [0, 0, 0, 0, 0, 0]  separating k: [1, 2, 3, 4, 5]
+epi4_PSL(2,23) t=XXXyxxy mod=m2 l=2 d=11 pts=2048: nfix t^k / s^k k=1..6: [2, 4, 8, 8, 2, 64] / [0, 0, 0, 8, 0, 0]  separating k: [1, 2, 3, 5, 6]
+== ../en56/l3/s00_001li.cert (py/affperm.py, max 70000 points)
+epi1_C5:C4 t=XYXYYXYXYxyyxyxyyxY mod=m19 l=13 d=4 pts=28561: nfix t^k / s^k k=1..6: [0, 0, 0, 0, 0, 0] / [0, 0, 0, 0, 0, 0]  separating k: []
+== ../en56/l3/s04_006.cert (py/affperm.py, max 70000 points)
+epi1_A7 t=XXXYxxY mod=m1 l=2 d=6 pts=64: nfix t^k / s^k k=1..6: [0, 0, 0, 16, 0, 0] / [0, 0, 0, 16, 0, 0]  separating k: []
+epi1_A7 t=XXXYxxY mod=m5 l=2 d=20: 1048576 points, skipped
+epi1_A7 t=XXXYxxY mod=m9 l=3 d=15: 14348907 points, skipped
+epi2_A8 t=XXXYxxY mod=m2 l=2 d=14 pts=16384: nfix t^k / s^k k=1..6: [0, 4, 0, 4, 0, 4] / [4, 4, 4, 4, 4, 4]  separating k: [1, 3, 5, 7, 9]
+epi3_S8 t=XXXYxxY mod=m4 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi3_S8 t=XXXYxxY mod=m6 l=3 d=13: 1594323 points, skipped
+epi4_PSL(2,13) t=XXXYxxY mod=m2 l=2 d=14 pts=16384: nfix t^k / s^k k=1..6: [0, 4, 0, 4, 0, 4] / [4, 4, 4, 4, 4, 4]  separating k: [1, 3, 5, 7, 9]
+epi5_PSL(2,13) t=XXXYxxY mod=m3 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi5_PSL(2,13) t=XXXYxxY mod=m6 l=5 d=13: 1220703125 points, skipped
+epi6_PSL(2,13) t=XXXYxxY mod=m2 l=2 d=14 pts=16384: nfix t^k / s^k k=1..6: [0, 16, 0, 16, 0, 16384] / [0, 16, 0, 16, 0, 16384]  separating k: []
+epi6_PSL(2,13) t=XXXYxxY mod=m6 l=5 d=13: 1220703125 points, skipped
+epi8_PSL(2,13) t=XXXYxxY mod=m3 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi8_PSL(2,13) t=XXXYxxY mod=m4 l=3 d=13: 1594323 points, skipped
+epi14_PSL(2,25) t=XXXYxxY mod=m3 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi14_PSL(2,25) t=XXXYxxY mod=m4 l=3 d=25: 847288609443 points, skipped
+epi22_PSL(2,25) t=XXXYxxY mod=m2 l=2 d=12 pts=4096: nfix t^k / s^k k=1..6: [0, 0, 0, 16, 0, 0] / [0, 0, 0, 16, 0, 0]  separating k: []
+epi22_PSL(2,25) t=XXXYxxY mod=m1 l=2 d=12 pts=4096: nfix t^k / s^k k=1..6: [0, 0, 0, 16, 0, 0] / [0, 0, 0, 16, 0, 0]  separating k: []
+epi22_PSL(2,25) t=XXXYxxY mod=m8 l=7 d=25: 1341068619663964900807 points, skipped
+epi32_PSL(3,3) t=XXXYxxY mod=m11 l=5 d=12: 244140625 points, skipped
+epi33_PSL(3,3) t=XXXYxxY mod=m2 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi33_PSL(3,3) t=XXXYxxY mod=m1 l=2 d=12 pts=4096: nfix t^k / s^k k=1..6: [0, 16, 0, 16, 0, 4096] / [0, 16, 0, 16, 0, 4096]  separating k: []
+epi33_PSL(3,3) t=XXXYxxY mod=m11 l=5 d=12: 244140625 points, skipped
+epi35_PSU(3,3) t=XXXYxxY mod=m12 l=7 d=21: 558545864083284007 points, skipped
+epi36_M11 t=XXXYxxY mod=m2 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+
+################ C1. c11: GAP on the level-3 quotient through m5 (and m5 + m4)
+== gap/c11_m5.g
+relator trivial: true  |Q| = 88179840  ord t = 30  ord s = 30
+t ~ s: false   t ~ s^-1: false
+k with t ~ s^k (k coprime to ord s): [  ]
+<t> ~ <s>: false
+== gap/c11_m5m4.g
+relator trivial: true  |Q| = 264539520  ord t = 30  ord s = 30
+t ~ s: false   t ~ s^-1: false
+k with t ~ s^k (k coprime to ord s): [  ]
+<t> ~ <s>: false
+
+################ C2. c11: action on F_3^7 x {1..8} (py/prodorb.py)
+== c11 epi1_S8 m5 on F_3^7 x {1..8}
+epi1_S8 m5 points 17496 orbits 1 sizes [17496]
+ orbit 0 size 17496 nfix t/s k=1..6 [(0, 0), (0, 0), (9, 9), (0, 0), (0, 0), (81, 81)] sep k []
+
+################ C3. c11: permutation-module cocycle search and 24/3-point checks (py/c11perm.py, py/c11wr.py)
+== c11 permutation module search (py/c11perm.py)
+pi(W) trivial: True
+pi(s) cycles [[0, 6, 1, 4, 7], [2], [3, 5]]
+pi(t) cycles [[0, 7, 4, 1, 3], [2, 5], [6]]
+transporter size 10
+sign-twist 0: dim Z = 9
+  SEPARATES e=+1: beta [2, 2, 1, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 1] alpha [0, 0, 0, 0, 0, 0, 1, 0] f(t) [1, 1, 2, 1, 2, 1, 2, 2] f(s) [1, 1, 1, 2, 2, 2, 1, 2]
+  SEPARATES e=+1: beta [2, 2, 1, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 1] alpha [1, 1, 0, 1, 1, 0, 1, 1] f(t) [1, 1, 2, 1, 2, 1, 2, 2] f(s) [1, 1, 1, 2, 2, 2, 1, 2]
+  SEPARATES e=+1: beta [2, 2, 1, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 1] alpha [2, 2, 0, 2, 2, 0, 1, 2] f(t) [1, 1, 2, 1, 2, 1, 2, 2] f(s) [1, 1, 1, 2, 2, 2, 1, 2]
+  separating (beta, alpha) pairs: 236196
+sign-twist 1: dim Z = 8
+  separating (beta, alpha) pairs: 0
+== c11 24/3-point check (py/c11wr.py)
+24 W trivial; Wr a, b, a^-1, b^-1: True True True True
+24 p0 6 p1 7 fib equal True dif 1
+24 points q with fib(At q) = fib q and dif(At q, q) = dif(p1, p0): []
+3 W trivial; Wr a, b, a^-1, b^-1: True True True True
+3 p0 0 p1 1 fib equal True dif 1
+3 points q with fib(At q) = fib q and dif(At q, q) = dif(p1, p0): []
+X24 [16, 17, 15, 7, 8, 6, 2, 0, 1, 18, 19, 20, 5, 3, 4, 12, 13, 14, 21, 22, 23, 9, 10, 11] [7, 8, 6, 13, 14, 12, 5, 3, 4, 21, 22, 23, 15, 16, 17, 2, 0, 1, 9, 10, 11, 18, 19, 20]
+Y24 [12, 13, 14, 2, 0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 18, 19, 20, 15, 16, 17, 22, 23, 21] [4, 5, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0, 1, 2, 18, 19, 20, 15, 16, 17, 23, 21, 22]
+
+################ C4. block-translation search (experiments/round57_en_blocksearch.py) for s00_001 and s04_006
+== s00_001 (low-index images s00_001.li)
+SEP e=+1 epi 1 C5:C4 deg 5 l 3 k 1 p0 4 d_s 1 d_t on fixed blocks [2] beta [1, 2, 2, 0, 0, 1, 0, 0, 1, 0]
+SEP e=-1 epi 1 C5:C4 deg 5 l 13 k 1 p0 4 d_s 6 d_t on fixed blocks [5] beta [10, 5, 11, 6, 4, 10, 9, 0, 5, 10]
+RESULT e=+1: found  e=-1: found
+== s04_006 (GQuotients images s04_006.epi)
+SEP e=+1 epi 1 A7 deg 7 l 3 k 2 p0 1 d_s 1 d_t on fixed blocks [2] beta [1, 2, 1, 0, 2, 1, 2, 2, 0, 0, 2, 1, 1, 1]
+SEP e=-1 epi 4 PSL(2,13) deg 14 l 5 k 1 p0 5 d_s 0 d_t on fixed blocks [3] beta [0, 2, 2, 0, 0, 0, 0, 0, 4, 4, 1, 1, 0, 3, 1, 3, 1, 1, 2, 2, 3, 3, 4, 0, 2, 4, 1, 0]
+RESULT e=+1: found  e=-1: found
+
+################ C5. block-translation specs (certificates/round57_en_blocktr_specs.txt) checked by experiments/round57_en_blocklean.py
+# c11p sign +1: 24 points (degree 8 x F_3), k = 1, p0 = 6, translation of s^e on its block 1
+c11p 24 3 1 6
+# c11m sign -1: 3 points (degree 1 x F_3), k = 1, p0 = 0, translation of s^e on its block 1
+c11m 3 3 1 0
+# s00_001p sign +1: 15 points (degree 5 x F_3), k = 1, p0 = 12, translation of s^e on its block 1
+s00_001p 15 3 1 12
+# s00_001m sign -1: 65 points (degree 5 x F_13), k = 1, p0 = 52, translation of s^e on its block 6
+s00_001m 65 13 1 52
+# s04_006p sign +1: 21 points (degree 7 x F_3), k = 2, p0 = 3, translation of s^e on its block 1
+s04_006p 21 3 2 3
+# s04_006m sign -1: 70 points (degree 14 x F_5), k = 1, p0 = 25, translation of s^e on its block 0
+s04_006m 70 5 1 25
+
+################ C6. block-translation search for s03_003, s01_001, s00_002 (primes 2,3,5,7; k <= 8)
+== s03_003 XXXYxxY
+SEP e=+1 epi 1 S7 deg 7 l 3 k 1 p0 5 d_s 2 d_t on fixed blocks [1] beta [0, 2, 2, 0, 2, 0, 0, 1, 0, 0, 0, 2, 0, 1]
+SEP e=-1 epi 4 PSL(2,13) deg 14 l 2 k 7 p0 0 d_s 1 d_t on fixed blocks [0] beta [1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1
+RESULT e=+1: found  e=-1: found
+== s01_001 XYXYYXYXYxyyxyxyyxY
+SEP e=-1 epi 1 S7 deg 7 l 3 k 4 p0 0 d_s 2 d_t on fixed blocks [1] beta [0, 2, 0, 0, 1, 0, 0, 1, 2, 2, 0, 0, 2, 1]
+SEP e=+1 epi 1 S7 deg 7 l 3 k 3 p0 4 d_s 1 d_t on fixed blocks [2] beta [1, 1, 2, 0, 0, 1, 1, 1, 1, 2, 1, 0, 2, 0]
+RESULT e=+1: found  e=-1: found
+== s00_002 XXXYxxY
+SEP e=+1 epi 1 S7 deg 7 l 3 k 4 p0 0 d_s 2 d_t on fixed blocks [1] beta [0, 0, 2, 0, 1, 1, 2, 1, 2, 0, 1, 0, 2, 1]
+SEP e=-1 epi 9 PSL(2,17) deg 18 l 3 k 1 p0 7 d_s 1 d_t on fixed blocks [0, 2] beta [0, 1, 2, 2, 2, 1, 1, 0, 1, 1, 0, 0, 2, 2, 0, 0, 0, 0, 2, 1, 0, 1, 1, 2, 0, 1
+RESULT e=+1: found  e=-1: found
+
+################ D. Lean: all Round 57 en files (#print axioms)
+== ACResearch/Round57/EnTwFox.lean  (nice -n 5 lake env lean; Thu Dec 17 05:57:02 UTC 2026)
+'ACResearch.Round57.EnTwFox.foxKer_normal' depends on axioms: [propext, Quot.sound]
+'ACResearch.Round57.EnTwFox.twisted_fox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round57.EnTwFox.twisted_fox_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round57.EnTwFox.affine_mul' depends on axioms: [propext, Quot.sound]
+'ACResearch.Round57.EnTwFox.affine_ker' depends on axioms: [propext, Quot.sound]
+'ACResearch.Round57.EnTwFox.not_conj_of_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round57.EnTwFox.not_conj_c02' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round57.EnTwFox.not_conj_c04' depends on axioms: [propext, Classical.choice, Quot.sound]
+-- exit 0, 27 s
+== ACResearch/Round57/EnSepCl106s3.lean  (nice -n 5 lake env lean; Thu Dec 17 05:57:29 UTC 2026)
+'ACResearch.Round57.EnSepCl106s3.not_conj_s03_001' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round57.EnSepCl106s3.not_conj_s03_002' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round57.EnSepCl106s3.not_conj_s03_003' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round57.EnSepCl106s3.not_conj_s03_004' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round57.EnSepCl106s3.not_conj_of_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-- exit 0, 58 s
+== ACResearch/Round57/EnSepCl106r56.lean  (nice -n 5 lake env lean; Thu Dec 17 05:58:27 UTC 2026)
+'ACResearch.Round57.EnSepCl106r56.not_conj_s00_002' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round57.EnSepCl106r56.not_conj_s04_005' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round57.EnSepCl106r56.not_conj_of_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-- exit 0, 305 s
+== ACResearch/Round57/EnBlockTr.lean  (nice -n 5 lake env lean; Thu Dec 17 06:03:32 UTC 2026)
+'ACResearch.Round57.EnBlockTr.BlockTr.repP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round57.EnBlockTr.not_conj_of_blockTr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round57.EnBlockTr.not_conj_c11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round57.EnBlockTr.not_conj_s00_001' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round57.EnBlockTr.not_conj_s04_006' depends on axioms: [propext, Classical.choice, Quot.sound]
+-- exit 0, 97 s
+LEANALLDONE Thu Dec 17 06:05:09 UTC 2026
+
+################ E. checkpoint / resume validation
+# checkpoint/resume validation (scratch en57/clotest, clotest2, clotest3)
+## Cl(9,0): uninterrupted run (clotest/runs/*_segfull) vs 6 timed segments (--stopafter 2; seg1..seg6)
+sig seg6 == segfull: IDENTICAL
+cls seg6 == segfull: IDENTICAL
+# nodes 2791 (by depth: 1:4 2:113 3:359 4:880 5:573 6:681 7:175 8:6; by kind: plain:2771 torus-reentry:20), classes 1921, frozen-family searches 1921 (hit budget: 0; skipped as explored components: 87
+# Round 57: RESUMED from runs/ck_en9_undd0.bin at node 2313 of 2735 (classes 1881, components 1613, recorded states 12166; 10.0s in earlier segments)
+# nodes 2791 (by depth: 1:4 2:113 3:359 4:880 5:573 6:681 7:175 8:6; by kind: plain:2771 torus-reentry:20), classes 1921, frozen-family searches 1921 (hit budget: 0; skipped as explored components: 87
+## Cl(9,2): uninterrupted vs 11 timed segments (--stopafter 7)
+sig seg11 == segfull: IDENTICAL
+cls seg11 == segfull: IDENTICAL
+# nodes 11789 (by depth: 1:4 2:162 3:807 4:3087 5:2599 6:3139 7:1567 8:382 9:22 10:18 11:2; by kind: plain:11763 torus-reentry:26), classes 8047, frozen-family searches 8047 (hit budget: 0; skipped as
+## Cl(9,0) with the final engine (open40ck2): uninterrupted (segfull) and 11 memory-triggered segments (STOPMEM=1: a checkpoint every 256 nodes; segm1..segm11)
+open40ck2 sig == earlier engine sig: IDENTICAL
+sig segm11 == segfull: IDENTICAL
+cls segm11 == segfull: IDENTICAL
+# Round 57: address space 51 MB > --stopmem 1 MB
+# Round 57: CHECKPOINT at node 256 of 877 (runs/ck_en9_undd0.bin; 2.5s in all segments); the data below are PARTIAL (NOT A CLOSURE yet)
+# Round 57: PARTIAL segment: nodes processed 256 of 877 known (frontier 621)
+# Round 57: RESUMED from runs/ck_en9_undd0.bin at node 256 of 877 (classes 676, components 221, recorded states 2419; 2.5s in earlier segments)
+# Round 57: address space 48 MB > --stopmem 1 MB
+# Round 57: CHECKPOINT at node 512 of 1412 (runs/ck_en9_undd0.bin; 4.4s in all segments); the data below are PARTIAL (NOT A CLOSURE yet)
+# Round 57: PARTIAL segment: nodes processed 512 of 1412 known (frontier 900)
+# Round 57: RESUMED from runs/ck_en9_undd0.bin at node 2560 of 2783 (classes 1913, components 1777, recorded states 12985; 17.9s in earlier segments)
+## stop file
+# Round 57: stop file runs/ck_en9_undd0.bin.stop found
+# Round 57: CHECKPOINT at node 256 of 877 (runs/ck_en9_undd0.bin; 2.4s in all segments); the data below are PARTIAL (NOT A CLOSURE yet)
+# Round 57: PARTIAL segment: nodes processed 256 of 877 known (frontier 621)
+## Cl(9,2) end-of-run summary lines (nodes, torus, T(2,P), signature, family, hub, exact torus, Round 37-40, distinct; timings stripped): segfull vs seg11
+IDENTICAL (18 lines)
+## Cl(9,0) the same, segfull vs seg6 and segfull vs segm11
+IDENTICAL (18 lines)
+IDENTICAL
+
+################ F. Cl(9,8) segment 1 (experiments/round57_en_closure.sh open40ck2 9 8 1 2100, STOPMEM=2400): engine output
+# round36_torus_open exacttorus=1 wl<=46 bwl<=46 L=48 budget=20000 depth=60 |ref|=12 hub=1 hslack=4 hbudget=30000 reenter=1 redepth=1000 twl=40 files: runs/en9_s12.seeds
+# seeds 10: torus partners skipped 6, partner WL > 46 skipped 0; seed T(2,P) reflections checked 6 (outside D: 0); seed frame coincidences outside D 0; start nodes 4 (classes 4)
+# Round 48: exact torus family start word of 90 letters processed unpacked
+# exact torus family 1: key 17,2:x1y1x8y1x8y1x9y1x8y1x8y1x1y1x8y1x9y1x9y1x8y1|1, start (xxxxxxxxxxxxxxxxxyy, xxxxxxxxxyxxxxxxxxxyxxxxxxxxyxxxxxxxxxyxxxxxxxxxyXYXXXXXXXXyxxxxxxxxYXXXXXXXXXYXXXXXXXXYXy), frame 1,-9,0,-1 (D-coset 1,-9,0,-1), depth 2, words 0
+# Round 48: exact torus family start word of 181 letters processed unpacked
+# exact torus family 2: key 5,2:x1y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x3y1x2y1x2y1x1y1x2y1x3y1x3y1x2y1x3y1x3y1x2y1x3y1x3y1x2y1x3y1x3y1x2y1x3y1x3y1x2y1x3y1x3y1x2y1x3y1x3y1x2y1|1, start (xxxxxyy, xxxxxyxyyxYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyx
+HUBSEP xxxxxyy xxxxxyxyyxYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXXXYXXXYXXYXyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxyxxxyxxxyxxy xyxyxY R 1,0,5,-1 T(2,3): family keys differ (exact, Lemma K)
+# Round 57: CHECKPOINT at node 174176 of 376701 (runs/ck_en9_undd8.bin; 2100.0s in all segments); the data below are PARTIAL (NOT A CLOSURE yet)
+# Round 57: PARTIAL segment: nodes processed 174176 of 376701 known (frontier 202525)
+# nodes 376701 (by depth: 1:4 2:1389 3:6555 4:39439 5:98789 6:28000; by kind: plain:173220 torus-reentry:956), classes 246883, frozen-family searches 118475 (hit budget: 0; skipped as explored components: 55701), states 1202649, recorded states 1201603
+# torus states met: T(2,17):105868 T(2,5):17569
+# torus re-entry nodes created 956 (hub partners 0): T(2,17):4 T(2,5):952
+# hub classes met 1; hub nodes 1; Lemma-S T(2,.) partner tests 1: R in D 0, R outside D 1 -> member (HUBESC) 0, separated exactly in Gbar (torus W) 1, undecided (HUBOPEN) 0; extra membership searches 0; hub reading checks failed 0
+# hub classes (first 30): xxxxxyy(1)
+# torus tests stopped at the level cap (non-torus): 0
+# Round 48 guard: exact torus family start words longer than 60 letters (processed unpacked): 2
+# Round 37: states not expanded because the node cap --maxnodes 3000000 was reached: 0
+# Round 38: undirected frozen search (--symbfs): states first reached by B-moves 844, by (D') moves 0
+# Round 39: undirected searches from start words longer than 60: singleton balls (|s| > cap + |W|) 0, directed fallback 0
+# Round 39: descent of start words longer than L (--descend, plateau budget 200000): nodes 24, shortened 24, to length <= L 24, plateau steps 0, descended word in an explored component (not re-explored) 16
+# exact torus families (Round 36): enumerated 2 (start word longer than every partner bound: 2), words 0, block sequences 0; re-entries into a known family skipped 954, spawns into a known family 122461, torus-key coincidences outside D 0; hub partners decided by key: members 0, separated 1; precomputed torus levels 6612 words (P+Q <= 60, levels over the cap 0)
+# T(2,P) end states: reflection in D 123437, OUTSIDE D 0; T(m,n) (m,n>=3) end states 0; frame coincidences outside D 0; new frozen states skipped (old relator longer than 2000 in the new frame) 0; time 2102.6s
+# distinct coincidence elements g = F' F^-1: 0; most frequent:
+# signature: components 118475 (budget-full 0), classes with a component 118459, (class, double coset D F Stab(W)) pairs 118459, distinct T(2,.) end states 123421, nodes not processed (depth/maxnodes) 202525
+# family test (cap 52, budget 100000): classes 118459 (Stab infinite/large: 0), (component pair, tau) triples 118510, with g outside D 0: connected (FAMESC) 0, not connected (FAMOPEN) 0, skipped by --famtestmax 0; 0.0s
+# family test, torus classes (exact keys): separated exactly 0 (not counted as FAMOPEN)
+# Round 40: Whitehead-minimal words longer than the torus levels (exact torus_info used): 0, of them torus 0
+# Round 39: undirected frozen_connect (--symconnect; hub searches and family test): searches 0, connected 0, fallbacks to the directed search (words > 60) 0
+EXIT 7
+# last progress lines (stderr)
+# node 173000 / 375940, 2088s
+# node 173500 / 376206, 2091s
+# node 174000 / 376618, 2098s
+
+################ F1. candidates of the new classes (sh/c98cand.sh 1)
+clo/runs/sig_en9_undd8_seg1.txt: classes 118459; candidate torus partners (det +-1, not met) 4474423; met torus partners in the list (controls) 123421
+classes in signature 118459; in Cl(9,6) 53210; in earlier parts 0; new 65249; new classes with candidates 65249; candidate pairs 2458599
+SL(2)-blind new classes (NONE for every prime 7..103): 0
+# first prime with an absolutely irreducible SL(2,F_p)-point (count prime)
+  39982 7
+  17140 11
+   3972 13
+   1469 17
+    881 19
+    668 23
+    418 29
+    247 31
+    171 37
+    113 41
+     79 43
+     38 47
+     33 53
+      9 59
+     14 61
+      8 67
+      3 71
+      1 73
+      1 79
+      1 83
+      1 89
+
+################ F2. pipeline on segment 00 of the Cl(9,8) candidates
+start n9c8p1seg00 Thu Dec 17 05:56:52 UTC 2026
+PSL 3-37 done Thu Dec 17 06:11:59 UTC 2026
+fam/n9c8p1seg00.s1.in classes 2864 pairs 28389
+refl s0 done Thu Dec 17 06:12:01 UTC 2026
+S5-S7 done Thu Dec 17 06:16:57 UTC 2026
+fam/n9c8p1seg00.s2.in classes 1798 pairs 12983
+PSL 41-73 done Thu Dec 17 06:23:44 UTC 2026
+fam/n9c8p1seg00.s3.in classes 46 pairs 278
+S8 done Thu Dec 17 06:24:31 UTC 2026
+fam/n9c8p1seg00.s4.in classes 25 pairs 131
+PSL 79-139 done Thu Dec 17 06:25:40 UTC 2026
+fam/n9c8p1seg00.final.in classes 4 pairs 4
+DONE n9c8p1seg00 Thu Dec 17 06:25:41 UTC 2026
+n9c8p1seg00: candidates 519992
+  PSL p<=37: separated 491603, open 28389 (decisive 26001, R in D 2388)
+  S5-S7: separated 15406, open 12983 (decisive 11776, R in D 1207)
+  PSL 41-73: separated 12705, open 278 (decisive 255, R in D 23)
+  S8: separated 147, open 131 (decisive 118, R in D 13)
+  PSL 79-139: separated 127, open 4 (decisive 0, R in D 4)
+  decisive pairs open after stage 0: 26001 by P [('17', 1610), ('5', 24391)]
+  separating stage of the decisive pairs (after stage 0): [('S5', 3531), ('S6', 2975), ('S7', 7719), ('S8', 137), ('p41', 4101), ('p43', 3011), ('p47', 1419), ('p53', 1163), ('p59', 478), ('p61', 620), ('p67', 335), ('p71', 296), ('p73', 98), ('p79', 9), ('p83', 90), ('p89', 12), ('p97', 3), ('p101', 3), ('p107', 1)]
+  FINAL OPEN xxxxxxxxyXXXXXXXyyyyxyyyxyyyyxyXYYYYXYYYXYYYY XYXYYXYXYxyyxyxyyxY ('inD', '5')
+  FINAL OPEN xxxxxxxxyXXXXXXXXyyXYxYYYxYXyyyXYYxyXyyyXyxYY XYxYxYYxYxYXyyXyXyy ('inD', '5')
+  FINAL OPEN xxxxxxxxxxyXXXXXXXXXYYXYYYXYYYXyxyxyyyxyyyxyy XXXYxxY ('inD', '5')
+  FINAL OPEN xxxxxxxxxyxxYXYxyXXXXXXXXyXYYYXYYYXYxyyyxyyyXy XXXYxxY ('inD', '5')
+# chk_psl_n9c8p1seg00.log
+certificates verified 504435, failed 0, open lines 28671
+# chk_perm_n9c8p1seg00.log
+certificates verified 15553, failed 0, open lines 13114
+# final survivors
+xxxxxxxxyXXXXXXXyyyyxyyyxyyyyxyXYYYYXYYYXYYYY xyXYYYXYYYXyxyyy XYXYYXYXYxyyxyxyyxY
+xxxxxxxxyXXXXXXXXyyXYxYYYxYXyyyXYYxyXyyyXyxYY xyXyyyXyxYYYxYYY XYxYxYYxYxYXyyXyXyy
+xxxxxxxxxxyXXXXXXXXXYYXYYYXYYYXyxyxyyyxyyyxyy xyXYYYXYYYXyxyyy XXXYxxY
+xxxxxxxxxyxxYXYxyXXXXXXXXyXYYYXYYYXYxyyyxyyyXy xxxxxxxxxyXXXXXXXXy XXXYxxY
+xxxxxxxxyXXXXXXXyyyyxyyyxyyyyxyXYYYYXYYYXYYYY XYXYYXYXYxyyxyxyyxY P 5 inD 1 outD 0 R 2,-1,3,-2
+xxxxxxxxyXXXXXXXXyyXYxYYYxYXyyyXYYxyXyyyXyxYY XYxYxYYxYxYXyyXyXyy P 5 inD 1 outD 0 R 1,0,3,-1
+xxxxxxxxxxyXXXXXXXXXYYXYYYXYYYXyxyxyyyxyyyxyy XXXYxxY P 5 inD 1 outD 0 R 1,-1,0,-1
+xxxxxxxxxyxxYXYxyXXXXXXXXyXYYYXYYYXYxyyyxyyyXy XXXYxxY P 5 inD 1 outD 0 R 1,-1,0,-1
+# level 1/3 on the survivors
+c98_001 xxxxxxxxyXXXXXXXyyyyxyyyxyyyyxyXYYYYXYYYXYYYY xyXYYYXYYYXyxyyy XYXYYXYXYxyyxyxyyxY
+c98_002 xxxxxxxxyXXXXXXXXyyXYxYYYxYXyyyXYYxyXyyyXyxYY xyXyyyXyxYYYxYYY XYxYxYYxYxYXyyXyXyy
+c98_003 xxxxxxxxxxyXXXXXXXXXYYXYYYXYYYXyxyxyyyxyyyxyy xyXYYYXYYYXyxyyy XXXYxxY
+c98_004 xxxxxxxxxyxxYXYxyXXXXXXXXyXYYYXYYYXYxyyyxyyyXy xxxxxxxxxyXXXXXXXXy XXXYxxY
+# c98_001.log
+TWFOX epi1_S8 |base| 40320 modules 18 with H1 > 0: m0:l2,d1,
+# c98_002.log
+TWFOX epi1_PSL(2,13) |base| 1092 modules 12 with H1 > 0: m0:
+TWFOX epi2_PSL(2,17) |base| 2448 modules 10 with H1 > 0: m0:
+TWFOX epi3_PSL(2,17) |base| 2448 modules 10 with H1 > 0: m0:
+TWFOX epi7_PSL(3,3) |base| 5616 modules 14 with H1 > 0: m0:l
+# c98_003.log
+# c98_003x.log
+TWFOX epi1_PGL(2,7) |base| 336 modules 25 with H1 > 0: m0:l2
+TWFOX epi3_PSL(2,16) |base| 4080 modules 8 with H1 > 0: m0:l
+# c98_004.log
+TWFOX epi1_A7 |base| 2520 modules 23 with H1 > 0: m0:l2,d1,h
+TWFOX epi2_A8 |base| 20160 modules 21 with H1 > 0: m0:l2,d1,
+TWFOX epi3_S8 |base| 40320 modules 18 with H1 > 0: m0:l2,d1,
+TWFOX epi4_PSL(2,25) |base| 7800 modules 9 with H1 > 0: m0:l
+TWFOX epi5_PSU(3,3) |base| 6048 modules 13 with H1 > 0: m0:l
+TWFOXCERT epi1_S8 ['xxxxxxxxyXXXXXXXyyyyxyyyxyyyyxyXYYYYXYYYXYYYY'] xyXYYYXYYYXyxyyy |M| 40320 modules 1 candidates 1 conjugator blocks (or empty signs) verified 72 failed 0
+TWFOXCERT epi1_PSL(2,13) ['xxxxxxxxyXXXXXXXXyyXYxYYYxYXyyyXYYxyXyyyXyxYY'] xyXyyyXyxYYYxYYY |M| 1092 modules 2 candidates 1 conjugator blocks (or empty signs) verified 12 failed 0
+TWFOXCERT epi2_PSL(2,17) ['xxxxxxxxyXXXXXXXXyyXYxYYYxYXyyyXYYxyXyyyXyxYY'] xyXyyyXyxYYYxYYY |M| 2448 modules 2 candidates 1 conjugator blocks (or empty signs) verified 18 failed 0
+TWFOXCERT epi3_PSL(2,17) ['xxxxxxxxyXXXXXXXXyyXYxYYYxYXyyyXYYxyXyyyXyxYY'] xyXyyyXyxYYYxYYY |M| 2448 modules 1 candidates 1 conjugator blocks (or empty signs) verified 16 failed 0
+TWFOXCERT epi7_PSL(3,3) ['xxxxxxxxyXXXXXXXXyyXYxYYYxYXyyyXYYxyXyyyXyxYY'] xyXyyyXyxYYYxYYY |M| 5616 modules 1 candidates 1 conjugator blocks (or empty signs) verified 8 failed 0
+TWFOXCERT epi1_A7 ['xxxxxxxxxyxxYXYxyXXXXXXXXyXYYYXYYYXYxyyyxyyyXy'] xxxxxxxxxyXXXXXXXXy |M| 2520 modules 1 candidates 1 conjugator blocks (or empty signs) verified 18 failed 0
+TWFOXCERT epi2_A8 ['xxxxxxxxxyxxYXYxyXXXXXXXXyXYYYXYYYXYxyyyxyyyXy'] xxxxxxxxxyXXXXXXXXy |M| 20160 modules 2 candidates 1 conjugator blocks (or empty signs) verified 16 failed 0
+TWFOXCERT epi3_S8 ['xxxxxxxxxyxxYXYxyXXXXXXXXyXYYYXYYYXYxyyyxyyyXy'] xxxxxxxxxyXXXXXXXXy |M| 40320 modules 2 candidates 1 conjugator blocks (or empty signs) verified 24 failed 0
+TWFOXCERT epi4_PSL(2,25) ['xxxxxxxxxyxxYXYxyXXXXXXXXyXYYYXYYYXYxyyyxyyyXy'] xxxxxxxxxyXXXXXXXXy |M| 7800 modules 0 candidates 1 conjugator blocks (or empty signs) verified 2 failed 0
+TWFOXCERT epi5_PSU(3,3) ['xxxxxxxxxyxxYXYxyXXXXXXXXyXYYYXYYYXYxyyyxyyyXy'] xxxxxxxxxyXXXXXXXXy |M| 6048 modules 0 candidates 1 conjugator blocks (or empty signs) verified 2 failed 0
+TWFOXCERT epi1_PGL(2,7) ['xxxxxxxxxxyXXXXXXXXXYYXYYYXYYYXyxyxyyyxyyyxyy'] xyXYYYXYYYXyxyyy |M| 336 modules 1 candidates 1 conjugator blocks (or empty signs) verified 12 failed 0
+TWFOXCERT epi3_PSL(2,16) ['xxxxxxxxxxyXXXXXXXXXYYXYYYXYYYXyxyxyyyxyyyxyy'] xyXYYYXYYYXyxyyy |M| 4080 modules 2 candidates 1 conjugator blocks (or empty signs) verified 30 failed 0
+certificates in file 12 all valid
+
+################ F3. c98_003: no epimorphism onto the 16 standard targets; second target list (l3/c98_003x.g), level 3 (round56_en_twfox.py)
+# EpiMods [ "xxxxxxxxxxyXXXXXXXXXYYXYYYXYYYXyxyxyyyxyyyxyy" ] xyXYYYXYYYXyxyyy
+# A7 epis 0
+# S7 epis 0
+# A8 epis 0
+# S8 epis 0
+# PSL(2,11) epis 0
+# PSL(2,13) epis 0
+# PSL(2,17) epis 0
+# PSL(2,19) epis 0
+# PSL(2,23) epis 0
+# PSL(2,25) epis 0
+# PSL(2,27) epis 0
+# PSL(2,29) epis 0
+# PSL(2,31) epis 0
+# PSL(3,3) epis 0
+# PSU(3,3) epis 0
+# M11 epis 0
+# EpiMods [ "xxxxxxxxxxyXXXXXXXXXYYXYYYXYYYXyxyxyyyxyyyxyy" ] xyXYYYXYYYXyxyyy
+# A5 epis 0
+# S5 epis 0
+# A6 epis 0
+# S6 epis 0
+# PSL(2,7) epis 0
+# PGL(2,7) epis 1
+# PSL(2,8) epis 0
+# PSL(2,16) epis 2
+# PSL(3,4) epis 0
+# PSL(2,37) epis 0
+# PSL(2,41) epis 0
+# PSL(2,43) epis 1
+# PSL(2,47) epis 1
+# PSL(2,49) epis 0
+# PSL(2,53) epis 0
+# A9 epis 0
+EPI 1 PGL(2,7) deg 8 order 336 sep 0 - x [ 1, 2, 3, 5, 6, 4, 7, 0 ] y 
+EPI 2 PSL(2,16) deg 17 order 4080 sep 0 - x [ 2, 16, 4, 15, 7, 10, 8, 14, 9, 
+EPI 3 PSL(2,16) deg 17 order 4080 sep 0 - x 
+EPI 4 PSL(2,43) deg 44 order 39732 sep 0 - x [ 0, 28, 21, 5, 41, 9, 6, 8, 37, 
+EPI 5 PSL(2,47) deg 48 order 51888 sep 0 - x 
+TWFOX epi1_PGL(2,7) |base| 336 modules 25 with H1 > 0: m0:l2,d1,h1 m1:l2,d6,h2 m2:l2,d8,h2 m3:l3,d1,h1 m4:l3,d7,h2 m7:l3,d7,h1 m9:l5,d1,h1 m14:l5,d8,h1 m16:l5,d1,h1 m17:l7,d1,h1 m22:l7,d5,h1
+  cand XXXYxxY transporter 12 unresolved 0 empty-signs 0 SEP
+  cand xyXYYYXYYYXyxyyy transporter 12 unresolved 6 empty-signs 0 OPEN
+TWFOX epi2_PSL(2,16) |base| 4080 modules 8 with H1 > 0: m0:l2,d1,h1 m2:l3,d1,h1 m3:l3,d16,h1 m4:l5,d1,h1 m5:l5,d16,h1 m6:l7,d1,h1
+  cand XXXYxxY transporter 34 unresolved 17 empty-signs 0 OPEN
+  cand xyXYYYXYYYXyxyyy transporter 34 unresolved 17 empty-signs 0 OPEN
+TWFOX epi3_PSL(2,16) |base| 4080 modules 8 with H1 > 0: m0:l2,d1,h1 m1:l2,d16,h1 m2:l3,d1,h1 m3:l3,d16,h1 m4:l5,d1,h1 m5:l5,d16,h1 m6:l7,d1,h1 m7:l7,d16,h1
+  cand XXXYxxY transporter 30 unresolved 0 empty-signs 0 SEP
+  cand xyXYYYXYYYXyxyyy transporter 30 unresolved 15 empty-signs 0 OPEN
+TWFOX epi4_PSL(2,43) |base| 39732 modules 4 with H1 > 0: m0:l2,d1,h1 m1:l3,d1,h1 m2:l5,d1,h1 m3:l7,d1,h1
+  cand XXXYxxY transporter 44 unresolved 22 empty-signs 0 OPEN
+  cand xyXYYYXYYYXyxyyy transporter 44 unresolved 22 empty-signs 0 OPEN
+TWFOX epi5_PSL(2,47) |base| 51888 modules 6 with H1 > 0: m0:l2,d1,h1 m1:l2,d23,h2 m2:l2,d23,h1 m3:l3,d1,h1 m4:l5,d1,h1 m5:l7,d1,h1
+  cand XXXYxxY transporter 48 unresolved 8 empty-signs 0 OPEN
+  cand xyXYYYXYYYXyxyyy transporter 48 unresolved 8 empty-signs 0 OPEN
+
+################ F4. checker on all 12 level-3 certificates of the Cl(9,8) survivors (round56_en_twcheck.py certificates/round57_en_twfox_n9c8p1seg00.txt)
+TWFOXCERT epi1_S8 ['xxxxxxxxyXXXXXXXyyyyxyyyxyyyyxyXYYYYXYYYXYYYY'] xyXYYYXYYYXyxyyy |M| 40320 modules 1 candidates 1 conjugator blocks (or empty signs) verified 72 failed 0
+TWFOXCERT epi1_PSL(2,13) ['xxxxxxxxyXXXXXXXXyyXYxYYYxYXyyyXYYxyXyyyXyxYY'] xyXyyyXyxYYYxYYY |M| 1092 modules 2 candidates 1 conjugator blocks (or empty signs) verified 12 failed 0
+TWFOXCERT epi2_PSL(2,17) ['xxxxxxxxyXXXXXXXXyyXYxYYYxYXyyyXYYxyXyyyXyxYY'] xyXyyyXyxYYYxYYY |M| 2448 modules 2 candidates 1 conjugator blocks (or empty signs) verified 18 failed 0
+TWFOXCERT epi3_PSL(2,17) ['xxxxxxxxyXXXXXXXXyyXYxYYYxYXyyyXYYxyXyyyXyxYY'] xyXyyyXyxYYYxYYY |M| 2448 modules 1 candidates 1 conjugator blocks (or empty signs) verified 16 failed 0
+TWFOXCERT epi7_PSL(3,3) ['xxxxxxxxyXXXXXXXXyyXYxYYYxYXyyyXYYxyXyyyXyxYY'] xyXyyyXyxYYYxYYY |M| 5616 modules 1 candidates 1 conjugator blocks (or empty signs) verified 8 failed 0
+TWFOXCERT epi1_A7 ['xxxxxxxxxyxxYXYxyXXXXXXXXyXYYYXYYYXYxyyyxyyyXy'] xxxxxxxxxyXXXXXXXXy |M| 2520 modules 1 candidates 1 conjugator blocks (or empty signs) verified 18 failed 0
+TWFOXCERT epi2_A8 ['xxxxxxxxxyxxYXYxyXXXXXXXXyXYYYXYYYXYxyyyxyyyXy'] xxxxxxxxxyXXXXXXXXy |M| 20160 modules 2 candidates 1 conjugator blocks (or empty signs) verified 16 failed 0
+TWFOXCERT epi3_S8 ['xxxxxxxxxyxxYXYxyXXXXXXXXyXYYYXYYYXYxyyyxyyyXy'] xxxxxxxxxyXXXXXXXXy |M| 40320 modules 2 candidates 1 conjugator blocks (or empty signs) verified 24 failed 0
+TWFOXCERT epi4_PSL(2,25) ['xxxxxxxxxyxxYXYxyXXXXXXXXyXYYYXYYYXYxyyyxyyyXy'] xxxxxxxxxyXXXXXXXXy |M| 7800 modules 0 candidates 1 conjugator blocks (or empty signs) verified 2 failed 0
+TWFOXCERT epi5_PSU(3,3) ['xxxxxxxxxyxxYXYxyXXXXXXXXyXYYYXYYYXYxyyyxyyyXy'] xxxxxxxxxyXXXXXXXXy |M| 6048 modules 0 candidates 1 conjugator blocks (or empty signs) verified 2 failed 0
+TWFOXCERT epi1_PGL(2,7) ['xxxxxxxxxxyXXXXXXXXXYYXYYYXYYYXyxyxyyyxyyyxyy'] xyXYYYXYYYXyxyyy |M| 336 modules 1 candidates 1 conjugator blocks (or empty signs) verified 12 failed 0
+TWFOXCERT epi3_PSL(2,16) ['xxxxxxxxxxyXXXXXXXXXYYXYYYXYYYXyxyxyyyxyyyxyy'] xyXYYYXYYYXyxyyy |M| 4080 modules 2 candidates 1 conjugator blocks (or empty signs) verified 30 failed 0
+certificates in file 12 all valid
+
+################ F5. block-translation search on the 4 Cl(9,8) survivors (experiments/round57_en_blocksearch.py)
+== c98_001 XYXYYXYXYxyyxyxyyxY
+SEP e=+1 epi 1 S8 deg 8 l 3 k 2 p0 2 d_s 2 d_t on fixed blocks [1] beta [1, 0, 1, 0, 0, 2, 0, 1, 0, 2, 2, 0, 0, 2, 1, 1]
+SEP e=-1 epi 1 S8 deg 8 l 5 k 2 p0 2 d_s 4 d_t on fixed blocks [3] beta [4, 1, 2, 4, 0, 3, 1, 0, 3, 0, 2, 1, 4, 3, 3, 4]
+RESULT e=+1: found  e=-1: found
+== c98_002 XYxYxYYxYxYXyyXyXyy
+SEP e=+1 epi 1 PSL(2,13) deg 14 l 2 k 1 p0 7 d_s 0 d_t on fixed blocks [1] beta [1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1]
+SEP e=-1 epi 1 PSL(2,13) deg 14 l 2 k 1 p0 7 d_s 0 d_t on fixed blocks [1] beta [1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1]
+RESULT e=+1: found  e=-1: found
+== c98_003 XXXYxxY l3/c98_003x.epi
+SEP e=+1 epi 1 PGL(2,7) deg 8 l 3 k 1 p0 4 d_s 2 d_t on fixed blocks [0, 1] beta [1, 0, 0, 1, 2, 1, 0, 1, 2, 2, 0, 0, 2, 1, 1, 1]
+SEP e=-1 epi 1 PGL(2,7) deg 8 l 3 k 1 p0 5 d_s 2 d_t on fixed blocks [0, 1] beta [1, 0, 0, 1, 2, 1, 0, 1, 2, 2, 0, 0, 2, 1, 1, 1]
+RESULT e=+1: found  e=-1: found
+== c98_004 XXXYxxY l3/c98_004.epi
+SEP e=+1 epi 1 A7 deg 7 l 2 k 3 p0 0 d_s 0 d_t on fixed blocks [1] beta [0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+SEP e=-1 epi 1 A7 deg 7 l 2 k 3 p0 0 d_s 0 d_t on fixed blocks [1] beta [0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+RESULT e=+1: found  e=-1: found
+
+################ F6. block-translation specs of c98_001, c98_002 (certificates/round57_en_blocktr_specs_c98.txt) checked by round57_en_blocklean.py
+# c98_001p sign +1: 24 points (degree 8 x F_3), k = 2, p0 = 6, translation of s^e on its block 2
+c98_001p 24 3 2 6
+# c98_001m sign -1: 40 points (degree 8 x F_5), k = 2, p0 = 10, translation of s^e on its block 4
+c98_001m 40 5 2 10
+# c98_002p sign +1: 28 points (degree 14 x F_2), k = 1, p0 = 14, translation of s^e on its block 0
+c98_002p 28 2 1 14
+# c98_002m sign -1: 28 points (degree 14 x F_2), k = 1, p0 = 14, translation of s^e on its block 0
+c98_002m 28 2 1 14
+
+################ F7. affine fixed points in the Cl(9,8) certificates (round57_en_affperm.py ... 5000)
+epi1_S8 t=XYXYYXYXYxyyxyxyyxY mod=m2 l=2 d=14: 16384 points, skipped
+epi1_PSL(2,13) t=XYxYxYYxYxYXyyXyXyy mod=m3 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi1_PSL(2,13) t=XYxYxYYxYxYXyyXyXyy mod=m6 l=5 d=13: 1220703125 points, skipped
+epi2_PSL(2,17) t=XYxYxYYxYxYXyyXyXyy mod=m3 l=2 d=16: 65536 points, skipped
+epi2_PSL(2,17) t=XYxYxYYxYxYXyyXyXyy mod=m5 l=3 d=16: 43046721 points, skipped
+epi3_PSL(2,17) t=XYxYxYYxYxYXyyXyXyy mod=m1 l=2 d=8 pts=256: nfix t^k / s^k k=1..6: [0, 0, 0, 0, 0, 0] / [0, 0, 0, 0, 0, 0]  separating k: []
+epi7_PSL(3,3) t=XYxYxYYxYxYXyyXyXyy mod=m2 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi1_A7 t=XXXYxxY mod=m1 l=2 d=6 pts=64: nfix t^k / s^k k=1..6: [4, 4, 64, 4, 4, 64] / [0, 4, 0, 4, 0, 64]  separating k: [1, 3, 5, 7, 9]
+epi2_A8 t=XXXYxxY mod=m7 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi2_A8 t=XXXYxxY mod=m15 l=5 d=21: 476837158203125 points, skipped
+epi3_S8 t=XXXYxxY mod=m4 l=3 d=1 pts=3: nfix t^k / s^k k=1..6: [0, 0, 3, 0, 0, 3] / [0, 0, 3, 0, 0, 3]  separating k: []
+epi3_S8 t=XXXYxxY mod=m7 l=3 d=21: 10460353203 points, skipped
+epi1_PGL(2,7) t=XXXYxxY mod=m2 l=2 d=8 pts=256: nfix t^k / s^k k=1..6: [0, 0, 0, 4, 0, 0] / [2, 4, 32, 4, 2, 256]  separating k: [1, 2, 3, 5, 6]
+epi3_PSL(2,16) t=XXXYxxY mod=m1 l=2 d=16: 65536 points, skipped
+epi3_PSL(2,16) t=XXXYxxY mod=m7 l=7 d=16: 33232930569601 points, skipped
+
+################ F8. Lean: EnSepCl98s0.lean (c98_003, c98_004: affine actions) and EnBlockTrCl98.lean (c98_001, c98_002: block translations)
+'ACResearch.Round57.EnSepCl98s0.not_conj_c98_004' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round57.EnSepCl98s0.not_conj_c98_003' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round57.EnSepCl98s0.not_conj_of_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0 86 s
+'ACResearch.Round57.EnBlockTrCl98.not_conj_of_blockTr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round57.EnBlockTrCl98.not_conj_c98_001' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACResearch.Round57.EnBlockTrCl98.not_conj_c98_002' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0 15 s
