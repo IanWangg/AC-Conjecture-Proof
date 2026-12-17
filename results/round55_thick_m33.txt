@@ -1,0 +1,1779 @@
+# Round 55 thick: m = 33, enumeration segments and the chain on the orbits found so far
+# (research/round-55-thick.md section 2.4).  Label: computed.  Commands: experiments/round55_thick_runs.sh.
+## segment 1: dm52 --dmenum 33 33 L33s1 --timelimit 4200, last progress lines (stopped by a machine restart) (L33s1.err)
+  skeleton 900 (E=10) at 1748.3s, traces 259573253, DM 1679
+  skeleton 950 (E=11) at 1943.2s, traces 267359273, DM 1688
+## segment 2: dm52 --dmenum 33 33 L33s2 --from 950 (L33s2.out)
+  NEXT 1203
+  done: 5945 DM diagrams, 5945 DM readings, 3593 orbits
+## segment 2 dmsum (L33s2.dmsum.txt)
+  # dmenum LMIN 33 LMAX 33: skeleta 253, traces 359879340, 1577.5 s
+  # L traces three_curve det_pm1 DM loop cutvertex disconnected reducing_cut DM_with_HOT_wave orbits_with_DM
+  33 359879340 51058260 1452938 12000 1231950 28522 0 180466 0 3593
+  NEXT 1203
+## dmmerge (L33ab.merge.out)
+  union: 7633 distinct DM diagrams, 7633 distinct DM readings, 4335 orbits
+## dmfilter verdicts per orbit: CAND 1562, PRE_D_OK 2773
+## dtest verdicts of the 1562 candidate orbits: D_FAIL 1562; not tested: 0
+## D_FAIL orbits: 1562; minimal relator length of the orbit key: 2: 88, 3: 18, 4: 79, 5: 35, 6: 295, 7: 161, 8: 325, 9: 248, 10: 269, 11: 44
+##   (a key with a relator of length 2: not S^3 by the Corollary of section 1, modulo HOT)
+## PSL(2,p) quotients (pslq --trace, p <= 113): 1406 / 1562 D_FAIL orbits
+  PSL(2,5) 559, PSL(2,7) 242, PSL(2,11) 102, PSL(2,13) 120, PSL(2,17) 119, PSL(2,19) 56, PSL(2,23) 39, PSL(2,29) 32, PSL(2,31) 33, PSL(2,37) 11, PSL(2,41) 10, PSL(2,43) 22, PSL(2,59) 2, PSL(2,61) 20, PSL(2,71) 4, PSL(2,73) 2, PSL(2,79) 1, PSL(2,83) 5, PSL(2,89) 8, PSL(2,101) 6, PSL(2,103) 7, PSL(2,107) 5, PSL(2,109) 1
+## permcheck of certificates/round55_thick_m33_partial.json (permcheck33.out)
+  {"certificates": 1406, "certificates_ok": 1406, "bad": []}
+## GAP check (round54_thick_gapcheck.py) (gapchk33.out)
+  {"orbits": 1406, "relators_trivial_and_image_nontrivial": 1406}
+  relators trivial, image non-trivial and transitive, |image| = |PSL(2,p)|: 1406 / 1406
+## open D_FAIL orbits (no certificate yet): 156 (minimal relator length of the key: 3: 3, 5: 4, 6: 13, 7: 19, 8: 40, 9: 41, 10: 29, 11: 7)
+  OPEN	xYY,xxxZXZXZxxy,xzxzxZZZZxzxzxZZZZZ
+  OPEN	xYY,xxxZZXZZXZZxxy,xzzxzzxZZZZZZZZZ
+  OPEN	xYYYYYYYY,xxYxZZZZZ,xzzxZZZxZZZxZZZ
+  OPEN	xYYYYYYYYYZ,xxxxxxxzzzz,xyyyyyZxzzz
+  OPEN	xYYYYYYYZZ,xYZZxzzXzzy,xxxzzyXZXzzy
+  OPEN	xYYYYZZZ,xxxxxxxxZ,xYzYZZxYzYZZxYZZ
+  OPEN	xYYYYZZZ,xxxxxxxxZ,xYzyyyzYZZxYzYZZ
+  OPEN	xYYYYZZZ,xxxxxxxxZ,xYzyyyzYzyyyzYZZ
+  OPEN	xYYYYZZZ,xxxxxxxxZ,yyyzyyyzYzyyyzYz
+  OPEN	xYYYYxYZZ,xxxzxYzxYzy,xxxYYYxxxzzzy
+  OPEN	xYYYYxZXZ,xYxYxZXzzzXZ,xYxZYYYZYYYZ
+  OPEN	xYYYYxZy,yZZyZZZyZZZ,xyXzXyxyXzXzXy
+  OPEN	xYYYZxZZ,xxYYZZyXzz,xxzzYzxxzzYZxYz
+  OPEN	xYYYxZxZ,xzYzxZyyyyZ,xxxxxxxxxZyZyZ
+  OPEN	xYYZXZXzzy,xxYYxYYZZZ,xxxYYxzyyXyZZ
+  OPEN	xYYZXyzyy,xzYxZYYYxZY,xxxxxxYYZZXYY
+  OPEN	xYYZXzyzxZ,xxxzyyXZYYz,xxzyyyzxZxzz
+  OPEN	xYYZZXzy,xYYxZYYxZ,xYxZxzzzyxZxzzzy
+  OPEN	xYYZZZZY,xxxxxxxxY,xYYZyZYxYZyZYxYZ
+  OPEN	xYYZZZZY,xxxxxxxxY,xYYZyZYxYZyzzzyZ
+  OPEN	xYYxYYZZZY,xxxxYZZYxYz,xxxyzzyyzzyy
+  OPEN	xYYxYYZZZY,xxxxYzyyXyz,xxxyzzyyzzyy
+  OPEN	xYYxZZXy,xYYYxZxzzy,xxYZZXZZxYZZXZZ
+  OPEN	xYYxZxZ,xxzYzxxzYzYz,xxxYYzxxYxxzYY
+  OPEN	xYZXZXZXZ,xYxzzzzzzz,xyxyyxyyxyyxyy
+  OPEN	xYZXZXzY,xyXyZXZXZyZ,xyXyZYzxzxYXzY
+  OPEN	xYZXzzzXZ,xYYYYYYYZXZ,xYxYZXZxzxZXZ
+  OPEN	xYxYY,xzzxZZZZZZZZZ,xxZZXZZyxZZXZZy
+  OPEN	xYxYYYY,xzxzxZZZ,xxxxxxZXZXZxxxxyyy
+  OPEN	xYxYYYY,xzxzxZZZ,xxxxxxZZZZxxxxxyyy
+  OPEN	xYxYZyzyZY,xxxYZyyyZY,xxZxxZxxZYxYZ
+  OPEN	xYxYxYYY,xzxzxZZZ,xxxxxxZXZXZxxxxyy
+  OPEN	xYxYxYYY,xzxzxZZZ,xxxxxxZZZZxxxxxyy
+  OPEN	xxYYYYZZZ,xxxzzzzzzz,xxxYxzzzYxzzzY
+  OPEN	xxYYYYxZZZ,xxYxxYxZXXZ,xxzxyyyzxxZZ
+  OPEN	xxxYYYY,xxYXYZZZZZ,xxYXYxxYXYxxYzzz
+  OPEN	xxxYYYY,xxYXYZZZZZ,xxYXYxxYzzzzzzzz
+  OPEN	xxxYYYY,xxxZYxZYxZ,xxyZZxxyZZxxyZZZ
+  OPEN	xxxxYXY,xyxYYYZxyxYYZ,yzzzzzyzzzzzz
+  OPEN	xxxxYYXYY,xyyxYYYYYZZ,yyzzzzzzzzzzz
+  OPEN	xxxxxYXXY,xxYYYYxxZZZy,xxxYzzzzzzzz
+  OPEN	xyXyxY,xZZZxZZZZZZZZ,xxZZZZZxyXYYXy
+  OPEN	xyXyxY,xZZZxZZZZZZZZ,xxZZZZZyXYYYXy
+  OPEN	xyXyxY,xZZZxZZZZZZZZ,xyXYYYYXyZZZZZ
+  OPEN	xyXyxY,xZZZxZZZZZZZZ,xyyyyyxYzzzzzY
+  OPEN	xyXyxY,xZZxZZxZZZ,xxyXYYXyzxyXYYXyz
+  OPEN	xyXyxY,xZZxZZxZZZ,xyXYYXyzxyXYYYXyz
+  OPEN	xyXyxY,xZZxZZxZZZ,xyyyxYZYxyyyyxYZY
+  OPEN	xyXyxY,xxZZxyXYYXy,xZxZZZxZxZZZxZZZ
+  OPEN	xyXyxY,xyXZZZZZZZXy,xyXYzYzYzYzYzXy
+  OPEN	xYYYYYxYZYZ,xZyxZZyxZZy,xyXyxYZxZYZ
+  OPEN	xYYYYZXZXZ,xxyyyyyxZZ,xxyZXZxyxzXXz
+  OPEN	xYYYYZZZXzy,xyXYzzxzzzy,xyXzzzxyzzz
+  OPEN	xYYYYxYZxYZ,xxYYYxxZZZy,xxZXYzzXYZy
+  OPEN	xYYYYxZZZy,xYZxYZxYZYZ,xzXYxzXYxZZZ
+  OPEN	xYYYZXzyyz,xyyzzxZxzz,xxxxxzyyyyyXz
+  OPEN	xYYYZXzyyz,xyyzzxZxzz,xxxxzyyzxyyXz
+  OPEN	xYYYZXzzy,xyXzxyzxyz,xyXYZxzyZXzxzy
+  OPEN	xYYYZZXYYZ,xyyXZyyXZZ,xYZZXZZXZZYYZ
+  OPEN	xYYYZZXzYY,xxyyXzYYZZ,xxxYZZYYxYZZZ
+  OPEN	xYYYZZZ,xZZZZZZZZyyy,xzzzYYYYYYYYYY
+  OPEN	xYYYZZxz,xyyXzXzz,xxzzYYxxzzYYxzzYY
+  OPEN	xYYYZxYZxYZ,xxxYYXZZZYY,xxxYYxxzzzz
+  OPEN	xYYYZxYZxYZ,xxxYYxxzzzz,xxzYYZZZZYY
+  OPEN	xYYYZxzyy,xzYzYxZxZ,xxxxxYYYzYzXYYZ
+  OPEN	xYYYZxzyy,xzYzYxZxZ,xxxxxzyyyZyZyyy
+  OPEN	xYYYxYZxzz,xxzXzyxzYY,xYYxzyXZxYYYZ
+  OPEN	xYYYxZXyyz,xYYYZyZXYZy,xYYxzXZYYxZy
+  OPEN	xYYYxZxZ,xYZXZXZXZyyZ,xxYxxYxzYYzxY
+  OPEN	xYYYxZxZ,xYZXZYxzXzXz,xYZYZYZYxzYYz
+  OPEN	xYYYxZxZxZ,xzyyyyzxzyz,xxzxxzxZyyyz
+  OPEN	xYYYxZxzzyy,xYxYYYZZYYY,xzxzxzxZYYZ
+  OPEN	xYYZXYzyy,xyyzxyZyxz,xxxxxyyXYzxzyy
+  OPEN	xYYZXZXzzy,xxYYxzyyZZ,xYYxZZXzzYxZZ
+  OPEN	xYYZXzXZ,xyyyzxyyyzz,xxxxxxxzyyyZXz
+  OPEN	xYYZXzXyy,xYxYxZxZxzzy,xxxYYzXyXYZZ
+  OPEN	xYYZXzXyy,xYxZZxYYxzy,xYYZYYxzXYZXZ
+  OPEN	xYYZXzXyy,xxxxxYYzXYZZ,xyxYxZxZxzzy
+  OPEN	xYYZYYzxZy,xxxxxYYZXYz,xzxzxZYxzxZY
+  OPEN	xYYZYxzXyy,xYYxZXYZyxz,xzXZYYZYxZZy
+  OPEN	xYYZYxzzy,xxxxYZZYYZZ,xxxxxYYzYzYzY
+  OPEN	xYYZZXYz,xYYZXyzXyy,xYxzzxZyxYYzxZy
+  OPEN	xYYZZXYzyy,xYxZYxZYxZy,xxxxZyxzzzyy
+  OPEN	xYYZZXYzyy,xYxZYxZYxZy,xxxyyxYxzzyy
+  OPEN	xYYZZXyz,xxYYzxxzxYYz,xxzzzyyxzzzyz
+  OPEN	xYYZZXyz,xxYxzzzxxYYz,xxzzzyyxzzzyz
+  OPEN	xYYZZXzXyy,xYYZyyzXzy,xYxYxZxZXYYzy
+  OPEN	xYYZZXzy,xYYxZYYxZ,xyxYYxzzyxZxzzzy
+  OPEN	xYYZZXzy,xYYxZYYxZ,xzzxzzyxZxzzzyxZ
+  OPEN	xYYZZXzy,xYYxzzyxZYZ,xyzXyyzXyyzzzy
+  OPEN	xYYZZXzy,xxYYxZxYYxZ,xYYzyxZxzzzyyy
+  OPEN	xYYZZxYZZ,xxxxxYXZYXZY,xyxYXzYZYxyz
+  OPEN	xYYZZxz,xxxxZyyyZZZ,xxxxYYYXZxxxZXZ
+  OPEN	xYYZZxz,xxxxZyyyZZZ,xxxxYYYYYzYYYXZ
+  OPEN	xYYZZxzxz,xyZZxzzzxYY,xxxxxxxxzzYYY
+  OPEN	xYYZxYzXyy,xyzxYYxZYZ,xYYZYYzXzXzyz
+  OPEN	xYYZxzXyy,xYYzzXyyzXYZ,xYxZYYzyyXzy
+  OPEN	xYYZxzy,xxxxxxzXYZYY,xzYxZxzYYZYYxZ
+  OPEN	xYYZxzy,xxxxxzXYZxYY,xzXYZYYxZxzYxZ
+  OPEN	xYYZxzy,xzYzYxZxZ,xxxxxxxxxzyyZyZyy
+  OPEN	xYYZxzyyz,xxxxyyyZYYZ,xyZXzxyZXzxYY
+  OPEN	xYYZxzzxZ,xxZZYYYYYXZZ,xyyXZyyzzXzz
+  OPEN	xYYZyZXz,xyZXZYYYZxzY,xyzxYYYxyZYYY
+  OPEN	xYYZyZyXz,xYYYZxzzzzz,xzXzxzXzxzYzY
+  OPEN	xYYxYYY,xzXZZXzxZ,xyzXZxZXzyzXZxZXz
+  OPEN	xYYxYYZZY,xxYzxxYzxxYZ,xxyxyzzxxyzz
+  OPEN	xYYxYYZZZY,xYzzzzzxZZy,xxxxxYzzYYzz
+  OPEN	xYYxYZXYZ,xxzYxxzzxYY,xxzzyyzzyyzzy
+  OPEN	xYYxZXZXZ,xxzXzyyyzXz,xxYYYZYZYZYXz
+  OPEN	xYYxZXyz,xZYYzzzXyz,xYYZyxYYZyxzXZy
+  OPEN	xYYxZXyz,xzXZZZZXyy,xxYYzxxYYzxZYYz
+  OPEN	xYYxZXzyyZ,xxYYxzyyXyZ,xYYxzzyyZXzy
+  OPEN	xYYxZZXy,xZyzzyzzXY,xYZZYZZxYZZYZZy
+  OPEN	xYYxZZXy,xzyzzyzzXY,xYZZYZZxzzXYxZy
+  OPEN	xYYxZxZxZ,xYZZYxzxz,xYYYxzyzxYYzzyz
+  OPEN	xYYxZy,xyXzXzXyxY,yzzzyzzzyzzzyzzzz
+  OPEN	xYYxZyxZYY,xzxzxZXyyyZ,xzxZXzYYxZyZ
+  OPEN	xYYxZyxz,xYzXyzxZXyz,xYzyxzYzXyzyyz
+  OPEN	xYYxZyxzz,xYYZXyzXyy,xYYZZYYZXYZXYz
+  OPEN	xYYzYzxYYZ,xxxYxxxYYZZ,xxxZyyxxZyZZ
+  OPEN	xYYzxYYZZ,xxYxxYxzzz,xyxzzzyyxzzzyy
+  OPEN	xYYzxYYZZ,xxxYYYxxzzz,xxzzzyyyzzzyy
+  OPEN	xYZ,xZZyxZZZyxZZZy,xzYYYxzYYYxzYYYY
+  OPEN	xYZXYZxzy,xxxYZXyyXYZ,yyZZyyZZyyZZZ
+  OPEN	xYZXYxzy,xYZYzXZZYzXy,xxxYZXyzXyxYz
+  OPEN	xYZXYxzy,xYZYzxZyzXy,xYZXyyyyzXZZYz
+  OPEN	xYZXYxzy,xYZYzxZyzXy,xxxxYZXyzXZZYz
+  OPEN	xYZXYxzy,xYzxYZXyyzXy,xYzxZyzXyxzzy
+  OPEN	xYZXYxzy,xZyzXZZYz,xYzxZYYxzyXZyzXy
+  OPEN	xYZXYxzy,xyzxZXYZXZyz,xyzxyzXYZXYYz
+  OPEN	xYZXYzy,xYZyzXz,xyXYzzzzzzzzzzzzzxZ
+  OPEN	xYZXZXZZy,xYZXyZZXyZZ,xYzXYxYzXYzzY
+  OPEN	xYZXZyZxz,xyzYxYZXzY,xyXZyzYxZXZyzY
+  OPEN	xYZXZyzY,xYxzyzXYzYzY,xyzXyZyxyzXYz
+  OPEN	xYZZy,xxxxxYzXYXY,xyxzzYYYxyxzzYYYY
+  OPEN	xYZZyxzy,xyZZXyXYzY,xxxxxxyZZXYXyzy
+  OPEN	xYZxZxzyXY,xyXyxYxZxZY,xyyyyyxYZZXY
+  OPEN	xYZxzXYzy,xYZyZXzxzXZ,xYxzXZXzxZZZy
+  OPEN	xYxYYYZZY,xxzzyzxYxY,xzYZZXzYZZXzyy
+  OPEN	xYxYYZZZY,xxxzzzyzxYxY,xxzzYZZZXzzy
+  OPEN	xYxYYZZxz,xyxzxYZyxz,xyxzxyXYzyyXYZ
+  OPEN	xxYXY,xyxYZYZ,yzyZZyzyZZyzyZZyzyZZZ
+  OPEN	xxYXY,xyxYZZZZYZZZZ,yzzzzyZZZZZZZZZ
+  OPEN	xxYXYxZZZ,xxYZZZZZxY,xxYzzzXYYYYYXY
+  OPEN	xxYYXYY,xYYzzxYYZZZ,xxyyyyyxZZyyXZZ
+  OPEN	xxYYXYY,xYYzzxYYZZZ,xxyyyyyyyxZZZZZ
+  OPEN	xxYYYYY,xxzXXZZXXzxxZ,xxzXXzxxZXYYZ
+  OPEN	xxYYYYxZZ,xyXyzxYYYz,xyzXzxyzXzzzXz
+  OPEN	xxYYYZZZYY,xxzzYYxxzzz,xYZZXYZZXYZZ
+  OPEN	xxYYZXYzz,xYzyZXZZyZ,xxYZXZZZyxYZXZ
+  OPEN	xxxYXXY,xYzzzxYZZZZ,xxxyyyxxZZZZZZZ
+  OPEN	xxxYXyXY,xyxYZZZZZZZY,xyxYXzzzXzzzY
+  OPEN	xxxxYYYYY,xYYzxYYZxYYZ,xxxxzzxyyyzz
+  OPEN	xyXyxY,xZZxZZxZZZ,xyXYYYXyzyXYYYXyz
+  OPEN	xyXyxY,xzXzxZxzzxZ,xyXYYYYYYXyzXZXz
+  OPEN	xyXyxY,xzzXzzxZZ,xyXYYYYYYXyzzXZXzz
+## orbits whose group is trivial by Tietze substitution (S^3, by Perelman): 15 of 4335
+  S3	x,xY,xZZZZZZZxZZZZZZZyzzzzzzzzzzzzz	dmfilter PRE_D_OK	dtest -	minimal relator length of the key 1
+  S3	x,xY,xzxZyzxZyzxZyzxZyZxzyZxzyZxzyZ	dmfilter PRE_D_OK	dtest -	minimal relator length of the key 1
+  S3	x,xYYYZZZZxzzzxzzz,xYZZZZxzzzxZxzzz	dmfilter PRE_D_OK	dtest -	minimal relator length of the key 1
+  S3	x,yZ,xYYYYYYYYYYYYYYYzzzzzzzzzzzzzz	dmfilter PRE_D_OK	dtest -	minimal relator length of the key 1
+  S3	x,yZ,xYYYYYZYYYYYZYzzyyyyzzyyyyzzYZ	dmfilter PRE_D_OK	dtest -	minimal relator length of the key 1
+  S3	x,yZ,xYYYzzYYzzYYzzYYzzYYYzzzYYYzzz	dmfilter PRE_D_OK	dtest -	minimal relator length of the key 1
+  S3	x,yZZZ,xYYYYYYYzzzzzzzzzzzzzzzzzzzz	dmfilter PRE_D_OK	dtest -	minimal relator length of the key 1
+  S3	x,yZZZZZ,xYYYYzzzzzzzzzzzzzzzzzzzzz	dmfilter PRE_D_OK	dtest -	minimal relator length of the key 1
+  S3	xY,xYYYYYYYZ,xxxxxxyXzxxxxxzyxxxxxz	dmfilter PRE_D_OK	dtest -	minimal relator length of the key 2
+  S3	xY,xYYYYZ,xxxyXzxxxyXzxxxzxxxzyxxzy	dmfilter PRE_D_OK	dtest -	minimal relator length of the key 2
+  S3	xY,xxxZ,xxxzxxxZZyxxyZZxxxzxxxZZyZZ	dmfilter PRE_D_OK	dtest -	minimal relator length of the key 2
+  S3	x,xY,xzzzXZZZZZXzzzxZZZxzzzYzzzxZZZ	dmfilter PRE_D_OK	dtest -	minimal relator length of the key 1
+  S3	x,yZZZ,xYYzYYzzzyzzzYYzzzzYYzzzyzzz	dmfilter PRE_D_OK	dtest -	minimal relator length of the key 1
+  S3	xYY,yyyZ,xyxZZyyyzyyyZZxZZyyyzyyyZZ	dmfilter PRE_D_OK	dtest D_OK	minimal relator length of the key 3
+  S3	xYYY,xYYYYZ,xxYYYXzxxYYYYYYYxzYYYxz	dmfilter PRE_D_OK	dtest D_OK	minimal relator length of the key 4
+## Criterion H on L33ab.hot: ['# summary over 7633 distinct DM readings: CUT2 6; CUT2, no such move 6; NO-CUT2 753; no length-2 relator 6874']
+  CUT2	reading xxxxxxxxxxxxxxy,xz,yZZZZZZZZZZZZZZZ	group trivial by substitution: True
+  CUT2	reading xxxxzxyxzxxxxxzx,xxxzzxxxxzzyzzx,xZ	group trivial by substitution: True
+  CUT2	reading xxxzzzxxxy,xz,xzzzYzzzxxzzxxzzxxzzx	group trivial by substitution: True
+  CUT2	reading xyxx,xzzyxzzyxzzyzzxyzzxyzzxyzzy,xZ	group trivial by substitution: True
+  CUT2	reading xyxxx,xzzzxyzzzxyzzzzyzzzzyxzzzy,xZ	group trivial by substitution: True
+  CUT2	reading xyxxxxxx,xzzzzzzyzzzzzzxyzzzzzzy,xZ	group trivial by substitution: True
+## Criterion H on L33abcand.hot: ['# summary over 2451 distinct DM readings: NO-CUT2 270; no length-2 relator 2181']
+## D_FAIL orbits, one per line: key, minimal relator length, quotient or OPEN
+  xY,xZZZyyyyyyyyyy,xzxzxZZxzxZZxzxZZ	2	PSL(2,43)
+  xY,xxZYzzYZy,yzyZYzYZyzyZYzYZyzyZYZ	2	PSL(2,7)
+  xY,xxZZZxyyyyyyyy,xzxzxZZxzxZZxzxZZ	2	PSL(2,43)
+  xY,xxZZZyyyyyyyyy,xzxzxZZxzxZZxzxZZ	2	PSL(2,43)
+  xY,xxZZZyyyyyyyyy,yzyzyZZyzyZZyzyZZ	2	PSL(2,43)
+  xY,xxZyyyyyyyZ,xxxZxxxZyzyZxxxZyzyZ	2	PSL(2,29)
+  xY,xxxZZZxxyyyyyy,xzxzxZZxzxZZxzxZZ	2	PSL(2,43)
+  xY,xxxZZZxyyyyyyy,xzxzxZZxzxZZxzxZZ	2	PSL(2,43)
+  xY,xxxZZZyyyyyyyy,yzyzyZZyzyZZyzyZZ	2	PSL(2,43)
+  xY,xxxZxzxZ,xzYYYYYYYzxZxzYYYYYYzxZ	2	PSL(2,11)
+  xY,xxxZyzyZ,xxZyyyyyyyyZxxZyyyyyyyZ	2	PSL(2,11)
+  xY,xxxxZYYYYYYYYYZ,xxxZYzYZYzYZYzYZ	2	PSL(2,13)
+  xY,xxxxZZZxxxyyyy,xzxzxZZxzxZZxzxZZ	2	PSL(2,43)
+  xY,xxxxZZZxxyyyyy,xzxzxZZxzxZZxzxZZ	2	PSL(2,43)
+  xY,xxxxZyzYYYYYzyZ,xxxZyzyZYzYZyzyZ	2	PSL(2,11)
+  xY,xzXzxZ,xyyyzXZXzyyyzXZXzyyyzXZXz	2	PSL(2,19)
+  xY,xzXzxZXzxZxzXZ,xyyzXZxzXZZXzxZXz	2	PSL(2,7)
+  xY,xzXzxZxzXZZXzxZ,xxZxzzzxZxyyyyyy	2	PSL(2,13)
+  xY,xzXzxZxzXZZXzxZ,xxxZxzzzxZxxyyyy	2	PSL(2,13)
+  xY,xzXzxZxzXZZXzxZ,xxxZxzzzxZxyyyyy	2	PSL(2,13)
+  xY,xzXzxZxzXZZXzxZ,xxxxZxzzzxZxxxyy	2	PSL(2,13)
+  xY,xzXzxZxzXZZXzxZ,xxxxZxzzzxZxxyyy	2	PSL(2,13)
+  xY,xzXzxZxzXZZXzxZ,xxxxxxxyyzXZZZXz	2	PSL(2,5)
+  xY,xzXzxZxzXZZXzxZ,xxxxxxyyyzXZZZXz	2	PSL(2,5)
+  xY,xzXzxZxzXZZXzxZ,xxxxxyyyyzXZZZXz	2	PSL(2,5)
+  xY,xzXzxZxzXZZXzxZ,xxxxyyyyyzXZZZXz	2	PSL(2,5)
+  xY,xzXzxZxzXZZXzxZ,xxxyyyyyyzXZZZXz	2	PSL(2,5)
+  xY,xzXzxZxzXZZXzxZ,xxyyyyyyyzXZZZXz	2	PSL(2,5)
+  xY,xzXzxZxzXZZXzxZ,xyyyyyyyyzXZZZXz	2	PSL(2,5)
+  xY,xzxzxZZXzzXZZ,xxZZxzzzxZZxyyyyyy	2	PSL(2,13)
+  xY,xzxzxZZXzzXZZ,xxZZxzzzxZZyyyyyyy	2	PSL(2,13)
+  xY,xzxzxZZXzzXZZ,xxxZZxzzzxZZxxyyyy	2	PSL(2,13)
+  xY,xzxzxZZXzzXZZ,xxxZZxzzzxZZxyyyyy	2	PSL(2,13)
+  xY,xzxzxZZXzzXZZ,xxxxZZxzzzxZZxxxyy	2	PSL(2,13)
+  xY,xzxzxZZXzzXZZ,xxxxZZxzzzxZZxxyyy	2	PSL(2,13)
+  xY,xzxzxZZXzzXZZ,xxxxxxxyyzzXZZZXzz	2	PSL(2,5)
+  xY,xzxzxZZXzzXZZ,xxxxxxyyyzzXZZZXzz	2	PSL(2,5)
+  xY,xzxzxZZXzzXZZ,xxxxxyyyyzzXZZZXzz	2	PSL(2,5)
+  xY,xzxzxZZXzzXZZ,xxxxyyyyyzzXZZZXzz	2	PSL(2,5)
+  xY,xzxzxZZXzzXZZ,xxxyyyyyyzzXZZZXzz	2	PSL(2,5)
+  xY,xzxzxZZXzzXZZ,xyyyyyyyyZZxzzzxZZ	2	PSL(2,13)
+  xY,xzxzxZZxzxZZ,xZZZyyyyyyyyyyyyyyy	2	PSL(2,5)
+  xY,xzxzxZZxzxZZ,xxZZZxyyyyyyyyyyyyy	2	PSL(2,5)
+  xY,xzxzxZZxzxZZ,xxZZZyyyyyyyyyyyyyy	2	PSL(2,5)
+  xY,xzxzxZZxzxZZ,xxxZZZxxyyyyyyyyyyy	2	PSL(2,5)
+  xY,xzxzxZZxzxZZ,xxxZZZxyyyyyyyyyyyy	2	PSL(2,5)
+  xY,xzxzxZZxzxZZ,xxxxZZZxxxyyyyyyyyy	2	PSL(2,5)
+  xY,xzxzxZZxzxZZ,xxxxZZZxxyyyyyyyyyy	2	PSL(2,5)
+  xY,xzxzxZZxzxZZ,xxxxxZZZxxxxyyyyyyy	2	PSL(2,5)
+  xY,xzxzxZZxzxZZ,xxxxxZZZxxxyyyyyyyy	2	PSL(2,5)
+  xY,xzxzxZZxzxZZ,xxxxxxZZZxxxxxyyyyy	2	PSL(2,5)
+  xY,xzxzxZZxzxZZ,xxxxxxZZZxxxxyyyyyy	2	PSL(2,5)
+  xY,xzxzxZZxzxZZ,xxxxxxxZZZxxxxxxyyy	2	PSL(2,5)
+  xY,xzxzxZZxzxZZ,xxxxxxxZZZxxxxxyyyy	2	PSL(2,5)
+  xY,xzxzxZZxzxZZ,xxxxxxxxZZZxxxxxxyy	2	PSL(2,5)
+  xY,xzzxZZZXzzzXZZZ,xzzzzzxZZZYYYZZZ	2	PSL(2,7)
+  xY,xzzxzzxZZZ,xxxxxxxxxxxxxxyyzzzzz	2	PSL(2,5)
+  xY,xzzxzzxZZZ,xxxxxxxxxxxxxyyyzzzzz	2	PSL(2,5)
+  xY,xzzxzzxZZZ,xxxxxxxxxxxxyyyyzzzzz	2	PSL(2,5)
+  xY,xzzxzzxZZZ,xxxxxxxxxxxyyyyyzzzzz	2	PSL(2,5)
+  xY,xzzxzzxZZZ,xxxxxxxxxxyyyyyyzzzzz	2	PSL(2,5)
+  xY,xzzxzzxZZZ,xxxxxxxxxyyyyyyyzzzzz	2	PSL(2,5)
+  xY,xzzxzzxZZZ,xxxxxxxxyyyyyyyyzzzzz	2	PSL(2,5)
+  xY,xzzxzzxZZZ,xxxxxxxyyyyyyyyyzzzzz	2	PSL(2,5)
+  xY,xzzxzzxZZZ,xxxxxxyyyyyyyyyyzzzzz	2	PSL(2,5)
+  xY,xzzxzzxZZZ,xxxxxyyyyyyyyyyyzzzzz	2	PSL(2,5)
+  xY,xzzxzzxZZZ,xxxxyyyyyyyyyyyyzzzzz	2	PSL(2,5)
+  xY,xzzxzzxZZZ,xxxyyyyyyyyyyyyyzzzzz	2	PSL(2,5)
+  xY,xzzzxzzzxZZZZ,xxxxxxxxxyyzzzzzzz	2	PSL(2,43)
+  xY,xzzzxzzzxZZZZ,xxxxxxxxyyyzzzzzzz	2	PSL(2,43)
+  xY,xzzzxzzzxZZZZ,xxxxxxxyyyyzzzzzzz	2	PSL(2,43)
+  xY,xzzzxzzzxZZZZ,xxxxxxyyyyyzzzzzzz	2	PSL(2,43)
+  xY,xzzzxzzzxZZZZ,xxxxxyyyyyyzzzzzzz	2	PSL(2,43)
+  xY,xzzzxzzzxZZZZ,xxxxyyyyyyyzzzzzzz	2	PSL(2,43)
+  xY,xzzzxzzzxZZZZ,xxxyyyyyyyyzzzzzzz	2	PSL(2,43)
+  xYY,xxZZXzXZZy,xzxzzXZZXzzxzzXZZXzz	3	PSL(2,17)
+  xYY,xxZZXzzzXZZy,xzzxZZXZZxzzxZZZZZ	3	PSL(2,17)
+  xYY,xxxZXZXZxxy,xzxzxZZZZxzxzxZZZZZ	3	OPEN
+  xYY,xxxZZXZZXZZxxy,xzzxzzxZZZZZZZZZ	3	OPEN
+  xYY,xxxZZZZZZZxxy,xzzzzxZZZxZZZxZZZ	3	PSL(2,43)
+  xYY,xxxZZZZxxy,xzxzxZZZxzxZZZxzxZZZ	3	PSL(2,43)
+  xYY,xyZXZ,xzxZZZZZZZZZxzxZZZZZZZZZZ	3	PSL(2,5)
+  xYY,xyZXzzXZ,xzxZXzXZxzxZXzXZxzxZXZ	3	PSL(2,13)
+  xYY,xyZZXZZ,xzzxZZZZZZZZZZZZZZZZZZZ	3	PSL(2,5)
+  xYY,xzXZxzzxZXzxZ,xxxxxyzXZxzXzxZXz	3	PSL(2,17)
+  xYY,xzXzxZXzxZxzXZ,xyzXZxzXZZXzxZXz	3	PSL(2,5)
+  xYY,xzXzxZXzxZxzXZ,xzXZxzzzxZXzxZYZ	3	PSL(2,5)
+  xYY,xzxZxzxZxzxZZ,xxxxxxxZXZxxxxxxy	3	PSL(2,29)
+  xYY,xzxzxZZxzxZZ,xxxxxxxxZZZxxxxxxy	3	PSL(2,29)
+  xYY,xzzxzzxZZZ,xxxxxxxxxxxxxxyzzzzz	3	PSL(2,29)
+  xYY,xzzzxZZZZ,xxxxxxxZZZXZZZxxxxxxy	3	PSL(2,29)
+  xYYY,xYxZXZyyZyyZXZ,xzYYzxZZZZZZZZZ	4	PSL(2,31)
+  xYYY,xxYxZXZXZ,xzxzxZZZZZZZZZZZZZZZ	4	PSL(2,11)
+  xYYY,xxYxxZXzzzzXZ,xzxZXzzzXZxzxZXZ	4	PSL(2,5)
+  xYYY,xxYxxZZXzzzXZZ,xzzxZZXzXzXzXZZ	4	PSL(2,5)
+  xYYY,xxYxxZZZZZZZZ,xxYxZXZxyyxZXZXZ	4	PSL(2,11)
+  xYYY,xxYxxZZZZZZZZ,xyyxZXZxyyxZXZXZ	4	PSL(2,11)
+  xYYY,xxZXZXZyy,xzxzxZZZZZZZZZZZZZZZ	4	PSL(2,11)
+  xYYY,xxZXzzzzXZxyy,xzxZXzzzXZxzxZXZ	4	PSL(2,5)
+  xYYY,xxZZXzzzXZZxyy,xzzxZZXzXzXzXZZ	4	PSL(2,5)
+  xYYY,xxZZZZZZZZxyy,xxZXZxYxxZXZXZxY	4	PSL(2,11)
+  xYYY,xxxZXzzzzXZxy,xzxZXzzzXZxzxZXZ	4	PSL(2,5)
+  xYYY,xxxZZXzzzXZZxy,xzzxZZXzXzXzXZZ	4	PSL(2,5)
+  xYYY,xzXZyyZXzxZ,xYxZXzzXZxzxZXzzXZ	4	PSL(2,13)
+  xYYY,xzYYzxZZZZZ,xYxZXZxYxZXZxzxZXZ	4	PSL(2,17)
+  xYYY,xzxZxzxZZyyZZ,xYxZZxzzXZXzzxZZ	4	PSL(2,13)
+  xYYYY,xxxZXzXZ,xyzXZXzxyzXZXzyzXZXz	5	PSL(2,71)
+  xYYYY,xxxxZXzXZ,xYzXZXzYzXZXzYzXZXz	5	PSL(2,73)
+  xYYYYY,xYYxZXzzzzzXZ,xYYZYYxZXzxzXZ	6	PSL(2,5)
+  xYYYYY,xYYxZXzzzzzXZ,xzXZyyyZyyyZXz	6	PSL(2,5)
+  xYYYYY,xYZYxZXzzzzXZ,xYxZXZxYxZZZZZ	6	PSL(2,7)
+  xYYYYY,xxYYxZZZZZZZ,xYYxZZXzzzzzXZZ	6	PSL(2,13)
+  xYYYYY,xxYYxZZZZZZZ,xYYxZZxYYxZZXZZ	6	PSL(2,13)
+  xYYYYY,xxYYxZZZZZZZ,xxYYZZxYYxZZXZZ	6	PSL(2,13)
+  xYYYYY,xxYYxZZZZZZZ,xxYYZZxyyyZZXZZ	6	PSL(2,13)
+  xYYYYY,xxYYxZZZZZZZ,xyyyZZXzzzzzXZZ	6	PSL(2,13)
+  xYYYYY,xxYYxZZZZZZZ,xyyyZZxyyyZZXZZ	6	PSL(2,13)
+  xYYYYY,xxYYxZZZZZZZ,xzzxZZZZZxZZZZZ	6	PSL(2,13)
+  xYYYYY,xxYYxxZXzXZ,xzxZXZxzxZZxzxZZ	6	PSL(2,89)
+  xYYYYY,xxYxZXZXZ,xzxzxZZZZZZZZZZZZZ	6	PSL(2,19)
+  xYYYYY,xxYxZXZZZXZ,xYxZXzxzXZXzxzXZ	6	PSL(2,7)
+  xYYYYY,xxYxZZXzzzXZZ,xxYxxZZZxZxZZZ	6	PSL(2,7)
+  xYYYYY,xxZXzXZxyy,xzxZXZxzxZXZxzxZZ	6	PSL(2,7)
+  xYYYYY,xxZXzXZxyyy,xzxZXZxzxZZxzxZZ	6	PSL(2,89)
+  xYYYYY,xxZZZZZZZyyy,xxZZXZZYYxxZZYY	6	PSL(2,13)
+  xYYYYY,xxZZZZZZZyyy,xxZZXzzzzzXZZYY	6	PSL(2,13)
+  xYYYYY,xxxZXyZyXZ,xxZXzYxzXZXzxYzXZ	6	PSL(2,19)
+  xYYYYY,xxxxYYxxxZZZZ,xzxzxZZZxzxZZZ	6	PSL(2,5)
+  xYYYYY,xxxxZZZZxxyyy,xzxzxZZZxzxZZZ	6	PSL(2,5)
+  xYYYYY,xzXzxZ,xYYxzXZZXzxYYxzXZZZXz	6	PSL(2,61)
+  xYYYYY,xzXzxZ,xYYxzXZZZXzYYxzXZZZXz	6	PSL(2,61)
+  xYYYYY,xzXzxZ,xYYxzXZZZXzyyyxzXZZXz	6	PSL(2,61)
+  xYYYYY,xzXzxZ,xYYxzXZZZXzyyyzXZZZXz	6	PSL(2,61)
+  xYYYYY,xzXzxZ,xYYzXZZZXzxYYzXZZZZXz	6	PSL(2,61)
+  xYYYYY,xzXzxZ,xYYzXZZZZXzYYxzXZZZXz	6	PSL(2,61)
+  xYYYYY,xzXzxZ,xYYzXZZZZXzYYzXZZZZXz	6	PSL(2,61)
+  xYYYYY,xzXzxZ,xxYYxzXZZXzxYYxzXZZXz	6	PSL(2,61)
+  xYYYYY,xzXzxZ,xxYYxzXZZXzxyyyzXZZXz	6	PSL(2,61)
+  xYYYYY,xzXzxZ,xxYYzXZZZXzxYYxzXZZXz	6	PSL(2,61)
+  xYYYYY,xzXzxZ,xxyyyzXZZXzxxYYzXZZXz	6	PSL(2,61)
+  xYYYYY,xzXzxZ,xxyyyzXZZXzxyyyzXZZXz	6	PSL(2,61)
+  xYYYYY,xzXzxZ,xyyyzXZZXzxyyyzXZZZXz	6	PSL(2,61)
+  xYYYYY,xzXzxZ,xyyyzXZZZXzxYYzXZZZXz	6	PSL(2,61)
+  xYYYYY,xzXzxZ,xzzzxZYYYZxzzzzxZYYYZ	6	PSL(2,61)
+  xYYYYY,xzXzxZ,xzzzzxZyyZxzzzzzxZyyZ	6	PSL(2,61)
+  xYYYYY,xzzxzzxzzxZZZ,xxxxYYxxxzzzzz	6	PSL(2,5)
+  xYYYYY,xzzxzzxzzxZZZ,xxxxxxyyyzzzzz	6	PSL(2,5)
+  xYYYYY,xzzzXzzzxZZZ,xxYYxxzzzXZXzzz	6	PSL(2,89)
+  xYYYYY,xzzzXzzzxZZZ,xxxxyyzzzXzXzzz	6	PSL(2,7)
+  xYYYYY,xzzzXzzzxZZZ,xxxyyyzzzXZXzzz	6	PSL(2,89)
+  xYYYYY,xzzzXzzzxZZZ,xxxyyzzzXZZXzzz	6	PSL(2,7)
+  xYYYYYY,xYZXZxzxZXZ,xzyzxZZZZZZZZZZ	7	PSL(2,11)
+  xYYYYYY,xYZXzxzXZ,xzxZXzXZxzxZXzzXZ	7	PSL(2,17)
+  xYYYYYY,xYZXzzzzzzXZ,xYxZXZxYZYxZXZ	7	PSL(2,41)
+  xYYYYYY,xYZZXzzxzzXZZ,xzzxZZXzzzXZZ	7	PSL(2,17)
+  xYYYYYY,xYZZxzxzxZZ,xzxZxzxZZXzzXZZ	7	PSL(2,17)
+  xYYYYYY,xYZxzzxzzxZ,xzXZZXzxZxzzzxZ	7	PSL(2,17)
+  xYYYYYY,xxxZZZZZZZxy,xzzzxZZZZxZZZZ	7	PSL(2,29)
+  xYYYYYY,xxxZZZxy,xzxZZxzxZZxzxZZxZZ	7	PSL(2,29)
+  xYYYYYY,xyZXzxzXZ,xzxZXzXZxzxZXzzXZ	7	PSL(2,13)
+  xYYYYYY,xyZZXzzxzzXZZ,xzzxZZXzzzXZZ	7	PSL(2,13)
+  xYYYYYY,xyZZxzxzxZZ,xzxZxzxZZXzzXZZ	7	PSL(2,17)
+  xYYYYYY,xyZxzzxzzxZ,xzXZZXzxZxzzzxZ	7	PSL(2,17)
+  xYYYYYYY,xzxzxZZZ,xxxxxxYxxxxxZXZXZ	8	PSL(2,83)
+  xYYYYYYY,xzxzxZZZ,xxxxxxYxxxxxxZZZZ	8	PSL(2,83)
+  xYYYYYYY,xzxzxZZZ,xxxxxxZXZXZxxxxxy	8	PSL(2,5)
+  xYYYYYYY,xzxzxZZZ,xxxxxxxZZZZxxxxxy	8	PSL(2,5)
+  xYYYYYYYY,xxYxZZZZZ,xzzxZZZxZZZxZZZ	9	OPEN
+  xYYYYYYYY,xxZXzYzXZ,xYzXZXzxZxzXZXz	9	PSL(2,7)
+  xYYYYYYYYY,xxYYxxZXZXZ,xzxzxZZZZZZZ	10	PSL(2,43)
+  xYYYYYYYYY,xyyZXzzzXZ,xxyyZXZxzxZXZ	10	PSL(2,7)
+  xYYYYYYYYY,xyyZXzzzXZ,xzxZXZxzxZZZZ	10	PSL(2,7)
+  xYYYYYYYYY,xzXzxZxzzxZ,xxxyyyyzXZXz	10	PSL(2,107)
+  xYYYYYYYYY,xzxZZXzzXZZ,xYxzzXZZZXzz	10	PSL(2,7)
+  xYYYYYYYYY,xzxZZXzzXZZ,xxyzzXZZZXzz	10	PSL(2,11)
+  xYYYYYYYYY,xzxZxzxZyZ,xxxxxxxxxZXyZ	10	PSL(2,89)
+  xYYYYYYYYYZ,xYYZZXzzXZZ,xxxxzzXZXzz	11	PSL(2,31)
+  xYYYYYYYYYZ,xxxxxxxzzzz,xyyyyyZxzzz	11	OPEN
+  xYYYYYYYYZ,xYZXzxzxzXZ,xxzXYZYZYZXz	10	PSL(2,5)
+  xYYYYYYYYZ,xYxYzXZZZXz,xYzXZxzzxZXz	10	PSL(2,5)
+  xYYYYYYYYZ,xxxzzxYZxzz,xxzyXZyXZXzy	10	PSL(2,5)
+  xYYYYYYYYZ,xxxzzxYZxzz,xxzyXZyXZyXz	10	PSL(2,5)
+  xYYYYYYYYZ,xxzXXzxxZXZ,xxYxzXXZZXXz	10	PSL(2,7)
+  xYYYYYYYYZ,xxzXXzxxZXZ,xxyxzXXZZXXz	10	PSL(2,5)
+  xYYYYYYYZ,xxYxzzxzz,xxzxxzzyzxxzzyz	9	PSL(2,17)
+  xYYYYYYYZ,xxxxxxzzYz,xYzxYzxYzxZZxz	9	PSL(2,19)
+  xYYYYYYYZY,xxxxxxyzyzz,xzxzxzxzxZZY	10	PSL(2,19)
+  xYYYYYYYZZ,xYZZxzzXzzy,xxxzzyXZXzzy	10	OPEN
+  xYYYYYYYZZ,xxZxxZYYXZ,xxxZZxyyxxZZZ	10	PSL(2,5)
+  xYYYYYYYZZ,xxxzzzxYzzz,xxzzyxxzzzzz	10	PSL(2,17)
+  xYYYYYYYZZZ,xYzXZXzxYZZ,xxxZXzxYzXZ	11	PSL(2,5)
+  xYYYYYYYZZZ,xxxxxxxZYXZ,xyzxyzyzyZZ	11	PSL(2,7)
+  xYYYYYYYxZ,xYzXZZZXzxZ,xYxYzXZxZXzY	10	PSL(2,5)
+  xYYYYYYYxZ,xxxzXyZyXz,xxxxzYxYxYxYz	10	PSL(2,23)
+  xYYYYYYZ,xxYZxxzzxxzz,xxYxxYxxYxzzz	8	PSL(2,13)
+  xYYYYYYZ,xxYxzXXz,xxYZxxzzzzzzzzzzz	8	PSL(2,11)
+  xYYYYYYZ,xxYxzXXz,xxzzzzzzzzzzxxZXZ	8	PSL(2,11)
+  xYYYYYYZ,xxxxZyXZ,xzxZyZZxzxZZxzxZZ	8	PSL(2,19)
+  xYYYYYYZY,xxZXZXZXZY,xxzzzzzzzzzYxY	9	PSL(2,23)
+  xYYYYYYZZ,xxYZXXZxYxz,xxYZYZZxxzyXz	9	PSL(2,7)
+  xYYYYYYZZZ,xYZZXzzXZZ,xxxxxxzzXzXzz	10	PSL(2,41)
+  xYYYYYYZZZ,xYzXZXzxYZZ,xxxxZXzxYzXZ	10	PSL(2,19)
+  xYYYYYYZZZ,xYzXZXzxYZZ,xxxxzxYZZZxz	10	PSL(2,43)
+  xYYYYYYZZZ,xxxzzyZxxxZ,xxxYxxxYZZxY	10	PSL(2,19)
+  xYYYYYYZZZy,xxxYYXyZZZY,xyyxYYXYZZY	11	PSL(2,7)
+  xYYYYYYZyZ,xyXzzyZyxY,xxxxxxxYzYZxY	10	PSL(2,5)
+  xYYYYYYxZ,xYZZXZZYxz,xYZZXyzzyXZZxZ	9	PSL(2,17)
+  xYYYYYYxZ,xYZZXZZYxz,xYZZYZZYxzzXzz	9	PSL(2,17)
+  xYYYYYYxZ,xYZZXZZYxz,xYxzzXzXyzXyzz	9	PSL(2,17)
+  xYYYYYYxZ,xYZZXZZYxz,xYxzzyXzXzXyzz	9	PSL(2,17)
+  xYYYYYYxZ,xYxYzXZxZXzY,xYzXZZZZXzxZ	9	PSL(2,19)
+  xYYYYYYxZ,xYzzYxZZXZZ,xYxYxZZXzXyZZ	9	PSL(2,7)
+  xYYYYYYxZy,xxYZZxxYZZZ,xYzXYzXzXzXz	10	PSL(2,7)
+  xYYYYYZ,xYZXZZXZxZxZ,xxZXZxxZXZZZXZ	7	PSL(2,7)
+  xYYYYYZ,xxxZXXZZZXXZ,xxzXXYZxZxZXXz	7	PSL(2,7)
+  xYYYYYZ,xxxZXXZZZXXZ,xxzXzXzXzyxxzz	7	PSL(2,7)
+  xYYYYYZXZ,xxyyyyxzXXz,xxzzzzxxZXZXZ	9	PSL(2,5)
+  xYYYYYZZ,xYzYZxYZ,xxxxxxxxzxxxxxxxz	8	PSL(2,5)
+  xYYYYYZZ,xxxxxzzz,xyyzxyyzxyyzzzyyz	8	PSL(2,79)
+  xYYYYYZZ,xxzxYYzxYYz,xxYYYxzzyyxzzz	8	PSL(2,17)
+  xYYYYYZZ,xxzxYYzxYYz,xzzyyxzzyyxzzz	8	PSL(2,17)
+  xYYYYYZZ,xyzxyZZxz,xxxxxxxxxxxxxZZZ	8	PSL(2,103)
+  xYYYYYZZ,xyzyzyzyZ,xxxxxzxxxxzxxxxz	8	PSL(2,29)
+  xYYYYYZZZ,xxxxxzzzz,xyyyyzxYzxYzxYz	9	PSL(2,5)
+  xYYYYYZZZZ,xxxxYYYxxxz,xxxzxYYzyyyz	10	PSL(2,7)
+  xYYYYYZZZZ,xxxzzzzzzz,xyyyzzzxYYzzz	10	PSL(2,19)
+  xYYYYYZZZyy,xxxxxYYXZZZ,xyyxYYXYYZZ	11	PSL(2,7)
+  xYYYYYZZxz,xyZZxzzXzz,xxxxxxzzXzXzz	10	PSL(2,41)
+  xYYYYYZZxz,xyZZxzzXzz,xxxxxzzXZXzzY	10	PSL(2,41)
+  xYYYYYZxzz,xYzzXzzxzz,xxYzzYzzYzzYZ	10	PSL(2,5)
+  xYYYYYZxzz,xzzYYYYYYz,xxxxxxZZXZXZZ	10	PSL(2,41)
+  xYYYYYZy,xxxZXZXZy,xzxzxZZZZZZZZZZy	8	PSL(2,5)
+  xYYYYYZyZ,xxYxxYxzzzyZ,xxzzzyZyzzyZ	9	PSL(2,5)
+  xYYYYYxZ,xxzxxzXzxzXz,xxYZXXZYxxzXz	8	PSL(2,17)
+  xYYYYYxZ,xxzxxzXzxzXz,xxzXzXyzxxzyz	8	PSL(2,17)
+  xYYYYYxZ,xyXyXyxZZZZ,xYZZZxZZZxZZZY	8	PSL(2,7)
+  xYYYYYxZZZ,xyXzYzXyxZZ,xyXyxyXyxyZy	10	PSL(2,13)
+  xYYYYYxZZZ,xyXzzXyxZYZ,xyXyxyXyzyXy	10	PSL(2,13)
+  xYYYYZ,xxxzxZyZZxz,xYzXZXzxZZxzXZXz	6	PSL(2,11)
+  xYYYYZ,xxxzzXZyZZXzz,xYzxZZXzzXZZxz	6	PSL(2,5)
+  xYYYYZXYYYY,xxzzzxzzzxY,xyyyyXZxzzz	11	PSL(2,11)
+  xYYYYZXZXZ,xxyyyyyxZZ,xxyxzXXzzzXXz	10	PSL(2,31)
+  xYYYYZXyyyy,xYYYYzzyxZZ,xYYYxZZXzzy	11	PSL(2,5)
+  xYYYYZXyyyy,xyyyyzxZXyz,xzXYYYYZyyy	11	PSL(2,11)
+  xYYYYZZ,xYzYZxYZ,xxxzxxxzxxzxxxzxxz	7	PSL(2,31)
+  xYYYYZZ,xxYxZZZxZZZ,xxyyyxyyyxZZZZZ	7	PSL(2,5)
+  xYYYYZZ,xyzxyzzzyz,xxxzzzxxzzzxxzzz	7	PSL(2,23)
+  xYYYYZZZ,xxYxxYXZXXZY,xxYxxYxzzzzyz	8	PSL(2,19)
+  xYYYYZZZ,xxxxxxxxZ,xYzYZZxYzYZZxYZZ	8	OPEN
+  xYYYYZZZ,xxxxxxxxZ,xYzyyyzYZZxYzYZZ	8	OPEN
+  xYYYYZZZ,xxxxxxxxZ,xYzyyyzYzyyyzYZZ	8	OPEN
+  xYYYYZZZ,xxxxxxxxZ,yyyzyyyzYzyyyzYz	8	OPEN
+  xYYYYZZZ,xxxxxxzzxYzz,xyyyzzxYZxYzz	8	PSL(2,17)
+  xYYYYZZZ,xxyyyxZxxZ,xxYzyyyzyyyzyyy	8	PSL(2,31)
+  xYYYYZZZZ,xyyyzxYzxYz,xxxxxxxxzzzzz	9	PSL(2,37)
+  xYYYYZZZZZY,xYxYYYZZyZZ,xxxxxxyXyZZ	11	PSL(2,7)
+  xYYYYZxYZ,xxxxzXzYYY,xxxxxzzzzzzzzz	9	PSL(2,5)
+  xYYYYZxYZ,xxxxzXzYYY,xyyyZxzzzzzzzz	9	PSL(2,5)
+  xYYYYZxZXZ,xxZxxZXYZXZ,xxxxZXyyyZXZ	10	PSL(2,5)
+  xYYYYZxZZ,xyzzyzzyZ,xxxxxxxxxxxYXzz	9	PSL(2,5)
+  xYYYYZyZ,xxxxzzyZ,xxxxYxxxxYzYZZZxY	8	PSL(2,7)
+  xYYYYZyZ,xyXzzyZyxY,xxxxxxxxxyXzyZy	8	PSL(2,5)
+  xYYYYZyZyZ,xxxxxYxxxxY,yzzzzzzzyZyZ	10	PSL(2,43)
+  xYYYYZyzyZ,xxxYXzYZZY,xyzYzyZxyzYZY	10	PSL(2,5)
+  xYYYYxYZ,xxYYYxxzzzy,xxzzxYzzyxxzzy	8	PSL(2,11)
+  xYYYYxYZ,xxYYYxzYYY,xzzzzzyxzzzzzzy	8	PSL(2,5)
+  xYYYYxYZ,xxyXzyxzzzy,xxzzxYzzyxxzzy	8	PSL(2,11)
+  xYYYYxYZY,xYYYxzXZxZXz,xzXZZZXzxZYZ	9	PSL(2,17)
+  xYYYYxYZZ,xxxzxYzxYzy,xxxYYYxxxzzzy	9	OPEN
+  xYYYYxZXZ,xYxYxZXzzzXZ,xYxZYYYZYYYZ	9	OPEN
+  xYYYYxZXZ,xzYzYzYzxZ,xxzXzxxzYYYYYz	9	PSL(2,5)
+  xYYYYxZXy,xYZYZxYZYZYZ,xzXYxZZZZZZZ	9	PSL(2,17)
+  xYYYYxZZZ,xYxZxYxZXZ,xxxZZxxyyyxxZZ	9	PSL(2,5)
+  xYYYYxZZZy,xyXZyXyxZZy,xyXzzXYxZyXy	10	PSL(2,5)
+  xYYYYxZZy,xzyxzyxzzzy,xxxxxxxxYXYzz	9	PSL(2,5)
+  xYYYYxZy,xYZXzzyXYZ,xYZXzXzXyxZZxzy	8	PSL(2,7)
+  xYYYYxZy,xYzzzXyxzz,xxYXYxxYXYxxYzz	8	PSL(2,5)
+  xYYYYxZy,xxxYXYxxYzXY,xxYzzzzzzzzzz	8	PSL(2,7)
+  xYYYYxZy,yZZyZZZyZZZ,xyXzXyxyXzXzXy	8	OPEN
+  xYYYZ,xYzxZZXzzXZZxz,xxxxzzXZyZZXzz	5	PSL(2,11)
+  xYYYZ,xxxZXXzzzzzXXZ,xxzXXZxZxyZXXz	5	PSL(2,7)
+  xYYYZ,xxxxzxZyZZxz,xYzXZXzxZZxzXZXz	5	PSL(2,11)
+  xYYYZXyZXz,xYzxzyZXyZ,xYxzYZyXZxZxZ	10	PSL(2,5)
+  xYYYZXyZXz,xxxYxzYZyXZ,xxxYzxzyZXyZ	10	PSL(2,5)
+  xYYYZXyyy,xzXYYYZyy,xyyyzxZXyzxZXyz	9	PSL(2,7)
+  xYYYZY,xxxYYzzzxxyz,xxyxxYYzzxxYYzz	6	PSL(2,5)
+  xYYYZY,xxxzzYxzzYxY,xxzzyyxxzzYzzyy	6	PSL(2,5)
+  xYYYZYYYZZ,xYYZZxzXZXz,xxxxxZXzzYXZ	10	PSL(2,13)
+  xYYYZYYYZZ,xYYZZxzXZXz,xxxxxzxyZZxz	10	PSL(2,5)
+  xYYYZYZYZ,xxxZyyZyyy,xYYYxZyyZxZyyy	9	PSL(2,5)
+  xYYYZZ,xxZxxZYXZ,xxxyyyyxxyyyyxxZZZ	6	PSL(2,5)
+  xYYYZZ,xxxZZXXZXXZZ,xxzzXzzXzzYYxxZ	6	PSL(2,17)
+  xYYYZZ,xxxZZXXZXXZZ,xxzzXzzYYYYYxxZ	6	PSL(2,17)
+  xYYYZZ,xxxzzzYzzzYz,xxzzzxxzzzYYYYz	6	PSL(2,5)
+  xYYYZZ,xxyxZZZxZZZ,xyyyyxZZXzzzXyyy	6	PSL(2,17)
+  xYYYZZ,xxzxxzxxZZXZZ,xxZZxZZxyyxzzz	6	PSL(2,7)
+  xYYYZZ,xxzxxzxxZZXZZ,xxZZxyyyyyxzzz	6	PSL(2,7)
+  xYYYZZ,xxzxxzxxZZXZZ,xxyyyyyyyyxzzz	6	PSL(2,7)
+  xYYYZZ,xxzxxzxyyz,xYzyyzxzxYZxYZxYZ	6	PSL(2,13)
+  xYYYZZ,xxzxxzxz,xYzyyzyyzYZxYzyyzYZ	6	PSL(2,13)
+  xYYYZZ,xxzxxzxz,xYzyyzyyzYzyyzyyzYZ	6	PSL(2,13)
+  xYYYZZ,xxzxxzzXXYYY,xxzzXzzXzzYYxxZ	6	PSL(2,17)
+  xYYYZZ,xxzxxzzXXYYY,xxzzXzzYYYYYxxZ	6	PSL(2,17)
+  xYYYZZ,xxzxxzzXXYYY,xxzzYYYYYYYYxxZ	6	PSL(2,17)
+  xYYYZZ,xxzzYxxZZZZZ,xxYxxYxxZZXXyyy	6	PSL(2,13)
+  xYYYZZ,xyyyyzxyZxyz,xxxxZYXZxxxZYXZ	6	PSL(2,29)
+  xYYYZZ,xzzXyZZXzzxZ,xYxZZXzzxzzXyyy	6	PSL(2,5)
+  xYYYZZ,xzzXyZZXzzxZ,xzxzzXyyyxZZXzz	6	PSL(2,5)
+  xYYYZZXzyy,xyyXzzxyyzz,xYZZXzzxzzyy	10	PSL(2,5)
+  xYYYZZXzyy,xyyxzzxYYYZ,xyyzzxYZZXzz	10	PSL(2,5)
+  xYYYZZZY,xxyXyzxxYYz,xxxYYYxxyxxYYY	8	PSL(2,11)
+  xYYYZZZY,xxyXyzxxYYz,xxyxxYYYxxyzzz	8	PSL(2,11)
+  xYYYZZZY,xxyXyzxxYYz,xxyxyzzzxxyzzz	8	PSL(2,11)
+  xYYYZZZY,xzyyyzzzxzzz,xxxYYzzxxYYzz	8	PSL(2,17)
+  xYYYZZZZZY,xyXyzXyzXyz,xxYYzxxYYzyz	10	PSL(2,5)
+  xYYYZZZxz,xxxxxZZZZ,xyyyyyyyyyyyyyz	9	PSL(2,29)
+  xYYYZZZxz,xyyZXzzXZxz,xxxxxxzxyyyyy	9	PSL(2,13)
+  xYYYZZxZ,xxYYZyXz,xxxYYYzyyzYzyyzXz	8	PSL(2,5)
+  xYYYZZxZxZ,xYZZxzXZXz,xxxxxzxyyZZxz	10	PSL(2,7)
+  xYYYZZxz,xyyyyyyyyyyz,xxxxxxxxxxZZZ	8	PSL(2,23)
+  xYYYZZxz,xyyyyyyyz,xxxxxxxxxxxxxZZZ	8	PSL(2,103)
+  xYYYZZy,xyxYXYZ,xxxxxxxxxxxxxxxYXZZ	7	PSL(2,17)
+  xYYYZZyZZ,xxxxxYYYzzz,xYxYYYzxZZxZZ	9	PSL(2,5)
+  xYYYZZyZZ,xxxxxxxxxzzY,xyzzzzzzzyZZ	9	PSL(2,19)
+  xYYYZxZZ,xxYYZZyXzz,xxzzYzxxzzYZxYz	8	OPEN
+  xYYYZxZZ,xxxxxxxZyZZ,xZyyyzzyyzzyyz	8	PSL(2,13)
+  xYYYZyZ,xxxxxxxxxzY,xyzzzyZxyzzzzyZ	7	PSL(2,19)
+  xYYYZyZY,xxxyXyzzzzyZ,xxxxYYZxYxYYZ	8	PSL(2,13)
+  xYYYZyZy,xxYxxYXZ,xxxYXYzYZZZZZZZZZ	8	PSL(2,13)
+  xYYYZyZy,xxYxxYXZ,xxxYYYYZZZZZZZZZZ	8	PSL(2,13)
+  xYYYZyZyXz,xxYzXzxzXz,xxYYYYzzzzzzz	10	PSL(2,5)
+  xYYYZyZyZ,xxxxYYYzzzzz,xxxyXzXzXzXz	9	PSL(2,11)
+  xYYYZyyZ,xxYZXXyyZXXz,xxYYYxxYZyyXz	8	PSL(2,7)
+  xYYYZyyZ,xxYZXXyyZXXz,xxYZyyXzxzYYz	8	PSL(2,7)
+  xYYYZyyZ,xxxxYYYzzz,xxxYZYZYZyyXzXz	8	PSL(2,5)
+  xYYYZyyZ,xxxxYYYzzz,xxxYZYZyyXzXzXz	8	PSL(2,5)
+  xYYYZyyZ,xxxxYZYZyyXz,xxxxzYYZZZZZZ	8	PSL(2,29)
+  xYYYZyyZ,xxxxYZyyXzXz,xxxxzYYZZZZZZ	8	PSL(2,29)
+  xYYYZyyZ,xxxxZxYYzyzy,xxxxzzzzzzyyZ	8	PSL(2,19)
+  xYYYZyyZ,xxxxZxZxYYzy,xxxxzzzzzzyyZ	8	PSL(2,19)
+  xYYYZyyZ,xxxxZxZxZxYY,xxxxzzzzzzyyZ	8	PSL(2,19)
+  xYYYZyyZ,xxxxxYZyyXz,xxxxxzYYZZZZZZ	8	PSL(2,7)
+  xYYYZyyZ,xxxxxxxyyXz,xYYzYYZZZZZZZZ	8	PSL(2,7)
+  xYYYZyyZ,xxxzYYZZZZZZ,xxxYZYZYZyyXz	8	PSL(2,7)
+  xYYYZyyZ,xxxzYYzzzz,xxxYZYZYZYZyyXz	8	PSL(2,5)
+  xYYYZyyZ,xxxzYYzzzz,xxxYZyyXzXzXzXz	8	PSL(2,5)
+  xYYYZyyZ,xxxzzzzyyZ,xxxZxZxYYzyzyzy	8	PSL(2,5)
+  xYYYZyyZXYZ,xxYYYZxxzYY,xzYYZZZZZYY	11	PSL(2,11)
+  xYYYZyzyZ,yzYzyZyzzyZ,xxxyxxyxxyxxy	9	PSL(2,107)
+  xYYYZyzzyZ,xxYXyzzyZY,xxxYYYYZZYZZY	10	PSL(2,5)
+  xYYYxYYYxZ,xYYYYxZYxzz,xzzzxzzzyzzz	10	PSL(2,5)
+  xYYYxYYYxZ,xzzxzzxZYYZ,xYYYYYZZZYYZ	10	PSL(2,17)
+  xYYYxYYZ,xxxzzzyy,xzzyyyzzyyyzzyyyZ	8	PSL(2,31)
+  xYYYxZ,xYYZZxZZYYxz,xYYxYYxzzXzzXzz	6	PSL(2,19)
+  xYYYxZ,xxYxxzXzxzXz,xxzxxzYYzxxzYYz	6	PSL(2,17)
+  xYYYxZ,xxxzxZYZxz,xxzxZxZxzxxzyyyyz	6	PSL(2,23)
+  xYYYxZ,xxxzxZYZxz,xxzyyyyzXZXzyyyyz	6	PSL(2,23)
+  xYYYxZ,xxzYYYYzYYYYz,xzXzxzYYYYYYYz	6	PSL(2,17)
+  xYYYxZ,xzzxZyyyyyZ,xzxzxZyyZxzxZyyZ	6	PSL(2,17)
+  xYYYxZXZ,xYYYYYxzzzzz,xZYYZxZYYZYYZ	8	PSL(2,5)
+  xYYYxZXZ,xzxzXzyyzXz,xxYYXzxzxYYZYY	8	PSL(2,7)
+  xYYYxZXZ,xzxzXzyyzXz,xxYYYYYxxYYZYY	8	PSL(2,7)
+  xYYYxZXzXZ,xxxzXZYYZXz,xYxYxYYYZYYY	10	PSL(2,7)
+  xYYYxZZxZZ,xzzzxZZYZZ,xzxzzzyyyyzzz	10	PSL(2,7)
+  xYYYxZxZ,xxYxxzXzXz,xxzxxzYYzxxzYYz	8	PSL(2,17)
+  xYYYxZxZ,xyyzzzyy,xyyxYxyyxYYYZZYYY	8	PSL(2,17)
+  xYYYxZxZ,xzYzxZyyyyZ,xxxxxxxxxZyZyZ	8	OPEN
+  xYYYxZy,xZyyyzzzzzzzz,xxxxxxxYzYYYz	7	PSL(2,5)
+  xYYYxZy,xzzXyxzzXzXy,xxYzzxxYzzxYzz	7	PSL(2,7)
+  xYYYxZyXZy,xYYxZZZZZZy,xxYXYxZyxYXY	10	PSL(2,7)
+  xYYYxZyXZy,xYzXyxZZZZZ,xxYXYxZyxYXY	10	PSL(2,7)
+  xYYYxZyy,xxxxxZZZyy,xYxYxYxYYYzXZZY	8	PSL(2,5)
+  xYYZ,xxZxyxzXXz,xxzzxxZXZxxzzzxxZXZ	4	PSL(2,17)
+  xYYZ,xxZxyyyxzXXz,xxzxxZXZxxzzxxZXZ	4	PSL(2,17)
+  xYYZ,xxxZXXzzzzXXZ,xxzXXZxyyyyyZXXz	4	PSL(2,13)
+  xYYZ,xxyyyxzXXz,xxzzxxZXZxxzzzxxZXZ	4	PSL(2,17)
+  xYYZ,xxzXXZxZxyZXXz,xxxZXXzzzzzzXXZ	4	PSL(2,23)
+  xYYZ,xxzXXZxyyyZXXz,xxxZXXzzzzzzXXZ	4	PSL(2,23)
+  xYYZ,xyzxZyyz,xxxxxxxxxxxxxxxxxZYZZ	4	PSL(2,31)
+  xYYZ,xyzxZyyz,xxxxxxxxxxxxxxxxxZyXZ	4	PSL(2,31)
+  xYYZXZXzzy,xxYYxYYZZZ,xxxYYxzyyXyZZ	10	OPEN
+  xYYZXyy,xYYzzzzyxZZZZ,xYxZZZZXzzzzy	7	PSL(2,5)
+  xYYZXyy,xzXYYZy,xyyzxZXyzxZXyzxZXyz	7	PSL(2,11)
+  xYYZXyzyy,xzYxZYYYxZY,xxxxxxYYZZXYY	9	OPEN
+  xYYZXzXZ,xyyyzxyyyzz,xxxxxxZxYYYYYZ	8	PSL(2,5)
+  xYYZXzyzxZ,xxxzyyXZYYz,xxzyyyzxZxzz	10	OPEN
+  xYYZXzzXZ,xyxyyyxyyy,xzxZXzXZxzxZXZ	9	PSL(2,5)
+  xYYZXzzzXZ,xxyyyxZZZZ,xyyXzyyxyyyyy	10	PSL(2,17)
+  xYYZYYZYY,xxxxxZxzyzxZ,xzXZYYYZXzxZ	9	PSL(2,5)
+  xYYZYYZYY,xxxxxzXZYZXz,xzXZYYYZXzxZ	9	PSL(2,13)
+  xYYZYYZYZ,xYzzxZZyZZyZ,xxxxZZyXZZYZ	9	PSL(2,5)
+  xYYZYYZy,xxYYYzzzz,xxYYZXZxxYYZXZXZ	8	PSL(2,41)
+  xYYZYYxzyz,xxxxYYZXZYY,xxxYzYzYzYzY	10	PSL(2,5)
+  xYYZYYzyyz,xxxxxxYYZY,xYzyyZZZZZyyz	10	PSL(2,41)
+  xYYZYYzz,xxxxxxxYzz,xYYxYYxYYxYzyyz	8	PSL(2,17)
+  xYYZYYzz,xxxxxyyyzz,xyzzxZyyzxYYxYY	8	PSL(2,5)
+  xYYZYZ,xYzxZxZ,xxxxxxxxxxxxxxxxxZyy	6	PSL(2,31)
+  xYYZYZYYzz,xYYzxYYZyZ,xxxZZyyxxZZyy	10	PSL(2,17)
+  xYYZYZYYzz,xYYzzxZZZyZ,xxxxxZZZYZYZ	10	PSL(2,5)
+  xYYZYZYZ,xYzzxZxZ,xxxxxxxxxxxxxYYzz	8	PSL(2,5)
+  xYYZYZYZY,xxxYzzzxxyz,xxyxxYzzxxYzz	9	PSL(2,17)
+  xYYZYZYZYY,xzxZXzyyzXZ,xxxZXzxYxzXZ	10	PSL(2,17)
+  xYYZYZYZYZ,xyXYYXZxyXZ,xyyyxYYzzzzz	10	PSL(2,19)
+  xYYZZXyz,xxYxzzzyz,xxYYYZZxYYzxxYYz	8	PSL(2,5)
+  xYYZZXzy,xYYxZYYxZ,xYxZxzzzyxZxzzzy	8	OPEN
+  xYYZZY,xYYxZy,xxxxxxxxxxxxxxxxxZZZy	6	PSL(2,31)
+  xYYZZY,xzyyzyyzyyzz,xxxxxxYzxxxxxYz	6	PSL(2,5)
+  xYYZZYYzyz,xzzyyZyZyyz,xxxxxxxxzzyz	10	PSL(2,5)
+  xYYZZYYzyz,yyzzzyyZyZ,xxxzzyyxxzzyy	10	PSL(2,31)
+  xYYZZZY,xYYxZyyZy,xxxxZZZZyxxxZZZZy	7	PSL(2,29)
+  xYYZZZY,xYxYZyZ,xxxxxxyXyZxxxxxyXyZ	7	PSL(2,5)
+  xYYZZZY,xyyXYzXyyxYY,xxxyyXYzzzzXyy	7	PSL(2,5)
+  xYYZZZZY,xxYxxYxxzYxY,xzyxzYzyxzYzy	8	PSL(2,7)
+  xYYZZZZY,xxxxxxxxY,xYYZyZYxYZyZYxYZ	8	OPEN
+  xYYZZZZY,xxxxxxxxY,xYYZyZYxYZyzzzyZ	8	OPEN
+  xYYZZZZYYz,xYYxYYZyyZY,xxxxxxxxxxYz	10	PSL(2,7)
+  xYYZZZZZY,xxyxyxxYzyz,xxyxxYYZyXXZY	9	PSL(2,13)
+  xYYZZZZZYY,xyyyxzzyyzz,xyxYYZZXZZYY	10	PSL(2,7)
+  xYYZZxz,xxxxxZZZ,xyyyyyyyyyyyyyyyZZ	7	PSL(2,5)
+  xYYZZxzxz,xxxZyyyyyZZZ,xzzzYYYzxZZZ	9	PSL(2,5)
+  xYYZZxzxz,xzzzYzxZZZ,xxxxxxxzzzYYYz	9	PSL(2,19)
+  xYYZZyZZY,xxxxxYYzzzY,xYYzYxzzyyzzy	9	PSL(2,5)
+  xYYZxZZ,xxxYYzxxYYz,yzzyzzYzzyzzYzz	7	PSL(2,5)
+  xYYZxzy,xxxxxYZXyZXYZ,xzYzzzzzzzzzY	7	PSL(2,31)
+  xYYZy,xYzxzxzxz,xyXzzzzzyxyXzzzzzzy	5	PSL(2,11)
+  xYYZy,xxxYzxzxxYzxz,xzxzzzyxzxzzzzy	5	PSL(2,17)
+  xYYZyZ,xYzyzyzYxZxZ,xxxxxxxxxxxxxYY	6	PSL(2,13)
+  xYYZyZ,xxYYzxxYZXXz,xxYZYZYZyXzxzYz	6	PSL(2,5)
+  xYYZyZ,xxYxxYxzY,xxzzzzzzzzzzzzzzyZ	6	PSL(2,23)
+  xYYZyZ,xxxxxxxYYzzz,xYYzzxZxZxZxYzy	6	PSL(2,7)
+  xYYZyZ,xxxxxxxYYzzz,xYzyzyzYzzzxZxZ	6	PSL(2,7)
+  xYYZyZ,xxxxxxxYYzzz,xYzyzyzyzYzzzxZ	6	PSL(2,7)
+  xYYZyZ,xxxxxxzYzzzz,xYzyzyzyzyzYzzz	6	PSL(2,7)
+  xYYZyZ,xyzzyZxyzzzyZ,xxyZxxzyyxxzyy	6	PSL(2,13)
+  xYYZyZ,xyzzzyyyzzzyZ,xxxyZxxzyyxxyZ	6	PSL(2,13)
+  xYYZyZ,xyzzzyyyzzzyZ,xxyZxxzyyxxzyy	6	PSL(2,13)
+  xYYZyZ,xyzzzzyZ,xxxxxxxyZxxxxxxxzyy	6	PSL(2,5)
+  xYYZyZ,xyzzzzyZ,xxxxxxxzyyxxxxxxzyy	6	PSL(2,5)
+  xYYZyZ,yyyzzzyyyzzzz,xxxyZxxxyZxxyZ	6	PSL(2,13)
+  xYYZyZ,yyyzzzyyyzzzz,xxxyZxxzyyxxyZ	6	PSL(2,13)
+  xYYZyZ,yyyzzzyyyzzzz,xxyZxxzyyxxzyy	6	PSL(2,13)
+  xYYZyZ,yyyzzzzz,xxxxxxxxyZxxxxxxxyZ	6	PSL(2,5)
+  xYYZyZ,yyyzzzzz,xxxxxxxyZxxxxxxxzyy	6	PSL(2,5)
+  xYYZyZ,yyyzzzzz,xxxxxxxzyyxxxxxxzyy	6	PSL(2,5)
+  xYYZyZY,xxxYZYYZYYZ,xxxxYYzzzzzzzzY	7	PSL(2,7)
+  xYYZyZYY,xxYzYxxZYYZ,xxxYYYxxZxxYYY	8	PSL(2,7)
+  xYYZyZYYz,xxxxxZxxxxZ,yyzyzyzyyZYYZ	9	PSL(2,7)
+  xYYZyZYZyZ,xxxxxYYZZZ,xxxxYZyXzXzXz	10	PSL(2,11)
+  xYYZyZy,xzxzxZZZZyyz,xxxxxxZZZZZyyy	7	PSL(2,5)
+  xYYZyZyZy,xxxxZXZXZXZy,xxxxzzzzzyyy	9	PSL(2,11)
+  xYYZyxzYz,xyXZxYZyXZ,xzYzyZXzYzyZXz	9	PSL(2,7)
+  xYYZyyZY,xxZYZYZYZYZy,xxxYYZZZZZZZY	8	PSL(2,5)
+  xYYZyyZY,xxxZYZYZYZy,xxxxYYZZZZZZZY	8	PSL(2,7)
+  xYYZyyZY,xxxxYYzzzzzY,xxxZYZYZYZYZy	8	PSL(2,37)
+  xYYZyyZY,xxxxZYZYZy,xxxxxYYZZZZZZZY	8	PSL(2,29)
+  xYYZyyZY,xxxxxxxxxZy,xYYZZZZZZZZYYz	8	PSL(2,13)
+  xYYZyyZY,xxxxxxxxxZy,yyzzzzzzzyyZYZ	8	PSL(2,13)
+  xYYZyyzyyZ,xxyyxxyyxyy,xZxZyyzYzyyZ	10	PSL(2,61)
+  xYYZyzzyZ,xxxxxxxxxY,yzyZYzYZyZYzYZ	9	PSL(2,7)
+  xYYZyzzyZ,xxxxxxxxxy,yzyZYzYZyZYzYZ	9	PSL(2,11)
+  xYYZyzzzyZ,xxxYxxxYxxY,yzYZZYZZYzyZ	10	PSL(2,7)
+  xYYxYYY,xxYxxZXzXZ,xzxZXZxzxZZxzxZZ	7	PSL(2,89)
+  xYYxYYY,xxZXzXZxy,xzxZXZxzxZXZxzxZZ	7	PSL(2,7)
+  xYYxYYY,xxxxYxxxZZZZ,xzxzxZZZxzxZZZ	7	PSL(2,5)
+  xYYxYYY,xxxxYxxxZZZZZ,xzzzxZZxZZxZZ	7	PSL(2,5)
+  xYYxYYY,xzzzXzzzxZZZ,xxYxxzzzXZXzzz	7	PSL(2,89)
+  xYYxYYY,xzzzXzzzxZZZ,xxxxyzzzXzXzzz	7	PSL(2,7)
+  xYYxYYY,xzzzXzzzxZZZ,xxxyzzzXZZXzzz	7	PSL(2,7)
+  xYYxYYYYY,xyyyZXzzXZ,xzxZXzXZxzxZXZ	9	PSL(2,5)
+  xYYxYYYYY,xzxZZXzzXZZ,xyyyzzXZZZXzz	9	PSL(2,5)
+  xYYxYYZZZY,xxxxYZZYxYz,xxxyzzyyzzyy	10	OPEN
+  xYYxYYZZZY,xxxxYzyyXyz,xxxyzzyyzzyy	10	OPEN
+  xYYxYYZZZY,xxxxZyxxxZy,xYYZZYYZZYYz	10	PSL(2,5)
+  xYYxYYZZZY,xxxxZyxxxZy,xYYZyyzzyyZY	10	PSL(2,5)
+  xYYxYYxZ,xxzxZYYYZxz,xxxzxZXzyzXZxz	8	PSL(2,11)
+  xYYxYYxZ,xzXZZXzxZYZ,xzxzzxZYYYZxzz	8	PSL(2,11)
+  xYYxYYxZ,xzzyyyyyzz,xzzxZYYYZZZYYYZ	8	PSL(2,17)
+  xYYxYYxZy,xxxYzzzzzz,xxxxYYYxxxYzYY	9	PSL(2,13)
+  xYYxZXZ,xYYYzYzYzYYY,xzYYYzxZZZZZZZ	7	PSL(2,11)
+  xYYxZXy,xYZxYZxYZYZ,xzXYxZZxzXYxZZZ	7	PSL(2,11)
+  xYYxZXyz,xzXZYxZy,xYYZyxYYZyxYYZyxz	8	PSL(2,5)
+  xYYxZXyz,xzXZYxZy,xYxzXZyxYYZyxYYZy	8	PSL(2,5)
+  xYYxZZXy,xYYYxZxzzy,xxYZZXZZxYZZXZZ	8	OPEN
+  xYYxZxZ,xxxxxYYzyzYY,xxxxYYYxxxxYZY	7	PSL(2,5)
+  xYYxZxZ,xxzYzxxzYzYz,xxxYYzxxYxxzYY	7	OPEN
+  xYYxZy,xYYzXZyZY,xYzxZXyzxZXyzxZXyz	6	PSL(2,5)
+  xYYxZy,xYxYYZYxYYZY,xxxxxZZyxxxxZZy	6	PSL(2,17)
+  xYYxZy,xZYYZy,xxYYYZZZZZZZZZZZZZZYY	6	PSL(2,5)
+  xYYxZy,xZYYZy,xxxYYYZZZZZZZZZZZZZYY	6	PSL(2,5)
+  xYYxZy,xZYYZy,xxxxYYYZZZZZZZZZZZZYY	6	PSL(2,5)
+  xYYxZy,xZYYZy,xxxxxYYYZZZZZZZZZZZYY	6	PSL(2,5)
+  xYYxZy,xZYYZy,xxxxxxYYYZZZZZZZZZZYY	6	PSL(2,5)
+  xYYxZy,xZYYZy,xxxxxxxYYYZZZZZZZZZYY	6	PSL(2,5)
+  xYYxZy,xZYYZy,xxxxxxxxYYYZZZZZZZZYY	6	PSL(2,5)
+  xYYxZy,xxYYYZZZZYY,xYYYZyxZYYZyxZYY	6	PSL(2,19)
+  xYYxZy,xxYYYzyyzXYz,xYYYzzzzzzzzXYz	6	PSL(2,23)
+  xYYxZy,xxYYYzyyzXYz,xxYYYzzzzzzzzYY	6	PSL(2,23)
+  xYYxZy,xxxYYYzyyzYY,xZYYzzzzzzzYYZy	6	PSL(2,23)
+  xYYxZy,xxxYZZxxxYZZZ,xxxxYYYxxxYzYY	6	PSL(2,17)
+  xYYxZy,xxxYzYYz,xYYzzzzzzYYzXzzzzzY	6	PSL(2,5)
+  xYYxZy,xxxxYZZZZZZ,xxxxYYYxxxxYzXYz	6	PSL(2,17)
+  xYYxZy,xxxxYZZZZZZ,xxxxxYYYxxxxYzYY	6	PSL(2,17)
+  xYYxZyxZy,xxxxxxZZZy,xZZZYYZZYYZZYY	9	PSL(2,19)
+  xYYzxYYZyZ,xxxxxxxZZyy,xYYZYZYZYYzz	10	PSL(2,5)
+  xYZXY,xxzXZZXzxYYY,xxzXzxYYxxzzzxYY	5	PSL(2,5)
+  xYZXYZXYz,xyXZxyzyXZ,xyxyzXZyxyzXZy	9	PSL(2,7)
+  xYZXYZxzy,yZyZyZyZZZZ,xxxxYZXZZyXYZ	9	PSL(2,5)
+  xYZXYZxzy,yyyZZZZZZZ,xxxxxYZXzYYXYZ	9	PSL(2,7)
+  xYZXYZyz,xyXYZXYz,xyzXZxyzXZxzyxzXZ	8	PSL(2,5)
+  xYZXYzXzyxZ,xYZxZyZXYzY,xYxzyXyZXYZ	11	PSL(2,7)
+  xYZXYzxZYzy,xYZXyxzXZyz,xYzyXZyxzXy	11	PSL(2,7)
+  xYZXZXZ,xYxzzzzzzzzzz,xyyyxyyyxyyyy	7	PSL(2,23)
+  xYZXZXZ,xyyxyyxyyy,xYxzzzzzzzzzzzzz	7	PSL(2,103)
+  xYZXZXZXZ,xYxzzzzzzz,xyxyyxyyxyyxyy	9	OPEN
+  xYZXZXzY,xyXyZXZXZyZ,xyXyZYzxzxYXzY	8	OPEN
+  xYZXZXzY,xyxzxYZYXyZ,xyzYZXYxyzYZXZ	8	PSL(2,5)
+  xYZXZXzxz,xYYZyXzxzYZy,xyXYzyyXYZxz	9	PSL(2,7)
+  xYZXZYxZZ,xYYYYYYYxZZZ,xYZYZYZYxzXz	9	PSL(2,7)
+  xYZXZYxz,xxxxYYYYYYY,xxxZXZYZYZYZXZ	8	PSL(2,7)
+  xYZXZxzy,xYYxYYxZXy,xYYYxZZZZxzyXzy	8	PSL(2,11)
+  xYZXZxzy,xYYxYYxZXy,xxYZXzzzXyyyXYZ	8	PSL(2,11)
+  xYZXZxzy,xyxyxyZXzxyy,xyyxYZZZxzyXz	8	PSL(2,5)
+  xYZXZyxZ,xYZyzXYZy,xyXzxZXzxZXzxZXz	8	PSL(2,5)
+  xYZXZyxZ,xyXzxZXzxZXz,xYZyxYZyzXYZy	8	PSL(2,11)
+  xYZXyZy,xYzyZYzyZ,xzXyZxzXYxzXYxzXY	7	PSL(2,5)
+  xYZXyxzXy,xYxZYZXYYYz,xYZyzXZyzXZyz	9	PSL(2,5)
+  xYZXzXZY,xxxZYYYYYYYZ,xxZYxzyzyzxYZ	8	PSL(2,7)
+  xYZXzXZY,xxxxxzXyXz,xYYYYYYYYYYxYZY	8	PSL(2,31)
+  xYZXzXZY,xxxzXyzyzyXz,xxxxzyyyyyyyz	8	PSL(2,7)
+  xYZXzXZY,xxxzyyyyyyz,xxzXyXzxxzXZXz	8	PSL(2,17)
+  xYZXzxZYzy,xzXzxZXzXZ,xYzyXZxzXZZZy	10	PSL(2,7)
+  xYZXzxzXZ,xzxZXzzXZ,xYYYYYYYYYYYYYY	9	PSL(2,13)
+  xYZXzxzXZ,xzxZXzzXZ,xyyyyyyyyyyyyyy	9	PSL(2,13)
+  xYZXzzXZY,xYxZXzXzXZ,xYYYYYYYYYxYZY	9	PSL(2,7)
+  xYZXzzXZxz,xYYYYYYYYxz,xYZXzxZxzXZY	10	PSL(2,5)
+  xYZXzzXZxz,xYYYYYYYYxz,xzXZYZXzxZxZ	10	PSL(2,5)
+  xYZXzzzXZ,xYYYYYYYZXZ,xYxYZXZxzxZXZ	9	OPEN
+  xYZXzzzXZY,xYZYZYxZXZ,xzyyyyyyyzxZZ	10	PSL(2,7)
+  xYZXzzzzXZ,xYYYYxYYYYY,xYxZXZxzxZXZ	10	PSL(2,31)
+  xYZY,xYYYYYYxZZZ,xyXzzXyxyXzzXyxZYZ	4	PSL(2,5)
+  xYZY,xYYYxzXZxZXz,xxZXyyXZxxZXzyzXZ	4	PSL(2,11)
+  xYZY,xYxZXzxZxzXZ,xzXZYYYYYYYZXzxZZ	4	PSL(2,11)
+  xYZY,xYxZXzzXZ,xzyyyyyyyyyyyyyzxZZZ	4	PSL(2,37)
+  xYZY,xYxZYzyZyzYZ,xxxxxxxZYzyZZyzYZ	4	PSL(2,7)
+  xYZY,xxZYzXyXzYZ,xxxZYYYYYYYYYYYYYZ	4	PSL(2,13)
+  xYZY,xxZYzXyXzYZ,xxxZyyyyyyyyyyyyyZ	4	PSL(2,13)
+  xYZYZY,xYYYYxzXZxZXz,xYYYxzXzzzzzXz	6	PSL(2,7)
+  xYZYZY,xxyXzzXyxxZZZ,xxyxyxxZZZYxZZ	6	PSL(2,11)
+  xYZYZY,xyXzzXy,xyyyyyyyyyyyyyyyxZZZ	6	PSL(2,5)
+  xYZYZYZY,xxxzYYxzYz,xxzxxzYYzxxzYYz	8	PSL(2,5)
+  xYZYZYZY,xyXzXyxY,xxxyXzzXyxxyXzzXy	8	PSL(2,29)
+  xYZYZYZY,xyXzzXyzzzXy,xyyyyyyyyxZZZ	8	PSL(2,7)
+  xYZYZYzzxz,xxxxxxxYZXZ,xzYYYYYYYzzz	10	PSL(2,7)
+  xYZYZZZxz,xxxZXZxxZXZ,yyyyyyyyyyzyz	9	PSL(2,5)
+  xYZYZZZxzXz,xxZXZxzxZXZ,yyyyyyyyzyz	11	PSL(2,7)
+  xYZYZZxzXz,xxYYYYYzyXZ,xxZXZxxZYZZZ	10	PSL(2,17)
+  xYZYZZxzXz,xxYYYYYzyXZ,xxZXZxzxYZXZ	10	PSL(2,7)
+  xYZYZy,xzXYxZy,xYxZXzyzYxZXzyzYxZXy	6	PSL(2,37)
+  xYZYZyyyyZ,xxxxxxxZxYZ,xYYYYYzzzzzz	10	PSL(2,19)
+  xYZYxYZYZY,xYYxzXzzzXz,xYYYxzXZxZXz	10	PSL(2,7)
+  xYZYxYZYxZ,xxxxZYYYYYZ,xxxZYzXyXzYZ	10	PSL(2,5)
+  xYZYzYZY,xxZYzXyXzYZ,xxxZYYYYYYYYYZ	8	PSL(2,5)
+  xYZYzYZY,xxZYzXyXzYZ,xxxZyyyyyyyyyZ	8	PSL(2,17)
+  xYZYzy,xYZXzXz,xyXYzxZxyXYzxZxZYzxZ	6	PSL(2,37)
+  xYZYzy,xxYZyXYxZxZYz,xYzyXZxZYxZYxZ	6	PSL(2,5)
+  xYZYzy,xyXzXZyzXzxZ,xyXYzxZxYYYzyXZ	6	PSL(2,5)
+  xYZZy,xyxzzYxzzY,xxxxxxxxxxxxxxYzYY	5	PSL(2,29)
+  xYZZyyZZYz,xYZZYzxzyzz,xxxxxxxxYYYz	10	PSL(2,5)
+  xYZZyyZZYz,yyyZZYZYZZ,xxxZZYZxxZZYZ	10	PSL(2,31)
+  xYZxYZxZy,xYZyZxzYYzy,xxxxzYYzXzYzy	9	PSL(2,5)
+  xYZxYZy,xYxZYzyZyzXy,xxxZYzyZYZyzXy	7	PSL(2,5)
+  xYZxzXZZXz,xxxzXZZZXzy,xxxzyyyyyyyy	10	PSL(2,5)
+  xYZy,xyXZYXZyzYz,xxxxxyXZYYXZyzzzzy	4	PSL(2,5)
+  xYZyZY,xYZZZZZYz,xxxxxxxxxxxxxxxxxz	6	PSL(2,101)
+  xYZyZY,xxZYZYZ,xxxYzzzzzzzzzzzzzzzY	6	PSL(2,5)
+  xYZyZY,xxxYYxxZxxYY,xxYzYxxZYZxxZYZ	6	PSL(2,7)
+  xYZyZY,xxxxZxYxZxYxZ,xxxZyzzzzzzzyZ	6	PSL(2,11)
+  xYZyZY,xxxxxxxYzzzzY,xYzzzYxzyzyzyz	6	PSL(2,23)
+  xYZyZYZyZY,xxxxYZZZZZY,xxxYzyXZXyzY	10	PSL(2,7)
+  xYZyzYzyZY,xYxZyzYYzyZ,xxxxxxxYxZxY	10	PSL(2,23)
+  xYZyzYzyZY,xxZyzYZYzyZ,xxxZxxxZxYxZ	10	PSL(2,5)
+  xYZyzYzyZY,xxxYxxxzxxz,xxxzYZyzyZYz	10	PSL(2,5)
+  xYZyzYzyZY,xxxxxYZyyZY,xxxxZxxxxZYZ	10	PSL(2,7)
+  xYZyzyZY,xZxZxZxZYZ,xxYZyyZYxxYZyZY	8	PSL(2,7)
+  xYZyzyZY,xxxYZyZYxxxZ,xxxZXyzYzyZYZ	8	PSL(2,7)
+  xYZyzyZY,xxxZyzYYYzyZ,xxxxZxYxZxYxZ	8	PSL(2,7)
+  xYZyzzyZY,xYxZyzYZYzyZ,xxxxxxxYxZxY	9	PSL(2,23)
+  xYZyzzyZY,xYxZyzzzyZ,xxxxxxxxxYxZxY	9	PSL(2,7)
+  xYZyzzzyZY,xxxYxxxYxxY,xYZyzYzyZYxZ	10	PSL(2,7)
+  xYxYY,xzzxZZZZZZZZZ,xxZZXZZyxZZXZZy	5	OPEN
+  xYxYYYY,xzxzxZZZ,xxxxxxZXZXZxxxxyyy	7	OPEN
+  xYxYYYY,xzxzxZZZ,xxxxxxZZZZxxxxxyyy	7	OPEN
+  xYxYYYYYY,xzxzxZZZZ,xxxxZXZXZxxxyXy	9	PSL(2,5)
+  xYxYYYxYYY,xzxZZXzzXZZ,xyyzzXZZZXzz	10	PSL(2,5)
+  xYxYZyzyZY,xxxYZyyyZY,xxZxxZxxZYxYZ	10	OPEN
+  xYxYxYYY,xzxzxZZZ,xxxxxxZXZXZxxxxyy	8	OPEN
+  xYxYxYYY,xzxzxZZZ,xxxxxxZZZZxxxxxyy	8	OPEN
+  xYxYxYYYYY,xzYYYYzxZZZ,xzxZXzzXzzXZ	10	PSL(2,5)
+  xYzxYZZ,xYYYYYYxYZyXZ,xxxxxxxxyyyyy	7	PSL(2,5)
+  xYzzxYZZZ,xxxxZZZZZy,xxxxxYYYYYYYYY	9	PSL(2,11)
+  xxYXY,xYYYYYxZy,xYZZZZZZZZZZZZZZZZZ	5	PSL(2,103)
+  xxYXY,xYYYYYxZy,xYzzzzzzzzzzzzzzzzz	5	PSL(2,101)
+  xxYXY,xxZZZZZZZxyyy,xxZXyZXyZXyZxyy	5	PSL(2,7)
+  xxYXY,xyxYYYYYZ,yZZZZZZZZZZZZZZZZZZ	5	PSL(2,109)
+  xxYXY,xyxYYYYYZ,yzzzzzzzzzzzzzzzzzz	5	PSL(2,107)
+  xxYXY,xyxYYZZZZZZZZ,xyxYYYzYzYzYzYz	5	PSL(2,5)
+  xxYXYxYXY,yZZZZZZZZZZ,xyxYYYYYYYYYZ	9	PSL(2,101)
+  xxYXYxYXY,yZZZZZZZZZZ,xyxYYYYYYYYYz	9	PSL(2,5)
+  xxYXZZZXY,xyXyxYXZXY,xyzzyzzyzzyzzy	9	PSL(2,7)
+  xxYXyxyXY,xyxYXZYZyXY,yzyzzzyzyzzzz	9	PSL(2,7)
+  xxYXyxyXY,yZZyZZZZZZZ,xyxYXyzzYzzXY	9	PSL(2,7)
+  xxYYXYY,yyZZZZZZZ,xyyxYYYYYYYYYZZZZ	7	PSL(2,5)
+  xxYYXZZ,xYYYYYzzYYzz,xyyZZyyZZZZZZZ	7	PSL(2,17)
+  xxYYXZZZ,xYZZZXzzzzyy,xyyXYYZxzzzyy	8	PSL(2,5)
+  xxYYY,xZyyxZZZZyy,xxzXYYzxxZZZxxZZZ	5	PSL(2,5)
+  xxYYY,xxxZXXZyy,xxzxxZZZZxxzxxZZZZZ	5	PSL(2,7)
+  xxYYYYY,xYYzzxYYZZZ,xxZZZZZyyxZZZZZ	7	PSL(2,5)
+  xxYYYYY,xxZZxyZxyZZ,xyZXyzXyzXyzXyZ	7	PSL(2,5)
+  xxYYYYYYY,xYZYxzXzXzXz,xxYZYZYxxZXZ	9	PSL(2,5)
+  xxYYYYYZZ,xYzYzYZZxZXZ,xxYzXzxzxzXz	9	PSL(2,13)
+  xxYYYYZZZ,xxxzzzzzzz,xxxYxzzzYxzzzY	9	OPEN
+  xxYYYYxZZZ,xxYxxYxZXXZ,xxzxyyyzxxZZ	10	OPEN
+  xxYYYZZ,xxyzxxyzyZ,xxxxxxxxxxxZYXXZ	7	PSL(2,5)
+  xxYYYZZZ,xxxYzyyzyy,xxxzzyZxxxZxxxZ	8	PSL(2,5)
+  xxYYYxZZ,xYYYZXzzyyyy,xyxYYYZZZXzzy	8	PSL(2,5)
+  xxxYXXY,xYZZZZZZZZZ,xxYYYYYYYYYxxzy	7	PSL(2,89)
+  xxxYXXY,yZZZZZZZZZZ,xxyxxYYYYYYYYYZ	7	PSL(2,101)
+  xxxYXXY,yZZZZZZZZZZ,xxyxxYYYYYYYYYz	7	PSL(2,5)
+  xxxYXZZZXY,yzyzyzyzzzz,xxYxxYXyxyXY	10	PSL(2,5)
+  xxxYYXYXYY,xxYxxZXyyXZ,xxyxyxxZZZZZ	10	PSL(2,5)
+  xxxYYXYXYY,xxxxYZYXYYZ,xxxxyxyZZZZZ	10	PSL(2,5)
+  xxxYYYY,xxYXYZZZZZ,xxYXYxxYXYxxYzzz	7	OPEN
+  xxxYYYY,xxYXYZZZZZ,xxYXYxxYzzzzzzzz	7	OPEN
+  xxxYYYY,xxYXYZZZZZ,xxYzzzzzzzzzzzzz	7	PSL(2,31)
+  xxxYYYY,xxZZZZZZZy,xxxZZZxYZZZxYZZZ	7	PSL(2,23)
+  xxxYYYY,xxxZYxZYxZ,xxyZZxxyZZxxyZZZ	7	OPEN
+  xxxYYYY,xxxzXXXzxxxZ,xxxzzzzxxxZXyZ	7	PSL(2,73)
+  xxxYYYY,xxxzXXXzxxxZ,xxxzzzzxxxZYxZ	7	PSL(2,71)
+  xxxxYXY,xyxYYYZxyxYYZ,yzzzzzyzzzzzz	7	OPEN
+  xxxxYYXYY,xyyxYYYYYZZ,yyzzzzzzzzzzz	9	OPEN
+  xxxxxYXXY,xxYYYYxxZZZy,xxxYzzzzzzzz	9	OPEN
+  xxxxxYXXY,xxyxxYYYZYZ,yzyzzzzzzzzzz	9	PSL(2,5)
+  xxyXXyxxY,xxYXYxxZyyy,yzzyzzyzzyzzz	9	PSL(2,107)
+  xxyXXyxxY,yZZZZZZZZZ,xxYXYxxzzzzyyy	9	PSL(2,107)
+  xxyXXyxxY,yZyZZZZZZZZ,xxYXYxxZyZyyy	9	PSL(2,7)
+  xyXyXy,xyyyyyxZZZ,xyXzzXyxZYxYZYxYZ	6	PSL(2,5)
+  xyXyXy,xyyyyyyyxZZZZ,xyXzYxYzXyxZZZ	6	PSL(2,5)
+  xyXyxY,xZZZxZZZZZZZZ,xxZZZZZxyXYYXy	6	OPEN
+  xyXyxY,xZZZxZZZZZZZZ,xxZZZZZyXYYYXy	6	OPEN
+  xyXyxY,xZZZxZZZZZZZZ,xyXYYYYXyZZZZZ	6	OPEN
+  xyXyxY,xZZZxZZZZZZZZ,xyyyyyxYzzzzzY	6	OPEN
+  xyXyxY,xZZxZZxZZZ,xxyXYYXyzxyXYYXyz	6	OPEN
+  xyXyxY,xZZxZZxZZZ,xyXYYXyzxyXYYYXyz	6	OPEN
+  xyXyxY,xZZxZZxZZZ,xyyyxYZYxyyyyxYZY	6	OPEN
+  xyXyxY,xZxZxZZZZZZZZ,xxxyXYYXyzXzXz	6	PSL(2,7)
+  xyXyxY,xZxZxZZZZZZZZ,xxyXYYYXyzXzXz	6	PSL(2,7)
+  xyXyxY,xZxZxZZZZZZZZ,xyXYYYYXyzXzXz	6	PSL(2,7)
+  xyXyxY,xxZZZZxyXYYXy,xZxZZZZZxZZZZZ	6	PSL(2,5)
+  xyXyxY,xxZZZZyXYYYXy,xZxZZZZZxZZZZZ	6	PSL(2,5)
+  xyXyxY,xxZZZxyXYYXy,xZZxZZxZZxZZZZZ	6	PSL(2,5)
+  xyXyxY,xxZZZyXYYYXy,xZZxZZxZZxZZZZZ	6	PSL(2,5)
+  xyXyxY,xxZZxyXYYXy,xZxZZZxZxZZZxZZZ	6	OPEN
+  xyXyxY,xxZyXYYXy,xZZZZZZZZZZZZZZZZZ	6	PSL(2,101)
+  xyXyxY,xxZyXYYXy,xzzzzzzzzzzzzzzzzz	6	PSL(2,103)
+  xyXyxY,xxxxxyXZZZXy,yzzyzzyzzyzzzzz	6	PSL(2,5)
+  xyXyxY,xxxxxyXZZZZXy,yzyzzzzzyzzzzz	6	PSL(2,5)
+  xyXyxY,xxxxyXYZZZZXy,yzyzzzzzyzzzzz	6	PSL(2,5)
+  xyXyxY,xxxyXYZXy,yZZZZZZZZZZZZZZZZZ	6	PSL(2,103)
+  xyXyxY,xxxyXYZXy,yzzzzzzzzzzzzzzzzz	6	PSL(2,101)
+  xyXyxY,xxxyXZZZXy,yZyZZZZyZZZZyZZZZ	6	PSL(2,5)
+  xyXyxY,xxxyXZZZZXy,yZZZyZZZyZZZZZZZ	6	PSL(2,5)
+  xyXyxY,xxyXYZZZXy,yZyZZZZyZZZZyZZZZ	6	PSL(2,5)
+  xyXyxY,xxyXYZZZZXy,yZZZyZZZyZZZZZZZ	6	PSL(2,5)
+  xyXyxY,xyXZZZZZZZXy,xyXYzYzYzYzYzXy	6	OPEN
+  xY,xxZXzyyzyyzXZ,xyyzXZxZXzxyyzXZXz	2	PSL(2,5)
+  xY,xxZXzyyzyyzXZ,xyyzXZxZXzyyyzXZXz	2	PSL(2,5)
+  xY,xxZyxxZyzyzyZy,xxZyzyyzyZxxZyzyZ	2	PSL(2,13)
+  xY,xxZyyyyyyyZ,xxxZyxxZyzyZxxxZyzyZ	2	PSL(2,29)
+  xY,xxxZYYYYYYYYYZy,xxxZYzYZYzYZYzYZ	2	PSL(2,13)
+  xY,xxxZyxxZyzyzyZ,xxZyzyyzyZxxZyzyZ	2	PSL(2,13)
+  xY,xzXzxZ,xxZXYYYZxzxZYYYZxzxZXYYYZ	2	PSL(2,19)
+  xY,xzXzxZ,xxZXYYYZxzxZYYYZxzxZYYYYZ	2	PSL(2,19)
+  xY,xzXzxZ,xyyxzXZXzyyyzXZXzyyyzXZXz	2	PSL(2,19)
+  xY,xzXzxZ,xyyzXZZXzyyyzXZXzyyyzXZXz	2	PSL(2,19)
+  xY,xzXzxZ,xyyzXZZXzyyzXZZXzyyyzXZXz	2	PSL(2,19)
+  xY,xzXzxZ,xyyzXZZXzyyzXZZXzyyzXZZXz	2	PSL(2,19)
+  xY,xzxZXzXZxZXzXZ,xyyzXZZXzyyzXZZXz	2	PSL(2,17)
+  xYYY,xYZXzzzzzXZ,xxYZXZxzxZXZxyyZXZ	4	PSL(2,17)
+  xYYY,xYZXzzzzzXZ,xyyZXZxyyZXZxzxZXZ	4	PSL(2,17)
+  xYYY,xYxZXZXZ,xxzXyzXyzYYzxxzXyzYYz	4	PSL(2,7)
+  xYYY,xYxZXZXZ,xxzXyzYYzYYzxxzYYzYYz	4	PSL(2,7)
+  xYYY,xYxZXZXZ,xxzXyzYYzxZXZxzXyzYYz	4	PSL(2,7)
+  xYYY,xYxZXZXZ,xxzXyzYYzxZXZxzYYzYYz	4	PSL(2,7)
+  xYYY,xYxZXZXZ,xxzXyzYYzxxzXyzYYzYYz	4	PSL(2,7)
+  xYYY,xYxZXZxYZyyZXZ,xzYYzxZZZZZZZZZ	4	PSL(2,31)
+  xYYY,xyyZXZXZ,xxzYYzyXzxxzYYzYYzyXz	4	PSL(2,7)
+  xYYY,xyyZXZXZ,xxzYYzyXzxxzYYzyXzyXz	4	PSL(2,7)
+  xYYY,xzYYzxZZZZZ,xYxZXZxzxZXZyyxZXZ	4	PSL(2,17)
+  xYYY,xzYYzxZZZZZ,xyyZXZxyyZXZxzxZXZ	4	PSL(2,17)
+  xYYYYY,xYYxZXzzzzzXZ,xYYZyyyZXzxzXZ	6	PSL(2,5)
+  xYYYYY,xxZZZZZZZyyy,xxZZXZZyyyxZZYY	6	PSL(2,13)
+  xYYYYY,xyyyZXzzzzzXZ,xzXZyyyZyyyZXz	6	PSL(2,5)
+  xYYYYY,xzXzxZ,xYYzXZZZZXzyyyzXZZZXz	6	PSL(2,61)
+  xYYYYY,xzXzxZ,xyyyzXZZZXzyyyzXZZZXz	6	PSL(2,61)
+  xYYYYYYY,xxxZXzXZ,xyyyzXZXzyyyzXZXz	8	PSL(2,83)
+  xYYYYYYYY,xxZXzyzXZ,xyzXZXzxZxzXZXz	9	PSL(2,5)
+  xYYYYYYYYY,xyZXZxzxZXZ,xzYzxZZZZZZZ	10	PSL(2,13)
+  xYYYYYYYYY,xzxZxzYzxZ,xxxxxxxxxzXYz	10	PSL(2,29)
+  xYYYYYYYYZZ,xxxxZXzzzXZ,xyyyyyzXZXz	11	PSL(2,23)
+  xYYYYYYYZXZ,xxZXZxyxzzz,xxyZxyxzXXz	11	PSL(2,5)
+  xYYYYYYYZXZ,xyyxyyzxyyz,xzYYZxzYYZZ	11	PSL(2,7)
+  xYYYYYYYZZ,xxxZYXzYXZ,xyzXZXzzYXZXz	10	PSL(2,5)
+  xYYYYYYYZZ,xxxzxxxzxYz,xxxyXzyxxzzy	10	PSL(2,13)
+  xYYYYYYYZZ,xxxzxxxzxYz,xxzzyxxzzyZy	10	PSL(2,13)
+  xYYYYYYYZZ,xyyxYYXZYY,xxxxxYYXZZZYY	10	PSL(2,13)
+  xYYYYYYYZZ,xyyyyzXZXz,xxxxxxZXzzzXZ	10	PSL(2,5)
+  xYYYYYYYZZ,xyzxyzxyzyZ,xxxxxxxxYXzY	10	PSL(2,5)
+  xYYYYYYYZZ,xzxzxZxzxZ,xyyyyxYYYxYYY	10	PSL(2,19)
+  xYYYYYYYxZ,xxYYXzxzXz,xxYYZYYZYYZYY	10	PSL(2,29)
+  xYYYYYYZ,xxxxZYXZ,xzxZYZZxzxZZxzxZZ	8	PSL(2,7)
+  xYYYYYYZ,xxxxZZZYXZZZ,xzzzxZZZYZZZZ	8	PSL(2,7)
+  xYYYYYYZ,xxxxZZZyXZZZ,xzzzxZZZyZZZZ	8	PSL(2,19)
+  xYYYYYYZZ,xxxxZXzxyzXZ,xyzXZXzxyzyZ	9	PSL(2,13)
+  xYYYYYYZZ,xxxxxzxyZxyz,xyzXZXzxyzyZ	9	PSL(2,29)
+  xYYYYYYZZ,xxzzYZYZYZY,xxxYxxYxxYxxz	9	PSL(2,13)
+  xYYYYYYZZZ,xYzXZXzxYZZ,xxxxzxyyyyyz	10	PSL(2,43)
+  xYYYYYYZZZ,xxxzxxxzYZZ,xxxyxxxyXzzy	10	PSL(2,11)
+  xYYYYYYZxzy,xYzzYZxzyZy,xxxxYzxzzYZ	11	PSL(2,5)
+  xYYYYYYZyZ,xxzYzxxzYzz,xxyXzxxyXzXz	10	PSL(2,17)
+  xYYYYYZ,xxxZxyxxzzz,xxxyxxxyxxzXXXz	7	PSL(2,5)
+  xYYYYYZZ,xxYYYXZZZYYY,xyyyxYYYXZYYY	8	PSL(2,37)
+  xYYYYYZZ,xxZYYYYXZ,xYzXZxZXzxYzXZXz	8	PSL(2,7)
+  xYYYYYZZ,xyyxYYXZYY,xxxxxxxYYXZZZYY	8	PSL(2,23)
+  xYYYYYZZZZ,xxxzzzzzzz,xxxYYYXZZZYYY	10	PSL(2,19)
+  xYYYYYZZZZ,xyxyxyxYYYY,xzxzxzxzxZZZ	10	PSL(2,5)
+  xYYYYYZZZZ,xyxyxyzzzzy,xzxzxzxzxZZZ	10	PSL(2,5)
+  xYYYYYZZZZZ,xxxxxYYXZYY,xxxxxzxYYYz	11	PSL(2,17)
+  xYYYYYZZZZZ,xyxyxyxYYYY,xzzzzxZxZxZ	11	PSL(2,5)
+  xYYYYYZZxz,xyZZxzzXzz,xxxxxzzYYYYYY	10	PSL(2,41)
+  xYYYYYZZy,xxxzzYZZZxy,xyxYXzyzyzyZZ	9	PSL(2,5)
+  xYYYYYZxzz,xzzYYYYYYz,xxxxxZZXzYXZZ	10	PSL(2,41)
+  xYYYYYZxzzz,xyXzxyXZZXz,xzYzYzYzYzY	11	PSL(2,7)
+  xYYYYYZyZ,xxYxxYXzYZZY,xxYxxYxzzzyZ	9	PSL(2,5)
+  xYYYYYZyZ,xxYxxYXzYZZY,xxzzzyZyzzyZ	9	PSL(2,5)
+  xYYYYYZyZ,xxYxxYxzzzyZ,xxYxzYzYZZZY	9	PSL(2,5)
+  xYYYYYZyZ,xxYxzYzYZZZY,xxzzzyZyzzyZ	9	PSL(2,5)
+  xYYYYYZyZ,xxxYXzYZZY,xxxYxxYxxzzzyZ	9	PSL(2,13)
+  xYYYYYZyZ,xxzYzYZZZY,xxxYxxYxxzzzyZ	9	PSL(2,13)
+  xYYYYYxYZYZ,xZyxZZyxZZy,xyXyxYZxZYZ	11	OPEN
+  xYYYYYxZ,xYZYZYxzXz,xxYXzxYXzxYZXZY	8	PSL(2,13)
+  xYYYYYxZ,xxzYxYzxxzYz,xxyXzxzXyZyXz	8	PSL(2,5)
+  xYYYYYxZXy,xYZXZxzyzy,xYZXzzzXyxZXZ	10	PSL(2,5)
+  xYYYYYxZZ,xYZXZYxzXYxZ,xYxzXzxzxzXz	9	PSL(2,13)
+  xYYYYYxZZZ,xxxZXYYYYXZ,xxzXzxxZXyXZ	10	PSL(2,5)
+  xYYYYYxZy,xxxzzXYzXzzy,xxzzyXYZXzzy	9	PSL(2,17)
+  xYYYYZ,xxYxZXzzzXZ,xxZXzxzXyZXzxzXZ	6	PSL(2,5)
+  xYYYYZ,xxYxzXXzzzXXz,xxzXXzxxZXyZXZ	6	PSL(2,11)
+  xYYYYZ,xxxxxxxxZyXZ,xyyyzxZZxzxZZxz	6	PSL(2,23)
+  xYYYYZXYYYY,xzXyyyyzxZZ,xzxZZxZZxzy	11	PSL(2,11)
+  xYYYYZXZXZ,xxyyyyyxZZ,xxyZXZxyxzXXz	10	OPEN
+  xYYYYZXZY,xyXZxzyZY,xxxyXZYZxxyXZYZ	9	PSL(2,7)
+  xYYYYZXZyXy,xyXYzxzyZXy,xyXzxyXzxzy	11	PSL(2,5)
+  xYYYYZXyZ,xYxYxzYZXZXZ,xyXzzYZXZyXz	9	PSL(2,7)
+  xYYYYZXyZ,xzxzyZXzYz,xyxyXzYzxyXzYz	9	PSL(2,5)
+  xYYYYZXzXZ,xxxxZxzzzxZ,xyyyyyyyyyzz	10	PSL(2,7)
+  xYYYYZXzYz,xxxzYZyXZZy,xYzyZxzYZXZy	10	PSL(2,5)
+  xYYYYZYZ,xxyxxZZyyyy,xxzXXYXzXXYXzy	8	PSL(2,17)
+  xYYYYZYZY,xxZXZXZXZY,xxzzzzzzzzzyyy	9	PSL(2,5)
+  xYYYYZZ,xYxYzxZxzxZxz,xYzxzyZxzyZxz	7	PSL(2,11)
+  xYYYYZZ,xYzXZxZXz,xxZYYYXZxzxZYYYXZ	7	PSL(2,11)
+  xYYYYZZXYz,xxYYYxzzxzz,xxyxzzzxxzzz	10	PSL(2,17)
+  xYYYYZZXzY,xyzyZxzzYZY,xxxzYxyXzYZY	10	PSL(2,5)
+  xYYYYZZYYY,xxzYYYZZXzy,xxzyxxzzxYYY	10	PSL(2,11)
+  xYYYYZZZ,xxYxxYXZXXZY,xxzxxzzzzyzyz	8	PSL(2,19)
+  xYYYYZZZ,xxyyyxZxxZ,xxYZZxYzyyyzyyy	8	PSL(2,31)
+  xYYYYZZZ,xyxYXzzY,xxYXZYxxYXZYxYXZY	8	PSL(2,17)
+  xYYYYZZZ,xyxyxYYY,xzzxZxzzxZxzzxZxZ	8	PSL(2,23)
+  xYYYYZZZ,xyzzxyzzyZ,xxxxxxxxxxxYXzY	8	PSL(2,5)
+  xYYYYZZZXzy,xyXYzzxzzzy,xyXzzzxyzzz	11	OPEN
+  xYYYYZZZZ,xyxyxyxyxYYY,xzzzxZxZxZxZ	9	PSL(2,5)
+  xYYYYZZZy,xyzzzxzzz,xyXzzyxyXzzzzzy	9	PSL(2,7)
+  xYYYYZZxz,xxxzxYxxzzz,xxxzzzyZZXXyz	9	PSL(2,11)
+  xYYYYZZxz,xzYzYzYzYZ,xxYXZxxYXZxYXZ	9	PSL(2,5)
+  xYYYYZZy,xxYXzzYZxyXY,xyxYXzzYzxyXY	8	PSL(2,5)
+  xYYYYZZy,xxzzYZZZxy,xyxYXzyzyzyzyZZ	8	PSL(2,7)
+  xYYYYZxZXZ,xxZXYXzYZXZ,xxZXZxyxzzzz	10	PSL(2,41)
+  xYYYYZy,xxYzxzxzxz,xxYXYZxYzYZxYzYZ	7	PSL(2,7)
+  xYYYYZy,xyXzxzxzxz,xxYXYZxYzYZxYzYZ	7	PSL(2,19)
+  xYYYYZyZ,xxxYxxzzyZ,xxYzYZZYzYZZZxY	8	PSL(2,5)
+  xYYYYZyZ,xxxxzYZZ,xxxxyxxxxyXzzzyZy	8	PSL(2,19)
+  xYYYYZyZ,xxxxzzyZ,xxxxYxxxxYxxxxZxY	8	PSL(2,7)
+  xYYYYxYZ,xYzXYzxZZy,xyXzzXZyXYzxZxZ	8	PSL(2,7)
+  xYYYYxYZXY,xyXyxYZYZY,xZZxZZxZZxZZZ	10	PSL(2,7)
+  xYYYYxYZXY,xyXyxYZxZZ,xZyxZyxZZxZZy	10	PSL(2,5)
+  xYYYYxYZZZ,xxZZZZxYXZy,xYzXYzxZZZZy	10	PSL(2,5)
+  xYYYYxYZxYZ,xxYYYxxZZZy,xxZXYzzXYZy	11	OPEN
+  xYYYYxZXYz,xzzzzzxZYYY,xxzXzxYzxzXz	10	PSL(2,11)
+  xYYYYxZYZ,xyXyzXYxZXy,xyXzzzzzzXyxZ	9	PSL(2,5)
+  xYYYYxZZZ,xYYYZxZyXz,xYxZXZxYzYxZXZ	9	PSL(2,5)
+  xYYYYxZZZy,xYZxYZxYZYZ,xzXYxzXYxZZZ	10	OPEN
+  xYYYZ,xYZXYZXyyz,xxzxYzxxzzxxzzxxzz	5	PSL(2,11)
+  xYYYZ,xxYxZXzzzzXZ,xxZXzxzXyZXzxzXZ	5	PSL(2,11)
+  xYYYZ,xxYxzXXzzzzXXz,xxzXXzxxZXyZXZ	5	PSL(2,11)
+  xYYYZXYYZyy,xYZXZXzzzyy,xxxYYzyyZXZ	11	PSL(2,5)
+  xYYYZXYzz,xxYYYzzxzYzz,xxyxyxzzzYzz	9	PSL(2,5)
+  xYYYZXZXZ,xyxyxzyZXZ,xxyxZZZZZZZZZZ	9	PSL(2,11)
+  xYYYZXZXZXZ,xyyXzxYYzyy,xyyXzzzyyxY	11	PSL(2,5)
+  xYYYZXZYYZ,xYzxzxZyXyZ,xYzXZYYYxZyZ	10	PSL(2,5)
+  xYYYZXZxZZ,xyXzxzxzYxZ,xYxZxzxzYZXZ	10	PSL(2,5)
+  xYYYZXyyZ,xyyXzxYZXz,xzyyZYYzyyZYYz	9	PSL(2,5)
+  xYYYZXyyy,xxxYYYzyyxZ,xYxZXzYxZXzyy	9	PSL(2,5)
+  xYYYZXyyyy,xYYYYzyyyXZ,xyZXzyyyyZXz	10	PSL(2,11)
+  xYYYZXzXyyy,xYYxZxZxzzy,xxxYYYzXYZZ	11	PSL(2,5)
+  xYYYZXzXyyy,xYYxZxZxzzy,xxxzzyxZyyy	11	PSL(2,5)
+  xYYYZXzXyyy,xYxZxZxzzyy,xxYYYzXYYZZ	11	PSL(2,5)
+  xYYYZXzyxZ,xzxZYYYxZYZ,xxxxzyxZxZxz	10	PSL(2,5)
+  xYYYZXzyyz,xyyzzxZxzz,xxxxxzyyyyyXz	10	OPEN
+  xYYYZXzyyz,xyyzzxZxzz,xxxxzyyzxyyXz	10	OPEN
+  xYYYZXzzY,xYxzxYzxYz,xyXyZXZxzyZXzY	9	PSL(2,5)
+  xYYYZXzzY,xxxyzyyXyzYZ,xyXzzYZxzyZY	9	PSL(2,5)
+  xYYYZXzzy,xyXzxyzxyz,xyXYZxzyZXzxzy	9	OPEN
+  xYYYZY,xxxxyzxzzzYxz,xyzxzzYxzxZXZY	6	PSL(2,11)
+  xYYYZY,xxxxyzxzzzYxz,xzxZXyyyyzxzzY	6	PSL(2,11)
+  xYYYZY,xyXzxYXy,xxyXzzzYZxxyXzzzzYZ	6	PSL(2,7)
+  xYYYZYYYZZ,xyyyXzYXZxz,xxxxxzxyZZxz	10	PSL(2,5)
+  xYYYZYYYZZ,xyzyyyzXZXz,xxxxxZXzzYXZ	10	PSL(2,13)
+  xYYYZYYYZZ,xyzyyyzXZXz,xxxxxzxyZZxz	10	PSL(2,5)
+  xYYYZYZY,xxzXXyzxYxZY,xxzzzzyyxZXZY	8	PSL(2,11)
+  xYYYZYZYZ,xxxZyyZyyy,xxZyyXzYYzXyyy	9	PSL(2,5)
+  xYYYZYZYZY,xYxZXYYZyy,xYxZZZZZZyyxz	10	PSL(2,13)
+  xYYYZZ,xYYzXZXz,xxxZYXZxxZYXZxxZYXZ	6	PSL(2,11)
+  xYYYZZ,xYzyyzXZxZXz,xxZYYXZxzxZYYXZ	6	PSL(2,5)
+  xYYYZZ,xxYxxYxZZZ,xyyxyyxyyxyyxYzxY	6	PSL(2,13)
+  xYYYZZ,xxZXzxYYzXZ,xyzXZxZXzxyzXZXz	6	PSL(2,5)
+  xYYYZZ,xxZxxZYXZ,xxxyyyyxxZZZxxxyZZ	6	PSL(2,5)
+  xYYYZZ,xxxYXyzzzxyXY,xxYXyxYXZYxyXY	6	PSL(2,13)
+  xYYYZZ,xxxZYXZxxZYXZ,xYYzXZXzzzXZXz	6	PSL(2,13)
+  xYYYZZ,xxxZZXXZXXZZ,xxzzYYYYYYYYxxZ	6	PSL(2,17)
+  xYYYZZ,xxzzYYxxzzz,xxYYxxYYxzzyXZYY	6	PSL(2,5)
+  xYYYZZ,xxzzYYxxzzz,xxYYxzzyxzzyXZYY	6	PSL(2,5)
+  xYYYZZ,xxzzYxxzzYzY,xxYxzzYZYxxYXzY	6	PSL(2,5)
+  xYYYZZ,xyyxYYXzYY,xxxYYXZYYxxYYXZYY	6	PSL(2,17)
+  xYYYZZ,xyyzXZXz,xxZXzxYzXZxZXzxYzXZ	6	PSL(2,5)
+  xYYYZZ,xyyzXZXz,xxZXzxYzXZxxZXzzzXZ	6	PSL(2,5)
+  xYYYZZ,xyyzXZXz,xxxZXzzzXZxxZXzzzXZ	6	PSL(2,5)
+  xYYYZZ,xyyzzXZZZYYY,xYxYzzXZZxZZYYY	6	PSL(2,5)
+  xYYYZZ,xyyzzXZZZYYY,xyyxYxYxyyzzzzz	6	PSL(2,7)
+  xYYYZZ,xyyzzyXzYY,xxxYYXZYYxxYYXZYY	6	PSL(2,17)
+  xYYYZZ,xzxzxZxzxZ,xyxyxYYxyxYYxyxYY	6	PSL(2,19)
+  xYYYZZ,xzxzxZxzxZ,xyxyzzyxyzzyxyzzy	6	PSL(2,19)
+  xYYYZZ,xzzXyZZXzzxZ,xxYxZZXzzxzzXZZ	6	PSL(2,5)
+  xYYYZZ,xzzXyZZXzzxZ,xxZZXzzxzxzzXZZ	6	PSL(2,5)
+  xYYYZZXYYZ,xyyXZyyXZZ,xYZZXZZXZZYYZ	10	OPEN
+  xYYYZZXyZ,xxZxYxzxYYY,xxzxxzxyXzXzz	9	PSL(2,5)
+  xYYYZZXyyz,xxzzYYxxzzz,xxzxzxYYXZYY	10	PSL(2,7)
+  xYYYZZXyyz,xzXZyyyzXZy,xYYYxzyyyXYz	10	PSL(2,5)
+  xYYYZZXzY,xyzxzxzzYZZ,xyXZYxyXZYXzY	9	PSL(2,5)
+  xYYYZZXzYY,xxyyXzYYZZ,xxxYZZYYxYZZZ	10	OPEN
+  xYYYZZXzyy,xYZZXYYzzyy,xyyzzxYZZXzz	10	PSL(2,5)
+  xYYYZZXzyy,xxzzYYZxyy,xyyxzzxYZZXzz	10	PSL(2,5)
+  xYYYZZXzyy,xyyXzzxyyzz,xYxYZZXzzzyy	10	PSL(2,5)
+  xYYYZZXzyy,xyyXzzxyyzz,xyyXYYzxzzyy	10	PSL(2,5)
+  xYYYZZXzyy,xyyxzzxYYYZ,xyyXYYzxyyzz	10	PSL(2,5)
+  xYYYZZXzyy,xyyzzxZxzz,xyyXzzxzxzzyy	10	PSL(2,7)
+  xYYYZZY,xxyXZZZYZZ,xyxyXZYZZxyXZYZZ	7	PSL(2,13)
+  xYYYZZYY,xxxxxxYZZZ,xYYxYZyyZxzzyyZ	8	PSL(2,17)
+  xYYYZZYY,xxyyXzYYZZ,xxxyyXZZxxxYZZZ	8	PSL(2,13)
+  xYYYZZYY,xxyyXzyXyy,xxxyyXZZxxxYZZZ	8	PSL(2,13)
+  xYYYZZZ,xZZZZZZZZyyy,xzzzYYYYYYYYYY	7	OPEN
+  xYYYZZZ,xxYxxYXZZY,xxYXyzzyzzyZxyXY	7	PSL(2,23)
+  xYYYZZZ,xxYxxYXZZY,xxxYXzYZZYZZYZZY	7	PSL(2,23)
+  xYYYZZZ,xxyzyzyZZxy,xxZxxZYXZxxZYXZ	7	PSL(2,5)
+  xYYYZZZ,xyyxYYXZZYY,xxxxxyyzzzzzxyy	7	PSL(2,19)
+  xYYYZZZ,xyyxYYXZZYY,xxxxyyzzxYzzxyy	7	PSL(2,19)
+  xYYYZZZY,xYYYxzzzxzyy,xxxYYzzxxYYzz	8	PSL(2,17)
+  xYYYZZZY,xxYYzxxYYZZ,xxxYYYxxyxxYYY	8	PSL(2,11)
+  xYYYZZZY,xxYYzxxYYZZ,xxyxxYYYxxyzzz	8	PSL(2,11)
+  xYYYZZZY,xxYYzxxYYZZ,xxyxyzzzxxyzzz	8	PSL(2,11)
+  xYYYZZZY,xzzzxzzzxZZY,xxxYYzzxxYYzz	8	PSL(2,17)
+  xYYYZZZYY,xYzzzzzxZZy,xxxxxYzzYYYzz	9	PSL(2,17)
+  xYYYZZZZxz,xxxxZYYXZXZ,xZYYZYYZyyyz	10	PSL(2,17)
+  xYYYZZxZ,xxxxzyyyxxxz,xxxxZxyxxxzzy	8	PSL(2,5)
+  xYYYZZxZZZ,xYYxzzyXZZ,xxzzXzzxxzzYY	10	PSL(2,5)
+  xYYYZZxZZZ,xYYxzzyXZZ,xxzzYYxxZxYYY	10	PSL(2,5)
+  xYYYZZxz,xyyXzXzz,xxzzYYxxzzYYxzzYY	8	OPEN
+  xYYYZZxzzz,xxxzzXZXzz,xxzzYxxzzYYYY	10	PSL(2,5)
+  xYYYZZyZZy,xzyyyzzxzz,xxxxxxxxZyyyy	10	PSL(2,13)
+  xYYYZxYYYZZ,xxxYXZXXXZY,xxxYxxxYYYY	11	PSL(2,5)
+  xYYYZxYZxYZ,xxxYYXZZZYY,xxxYYxxzzzz	11	OPEN
+  xYYYZxYZxYZ,xxxYYxxzzzz,xxzYYZZZZYY	11	OPEN
+  xYYYZxZ,xxxzYYzYY,xxzXzXyyZYZyyZYYY	7	PSL(2,5)
+  xYYYZxZ,xxzYYzYYzYY,xzXzxzXzxzYYYYY	7	PSL(2,5)
+  xYYYZxZZ,xxxxzYzzY,xyXzyZxzYxYYZxzY	8	PSL(2,5)
+  xYYYZxZZZ,xxzyyZxyy,xxxZZxxxZZYYZZZ	9	PSL(2,7)
+  xYYYZxZxZZ,xyyzXZYYYZ,xxxxxzxZZxyyz	10	PSL(2,7)
+  xYYYZxZxZZ,xzxZYYZxZZ,xxxxxzxZZxyyz	10	PSL(2,7)
+  xYYYZxzXyZ,xxYYYYZXyZ,xYxZXzYxzzyyy	10	PSL(2,5)
+  xYYYZxzyy,xYZxzXZXZXz,xxxYYXZZXzYYZ	9	PSL(2,7)
+  xYYYZxzyy,xYZxzXZZXz,xxxYYXZZZXzYYZ	9	PSL(2,7)
+  xYYYZxzyy,xYZxzzxzz,xxxxxxxxYYzzYYZ	9	PSL(2,13)
+  xYYYZxzyy,xYzzYZxZZ,xxxxxzyyzzYzzyy	9	PSL(2,5)
+  xYYYZxzyy,xzYzYxZxZ,xxxxxYYYzYzXYYZ	9	OPEN
+  xYYYZxzyy,xzYzYxZxZ,xxxxxzyyyZyZyyy	9	OPEN
+  xYYYZxzz,xxzzzYYYYzz,xyZZZXzzzXZZyZ	8	PSL(2,5)
+  xYYYZxzz,xxzzzYYYYzz,xyZxYYYzzXZZyZ	8	PSL(2,5)
+  xYYYZxzz,xyZZyyyyZZyZ,xxxxxxxZZyZZZ	8	PSL(2,5)
+  xYYYZxzz,xyZxzzYYYYz,xxxZZXzYzzYXZZ	8	PSL(2,5)
+  xYYYZxzz,xyZxzzYYYYz,xxxxYYYYzzYXZZ	8	PSL(2,5)
+  xYYYZxzzz,xYYZyZXyZyXz,xYzYZxZXyZXZ	9	PSL(2,5)
+  xYYYZxzzz,xxxxzYYYYY,xyyZxzXZZXZZXz	9	PSL(2,13)
+  xYYYZyXy,xyXzxzYxz,xyXYzyZyXzyZXZXy	8	PSL(2,7)
+  xYYYZyZXz,xyxzYzYZZZ,xyxYXZxyxzxYXZ	9	PSL(2,5)
+  xYYYZyZXz,xyxzYzYZZZ,xyxYXzzyZyxYXZ	9	PSL(2,5)
+  xYYYZyZY,xxxyXyzzzzyZ,xxxxYYZxzYzyZ	8	PSL(2,13)
+  xYYYZyZY,xxxyXyzzzzyZ,xzYzyZxzYZZZY	8	PSL(2,13)
+  xYYYZyZy,xxYxxYXZ,xxYXzzzzzzzzzyZyZ	8	PSL(2,13)
+  xYYYZyZy,xxYzxzxz,xxYYYYZZZZZZZZZZZ	8	PSL(2,5)
+  xYYYZyZy,xxxYzxzxz,xxxYYYYZZZZZZZZZ	8	PSL(2,5)
+  xYYYZyZy,xxxzxzxzxy,xxzzzzzzzzyZyxy	8	PSL(2,5)
+  xYYYZyZy,xxxzxzxzxy,xxzzzzzzzzzyyyy	8	PSL(2,5)
+  xYYYZyy,xzXyzxZY,xYYzxZXYYZZZZZZXyz	7	PSL(2,11)
+  xYYYZyyZ,xxxxZxZxYYzy,xxxzzzzzzzyyy	8	PSL(2,19)
+  xYYYZyyZ,xxxxxyyXzXz,xxxxxzYYZZZZZZ	8	PSL(2,7)
+  xYYYZyyZ,xxxxyyXzXzXz,xxxxzYYZZZZZZ	8	PSL(2,29)
+  xYYYZyyZ,xxzzzzzyyy,xxxZxZxYYzyzyzy	8	PSL(2,5)
+  xYYYZyyZ,xxzzzzzyyy,xxxZxZxZxYYzyzy	8	PSL(2,5)
+  xYYYZyyZ,xzXYZxzYY,xYYxZZZZZZZZZyyy	8	PSL(2,19)
+  xYYYZyyZyy,xxxxZXZXZyy,xzxzzzzzyyyz	10	PSL(2,7)
+  xYYYZyyy,xYYYzzXzyyxZ,xYxZXzYxZXzyy	8	PSL(2,13)
+  xYYYZyyy,xYYYzzxZyyXz,xyxYYzXZxyzXZ	8	PSL(2,17)
+  xYYYZyyy,xYYYzzzzXYZ,xzXYYYxzYYxzYY	8	PSL(2,17)
+  xYYYZyyy,xYYYzzzzXyyZ,xYYxZXzyxZXzy	8	PSL(2,7)
+  xYYYZyyy,xYYYzzzzXyyZ,xzXYZxzXYZyyZ	8	PSL(2,7)
+  xYYYZyyy,xYYzyzyzyzXZ,xyzXYYYZZZZZZ	8	PSL(2,5)
+  xYYYZyyy,xYxZXyZXzyy,xxxxYYYzXyZXyZ	8	PSL(2,19)
+  xYYYZyyyZY,xxZYZYZYZyy,xxxYYYZZZZZY	10	PSL(2,17)
+  xYYYZyzyZ,xxyXzYzyZy,xxyxzYZZxxzYZZ	9	PSL(2,7)
+  xYYYxYYYxZ,xxYYxzYzxYY,xYYZXZXZXZyZ	10	PSL(2,11)
+  xYYYxYZxzz,xxzXzyxzYY,xYYxzyXZxYYYZ	10	OPEN
+  xYYYxZ,xxYYZyXzxYY,xzXzxzXzxzXzxzYz	6	PSL(2,11)
+  xYYYxZ,xxxzxZYZxz,xxzxZxyzXZXzyyyyz	6	PSL(2,23)
+  xYYYxZ,xxzYYYYzYYYYz,xyyyyZXZxZXZxZ	6	PSL(2,17)
+  xYYYxZXY,xxyzYXXzYXy,xxyZZZZZXYxZxy	8	PSL(2,7)
+  xYYYxZXYY,xyyZXZxYxzzz,xyyZxYxzXyXz	9	PSL(2,7)
+  xYYYxZXZ,xYYYzyzYYYxz,xZYYYYZxZYZYZ	8	PSL(2,5)
+  xYYYxZXZ,xZYZYZYZYZ,xYYYYxzzxzXYxzz	8	PSL(2,5)
+  xYYYxZXZ,xxYYYzyyzXz,xxYYYYYxxYYZYY	8	PSL(2,7)
+  xYYYxZXyyz,xYYYZyZXYZy,xYYxzXZYYxZy	10	OPEN
+  xYYYxZXyz,xxYYYzxZYYYz,xzXZZZZZXyyy	9	PSL(2,5)
+  xYYYxZXzy,xYYYYzyxZYZ,xzzzzzyxZYYYY	9	PSL(2,5)
+  xYYYxZXzy,xyzXYxZXZXy,xyXzyzyzXYxzy	9	PSL(2,5)
+  xYYYxZXzyy,xzXYYZyyyZ,xYYYYYzzXyyyZ	10	PSL(2,7)
+  xYYYxZYYxz,xzXyyyZyZy,xyyyXZyxzxZYY	10	PSL(2,5)
+  xYYYxZYZYZ,yyyyzzzzzzz,xyzXzyxYYYzy	10	PSL(2,7)
+  xYYYxZZXyy,xYYzXyyxZZ,xxYYZZyyxYYZZ	10	PSL(2,5)
+  xYYYxZZxzy,xYYxYYxZXy,xxxxxxxxxYZXZ	10	PSL(2,13)
+  xYYYxZZxzy,xYYxZZZYZXy,xyXzzzyXzzXy	10	PSL(2,5)
+  xYYYxZZxzy,xYYxZZZYZXy,xyXzzzyzyxYY	10	PSL(2,5)
+  xYYYxZZxzy,xxxzyyyXyyy,xzyyyZXzXzXZ	10	PSL(2,11)
+  xYYYxZZxzyy,xYxYxYxZZyy,xxxxxxYYZZZ	11	PSL(2,5)
+  xYYYxZxZ,xYZXZXZXZyyZ,xxYxxYxzYYzxY	8	OPEN
+  xYYYxZxZ,xYZXZYxzXzXz,xYZYZYZYxzYYz	8	OPEN
+  xYYYxZxZ,xxxYYYzxxY,xxxYZXXZYxxxYZY	8	PSL(2,17)
+  xYYYxZxZ,xxxxxxxxYYYz,yyzyyzYzyyzYz	8	PSL(2,19)
+  xYYYxZxZ,xyyzzzyy,xyyxYYYZZXzXzyyxY	8	PSL(2,17)
+  xYYYxZxZ,xyyzzzyy,xyyxYxyyxYYYzyyxY	8	PSL(2,17)
+  xYYYxZxZ,yyZYZyyZYZYZ,xxxYYYzxxYYYz	8	PSL(2,5)
+  xYYYxZxZxZ,xyyzzzzzzyy,xyyxYYYzyyxY	10	PSL(2,17)
+  xYYYxZxZxZ,xzyyyyzxzyz,xxzxxzxZyyyz	10	OPEN
+  xYYYxZxzzyy,xYxYYYZZYYY,xzxzxzxZYYZ	11	OPEN
+  xYYYxZy,xxYZZZZZ,xxxYXYxxxYXYxxYzXY	7	PSL(2,5)
+  xYYYxZy,xxYzXYxzzXY,xxYXYxxYZZxxYZZ	7	PSL(2,17)
+  xYYYxZy,xxxYXYzzzXY,xxYXYxxYZZxxYZZ	7	PSL(2,17)
+  xYYYxZy,xxxYzYYYz,xxxxYZZZZZZZZZZZZ	7	PSL(2,19)
+  xYYYxZy,xzzzzzzzzzy,xxxxYXYzxxxYzXY	7	PSL(2,19)
+  xYYYxZy,yyyZZZZ,xxYzXYzxxYZZZxxYZZZ	7	PSL(2,13)
+  xYYYxZy,yyyZZZZ,xxxYZZZxxYZZZxxYZZZ	7	PSL(2,13)
+  xYYYxZyxZy,xYZXyxZyxZZ,xxYZZxzyxYZZ	10	PSL(2,5)
+  xYYYxZyy,xYxYxzzyy,xxxxxxxxxxxYYzzz	8	PSL(2,5)
+  xYYYxZyy,xxxxxYYZZZ,xYYYzXzXzXzzzzY	8	PSL(2,7)
+  xYYYxZyy,xxxxxYYZZZ,xYxYYYzXzXzzzzY	8	PSL(2,7)
+  xYYYxZyy,xxxxxYYZZZ,xYxYxYYYzXzzzzY	8	PSL(2,7)
+  xYYYxZyy,xxxxxYYZZZ,xZxZxZxZyyyZZZZ	8	PSL(2,7)
+  xYYYxZyyZ,xxxYYYzYYz,xxxYZYxxxYZYZY	9	PSL(2,5)
+  xYYZ,xYxYzXZxZYY,xyzXZZZZZZZZZZZZYY	4	PSL(2,5)
+  xYYZ,xYzzXZZXzz,xxxxZZYXZZxxxZZYXZZ	4	PSL(2,17)
+  xYYZ,xxYxZyXYYzXYZZ,xxYzXzXzzyxZyZZ	4	PSL(2,5)
+  xYYZ,xxxZXXzzzzXXZ,xxzXXyyyyyyyZXXz	4	PSL(2,13)
+  xYYZ,xxxZYXZxxZYXZ,xYxYzXZYYxYzXZYY	4	PSL(2,17)
+  xYYZ,xxxxZXXXZ,xxxzYxxxZZZZZZZZZZZZ	4	PSL(2,7)
+  xYYZ,xxxxxZYXZ,xyyyzxZZxzxZZxzxZZxz	4	PSL(2,29)
+  xYYZ,xxxxxzYXZZYXz,xxxxxxzzzxyyyzzz	4	PSL(2,17)
+  xYYZ,xxxxyxxxzXXXXz,xxxxyyyxxxzzzzz	4	PSL(2,29)
+  xYYZ,xxzXXyyyyyZXXz,xxxZXXzzzzzzXXZ	4	PSL(2,23)
+  xYYZ,xyzxZyyz,xxxxxxxxxxxxxxxxZYZyy	4	PSL(2,31)
+  xYYZXYzXyy,xYYZXyyxzz,xzzXZZYYzXZZy	10	PSL(2,5)
+  xYYZXYzXyzz,xYxZyXyzXYz,xYzXYZXZyxz	11	PSL(2,7)
+  xYYZXYzxZy,xZYZZYZZYYz,xxxYYZXZZXYz	10	PSL(2,7)
+  xYYZXYzyy,xyyzxyZyxz,xxxxxyyXYzxzyy	9	OPEN
+  xYYZXZXZ,xyzyyXyZZZZ,xyXyZYXZxYZYXZ	8	PSL(2,5)
+  xYYZXZXZYZ,xYYxZyZxYz,xYzXZXZYYxZxZ	10	PSL(2,5)
+  xYYZXZXZZZy,xxxxYXyXYzz,xyxYXYZyxYY	11	PSL(2,11)
+  xYYZXZXzzy,xxYYxzyyZZ,xYYxZZXzzYxZZ	10	OPEN
+  xYYZXZXzzy,xxxxxxYYxZZ,xYxYYZZZXzzY	10	PSL(2,7)
+  xYYZXZxYYZZ,xyzxyzzxyzz,xzyyzYZxzYZ	11	PSL(2,7)
+  xYYZXZxZ,xzYYYYYYYYYz,xYYZYYZYYxzXz	8	PSL(2,5)
+  xYYZXZxz,xYzyxYzyZXZy,xxxxxzxYZXZZy	8	PSL(2,5)
+  xYYZXZyXyZ,xxyXzYzYzxz,xxzxzyXzyXzY	10	PSL(2,5)
+  xYYZXZyXyzz,xxYZYXzyyXZ,xxyXZZYXzyz	11	PSL(2,5)
+  xYYZXZyZ,xYZXyZXz,xyxYYZyxYYZyZxzYz	8	PSL(2,5)
+  xYYZXZyZ,xyXzxYYZyzYz,xYYxzYxzYxzYz	8	PSL(2,5)
+  xYYZXy,xYZXzxYZXzYxz,xyXzYxyXzYxyzY	6	PSL(2,5)
+  xYYZXyy,xYYzzyyyxZZ,xzzXYZZxzzzyyZZ	7	PSL(2,5)
+  xYYZXyy,xYxZZXzzy,xxxxxxxxxYYzzyxZZ	7	PSL(2,11)
+  xYYZXyy,xYxZZZXzzzy,xxxxxYYzzzyxZZZ	7	PSL(2,7)
+  xYYZXyy,xxxZYxYYzyy,xzXZyyzXZYxzXZY	7	PSL(2,5)
+  xYYZXyyxZyy,xYYZXzzyyZZ,xzzXYYzXyZZ	11	PSL(2,5)
+  xYYZXyyxzz,xxYYZXYXYY,xxyxzzzxxYYzz	10	PSL(2,13)
+  xYYZXyyxzz,xyxzyyXzyy,xxYYXYYxxYYzz	10	PSL(2,5)
+  xYYZXyyxzz,xyxzyyXzyy,xxyxzzzxxYYzz	10	PSL(2,5)
+  xYYZXyyy,xYYYzyyXZ,xyZXzxyZXzyyyZXz	8	PSL(2,7)
+  xYYZXyzXyy,xxxYYZyyXYz,xYxYxzXyzXZy	10	PSL(2,5)
+  xYYZXyzz,xYYzzxZZY,xYYzXyyxYYzXZXyy	8	PSL(2,5)
+  xYYZXyzzyy,xzyyxZZXYY,xzzXZZYYzXZZY	10	PSL(2,5)
+  xYYZXzXZ,xyyyyyzzzzzz,xxxzXZxyyyZXz	8	PSL(2,17)
+  xYYZXzXZ,xyyyzxyyyzz,xxxxxxxZxzYYYZ	8	PSL(2,5)
+  xYYZXzXZ,xyyyzxyyyzz,xxxxxxxzyyyZXz	8	OPEN
+  xYYZXzXyy,xYxYxZxZxzzy,xxxYYzXyXYZZ	9	OPEN
+  xYYZXzXyy,xYxZZxYYxzy,xYYZYYxzXYZXZ	9	OPEN
+  xYYZXzXyy,xxYYzXyXYZZ,xyxYxZZxYYxzy	9	PSL(2,5)
+  xYYZXzXyy,xxxxxYYzXYZZ,xyxYxZxZxzzy	9	OPEN
+  xYYZXzYzz,xxzYZyXZZZy,xxxzYZYYZXZZy	9	PSL(2,7)
+  xYYZXzyzyzY,xxZXYZxZXYZ,xzXyyzXyyzY	11	PSL(2,7)
+  xYYZXzzXyy,xzxzYYYxZZZ,xxxYYxzXyZXZ	10	PSL(2,5)
+  xYYZXzzzXZ,xzyyyyyZXZ,xYYYYYxYYYYYz	10	PSL(2,61)
+  xYYZY,xYZyZxzYxzzy,xxxxxxxxxxzYzYzy	5	PSL(2,7)
+  xYYZYY,xyxzXZXz,xYxzXZxZXzyyzXZxZXz	6	PSL(2,19)
+  xYYZYYZ,xyZxzxYY,xxxxxxxxxxxxxxzYYY	7	PSL(2,29)
+  xYYZYYZY,xxxxYzzXyzzz,xYzzzyzzzxZZy	8	PSL(2,5)
+  xYYZYYZZ,xxxzzYXzYYY,xyZZxzzYYYzYYY	8	PSL(2,17)
+  xYYZYYZxzXz,xxZXZxzxZXZ,yyyyyyyZYYZ	11	PSL(2,5)
+  xYYZYYZxzy,xYxYxZyyxzy,xzYxZxzYxZxZ	10	PSL(2,7)
+  xYYZYYZxzy,xYxZyyzyyzy,xzYxZxzYxZxZ	10	PSL(2,7)
+  xYYZYYZxzy,xzYxZxzYxZZ,xYxYxZXyyxzy	10	PSL(2,7)
+  xYYZYYZxzy,xzYxZxzYxZZ,xYxZXyyzyyzy	10	PSL(2,7)
+  xYYZYYZy,xxYzyyXZXZ,xzxzYZZZZZZZZZZ	8	PSL(2,13)
+  xYYZYYZyXz,xYxZXZxZXZ,xYYYxZZZZZZZZ	10	PSL(2,13)
+  xYYZYYzxZ,xYYZXzyyyyyz,xxxxzyyZxYYz	9	PSL(2,7)
+  xYYZYYzxZy,xxxxxYYZXYz,xzxzxZYxzxZY	10	OPEN
+  xYYZYZ,xxzyzxZxZxYz,xYxZxYzXZYZYYxZ	6	PSL(2,13)
+  xYYZYZY,xxYzyXXZYXz,xxYZZZZZZZxyzxz	7	PSL(2,5)
+  xYYZYZYYzz,xYYZyyzyyZ,xxxZZyyxxZZyy	10	PSL(2,17)
+  xYYZYZxZyy,xxzYYZYYzyy,xzXYYzzXzyyZ	10	PSL(2,5)
+  xYYZYxzXyy,xYYxZXYZyxz,xzXZYYZYxZZy	10	OPEN
+  xYYZYxzXyy,xYYxZXYzyyz,xzXZYYZZZXyy	10	PSL(2,5)
+  xYYZYxzXyy,xYYxZXYzyyz,xzXZYYzzzXyy	10	PSL(2,5)
+  xYYZYxzzy,xxxxYZZYYZZ,xYYZZyZyZyZZY	9	PSL(2,13)
+  xYYZYxzzy,xxxxYZZYYZZ,xxxxxYYzYzYzY	9	OPEN
+  xYYZYxzzy,xxxxzYzYzy,xYxYYZZXzYzYZY	9	PSL(2,5)
+  xYYZZ,xZZZyy,xzzYYYYYYYYYYYYYYYYYYY	5	PSL(2,5)
+  xYYZZXYZyy,xxxYYzyyyxZ,xzXYZxzzzyyZ	10	PSL(2,5)
+  xYYZZXYz,xYYZXyzXyy,xYxzzxZyxYYzxZy	8	OPEN
+  xYYZZXYz,xyXYZxzxz,xxzzyxYYxYYxYYZy	8	PSL(2,5)
+  xYYZZXYzyy,xYxZYxZYxZy,xxxxZyxzzzyy	10	OPEN
+  xYYZZXYzyy,xYxZYxZYxZy,xxxyyxYxzzyy	10	OPEN
+  xYYZZXYzyy,xxYYZZZXYY,xzXyzXyzXyzyy	10	PSL(2,5)
+  xYYZZXYzyy,xxyzXyzzzyy,xYxZYxZYZYZy	10	PSL(2,5)
+  xYYZZXYzyy,xyyxYxZYxZY,xxxxyyxzzzyy	10	PSL(2,5)
+  xYYZZXYzyy,xzXyzXyzXyy,xxxxYYZyyXYY	10	PSL(2,11)
+  xYYZZXyz,xYYYxzzxZY,xxYYzxyzXyyyzzz	8	PSL(2,5)
+  xYYZZXyz,xYYxZYxYYz,xxYYzxyzXyyyzzz	8	PSL(2,5)
+  xYYZZXyz,xYYxzyyXYz,xzXZyxzXZyyzXZy	8	PSL(2,5)
+  xYYZZXyz,xYxzXZyxzXZy,xYYzyyxYYZXyy	8	PSL(2,7)
+  xYYZZXyz,xxYYzxxzxYYz,xxzzzyyxzzzyz	8	OPEN
+  xYYZZXyz,xxYxzzzxxYYz,xxzzzyyxzzzyz	8	OPEN
+  xYYZZXyz,xyXyzzYxyzzY,xyXzYxzzxyXzz	8	PSL(2,5)
+  xYYZZXzXyy,xYYZyyzXzy,xYxYxZxZXYYzy	10	OPEN
+  xYYZZXzy,xYYxZYYxZ,xyxYYxzzyxZxzzzy	8	OPEN
+  xYYZZXzy,xYYxZYYxZ,xzzxzzyxZxzzzyxZ	8	OPEN
+  xYYZZXzy,xYYxzzyxZYZ,xyzXyyzXyyzzzy	8	OPEN
+  xYYZZXzy,xYYzyxZYZ,xZYYYZZZYYYZZZYY	8	PSL(2,11)
+  xYYZZXzy,xxYYxZxYYxZ,xYYzyxZxzzzyyy	8	OPEN
+  xYYZZXzy,xyzXZXzyyyzz,xyzyxzzxYYZxz	8	PSL(2,5)
+  xYYZZY,xYYxZy,xxxxxxxxxxxxxxxxZZXyy	6	PSL(2,31)
+  xYYZZY,xYxYzxZYZyxYz,xxxxxxYzyzzzyz	6	PSL(2,13)
+  xYYZZY,xxyzyXXzyXXZY,xxyxxYzxxyxyzz	6	PSL(2,5)
+  xYYZZY,xzyyzyyzzxZY,xxxxxxYzxxxxxYz	6	PSL(2,5)
+  xYYZZY,xzyyzzxZYxZY,xxxxxxYzxxxxxYz	6	PSL(2,5)
+  xYYZZYYZ,xyzyyXyZxzY,xxxxxxyZXzyXyZ	8	PSL(2,5)
+  xYYZZYYZZy,xxxxxxxYYYz,xzzxzzxzzxZy	10	PSL(2,13)
+  xYYZZYYz,xYYZXyzXyy,xYYxZyxzzxZyxzz	8	PSL(2,13)
+  xYYZZYYz,xYYZXyzXyy,xzyyzzxZyxzzxZy	8	PSL(2,13)
+  xYYZZYYzyy,xZYxZYxZYYz,xxxxYYZyyXYz	10	PSL(2,13)
+  xYYZZYYzyz,xYYzyyZyyz,xxxzzyyxxzzyy	10	PSL(2,31)
+  xYYZZYZyZy,xYzxZYZZXZy,xxZYZZYYZXZy	10	PSL(2,7)
+  xYYZZYxYz,xYYZyyzyyZY,xxxZYZyxxZYZy	9	PSL(2,17)
+  xYYZZZY,xYxYZyZxzY,xxxxxxxxxxzYzYzy	7	PSL(2,11)
+  xYYZZZY,xxYxxYxyyxY,xzzyxzzyxzzyxZy	7	PSL(2,17)
+  xYYZZZY,xxxZyXYzyzXZy,xxxxZYZyyZYZy	7	PSL(2,19)
+  xYYZZZY,xxxxZYXXXYYZy,xxxxyyxxxxzzy	7	PSL(2,11)
+  xYYZZZYY,xYxzxYxZZYZZ,xYxzzzyxZZxZZ	8	PSL(2,7)
+  xYYZZZZY,xxxxZYZyyXZy,xYzxZYZyyZYZy	8	PSL(2,7)
+  xYYZZZZY,xxxxZYZyyXZy,xxxZyXYzyzXZy	8	PSL(2,7)
+  xYYZZZZY,xxxxxxYzzz,xYYxzyxYYxzyyzy	8	PSL(2,17)
+  xYYZZZZZY,xxYZXyZYYZ,xxYZxYZxyzYxzY	9	PSL(2,29)
+  xYYZZZZZYY,xyyyxzzyyzz,xYYZZXzzzyyy	10	PSL(2,7)
+  xYYZZZZy,xxxxxxYXYZ,xYxzzzzxzzzzxzy	8	PSL(2,5)
+  xYYZZZxZZ,xxxxxzzzYYY,xyZZZxzxYYxYY	9	PSL(2,5)
+  xYYZZxYZZ,xxxxxYXZYXZY,xyxYXzYZYxyz	9	OPEN
+  xYYZZxYZZ,xzzzYzxZZZ,xxxxxxzzzXzzYz	9	PSL(2,17)
+  xYYZZxz,xxxxZyyyZZZ,xxxxYYYXZxxxZXZ	7	OPEN
+  xYYZZxz,xxxxZyyyZZZ,xxxxYYYYYzYYYXZ	7	OPEN
+  xYYZZxz,xyXzXzzxyXzz,xxzzYxxzzYxzzY	7	PSL(2,7)
+  xYYZZxz,xzYzYzYzYZ,xxxYXZxxYXZxxYXZ	7	PSL(2,19)
+  xYYZZxzxz,xyZZxzzzxYY,xxxxxxxxzzYYY	9	OPEN
+  xYYZZxzyy,xYxZZxzzXyy,xYxYxZZYYZZyy	9	PSL(2,7)
+  xYYZZxzyy,xyZXzzXZxz,xxzxyyXZXzzzyy	9	PSL(2,7)
+  xYYZZxzyy,xzzXyyxZZ,xxxYYZXZXzzYxZZ	9	PSL(2,7)
+  xYYZZy,xxxxxxxxZyyy,xzyyzyyzzxzyyzz	6	PSL(2,7)
+  xYYZZy,xxxxxxxxZyyy,xzyyzzxZyxzzxZy	6	PSL(2,7)
+  xYYZZy,xxxxxxxxZyyy,xzyyzzxzyyzzxZy	6	PSL(2,7)
+  xYYZZy,xzzxZy,xxxxxxxxxxxxxxxxZZXyy	6	PSL(2,31)
+  xYYZZyZZy,xxxxZZXZZy,xzzzzzzzzzyyzz	9	PSL(2,7)
+  xYYZZyy,xxxxYYzXYY,xzzYxzzYYYxzzYYY	7	PSL(2,7)
+  xYYZZyyz,xYYxZZyXzz,xyyXzXZZxyzzXZZ	8	PSL(2,5)
+  xYYZxYYZxZ,xyxYYXyyZYY,xyyyzYYZZZYY	10	PSL(2,13)
+  xYYZxYYZyZ,xxYYYZZZZZY,xxzYxxzYxyzY	10	PSL(2,5)
+  xYYZxYZ,xxzYZyZYXyZY,xxxzYZZZZZZZZY	7	PSL(2,5)
+  xYYZxYzXyy,xyzxYYxZYZ,xYYZYYzXzXzyz	10	OPEN
+  xYYZxYzyy,xYzzxZxZxZ,xxxxxxxYYZYYzz	9	PSL(2,5)
+  xYYZxYzyy,xZxZxZZZyZ,xxxxxxxYYZYYzz	9	PSL(2,19)
+  xYYZxZXzY,xYYZZZZZXzy,xzXyyzXyyzXyy	9	PSL(2,5)
+  xYYZxzXyy,xYYZXyyzXyZ,xYYxzzyyXzXYZ	9	PSL(2,5)
+  xYYZxzXyy,xYYzzXyyzXYZ,xYxZYYzyyXzy	9	OPEN
+  xYYZxzXyy,xYxZYYZyyzy,xzzzzyyzXYZYY	9	PSL(2,5)
+  xYYZxzY,xxxYYzzzzXyZ,xxYYxzYYYxzXyZ	7	PSL(2,5)
+  xYYZxzxZYZ,xyzzxZxYxY,xyzXzyyzzyyzz	10	PSL(2,5)
+  xYYZxzy,xxxxYYxZxzXYZ,xzXyZXzzXyZXz	7	PSL(2,7)
+  xYYZxzy,xxxxxxzXYZYY,xzYxZxzYYZYYxZ	7	OPEN
+  xYYZxzy,xxxxxzXYZxYY,xzXYZYYxZxzYxZ	7	OPEN
+  xYYZxzy,xzYzYxZxZ,xxxxxxxxxYYzYzXYZ	7	PSL(2,7)
+  xYYZxzy,xzYzYxZxZ,xxxxxxxxxzyyZyZyy	7	OPEN
+  xYYZxzyyz,xxxxyyyZYYZ,xyZXzxyZXzxYY	9	OPEN
+  xYYZxzzxZ,xxZZYYYYYXZZ,xyyXZyyzzXzz	9	OPEN
+  xYYZxzzxzz,xzzzYzzxZZZ,xxxxzzzYYYzz	10	PSL(2,31)
+  xYYZyZ,xYZXyZXz,xyxYYxyZxzYzxyxYZXz	6	PSL(2,13)
+  xYYZyZ,xYZXyZXz,xyxYYxyxYZXzxyxYZXz	6	PSL(2,13)
+  xYYZyZ,xYZXyZXz,xyxYYxzyyxYYxyZxzYz	6	PSL(2,13)
+  xYYZyZ,xxYZXXzxzYzz,xxyXzXzXzXzxzYz	6	PSL(2,5)
+  xYYZyZ,xxYxxYxzY,xzzzzzzzzzzzzzzzyy	6	PSL(2,23)
+  xYYZyZ,xxYxzY,xzzzzzzzzzzzzzzzzzzyy	6	PSL(2,31)
+  xYYZyZ,xxZXYYzzzXXzy,xxzXXzyyZxZXYZ	6	PSL(2,11)
+  xYYZyZ,xxZyyxzXzY,xxzXXyZXYZxxzXXYZ	6	PSL(2,11)
+  xYYZyZ,xxZyyxzYYZ,xxyyxzXXYZxxzXXYZ	6	PSL(2,11)
+  xYYZyZ,xxxxxxxYYzzz,xYYzzxZxZxYzyzy	6	PSL(2,7)
+  xYYZyZ,xxxzYZZZZ,xxxyxxxyxxxyxxxzyy	6	PSL(2,7)
+  xYYZyZ,xyXzzzzyZyxY,xxxxxxxxyXZxYXy	6	PSL(2,5)
+  xYYZyZ,xyXzzzzzyZy,xxyXzxxYZyxyxyXz	6	PSL(2,5)
+  xYYZyZ,xyxyxYZXzYXz,xyZxzyyxYYzzzzz	6	PSL(2,7)
+  xYYZyZ,xzXYZxzXYZxzY,xYxZZZZZZZZZyy	6	PSL(2,19)
+  xYYZyZ,xzXYZxzY,xYxZZZZZZZZZZZZZZyy	6	PSL(2,5)
+  xYYZyZ,xzXzYxzY,xZZZZZZZZZZZZZZZZyy	6	PSL(2,31)
+  xYYZyZXZ,xYzyzyzY,xxYYxxYYxxYYxxzYz	8	PSL(2,11)
+  xYYZyZXz,xyZXZYYYZxzY,xyzxYYYxyZYYY	8	OPEN
+  xYYZyZXz,xyxzYzYZZZZ,xyxYXZxyxzxYXZ	8	PSL(2,5)
+  xYYZyZXz,xyzxzxzYzY,xyZXZYYYxYYxYYZ	8	PSL(2,5)
+  xYYZyZYYxZ,xYYxzXyZyXz,xzXzxzYzyzYz	10	PSL(2,7)
+  xYYZyZYYxZ,xYYxzXyyyXz,xYzYxZXZxZXZ	10	PSL(2,5)
+  xYYZyZYZy,xxxYzYZZZZZ,xxYzyXZXZXZXZ	9	PSL(2,11)
+  xYYZyZYZyZ,xxxxZxZxYzy,xxxzzzzzzzyy	10	PSL(2,19)
+  xYYZyZYxzy,xxxxYZXyXYZ,xzYzzzzzzYzy	10	PSL(2,13)
+  xYYZyZYxzy,xxxxxxYZYYZ,xzyyzYzzzzzY	10	PSL(2,29)
+  xYYZyZy,xxZYYZZZZXZy,xzXZYYZZZXZYZy	7	PSL(2,13)
+  xYYZyZy,xxxxxxZXZy,xzzzzzzzzzzzzyyz	7	PSL(2,11)
+  xYYZyZy,xxxxxxxZXZXZy,xzxzzzzzzzyyz	7	PSL(2,7)
+  xYYZyZy,xzXZYZy,xxxYzxzzzzzzzzzzyyz	7	PSL(2,7)
+  xYYZyZy,xzXZYZy,xxxxYzxzzzzzzzzzyyz	7	PSL(2,7)
+  xYYZyZy,xzXZYZy,xxxxxYzxzzzzzzzzyyz	7	PSL(2,7)
+  xYYZyZy,xzXZYZy,xxxxxxYzxzzzzzzzyyz	7	PSL(2,7)
+  xYYZyZy,xzXZYZy,xxxxxxxYzxzzzzzzyyz	7	PSL(2,7)
+  xYYZyZy,xzXZYZy,xxxxxxxxYzxzzzzzyyz	7	PSL(2,7)
+  xYYZyZy,xzXZYZy,xxxxxxxxxYzxzzzzyyz	7	PSL(2,7)
+  xYYZyZy,xzXZYZy,xxxxxxxxxxYzxzzzyyz	7	PSL(2,7)
+  xYYZyZy,xzXZYZy,xxxxxxxxxxxYzxzzyyz	7	PSL(2,7)
+  xYYZyZy,xzxzxzzzzyyz,xxxxxxxxzzzyyy	7	PSL(2,5)
+  xYYZyZyXz,xYYYZxzzzzz,xzXzxzXzxzYzY	9	OPEN
+  xYYZyZyXz,xzXzxzYzY,xYYYZxzzzzzzzzz	9	PSL(2,7)
+  xYYZyZyZ,xxxxYxxxxzyy,xxxxzXXXXYZyZ	8	PSL(2,11)
+  xYYZyZyZ,xxxxYxxxxzyy,xxxxzzyyxxxzY	8	PSL(2,11)
+  xYYZyZyZ,xxxxyxxxxYYZ,xxxxYZyZXXXXz	8	PSL(2,5)
+  xYYZyZyZ,xxxyXzYXXXz,xxxyxxxYYZZZZZ	8	PSL(2,13)
+  xYYZyZyZ,xxxyXzYXXXz,xxxyxxxYYzzzzz	8	PSL(2,13)
+  xYYZyZyZ,xxyXzYXXz,xxyxxYYZZZZZZZZZ	8	PSL(2,5)
+  xYYZyZyZ,xxyXzYXXz,xxyxxYYzzzzzzzzz	8	PSL(2,17)
+  xYYZyxYZy,xxxYXZXZXZXZ,xxxxYXYZZZZZ	9	PSL(2,29)
+  xYYZyxzYz,xxYZXXZZyxz,xxYZYZyXZyyXz	9	PSL(2,5)
+  xYYZyy,xYYzzzXYZ,xzXYYxzXYYxzYYZxzY	6	PSL(2,29)
+  xYYZyy,xYYzzzzXyyyZ,xzXyZxzXyZxzXYY	6	PSL(2,7)
+  xYYZyy,xYYzzzzzXyZ,xYxZXzYzyxZXzYzy	6	PSL(2,23)
+  xYYZyy,xYYzzzzzXyZ,xYxZXzyxYxZXzYzy	6	PSL(2,23)
+  xYYZyy,xYYzzzzzXyZ,xzXYZyZxzXYZyZyZ	6	PSL(2,23)
+  xYYZyy,xYxZXyZXyZXzy,xYxZZZZyyXzYzy	6	PSL(2,17)
+  xYYZyy,xYxZXyZXyZXzy,xxxxYYzXyXYZyZ	6	PSL(2,17)
+  xYYZyy,xYxZXyZXyZXzy,xxxxYYzXyXyXYZ	6	PSL(2,17)
+  xYYZyy,xYxZXzy,xxxxxxxxxxxxxxYYzXyZ	6	PSL(2,17)
+  xYYZyy,xyyXzxZYYYXz,xyyyyyzXYYZZZZZ	6	PSL(2,23)
+  xYYZyyzyyZ,yyzyzyyZZZ,xxxZZyyxxZZyy	10	PSL(2,31)
+  xYYxYYY,xzXZZXzxZ,xyzXZxZXzyzXZxZXz	7	OPEN
+  xYYxYYZZY,xxYzxxYzxxYZ,xxyxyzzxxyzz	9	OPEN
+  xYYxYYZZZY,xYzzzzzxZZy,xxxxxYzzYYzz	10	OPEN
+  xYYxYYxYZ,xxzYYZZZYYzy,xxzYYZyyZXzY	9	PSL(2,13)
+  xYYxYYxZ,xzzyyyyyzz,xzzxZYYYZxzzyyZ	8	PSL(2,17)
+  xYYxYYxZZ,xYxzxYxZZyxz,xyxyxyxyxzzz	9	PSL(2,5)
+  xYYxYYxZy,xZZYYZZYYZYY,xxxxxYzzyyzz	9	PSL(2,37)
+  xYYxYYxZy,xZyyzzzyyzzz,xxxxxxxYzzzz	9	PSL(2,13)
+  xYYxYYxZy,xxxYzzzzzz,xxxxYYYZZZZZYY	9	PSL(2,13)
+  xYYxYYxZy,xxxxxYzzyyzz,xxxxxxYYYZYY	9	PSL(2,37)
+  xYYxYZ,xzYYzy,xxzzzzzzzzzzzzzzzzzzy	6	PSL(2,31)
+  xYYxYZXY,xZyxZyzzXy,xYZYZYZYzXzzyXy	8	PSL(2,5)
+  xYYxYZXYZ,xxzYxxzzxYY,xxzzyyzzyyzzy	9	OPEN
+  xYYxZXZXZ,xxzXzyyyzXz,xxYYYZYZYZYXz	9	OPEN
+  xYYxZXZxzy,xYYxzzzzxzY,xxxxxxYYxYYZ	10	PSL(2,13)
+  xYYxZXyy,xzyyzyyzY,xxxxxxyyXyzzzXyy	8	PSL(2,31)
+  xYYxZXyy,xzyyzyyzY,xxxxxyyXyzzzzXyy	8	PSL(2,31)
+  xYYxZXyz,xYYYxZZxZY,xxYYzxxYYzxyzXz	8	PSL(2,5)
+  xYYxZXyz,xZYYYxZZZZ,xxYYzxxYYzxxzXz	8	PSL(2,5)
+  xYYxZXyz,xZYYzzzXyz,xYYZyxYYZyxzXZy	8	OPEN
+  xYYxZXyz,xyzXzzzXyz,xxYYzxxYYzxxzXz	8	PSL(2,5)
+  xYYxZXyz,xzXZZZZXyy,xxYYzxxYYzxZYYz	8	OPEN
+  xYYxZXyz,xzXZyxzXZyyz,xyyzYYxZyyzYY	8	PSL(2,5)
+  xYYxZXyz,xzXzzXyy,xxYxzXzxxYYzxxYYz	8	PSL(2,5)
+  xYYxZXzy,xyXzXYxzzy,xyXzyzXyXYZZZXy	8	PSL(2,7)
+  xYYxZXzyyZ,xxYYxzyyXyZ,xYYxzzyyZXzy	10	OPEN
+  xYYxZYYxYz,xYzxzXYZXYz,xyxyxZXZYYZy	10	PSL(2,5)
+  xYYxZYZ,xYYZZXzy,xyzzzyyyzzzyyyzzzy	7	PSL(2,17)
+  xYYxZZXy,xZyzzyzzXY,xYZZYZZxYZZYZZy	8	OPEN
+  xYYxZZXy,xzyzzyzzXY,xYZZYZZxzzXYxZy	8	OPEN
+  xYYxZZXyy,xxxxyyXYzXyy,xzzyyzzyyzzy	9	PSL(2,11)
+  xYYxZZXyy,xxyyzzyyzXyy,xzzyyzzyyyyy	9	PSL(2,17)
+  xYYxZZZXyy,xxxyyXYZXyy,xYYZZZYYZZZY	10	PSL(2,11)
+  xYYxZZxzy,xyzyxYxYxY,xZxZZYZZxZZYZZ	9	PSL(2,17)
+  xYYxZxZ,xxxxYYzyxYYz,xxxxYYYxxxxYZY	7	PSL(2,5)
+  xYYxZxZxZ,xYYYxzzxzz,xYYzzxYYzzzyzz	9	PSL(2,5)
+  xYYxZxZxZ,xYYYxzzxzz,xYYzzzyXZZXyzz	9	PSL(2,5)
+  xYYxZxZxZ,xYZZYxzxz,xYYYxzyzxYYzzyz	9	OPEN
+  xYYxZy,xYZXzzYxZZ,xYxZZxzyxYZXzXzXy	6	PSL(2,5)
+  xYYxZy,xYZZZxzzy,xxxxxxxxxYZZXyxZZZ	6	PSL(2,11)
+  xYYxZy,xYxZXzyzYxZXy,xYZxYZxzYxZXzy	6	PSL(2,5)
+  xYYxZy,xYxzyxzy,xxxxxxxxxxxxxxxxYzz	6	PSL(2,31)
+  xYYxZy,xYzXYzyyzXYz,xxYYYzzzzzzzzYY	6	PSL(2,23)
+  xYYxZy,xZxZxZyyZZZZ,xxxxYZZZxxxYZZZ	6	PSL(2,7)
+  xYYxZy,xxxYYYzyyzYY,xxYYYzzzzzzzzYY	6	PSL(2,23)
+  xYYxZy,xxxYZZxxYZZ,xyXYZXzXyxZZXzXy	6	PSL(2,19)
+  xYYxZy,xxxYzYYz,xxxxYZZZZZxZyyZZZZZ	6	PSL(2,5)
+  xYYxZy,xxxYzYYz,xxxxYZZZZZyyXyZZZZZ	6	PSL(2,5)
+  xYYxZy,xxxxYZZZZZZ,xxxxYXYzxxxxYYYz	6	PSL(2,17)
+  xYYxZy,xxxxxYZZZZZZ,xxxxYzYYzXzXzXz	6	PSL(2,23)
+  xYYxZy,xyXzXzXyxY,yzzzyzzzyzzzyzzzz	6	OPEN
+  xYYxZy,xzXyZXYZxzXY,xYZYZYZxzYxZXzy	6	PSL(2,19)
+  xYYxZy,xzXyZYZxzXYxZ,xYZxYZxzYxZXzy	6	PSL(2,5)
+  xYYxZyxZYY,xzxzxZXyyyZ,xzxZXzYYxZyZ	10	OPEN
+  xYYxZyxZy,xZxZxZyyZZZZ,xxxxxxxxYZZZ	9	PSL(2,5)
+  xYYxZyxZy,xxxxYZZyyZZ,xxxxxYYYzzzYY	9	PSL(2,5)
+  xYYxZyxz,xYzXyzxZXyz,xYzyxzYzXyzyyz	8	OPEN
+  xYYxZyxz,xyxzXZXYYxZY,xzXyyzyyzyyzy	8	PSL(2,5)
+  xYYxZyxzz,xYYZXyzXyy,xYYZZYYZXYZXYz	9	OPEN
+  xYYzYzxYYZ,xxxYxxxYYZZ,xxxZyyxxZyZZ	10	OPEN
+  xYYzxYYZZ,xxYxxYxzzz,xyxzzzyyxzzzyy	9	OPEN
+  xYYzxYYZZ,xxxYYYxxzzz,xxzzzyyyzzzyy	9	OPEN
+  xYYzxYYZyZ,xxxxxxxZZyy,xYYZyyzyzyyZ	10	PSL(2,5)
+  xYZ,xZZyxZZZyxZZZy,xzYYYxzYYYxzYYYY	3	OPEN
+  xYZ,xZyxZZy,xzYYYYYYYYYxzYYYYYYYYYY	3	PSL(2,5)
+  xYZXY,xYzzzxzzzz,xZZZYYYYYYYYYYYYYY	5	PSL(2,29)
+  xYZXY,xxZZyxZZxyyyy,xxyXzzXYZxyyyyy	5	PSL(2,13)
+  xYZXYZXYZ,yyyyzYYYz,xxyyyzzzzzzyyyZ	9	PSL(2,7)
+  xYZXYZXZ,xYZXyyyyzzz,xxYzzzxxYZYzzz	8	PSL(2,5)
+  xYZXYZXZ,xxYZYZYzzzz,xYZXyyyyyyzzzz	8	PSL(2,7)
+  xYZXYZXz,xyxzyyXZYXZ,xyxzyZYXZxzzzz	8	PSL(2,5)
+  xYZXYZxzy,xxxYZXyyXYZ,yyZZyyZZyyZZZ	9	OPEN
+  xYZXYZyZY,xxYxYZyzzzy,xxzxxzYZZZYxY	9	PSL(2,5)
+  xYZXYxZYzy,xYZXzXyxzXz,xyXYxYZyXYxZ	10	PSL(2,5)
+  xYZXYxz,xYZYzXy,xzxZZyyyyyyyyyyyyyy	7	PSL(2,5)
+  xYZXYxz,xyXZxZZZZZZZ,xYYYYYYxzyxzXz	7	PSL(2,5)
+  xYZXYxzy,xYZYzXZZYzXy,xxxYZXyzXyxYz	8	OPEN
+  xYZXYxzy,xYZYzxZyzXy,xYZXyyyyzXZZYz	8	OPEN
+  xYZXYxzy,xYZYzxZyzXy,xxxxYZXyzXZZYz	8	OPEN
+  xYZXYxzy,xYzxYZXyyzXy,xYzxZyzXyxzzy	8	OPEN
+  xYZXYxzy,xZyzXZZYz,xYzxZYYxzyXZyzXy	8	OPEN
+  xYZXYxzy,xyXYZyzXZYz,xxZYzxyzXZyxzy	8	PSL(2,5)
+  xYZXYxzy,xyzxZXYZXZyz,xyzxyzXYZXYYz	8	OPEN
+  xYZXYzXy,xYZXzzYZXzz,xYzXZXyxYzXZZy	8	PSL(2,5)
+  xYZXYzy,xYZyzXz,xyXYzzzzzzzzzzzzzxZ	7	OPEN
+  xYZXYzzzXy,xYZxzyZZZZy,xzYYYYYxZZZZ	10	PSL(2,5)
+  xYZXZXY,xzzzzzzzyyyy,xyyyxYxZZZZZZY	7	PSL(2,17)
+  xYZXZXZ,xxzyzYXzYXz,xxzyzyxyyxyyxyy	7	PSL(2,17)
+  xYZXZXZ,xyxyxyzXz,xzXzYxzXzYxzyzXzY	7	PSL(2,5)
+  xYZXZXZ,xyzxzYZy,xyxyXzzzzzzzzzzzzy	7	PSL(2,11)
+  xYZXZXZZy,xYZXyZZXyZZ,xYzXYxYzXYzzY	9	OPEN
+  xYZXZXzY,xyXyZYxyXZXY,xyzXyZxyzYZXZ	8	PSL(2,5)
+  xYZXZXzy,xyXYxzxyXYzy,xYzyZXZYzyZXZ	8	PSL(2,5)
+  xYZXZYzyXY,xxxxxxxxYxz,xYZZXZYYYYYY	10	PSL(2,5)
+  xYZXZxZZ,xYxzYYxzXz,xYYzxzYzxzYzyXZ	8	PSL(2,5)
+  xYZXZxz,xYYYzyyy,xxxxxxxxYYYZxzYYXZ	7	PSL(2,11)
+  xYZXZxz,xyyzYXyyZYY,xyyXZxyyzYYZXYY	7	PSL(2,17)
+  xYZXZxz,xyzYXyZYY,xxxxyZYYZXzYXyyXZ	7	PSL(2,17)
+  xYZXZxzy,xYYxYYxZXy,xYYYxZZZZZxzyzy	8	PSL(2,11)
+  xYZXZxzy,xYYxYYxZXy,xYZXzzzzzXyyZXZ	8	PSL(2,11)
+  xYZXZxzy,xYYxYYxZXy,xxYZXzzzzXyyZXZ	8	PSL(2,11)
+  xYZXZxzy,xYxZXyxZXy,xYYxZZZZZZxzyzy	8	PSL(2,7)
+  xYZXZxzy,xyxyxyZXzxyy,xxYZXzzyXYYXZ	8	PSL(2,5)
+  xYZXZxzy,xyxyxyZXzxyy,xyyxYZZZZxzyz	8	PSL(2,5)
+  xYZXZyZxz,xyzYxYZXzY,xyXZyzYxZXZyzY	9	OPEN
+  xYZXZyxYZy,xzXZxzXZyZ,xxYZXyZxYZXyZ	10	PSL(2,5)
+  xYZXZyxYZy,xzXZxzXZyZ,xyXzYxzyXzXYz	10	PSL(2,5)
+  xYZXZyxz,xyzYxYZXYzY,xyXZXzYxyXZyzY	8	PSL(2,5)
+  xYZXZyzXZ,xYxzyzXZyZ,xYxzXZyzYxzXZy	9	PSL(2,5)
+  xYZXZyzY,xYxzyzXYzYzY,xyzXyZyxyzXYz	8	OPEN
+  xYZXy,xYzzzzzXZZZZZZ,xzzzzzzYZZZZZZ	5	PSL(2,5)
+  xYZXy,xyzXYZyz,xyzxZXYYYYYYYYYYYYYz	5	PSL(2,17)
+  xYZXyZxzXZy,xYZXyxZYzyZ,xYzyXYxzXyZ	11	PSL(2,7)
+  xYZXyxZY,xZYzYZZYzy,xYZYzyZyzzyXzXY	8	PSL(2,5)
+  xYZXyxZY,xzXyZxZY,xYZxYZyzXZxYZyzXZ	8	PSL(2,7)
+  xYZXyxzXy,xZYzyZYzyZYz,xzyzXyZyyyyy	9	PSL(2,7)
+  xYZXyxzXy,xxYZyzXZyz,xxYxZYZXYYYYYz	9	PSL(2,5)
+  xYZXyxzzXy,xxYZZZXYzz,xYZZyzzXZZyzz	10	PSL(2,5)
+  xYZXyy,xYYzyXZ,xyZXzxyZXzxyZXzyyZXz	6	PSL(2,11)
+  xYZXyyyZy,xYZXzzyXyyZZ,xzzYYYzXyyZZ	9	PSL(2,5)
+  xYZXzXZ,xyyyyyzzzz,xxxxxxxZxYzzzxYZ	7	PSL(2,7)
+  xYZXzXZ,xyyzYXZZYXz,xxxxZxYYXZZZYYZ	7	PSL(2,17)
+  xYZXzXZY,xxxxxzXyXz,xYxYYYYYYYYYzxZ	8	PSL(2,31)
+  xYZXzXZy,xyxzXZXzY,xyxYXyXYxyxYXyXZ	8	PSL(2,17)
+  xYZXzXy,xxYxzyyyxZZ,xzxzyZZxzzXYYZZ	7	PSL(2,5)
+  xYZXzXy,xxxzXzXYYYZy,xxzXzYZyXYzYZy	7	PSL(2,5)
+  xYZXzXzYZy,xyXYzyXZxZ,xYZyxzXzXZZZy	10	PSL(2,5)
+  xYZXzYZy,xyxYZYXYzz,xyzYZXzxyzYZXZy	8	PSL(2,5)
+  xYZXzxZYzy,xyXYZyxzXZ,xYzyXZxzXZZZy	10	PSL(2,7)
+  xYZXzxZZ,xyzXZXyZxY,xyZxYxZYZYZXzzY	8	PSL(2,7)
+  xYZXzxzY,xxxyzYxyXZ,xxyxzYZxxyzxzYZ	8	PSL(2,5)
+  xYZXzxzY,xxxyzYxyXZ,xxyxzyXZxxyxzYZ	8	PSL(2,5)
+  xYZXzxzYYZ,xyyXyyXyyXZ,xyZXZZZZZYYZ	10	PSL(2,5)
+  xYZXzxzy,xYxzzzzzxzyy,xyxYZxYxyxYZY	8	PSL(2,5)
+  xYZXzxzy,xyxYxyxYZY,xxxYZXZZZZZZXZY	8	PSL(2,11)
+  xYZXzzXZ,xyyxyyzxyyz,xYYYZXZxYYYZZZ	8	PSL(2,17)
+  xYZXzzzXZ,xzyyyyZXz,xxyyyyxyyyyxZXZ	9	PSL(2,71)
+  xYZXzzzXZY,xYZYZYxZXZ,xYZXzxzyyyyyy	10	PSL(2,7)
+  xYZXzzzzXZ,xyXYZXzxzXy,xyXzyxYYYYYY	10	PSL(2,5)
+  xYZXzzzzXZ,xzXZYZYZXz,xyxyyxyxyyxyy	10	PSL(2,23)
+  xYZY,xYYYYYYxZZZ,xyXzzXyxyXzzXyxZXy	4	PSL(2,5)
+  xYZY,xYYxzXzzzzzXz,xYYYxzXZxZXzxYYz	4	PSL(2,5)
+  xYZY,xYYxzXzzzzzXz,xYYzxYYzyzXZxZXz	4	PSL(2,5)
+  xYZY,xYYzyzXZxZXz,xxZXyyXZxZxZXyyXZ	4	PSL(2,5)
+  xYZY,xYYzyzXZxZXz,xxZXyyXZxxZXzyzXZ	4	PSL(2,11)
+  xYZY,xYYzyzXZxZXz,xxZXyyXZxzxZYZyXZ	4	PSL(2,11)
+  xYZY,xYYzyzXZxZXz,xxZYZyXZxZxZXyyXZ	4	PSL(2,5)
+  xYZY,xYYzyzXZxZXz,xxZYZyXZxZxZYZyXZ	4	PSL(2,5)
+  xYZY,xYxZXZ,xzYYYYYYYzxZxzYYYYYYzxZ	4	PSL(2,19)
+  xYZY,xYxZXzxZxzXZ,xYxZXzzXZxzyyyyyy	4	PSL(2,11)
+  xYZY,xYxZXzzXZ,xYxZZZxzyyyyyyyyyyyy	4	PSL(2,37)
+  xYZY,xYxZYzyZyzYZ,xxxxxxxZYzyZZyzXy	4	PSL(2,7)
+  xYZY,xYzyzXzzzzzXz,xYYzxYYzyzXZxZXz	4	PSL(2,5)
+  xYZY,xxZYzXZYzYZ,xxxZyyyyyyyyyyyyyZ	4	PSL(2,13)
+  xYZY,xxxxxYxZZyZZyz,xYxZYzzYZxYxZZZ	4	PSL(2,7)
+  xYZY,xxxxxYxZZyZZyz,xYxZZZyzxZYzzXy	4	PSL(2,7)
+  xYZY,xxxxxYxZZyZZyz,xYxZZZyzxZYzzYZ	4	PSL(2,7)
+  xYZY,xyxzXZxZXz,xyyxzXZXzxZYZxzXZXz	4	PSL(2,5)
+  xYZYYYYZYZ,xYZYZxzXZXz,xxxxzxyyyZxz	10	PSL(2,5)
+  xYZYYYYZYZ,xyyyzyzXZXz,xxxxZXzzyzXZ	10	PSL(2,5)
+  xYZYYYYZYZ,xyyyzyzXZXz,xxxxzxyyyZxz	10	PSL(2,5)
+  xYZYYzzy,xyZZXzzYYZ,xxxxzzYXYYXzzzy	8	PSL(2,7)
+  xYZYYzzy,xyZZXzzYYZ,xxxzzYXYYXzyyzy	8	PSL(2,7)
+  xYZYZY,xYYYYxZZZ,xyXzzXyxyXzzXyxZXy	6	PSL(2,31)
+  xYZYZY,xxyXYxZZZxYXy,xyxyXYxZXyxYXy	6	PSL(2,13)
+  xYZYZYZY,xyXYxzXy,xxyXzzXyxxyXzzzXy	8	PSL(2,29)
+  xYZYZYZY,xyyyyyxZZZZZ,xyXzzzzXyxZXy	8	PSL(2,37)
+  xYZYZYZYZ,xYxZZZZZZZy,xxZXyxZXyxZXy	9	PSL(2,7)
+  xYZYZYZZy,xyxzzYZZXY,xxxYzYZZXyZZXY	9	PSL(2,5)
+  xYZYZYZZy,xyxzzYZZXY,xxxxYZXYXyZZXY	9	PSL(2,5)
+  xYZYZYZxZ,xyxZxZXyyZXy,xzXzXYxzyZXy	9	PSL(2,5)
+  xYZYZYxZXZ,xzXzxZZZZZ,xyyyyyyyzxZXZ	10	PSL(2,7)
+  xYZYZYzXY,xYZYYZYYZYz,xxZxxZxxZxxZy	9	PSL(2,11)
+  xYZYZYzXY,xYZyzyyzyZY,xxZxxZxxZxYxZ	9	PSL(2,11)
+  xYZYZYzzy,xyxZZYzzXY,xxxxYZXYXyzzXY	9	PSL(2,11)
+  xYZYZZZy,xxYzzYYzzzY,xxYZXyZZZXyZZZ	8	PSL(2,17)
+  xYZYZxZy,xxxYxZXzyz,xxYxZyxzxxYzyxz	8	PSL(2,5)
+  xYZYZxzXz,xxZXZxzxZXZ,yyyyZYZyyyZYZ	9	PSL(2,5)
+  xYZYZy,xxxYYxxYYxxYY,xzxzYzxzYzxzYz	6	PSL(2,7)
+  xYZYZy,xzXYxzXYxzY,xZZZZZZZZZZZyzyz	6	PSL(2,5)
+  xYZYZyxZXY,xzXzyzXzyzY,xYxzXYzzzzXY	10	PSL(2,5)
+  xYZYZyyZ,xYZXyzyXZxZ,xYYYxzYYxzYYxZ	8	PSL(2,17)
+  xYZYZyyyZ,xxxxxxZxYZ,xYYYYzzzzzzzzz	9	PSL(2,23)
+  xYZYZyzy,xYYYzyzXzxZ,xxxxYZYzxZxYXz	8	PSL(2,7)
+  xYZYxYZYZY,xyXZxzXzXz,xxZXyyyyyyyXZ	10	PSL(2,13)
+  xYZYxYZZY,xxxZxxxZyXy,xxyxxyxxyXyXy	9	PSL(2,5)
+  xYZYzYZY,xxxZYYYYYZ,xxZYzXZYzXyXzYZ	8	PSL(2,7)
+  xYZYzxZ,xxYZyyyyyXz,xyXzxYxZYxZYxZY	7	PSL(2,5)
+  xYZYzxZ,xxZyxxZyXzYZ,xxxZZyyyyyyyyZ	7	PSL(2,5)
+  xYZYzxzy,xxZxYXZxzy,xyXzxZYZyXzxZYz	8	PSL(2,5)
+  xYZYzy,xYYYYYzyXZxZ,xyXYzzxZxZYzzxZ	6	PSL(2,23)
+  xYZYzy,xYYYzyXZxZ,xyXYzzzxZxZYzzzxZ	6	PSL(2,13)
+  xYZYzy,xZxZYzz,xxYZyyyyyyyyyyyyXzXz	6	PSL(2,5)
+  xYZYzy,xZxZYzz,xxxYZyyyyyyyyyyyXzXz	6	PSL(2,5)
+  xYZYzy,xZxZYzz,xxxxYZyyyyyyyyyyXzXz	6	PSL(2,5)
+  xYZYzy,xZxZYzz,xxxxxYZyyyyyyyyyXzXz	6	PSL(2,5)
+  xYZYzy,xZxZYzz,xxxxxxYZyyyyyyyyXzXz	6	PSL(2,5)
+  xYZYzy,xZxZYzz,xxxxxxxYZyyyyyyyXzXz	6	PSL(2,5)
+  xYZYzy,xZxZYzz,xxxxxxxxYZyyyyyyXzXz	6	PSL(2,5)
+  xYZYzy,xZxZYzz,xxxxxxxxxYZyyyyyXzXz	6	PSL(2,5)
+  xYZYzy,xZxZYzz,xxxxxxxxxxYZyyyyXzXz	6	PSL(2,5)
+  xYZYzy,xZxZYzz,xxxxxxxxxxxYZyyyXzXz	6	PSL(2,5)
+  xYZYzy,xZxZYzz,xxxxxxxxxxxxYZyyXzXz	6	PSL(2,5)
+  xYZYzy,xZxZYzz,xxxxxxxxxxxxxZZyxyzy	6	PSL(2,13)
+  xYZYzy,xZxZxZYxZxZY,xxYZyXYxxYZyZYz	6	PSL(2,59)
+  xYZYzy,xZxZxZYxZxZY,xxxYZZYzxxYZyXY	6	PSL(2,59)
+  xYZYzy,xxYZXzXZyzXz,xxxYZXYzxZxyXYz	6	PSL(2,5)
+  xYZYzy,xxYZyXYxZxZYz,xxYZXzXyzXyzXz	6	PSL(2,5)
+  xYZYzy,xxYZyZYxZY,xxYZyXzXyzXzXyzXz	6	PSL(2,5)
+  xYZYzy,xxZYzxZYzxzy,xzyxZYYxzyxZYYY	6	PSL(2,17)
+  xYZYzy,xxxYZXYxZxZYz,xxYZXzXyzXyzXz	6	PSL(2,5)
+  xYZYzy,xxxZYYYYYYxzy,xxZyzXZyzXyxzy	6	PSL(2,7)
+  xYZYzy,xyXYzxZ,xxxYZyyyyyyyyyyyXzXz	6	PSL(2,5)
+  xYZYzy,xyXYzxZ,xxxxYZyyyyyyyyyyXzXz	6	PSL(2,5)
+  xYZYzy,xyXYzxZ,xxxxxYZyyyyyyyyyXzXz	6	PSL(2,5)
+  xYZYzy,xyXYzxZ,xxxxxxYZyyyyyyyyXzXz	6	PSL(2,5)
+  xYZYzy,xyXYzxZ,xxxxxxxYZyyyyyyyXzXz	6	PSL(2,5)
+  xYZYzy,xyXYzxZ,xxxxxxxxYZyyyyyyXzXz	6	PSL(2,5)
+  xYZYzy,xyXYzxZ,xxxxxxxxxYZyyyyyXzXz	6	PSL(2,5)
+  xYZYzy,xyXYzxZ,xxxxxxxxxxYZyyyyXzXz	6	PSL(2,5)
+  xYZYzy,xyXYzxZ,xxxxxxxxxxxYZyyyXzXz	6	PSL(2,5)
+  xYZYzy,xyXzzyzxyXZxY,xxxyXzzzyzxyzy	6	PSL(2,7)
+  xYZYzy,xyxZxZxZ,xxxxxYZyZYxxxxYZyZY	6	PSL(2,11)
+  xYZYzy,xyzyZYzzzzz,xyXzxyXzxyXzYZXz	6	PSL(2,7)
+  xYZYzyxzy,xZxZYzxZYz,xxxxxxxxYZYXYz	9	PSL(2,5)
+  xYZYzzYZ,xxYzYZXYZYz,xxYzxzyZZYYYYZ	8	PSL(2,11)
+  xYZYzzyXY,xxZZYxYZXy,xZZyzzXZZyzzXy	9	PSL(2,7)
+  xYZYzzyXY,xxZZyxYZXy,xZZyzzXZZyzzXy	9	PSL(2,7)
+  xYZYzzzzYZ,xxxxxxxZZZy,xYZxYZyyyyyZ	10	PSL(2,19)
+  xYZYzzzzYZ,xxxxxxxZZZy,xZZZZyyyyyyZ	10	PSL(2,19)
+  xYZZy,xxxxxYzXYXY,xyxzzYYYxyxzzYYYY	5	OPEN
+  xYZZy,xzyzzxzzxzz,xxxxxxxxxxxxxxZyy	5	PSL(2,29)
+  xYZZyZZY,xyXYxZZxYXy,xyxyXzzYZYzzXy	8	PSL(2,7)
+  xYZZyxZy,xxxxxYZXY,xzzYYxzzYYxzzYYY	8	PSL(2,7)
+  xYZZyxZy,xxxxxxxYZXY,xzzYxzzYYxzzYY	8	PSL(2,5)
+  xYZZyxZy,xyZZXyXYzzzY,xxxxyZZXYXyZy	8	PSL(2,5)
+  xYZZyxzy,xyZZXyXYzY,xxxxxxyZZXYXyzy	8	OPEN
+  xYZxYZy,xYxZYzyZyzXy,xxxxZYzyZZyzXy	7	PSL(2,5)
+  xYZxYZy,xYxZYzyZyzXy,xxxyXYxZYZyzXy	7	PSL(2,5)
+  xYZxYZy,xZYzyZyzYZyz,xxxZYzyZYZyzXy	7	PSL(2,5)
+  xYZxZxzyXY,xyXyxYxZxZY,xyyyyyxYZZXY	10	OPEN
+  xYZxzXYzy,xYZyZXzxzXZ,xYxzXZXzxZZZy	9	OPEN
+  xYZxzyzXZ,xxxyZxZYZYZ,xyzYxyzYxyZxY	9	PSL(2,5)
+  xYZxzyzXZ,xxxzyzyzXzY,xyzYxyzYxyZxY	9	PSL(2,5)
+  xYZxzyzXZ,xxzyzyzXzY,xyzYxyZxYxyZxY	9	PSL(2,5)
+  xYZxzyzxZY,xYYxzxZyZxz,xYYzYYxYZxZY	10	PSL(2,5)
+  xYZy,xYzXyxZXzyZ,xYzzXYYYYYYYYYYYYZ	4	PSL(2,5)
+  xYZy,xYzzzzzzXyyyyZ,xzXyyyZxzYZxzXY	4	PSL(2,5)
+  xYZy,xZyzY,xzXZxzXZxzXZxzXZxzXZxzYZ	4	PSL(2,5)
+  xYZy,xyXZYXZyzYz,xxxxZyZYYXZyzzzzzy	4	PSL(2,5)
+  xYZy,xyXZYXZyzYz,xxxxxZyZYYXZyzzzzy	4	PSL(2,5)
+  xYZy,xyXZYXZyzYz,xxxxxxZyZYYXZyzzzy	4	PSL(2,5)
+  xYZy,xyZYZXZYZXyzY,xyxzyzYXYZZZZZZY	4	PSL(2,5)
+  xYZyZXzXZ,xxzYYZxYZXz,xYYxYYxZXZxzY	9	PSL(2,5)
+  xYZyZY,xYZZZZZYz,xxxxxxxxxxxxxxxxxZ	6	PSL(2,103)
+  xYZyZY,xxxZxxZxxZ,xYZZZZYzxYZZZZZYz	6	PSL(2,83)
+  xYZyZyZyZY,xxxxxxYYxYZ,xYYxzxYYxzyz	10	PSL(2,17)
+  xYZyyyZY,xxYZyzYYzy,xxYxxYxxzxxYxxz	8	PSL(2,31)
+  xYZyzY,xYZXzxYZXzYz,xyXYzyZXYzyZXzY	6	PSL(2,5)
+  xYZyzY,xZyzXYYz,xYxzXYxYxzXZYzxzXZy	6	PSL(2,5)
+  xYZyzY,xyXYxZXzyZXY,xyzYZxzYZxyzYZY	6	PSL(2,11)
+  xYZyzY,xyyzXzYz,xyXyXzxZyzXzxZYXyXz	6	PSL(2,5)
+  xYZyzYZy,xyXzxZYXz,xyzyXzYzzzzzzzzz	8	PSL(2,11)
+  xYZyzYzyZY,xxZYZxzxZYZ,xYZyZyZYxzXz	10	PSL(2,7)
+  xYZyzYzyZY,xxyxyxxZxxZ,xxyxxYZyzyZY	10	PSL(2,7)
+  xYZyzyZY,xYxZXzxzXZ,xzXZyzYYzyZXzxZ	8	PSL(2,11)
+  xYZyzyZY,xxyXYxZxYXy,xxxyXzYZyZYzXy	8	PSL(2,23)
+  xYZyzyZY,xyxZxZxZxZ,xxYZyZYxyzYZyZY	8	PSL(2,7)
+  xYZyzyZY,xyxyXYxZxYXy,xxyXzYZyZYzXy	8	PSL(2,23)
+  xYZyzyzyZY,xxyXzXyXzXy,xxxZyzYZYzyZ	10	PSL(2,17)
+  xYZyzzyZY,xxYZyZYxxZxZ,xxZXyzYzyZYZ	9	PSL(2,11)
+  xYxYYYY,xzxZxzYYYzxZ,xxxxxxxxzXYYYz	7	PSL(2,5)
+  xYxYYYZZY,xxzzyzxYxY,xzYZZXzYZZXzyy	9	OPEN
+  xYxYYYZZY,xzzxzzxZZZY,xxxxxxxxYYzzz	9	PSL(2,7)
+  xYxYYYZZZY,xzYxzzzyZyZ,xxxxxzYzYzyy	10	PSL(2,5)
+  xYxYYZZZY,xxxzzzyzxYxY,xxzzYZZZXzzy	9	OPEN
+  xYxYYZZxz,xyxzxYZyxz,xyxzxyXYzyyXYZ	9	OPEN
+  xYxYYZyZY,xzYzyZyzzyZ,xxxxxxxzYZYzy	9	PSL(2,5)
+  xYxYZYZyy,xYZXZXzzzzyy,xxxxYYzyXZXZ	9	PSL(2,5)
+  xYxYZYZyy,xYZYzzzzxzxz,xxxxxYYYzzzz	9	PSL(2,7)
+  xYxYZYZyy,xxxxxxYxYxz,xzzzzzzzzyzyz	9	PSL(2,13)
+  xYxYZyzyZY,xYxYxZXzXZ,xxZxzYZYZYzxZ	10	PSL(2,5)
+  xYxYZyzyZY,xxZxxZxxZxZ,xYZyyyyyyZYz	10	PSL(2,5)
+  xYxYxYY,xyxyxZXYZ,xyzyxZZZxyzyxZZZZ	7	PSL(2,5)
+  xYxYxYYY,xzYYzYYzxZZ,xyyZXzXZxyyZXZ	8	PSL(2,5)
+  xYxZXyxZXZ,xyXzxYZYZYZ,xyXzzzXyxZXy	10	PSL(2,7)
+  xYxZXyyXZ,xyzyxZXZYZXZ,xyzyyXzXyyzy	9	PSL(2,7)
+  xYxZZZXyy,xyxyyXzzXyy,xYYZZZYYZZZYY	9	PSL(2,17)
+  xYxZZyxzyy,xxyzzzyzzXy,xxxZZZYxZZyy	10	PSL(2,5)
+  xYzxYZZ,xxxYXXyyyyXXY,xxxYYYYYxxZZZ	7	PSL(2,5)
+  xxYXY,xYzzzxYZZZZ,xxyyyyyyxZZZyXZZZ	5	PSL(2,7)
+  xxYXY,xYzzzxYZZZZ,xxyyyyyyyxZZZZZZZ	5	PSL(2,7)
+  xxYXY,xyxYZYZ,yzyZZyzyZZyzyZZyzyZZZ	5	OPEN
+  xxYXY,xyxYZZZZYZZZZ,yzzzzyZZZZZZZZZ	5	OPEN
+  xxYXYXYXY,xxxYZZZZZZZZ,xxxZyZyZyZyZ	9	PSL(2,37)
+  xxYXYxZZZ,xxYZZZZZxY,xxYzzzXYYYYYXY	9	OPEN
+  xxYXyxyXY,yzYZZYzyZ,xyxYXyzYZyZYzXY	9	PSL(2,7)
+  xxYXyxyXY,yzYzyZyzzyZ,xxxYXYZyzyZXY	9	PSL(2,7)
+  xxYXyxyXY,yzzYzzyZZ,xxxYXYZZyzyZZXY	9	PSL(2,7)
+  xxYYXYY,xYYzzxYYZZZ,xxyyyyyxZZyyXZZ	7	OPEN
+  xxYYXYY,xYYzzxYYZZZ,xxyyyyyyyxZZZZZ	7	OPEN
+  xxYYXZZZ,xyZZZyyZZZyy,xyyXyyxYZZZZZ	8	PSL(2,17)
+  xxYYY,xYzxYZZ,xxZZZxxZZZxxZZZxyyZZZ	5	PSL(2,5)
+  xxYYY,xZxZYYZYYZYYZ,xxyyzXzxzXzxzXz	5	PSL(2,5)
+  xxYYYYY,xxzXXZZXXzxxZ,xxzXXzxxZXYYZ	7	OPEN
+  xxYYYYY,xzXzxzYzYz,xYzYzYxZXYxZXYxZ	7	PSL(2,5)
+  xxYYYYY,xzXzxzYzYzYz,xyXzxyXzXzxzXz	7	PSL(2,5)
+  xxYYYYYYY,xZYZYZYZYZ,xyXZxyXZxyXZXZ	9	PSL(2,5)
+  xxYYYYYYY,xZZZZZZZyyyy,xxZZZXyyyZZZ	9	PSL(2,7)
+  xxYYYYxZZ,xxYzxYxZXXZ,xxYxxYxZYYYXZ	9	PSL(2,5)
+  xxYYYYxZZ,xyXyzxYYYz,xyzXzxyzXzzzXz	9	OPEN
+  xxYYYZZZ,xxYXyyXYzxz,xxYzxzzzyxYYxz	8	PSL(2,5)
+  xxYYYZZZ,xxxxxYXXZY,xxxxxzxxYYzyzyz	8	PSL(2,5)
+  xxYYYZZZYY,xxzzYYxxzzz,xYZZXYZZXYZZ	10	OPEN
+  xxYYYxZZ,xxZxYYZxxZZZ,xYYzzXYYzzXyZ	8	PSL(2,7)
+  xxYYYxZZ,xyXZxZZZxZy,xYYYzXzzyXZxZy	8	PSL(2,5)
+  xxYYYxZZ,xyxYYYzzy,xzzzzzzzzzzzyxZZ	8	PSL(2,5)
+  xxYYZXYzz,xYYzXZXZXyy,xyxyxzzXZZyyy	9	PSL(2,7)
+  xxYYZXYzz,xYzyZXZZyZ,xxYZXZZZyxYZXZ	9	OPEN
+  xxYZZZy,xxxYzzXXY,xxzzzYYYxxzzzYYYY	7	PSL(2,7)
+  xxxYXXY,xYZZZZZZZZZ,xxYYYYYYYYYxxZy	7	PSL(2,29)
+  xxxYXXY,xYZxYZxYZZZ,xxYYYYYYYYxxZZy	7	PSL(2,5)
+  xxxYXXY,xYzzzxYZZZZ,xxxyyyxxZZZZZZZ	7	OPEN
+  xxxYXXY,xxxxxZZZy,yzyzyZZyzyZZyzyZZ	7	PSL(2,19)
+  xxxYXYXY,xxxxYZZZZZZZ,yzzzzyZZZyZZZ	8	PSL(2,23)
+  xxxYXYXY,yzyZyzyZyZ,xxxxYZZxyxyxYZZ	8	PSL(2,5)
+  xxxYXyXY,xyxYZZZZZZZY,xyxYXzzzXzzzY	8	OPEN
+  xxxYYYY,xYzxYzxYZZZ,xxxZZZZxyyyZZZZ	7	PSL(2,5)
+  xxxYYYY,xYzxYzxYzxYZZ,xxxzzzxyyyzzz	7	PSL(2,5)
+  xxxYYYY,xxxzXXXzxxxZ,xxxzzzxxxZXXYZ	7	PSL(2,71)
+  xxxYYYYY,xxZXZXZXyy,xxZYYZxxZYYZYYZ	8	PSL(2,5)
+  xxxYYYYY,xxxZXYzzzXYZ,xxYZXYzyxzXYZ	8	PSL(2,5)
+  xxxYYYYY,xxxZXyyZXyyZ,xZZyyyxZZZyyy	8	PSL(2,5)
+  xxxxYXyXY,xyxYXZZZZY,xyxYzxzYxyxYzY	9	PSL(2,5)
+  xxxxYXyXY,xyxYXZZZZY,xyxYzxzzzzzxzY	9	PSL(2,5)
+  xxxxYYYYY,xYYzxYYZxYYZ,xxxxzzxyyyzz	9	OPEN
+  xxxxYYYYY,xZZZZZyyyy,xxxxZXyZXyZXyZ	9	PSL(2,5)
+  xxxxYYYYY,xxxZXZXZXZXy,xxxZYZYZYZYZ	9	PSL(2,5)
+  xxxxYYYYY,xxxxZXXXyZ,xxxZZZZZZZyyyy	9	PSL(2,5)
+  xxyXXyxxY,xxYXYxxZyZy,yzzzyZyzzzzyZ	9	PSL(2,5)
+  xxyXXyxxY,xxyyyxxYXZY,xxZZxxZZxxZZZ	9	PSL(2,83)
+  xxyXXyxxY,yzyZYzYzYZ,xxYXYxxzyZZyzy	9	PSL(2,7)
+  xxyXXyxxY,yzzyZZZZZZZ,xxYXYxxzzyzzy	9	PSL(2,5)
+  xyXYZyZYXy,xyzYZYzyxY,xxyXZXZXZXZXy	10	PSL(2,5)
+  xyXyXyxYXY,yzYzyZyzzyZ,xxYXYZyzyZXY	10	PSL(2,7)
+  xyXyxY,xZZxZZxZZZ,xyXYYYXyzyXYYYXyz	6	OPEN
+  xyXyxY,xxxxxyXYZZZXy,yzzyzzyzzyzzyZ	6	PSL(2,5)
+  xyXyxY,xyXZZyzyZZXy,xyXYZYzYzYzYZXy	6	PSL(2,5)
+  xyXyxY,xzXzxZXzXZ,xyXYYXyzXZxzzxZXz	6	PSL(2,7)
+  xyXyxY,xzXzxZxzzxZ,xyXYYYYYYXyzXZXz	6	OPEN
+  xyXyxY,xzXzxZxzzzzxZ,xyXYYXyZxzzzxZ	6	PSL(2,5)
+  xyXyxY,xzxZZZZxZZZZ,xyXYYYYYXyZZZZZ	6	PSL(2,5)
+  xyXyxY,xzxzxzzXZZXzz,xyXYYXyzzxZxzz	6	PSL(2,5)
+  xyXyxY,xzzXzzxZZ,xyXYYYYYYXyzzXZXzz	6	OPEN
+  xyXyxyXyXy,xxZYZYZYZYZ,xxZZZZZZZZZy	10	PSL(2,11)
+## S2(a) check for the two S^3 orbits whose keys have no relator of length <= 2
+##   dm52 --dtest (level set, all diagrams of all members):
+  - xYY,yyyZ,xyxZZyyyzyyyZZxZZyyyzyyyZZ m 33 levelset 42 okey xYY,yyyZ,xyxZZyyyzyyyZZxZZyyyzyyyZZ stab 42 embeddings 73 wave 54 bond 13 dualmin 6 nonbond 0 dual_fail 0 D_OK | bondex xzzYYzz,Zyyy,xzzyzzxyyyzyyyxyyyzyyy dual zzxz,zzyzzzzzyzzXzzyzzX,zxxzzzzxxzY | d
+  - xYYY,xYYYYZ,xxYYYXzxxYYYYYYYxzYYYxz m 33 levelset 21 okey xYYY,xYYYYZ,xxYYYXzxxYYYYYYYxzYYYxz stab 21 embeddings 53 wave 23 bond 24 dualmin 6 nonbond 0 dual_fail 0 D_OK | bondex YYYx,YYYYxxZxx,YYYXXzYYYYYYYzXXYYYz dual ZyyZZyyZx,YZYZZXZZYZZXZZYZZXZZ,zYzz | d
+##   independent pure-Python level set (experiments/round55_thick_levelset.py), with two controls:
+  xYY,yyyZ,xyxZZyyyzyyyZZxZZyyyzyyyZZ	minimal True	level set 42	min relator length 3	shortest-relator lengths {3: 1, 4: 41}
+  xYYY,xYYYYZ,xxYYYXzxxYYYYYYYxzYYYxz	minimal True	level set 21	min relator length 4	shortest-relator lengths {4: 21}
+  x,xY,xzxZyzxZyzxZyzxZyZxzyZxzyZxzyZ	minimal True	level set 17	min relator length 1	shortest-relator lengths {1: 9, 2: 8}
+  xY,xxxZ,xxxzxxxZZyxxyZZxxxzxxxZZyZZ	minimal True	level set 42	min relator length 2	shortest-relator lengths {2: 1, 3: 1, 4: 40}

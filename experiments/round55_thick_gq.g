@@ -1,0 +1,52 @@
+# round55_thick_gq.g -- Round 55, track thick.  Written for this round.
+# Non-triviality certificates from epimorphisms onto small simple groups (GAP GQuotients), for orbits on which the
+# PSL(2,p) searches (round54_thick_pslsearch.py, round54_thick_tight.py --scan2) found nothing.
+# Input: the file named by the GAP variable KEYFILE (one key r1,r2,r3 per line, capital letters = inverses).
+# Output (one line per key):  key<TAB>QUOT <group name> (GQuotients) IMG Px ; Py ; Pz      or   key<TAB>NONE <list>
+# The permutations are the images of x, y, z in the natural permutation representation of the target group (GAP
+# multiplies left to right: the right action of round48_thick_permcheck.py).  Run:
+#   gap -q -o 2g -c 'KEYFILE := "keys.txt";' round55_thick_gq.g < /dev/null
+SizeScreen([4096, 24]);
+F := FreeGroup("x", "y", "z");
+W := function(s) local w, c, i;
+  w := One(F);
+  for c in s do
+    i := Position("xyz", LowercaseChar(c));
+    if c in "XYZ" then w := w * GeneratorsOfGroup(F)[i]^-1; else w := w * GeneratorsOfGroup(F)[i]; fi;
+  od;
+  return w;
+end;
+TARGETS := [ ["A5", AlternatingGroup(5)], ["PSL(2,7)", PSL(2,7)], ["A6", AlternatingGroup(6)], ["PSL(2,8)", PSL(2,8)],
+  ["PSL(2,11)", PSL(2,11)], ["PSL(2,13)", PSL(2,13)], ["PSL(2,17)", PSL(2,17)], ["A7", AlternatingGroup(7)],
+  ["PSL(2,19)", PSL(2,19)], ["PSL(2,16)", PSL(2,16)], ["PSL(3,3)", PSL(3,3)], ["PSU(3,3)", PSU(3,3)],
+  ["PSL(2,23)", PSL(2,23)], ["PSL(2,25)", PSL(2,25)], ["M11", MathieuGroup(11)], ["PSL(2,27)", PSL(2,27)],
+  ["PSL(2,29)", PSL(2,29)], ["PSL(2,31)", PSL(2,31)], ["A8", AlternatingGroup(8)], ["PSL(3,4)", PSL(3,4)],
+  ["PSL(2,37)", PSL(2,37)], ["PSU(4,2)", PSU(4,2)], ["Sz(8)", SuzukiGroup(IsPermGroup, 8)], ["PSL(2,32)", PSL(2,32)],
+  ["PSL(2,41)", PSL(2,41)], ["PSL(2,43)", PSL(2,43)], ["PSL(2,47)", PSL(2,47)], ["PSL(2,49)", PSL(2,49)],
+  ["PSU(3,4)", PSU(3,4)], ["PSL(2,53)", PSL(2,53)], ["M12", MathieuGroup(12)], ["A9", AlternatingGroup(9)] ];
+Q := [];
+PS := p -> ReplacedString(String(p), " ", "");
+inp := InputTextFile(KEYFILE);
+line := ReadLine(inp);
+while line <> fail do
+  key := Filtered(line, c -> c in "xyzXYZ,");
+  if Length(key) > 0 then
+    G := F / List(SplitString(key, ","), W);
+    found := false;
+    tried := [];
+    for T in TARGETS do
+      if not found then
+        Add(tried, T[1]);
+        Q := GQuotients(G, T[2]);
+        if Length(Q) > 0 then
+          found := true;
+          imgs := List(GeneratorsOfGroup(G), g -> Image(Q[1], g));
+          Print(key, "\tQUOT ", T[1], " (GQuotients) IMG ", PS(imgs[1]), " ; ", PS(imgs[2]), " ; ", PS(imgs[3]), "\n");
+        fi;
+      fi;
+    od;
+    if not found then Print(key, "\tNONE ", JoinStringsWithSeparator(tried, ","), "\n"); fi;
+  fi;
+  line := ReadLine(inp);
+od;
+QUIT;
