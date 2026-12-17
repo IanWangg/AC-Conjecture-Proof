@@ -1,0 +1,178 @@
+Round 56 stable: tallies behind research/round-56-stable.md (scratch S=/tmp/claude-0/s/481689775154/scratchpad/stable56; files of S/an, made by experiments/round56_stable_runs.sh).
+
+== Sigma = boundary of the orbifold thickening (round56_stable_gamma.py: 2-colouring of the triangle graph, chi = 2V - 2V... = 4V - 6V + 2#untw + #tw)
+ak3_tw2:  30072 tw=2 sigma=nonor chi=0;
+p7_tw2:  7915 tw=2 sigma=nonor chi=0;
+p7s:  1000 tw=2 sigma=nonor chi=0;
+ak3_s3_tw2:  81830 tw=2 sigma=nonor chi=0;
+e562_tw2_part:  3978 tw=2 sigma=nonor chi=0;
+r55_e562_tw2_91:  91 tw=2 sigma=nonor chi=0;
+p7_a5yes_n2:  234 tw=2 sigma=nonor chi=0;
+p7_a5no_n2:  85249 tw=2 sigma=nonor chi=0;
+e562_l_sample:  2000 tw=2 sigma=nonor chi=0;
+
+== A5 Gamma-types: (|Hom(Gamma,A5)|, epimorphisms, epimorphisms up to Aut(A5) = S5) -> number of classes
+-- ak3_tw2.A5
+  29931 homs=1096 epis=600 epis/Aut=5
+    135 homs=1816 epis=1560 epis/Aut=13
+      6 homs=1336 epis=840 epis/Aut=7
+-- p7_tw2.A5
+   7880 homs=256 epis=0 epis/Aut=0
+     34 homs=1456 epis=1080 epis/Aut=9
+      1 homs=1696 epis=1200 epis/Aut=10
+-- ak3_s3_tw2.A5
+  80467 homs=1096 epis=600 epis/Aut=5
+    932 homs=1816 epis=1560 epis/Aut=13
+    257 homs=616 epis=360 epis/Aut=3
+     88 homs=1216 epis=840 epis/Aut=7
+     59 homs=1336 epis=1080 epis/Aut=9
+     15 homs=1336 epis=960 epis/Aut=8
+      6 homs=376 epis=120 epis/Aut=1
+      6 homs=1576 epis=1320 epis/Aut=11
+-- e562_tw2_part.fp (A5 and PSL(2,7) = L27 on P^1(F_7), Aut order 336), by V
+     73 V=15  A5 homs=616 epis/Aut=1 L27 homs=484 epis/Aut=0
+     73 V=15  A5 homs=736 epis/Aut=4 L27 homs=1828 epis/Aut=1
+   1919 V=16  A5 homs=616 epis/Aut=1 L27 homs=484 epis/Aut=0
+   1913 V=16  A5 homs=736 epis/Aut=4 L27 homs=1828 epis/Aut=1
+-- r55_e562_tw2_91.fp (Round 55's 91 tw-2 members of E562v13's class)
+     91  L27 homs=484 epis/Aut=0 A5 homs=616 epis/Aut=1
+-- p7 fingerprints (A5 homs, L27 homs) over the 7,915
+   7875  A5 homs=256 L27 homs=484
+     32  A5 homs=1456 L27 homs=3844
+      5  A5 homs=256 L27 homs=2836
+      2  A5 homs=1456 L27 homs=10564
+      1  A5 homs=1696 L27 homs=484
+-- AK3 spine (full Gamma and the two half groups)
+
+== Theorem 2.1 checks: hom counts at both ends of twist-preserving L~ / L~^-1 edges (round56_stable_edgecmp.py)
+-- out of P_7's 35 members with A5 quotient (A5, S5, L27)
+edges 234, groups compared {('A5', 'L27', 'S5'): 234}, tally {('L', True): 233, ('Linv', True): 1}, mismatches 0
+-- out of P_7's 7,880 members without A5 quotient (A5)
+edges 85249, groups compared {('A5',): 85249}, tally {('L', True): 84455, ('Linv', True): 794}, mismatches 0
+-- random 3,000 of those (seed 5600; L27)
+edges 3000, groups compared {('L27',): 3000}, tally {('L', True): 2973, ('Linv', True): 27}, mismatches 0
+-- random 2,000 of the 21,044 out of E562's first 3,978 (seed 5601; A5, L27)
+edges 2000, groups compared {('A5', 'L27'): 2000}, tally {('L', True): 2000}, mismatches 0
+
+== edge counts by kind and target tw (nbr56 --kinds L,Linv --twmax 2)
+-- p7_a5yes.nbr:  233 L tw=2; 1 Linv tw=0; 1 Linv tw=2;
+-- p7_a5no.nbr:  84455 L tw=2; 46 Linv tw=0; 794 Linv tw=2;
+-- e562_tw2_l.nbr:  21044 L tw=2;
+-- members of P_7 one L~^-1 above tw 0: 1 of 35 with A5 quotient, 46 of 7,880 without
+
+== Lemma 1.1 check: this round's exact A5 epimorphism test vs Round 55's qfix52 QA5 verdicts on P_7's 1,000 sample (count, epi yes/no, QA5)
+    994 0 0
+      6 1 1
+
+== epi56 cross-check against Round 55's GAP count on the spine E562v13 (tw 4; Round 55: 878 epimorphisms onto PSL(2,7) up to Aut)
+P 1 4 13 4 4 sigma=nonor chi=-2 full
+1 4 13 4  L27 homs=418048 epis=295008 epis/Aut=878  A5 homs=116176 epis=105480 epis/Aut=879 | sigma=nonor chi=-2 full
+
+== E562v13 slack-3 segment: all 4,593 dumped tw-2 classes (steps e562test, e562full)
+-- Sigma:  4593 tw=2 sigma=nonor chi=0
+-- Gamma-types by V (A5 and L27: homs, epis/Aut)
+      6 V=15  A5 homs=496 epis/Aut=1 L27 homs=4516 epis/Aut=2
+     73 V=15  A5 homs=616 epis/Aut=1 L27 homs=484 epis/Aut=0
+      6 V=15  A5 homs=736 epis/Aut=4 L27 homs=1156 epis/Aut=2
+     73 V=15  A5 homs=736 epis/Aut=4 L27 homs=1828 epis/Aut=1
+    171 V=16  A5 homs=496 epis/Aut=1 L27 homs=4516 epis/Aut=2
+   2047 V=16  A5 homs=616 epis/Aut=1 L27 homs=484 epis/Aut=0
+    174 V=16  A5 homs=736 epis/Aut=4 L27 homs=1156 epis/Aut=2
+   2043 V=16  A5 homs=736 epis/Aut=4 L27 homs=1828 epis/Aut=1
+-- generators after elimination, by type (I: A5 homs 616; II: L27 homs 1828; III: A5 homs 496; IV: L27 homs 1156)
+   1483 I ngen=3
+    634 I ngen=4
+      3 I ngen=5
+   1674 II ngen=3
+    440 II ngen=4
+      2 II ngen=5
+    156 III ngen=3
+     21 III ngen=4
+    138 IV ngen=3
+     42 IV ngen=4
+-- drop test (a): nbr56 --twmax 1 lines: first 3,978: 0; rows 3,979-4,593: 0
+
+== two moves through one intermediate twist (experiments/round56_stable_twostep.sh)
+-- ak3t1m4.log (AK3's 6 members of type (376, 1), MID = 4)
+first step:  30 L tw=2; 330 L tw=4; 114 T tw=2;
+distinct tw-4 classes: 330
+second step (to tw <= 2):  330 Linv tw=2;
+distinct tw <= 2 classes reached: 6 (by tw:  6 2;)
+A5 types of the tw-2 classes reached (|Hom|, epis, epis/Aut):
+      6 homs=376 epis=120 epis/Aut=1
+-- ak3t1m5.log (AK3's 6 members of type (376, 1), MID = 5)
+first step:  30 L tw=2; 330 L tw=4; 78 N tw=5; 6 Ninv tw=5; 114 T tw=2;
+distinct tw-5 classes: 80
+second step (to tw <= 2):  66 N tw=2; 78 Ninv tw=2;
+distinct tw <= 2 classes reached: 66 (by tw:  66 2;)
+A5 types of the tw-2 classes reached (|Hom|, epis, epis/Aut):
+     66 homs=376 epis=120 epis/Aut=1
+-- e562I15m5.log (E562's 73 type-I members with V = 15, MID = 5)
+first step:  375 L tw=2; 6195 L tw=4; 663 N tw=5; 3 Ninv tw=5; 2110 T tw=2;
+distinct tw-5 classes: 664
+second step (to tw <= 2):  270 N tw=2; 663 Ninv tw=2;
+distinct tw <= 2 classes reached: 340 (by tw:  340 2;)
+A5 types of the tw-2 classes reached (|Hom|, epis, epis/Aut):
+    340 homs=616 epis=120 epis/Aut=1
+-- e562I15m7.log (E562's 73 type-I members with V = 15, MID = 7)
+first step:  375 L tw=2; 6195 L tw=4; 663 N tw=5; 1767 N tw=7; 3 Ninv tw=5; 72 Ninv tw=7; 2110 T tw=2;
+distinct tw-7 classes: 1791
+second step (to tw <= 2):  930 N tw=2; 1767 Ninv tw=2;
+distinct tw <= 2 classes reached: 931 (by tw:  931 2;)
+A5 types of the tw-2 classes reached (|Hom|, epis, epis/Aut):
+    931 homs=616 epis=120 epis/Aut=1
+
+== segment 2: its 644 new tw-2 classes (step e562s2test)
+-- Sigma:  644 tw=2 sigma=nonor chi=0
+-- Gamma-types by V (A5 and L27: homs, epis/Aut)
+      1 V=15  A5 homs=1216 epis/Aut=7 L27 homs=4516 epis/Aut=2
+      1 V=15  A5 homs=496 epis/Aut=2 L27 homs=1828 epis/Aut=4
+     72 V=16  A5 homs=1216 epis/Aut=7 L27 homs=4516 epis/Aut=2
+      3 V=16  A5 homs=1216 epis/Aut=8 L27 homs=2500 epis/Aut=3
+      3 V=16  A5 homs=376 epis/Aut=1 L27 homs=1492 epis/Aut=3
+     51 V=16  A5 homs=496 epis/Aut=1 L27 homs=4516 epis/Aut=2
+     72 V=16  A5 homs=496 epis/Aut=2 L27 homs=1828 epis/Aut=4
+    195 V=16  A5 homs=616 epis/Aut=1 L27 homs=484 epis/Aut=0
+     51 V=16  A5 homs=736 epis/Aut=4 L27 homs=1156 epis/Aut=2
+    195 V=16  A5 homs=736 epis/Aut=4 L27 homs=1828 epis/Aut=1
+-- drop test (a): nbr56 --twmax 1 lines: 0
+-- both segments together (5,237 classes), Gamma-types:
+   2315  A5 homs=616 epis/Aut=1 L27 homs=484 epis/Aut=0
+   2311  A5 homs=736 epis/Aut=4 L27 homs=1828 epis/Aut=1
+    231  A5 homs=736 epis/Aut=4 L27 homs=1156 epis/Aut=2
+    228  A5 homs=496 epis/Aut=1 L27 homs=4516 epis/Aut=2
+     73  A5 homs=496 epis/Aut=2 L27 homs=1828 epis/Aut=4
+     73  A5 homs=1216 epis/Aut=7 L27 homs=4516 epis/Aut=2
+      3  A5 homs=376 epis/Aut=1 L27 homs=1492 epis/Aut=3
+      3  A5 homs=1216 epis/Aut=8 L27 homs=2500 epis/Aut=3
+-- e562I15m4.log (E562's 73 type-I members with V = 15, MID = 4)
+first step:  375 L tw=2; 6195 L tw=4; 2110 T tw=2;
+distinct tw-4 classes: 6195
+second step (to tw <= 2):  6195 Linv tw=2;
+distinct tw <= 2 classes reached: 73 (by tw:  73 2;)
+A5 types of the tw-2 classes reached (|Hom|, epis, epis/Aut):
+     73 homs=616 epis=120 epis/Aut=1
+-- v13m5.log (the spine E562v13, MID = 5)
+first step:  19 L tw=4; 12 N tw=5; 25 T tw=4;
+distinct tw-5 classes: 12
+second step (to tw <= 2): 
+distinct tw <= 2 classes reached: 0 (by tw: )
+A5 types of the tw-2 classes reached (|Hom|, epis, epis/Aut):
+-- v13m7.log (the spine E562v13, MID = 7)
+first step:  19 L tw=4; 59 L tw=6; 12 N tw=5; 24 N tw=7; 25 T tw=4;
+distinct tw-7 classes: 24
+second step (to tw <= 2): 
+distinct tw <= 2 classes reached: 0 (by tw: )
+A5 types of the tw-2 classes reached (|Hom|, epis, epis/Aut):
+-- v13m9.log (the spine E562v13, MID = 9)
+first step:  19 L tw=4; 59 L tw=6; 12 N tw=5; 24 N tw=7; 3 N tw=9; 25 T tw=4;
+distinct tw-9 classes: 3
+second step (to tw <= 2): 
+distinct tw <= 2 classes reached: 0 (by tw: )
+A5 types of the tw-2 classes reached (|Hom|, epis, epis/Aut):
+
+== all tw-2 neighbours of the tw-7 classes on the two certified paths (step 6 of row 10's path, step 8 of row 28's)
+-- q7_row10:  3 N tw=2;
+      3  A5 homs=736 epis/Aut=4 L27 homs=1828 epis/Aut=1
+-- q7_row28:  3 N tw=2;
+      3  A5 homs=736 epis/Aut=4 L27 homs=1828 epis/Aut=1

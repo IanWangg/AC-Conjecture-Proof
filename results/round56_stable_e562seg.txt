@@ -1,0 +1,68 @@
+Round 56 stable, section 3: E562v13 at slack 3 (step e562 of experiments/round56_stable_runs.sh), then steps paths.
+== search log: stdout
+E562v13: V=13 cap=16 moves=T,Tinv,N,Ninv,L,Linv target=12 order=Vtw transient=1 fpbits=26 recbytes=89
+dumped 4593 classes with tw <= 2
+status=timelimit stored=1987202 top=10277813 topexpanded=10277813 topstored=665575 expanded=166976 queued=1154651 minV=13 secs=4500.1 byV={13: 281, 14: 21846, 15: 1299500, 16: 10277813} minTw=2
+  (V,tw)={(13,4): 44, (13,5): 32, (13,6): 22, (13,7): 93, (13,8): 49, (13,9): 16, (13,10): 23, (13,11): 2, (14,4): 2723, (14,5): 2386, (14,6): 2002, (14,7): 6300, (14,8): 3364, (14,9): 2420, (14,10): 1904, (14,11): 585, (14,12): 114, (14,13): 48, (15,2): 158, (15,4): 94098, (15,5): 93750, (15,6): 158424, (15,7): 331241, (15,8): 214690, (15,9): 182907, (15,10): 147947, (15,11): 44847, (15,12): 24641, (15,13): 5786, (15,14): 960, (15,15): 51, (16,2): 4435, (16,4): 1811580, (16,5): 1344376, (16,6): 836837, (16,7): 2437555, (16,8): 1123775, (16,9): 1628483, (16,10): 719164, (16,11): 244888, (16,12): 105636, (16,13): 18206, (16,14): 2150, (16,15): 728}
+  queue by V={15: 1154651}
+checkpoint written: /tmp/claude-0/s/481689775154/scratchpad/stable56/down/E562v13_c16.ck
+path: 0 moves written
+DONE 0
+== search log: stderr
+   expanded 9387 stored 483201 top 767928 (expanded 767928, stored 34530) minV 13 minTw 4 (300s)
+   new minimum twisted count 2 (V=15) after 672870 states
+   expanded 17081 stored 686559 top 1367815 (expanded 1367815, stored 52438) minV 13 minTw 2 (600s)
+   expanded 24343 stored 734434 top 1784558 (expanded 1784558, stored 75507) minV 13 minTw 2 (900s)
+   expanded 33481 stored 793684 top 2314291 (expanded 2314291, stored 101846) minV 13 minTw 2 (1200s)
+   expanded 42739 stored 880173 top 2869195 (expanded 2869195, stored 140948) minV 13 minTw 2 (1500s)
+   expanded 51112 stored 983772 top 3389577 (expanded 3389577, stored 190510) minV 13 minTw 2 (1800s)
+   expanded 63460 stored 1110872 top 4180215 (expanded 4180215, stored 242748) minV 13 minTw 2 (2100s)
+   expanded 74009 stored 1218949 top 4848206 (expanded 4848206, stored 294765) minV 13 minTw 2 (2400s)
+   expanded 85852 stored 1339900 top 5595407 (expanded 5595407, stored 352993) minV 13 minTw 2 (2700s)
+   expanded 98535 stored 1467808 top 6420397 (expanded 6420397, stored 411941) minV 13 minTw 2 (3000s)
+   expanded 113197 stored 1607145 top 7353657 (expanded 7353657, stored 480329) minV 13 minTw 2 (3300s)
+   expanded 124716 stored 1683925 top 7903769 (expanded 7903769, stored 517989) minV 13 minTw 2 (3600s)
+   expanded 136593 stored 1740361 top 8546889 (expanded 8546889, stored 545571) minV 13 minTw 2 (3900s)
+   expanded 147768 stored 1833635 top 9199469 (expanded 9199469, stored 590894) minV 13 minTw 2 (4200s)
+== path extraction (round56_stable_pathx.cpp on the checkpoint; rows 1, 2 of paths/l27_members.lt = rows 10, 28 of the dump)
+1 PATH moves=6 tw=2 V=15 file=e562l27_row1.path
+2 PATH moves=8 tw=2 V=15 file=e562l27_row2.path
+loaded 1987202 stored classes (moves T,Tinv,N,Ninv,L,Linv)
+
+real	0m1.235s
+user	0m0.407s
+sys	0m0.140s
+== Round 33 verifier via Round 34's E562 wrapper (--nocert) on e562l27_row1.path
+path: 6 moves, every step confirmed in both directions; V 13 -> 15; kinds T T Tinv Tinv N N
+end polyhedron: {'V': 15, 'E': 30, 'F': 16, 'chi': 1, 'H1': 0, 'tors': (), 'H2': 0, 'tw': 2}
+
+real	0m1.720s
+user	0m0.870s
+sys	0m0.034s
+-- tw V of each step (round56_stable_path2lt.py):
+4 13;4 14;4 15;4 14;4 13;7 14;2 15;
+== Round 33 verifier via Round 34's E562 wrapper (--nocert) on e562l27_row2.path
+path: 8 moves, every step confirmed in both directions; V 13 -> 15; kinds T T Tinv Tinv T Tinv N N
+end polyhedron: {'V': 15, 'E': 30, 'F': 16, 'chi': 1, 'H1': 0, 'tors': (), 'H2': 0, 'tw': 2}
+
+real	0m2.225s
+user	0m1.219s
+sys	0m0.015s
+-- tw V of each step (round56_stable_path2lt.py):
+4 13;4 14;4 15;4 14;4 13;4 14;4 13;7 14;2 15;
+== canonical-code comparison of path ends with the members, starts with E562v13: see step paths (both equal)
+== segment 2 (step e562seg2, resumed from the checkpoint, 1,500 s): stdout
+E562v13: V=13 cap=16 moves=T,Tinv,N,Ninv,L,Linv target=12 order=Vtw transient=1 fpbits=26 recbytes=89
+dumped 644 classes with tw <= 2
+status=timelimit stored=2892377 top=17271730 topexpanded=17271730 topstored=1108496 expanded=288768 queued=1495113 minV=13 secs=6000.5 byV={13: 281, 14: 26514, 15: 1757086, 16: 17271730} minTw=2
+  (V,tw)={(13,4): 44, (13,5): 32, (13,6): 22, (13,7): 93, (13,8): 49, (13,9): 16, (13,10): 23, (13,11): 2, (14,4): 2723, (14,5): 2438, (14,6): 5144, (14,7): 6451, (14,8): 4185, (14,9): 2448, (14,10): 2374, (14,11): 589, (14,12): 114, (14,13): 48, (15,2): 160, (15,4): 95146, (15,5): 110618, (15,6): 248013, (15,7): 427098, (15,8): 297508, (15,9): 293606, (15,10): 178387, (15,11): 72289, (15,12): 25370, (15,13): 7823, (15,14): 990, (15,15): 78, (16,2): 5077, (16,4): 1890270, (16,5): 2592422, (16,6): 2506433, (16,7): 3264463, (16,8): 2522493, (16,9): 2437729, (16,10): 1308457, (16,11): 525835, (16,12): 185005, (16,13): 30668, (16,14): 2150, (16,15): 728}
+  queue by V={15: 1495113}
+path: 0 moves written
+DONE 0
+== segment 2: stderr
+   resumed: stored 1987202 top 10277813 expanded 166976 (4500s before)
+   expanded 187868 stored 2158252 top 11564919 (expanded 11564919, stored 749201) minV 13 minTw 2 (300s)
+   expanded 212540 stored 2464698 top 13170443 (expanded 13170443, stored 897945) minV 13 minTw 2 (600s)
+   expanded 244791 stored 2705777 top 14935648 (expanded 14935648, stored 1016852) minV 13 minTw 2 (900s)
+   expanded 270424 stored 2799106 top 16216194 (expanded 16216194, stored 1062573) minV 13 minTw 2 (1200s)
+   expanded 288750 stored 2892285 top 17270642 (expanded 17270642, stored 1108450) minV 13 minTw 2 (1500s)
