@@ -1,0 +1,27 @@
+# Round 57 exact (research/round-57-exact.md section 4): the SL(2)-blind words v1 = XXYXyxYYxyyxYYxyXyxYYxy, v2 = XXyxYYxyXyxYYxyyxYYxyXY on
+# W_k = x^k y x^-(k-1) y^-1 x^-1 y^2 x^-1 y^-1, u = xyxYYYY, k = 13..20: Round 56's lowidx.g (transitive actions), index <= 9, then <= 10;
+# experiments/round57_exact_runs.sh q3; every SEP line passes round48_exact_sepcheck.py (13 OK)
+## q3/wk13_20_i9.out (MAXIDX 9)
+SEP W xxxxxxxxxxxxxyXXXXXXXXXXXXYXyyXY u xyxYYYY v XXYXyxYYxyyxYYxyXyxYYxy k 8 X 0 3 5 6 1 2 7 4 Y 1 4 0 6 2 3 5 7
+SEP W xxxxxxxxxxxxxyXXXXXXXXXXXXYXyyXY u xyxYYYY v XXyxYYxyXyxYYxyyxYYxyXY k 8 X 0 3 5 6 1 2 7 4 Y 1 4 0 6 2 3 5 7
+SEP W xxxxxxxxxxxxxxyXXXXXXXXXXXXXYXyyXY u xyxYYYY v XXYXyxYYxyyxYYxyXyxYYxy k 9 X 0 3 6 7 1 4 2 8 5 Y 1 5 0 4 7 3 2 8 6
+UNSEP W xxxxxxxxxxxxxxyXXXXXXXXXXXXXYXyyXY u xyxYYYY v XXyxYYxyXyxYYxyyxYYxyXY maxidx 9 subgroups 16
+SEP W xxxxxxxxxxxxxxxyXXXXXXXXXXXXXXYXyyXY u xyxYYYY v XXyxYYxyXyxYYxyyxYYxyXY k 6 X 0 3 4 1 5 2 Y 1 3 0 4 5 2
+SEP W xxxxxxxxxxxxxxxyXXXXXXXXXXXXXXYXyyXY u xyxYYYY v XXYXyxYYxyyxYYxyXyxYYxy k 9 X 0 3 4 1 8 2 5 6 7 Y 1 3 0 7 4 8 2 6 5
+SEP W xxxxxxxxxxxxxxxxyXXXXXXXXXXXXXXXYXyyXY u xyxYYYY v XXYXyxYYxyyxYYxyXyxYYxy k 6 X 0 3 5 4 1 2 Y 1 3 0 4 5 2
+SEP W xxxxxxxxxxxxxxxxyXXXXXXXXXXXXXXXYXyyXY u xyxYYYY v XXyxYYxyXyxYYxyyxYYxyXY k 8 X 0 3 5 4 1 7 2 6 Y 1 3 0 5 7 4 2 6
+SEP W xxxxxxxxxxxxxxxxxyXXXXXXXXXXXXXXXXYXyyXY u xyxYYYY v XXyxYYxyXyxYYxyyxYYxyXY k 9 X 0 3 4 1 6 2 7 8 5 Y 1 3 0 7 5 6 2 8 4
+SEP W xxxxxxxxxxxxxxxxxyXXXXXXXXXXXXXXXXYXyyXY u xyxYYYY v XXYXyxYYxyyxYYxyXyxYYxy k 9 X 1 4 0 7 3 8 2 6 5 Y 1 5 6 0 2 7 8 3 4
+SEP W xxxxxxxxxxxxxxxxxxyXXXXXXXXXXXXXXXXXYXyyXY u xyxYYYY v XXYXyxYYxyyxYYxyXyxYYxy k 8 X 0 3 4 1 7 2 5 6 Y 1 4 0 6 2 3 5 7
+SEP W xxxxxxxxxxxxxxxxxxyXXXXXXXXXXXXXXXXXYXyyXY u xyxYYYY v XXyxYYxyXyxYYxyyxYYxyXY k 8 X 0 3 4 1 7 2 5 6 Y 1 4 0 6 2 3 5 7
+UNSEP W xxxxxxxxxxxxxxxxxxxyXXXXXXXXXXXXXXXXXXYXyyXY u xyxYYYY v XXYXyxYYxyyxYYxyXyxYYxy maxidx 9 subgroups 9
+UNSEP W xxxxxxxxxxxxxxxxxxxyXXXXXXXXXXXXXXXXXXYXyyXY u xyxYYYY v XXyxYYxyXyxYYxyyxYYxyXY maxidx 9 subgroups 9
+SEP W xxxxxxxxxxxxxxxxxxxxyXXXXXXXXXXXXXXXXXXXYXyyXY u xyxYYYY v XXYXyxYYxyyxYYxyXyxYYxy k 9 X 0 3 6 7 1 4 2 8 5 Y 1 5 0 4 7 3 2 8 6
+UNSEP W xxxxxxxxxxxxxxxxxxxxyXXXXXXXXXXXXXXXXXXXYXyyXY u xyxYYYY v XXyxYYxyXyxYYxyyxYYxyXY maxidx 9 subgroups 12
+## q3/wk_i10.out (MAXIDX 10: k = 14 v2, k = 19 v1 v2, k = 20 v2)
+SEP W xxxxxxxxxxxxxxyXXXXXXXXXXXXXYXyyXY u xyxYYYY v XXyxYYxyXyxYYxyyxYYxyXY k 10 X 1 3 0 4 2 6 5 9 7 8 Y 0 1 5 6 8 2 4 3 7 9
+UNSEP W xxxxxxxxxxxxxxxxxxxyXXXXXXXXXXXXXXXXXXYXyyXY u xyxYYYY v XXYXyxYYxyyxYYxyXyxYYxy maxidx 10 subgroups 10
+UNSEP W xxxxxxxxxxxxxxxxxxxyXXXXXXXXXXXXXXXXXXYXyyXY u xyxYYYY v XXyxYYxyXyxYYxyyxYYxyXY maxidx 10 subgroups 10
+UNSEP W xxxxxxxxxxxxxxxxxxxxyXXXXXXXXXXXXXXXXXXXYXyyXY u xyxYYYY v XXyxYYxyXyxYYxyyxYYxyXY maxidx 10 subgroups 18
+## sepcheck
+# sepcheck: 13 OK, 0 BAD ALL OK
