@@ -1,0 +1,69 @@
+# Round 57 stable: excursion tables (experiments/round57_stable_exctab.py; steps lexc, lexcb3, nexc, gen1, e562pair of experiments/round57_stable_runs.sh).
+# Types: |Hom(Gamma,A5)|/#Epi(Gamma,A5) up to Aut (and |second group = PSL(2,7) epis up to Aut where computed).
+
+== lexc: AK3, 120 sampled tw-4 components (raised exits of the 72 representatives; seed 5702), 1,500 members each, V <= 14
+returns by (kind, tw): {('Linv', 2): 42956}
+returns with tw <= 1: 0
+distinct return types per component: {1: 120}
+distinct returned tw-2 classes by type: {'1096/5': 7147, '1816/13': 6346, '616/3': 3773, '1216/7': 3248, '1336/9': 3012, '1576/11': 1853, '376/1': 800, '1336/8': 669}
+members per component: min 1500 max 1500
+
+== lexcb3: B3 (P_7), 60 sampled tw-4 components (raised exits of 20 P_7 members; seeds 5704, 5705), 1,500 members each, V <= 14
+returns by (kind, tw): {('Linv', 2): 3982, ('N', 1): 72, ('Ninv', 1): 2}
+returns with tw <= 1: 74
+distinct return types per component: {1: 24}
+distinct returned tw-2 classes by type: {'256/0|0': 2068, '1456/9|0': 795}
+components with a return of tw <= 1: 1
+
+== nexc: AK3, 222 odd-tw components (52 tw-3, 80 tw-5, 60 tw-7, 30 tw-9 exits; seed 5703), 1,500 members each, V <= 14
+returns by (kind, tw): {('N', 2): 120175, ('Ninv', 2): 79987}
+returns with tw <= 1: 0
+distinct return types per component: {1: 206, 2: 16}
+distinct returned tw-2 classes by type: {'1816/13': 48102, '1096/5': 47326, '616/3': 23131, '1216/7': 11564, '1576/11': 8830, '1336/9': 7746, '376/1': 7155, '1336/8': 1998, '1456/8': 184, '1216/6': 6}
+from type homs=1096 via tw 3: {'1096/5': 16438, '1216/6': 6}
+from type homs=1096 via tw 5: {'1096/5': 31270}
+from type homs=1096 via tw 7: {'1096/5': 7412}
+from type homs=1096 via tw 9: {'1096/5': 1341}
+from type homs=1216 via tw 5: {'1216/7': 6547, '1096/5': 12}
+from type homs=1216 via tw 7: {'1216/7': 5667, '1096/5': 1656}
+from type homs=1216 via tw 9: {'1216/7': 1723}
+from type homs=1336 via tw 5: {'1336/9': 317}
+from type homs=1336 via tw 7: {'1336/9': 7618, '1336/8': 1671}
+from type homs=1336 via tw 9: {'1336/9': 1684, '1336/8': 327}
+from type homs=1576 via tw 5: {'1576/11': 6932, '1096/5': 79}
+from type homs=1576 via tw 7: {'1576/11': 4002, '1096/5': 597}
+from type homs=1576 via tw 9: {'1576/11': 999}
+from type homs=1816 via tw 3: {'1816/13': 28190, '1096/5': 561, '1456/8': 187}
+from type homs=1816 via tw 5: {'1816/13': 28236}
+from type homs=1816 via tw 7: {'1816/13': 4094}
+from type homs=1816 via tw 9: {'1816/13': 1162}
+from type homs=376 via tw 5: {'376/1': 8502}
+from type homs=376 via tw 7: {'376/1': 969}
+from type homs=376 via tw 9: {'376/1': 314}
+from type homs=616 via tw 3: {'616/3': 9972}
+from type homs=616 via tw 5: {'616/3': 13603}
+from type homs=616 via tw 7: {'616/3': 5855}
+from type homs=616 via tw 9: {'616/3': 2219}
+
+== gen1: second generation: 4 least-V members each of 1456/8, 1216/6, 376/1, 616/3 (among nexc's returns); their N/Ninv exits (547 distinct starts);
+   components to 800 members, V <= 15; rows 1-227 of 547 (all 32 tw-3 and 185 tw-5 starts, 10 of the tw-7 starts), stopped for time
+returns by (kind, tw): {('N', 2): 111956, ('Ninv', 2): 54992}
+returns with tw <= 1: 0
+distinct return types per component: {2: 33, 1: 194}
+distinct returned tw-2 classes by type: {'1456/8': 32237, '616/3': 25121, '1216/6': 22719, '376/1': 17142, '1096/5': 4442, '1816/13': 3054}
+from type 1216/6 via tw 3: {'1216/6': 8330, '1096/5': 318}
+from type 1216/6 via tw 5: {'1216/6': 25584, '1096/5': 4805}
+from type 1456/8 via tw 3: {'1456/8': 26203, '1816/13': 3030}
+from type 1456/8 via tw 5: {'1456/8': 23410, '1816/13': 505}
+from type 376/1 via tw 5: {'376/1': 31242}
+from type 616/3 via tw 5: {'616/3': 37749}
+from type 616/3 via tw 7: {'616/3': 5772}
+
+== e562pair: N-excursions from three members each of E562's types I and II (all their N/Ninv exits; 278 distinct starts; components to 400 members, V <= 17)
+typed 14348 complete counts 14348
+distinct returns by type {'II': 7648, 'I': 6700}
+returns by (kind, tw) {('Ninv', 2): 27442, ('N', 2): 18926} tw<=1 0
+components 278 types per component {1: 278}
+component type sets {('II',): 139, ('I',): 139}
+side I components 139 complete 97 members of complete: min 32 max 361 returns (distinct per component) 20277
+side II components 139 complete 85 members of complete: min 32 max 367 returns (distinct per component) 26091
