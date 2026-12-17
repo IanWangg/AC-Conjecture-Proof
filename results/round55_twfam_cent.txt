@@ -1,0 +1,249 @@
+# Round 55 twfam: SL(2,q)-central-product test of Theorem C's side conditions (experiments/round55_twfam_cent.py).
+# (1) survivor 3, side 2, q <= 211:  python3 experiments/round55_twfam_cent.py 211 2 XXYXYXXYxyxyxxyxyxY
+# t2 = XXYXYXXYxyxyxxyxyxY, side 2, r = rho5phi(t2) = [3, 3, 2, 2, 3, 4, 3, 3, 2, 3, 3, 1]
+# reps (A, B) with r central: q=11:4, q=19:8, q=29:8, q=41:8, q=59:16, q=61:8, q=71:16, q=79:8, q=101:8, q=109:8, q=131:8, q=139:8, q=149:8, q=151:8, q=199:16, q=211:8
+ROW XXYXYXXYxyxyxxyxyxY:xxxyxxy:YXXYXXXYXXX:YXXYX:xyxxyxyxxyxyx:5 (eps3,k,e1,e2)=(1,-1,-1,1) reps 148 separating 0 undecided 4 first None
+ROW XXYXYXXYxyxyxxyxyxY:xxxyxxy:YXXYXXXYXXX:YXXYX:xyxxyxyxxyxyx:5 (eps3,k,e1,e2)=(-1,1,1,-1) reps 148 separating 0 undecided 4 first None
+ROW XXYXYXXYxyxyxxyxyxY:YXXYXXX:xxxyxxxyxxy:yxxyx:XYXXYXYXXYXYX:5 (eps3,k,e1,e2)=(1,1,1,-1) reps 148 separating 0 undecided 4 first None
+ROW XXYXYXXYxyxyxxyxyxY:YXXYXXX:xxxyxxxyxxy:yxxyx:XYXXYXYXXYXYX:5 (eps3,k,e1,e2)=(-1,-1,-1,1) reps 148 separating 0 undecided 4 first None
+ROW XXYXYXXYxyxyxxyxyxY:xxxyxxy:YXXYXXYXXX:xyxyx:XYXYXXYXYXXY:5 (eps3,k,e1,e2)=(1,2,1,-1) reps 148 separating 0 undecided 4 first None
+ROW XXYXYXXYxyxyxxyxyxY:xxxyxxy:YXXYXXYXXX:xyxyx:XYXYXXYXYXXY:5 (eps3,k,e1,e2)=(-1,-2,-1,1) reps 148 separating 0 undecided 4 first None
+ROW XXYXYXXYxyxyxxyxyxY:YXXYXXX:xxxyxxyxxy:XYXYX:xyxyxxyxyxxy:5 (eps3,k,e1,e2)=(1,-2,-1,1) reps 148 separating 0 undecided 4 first None
+ROW XXYXYXXYxyxyxxyxyxY:YXXYXXX:xxxyxxyxxy:XYXYX:xyxyxxyxyxxy:5 (eps3,k,e1,e2)=(-1,2,1,-1) reps 148 separating 0 undecided 4 first None
+# (2) census consistency, side 2, q <= 100:  python3 experiments/round55_twfam_cent.py 100 2 <14 census partners>
+# t2 = XYYYYXyyy, side 2, r = rho5phi(t2) = [3, 4, 3]
+# reps (A, B) with r central: 
+# t2 = XXYXXYXXYXXYXXYXyXY, side 2, r = rho5phi(t2) = [3, 3, 2, 3, 2, 3, 2, 3, 2, 3, 2, 4, 4]
+# reps (A, B) with r central: 
+# t2 = XXYXXYXXYXXYXyxxyXY, side 2, r = rho5phi(t2) = [3, 3, 2, 3, 2, 3, 2, 3, 2, 1, 2, 1, 4]
+# reps (A, B) with r central: 
+# t2 = XXXXYXXYXXYXXYXXY, side 2, r = rho5phi(t2) = [3, 3, 3, 3, 2, 3, 2, 3, 2, 3, 2, 3, 4]
+# reps (A, B) with r central: q=11:4, q=19:4, q=29:4, q=31:4, q=41:4, q=59:4, q=61:4, q=71:4, q=79:4, q=89:4
+ROW XXXXYXXYXXYXXYXXY:y:YYx:xxy:x:5 (eps3,k,e1,e2)=(1,-1,-1,-1) reps 40 separating 0 undecided 0 first None
+ROW XXXXYXXYXXYXXYXXY:y:YYx:xxy:x:5 (eps3,k,e1,e2)=(-1,1,1,1) reps 40 separating 0 undecided 0 first None
+ROW XXXXYXXYXXYXXYXXY:Y:Xyy:XXY:X:5 (eps3,k,e1,e2)=(1,1,1,1) reps 40 separating 0 undecided 0 first None
+ROW XXXXYXXYXXYXXYXXY:Y:Xyy:XXY:X:5 (eps3,k,e1,e2)=(-1,-1,-1,-1) reps 40 separating 0 undecided 0 first None
+ROW XXXXYXXYXXYXXYXXY:xxxxxy:YXXXXXYXXXXXX:YXX:xxyxxyxxyxxyxxyx:5 (eps3,k,e1,e2)=(1,0,1,1) reps 40 separating 0 undecided 0 first None
+ROW XXXXYXXYXXYXXYXXY:xxxxxy:YXXXXXYXXXXXX:YXX:xxyxxyxxyxxyxxyx:5 (eps3,k,e1,e2)=(-1,0,-1,-1) reps 40 separating 0 undecided 0 first None
+ROW XXXXYXXYXXYXXYXXY:YXXXXX:xxxxxxyxxxxxy:yxx:XXYXXYXXYXXYXXYX:5 (eps3,k,e1,e2)=(1,0,-1,-1) reps 40 separating 0 undecided 0 first None
+ROW XXXXYXXYXXYXXYXXY:YXXXXX:xxxxxxyxxxxxy:yxx:XXYXXYXXYXXYXXYX:5 (eps3,k,e1,e2)=(-1,0,1,1) reps 40 separating 0 undecided 0 first None
+# t2 = XXXXYXXXXYxyxxxxyxY, side 2, r = rho5phi(t2) = [3, 3, 3, 3, 2, 3, 3, 3, 4, 3, 2, 2, 2, 3, 1]
+# reps (A, B) with r central: q=11:8, q=19:8, q=29:12, q=31:8, q=41:4, q=59:8, q=61:4, q=71:8, q=79:8, q=89:12
+ROW XXXXYXXXXYxyxxxxyxY:xxxy:YXXYXXXYXXXYXXX:xyxxx:XXXYXXXXYXXXXY:5 (eps3,k,e1,e2)=(1,-2,-1,-1) reps 80 separating 40 undecided 0 first (11, (0, 10, 1, 4), (1, 4, 5, 10), 2, 6, 3, 5, 3, True)
+ROW XXXXYXXXXYxyxxxxyxY:xxxy:YXXYXXXYXXXYXXX:xyxxx:XXXYXXXXYXXXXY:5 (eps3,k,e1,e2)=(1,0,1,-1) reps 80 separating 40 undecided 0 first (11, (0, 10, 1, 4), (1, 4, 5, 10), 2, 6, 3, 5, 3, True)
+ROW XXXXYXXXXYxyxxxxyxY:xxxy:YXXYXXXYXXXYXXX:xyxxx:XXXYXXXXYXXXXY:5 (eps3,k,e1,e2)=(-1,0,-1,1) reps 80 separating 40 undecided 0 first (11, (0, 10, 1, 4), (1, 4, 5, 10), 2, 5, 3, 5, 1, True)
+ROW XXXXYXXXXYxyxxxxyxY:xxxy:YXXYXXXYXXXYXXX:xyxxx:XXXYXXXXYXXXXY:5 (eps3,k,e1,e2)=(-1,2,1,1) reps 80 separating 40 undecided 0 first (11, (0, 10, 1, 4), (1, 4, 5, 10), 2, 6, 1, 5, 1, True)
+ROW XXXXYXXXXYxyxxxxyxY:YXXX:xxxyxxxyxxxyxxy:XYXXX:xxxyxxxxyxxxxy:5 (eps3,k,e1,e2)=(1,0,-1,1) reps 80 separating 40 undecided 0 first (11, (0, 10, 1, 4), (1, 4, 5, 10), 2, 6, 1, 5, 1, True)
+ROW XXXXYXXXXYxyxxxxyxY:YXXX:xxxyxxxyxxxyxxy:XYXXX:xxxyxxxxyxxxxy:5 (eps3,k,e1,e2)=(1,2,1,1) reps 80 separating 40 undecided 0 first (11, (0, 10, 1, 4), (1, 4, 5, 10), 2, 6, 1, 5, 1, True)
+ROW XXXXYXXXXYxyxxxxyxY:YXXX:xxxyxxxyxxxyxxy:XYXXX:xxxyxxxxyxxxxy:5 (eps3,k,e1,e2)=(-1,-2,-1,-1) reps 80 separating 40 undecided 0 first (11, (0, 10, 1, 4), (1, 4, 5, 10), 2, 6, 3, 5, 3, True)
+ROW XXXXYXXXXYxyxxxxyxY:YXXX:xxxyxxxyxxxyxxy:XYXXX:xxxyxxxxyxxxxy:5 (eps3,k,e1,e2)=(-1,0,1,-1) reps 80 separating 40 undecided 0 first (11, (0, 10, 1, 4), (1, 4, 5, 10), 2, 5, 1, 5, 3, True)
+ROW XXXXYXXXXYxyxxxxyxY:xxy:YXXYXXYXXYXXX:YXXXX:xxxxyxxxxyx:5 (eps3,k,e1,e2)=(1,1,-1,1) reps 80 separating 40 undecided 0 first (11, (0, 10, 1, 4), (1, 4, 5, 10), 2, 5, 3, 5, 1, True)
+ROW XXXXYXXXXYxyxxxxyxY:xxy:YXXYXXYXXYXXX:YXXXX:xxxxyxxxxyx:5 (eps3,k,e1,e2)=(1,3,1,1) reps 80 separating 40 undecided 0 first (11, (0, 10, 1, 4), (1, 4, 5, 10), 2, 5, 3, 5, 1, True)
+ROW XXXXYXXXXYxyxxxxyxY:xxy:YXXYXXYXXYXXX:YXXXX:xxxxyxxxxyx:5 (eps3,k,e1,e2)=(-1,-3,-1,-1) reps 80 separating 40 undecided 0 first (11, (0, 10, 1, 4), (1, 4, 5, 10), 2, 5, 1, 5, 3, True)
+ROW XXXXYXXXXYxyxxxxyxY:xxy:YXXYXXYXXYXXX:YXXXX:xxxxyxxxxyx:5 (eps3,k,e1,e2)=(-1,-1,1,-1) reps 80 separating 40 undecided 0 first (11, (0, 10, 1, 4), (1, 4, 5, 10), 2, 5, 1, 5, 3, True)
+ROW XXXXYXXXXYxyxxxxyxY:YXX:xxxyxxyxxyxxy:yxxxx:XXXXYXXXXYX:5 (eps3,k,e1,e2)=(1,-3,-1,-1) reps 80 separating 40 undecided 0 first (11, (0, 10, 1, 4), (1, 4, 5, 10), 2, 5, 1, 5, 3, True)
+ROW XXXXYXXXXYxyxxxxyxY:YXX:xxxyxxyxxyxxy:yxxxx:XXXXYXXXXYX:5 (eps3,k,e1,e2)=(1,-1,1,-1) reps 80 separating 40 undecided 0 first (11, (0, 10, 1, 4), (1, 4, 5, 10), 2, 5, 1, 5, 3, True)
+ROW XXXXYXXXXYxyxxxxyxY:YXX:xxxyxxyxxyxxy:yxxxx:XXXXYXXXXYX:5 (eps3,k,e1,e2)=(-1,1,-1,1) reps 80 separating 40 undecided 0 first (11, (0, 10, 1, 4), (1, 4, 5, 10), 2, 5, 3, 5, 1, True)
+ROW XXXXYXXXXYxyxxxxyxY:YXX:xxxyxxyxxyxxy:yxxxx:XXXXYXXXXYX:5 (eps3,k,e1,e2)=(-1,3,1,1) reps 80 separating 40 undecided 0 first (11, (0, 10, 1, 4), (1, 4, 5, 10), 2, 5, 3, 5, 1, True)
+# t2 = XXXXXXXYY, side 2, r = rho5phi(t2) = [3, 3, 3, 3, 3, 3, 3, 3]
+# reps (A, B) with r central: 
+ROW XXXXXXXYY:x:y:x:y:7 (eps3,k,e1,e2)=(1,-1,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXXXXXYY:x:y:x:y:7 (eps3,k,e1,e2)=(-1,1,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXXXXYY:X:Y:X:Y:7 (eps3,k,e1,e2)=(1,1,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXXXXYY:X:Y:X:Y:7 (eps3,k,e1,e2)=(-1,-1,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXXXXXYY:x:YXXXXXXX:x:XXXXXXXY:7 (eps3,k,e1,e2)=(1,0,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXXXXXYY:x:YXXXXXXX:x:XXXXXXXY:7 (eps3,k,e1,e2)=(-1,0,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXXXXYY:X:xxxxxxxy:X:xxxxxxxy:7 (eps3,k,e1,e2)=(1,0,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXXXXYY:X:xxxxxxxy:X:xxxxxxxy:7 (eps3,k,e1,e2)=(-1,0,1,-1) reps 0 separating 0 undecided 0 first None
+# t2 = XXXXXXYXY, side 2, r = rho5phi(t2) = [3, 3, 3, 3, 3, 3, 2, 4]
+# reps (A, B) with r central: 
+ROW XXXXXXYXY:X:Yx:X:XY:5 (eps3,k,e1,e2)=(1,0,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXXXXYXY:X:Yx:X:XY:5 (eps3,k,e1,e2)=(-1,0,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXXXYXY:x:Xy:x:xy:5 (eps3,k,e1,e2)=(1,0,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXXXYXY:x:Xy:x:xy:5 (eps3,k,e1,e2)=(-1,0,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXXXXYXY:x:YXXXXXX:x:XXXXXXY:5 (eps3,k,e1,e2)=(1,1,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXXXYXY:x:YXXXXXX:x:XXXXXXY:5 (eps3,k,e1,e2)=(-1,-1,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXXXXYXY:X:xxxxxxy:X:xxxxxxy:5 (eps3,k,e1,e2)=(1,-1,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXXXXYXY:X:xxxxxxy:X:xxxxxxy:5 (eps3,k,e1,e2)=(-1,1,-1,1) reps 0 separating 0 undecided 0 first None
+# t2 = XXYXXYXXYXyXY, side 2, r = rho5phi(t2) = [3, 3, 2, 3, 2, 3, 2, 4, 4]
+# reps (A, B) with r central: q=11:4, q=19:4, q=29:4, q=31:4, q=41:4, q=59:4, q=61:4, q=71:4, q=79:4, q=89:4
+ROW XXYXXYXXYXyXY:xy:YYX:xyx:XY:5 (eps3,k,e1,e2)=(1,0,-1,1) reps 40 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyXY:xy:YYX:xyx:XY:5 (eps3,k,e1,e2)=(-1,0,1,-1) reps 40 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyXY:YX:xyy:XYX:xy:5 (eps3,k,e1,e2)=(1,0,1,-1) reps 40 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyXY:YX:xyy:XYX:xy:5 (eps3,k,e1,e2)=(-1,0,-1,1) reps 40 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyXY:xxxxy:YXXXXYXXXXX:YXX:xxyxxyxxyxxyx:5 (eps3,k,e1,e2)=(1,-1,1,-1) reps 40 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyXY:xxxxy:YXXXXYXXXXX:YXX:xxyxxyxxyxxyx:5 (eps3,k,e1,e2)=(-1,1,-1,1) reps 40 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyXY:YXXXX:xxxxxyxxxxy:yxx:XXYXXYXXYXXYX:5 (eps3,k,e1,e2)=(1,1,-1,1) reps 40 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyXY:YXXXX:xxxxxyxxxxy:yxx:XXYXXYXXYXXYX:5 (eps3,k,e1,e2)=(-1,-1,1,-1) reps 40 separating 0 undecided 0 first None
+# t2 = XXYXXYXyxxyXY, side 2, r = rho5phi(t2) = [3, 3, 2, 3, 2, 1, 2, 1, 4]
+# reps (A, B) with r central: q=11:4, q=19:4, q=29:4, q=31:4, q=41:4, q=59:4, q=61:4, q=71:4, q=79:4, q=89:4
+ROW XXYXXYXyxxyXY:xxy:YXYXX:xyx:XYXXY:5 (eps3,k,e1,e2)=(1,-1,1,-1) reps 40 separating 0 undecided 0 first None
+ROW XXYXXYXyxxyXY:xxy:YXYXX:xyx:XYXXY:5 (eps3,k,e1,e2)=(-1,1,-1,1) reps 40 separating 0 undecided 0 first None
+ROW XXYXXYXyxxyXY:YXX:xxyxy:XYX:xyxxy:5 (eps3,k,e1,e2)=(1,1,-1,1) reps 40 separating 0 undecided 0 first None
+ROW XXYXXYXyxxyXY:YXX:xxyxy:XYX:xyxxy:5 (eps3,k,e1,e2)=(-1,-1,1,-1) reps 40 separating 0 undecided 0 first None
+ROW XXYXXYXyxxyXY:xxxy:YXXXYXXXX:YXX:xxyxxyxxyx:5 (eps3,k,e1,e2)=(1,0,-1,1) reps 40 separating 0 undecided 0 first None
+ROW XXYXXYXyxxyXY:xxxy:YXXXYXXXX:YXX:xxyxxyxxyx:5 (eps3,k,e1,e2)=(-1,0,1,-1) reps 40 separating 0 undecided 0 first None
+ROW XXYXXYXyxxyXY:YXXX:xxxxyxxxy:yxx:XXYXXYXXYX:5 (eps3,k,e1,e2)=(1,0,1,-1) reps 40 separating 0 undecided 0 first None
+ROW XXYXXYXyxxyXY:YXXX:xxxxyxxxy:yxx:XXYXXYXXYX:5 (eps3,k,e1,e2)=(-1,0,-1,1) reps 40 separating 0 undecided 0 first None
+# t2 = XYYXYYXyxyyxy, side 2, r = rho5phi(t2) = [3, 1, 1, 1, 4, 3]
+# reps (A, B) with r central: 
+ROW XYYXYYXyxyyxy:xxxyxxy:YXXX:YXY:yxyyxyyx:5 (eps3,k,e1,e2)=(1,2,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XYYXYYXyxyyxy:xxxyxxy:YXXX:YXY:yxyyxyyx:5 (eps3,k,e1,e2)=(-1,-2,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XYYXYYXyxyyxy:YXXYXXX:xxxy:yxy:YXYYXYYX:5 (eps3,k,e1,e2)=(1,-2,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XYYXYYXyxyyxy:YXXYXXX:xxxy:yxy:YXYYXYYX:5 (eps3,k,e1,e2)=(-1,2,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XYYXYYXyxyyxy:xxxyxxy:YXX:xyy:YYXYYXY:5 (eps3,k,e1,e2)=(1,-3,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XYYXYYXyxyyxy:xxxyxxy:YXX:xyy:YYXYYXY:5 (eps3,k,e1,e2)=(-1,3,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XYYXYYXyxyyxy:YXXYXXX:xxy:XYY:yyxyyxy:5 (eps3,k,e1,e2)=(1,3,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XYYXYYXyxyyxy:YXXYXXX:xxy:XYY:yyxyyxy:5 (eps3,k,e1,e2)=(-1,-3,1,-1) reps 0 separating 0 undecided 0 first None
+# t2 = XXYXXYXXYXyxxyxxyXY, side 2, r = rho5phi(t2) = [3, 3, 2, 3, 2, 3, 2, 1, 2, 3, 2, 1, 4]
+# reps (A, B) with r central: 
+ROW XXYXXYXXYXyxxyxxyXY:xxxy:YXXYXXX:xyx:XYXXYXXY:7 (eps3,k,e1,e2)=(1,0,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyxxyxxyXY:xxxy:YXXYXXX:xyx:XYXXYXXY:7 (eps3,k,e1,e2)=(-1,0,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyxxyxxyXY:YXXX:xxxyxxy:XYX:xyxxyxxy:7 (eps3,k,e1,e2)=(1,0,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyxxyxxyXY:YXXX:xxxyxxy:XYX:xyxxyxxy:7 (eps3,k,e1,e2)=(-1,0,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyxxyxxyXY:xxxxy:YXXXXYXXXXX:YXX:xxyxxyxxyxxyx:7 (eps3,k,e1,e2)=(1,-1,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyxxyxxyXY:xxxxy:YXXXXYXXXXX:YXX:xxyxxyxxyxxyx:7 (eps3,k,e1,e2)=(-1,1,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyxxyxxyXY:YXXXX:xxxxxyxxxxy:yxx:XXYXXYXXYXXYX:7 (eps3,k,e1,e2)=(1,1,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyxxyxxyXY:YXXXX:xxxxxyxxxxy:yxx:XXYXXYXXYXXYX:7 (eps3,k,e1,e2)=(-1,-1,1,-1) reps 0 separating 0 undecided 0 first None
+# t2 = XXXXYXXYXXYXXYXXYXXYXXY, side 2, r = rho5phi(t2) = [3, 3, 3, 3, 2, 3, 2, 3, 2, 3, 2, 3, 2, 3, 2, 3, 4]
+# reps (A, B) with r central: 
+ROW XXXXYXXYXXYXXYXXYXXYXXY:y:YYx:xxy:x:7 (eps3,k,e1,e2)=(1,-1,-1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXYXXYXXYXXYXXYXXY:y:YYx:xxy:x:7 (eps3,k,e1,e2)=(-1,1,1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXYXXYXXYXXYXXYXXY:Y:Xyy:XXY:X:7 (eps3,k,e1,e2)=(1,1,1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXYXXYXXYXXYXXYXXY:Y:Xyy:XXY:X:7 (eps3,k,e1,e2)=(-1,-1,-1,-1) reps 0 separating 0 undecided 0 first None
+# t2 = XXXYXXXYXXYXXYXXYXXYXXY, side 2, r = rho5phi(t2) = [3, 3, 3, 2, 3, 3, 2, 3, 2, 3, 2, 3, 2, 3, 2, 3, 4]
+# reps (A, B) with r central: q=11:4, q=19:4, q=29:4, q=31:4, q=41:4, q=59:4, q=61:4, q=71:4, q=79:4, q=89:4
+ROW XXXYXXXYXXYXXYXXYXXYXXY:Xy:YxYxx:xxy:xxyx:5 (eps3,k,e1,e2)=(1,0,1,1) reps 40 separating 0 undecided 0 first None
+ROW XXXYXXXYXXYXXYXXYXXYXXY:Xy:YxYxx:xxy:xxyx:5 (eps3,k,e1,e2)=(-1,0,-1,-1) reps 40 separating 0 undecided 0 first None
+ROW XXXYXXXYXXYXXYXXYXXYXXY:Yx:XXyXy:XXY:XXYX:5 (eps3,k,e1,e2)=(1,0,-1,-1) reps 40 separating 0 undecided 0 first None
+ROW XXXYXXXYXXYXXYXXYXXYXXY:Yx:XXyXy:XXY:XXYX:5 (eps3,k,e1,e2)=(-1,0,1,1) reps 40 separating 0 undecided 0 first None
+# t2 = XXYXYXXYxyxyxxyxyxY, side 2, r = rho5phi(t2) = [3, 3, 2, 2, 3, 4, 3, 3, 2, 3, 3, 1]
+# reps (A, B) with r central: q=11:4, q=19:8, q=29:8, q=41:8, q=59:16, q=61:8, q=71:16, q=79:8
+ROW XXYXYXXYxyxyxxyxyxY:xxxyxxy:YXXYXXXYXXX:YXXYX:xyxxyxyxxyxyx:5 (eps3,k,e1,e2)=(1,-1,-1,1) reps 76 separating 0 undecided 4 first None
+ROW XXYXYXXYxyxyxxyxyxY:xxxyxxy:YXXYXXXYXXX:YXXYX:xyxxyxyxxyxyx:5 (eps3,k,e1,e2)=(-1,1,1,-1) reps 76 separating 0 undecided 4 first None
+ROW XXYXYXXYxyxyxxyxyxY:YXXYXXX:xxxyxxxyxxy:yxxyx:XYXXYXYXXYXYX:5 (eps3,k,e1,e2)=(1,1,1,-1) reps 76 separating 0 undecided 4 first None
+ROW XXYXYXXYxyxyxxyxyxY:YXXYXXX:xxxyxxxyxxy:yxxyx:XYXXYXYXXYXYX:5 (eps3,k,e1,e2)=(-1,-1,-1,1) reps 76 separating 0 undecided 4 first None
+ROW XXYXYXXYxyxyxxyxyxY:xxxyxxy:YXXYXXYXXX:xyxyx:XYXYXXYXYXXY:5 (eps3,k,e1,e2)=(1,2,1,-1) reps 76 separating 0 undecided 4 first None
+ROW XXYXYXXYxyxyxxyxyxY:xxxyxxy:YXXYXXYXXX:xyxyx:XYXYXXYXYXXY:5 (eps3,k,e1,e2)=(-1,-2,-1,1) reps 76 separating 0 undecided 4 first None
+ROW XXYXYXXYxyxyxxyxyxY:YXXYXXX:xxxyxxyxxy:XYXYX:xyxyxxyxyxxy:5 (eps3,k,e1,e2)=(1,-2,-1,1) reps 76 separating 0 undecided 4 first None
+ROW XXYXYXXYxyxyxxyxyxY:YXXYXXX:xxxyxxyxxy:XYXYX:xyxyxxyxyxxy:5 (eps3,k,e1,e2)=(-1,2,1,-1) reps 76 separating 0 undecided 4 first None
+# SUMMARY side 2 : rows 88 , unseparated 72
+# SUMMARY   separated rows: XXXXYXXXXYxyxxxxyxY, 16
+# (2) census consistency, side 1, q <= 100:  python3 experiments/round55_twfam_cent.py 100 1 <14 census partners>
+# t2 = XYYYYXyyy, side 1, r = rho5(t2) = [3, 0]
+# reps (A, B) with r central: 
+# t2 = XXYXXYXXYXXYXXYXyXY, side 1, r = rho5(t2) = [3, 3, 3, 3, 3, 4, 4, 0]
+# reps (A, B) with r central: 
+# t2 = XXYXXYXXYXXYXyxxyXY, side 1, r = rho5(t2) = [3, 3, 3, 3, 4, 2, 4, 0]
+# reps (A, B) with r central: 
+# t2 = XXXXYXXYXXYXXYXXY, side 1, r = rho5(t2) = [1, 3, 3, 3, 3, 0]
+# reps (A, B) with r central: 
+ROW XXXXYXXYXXYXXYXXY:y:YYx:xxy:x:5 (eps3,k,e1,e2)=(1,-1,-1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXYXXYXXYXXY:y:YYx:xxy:x:5 (eps3,k,e1,e2)=(-1,1,1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXYXXYXXYXXY:Y:Xyy:XXY:X:5 (eps3,k,e1,e2)=(1,1,1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXYXXYXXYXXY:Y:Xyy:XXY:X:5 (eps3,k,e1,e2)=(-1,-1,-1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXYXXYXXYXXY:xxxxxy:YXXXXXYXXXXXX:YXX:xxyxxyxxyxxyxxyx:5 (eps3,k,e1,e2)=(1,0,1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXYXXYXXYXXY:xxxxxy:YXXXXXYXXXXXX:YXX:xxyxxyxxyxxyxxyx:5 (eps3,k,e1,e2)=(-1,0,-1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXYXXYXXYXXY:YXXXXX:xxxxxxyxxxxxy:yxx:XXYXXYXXYXXYXXYX:5 (eps3,k,e1,e2)=(1,0,-1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXYXXYXXYXXY:YXXXXX:xxxxxxyxxxxxy:yxx:XXYXXYXXYXXYXXYX:5 (eps3,k,e1,e2)=(-1,0,1,1) reps 0 separating 0 undecided 0 first None
+# t2 = XXXXYXXXXYxyxxxxyxY, side 1, r = rho5(t2) = [1, 1, 1, 4, 1, 0]
+# reps (A, B) with r central: 
+ROW XXXXYXXXXYxyxxxxyxY:xxxy:YXXYXXXYXXXYXXX:xyxxx:XXXYXXXXYXXXXY:5 (eps3,k,e1,e2)=(1,-2,-1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXXXYxyxxxxyxY:xxxy:YXXYXXXYXXXYXXX:xyxxx:XXXYXXXXYXXXXY:5 (eps3,k,e1,e2)=(1,0,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXXXYxyxxxxyxY:xxxy:YXXYXXXYXXXYXXX:xyxxx:XXXYXXXXYXXXXY:5 (eps3,k,e1,e2)=(-1,0,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXXXYxyxxxxyxY:xxxy:YXXYXXXYXXXYXXX:xyxxx:XXXYXXXXYXXXXY:5 (eps3,k,e1,e2)=(-1,2,1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXXXYxyxxxxyxY:YXXX:xxxyxxxyxxxyxxy:XYXXX:xxxyxxxxyxxxxy:5 (eps3,k,e1,e2)=(1,0,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXXXYxyxxxxyxY:YXXX:xxxyxxxyxxxyxxy:XYXXX:xxxyxxxxyxxxxy:5 (eps3,k,e1,e2)=(1,2,1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXXXYxyxxxxyxY:YXXX:xxxyxxxyxxxyxxy:XYXXX:xxxyxxxxyxxxxy:5 (eps3,k,e1,e2)=(-1,-2,-1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXXXYxyxxxxyxY:YXXX:xxxyxxxyxxxyxxy:XYXXX:xxxyxxxxyxxxxy:5 (eps3,k,e1,e2)=(-1,0,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXXXYxyxxxxyxY:xxy:YXXYXXYXXYXXX:YXXXX:xxxxyxxxxyx:5 (eps3,k,e1,e2)=(1,1,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXXXYxyxxxxyxY:xxy:YXXYXXYXXYXXX:YXXXX:xxxxyxxxxyx:5 (eps3,k,e1,e2)=(1,3,1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXXXYxyxxxxyxY:xxy:YXXYXXYXXYXXX:YXXXX:xxxxyxxxxyx:5 (eps3,k,e1,e2)=(-1,-3,-1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXXXYxyxxxxyxY:xxy:YXXYXXYXXYXXX:YXXXX:xxxxyxxxxyx:5 (eps3,k,e1,e2)=(-1,-1,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXXXYxyxxxxyxY:YXX:xxxyxxyxxyxxy:yxxxx:XXXXYXXXXYX:5 (eps3,k,e1,e2)=(1,-3,-1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXXXYxyxxxxyxY:YXX:xxxyxxyxxyxxy:yxxxx:XXXXYXXXXYX:5 (eps3,k,e1,e2)=(1,-1,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXXXYxyxxxxyxY:YXX:xxxyxxyxxyxxy:yxxxx:XXXXYXXXXYX:5 (eps3,k,e1,e2)=(-1,1,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXXXYxyxxxxyxY:YXX:xxxyxxyxxyxxy:yxxxx:XXXXYXXXXYX:5 (eps3,k,e1,e2)=(-1,3,1,1) reps 0 separating 0 undecided 0 first None
+# t2 = XXXXXXXYY, side 1, r = rho5(t2) = [3]
+# reps (A, B) with r central: 
+ROW XXXXXXXYY:x:y:x:y:7 (eps3,k,e1,e2)=(1,-1,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXXXXXYY:x:y:x:y:7 (eps3,k,e1,e2)=(-1,1,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXXXXYY:X:Y:X:Y:7 (eps3,k,e1,e2)=(1,1,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXXXXYY:X:Y:X:Y:7 (eps3,k,e1,e2)=(-1,-1,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXXXXXYY:x:YXXXXXXX:x:XXXXXXXY:7 (eps3,k,e1,e2)=(1,0,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXXXXXYY:x:YXXXXXXX:x:XXXXXXXY:7 (eps3,k,e1,e2)=(-1,0,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXXXXYY:X:xxxxxxxy:X:xxxxxxxy:7 (eps3,k,e1,e2)=(1,0,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXXXXYY:X:xxxxxxxy:X:xxxxxxxy:7 (eps3,k,e1,e2)=(-1,0,1,-1) reps 0 separating 0 undecided 0 first None
+# t2 = XXXXXXYXY, side 1, r = rho5(t2) = [4, 4, 0]
+# reps (A, B) with r central: q=11:4, q=19:4, q=29:4, q=31:4, q=41:4, q=59:4, q=61:4, q=71:4, q=79:4, q=89:4
+ROW XXXXXXYXY:X:Yx:X:XY:5 (eps3,k,e1,e2)=(1,0,1,-1) reps 40 separating 0 undecided 0 first None
+ROW XXXXXXYXY:X:Yx:X:XY:5 (eps3,k,e1,e2)=(-1,0,-1,1) reps 40 separating 0 undecided 0 first None
+ROW XXXXXXYXY:x:Xy:x:xy:5 (eps3,k,e1,e2)=(1,0,-1,1) reps 40 separating 0 undecided 0 first None
+ROW XXXXXXYXY:x:Xy:x:xy:5 (eps3,k,e1,e2)=(-1,0,1,-1) reps 40 separating 0 undecided 0 first None
+ROW XXXXXXYXY:x:YXXXXXX:x:XXXXXXY:5 (eps3,k,e1,e2)=(1,1,-1,1) reps 40 separating 0 undecided 0 first None
+ROW XXXXXXYXY:x:YXXXXXX:x:XXXXXXY:5 (eps3,k,e1,e2)=(-1,-1,1,-1) reps 40 separating 0 undecided 0 first None
+ROW XXXXXXYXY:X:xxxxxxy:X:xxxxxxy:5 (eps3,k,e1,e2)=(1,-1,1,-1) reps 40 separating 0 undecided 0 first None
+ROW XXXXXXYXY:X:xxxxxxy:X:xxxxxxy:5 (eps3,k,e1,e2)=(-1,1,-1,1) reps 40 separating 0 undecided 0 first None
+# t2 = XXYXXYXXYXyXY, side 1, r = rho5(t2) = [3, 3, 3, 4, 4, 0]
+# reps (A, B) with r central: 
+ROW XXYXXYXXYXyXY:xy:YYX:xyx:XY:5 (eps3,k,e1,e2)=(1,0,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyXY:xy:YYX:xyx:XY:5 (eps3,k,e1,e2)=(-1,0,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyXY:YX:xyy:XYX:xy:5 (eps3,k,e1,e2)=(1,0,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyXY:YX:xyy:XYX:xy:5 (eps3,k,e1,e2)=(-1,0,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyXY:xxxxy:YXXXXYXXXXX:YXX:xxyxxyxxyxxyx:5 (eps3,k,e1,e2)=(1,-1,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyXY:xxxxy:YXXXXYXXXXX:YXX:xxyxxyxxyxxyx:5 (eps3,k,e1,e2)=(-1,1,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyXY:YXXXX:xxxxxyxxxxy:yxx:XXYXXYXXYXXYX:5 (eps3,k,e1,e2)=(1,1,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyXY:YXXXX:xxxxxyxxxxy:yxx:XXYXXYXXYXXYX:5 (eps3,k,e1,e2)=(-1,-1,1,-1) reps 0 separating 0 undecided 0 first None
+# t2 = XXYXXYXyxxyXY, side 1, r = rho5(t2) = [3, 3, 4, 2, 4, 0]
+# reps (A, B) with r central: q=5:4, q=11:8, q=19:8, q=29:8, q=31:8, q=41:8, q=59:8, q=61:8, q=71:8, q=79:8, q=89:8
+ROW XXYXXYXyxxyXY:xxy:YXYXX:xyx:XYXXY:5 (eps3,k,e1,e2)=(1,-1,1,-1) reps 84 separating 0 undecided 4 first None
+ROW XXYXXYXyxxyXY:xxy:YXYXX:xyx:XYXXY:5 (eps3,k,e1,e2)=(-1,1,-1,1) reps 84 separating 0 undecided 4 first None
+ROW XXYXXYXyxxyXY:YXX:xxyxy:XYX:xyxxy:5 (eps3,k,e1,e2)=(1,1,-1,1) reps 84 separating 0 undecided 4 first None
+ROW XXYXXYXyxxyXY:YXX:xxyxy:XYX:xyxxy:5 (eps3,k,e1,e2)=(-1,-1,1,-1) reps 84 separating 0 undecided 4 first None
+ROW XXYXXYXyxxyXY:xxxy:YXXXYXXXX:YXX:xxyxxyxxyx:5 (eps3,k,e1,e2)=(1,0,-1,1) reps 84 separating 0 undecided 4 first None
+ROW XXYXXYXyxxyXY:xxxy:YXXXYXXXX:YXX:xxyxxyxxyx:5 (eps3,k,e1,e2)=(-1,0,1,-1) reps 84 separating 0 undecided 4 first None
+ROW XXYXXYXyxxyXY:YXXX:xxxxyxxxy:yxx:XXYXXYXXYX:5 (eps3,k,e1,e2)=(1,0,1,-1) reps 84 separating 0 undecided 4 first None
+ROW XXYXXYXyxxyXY:YXXX:xxxxyxxxy:yxx:XXYXXYXXYX:5 (eps3,k,e1,e2)=(-1,0,-1,1) reps 84 separating 0 undecided 4 first None
+# t2 = XYYXYYXyxyyxy, side 1, r = rho5(t2) = [2, 2, 0]
+# reps (A, B) with r central: q=11:4, q=19:4, q=29:4, q=31:4, q=41:4, q=59:4, q=61:4, q=71:4, q=79:4, q=89:4
+ROW XYYXYYXyxyyxy:xxxyxxy:YXXX:YXY:yxyyxyyx:5 (eps3,k,e1,e2)=(1,2,-1,1) reps 40 separating 0 undecided 0 first None
+ROW XYYXYYXyxyyxy:xxxyxxy:YXXX:YXY:yxyyxyyx:5 (eps3,k,e1,e2)=(-1,-2,1,-1) reps 40 separating 0 undecided 0 first None
+ROW XYYXYYXyxyyxy:YXXYXXX:xxxy:yxy:YXYYXYYX:5 (eps3,k,e1,e2)=(1,-2,1,-1) reps 40 separating 0 undecided 0 first None
+ROW XYYXYYXyxyyxy:YXXYXXX:xxxy:yxy:YXYYXYYX:5 (eps3,k,e1,e2)=(-1,2,-1,1) reps 40 separating 0 undecided 0 first None
+ROW XYYXYYXyxyyxy:xxxyxxy:YXX:xyy:YYXYYXY:5 (eps3,k,e1,e2)=(1,-3,1,-1) reps 40 separating 0 undecided 0 first None
+ROW XYYXYYXyxyyxy:xxxyxxy:YXX:xyy:YYXYYXY:5 (eps3,k,e1,e2)=(-1,3,-1,1) reps 40 separating 0 undecided 0 first None
+ROW XYYXYYXyxyyxy:YXXYXXX:xxy:XYY:yyxyyxy:5 (eps3,k,e1,e2)=(1,3,-1,1) reps 40 separating 0 undecided 0 first None
+ROW XYYXYYXyxyyxy:YXXYXXX:xxy:XYY:yyxyyxy:5 (eps3,k,e1,e2)=(-1,-3,1,-1) reps 40 separating 0 undecided 0 first None
+# t2 = XXYXXYXXYXyxxyxxyXY, side 1, r = rho5(t2) = [3, 3, 3, 4, 2, 2, 4, 0]
+# reps (A, B) with r central: 
+ROW XXYXXYXXYXyxxyxxyXY:xxxy:YXXYXXX:xyx:XYXXYXXY:7 (eps3,k,e1,e2)=(1,0,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyxxyxxyXY:xxxy:YXXYXXX:xyx:XYXXYXXY:7 (eps3,k,e1,e2)=(-1,0,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyxxyxxyXY:YXXX:xxxyxxy:XYX:xyxxyxxy:7 (eps3,k,e1,e2)=(1,0,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyxxyxxyXY:YXXX:xxxyxxy:XYX:xyxxyxxy:7 (eps3,k,e1,e2)=(-1,0,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyxxyxxyXY:xxxxy:YXXXXYXXXXX:YXX:xxyxxyxxyxxyx:7 (eps3,k,e1,e2)=(1,-1,1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyxxyxxyXY:xxxxy:YXXXXYXXXXX:YXX:xxyxxyxxyxxyx:7 (eps3,k,e1,e2)=(-1,1,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyxxyxxyXY:YXXXX:xxxxxyxxxxy:yxx:XXYXXYXXYXXYX:7 (eps3,k,e1,e2)=(1,1,-1,1) reps 0 separating 0 undecided 0 first None
+ROW XXYXXYXXYXyxxyxxyXY:YXXXX:xxxxxyxxxxy:yxx:XXYXXYXXYXXYX:7 (eps3,k,e1,e2)=(-1,-1,1,-1) reps 0 separating 0 undecided 0 first None
+# t2 = XXXXYXXYXXYXXYXXYXXYXXY, side 1, r = rho5(t2) = [1, 3, 3, 3, 3, 3, 3, 0]
+# reps (A, B) with r central: 
+ROW XXXXYXXYXXYXXYXXYXXYXXY:y:YYx:xxy:x:7 (eps3,k,e1,e2)=(1,-1,-1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXYXXYXXYXXYXXYXXY:y:YYx:xxy:x:7 (eps3,k,e1,e2)=(-1,1,1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXYXXYXXYXXYXXYXXY:Y:Xyy:XXY:X:7 (eps3,k,e1,e2)=(1,1,1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXXYXXYXXYXXYXXYXXYXXY:Y:Xyy:XXY:X:7 (eps3,k,e1,e2)=(-1,-1,-1,-1) reps 0 separating 0 undecided 0 first None
+# t2 = XXXYXXXYXXYXXYXXYXXYXXY, side 1, r = rho5(t2) = [2, 2, 3, 3, 3, 3, 3, 0]
+# reps (A, B) with r central: 
+ROW XXXYXXXYXXYXXYXXYXXYXXY:Xy:YxYxx:xxy:xxyx:5 (eps3,k,e1,e2)=(1,0,1,1) reps 0 separating 0 undecided 0 first None
+ROW XXXYXXXYXXYXXYXXYXXYXXY:Xy:YxYxx:xxy:xxyx:5 (eps3,k,e1,e2)=(-1,0,-1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXYXXXYXXYXXYXXYXXYXXY:Yx:XXyXy:XXY:XXYX:5 (eps3,k,e1,e2)=(1,0,-1,-1) reps 0 separating 0 undecided 0 first None
+ROW XXXYXXXYXXYXXYXXYXXYXXY:Yx:XXyXy:XXY:XXYX:5 (eps3,k,e1,e2)=(-1,0,1,1) reps 0 separating 0 undecided 0 first None
+# t2 = XXYXYXXYxyxyxxyxyxY, side 1, r = rho5(t2) = [3, 4, 3, 1, 1, 2, 1, 1, 0]
+# reps (A, B) with r central: q=11:4, q=19:4, q=29:4, q=31:4, q=41:4, q=59:4, q=61:4, q=71:4, q=79:4, q=89:4
+ROW XXYXYXXYxyxyxxyxyxY:xxxyxxy:YXXYXXXYXXX:YXXYX:xyxxyxyxxyxyx:5 (eps3,k,e1,e2)=(1,-1,-1,1) reps 40 separating 0 undecided 0 first None
+ROW XXYXYXXYxyxyxxyxyxY:xxxyxxy:YXXYXXXYXXX:YXXYX:xyxxyxyxxyxyx:5 (eps3,k,e1,e2)=(-1,1,1,-1) reps 40 separating 0 undecided 0 first None
+ROW XXYXYXXYxyxyxxyxyxY:YXXYXXX:xxxyxxxyxxy:yxxyx:XYXXYXYXXYXYX:5 (eps3,k,e1,e2)=(1,1,1,-1) reps 40 separating 0 undecided 0 first None
+ROW XXYXYXXYxyxyxxyxyxY:YXXYXXX:xxxyxxxyxxy:yxxyx:XYXXYXYXXYXYX:5 (eps3,k,e1,e2)=(-1,-1,-1,1) reps 40 separating 0 undecided 0 first None
+ROW XXYXYXXYxyxyxxyxyxY:xxxyxxy:YXXYXXYXXX:xyxyx:XYXYXXYXYXXY:5 (eps3,k,e1,e2)=(1,2,1,-1) reps 40 separating 0 undecided 0 first None
+ROW XXYXYXXYxyxyxxyxyxY:xxxyxxy:YXXYXXYXXX:xyxyx:XYXYXXYXYXXY:5 (eps3,k,e1,e2)=(-1,-2,-1,1) reps 40 separating 0 undecided 0 first None
+ROW XXYXYXXYxyxyxxyxyxY:YXXYXXX:xxxyxxyxxy:XYXYX:xyxyxxyxyxxy:5 (eps3,k,e1,e2)=(1,-2,-1,1) reps 40 separating 0 undecided 0 first None
+ROW XXYXYXXYxyxyxxyxyxY:YXXYXXX:xxxyxxyxxy:XYXYX:xyxyxxyxyxxy:5 (eps3,k,e1,e2)=(-1,2,1,-1) reps 40 separating 0 undecided 0 first None
+# SUMMARY side 1 : rows 88 , unseparated 88

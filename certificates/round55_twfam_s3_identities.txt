@@ -1,0 +1,13 @@
+# Round 55 twfam: survivor 3 (t2 = XXYXYXXYxyxyxxyxyxY, P' = 5): Theorem C side-2 identities in Gbar5 = <a> * <b>
+# (a^5 = b^2 = 1).  nf k0.k1.....kn = a^k0 b a^k1 b ... b a^kn.  r = rho5phi(t2), C = rho5(c5), D = rho5phi(d2),
+# rho5phi: x -> b a^2, y -> a; rho5: x -> a, y -> b; d2 = beta^-1(c5).  ROW spec eps3 k e2 Q factors claims
+#   (D^eps3 r^k) r^-k = Q * prod(factors) * Q^-1 in Gbar5, factors C^e2 (once) and g r^s g^-1 (sum s = -k),
+# hence D^eps3 r^k ~ C^e2 in Gbar5/[Gbar5, <<r>>].  check: python3 experiments/round55_twfam_check.py s3 THISFILE
+ROW XXYXYXXYxyxyxxyxyxY:xxxyxxy:YXXYXXXYXXX:YXXYX:xyxxyxyxxyxyx:5 1 -1 1 0.3.2.3.3.2.3.3.2.3.3.0 C:1;R:1:1
+ROW XXYXYXXYxyxyxxyxyxY:xxxyxxy:YXXYXXXYXXX:YXXYX:xyxxyxyxxyxyx:5 -1 1 -1 0.3.2.3.3.2.3.3.2.3.3.0 R:1:-1;C:-1
+ROW XXYXYXXYxyxyxxyxyxY:YXXYXXX:xxxyxxxyxxy:yxxyx:XYXXYXYXXYXYX:5 1 1 -1 3.2.2.3.3.2.3.3.2.3.3.0 R:1:-1;C:-1
+ROW XXYXYXXYxyxyxxyxyxY:YXXYXXX:xxxyxxxyxxy:yxxyx:XYXXYXYXXYXYX:5 -1 -1 1 3.2.2.3.3.2.3.3.2.3.3.0 C:1;R:1:1
+ROW XXYXYXXYxyxyxxyxyxY:xxxyxxy:YXXYXXYXXX:xyxyx:XYXYXXYXYXXY:5 1 2 -1 3.2.3.2.3.3.2.3.3.2.1.2.2.3.2.2.3.2.2.3.3.2.3.3.2.3.3.0 R:1:-1;C:-1;R:0.2.2.3.2.2.3.2.2.3.3.2.3.3.2.3.3.1:-1
+ROW XXYXYXXYxyxyxxyxyxY:xxxyxxy:YXXYXXYXXX:xyxyx:XYXYXXYXYXXY:5 -1 -2 1 0.3.3.2.3.3.0 R:0.2.2.3.2.2.3.2.2.3.3.2.3.3.2.3.3.1:1;C:1;R:1:1
+ROW XXYXYXXYxyxyxxyxyxY:YXXYXXX:xxxyxxyxxy:XYXYX:xyxyxxyxyxxy:5 1 -2 1 0.3.3.2.2.3.2.2.3.2.2.3.3.2.3.3.2.3.3.0 R:0.2.2.3.2.2.3.2.2.3.3.2.3.3.2.3.3.1:1;C:1;R:1:1
+ROW XXYXYXXYxyxyxxyxyxY:YXXYXXX:xxxyxxyxxy:XYXYX:xyxyxxyxyxxy:5 -1 2 -1 0.3.3.2.2.3.2.2.3.2.2.3.3.2.3.3.2.3.3.0 R:1:-1;C:-1;R:0.2.2.3.2.2.3.2.2.3.3.2.3.3.2.3.3.1:-1

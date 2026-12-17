@@ -1,0 +1,209 @@
+# Round 55 twfam: build and N3-search logs (experiments/round55_twfam_build.py, round55_twfam_nfind.py, round55_twfam_s3.py).
+# Each block: the command's arguments, then its log. FAILED = no member from that run (see research/round-55-twfam.md sections 2 and 4).
+
+## survivor 3 member: one-face side-2 identity + side-1 (ab)^2 atoms (round55_twfam_s3.py logic), frame 0 row (1,-1)
+  [side 2] one-face identity: Ce a^1 r^1 a^-1 ~ V r^1; |H| = 11 b; |U| = 1463, |n2| = 2962
+N3 elements with rho5-images (ab)^2, (a^-1 b)^2: [19, 98, 84] 46s
+  [side 1] Schreier generators 16, deduced 16, total expression length 40 (tags alone 51)
+  [side 1] 350 atoms, radius 1, folded graph: 5 vertices (3.2s)
+  [side 1] h has 26 b, |c-word| = 22, atom word length 32
+MEMBER XXYXYXXYxyxyxxyxyxY:xxxyxxy:YXXYXXXYXXX:YXXYX:xyxxyxyxxyxyx:5 (1, -1) 9800 (-3, -1) (True, True, True) 50s
+
+## XXYXXYXXYXyxxyxxyXY:xxxy:YXXYXXX:xyx:XYXXYXXY:7 1 0 --m1 1,0.0 --m2 1   (radius 1)
+spec XXYXXYXXYXyxxyxxyXY:xxxy:YXXYXXX:xyx:XYXXYXXY:7 row (1,0): |w0| = 22, e1 = -1, e2 = 1
+  [side 1] no N3 element with image [1] found
+  [side 1] N3 element with rho5-image [0, 0]: 213 letters (63s)
+  [side 2] no N3 element with image [1] found
+  [side 2] Schreier generators 49, deduced 49, total expression length 209 (tags alone 218)
+  [side 2] 170 atoms, radius 1, folded graph: 368 vertices (9.7s)
+  [side 2] h not in the generated subgroup
+FAILED
+
+## XXYXXYXyxxyXY:xxy:YXYXX:xyx:XYXXY:5 1 -1 --m1 1.1.1.0 --m2 1.1.0   (radius 1)
+spec XXYXXYXyxxyXY:xxy:YXYXX:xyx:XYXXY:5 row (1,-1): |w0| = 54, e1 = 1, e2 = -1
+  [side 1] N3 element with rho5-image [1, 1, 1, 0]: 117 letters (23s)
+  [side 2] N3 element with rho5phi-image [1, 1, 0]: 83 letters (35s)
+  [side 2] Schreier generators 16, deduced 16, total expression length 43 (tags alone 48)
+  [side 2] 280 atoms, radius 1, folded graph: 5 vertices (4.2s)
+  [side 2] h has 48 b, |c-word| = 37, atom word length 63
+  [side 1] Schreier generators 62, deduced 62, total expression length 242 (tags alone 384)
+  [side 1] 280 atoms, radius 1, folded graph: 63 vertices (5.3s)
+  [side 1] h not in the generated subgroup
+FAILED
+
+## XXXYXXXYXXYXXYXXYXXYXXY:Xy:YxYxx:xxy:xxyx:5 1 0 --m1 1,0.0 --m2 1.1.0   (radius 1)
+spec XXXYXXXYXXYXXYXXYXXYXXY:Xy:YxYxx:xxy:xxyx:5 row (1,0): |w0| = 184, e1 = 1, e2 = 1
+  [side 1] no N3 element with image [1] found
+  [side 1] N3 element with rho5-image [0, 0]: 205 letters (68s)
+  [side 2] no N3 element with image [1, 1, 0] found
+  [side 2] Schreier generators 49, deduced 49, total expression length 207 (tags alone 221)
+  [side 2] 170 atoms, radius 1, folded graph: 488 vertices (13.9s)
+  [side 2] h not in the generated subgroup
+FAILED
+
+## XXYXXYXyxxyXY ... --R 2 --Rg 3
+spec XXYXXYXyxxyXY:xxy:YXYXX:xyx:XYXXY:5 row (1,-1): |w0| = 54, e1 = 1, e2 = -1
+  [side 1] N3 element with rho5-image [1, 1, 1, 0]: 117 letters (20s)
+  [side 2] N3 element with rho5phi-image [1, 1, 0]: 83 letters (30s)
+  [side 2] 1180 atoms, radius 2, folded graph: 5 vertices (2.4s)
+  [side 2] h has 56 b, atom word length 61 (530 conjugators tried)
+  [side 1] 1200 atoms, radius 2, folded graph: 112 vertices (4.2s)
+  [side 1] h not in the generated subgroup for any of 530 conjugators (ball radius 3)
+FAILED
+
+## XXXYXXXYXXYXXYXXYXXYXXY ... --m1 0.0 --R 2 --Rg 2
+spec XXXYXXXYXXYXXYXXYXXYXXY:Xy:YxYxx:xxy:xxyx:5 row (1,0): |w0| = 184, e1 = 1, e2 = 1
+  [side 1] N3 element with rho5-image [0, 0]: 205 letters (24s)
+  [side 2] 730 atoms, radius 2, folded graph: 1885 vertices (6.8s)
+  [side 2] h not in the generated subgroup for any of 130 conjugators (ball radius 2)
+FAILED
+
+## XXYXXYXXYXyxxyxxyXY ... --m1 0.0 --R 2 --Rg 2
+spec XXYXXYXXYXyxxyxxyXY:xxxy:YXXYXXX:xyx:XYXXYXXY:7 row (1,0): |w0| = 22, e1 = -1, e2 = 1
+  [side 1] N3 element with rho5-image [0, 0]: 213 letters (27s)
+  [side 2] 730 atoms, radius 2, folded graph: 1448 vertices (6.5s)
+  [side 2] h not in the generated subgroup for any of 130 conjugators (ball radius 2)
+FAILED
+
+## nfind XXXYXXXYXXYXXYXXYXXYXXY rho5phi 200 8 2.2.0 3.3.0 4.4.0
+# XXXYXXXYXXYXXYXXYXXYXXY rho5phi 2.2.0: none (beam 200, depth 8, 167s)
+# XXXYXXXYXXYXXYXXYXXYXXY rho5phi 3.3.0: none (beam 200, depth 8, 137s)
+# XXXYXXXYXXYXXYXXYXXYXXY rho5phi 4.4.0: none (beam 200, depth 8, 129s)
+
+## nfind XXYXXYXXYXyxxyxxyXY rho5phi 200 8 2 3 4
+# XXYXXYXXYXyxxyxxyXY rho5phi 2: none (beam 200, depth 8, 74s)
+# XXYXXYXXYXyxxyxxyXY rho5phi 3: none (beam 200, depth 8, 84s)
+# XXYXXYXXYXyxxyxxyXY rho5phi 4: none (beam 200, depth 8, 63s)
+
+## nfind XXXYXXXYXXYXXYXXYXXYXXY rho5phi 150 6 --short 4 4
+# done (51s)
+
+## nfind XXYXXYXXYXyxxyxxyXY rho5phi 150 6 --short 4 2
+# XXYXXYXXYXyxxyxxyXY rho5phi short element with image 0.3.3: 116 letters (87s)
+# XXYXXYXXYXyxxyxxyXY rho5phi short element with image 0.4.4: 134 letters (87s)
+# XXYXXYXXYXyxxyxxyXY rho5phi short element with image 0.1.1: 120 letters (87s)
+# XXYXXYXXYXyxxyxxyXY rho5phi short element with image 0.2.2: 122 letters (87s)
+# done (87s)
+
+## nfind XXXYXXXYXXYXXYXXYXXYXXY rho5phi 200 7 --short 6 6
+# XXXYXXXYXXYXXYXXYXXYXXY rho5phi short element with image 0.3.2.1.3.2.1: 52 letters (147s)
+# XXXYXXXYXXYXXYXXYXXYXXY rho5phi short element with image 0.2.3.1.2.3.1: 52 letters (147s)
+# XXXYXXXYXXYXXYXXYXXYXXY rho5phi short element with image 0.2.1.3.2.1.3: 106 letters (147s)
+# XXXYXXXYXXYXXYXXYXXYXXY rho5phi short element with image 0.1.3.2.1.3.2: 104 letters (147s)
+# XXXYXXXYXXYXXYXXYXXYXXY rho5phi short element with image 0.3.1.2.3.1.2: 108 letters (147s)
+# XXXYXXXYXXYXXYXXYXXYXXY rho5phi short element with image 0.1.2.3.1.2.3: 104 letters (147s)
+# done (147s)
+
+## XXYXXYXyxxyXY:xxy:YXYXX:xyx:XYXXY:5 1 -1 --m1 1.1.1.0 --m2 1.1.0 --R 3 --Rg 3  -> member f0
+spec XXYXXYXyxxyXY:xxy:YXYXX:xyx:XYXXY:5 row (1,-1): |w0| = 54, e1 = 1, e2 = -1
+  [side 1] N3 element with rho5-image [1, 1, 1, 0]: 117 letters (17s)
+  [side 2] N3 element with rho5phi-image [1, 1, 0]: 83 letters (24s)
+  [side 2] 4770 atoms, radius 3, folded graph: 5 vertices (4.1s)
+  [side 2] h has 56 b, atom word length 59 (530 conjugators tried)
+  [side 1] 4860 atoms, radius 3, folded graph: 130 vertices (11.1s)
+  [side 1] h has 32 b, atom word length 17 (530 conjugators tried)
+  member: |w| = 19134, ab = (3, 1) (40s)
+MEMBER XXYXXYXyxxyXY:xxy:YXYXX:xyx:XYXXY:5 row (1,-1) |w| = 19134 ab = (3, 1) keys (w in C5, phi(w) in C5, beta(w) in C5) = (True, True, True)
+
+## XXYXXYXyxxyXY:YXX:xxyxy:XYX:xyxxy:5 1 1 ... --R 3 --Rg 3
+spec XXYXXYXyxxyXY:YXX:xxyxy:XYX:xyxxy:5 row (1,1): |w0| = 64, e1 = -1, e2 = 1
+  [side 1] N3 element with rho5-image [1, 1, 1, 0]: 117 letters (19s)
+  [side 2] N3 element with rho5phi-image [1, 1, 0]: 83 letters (26s)
+  [side 2] 4770 atoms, radius 3, folded graph: 5 vertices (4.3s)
+  [side 2] h has 48 b, atom word length 64 (530 conjugators tried)
+  [side 1] 4860 atoms, radius 3, folded graph: 130 vertices (11.6s)
+  [side 1] h not in the generated subgroup for any of 530 conjugators (ball radius 3)
+FAILED
+
+## XXYXXYXyxxyXY:xxxy:YXXXYXXXX:YXX:xxyxxyxxyx:5 1 0 ... --R 3 --Rg 3  -> member f2
+spec XXYXXYXyxxyXY:xxxy:YXXXYXXXX:YXX:xxyxxyxxyx:5 row (1,0): |w0| = 34, e1 = -1, e2 = 1
+  [side 1] N3 element with rho5-image [1, 1, 1, 0]: 117 letters (21s)
+  [side 2] N3 element with rho5phi-image [1, 1, 0]: 83 letters (30s)
+  [side 2] 4770 atoms, radius 3, folded graph: 5 vertices (4.3s)
+  [side 2] h has 44 b, atom word length 40 (530 conjugators tried)
+  [side 1] 4860 atoms, radius 3, folded graph: 130 vertices (10.5s)
+  [side 1] h has 22 b, atom word length 24 (530 conjugators tried)
+  member: |w| = 16306, ab = (-3, -1) (45s)
+MEMBER XXYXXYXyxxyXY:xxxy:YXXXYXXXX:YXX:xxyxxyxxyx:5 row (1,0) |w| = 16306 ab = (-3, -1) keys (w in C5, phi(w) in C5, beta(w) in C5) = (True, True, True)
+
+## XXYXXYXyxxyXY:YXXX:xxxxyxxxy:yxx:XXYXXYXXYX:5 1 0 ... --R 3 --Rg 3  -> member f3
+spec XXYXXYXyxxyXY:YXXX:xxxxyxxxy:yxx:XXYXXYXXYX:5 row (1,0): |w0| = 34, e1 = 1, e2 = -1
+  [side 1] N3 element with rho5-image [1, 1, 1, 0]: 117 letters (16s)
+  [side 2] N3 element with rho5phi-image [1, 1, 0]: 83 letters (23s)
+  [side 2] 4770 atoms, radius 3, folded graph: 5 vertices (4.2s)
+  [side 2] h has 44 b, atom word length 43 (530 conjugators tried)
+  [side 1] 4860 atoms, radius 3, folded graph: 130 vertices (9.8s)
+  [side 1] h has 20 b, atom word length 18 (530 conjugators tried)
+  member: |w| = 15284, ab = (3, 1) (37s)
+MEMBER XXYXXYXyxxyXY:YXXX:xxxxyxxxy:yxx:XXYXXYXXYX:5 row (1,0) |w| = 15284 ab = (3, 1) keys (w in C5, phi(w) in C5, beta(w) in C5) = (True, True, True)
+
+## XXYXXYXyxxyXY:YXX:xxyxy:XYX:xyxxy:5 1 1 ... --R 4 --Rg 3
+spec XXYXXYXyxxyXY:YXX:xxyxy:XYX:xyxxy:5 row (1,1): |w0| = 64, e1 = -1, e2 = 1
+  [side 1] N3 element with rho5-image [1, 1, 1, 0]: 117 letters (23s)
+  [side 2] N3 element with rho5phi-image [1, 1, 0]: 83 letters (32s)
+  [side 2] 19130 atoms, radius 4, folded graph: 5 vertices (20.0s)
+  [side 2] h has 48 b, atom word length 64 (530 conjugators tried)
+  [side 1] 19490 atoms, radius 4, folded graph: 120 vertices (47.9s)
+  [side 1] h has 30 b, atom word length 27 (530 conjugators tried)
+  member: |w| = 22156, ab = (-3, -1) (100s)
+MEMBER XXYXXYXyxxyXY:YXX:xxyxy:XYX:xyxxy:5 row (1,1) |w| = 22156 ab = (-3, -1) keys (w in C5, phi(w) in C5, beta(w) in C5) = (True, True, True)
+
+## XXYXXYXXYXyxxyxxyXY:xxxy:YXXYXXX:xyx:XYXXYXXY:7 1 0 --m1 0.0 --mw2 <short elements> --R 1 --Rg 2  -> member
+spec XXYXXYXXYXyxxyxxyXY:xxxy:YXXYXXX:xyx:XYXXYXXY:7 row (1,0): |w0| = 22, e1 = -1, e2 = 1
+  [side 1] N3 element with rho5-image [0, 0]: 213 letters (27s)
+  [side 2] 490 atoms, radius 1, folded graph: 1 vertices (1.4s)
+  [side 2] h has 34 b, atom word length 347 (130 conjugators tried)
+  [side 1] 250 atoms, radius 1, folded graph: 1 vertices (0.5s)
+  [side 1] h has 16 b, atom word length 9 (130 conjugators tried)
+  member: |w| = 107476, ab = (-3, -1) (29s)
+MEMBER XXYXXYXXYXyxxyxxyXY:xxxy:YXXYXXX:xyx:XYXXYXXY:7 row (1,0) |w| = 107476 ab = (-3, -1) keys (w in C5, phi(w) in C5, beta(w) in C7) = (True, True, True)
+
+## XXXYXXXYXXYXXYXXYXXYXXY ... --mw2 <short, <= 6 b> --R 2 --Rg 2 (ulimit 3 GB)
+spec XXXYXXXYXXYXXYXXYXXYXXY:Xy:YxYxx:xxy:xxyx:5 row (1,0): |w0| = 184, e1 = 1, e2 = 1
+  [side 1] N3 element with rho5-image [0, 0]: 205 letters (27s)
+Traceback (most recent call last):
+  File "/home/user/ac-conjecture-proof/experiments/round55_twfam_build.py", line 120, in <module>
+    w = build(spec, e3, k, m1t, m2t, '--face2' in a, R, Rg=Rg, extra=extra)
+  File "/home/user/ac-conjecture-proof/experiments/round55_twfam_build.py", line 92, in build
+    n2 = (side_g('rho5phi', w0, C if e2 == 1 else ginv(C, 5), [na, nb], M[2], R, Rg, log, 'side 2') if Rg else
+          ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/ac-conjecture-proof/experiments/round55_twfam_build.py", line 43, in side_g
+    for k in keys_: F.add_gen(list(k))
+                    ~~~~~~~~~^^^^^^^^^
+  File "/home/user/ac-conjecture-proof/experiments/round54_twfam_exact.py", line 128, in add_gen
+    self._process(stack)
+    ~~~~~~~~~~~~~^^^^^^^
+  File "/home/user/ac-conjecture-proof/experiments/round54_twfam_exact.py", line 161, in _process
+    out[d][-l] = (s, finv(tau))
+                     ~~~~^^^^^
+  File "/home/user/ac-conjecture-proof/experiments/round54_twfam_exact.py", line 74, in finv
+    def finv(w): return [-l for l in reversed(w)]
+                         ^^
+MemoryError
+
+## XXXYXXXYXXYXXYXXYXXYXXY ... --mw2 <short, <= 6 b> --not2side2 --R 1 --Rg 2
+spec XXXYXXXYXXYXXYXXYXXYXXY:Xy:YxYxx:xxy:xxyx:5 row (1,0): |w0| = 184, e1 = 1, e2 = 1
+  [side 1] N3 element with rho5-image [0, 0]: 205 letters (24s)
+  [side 2] 980 atoms, radius 1, folded graph: 231 vertices (2.2s)
+  [side 2] h not in the generated subgroup for any of 130 conjugators (ball radius 2)
+FAILED
+
+## XXXYXXXYXXYXXYXXYXXYXXY ... --mw2 <short, <= 6 b> --not2side2 --R 2 --Rg 2
+spec XXXYXXXYXXYXXYXXYXXYXXY:Xy:YxYxx:xxy:xxyx:5 row (1,0): |w0| = 184, e1 = 1, e2 = 1
+  [side 1] N3 element with rho5-image [0, 0]: 205 letters (27s)
+  [side 2] 4180 atoms, radius 2, folded graph: 416 vertices (19.8s)
+  [side 2] h not in the generated subgroup for any of 130 conjugators (ball radius 2)
+FAILED
+
+## XXXYXXXYXXYXXYXXYXXYXXY ... --mw2 <short, <= 6 b> (with t2) --R 1 --Rg 2
+spec XXXYXXXYXXYXXYXXYXXYXXY:Xy:YxYxx:xxy:xxyx:5 row (1,0): |w0| = 184, e1 = 1, e2 = 1
+  [side 1] N3 element with rho5-image [0, 0]: 205 letters (27s)
+  [side 2] 1150 atoms, radius 1, folded graph: 670 vertices (2.8s)
+  [side 2] h not in the generated subgroup for any of 130 conjugators (ball radius 2)
+FAILED
+
+## GAP: the six short survivor-2 elements (images nf 0.3.2.1.3.2.1, 0.2.3.1.2.3.1, 0.2.1.3.2.1.3, 0.1.3.2.1.3.2, 0.3.1.2.3.1.2, 0.1.2.3.1.2.3,
+## all squares of 3-b elements) normally generate a subgroup of index 1200 in Gbar5 (not H2, index 10):
+abelian invariants [ 2 ]
+subgroups of index <= 6: 5, indices [ 1, 2, 6, 5, 5 ]
+|Q| = 1200
